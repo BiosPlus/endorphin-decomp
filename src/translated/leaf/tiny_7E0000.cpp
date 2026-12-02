@@ -28,7 +28,7 @@ void sub_007EFEF0() {
 namespace lift_007EFEE0 {
 extern uint32_t mem_00AB2BD4;
 
-// @name Unknown::clearGlobalFlagAndReturnZero
+// @name clearGlobalFlagAndReturnZero
 // @summary Stores 0 to the global dword at 0x00AB2BD4, then zeroes the low word of EAX (AX) as the return value.
 // @field none
 extern uint16_t fn_007EFEE0(void) {

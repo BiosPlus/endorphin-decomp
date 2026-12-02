@@ -12,7 +12,7 @@ extern "C" void __fastcall fn_0050F990(void* self) {
 }
 
 // [0x00508BA0] sub_00508BA0 (19 bytes)
-// @name sub_00508BA0
+// @name vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).
 extern "C" int __thiscall fn_00508BA0(void* self) {
     const int32_t begin = lift_field<int32_t>(self, 0x28);
@@ -26,7 +26,7 @@ extern "C" int __thiscall fn_00508BA0(void* self) {
 
 // [0x0050E9F0]
 namespace lift_0050E9F0 {
-// @name sub_0050E9F0
+// @name getSubObjectDouble10
 // @summary Loads a double from a sub-object pointed to by this+0x08 at offset +0x10 and returns it on the x87 stack.
 // @field field_0x08 ptr  (this+0x08: pointer to sub-object)
 // @field field_0x10 double (sub-object+0x10: double value)
@@ -56,7 +56,6 @@ double __thiscall sub_0050EA00(void* self) {
 // [0x00507F50] sub_00507F50 (14 bytes)
 namespace lift_00507F50 {
 // @name SetDoubleValueAndEnableFlag
-// @class Unknown
 // @summary Stores a double argument at self+0x20 and sets the byte flag at self+0x28 to 1.
 // @field Unknown +0x20 double field_0x20
 // @field Unknown +0x28 uint8_t field_0x28
@@ -72,7 +71,6 @@ void fn_00507F50(void* self, double value) {
 // [0x00507F60] sub_00507F60 (14 bytes)
 namespace lift_00507F60 {
 // @name SetDoubleValueAndClearFlag
-// @class Unknown
 // @summary Stores a double argument at self+0x20 and clears the byte flag at self+0x28 to 0.
 // @field Unknown +0x20 double field_0x20
 // @field Unknown +0x28 uint8_t field_0x28
@@ -89,8 +87,7 @@ void fn_00507F60(void* self, double value) {
 namespace lift_0050E350 {
 extern uint32_t mem_00AEC0A4;
 
-// @name SetField2CAndGlobalFromArg
-// @class <unknown> (this is in ecx; owning class not yet recovered)
+// @name initVtable00950A74
 // @summary Stores the single stack argument into this->field_0x2c and into global mem_00AEC0A4, then returns (ret 4).
 // @field <unknown> +0x2c uint32_t field_0x2c
 extern void __thiscall fn_0050E350(void* self, uint32_t value) {
@@ -101,13 +98,12 @@ extern void __thiscall fn_0050E350(void* self, uint32_t value) {
 
 // [0x0050AD20] sub_0050AD20 (13 bytes)
 namespace lift_0050AD20 {
-// @name sub_0050AD20
+// @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
 namespace lift_005B72E0 {
 extern void ext_0050AB00(void* self);
 
-// @name Unknown::ForwardToSubobject158
-// @class Unknown
+// @name ForwardToSubobject158
 // @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0050AD20(void* self) {
@@ -121,13 +117,12 @@ void fn_0050AD20(void* self) {
 
 // [0x0050F180] sub_0050F180 (13 bytes)
 namespace lift_0050F180 {
-// @name sub_0050F180
+// @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
 namespace lift_005B72E0 {
 extern void ext_0050F100(void* self);
 
-// @name Unknown::ForwardToSubobject158
-// @class Unknown
+// @name ForwardToSubobject158
 // @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0050F180(void* self) {
@@ -162,7 +157,6 @@ extern double mem_00950A60;
 extern double mem_00950A90;
 
 // @name SelectConstantByField8
-// @class Unknown
 // @summary Returns one of two qword constants (as x87 st0) depending on whether this->field_0x08 is nonzero.
 // @field Unknown +0x08 int32_t field_0x08
 
@@ -193,7 +187,7 @@ void __stdcall fn_00508C10(DWORD arg) {
 
 // [0x005014B0] sub_005014B0 (27 bytes)
 namespace lift_005014B0 {
-// @name sub_005014B0
+// @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
 namespace lift_00401AF0 {
 // @name FindPredecessorOfFlagged
@@ -214,7 +208,7 @@ void* fn_005014B0(void* arg) {
 
 // [0x00503AD0] sub_00503AD0 (29 bytes)
 namespace lift_00503AD0 {
-// @name sub_00503AD0_fillDoubleRange
+// @name fillDoubleRange
 // @summary Stores the double at *value into every 8-byte slot in [first, last); no-op if first == last.
 void fn_00503AD0(double* first, double* last, const double* value) {
     if (first == last) {
@@ -230,11 +224,10 @@ void fn_00503AD0(double* first, double* last, const double* value) {
 
 // [0x00504A80] sub_00504A80 (31 bytes)
 namespace lift_00504A80 {
-// @name sub_00504A80
+// @name ElementCountFromRange
 // @summary Auto-lifted identical-shape clone of 0x00404D50 (ElementCountFromRange).
 namespace lift_00404D50 {
 // @name ElementCountFromRange
-// @class Unknown
 // @summary Returns 0 if field +0x04 is null; otherwise (field +0x08 - field +0x04) / 88 (signed, truncating).
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x08 int32_t field_0x08
@@ -260,8 +253,7 @@ int32_t fn_00504A80(void* self) {
 
 // [0x00504990] sub_00504990 (31 bytes)
 namespace lift_00504990 {
-// @name Unknown::GetCountFromBeginEnd
-// @class Unknown
+// @name GetCountFromBeginEnd
 // @summary Returns (end - begin) / 36 when begin (+0x04) is non-null, otherwise 0.
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x08 int32_t field_0x08
@@ -285,6 +277,7 @@ int32_t fn_00504990(void* self) {
 // [0x0050F970] sub_0050F970 (31 bytes)
 namespace lift_0050F970 {
 // @name InitZeroedStateWithVTable
+// @class SelectionMethod
 // @summary Sets the vtable pointer to 0x00950A74 and zeroes the double, dword, and byte state fields.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x08 uint32_t field_0x08
@@ -306,7 +299,7 @@ void fn_0050F970(void* self) {
 
 // [0x0050EA10]
 namespace lift_0050EA10 {
-// @name sub_0050EA10_getDoubleAtObj08Off20
+// @name getSubObjectDouble20
 // @summary Returns the double at offset 0x20 of the object pointed to by this+0x08 (thiscall getter).
 // @field <ClassName> +0x08 void* field_0x08
 double fn_0050EA10(void* self) {

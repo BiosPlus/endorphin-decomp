@@ -11,6 +11,8 @@
 namespace lifted_layout {
 struct VersionControlDialog_Fields {
     // +0x0   void*                    vfptr  (evidence: 0x00462440)
+    // +0x8   void*                    field_0x08  (evidence: 0x00462D10)
+    // +0xC   void*                    field_0x0C  (evidence: 0x00462D10)
     // +0x74  void*                    field_0x74  (evidence: 0x00462560)
     // +0x78  undefined                field_0x78  (evidence: 0x00462440) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint8_t                  field_0x78[1]  (evidence: 0x00462560) // CONFLICT: multiple definitions at +0x78

@@ -10,7 +10,10 @@
 // Recovered field layout for Geometry::AnimationType:
 namespace lifted_layout {
 struct Geometry_AnimationType_Fields {
-    // +0x4   DWORD                    field_0x04  (evidence: 0x005B1850)
-    // +0x8   DWORD                    field_0x08  (evidence: 0x005B1850)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x005B1830)
+    // +0x4   DWORD                    field_0x04  (evidence: 0x005B1850) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x005B1830) // CONFLICT: multiple definitions at +0x4
+    // +0x8   DWORD                    field_0x08  (evidence: 0x005B1850) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x005B1830) // CONFLICT: multiple definitions at +0x8
 };
 } // namespace lifted_layout

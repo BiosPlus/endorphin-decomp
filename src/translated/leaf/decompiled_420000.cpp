@@ -69,7 +69,7 @@ extern void* fn_0042FB40() {
 
 // [0x0042FB60] sub_0042FB60 (17 bytes)
 namespace lift_0042FB60 {
-// @name sub_0042FB60
+// @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
 namespace lift_0042FB40 {
 // @name thunkGetterVirtualSlot54
@@ -95,7 +95,7 @@ extern void* fn_0042FB60() {
 
 // [0x0042FB80] sub_0042FB80 (17 bytes)
 namespace lift_0042FB80 {
-// @name sub_0042FB80
+// @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
 namespace lift_0042FB40 {
 // @name thunkGetterVirtualSlot54
@@ -121,7 +121,7 @@ extern void* fn_0042FB80() {
 
 // [0x0042FBA0] sub_0042FBA0 (17 bytes)
 namespace lift_0042FBA0 {
-// @name sub_0042FBA0
+// @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
 namespace lift_0042FB40 {
 // @name thunkGetterVirtualSlot54
@@ -147,7 +147,7 @@ extern void* fn_0042FBA0() {
 
 // [0x0042FBC0] sub_0042FBC0 (17 bytes)
 namespace lift_0042FBC0 {
-// @name sub_0042FBC0
+// @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
 namespace lift_0042FB40 {
 // @name thunkGetterVirtualSlot54
@@ -173,7 +173,7 @@ extern void* fn_0042FBC0() {
 
 // [0x0042FBE0] sub_0042FBE0 (17 bytes)
 namespace lift_0042FBE0 {
-// @name sub_0042FBE0
+// @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
 namespace lift_0042FB40 {
 // @name thunkGetterVirtualSlot54
@@ -199,7 +199,7 @@ extern void* fn_0042FBE0() {
 
 // [0x0042FC00] sub_0042FC00 (17 bytes)
 namespace lift_0042FC00 {
-// @name sub_0042FC00
+// @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
 namespace lift_0042FB40 {
 // @name thunkGetterVirtualSlot54
@@ -225,7 +225,7 @@ extern void* fn_0042FC00() {
 
 // [0x0042FDB0] sub_0042FDB0 (17 bytes)
 namespace lift_0042FDB0 {
-// @name sub_0042FDB0
+// @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
 namespace lift_0042FB40 {
 // @name thunkGetterVirtualSlot54
@@ -251,10 +251,11 @@ extern void* fn_0042FDB0() {
 
 // [0x0042FE90] sub_0042FE90 (17 bytes)
 namespace lift_0042FE90 {
-// @name sub_0042FE90
+// @name MultiTrackView::CompositeEventTrack::thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
 namespace lift_0042FB40 {
-// @name thunkGetterVirtualSlot54
+// @name MultiTrackView::CompositeEventTrack::thunkGetterVirtualSlot54
+// @class MultiTrackView::CompositeEventTrack
 // @summary Calls the global getter ext_00465B40 to obtain an object, then tail-dispatches its vtable slot at +0xD8 (virtual index 54) with that object as this.
 
 extern void* ext_00465B40();
@@ -327,7 +328,6 @@ extern int32_t ext_00465B30();
 extern uint32_t ext_00468660(uint32_t this_ptr);
 
 // @name callNestedVirtual_0xDC_arg4
-// @class Unknown
 // @summary Gets a nested object via two helper calls, then invokes its vtable slot at +0xDC with argument 4.
 // @field Unknown +0x00 void* vptr
 
@@ -364,7 +364,8 @@ namespace lift_0042FAE0 {
 extern int32_t __cdecl ext_00465B30(void);
 extern uint32_t __thiscall ext_00468660(uint32_t this_ptr);
 
-// @name DispatchVirtualSlotDC_Arg2
+// @name NMData::RealChannel::clear
+// @class NMData::RealChannel
 // @summary Gets an object via ext_00465B30/ext_00468660, then calls its vtable slot at +0xDC with argument 2.
 // @field Unknown +0x00 uint32_t field_0x00
 
@@ -456,10 +457,11 @@ void* fn_004276B0(void* dst, const void* src) {
 
 // [0x00428BA0] sub_00428BA0 (41 bytes)
 namespace lift_00428BA0 {
-// @name sub_00428BA0
+// @name Vector36::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
 namespace lift_0044C4D0 {
-// @name DWORD_RangeCopy_thiscall
+// @name Vector36::DWORD_RangeCopy_thiscall
+// @class Vector36
 // @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_004279B0(const DWORD* first, const DWORD* last, DWORD* out);
@@ -610,10 +612,10 @@ extern void __thiscall fn_00422B20(void* self, uint32_t, uint32_t, uint32_t) {
 
 // [0x0042EC80] sub_0042EC80 (54 bytes)
 namespace lift_0042EC80 {
-// @name sub_0042EC80
+// @name ResourceHolder::destroyObjectAndFreeField
 // @summary Auto-lifted identical-shape clone of 0x005FF040 (ResourceHolder::ReleaseAndReset).
 namespace lift_005FF040 {
-// @name ResourceHolder::ReleaseAndReset
+// @name ResourceHolder::destroyObjectAndFreeField
 // @class ResourceHolder
 // @summary Sets the vtable, releases the handle at +0x08 via thunk_MFC80_ord_764 if non-null, zeroes +0x08/+0x0C/+0x10, then tail-calls base cleanup fn_0065F440(this).
 // @field ResourceHolder +0x00 uint32_t vtable
@@ -645,13 +647,14 @@ extern void __fastcall fn_0042EC80(void* self) {
 
 // [0x00427B20] sub_00427B20 (43 bytes)
 namespace lift_00427B20 {
-// @name sub_00427B20
+// @name Vector36::RelocateRangeBackwardWrapper
 // @summary Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).
 namespace lift_0054F290 {
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
 extern uint32_t ext_00427860(uint32_t begin, uint32_t end, uint32_t value);
 
-// @name Unknown::RelocateRangeBackwardWrapper_0054F290
+// @name Vector36::RelocateRangeBackwardWrapper
+// @class Vector36
 // @summary Forwards its three stack arguments unchanged to RelocateRangeBackward (0x0054F120) and returns that result; the original stack shuffling only reorders copies of the arguments.
 uint32_t fn_00427B20(uint32_t begin, uint32_t end, uint32_t value) {
     return ext_00427860(begin, end, value);
@@ -663,8 +666,8 @@ uint32_t fn_00427B20(uint32_t begin, uint32_t end, uint32_t value) {
 namespace lift_00429150 {
 extern uint32_t mem_00924FE8;
 
-// @name Unknown::Ctor_00429150
-// @class Unknown
+// @name KeyMappingManager::Ctor_00429150
+// @class KeyMappingManager
 // @summary Constructor-style init: stores the first argument at +0x00, zeroes +0x08/+0x0C/+0x10, and default-constructs a std::string at +0x14 via the MSVCP80 import; returns this.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x08 uint32_t field_0x08
@@ -800,7 +803,7 @@ struct TrackMouseEventInfo {
 };
 
 // @name CWnd::OnMouseEnterOnce (descriptive; tracking-arm helper)
-// @class Unknown
+// @class CWnd
 // @summary If the flag at +0x8E is clear, set it, invalidate the window at +0x20, and arm WM_MOUSELEAVE tracking; then forward to the base handler.
 // @field Unknown +0x20 void* field_0x20
 // @field Unknown +0x8E BYTE field_0x8E
@@ -828,6 +831,7 @@ extern uint32_t mem_00924FF0;
 extern uint32_t mem_00ACD9D8[];
 
 // @name findMatchingString
+// @class KeyMappingDialog
 // @summary Searches a 54-entry string table for a match against a std::string and returns the matching C-string pointer or 0.
 
 uint32_t __stdcall sub_00427210(uint32_t str_ptr) {
@@ -981,6 +985,7 @@ uint32_t sub_00427860(uint32_t first, uint32_t last, uint32_t d_last) {
 // [0x00427270]
 namespace lift_00427270 {
 // @name isValidStringOption
+// @class Container
 // @summary Checks that a struct's string at +0x4 is non-empty and not disallowed by flag bytes at +0x0..+0x2
 // @field Entry +0x00 uint8_t flag_0x00
 // @field Entry +0x01 uint8_t flag_0x01
@@ -1075,7 +1080,7 @@ void __thiscall sub_00427A60(void* self) {
 
 // [0x004205B0] sub_004205B0 (70 bytes)
 namespace lift_004205B0 {
-// @name sub_004205B0
+// @name Tree::lowerBound
 // @summary Auto-lifted identical-shape clone of 0x00472730 (Tree::lowerBound).
 namespace lift_00472730 {
 // Imported string less-than comparator (function address stored in .rdata).
@@ -1119,7 +1124,7 @@ void* __thiscall fn_004205B0(void* self, const void* key) {
 
 // [0x004291A0] sub_004291A0 (77 bytes)
 namespace lift_004291A0 {
-// @name sub_004291A0
+// @name DestroyStringAndArray
 // @summary Auto-lifted identical-shape clone of 0x004AD970 (Unknown::DestroyStringAndArray).
 namespace lift_004AD970 {
 // Known callee 0x004026E0: StringArray::ReleaseElements (Destroys each 28-byte string element in the array, frees its buffer, and nulls the begin/end/capacity pointers.)
@@ -1127,8 +1132,7 @@ extern void ext_00429100(void* self);
 // Import slot for MSVCP80 std::basic_string<char>::~basic_string (IAT entry, bound at load time).
 extern int mem_00924FF4;
 
-// @name Unknown::DestroyStringAndArray
-// @class Unknown
+// @name DestroyStringAndArray
 // @summary Releases the StringArray at +0x1c, then runs the std::string destructor on the object itself.
 // @field Unknown +0x00 std::string field_0x00
 // @field Unknown +0x1c StringArray field_0x1c
@@ -1290,7 +1294,8 @@ extern int mem_00ACDAA4;
 extern int mem_00ACDAA8;
 extern int mem_00ACDAAC;
 
-// @name sub_00420070_dtor
+// @name ExprParser::ExpressionException::call_~DIBException
+// @class ExprParser::ExpressionException
 // @summary Derived-class destructor body: destroys the std::string member at +0x28, then chains to the DIBException base destructor.
 // @field DIBException-derived +0x28 std::string field_0x28
 void fn_00420070(void* self) {
@@ -1375,8 +1380,8 @@ extern int mem_00ACDAA4;
 extern int mem_00ACDAA8;
 extern int mem_00ACDAAC;
 
-// @name Unknown::assignStringArgToField50
-// @class Unknown
+// @name ImportDialog::assignStringArgToField50
+// @class ImportDialog
 // @summary Copy-assigns the by-value std::string argument into the std::string at +0x50, then destroys the argument (callee pops 0x1c bytes).
 // @field Unknown +0x50 std::string field_0x50
 // arg is the address of the 28-byte std::string passed by value on the stack (thiscall: self in ecx).
@@ -1404,7 +1409,8 @@ void fn_00422C80(void* self, void* arg) {
 
 // [0x00429100]
 namespace lift_00429100 {
-// @name sub_00429100_dtor
+// @name KeyMappingManager::call_Vector_Tidy_0x24
+// @class KeyMappingManager
 // @summary Destroys a std::string at +0x14 and a vector of 0x24-byte elements at +0x4.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x14 void* field_0x14
@@ -1589,6 +1595,7 @@ void* fn_004277B0(uint32_t count) {
 // [0x00427700]
 namespace lift_00427700 {
 // @name getStaticBoolStringInit
+// @class Map
 // @summary Lazily initializes a static string/object at 0x00ACDAE8 with 0x00A2F2F0, registers atexit cleanup 0x00914FC0, and returns 0x00ACDAE8.
 
 
@@ -1615,6 +1622,7 @@ void* fn_00427700() {
 // [0x00420530]
 namespace lift_00420530 {
 // @name getStaticBoolString_00ACCBA4
+// @class Vector36
 // @summary Lazy-initializes a static string at 0x00ACCBA4 with atexit cleanup and returns its address.
 
 
@@ -1742,6 +1750,7 @@ extern uint32_t mem_00ACDAA8;
 extern uint32_t mem_00ACDAAC;
 
 // @name assignThenAppendConstString_00426980
+// @class VMCActionApp
 // @summary Assigns the string at a1 into the string at a2, then appends the constant C string at 0x0092EE48 (via a temporary std::string) to a2.
 void __stdcall fn_00426980(void* a1, void* a2) {
     (void)&mem_00ACD9DC; (void)&mem_00ACD9E0; (void)&mem_00ACD9E4; (void)&mem_00ACD9E8;
@@ -1783,7 +1792,8 @@ void __stdcall fn_00426980(void* a1, void* a2) {
 namespace lift_0042ECC0 {
 extern void* mem_00925134;
 
-// @name sub_0042ECC0_contains
+// @name ListBox::containsValue
+// @class ListBox
 // @summary Checks whether a 32-bit value is present in the vector at +0x54
 // @field Unknown +0x54 uint32_t vec_proxy
 // @field Unknown +0x58 uint32_t* vec_begin
@@ -1820,7 +1830,8 @@ bool __thiscall sub_0042ECC0(void* self, uint32_t value) {
 
 // [0x0042EE90]
 namespace lift_0042EE90 {
-// @name sub_0042EE90
+// @name GWCPropertyEditFeel::GWCPropertyEditFeel
+// @class GWCPropertyEditFeel
 // @summary Constructor: initializes MFC base, sets vtable, zeroes vector at +0x54 and calls eraseInt32Range.
 // @field sub_0042EE90 +0x00 uint32_t vftable
 // @field sub_0042EE90 +0x54 void* field_0x54
@@ -1869,8 +1880,7 @@ extern void __fastcall ext_006A5C6E(void* self);
 // Vtable address stored into the object at +0x00.
 extern int mem_0092E8F4;
 
-// @name Unknown::InitState9
-// @class Unknown
+// @name InitState9
 // @summary Calls thunk_MFC80_ord_572 on this, zeroes flag/counter fields, stores 9 stack args (thiscall, ret 0x24) into the object, and returns this.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x54 DWORD field_0x54
@@ -1921,7 +1931,8 @@ extern void* __thiscall fn_00422660(void* self, DWORD a1, DWORD a2, DWORD a3, DW
 
 // [0x0042F3C0]
 namespace lift_0042F3C0 {
-// @name sub_0042F3C0_dtor
+// @name LoadPoseDialog::~LoadPoseDialog
+// @class LoadPoseDialog
 // @summary Destructor for a dialog/window class with four embedded MFC control members.
 // @field Self +0x00 uintptr_t vftable
 // @field Self +0x74 uint8_t[0x54] field_0x74
@@ -2133,7 +2144,7 @@ extern void ext_006A5FA4(void);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk, cdecl, one arg)
 extern void ext_006A5C5C(void* p);
 
-// @name Unknown::initScopedObjectAndFree
+// @name initScopedObjectAndFree
 // @summary Constructs a 0x198-byte local Unknown object (guarded by a state byte around MFC80 ord_2020), destroys it, then frees the second stack argument if non-null.
 void __stdcall fn_00425E60(DWORD a0, DWORD a1, DWORD a2, DWORD a3) {
     (void)a0;
@@ -2165,8 +2176,8 @@ extern void ext_0042C770(void* self, void* out, void* a2, uint32_t a3, void* a4,
 extern void ext_006A5C5C(uint32_t arg);
 extern int mem_0092F330;
 
-// @name UnknownClass::resetAndRelease
-// @class UnknownClass
+// @name SearchableMap<KeyMapping, GetNameFromAttribute<KeyMapping>>::resetAndRelease
+// @class SearchableMap<KeyMapping, GetNameFromAttribute<KeyMapping>>
 // @summary Installs vtable at +0x00, calls sub_0042C770 with the pointer at +0x08, passes that pointer to thunk_MFC80_ord_764, then clears +0x08 and +0x0C.
 // @field UnknownClass +0x00 uint32_t field_0x00
 // @field UnknownClass +0x08 void* field_0x08
@@ -2747,7 +2758,7 @@ extern int mem_00925694;
 extern int mem_00924300;
 
 // @name SyncCheckStateAndPost
-// @class Unknown
+// @class ImportDialog
 // @summary Queries a virtual state check on the sub-object at +0x74; if it passes, reads the checked state of the control at +0x3F0/+0x4EC via SendMessageA (BM_GETCHECK) and forwards the result to the MFC80 helpers on the +0x2D4 sub-object.
 // @field Unknown +0x74 uint32_t field_0x74
 // @field Unknown +0x7C uint8_t field_0x7C
@@ -2816,8 +2827,8 @@ extern void ext_006A6DD2(void* info, void* type);
 // sub_004291F0: constructor for the embedded subobject at +0x0C (ecx = this+0x0C, one stack arg).
 extern void ext_004291F0(void* self, DWORD arg);
 
-// @name Unknown::createAndInit_0042BE30
-// @class Unknown
+// @name _Tree::createAndInit_0042BE30
+// @class _Tree
 // @summary Allocates a 0x5C-byte object, stores three dwords, constructs the subobject at +0x0C with the fourth argument, stores a flag byte at +0x58 and clears +0x59; returns the object or null.
 // @field Unknown +0x00 DWORD field_0x00
 // @field Unknown +0x04 DWORD field_0x04
@@ -3103,7 +3114,7 @@ extern uint32_t mem_00925694;
 extern uint32_t mem_00924300;
 
 // @name updateCheckStateDisplay
-// @class Unknown
+// @class ImportDialog
 // @summary Queries the object at +0x74 through vtable slot 0xDC and, if it reports true, syncs the two BM_GETCHECK controls at +0x444/+0x4EC into the sub-object at +0x328 via MFC80 thunks; otherwise falls through to a second sync path.
 // @field Unknown +0x74 void* field_0x74
 // @field Unknown +0x7C uint8_t field_0x7c
@@ -3286,7 +3297,7 @@ void* fn_00428AB0(void* self, void* src) {
 
 // [0x004246E0] sub_004246E0 (209 bytes)
 namespace lift_004246E0 {
-// @name sub_004246E0
+// @name ImportDialog::SyncCheckStateAndPost
 // @summary Auto-lifted identical-shape clone of 0x00424520 (SyncCheckStateAndPost).
 namespace lift_00424520 {
 // Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
@@ -3300,8 +3311,8 @@ extern int mem_00925694;
 // MFC80!ord_876 IAT slot.
 extern int mem_00924300;
 
-// @name SyncCheckStateAndPost
-// @class Unknown
+// @name ImportDialog::SyncCheckStateAndPost
+// @class ImportDialog
 // @summary Queries a virtual state check on the sub-object at +0x74; if it passes, reads the checked state of the control at +0x3F0/+0x4EC via SendMessageA (BM_GETCHECK) and forwards the result to the MFC80 helpers on the +0x2D4 sub-object.
 // @field Unknown +0x74 uint32_t field_0x74
 // @field Unknown +0x7C uint8_t field_0x7C
@@ -3613,8 +3624,7 @@ extern int mem_00ACDAA4;
 extern int mem_00ACDAA8;
 extern int mem_00ACDAAC;
 
-// @name Unknown::fillCopyConstructElements_00427900
-// @class Unknown
+// @name fillCopyConstructElements_00427900
 // @summary Copy-constructs `count` 0x24-byte elements at dst from one source element; on exception destroys the already-built strings and rethrows.
 // @field Element +0x00 uint32_t field_0x00
 // @field Element +0x04 uint8_t field_0x04
@@ -3750,8 +3760,7 @@ inline StringDtorFn string_dtor() {
 
 } // namespace
 
-// @name Unknown::copyConstructRange_004279B0
-// @class Unknown
+// @name copyConstructRange_004279B0
 // @summary Copy-constructs elements [first,last) into dst (skipping null dst slots), returns end of dst; on exception destroys already-built elements and rethrows.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint8_t field_0x04
@@ -3807,7 +3816,8 @@ namespace lift_00427BB0 {
 // Known callee 0x00427900: Unknown::fillCopyConstructElements_00427900 (Copy-constructs `count` 0x24-byte elements at dst from one source element; on exception destroys the already-built strings and rethrows.)
 extern void ext_00427900(void* dst, uint32_t count, const void* src);
 
-// @name Unknown::fillCopyConstructElementsRange_00427BB0
+// @name Vector36::fillCopyConstructElementsRange_00427BB0
+// @class Vector36
 // @summary Copy-constructs `count` 0x24-byte elements at dst from src via ext_00427900 and returns dst + count * 0x24 (one past the last element).
 void* fn_00427BB0(void* dst, uint32_t count, const void* src) {
     ext_00427900(dst, count, src);
@@ -3998,8 +4008,7 @@ extern void ext_006A60B8(void* self);
 extern uint32_t mem_00924FE8;
 extern uint32_t mem_00924FDC;
 
-// @name Unknown::ctor_004200C0
-// @class Unknown
+// @name ctor_004200C0
 // @summary Constructor: sets own vtable, constructs subobjects at +0x74/+0xCC/+0x120/+0x128 (vtables 0x92E19C/0x92E19C/n.a./0x9287E4), then constructs and assigns a std::string at +0x17C from a constant; returns this.
 // @field Unknown +0x00 void* vtbl
 // @field Unknown +0x74 void* sub74
@@ -4173,7 +4182,8 @@ extern void* ext_00505D50(void* self, void* key);
 // Known callee 0x004289D0: Container::assignEntry (Validates an entry, then copies its 3 flag bytes and string at +4 into the slot found via ext_00427FE0; returns 2/1 on validation failure, 0 on success.)
 extern uint32_t ext_004289D0(void* self, const uint8_t* entry, uint32_t unused);
 
-// @name Unknown::lookupAndAssign
+// @name KeyMappingDialog::lookupAndAssign
+// @class KeyMappingDialog
 // @summary Calls the vtable slot 0 of the embedded object at +0x24 with entry; looks up the key (arg2+4) in the container at +0x14; if found, forwards to ext_004289D0, otherwise returns 1.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x24 void* field_0x24
@@ -4288,8 +4298,7 @@ void __thiscall fn_0042F050(void* self, int32_t index, uint8_t selected) {
 
 // [0x00422CF0]
 namespace lift_00422CF0 {
-// @name UnknownClass::fn_00422CF0
-// @class UnknownClass
+// @name updateScaleAndWindowText
 // @summary Resets field_0x78+0x24 to 1.0f, optionally updates it from a looked-up object's +0x4f0, and sets window text at +0x1d8.
 // @field UnknownClass +0x78 void* field_0x78
 // @field UnknownClass +0x7c uint8_t field_0x7c
@@ -4342,7 +4351,7 @@ void __fastcall fn_00422CF0(void* self, void* edx, uint8_t flag) {
 
 // [0x004247C0]
 namespace lift_004247C0 {
-// @name sub_004247C0
+// @name updateControlStates
 // @summary Updates UI controls (text, enable state, and checkbox) based on a checkbox state and target object.
 // @field this +0x74 void* field_0x74
 // @field this +0x78 void* field_0x78
@@ -4411,7 +4420,7 @@ void __thiscall sub_004247C0(void* self) {
 
 // [0x00426020]
 namespace lift_00426020 {
-// @name Unknown::populateStringListByMode
+// @name populateStringListByMode
 // @summary Clears a std::vector<std::string> and populates it with predefined string entries based on mode (0..3).
 // @field Vec +0x04 uint32_t begin
 // @field Vec +0x08 uint32_t end
@@ -4473,8 +4482,7 @@ void fn_00426020(void* vec, uint32_t mode) {
 
 // [0x004242A0]
 namespace lift_004242A0 {
-// @name UnknownClass::fn_004242A0
-// @class UnknownClass
+// @name updateControlsFromCheckbox
 // @summary Queries checkbox state at +0x78c via BM_GETCHECK, enables/disables six child controls, and calls fn_00422CF0.
 // @field UnknownClass +0x520 void* field_0x520
 // @field UnknownClass +0x78c void* field_0x78c
@@ -4507,8 +4515,8 @@ void __thiscall fn_004242A0(void* self) {
 
 // [0x0042EF30] sub_0042EF30 (283 bytes)
 namespace lift_0042EF30 {
-// @name Unknown::computeClientWidthPerItem
-// @class Unknown
+// @name ListBox::computeClientWidthPerItem
+// @class ListBox
 // @summary Copies a 28-byte-element range via 0x00406510/0x00665570, then stores client width divided by the element count (or the width alone when the range is empty) through the out pointer.
 // @field Unknown +0x20 HWND hwnd
 
@@ -4603,8 +4611,8 @@ inline void string_dtor(void* obj) {
 }
 } // namespace
 
-// @name Unknown::ctor_00421E00
-// @class Unknown
+// @name KeyMappingDialog::ctor_00421E00
+// @class KeyMappingDialog
 // @summary Constructor: sets vtable at +0x00, constructs subobjects at +0x74/+0x11C/+0x170/+0x1E8 (vtable writes), std::string members at +0xC8/+0xE4/+0x100, builds a std::string temp from a literal and copies it into +0x1C8, and zeroes flag bytes +0x1C4..+0x1C6.
 // @field Unknown +0x00 uint32_t vtbl
 // @field Unknown +0x74 uint32_t field_0x74
@@ -4727,8 +4735,8 @@ bool fn_00429250(void* self, const void* arg1, const void* arg2, uint8_t flag) {
 
 // [0x0042BD00]
 namespace lift_0042BD00 {
-// @name Unknown::insertMatchingEntries_0042BD00
-// @class Unknown
+// @name KeyMappingManager::insertMatchingEntries_0042BD00
+// @class KeyMappingManager
 // @summary Zeroes the +0x08..+0x10 container slots, default-constructs and assigns the string at +0x14 from arg3, then walks the 0x24-byte entry range (begin at arg2+0x08, end at arg2+0x0C): for each entry it builds a local key record and, if ext_00427DE0 reports every entry matches, inserts the record into the container at self+0x04 via ext_00429250.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x08 uint32_t field_0x08
@@ -4814,7 +4822,6 @@ extern void __fastcall ext_006A64BA(void* self);
 extern void ext_006A60EE(void);
 
 // @name insertEntriesFromSource
-// @class Unknown
 // @summary Copies a source record array into a local array object, then for each record inserts its masked DWORD keys (and its head key when the flag at +0x08 is zero) via ext_006A64C0; returns TRUE only if every insert succeeds.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x08 int32_t field_0x08
@@ -4955,8 +4962,8 @@ constexpr size_t kTableCount = 0x36;
 
 }  // namespace
 
-// @name Unknown::findNamedEntry_00427EA0
-// @class Unknown
+// @name MenuManager::findNamedEntry_00427EA0
+// @class MenuManager
 // @summary Scans a vector-like range of 0x20-byte entries for a matching key; if the entry's name is
 //          non-empty, returns the global table pointer whose C string equals that name (else 0).
 // @field Unknown +0x08 uint8_t* entriesBegin
@@ -5016,6 +5023,7 @@ extern void ext_006A6DD2(void* exc, const void* throw_info);
 extern uint8_t mem_009D3748[];
 
 // @name LookupKeyOrThrow_004207B0
+// @class KeyMappingDialog
 // @summary Looks up key in the embedded map via ext_0042E7B0; returns the found payload, otherwise builds a local exception object from the static-init object and the key and throws it through ext_006A6DD2.
 uint32_t fn_004207B0(const void* key) {
     // push esi; call ext_0042E7B0 -> eax = payload (0 if absent)
@@ -5061,8 +5069,7 @@ static inline uint32_t vcall_slot0(void* slot, void* arg) {
     return reinterpret_cast<VirtCheckFn>(vtbl[0])(slot, arg);
 }
 
-// @name Unknown::insertBindingOrThrow_0042E2C0
-// @class Unknown
+// @name insertBindingOrThrow_0042E2C0
 // @summary Runs the slot-0 check chain; on a hit inserts a binding via 0x42C600, otherwise builds and throws an exception when the fallback check fails.
 // @field Unknown +0x24 void* field_0x24 (virtual-check object; its vtable slot 0 is called)
 extern uint8_t __thiscall fn_0042E2C0(void* self, void* a1, void* a2) {
@@ -5126,8 +5133,7 @@ inline void* iat_slot(const int* slot) {
 
 } // namespace
 
-// @name Unknown::lookupAssignRemoveTemp_0042F860
-// @class Unknown
+// @name lookupAssignRemoveTemp_0042F860
 // @summary Looks up index 0 via ext_00669140(this->+0x00, 0, &this->+0x04, &this->+0x20), assigns this->+0x3c into the result's +0x74 string, removes the file named by this->+0x58 via remove(), then destroys the four member strings in reverse order.
 // @field Unknown +0x00 void* lookupSelf
 // @field Unknown +0x04 std::string key
@@ -5364,6 +5370,7 @@ extern uint32_t mem_00924FF4; // MSVCP80!std::string::~basic_string()
 extern uint32_t mem_00924FD8; // MSVCP80!std::string::operator+=(const std::string&)
 
 // @name truncateTextWithEllipsis
+// @class ListBox
 // @summary Truncates a CString to fit within maxWidth pixels on a CDC, appending an ellipsis if truncated.
 // @field CDC +0x08 HDC m_hAttribDC
 void* fn_0042EA90(void* outCString, void* pDC, void* inCString, int32_t maxWidth) {
@@ -5485,6 +5492,7 @@ extern void __thiscall fn_004237D0(void* self) {
 // [0x00424A10]
 namespace lift_00424A10 {
 // @name populateComboFromRendererItems
+// @class ImportDialog
 // @summary Resets combo box at +0xa2c, populates it from renderer items matching +0x9b8 selection, selects matching +0x78+0xf4 string, and updates +0xa0c enable state.
 // @field Self +0x74 void* renderer
 // @field Self +0x78 void* selectedItemOwner
@@ -5601,6 +5609,7 @@ void __thiscall fn_00424A10(void* self) {
 // [0x00427BF0]
 namespace lift_00427BF0 {
 // @name serializeFilteredEntries
+// @class KeyMappingManager
 // @summary Serializes a name string and filtered 0x24-byte entries into an archive node.
 // @field Self +0x00 void* field_0x00
 // @field Self +0x08 char* field_0x08
@@ -5705,7 +5714,8 @@ void* __thiscall fn_00427BF0(void* self, void* arg0) {
 
 // [0x00424320]
 namespace lift_00424320 {
-// @name sub_00424320
+// @name ImportDialog::updateEditControlState
+// @class ImportDialog
 // @summary Updates or restores edit control text and enabled state based on checkbox and target object state
 // @field Self +0x74 void* field_0x74
 // @field Self +0x7c uint8_t field_0x7c
@@ -5845,6 +5855,7 @@ extern const char mem_00ACD358[];
 extern const char mem_00B59208[];
 
 // @name ResolveCompanionFileIfEnabled
+// @class ImportDialog
 // @summary If field_0x7c is nonzero, splits the path at this+0xc4, checks if a companion file exists on disk, and stores its path at this+0xa0 and base name at this+0x84.
 // @field Object +0x7c uint8_t field_0x7c
 // @field Object +0x84 std::string field_0x84
@@ -5937,8 +5948,7 @@ extern int mem_00924FE4;
 extern int mem_00924FE8;
 extern int mem_00924FF4;
 
-// @name Unknown::initPaths_0042F760
-// @class Unknown
+// @name initPaths_0042F760
 // @summary Constructor-style init: stores the static manager, copies two path strings (+0x04, +0x20), builds a temp file name (+0x58), resolves a path via the lookup object and stores the result (+0x3C), and copies the temp name into the lookup object's +0x74 string. Returns this.
 // @field Unknown +0x00 void* staticMgr
 // @field Unknown +0x04 std::string argA
@@ -6023,8 +6033,8 @@ static inline const void* imm_ptr(uintptr_t addr) {
     return reinterpret_cast<const void*>(addr);
 }
 
-// @name Unknown::selectMatchingEntry_00420A90
-// @class Unknown
+// @name HotkeyDialog::selectMatchingEntry_00420A90
+// @class HotkeyDialog
 // @summary Looks up two fixed keys in an embedded string map, picks the entry whose text matches the argument, notifies the window and redraws it.
 // @field Unknown +0x74 void* field_0x74
 // @field Unknown +0x94 HWND field_0x94
@@ -6129,8 +6139,7 @@ static inline void* slotPtr(const int* addr) {
     return *reinterpret_cast<void* const*>(addr);
 }
 
-// @name Unknown::bindNameOrReport_00421320
-// @class Unknown
+// @name bindNameOrReport_00421320
 // @summary Builds a unique key via ext_004208C0, tries a binding via ext_0042E2C0; on a miss builds a message and reports it through ext_006A5E60, then refreshes the entry via ext_00420A90.
 // @field Unknown +0xc8 void* field_0xc8
 void __thiscall fn_00421320(void* self) {
@@ -6255,8 +6264,8 @@ inline void* imp_GlobalFree(void* h) {
 
 } // namespace
 
-// @name Unknown::captureDibFromBitmap_0042FFE0
-// @class Unknown
+// @name MainFrame::captureDibFromBitmap_0042FFE0
+// @class MainFrame
 // @summary Builds a packed DIB (BITMAPINFOHEADER + palette + pixel bits) from a bitmap object's handle at +4, realizing the given palette on a DC derived from this+0x20; returns the GlobalReAlloc'd buffer, or NULL on failure. mode 3 returns NULL immediately.
 // @field Unknown +0x20 HWND hwnd
 void* fn_0042FFE0(void* self, void* bitmapObj, int32_t mode, void* paletteObj) {
@@ -6491,8 +6500,8 @@ extern std::uint32_t ext_00427B20(std::uint8_t* begin, std::uint8_t* end, std::u
 extern int mem_00924FE0;
 extern int mem_00924FF4;
 
-// @name Unknown::insertCopiesOfStringRecord_00428C20
-// @class Unknown
+// @name Vector36::insertCopiesOfStringRecord_00428C20
+// @class Vector36
 // @summary Inserts `count` copies of the 0x24-byte record (u32, 3 bytes, std::string) at pos in a begin/end/capEnd vector, reallocating with geometric growth when capacity is short; throws if the result would exceed max size.
 // @field Unknown +0x04 std::uint8_t* begin
 // @field Unknown +0x08 std::uint8_t* end
@@ -6599,8 +6608,8 @@ extern void ext_006A5F6E(void* self);
 extern void* mem_009242F4;
 extern void* mem_00924FF4;
 
-// @name Unknown::~Unknown_00423260
-// @class Unknown
+// @name ImportDialog::~Unknown_00423260
+// @class ImportDialog
 // @summary Destructor body for a large MFC dialog/window object: installs vtables at +0x00 and +0xD4, tears down ~30 MFC control subobjects, calls a virtual slot on the +0x74 pointer, releases 6 MFC80::ord_578 members, 2 std::string members, and base via MFC80!ord_605.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x74 void* field_0x74
@@ -6750,8 +6759,7 @@ extern int mem_00ACDAB0;
 // _ThrowInfo for the exception type constructed on the error path.
 extern int mem_009D3748;
 
-// @name Unknown::buildAcceleratorTable_00428130
-// @class Unknown
+// @name buildAcceleratorTable_00428130
 // @summary Rebuilds the HACCEL at self+0x50 from key-binding entries (36-byte elements) resolved through a lookup object at self+0x24; writes 6-byte ACCEL records and returns true, or throws if the lookup fails.
 // @field Unknown +0x24 void* keyLookup
 // @field Unknown +0x34 std::string lastName
@@ -7135,8 +7143,7 @@ void fn_0042C700(void* self, const void* key) {
 
 // [0x0042E250] sub_0042E250 (108 bytes)
 namespace lift_0042E250 {
-// @name Unknown::rebuildAcceleratorsByName
-// @class Unknown
+// @name rebuildAcceleratorsByName
 // @summary Rejects the sentinel name 0xACDAB0; otherwise checks the embedded lookup object at +0x24, erases the matching tree entry, and rebuilds the accelerator table when the name matches the string at +0x34.
 // @field Unknown +0x24 void* lookup
 // @field Unknown +0x34 std::string field_0x34
@@ -7192,8 +7199,7 @@ extern void __thiscall ext_00429100(void* record);
 extern int mem_00924FC4; // MSVCP80 std::string operator==(const string&, const string&) IAT slot
 extern int mem_00ACDAB0; // static std::string sentinel compared against the key
 
-// @name Unknown::replaceBindingForKey_0042E3D0
-// @class Unknown
+// @name replaceBindingForKey_0042E3D0
 // @summary Rejects a sentinel key or a mismatched name via the embedded object at +0x24, then builds a match record, erases the key from the embedded tree, rebinds the name, and destroys the record; returns false on early rejection and true otherwise.
 // @field Unknown +0x24 void* field_0x24
 bool __thiscall fn_0042E3D0(void* self, const void* key, const void* name) {
@@ -7433,8 +7439,7 @@ extern void fn_00421650(void* self, void* arg0, uint32_t* out) {
 
 // [0x00421550]
 namespace lift_00421550 {
-// @name Unknown::selectAndBindMatch_00421550
-// @class Unknown
+// @name selectAndBindMatch_00421550
 // @summary Reads the selected list item, fetches its text, builds a key string from it, binds it through the embedded object at +0xC8 and the item lookup at 0x00420A90, then clears the out pointer.
 // @field Unknown +0x74 uint8_t field_0x74
 // @field Unknown +0x94 void* hwnd
@@ -7527,8 +7532,7 @@ static inline void* slotPtr(const int* addr) {
     return *reinterpret_cast<void* const*>(addr);
 }
 
-// @name Unknown::refreshNameFromWindow_00421410
-// @class Unknown
+// @name refreshNameFromWindow_00421410
 // @summary Reads the window item count via SendMessageA, fetches the current name into a CString, then either reports a rejected name through ext_006A5E60 or selects the matching entry via ext_00420A90.
 // @field Unknown +0x74 void* field_0x74
 // @field Unknown +0x94 HWND field_0x94
@@ -7774,7 +7778,8 @@ void __thiscall fn_004216F0(void* self) {
 
 // [0x00428560]
 namespace lift_00428560 {
-// @name sub_00428560
+// @name KeyMappingManager::populateAndValidateEntries
+// @class KeyMappingManager
 // @summary Validates and populates configuration entries from an input container and checks consistency across all entries.
 // @field Self +0x04 uint32_t field_0x04
 // @field Self +0x08 uint32_t field_0x08
@@ -8047,8 +8052,8 @@ constexpr SubobjectSlot kSubobjectSlots[] = {
 
 }  // namespace
 
-// @name Unknown::construct_00422E20
-// @class Unknown
+// @name CEndorphinApp::construct_00422E20
+// @class CEndorphinApp
 // @summary Constructor: stamps vfptr 0x92EB14, initializes two std::strings, MFC80 subobjects at +0xBC..+0xD0, 33 embedded MFC80 subobjects (+0xDC..+0xB5C), subobject at +0xBB0, and subobject at +0xC0C; forwards arg1 to 0x00422CE0; returns this.
 // @field Unknown +0x00 std::uint32_t vfptr
 // @field Unknown +0x7C std::uint8_t field_0x7C
@@ -8114,8 +8119,8 @@ extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
 extern uint32_t mem_00924FF0; // MSVCP80!basic_string::c_str
 extern uint32_t mem_00924FC4; // MSVCP80!operator==(const basic_string&, const basic_string&)
 
-// @name Unknown::refreshComboFromEntryList_004248F0
-// @class Unknown
+// @name ImportDialog::refreshComboFromEntryList_004248F0
+// @class ImportDialog
 // @summary Clears combo +0x9d8, fills it with every string from the list returned by refreshFilteredFileList(+0x74, +0xa0), selects the entry equal to +0x78+0xd8 (index 0 if none), then enables/disables the window at +0x9b8 based on whether check box +0x78c is checked.
 // @field Unknown +0x74 void* field_0x74
 // @field Unknown +0x78 void* field_0x78
@@ -8224,8 +8229,7 @@ extern void* (__thiscall* mem_00924FDC)(void* self, const void* src);  // MSVCP8
 extern void (__thiscall* mem_00924FF4)(void* self);                    // MSVCP80 std::string::~string()
 extern const char* (__thiscall* mem_00924FF0)(void* self);             // MSVCP80 std::string::c_str()
 
-// @name Unknown::assignStringsAndRefreshCombos_00424DF0
-// @class Unknown
+// @name assignStringsAndRefreshCombos_00424DF0
 // @summary If the subobject at +0x74 reports ready, builds a guard object, assigns strings 0 and 1 from it into +0xa0 and +0x84, forwards the +0x84 C-string to MFC thunk ord_6067 on +0x8bc, refreshes both combos, and destroys the guard.
 // @field Unknown +0x74 void* field_0x74 // subobject; vfunc slot 45 (+0xb4) gates the whole body
 // @field Unknown +0x84 uint8_t field_0x84[0x1c] // std::string (string 1)
@@ -8304,8 +8308,8 @@ extern int mem_00924EB4;
 extern int mem_00924EBC;
 extern int mem_00924FF0;
 
-// @name Unknown::validateLicenseStringAndInit
-// @class Unknown
+// @name VMCActionApp::validateLicenseStringAndInit
+// @class VMCActionApp
 // @summary Builds a license string from two globals, decrypts/encrypts it through the MFC80 helpers, compares the result against a derived MD5 hex string, and on success copies the result into self and tears down temporaries (returns false on the failure path).
 // @field Unknown +0x00 MsvcString field_0x00
 bool fn_00426A00(void* self) {
@@ -8934,8 +8938,8 @@ const KeyedInsert kKeyedInserts[] = {
 };
 } // namespace
 
-// @name Unknown::registerKeyedBindingTable_0042C840
-// @class Unknown
+// @name KeyMappingManager::registerKeyedBindingTable_0042C840
+// @class KeyMappingManager
 // @summary Registers the named binding in the KeyMappingManager at +0x24, then inserts 54 keyed string records (literal labels from rdata) into the node it returns; throws a decorated exception if the lookup yields null.
 // @field Unknown +0x24 KeyMappingManager keyMapping
 
@@ -8995,8 +8999,8 @@ extern void __thiscall ext_0042C510(void* this_ptr, void* node);
 // Known callee 0x0042C840: Unknown::registerKeyedBindingTable_0042C840
 extern void __thiscall ext_0042C840(void* this_ptr);
 
-// @name Unknown::resetKeyedBindingTree_0042E770
-// @class Unknown
+// @name HotkeyDialog::resetKeyedBindingTree_0042E770
+// @class HotkeyDialog
 // @summary Erases the string-keyed tree held in the embedded map at +0x28, re-initializes its sentinel head node to empty, then runs keyed binding registration.
 // @field Unknown +0x2c uint32_t field_0x2c
 // @field Unknown +0x30 uint32_t field_0x30

@@ -10,6 +10,16 @@
 // Recovered field layout for EffectorWithMemory:
 namespace lifted_layout {
 struct EffectorWithMemory_Fields {
-    // +0x60  float                    integralGradient  (evidence: 0x005B7BC0, 0x0063CB90, 0x00649150, 0x006492B0, 0x0064EC00)
+    // +0x4   void*                    field_0x04  (evidence: 0x0063CA70)
+    // +0x2C  float                    field_0x2c  (evidence: 0x0063CA70)
+    // +0x30  float                    field_0x30  (evidence: 0x0063CA70)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x0063CA70)
+    // +0x4C  float                    field_0x4c  (evidence: 0x0063CA70)
+    // +0x50  float                    field_0x50  (evidence: 0x0063CA70)
+    // +0x54  float                    field_0x54  (evidence: 0x0063CA70)
+    // +0x60  float                    field_0x60  (evidence: 0x0063CA70) // CONFLICT: multiple definitions at +0x60
+    // +0x60  float                    integralGradient  (evidence: 0x005B7BC0, 0x0063CB90, 0x00649150, 0x006492B0, 0x0064EC00) // CONFLICT: multiple definitions at +0x60
+    // +0x64  float                    field_0x64  (evidence: 0x0063CA70)
+    // +0x6C  RunningSumWindow         field_0x6c  (evidence: 0x0063CA70)
 };
 } // namespace lifted_layout

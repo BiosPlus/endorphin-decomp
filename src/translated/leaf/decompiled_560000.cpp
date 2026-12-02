@@ -54,7 +54,7 @@ extern bool __stdcall fn_005631F0(void* model) {
 // [0x005650F0]
 namespace lift_005650F0 {
 // @name writeAndCloseXSIScene
-// @class UnknownClass
+// @class XSIIO
 // @summary Writes the XSI scene using the filename at +0x478 and closes the CSLScene at +0x494.
 // @field UnknownClass +0x478 std::string field_0x478
 // @field UnknownClass +0x494 void* field_0x494
@@ -78,6 +78,7 @@ extern int __thiscall fn_005650F0(void* self) {
 // [0x00564FE0]
 namespace lift_00564FE0 {
 // @name setSceneFileOriginator
+// @class XSIIO
 // @summary Sets the originator on the scene's CSLFileInfo from a global std::string if FileInfo is non-null.
 // @field Unknown +0x494 void* scene
 
@@ -101,10 +102,11 @@ extern void __thiscall fn_00564FE0(void* self) {
 
 // [0x00569440] sub_00569440 (41 bytes)
 namespace lift_00569440 {
-// @name sub_00569440
+// @name Vector16::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
 namespace lift_0044C4D0 {
-// @name DWORD_RangeCopy_thiscall
+// @name Vector16::DWORD_RangeCopy_thiscall
+// @class Vector16
 // @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_00569250(const DWORD* first, const DWORD* last, DWORD* out);
@@ -118,8 +120,8 @@ DWORD* __thiscall fn_00569440(void* self, const DWORD* first, const DWORD* last,
 
 // [0x00567040] sub_00567040 (45 bytes)
 namespace lift_00567040 {
-// @name Unknown::CopyFromSource_00567040
-// @class Unknown
+// @name NMData::JointLimit::CopyFromSource_00567040
+// @class NMData::JointLimit
 // @summary Writes vtable 0x00958C0C into self, copies byte +0x04 and four 32-bit words +0x08..+0x14 from src, returns self.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint8_t field_0x04
@@ -162,12 +164,13 @@ bool __thiscall fn_005632F0(void* self, void* model) {
 
 // [0x005694B0] sub_005694B0 (55 bytes)
 namespace lift_005694B0 {
-// @name sub_005694B0
+// @name Vector16::fillStructArrayAndGetEnd
 // @summary Auto-lifted identical-shape clone of 0x00481DE0 (fillStructArrayAndGetEnd).
 namespace lift_00481DE0 {
 extern void ext_00569350(uint32_t dst, uint32_t count, uint32_t src);
 
-// @name fillStructArrayAndGetEnd
+// @name Vector16::fillStructArrayAndGetEnd
+// @class Vector16
 // @summary Fills count 64-byte slots at dst with the template at src via ext_00481770 and returns dst + count*64.
 // Note: the original pushes extra stack words (saved ecx, a flag dword, and a duplicate of src) that the
 // callee ignores per its 3-argument signature; they are not reproduced here.
@@ -185,8 +188,8 @@ extern uint8_t ext_00563220(void* self, uint32_t arg);
 extern uint8_t ext_00563240(void* self, uint32_t arg);
 extern uint8_t ext_00563260(void* self, uint32_t arg);
 
-// @name sub_005637D0
-// @class (none)
+// @name XSIImporter::matchesAnyPredicate
+// @class XSIImporter
 // @summary Returns true if any of three predicate callees (ext_00563220, ext_00563240, ext_00563260) returns true for the argument; short-circuits in that order.
 // @field (none: function does not access this-relative fields; self is only forwarded)
 bool fn_005637D0(void* self, uint32_t arg) {
@@ -205,7 +208,7 @@ bool fn_005637D0(void* self, uint32_t arg) {
 
 // [0x00566380] sub_00566380 (25 bytes)
 namespace lift_00566380 {
-// @name sub_00566380
+// @name ObjectWithChild::SetValueFromStringKey
 // @summary Auto-lifted identical-shape clone of 0x005AAD10 (ObjectWithChild::SetValueFromStringKey).
 namespace lift_005AAD10 {
 // @name ObjectWithChild::SetValueFromStringKey
@@ -229,8 +232,8 @@ extern void ext_007C56AC();
 // Known callee 0x007C56EE: thunk_XSIFtk-3.6.2.1_?SetAngleType@CSLAngle@@QAEXW4EAngleType@1@@Z (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?SetAngleType@CSLAngle@@QAEXW4EAngleType@1@@Z.)
 extern void ext_007C56EE();
 
-// @name UnknownClass::updateAngleTypeFromField194
-// @class UnknownClass
+// @name XSIIO::updateAngleTypeFromField194
+// @class XSIIO
 // @summary Looks up the CSLAngle from the scene at +0x494, sets its angle type to 0, then sets it again to 0 or 1 based on the mode at +0x194 (other values leave it at 0).
 // @field UnknownClass +0x194 int32_t field_0x194
 // @field UnknownClass +0x494 void* field_0x494
@@ -266,6 +269,7 @@ namespace lift_00569470 {
 extern uint32_t ext_00681250(uint32_t first, uint32_t last, uint32_t destEnd);
 
 // @name swapTailsAndAdjustDestEnd
+// @class Vector16
 // @summary Swaps 16-byte element tails over [first,last) via ext_00681250, then returns destEnd minus the byte span of (last-first) rounded down to a multiple of 16.
 uint32_t fn_00569470(uint32_t first, uint32_t last, uint32_t destEnd) {
     (void)ext_00681250(first, last, destEnd);
@@ -283,8 +287,7 @@ extern void ext_00610AF0(void* self);
 // Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
 extern void ext_00661980(void* self);
 
-// @name Unknown::ConstructWithVtable_00566FF0
-// @class Unknown
+// @name ConstructWithVtable_00566FF0
 // @summary Runs the base initializer ext_00661980, stores vtable 0x00958C0C at offset 0, runs ext_00610AF0 on the object, and returns self.
 // @field Unknown +0x00 uint32_t vtable
 void* fn_00566FF0(void* self) {
@@ -305,6 +308,7 @@ extern void** __thiscall ext_007C5616(void* self);
 extern int __thiscall ext_007C561C(void* self);
 
 // @name CountAcceptedChildren
+// @class XSIImporter
 // @summary Counts the children of model for which self's CheckModelAgainstSelf accepts the child; returns 0 for a null model.
 int __thiscall fn_00563330(void* self, void* model) {
     if (model == nullptr) {
@@ -331,6 +335,7 @@ extern BOOL ext_00563240(void* self, DWORD arg);
 extern BOOL ext_00563260(void* self, DWORD arg);
 
 // @name CheckAgainstTwoArgs
+// @class XSIImporter
 // @summary Returns true when arg1 matches any of three predicates and arg2 matches either of two.
 // @field none (no direct field accesses; `self` is only forwarded to callees)
 BOOL fn_00563280(void* self, DWORD arg1, DWORD arg2) {
@@ -379,7 +384,8 @@ bool fn_005649D0(void* self, const void* name) {
 
 // [0x0056B900] sub_0056B900 (41 bytes)
 namespace lift_0056B900 {
-// @name sub_0056B900_hasMoreThanOneElement
+// @name Acclaim2CharacterIO::hasMultipleElements
+// @class Acclaim2CharacterIO
 // @summary Returns 1 if the range [+0x28, +0x2c) is non-null and spans more than one 4-byte element, else 0.
 // @field Unknown +0x28 uint32_t field_0x28
 // @field Unknown +0x2c uint32_t field_0x2c
@@ -466,7 +472,7 @@ extern void ext_007C569A();
 extern int mem_00924FF0;
 
 // @name UnknownClass_openSceneFromString
-// @class UnknownClass
+// @class XSIIO
 // @summary Calls vslot 0x84 on +0x27C, optionally vslot 0x0C on +0x424 with a constant string, then returns true when CSLScene::Open(c_str(str)) on +0x494 returns zero.
 // @field UnknownClass +0x27C void* field_0x27C
 // @field UnknownClass +0x424 void* field_0x424
@@ -521,8 +527,8 @@ extern int mem_009250E4;
 extern int mem_009250E8;
 extern int mem_009250EC;
 
-// @name Unknown::getStrOrVirtualConcat
-// @class Unknown
+// @name NodeConverter::getStrOrVirtualConcat
+// @class NodeConverter
 // @summary Compares the virtual-slot-9 string of self against getStrPtrOrFallback(self); if they differ, returns a copy of the fallback string, otherwise returns virtual-slot-9(&global) concatenated with the global string. Result is written to the caller-provided return slot.
 // @field Unknown +0x00 void* field_0x00
 
@@ -593,8 +599,8 @@ extern int mem_00924FF0;
 // IAT slot: MSVCP80 std::basic_string<char>::~basic_string() (thiscall)
 extern int mem_00924FF4;
 
-// @name Unknown::findModelByFallbackName
-// @class Unknown
+// @name ObjectWithChild::findModelByFallbackName
+// @class ObjectWithChild
 // @summary Copies the std::string chosen by getStrPtrOrFallback(arg) into a temporary, then calls CSLScene::FindModel(c_str) on the scene at +0x494 and returns the resulting model pointer.
 // @field Unknown +0x494 void* field_0x494
 
@@ -631,7 +637,8 @@ extern void* mem_00924FC0;
 extern void* mem_00924FD8;
 extern void* mem_00924EC0;
 
-// @name sub_00566F70
+// @name ASFLoader::readUntilSentinel
+// @class ASFLoader
 // @summary Reads characters from an istream into a target object's string at +0x3c until a ':'-prefixed token matches the sentinel string at 0x00958BFC.
 // @field Obj +0x00 void* field_0x00
 // @field Obj +0x04 uint8_t[1] field_0x04
@@ -677,7 +684,8 @@ namespace lift_00567210 {
 extern uintptr_t mem_00925134;
 extern void __thiscall ext_00567210(void* self, uint32_t node, uint32_t arg2);
 
-// @name sub_00567210
+// @name Acclaim2CharacterIO::traverseChildren
+// @class Acclaim2CharacterIO
 // @summary Recursively traverses a node's child vector at +0x24 with an unused second argument
 // @field Node +0x24 uintptr_t children_vec
 void __thiscall fn_00567210(void* self, uint32_t node, uint32_t arg2) {
@@ -714,7 +722,7 @@ namespace lift_005679D0 {
 extern void __thiscall ext_00567210(void* self, uint32_t node, uint32_t arg2);
 
 // @name traverseChildRange_005679D0
-// @class UnknownClass
+// @class Acclaim2CharacterIO
 // @summary Walks a uint32 node array delimited by self+0x18 (begin) and self+0x1C (end), calling ext_00567210 on each entry with arg2 = 0.
 // @field UnknownClass +0x18 uint32_t field_0x18
 // @field UnknownClass +0x1C uint32_t field_0x1C
@@ -765,7 +773,7 @@ namespace lift_00567190 {
 extern int mem_00925134;
 
 // @name numberChildrenRecursive
-// @class Unknown
+// @class Node
 // @summary Walks a node's child-pointer array, stamping each child with the running counter and recursing into it.
 // @field Unknown +0x28 void** field_0x28
 // @field Unknown +0x2C void** field_0x2C
@@ -797,8 +805,8 @@ extern void ext_007C56FA();
 // Known callee 0x007C56F4: thunk_XSIFtk-3.6.2.1_?SetEnd@CSLSceneInfo@@QAEXM@Z (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?SetEnd@CSLSceneInfo@@QAEXM@Z.)
 extern void ext_007C56F4();
 
-// @name Unknown::ApplySceneRangeToSceneInfo
-// @class Unknown
+// @name XSIIO::ApplySceneRangeToSceneInfo
+// @class XSIIO
 // @summary Fetches the scene's CSLSceneInfo and, if non-null, copies frame rate (+0x174) and start/end (+0x16C/+0x170, converted to float) into it, after setting a flag and assigning a name string from the info's child vtable.
 // @field Unknown +0x494 void* scene
 // @field Unknown +0x16C int32_t startFrame
@@ -950,6 +958,7 @@ using StringCStrFn = const char*(__thiscall*)(const void* self);
 using StringDtorFn = void(__thiscall*)(void* self);
 
 // @name setModelAndPrimitiveName
+// @class XSIIO
 // @summary Sets the name of a CSLModel and its CSLPrimitive from a fallback-resolved string.
 void __stdcall fn_005633A0(void* model, void* strObj) {
     void* srcStr = ext_00584BD0(strObj);
@@ -970,6 +979,7 @@ void __stdcall fn_005633A0(void* model, void* strObj) {
 // [0x00563740]
 namespace lift_00563740 {
 // @name SetStringPropertyIfTypeMatches
+// @class XSIImporter
 // @summary Sets a string property on a target object via vtable+0x5C if its type name (vtable+0x24) matches 0x00928B5D.
 
 extern uint32_t mem_00924E48; // std::basic_string<char>::compare(const char*)
@@ -1096,16 +1106,16 @@ int* fn_0056DBE0() {
 
 // [0x005697A0] sub_005697A0 (143 bytes)
 namespace lift_005697A0 {
-// @name sub_005697A0
+// @name Vector::InsertAndGetIterator
 // @summary Auto-lifted identical-shape clone of 0x00483630 (sub_00483630).
 namespace lift_00483630 {
-// @name sub_00483630
+// @name Vector::InsertAndGetIterator
 // @summary Auto-lifted identical-shape clone of 0x00475710 (Vector::InsertAndGetIterator_00475710).
 namespace lift_00475710 {
 extern void ext_00569510(void* self, void* a2, uint8_t* a3, uint32_t one, uint32_t a4);
 extern int mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
 
-// @name Vector::InsertAndGetIterator_00475710
+// @name Vector::InsertAndGetIterator
 // @class Vector
 // @summary Validates the vector range, calls ext_00475240 to insert one element at a3, then writes {container, iterator} to out.
 // @field Vector +0x04 uint8_t* begin
@@ -1169,14 +1179,14 @@ void fn_005697A0(void* self, IterResult* out, void* a2, uint8_t* a3, uint32_t a4
 namespace lift_00569830 {
 extern void __cdecl ext_005693E0(int a1, int a2, void* self, int a4);
 
-// @name sub_00569830
+// @name SomeObject::eraseStringVectorRange
 // @summary Auto-lifted identical-shape clone of 0x00681410 (sub_00681410).
 namespace lift_00681410 {
-// @name sub_00681410
+// @name SomeObject::eraseStringVectorRange
 // @summary Auto-lifted identical-shape clone of 0x0057E9E0 (Unknown::eraseStringVectorRange).
 namespace lift_0057E9E0 {
-// @name Unknown::eraseStringVectorRange
-// @class Unknown
+// @name SomeObject::eraseStringVectorRange
+// @class SomeObject
 // @summary Erases [first, last) from a 0x14-byte-record vector by shifting [last, end) over first, destroying the trailing elements, and returning the updated iterator.
 // @field Unknown +0x08 void* end
 
@@ -1209,7 +1219,7 @@ VectorIterator* __thiscall fn_00569830(void* self, VectorIterator* out_iter, voi
 
 // [0x005699B0] sub_005699B0 (131 bytes)
 namespace lift_005699B0 {
-// @name sub_005699B0
+// @name Vector::PushBack64Block
 // @summary Auto-lifted identical-shape clone of 0x00484E90 (Vector::PushBack64Block_00484E90).
 namespace lift_00484E90 {
 // Known callee 0x00481770: replicateBlock64ToSlots_00481770.
@@ -1223,7 +1233,7 @@ extern void ext_005697A0(void* ecx_this, uint32_t* valueRef, void* self,
 // Import slot for _invalid_parameter_noinfo (called indirectly at 0x484EF2).
 extern int mem_00925134;
 
-// @name Vector::PushBack64Block_00484E90
+// @name Vector::PushBack64Block
 // @class Vector
 // @summary Appends one 64-byte block to a Vector of 64-byte elements: if capacity allows, calls the slot helper at the end pointer and advances end by 0x40; otherwise validates the range and calls the grow/insert helper.
 // @field Vector +0x04 uint32_t begin
@@ -1264,10 +1274,10 @@ void fn_005699B0(void* self, uint32_t value) {
 
 // [0x0056AC20] sub_0056AC20 (98 bytes)
 namespace lift_0056AC20 {
-// @name sub_0056AC20
+// @name OwnedPointerRange::destroyPointerRange
 // @summary Auto-lifted identical-shape clone of 0x00675240 (sub_00675240).
 namespace lift_00675240 {
-// @name sub_00675240
+// @name OwnedPointerRange::destroyPointerRange
 // @summary Auto-lifted identical-shape clone of 0x004A5F70 (OwnedPointerRange::destroyPointerRange).
 namespace lift_004A5F70 {
 // Known callee 0x00644F30: Unknown::invokeNestedVirtualSlot0 (extern void fn_00644F30(void* self))
@@ -1320,7 +1330,7 @@ extern void fn_0056AC20(OwnedPointerRange* owner, void** first, OwnedPointerRang
 
 // [0x0056AF60] sub_0056AF60 (121 bytes)
 namespace lift_0056AF60 {
-// @name sub_0056AF60
+// @name OwnedPointerRange::destroyAndReset
 // @summary Auto-lifted identical-shape clone of 0x004A6A10 (OwnedPointerRange::destroyAndReset).
 namespace lift_004A6A10 {
 // Known callee 0x004A5F70: OwnedPointerRange::destroyPointerRange (Walks slots in [first, last) of an owning range, and for each non-null pointer calls ext_00644F30 then frees it via ext_006A5C5C.)
@@ -1377,10 +1387,10 @@ void fn_0056AF60(void* self) {
 
 // [0x0056AFE0] sub_0056AFE0 (90 bytes)
 namespace lift_0056AFE0 {
-// @name sub_0056AFE0
+// @name Vector::Vector_eraseTailChecked
 // @summary Auto-lifted identical-shape clone of 0x006753D0 (sub_006753D0).
 namespace lift_006753D0 {
-// @name sub_006753D0
+// @name Vector::Vector_eraseTailChecked
 // @summary Auto-lifted identical-shape clone of 0x0050BE20 (Vector_eraseTailChecked).
 namespace lift_0050BE20 {
 // Known callee 0x00536230: deleteRangeChecked (Deletes each non-null element of a 4-byte-slot range [first, last), validating the owner and its bound at every step.)
@@ -1391,7 +1401,7 @@ extern void* ext_00596660(void* self, void* out_iter, uint32_t first_container, 
 // Invalid-parameter handler pointer (MSVCR80!_invalid_parameter_noinfo).
 extern void mem_00925134();
 
-// @name Vector_eraseTailChecked
+// @name Vector::Vector_eraseTailChecked
 // @class Vector
 // @summary Validates the vector's begin/end/bound pointers, deletes the owned elements through ext_00536230, then erases the tail range via ext_00596660.
 // @field Vector +0x04 uint32_t field_0x04
@@ -1429,7 +1439,7 @@ void fn_0056AFE0(void* self) {
 
 // [0x0056B040] sub_0056B040 (121 bytes)
 namespace lift_0056B040 {
-// @name sub_0056B040
+// @name OwnedPointerRange::destroyAndReset
 // @summary Auto-lifted identical-shape clone of 0x004A6A10 (OwnedPointerRange::destroyAndReset).
 namespace lift_004A6A10 {
 // Known callee 0x004A5F70: OwnedPointerRange::destroyPointerRange (Walks slots in [first, last) of an owning range, and for each non-null pointer calls ext_00644F30 then frees it via ext_006A5C5C.)
@@ -1486,10 +1496,10 @@ void fn_0056B040(void* self) {
 
 // [0x0056B0C0] sub_0056B0C0 (90 bytes)
 namespace lift_0056B0C0 {
-// @name sub_0056B0C0
+// @name Vector::Vector_eraseTailChecked
 // @summary Auto-lifted identical-shape clone of 0x006753D0 (sub_006753D0).
 namespace lift_006753D0 {
-// @name sub_006753D0
+// @name Vector::Vector_eraseTailChecked
 // @summary Auto-lifted identical-shape clone of 0x0050BE20 (Vector_eraseTailChecked).
 namespace lift_0050BE20 {
 // Known callee 0x00536230: deleteRangeChecked (Deletes each non-null element of a 4-byte-slot range [first, last), validating the owner and its bound at every step.)
@@ -1500,7 +1510,7 @@ extern void* ext_00596660(void* self, void* out_iter, uint32_t first_container, 
 // Invalid-parameter handler pointer (MSVCR80!_invalid_parameter_noinfo).
 extern void mem_00925134();
 
-// @name Vector_eraseTailChecked
+// @name Vector::Vector_eraseTailChecked
 // @class Vector
 // @summary Validates the vector's begin/end/bound pointers, deletes the owned elements through ext_00536230, then erases the tail range via ext_00596660.
 // @field Vector +0x04 uint32_t field_0x04
@@ -1538,7 +1548,7 @@ void fn_0056B0C0(void* self) {
 
 // [0x0056B120] sub_0056B120 (97 bytes)
 namespace lift_0056B120 {
-// @name sub_0056B120
+// @name Vector_copyAssign
 // @summary Auto-lifted identical-shape clone of 0x00508210 (Vector_copyAssign).
 namespace lift_00508210 {
 // @name Vector_copyAssign
@@ -1590,10 +1600,11 @@ void fn_0056B120(void* dst, void* src) {
 
 // [0x0056B190] sub_0056B190 (97 bytes)
 namespace lift_0056B190 {
-// @name sub_0056B190
+// @name CompositeObj_00559DC0::Vector_copyAssign
 // @summary Auto-lifted identical-shape clone of 0x00508210 (Vector_copyAssign).
 namespace lift_00508210 {
-// @name Vector_copyAssign
+// @name CompositeObj_00559DC0::Vector_copyAssign
+// @class CompositeObj_00559DC0
 // @summary Clears destination vector, reserves space for source vector size, validates source iterators, and copies elements.
 // @field Vector +0x04 void* begin
 // @field Vector +0x08 void* end
@@ -1642,7 +1653,7 @@ void fn_0056B190(void* dst, void* src) {
 
 // [0x0056F050] sub_0056F050 (243 bytes)
 namespace lift_0056F050 {
-// @name sub_0056F050
+// @name TreeMap::insertUnique
 // @summary Auto-lifted identical-shape clone of 0x0042C0D0 (TreeMap::insertUnique).
 namespace lift_0042C0D0 {
 extern void __thiscall ext_00666C00(void* self);
@@ -1766,7 +1777,7 @@ bool fn_00560920(void* self, const float* key) {
 
 // [0x0056EE50] sub_0056EE50 (508 bytes)
 namespace lift_0056EE50 {
-// @name sub_0056EE50
+// @name RBTree::insertAt
 // @summary Auto-lifted identical-shape clone of 0x00475E50 (RBTree::insertAt_00475E50).
 namespace lift_00475E50 {
 // Lifted callee 0x00475A40: allocNode_00475A40 (allocates and initializes a 0x3C-byte tree node).
@@ -1802,7 +1813,7 @@ inline uint8_t getByte(void* n, ptrdiff_t off) { return lift_field<uint8_t>(n, o
 inline void setByte(void* n, ptrdiff_t off, uint8_t v) { lift_field<uint8_t>(n, off) = v; }
 } // namespace
 
-// @name RBTree::insertAt_00475E50
+// @name RBTree::insertAt
 // @class RBTree
 // @summary Allocates a red node for val, links it under `node` (left child if left_flag is set, else right), updates head's leftmost/rightmost/root, increments size, and rebalances; writes {tree, newNode} to out and returns out.
 // @field RBTree +0x04 void* head
@@ -1944,7 +1955,7 @@ extern void __cdecl fn_00569190(void* begin, void* end, void* arg) {
 
 // [0x00566020] sub_00566020 (35 bytes)
 namespace lift_00566020 {
-// @name sub_00566020
+// @name ButtonPanel::vfunc_81
 // @summary Auto-lifted identical-shape clone of 0x004582F0 (ButtonPanel::vfunc_81).
 namespace lift_004582F0 {
 // Known callee 0x00454DB0: CSizingControlBarG::vfunc_81 (thiscall, 2 stack args)
@@ -2004,6 +2015,7 @@ extern uint32_t ext_007C5640(void* self);
 extern uint32_t ext_007C5646(void* self);
 
 // @name ikRootDispatchJoints
+// @class ButtonPanel
 // @summary If sub_00563220(arg2) succeeds, gets the IK root from arg2 and, for each joint in the list, calls sub_00565BF0 and sub_00566020; then does one more pass with the effector.
 // (no direct field accesses: `this` is only forwarded to callees)
 void fn_00565CF0(void* self, uint32_t arg1, uint32_t arg2) {
@@ -2033,7 +2045,7 @@ void fn_00565CF0(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x00565260] sub_00565260 (146 bytes)
 namespace lift_00565260 {
-// @name sub_00565260
+// @name XSIImporter::ikRootDispatchJoints
 // @summary Auto-lifted identical-shape clone of 0x00565CF0 (ikRootDispatchJoints).
 namespace lift_00565CF0 {
 // Callees (thiscall: ECX = this, stack args cleaned by callee where ret N).
@@ -2049,7 +2061,8 @@ extern uint32_t ext_007C5640(void* self);
 // Known callee 0x007C5646: thunk_XSIFtk-3.6.2.1_?GetJointList@CSLIKRoot@@QAEPAPAVCSLModel@@XZ
 extern uint32_t ext_007C5646(void* self);
 
-// @name ikRootDispatchJoints
+// @name XSIImporter::ikRootDispatchJoints
+// @class XSIImporter
 // @summary If sub_00563220(arg2) succeeds, gets the IK root from arg2 and, for each joint in the list, calls sub_00565BF0 and sub_00566020; then does one more pass with the effector.
 // (no direct field accesses: `this` is only forwarded to callees)
 void fn_00565260(void* self, uint32_t arg1, uint32_t arg2) {
@@ -2173,8 +2186,8 @@ struct InsertResult {
     uint8_t inserted; // +0x08 nonzero when the key was newly inserted
 };
 
-// @name Unknown::insertNamedEntry_0056F150
-// @class Unknown
+// @name BvhImporter::insertNamedEntry_0056F150
+// @class BvhImporter
 // @summary Inserts a copy of the string key into the map at +0x04 (throws on duplicate), validates the resulting node, and returns a pointer to its value slot at node+0x28.
 // @field Unknown +0x04 void* field_0x04
 void* fn_0056F150(void* self, const std::string& key, const void* range) {
@@ -2219,7 +2232,7 @@ void* fn_0056F150(void* self, const std::string& key, const void* range) {
 
 // [0x0056AE60] sub_0056AE60 (248 bytes)
 namespace lift_0056AE60 {
-// @name sub_0056AE60
+// @name CompositeObj_00559DC0::constructAndAppendRange
 // @summary Auto-lifted identical-shape clone of 0x0056AD60 (constructAndAppendRange_0056AD60).
 namespace lift_0056AD60 {
 // Known callee 0x0056A000: sub_0056A000 (178B). Thiscall-style: this = freshly allocated element storage, one stack arg = source element value; returns the constructed element in eax.
@@ -2230,7 +2243,8 @@ extern void* ext_006A5C62(uint32_t size);
 extern void ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
 extern int mem_00925134;
 
-// @name constructAndAppendRange_0056AD60
+// @name CompositeObj_00559DC0::constructAndAppendRange
+// @class CompositeObj_00559DC0
 // @summary For each 4-byte source value in [first,last), allocates a 0xA4-byte object, constructs it from the value, and appends the pointer to the vector-like object: fast path stores at end when spare capacity exists, otherwise calls the insert helper ext_0059A140. Writes the vector pointer to *ret_out.
 // @field Unknown +0x04 uint32_t vec_begin
 // @field Unknown +0x08 uint32_t vec_end
@@ -2306,8 +2320,8 @@ extern void ext_00673C20(void* self);
 // IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo.
 extern uint32_t mem_00925134;
 
-// @name Unknown::flushRangeAndDispatchNodes
-// @class Unknown
+// @name XSIIO::flushRangeAndDispatchNodes
+// @class XSIIO
 // @summary Gated on byte +0x46C: walks the range at the global object's +0x26C (or the +0x414/+0x1B8/+0x1B9 keys) dispatching each node through ext_00566380, then loops over the +0x420 cursor via ext_00661E80 until the +0x170 index is reached.
 // @field Unknown +0x16C uint32_t field_0x16C
 // @field Unknown +0x170 uint32_t field_0x170
@@ -2426,6 +2440,7 @@ extern void ext_007C5616(void);
 extern void ext_007C561C(void);
 
 // @name CreateAndInitObject_005651B0
+// @class XSIImporter
 // @summary Allocates a 0x154-byte object, initializes its base and vtables, registers it with arg1, and sets its string property from arg2.
 void* __thiscall fn_005651B0(void* this_ptr, void* arg1, void* arg2) {
     void* obj = ext_006A5C62(0x154);
@@ -2454,7 +2469,7 @@ void* __thiscall fn_005651B0(void* this_ptr, void* arg1, void* arg2) {
 
 // [0x005661E0] sub_005661E0 (415 bytes)
 namespace lift_005661E0 {
-// @name sub_005661E0
+// @name XSIIO::flushRangeAndDispatchNodes
 // @summary Auto-lifted identical-shape clone of 0x00566580 (Unknown::flushRangeAndDispatchNodes).
 namespace lift_00566580 {
 // Known callee 0x00566380: sub_00566380 (Auto-lifted identical-shape clone of 0x005AAD10 (ObjectWithChild::SetValueFromStringKey).)
@@ -2470,8 +2485,8 @@ extern void ext_00673C20(void* self);
 // IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo.
 extern uint32_t mem_00925134;
 
-// @name Unknown::flushRangeAndDispatchNodes
-// @class Unknown
+// @name XSIIO::flushRangeAndDispatchNodes
+// @class XSIIO
 // @summary Gated on byte +0x46C: walks the range at the global object's +0x26C (or the +0x414/+0x1B8/+0x1B9 keys) dispatching each node through ext_00566380, then loops over the +0x420 cursor via ext_00661E80 until the +0x170 index is reached.
 // @field Unknown +0x16C uint32_t field_0x16C
 // @field Unknown +0x170 uint32_t field_0x170
@@ -2580,8 +2595,7 @@ void fn_005661E0(void* self) {
 
 // [0x0056B360]
 namespace lift_0056B360 {
-// @name Unknown::resetState
-// @class Unknown
+// @name resetState
 // @summary Resets float/integer fields, clears two std::strings, truncates a vector/string range, and clears a flag byte.
 // @field Unknown +0x00 float field_0x00
 // @field Unknown +0x04 void field_0x04
@@ -2674,7 +2688,7 @@ extern void* mem_00924FF4;
 extern int mem_00924FE8;
 
 // @name cleanupMembers_0056B2E0
-// @class <unknown>
+// @class Acclaim2CharacterIO
 // @summary Tears down the vector<string> at +0x74, the std::string members at +0x58 and +0x3C, then runs ext_0056B040 on +0x14 and ext_0056AF60 on +0x04.
 // @field <unknown> +0x04 void* field_0x04
 // @field <unknown> +0x14 void* field_0x14
@@ -2710,8 +2724,8 @@ extern void ext_0056B360(void* self);
 // MSVCP80 std::basic_string<char> default-constructor IAT slot.
 extern uintptr_t mem_00924FE8;
 
-// @name Unknown::ctor
-// @class Unknown
+// @name NodeConverter::ctor
+// @class NodeConverter
 // @summary Constructor: zero/initialise scalar fields, default-construct two std::string members, call resetState, return this.
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x0C uint32_t field_0x0C
@@ -2764,8 +2778,7 @@ namespace lift_00564530 {
 extern uintptr_t mem_00925818;
 extern uintptr_t mem_0092581C;
 
-// @name Unknown::reserveAndResize
-// @class Unknown
+// @name reserveAndResize
 // @summary Sets element count to n (thiscall, 2 args); if capacity < n, reallocates a buffer of n*m 8-byte elements via FTK_calloc, copies the old count elements, frees the old buffer via FTK_free, and updates capacity/inner stride. Returns n, or the old count if allocation fails.
 // @field Unknown +0x00 int count
 // @field Unknown +0x04 int capacity
@@ -2829,8 +2842,8 @@ extern int mem_00924FF4;
 extern std::string mem_00B39B5C;   // global std::string compared against the name
 extern const char mem_00928B5D[];  // string literal used as the fallback name
 
-// @name Unknown::findModelOrRoot_00564E60
-// @class Unknown
+// @name XSIImporter::findModelOrRoot_00564E60
+// @class XSIImporter
 // @summary Look up the model named by the string at +0xAC in the scene at +0x494; fall back to the scene root when the lookup returns null.
 // @field Unknown +0xAC std::string modelName
 // @field Unknown +0x494 void* scene
@@ -3036,8 +3049,7 @@ extern void __stdcall ext_006A6C99(void* dst, int32_t a2, int32_t a3, void* a4, 
 // MSVCP80 std::basic_string<char> default-ctor IAT slot (call dword ptr [0x924fe8])
 extern void* mem_00924FE8;
 
-// @name Unknown::ctor_00569F20
-// @class Unknown
+// @name ctor_00569F20
 // @summary Derived-class constructor: runs base ctor 0x00569DF0, sets vtable 0x00958F80, zeroes six floats, constructs two std::string members and a sub-object, then calls initDefaults 0x00569B00.
 // @field Unknown +0x00 uint32_t vptr
 // @field Unknown +0x54 float field_0x54
@@ -3208,8 +3220,8 @@ using CStrFn   = const char* (*)(void* thisObj);
 using VirtFn1  = void (*)(void* thisObj, uint32_t arg);
 using VirtFn2  = void (*)(void* thisObj, uint32_t a, uint32_t b);
 
-// @name Unknown::assignSourceOpenOrCreateScene_00564F10
-// @class Unknown
+// @name XSIIO::assignSourceOpenOrCreateScene_00564F10
+// @class XSIIO
 // @summary Assigns the source string to self+0x478, runs the subobject callbacks, then if the flag at +0x214 is set and the path at +0x1F8 exists, opens the scene at +0x494 (falling back to Read on success path); otherwise creates the scene. Returns true on success.
 // @field Unknown +0x16C uint32_t field_0x16c
 // @field Unknown +0x170 uint32_t field_0x170
@@ -3308,6 +3320,7 @@ void* fn_0056D960(void* self, void* out) {
 // [0x00569BB0]
 namespace lift_00569BB0 {
 // @name destroyFieldsAndVectors
+// @class OwnedPointerRange
 // @summary Destroys two vector-like containers, frees a third buffer, and destroys a std::string member.
 // @field Self +0x08 uint8_t[0x20] field_0x08
 // @field Self +0x28 uint32_t field_0x28
@@ -3364,8 +3377,7 @@ extern void ext_00569BB0(void* self);
 // MSVCP80 std::basic_string<char>::~basic_string() IAT slot (thiscall dtor pointer)
 extern void* mem_00924FF4;
 
-// @name Unknown::destroyStringsThenFields
-// @class Unknown
+// @name destroyStringsThenFields
 // @summary Destroys the std::string members at +0x70 and +0x54, then runs the field/vector teardown helper on the same object.
 // @field Unknown +0x54 std::string field_0x54
 // @field Unknown +0x70 std::string field_0x70
@@ -3392,8 +3404,8 @@ static inline void call_string_dtor(void* str) {
     fn(str);
 }
 
-// @name Unknown::resetStringsAndFields
-// @class Unknown
+// @name OwnedPointerRange::resetStringsAndFields
+// @class OwnedPointerRange
 // @summary Destroys the std::string at +0x1e8, re-initialises the block at +0x8c, destroys the std::string at +0x70, then runs the field/vector teardown helper.
 // @field Unknown +0x70 std::string field_0x70
 // @field Unknown +0x8c uint8_t field_0x8c
@@ -3516,6 +3528,7 @@ inline FP iat_fn(const void* slot) {
 } // namespace
 
 // @name ExtractAfterLastDelimiter
+// @class XSIImporter
 // @summary Copies a CSIBCString's text into a std::string; if a global delimiter is found in it, keeps only the text after its last occurrence.
 // @field Unknown +0x04 CSIBCString field_0x04
 // @field std::string +0x14 uint32_t field_0x14
@@ -3561,6 +3574,7 @@ extern int mem_00924FF4; // std::string::~basic_string()
 extern const char mem_00928B5D[]; // literal "" compared against the name string
 
 // @name FormatCSIBCStringIntoMember
+// @class XSIImporter
 // @summary If the virtual name string of arg1 is empty, fills a temp std::string from arg2 (via ExtractAfterLastDelimiter and a virtual 0x5C hook) and assigns the formatted CSIBCString text into arg1+0x4C.
 void fn_00563810(void* self, void* arg1, void* arg2) {
     using CompareFn  = int (__thiscall*)(void* str, const char* s);
@@ -3627,8 +3641,8 @@ static void call_invalid_parameter_noinfo() {
     fn();
 }
 
-// @name Unknown::copyStringRange_00569890
-// @class Unknown
+// @name copyStringRange_00569890
+// @class CompositeObj_00559DC0
 // @summary Resets the destination string-vector (self) from the source vector at src: allocates count*16 bytes, copy-constructs the source range into it, and sets the end pointer; returns self.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x08 void* field_0x08
@@ -3699,8 +3713,8 @@ extern void ext_007C5646();
 // the portable lift uses placement-new std::string instead of calling through the slot.
 extern int mem_00924FE0;
 
-// @name Unknown::copyAssign_0056B200
-// @class Unknown
+// @name CompositeObj_00559DC0::copyAssign_0056B200
+// @class CompositeObj_00559DC0
 // @summary Copy-assigns a record from src into self: float head, zeroed vector heads, copied dwords, two strings, an ArrayBlock range and a flag byte.
 // @field ArrayBlock +0x00 float field_0x00
 // @field ArrayBlock +0x04 uint32_t field_0x04
@@ -3772,8 +3786,8 @@ void* ext_004A6970(void* self, const void* other);
 // Known callee 0x00569890: Unknown::copyStringRange_00569890 (thiscall, one stack arg; returns self).
 void* ext_00569890(void* self, const void* src);
 
-// @name Unknown::copyConstruct_00569C80
-// @class Unknown
+// @name copyConstruct_00569C80
+// @class CompositeObj_00559DC0
 // @summary Copy constructor: sets vtable, copies a dword, then copy-constructs the string at +0x08, the vector at +0x24, and two string-range members at +0x34 and +0x44 from the source object; returns self.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 uint32_t field_0x04
@@ -3817,8 +3831,7 @@ extern int mem_00924FE0;
 // MSVC std::string copy constructor (thiscall, one stack argument), reached via IAT slot 0x924FE0.
 using MsvcStringCopyCtorFn = void (__thiscall*)(void* self, const void* src);
 
-// @name Unknown::copyConstructDerived_0056A000
-// @class Unknown
+// @name copyConstructDerived_0056A000
 // @summary Copy constructor for a derived object: runs Unknown::copyConstruct on self/src, reassigns the vtable, copy-constructs the strings at +0x54 and +0x70, copies six floats at +0x8C..+0xA0, and returns self.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x54 MsvcString field_0x54
@@ -3858,7 +3871,8 @@ void* fn_0056A000(void* self, const void* src) {
 
 // [0x0056B710] sub_0056B710 (92 bytes)
 namespace lift_0056B710 {
-// @name sub_0056B710
+// @name Acclaim2CharacterIO::ctor
+// @class Acclaim2CharacterIO
 // @summary Auto-lifted identical-shape clone of 0x00544920 (Unknown::ctor_00544920).
 extern void __fastcall ext_00558920(void* self);
 extern void __fastcall ext_0056B2E0(void* self);
@@ -3880,8 +3894,8 @@ extern void (*mem_0092575C)(void* ptr); // XSIFtk-3.6.2.1!?FTK_delete@@YAXPAX@Z
 extern void (*mem_00924FF4)(void* self); // MSVCP80!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
 extern void ext_00558920(void* self);
 
-// @name Unknown::~Unknown_00563630
-// @class Unknown
+// @name XSIIO::~Unknown_00563630
+// @class XSIIO
 // @summary Destructor that resets two vtables, deletes and releases the FTK object at +0x494, destroys the std::string at +0x478, and calls base cleanup ext_00558920.
 // @field Unknown +0x00 uint32_t vtable_primary
 // @field Unknown +0x04 uint32_t vtable_secondary
@@ -3915,6 +3929,7 @@ extern void ext_006A5C5C(void* p);
 extern void (*mem_00924FF4)(void* self);
 
 // @name uninitCopySwapRange_00569250
+// @class Vector16
 // @summary Swaps fields +0x04/+0x08/+0x0C between 16-byte vector-of-string elements of [first,last) and dest, constructing each dest element from a temp range; destroys constructed dest elements and rethrows on exception.
 // @field Element16 +0x04 uint32_t field_0x04
 // @field Element16 +0x08 uint32_t field_0x08
@@ -3970,8 +3985,8 @@ extern void* (__thiscall* mem_009250F0)(void* stream, void* value); // basic_ist
 // .rdata string literal
 extern const char mem_00958BDC[];
 
-// @name Unknown::readTokenThenFloat
-// @class Unknown
+// @name ASFLoader::readTokenThenFloat
+// @class ASFLoader
 // @summary Reads tokens from stream until one equals the literal at 0x00958BDC; on success reads a float into the address stored at this+0x00.
 // @field Unknown +0x00 void* field_0x00
 bool __thiscall fn_00566E10(void* self, void* stream) {
@@ -4007,8 +4022,8 @@ extern void* (__thiscall* mem_00924FD4)(void* self, const char* s);     // basic
 extern const char mem_00958BF4[];  // token terminator literal
 extern const char mem_00958BE8[];  // default value assigned when the read string is empty
 
-// @name Unknown::readStringTokenWithDefault
-// @class Unknown
+// @name ASFLoader::readStringTokenWithDefault
+// @class ASFLoader
 // @summary Reads tokens until one equals the literal at 0x00958BF4; on success reads the next word into the string at this->field_0x00+0x58, defaulting it to 0x00958BE8 if empty.
 // @field Unknown +0x00 void* field_0x00
 bool __thiscall fn_00566EB0(void* self, void* stream) {
@@ -4037,8 +4052,8 @@ bool __thiscall fn_00566EB0(void* self, void* stream) {
 
 // [0x00569070] sub_00569070 (216 bytes)
 namespace lift_00569070 {
-// @name Unknown::readWordsIntoMember_00569070
-// @class Unknown
+// @name ASFLoader::readWordsIntoMember_00569070
+// @class ASFLoader
 // @summary Loop: read word into this+0x04 (std::string); if it equals the literal at 0x0092F148 skip the rest of the line, else push_back the word into owner+0x74 vector; returns true.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 std::string field_0x04
@@ -4132,8 +4147,8 @@ extern void* __thiscall ext_007C5730(void* self, int32_t curve_type, int32_t int
 extern void* __thiscall ext_007C572A(void* self);
 extern void __thiscall ext_005651A0(void* self, int32_t count);
 
-// @name Unknown::setupFCurvesFromModel
-// @class Unknown
+// @name XSIIO::setupFCurvesFromModel
+// @class XSIIO
 // @summary Fetches a template from the model, clears its FCurves, and (when the range and flag allow) creates six FCurves and fills their key lists.
 // @field Unknown +0x16C int32_t field_0x16C
 // @field Unknown +0x170 int32_t field_0x170
@@ -4188,8 +4203,8 @@ extern int mem_00924FE0;
 
 using StringCopyCtorFn = void* (__thiscall*)(void* self, const void* other);
 
-// @name Unknown::copyFromOther_56A0C0
-// @class Unknown
+// @name copyFromOther_56A0C0
+// @class CompositeObj_00559DC0
 // @summary Copy-constructs base via 0x00569C80, copies the vtable and float fields, copy-constructs strings at +0x70 and +0x1e8, copies the 0x8c-block via helper 0x006A729B, and copies scalar fields and two floats at +0x204/+0x208.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x54 float field_0x54
@@ -4268,6 +4283,7 @@ extern void* __thiscall ext_004142E0(void* self, const void* arg1, const void* a
 extern void __stdcall ext_006A6DD2(void* exc_obj, const void* throw_info);
 
 // @name insertSortedFloatRecordUniqueOrThrow
+// @class FBXIO
 // @summary Inserts the record {*a, b[0], b[1], b[2]} keyed by *a into the sorted vector if absent and returns true; otherwise returns false, or when flag is set builds a message from *a and throws.
 bool __stdcall fn_00561290(const float* a, const float* b, uint8_t flag) {
     float rec[4] = {*a, b[0], b[1], b[2]};
@@ -4304,7 +4320,8 @@ extern void* mem_00924FDC;
 extern void* mem_00924FF4;
 extern const char mem_00928B5D[];
 
-// @name sub_005638D0
+// @name XSIImporter::classifyAndAttachIKModel
+// @class XSIImporter
 // @summary Attaches a child if needed, resets its IK type/name, and classifies the given CSLModel to populate the IK type and root name.
 // @field Self +0x414 void* field_0x414
 // @field Child +0x1E0 uint32_t field_0x1E0
@@ -4479,7 +4496,8 @@ bool __thiscall fn_00568EA0(void* self, void* stream) {
 
 // [0x0056BC30]
 namespace lift_0056BC30 {
-// @name fn_0056BC30
+// @name Acclaim2CharacterIO::cloneNodeHierarchy
+// @class Acclaim2CharacterIO
 // @summary Recursively clones/builds an AnimatableTransform node hierarchy from a source node tree, adding matching nodes as children.
 // @field Node +0x00 uint32_t vtable
 // @field SourceNode +0x08 uint8_t data_0x08
@@ -4551,6 +4569,7 @@ extern uint32_t mem_00924FC0;
 extern uint32_t mem_00924FF4;
 
 // @name ParseNodeHierarchy_0056DCA0
+// @class BVHIO
 // @summary Reads a node name and recursively parses child AnimatableTransform nodes from an input stream until the closing token.
 void __thiscall fn_0056DCA0(void* this_ptr, void* node, void* stream) {
     using str_ctor_fn = void(__thiscall*)(void*);
@@ -4608,8 +4627,7 @@ namespace lift_005636D0 {
 extern void* ext_00558C10(void* self);
 extern uint32_t mem_00924FE8;
 
-// @name Unknown::ctor_005636D0
-// @class Unknown
+// @name ctor_005636D0
 // @summary Base-initializes self via ext_00558C10, installs two 32-bit vtable pointers (+0x00, +0x04), constructs a std::string at +0x478, zeroes +0x494, and returns self.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 uint32_t vtable_secondary
@@ -4645,8 +4663,7 @@ extern std_string_ctor_t mem_00924FE8;
 extern float mem_0094423C;
 extern std_string_assign_t mem_00924FD4;
 
-// @name Unknown::ctor_00566BF0
-// @class Unknown
+// @name ctor_00566BF0
 // @summary Constructor that initializes base class, installs vtables, creates a CSLScene, copies a 272-byte subobject, and initializes fields and a std::string.
 // @field Unknown +0x00 uint32_t vtable_0
 // @field Unknown +0x04 uint32_t vtable_1
@@ -4718,8 +4735,7 @@ extern void* (__thiscall* mem_00924FE8)(void* self);
 extern void* (__thiscall* mem_00924FD4)(void* self, const char* str);
 extern float mem_0094423C;
 
-// @name Unknown::ctor_005609D0
-// @class Unknown
+// @name ctor_005609D0
 // @summary Constructor-style init: calls base ctor, sets vftables, constructs two std::string members, initializes scalar fields, copy-assigns subobject at +0x16C from +0x5C, allocates an 8-byte helper at +0x474, and returns this.
 // @field Unknown +0x00 uint32_t vftable
 // @field Unknown +0x04 uint32_t vftable_0x04
@@ -4887,6 +4903,7 @@ extern char mem_00958CA4[];
 extern void* __cdecl ext_00435D00(void* os, const char* str);
 
 // @name printObjectNameToOstream
+// @class Acclaim2CharacterIO
 // @summary Prints a prefix string, the std::string at (*this)+0x58, and std::endl to the given ostream.
 // @field Object +0x00 void* inner
 // @field Inner +0x58 std::string field_0x58
@@ -4969,7 +4986,8 @@ extern uint32_t mem_00924E94;
 extern uint32_t mem_00924E98;
 extern uint32_t mem_00925134;
 
-// @name sub_00567780
+// @name Acclaim2CharacterIO::call_ostreamInsertCString
+// @class Acclaim2CharacterIO
 // @summary Prints a non-empty vector of strings at (*this)+0x74 to an ostream with header and separator.
 // @field sub_00567780 +0x00 void* inner
 void __thiscall sub_00567780(void* thisPtr, void* os) {
@@ -5048,7 +5066,8 @@ void __thiscall sub_00567780(void* thisPtr, void* os) {
 
 // [0x005646D0]
 namespace lift_005646D0 {
-// @name sub_005646D0
+// @name XSIIO::openScene
+// @class XSIIO
 // @summary Opens an XSI scene file and updates scene/progress UI state.
 // @field Unknown +0x27C void* field_0x27c
 // @field Unknown +0x414 void* field_0x414
@@ -5105,7 +5124,8 @@ extern uint8_t __thiscall fn_005646D0(void* self, const std::string* path) {
 
 // [0x00563A40]
 namespace lift_00563A40 {
-// @name fn_00563A40
+// @name XSIImporter::accumulateParentScale
+// @class XSIImporter
 // @summary Accumulates non-unit scale factors from a CSLModel's transform or base pose up its parent hierarchy.
 
 struct CSIBCVector3D {
@@ -5349,8 +5369,8 @@ struct Vec8Header {
     uint32_t cap;
 };
 
-// @name Unknown::appendChannelLabels_0056C730
-// @class Unknown
+// @name NodeConverter::appendChannelLabels_0056C730
+// @class NodeConverter
 // @summary Clears out, fills a temp 8-byte-element channel vector (repopulated via PopulateChannelIds and copied back into owner+0x168 when empty), appends one label per element with id 0..6 to out, frees the temp buffer and returns the element count.
 // @field Unknown +0x168 Vec8Header field_0x168
 ptrdiff_t __thiscall fn_0056C730(void* self, void* owner, void* out) {
@@ -5455,6 +5475,7 @@ void* __thiscall fn_0056C8B7(void* self) {
 // [0x00567340]
 namespace lift_00567340 {
 // @name dumpJointInfo
+// @class Acclaim2CharacterIO
 // @summary Dumps joint or constraint parameters to a std::ostream based on version.
 // @field Unknown +0x00 float* field_0x00
 // @field UnknownData +0x00 float version
@@ -5644,7 +5665,8 @@ extern void __thiscall fn_005647F0(void* self, void* model, void* pose) {
 
 // [0x0056A1E0]
 namespace lift_0056A1E0 {
-// @name sub_0056A1E0
+// @name ASFLoader::parseTokenObjects
+// @class ASFLoader
 // @summary Parses a stream of tokens to construct and populate derived objects (0xa4 bytes) into a vector.
 // @field self +0x00 void* field_0x00
 // @field self +0x04 char[28] token_buf
@@ -5772,6 +5794,7 @@ uint8_t __thiscall fn_0056A1E0(void* self, void* stream) {
 // [0x0056DE10]
 namespace lift_0056DE10 {
 // @name writeNodeTranslation
+// @class BVHIO
 // @summary Recursively writes a node's translation vector and children to an output stream.
 // @field Node +0x190 uint32_t field_0x190
 // @field Node +0x1d4 void** children_begin
@@ -5922,8 +5945,8 @@ void __thiscall fn_0056DE10(void* self, void* node, void* os, MsvcString indent)
 
 // [0x0056B930]
 namespace lift_0056B930 {
-// @name Unknown::fn_0056B930
-// @class Unknown
+// @name Acclaim2CharacterIO::createNullRelationship
+// @class Acclaim2CharacterIO
 // @summary Allocates and initializes a 0x2F8-byte NullRelationshipData-like object with name, transform position, and state.
 // @field Unknown +0x414 uint32_t field_0x414
 // @field Unknown +0x420 uint32_t field_0x420
@@ -5999,8 +6022,8 @@ extern void* __thiscall fn_0056B930(uint8_t* self, const float* pos, void* arg1)
 
 // [0x00567B90]
 namespace lift_00567B90 {
-// @name Unknown::dumpRecords_00567B90
-// @class Unknown
+// @name Acclaim2CharacterIO::dumpRecords_00567B90
+// @class Acclaim2CharacterIO
 // @summary Iterates over records in the vector at (*self)+0x14 and serializes each record's fields, strings, and nested string-vector lists to the output stream.
 // @field Unknown +0x00 uint8_t* field_0x00
 
@@ -6185,8 +6208,8 @@ inline void* vcall0(void* obj, ptrdiff_t slot) {
 
 } // namespace
 
-// @name Unknown::alignItemOffsetToVector_0056BA90
-// @class Unknown
+// @name Acclaim2CharacterIO::alignItemOffsetToVector_0056BA90
+// @class Acclaim2CharacterIO
 // @summary Unless p is already the RTTI target type, looks up an item by the name from p's vfunc 0x24, builds an offset vector from two positions or from the item's scale vector, and forwards it to alignToVector with a mode from item flags.
 // @field Unknown +0x46c void* field_0x46c (self member; passed as this to findItemByName)
 // @field Unknown +0x04 void* field_0x04 (arg p; subobject whose vtable slot 0x2c is called)
@@ -6259,8 +6282,8 @@ void fn_0056BA90(void* self, void* p) {
 
 // [0x0056C1F0]
 namespace lift_0056C1F0 {
-// @name Unknown::buildTransformChannels_0056C1F0
-// @class Unknown
+// @name Acclaim2CharacterIO::buildTransformChannels_0056C1F0
+// @class Acclaim2CharacterIO
 // @summary Scales an input vector by a unit factor; either walks cfg's child list or builds a transform channel node and attaches it.
 // @field Unknown +0x414 uint32_t field_0x414
 // @field Unknown +0x420 uint32_t field_0x420
@@ -6386,8 +6409,8 @@ extern void* mem_00924FE0;
 extern void* mem_00924FDC;
 extern void* mem_00925134;
 
-// @name Unknown::applyScaledTransformChannels_0056C5B0
-// @class Unknown
+// @name Acclaim2CharacterIO::applyScaledTransformChannels_0056C5B0
+// @class Acclaim2CharacterIO
 // @summary Builds two scaled vectors from arg2 floats, writes them and a unit w into the object returned by a->sub(+0x4) vtable slot 3, then walks arg2's pointer range calling ext_0056C1F0 for each element.
 // @field Unknown +0x420 void* field_0x420
 // @field ArgA +0x00 void* vtable
@@ -6471,8 +6494,8 @@ void fn_0056C5B0(void* self, void* a, void* b) {
 
 // [0x00567F40]
 namespace lift_00567F40 {
-// @name Unknown::dumpBonedata_00567F40
-// @class Unknown
+// @name Acclaim2CharacterIO::dumpBonedata_00567F40
+// @class Acclaim2CharacterIO
 // @summary Serializes the :bonedata section for all bones in the vector at (*self)+0x4 to the output stream.
 // @field Unknown +0x00 uint8_t* field_0x00
 
@@ -6703,6 +6726,7 @@ extern void __thiscall ext_0067E410(void* self, int32_t order_bits, const float*
 extern int mem_00924FF4; // std::string::~basic_string()
 
 // @name applyIKRootTransform
+// @class XSIImporter
 // @summary Resolves the IK root model's named object and applies its transform and parent transform to arg1's transformable subobject, then resets its Euler rotation to zero.
 // @field Self +0x414 void* namedObjectMap
 // @field Self +0x420 uint32_t evalTimeOrContext
@@ -6776,6 +6800,7 @@ void __thiscall fn_00563E80(void* self, void* arg1, void* arg2) {
 // [0x00563CA0]
 namespace lift_00563CA0 {
 // @name accumulateParentTransform_00563CA0
+// @class XSIImporter
 // @summary Recursively accumulates parent CSLModel transforms into a 4x4 matrix.
 // @field Self +0x5C uint8_t[1] field_0x5c
 
@@ -6872,6 +6897,7 @@ extern void* mem_00924FC4;
 extern void* mem_00924FF4;
 
 // @name exportNodeTransformToXSI_00564090
+// @class XSIIO
 // @summary Exports a node's transform and base pose to a CSLModel, optionally computing relative transform against a matching parent node.
 // @field Node +0x420 uint32_t frame_or_channel_index
 // @field Node +0x16c uint8_t[0] unit_converter
@@ -6986,8 +7012,8 @@ void __thiscall sub_00564090(void* self, void* arg1, void* model) {
 
 // [0x00568460]
 namespace lift_00568460 {
-// @name Unknown::saveToFile_00568460
-// @class Unknown
+// @name Acclaim2CharacterIO::saveToFile_00568460
+// @class Acclaim2CharacterIO
 // @summary Open an output file stream and serialize all sections (header, name, joint info, bonedata, records, etc.), or throw on invalid state or open failure.
 // @field Unknown +0x00 void* field_0x00
 
@@ -7060,7 +7086,8 @@ void fn_00568460(void* self, const std::string* filename) {
 
 // [0x005655C0]
 namespace lift_005655C0 {
-// @name sub_005655C0
+// @name ObjectWithChild::exportTransformKeyframes
+// @class ObjectWithChild
 // @summary Extracts position and Euler rotation from a transform matrix, applies unit/scale/coordinate conversions, and writes linear keyframes to a CSLModel's FCurves.
 // @field self +0x16c int32_t field_0x16c
 // @field self +0x180 uint8_t field_0x180
@@ -7233,6 +7260,7 @@ void __thiscall fn_005655C0(void* self, void* model, void* param_2) {
 // [0x00563FE0]
 namespace lift_00563FE0 {
 // @name applyModelTransform_00563FE0
+// @class XSIImporter
 // @summary Applies parent transform and optional 90-degree rotation to a target object's matrix.
 // @field Unknown +0x70 uint8_t field_0x70
 // @field Unknown +0xc8 uint8_t field_0xc8
@@ -7292,6 +7320,7 @@ extern void(__cdecl* mem_00925134)(void);
 extern void*(__thiscall* mem_009250F0)(void* stream, float* value);
 
 // @name readTransformHierarchyFromStream
+// @class BVHIO
 // @summary Reads float values from a stream into a named transform entry, applies it to an object, and recurses over child objects.
 // @field Self +0x47C void* lookupTable
 // @field Entry +0x04 void* vecFirst
@@ -7405,8 +7434,8 @@ struct CountedBuffer {
 };
 } // namespace
 
-// @name Unknown::exportTransformChannels
-// @class Unknown
+// @name BVHIO::exportTransformChannels
+// @class BVHIO
 // @summary Extracts transform channels for a node, formats and writes them to an ostream, and recurses on children.
 // @field Unknown +0x3D4 std::string formatString
 // @field Node +0x1D4 void** childrenBegin
@@ -7667,8 +7696,8 @@ extern void* __thiscall ext_00565120(void* self, void* nameSource);
 extern void __thiscall ext_005655C0(void* self, void* model, void* obj);
 extern void(__cdecl* mem_00925134)(void);
 
-// @name Unknown::exportTransformKeyframesRecursive
-// @class Unknown
+// @name XSIIO::exportTransformKeyframesRecursive
+// @class XSIIO
 // @summary Exports transform keyframes for obj if valid and a matching CSLModel exists, then recurses over its child-pointer vector at +0x1d4..+0x1d8.
 // @field Unknown +0x1d4 uint8_t* field_0x1d4
 // @field Unknown +0x1d8 uint8_t* field_0x1d8
@@ -8501,8 +8530,7 @@ extern int mem_00925134;
 extern int mem_00924FF4;
 
 // Entry is a loop head mid-fragment: esi = container, ebx = cursor, ebp = export context, edi = arg.
-// @name Unknown::exportRange_005601D0
-// @class Unknown
+// @name exportRange_005601D0
 // @summary Iterates the uint32 element range [+0x1d4, +0x1d8) of the container from cursor, calling exportNode_0055FAF0 for each element, with bounds checks that abort via _invalid_parameter_noinfo.
 // @field Unknown +0x1d4 uint32_t rangeBegin
 // @field Unknown +0x1d8 uint32_t rangeEnd
@@ -8540,8 +8568,8 @@ bool fn_005601D0(void* self, uint32_t cur, void* ctx, uint32_t arg, uint32_t ext
 
 // [0x00568620]
 namespace lift_00568620 {
-// @name Unknown::parseUnitsBlock_00568620
-// @class Unknown
+// @name ASFLoader::parseUnitsBlock_00568620
+// @class ASFLoader
 // @summary Reads tokens from a stream until an end marker, parsing unit/scale keywords into the owner object fields +0x24..+0x38.
 // @field Unknown +0x00 void* target
 // @field Unknown +0x04 std::string token
@@ -8765,8 +8793,8 @@ struct MsvcListIter {
     void* node;
 };
 
-// @name Unknown::exportChildren_005605A0
-// @class Unknown
+// @name FBXIO::exportChildren_005605A0
+// @class FBXIO
 // @summary Walks the scene child list exporting each node, or exports the default node and the BackgroundRoot entry, based on the flags at +0x1ba/+0x1b8/+0x1b9.
 // @field Unknown +0x414 void* field_0x414
 // @field Unknown +0x470 void* field_0x470
@@ -8959,7 +8987,8 @@ extern void* __thiscall ext_007C56CA(void* scene);
 extern void __thiscall ext_00564660(void* self);
 extern void __thiscall ext_00565B20(void* self, void* field_ptr, void* root_model);
 
-// @name sub_00565FF0
+// @name XSIIO::exportRootModel
+// @class XSIIO
 // @summary Fetches the root CSLModel from the CSLScene at +0x494, prepares the object via ext_00564660, and passes +0x27C and the root model to ext_00565B20
 // @field Self +0x27C uint8_t field_0x27C
 // @field Self +0x494 void* scene
@@ -8996,6 +9025,7 @@ void __thiscall fn_00565B20(void* self, void* target, void* src_obj) {
 // [0x00565F90] sub_00565F90 (84 bytes)
 namespace lift_00565F90 {
 // @name ProcessModelChildren
+// @class ObjectWithChild
 // @summary Iterates over a CSLModel's children and calls ext_00565F00 on each child for which CheckAgainstTwoArgs returns false.
 
 
@@ -9053,6 +9083,7 @@ void __thiscall fn_00565B60(void* self, void* target, void* model) {
 // [0x00563460] sub_00563460 (101 bytes)
 namespace lift_00563460 {
 // @name ikRootDispatchJointsSimple
+// @class ObjectWithChild
 // @summary If sub_00563220(arg1) succeeds, gets the IK root from arg1 and calls sub_00565F00 on each joint in the list, then on the effector.
 // (no direct field accesses: `this` is only forwarded to callees)
 
@@ -9096,8 +9127,8 @@ void __thiscall ext_00563460(void* self, void* model);
 void __thiscall ext_00565F90(void* self, void* model);
 extern uint32_t mem_00924FF4;
 
-// @name Unknown::processModelHierarchy
-// @class Unknown
+// @name ObjectWithChild::processModelHierarchy
+// @class ObjectWithChild
 // @summary Processes a model by setting up FCurves, looking up a named object from its delimiter-trimmed name, applying transform keyframes, dispatching IK joints, and recursing on children.
 // @field Unknown +0x414 void* field_0x414
 void __thiscall fn_00565F00(void* self, void* model) {
@@ -9124,6 +9155,7 @@ void __thiscall fn_00565F00(void* self, void* model) {
 // [0x005660E0]
 namespace lift_005660E0 {
 // @name traverseAndTransformHierarchy
+// @class XSIIO
 // @summary Recursively traverses a node hierarchy, transforming non-type-2/3 nodes and propagating results to children.
 // @field Node +0x1d4 void** children_begin
 // @field Node +0x1d8 void** children_end
@@ -9183,8 +9215,8 @@ void __thiscall sub_005660E0(void* self, void* node, void* arg2, void* arg3) {
 
 // [0x00560B10]
 namespace lift_00560B10 {
-// @name Unknown::exportTransformKeyframes_00560B10
-// @class Unknown
+// @name FBXIO::exportTransformKeyframes_00560B10
+// @class FBXIO
 // @summary Exports position and Euler rotation keyframes from a node transform into two 3-channel animation curve vectors.
 // @field Unknown +0x16C uint8_t[16] field_0x16C
 // @field Unknown +0x180 uint8_t field_0x180
@@ -9408,6 +9440,7 @@ extern bool __thiscall fn_00560B10(void* self, void* arg1, void* arg2) {
 // [0x00566430]
 namespace lift_00566430 {
 // @name exportXSIHierarchy
+// @class XSIIO
 // @summary Exports or traverses XSI model hierarchy based on export flags and scene/selection state.
 // @field Self +0x1b8 uint8_t field_0x1b8
 // @field Self +0x1b9 uint8_t field_0x1b9
@@ -9499,8 +9532,8 @@ void fn_00566430(void* self) {
 
 // [0x00566790]
 namespace lift_00566790 {
-// @name Unknown::buildIKChainFromNodes
-// @class Unknown
+// @name XSIIO::buildIKChainFromNodes
+// @class XSIIO
 // @summary Builds an XSI IK chain from a chain of matching child nodes (type 2/3), configuring joints, lengths, transforms, and FCurves.
 // @field Unknown +0x420 uint32_t field_0x420
 // @field Node +0x1d4 void** children_begin
@@ -9651,8 +9684,8 @@ void* __thiscall fn_00566790(void* self, void* node, void* parentModel, void* ar
 
 // [0x00561350]
 namespace lift_00561350 {
-// @name Unknown::exportHierarchyKeyframes_00561350
-// @class Unknown
+// @name FBXIO::exportHierarchyKeyframes_00561350
+// @class FBXIO
 // @summary Recursively exports transform keyframes for an object and its matching child hierarchy.
 // @field Unknown +0x1ba uint8_t field_0x1ba
 // @field Node +0x18c void* field_0x18c
@@ -9762,8 +9795,8 @@ extern void ext_006A5C5C(void* ptr);
 extern void (*mem_00925134)(void);
 extern void* (__thiscall *mem_00924FDC)(void* self, const void* rhs);
 
-// @name Unknown::rebuildAndSyncSubtree_00562A80
-// @class Unknown
+// @name FBXIO::rebuildAndSyncSubtree_00562A80
+// @class FBXIO
 // @summary Clears the vector at this+0x4C0, inserts this+0x414+0x160, finds and initializes the target object, then traverses its post-order subtree to invoke vfunc+0x100 and propagate +0x228/+0x198 from +0x190.
 // @field Unknown +0xAC void* field_0xAC
 // @field Unknown +0x414 uint8_t* field_0x414
@@ -10054,8 +10087,8 @@ void __thiscall fn_0056D3B0(void* self, void* srcNode) {
 
 // [0x005619C0]
 namespace lift_005619C0 {
-// @name Unknown::exportKeyframesRange_005619C0
-// @class Unknown
+// @name FBXIO::exportKeyframesRange_005619C0
+// @class FBXIO
 // @summary Exports transform keyframes across the configured frame range for the active character or all scene characters.
 // @field Unknown +0x16c int32_t startFrame
 // @field Unknown +0x170 int32_t endFrame
@@ -10385,8 +10418,8 @@ void __thiscall fn_0056CE30(void* self, void* srcNode, void* dstParent) {
 
 // [0x005614E0]
 namespace lift_005614E0 {
-// @name Unknown::SampleTransformAtTimestamp
-// @class Unknown
+// @name FBXIO::SampleTransformAtTimestamp
+// @class FBXIO
 // @summary Samples position (and optionally rotation when +0x4B8 >= 6) from an object's animation track at a given timestamp.
 // @field Unknown +0x5C float[9] transform_matrix
 // @field Unknown +0x4B8 int32_t version_or_mode
@@ -10540,8 +10573,8 @@ extern void __fastcall fn_005614E0(void* self, int edx_unused, float* out_pos, v
 
 // [0x00561CE0]
 namespace lift_00561CE0 {
-// @name Unknown::accumulateTransformChain_00561CE0
-// @class Unknown
+// @name FBXIO::accumulateTransformChain_00561CE0
+// @class FBXIO
 // @summary Recursively accumulates an object's sampled transform (rotation and scaled position) into a 4x4 matrix until reaching a stop object name.
 // @field Unknown +0x5C uint8_t[1] unitScaleContext
 // @field Unknown +0x474 uint32_t* timestampPair
@@ -10620,8 +10653,8 @@ bool __thiscall fn_00561CE0(void* self, void* objArg, float* outMatrix, const ch
 
 // [0x00562580]
 namespace lift_00562580 {
-// @name Unknown::applyNodeTransformRecursive_00562580
-// @class Unknown
+// @name FBXIO::applyNodeTransformRecursive_00562580
+// @class FBXIO
 // @summary Samples and applies position/rotation transforms for a named node and recursively processes its child nodes.
 // @field Unknown +0x5c uint8_t[1] unitScaler_0x5c
 // @field Unknown +0x70 uint8_t flag_0x70
@@ -10789,8 +10822,8 @@ void __thiscall fn_00562580(void* self, void* arg0, void* arg1, uint32_t arg2) {
 
 // [0x00561F20]
 namespace lift_00561F20 {
-// @name Unknown::buildHierarchyNode_00561F20
-// @class Unknown
+// @name FBXIO::buildHierarchyNode_00561F20
+// @class FBXIO
 // @summary Recursively builds and configures a hierarchy node and its children from a source object, sampling transforms and applying parent/unit-axis alignments.
 // @field Unknown +0x5c uint8_t[1] unitScaleContext
 // @field Unknown +0x70 uint8_t skipHalfPiRotation

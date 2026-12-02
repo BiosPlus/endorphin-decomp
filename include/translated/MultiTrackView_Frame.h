@@ -10,6 +10,8 @@
 // Recovered field layout for MultiTrackView::Frame:
 namespace lifted_layout {
 struct MultiTrackView_Frame_Fields {
+    // +0x0   u32                      field_0x00  (evidence: 0x0043C620)
+    // +0x12C u8                       field_0x12c  (evidence: 0x0043C620)
     // +0x144 uint32_t                 field_0x144  (evidence: 0x004554C0)
 };
 } // namespace lifted_layout

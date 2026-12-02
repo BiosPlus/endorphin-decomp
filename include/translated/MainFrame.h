@@ -10,14 +10,45 @@
 // Recovered field layout for MainFrame:
 namespace lifted_layout {
 struct MainFrame_Fields {
+    // +0x0   void*                    target  (evidence: 0x00462C30)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0044CAF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    subObject  (evidence: 0x00462C30) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 vec_begin  (evidence: 0x0044CB90) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0044CAF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 vec_end  (evidence: 0x0044CB90) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t*                 vec_cap_end  (evidence: 0x0044CB90)
     // +0x20  uint32_t                 hWnd  (evidence: 0x00434190) // CONFLICT: multiple definitions at +0x20
-    // +0x20  HWND                     hwnd  (evidence: 0x004337A0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hwnd  (evidence: 0x00409810, 0x0042FFE0, 0x004337A0) // CONFLICT: multiple definitions at +0x20
+    // +0x9C  int32_t                  field_0x9c  (evidence: 0x00409120)
+    // +0xA0  int32_t                  field_0xa0  (evidence: 0x00409120)
+    // +0xA4  int32_t                  field_0xa4  (evidence: 0x00409120)
+    // +0xA8  int32_t                  field_0xa8  (evidence: 0x00409120)
+    // +0xAC  int32_t                  field_0xac  (evidence: 0x00409120)
+    // +0xB0  int32_t                  field_0xb0  (evidence: 0x00409120)
+    // +0xB4  int32_t                  field_0xb4  (evidence: 0x00409120)
+    // +0xB8  int32_t                  field_0xb8  (evidence: 0x00409120)
+    // +0xBC  int32_t                  field_0xbc  (evidence: 0x00409120)
+    // +0xC0  int32_t                  field_0xc0  (evidence: 0x00409120)
+    // +0xC4  int32_t                  field_0xc4  (evidence: 0x00409120)
+    // +0xC8  int32_t                  field_0xc8  (evidence: 0x00409120)
     // +0xDC  uint32_t                 controlBar0xdc  (evidence: 0x00434190)
     // +0xE0  void*                    childControlsHost  (evidence: 0x00434190)
+    // +0xEC  int32_t                  field_0xec  (evidence: 0x00409120)
+    // +0xF0  int32_t                  field_0xf0  (evidence: 0x00409120)
     // +0xF5  uint8_t                  field_0xf5  (evidence: 0x00435FA0)
     // +0xFC  uint32_t field_0xfc (compared against the focused HWND)  (evidence: 0x004330B0)
     // +0x100 void*                    subPane  (evidence: 0x00434190)
     // +0x10C uint32_t                 controlBar0x10c  (evidence: 0x00434190)
+    // +0x12C uint8_t[16]              controlList  (evidence: 0x00409640) // CONFLICT: multiple definitions at +0x12C
+    // +0x12C void*                    field_0x12C  (evidence: 0x00409730) // CONFLICT: multiple definitions at +0x12C
+    // +0x130 int32_t                  field_0x130  (evidence: 0x00409120) // CONFLICT: multiple definitions at +0x130
+    // +0x130 DWORD                    itemBegin  (evidence: 0x004091D0) // CONFLICT: multiple definitions at +0x130
+    // +0x130 uint32_t                 vecBegin  (evidence: 0x004094D0) // CONFLICT: multiple definitions at +0x130
+    // +0x134 int32_t                  field_0x134  (evidence: 0x00409120) // CONFLICT: multiple definitions at +0x134
+    // +0x134 DWORD                    itemEnd  (evidence: 0x004091D0) // CONFLICT: multiple definitions at +0x134
+    // +0x134 uint32_t                 vecEnd  (evidence: 0x004094D0) // CONFLICT: multiple definitions at +0x134
+    // +0x13C uint8_t[4]               controlMap  (evidence: 0x00409640) // CONFLICT: multiple definitions at +0x13C
+    // +0x13C uint32_t                 releaseThis  (evidence: 0x004094D0) // CONFLICT: multiple definitions at +0x13C
     // +0x150 uint32_t                 controlBar0x150  (evidence: 0x00434190)
     // +0x158 uint32_t                 controlBar0x158  (evidence: 0x00434190)
     // +0x1A8 uint32_t                 menu0x1a8  (evidence: 0x00434190)

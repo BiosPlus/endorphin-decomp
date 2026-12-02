@@ -11,13 +11,18 @@
 namespace lifted_layout {
 struct ListBox_Fields {
     // +0x0   unknown                  field_0x00  (evidence: 0x0042EA40, 0x00535610, 0x00545B80, 0x0055BBD0, 0x005FF1C0)
-    // +0x20  HWND                     hwnd  (evidence: 0x0042ED30) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hwnd  (evidence: 0x0042ED30, 0x0042EF30) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 hwnd  (evidence: 0x0042F050, 0x0042F0B0) // CONFLICT: multiple definitions at +0x20
-    // +0x54  void*                    selectedIndices  (evidence: 0x0042F050)
-    // +0x84  void*                    selection_list  (evidence: 0x0040C510)
+    // +0x54  void*                    selectedIndices  (evidence: 0x0042F050) // CONFLICT: multiple definitions at +0x54
+    // +0x54  uint32_t                 vec_proxy  (evidence: 0x0042ECC0) // CONFLICT: multiple definitions at +0x54
+    // +0x58  uint32_t*                vec_begin  (evidence: 0x0042ECC0)
+    // +0x5C  uint32_t*                vec_end  (evidence: 0x0042ECC0)
+    // +0x84  uint8_t                  listBox[0x20]  (evidence: 0x0040C5E0) // CONFLICT: multiple definitions at +0x84
+    // +0x84  void*                    selection_list  (evidence: 0x0040C510) // CONFLICT: multiple definitions at +0x84
     // +0xA4  HWND                     hwnd  (evidence: 0x0040E420) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uint32_t                 hwnd  (evidence: 0x0040C490) // CONFLICT: multiple definitions at +0xA4
     // +0xA4  uintptr_t                hwnd  (evidence: 0x0040C510) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  void*                    hwnd  (evidence: 0x0040C5E0) // CONFLICT: multiple definitions at +0xA4
     // +0x298 std::string              basePath  (evidence: 0x0040DAE0) // CONFLICT: multiple definitions at +0x298
     // +0x298 std::string              dir_path  (evidence: 0x0040E420) // CONFLICT: multiple definitions at +0x298
 };

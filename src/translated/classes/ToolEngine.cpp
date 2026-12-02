@@ -440,14 +440,14 @@ namespace lift_00485150 {
 // @class ToolEngine
 // @summary Auto-lifted identical-shape clone of 0x00676C70 (sub_00676C70).
 namespace lift_00676C70 {
-// @name sub_00676C70
+// @name ToolEngine::vfunc_1
 // @summary Auto-lifted identical-shape clone of 0x004758A0 (SubObject_004758A0).
 namespace lift_004758A0 {
 // Callee 0x005A6300 (sub_005A6300): thiscall, ECX = sub-object, one stack arg = pointer to value.
 extern void ext_005A6300(void* self, DWORD* value);
 
-// @name SubObject_004758A0
-// @class <ClassName> (optional)
+// @name ToolEngine::vfunc_1
+// @class ToolEngine
 // @summary Forwards the stack argument by address to the sub-object at self+0x50 via sub_005A6300.
 // @field Unknown +0x50 <opaque subobject> field_0x50
 void fn_00485150(void* self, DWORD arg) {

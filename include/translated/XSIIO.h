@@ -10,8 +10,40 @@
 // Recovered field layout for XSIIO:
 namespace lifted_layout {
 struct XSIIO_Fields {
-    // +0x1F8 void*                    field_0x1f8  (evidence: 0x00566720)
-    // +0x214 uint8_t                  field_0x214  (evidence: 0x00566720)
-    // +0x494 void*                    field_0x494  (evidence: 0x00565D90, 0x005663A0, 0x00566D80)
+    // +0x0   uint32_t                 vtable_primary  (evidence: 0x00563630)
+    // +0x4   uint32_t                 vtable_secondary  (evidence: 0x00563630)
+    // +0x16C int32_t                  field_0x16C  (evidence: 0x005654A0) // CONFLICT: multiple definitions at +0x16C
+    // +0x16C uint32_t                 field_0x16C  (evidence: 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x16C
+    // +0x16C uint32_t                 field_0x16c  (evidence: 0x00564F10) // CONFLICT: multiple definitions at +0x16C
+    // +0x16C int32_t                  startFrame  (evidence: 0x00565060) // CONFLICT: multiple definitions at +0x16C
+    // +0x170 int32_t                  endFrame  (evidence: 0x00565060) // CONFLICT: multiple definitions at +0x170
+    // +0x170 int32_t                  field_0x170  (evidence: 0x005654A0) // CONFLICT: multiple definitions at +0x170
+    // +0x170 uint32_t                 field_0x170  (evidence: 0x00564F10, 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x170
+    // +0x174 float                    frameRate  (evidence: 0x00565060)
+    // +0x194 int32_t                  field_0x194  (evidence: 0x00565010)
+    // +0x1B8 uint8_t                  field_0x1B8  (evidence: 0x005661E0, 0x00566580)
+    // +0x1B9 uint8_t                  field_0x1B9  (evidence: 0x005661E0, 0x00566580)
+    // +0x1BA uint8_t                  field_0x1BA  (evidence: 0x005661E0, 0x00566580)
+    // +0x1D4 uint8_t*                 field_0x1d4  (evidence: 0x00565E70)
+    // +0x1D8 uint8_t*                 field_0x1d8  (evidence: 0x00565E70)
+    // +0x1F8 std::string              field_0x1f8  (evidence: 0x00564F10) // CONFLICT: multiple definitions at +0x1F8
+    // +0x1F8 void*                    field_0x1f8  (evidence: 0x00566720) // CONFLICT: multiple definitions at +0x1F8
+    // +0x214 uint8_t                  field_0x214  (evidence: 0x00564F10, 0x00566720)
+    // +0x27C void*                    field_0x27C  (evidence: 0x00564600) // CONFLICT: multiple definitions at +0x27C
+    // +0x27C void*                    field_0x27c  (evidence: 0x005646D0) // CONFLICT: multiple definitions at +0x27C
+    // +0x414 uint32_t                 field_0x414  (evidence: 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x414
+    // +0x414 void*                    field_0x414  (evidence: 0x005646D0) // CONFLICT: multiple definitions at +0x414
+    // +0x420 uint32_t                 field_0x420  (evidence: 0x005661E0, 0x00566580, 0x00566790) // CONFLICT: multiple definitions at +0x420
+    // +0x420 void*                    field_0x420  (evidence: 0x00564F10) // CONFLICT: multiple definitions at +0x420
+    // +0x424 uint32_t                 field_0x424  (evidence: 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x424
+    // +0x424 void*                    field_0x424  (evidence: 0x00564600, 0x00564F10) // CONFLICT: multiple definitions at +0x424
+    // +0x46C uint8_t                  field_0x46C  (evidence: 0x005654A0, 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x46C
+    // +0x46C uint8_t                  field_0x46c  (evidence: 0x00564F10) // CONFLICT: multiple definitions at +0x46C
+    // +0x470 uint32_t                 field_0x470  (evidence: 0x005661E0, 0x00566580)
+    // +0x478 std::string              field_0x478  (evidence: 0x00564F10, 0x005650F0) // CONFLICT: multiple definitions at +0x478
+    // +0x478 uint8_t                  field_0x478  (evidence: 0x00563630) // CONFLICT: multiple definitions at +0x478
+    // +0x494 void*                    field_0x494  (evidence: 0x00564600, 0x005646D0, 0x00564F10, 0x00565010, 0x005650F0, 0x00565D90, 0x005663A0, 0x00566D80) // CONFLICT: multiple definitions at +0x494
+    // +0x494 void*                    ftk_obj  (evidence: 0x00563630) // CONFLICT: multiple definitions at +0x494
+    // +0x494 void*                    scene  (evidence: 0x00564FE0, 0x00565060) // CONFLICT: multiple definitions at +0x494
 };
 } // namespace lifted_layout

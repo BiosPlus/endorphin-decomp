@@ -126,6 +126,7 @@ uint32_t fn_00698A40(uint32_t a1, uint32_t first, uint32_t a3, uint32_t last, ui
 // [0x006997E0]
 namespace lift_006997E0 {
 // @name getTypedObjectViaVfunc60
+// @class ExprParser::ExpressionContainerType
 // @summary Calls virtual method at vtable+0x60 with arg1 and dynamic_casts the result via __RTDynamicCast
 
 
@@ -158,10 +159,11 @@ uint8_t matchingCloseBracket(int8_t c) {
 
 // [0x0069A1C0] sub_0069A1C0 (41 bytes)
 namespace lift_0069A1C0 {
-// @name sub_0069A1C0
+// @name RecordVector44::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
 namespace lift_0044C4D0 {
-// @name DWORD_RangeCopy_thiscall
+// @name RecordVector44::DWORD_RangeCopy_thiscall
+// @class RecordVector44
 // @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_00699C70(const DWORD* first, const DWORD* last, DWORD* out);
@@ -175,10 +177,11 @@ DWORD* __thiscall fn_0069A1C0(void* self, const DWORD* first, const DWORD* last,
 
 // [0x0069E850] sub_0069E850 (41 bytes)
 namespace lift_0069E850 {
-// @name sub_0069E850
+// @name Array0x50::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
 namespace lift_0044C4D0 {
-// @name DWORD_RangeCopy_thiscall
+// @name Array0x50::DWORD_RangeCopy_thiscall
+// @class Array0x50
 // @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_0069E6C0(const DWORD* first, const DWORD* last, DWORD* out);
@@ -193,6 +196,7 @@ DWORD* __thiscall fn_0069E850(void* self, const DWORD* first, const DWORD* last,
 // [0x00698B90]
 namespace lift_00698B90 {
 // @name CopyBytesRangeStdcallAdapter
+// @class VectorU8
 // @summary __stdcall adapter that forwards arg1, arg3, and arg4 to CopyBytesRange.
 
 extern uint8_t* ext_006989B0(const uint8_t* first, const uint8_t* last, uint8_t* dst);
@@ -284,13 +288,14 @@ extern void __cdecl fn_00698200(uint32_t begin, uint32_t end, uint32_t src) {
 
 // [0x0069A0F0] sub_0069A0F0 (55 bytes)
 namespace lift_0069A0F0 {
-// @name sub_0069A0F0
+// @name Vector44::initArrayElement
 // @summary Auto-lifted identical-shape clone of 0x0054F2C0 (ComputeRecordAddress).
 namespace lift_0054F2C0 {
 extern void ext_00699D50(std::uintptr_t a0, std::uint32_t a1, std::uint32_t a2,
                              std::uint32_t a3, std::uint32_t a4, std::uint32_t a5);
 
-// @name ComputeRecordAddress
+// @name Vector44::initArrayElement
+// @class Vector44
 // @summary Calls helper sub_0054F1E0 with the arguments and a zeroed flag word, then returns base + index * 0x68.
 // (no direct struct field accesses in this function)
 __stdcall std::uint8_t* fn_0069A0F0(std::uint8_t* base, std::uint32_t index, std::uint32_t arg2) {
@@ -309,7 +314,7 @@ __stdcall std::uint8_t* fn_0069A0F0(std::uint8_t* base, std::uint32_t index, std
 
 // [0x0069B640]
 namespace lift_0069B640 {
-// @name sub_0069B640
+// @name initElementRange
 // @summary Initializes a range of elements using sub_00596300 and returns the end pointer
 
 extern uint32_t __cdecl ext_00596300(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
@@ -409,7 +414,8 @@ bool ConsumeStringPrefix(char **dst, const char *src)
 
 // [0x0069B5A0]
 namespace lift_0069B5A0 {
-// @name ConsumeKeywordPrefix
+// @name NMData::RealChannel::clear
+// @class NMData::RealChannel
 // @summary If src is a prefix of *dst and the next char is not an identifier char, advance *dst past it and return true; otherwise leave *dst unchanged and return false.
 
 bool ext_0069B0C0(char **dst, const char *src);
@@ -430,13 +436,14 @@ bool fn_0069B5A0(char **dst, const char *src) {
 
 // [0x0069A130] sub_0069A130 (43 bytes)
 namespace lift_0069A130 {
-// @name sub_0069A130
+// @name Vector44::RelocateRangeBackwardWrapper
 // @summary Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).
 namespace lift_0054F290 {
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
 extern uint32_t ext_00699E30(uint32_t begin, uint32_t end, uint32_t value);
 
-// @name Unknown::RelocateRangeBackwardWrapper_0054F290
+// @name Vector44::RelocateRangeBackwardWrapper
+// @class Vector44
 // @summary Forwards its three stack arguments unchanged to RelocateRangeBackward (0x0054F120) and returns that result; the original stack shuffling only reorders copies of the arguments.
 uint32_t fn_0069A130(uint32_t begin, uint32_t end, uint32_t value) {
     return ext_00699E30(begin, end, value);
@@ -446,13 +453,14 @@ uint32_t fn_0069A130(uint32_t begin, uint32_t end, uint32_t value) {
 
 // [0x0069E7E0] sub_0069E7E0 (43 bytes)
 namespace lift_0069E7E0 {
-// @name sub_0069E7E0
+// @name Array0x50::RelocateRangeBackwardWrapper
 // @summary Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).
 namespace lift_0054F290 {
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
 extern uint32_t ext_0069E660(uint32_t begin, uint32_t end, uint32_t value);
 
-// @name Unknown::RelocateRangeBackwardWrapper_0054F290
+// @name Array0x50::RelocateRangeBackwardWrapper
+// @class Array0x50
 // @summary Forwards its three stack arguments unchanged to RelocateRangeBackward (0x0054F120) and returns that result; the original stack shuffling only reorders copies of the arguments.
 uint32_t fn_0069E7E0(uint32_t begin, uint32_t end, uint32_t value) {
     return ext_0069E660(begin, end, value);
@@ -493,8 +501,7 @@ namespace {
 using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
 } // namespace
 
-// @name Unknown::CopyConstructPair_006981A0
-// @class Unknown
+// @name CopyConstructPair_006981A0
 // @summary Copy-constructs two std::string members (at +0x00 and +0x1C) from the matching strings of src; returns this.
 // @field Unknown +0x00 std::string field_0x00
 // @field Unknown +0x1C std::string field_0x1C
@@ -519,8 +526,8 @@ extern void* ext_0041CF50(void* self, void* other);
 // Import slot for the CRT invalid-parameter handler (MSVCR80 _invalid_parameter_noinfo).
 extern void (*mem_00925134)();
 
-// @name Unknown::assignElement_00699950
-// @class Unknown
+// @name ExprParser::Operators::FunctionN::assignElement_00699950
+// @class ExprParser::Operators::FunctionN
 // @summary Bounds-checked element assignment: calls the invalid-parameter handler if the element array at field_0x1c is null or index is out of range (count = (field_0x20 - field_0x1c) / 8), otherwise forwards &elements[index] and other to Unknown::assignFromOther_0041CF50 and returns its result.
 // @field Unknown +0x1c void* field_0x1c
 // @field Unknown +0x20 void* field_0x20
@@ -546,13 +553,13 @@ void* __thiscall fn_00699950(void* self, uint32_t index, void* other) {
 
 // [0x0069A090] sub_0069A090 (85 bytes)
 namespace lift_0069A090 {
-// @name sub_0069A090
+// @name copyStringRecordRangeAdvance
 // @summary Auto-lifted identical-shape clone of 0x00687E50 (copyStringRecordRangeAdvance_00687E50).
 namespace lift_00687E50 {
 // Known callee 0x00687330: Unknown::CopyStringRecordRange_00687330 (copies each 0x2C-byte StringRecord in [first, last) to dest and returns the end of the written range; the caller's return value is discarded here).
 extern void* ext_00699BD0(const void* first, const void* last, void* dest);
 
-// @name copyStringRecordRangeAdvance_00687E50
+// @name copyStringRecordRangeAdvance
 // @summary Copies the StringRecord range [first, last) to dest, then returns dest advanced by the record count times 0x2C (sizeof StringRecord).
 void* fn_0069A090(const void* first, const void* last, void* dest) {
     // Copy the records; the callee's return value is not used by this function.
@@ -633,8 +640,7 @@ namespace lift_006992E0 {
 namespace lift_006992E0 {
 extern void __thiscall ext_006991F0(uint32_t self, uint32_t newPtr);
 
-// @name Unknown::initOutPairAndSetOwnedFromArg2
-// @class Unknown
+// @name initOutPairAndSetOwnedFromArg2
 // @summary Zeroes out[0], stores self in out[1], calls the virtual method at vtable+0x74 with out, then calls setOwnedObject_006991F0(out[0], arg2); returns out.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x74 void* vfn_74 (virtual method invoked with out pointer)
@@ -661,13 +667,13 @@ uint32_t __thiscall fn_006992E0(void* self, void* out, uint32_t arg2) {
 
 // [0x00699E30] sub_00699E30 (89 bytes)
 namespace lift_00699E30 {
-// @name sub_00699E30
+// @name copyRecordRangeAndRebase
 // @summary Auto-lifted identical-shape clone of 0x00687920 (Unknown::copyRecordRangeAndRebase_00687920).
 namespace lift_00687920 {
 // Known callee 0x006873D0: Unknown::CopyRecordRangeBackward_006873D0 (Copies records of 0x2C bytes from [first, last) backward into the range ending at dest_last, returning the new begin (dest_last if the range is empty).)
 extern void* ext_00699AE0(void* first, void* last, void* dest_last);
 
-// @name Unknown::copyRecordRangeAndRebase_00687920
+// @name copyRecordRangeAndRebase
 // @summary Copies a 0x2C-byte record range backward via ext_006873D0, then returns dest_last rewound by the whole-record count of [first, last).
 void* fn_00699E30(void* first, void* last, void* dest_last) {
     ext_00699AE0(first, last, dest_last);
@@ -733,7 +739,8 @@ void* __thiscall sub_0069B560(void* self, const void* other) {
 
 // [0x0069C1C0]
 namespace lift_0069C1C0 {
-// @name sub_0069C1C0
+// @name ScriptParser::ScriptParser
+// @class ScriptParser
 // @summary Default constructor initializing two std::string members and five 32-bit zero fields
 // @field UnknownClass +0x00 std::string field_0x00
 // @field UnknownClass +0x20 uint32_t field_0x20
@@ -766,8 +773,8 @@ namespace lift_00699870 {
 // Convention: MSVC __fastcall-style, ecx = object, first stack arg = out-slot pointer, second = record pointer.
 typedef void* (__fastcall *VirtualGetSlot70Fn)(void* self, int edx_unused, void** out_slot, void* record);
 
-// @name Unknown::copyRecordWithOptionalResolve
-// @class Unknown
+// @name ExprParser::ExpressionContainer::copyRecordWithOptionalResolve
+// @class ExprParser::ExpressionContainer
 // @summary Copies a 16-byte record from src into self; when src+0xC is non-null, calls vtable slot 0x70 on it to fetch the +0x8 value, otherwise +0x8 is zeroed. Returns self.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -802,10 +809,10 @@ extern void* __fastcall fn_00699870(void* self, int edx_unused, const void* src)
 
 // [0x00695CE0] sub_00695CE0 (87 bytes)
 namespace lift_00695CE0 {
-// @name sub_00695CE0
+// @name Properties::TerminalParentType<DoubleWithProperties>::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x0066E660 (sub_0066E660).
 namespace lift_0066E660 {
-// @name sub_0066E660
+// @name Properties::TerminalParentType<DoubleWithProperties>::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -818,7 +825,8 @@ extern DWORD mem_00B5C7A0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B5C79C;
 
-// @name initStaticObjectOnce_004CAE30
+// @name Properties::TerminalParentType<DoubleWithProperties>::initStaticObjectOnce
+// @class Properties::TerminalParentType<DoubleWithProperties>
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00695CE0() {
@@ -846,18 +854,19 @@ void* fn_00695CE0() {
 
 // [0x00695E00] sub_00695E00 (30 bytes)
 namespace lift_00695E00 {
-// @name sub_00695E00
+// @name Properties::TerminalParentType<DoubleWithProperties>::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0061EED0 (sub_0061EED0).
 namespace lift_0061EED0 {
-// @name sub_0061EED0
+// @name Properties::TerminalParentType<DoubleWithProperties>::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
 namespace lift_0058D8D0 {
-// @name sub_0058D8D0
+// @name Properties::TerminalParentType<DoubleWithProperties>::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
 namespace lift_0046F6A0 {
 DWORD ext_00695CE0();  // ConstructOnce_0046F580
 
-// @name StoreValueAndSingleton
+// @name Properties::TerminalParentType<DoubleWithProperties>::StoreValueAndSingleton
+// @class Properties::TerminalParentType<DoubleWithProperties>
 // @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
@@ -875,14 +884,14 @@ DWORD* fn_00695E00(DWORD* dst, DWORD value) {
 
 // [0x0069A160] sub_0069A160 (89 bytes)
 namespace lift_0069A160 {
-// @name sub_0069A160
+// @name Vector::eraseStringVectorRange
 // @summary Auto-lifted identical-shape clone of 0x0057A770 (sub_0057A770).
 namespace lift_0057A770 {
-// @name sub_0057A770
+// @name Vector::eraseStringVectorRange
 // @summary Auto-lifted identical-shape clone of 0x0057E9E0 (Unknown::eraseStringVectorRange).
 namespace lift_0057E9E0 {
-// @name Unknown::eraseStringVectorRange
-// @class Unknown
+// @name Vector::eraseStringVectorRange
+// @class Vector
 // @summary Erases [first, last) from a 0x14-byte-record vector by shifting [last, end) over first, destroying the trailing elements, and returning the updated iterator.
 // @field Unknown +0x08 void* end
 
@@ -1141,7 +1150,7 @@ extern uint32_t __fastcall fn_00693CC0(uint32_t ecx, uint32_t /*edx*/) {
 
 // [0x0069A260] sub_0069A260 (59 bytes)
 namespace lift_0069A260 {
-// @name sub_0069A260
+// @name Vector::clear
 // @summary Auto-lifted identical-shape clone of 0x0044C500 (Vector::clear).
 namespace lift_0044C500 {
 // Known callee 0x0044C460: Vector::eraseRange (Validates an owner/range pair, moves [last,end) down to first, shrinks end, and writes {first_or_owner, first} to out.)
@@ -1255,6 +1264,7 @@ uint8_t* fn_00699360(void* self) {
 // [0x006991A0]
 namespace lift_006991A0 {
 // @name UnknownClass_dtor_006991A0
+// @class ExprParser::ObjectContainer
 // @summary Destructor that deletes member at +0x08 via vtable[0](1) and resets vtable to base
 // @field UnknownClass +0x00 uintptr_t vtable
 // @field UnknownClass +0x08 void* field_0x08
@@ -1283,8 +1293,8 @@ extern void ext_00699870();
 // the original dependency and is intentionally never dereferenced.
 extern int mem_00924FE0;
 
-// @name Unknown::copyStringAndRecord
-// @class Unknown
+// @name Vector44::copyStringAndRecord
+// @class Vector44
 // @summary Copy-constructs the leading std::string from src, then copies the 16-byte record at +0x1C via ext_00699870; returns self.
 // @field Unknown +0x00 std::string field_0x00
 // @field Unknown +0x1C void* field_0x1C
@@ -1308,8 +1318,8 @@ void* fn_006998D0(void* self, const void* src) {
 
 // [0x00698840] sub_00698840 (87 bytes)
 namespace lift_00698840 {
-// @name Unknown::findFirstOfChars
-// @class Unknown
+// @name String::findFirstOfChars
+// @class String
 // @summary Scans this buffer from start to its count and returns the index of the first byte present in the NUL-terminated set, or -1.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 int32_t field_0x04
@@ -1399,7 +1409,8 @@ void* fn_00699810(uint32_t count) {
 
 // [0x006996C0]
 namespace lift_006996C0 {
-// @name sub_006996C0
+// @name ScriptParser::call_thunk_MSVCR80___RTDynamicCast
+// @class ScriptParser
 // @summary Checks field_0x48, dynamic-casts field_0x4c, calls vtable+0x60 on field_0x4c with &field_0x48, and dynamic-casts the result.
 // @field Obj +0x48 uint32_t field_0x48
 // @field Obj +0x4C void* field_0x4c
@@ -1463,6 +1474,7 @@ extern int mem_00B5C9C4;
 extern int mem_00B5C9A8;
 
 // @name getOnceInitializedString
+// @class ExprParser::ExpressionContainer
 // @summary One-time guarded initializer for the global string at 0xB5C9A8; returns its address.
 void* fn_006999F0(void) {
     if ((mem_00B5C9C4 & 1) == 0) {
@@ -1493,8 +1505,7 @@ static inline StrAssignFn  slot_assign()  { return reinterpret_cast<StrAssignFn>
 static inline StrFindFn    slot_find()    { return reinterpret_cast<StrFindFn>(static_cast<uintptr_t>(mem_00925014)); }
 static inline StrReplaceFn slot_replace() { return reinterpret_cast<StrReplaceFn>(static_cast<uintptr_t>(mem_00925020)); }
 
-// @name Unknown::setFormatStrings
-// @class Unknown
+// @name setFormatStrings
 // @summary Copies table string g_table[idx] into this->str, replaces the first "%e" with arg1's string at +0x04 and the first "%s" with arg3, then copies arg1's +0x50/+0x54/+0x58 dwords into this+0x30/+0x28/+0x2c.
 // @field Unknown +0x0C std::string str
 // @field Unknown +0x28 uint32_t field_0x28
@@ -1572,7 +1583,7 @@ namespace lift_006947B0 {
 extern uint8_t ext_0056B670(double a, double b, double c);
 extern int mem_00957788;
 
-// @name fn_006947B0 (descriptive name unknown)
+// @name testPeriodicAngleMatch
 // @summary Calls ext_0056B670 at p4, p4-2pi and p4+2pi (same p3, p2); returns 1 if any call returns nonzero, else 0.
 extern uint8_t fn_006947B0(double /*+0x04*/ unused0, double /*+0x0C*/ unused1,
                                double p2 /*+0x14*/, double p3 /*+0x1C*/, double p4 /*+0x24*/) {
@@ -1650,7 +1661,6 @@ namespace lift_00699A50 {
 extern int mem_00924FDC;
 
 // @name CopyAssignElementRange
-// @class Unknown
 // @summary Copy-assigns *src into each 0x2C-byte element in [first, last): string at +0x00 via MSVCP80 operator=, dwords at +0x1C/+0x20, and a pointer pair at +0x24/+0x28 (release old +0x28, take src +0x28, clone via vtbl[0x70]).
 // @field Unknown +0x00 std::string field_0x00
 // @field Unknown +0x1C uint32_t field_0x1C
@@ -1702,7 +1712,8 @@ extern void fn_00699A50(uint8_t* first, uint8_t* last, uint8_t* src) {
 
 // [0x00692BA0]
 namespace lift_00692BA0 {
-// @name sub_00692BA0
+// @name ValuePtrArrayObject::~ValuePtrArrayObject
+// @class ValuePtrArrayObject
 // @summary Destructor that dispatches virtual cleanup on vector elements, frees the buffer, and resets base vtables.
 // @field Self +0x0 uint32_t vtable_0x0
 // @field Self +0x4 uint32_t vtable_0x4
@@ -1760,7 +1771,8 @@ static const char* msvc_string_c_str(void* s) {
     return reinterpret_cast<const char*>(static_cast<uintptr_t>(lift_field<uint32_t>(s, 0)));
 }
 
-// @name Unknown::countReplacementsInStrings
+// @name AVIIO::countReplacementsInStrings
+// @class AVIIO
 // @summary Walks a 0x38-byte-stride range of string pairs (find at +0x00, replace at +0x1C) and sums replaceString results on str; returns true if any replacement occurred.
 // @field Unknown +0x04 uint32_t begin
 // @field Unknown +0x08 uint32_t end
@@ -1886,6 +1898,7 @@ extern int mem_00924FE4;
 extern int mem_00925134;
 
 // @name VectorElementAt
+// @class ExprParser::FunctionType<ValuePtrArrayObject, ValuePtr const &, int, {public: class ValuePtr const & __thiscall ValuePtrArrayObject::getElement(int), 0}>
 // @summary Bounds-checked element address lookup on a vector of 8-byte elements; throws when index is out of range.
 void* fn_00692230(void* self, int32_t index) {
     (void)&mem_00924FE4;
@@ -1913,7 +1926,7 @@ void* fn_00692230(void* self, int32_t index) {
 
 // [0x00693590] sub_00693590 (140 bytes)
 namespace lift_00693590 {
-// @name sub_00693590
+// @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).
 namespace lift_00476430 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
@@ -1927,8 +1940,7 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name Unknown::lookupStringKeyedValue
-// @class Unknown
+// @name lookupStringKeyedValue
 // @summary Builds a std::string from literal 0x00A3273C, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
@@ -1961,7 +1973,7 @@ uint32_t* fn_00693590(void* self, uint32_t* out, uint32_t key) {
 
 // [0x00697EE0] sub_00697EE0 (90 bytes)
 namespace lift_00697EE0 {
-// @name sub_00697EE0
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).
 namespace lift_004C9860 {
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
@@ -1976,7 +1988,7 @@ extern void __thiscall ext_00697CD0(void* self);
 // __cdecl: one stack argument (0x00918AE0), caller pops.
 extern void ext_006A6C87(DWORD arg);
 
-// @name initStaticObjectOnce_004C9860
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE3D94: under a local SEH frame, runs ext_004C94E0 on the object and ext_006A6C87(0x918AE0) on first call, marks the guard bit, and returns the object's address.
 void* fn_00697EE0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler (0x0088BD3E), [2] = trylevel.
@@ -2001,7 +2013,7 @@ void* fn_00697EE0() {
 
 // [0x0069A9D0] sub_0069A9D0 (174 bytes)
 namespace lift_0069A9D0 {
-// @name sub_0069A9D0
+// @name Vector::InsertSortedUnique
 // @summary Auto-lifted identical-shape clone of 0x005CD120 (Vector::InsertSortedUnique_005CD120).
 namespace lift_005CD120 {
 // Known callee 0x0051A670: std::lower_bound over std::string elements (32-byte stride).
@@ -2012,7 +2024,7 @@ extern void __thiscall ext_0069A700(void* self, void* out);
 extern uint32_t mem_00925134;
 extern uint32_t mem_00924EF4;
 
-// @name Vector::InsertSortedUnique_005CD120
+// @name Vector::InsertSortedUnique
 // @class Vector
 // @summary Inserts a std::string into the sorted vector unless an equal element exists; returns true if inserted.
 // @field Vector +0x04 uint8_t* field_0x04
@@ -2165,7 +2177,7 @@ void fn_0069EC30(void* self, const void* value) {
 
 // [0x00692C40] sub_00692C40 (329 bytes)
 namespace lift_00692C40 {
-// @name sub_00692C40
+// @name CreateFromCastOrThrow
 // @summary Auto-lifted identical-shape clone of 0x0062D390 (CreateFromCastOrThrow).
 namespace lift_0062D390 {
 // StringExceptionWithMember::ctor: thiscall(ecx=self, src) -> self
@@ -2241,7 +2253,7 @@ void* fn_00692C40(void* arg) {
 
 // [0x006993A0] sub_006993A0 (246 bytes)
 namespace lift_006993A0 {
-// @name sub_006993A0
+// @name ExprParser::ObjectType::dispatchKeyedOrThrow
 // @summary Auto-lifted identical-shape clone of 0x004CDF40 (dispatchKeyedOrThrow_004CDF40).
 namespace lift_004CDF40 {
 // Known callee 0x004C6F60: sub_004C6F60 (397B, no lifted name)
@@ -2261,7 +2273,8 @@ extern void ext_006A6DD2();
 // IAT slot 0x00924FE0: MSVCP80 std::string copy constructor
 extern int mem_00924FE0;
 
-// @name dispatchKeyedOrThrow_004CDF40
+// @name ExprParser::ObjectType::dispatchKeyedOrThrow
+// @class ExprParser::ObjectType
 // @summary Looks up key in the static registry; if found, calls the element's stored function pointer with value; otherwise, if flag is set, builds a decorated StringExceptionWithMember and throws it.
 // @field UnknownStaticObject +0x04 void* field_0x04
 // @field UnknownRegistryElement +0x00 void* field_0x00
@@ -2307,7 +2320,7 @@ void fn_006993A0(void* key, void* value, bool flag) {
 
 // [0x0069A700] sub_0069A700 (173 bytes)
 namespace lift_0069A700 {
-// @name sub_0069A700
+// @name Vector44::insert_one (debug-checked single-element insert, returns iterator)
 // @summary Auto-lifted identical-shape clone of 0x0057F980 (Vector44::insert_one (debug-checked single-element insert, returns iterator)).
 namespace lift_0057F980 {
 extern void ext_0069A2A0(void* self, void* where_owner, uint8_t* where_ptr, uint32_t count, const void* value);
@@ -2380,7 +2393,7 @@ Vector44Iter fn_0069A700(void* self, void* where_owner, uint8_t* where_ptr, cons
 
 // [0x006982D0] sub_006982D0 (186 bytes)
 namespace lift_006982D0 {
-// @name sub_006982D0
+// @name AVIIO::insertUniqueChecked
 // @summary Auto-lifted identical-shape clone of 0x004797D0 (Unknown::insertUniqueChecked_004797D0).
 namespace lift_004797D0 {
 // Known callee 0x004142E0: exception-object constructor (sub_004142E0), ecx = exc object, one stack arg = message.
@@ -2397,8 +2410,8 @@ extern void* mem_00924FE0;
 extern void* mem_00924FF4;
 extern void* mem_00925134;
 
-// @name Unknown::insertUniqueChecked_004797D0
-// @class Unknown
+// @name AVIIO::insertUniqueChecked
+// @class AVIIO
 // @summary Copies a std::string key, unique-inserts it into the tree at this+4 via ext_00478910, and throws (via ext_006A6DD2) if the key already existed; otherwise returns the insert result's aux field + 0x28.
 // @field Unknown +0x04 StringMapTree field_0x04
 
@@ -2479,6 +2492,7 @@ extern int mem_00924FE0;
 extern int mem_009D1278;
 
 // @name insertUniqueStringOrThrow_0069ABD0
+// @class ExprParser::ExpressionContainer
 // @summary Copies the string argument, inserts it into self's sorted-unique set, and when insertion fails and flag is set throws an exception built from the string and a global message.
 bool __thiscall fn_0069ABD0(void* self, const void* name, const void* src, uint8_t flag) {
     alignas(8) uint8_t value[28];   // temporary std::string (MSVC layout, 0x1C bytes)
@@ -2515,6 +2529,7 @@ namespace lift_0069E810 {
 extern void __cdecl ext_0069E750(void* dest, uint32_t count, const void* src);
 
 // @name UninitializedCopyN_0x50
+// @class Array0x50
 // @summary Fills count 0x50-byte elements at dest from src and returns the end pointer (dest + count*0x50).
 extern void* __stdcall sub_0069E810(void* dest, uint32_t count, const void* src)
 {
@@ -2724,8 +2739,7 @@ extern int mem_00B5BCD8;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertCStringIntoSortedVectorWithStaticKey_00693130
-// @class Unknown
+// @name InsertCStringIntoSortedVectorWithStaticKey_00693130
 // @summary Lazily initialises a static std::string key, then inserts a copy of the C string argument into the sorted vector at *self (throwing if already present, the asm passes a3 = true).
 // @field Unknown +0x00 void* field_0x00
 void fn_00693130(void* self, const char* name) {
@@ -2768,8 +2782,7 @@ extern int mem_00B5BCF8;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertCStringIntoSortedVectorWithStaticSourceOnce_006933F0
-// @class Unknown
+// @name InsertCStringIntoSortedVectorWithStaticSourceOnce_006933F0
 // @summary Lazily initializes a static source object once, then inserts a std::string built from a C string into the sorted vector referenced by self (throwing on duplicate).
 // @field Unknown +0x00 void* field_0x00
 void fn_006933F0(void* self, const char* a1) {
@@ -2809,8 +2822,7 @@ extern uint32_t mem_00B5BCE8;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
 
-// @name Unknown::InsertCStringIntoSortedVectorWithStaticErrorContext_00693290
-// @class Unknown
+// @name InsertCStringIntoSortedVectorWithStaticErrorContext_00693290
 // @summary Lazily initializes a static context object, builds a temporary std::string from the C-string argument, and inserts it into the sorted vector at self+0x00 (throwing on duplicate).
 // @field Unknown +0x00 void* field_0x00
 void fn_00693290(void* self, const char* text) {
@@ -2859,8 +2871,7 @@ extern int mem_00B5BCF0;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertCStringIntoSortedVectorWithStaticCtx_00693340
-// @class Unknown
+// @name InsertCStringIntoSortedVectorWithStaticCtx_00693340
 // @summary On first use, initializes a static context object at mem_00B5BCF0; then inserts a std::string built from name into the sorted vector at this+0x00 via ext_00475960 (a3 = true).
 // @field Unknown +0x00 void* field_0x00
 void fn_00693340(void* self, const char* name) {
@@ -2899,7 +2910,6 @@ extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
 // @name InsertCStringIntoSortedVectorStaticSource_006931E0
-// @class Unknown
 // @summary Lazily initializes a static object, then inserts a std::string built from a C string into the sorted vector held at self+0x00.
 // @field Unknown +0x00 void* field_0x00
 void fn_006931E0(void* self, const char* a1) {
@@ -2942,7 +2952,8 @@ inline void* guest_ptr(uint32_t addr) {
 
 } // namespace
 
-// @name Unknown::rebuildVectorAndSumFloats_00697730
+// @name NMData::EffectorWithMemoryData::rebuildVectorAndSumFloats_00697730
+// @class NMData::EffectorWithMemoryData
 // @summary Zeroes the float accumulator at +0x18, erases the whole [begin,end) range via ext_00596660, resizes the vector to the returned count via ext_004909E0, then sums every float element into +0x18 (also records begin at +0x14 and self at +0x10).
 // @field Unknown +0x04 uint32_t begin
 // @field Unknown +0x08 uint32_t end
@@ -2992,8 +3003,8 @@ namespace lift_0069A7B0 {
 // Known callee 0x0067FA00: Unknown::initFromGlobal_0067FA00 (Constructs the object: builds an std::string at +0x00, zeroes state words, and initializes the embedded sub-object at +0x54 from the global mem_00B599BC via assignFromOther.)
 extern void ext_0067FA00();
 
-// @name Unknown::initFromZeroedState_0069A7B0
-// @class Unknown
+// @name ExprParser::ExpressionContainerType::initFromZeroedState_0069A7B0
+// @class ExprParser::ExpressionContainerType
 // @summary Writes vtable-style pointers and zeroes state words at +0x0C..+0x24, then calls fn_0067FA00 on the sub-object at +0x28; returns self.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -3029,8 +3040,8 @@ namespace lift_006977E0 {
 // Known callee 0x00697730: Unknown::rebuildVectorAndSumFloats_00697730 (Zeroes the float accumulator at +0x18, erases the whole [begin,end) range via ext_00596660, resizes the vector to the returned count via ext_004909E0, then sums every float element into +0x18 (also records begin at +0x14 and self at +0x10).)
 extern void ext_00697730(void* self);
 
-// @name Unknown::initAndRebuildSum_006977E0
-// @class Unknown
+// @name NMData::EffectorWithMemoryData::initAndRebuildSum_006977E0
+// @class NMData::EffectorWithMemoryData
 // @summary Clears the begin/end/selfPtr/cursorStart fields, then calls ext_00697730 to rebuild the vector and sum its floats; returns this.
 // @field Unknown +0x04 uint32_t begin
 // @field Unknown +0x08 uint32_t end
@@ -3056,8 +3067,7 @@ void* fn_006977E0(void* self, uint32_t arg1, float arg2) {
 
 // [0x00695240] sub_00695240 (172 bytes)
 namespace lift_00695240 {
-// @name Unknown::twistMersenneState_00695240
-// @class Unknown
+// @name twistMersenneState_00695240
 // @summary MT19937 state regeneration: twists the 624-word state at this, then sets left=624 and next=this.
 // @field Unknown +0x000 uint32_t state[624]
 // @field Unknown +0x9C0 uint32_t next
@@ -3103,8 +3113,8 @@ namespace lift_00695390 {
 // Known callee 0x00695240: Unknown::twistMersenneState_00695240 (MT19937 state regeneration: twists the 624-word state at this, then sets left=624 and next=this.)
 extern void ext_00695240(void* self);
 
-// @name Unknown::seedMersenneState_00695390
-// @class Unknown
+// @name EvolveEngine::seedMersenneState_00695390
+// @class EvolveEngine
 // @summary Seeds the 624-word MT19937 state from a 32-bit seed, optionally sets a flag byte, clears a double and counter, then regenerates via twist.
 // @field Unknown +0x000 uint32_t state[624]
 // @field Unknown +0x9C8 double accumulator
@@ -3239,6 +3249,7 @@ extern uint8_t ext_0069B180(int8_t c);
 extern void ext_0069C330(void* self, char** cursor, uint8_t flag);
 
 // @name skipBalancedBrackets
+// @class ScriptParser
 // @summary Given *cursor at an opening bracket, advances the cursor past the matching close bracket (skipping double-quoted runs) and returns true; returns false if the bracket is unmatched or input ends first.
 bool fn_0069C400(void* self, char** cursor) {
     char* p = *cursor;
@@ -3278,7 +3289,7 @@ bool fn_0069C400(void* self, char** cursor) {
 
 // [0x00697290]
 namespace lift_00697290 {
-// @name sub_00697290
+// @name initPropertyContainers
 // @summary Constructor-style init: initializes two StringPairContainer and two PropertyManager sub-objects, zeroes three fields, and registers containers with managers.
 // @field Self +0x00 StringPairContainer field_0x00
 // @field Self +0x2C StringPairContainer field_0x2C
@@ -3365,8 +3376,8 @@ extern const char mem_0098C648[];
 extern const char mem_0098C638[];
 extern const char mem_0098C788[];
 
-// @name Unknown::checkVec4AgainstLimit
-// @class Unknown
+// @name ExprParser::Vector4Type::checkVec4AgainstLimit
+// @class ExprParser::Vector4Type
 // @summary For each of the four float components, calls checkRangeOrThrow(this[i], v[i], &limit, msg_i), where limit is the double stack argument (callee reads it through self).
 // @field Unknown +0x00 float field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -3448,6 +3459,7 @@ extern void ext_0065C660(void* self);
 extern void ext_0065F440(void* self);
 
 // @name ReleaseOwnedBuffers
+// @class ExprParser::ExpressionContainer
 // @summary Resets the owned ContainerBase, releases the entry and string-element buffers at +0x1C and +0x0C, then sets the final vtable pointers.
 // @field ReleaseOwnedBuffers +0x00 uint32_t field_0x00
 // @field ReleaseOwnedBuffers +0x04 uint32_t field_0x04
@@ -3562,7 +3574,7 @@ extern void (*mem_00924FE0)(void* self, const void* src);
 // Virtual slot 0x70 on the source element's embedded object: returns a pointer to the value.
 using VirtGetFn = void* (*)(void* self, void* outSlot, void* arg);
 
-// @name Unknown::uninitFillCopy_00699D50
+// @name uninitFillCopy_00699D50
 // @summary Copy-constructs `count` 0x2C-byte elements into dst, each copied from the same src element; on exception destroys the constructed prefix and rethrows.
 // @field Unknown +0x00 std::string field_0x00
 // @field Unknown +0x1c uint32_t field_0x1c
@@ -3677,8 +3689,7 @@ extern double ext_006A7250(double x);
 // .rdata double 1e-06
 extern const double mem_0098F398;
 
-// @name Unknown::computeOrthoTriple_00693FE0
-// @class Unknown
+// @name computeOrthoTriple_00693FE0
 // @summary Reads two floats (+0x00,+0x04) and two more (+0x08,+0x0C); writes three floats to out (sqrt-normalized pair with a near-zero fallback path).
 // @field Unknown +0x00 float field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -3727,7 +3738,8 @@ void __thiscall fn_00693FE0(void* self, float* out) {
 
 // [0x00699FA0]
 namespace lift_00699FA0 {
-// @name sub_00699FA0
+// @name ExprParser::Operators::FunctionN::copyItemsFromIndex
+// @class ExprParser::Operators::FunctionN
 // @summary Copies 8-byte polymorphic items from a vector of 0x2c-byte entries into a target vector when index >= minIdx
 // @field Class +0x08 uint32_t vec1_proxy
 // @field Class +0x0c uint8_t* vec1_begin
@@ -3868,7 +3880,7 @@ void* __thiscall fn_0069B6A0(void* self, const void* other) {
 
 // [0x00697210] sub_00697210 (121 bytes)
 namespace lift_00697210 {
-// @name sub_00697210
+// @name InitSubobjects
 // @summary Auto-lifted identical-shape clone of 0x0052F920 (InitSubobjects_0052F920).
 // Known callee 0x00493D90: AddCharacterDialog::vfunc_3 (thiscall, this = self+0xBC)
 extern void ext_004AEFF0(void* self);
@@ -3902,8 +3914,8 @@ extern void* ext_0069B6A0(void* self, const void* other);
 
 namespace lift_0069C150 {
 
-// @name Unknown::copyConstruct_0069C150
-// @class Unknown
+// @name Array0x50::copyConstruct_0069C150
+// @class Array0x50
 // @summary Copy-constructs a 0x50-byte aggregate containing two std::string members at +0x00 and +0x2C, a Vector44 at +0x1C, and two 32-bit fields at +0x48 and +0x4C; returns this.
 // @field Unknown +0x00 uint8_t[0x1C] field_0x00
 // @field Unknown +0x1C uint8_t[0x10] field_0x1C
@@ -3993,7 +4005,8 @@ static void call_vslot_0x78(void* obj, void* arg) {
     reinterpret_cast<void (*)(void*, void*)>(slot)(obj, arg);
 }
 
-// @name sub_00692F50
+// @name ValuePtrArrayObject::push
+// @class ExprParser::FunctionType<ValuePtrArrayObject, ValuePtr const &, ValuePtr const &, ValuePtrArrayObject::push>
 // @summary Copies an object handle pair via sub_004ECB40, appends it to the Vector8 at this+0x8, cleans up the temporary handle if non-null via vtable+0x78, and returns arg.
 // @field Unknown +0x08 void* field_0x08
 void* fn_00692F50(void* self, void* arg) {
@@ -4014,7 +4027,8 @@ void* fn_00692F50(void* self, void* arg) {
 
 // [0x0069C220]
 namespace lift_0069C220 {
-// @name sub_0069C220
+// @name Properties::AutoCompleteSupplier::AutoCompleteSupplier
+// @class Properties::AutoCompleteSupplier
 // @summary Initializes object fields from 15 stack arguments and zeroes internal array/vector members
 // @field Obj +0x00 uint32_t field_0x00
 // @field Obj +0x04 uint32_t field_0x04
@@ -4190,8 +4204,8 @@ extern void ext_00493D90(void* self);
 extern int mem_008B40D8;
 extern int mem_00925134;
 
-// @name Unknown::createNamedChildrenForDoubles_00695D40
-// @class Unknown
+// @name Interpreter::createNamedChildrenForDoubles_00695D40
+// @class Interpreter
 // @summary For each double in the self vector (+0x04..+0x08), creates a child named by `name` under arg and syncs the double into it; then destroys the temp and returns arg.
 // @field Unknown +0x04 void* field_0x04 (begin pointer of the double range)
 // @field Unknown +0x08 void* field_0x08 (end pointer of the double range)
@@ -4346,8 +4360,8 @@ extern void ext_006A3200(const uint8_t* data, uint32_t len, std::string* out, bo
 extern void* mem_00925134;
 extern void* mem_009250B0;
 
-// @name Unknown::encodeRangeBase64AppendDel_00698960
-// @class Unknown
+// @name ScriptParser::encodeRangeBase64AppendDel_00698960
+// @class ScriptParser
 // @summary Base64-encodes the byte range [begin,end) of this object into *out (no line wrapping), then appends a 0x7F character to *out.
 // @field Unknown +0x04 uint32_t begin
 // @field Unknown +0x08 uint32_t end
@@ -4373,8 +4387,7 @@ void fn_00698960(void* self, std::string* out) {
 
 // [0x006936D0] sub_006936D0 (324 bytes)
 namespace lift_006936D0 {
-// @name Unknown::rotateVec3ByQuat_006936D0
-// @class Unknown
+// @name rotateVec3ByQuat_006936D0
 // @summary Rotates the float[3] at the stack argument in place by the quaternion (q0,q1,q2,q3) at self: (q0^2-|v|^2)b + 2(v.b)v + 2*q0*(v x b), with v = (q1,q2,q3). Intermediates use long double and round to float at the same points as the original x87 code.
 // @field Unknown +0x00 float field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -4538,8 +4551,7 @@ namespace lift_006936A0 {
 // Known callee 0x0067BA20: Unknown::rotateVec3ByAxisAngle_0067BA20 (Builds a zeroed quaternion from (axis, angle) via Quat::setAxisAngle, then rotates the float[3] at self by it.)
 extern void ext_0067BA20(void* self, const float* axis, float angle);
 
-// @name Unknown::rotateVec3ByAxisAngleThunk_006936A0
-// @class Unknown
+// @name rotateVec3ByAxisAngleThunk_006936A0
 // @summary Forwards (axis, angle) to rotateVec3ByAxisAngle_0067BA20 on the same self, passing the angle as a float.
 void fn_006936A0(void* self, const float* axis, float angle) {
     ext_0067BA20(self, axis, angle);
@@ -4812,8 +4824,7 @@ void* fn_0069A590(void* self, const void* src) {
 
 // [0x00694C10]
 namespace lift_00694C10 {
-// @name Unknown::applyEulerRotation_00694C10
-// @class Unknown
+// @name applyEulerRotation_00694C10
 // @summary Normalizes Euler angles to [0, 2*pi) and applies rotation to the matrix.
 
 
@@ -5146,6 +5157,7 @@ void __thiscall fn_006944D0(void* self, void* src) {
 // [0x00697070]
 namespace lift_00697070 {
 // @name parseFourIntsAndUpdate
+// @class Acclaim2MotionIO
 // @summary Splits an input string, parses four integers into fields +0x04..+0x10, and calls sub_00696DD0.
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x08 int32_t field_0x08
@@ -5314,6 +5326,7 @@ extern uint32_t mem_00A9F428;
 extern uint32_t mem_00A9F430;
 
 // @name stringToExtendedChannelIndex
+// @class Acclaim2MotionIO
 // @summary Stores the string's length in *out_size and maps a string name to an index (0..11) via MSVCP80 std::string::operator==.
 uint32_t __cdecl sub_00696260(const void* str, uint32_t* out_size) {
     using StrSizeFn = uint32_t(__thiscall*)(const void*);
@@ -5397,6 +5410,7 @@ uint32_t sub_00696700(uint32_t index, uint8_t flag) {
 // [0x00696820]
 namespace lift_00696820 {
 // @name stringToPairedExtendedChannelIndex
+// @class Acclaim2CharacterIO
 // @summary Normalizes a channel name string, maps it to an extended channel index, and returns its paired index.
 
 extern void* (__thiscall* mem_00924FE0)(void* self, const void* other);
@@ -5776,8 +5790,7 @@ void* fn_00696E10(void* self) {
 
 // [0x00694D80]
 namespace lift_00694D80 {
-// @name Unknown::toEulerAngles_00694D80
-// @class Unknown
+// @name toEulerAngles_00694D80
 // @summary Converts a 2-vector pair (6 floats) into 3 Euler angles, returning true if gimbal-locked/collinear.
 // @field Unknown +0x04 float field_0x04
 // @field Unknown +0x08 float field_0x08
@@ -6034,6 +6047,7 @@ extern uintptr_t mem_0092501C;
 extern uintptr_t mem_0092506C;
 
 // @name formatErrorLine
+// @class ParseErrorException
 // @summary Formats a source line with a caret/marker at the current parse position.
 // @field Obj +0xa0 const char* field_0xa0
 // @field Obj +0xa4 const char* field_0xa4
@@ -6129,7 +6143,7 @@ extern void ext_006A6DD2(void* exc, const void* throwInfo);
 extern int mem_00A1A86C;
 
 // @name ParseGuard::checkCodeOrThrow
-// @class Unknown
+// @class ParseGuard
 // @summary Throws a ParseErrorException (code 8) when the object's flag at +0x90 is clear; otherwise accepts status codes 0x3C/0x50/0x12/0x13, returns arg1, and throws code 9 for any other value.
 // @field Unknown +0x90 uint8_t field_0x90
 uint32_t fn_0069B220(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
@@ -6154,6 +6168,7 @@ uint32_t fn_0069B220(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
 // [0x0069BD80]
 namespace lift_0069BD80 {
 // @name PatchJumpTarget_0069BD80
+// @class ControlFlowState
 // @summary Patches a jump instruction target at the back of the control-flow stack and emits a matching opcode.
 // @field Self +0x00 void* field_0x00
 // @field Self +0x04 void* field_0x04
@@ -6239,6 +6254,7 @@ void fn_0069BD80(void* self) {
 // [0x0069BBE0]
 namespace lift_0069BBE0 {
 // @name EmitTernaryBranch_0069BBE0
+// @class ScriptParser
 // @summary Pops a ternary '?' token from the control-flow stack and emits branch/jump opcodes for 0x14 or 0x18 contexts.
 // @field Self +0x00 void* field_0x00
 // @field Self +0x04 void* field_0x04
@@ -6352,7 +6368,8 @@ void fn_0069BBE0(void* self) {
 
 // [0x0069D540]
 namespace lift_0069D540 {
-// @name sub_0069D540
+// @name ScriptParser::resolveAndRegisterSymbol
+// @class ScriptParser
 // @summary Resolves a symbol component, appends it to internal vectors, and optionally registers it in a lookup table.
 // @field Unknown +0x04 void* field_0x4
 // @field Unknown +0x08 void* field_0x8
@@ -6634,6 +6651,7 @@ float* __cdecl fn_00696440(float* out, const float* mat, int order) {
 // [0x0069BE90]
 namespace lift_0069BE90 {
 // @name EmitContinueOrBreakJump_0069BE90
+// @class ScriptParser
 // @summary Emits a jump opcode (0x17) and patches pending 0x17/0x15 control-flow targets on the bytecode and control-flow stacks.
 // @field Self +0x00 void* field_0x00
 // @field Self +0x04 void* field_0x04
@@ -6996,8 +7014,8 @@ extern int mem_00925134;
 // Global value forwarded as Vec8Val::words[1]
 extern uint32_t mem_00B599BC;
 
-// @name Unknown::assignRecordsAndSyncVec8
-// @class Unknown
+// @name ScriptParser::assignRecordsAndSyncVec8
+// @class ScriptParser
 // @summary Copies a string and a record vector from src, resizes the 8-byte-element vector at +0x18 to the record count, then stores each record's +0x20 value into the vector element selected by its +0x1C index.
 // @field Unknown +0x0C uint8_t* field_0x0C
 // @field Unknown +0x10 uint8_t* field_0x10
@@ -7164,8 +7182,7 @@ namespace lift_00694A70 {
 extern void ext_00695F90(float a0, float a1, float a2, float order, float* out_matrix);
 extern int mem_0092F678;
 
-// @name Unknown::buildEulerMatrix_00694A70
-// @class Unknown
+// @name buildEulerMatrix_00694A70
 // @summary Converts a 3-float angle vector and a signed-int order word into a 3x3 matrix at self, and stores the raw order word at +0x1C.
 // @field Unknown +0x00 float field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -7206,8 +7223,8 @@ void fn_00694A70(void* self, int32_t order_bits, const float* angles) {
 
 // [0x00694FB0]
 namespace lift_00694FB0 {
-// @name Unknown::buildEulerMatrixFromChannel_00694FB0
-// @class Unknown
+// @name Acclaim2CharacterIO::buildEulerMatrixFromChannel_00694FB0
+// @class Acclaim2CharacterIO
 // @summary Maps a channel name string to an Euler order, zero-pads missing angle components, and builds a 3x3 matrix.
 
 
@@ -7276,7 +7293,7 @@ uint32_t elementsBetween(const uint8_t* first, const uint8_t* last) {
 } // namespace
 
 // @name Unknown vector insert-n (InsertCountCopies, 44-byte elements)
-// @class Unknown
+// @class Vector44
 // @summary Inserts count copies of a 0x2C-byte element (copy of *value) at pos in the vector at self (begin +0x04, end +0x08, capacity end +0x0C); reallocates on growth and throws if the size would exceed the maximum.
 // @field Unknown +0x04 uint8_t* field_0x04
 // @field Unknown +0x08 uint8_t* field_0x08
@@ -7377,8 +7394,8 @@ void __cdecl ext_0069E600(void* begin, void* end, const void* src);
 std::uint32_t __cdecl ext_0069E7E0(void* begin, void* end, void* dst);
 void __thiscall ext_00673420(void* obj);
 
-// @name Unknown::insertCopiesOf80ByteElement
-// @class Unknown
+// @name Array0x50::insertCopiesOf80ByteElement
+// @class Array0x50
 // @summary Inserts `count` copies of the 0x50-byte element at *value before pos in a begin/end/cap vector, reallocating with geometric growth when capacity is short; throws if the result would exceed max size.
 // @field Unknown +0x04 std::uint8_t* begin
 // @field Unknown +0x08 std::uint8_t* end
@@ -7472,8 +7489,8 @@ void __thiscall fn_0069E880(void* self, [[maybe_unused]] std::uint32_t hiddenArg
 
 // [0x0069EB70]
 namespace lift_0069EB70 {
-// @name Unknown::insertOneAndGetIterator_0069EB70
-// @class Unknown
+// @name Array0x50::insertOneAndGetIterator_0069EB70
+// @class Array0x50
 // @summary Inserts one 0x50-byte element at pos (validated against owner) and writes {self, iterator} to out.
 // @field Unknown +0x04 uint8_t* begin
 // @field Unknown +0x08 uint8_t* end
@@ -7547,7 +7564,7 @@ void fn_0069EB70(void* self, void* out, void* owner, uint8_t* pos, const void* v
 // [0x0069D750]
 namespace lift_0069D750 {
 // @name resolveDottedSymbol_0069D750
-// @class Unknown
+// @class ScriptParser
 // @summary Scans an identifier (optionally followed by a dotted segment) at *cursor, looks up the leading identifier, and either maps the dotted tail via ext_0069D540, registers a leaf entry, or resolves the full path through the global resolver (throwing ParseErrorException when unresolved) and records it in the symbol vectors.
 // @field Unknown +0x04 void* field_0x4
 // @field Unknown +0x08 void* field_0x8
@@ -7690,8 +7707,8 @@ uint32_t __thiscall fn_0069D750(void* self, char** cursor, uint32_t arg2, uint32
 
 // [0x0069B9E0]
 namespace lift_0069B9E0 {
-// @name Unknown::processTailElement_0069B9E0
-// @class Unknown
+// @name ScriptParser::processTailElement_0069B9E0
+// @class ScriptParser
 // @summary Processes the last element of the secondary vector when the primary vector's last element maps to type 0x11, cloning/updating it and appending a tagged 8-byte entry to the primary vector.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x08 void* field_0x08
@@ -7834,8 +7851,7 @@ extern void* ext_006862C0(void* self, void* arg1, void* arg2, void* arg3);
 // IAT slot MSVCP80 std::basic_string<char>::operator=(const string&); called through the slot.
 extern int mem_00924FDC;
 
-// @name Unknown::resolveAndInsert_0069B800
-// @class Unknown
+// @name resolveAndInsert_0069B800
 // @summary Returns null unless +0x14 is set; looks up arg1 via +0x18 (or allocates a 0x90-byte object on miss), initializes the element with arg2/arg3/arg4, assigns arg4 to its +0x6C string, pushes the element into the +0x14 vector and, on the lookup-hit path, also erases it from the +0x18 vector; returns the element.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x18 void* field_0x18
@@ -8529,8 +8545,8 @@ void fn_00694520(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
 
 // [0x0069C760]
 namespace lift_0069C760 {
-// @name Unknown::serializeBase64_0069C760
-// @class Unknown
+// @name ScriptParser::serializeBase64_0069C760
+// @class ScriptParser
 // @summary Serializes multiple internal vectors and state into a byte buffer, base64-encodes it into out, and appends 0x7F.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x08 void* field_0x08
@@ -8645,8 +8661,8 @@ void __thiscall fn_0069C760(void* self, void* out) {
 
 // [0x00698390]
 namespace lift_00698390 {
-// @name Unknown::loadStringPairs_00698390
-// @class Unknown
+// @name AVIIO::loadStringPairs_00698390
+// @class AVIIO
 // @summary Loads string pairs from a resource/file if the 56-byte vector at self is empty, returning true on success or false on exception.
 // @field Unknown +0x4 void* field_0x04
 // @field Unknown +0x8 void* field_0x08
@@ -8826,8 +8842,7 @@ bool __thiscall fn_00698390(void* self, int arg1) {
 
 // [0x00697340]
 namespace lift_00697340 {
-// @name Unknown::reconcileAndDispatch_00697340
-// @class Unknown
+// @name reconcileAndDispatch_00697340
 // @summary Clears and updates two binding lists at +0x58 and +0xd4, then matches items between +0x0c and +0x38 and dispatches matching pairs via +0xd4 vtable slot 1.
 // @field Unknown +0x0c uint32_t* field_0x0c
 // @field Unknown +0x10 uint32_t* field_0x10
@@ -8963,8 +8978,8 @@ uint8_t __thiscall fn_00697340(void* self, uint32_t arg1, uint32_t arg2, uint8_t
 
 // [0x0069CBD0]
 namespace lift_0069CBD0 {
-// @name Unknown::deserializeFromBase64
-// @class Unknown
+// @name ExprParser::SingleVariableContainer::deserializeFromBase64
+// @class ExprParser::SingleVariableContainer
 // @summary Decodes a base64-encoded binary stream and populates child objects, string table, lookup entries, and pairs.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x08 void* field_0x08
@@ -9509,6 +9524,7 @@ extern int mem_00924FDC; // MSVCP80 std::basic_string<char>::operator=(const std
 using StringAssignFn = void*(__thiscall*)(void* self, const void* src);
 
 // @name call00680C10WithOptionalGuardAndCopyString
+// @class ExprParser::ExpressionContainerType
 // @summary Ensures a guard object via ext_006609B0/ext_006601E0 if ext_00660280 returns 0, invokes ext_00680C10 on self+0x28, and optionally copies the resulting string to arg2.
 // @field Unknown +0x28 uint8_t[0x1C] field_0x28
 void __thiscall fn_00699720(void* self, uint32_t arg1, void* arg2) {
@@ -9533,6 +9549,7 @@ void __thiscall fn_00699720(void* self, uint32_t arg1, void* arg2) {
 // [0x0069DDB0]
 namespace lift_0069DDB0 {
 // @name parseParameterList_0069DDB0
+// @class ScriptParser
 // @summary Parses a comma-separated parameter list (with optional type, name, and default value) into a target collection.
 // @field Target +0x1C uint8_t[] field_0x1C (parameter vector/set)
 

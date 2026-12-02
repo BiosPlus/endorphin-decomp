@@ -8,10 +8,12 @@
 // Recovered field layout for BvhImporter:
 namespace lifted_layout {
 struct BvhImporter_Fields {
+    // +0x4   void*                    field_0x04  (evidence: 0x0056F150)
     // +0x5C  float[3]                 unitScaleContext  (evidence: 0x0056F240)
-    // +0x414 void*                    field_0x414  (evidence: 0x0056FAA0) // CONFLICT: multiple definitions at +0x414
+    // +0x414 void*                    field_0x414  (evidence: 0x00553780, 0x0056FAA0) // CONFLICT: multiple definitions at +0x414
     // +0x414 void*                    owner  (evidence: 0x0056F240) // CONFLICT: multiple definitions at +0x414
-    // +0x420 uint32_t                 transformIndex  (evidence: 0x0056F240)
+    // +0x420 uint32_t                 field_0x420  (evidence: 0x00554F40) // CONFLICT: multiple definitions at +0x420
+    // +0x420 uint32_t                 transformIndex  (evidence: 0x0056F240) // CONFLICT: multiple definitions at +0x420
     // +0x424 void*                    field_0x424  (evidence: 0x0056FAA0)
     // +0x46C void*                    vec_proxy  (evidence: 0x0056FAA0)
     // +0x470 void**                   vec_first  (evidence: 0x0056FAA0)

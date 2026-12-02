@@ -10,7 +10,7 @@
 // Recovered field layout for Geometry::SphereType:
 namespace lifted_layout {
 struct Geometry_SphereType_Fields {
-    // +0x4   int32_t                  field_0x04  (evidence: 0x005B4CD0)
-    // +0x8   int32_t                  field_0x08  (evidence: 0x005B4CD0)
+    // +0x68  float                    field_0x68  (evidence: 0x00647BF0)
+    // +0xA4  void*                    field_0xA4  (evidence: 0x00647BF0)
 };
 } // namespace lifted_layout

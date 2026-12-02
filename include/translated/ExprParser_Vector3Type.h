@@ -12,8 +12,20 @@ namespace lifted_layout {
 struct ExprParser_Vector3Type_Fields {
     // +0x0   float* data (first dword of the destination object is a float* buffer; conflicts with base vtable slot at +0x0)  (evidence: 0x00671A00) // CONFLICT: multiple definitions at +0x0
     // +0x0   float*                   data  (evidence: 0x0066B560, 0x0066B6E0, 0x006719C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   float                    field_0x00  (evidence: 0x0067C640) // CONFLICT: multiple definitions at +0x0
+    // +0x0   float*                   field_0x00  (evidence: 0x0066B680, 0x0066B6B0, 0x006719C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x004B70B0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x006719C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    freeHead  (evidence: 0x006715C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* vtable (unverified; no direct field access in this function)  (evidence: 0x0066B5D0, 0x006719C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x0066B530, 0x0066B5A0, 0x0066B5F0, 0x0066D0C0, 0x006719C0) // CONFLICT: multiple definitions at +0x0
-    // +0x8   void*                    field_0x08  (evidence: 0x006719C0, 0x006719E0)
+    // +0x4   float                    field_0x04  (evidence: 0x0067C640) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x004B70B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x006715C0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0066B620, 0x0066B680, 0x0066B6B0, 0x0066D0E0, 0x0066D120, 0x006719C0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   float                    field_0x08  (evidence: 0x0067C640) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x006719C0, 0x006719E0) // CONFLICT: multiple definitions at +0x8
+    // +0x14  CriticalSectionLock      lock  (evidence: 0x006715C0)
+    // +0x1C  std::string              field_0x1c  (evidence: 0x004B70B0)
 };
 } // namespace lifted_layout

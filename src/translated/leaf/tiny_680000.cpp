@@ -30,7 +30,7 @@ void* fn_00682ED0(void* self) {
 #include <string>
 
 // [0x00682990] sub_00682990 (9 bytes)
-// @name sub_00682990
+// @name thisAdjustor_0x6C_mem_00924FDC
 // @summary This-adjustor thunk: adjusts `this` by +0x6C and forwards through mem_00924FDC.
 extern "C" void __fastcall fn_00682990(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -39,7 +39,7 @@ extern "C" void __fastcall fn_00682990(void* self) {
 }
 
 // [0x00682E00] sub_00682E00 (9 bytes)
-// @name sub_00682E00
+// @name thisAdjustor_0x50_mem_00924FDC
 // @summary This-adjustor thunk: adjusts `this` by +0x50 and forwards through mem_00924FDC.
 extern "C" void __fastcall fn_00682E00(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -48,14 +48,14 @@ extern "C" void __fastcall fn_00682E00(void* self) {
 }
 
 // [0x006830F0] sub_006830F0 (8 bytes)
-// @name sub_006830F0
+// @name thisAdjustor_0x4_DestroyObject
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_00682FD0.
 extern "C" void __fastcall fn_006830F0(void* self) {
     ext_00682FD0(static_cast<char*>(self) + 0x4);
 }
 
 // [0x00687210] sub_00687210 (9 bytes)
-// @name sub_00687210
+// @name thisAdjustor_0x8_mem_00924FF4
 // @summary This-adjustor thunk: adjusts `this` by +0x8 and forwards through mem_00924FF4.
 extern "C" void __fastcall fn_00687210(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -64,7 +64,7 @@ extern "C" void __fastcall fn_00687210(void* self) {
 }
 
 // [0x00687220] sub_00687220 (9 bytes)
-// @name sub_00687220
+// @name thisAdjustor_0x10_mem_00924FF4
 // @summary This-adjustor thunk: adjusts `this` by +0x10 and forwards through mem_00924FF4.
 extern "C" void __fastcall fn_00687220(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -73,7 +73,7 @@ extern "C" void __fastcall fn_00687220(void* self) {
 }
 
 // [0x0068BBF0] sub_0068BBF0 (8 bytes)
-// @name sub_0068BBF0
+// @name thisAdjustor_0x10
 // @summary This-adjustor thunk: adjusts `this` by +0x10 and tail-calls sub_00508680.
 extern "C" void __fastcall fn_0068BBF0(void* self) {
     ext_00508680(static_cast<char*>(self) + 0x10);
@@ -108,10 +108,11 @@ void* fn_00687250(void* self) {
 
 // [0x00681FE0] sub_00681FE0 (17 bytes)
 namespace lift_00681FE0 {
-// @name sub_00681FE0
+// @name XMLDocumentLoader::initVtableAndZeroFields
 // @summary Auto-lifted identical-shape clone of 0x005B1830 (initVtableAndZeroFields_005B1830).
 namespace lift_005B1830 {
-// @name initVtableAndZeroFields_005B1830
+// @name XMLDocumentLoader::initVtableAndZeroFields
+// @class XMLDocumentLoader
 // @summary Thiscall initializer: stores the vtable address 0x0095F83C at [this+0], zeroes [this+4] and [this+8], and returns this.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -127,7 +128,7 @@ void* fn_00681FE0(void* self) {
 
 // [0x00682DE0] sub_00682DE0 (19 bytes)
 namespace lift_00682DE0 {
-// @name sub_00682DE0
+// @name descriptiveName_0041C710 (delegateToChildVirtual19)
 // @summary Auto-lifted identical-shape clone of 0x0041C710 (descriptiveName_0041C710 (delegateToChildVirtual19)).
 namespace lift_0041C710 {
 // @name descriptiveName_0041C710 (delegateToChildVirtual19)
@@ -158,13 +159,13 @@ uint8_t fn_00682DE0(void* self) {
 
 // [0x0068EE60] sub_0068EE60 (23 bytes)
 namespace lift_0068EE60 {
-// @name sub_0068EE60
+// @name GetRecordByIndex
 // @summary Auto-lifted identical-shape clone of 0x004CE810 (Unknown::GetRecordByIndex).
 namespace lift_004CE810 {
 // Table of 28-byte records at 0x00AE5290.
 extern uint8_t mem_00B5AE40[];
 
-// @name Unknown::GetRecordByIndex
+// @name GetRecordByIndex
 // @summary Returns the address of record `index` in the 28-byte-stride table at 0x00AE5290 (stdcall, ret 4).
 // (no @class / @field: the function touches no struct fields)
 void* __stdcall fn_0068EE60(uint32_t index) {
@@ -204,7 +205,8 @@ void __thiscall sub_006872A0(uint8_t* self, uint8_t val, uint8_t* out, uint32_t 
 
 // [0x00687230] sub_00687230 (30 bytes)
 namespace lift_00687230 {
-// @name conditionalSetFlagB0IfModeNot19Or20
+// @name VirtualSlot9Thunk
+// @class Object (unidentified; receiver is passed in ecx)
 // @summary If the pointer at +0xA8 is non-null and the mode at +0x48 is neither 0x13 nor 0x14, sets the byte at +0xB0 to 1.
 // @field Unknown +0x48 int32 field_0x48
 // @field Unknown +0xA8 int32 field_0xA8
@@ -223,11 +225,10 @@ void fn_00687230(void* self) {
 
 // [0x006872C0] sub_006872C0 (10 bytes)
 namespace lift_006872C0 {
-// @name sub_006872C0
+// @name ReadF8ObjectByte12C
 // @summary Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).
 namespace lift_0046F910 {
-// @name Unknown::ReadF8ObjectByte12C
-// @class Unknown
+// @name ReadF8ObjectByte12C
 // @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
@@ -240,11 +241,10 @@ uint8_t fn_006872C0(void* self) {
 
 // [0x006872D0] sub_006872D0 (10 bytes)
 namespace lift_006872D0 {
-// @name sub_006872D0
+// @name ReadF8ObjectByte12C
 // @summary Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).
 namespace lift_0046F910 {
-// @name Unknown::ReadF8ObjectByte12C
-// @class Unknown
+// @name ReadF8ObjectByte12C
 // @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
@@ -273,7 +273,7 @@ void fn_00687260(void* self, const std::string* src, std::string* dst, uint32_t 
 
 // [0x0068B7E0] sub_0068B7E0 (9 bytes)
 namespace lift_0068B7E0 {
-// @name sub_0068B7E0
+// @name OglRenderer::vfunc_115
 // @summary Auto-lifted identical-shape clone of 0x005356F0 (OglRenderer::vfunc_115).
 namespace lift_005356F0 {
 extern void ext_0068AE30(void* self);

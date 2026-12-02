@@ -8,7 +8,9 @@
 // Recovered field layout for Dispatch:
 namespace lifted_layout {
 struct Dispatch_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x00462E50)
+    // +0x0   void**                   vtable  (evidence: 0x0042FDD0)
+    // +0x4   void*                    field_0x04  (evidence: 0x00401940, 0x00462E50)
+    // +0x8   void*                    field_0x08  (evidence: 0x0041C6B0)
     // +0xC   void*                    field_0x0C  (evidence: 0x00462E50)
 };
 } // namespace lifted_layout

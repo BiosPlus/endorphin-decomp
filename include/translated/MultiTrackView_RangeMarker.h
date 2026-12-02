@@ -10,8 +10,11 @@
 // Recovered field layout for MultiTrackView::RangeMarker:
 namespace lifted_layout {
 struct MultiTrackView_RangeMarker_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x00441D40)
+    // +0x0   void*                    vptr  (evidence: 0x00441C80) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00441D40) // CONFLICT: multiple definitions at +0x0
     // +0x48  void*                    field_0x48  (evidence: 0x00441D40)
     // +0x70  void*                    field_0x70  (evidence: 0x00441D40)
+    // +0x8C  uint8_t                  field_0x8c  (evidence: 0x00441C80)
+    // +0x8D  uint8_t                  field_0x8d  (evidence: 0x00441C80)
 };
 } // namespace lifted_layout

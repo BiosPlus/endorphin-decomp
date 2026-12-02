@@ -8,17 +8,21 @@
 // Recovered field layout for XSIImporter:
 namespace lifted_layout {
 struct XSIImporter_Fields {
+    // +0x4   CSIBCString              field_0x04  (evidence: 0x00563520)
     // +0x5C  uint8_t[1]               field_0x5c  (evidence: 0x005647F0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  UnitConverter            unit_converter  (evidence: 0x00564A00) // CONFLICT: multiple definitions at +0x5C
+    // +0x70  uint8_t                  field_0x70  (evidence: 0x00563FE0)
+    // +0xAC  std::string              modelName  (evidence: 0x00564E60)
+    // +0xC8  uint8_t                  field_0xc8  (evidence: 0x00563FE0)
     // +0x414 uint32_t                 field_0x414  (evidence: 0x00565BF0) // CONFLICT: multiple definitions at +0x414
     // +0x414 uint8_t*                 field_0x414  (evidence: 0x00566CE0) // CONFLICT: multiple definitions at +0x414
     // +0x418 void*                    object_registry  (evidence: 0x00564A00)
     // +0x420 int32_t                  current_frame_index  (evidence: 0x00564A00) // CONFLICT: multiple definitions at +0x420
-    // +0x420 uint32_t                 field_0x420  (evidence: 0x005647F0) // CONFLICT: multiple definitions at +0x420
+    // +0x420 uint32_t                 field_0x420  (evidence: 0x00563FE0, 0x005647F0) // CONFLICT: multiple definitions at +0x420
     // +0x420 void*                    field_0x420  (evidence: 0x00565350) // CONFLICT: multiple definitions at +0x420
     // +0x424 void*                    field_0x424  (evidence: 0x00565350)
     // +0x474 float                    currentFrame  (evidence: 0x00565350) // CONFLICT: multiple definitions at +0x474
     // +0x474 float                    current_frame_time  (evidence: 0x00564A00) // CONFLICT: multiple definitions at +0x474
-    // +0x494 void*                    scene  (evidence: 0x00565350)
+    // +0x494 void*                    scene  (evidence: 0x00564E60, 0x00565350)
 };
 } // namespace lifted_layout

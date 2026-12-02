@@ -8,6 +8,33 @@
 // Recovered field layout for NodeConverter:
 namespace lifted_layout {
 struct NodeConverter_Fields {
+    // +0x0   uint8_t[0x1C] str0 (MSVC std::string; assigned from arg and read via c_str)  (evidence: 0x005535B0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x0056B850) // CONFLICT: multiple definitions at +0x0
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0056B5D0)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x0056B5D0)
+    // +0x10  float                    field_0x10  (evidence: 0x00554D00) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0056B5D0) // CONFLICT: multiple definitions at +0x10
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0056B5D0)
+    // +0x1C  DWORD field_0x1C (receives the scratch buffer length after appendFormat)  (evidence: 0x005535B0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x0056B5D0) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  float                    field_0x20  (evidence: 0x00554D60) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x0056B5D0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  std::string              name  (evidence: 0x00553520) // CONFLICT: multiple definitions at +0x20
+    // +0x24  float                    field_0x24  (evidence: 0x00554D00, 0x0056B5D0)
+    // +0x28  float                    field_0x28  (evidence: 0x0056B5D0)
+    // +0x2C  float                    field_0x2C  (evidence: 0x0056B5D0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  int32_t                  field_0x2c  (evidence: 0x00553290) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint32_t                 mode  (evidence: 0x005530F0) // CONFLICT: multiple definitions at +0x2C
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x0056B5D0)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x0056B5D0)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x0056B5D0)
+    // +0x3C  std::string              field_0x3C  (evidence: 0x0056B5D0) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  uint32_t                 field_0x3C  (evidence: 0x00553520) // CONFLICT: multiple definitions at +0x3C
+    // +0x58  std::string              field_0x58  (evidence: 0x0056B5D0)
+    // +0x78  uint32_t                 field_0x78  (evidence: 0x0056B5D0)
+    // +0x7C  uint32_t                 field_0x7C  (evidence: 0x0056B5D0)
+    // +0x80  uint32_t                 field_0x80  (evidence: 0x0056B5D0)
+    // +0x168 Vec8Header               field_0x168  (evidence: 0x0056C730)
     // +0x16C uint8_t                  unitConverter  (evidence: 0x0056CE30, 0x0056D3B0)
     // +0x420 uint32_t                 field_0x420  (evidence: 0x0056D170) // CONFLICT: multiple definitions at +0x420
     // +0x420 uint32_t                 frameIndex  (evidence: 0x0056CE30, 0x0056D3B0) // CONFLICT: multiple definitions at +0x420

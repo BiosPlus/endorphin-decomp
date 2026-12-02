@@ -10,13 +10,19 @@
 // Recovered field layout for NMData::EffectorData:
 namespace lifted_layout {
 struct NMData_EffectorData_Fields {
+    // +0x0   uint32_t                 vptr  (evidence: 0x00602F70)
     // +0x4   std::string              field_0x04  (evidence: 0x0060C5A0)
     // +0x20  std::string              field_0x20  (evidence: 0x0060C5A0, 0x0060CDE0)
+    // +0x2C  float                    field_0x2c  (evidence: 0x00602F70)
+    // +0x30  float                    field_0x30  (evidence: 0x00602F70)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x00602F70)
+    // +0x38  uint8_t                  field_0x38[0x11]  (evidence: 0x00602F70)
     // +0x3C  uint32_t                 field_0x3c  (evidence: 0x0060CDE0)
     // +0x40  void*                    field_0x40  (evidence: 0x0060CDE0)
     // +0x44  uint32_t                 field_0x44  (evidence: 0x0060BCF0, 0x0060BDF0, 0x0060C5A0, 0x0060C640)
     // +0x48  float                    field_0x48  (evidence: 0x0060BCF0, 0x0060C5A0, 0x0060C640)
-    // +0x4C  float                    field_0x4c  (evidence: 0x0060BCF0, 0x0060C5A0, 0x0060C640)
+    // +0x4C  float                    field_0x4c  (evidence: 0x0060BCF0, 0x0060C5A0, 0x0060C640) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  uint8_t                  field_0x4c[0x11]  (evidence: 0x00602F70) // CONFLICT: multiple definitions at +0x4C
     // +0x50  float                    field_0x50  (evidence: 0x0060BCF0, 0x0060C5A0, 0x0060C640)
     // +0x54  float                    field_0x54  (evidence: 0x0060BCF0, 0x0060C5A0, 0x0060C640)
     // +0x58  uint8_t                  field_0x58  (evidence: 0x0060BCF0, 0x0060C5A0, 0x0060C640)

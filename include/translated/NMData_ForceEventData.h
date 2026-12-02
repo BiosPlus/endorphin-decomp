@@ -16,9 +16,12 @@ struct NMData_ForceEventData_Fields {
     // +0x0   uint32_t                 vtable_0x00  (evidence: 0x004C68B0) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    TransformInterface_vptr  (evidence: 0x004C6BF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void**                   TransformInterface_vptr  (evidence: 0x004C4F30, 0x004C4FA0, 0x004C52B0, 0x004C5350, 0x004C65C0, 0x004C6E60) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void**                   begin  (evidence: 0x004C6250) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x004C6D70) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    subObject  (evidence: 0x004C5120) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_0x04  (evidence: 0x004C68B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_4  (evidence: 0x004C6780) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void**                   end  (evidence: 0x004C6250) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtable_0x08  (evidence: 0x004C68B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtable_8  (evidence: 0x004C6780) // CONFLICT: multiple definitions at +0x8
     // +0xC   void*                    Updateable_vptr  (evidence: 0x004C6BF0) // CONFLICT: multiple definitions at +0xC
@@ -27,6 +30,8 @@ struct NMData_ForceEventData_Fields {
     // +0xC   Updateable               updateable  (evidence: 0x004C63F0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vtable_0x0c  (evidence: 0x004C68B0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vtable_c  (evidence: 0x004C6780) // CONFLICT: multiple definitions at +0xC
+    // +0x10  void*                    field_0x10  (evidence: 0x004C6250)
+    // +0x14  float                    field_0x14  (evidence: 0x004C6E30)
     // +0x150 uint32_t                 vtable_0x150  (evidence: 0x004C68B0) // CONFLICT: multiple definitions at +0x150
     // +0x150 uint32_t                 vtable_150  (evidence: 0x004C6780) // CONFLICT: multiple definitions at +0x150
     // +0x154 uint32_t                 vtable_0x154  (evidence: 0x004C68B0) // CONFLICT: multiple definitions at +0x154

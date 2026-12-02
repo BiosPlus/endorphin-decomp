@@ -41,7 +41,7 @@ extern "C" void* __fastcall fn_006F24C0(void* self, int edx_unused, unsigned int
 #include <cstdint>
 
 // [0x006F7260] sub_006F7260 (30 bytes)
-// @name sub_006F7260
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_006F7280 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006F7260(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -53,35 +53,36 @@ extern "C" void* __fastcall fn_006F7260(void* self, int edx_unused, unsigned int
 }
 
 // [0x006F7550] sub_006F7550 (16 bytes)
-// @name sub_006F7550
+// @name getField_0x198
 // @summary Getter returning int32_t field at offset +0x198.
 extern "C" int32_t __fastcall fn_006F7550(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x198));
 }
 
 // [0x006F76E0] sub_006F76E0 (16 bytes)
-// @name sub_006F76E0
+// @name getField_0x8AE8
 // @summary Getter returning int32_t field at offset +0x8AE8.
 extern "C" int32_t __fastcall fn_006F76E0(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x8AE8));
 }
 
 // [0x006F76F0] sub_006F76F0 (16 bytes)
-// @name sub_006F76F0
+// @name getField_0x8AEC
 // @summary Getter returning int32_t field at offset +0x8AEC.
 extern "C" int32_t __fastcall fn_006F76F0(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x8AEC));
 }
 
 // [0x006F7900] sub_006F7900 (8 bytes)
-// @name sub_006F7900
+// @name FbxImporter::thisAdjustor_0x4_thunk_detachAndRelease
+// @class FbxImporter
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_006B9D70.
 extern "C" void __fastcall fn_006F7900(void* self) {
     ext_006B9D70(static_cast<char*>(self) + 0x4);
 }
 
 // [0x006F79E0] sub_006F79E0 (8 bytes)
-// @name sub_006F79E0
+// @name vcallSlot_0x5BC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5BC.
 extern "C" void __fastcall fn_006F79E0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -91,7 +92,7 @@ extern "C" void __fastcall fn_006F79E0(void* self) {
 }
 
 // [0x006F79F0] sub_006F79F0 (8 bytes)
-// @name sub_006F79F0
+// @name vcallSlot_0x59C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x59C.
 extern "C" void __fastcall fn_006F79F0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -101,7 +102,7 @@ extern "C" void __fastcall fn_006F79F0(void* self) {
 }
 
 // [0x006F7A00] sub_006F7A00 (8 bytes)
-// @name sub_006F7A00
+// @name vcallSlot_0x57C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x57C.
 extern "C" void __fastcall fn_006F7A00(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -111,7 +112,7 @@ extern "C" void __fastcall fn_006F7A00(void* self) {
 }
 
 // [0x006F7A10] sub_006F7A10 (8 bytes)
-// @name sub_006F7A10
+// @name vcallSlot_0x55C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x55C.
 extern "C" void __fastcall fn_006F7A10(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -121,7 +122,7 @@ extern "C" void __fastcall fn_006F7A10(void* self) {
 }
 
 // [0x006F7A20] sub_006F7A20 (8 bytes)
-// @name sub_006F7A20
+// @name vcallSlot_0x53C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x53C.
 extern "C" void __fastcall fn_006F7A20(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -131,7 +132,7 @@ extern "C" void __fastcall fn_006F7A20(void* self) {
 }
 
 // [0x006F7A30] sub_006F7A30 (8 bytes)
-// @name sub_006F7A30
+// @name vcallSlot_0x51C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x51C.
 extern "C" void __fastcall fn_006F7A30(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -141,7 +142,7 @@ extern "C" void __fastcall fn_006F7A30(void* self) {
 }
 
 // [0x006F7A40] sub_006F7A40 (8 bytes)
-// @name sub_006F7A40
+// @name vcallSlot_0x4FC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4FC.
 extern "C" void __fastcall fn_006F7A40(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -151,7 +152,7 @@ extern "C" void __fastcall fn_006F7A40(void* self) {
 }
 
 // [0x006F7A50] sub_006F7A50 (8 bytes)
-// @name sub_006F7A50
+// @name vcallSlot_0x4DC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4DC.
 extern "C" void __fastcall fn_006F7A50(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -161,7 +162,7 @@ extern "C" void __fastcall fn_006F7A50(void* self) {
 }
 
 // [0x006F7A60] sub_006F7A60 (8 bytes)
-// @name sub_006F7A60
+// @name vcallSlot_0x4BC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4BC.
 extern "C" void __fastcall fn_006F7A60(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -171,7 +172,7 @@ extern "C" void __fastcall fn_006F7A60(void* self) {
 }
 
 // [0x006F7A70] sub_006F7A70 (8 bytes)
-// @name sub_006F7A70
+// @name vcallSlot_0x49C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x49C.
 extern "C" void __fastcall fn_006F7A70(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -181,7 +182,7 @@ extern "C" void __fastcall fn_006F7A70(void* self) {
 }
 
 // [0x006F7A80] sub_006F7A80 (8 bytes)
-// @name sub_006F7A80
+// @name vcallSlot_0x47C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x47C.
 extern "C" void __fastcall fn_006F7A80(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -191,7 +192,7 @@ extern "C" void __fastcall fn_006F7A80(void* self) {
 }
 
 // [0x006F7A90] sub_006F7A90 (8 bytes)
-// @name sub_006F7A90
+// @name vcallSlot_0x45C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x45C.
 extern "C" void __fastcall fn_006F7A90(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -201,7 +202,7 @@ extern "C" void __fastcall fn_006F7A90(void* self) {
 }
 
 // [0x006F7AA0] sub_006F7AA0 (8 bytes)
-// @name sub_006F7AA0
+// @name vcallSlot_0x43C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x43C.
 extern "C" void __fastcall fn_006F7AA0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -211,7 +212,7 @@ extern "C" void __fastcall fn_006F7AA0(void* self) {
 }
 
 // [0x006F7AB0] sub_006F7AB0 (8 bytes)
-// @name sub_006F7AB0
+// @name vcallSlot_0x41C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x41C.
 extern "C" void __fastcall fn_006F7AB0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -221,7 +222,7 @@ extern "C" void __fastcall fn_006F7AB0(void* self) {
 }
 
 // [0x006F7AC0] sub_006F7AC0 (8 bytes)
-// @name sub_006F7AC0
+// @name vcallSlot_0x3FC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3FC.
 extern "C" void __fastcall fn_006F7AC0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -231,7 +232,7 @@ extern "C" void __fastcall fn_006F7AC0(void* self) {
 }
 
 // [0x006F7AD0] sub_006F7AD0 (8 bytes)
-// @name sub_006F7AD0
+// @name vcallSlot_0x3DC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3DC.
 extern "C" void __fastcall fn_006F7AD0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -241,7 +242,7 @@ extern "C" void __fastcall fn_006F7AD0(void* self) {
 }
 
 // [0x006F7AE0] sub_006F7AE0 (8 bytes)
-// @name sub_006F7AE0
+// @name vcallSlot_0x3BC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3BC.
 extern "C" void __fastcall fn_006F7AE0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -251,7 +252,7 @@ extern "C" void __fastcall fn_006F7AE0(void* self) {
 }
 
 // [0x006F7AF0] sub_006F7AF0 (8 bytes)
-// @name sub_006F7AF0
+// @name vcallSlot_0x39C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x39C.
 extern "C" void __fastcall fn_006F7AF0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -261,7 +262,7 @@ extern "C" void __fastcall fn_006F7AF0(void* self) {
 }
 
 // [0x006F7B00] sub_006F7B00 (8 bytes)
-// @name sub_006F7B00
+// @name vcallSlot_0x37C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x37C.
 extern "C" void __fastcall fn_006F7B00(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -271,7 +272,7 @@ extern "C" void __fastcall fn_006F7B00(void* self) {
 }
 
 // [0x006F7B10] sub_006F7B10 (8 bytes)
-// @name sub_006F7B10
+// @name vcallSlot_0x35C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x35C.
 extern "C" void __fastcall fn_006F7B10(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -281,7 +282,7 @@ extern "C" void __fastcall fn_006F7B10(void* self) {
 }
 
 // [0x006F7B20] sub_006F7B20 (8 bytes)
-// @name sub_006F7B20
+// @name vcallSlot_0x33C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x33C.
 extern "C" void __fastcall fn_006F7B20(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -291,7 +292,7 @@ extern "C" void __fastcall fn_006F7B20(void* self) {
 }
 
 // [0x006F7B30] sub_006F7B30 (8 bytes)
-// @name sub_006F7B30
+// @name vcallSlot_0x31C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x31C.
 extern "C" void __fastcall fn_006F7B30(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -301,7 +302,7 @@ extern "C" void __fastcall fn_006F7B30(void* self) {
 }
 
 // [0x006F7B40] sub_006F7B40 (8 bytes)
-// @name sub_006F7B40
+// @name vcallSlot_0x2FC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2FC.
 extern "C" void __fastcall fn_006F7B40(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -311,7 +312,7 @@ extern "C" void __fastcall fn_006F7B40(void* self) {
 }
 
 // [0x006F7B50] sub_006F7B50 (8 bytes)
-// @name sub_006F7B50
+// @name vcallSlot_0x2DC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2DC.
 extern "C" void __fastcall fn_006F7B50(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -321,7 +322,7 @@ extern "C" void __fastcall fn_006F7B50(void* self) {
 }
 
 // [0x006F7B60] sub_006F7B60 (8 bytes)
-// @name sub_006F7B60
+// @name vcallSlot_0x2BC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2BC.
 extern "C" void __fastcall fn_006F7B60(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -331,7 +332,7 @@ extern "C" void __fastcall fn_006F7B60(void* self) {
 }
 
 // [0x006F7B70] sub_006F7B70 (8 bytes)
-// @name sub_006F7B70
+// @name vcallSlot_0x5E0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5E0.
 extern "C" void __fastcall fn_006F7B70(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -341,7 +342,7 @@ extern "C" void __fastcall fn_006F7B70(void* self) {
 }
 
 // [0x006F7B80] sub_006F7B80 (8 bytes)
-// @name sub_006F7B80
+// @name vcallSlot_0x5C0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5C0.
 extern "C" void __fastcall fn_006F7B80(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -351,7 +352,7 @@ extern "C" void __fastcall fn_006F7B80(void* self) {
 }
 
 // [0x006F7B90] sub_006F7B90 (8 bytes)
-// @name sub_006F7B90
+// @name vcallSlot_0x5A0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5A0.
 extern "C" void __fastcall fn_006F7B90(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -361,7 +362,7 @@ extern "C" void __fastcall fn_006F7B90(void* self) {
 }
 
 // [0x006F7BA0] sub_006F7BA0 (8 bytes)
-// @name sub_006F7BA0
+// @name vcallSlot_0x580
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x580.
 extern "C" void __fastcall fn_006F7BA0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -371,7 +372,7 @@ extern "C" void __fastcall fn_006F7BA0(void* self) {
 }
 
 // [0x006F7BB0] sub_006F7BB0 (8 bytes)
-// @name sub_006F7BB0
+// @name vcallSlot_0x560
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x560.
 extern "C" void __fastcall fn_006F7BB0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -381,7 +382,7 @@ extern "C" void __fastcall fn_006F7BB0(void* self) {
 }
 
 // [0x006F7BC0] sub_006F7BC0 (8 bytes)
-// @name sub_006F7BC0
+// @name vcallSlot_0x540
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x540.
 extern "C" void __fastcall fn_006F7BC0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -391,7 +392,7 @@ extern "C" void __fastcall fn_006F7BC0(void* self) {
 }
 
 // [0x006F7BD0] sub_006F7BD0 (8 bytes)
-// @name sub_006F7BD0
+// @name vcallSlot_0x520
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x520.
 extern "C" void __fastcall fn_006F7BD0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -401,7 +402,7 @@ extern "C" void __fastcall fn_006F7BD0(void* self) {
 }
 
 // [0x006F7BE0] sub_006F7BE0 (8 bytes)
-// @name sub_006F7BE0
+// @name vcallSlot_0x500
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x500.
 extern "C" void __fastcall fn_006F7BE0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -411,7 +412,7 @@ extern "C" void __fastcall fn_006F7BE0(void* self) {
 }
 
 // [0x006F7BF0] sub_006F7BF0 (8 bytes)
-// @name sub_006F7BF0
+// @name vcallSlot_0x4E0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4E0.
 extern "C" void __fastcall fn_006F7BF0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -421,7 +422,7 @@ extern "C" void __fastcall fn_006F7BF0(void* self) {
 }
 
 // [0x006F7C00] sub_006F7C00 (8 bytes)
-// @name sub_006F7C00
+// @name vcallSlot_0x4C0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4C0.
 extern "C" void __fastcall fn_006F7C00(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -431,7 +432,7 @@ extern "C" void __fastcall fn_006F7C00(void* self) {
 }
 
 // [0x006F7C10] sub_006F7C10 (8 bytes)
-// @name sub_006F7C10
+// @name vcallSlot_0x4A0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4A0.
 extern "C" void __fastcall fn_006F7C10(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -441,7 +442,7 @@ extern "C" void __fastcall fn_006F7C10(void* self) {
 }
 
 // [0x006F7C20] sub_006F7C20 (8 bytes)
-// @name sub_006F7C20
+// @name vcallSlot_0x480
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x480.
 extern "C" void __fastcall fn_006F7C20(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -451,7 +452,7 @@ extern "C" void __fastcall fn_006F7C20(void* self) {
 }
 
 // [0x006F7C30] sub_006F7C30 (8 bytes)
-// @name sub_006F7C30
+// @name vcallSlot_0x460
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x460.
 extern "C" void __fastcall fn_006F7C30(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -461,7 +462,7 @@ extern "C" void __fastcall fn_006F7C30(void* self) {
 }
 
 // [0x006F7C40] sub_006F7C40 (8 bytes)
-// @name sub_006F7C40
+// @name vcallSlot_0x440
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x440.
 extern "C" void __fastcall fn_006F7C40(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -471,7 +472,7 @@ extern "C" void __fastcall fn_006F7C40(void* self) {
 }
 
 // [0x006F7C50] sub_006F7C50 (8 bytes)
-// @name sub_006F7C50
+// @name vcallSlot_0x420
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x420.
 extern "C" void __fastcall fn_006F7C50(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -481,7 +482,7 @@ extern "C" void __fastcall fn_006F7C50(void* self) {
 }
 
 // [0x006F7C60] sub_006F7C60 (8 bytes)
-// @name sub_006F7C60
+// @name vcallSlot_0x400
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x400.
 extern "C" void __fastcall fn_006F7C60(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -491,7 +492,7 @@ extern "C" void __fastcall fn_006F7C60(void* self) {
 }
 
 // [0x006F7C70] sub_006F7C70 (8 bytes)
-// @name sub_006F7C70
+// @name vcallSlot_0x3E0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3E0.
 extern "C" void __fastcall fn_006F7C70(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -501,7 +502,7 @@ extern "C" void __fastcall fn_006F7C70(void* self) {
 }
 
 // [0x006F7C80] sub_006F7C80 (8 bytes)
-// @name sub_006F7C80
+// @name vcallSlot_0x3C0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3C0.
 extern "C" void __fastcall fn_006F7C80(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -511,7 +512,7 @@ extern "C" void __fastcall fn_006F7C80(void* self) {
 }
 
 // [0x006F7C90] sub_006F7C90 (8 bytes)
-// @name sub_006F7C90
+// @name vcallSlot_0x3A0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3A0.
 extern "C" void __fastcall fn_006F7C90(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -521,7 +522,7 @@ extern "C" void __fastcall fn_006F7C90(void* self) {
 }
 
 // [0x006F7CA0] sub_006F7CA0 (8 bytes)
-// @name sub_006F7CA0
+// @name vcallSlot_0x380
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x380.
 extern "C" void __fastcall fn_006F7CA0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -531,7 +532,7 @@ extern "C" void __fastcall fn_006F7CA0(void* self) {
 }
 
 // [0x006F7CB0] sub_006F7CB0 (8 bytes)
-// @name sub_006F7CB0
+// @name vcallSlot_0x360
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x360.
 extern "C" void __fastcall fn_006F7CB0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -541,7 +542,7 @@ extern "C" void __fastcall fn_006F7CB0(void* self) {
 }
 
 // [0x006F7CC0] sub_006F7CC0 (8 bytes)
-// @name sub_006F7CC0
+// @name vcallSlot_0x340
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x340.
 extern "C" void __fastcall fn_006F7CC0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -551,7 +552,7 @@ extern "C" void __fastcall fn_006F7CC0(void* self) {
 }
 
 // [0x006F7CD0] sub_006F7CD0 (8 bytes)
-// @name sub_006F7CD0
+// @name vcallSlot_0x320
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x320.
 extern "C" void __fastcall fn_006F7CD0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -561,7 +562,7 @@ extern "C" void __fastcall fn_006F7CD0(void* self) {
 }
 
 // [0x006F7CE0] sub_006F7CE0 (8 bytes)
-// @name sub_006F7CE0
+// @name vcallSlot_0x300
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x300.
 extern "C" void __fastcall fn_006F7CE0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -571,7 +572,7 @@ extern "C" void __fastcall fn_006F7CE0(void* self) {
 }
 
 // [0x006F7CF0] sub_006F7CF0 (8 bytes)
-// @name sub_006F7CF0
+// @name vcallSlot_0x2E0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2E0.
 extern "C" void __fastcall fn_006F7CF0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -581,7 +582,7 @@ extern "C" void __fastcall fn_006F7CF0(void* self) {
 }
 
 // [0x006F7D00] sub_006F7D00 (8 bytes)
-// @name sub_006F7D00
+// @name vcallSlot_0x2C0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2C0.
 extern "C" void __fastcall fn_006F7D00(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -591,7 +592,7 @@ extern "C" void __fastcall fn_006F7D00(void* self) {
 }
 
 // [0x006F7D10] sub_006F7D10 (8 bytes)
-// @name sub_006F7D10
+// @name vcallSlot_0x5E4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5E4.
 extern "C" void __fastcall fn_006F7D10(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -601,7 +602,7 @@ extern "C" void __fastcall fn_006F7D10(void* self) {
 }
 
 // [0x006F7D20] sub_006F7D20 (8 bytes)
-// @name sub_006F7D20
+// @name vcallSlot_0x5C4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5C4.
 extern "C" void __fastcall fn_006F7D20(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -611,7 +612,7 @@ extern "C" void __fastcall fn_006F7D20(void* self) {
 }
 
 // [0x006F7D30] sub_006F7D30 (8 bytes)
-// @name sub_006F7D30
+// @name vcallSlot_0x5A4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5A4.
 extern "C" void __fastcall fn_006F7D30(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -621,7 +622,7 @@ extern "C" void __fastcall fn_006F7D30(void* self) {
 }
 
 // [0x006F7D40] sub_006F7D40 (8 bytes)
-// @name sub_006F7D40
+// @name vcallSlot_0x584
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x584.
 extern "C" void __fastcall fn_006F7D40(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -631,7 +632,7 @@ extern "C" void __fastcall fn_006F7D40(void* self) {
 }
 
 // [0x006F7D50] sub_006F7D50 (8 bytes)
-// @name sub_006F7D50
+// @name vcallSlot_0x564
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x564.
 extern "C" void __fastcall fn_006F7D50(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -641,7 +642,7 @@ extern "C" void __fastcall fn_006F7D50(void* self) {
 }
 
 // [0x006F7D60] sub_006F7D60 (8 bytes)
-// @name sub_006F7D60
+// @name vcallSlot_0x544
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x544.
 extern "C" void __fastcall fn_006F7D60(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -651,7 +652,7 @@ extern "C" void __fastcall fn_006F7D60(void* self) {
 }
 
 // [0x006F7D70] sub_006F7D70 (8 bytes)
-// @name sub_006F7D70
+// @name vcallSlot_0x524
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x524.
 extern "C" void __fastcall fn_006F7D70(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -661,7 +662,7 @@ extern "C" void __fastcall fn_006F7D70(void* self) {
 }
 
 // [0x006F7D80] sub_006F7D80 (8 bytes)
-// @name sub_006F7D80
+// @name vcallSlot_0x504
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x504.
 extern "C" void __fastcall fn_006F7D80(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -671,7 +672,7 @@ extern "C" void __fastcall fn_006F7D80(void* self) {
 }
 
 // [0x006F7D90] sub_006F7D90 (8 bytes)
-// @name sub_006F7D90
+// @name vcallSlot_0x4E4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4E4.
 extern "C" void __fastcall fn_006F7D90(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -681,7 +682,7 @@ extern "C" void __fastcall fn_006F7D90(void* self) {
 }
 
 // [0x006F7DA0] sub_006F7DA0 (8 bytes)
-// @name sub_006F7DA0
+// @name vcallSlot_0x4C4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4C4.
 extern "C" void __fastcall fn_006F7DA0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -691,7 +692,7 @@ extern "C" void __fastcall fn_006F7DA0(void* self) {
 }
 
 // [0x006F7DB0] sub_006F7DB0 (8 bytes)
-// @name sub_006F7DB0
+// @name vcallSlot_0x4A4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4A4.
 extern "C" void __fastcall fn_006F7DB0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -701,7 +702,7 @@ extern "C" void __fastcall fn_006F7DB0(void* self) {
 }
 
 // [0x006F7DC0] sub_006F7DC0 (8 bytes)
-// @name sub_006F7DC0
+// @name vcallSlot_0x484
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x484.
 extern "C" void __fastcall fn_006F7DC0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -711,7 +712,7 @@ extern "C" void __fastcall fn_006F7DC0(void* self) {
 }
 
 // [0x006F7DD0] sub_006F7DD0 (8 bytes)
-// @name sub_006F7DD0
+// @name vcallSlot_0x464
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x464.
 extern "C" void __fastcall fn_006F7DD0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -721,7 +722,7 @@ extern "C" void __fastcall fn_006F7DD0(void* self) {
 }
 
 // [0x006F7DE0] sub_006F7DE0 (8 bytes)
-// @name sub_006F7DE0
+// @name vcallSlot_0x444
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x444.
 extern "C" void __fastcall fn_006F7DE0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -731,7 +732,7 @@ extern "C" void __fastcall fn_006F7DE0(void* self) {
 }
 
 // [0x006F7DF0] sub_006F7DF0 (8 bytes)
-// @name sub_006F7DF0
+// @name vcallSlot_0x424
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x424.
 extern "C" void __fastcall fn_006F7DF0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -741,7 +742,7 @@ extern "C" void __fastcall fn_006F7DF0(void* self) {
 }
 
 // [0x006F7E00] sub_006F7E00 (8 bytes)
-// @name sub_006F7E00
+// @name vcallSlot_0x404
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x404.
 extern "C" void __fastcall fn_006F7E00(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -751,7 +752,7 @@ extern "C" void __fastcall fn_006F7E00(void* self) {
 }
 
 // [0x006F7E10] sub_006F7E10 (8 bytes)
-// @name sub_006F7E10
+// @name vcallSlot_0x3E4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3E4.
 extern "C" void __fastcall fn_006F7E10(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -761,7 +762,7 @@ extern "C" void __fastcall fn_006F7E10(void* self) {
 }
 
 // [0x006F7E20] sub_006F7E20 (8 bytes)
-// @name sub_006F7E20
+// @name vcallSlot_0x3C4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3C4.
 extern "C" void __fastcall fn_006F7E20(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -771,7 +772,7 @@ extern "C" void __fastcall fn_006F7E20(void* self) {
 }
 
 // [0x006F7E30] sub_006F7E30 (8 bytes)
-// @name sub_006F7E30
+// @name vcallSlot_0x3A4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3A4.
 extern "C" void __fastcall fn_006F7E30(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -781,7 +782,7 @@ extern "C" void __fastcall fn_006F7E30(void* self) {
 }
 
 // [0x006F7E40] sub_006F7E40 (8 bytes)
-// @name sub_006F7E40
+// @name vcallSlot_0x384
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x384.
 extern "C" void __fastcall fn_006F7E40(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -791,7 +792,7 @@ extern "C" void __fastcall fn_006F7E40(void* self) {
 }
 
 // [0x006F7E50] sub_006F7E50 (8 bytes)
-// @name sub_006F7E50
+// @name vcallSlot_0x364
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x364.
 extern "C" void __fastcall fn_006F7E50(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -801,7 +802,7 @@ extern "C" void __fastcall fn_006F7E50(void* self) {
 }
 
 // [0x006F7E60] sub_006F7E60 (8 bytes)
-// @name sub_006F7E60
+// @name vcallSlot_0x344
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x344.
 extern "C" void __fastcall fn_006F7E60(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -811,7 +812,7 @@ extern "C" void __fastcall fn_006F7E60(void* self) {
 }
 
 // [0x006F7E70] sub_006F7E70 (8 bytes)
-// @name sub_006F7E70
+// @name vcallSlot_0x324
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x324.
 extern "C" void __fastcall fn_006F7E70(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -821,7 +822,7 @@ extern "C" void __fastcall fn_006F7E70(void* self) {
 }
 
 // [0x006F7E80] sub_006F7E80 (8 bytes)
-// @name sub_006F7E80
+// @name vcallSlot_0x304
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x304.
 extern "C" void __fastcall fn_006F7E80(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -831,7 +832,7 @@ extern "C" void __fastcall fn_006F7E80(void* self) {
 }
 
 // [0x006F7E90] sub_006F7E90 (8 bytes)
-// @name sub_006F7E90
+// @name vcallSlot_0x2E4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2E4.
 extern "C" void __fastcall fn_006F7E90(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -841,7 +842,7 @@ extern "C" void __fastcall fn_006F7E90(void* self) {
 }
 
 // [0x006F7EA0] sub_006F7EA0 (8 bytes)
-// @name sub_006F7EA0
+// @name vcallSlot_0x2C4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2C4.
 extern "C" void __fastcall fn_006F7EA0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -851,7 +852,7 @@ extern "C" void __fastcall fn_006F7EA0(void* self) {
 }
 
 // [0x006F7EB0] sub_006F7EB0 (8 bytes)
-// @name sub_006F7EB0
+// @name vcallSlot_0x5E8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5E8.
 extern "C" void __fastcall fn_006F7EB0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -861,7 +862,7 @@ extern "C" void __fastcall fn_006F7EB0(void* self) {
 }
 
 // [0x006F7EC0] sub_006F7EC0 (8 bytes)
-// @name sub_006F7EC0
+// @name vcallSlot_0x5C8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5C8.
 extern "C" void __fastcall fn_006F7EC0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -871,7 +872,7 @@ extern "C" void __fastcall fn_006F7EC0(void* self) {
 }
 
 // [0x006F7ED0] sub_006F7ED0 (8 bytes)
-// @name sub_006F7ED0
+// @name vcallSlot_0x5A8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5A8.
 extern "C" void __fastcall fn_006F7ED0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -881,7 +882,7 @@ extern "C" void __fastcall fn_006F7ED0(void* self) {
 }
 
 // [0x006F7EE0] sub_006F7EE0 (8 bytes)
-// @name sub_006F7EE0
+// @name vcallSlot_0x588
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x588.
 extern "C" void __fastcall fn_006F7EE0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -891,7 +892,7 @@ extern "C" void __fastcall fn_006F7EE0(void* self) {
 }
 
 // [0x006F7EF0] sub_006F7EF0 (8 bytes)
-// @name sub_006F7EF0
+// @name vcallSlot_0x568
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x568.
 extern "C" void __fastcall fn_006F7EF0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -901,7 +902,7 @@ extern "C" void __fastcall fn_006F7EF0(void* self) {
 }
 
 // [0x006F7F00] sub_006F7F00 (8 bytes)
-// @name sub_006F7F00
+// @name vcallSlot_0x548
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x548.
 extern "C" void __fastcall fn_006F7F00(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -911,7 +912,7 @@ extern "C" void __fastcall fn_006F7F00(void* self) {
 }
 
 // [0x006F7F10] sub_006F7F10 (8 bytes)
-// @name sub_006F7F10
+// @name vcallSlot_0x528
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x528.
 extern "C" void __fastcall fn_006F7F10(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -921,7 +922,7 @@ extern "C" void __fastcall fn_006F7F10(void* self) {
 }
 
 // [0x006F7F20] sub_006F7F20 (8 bytes)
-// @name sub_006F7F20
+// @name vcallSlot_0x508
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x508.
 extern "C" void __fastcall fn_006F7F20(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -931,7 +932,7 @@ extern "C" void __fastcall fn_006F7F20(void* self) {
 }
 
 // [0x006F7F30] sub_006F7F30 (8 bytes)
-// @name sub_006F7F30
+// @name vcallSlot_0x4E8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4E8.
 extern "C" void __fastcall fn_006F7F30(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -941,7 +942,7 @@ extern "C" void __fastcall fn_006F7F30(void* self) {
 }
 
 // [0x006F7F40] sub_006F7F40 (8 bytes)
-// @name sub_006F7F40
+// @name vcallSlot_0x4C8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4C8.
 extern "C" void __fastcall fn_006F7F40(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -951,7 +952,7 @@ extern "C" void __fastcall fn_006F7F40(void* self) {
 }
 
 // [0x006F7F50] sub_006F7F50 (8 bytes)
-// @name sub_006F7F50
+// @name vcallSlot_0x4A8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4A8.
 extern "C" void __fastcall fn_006F7F50(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -961,7 +962,7 @@ extern "C" void __fastcall fn_006F7F50(void* self) {
 }
 
 // [0x006F7F60] sub_006F7F60 (8 bytes)
-// @name sub_006F7F60
+// @name vcallSlot_0x488
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x488.
 extern "C" void __fastcall fn_006F7F60(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -971,7 +972,7 @@ extern "C" void __fastcall fn_006F7F60(void* self) {
 }
 
 // [0x006F7F70] sub_006F7F70 (8 bytes)
-// @name sub_006F7F70
+// @name vcallSlot_0x468
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x468.
 extern "C" void __fastcall fn_006F7F70(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -981,7 +982,7 @@ extern "C" void __fastcall fn_006F7F70(void* self) {
 }
 
 // [0x006F7F80] sub_006F7F80 (8 bytes)
-// @name sub_006F7F80
+// @name vcallSlot_0x448
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x448.
 extern "C" void __fastcall fn_006F7F80(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -991,7 +992,7 @@ extern "C" void __fastcall fn_006F7F80(void* self) {
 }
 
 // [0x006F7F90] sub_006F7F90 (8 bytes)
-// @name sub_006F7F90
+// @name vcallSlot_0x428
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x428.
 extern "C" void __fastcall fn_006F7F90(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1001,7 +1002,7 @@ extern "C" void __fastcall fn_006F7F90(void* self) {
 }
 
 // [0x006F7FA0] sub_006F7FA0 (8 bytes)
-// @name sub_006F7FA0
+// @name vcallSlot_0x408
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x408.
 extern "C" void __fastcall fn_006F7FA0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1011,7 +1012,7 @@ extern "C" void __fastcall fn_006F7FA0(void* self) {
 }
 
 // [0x006F7FB0] sub_006F7FB0 (8 bytes)
-// @name sub_006F7FB0
+// @name vcallSlot_0x3E8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3E8.
 extern "C" void __fastcall fn_006F7FB0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1021,7 +1022,7 @@ extern "C" void __fastcall fn_006F7FB0(void* self) {
 }
 
 // [0x006F7FC0] sub_006F7FC0 (8 bytes)
-// @name sub_006F7FC0
+// @name vcallSlot_0x3C8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3C8.
 extern "C" void __fastcall fn_006F7FC0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1031,7 +1032,7 @@ extern "C" void __fastcall fn_006F7FC0(void* self) {
 }
 
 // [0x006F7FD0] sub_006F7FD0 (8 bytes)
-// @name sub_006F7FD0
+// @name vcallSlot_0x3A8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3A8.
 extern "C" void __fastcall fn_006F7FD0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1041,7 +1042,7 @@ extern "C" void __fastcall fn_006F7FD0(void* self) {
 }
 
 // [0x006F7FE0] sub_006F7FE0 (8 bytes)
-// @name sub_006F7FE0
+// @name vcallSlot_0x388
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x388.
 extern "C" void __fastcall fn_006F7FE0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1051,7 +1052,7 @@ extern "C" void __fastcall fn_006F7FE0(void* self) {
 }
 
 // [0x006F7FF0] sub_006F7FF0 (8 bytes)
-// @name sub_006F7FF0
+// @name vcallSlot_0x368
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x368.
 extern "C" void __fastcall fn_006F7FF0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1061,7 +1062,7 @@ extern "C" void __fastcall fn_006F7FF0(void* self) {
 }
 
 // [0x006F8000] sub_006F8000 (8 bytes)
-// @name sub_006F8000
+// @name vcallSlot_0x348
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x348.
 extern "C" void __fastcall fn_006F8000(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1071,7 +1072,7 @@ extern "C" void __fastcall fn_006F8000(void* self) {
 }
 
 // [0x006F8010] sub_006F8010 (8 bytes)
-// @name sub_006F8010
+// @name vcallSlot_0x328
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x328.
 extern "C" void __fastcall fn_006F8010(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1081,7 +1082,7 @@ extern "C" void __fastcall fn_006F8010(void* self) {
 }
 
 // [0x006F8020] sub_006F8020 (8 bytes)
-// @name sub_006F8020
+// @name vcallSlot_0x308
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x308.
 extern "C" void __fastcall fn_006F8020(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1091,7 +1092,7 @@ extern "C" void __fastcall fn_006F8020(void* self) {
 }
 
 // [0x006F8030] sub_006F8030 (8 bytes)
-// @name sub_006F8030
+// @name vcallSlot_0x2E8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2E8.
 extern "C" void __fastcall fn_006F8030(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1101,7 +1102,7 @@ extern "C" void __fastcall fn_006F8030(void* self) {
 }
 
 // [0x006F8040] sub_006F8040 (8 bytes)
-// @name sub_006F8040
+// @name vcallSlot_0x2C8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2C8.
 extern "C" void __fastcall fn_006F8040(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1111,7 +1112,7 @@ extern "C" void __fastcall fn_006F8040(void* self) {
 }
 
 // [0x006F8050] sub_006F8050 (8 bytes)
-// @name sub_006F8050
+// @name vcallSlot_0x5EC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5EC.
 extern "C" void __fastcall fn_006F8050(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1121,7 +1122,7 @@ extern "C" void __fastcall fn_006F8050(void* self) {
 }
 
 // [0x006F8060] sub_006F8060 (8 bytes)
-// @name sub_006F8060
+// @name vcallSlot_0x5CC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5CC.
 extern "C" void __fastcall fn_006F8060(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1131,7 +1132,7 @@ extern "C" void __fastcall fn_006F8060(void* self) {
 }
 
 // [0x006F8070] sub_006F8070 (8 bytes)
-// @name sub_006F8070
+// @name vcallSlot_0x5AC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5AC.
 extern "C" void __fastcall fn_006F8070(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1141,7 +1142,7 @@ extern "C" void __fastcall fn_006F8070(void* self) {
 }
 
 // [0x006F8080] sub_006F8080 (8 bytes)
-// @name sub_006F8080
+// @name vcallSlot_0x58C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x58C.
 extern "C" void __fastcall fn_006F8080(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1151,7 +1152,7 @@ extern "C" void __fastcall fn_006F8080(void* self) {
 }
 
 // [0x006F8090] sub_006F8090 (8 bytes)
-// @name sub_006F8090
+// @name vcallSlot_0x56C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x56C.
 extern "C" void __fastcall fn_006F8090(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1161,7 +1162,7 @@ extern "C" void __fastcall fn_006F8090(void* self) {
 }
 
 // [0x006F80A0] sub_006F80A0 (8 bytes)
-// @name sub_006F80A0
+// @name vcallSlot_0x54C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x54C.
 extern "C" void __fastcall fn_006F80A0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1171,7 +1172,7 @@ extern "C" void __fastcall fn_006F80A0(void* self) {
 }
 
 // [0x006F80B0] sub_006F80B0 (8 bytes)
-// @name sub_006F80B0
+// @name vcallSlot_0x52C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x52C.
 extern "C" void __fastcall fn_006F80B0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1181,7 +1182,7 @@ extern "C" void __fastcall fn_006F80B0(void* self) {
 }
 
 // [0x006F80C0] sub_006F80C0 (8 bytes)
-// @name sub_006F80C0
+// @name vcallSlot_0x50C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x50C.
 extern "C" void __fastcall fn_006F80C0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1191,7 +1192,7 @@ extern "C" void __fastcall fn_006F80C0(void* self) {
 }
 
 // [0x006F80D0] sub_006F80D0 (8 bytes)
-// @name sub_006F80D0
+// @name vcallSlot_0x4EC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4EC.
 extern "C" void __fastcall fn_006F80D0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1201,7 +1202,7 @@ extern "C" void __fastcall fn_006F80D0(void* self) {
 }
 
 // [0x006F80E0] sub_006F80E0 (8 bytes)
-// @name sub_006F80E0
+// @name vcallSlot_0x4CC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4CC.
 extern "C" void __fastcall fn_006F80E0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1211,7 +1212,7 @@ extern "C" void __fastcall fn_006F80E0(void* self) {
 }
 
 // [0x006F80F0] sub_006F80F0 (8 bytes)
-// @name sub_006F80F0
+// @name vcallSlot_0x4AC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4AC.
 extern "C" void __fastcall fn_006F80F0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1221,7 +1222,7 @@ extern "C" void __fastcall fn_006F80F0(void* self) {
 }
 
 // [0x006F8100] sub_006F8100 (8 bytes)
-// @name sub_006F8100
+// @name vcallSlot_0x48C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x48C.
 extern "C" void __fastcall fn_006F8100(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1231,7 +1232,7 @@ extern "C" void __fastcall fn_006F8100(void* self) {
 }
 
 // [0x006F8110] sub_006F8110 (8 bytes)
-// @name sub_006F8110
+// @name vcallSlot_0x46C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x46C.
 extern "C" void __fastcall fn_006F8110(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1241,7 +1242,7 @@ extern "C" void __fastcall fn_006F8110(void* self) {
 }
 
 // [0x006F8120] sub_006F8120 (8 bytes)
-// @name sub_006F8120
+// @name vcallSlot_0x44C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x44C.
 extern "C" void __fastcall fn_006F8120(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1251,7 +1252,7 @@ extern "C" void __fastcall fn_006F8120(void* self) {
 }
 
 // [0x006F8130] sub_006F8130 (8 bytes)
-// @name sub_006F8130
+// @name vcallSlot_0x42C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x42C.
 extern "C" void __fastcall fn_006F8130(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1261,7 +1262,7 @@ extern "C" void __fastcall fn_006F8130(void* self) {
 }
 
 // [0x006F8140] sub_006F8140 (8 bytes)
-// @name sub_006F8140
+// @name vcallSlot_0x40C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x40C.
 extern "C" void __fastcall fn_006F8140(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1271,7 +1272,7 @@ extern "C" void __fastcall fn_006F8140(void* self) {
 }
 
 // [0x006F8150] sub_006F8150 (8 bytes)
-// @name sub_006F8150
+// @name vcallSlot_0x3EC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3EC.
 extern "C" void __fastcall fn_006F8150(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1281,7 +1282,7 @@ extern "C" void __fastcall fn_006F8150(void* self) {
 }
 
 // [0x006F8160] sub_006F8160 (8 bytes)
-// @name sub_006F8160
+// @name vcallSlot_0x3CC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3CC.
 extern "C" void __fastcall fn_006F8160(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1291,7 +1292,7 @@ extern "C" void __fastcall fn_006F8160(void* self) {
 }
 
 // [0x006F8170] sub_006F8170 (8 bytes)
-// @name sub_006F8170
+// @name vcallSlot_0x3AC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3AC.
 extern "C" void __fastcall fn_006F8170(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1301,7 +1302,7 @@ extern "C" void __fastcall fn_006F8170(void* self) {
 }
 
 // [0x006F8180] sub_006F8180 (8 bytes)
-// @name sub_006F8180
+// @name vcallSlot_0x38C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x38C.
 extern "C" void __fastcall fn_006F8180(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1311,7 +1312,7 @@ extern "C" void __fastcall fn_006F8180(void* self) {
 }
 
 // [0x006F8190] sub_006F8190 (8 bytes)
-// @name sub_006F8190
+// @name vcallSlot_0x36C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x36C.
 extern "C" void __fastcall fn_006F8190(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1321,7 +1322,7 @@ extern "C" void __fastcall fn_006F8190(void* self) {
 }
 
 // [0x006F81A0] sub_006F81A0 (8 bytes)
-// @name sub_006F81A0
+// @name vcallSlot_0x34C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x34C.
 extern "C" void __fastcall fn_006F81A0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1331,7 +1332,7 @@ extern "C" void __fastcall fn_006F81A0(void* self) {
 }
 
 // [0x006F81B0] sub_006F81B0 (8 bytes)
-// @name sub_006F81B0
+// @name vcallSlot_0x32C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x32C.
 extern "C" void __fastcall fn_006F81B0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1341,7 +1342,7 @@ extern "C" void __fastcall fn_006F81B0(void* self) {
 }
 
 // [0x006F81C0] sub_006F81C0 (8 bytes)
-// @name sub_006F81C0
+// @name vcallSlot_0x30C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x30C.
 extern "C" void __fastcall fn_006F81C0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1351,7 +1352,7 @@ extern "C" void __fastcall fn_006F81C0(void* self) {
 }
 
 // [0x006F81D0] sub_006F81D0 (8 bytes)
-// @name sub_006F81D0
+// @name vcallSlot_0x2EC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2EC.
 extern "C" void __fastcall fn_006F81D0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1361,7 +1362,7 @@ extern "C" void __fastcall fn_006F81D0(void* self) {
 }
 
 // [0x006F81E0] sub_006F81E0 (8 bytes)
-// @name sub_006F81E0
+// @name vcallSlot_0x2CC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2CC.
 extern "C" void __fastcall fn_006F81E0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1371,7 +1372,7 @@ extern "C" void __fastcall fn_006F81E0(void* self) {
 }
 
 // [0x006F81F0] sub_006F81F0 (8 bytes)
-// @name sub_006F81F0
+// @name vcallSlot_0x5F0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5F0.
 extern "C" void __fastcall fn_006F81F0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1381,7 +1382,7 @@ extern "C" void __fastcall fn_006F81F0(void* self) {
 }
 
 // [0x006F8200] sub_006F8200 (8 bytes)
-// @name sub_006F8200
+// @name vcallSlot_0x5D0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5D0.
 extern "C" void __fastcall fn_006F8200(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1391,7 +1392,7 @@ extern "C" void __fastcall fn_006F8200(void* self) {
 }
 
 // [0x006F8210] sub_006F8210 (8 bytes)
-// @name sub_006F8210
+// @name vcallSlot_0x5B0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5B0.
 extern "C" void __fastcall fn_006F8210(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1401,7 +1402,7 @@ extern "C" void __fastcall fn_006F8210(void* self) {
 }
 
 // [0x006F8220] sub_006F8220 (8 bytes)
-// @name sub_006F8220
+// @name vcallSlot_0x590
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x590.
 extern "C" void __fastcall fn_006F8220(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1411,7 +1412,7 @@ extern "C" void __fastcall fn_006F8220(void* self) {
 }
 
 // [0x006F8230] sub_006F8230 (8 bytes)
-// @name sub_006F8230
+// @name vcallSlot_0x570
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x570.
 extern "C" void __fastcall fn_006F8230(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1421,7 +1422,7 @@ extern "C" void __fastcall fn_006F8230(void* self) {
 }
 
 // [0x006F8240] sub_006F8240 (8 bytes)
-// @name sub_006F8240
+// @name vcallSlot_0x550
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x550.
 extern "C" void __fastcall fn_006F8240(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1431,7 +1432,7 @@ extern "C" void __fastcall fn_006F8240(void* self) {
 }
 
 // [0x006F8250] sub_006F8250 (8 bytes)
-// @name sub_006F8250
+// @name vcallSlot_0x530
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x530.
 extern "C" void __fastcall fn_006F8250(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1441,7 +1442,7 @@ extern "C" void __fastcall fn_006F8250(void* self) {
 }
 
 // [0x006F8260] sub_006F8260 (8 bytes)
-// @name sub_006F8260
+// @name vcallSlot_0x510
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x510.
 extern "C" void __fastcall fn_006F8260(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1451,7 +1452,7 @@ extern "C" void __fastcall fn_006F8260(void* self) {
 }
 
 // [0x006F8270] sub_006F8270 (8 bytes)
-// @name sub_006F8270
+// @name vcallSlot_0x4F0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4F0.
 extern "C" void __fastcall fn_006F8270(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1461,7 +1462,7 @@ extern "C" void __fastcall fn_006F8270(void* self) {
 }
 
 // [0x006F8280] sub_006F8280 (8 bytes)
-// @name sub_006F8280
+// @name vcallSlot_0x4D0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4D0.
 extern "C" void __fastcall fn_006F8280(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1471,7 +1472,7 @@ extern "C" void __fastcall fn_006F8280(void* self) {
 }
 
 // [0x006F8290] sub_006F8290 (8 bytes)
-// @name sub_006F8290
+// @name vcallSlot_0x4B0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4B0.
 extern "C" void __fastcall fn_006F8290(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1481,7 +1482,7 @@ extern "C" void __fastcall fn_006F8290(void* self) {
 }
 
 // [0x006F82A0] sub_006F82A0 (8 bytes)
-// @name sub_006F82A0
+// @name vcallSlot_0x490
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x490.
 extern "C" void __fastcall fn_006F82A0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1491,7 +1492,7 @@ extern "C" void __fastcall fn_006F82A0(void* self) {
 }
 
 // [0x006F82B0] sub_006F82B0 (8 bytes)
-// @name sub_006F82B0
+// @name vcallSlot_0x470
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x470.
 extern "C" void __fastcall fn_006F82B0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1501,7 +1502,7 @@ extern "C" void __fastcall fn_006F82B0(void* self) {
 }
 
 // [0x006F82C0] sub_006F82C0 (8 bytes)
-// @name sub_006F82C0
+// @name vcallSlot_0x450
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x450.
 extern "C" void __fastcall fn_006F82C0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1511,7 +1512,7 @@ extern "C" void __fastcall fn_006F82C0(void* self) {
 }
 
 // [0x006F82D0] sub_006F82D0 (8 bytes)
-// @name sub_006F82D0
+// @name vcallSlot_0x430
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x430.
 extern "C" void __fastcall fn_006F82D0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1521,7 +1522,7 @@ extern "C" void __fastcall fn_006F82D0(void* self) {
 }
 
 // [0x006F82E0] sub_006F82E0 (8 bytes)
-// @name sub_006F82E0
+// @name vcallSlot_0x410
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x410.
 extern "C" void __fastcall fn_006F82E0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1531,7 +1532,7 @@ extern "C" void __fastcall fn_006F82E0(void* self) {
 }
 
 // [0x006F82F0] sub_006F82F0 (8 bytes)
-// @name sub_006F82F0
+// @name vcallSlot_0x3F0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3F0.
 extern "C" void __fastcall fn_006F82F0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1541,7 +1542,7 @@ extern "C" void __fastcall fn_006F82F0(void* self) {
 }
 
 // [0x006F8300] sub_006F8300 (8 bytes)
-// @name sub_006F8300
+// @name vcallSlot_0x3D0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3D0.
 extern "C" void __fastcall fn_006F8300(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1551,7 +1552,7 @@ extern "C" void __fastcall fn_006F8300(void* self) {
 }
 
 // [0x006F8310] sub_006F8310 (8 bytes)
-// @name sub_006F8310
+// @name vcallSlot_0x3B0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3B0.
 extern "C" void __fastcall fn_006F8310(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1561,7 +1562,7 @@ extern "C" void __fastcall fn_006F8310(void* self) {
 }
 
 // [0x006F8320] sub_006F8320 (8 bytes)
-// @name sub_006F8320
+// @name vcallSlot_0x390
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x390.
 extern "C" void __fastcall fn_006F8320(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1571,7 +1572,7 @@ extern "C" void __fastcall fn_006F8320(void* self) {
 }
 
 // [0x006F8330] sub_006F8330 (8 bytes)
-// @name sub_006F8330
+// @name vcallSlot_0x370
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x370.
 extern "C" void __fastcall fn_006F8330(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1581,7 +1582,7 @@ extern "C" void __fastcall fn_006F8330(void* self) {
 }
 
 // [0x006F8340] sub_006F8340 (8 bytes)
-// @name sub_006F8340
+// @name vcallSlot_0x350
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x350.
 extern "C" void __fastcall fn_006F8340(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1591,7 +1592,7 @@ extern "C" void __fastcall fn_006F8340(void* self) {
 }
 
 // [0x006F8350] sub_006F8350 (8 bytes)
-// @name sub_006F8350
+// @name vcallSlot_0x330
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x330.
 extern "C" void __fastcall fn_006F8350(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1601,7 +1602,7 @@ extern "C" void __fastcall fn_006F8350(void* self) {
 }
 
 // [0x006F8360] sub_006F8360 (8 bytes)
-// @name sub_006F8360
+// @name vcallSlot_0x310
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x310.
 extern "C" void __fastcall fn_006F8360(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1611,7 +1612,7 @@ extern "C" void __fastcall fn_006F8360(void* self) {
 }
 
 // [0x006F8370] sub_006F8370 (8 bytes)
-// @name sub_006F8370
+// @name vcallSlot_0x2F0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2F0.
 extern "C" void __fastcall fn_006F8370(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1621,7 +1622,7 @@ extern "C" void __fastcall fn_006F8370(void* self) {
 }
 
 // [0x006F8380] sub_006F8380 (8 bytes)
-// @name sub_006F8380
+// @name vcallSlot_0x2D0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2D0.
 extern "C" void __fastcall fn_006F8380(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1631,7 +1632,7 @@ extern "C" void __fastcall fn_006F8380(void* self) {
 }
 
 // [0x006F8390] sub_006F8390 (8 bytes)
-// @name sub_006F8390
+// @name vcallSlot_0x2B0
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2B0.
 extern "C" void __fastcall fn_006F8390(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1641,7 +1642,7 @@ extern "C" void __fastcall fn_006F8390(void* self) {
 }
 
 // [0x006F83A0] sub_006F83A0 (8 bytes)
-// @name sub_006F83A0
+// @name vcallSlot_0x5F4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5F4.
 extern "C" void __fastcall fn_006F83A0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1651,7 +1652,7 @@ extern "C" void __fastcall fn_006F83A0(void* self) {
 }
 
 // [0x006F83B0] sub_006F83B0 (8 bytes)
-// @name sub_006F83B0
+// @name vcallSlot_0x5D4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5D4.
 extern "C" void __fastcall fn_006F83B0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1661,7 +1662,7 @@ extern "C" void __fastcall fn_006F83B0(void* self) {
 }
 
 // [0x006F83C0] sub_006F83C0 (8 bytes)
-// @name sub_006F83C0
+// @name vcallSlot_0x5B4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5B4.
 extern "C" void __fastcall fn_006F83C0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1671,7 +1672,7 @@ extern "C" void __fastcall fn_006F83C0(void* self) {
 }
 
 // [0x006F83D0] sub_006F83D0 (8 bytes)
-// @name sub_006F83D0
+// @name vcallSlot_0x594
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x594.
 extern "C" void __fastcall fn_006F83D0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1681,7 +1682,7 @@ extern "C" void __fastcall fn_006F83D0(void* self) {
 }
 
 // [0x006F83E0] sub_006F83E0 (8 bytes)
-// @name sub_006F83E0
+// @name vcallSlot_0x574
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x574.
 extern "C" void __fastcall fn_006F83E0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1691,7 +1692,7 @@ extern "C" void __fastcall fn_006F83E0(void* self) {
 }
 
 // [0x006F83F0] sub_006F83F0 (8 bytes)
-// @name sub_006F83F0
+// @name vcallSlot_0x554
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x554.
 extern "C" void __fastcall fn_006F83F0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1701,7 +1702,7 @@ extern "C" void __fastcall fn_006F83F0(void* self) {
 }
 
 // [0x006F8400] sub_006F8400 (8 bytes)
-// @name sub_006F8400
+// @name vcallSlot_0x534
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x534.
 extern "C" void __fastcall fn_006F8400(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1711,7 +1712,7 @@ extern "C" void __fastcall fn_006F8400(void* self) {
 }
 
 // [0x006F8410] sub_006F8410 (8 bytes)
-// @name sub_006F8410
+// @name vcallSlot_0x514
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x514.
 extern "C" void __fastcall fn_006F8410(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1721,7 +1722,7 @@ extern "C" void __fastcall fn_006F8410(void* self) {
 }
 
 // [0x006F8420] sub_006F8420 (8 bytes)
-// @name sub_006F8420
+// @name vcallSlot_0x4F4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4F4.
 extern "C" void __fastcall fn_006F8420(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1731,7 +1732,7 @@ extern "C" void __fastcall fn_006F8420(void* self) {
 }
 
 // [0x006F8430] sub_006F8430 (8 bytes)
-// @name sub_006F8430
+// @name vcallSlot_0x4D4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4D4.
 extern "C" void __fastcall fn_006F8430(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1741,7 +1742,7 @@ extern "C" void __fastcall fn_006F8430(void* self) {
 }
 
 // [0x006F8440] sub_006F8440 (8 bytes)
-// @name sub_006F8440
+// @name vcallSlot_0x4B4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4B4.
 extern "C" void __fastcall fn_006F8440(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1751,7 +1752,7 @@ extern "C" void __fastcall fn_006F8440(void* self) {
 }
 
 // [0x006F8450] sub_006F8450 (8 bytes)
-// @name sub_006F8450
+// @name vcallSlot_0x494
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x494.
 extern "C" void __fastcall fn_006F8450(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1761,7 +1762,7 @@ extern "C" void __fastcall fn_006F8450(void* self) {
 }
 
 // [0x006F8460] sub_006F8460 (8 bytes)
-// @name sub_006F8460
+// @name vcallSlot_0x474
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x474.
 extern "C" void __fastcall fn_006F8460(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1771,7 +1772,7 @@ extern "C" void __fastcall fn_006F8460(void* self) {
 }
 
 // [0x006F8470] sub_006F8470 (8 bytes)
-// @name sub_006F8470
+// @name vcallSlot_0x454
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x454.
 extern "C" void __fastcall fn_006F8470(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1781,7 +1782,7 @@ extern "C" void __fastcall fn_006F8470(void* self) {
 }
 
 // [0x006F8480] sub_006F8480 (8 bytes)
-// @name sub_006F8480
+// @name vcallSlot_0x434
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x434.
 extern "C" void __fastcall fn_006F8480(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1791,7 +1792,7 @@ extern "C" void __fastcall fn_006F8480(void* self) {
 }
 
 // [0x006F8490] sub_006F8490 (8 bytes)
-// @name sub_006F8490
+// @name vcallSlot_0x414
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x414.
 extern "C" void __fastcall fn_006F8490(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1801,7 +1802,7 @@ extern "C" void __fastcall fn_006F8490(void* self) {
 }
 
 // [0x006F84A0] sub_006F84A0 (8 bytes)
-// @name sub_006F84A0
+// @name vcallSlot_0x3F4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3F4.
 extern "C" void __fastcall fn_006F84A0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1811,7 +1812,7 @@ extern "C" void __fastcall fn_006F84A0(void* self) {
 }
 
 // [0x006F84B0] sub_006F84B0 (8 bytes)
-// @name sub_006F84B0
+// @name vcallSlot_0x3D4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3D4.
 extern "C" void __fastcall fn_006F84B0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1821,7 +1822,7 @@ extern "C" void __fastcall fn_006F84B0(void* self) {
 }
 
 // [0x006F84C0] sub_006F84C0 (8 bytes)
-// @name sub_006F84C0
+// @name vcallSlot_0x3B4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3B4.
 extern "C" void __fastcall fn_006F84C0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1831,7 +1832,7 @@ extern "C" void __fastcall fn_006F84C0(void* self) {
 }
 
 // [0x006F84D0] sub_006F84D0 (8 bytes)
-// @name sub_006F84D0
+// @name vcallSlot_0x394
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x394.
 extern "C" void __fastcall fn_006F84D0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1841,7 +1842,7 @@ extern "C" void __fastcall fn_006F84D0(void* self) {
 }
 
 // [0x006F84E0] sub_006F84E0 (8 bytes)
-// @name sub_006F84E0
+// @name vcallSlot_0x374
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x374.
 extern "C" void __fastcall fn_006F84E0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1851,7 +1852,7 @@ extern "C" void __fastcall fn_006F84E0(void* self) {
 }
 
 // [0x006F84F0] sub_006F84F0 (8 bytes)
-// @name sub_006F84F0
+// @name vcallSlot_0x354
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x354.
 extern "C" void __fastcall fn_006F84F0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1861,7 +1862,7 @@ extern "C" void __fastcall fn_006F84F0(void* self) {
 }
 
 // [0x006F8500] sub_006F8500 (8 bytes)
-// @name sub_006F8500
+// @name vcallSlot_0x334
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x334.
 extern "C" void __fastcall fn_006F8500(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1871,7 +1872,7 @@ extern "C" void __fastcall fn_006F8500(void* self) {
 }
 
 // [0x006F8510] sub_006F8510 (8 bytes)
-// @name sub_006F8510
+// @name vcallSlot_0x314
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x314.
 extern "C" void __fastcall fn_006F8510(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1881,7 +1882,7 @@ extern "C" void __fastcall fn_006F8510(void* self) {
 }
 
 // [0x006F8520] sub_006F8520 (8 bytes)
-// @name sub_006F8520
+// @name vcallSlot_0x2F4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2F4.
 extern "C" void __fastcall fn_006F8520(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1891,7 +1892,7 @@ extern "C" void __fastcall fn_006F8520(void* self) {
 }
 
 // [0x006F8530] sub_006F8530 (8 bytes)
-// @name sub_006F8530
+// @name vcallSlot_0x2D4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2D4.
 extern "C" void __fastcall fn_006F8530(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1901,7 +1902,7 @@ extern "C" void __fastcall fn_006F8530(void* self) {
 }
 
 // [0x006F8540] sub_006F8540 (8 bytes)
-// @name sub_006F8540
+// @name vcallSlot_0x2B4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2B4.
 extern "C" void __fastcall fn_006F8540(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1911,7 +1912,7 @@ extern "C" void __fastcall fn_006F8540(void* self) {
 }
 
 // [0x006F8550] sub_006F8550 (8 bytes)
-// @name sub_006F8550
+// @name vcallSlot_0x5F8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5F8.
 extern "C" void __fastcall fn_006F8550(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1921,7 +1922,7 @@ extern "C" void __fastcall fn_006F8550(void* self) {
 }
 
 // [0x006F8560] sub_006F8560 (8 bytes)
-// @name sub_006F8560
+// @name vcallSlot_0x5D8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5D8.
 extern "C" void __fastcall fn_006F8560(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1931,7 +1932,7 @@ extern "C" void __fastcall fn_006F8560(void* self) {
 }
 
 // [0x006F8570] sub_006F8570 (8 bytes)
-// @name sub_006F8570
+// @name vcallSlot_0x5B8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x5B8.
 extern "C" void __fastcall fn_006F8570(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1941,7 +1942,7 @@ extern "C" void __fastcall fn_006F8570(void* self) {
 }
 
 // [0x006F8580] sub_006F8580 (8 bytes)
-// @name sub_006F8580
+// @name vcallSlot_0x598
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x598.
 extern "C" void __fastcall fn_006F8580(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1951,7 +1952,7 @@ extern "C" void __fastcall fn_006F8580(void* self) {
 }
 
 // [0x006F8590] sub_006F8590 (8 bytes)
-// @name sub_006F8590
+// @name vcallSlot_0x578
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x578.
 extern "C" void __fastcall fn_006F8590(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1961,7 +1962,7 @@ extern "C" void __fastcall fn_006F8590(void* self) {
 }
 
 // [0x006F85A0] sub_006F85A0 (8 bytes)
-// @name sub_006F85A0
+// @name vcallSlot_0x558
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x558.
 extern "C" void __fastcall fn_006F85A0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1971,7 +1972,7 @@ extern "C" void __fastcall fn_006F85A0(void* self) {
 }
 
 // [0x006F85B0] sub_006F85B0 (8 bytes)
-// @name sub_006F85B0
+// @name vcallSlot_0x538
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x538.
 extern "C" void __fastcall fn_006F85B0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1981,7 +1982,7 @@ extern "C" void __fastcall fn_006F85B0(void* self) {
 }
 
 // [0x006F85C0] sub_006F85C0 (8 bytes)
-// @name sub_006F85C0
+// @name vcallSlot_0x518
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x518.
 extern "C" void __fastcall fn_006F85C0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -1991,7 +1992,7 @@ extern "C" void __fastcall fn_006F85C0(void* self) {
 }
 
 // [0x006F85D0] sub_006F85D0 (8 bytes)
-// @name sub_006F85D0
+// @name vcallSlot_0x4F8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4F8.
 extern "C" void __fastcall fn_006F85D0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2001,7 +2002,7 @@ extern "C" void __fastcall fn_006F85D0(void* self) {
 }
 
 // [0x006F85E0] sub_006F85E0 (8 bytes)
-// @name sub_006F85E0
+// @name vcallSlot_0x4D8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4D8.
 extern "C" void __fastcall fn_006F85E0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2011,7 +2012,7 @@ extern "C" void __fastcall fn_006F85E0(void* self) {
 }
 
 // [0x006F85F0] sub_006F85F0 (8 bytes)
-// @name sub_006F85F0
+// @name vcallSlot_0x4B8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x4B8.
 extern "C" void __fastcall fn_006F85F0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2021,7 +2022,7 @@ extern "C" void __fastcall fn_006F85F0(void* self) {
 }
 
 // [0x006F8600] sub_006F8600 (8 bytes)
-// @name sub_006F8600
+// @name vcallSlot_0x498
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x498.
 extern "C" void __fastcall fn_006F8600(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2031,7 +2032,7 @@ extern "C" void __fastcall fn_006F8600(void* self) {
 }
 
 // [0x006F8610] sub_006F8610 (8 bytes)
-// @name sub_006F8610
+// @name vcallSlot_0x478
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x478.
 extern "C" void __fastcall fn_006F8610(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2041,7 +2042,7 @@ extern "C" void __fastcall fn_006F8610(void* self) {
 }
 
 // [0x006F8620] sub_006F8620 (8 bytes)
-// @name sub_006F8620
+// @name vcallSlot_0x458
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x458.
 extern "C" void __fastcall fn_006F8620(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2051,7 +2052,7 @@ extern "C" void __fastcall fn_006F8620(void* self) {
 }
 
 // [0x006F8630] sub_006F8630 (8 bytes)
-// @name sub_006F8630
+// @name vcallSlot_0x438
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x438.
 extern "C" void __fastcall fn_006F8630(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2061,7 +2062,7 @@ extern "C" void __fastcall fn_006F8630(void* self) {
 }
 
 // [0x006F8640] sub_006F8640 (8 bytes)
-// @name sub_006F8640
+// @name vcallSlot_0x418
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x418.
 extern "C" void __fastcall fn_006F8640(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2071,7 +2072,7 @@ extern "C" void __fastcall fn_006F8640(void* self) {
 }
 
 // [0x006F8650] sub_006F8650 (8 bytes)
-// @name sub_006F8650
+// @name vcallSlot_0x3F8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3F8.
 extern "C" void __fastcall fn_006F8650(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2081,7 +2082,7 @@ extern "C" void __fastcall fn_006F8650(void* self) {
 }
 
 // [0x006F8660] sub_006F8660 (8 bytes)
-// @name sub_006F8660
+// @name vcallSlot_0x3D8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3D8.
 extern "C" void __fastcall fn_006F8660(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2091,7 +2092,7 @@ extern "C" void __fastcall fn_006F8660(void* self) {
 }
 
 // [0x006F8670] sub_006F8670 (8 bytes)
-// @name sub_006F8670
+// @name vcallSlot_0x3B8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x3B8.
 extern "C" void __fastcall fn_006F8670(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2101,7 +2102,7 @@ extern "C" void __fastcall fn_006F8670(void* self) {
 }
 
 // [0x006F8680] sub_006F8680 (8 bytes)
-// @name sub_006F8680
+// @name vcallSlot_0x398
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x398.
 extern "C" void __fastcall fn_006F8680(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2111,7 +2112,7 @@ extern "C" void __fastcall fn_006F8680(void* self) {
 }
 
 // [0x006F8690] sub_006F8690 (8 bytes)
-// @name sub_006F8690
+// @name vcallSlot_0x378
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x378.
 extern "C" void __fastcall fn_006F8690(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2121,7 +2122,7 @@ extern "C" void __fastcall fn_006F8690(void* self) {
 }
 
 // [0x006F86A0] sub_006F86A0 (8 bytes)
-// @name sub_006F86A0
+// @name vcallSlot_0x358
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x358.
 extern "C" void __fastcall fn_006F86A0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2131,7 +2132,7 @@ extern "C" void __fastcall fn_006F86A0(void* self) {
 }
 
 // [0x006F86B0] sub_006F86B0 (8 bytes)
-// @name sub_006F86B0
+// @name vcallSlot_0x338
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x338.
 extern "C" void __fastcall fn_006F86B0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2141,7 +2142,7 @@ extern "C" void __fastcall fn_006F86B0(void* self) {
 }
 
 // [0x006F86C0] sub_006F86C0 (8 bytes)
-// @name sub_006F86C0
+// @name vcallSlot_0x318
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x318.
 extern "C" void __fastcall fn_006F86C0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2151,7 +2152,7 @@ extern "C" void __fastcall fn_006F86C0(void* self) {
 }
 
 // [0x006F86D0] sub_006F86D0 (8 bytes)
-// @name sub_006F86D0
+// @name vcallSlot_0x2F8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2F8.
 extern "C" void __fastcall fn_006F86D0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2161,7 +2162,7 @@ extern "C" void __fastcall fn_006F86D0(void* self) {
 }
 
 // [0x006F86E0] sub_006F86E0 (8 bytes)
-// @name sub_006F86E0
+// @name vcallSlot_0x2D8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2D8.
 extern "C" void __fastcall fn_006F86E0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2171,7 +2172,7 @@ extern "C" void __fastcall fn_006F86E0(void* self) {
 }
 
 // [0x006F86F0] sub_006F86F0 (8 bytes)
-// @name sub_006F86F0
+// @name vcallSlot_0x2B8
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x2B8.
 extern "C" void __fastcall fn_006F86F0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -2181,7 +2182,7 @@ extern "C" void __fastcall fn_006F86F0(void* self) {
 }
 
 // [0x006F8E00] sub_006F8E00 (16 bytes)
-// @name sub_006F8E00
+// @name setField_0x8
 // @summary Setter storing uint8_t argument into field at offset +0x8.
 extern "C" void __fastcall fn_006F8E00(void* self, int edx_unused, uint8_t value) {
     (void)edx_unused;
@@ -2189,7 +2190,7 @@ extern "C" void __fastcall fn_006F8E00(void* self, int edx_unused, uint8_t value
 }
 
 // [0x006F8E10] sub_006F8E10 (16 bytes)
-// @name sub_006F8E10
+// @name setField_0x9
 // @summary Setter storing uint8_t argument into field at offset +0x9.
 extern "C" void __fastcall fn_006F8E10(void* self, int edx_unused, uint8_t value) {
     (void)edx_unused;
@@ -2197,14 +2198,14 @@ extern "C" void __fastcall fn_006F8E10(void* self, int edx_unused, uint8_t value
 }
 
 // [0x006F8E20] sub_006F8E20 (16 bytes)
-// @name sub_006F8E20
+// @name getField_0x9
 // @summary Getter returning uint8_t field at offset +0x9.
 extern "C" uint8_t __fastcall fn_006F8E20(void* self) {
     return static_cast<uint8_t>(lift_field<uint8_t>(self, 0x9));
 }
 
 // [0x006F8E30] sub_006F8E30 (16 bytes)
-// @name sub_006F8E30
+// @name setField_0xA
 // @summary Setter storing uint8_t argument into field at offset +0xA.
 extern "C" void __fastcall fn_006F8E30(void* self, int edx_unused, uint8_t value) {
     (void)edx_unused;
@@ -2212,35 +2213,35 @@ extern "C" void __fastcall fn_006F8E30(void* self, int edx_unused, uint8_t value
 }
 
 // [0x006F8E40] sub_006F8E40 (16 bytes)
-// @name sub_006F8E40
+// @name getField_0xA
 // @summary Getter returning uint8_t field at offset +0xA.
 extern "C" uint8_t __fastcall fn_006F8E40(void* self) {
     return static_cast<uint8_t>(lift_field<uint8_t>(self, 0xA));
 }
 
 // [0x006F9620] sub_006F9620 (6 bytes)
-// @name sub_006F9620
+// @name getGlobal_00B5E240
 // @summary Returns global int32 value from mem_00B5E240.
 extern "C" int32_t __cdecl fn_006F9620(void) {
     return mem_00B5E240;
 }
 
 // [0x006F9630] sub_006F9630 (6 bytes)
-// @name sub_006F9630
+// @name getGlobal_00B5E250
 // @summary Returns global int32 value from mem_00B5E250.
 extern "C" int32_t __cdecl fn_006F9630(void) {
     return mem_00B5E250;
 }
 
 // [0x006F9640] sub_006F9640 (6 bytes)
-// @name sub_006F9640
+// @name getGlobalPtr_00B5E248
 // @summary Returns address of global mem_00B5E248.
 extern "C" void* __cdecl fn_006F9640(void) {
     return &mem_00B5E248;
 }
 
 // [0x006F9690] sub_006F9690 (30 bytes)
-// @name sub_006F9690
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_006F96B0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006F9690(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -2252,7 +2253,7 @@ extern "C" void* __fastcall fn_006F9690(void* self, int edx_unused, unsigned int
 }
 
 // [0x006F9810] sub_006F9810 (30 bytes)
-// @name sub_006F9810
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_006F9830 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006F9810(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -2264,7 +2265,7 @@ extern "C" void* __fastcall fn_006F9810(void* self, int edx_unused, unsigned int
 }
 
 // [0x006F9A80] sub_006F9A80 (30 bytes)
-// @name sub_006F9A80
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_006F9AA0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006F9A80(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -2276,21 +2277,21 @@ extern "C" void* __fastcall fn_006F9A80(void* self, int edx_unused, unsigned int
 }
 
 // [0x006F9B20] sub_006F9B20 (16 bytes)
-// @name sub_006F9B20
+// @name returnConst_0X9
 // @summary Returns constant 0x9.
 extern "C" int32_t __cdecl fn_006F9B20(void) {
     return 0x9;
 }
 
 // [0x006F9DA0] sub_006F9DA0 (16 bytes)
-// @name sub_006F9DA0
+// @name getField_0x114
 // @summary Getter returning int32_t field at offset +0x114.
 extern "C" int32_t __fastcall fn_006F9DA0(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x114));
 }
 
 // [0x006F9DB0] sub_006F9DB0 (16 bytes)
-// @name sub_006F9DB0
+// @name setField_0x114
 // @summary Setter storing int32_t argument into field at offset +0x114.
 extern "C" void __fastcall fn_006F9DB0(void* self, int edx_unused, int32_t value) {
     (void)edx_unused;
@@ -2298,28 +2299,29 @@ extern "C" void __fastcall fn_006F9DB0(void* self, int edx_unused, int32_t value
 }
 
 // [0x006FA1B0] sub_006FA1B0 (6 bytes)
-// @name sub_006FA1B0
+// @name getGlobal_00B5E400
 // @summary Returns global int32 value from mem_00B5E400.
 extern "C" int32_t __cdecl fn_006FA1B0(void) {
     return mem_00B5E400;
 }
 
 // [0x006FA1C0] sub_006FA1C0 (6 bytes)
-// @name sub_006FA1C0
+// @name getGlobal_00B5E3F8
 // @summary Returns global int32 value from mem_00B5E3F8.
 extern "C" int32_t __cdecl fn_006FA1C0(void) {
     return mem_00B5E3F8;
 }
 
 // [0x006FA1D0] sub_006FA1D0 (6 bytes)
-// @name sub_006FA1D0
+// @name getGlobalPtr_00B5E3F0
 // @summary Returns address of global mem_00B5E3F0.
 extern "C" void* __cdecl fn_006FA1D0(void) {
     return &mem_00B5E3F0;
 }
 
 // [0x006FA210] sub_006FA210 (30 bytes)
-// @name sub_006FA210
+// @name Node::scalarDeletingDestructor
+// @class Node
 // @summary MSVC scalar deleting destructor: calls sub_006FA230 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006FA210(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -2331,42 +2333,42 @@ extern "C" void* __fastcall fn_006FA210(void* self, int edx_unused, unsigned int
 }
 
 // [0x006FA8E0] sub_006FA8E0 (16 bytes)
-// @name sub_006FA8E0
+// @name returnZero
 // @summary Returns constant 0.
 extern "C" int32_t __cdecl fn_006FA8E0(void) {
     return 0;
 }
 
 // [0x006FC5A0] sub_006FC5A0 (6 bytes)
-// @name sub_006FC5A0
+// @name getGlobal_00B608B0
 // @summary Returns global int32 value from mem_00B608B0.
 extern "C" int32_t __cdecl fn_006FC5A0(void) {
     return mem_00B608B0;
 }
 
 // [0x006FC5B0] sub_006FC5B0 (6 bytes)
-// @name sub_006FC5B0
+// @name getGlobal_00B608D0
 // @summary Returns global int32 value from mem_00B608D0.
 extern "C" int32_t __cdecl fn_006FC5B0(void) {
     return mem_00B608D0;
 }
 
 // [0x006FC5C0] sub_006FC5C0 (6 bytes)
-// @name sub_006FC5C0
+// @name getGlobalPtr_00B608C8
 // @summary Returns address of global mem_00B608C8.
 extern "C" void* __cdecl fn_006FC5C0(void) {
     return &mem_00B608C8;
 }
 
 // [0x006FC5D0] sub_006FC5D0 (6 bytes)
-// @name sub_006FC5D0
+// @name getGlobal_00AAB8E8
 // @summary Returns global int32 value from mem_00AAB8E8.
 extern "C" int32_t __cdecl fn_006FC5D0(void) {
     return mem_00AAB8E8;
 }
 
 // [0x006FC650] sub_006FC650 (30 bytes)
-// @name sub_006FC650
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_006FC670 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006FC650(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -2378,7 +2380,7 @@ extern "C" void* __fastcall fn_006FC650(void* self, int edx_unused, unsigned int
 }
 
 // [0x006FC670] sub_006FC670 (11 bytes)
-// @name sub_006FC670
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_00995104 and tail-calls base destructor sub_006FA230.
 extern "C" void __fastcall fn_006FC670(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00995104;
@@ -2386,28 +2388,28 @@ extern "C" void __fastcall fn_006FC670(void* self) {
 }
 
 // [0x006FC6A0] sub_006FC6A0 (6 bytes)
-// @name sub_006FC6A0
+// @name getGlobal_00B608B4
 // @summary Returns global int32 value from mem_00B608B4.
 extern "C" int32_t __cdecl fn_006FC6A0(void) {
     return mem_00B608B4;
 }
 
 // [0x006FC6B0] sub_006FC6B0 (6 bytes)
-// @name sub_006FC6B0
+// @name getGlobal_00B608C0
 // @summary Returns global int32 value from mem_00B608C0.
 extern "C" int32_t __cdecl fn_006FC6B0(void) {
     return mem_00B608C0;
 }
 
 // [0x006FC6C0] sub_006FC6C0 (6 bytes)
-// @name sub_006FC6C0
+// @name getGlobalPtr_00B608B8
 // @summary Returns address of global mem_00B608B8.
 extern "C" void* __cdecl fn_006FC6C0(void) {
     return &mem_00B608B8;
 }
 
 // [0x006FC800] sub_006FC800 (30 bytes)
-// @name sub_006FC800
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_006FC820 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006FC800(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -2419,7 +2421,7 @@ extern "C" void* __fastcall fn_006FC800(void* self, int edx_unused, unsigned int
 }
 
 // [0x006FC820] sub_006FC820 (16 bytes)
-// @name sub_006FC820
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_00995180 and tail-calls base destructor sub_006FC830.
 extern "C" void __fastcall fn_006FC820(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00995180;
@@ -2427,21 +2429,21 @@ extern "C" void __fastcall fn_006FC820(void* self) {
 }
 
 // [0x006FC930] sub_006FC930 (16 bytes)
-// @name sub_006FC930
+// @name getField_0x14
 // @summary Getter returning int32_t field at offset +0x14.
 extern "C" int32_t __fastcall fn_006FC930(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x14));
 }
 
 // [0x006FC940] sub_006FC940 (16 bytes)
-// @name sub_006FC940
+// @name getField_0x18
 // @summary Getter returning int32_t field at offset +0x18.
 extern "C" int32_t __fastcall fn_006FC940(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x18));
 }
 
 // [0x006FC9B0] sub_006FC9B0 (16 bytes)
-// @name sub_006FC9B0
+// @name setField_0x8
 // @summary Setter storing int32_t argument into field at offset +0x8.
 extern "C" void __fastcall fn_006FC9B0(void* self, int edx_unused, int32_t value) {
     (void)edx_unused;
@@ -2449,7 +2451,7 @@ extern "C" void __fastcall fn_006FC9B0(void* self, int edx_unused, int32_t value
 }
 
 // [0x006FC9C0] sub_006FC9C0 (16 bytes)
-// @name sub_006FC9C0
+// @name setField_0x10
 // @summary Setter storing int32_t argument into field at offset +0x10.
 extern "C" void __fastcall fn_006FC9C0(void* self, int edx_unused, int32_t value) {
     (void)edx_unused;
@@ -2457,7 +2459,7 @@ extern "C" void __fastcall fn_006FC9C0(void* self, int edx_unused, int32_t value
 }
 
 // [0x006FC9D0] sub_006FC9D0 (16 bytes)
-// @name sub_006FC9D0
+// @name setField_0x14
 // @summary Setter storing int32_t argument into field at offset +0x14.
 extern "C" void __fastcall fn_006FC9D0(void* self, int edx_unused, int32_t value) {
     (void)edx_unused;
@@ -2465,7 +2467,7 @@ extern "C" void __fastcall fn_006FC9D0(void* self, int edx_unused, int32_t value
 }
 
 // [0x006FC9E0] sub_006FC9E0 (16 bytes)
-// @name sub_006FC9E0
+// @name setField_0x18
 // @summary Setter storing int32_t argument into field at offset +0x18.
 extern "C" void __fastcall fn_006FC9E0(void* self, int edx_unused, int32_t value) {
     (void)edx_unused;
@@ -2473,7 +2475,7 @@ extern "C" void __fastcall fn_006FC9E0(void* self, int edx_unused, int32_t value
 }
 
 // [0x006F0010] sub_006F0010 (23 bytes)
-// @name sub_006F0010
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F0010(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x2170) = a0;
@@ -2481,7 +2483,7 @@ void fn_006F0010(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F00B0] sub_006F00B0 (23 bytes)
-// @name sub_006F00B0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F00B0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x2280) = a0;
@@ -2489,7 +2491,7 @@ void fn_006F00B0(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F1AD0] sub_006F1AD0 (23 bytes)
-// @name sub_006F1AD0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F1AD0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x59C0) = a0;
@@ -2497,7 +2499,7 @@ void fn_006F1AD0(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F1B70] sub_006F1B70 (23 bytes)
-// @name sub_006F1B70
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F1B70(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x5AD0) = a0;
@@ -2505,7 +2507,7 @@ void fn_006F1B70(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F1C10] sub_006F1C10 (23 bytes)
-// @name sub_006F1C10
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F1C10(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x5BE0) = a0;
@@ -2513,7 +2515,7 @@ void fn_006F1C10(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F1CB0] sub_006F1CB0 (23 bytes)
-// @name sub_006F1CB0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F1CB0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x5CF0) = a0;
@@ -2521,7 +2523,7 @@ void fn_006F1CB0(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F1D50] sub_006F1D50 (23 bytes)
-// @name sub_006F1D50
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F1D50(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x5E00) = a0;
@@ -2529,7 +2531,7 @@ void fn_006F1D50(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F1DF0] sub_006F1DF0 (23 bytes)
-// @name sub_006F1DF0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F1DF0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x5F10) = a0;
@@ -2537,7 +2539,7 @@ void fn_006F1DF0(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F1ED0] sub_006F1ED0 (23 bytes)
-// @name sub_006F1ED0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F1ED0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x60A8) = a0;
@@ -2545,7 +2547,7 @@ void fn_006F1ED0(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F1F70] sub_006F1F70 (23 bytes)
-// @name sub_006F1F70
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F1F70(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x61B8) = a0;
@@ -2553,7 +2555,7 @@ void fn_006F1F70(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F2010] sub_006F2010 (23 bytes)
-// @name sub_006F2010
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F2010(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x62C8) = a0;
@@ -2561,7 +2563,7 @@ void fn_006F2010(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F20B0] sub_006F20B0 (23 bytes)
-// @name sub_006F20B0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F20B0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x63D8) = a0;
@@ -2569,7 +2571,7 @@ void fn_006F20B0(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F2150] sub_006F2150 (23 bytes)
-// @name sub_006F2150
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F2150(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x64E8) = a0;
@@ -2577,7 +2579,7 @@ void fn_006F2150(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006F21F0] sub_006F21F0 (23 bytes)
-// @name sub_006F21F0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006F21F0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x65F8) = a0;
@@ -2598,8 +2600,7 @@ int32_t __thiscall sub_006FA3B0(uintptr_t self) {
 
 // [0x006F8AC0]
 namespace lift_006F8AC0 {
-// @name Unknown::InitZeroAndDelegate
-// @class Unknown
+// @name InitZeroAndDelegate
 // @summary Zeroes the first dword of this and tail-calls fn_006B9960 on this + 4.
 // @field Unknown +0x00 uint32_t field_0x00
 
@@ -2626,8 +2627,7 @@ BOOL fn_006FA190(int arg) {
 
 // [0x006FC1C0] sub_006FC1C0 (19 bytes)
 namespace lift_006FC1C0 {
-// @name sub_006FC1C0
-// @class <ClassName> (optional)
+// @name dispatchSlot16
 // @summary Virtual dispatch: calls vtable slot 16 (offset +0x40) on self with args (0, 0x10, self, -1, 0, 0, 0).
 // @field <ClassName> +0x00 void* vptr (field_0x00)
 
@@ -2674,11 +2674,10 @@ DWORD fn_006FC1E0(void* self) {
 
 // [0x006F22E0] sub_006F22E0 (26 bytes)
 namespace lift_006F22E0 {
-// @name sub_006F22E0
+// @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
 namespace lift_006C12B0 {
-// @name Unknown::ForwardArgToSubobjectSlotB0
-// @class Unknown
+// @name ForwardArgToSubobjectSlotB0
 // @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_006F22E0(void* self, int edx_unused, int arg) {
@@ -2697,11 +2696,10 @@ extern int __fastcall fn_006F22E0(void* self, int edx_unused, int arg) {
 
 // [0x006F2350] sub_006F2350 (26 bytes)
 namespace lift_006F2350 {
-// @name sub_006F2350
+// @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
 namespace lift_006C12B0 {
-// @name Unknown::ForwardArgToSubobjectSlotB0
-// @class Unknown
+// @name ForwardArgToSubobjectSlotB0
 // @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_006F2350(void* self, int edx_unused, int arg) {
@@ -2720,11 +2718,10 @@ extern int __fastcall fn_006F2350(void* self, int edx_unused, int arg) {
 
 // [0x006F23C0] sub_006F23C0 (26 bytes)
 namespace lift_006F23C0 {
-// @name sub_006F23C0
+// @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
 namespace lift_006C12B0 {
-// @name Unknown::ForwardArgToSubobjectSlotB0
-// @class Unknown
+// @name ForwardArgToSubobjectSlotB0
 // @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_006F23C0(void* self, int edx_unused, int arg) {
@@ -2743,11 +2740,10 @@ extern int __fastcall fn_006F23C0(void* self, int edx_unused, int arg) {
 
 // [0x006F2430] sub_006F2430 (26 bytes)
 namespace lift_006F2430 {
-// @name sub_006F2430
+// @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
 namespace lift_006C12B0 {
-// @name Unknown::ForwardArgToSubobjectSlotB0
-// @class Unknown
+// @name ForwardArgToSubobjectSlotB0
 // @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_006F2430(void* self, int edx_unused, int arg) {
@@ -2766,11 +2762,10 @@ extern int __fastcall fn_006F2430(void* self, int edx_unused, int arg) {
 
 // [0x006F24A0] sub_006F24A0 (26 bytes)
 namespace lift_006F24A0 {
-// @name sub_006F24A0
+// @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
 namespace lift_006C12B0 {
-// @name Unknown::ForwardArgToSubobjectSlotB0
-// @class Unknown
+// @name ForwardArgToSubobjectSlotB0
 // @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_006F24A0(void* self, int edx_unused, int arg) {
@@ -2789,8 +2784,7 @@ extern int __fastcall fn_006F24A0(void* self, int edx_unused, int arg) {
 
 // [0x006FA920] sub_006FA920 (26 bytes)
 namespace lift_006FA920 {
-// @name Unknown::NotifySlot17IfSelfLinked
-// @class Unknown
+// @name NotifySlot17IfSelfLinked
 // @summary If the object's field at +0x08 points back to the object itself, calls virtual slot 17 with arg 0 and returns true; otherwise returns false.
 // @field Unknown +0x00 void** vtable
 // @field Unknown +0x08 void* field_0x08
@@ -2808,8 +2802,7 @@ bool fn_006FA920(void* self) {
 
 // [0x006FC7E0]
 namespace lift_006FC7E0 {
-// @name Unknown::initVtableAndClearFields
-// @class Unknown
+// @name initVtableAndClearFields
 // @summary Writes vtable pointer 0x00995180 to +0x00 and zeroes the six dwords at +0x04..+0x18.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 uint32_t field_0x04
@@ -2848,8 +2841,7 @@ extern BYTE __thiscall fn_006FAF10(void* self, DWORD a1, DWORD a2) {
 
 // [0x006F22C0] sub_006F22C0 (31 bytes)
 namespace lift_006F22C0 {
-// @name Unknown::ForwardToSubobjectVirtual0xB8_6688
-// @class Unknown
+// @name ForwardToSubobjectVirtual0xB8_6688
 // @summary Forwards two stack arguments (in original order) to virtual slot 0xB8 of the embedded sub-object at +0x6688 and returns its result; callee cleans the 8 bytes of arguments (ret 8).
 // @field Unknown +0x6688 void* subobjVtbl
 
@@ -2868,8 +2860,7 @@ DWORD fn_006F22C0(void* self, DWORD arg1, DWORD arg2) {
 
 // [0x006F2330] sub_006F2330 (31 bytes)
 namespace lift_006F2330 {
-// @name Unknown::ForwardTwoArgsToSubobjectVirtual0xB8
-// @class Unknown
+// @name ForwardTwoArgsToSubobjectVirtual0xB8
 // @summary Forwards two stack arguments to virtual slot 0xB8 of the embedded subobject at +0x6718 and returns its result.
 // @field Unknown +0x6718 void* field_0x6718
 uint32_t fn_006F2330(void* self, uint32_t arg1, uint32_t arg2) {
@@ -2884,8 +2875,7 @@ uint32_t fn_006F2330(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x006F23A0]
 namespace lift_006F23A0 {
-// @name Unknown::ForwardToSubobjectVirtual0xB8_Sub67A8
-// @class Unknown
+// @name ForwardToSubobjectVirtual0xB8_Sub67A8
 // @summary Forwards its two stack arguments unchanged and in order to vtable slot 0xB8 of the embedded subobject at this+0x67A8, returning that call's result.
 // @field Unknown +0x67A8 void* field_0x67A8
 DWORD fn_006F23A0(void* self, DWORD arg1, DWORD arg2) {
@@ -2902,11 +2892,10 @@ DWORD fn_006F23A0(void* self, DWORD arg1, DWORD arg2) {
 
 // [0x006F2410] sub_006F2410 (31 bytes)
 namespace lift_006F2410 {
-// @name sub_006F2410
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Auto-lifted identical-shape clone of 0x006C12D0 (Unknown::ForwardToSubobjectVirtual0xB8).
 namespace lift_006C12D0 {
-// @name Unknown::ForwardToSubobjectVirtual0xB8
-// @class Unknown
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Forwards two stack arguments (in original order) to virtual slot 0xB8 of the embedded sub-object at +0x1B78 and returns its result.
 // @field Unknown +0x1B78 void* subobjVtbl
 
@@ -2927,11 +2916,10 @@ DWORD fn_006F2410(void* self, DWORD arg1, DWORD arg2) {
 
 // [0x006F2480] sub_006F2480 (31 bytes)
 namespace lift_006F2480 {
-// @name sub_006F2480
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Auto-lifted identical-shape clone of 0x006C12D0 (Unknown::ForwardToSubobjectVirtual0xB8).
 namespace lift_006C12D0 {
-// @name Unknown::ForwardToSubobjectVirtual0xB8
-// @class Unknown
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Forwards two stack arguments (in original order) to virtual slot 0xB8 of the embedded sub-object at +0x1B78 and returns its result.
 // @field Unknown +0x1B78 void* subobjVtbl
 
@@ -2954,7 +2942,7 @@ DWORD fn_006F2480(void* self, DWORD arg1, DWORD arg2) {
 namespace lift_006FC680 {
 extern int32_t mem_00B608B4;
 
-// @name sub_006FC680
+// @name IsValueOneOfGlobalSentinels
 // @summary Auto-lifted identical-shape clone of 0x006C03A0 (IsValueOneOfGlobalSentinels).
 namespace lift_006C03A0 {
 extern int mem_00B608B4;
@@ -2974,8 +2962,7 @@ extern uint8_t __stdcall fn_006FC680(DWORD value) {
 
 // [0x006FC6E0]
 namespace lift_006FC6E0 {
-// @name Unknown::GetEntryFieldC_ByIndex
-// @class Unknown
+// @name GetEntryFieldC_ByIndex
 // @summary Returns field +0x0C of the entry at index arg1 in the table pointed to by mem_00B5E434->+0x10, or 0 if the table, entry, or index slot is null.
 // @field Unknown +0x10 uint32_t table_ptr (pointer to array of entry pointers)
 // @field Unknown +0x0C uint32_t entry_value
@@ -3022,8 +3009,7 @@ DWORD fn_006F7700(DWORD index) {
 
 // [0x006FCFA0] sub_006FCFA0 (15 bytes)
 namespace lift_006FCFA0 {
-// @name Unknown::elementAt
-// @class Unknown
+// @name elementAt
 // @summary Returns the address of the index-th 16-byte element in the array pointed to by this->field_0x10 (thiscall, ret 4).
 // @field Unknown +0x10 uint8_t* field_0x10
 

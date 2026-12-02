@@ -47,7 +47,7 @@ void fn_006C1240(void* self, void* result) {
 
 // [0x006C8EF0] sub_006C8EF0 (74 bytes)
 namespace lift_006C8EF0 {
-// @name sub_006C8EF0
+// @name initHugeDoubleGlobals
 // @summary Auto-lifted identical-shape clone of 0x006BBA40 (fn_006BBA40 (copyHugeDoubleToGlobals)).
 namespace lift_006BBA40 {
 extern uint32_t mem_00B5D620;
@@ -60,7 +60,7 @@ extern uint32_t mem_00B5D638;
 extern uint32_t mem_00B5D63C;
 extern uint32_t mem_00925284;
 
-// @name fn_006C8EF0 (copyHugeDoubleToGlobals)
+// @name initHugeDoubleGlobals
 // @summary Copies the 8-byte double pointed to by the _HUGE pointer into four consecutive 8-byte globals.
 void fn_006BBA40(void) {
     // mem_00925284 holds the address of _HUGE (a double); read its two 32-bit halves.
@@ -95,8 +95,7 @@ extern int mem_00B5D634;
 extern int mem_00B5D638;
 extern int mem_00B5D63C;
 
-// @name Unknown::destroyMembersAt08And28
-// @class Unknown
+// @name destroyMembersAt08And28
 // @summary Calls ext_006D80A0 on the sub-objects at this+0x28 then this+0x08; SEH frame setup/teardown omitted as boilerplate.
 // @field Unknown +0x08 unsigned char field_0x08
 // @field Unknown +0x28 unsigned char field_0x28
@@ -125,8 +124,7 @@ namespace lift_006C1580 {
 // Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
 extern void ext_006D80A0();
 
-// @name Unknown::clearSubobjects_006C1580
-// @class Unknown
+// @name clearSubobjects_006C1580
 // @summary Invokes the empty helper ext_006D80A0 once per embedded subobject at this+0x00..0x168 (12 calls, 0x20-byte stride with a 0x168 tail), in the original order, inside an SEH-framed prologue/epilogue.
 // @field Unknown +0x20 uint8_t field_0x20
 // @field Unknown +0x40 uint8_t field_0x40

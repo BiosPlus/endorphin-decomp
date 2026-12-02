@@ -15,7 +15,10 @@ struct ExprParser_SubComponentType_Fields {
     // +0x0   DWORD                    vtable  (evidence: 0x00671AA0) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    field_0x04  (evidence: 0x0066BF10, 0x0066BFA0, 0x00671B60) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    field_0x4  (evidence: 0x00671AA0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t**               first  (evidence: 0x00670DE0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void* field_0x04 (sub-component object returned by vfunc_0; its class is not identified)  (evidence: 0x0066BDB0) // CONFLICT: multiple definitions at +0x4
     // +0x8   void*                    field_0x08  (evidence: 0x0066BF10, 0x0066BFA0, 0x00671B60) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    field_0x8  (evidence: 0x00671AA0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t**               last  (evidence: 0x00670DE0) // CONFLICT: multiple definitions at +0x8
 };
 } // namespace lifted_layout

@@ -43,8 +43,7 @@ uint32_t fn_008103A0(uint8_t* self) {
 
 // [0x008102B0] sub_008102B0 (17 bytes)
 namespace lift_008102B0 {
-// @name Unknown::getFlagBit13ViaField4
-// @class Unknown
+// @name getFlagBit13ViaField4
 // @summary Returns bit 13 of the DWORD at +0x04 of the object referenced by the +0x04 pointer of the argument.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x04 DWORD field_0x04
@@ -59,7 +58,6 @@ int fn_008102B0(void* self) {
 // [0x00810300] sub_00810300 (17 bytes)
 namespace lift_00810300 {
 // @name getNestedFlagBit24
-// @class (none)
 // @summary Follows two pointer hops (self+0x4, then +0x4) and returns bit 24 of the final dword as 0 or 1.
 // @field <Unknown> +0x04 void* field_0x04
 // @field <Unknown> +0x04 uint32_t field_0x04
@@ -87,7 +85,6 @@ uint32_t fn_008103F0(uint8_t* self) {
 // [0x00810440] sub_00810440 (17 bytes)
 namespace lift_00810440 {
 // @name getNestedFlagBit10
-// @class Unknown
 // @summary Returns bit 10 of the DWORD at +0x04 of the object pointed to by +0x04 of the argument.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x04 void* field_0x04

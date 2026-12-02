@@ -23,7 +23,7 @@ namespace lift_0080B530 {
 // Known callee 0x008596E0: sub_008596E0 (Auto-lifted identical-shape clone of 0x0079AF40 (GlobalAllocZeroFlags).)
 extern uint32_t ext_008596E0(uint32_t size);
 
-// @name sub_0080B530_forwardAllocZeroFlags
+// @name call_AllocGlobalMemory
 // @summary Forwards its single cdecl uint32_t argument unchanged to ext_008596E0 and returns that call's result.
 // (No struct field accesses, so no @class or @field lines.)
 extern uint32_t fn_0080B530(uint32_t size) {
@@ -57,7 +57,7 @@ void* fn_0080B560(void* hMem) {
 
 // [0x0080B670] sub_0080B670 (16 bytes)
 namespace lift_0080B670 {
-// @name sub_0080B670
+// @name GlobalAllocZeroWrapper
 // @summary Auto-lifted identical-shape clone of 0x0080FC40 (GlobalAllocZeroWrapper).
 namespace lift_0080FC40 {
 extern uint32_t ext_008599F0(uint32_t size);
@@ -72,10 +72,10 @@ uint32_t fn_0080B670(uint32_t size) {
 
 // [0x0080C690] sub_0080C690 (16 bytes)
 namespace lift_0080C690 {
-// @name sub_0080C690
+// @name GlobalFreeForwarder
 // @summary Auto-lifted identical-shape clone of 0x0085BFE0 (GlobalFreeForwarder_0085BFE0).
 namespace lift_0085BFE0 {
-// @name GlobalFreeForwarder_0085BFE0
+// @name GlobalFreeForwarder
 // @summary Forwards its single stack argument (an HGLOBAL) to ext_00859730 (GlobalFree wrapper) and returns the result.
 
 extern HGLOBAL ext_0085A650(HGLOBAL hMem);
@@ -318,10 +318,10 @@ DWORD fn_0080B5B0(DWORD a, DWORD b, DWORD c) {
 
 // [0x0080B5D0] sub_0080B5D0 (32 bytes)
 namespace lift_0080B5D0 {
-// @name sub_0080B5D0
+// @name copyMemoryDwordThenBytesForward
 // @summary Auto-lifted identical-shape clone of 0x0080B590 (Thunk::copyMemoryDwordThenBytesForward).
 namespace lift_0080B590 {
-// @name Thunk::copyMemoryDwordThenBytesForward
+// @name copyMemoryDwordThenBytesForward
 // @summary Forwards (dst, src, n) unchanged to copyMemoryDwordThenBytes (ext_00859780) and returns its result.
 
 void* ext_008597E0(void* dst, const void* src, size_t n);
@@ -334,10 +334,10 @@ void* fn_0080B5D0(void* dst, const void* src, size_t n) {
 
 // [0x0080B630] sub_0080B630 (32 bytes)
 namespace lift_0080B630 {
-// @name sub_0080B630
+// @name copyMemoryDwordThenBytesForward
 // @summary Auto-lifted identical-shape clone of 0x0080B590 (Thunk::copyMemoryDwordThenBytesForward).
 namespace lift_0080B590 {
-// @name Thunk::copyMemoryDwordThenBytesForward
+// @name copyMemoryDwordThenBytesForward
 // @summary Forwards (dst, src, n) unchanged to copyMemoryDwordThenBytes (ext_00859780) and returns its result.
 
 void* ext_008598E0(void* dst, const void* src, size_t n);
@@ -350,10 +350,10 @@ void* fn_0080B630(void* dst, const void* src, size_t n) {
 
 // [0x0080B650] sub_0080B650 (32 bytes)
 namespace lift_0080B650 {
-// @name sub_0080B650
+// @name copyMemoryDwordThenBytesForward
 // @summary Auto-lifted identical-shape clone of 0x0080B590 (Thunk::copyMemoryDwordThenBytesForward).
 namespace lift_0080B590 {
-// @name Thunk::copyMemoryDwordThenBytesForward
+// @name copyMemoryDwordThenBytesForward
 // @summary Forwards (dst, src, n) unchanged to copyMemoryDwordThenBytes (ext_00859780) and returns its result.
 
 void* ext_00859930(void* dst, const void* src, size_t n);
@@ -366,10 +366,10 @@ void* fn_0080B650(void* dst, const void* src, size_t n) {
 
 // [0x0080B6A0] sub_0080B6A0 (32 bytes)
 namespace lift_0080B6A0 {
-// @name sub_0080B6A0
+// @name copyMemoryDwordThenBytesForward
 // @summary Auto-lifted identical-shape clone of 0x0080B590 (Thunk::copyMemoryDwordThenBytesForward).
 namespace lift_0080B590 {
-// @name Thunk::copyMemoryDwordThenBytesForward
+// @name copyMemoryDwordThenBytesForward
 // @summary Forwards (dst, src, n) unchanged to copyMemoryDwordThenBytes (ext_00859780) and returns its result.
 
 void* ext_00859A50(void* dst, const void* src, size_t n);
@@ -382,10 +382,10 @@ void* fn_0080B6A0(void* dst, const void* src, size_t n) {
 
 // [0x0080EBB0] sub_0080EBB0 (32 bytes)
 namespace lift_0080EBB0 {
-// @name sub_0080EBB0
+// @name copyMemoryDwordThenBytesForward
 // @summary Auto-lifted identical-shape clone of 0x0080B590 (Thunk::copyMemoryDwordThenBytesForward).
 namespace lift_0080B590 {
-// @name Thunk::copyMemoryDwordThenBytesForward
+// @name copyMemoryDwordThenBytesForward
 // @summary Forwards (dst, src, n) unchanged to copyMemoryDwordThenBytes (ext_00859780) and returns its result.
 
 void* ext_0085C2E0(void* dst, const void* src, size_t n);
@@ -405,9 +405,9 @@ extern void ext_00857490(uint32_t arg);
 // Global one-shot flag at 0x00AB2D44 (initialized to 1)
 extern uint32_t mem_00AB2D44;
 
-// @name CallGlobalSlotsOnce
+// @name GlobalAllocZeroWrapper
 // @summary On first call (flag set), runs the slot-0x10 hook once and clears the flag; then forwards the argument through the slot-0x18 dispatcher and returns its result.
-// @class (none)
+// @class Writer
 int32_t fn_00809540(int32_t a1) {
     if (mem_00AB2D44 != 0) {
         mem_00AB2D44 = 0;
@@ -525,7 +525,7 @@ float fn_00803B60(const void* ecx, const void* eax) {
 
 // [0x0080B5F0] sub_0080B5F0 (32 bytes)
 namespace lift_0080B5F0 {
-// @name sub_0080B5F0
+// @name LocalBlockResizeThunk
 // @summary Auto-lifted identical-shape clone of 0x0080B540 (LocalBlockResizeThunk).
 namespace lift_0080B540 {
 // @name LocalBlockResizeThunk
@@ -542,7 +542,7 @@ uint32_t __cdecl fn_0080B5F0(uint32_t handle, uint32_t size) {
 
 // [0x0080B610] sub_0080B610 (32 bytes)
 namespace lift_0080B610 {
-// @name sub_0080B610
+// @name LocalBlockResizeThunk
 // @summary Auto-lifted identical-shape clone of 0x0080B540 (LocalBlockResizeThunk).
 namespace lift_0080B540 {
 // @name LocalBlockResizeThunk
@@ -559,7 +559,8 @@ uint32_t __cdecl fn_0080B610(uint32_t handle, uint32_t size) {
 
 // [0x00802D40]
 namespace lift_00802D40 {
-// @name sub_00802D40
+// @name keaMatrix_pcSparse_vanilla::copyAlignedFloats
+// @class keaMatrix_pcSparse_vanilla
 // @summary Copies aligned 32-bit float elements from field_0x30 to field_0x40 up to field_0x04 rounded up to a multiple of 4.
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x30 float* field_0x30
@@ -590,8 +591,7 @@ namespace lift_0080D220 {
 // Known callee 0x0085BF40: findEntryValueByKey (Linearly searches an array of 8-byte key-value pairs for a matching 32-bit key and returns its 32-bit value, or 0 if not found.)
 extern uint32_t ext_0085BF40(uint32_t tablePtr, uint32_t key);
 
-// @name Unknown::FindChainNodeByKey
-// @class Unknown
+// @name FindChainNodeByKey
 // @summary Walks a singly linked node chain (next at +0x1C) starting at `node`, skipping nodes whose address has an entry in the table at holder+0x14->+0x04; returns the first node whose +0x00 id equals `key` (or any node when key is -2), or 0 when key is -1 or nothing matches.
 // @field Unknown +0x14 void* field_0x14 (pointer to holder whose +0x04 is the lookup table)
 // @field UnknownTableHolder +0x04 uint32_t field_0x04 (lookup table passed to ext_0085BF40)
@@ -886,7 +886,8 @@ int Heap_push(void* self, uint32_t value) {
 
 // [0x00802D90]
 namespace lift_00802D90 {
-// @name sub_00802D90
+// @name keaMatrix_pcSparse_vanilla::classifyElementsByBounds
+// @class keaMatrix_pcSparse_vanilla
 // @summary Classify array elements against lower/upper bounds into two output int arrays
 // @field +0x04 int32_t field_0x04
 // @field +0x30 float* field_0x30
@@ -1099,7 +1100,7 @@ uint32_t fn_0080AA80(uint32_t packed, uint32_t* out) {
 
 // [0x00802E10] sub_00802E10 (123 bytes)
 namespace lift_00802E10 {
-// @name fn_00802E10 (partitionIndicesByFlag)
+// @name partitionIndicesAndCopyNonzeroFloats
 // @class (none; object type not recovered)
 // @summary For i in [0, count): route index i into a2 (if a5[i]==0) or a1 (otherwise), and copy one float from srcA/srcB to dst[i] for the nonzero case.
 // @field (none; object type not recovered) +0x04 int32_t field_0x04
@@ -1130,8 +1131,7 @@ namespace lift_008044A0 {
 // (no E8 rel32 in the disassembly); the reference below only takes its address.
 extern void ext_007E46B0();
 
-// @name Unknown::buildSymmetricDotMatrix
-// @class Unknown
+// @name buildSymmetricDotMatrix
 // @summary For each bit j set in (+0x1BC | +0x1C4), dots 3-float record j with record at index +0x1C0 and mirror-stores the result into a symmetric 4x4 float matrix at +0x78.
 // @field Unknown +0x00 float vec_x_base
 // @field Unknown +0x04 float vec_y_base
@@ -1491,7 +1491,7 @@ uint32_t fn_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_
 
 // [0x00806CC0] sub_00806CC0 (368 bytes)
 namespace lift_00806CC0 {
-// @name sub_00806CC0
+// @name classic_read_dispatch
 // @summary Auto-lifted identical-shape clone of 0x00806940 (classic_read_dispatch).
 namespace lift_00806940 {
 extern uint32_t __cdecl ext_008071E0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
@@ -1620,7 +1620,7 @@ uint32_t fn_0080F860(uint32_t a1, uint32_t a2, uint32_t a3) {
 
 // [0x0080A480] sub_0080A480 (192 bytes)
 namespace lift_0080A480 {
-// @name sub_0080A480
+// @name BitStreamCtx::setup
 // @summary Auto-lifted identical-shape clone of 0x00809480 (BitStreamCtx::setup).
 namespace lift_00809480 {
 extern uint32_t ext_0080A800(uint32_t a, uint32_t b);
@@ -2012,6 +2012,7 @@ void fn_00809DF0(void* obj) {
 // [0x0080AC50]
 namespace lift_0080AC50 {
 // @name getOrAllocTlsBuffer_0080AC50
+// @class <none>
 // @summary Lazily allocates a TLS slot and per-thread 0x5000-byte buffer descriptor, returning the descriptor pointer.
 
 
@@ -2179,6 +2180,7 @@ void* __cdecl ext_0080B630(void* dst, const void* src, size_t n);
 uint32_t __cdecl ext_0080B670(const char* str);
 
 // @name copyStringToTlsBuffer_0080A6A0
+// @class <none>
 // @summary Copies a string into the per-thread TLS buffer, growing it once if needed or truncating to capacity.
 void __cdecl fn_0080A6A0(const char* src) {
     if (mem_00B62020 == 0) {
@@ -2625,8 +2627,7 @@ static inline uint32_t ptr_to_u32(const void* p) {
     return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
 }
 
-// @name Unknown::removeEntryAndDestroy_0080C940
-// @class Unknown
+// @name removeEntryAndDestroy_0080C940
 // @summary Finds self in the global pointer array, calls its +0x04 callback (returns early if nonzero), otherwise removes it from the array, shrinks the array via LocalResize, and destroys the tagged node at +0x00 and self; returns 2000 if not found or the array is empty.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -2705,7 +2706,7 @@ namespace lift_00803CF0 {
 extern const uint8_t mem_0094CE80[];
 extern float ext_00803B60(const void* ecx, const void* eax);
 
-// @name sub_00803CF0
+// @name call_distanceManhattan3D
 // @summary Checks whether a selected 3D vector differs from target vectors or active bitmask entries by at least epsilon (Manhattan distance).
 // @field Obj +0x60 float[3] field_0x60
 // @field Obj +0x6c float[3] field_0x6c
@@ -2845,7 +2846,6 @@ extern void fn_00806210(uint32_t unusedArg0, void* dest, uint32_t* counter) {
 // [0x00803DF0] sub_00803DF0 (289 bytes)
 namespace lift_00803DF0 {
 // @name accumulateMaskedWeightedVectors_00803DF0
-// @class Unknown
 // @summary For each set bit k of mask, takes v = base[0xB8 + 4*(k+4*mask)], tracks min/max/sum of v, and adds v*row(k) into out[0..2] (row = base+24k, +12 if flag). Then scales out by 1/sum when sum != 0 and returns 1 if (-max*base[0x1B8]) < min, else 0.
 // @field Unknown +0x1B8 float field_0x1B8
 // @field Unknown +0xB8 float field_0xB8 (array base; indexed by k+4*mask, 4-byte stride)
@@ -2927,8 +2927,8 @@ int fn_00803F20(float* out, int mask, int flag, void* base) {
 
 // [0x00802E90] sub_00802E90 (305 bytes)
 namespace lift_00802E90 {
-// @name Unknown::majorityBitMaskCompare_00802E90
-// @class Unknown
+// @name keaMatrix_pcSparse_vanilla::majorityBitMaskCompare_00802E90
+// @class keaMatrix_pcSparse_vanilla
 // @summary Per-index majority-bit test over a bit-length mask with float-distance tie-break; returns accumulated int32 mask (-1 if count <= 0).
 // @field Unknown +0x04 int32_t count
 // @field Unknown +0x30 float* field_0x30
@@ -3161,7 +3161,6 @@ static inline uint32_t& word(uint32_t base, uint32_t index) {
 }
 
 // @name registerRecordWithCallback
-// @class Unknown
 // @summary Allocates a 8-byte node holding a record (from arg1) and a callback (arg2), appends it to the global registry, invokes the callback with a zeroed 12-byte context, and on success returns the node after removing any other registry entries equal to it; on failure unwinds and returns 0.
 // @field Unknown +0x00 void* record
 // @field Unknown +0x04 uint32_t (*)(void*) callback
@@ -3346,6 +3345,7 @@ extern const char mem_00AB5CF8[];  // "\r\n\t\t"
 extern const char mem_00AB5D00[];  // "\r\n\t</c2v>\r\n</hasp_info>\r\n"
 
 // @name BuildHaspC2vXml_0080B3F0
+// @class BitStreamCtx
 // @summary Base64-encodes in[0..len) into a HASP c2v XML envelope (<hasp_info><c2v>, a CRLF+2-tab break after every 65 encoded chars, closing tags); stores the buffer to *outBuf and returns 0, or returns 3 on allocation failure, 0x13 on Base64 failure, 0x2bb if the encoded length exceeds its buffer.
 uint32_t fn_0080B3F0(const uint8_t* in, uint32_t len, char** outBuf) {
     auto toPtr = [](uint32_t a) { return reinterpret_cast<char*>(static_cast<uintptr_t>(a)); };
@@ -3593,6 +3593,7 @@ uint32_t fn_008058F0(uint32_t unixSecondsLo, uint32_t unixSecondsHi, uint32_t* o
 // [0x00802B90]
 namespace lift_00802B90 {
 // @name findFirstOutOfBounds
+// @class keaMatrix_pcSparse_vanilla
 // @summary Finds the first index i where arr_30[i] < arr_38[i] or arr_30[i] < arr_3C[i], returning count if none.
 // @field unknown +0x04 int32_t count
 // @field unknown +0x30 const float* arr_30
@@ -3699,8 +3700,8 @@ uint32_t fn_00806770(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3,
 
 // [0x008029A0]
 namespace lift_008029A0 {
-// @name sub_008029A0
-// @class Unknown
+// @name keaMatrix_pcSparse_vanilla::call_thunk_MSVCR80_memset
+// @class keaMatrix_pcSparse_vanilla
 // @summary Zeroes a range of dst, copies indexed elements from src2, accumulates indexed matrix-vector product, and copies indexed elements from field_0x44
 // @field Unknown +0x44 float* field_0x44
 
@@ -3861,7 +3862,8 @@ extern uint32_t fn_0080B210(const char* xmlStr, uint8_t** outBuf, uint32_t* outL
 
 // [0x008033C0]
 namespace lift_008033C0 {
-// @name fn_008033C0
+// @name keaMatrix_pcSparse_vanilla::solve
+// @class keaMatrix_pcSparse_vanilla
 // @summary Selects a solver vtable based on field_0x18, runs virtual setup/solve steps, and invokes sub_008028B0 and sub_008029A0.
 // @field Unknown +0x00 int32_t field_0x00
 // @field Unknown +0x04 int32_t field_0x04
@@ -4337,6 +4339,7 @@ extern int mem_00B83EA4;
 extern int mem_00B83EA8;
 
 // @name stringsCaseInsensitiveEqualNonNull_0080FF10
+// @class NamedValueNode
 // @summary Returns 1 if both pointers are non-null and compareStringsCaseInsensitive reports equality (result 0), otherwise 0.
 extern int32_t __cdecl fn_0080FF10(const void* a, const void* b) {
     // Address-only references: emit no code, perform no call or read.
@@ -4440,6 +4443,7 @@ uint32_t fn_0080FDE0(uint32_t value, const char* name) {
 // [0x00802600]
 namespace lift_00802600 {
 // @name initQPSolverWorkspace
+// @class keaMatrix_pcSparse_vanilla
 // @summary Allocates and 64-byte-aligns workspace buffers for a QP solver of size n.
 // @field QPSolver +0x00 int32_t paddedDim
 // @field QPSolver +0x04 int32_t dim
@@ -5187,8 +5191,7 @@ int fn_0080D820(int mode, void* ctx) {
 
 // [0x00804360]
 namespace lift_00804360 {
-// @name Unknown::computeOffsetDot_00804360
-// @class Unknown
+// @name computeOffsetDot_00804360
 // @summary Computes out = dispatch(obj+0x34/+0x38) difference plus obj offset vector and returns dot(p2, out); branch on flag selects which dispatch receives -p2 vs p2.
 // @field Unknown +0x18 float field_0x18
 // @field Unknown +0x1c float field_0x1c
@@ -5225,8 +5228,7 @@ float fn_00804360(float* out, float* p2, int32_t flag, void* obj) {
 
 // [0x00804530] sub_00804530 (890 bytes)
 namespace lift_00804530 {
-// @name Unknown::updateHierarchicalCoeffs_00804530
-// @class Unknown
+// @name updateHierarchicalCoeffs_00804530
 // @summary Runs a power-of-two stride butterfly-style update over float block +0x78/+0xb8 driven by int counters +0x1bc/+0x1c0/+0x1c4, then if (n|sh)==15 and +0x1c8==0 recomputes four 3-term weighted sums into +0x1a8..+0x1b4.
 // @field Unknown +0x78 float field_0x78
 // @field Unknown +0x7c float field_0x7c
@@ -5390,8 +5392,7 @@ extern int mem_00993828;
 // Row-pointer table indexed by self->+0x1BC (each row is zero-terminated int32 array)
 extern int mem_00AB2CE0;
 
-// @name Unknown::selectBestVectorIterative_008048B0
-// @class Unknown
+// @name selectBestVectorIterative_008048B0
 // @summary Scores candidate vectors from arg0 against a row-table-driven bitmask loop, normalizes the chosen one into arg0 with accumulated weights, and returns a 0/1/2 status code.
 // @field Unknown +0x00 float field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -5565,8 +5566,8 @@ int fn_008048B0(void* arg0, void* self) {
 
 // [0x00802FD0] sub_00802FD0 (995 bytes)
 namespace lift_00802FD0 {
-// @name Unknown::markIndexRangesByCompare_00802FD0
-// @class Unknown
+// @name keaMatrix_pcSparse_vanilla::markIndexRangesByCompare_00802FD0
+// @class keaMatrix_pcSparse_vanilla
 // @summary Walks two index lists; for each index in the first list, sets out/state entries from float compares of ref30 vs ref3c/ref38, then for each index in the second list sets out entries from compares against ref34 and the bias. Returns 1 if any entry was written, else 0.
 // @field Unknown +0x20 float bias20
 // @field Unknown +0x30 float* ref30
@@ -6750,8 +6751,7 @@ uint32_t fn_00807330(uint8_t* ctx, int64_t* out) {
 
 // [0x0080D270]
 namespace lift_0080D270 {
-// @name Unknown::ProcessFieldNode
-// @class Unknown
+// @name ProcessFieldNode
 // @summary Dispatches field-node processing by mode (0: read/allocate field and advance, 1: rewind/finalize chain, 2: seek and read field value).
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -7400,6 +7400,7 @@ uint32_t fn_00805C80(uint32_t handle, uint32_t out_time) {
 // [0x00808B30]
 namespace lift_00808B30 {
 // @name classic_get_local_licparms
+// @class BitStreamCtx
 // @summary Reads local HASP classic license parameters (program counter/flag or expiration date) via FASMEM or API_TM_READBLOCK.
 
 
@@ -7511,7 +7512,8 @@ extern void __thiscall ext_007FE840(
 
 extern void* __cdecl ext_006A6E8C(void* dst, int val, size_t size);
 
-// @name sub_008034D0
+// @name keaMatrix_pcSparse_vanilla::solveConstrainedSubsystem
+// @class keaMatrix_pcSparse_vanilla
 // @summary Solves a constrained linear subsystem, scatters boundary/active values into the solution vector, and computes the residual.
 // @field Self +0x04 int32_t field_0x04
 // @field Self +0x08 int32_t field_0x08
@@ -7836,7 +7838,8 @@ namespace lift_008037E0 {
 extern void __thiscall ext_008034D0(void* self, const int32_t* arg1, int32_t arg2, const int32_t* arg3, int32_t arg4, const float* arg5, int32_t arg6);
 extern void __thiscall ext_008033C0(void* self, const int32_t* arg1, int32_t arg2, const int32_t* arg3, int32_t arg4, void* arg5);
 
-// @name sub_008037E0
+// @name keaMatrix_pcSparse_vanilla::solveLinearSystem
+// @class keaMatrix_pcSparse_vanilla
 // @summary Dispatches linear system solve: handles full-active direct copy/residual, zero-active fallback, or delegates to constrained/unconstrained solver.
 // @field self +0x04 int32_t field_0x04
 // @field self +0x24 int32_t* field_0x24
@@ -8119,6 +8122,7 @@ extern int32_t __thiscall ext_00802E90(void* self, int32_t bitMask, int32_t* out
 extern void ext_007D9610(uint32_t* self);
 
 // @name solveConstrainedSystem_008023C0
+// @class keaMatrix_pcSparse_vanilla
 // @summary Iteratively partitions indices, solves linear systems, and checks convergence/cycling via bitmask history.
 // @field Self +0x04 int32_t count
 // @field Self +0x14 int32_t field_0x14
@@ -8293,6 +8297,7 @@ uint32_t fn_00805DB0(uint32_t arg0, uint32_t arg1, uint32_t arg2, const uint8_t*
 // [0x00804C10]
 namespace lift_00804C10 {
 // @name haspLoginWrapper_00804C10
+// @class CAboutDlg
 // @summary Logs HASP login attempt, validates handle prefix, delegates to haspLogin_00805DB0, and logs result.
 
 
@@ -9932,7 +9937,7 @@ uint32_t fn_0080A600(void* req) {
 
 // [0x0080BA40]
 namespace lift_0080BA40 {
-// @name sub_0080BA40
+// @name call_hashRecordChainToSha1AndUpdate
 // @summary Forwards arg1, arg2 + 4, and 0 to sub_0080BA60 and returns 0.
 
 
@@ -10094,7 +10099,7 @@ extern uint32_t fn_0080BBF0(void* rec, void* out) {
 
 // [0x0080BCC0]
 namespace lift_0080BCC0 {
-// @name sub_0080BCC0
+// @name decryptRecordWithSha1Aes128
 // @summary Hashes a record chain with SHA-1, derives an AES-128 key, decrypts data, and stores two 16-bit values into the target struct.
 // @field Record +0x00 uint32_t* target
 // @field Record +0x04 uint8_t hashCtx

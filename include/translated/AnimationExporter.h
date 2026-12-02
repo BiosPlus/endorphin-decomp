@@ -8,15 +8,46 @@
 // Recovered field layout for AnimationExporter:
 namespace lifted_layout {
 struct AnimationExporter_Fields {
+    // +0x0   int32_t                  count  (evidence: 0x006BCF30)
     // +0x4   void*                    channelsBegin  (evidence: 0x0048D610)
     // +0x8   void*                    channelsEnd  (evidence: 0x0048D610)
-    // +0x10  uint8_t                  subobject_0x10  (evidence: 0x0048D610)
+    // +0x10  void**                   items  (evidence: 0x006BCF30) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t                  subobject_0x10  (evidence: 0x0048D610) // CONFLICT: multiple definitions at +0x10
+    // +0x14  void*                    self_ptr  (evidence: 0x006BCF30)
+    // +0x1C  int32_t                  count  (evidence: 0x006E8E20)
+    // +0x2C  void**                   table  (evidence: 0x006E8E20)
+    // +0x4C  uint8_t                  field_0x4c  (evidence: 0x006F9B30) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  <object>                 subobject_0x4c  (evidence: 0x006F9CD0) // CONFLICT: multiple definitions at +0x4C
+    // +0x64  int32_t                  count  (evidence: 0x006E9430)
     // +0x6C  uint32_t                 field_0x6c  (evidence: 0x0048D610)
     // +0x70  float                    field_0x70  (evidence: 0x0048D610)
-    // +0x74  float                    field_0x74  (evidence: 0x0048D610)
-    // +0xAC  void*                    streamWrapper  (evidence: 0x00775990)
-    // +0xB0  void*                    progressCallback  (evidence: 0x00775990)
-    // +0xBC  int32_t                  currentProgressItem  (evidence: 0x00775990)
-    // +0xC0  int32_t                  totalProgressItems  (evidence: 0x00775990)
+    // +0x74  float                    field_0x74  (evidence: 0x0048D610) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void**                   table  (evidence: 0x006E9430) // CONFLICT: multiple definitions at +0x74
+    // +0x94  uint8_t                  field_0x94  (evidence: 0x006E8E20, 0x006E9430)
+    // +0x98  uint8_t                  field_0x98  (evidence: 0x006F9B30) // CONFLICT: multiple definitions at +0x98
+    // +0x98  <object>                 subobject_0x98  (evidence: 0x006F9CD0) // CONFLICT: multiple definitions at +0x98
+    // +0xAC  void*                    field_0xAC  (evidence: 0x00778410) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    streamWrapper  (evidence: 0x00775990) // CONFLICT: multiple definitions at +0xAC
+    // +0xB0  void*                    field_0xB0  (evidence: 0x00776550) // CONFLICT: multiple definitions at +0xB0
+    // +0xB0  void*                    progressCallback  (evidence: 0x00775990) // CONFLICT: multiple definitions at +0xB0
+    // +0xBC  int32_t                  currentProgressItem  (evidence: 0x00775990) // CONFLICT: multiple definitions at +0xBC
+    // +0xBC  int32_t                  field_0xBC  (evidence: 0x00776550) // CONFLICT: multiple definitions at +0xBC
+    // +0xC0  int32_t                  field_0xC0  (evidence: 0x00776550) // CONFLICT: multiple definitions at +0xC0
+    // +0xC0  int32_t                  totalProgressItems  (evidence: 0x00775990) // CONFLICT: multiple definitions at +0xC0
+    // +0xC4  int32_t                  field_0xC4  (evidence: 0x006BCE00, 0x006BCEE0)
+    // +0xD4  void**                   field_0xD4  (evidence: 0x006BCEE0)
+    // +0xE4  uint8_t                  field_0xe4  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0xE8  uint32_t                 field_0xe8  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0xEC  uint32_t                 field_0xec  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0xF0  uint32_t                 field_0xf0  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0xF4  uint32_t                 field_0xf4  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0xF8  uint32_t                 field_0xf8  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0xFC  uint32_t                 field_0xfc  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0x100 uint32_t                 field_0x100  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0x104 uint32_t                 field_0x104  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0x108 uint32_t                 field_0x108  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0x10C uint32_t                 field_0x10c  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0x110 uint32_t                 field_0x110  (evidence: 0x006F9B30, 0x006F9CD0)
+    // +0x114 uint32_t                 field_0x114  (evidence: 0x006F9B30, 0x006F9CD0)
 };
 } // namespace lifted_layout

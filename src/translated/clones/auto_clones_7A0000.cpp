@@ -35,7 +35,7 @@ void fn_007AE0B0(void) {
 
 // [0x007AA6B0]
 namespace lift_007AA6B0 {
-// @name sub_007AA6B0_initGlobalPtrs
+// @name initGlobalQuad_00B61220
 // @summary Stores four constant words into globals mem_00B61220, mem_00B61224, mem_00B61228, mem_00B6122C.
 
 extern uint32_t mem_00B61220;
@@ -53,7 +53,7 @@ void sub_007AA6B0(void) {
 
 // [0x007ABEE0] sub_007ABEE0 (41 bytes)
 namespace lift_007ABEE0 {
-// @name sub_007ABEE0
+// @name initGlobalPointerTable
 // @summary Auto-lifted identical-shape clone of 0x006EA820 (sub_006EA820_initGlobalTriple).
 namespace lift_006EA820 {
 extern uint32_t mem_00B61238;
@@ -61,7 +61,7 @@ extern uint32_t mem_00B6123C;
 extern uint32_t mem_00B61240;
 extern uint32_t mem_00B61244;
 
-// @name sub_006EA820_initGlobalTriple
+// @name initGlobalPointerTable
 // @summary Stores four 32-bit constants into globals mem_00B5E0B0..mem_00B5E0BC (two pointer-like values, one second pointer, and zero).
 void fn_007ABEE0(void) {
     mem_00B61238 = 0xB61248u;
@@ -74,7 +74,7 @@ void fn_007ABEE0(void) {
 
 // [0x007AC160] sub_007AC160 (41 bytes)
 namespace lift_007AC160 {
-// @name sub_007AC160
+// @name initGlobalPointerTable
 // @summary Auto-lifted identical-shape clone of 0x006EA820 (sub_006EA820_initGlobalTriple).
 namespace lift_006EA820 {
 extern uint32_t mem_00B61250;
@@ -82,7 +82,7 @@ extern uint32_t mem_00B61254;
 extern uint32_t mem_00B61258;
 extern uint32_t mem_00B6125C;
 
-// @name sub_006EA820_initGlobalTriple
+// @name initGlobalPointerTable
 // @summary Stores four 32-bit constants into globals mem_00B5E0B0..mem_00B5E0BC (two pointer-like values, one second pointer, and zero).
 void fn_007AC160(void) {
     mem_00B61250 = 0xB61260u;
@@ -95,7 +95,7 @@ void fn_007AC160(void) {
 
 // [0x007AC570] sub_007AC570 (41 bytes)
 namespace lift_007AC570 {
-// @name sub_007AC570
+// @name initGlobalPointerTable
 // @summary Auto-lifted identical-shape clone of 0x006EA820 (sub_006EA820_initGlobalTriple).
 namespace lift_006EA820 {
 extern uint32_t mem_00B61268;
@@ -103,7 +103,7 @@ extern uint32_t mem_00B6126C;
 extern uint32_t mem_00B61270;
 extern uint32_t mem_00B61274;
 
-// @name sub_006EA820_initGlobalTriple
+// @name initGlobalPointerTable
 // @summary Stores four 32-bit constants into globals mem_00B5E0B0..mem_00B5E0BC (two pointer-like values, one second pointer, and zero).
 void fn_007AC570(void) {
     mem_00B61268 = 0xB61278u;
@@ -116,7 +116,7 @@ void fn_007AC570(void) {
 
 // [0x007ADF50] sub_007ADF50 (41 bytes)
 namespace lift_007ADF50 {
-// @name sub_007ADF50
+// @name initGlobalPointerTable
 // @summary Auto-lifted identical-shape clone of 0x006EA820 (sub_006EA820_initGlobalTriple).
 namespace lift_006EA820 {
 extern uint32_t mem_00B61690;
@@ -124,7 +124,7 @@ extern uint32_t mem_00B61694;
 extern uint32_t mem_00B61698;
 extern uint32_t mem_00B6169C;
 
-// @name sub_006EA820_initGlobalTriple
+// @name initGlobalPointerTable
 // @summary Stores four 32-bit constants into globals mem_00B5E0B0..mem_00B5E0BC (two pointer-like values, one second pointer, and zero).
 void fn_007ADF50(void) {
     mem_00B61690 = 0xB61688u;
@@ -137,7 +137,7 @@ void fn_007ADF50(void) {
 
 // [0x007ADFC0] sub_007ADFC0 (41 bytes)
 namespace lift_007ADFC0 {
-// @name sub_007ADFC0
+// @name initGlobalPointerTable
 // @summary Auto-lifted identical-shape clone of 0x006EA820 (sub_006EA820_initGlobalTriple).
 namespace lift_006EA820 {
 extern uint32_t mem_00B616A0;
@@ -145,7 +145,7 @@ extern uint32_t mem_00B616A4;
 extern uint32_t mem_00B616A8;
 extern uint32_t mem_00B616AC;
 
-// @name sub_006EA820_initGlobalTriple
+// @name initGlobalPointerTable
 // @summary Stores four 32-bit constants into globals mem_00B5E0B0..mem_00B5E0BC (two pointer-like values, one second pointer, and zero).
 void fn_007ADFC0(void) {
     mem_00B616A0 = 0xB616B0u;
@@ -158,16 +158,16 @@ void fn_007ADFC0(void) {
 
 // [0x007AE0F0] sub_007AE0F0 (10 bytes)
 namespace lift_007AE0F0 {
-// @name sub_007AE0F0
+// @name detachAndRegisterAtExit
 // @summary Auto-lifted identical-shape clone of 0x00713CD0 (sub_00713CD0).
 namespace lift_00713CD0 {
-// @name sub_00713CD0
+// @name detachAndRegisterAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007AE100(void);
 extern void ext_007AE110(void);
 
-// @name sub_007AE0F0
+// @name detachAndRegisterAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007AE0F0(void) {
     ext_007AE100();
@@ -196,7 +196,7 @@ void fn_007ABF40(void* self) {
 
 // [0x007AC1C0] sub_007AC1C0 (73 bytes)
 namespace lift_007AC1C0 {
-// @name sub_007AC1C0
+// @name ObjectInitWithVtable
 // @summary Auto-lifted identical-shape clone of 0x007ABF40 (ObjectInitWithVtable_007ABF40).
 namespace lift_007ABF40 {
 // Known callee 0x007AA710: sub_007AA710 (thiscall, self in ecx)
@@ -204,7 +204,7 @@ extern void __fastcall ext_007AA710(void* self);
 // Known callee 0x007AC040: sub_007AC040 (thiscall, self in ecx)
 extern void __fastcall ext_007AC300(void* self);
 
-// @name ObjectInitWithVtable_007ABF40
+// @name ObjectInitWithVtable
 // @summary Runs the first base-init helper on self, stamps self's vtable pointer to 0x009983DC, then runs the second helper; the SEH frame in the asm only guards these calls and is not reproduced.
 // @field ObjectInitWithVtable +0x00 void* vptr
 void fn_007AC1C0(void* self) {

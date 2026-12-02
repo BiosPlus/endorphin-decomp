@@ -8,22 +8,46 @@
 // Recovered field layout for ElementVector:
 namespace lifted_layout {
 struct ElementVector_Fields {
+    // +0x0   double                   field_0x00  (evidence: 0x0067ED40) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0067ECA0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x0051F8C0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   std::uint8_t*            begin  (evidence: 0x00520DF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 begin  (evidence: 0x00485540, 0x004AFA00) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    begin  (evidence: 0x0051E5B0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 end  (evidence: 0x0048D410) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    field_0x04  (evidence: 0x00521110, 0x005211D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0051F8C0, 0x0067ECA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 first  (evidence: 0x00499D20, 0x004EBAB0, 0x00507B50, 0x0050D360, 0x00577B80, 0x005A7D20, 0x005B5C80, 0x0067F270, 0x00695E40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 first  (evidence: 0x0048D260) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    first  (evidence: 0x0051F730) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 m_begin  (evidence: 0x0050D2B0, 0x0068A150) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t*                vec_first  (evidence: 0x0043F9E0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint8_t*                 cap_end  (evidence: 0x0048D410) // CONFLICT: multiple definitions at +0x8
+    // +0x8   std::uint8_t*            end  (evidence: 0x00520DF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 end  (evidence: 0x00485540, 0x004AFA00) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    end  (evidence: 0x0051E5B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    field_0x08  (evidence: 0x00521110, 0x005211D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t                  field_0x08  (evidence: 0x0051F8C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 last  (evidence: 0x00499D20, 0x004EBAB0, 0x00507B50, 0x0050D360, 0x00577B80, 0x005A7D20, 0x005B5C80, 0x0067F270, 0x00695E40) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 last  (evidence: 0x0048D260) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    last  (evidence: 0x0051F730) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 m_end  (evidence: 0x0050D2B0, 0x0068A150) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t*                vec_last  (evidence: 0x0043F9E0) // CONFLICT: multiple definitions at +0x8
+    // +0x9   uint8_t                  field_0x09  (evidence: 0x0051F8C0)
+    // +0xC   std::uint8_t*            capEnd  (evidence: 0x00520DF0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    capEnd  (evidence: 0x0051E5B0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    end  (evidence: 0x0051F730) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD                    field_0x0c  (evidence: 0x005211D0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t                  field_0x0c[92]  (evidence: 0x0051F8C0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 m_capEnd  (evidence: 0x0050D2B0, 0x0068A150) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t*                vec_end  (evidence: 0x0043F9E0) // CONFLICT: multiple definitions at +0xC
+    // +0x68  uint8_t                  field_0x68[92]  (evidence: 0x0051F8C0)
+    // +0xC4  uint8_t                  field_0xc4[92]  (evidence: 0x0051F8C0)
+    // +0x120 uint8_t                  field_0x120[16]  (evidence: 0x0051F8C0)
+    // +0x130 uint8_t                  field_0x130[16]  (evidence: 0x0051F8C0)
+    // +0x140 uint8_t                  field_0x140[16]  (evidence: 0x0051F8C0)
+    // +0x150 uint32_t                 field_0x150  (evidence: 0x0051F8C0)
+    // +0x154 uint32_t                 field_0x154  (evidence: 0x0051F8C0)
+    // +0x158 uint8_t                  field_0x158[16]  (evidence: 0x0051F8C0)
 };
 } // namespace lifted_layout

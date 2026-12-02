@@ -11,9 +11,46 @@
 namespace lifted_layout {
 struct NMData_SourceRigNode_Fields {
     // +0x0   void*                    vfptr_RigNode  (evidence: 0x005ABF30)
-    // +0x4   void*                    vfptr_TransformInterface  (evidence: 0x005ABF30)
-    // +0x8   void*                    vfptr_AnimationInterface  (evidence: 0x005ABF30)
-    // +0xC   void*                    vfptr_Updateable  (evidence: 0x005ABF30)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x004D9DF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    vfptr_TransformInterface  (evidence: 0x005ABF30) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x004D9DF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    vfptr_AnimationInterface  (evidence: 0x005ABF30) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x004D9DF0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    vfptr_Updateable  (evidence: 0x005ABF30) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint8_t                  subobj_0x10  (evidence: 0x004D9DF0)
     // +0x150 void*                    vfptr_HasBufferedTM  (evidence: 0x005ABF30)
+    // +0x1A4 float                    field_0x1a4  (evidence: 0x004D9DF0)
+    // +0x1A8 float                    field_0x1a8  (evidence: 0x004D9DF0)
+    // +0x1AC float                    field_0x1ac  (evidence: 0x004D9DF0)
+    // +0x1B0 float                    field_0x1b0  (evidence: 0x004D9DF0)
+    // +0x1B4 float                    field_0x1b4  (evidence: 0x004D9DF0)
+    // +0x1B8 float                    field_0x1b8  (evidence: 0x004D9DF0)
+    // +0x1BC float                    field_0x1bc  (evidence: 0x004D9DF0)
+    // +0x1C0 float                    field_0x1c0  (evidence: 0x004D9DF0)
+    // +0x1C4 float                    field_0x1c4  (evidence: 0x004D9DF0)
+    // +0x1C8 float                    field_0x1c8  (evidence: 0x004D9DF0)
+    // +0x1CC float                    field_0x1cc  (evidence: 0x004D9DF0)
+    // +0x1D0 float                    field_0x1d0  (evidence: 0x004D9DF0)
+    // +0x1D4 float                    field_0x1d4  (evidence: 0x004D9DF0)
+    // +0x1D8 float                    field_0x1d8  (evidence: 0x004D9DF0)
+    // +0x1DC float                    field_0x1dc  (evidence: 0x004D9DF0)
+    // +0x1E0 float                    field_0x1e0  (evidence: 0x004D9DF0)
+    // +0x1E4 float                    field_0x1e4  (evidence: 0x004D9DF0)
+    // +0x1E8 float                    field_0x1e8  (evidence: 0x004D9DF0)
+    // +0x1EC uint32_t                 field_0x1ec  (evidence: 0x004D9DF0)
+    // +0x1F0 uint32_t                 field_0x1f0  (evidence: 0x004D9DF0)
+    // +0x1F4 uint32_t                 field_0x1f4  (evidence: 0x004D9DF0)
+    // +0x1F8 uint8_t                  field_0x1f8  (evidence: 0x004D9DF0)
+    // +0x1F9 uint8_t                  field_0x1f9  (evidence: 0x004D9DF0)
+    // +0x1FA uint8_t                  field_0x1fa  (evidence: 0x004D9DF0)
+    // +0x1FB uint8_t                  field_0x1fb  (evidence: 0x004D9DF0)
+    // +0x1FC uint8_t                  field_0x1fc  (evidence: 0x004D9DF0)
+    // +0x200 uint32_t                 field_0x200  (evidence: 0x004D9DF0)
+    // +0x204 uint32_t                 field_0x204  (evidence: 0x004D9DF0)
+    // +0x208 uint32_t                 field_0x208  (evidence: 0x004D9DF0)
+    // +0x20C uint32_t                 field_0x20c  (evidence: 0x004D9DF0)
+    // +0x210 uint8_t                  field_0x210  (evidence: 0x004D9DF0)
+    // +0x211 uint8_t                  field_0x211  (evidence: 0x004D9DF0)
+    // +0x214 uint32_t                 field_0x214  (evidence: 0x004D9DF0)
 };
 } // namespace lifted_layout

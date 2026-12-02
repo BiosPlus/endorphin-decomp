@@ -30,6 +30,7 @@ namespace lift_006AD150 {
 extern uint32_t __thiscall ext_006ACFD0(uint32_t self);
 
 // @name ChainLengthViaField1C
+// @class GWCCategoryWithButtonsItem
 // @summary Counts how many links are in a chain by following the 32-bit field at offset 0x1C from self until it reads as zero; returns that count (0 if self's field is already zero).
 // @field Object +0x1C uint32_t field_0x1C
 uint32_t fn_006AD150(uint32_t self) {
@@ -52,7 +53,6 @@ namespace lift_006ACFE0 {
 extern DWORD ext_006A7D50(DWORD arg);
 
 // @name SetFieldAndStoreCallResult
-// @class Unknown
 // @summary Stores the stack argument at +0x14, calls ext_006A7D50 with it, and stores the result at +0x48.
 // @field Unknown +0x14 DWORD field_0x14
 // @field Unknown +0x48 DWORD field_0x48
@@ -65,8 +65,7 @@ void fn_006ACFE0(void* self, DWORD arg) {
 
 // [0x006A9340]
 namespace lift_006A9340 {
-// @name Unknown::ForwardField0xA4AndArg
-// @class Unknown
+// @name ForwardField0xA4AndArg
 // @summary Forwards this+0x9C as the thiscall receiver, this->field_0xA4 and arg1 to ext_006A6796 and returns its result.
 // @field Unknown +0xA4 uint32_t field_0xA4
 
@@ -111,14 +110,13 @@ uint32_t fn_006AD130(void* self, uint32_t target) {
 
 // [0x006AD010] sub_006AD010 (33 bytes)
 namespace lift_006AD010 {
-// @name sub_006AD010
+// @name getDeviceContext
 // @summary Auto-lifted identical-shape clone of 0x0040A910 (sub_00407830).
 namespace lift_0040A910 {
 // Imported MFC80 ordinal 297 (thiscall: self = first arg, then 2 stack args), via indirect slot.
 extern void (*mem_00924494)(void* self, void* subobject, int flags);
 
-// @name Unknown::forwardSubobject68ThenMfcOrd297
-// @class Unknown
+// @name getDeviceContext
 // @summary Calls MFC80 ordinal 297 on the argument with (this+0x68, 0) and returns the argument.
 // @field Unknown +0x68 void* subobject
 void* fn_006AD010(void* self, void* arg1) {
@@ -131,8 +129,8 @@ void* fn_006AD010(void* self, void* arg1) {
 
 // [0x006A88A0]
 namespace lift_006A88A0 {
-// @name sub_006A88A0
-// @class (none)
+// @name TreeListView::countIteratedItems
+// @class TreeListView
 // @summary Calls ext_006A7C10 once; if nonzero, repeatedly calls ext_006A7C20 with each returned value (passing this) until it returns zero, and returns the number of successful iterations.
 
 extern uint32_t ext_006A7C10(void* self);
@@ -242,7 +240,6 @@ extern void ext_006B0C30(void* self, uint32_t arg);
 extern void* ext_00872754(void* self, uint32_t arg);
 
 // @name AllocIndexAndStoreObject
-// @class Unknown
 // @summary Takes the next index from the counter at +0x16C, passes the index to the object in arg2, then stores arg2 into the slot returned by the sub-object at +0xB0 for arg1.
 // @field Unknown +0x16C uint32_t field_0x16c
 // @field Unknown +0xB0 uint8_t field_0xb0 (embedded sub-object; its address is passed, not read)
@@ -303,8 +300,7 @@ namespace lift_006ACE40 {
 extern uint32_t ext_00626440(void* ecx, void* eax); // TransformRefNode::vfunc_6_off_4
 extern uint32_t ext_006A7C40(void* ecx);            // sub_006A7C40
 
-// @name Unknown::copyRecordRebased
-// @class Unknown
+// @name copyRecordRebased
 // @summary Copies a 16-byte record from arg into out, rebases field 0 by (node query + 1) and sets field 2 to node query + rebased field 0; returns out.
 // @field Unknown +0x14 void* field_0x14
 void* fn_006ACE40(void* self, void* out, void* in) {
@@ -367,8 +363,8 @@ extern HMODULE ext_0041FD20(void* self);
 typedef void* (__stdcall *GetProcAddressFn)(HMODULE, LPCSTR);
 extern GetProcAddressFn mem_009241D8;
 
-// @name Unknown::GetOrResolveProcAddress
-// @class Unknown
+// @name GWCCategoryItem::GetOrResolveProcAddress
+// @class GWCCategoryItem
 // @summary Returns the cached GetProcAddress result at +0x3C, resolving it from the loaded module (name at 0x00990980) on first use; result is written through out.
 // @field Unknown +0x3C void* cachedProc
 void fn_006A7FF0(void* self, void** out) {
@@ -392,8 +388,7 @@ extern uint8_t ext_006AD0D0(void* self);
 // USER32!InvalidateRect via IAT slot 0x00925688.
 extern BOOL(__stdcall* mem_00925688)(HWND, const RECT*, BOOL);
 
-// @name Unknown::UpdateValueAndInvalidate
-// @class Unknown
+// @name UpdateValueAndInvalidate
 // @summary Notifies the thunk, then invalidates the window if the value changed and a sub-object is set.
 // @field Unknown +0x20 HWND field_0x20
 // @field Unknown +0x54 void* field_0x54
@@ -461,7 +456,7 @@ extern void ext_006A8980(void* self);
 extern uint32_t mem_009256BC;
 extern uint32_t mem_00925688;
 
-// @name Unknown::RefreshChild_006A92F0
+// @name RefreshChild_006A92F0
 // @summary Runs the base hook, then invalidates this window's client area unless the field at +0x54 is null, the callee check at 0x006AD0D0 is true, or the other window is a child of this one.
 // @field Unknown +0x20 HWND hwnd
 // @field Unknown +0x54 void* field_0x54
@@ -525,8 +520,8 @@ namespace lift_006A8A00 {
 // Known callee 0x006A60EE: IAT jump thunk forwarding to MFC80!ord_1185 (no-return failure path).
 extern void ext_006A60EE(void);
 
-// @name Unknown::ForEachChildUntilNonZero
-// @class Unknown
+// @name GWCTreeItem::ForEachChildUntilNonZero
+// @class GWCTreeItem
 // @summary Iterates the child-pointer array at this+0xA0 (count at this+0xA4); calls child vfunc slot 1 with (a1, a2, a3) and returns the first nonzero result, else 0. Out-of-range index calls the MFC80 failure thunk.
 // @field Unknown +0xA0 void** field_0xA0
 // @field Unknown +0xA4 int32_t field_0xA4
@@ -637,9 +632,8 @@ void fn_006AD3C0(void* self) {
 
 // [0x006A7A90]
 namespace lift_006A7A90 {
-// @name sub_006A7A90
+// @name checkEscapeAndTabReleased
 // @summary Returns 4 if neither Escape (0x1B) nor Tab (0x09) is currently held down per GetKeyState, else 0.
-// @class none
 
 extern uint32_t mem_009255F4; // IAT slot holding GetKeyState (USER32)
 
@@ -664,8 +658,7 @@ extern uint8_t ext_006AD090(void* self);
 // Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
 extern void ext_006A60EE(void);
 
-// @name Unknown::AnyElementMatches
-// @class Unknown
+// @name AnyElementMatches
 // @summary Scans the pointer array at +0x54 (count at +0x58); returns 1 on the first element for which ext_006AD090 returns nonzero, else 0.
 // @field Unknown +0x54 void** elements (array of element pointers; each is passed as `this` to ext_006AD090)
 // @field Unknown +0x58 int32_t count
@@ -700,7 +693,8 @@ uint8_t fn_006AF840(void* self) {
 
 // [0x006AD290]
 namespace lift_006AD290 {
-// @name sub_006AD290_ctor
+// @name GWCPropertiesCtrl::GWCPropertiesCtrl
+// @class GWCPropertiesCtrl
 // @summary Constructor initializing vtable, two CString members, and zeroing object fields
 // @field Obj +0x00 uint32_t vtable
 // @field Obj +0x08 uint32_t field_0x08
@@ -758,7 +752,7 @@ extern void* __thiscall fn_006AD290(void* self) {
 
 // [0x006A9290]
 namespace lift_006A9290 {
-// @name sub_006A9290
+// @name call_thunk_MFC80_ord_1903
 // @summary Checks MFC80_ord_1903 result and dispatches virtual method +0x13c on subobject at +0x108
 // @field Unknown +0x108 void* field_0x108
 
@@ -799,6 +793,7 @@ using GetClientRectFn = int32_t(__stdcall*)(void* hWnd, LiftRect* lpRect);
 using RedrawWindowFn = int32_t(__stdcall*)(void* hWnd, const LiftRect* lprcUpdate, void* hrgnUpdate, uint32_t flags);
 
 // @name CWnd_UnlockAndRedraw
+// @class Properties::GWCPropertiesControlDriver
 // @summary Unlocks window updates, recalculates layout for client rect, and redraws the window
 // @field CWnd +0x20 void* m_hWnd
 // @field CWnd +0x198 uint8_t field_0x198
@@ -835,8 +830,8 @@ using MfcOrd876Fn = uint32_t (__thiscall*)(void* self);
 using MfcOrd578Fn = void (__thiscall*)(void* self);
 // Original: push ecx(out slot); push eax(value); call thunk with ecx = this+0xB0
 
-// @name Unknown::invokeSubobjectB0Thunk
-// @class Unknown
+// @name Properties::GWCPropertiesControlDriver::invokeSubobjectB0Thunk
+// @class Properties::GWCPropertiesControlDriver
 // @summary Passes one stack argument through MFC80 ord_876 into the this+0xB0 subobject's ord_4066 thunk, then releases the temp via ord_578 and returns the out value.
 // @field Unknown +0xB0 uint8_t[?] subobject (address-only; passed as this to ord_4066 thunk)
 uint32_t fn_006A8840(void* self, uint32_t arg0) {
@@ -921,7 +916,7 @@ extern std::uint32_t mem_0092566C; // IAT slot: USER32!GetClientRect
 extern std::uint32_t mem_0092563C; // IAT slot: USER32!GetSystemMetrics
 
 // @name PositionVerticalScrollBarInClient
-// @class Unknown
+// @class TreeListView
 // @summary Computes a vertical-scrollbar rect from the client rect (optional top inset and bottom trim, width = GetSystemMetrics(2)) and calls the child window's MoveWindow-style method at this+0x108; no-op unless this+0x128 is nonzero.
 // @field Unknown +0x20 HWND hwnd
 // @field Unknown +0xF6 std::uint8_t field_0xf6
@@ -964,6 +959,7 @@ void fn_006A9190(void* self) {
 // [0x006A7D80]
 namespace lift_006A7D80 {
 // @name FindAcceptedArrayElementOrSelf
+// @class TreeListView
 // @summary Walks an indexed array from the last element down; for the first element accepted by ext_006AD090 and ext_006A63BE it restarts from that element, otherwise returns the current object.
 
 uint8_t __thiscall ext_006AEC90(void* self);                   // NullRelationship::vfunc_49
@@ -1023,8 +1019,8 @@ extern uint32_t ext_006ACFD0(void* self);
 // Import slot for USER32!DrawFrameControl (IAT entry at 0x009256C8).
 extern int mem_009256C8;
 
-// @name Unknown::DrawFrameControlInsetButton_006AD580
-// @class Unknown
+// @name GWCPropertyItem::DrawFrameControlInsetButton_006AD580
+// @class GWCPropertyItem
 // @summary If the flag byte at +0x38 is set, computes an inset rect via 0x006ACE90, copies it to arg3, and draws a DFC_BUTTON frame on arg1's HDC with state flags derived from the flag bytes.
 // @field Unknown +0x38 uint8_t field_0x38
 // @field Unknown +0x3C uint8_t* field_0x3c
@@ -1066,8 +1062,8 @@ extern void ext_006A6790(void* self, int32_t a, int32_t b);
 extern void ext_006A60EE(void* self);
 extern uint32_t mem_00925688;
 
-// @name Unknown::NotifyChildrenAndReset
-// @class Unknown
+// @name Properties::GWCPropertiesControlDriver::NotifyChildrenAndReset
+// @class Properties::GWCPropertiesControlDriver
 // @summary Bumps a counter, ext_006A8980 prologue, notifies each child in the +0x78 array via vtable slot 1 with arg 1, resets state fields, then invalidates the window at +0x20 via USER32!InvalidateRect.
 // @field Unknown +0x19c int32_t field_0x19c
 // @field Unknown +0x20 void* field_0x20
@@ -1121,7 +1117,8 @@ void fn_006AA890(void* self) {
 
 // [0x006AD440]
 namespace lift_006AD440 {
-// @name sub_006AD440
+// @name GWCPropertyItem::getFocusColors
+// @class GWCPropertyItem
 // @summary Retrieves three color or style values from the associated window/control based on focus state.
 // @field Self +0x14 uint32_t field_0x14
 // @field Self +0x48 uint32_t field_0x48
@@ -1215,8 +1212,7 @@ void fn_006A02B0(void* self) {
 
 // [0x006AD890] sub_006AD890 (142 bytes)
 namespace lift_006AD890 {
-// @name Unknown::ForwardToChildOrSelf
-// @class Unknown
+// @name ForwardToChildOrSelf
 // @summary Returns early for a null this; otherwise calls a1's vtable slot +0x38 with this->field_0x3C, then forwards (a1, *a2, a3, a4) to vtable slot +0x04 of this->field_0x30 (or of this itself when that child pointer is null).
 // @field Unknown +0x30 void* field_0x30
 // @field Unknown +0x3C uint32_t field_0x3C
@@ -1262,8 +1258,8 @@ extern uint32_t ext_006A7C20(void* self, uint32_t value);
 // Holds the USER32!OffsetRect function pointer (loaded at run time).
 extern int mem_0092564C;
 
-// @name Unknown::countVisibleRowsInClientRect
-// @class Unknown
+// @name countVisibleRowsInClientRect
+// @class TreeListView
 // @summary Adjusts the client RECT via adjustClientRect, then walks a chain starting at +0x68 through sub_006A7C20, offsetting a working RECT by +0xE8 per step, and returns how many steps keep the working RECT's bottom within the client bottom.
 // @field Unknown +0x68 uint32_t field_0x68
 // @field Unknown +0xE8 int32_t field_0xE8
@@ -1372,7 +1368,7 @@ extern int32_t fn_006A84D0(void) {
 
 // [0x006ADBF0]
 namespace lift_006ADBF0 {
-// @name sub_006ADBF0
+// @name initTreeContainerObject
 // @summary Constructor initializing vtable, std::map-like tree at +0xc, MFC object at +0x18, and fields
 // @field sub_006ADBF0 +0x00 uint32_t vtable
 // @field sub_006ADBF0 +0x04 uint32_t field_0x04
@@ -1550,6 +1546,7 @@ extern unsigned int mem_009242F0;  // IAT: MFC80!ord_304 (string ctor)
 extern unsigned int mem_009242F4;  // IAT: MFC80!ord_578 (string dtor)
 
 // @name wrapperWithTempString
+// @class Properties::GWCPropertiesControlDriver
 // @summary Builds a temporary MFC string from arg2, forwards to sub_006AA260 and destroys the temporary.
 void* fn_006ABF00(void* self, void* arg1, void* arg2, void* arg3) {
     typedef void* (__attribute__((thiscall)) *CtorFn)(void*, void*);
@@ -1564,14 +1561,15 @@ void* fn_006ABF00(void* self, void* arg1, void* arg2, void* arg3) {
 
 // [0x006AF9F0] sub_006AF9F0 (97 bytes)
 namespace lift_006AF9F0 {
-// @name sub_006AF9F0
+// @name Properties::GWCPropertiesControlDriver::wrapperWithTempString
 // @summary Auto-lifted identical-shape clone of 0x006ABF00 (wrapperWithTempString).
 namespace lift_006ABF00 {
 extern void* ext_006AF670(void* self, void* a, void* b, void* c);
 extern unsigned int mem_009242F0;  // IAT: MFC80!ord_304 (string ctor)
 extern unsigned int mem_009242F4;  // IAT: MFC80!ord_578 (string dtor)
 
-// @name wrapperWithTempString
+// @name Properties::GWCPropertiesControlDriver::wrapperWithTempString
+// @class Properties::GWCPropertiesControlDriver
 // @summary Builds a temporary MFC string from arg2, forwards to sub_006AA260 and destroys the temporary.
 void* fn_006AF9F0(void* self, void* arg1, void* arg2, void* arg3) {
     typedef void* (__attribute__((thiscall)) *CtorFn)(void*, void*);
@@ -1688,8 +1686,8 @@ extern uint32_t __thiscall ext_00626440(void* self);
 extern uint32_t mem_00925678;
 extern uint32_t mem_0092564C;
 
-// @name Unknown::LayoutChainRectWithStep
-// @class Unknown
+// @name PropertyGrid::LayoutChainRectWithStep
+// @class PropertyGrid
 // @summary Writes the rect (l,t,r,b) to *out, inflates it by -4 both ways, nudges it up 1px, rescales right/bottom by +1, then inflates vertically by half the height delta and offsets horizontally by a chain-count-scaled step; returns out (thiscall, ret 0x14).
 // @field Unknown +0x14 uint32_t transformRef
 RECT* __thiscall fn_006AF3E0(void* self, RECT* out, int32_t left, int32_t top, int32_t right, int32_t bottom) {
@@ -1749,8 +1747,8 @@ extern DWORD ext_006A7BA0(void* self);
 extern int mem_008B7418;
 extern int mem_0092A23C;
 
-// @name Unknown::ApplyMfcStringSequence_006AD4D0
-// @class Unknown
+// @name CGdiObject::ApplyMfcStringSequence_006AD4D0
+// @class CGdiObject
 // @summary Builds a temporary MFC string from self->field_0x14 and drives four MFC calls on a1 using a2's fields, then tears down the temporary.
 // @field Unknown +0x14 void* field_0x14
 void fn_006AD4D0(void* self, void* a1, void* a2, void* a3) {
@@ -1792,8 +1790,7 @@ extern void ext_006A6796(void* self, uint32_t arg, void* obj);
 // thiscall-style: ecx = this (the new object), two stack arguments; returns eax.
 extern void* ext_006ADBF0(void* self, uint32_t arg1, uint32_t arg2);
 
-// @name Unknown::CreateAndRegisterEntries_006ADC80
-// @class Unknown
+// @name CreateAndRegisterEntries_006ADC80
 // @summary Walks a null-terminated vararg list; for each entry allocates a 0x40-byte object, constructs it, and registers it with the MFC object at self+0x18.
 // @field Unknown +0x00 void** vtable (of each constructed node; slot +0x14 is called)
 // @field Unknown +0x18 void* field_0x18 (address passed as this to MFC80!ord_5714)
@@ -1844,8 +1841,7 @@ extern void ext_006ADC80(void* self, uint32_t arg2, ...);
 // Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
 extern void ext_006A60EE(void);
 
-// @name Unknown::GetEntryOrRegister_006ADE30
-// @class Unknown
+// @name GetEntryOrRegister_006ADE30
 // @summary Returns table entry [index] from self+0x1c when 0 <= index < self+0x20; otherwise calls MFC80 thunk. Registers entries first when ext_0049AA40 returns 0 and self+0x04 == 3.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x1c uint32_t field_0x1c
@@ -1883,8 +1879,7 @@ extern uint32_t mem_009324A4;
 
 using InvalidateRectFn = BOOL(__stdcall*)(void* hWnd, const void* lpRect, BOOL bErase);
 
-// @name Unknown::setRangeAndInvalidate_006AC360
-// @class Unknown
+// @name setRangeAndInvalidate_006AC360
 // @summary Calls the thunk, then if flag!=0 rescales the cached value at +0xEC by newVal/oldCount, stores newVal at +0xF0, clamps +0xEC, notifies ext_006AB410, and invalidates the window at +0x20.
 // @field Unknown +0x20 HWND hWnd
 // @field Unknown +0xE4 int32_t field_0xE4
@@ -1941,8 +1936,7 @@ extern void* mem_00924080;  // IAT slot: GDI32!GetTextExtentPoint32A
 extern void* mem_009242F4;  // IAT slot: MFC80!ord_578 (CString::~CString)
 extern void* mem_00925620;  // IAT slot: USER32!ReleaseDC
 
-// @name Unknown::measureTextWidthField_006A8560
-// @class Unknown
+// @name measureTextWidthField_006A8560
 // @summary If field +0xE8 is -1, measures a fixed string with the DC from +0x20 (GetDC, CDC::FromHandle, select font from +0xDC, GetTextExtentPoint32A, restore font, ReleaseDC) and stores cx+3 at +0xE8; then always tail-calls ext_006A5EA8.
 // @field Unknown +0x20 HWND field_0x20
 // @field Unknown +0xDC void field_0xdc
@@ -2006,8 +2000,8 @@ extern void* ext_006A5C62();
 extern int mem_00925680;
 extern int mem_009242FC;
 
-// @name Unknown::ctor_006AD1D0
-// @class Unknown
+// @name GWCTreeItem::ctor_006AD1D0
+// @class GWCTreeItem
 // @summary Thiscall initializer: sets vtable, runs two MFC80 ord_310 sub-init calls, zeroes state, allocates a helper object via ord_762, and stores GetSysColor(COLOR_BTNFACE-like index 8).
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x04 void* helperObj
@@ -2085,8 +2079,8 @@ extern void ext_006AECC0(void* self, DWORD arg);
 // IAT slot holding the MSVCP80 std::string default-constructor pointer (mem_00924FE8).
 extern void* mem_00924FE8;
 
-// @name Unknown::init_006AECD0
-// @class Unknown
+// @name Container::init_006AECD0
+// @class Container
 // @summary Thiscall initializer taking three stack args: runs the base ctor, sets two vtables, stores a flag and an arg at +0x64/+0x68, default-constructs a std::string at +0x6C, then calls two follow-up helpers.
 // @field Unknown +0x00 DWORD vtable
 // @field Unknown +0x50 DWORD field_0x50
@@ -2279,7 +2273,7 @@ extern void __thiscall ext_006ACF90(void* self, uint8_t arg);
 extern void* mem_00925688;
 
 // @name RectOwner::setOwnerAndRefresh
-// @class Unknown
+// @class RectOwner
 // @summary Swaps the owner object at +0x54 (releasing the old one via sub_006ACF90 and re-acquiring the new one), refreshes its client-rect bookkeeping, then invalidates the window at +0x20 if present.
 // @field Unknown +0x20 void* field_0x20
 // @field Unknown +0x54 void* field_0x54
@@ -2429,8 +2423,8 @@ extern void ext_006AD950();
 extern int mem_009244D4;
 extern int mem_009242FC;
 
-// @name Unknown::initFromSource
-// @class Unknown
+// @name GWCPropertiesCtrl::initFromSource
+// @class GWCPropertiesCtrl
 // @summary Initializes this object from a source object: copies fields, bumps the refcount on the source's +0x04 object, calls two MFC assign/ctor slots, and invokes fn_006AD950 on the source's +0x44 pointer when non-null.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 void* field_0x04
@@ -2759,8 +2753,8 @@ extern Pair_004ECB40* __thiscall ext_004ECB40(const void* self, Pair_004ECB40* o
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
 extern void* __thiscall ext_0041CF50(void* self, void* other);
 
-// @name Unknown::assignFromClonedPair_006A1490
-// @class Unknown
+// @name ExprParser::Operators::Conditional::assignFromClonedPair_006A1490
+// @class ExprParser::Operators::Conditional
 // @summary Clones an object handle pair from arg1, assigns it into this via 0041CF50, then releases the pair's owner through vtable+0x78.
 void __thiscall fn_006A1490(void* self, void* arg1) {
     Pair_004ECB40 local{};
@@ -2985,8 +2979,8 @@ extern uintptr_t mem_0092420C;
 
 typedef uint32_t (__stdcall* PfnInvoke6)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
-// @name Unknown::invokeResolvedProcWithLastError_006A8020
-// @class Unknown
+// @name GWCCategoryItem::invokeResolvedProcWithLastError_006A8020
+// @class GWCCategoryItem
 // @summary Resolves a proc via GetOrResolveProcAddress, calls the function pointer at this+0x3c with six stack args, and on 0 saves/restores GetLastError around a cleanup call.
 // @field Unknown +0x3c PfnInvoke6 pfnInvoke6
 uint32_t fn_006A8020(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
@@ -3132,7 +3126,8 @@ void* __thiscall fn_006AF5D0(void* self, uint32_t arg0, uint32_t arg1, uint32_t 
 
 // [0x006ADD30]
 namespace lift_006ADD30 {
-// @name sub_006ADD30
+// @name Properties::GWCPropertiesControlDriver::registerPropertyItem
+// @class Properties::GWCPropertiesControlDriver
 // @summary Allocates and initializes a 0x40-byte item, inserts (arg1, arg2) into the string map at +0xc, and registers the item in the container at +0x18.
 // @field Self +0xc void* field_0xc
 // @field Self +0x18 void* field_0x18
@@ -3195,8 +3190,8 @@ extern void __thiscall fn_006ADD30(void* self, const char* arg1, uint32_t arg2) 
 
 // [0x006A0360]
 namespace lift_006A0360 {
-// @name sub_006A0360
-// @class Unknown
+// @name Properties::PropertyManager::initFromHandlePairs
+// @class Properties::PropertyManager
 // @summary Initializes object via ext_006657F0, sets vtable 0x0098FCB4, populates fields from four by-value handle/value pairs, and cleans up temporary handles.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x08 uint32_t field_0x08
@@ -3266,8 +3261,8 @@ namespace lift_006A9540 {
 extern void* ext_006A5EDE(void);
 extern uint32_t __thiscall ext_006A8020(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
 
-// @name Unknown::fn_006A9540
-// @class Unknown
+// @name GWCCategoryItem::invokeCategoryProc
+// @class GWCCategoryItem
 // @summary Invokes resolved proc at 0x006A8020 with this+0x17c handle and four arguments, returning true if result == 1.
 // @field Unknown +0x17c void* field_0x17c
 extern bool __thiscall fn_006A9540(void* self, uint32_t arg0, void* arg1, uint32_t arg2, uint32_t arg3) {
@@ -3471,8 +3466,8 @@ static inline void* as_ptr(uint32_t addr) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
 }
 
-// @name Unknown::linkChildrenRecursive_006A7E00
-// @class Unknown
+// @name TreeListView::linkChildrenRecursive_006A7E00
+// @class TreeListView
 // @summary Links a1/a2 pair into the child list, iterates a1's element list and recurses, then stores the result into this+0x5c when that slot equals a1.
 // @field Unknown +0x5c uint32_t field_0x5c
 uint32_t fn_006A7E00(void* self, uint32_t a1, uint32_t a2) {
@@ -3537,6 +3532,7 @@ extern int mem_00941F08; // "\n"
 extern int mem_00AA4B54;
 
 // @name encodeBase64Wrapped
+// @class ScriptParser
 // @summary Base64-encodes len bytes into *out (replacing its contents); when wrap is set, inserts "\n" before every 76th output character.
 void fn_006A3200(const uint8_t* data, uint32_t len, std::string* out, bool wrap) {
     using AssignCStr = void(__thiscall*)(void*, const char*);
@@ -3603,8 +3599,8 @@ extern uint32_t __fastcall ext_006AD120(uint32_t self);
 // IAT slot: mem_0092564C -> USER32!OffsetRect (loaded at run time).
 extern uint32_t mem_0092564C;
 
-// @name Unknown::computeAdjustedRangeRect_006AAAD0
-// @class Unknown
+// @name TreeListView::computeAdjustedRangeRect_006AAAD0
+// @class TreeListView
 // @summary Builds a RECT from the adjusted client rect, offsets it by callee-chain values until a target handle is reached, and writes the result to the output RECT (or all -1 when the chain is empty).
 void fn_006AAAD0(void* self, RECT* out, uint32_t target) {
     using OffsetRectFn = int(__stdcall*)(RECT*, int, int);
@@ -3686,6 +3682,7 @@ void fn_006AAAD0(void* self, RECT* out, uint32_t target) {
 // [0x006A93A0]
 namespace lift_006A93A0 {
 // @name CWnd_EnableToolTips
+// @class Properties::GWCPropertiesControlDriver
 // @summary Enables or disables tooltip control for a window
 // @field CWnd +0x20 uint32_t m_hWnd
 // @field CWnd +0xdc uint32_t m_font
@@ -3774,6 +3771,7 @@ extern void __thiscall fn_006A93A0(void* self, uint8_t enable) {
 // [0x006A7CA0]
 namespace lift_006A7CA0 {
 // @name setColorFromRgb
+// @class Dialog
 // @summary Converts an RGB color to HSL and back to packed RGB, storing it at +0x184.
 // @field unknown +0x184 int32_t field_0x184
 
@@ -3812,6 +3810,7 @@ extern int mem_00924ECC;
 extern int mem_00924FF4;
 
 // @name ErrorFormatter::FormatErrorPrefix_006A2940
+// @class ErrorFormatter
 // @summary Formats an error prefix string into ret_buf: "Error:" if obj is null, otherwise "Error at <obj->vtable[0x20]> [<obj->vtable[0x0C]>]:". Returns ret_buf.
 // @field unknown +0x00 uint32_t* vptr
 void* fn_006A2940(void* ret_buf, void* obj) {
@@ -4233,8 +4232,8 @@ void __thiscall fn_006A3500(void* self, void* iter_cont, uint8_t* where_ptr, con
 
 // [0x006AB200]
 namespace lift_006AB200 {
-// @name Unknown::Destructor
-// @class Unknown
+// @name GWCPropertiesCtrl::Destructor
+// @class GWCPropertiesCtrl
 // @summary Destroys child objects, clears maps and arrays, and tears down base/member subobjects.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x74 uint8_t field_0x74
@@ -5223,8 +5222,7 @@ extern void ext_006A5C5C(uint32_t p);
 // SEH scope table referenced only by the frame prologue/epilogue (boilerplate).
 extern int mem_00875928;
 
-// @name Unknown::ReleaseEntriesAndReset
-// @class Unknown
+// @name ReleaseEntriesAndReset
 // @summary Thiscall: sets the vtable, releases every entry returned by ext_006ADE30 (virtual slot 0 with delete flag 1), releases the owned object at +0x30, resets the tree at +0x0c, then releases and zeroes the node pointer at +0x10 and clears +0x14.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x0c uint32_t field_0x0c
@@ -5320,8 +5318,8 @@ extern int mem_009256CC;  // USER32!IsWindowVisible
 extern int mem_0092566C;  // USER32!GetClientRect
 extern int mem_00925668;  // USER32!RedrawWindow
 
-// @name Unknown::relinkOwnerAndRefresh_006AC710
-// @class Unknown
+// @name GWCHotLinkItem::relinkOwnerAndRefresh_006AC710
+// @class GWCHotLinkItem
 // @summary Re-links an item into this object's owner/child slots (+0x54/+0x58/+0x5c/+0x68), updates the item's link fields, and refreshes the client-rect layout and window redraw unless the flag at +0x198 is set.
 // @field Unknown +0x20 HWND hwnd
 // @field Unknown +0x54 uint32_t owner
@@ -6102,8 +6100,7 @@ static inline void* callCreateCompatibleDC(void* hdc) {
     return fn(hdc);
 }
 
-// @name Unknown::paintBevelAndMaskedBitmaps
-// @class Unknown
+// @name paintBevelAndMaskedBitmaps
 // @summary Fills a rect with the button-face color, draws bevel lines and up to two bitmap-masked (magenta-keyed) blits through a compatible memory DC, gated by the owner's flag bytes.
 // @field Unknown +0xfd uint8_t flagFd
 // @field Unknown +0x168 uint8_t flag168
@@ -6527,8 +6524,7 @@ int32_t fn_006A5A30(void* self, const uint8_t* in, int32_t len, uint8_t* out) {
 
 // [0x006A8D90]
 namespace lift_006A8D90 {
-// @name Unknown::drawBevelRows_006A8D90
-// @class Unknown
+// @name drawBevelRows_006A8D90
 // @summary Draws three GetSysColor-coloured pen lines pairs into the DC argument, selects a bold font built from the object's GDI handle, and advances y by the measured text width.
 // @field Unknown +0x54 void* field_0x54
 // @field Unknown +0x179 uint8_t field_0x179
@@ -6713,8 +6709,7 @@ void fn_006A8D90(void* self, void* dc, int32_t a, int32_t b, int32_t c, int32_t 
 
 // [0x006A9C60]
 namespace lift_006A9C60 {
-// @name Unknown::onPaint_006A9C60
-// @class Unknown
+// @name onPaint_006A9C60
 // @summary Handles WM_PAINT for the control, rendering background, bevel/masked bitmaps, grid/item rows, selection highlight, and footer bevels via a compatible memory DC.
 // @field Unknown +0x20 HWND hWnd
 // @field Unknown +0x68 void* field_0x68
@@ -7613,8 +7608,7 @@ extern uint32_t mem_00924100;
 extern uint32_t mem_009256D4;
 extern uint32_t mem_00925680;
 
-// @name Unknown::ctor_006A95E0
-// @class Unknown
+// @name ctor_006A95E0
 // @summary Constructor: initializes base CWnd and embedded subobjects, registers window class, populates 16 indexed items and 5 auxiliary items, loads stock/bitmap GDI resources, and caches system colors.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x54 uint32_t field_0x54
@@ -7963,6 +7957,7 @@ extern uint32_t mem_00AA4B74;
 extern const uint8_t mem_009905A0[0x2E1];
 
 // @name haspLoginWithTemplate_006A3FA0
+// @class CAboutDlg
 // @summary Builds a 0x2E1-byte HASP login template from rdata, sets feature flags from the global and the stack flag, calls haspLoginWrapper, and returns a boolean-style result (ZF of the callee's return in AL, upper bits preserved).
 uint32_t fn_006A3FA0(uint32_t* handleOut, uint32_t flag) {
     // ecx on entry is passed through as handleOut (mov edx, ecx).

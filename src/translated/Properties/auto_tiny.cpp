@@ -155,8 +155,8 @@ namespace lift_0041D350 {
 // @class Properties::GWCPropertiesControlDriver
 // @summary Auto-lifted identical-shape clone of 0x004407B0 (GetPointerChainDword10).
 namespace lift_004407B0 {
-// @name GetPointerChainDword10
-// @class <ClassName> (unknown; receiver type not yet identified)
+// @name Properties::GWCPropertiesControlDriver::vfunc_9
+// @class Properties::GWCPropertiesControlDriver
 // @summary Returns the DWORD at +0x10 of the pointer stored at self+0x44, or 0 if that pointer is null.
 // @field <ClassName> +0x44 void* field_0x44
 // @field void +0x10 DWORD field_0x10

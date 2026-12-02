@@ -41,13 +41,13 @@ void fn_00713770(void) {
 
 // [0x007137B0] sub_007137B0 (10 bytes)
 namespace lift_007137B0 {
-// @name sub_007137B0
+// @name initVtableAndRegisterSingletonAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007137C0(void);
 extern void ext_007137D0(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterSingletonAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007137B0(void) {
     ext_007137C0();
@@ -58,13 +58,13 @@ void fn_007137B0(void) {
 
 // [0x007137F0] sub_007137F0 (10 bytes)
 namespace lift_007137F0 {
-// @name sub_007137F0
+// @name initObjectAndForward
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713800(void);
 extern void ext_00713810(void);
 
-// @name sub_007AE0F0
+// @name initObjectAndForward
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007137F0(void) {
     ext_00713800();
@@ -75,13 +75,13 @@ void fn_007137F0(void) {
 
 // [0x00713830] sub_00713830 (10 bytes)
 namespace lift_00713830 {
-// @name sub_00713830
+// @name constructAndRegisterAtExit_00B5F410
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713840(void);
 extern void ext_00713850(void);
 
-// @name sub_007AE0F0
+// @name constructAndRegisterAtExit_00B5F410
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713830(void) {
     ext_00713840();
@@ -92,13 +92,13 @@ void fn_00713830(void) {
 
 // [0x00713870] sub_00713870 (10 bytes)
 namespace lift_00713870 {
-// @name sub_00713870
+// @name initVtableAndRegisterAtExit_00713870
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713880(void);
 extern void ext_00713890(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713870
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713870(void) {
     ext_00713880();
@@ -109,13 +109,13 @@ void fn_00713870(void) {
 
 // [0x007138B0] sub_007138B0 (10 bytes)
 namespace lift_007138B0 {
-// @name sub_007138B0
+// @name initVtableAndRegisterAtExit_00B5F7E0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007138C0(void);
 extern void ext_007138D0(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00B5F7E0
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007138B0(void) {
     ext_007138C0();
@@ -126,13 +126,13 @@ void fn_007138B0(void) {
 
 // [0x007138F0] sub_007138F0 (10 bytes)
 namespace lift_007138F0 {
-// @name sub_007138F0
+// @name initVtableAndRegisterAtExit_007138F0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713900(void);
 extern void ext_00713910(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_007138F0
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007138F0(void) {
     ext_00713900();
@@ -143,13 +143,13 @@ void fn_007138F0(void) {
 
 // [0x00713950] sub_00713950 (10 bytes)
 namespace lift_00713950 {
-// @name sub_00713950
+// @name initVtableAndRegisterAtExit_00713950
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713960(void);
 extern void ext_00713970(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713950
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713950(void) {
     ext_00713960();
@@ -160,13 +160,13 @@ void fn_00713950(void) {
 
 // [0x00713990] sub_00713990 (10 bytes)
 namespace lift_00713990 {
-// @name sub_00713990
+// @name initVtableAndRegisterAtExit_00B5F498
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007139A0(void);
 extern void ext_007139B0(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00B5F498
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713990(void) {
     ext_007139A0();
@@ -177,13 +177,13 @@ void fn_00713990(void) {
 
 // [0x007139D0] sub_007139D0 (10 bytes)
 namespace lift_007139D0 {
-// @name sub_007139D0
+// @name initVtableAndRegisterAtExit_007139D0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007139E0(void);
 extern void ext_007139F0(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_007139D0
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007139D0(void) {
     ext_007139E0();
@@ -194,13 +194,13 @@ void fn_007139D0(void) {
 
 // [0x00713A10] sub_00713A10 (10 bytes)
 namespace lift_00713A10 {
-// @name sub_00713A10
+// @name initVtableAndRegisterAtExit_00713A10
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713A20(void);
 extern void ext_00713A30(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713A10
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713A10(void) {
     ext_00713A20();
@@ -211,13 +211,13 @@ void fn_00713A10(void) {
 
 // [0x00713A50] sub_00713A50 (10 bytes)
 namespace lift_00713A50 {
-// @name sub_00713A50
+// @name initVtableAndRegisterAtExit_00713A50
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713A60(void);
 extern void ext_00713A70(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713A50
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713A50(void) {
     ext_00713A60();
@@ -228,13 +228,13 @@ void fn_00713A50(void) {
 
 // [0x00713A90] sub_00713A90 (10 bytes)
 namespace lift_00713A90 {
-// @name sub_00713A90
+// @name initVtableAndRegisterAtExit_00713A90
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713AA0(void);
 extern void ext_00713AB0(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713A90
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713A90(void) {
     ext_00713AA0();
@@ -245,13 +245,13 @@ void fn_00713A90(void) {
 
 // [0x00713AD0] sub_00713AD0 (10 bytes)
 namespace lift_00713AD0 {
-// @name sub_00713AD0
+// @name initVtableAndRegisterAtExit_00713AD0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713AE0(void);
 extern void ext_00713AF0(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713AD0
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713AD0(void) {
     ext_00713AE0();
@@ -262,13 +262,13 @@ void fn_00713AD0(void) {
 
 // [0x00713B10] sub_00713B10 (10 bytes)
 namespace lift_00713B10 {
-// @name sub_00713B10
+// @name initVtableAndRegisterAtExit_00713B10
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713B20(void);
 extern void ext_00713B30(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713B10
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713B10(void) {
     ext_00713B20();
@@ -279,13 +279,13 @@ void fn_00713B10(void) {
 
 // [0x00713B50] sub_00713B50 (10 bytes)
 namespace lift_00713B50 {
-// @name sub_00713B50
+// @name initVtableAndRegisterAtExit_00713B50
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713B60(void);
 extern void ext_00713B70(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713B50
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713B50(void) {
     ext_00713B60();
@@ -296,13 +296,13 @@ void fn_00713B50(void) {
 
 // [0x00713B90] sub_00713B90 (10 bytes)
 namespace lift_00713B90 {
-// @name sub_00713B90
+// @name initVtableAndRegisterAtExit_00713B90
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713BA0(void);
 extern void ext_00713BB0(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713B90
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713B90(void) {
     ext_00713BA0();
@@ -313,13 +313,13 @@ void fn_00713B90(void) {
 
 // [0x00713BD0] sub_00713BD0 (10 bytes)
 namespace lift_00713BD0 {
-// @name sub_00713BD0
+// @name initVtableAndRegisterAtExit_00713BD0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713BE0(void);
 extern void ext_00713BF0(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713BD0
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713BD0(void) {
     ext_00713BE0();
@@ -330,13 +330,13 @@ void fn_00713BD0(void) {
 
 // [0x00713C10] sub_00713C10 (10 bytes)
 namespace lift_00713C10 {
-// @name sub_00713C10
+// @name initVtableAndRegisterAtExit_00713C10
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713C20(void);
 extern void ext_00713C30(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713C10
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713C10(void) {
     ext_00713C20();
@@ -347,13 +347,13 @@ void fn_00713C10(void) {
 
 // [0x00713C50] sub_00713C50 (10 bytes)
 namespace lift_00713C50 {
-// @name sub_00713C50
+// @name initVtableAndRegisterAtExit_00713C50
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713C60(void);
 extern void ext_00713C70(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713C50
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713C50(void) {
     ext_00713C60();
@@ -364,13 +364,13 @@ void fn_00713C50(void) {
 
 // [0x00713C90] sub_00713C90 (10 bytes)
 namespace lift_00713C90 {
-// @name sub_00713C90
+// @name initVtableAndRegisterAtExit_00713C90
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713CA0(void);
 extern void ext_00713CB0(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713C90
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713C90(void) {
     ext_00713CA0();
@@ -381,13 +381,13 @@ void fn_00713C90(void) {
 
 // [0x00713CD0] sub_00713CD0 (10 bytes)
 namespace lift_00713CD0 {
-// @name sub_00713CD0
+// @name initVtableAndRegisterAtExit_00713CD0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713CE0(void);
 extern void ext_00713CF0(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00713CD0
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713CD0(void) {
     ext_00713CE0();
@@ -398,13 +398,13 @@ void fn_00713CD0(void) {
 
 // [0x00713DF0] sub_00713DF0 (10 bytes)
 namespace lift_00713DF0 {
-// @name sub_00713DF0
+// @name constructAndRegisterAtExit_00713DF0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713E00(void);
 extern void ext_00713E10(void);
 
-// @name sub_007AE0F0
+// @name constructAndRegisterAtExit_00713DF0
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713DF0(void) {
     ext_00713E00();
@@ -415,13 +415,13 @@ void fn_00713DF0(void) {
 
 // [0x00713E80] sub_00713E80 (10 bytes)
 namespace lift_00713E80 {
-// @name sub_00713E80
+// @name initWithArgAndRegisterAtExit_00713E80
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713E90(void);
 extern void ext_00713EA0(void);
 
-// @name sub_007AE0F0
+// @name initWithArgAndRegisterAtExit_00713E80
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713E80(void) {
     ext_00713E90();
@@ -432,13 +432,13 @@ void fn_00713E80(void) {
 
 // [0x00713EF0] sub_00713EF0 (10 bytes)
 namespace lift_00713EF0 {
-// @name sub_00713EF0
+// @name initWithArgAndRegisterAtExit_00713EF0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00713F00(void);
 extern void ext_00713F10(void);
 
-// @name sub_007AE0F0
+// @name initWithArgAndRegisterAtExit_00713EF0
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00713EF0(void) {
     ext_00713F00();
@@ -449,13 +449,13 @@ void fn_00713EF0(void) {
 
 // [0x00714020] sub_00714020 (10 bytes)
 namespace lift_00714020 {
-// @name sub_00714020
+// @name initVtableAndRegisterAtExit_00714020
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00714030(void);
 extern void ext_00714040(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00714020
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714020(void) {
     ext_00714030();
@@ -466,13 +466,13 @@ void fn_00714020(void) {
 
 // [0x00714070] sub_00714070 (10 bytes)
 namespace lift_00714070 {
-// @name sub_00714070
+// @name initVtableAndRegisterAtExit_00714070
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00714080(void);
 extern void ext_00714090(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00714070
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714070(void) {
     ext_00714080();
@@ -483,13 +483,13 @@ void fn_00714070(void) {
 
 // [0x007140E0] sub_007140E0 (10 bytes)
 namespace lift_007140E0 {
-// @name sub_007140E0
+// @name initVtableAndRegisterAtExit_007140E0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007140F0(void);
 extern void ext_00714100(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_007140E0
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007140E0(void) {
     ext_007140F0();
@@ -500,13 +500,13 @@ void fn_007140E0(void) {
 
 // [0x00714120] sub_00714120 (10 bytes)
 namespace lift_00714120 {
-// @name sub_00714120
+// @name initVtableAndRegisterAtExit_00714120
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00714130(void);
 extern void ext_00714140(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00714120
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714120(void) {
     ext_00714130();
@@ -517,13 +517,13 @@ void fn_00714120(void) {
 
 // [0x00714160] sub_00714160 (10 bytes)
 namespace lift_00714160 {
-// @name sub_00714160
+// @name initVtableAndRegisterAtExit_00714160
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00714170(void);
 extern void ext_00714180(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_00714160
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714160(void) {
     ext_00714170();
@@ -534,13 +534,13 @@ void fn_00714160(void) {
 
 // [0x007141A0] sub_007141A0 (10 bytes)
 namespace lift_007141A0 {
-// @name sub_007141A0
+// @name initVtableAndRegisterAtExit_007141A0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007141B0(void);
 extern void ext_007141C0(void);
 
-// @name sub_007AE0F0
+// @name initVtableAndRegisterAtExit_007141A0
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007141A0(void) {
     ext_007141B0();
@@ -551,13 +551,13 @@ void fn_007141A0(void) {
 
 // [0x007141E0] sub_007141E0 (10 bytes)
 namespace lift_007141E0 {
-// @name sub_007141E0
+// @name initGlobalAndRegisterAtExit_007141E0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007141F0(void);
 extern void ext_00714200(void);
 
-// @name sub_007AE0F0
+// @name initGlobalAndRegisterAtExit_007141E0
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007141E0(void) {
     ext_007141F0();
@@ -568,13 +568,13 @@ void fn_007141E0(void) {
 
 // [0x00714220] sub_00714220 (10 bytes)
 namespace lift_00714220 {
-// @name sub_00714220
+// @name initGlobalAndRegisterAtExit_00714220
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00714230(void);
 extern void ext_00714240(void);
 
-// @name sub_007AE0F0
+// @name initGlobalAndRegisterAtExit_00714220
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714220(void) {
     ext_00714230();
@@ -585,13 +585,13 @@ void fn_00714220(void) {
 
 // [0x00714290] sub_00714290 (10 bytes)
 namespace lift_00714290 {
-// @name sub_00714290
+// @name initStaticObject
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007142A0(void);
 extern void ext_007142B0(void);
 
-// @name sub_007AE0F0
+// @name initStaticObject
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714290(void) {
     ext_007142A0();
@@ -602,13 +602,13 @@ void fn_00714290(void) {
 
 // [0x007142D0] sub_007142D0 (10 bytes)
 namespace lift_007142D0 {
-// @name sub_007142D0
+// @name initStaticObject
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007142E0(void);
 extern void ext_007142F0(void);
 
-// @name sub_007AE0F0
+// @name initStaticObject
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007142D0(void) {
     ext_007142E0();
@@ -619,13 +619,13 @@ void fn_007142D0(void) {
 
 // [0x00714310] sub_00714310 (10 bytes)
 namespace lift_00714310 {
-// @name sub_00714310
+// @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00714320(void);
 extern void ext_00714330(void);
 
-// @name sub_007AE0F0
+// @name initObjectVtableAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714310(void) {
     ext_00714320();
@@ -636,13 +636,13 @@ void fn_00714310(void) {
 
 // [0x00714350] sub_00714350 (10 bytes)
 namespace lift_00714350 {
-// @name sub_00714350
+// @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00714360(void);
 extern void ext_00714370(void);
 
-// @name sub_007AE0F0
+// @name initObjectVtableAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714350(void) {
     ext_00714360();
@@ -653,13 +653,13 @@ void fn_00714350(void) {
 
 // [0x00714390] sub_00714390 (10 bytes)
 namespace lift_00714390 {
-// @name sub_00714390
+// @name initWithVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007143A0(void);
 extern void ext_007143B0(void);
 
-// @name sub_007AE0F0
+// @name initWithVtableAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714390(void) {
     ext_007143A0();
@@ -670,13 +670,13 @@ void fn_00714390(void) {
 
 // [0x00714400] sub_00714400 (10 bytes)
 namespace lift_00714400 {
-// @name sub_00714400
+// @name initWithVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00714410(void);
 extern void ext_00714420(void);
 
-// @name sub_007AE0F0
+// @name initWithVtableAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714400(void) {
     ext_00714410();
@@ -687,13 +687,13 @@ void fn_00714400(void) {
 
 // [0x00714470] sub_00714470 (10 bytes)
 namespace lift_00714470 {
-// @name sub_00714470
+// @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00714480(void);
 extern void ext_00714490(void);
 
-// @name sub_007AE0F0
+// @name initObjectVtableAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714470(void) {
     ext_00714480();
@@ -704,13 +704,13 @@ void fn_00714470(void) {
 
 // [0x007144B0] sub_007144B0 (10 bytes)
 namespace lift_007144B0 {
-// @name sub_007144B0
+// @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007144C0(void);
 extern void ext_007144D0(void);
 
-// @name sub_007AE0F0
+// @name initObjectVtableAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007144B0(void) {
     ext_007144C0();
@@ -721,13 +721,13 @@ void fn_007144B0(void) {
 
 // [0x007144F0] sub_007144F0 (10 bytes)
 namespace lift_007144F0 {
-// @name sub_007144F0
+// @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00714500(void);
 extern void ext_00714510(void);
 
-// @name sub_007AE0F0
+// @name initObjectVtableAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007144F0(void) {
     ext_00714500();
@@ -738,13 +738,13 @@ void fn_007144F0(void) {
 
 // [0x00714530] sub_00714530 (10 bytes)
 namespace lift_00714530 {
-// @name sub_00714530
+// @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00714540(void);
 extern void ext_00714550(void);
 
-// @name sub_007AE0F0
+// @name initObjectVtableAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00714530(void) {
     ext_00714540();
@@ -755,7 +755,7 @@ void fn_00714530(void) {
 
 // [0x007105E0]
 namespace lift_007105E0 {
-// @name sub_007105E0
+// @name initNegHugeGlobals2
 // @summary Load the double pointed to by mem_00925284, negate it, and store the result to three globals.
 
 extern uint32_t mem_00925284;
@@ -981,8 +981,7 @@ void sub_007182A0(void) {
 
 // [0x00715260]
 namespace lift_00715260 {
-// @name Unknown::CopyBlock398ToOut_00715260
-// @class Unknown
+// @name CopyBlock398ToOut_00715260
 // @summary Copies six 32-bit words from this+0x398..0x3AC into out, then writes out+0x18 = 1.0 (double) and out+0x14 from this+0x3AC, returning with stdcall 4-byte pop.
 // @field Unknown +0x398 uint32_t field_0x398
 // @field Unknown +0x39C uint32_t field_0x39c
@@ -1035,7 +1034,7 @@ extern uint32_t mem_00B5FCF4;
 extern uint32_t mem_00B5FCF8;
 extern uint32_t mem_00B5FCFC;
 
-// @name CopyHugeValueToGlobals_00718330
+// @name destroyOwnedArrayCloneB
 // @summary Copies the 8-byte value at the pointer stored in mem_00925284 (MSVCR80 _HUGE) into four 8-byte globals.
 // @field none
 void fn_00718330(void* self) {
@@ -1137,7 +1136,7 @@ extern uint32_t mem_00B5F93C;
 extern uint32_t mem_00B5F940;
 extern uint32_t mem_00B5F944;
 
-// @name CopyHugeToGlobals_00712C30
+// @name destroyOwnedArrayCloneA
 // @summary Copies the 8-byte value pointed to by _HUGE into four consecutive 8-byte globals (dword pairs).
 void fn_00712C30(void) {
     // Re-reads the source pointer and value for each copy, matching the original code.
@@ -1190,10 +1189,10 @@ void fn_0071E100(void) {
 
 // [0x00713740] sub_00713740 (16 bytes)
 namespace lift_00713740 {
-// @name sub_00713740
+// @name call_initDerivedObject
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_initDerivedObject
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1208,10 +1207,10 @@ void* fn_00713740() {
 
 // [0x00713780] sub_00713780 (16 bytes)
 namespace lift_00713780 {
-// @name sub_00713780
+// @name call_initAndReturnSelf
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_initAndReturnSelf
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1226,10 +1225,10 @@ void* fn_00713780() {
 
 // [0x007137C0] sub_007137C0 (16 bytes)
 namespace lift_007137C0 {
-// @name sub_007137C0
+// @name call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1244,10 +1243,10 @@ void* fn_007137C0() {
 
 // [0x00713800] sub_00713800 (16 bytes)
 namespace lift_00713800 {
-// @name sub_00713800
+// @name call_initObject
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_initObject
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1262,10 +1261,10 @@ void* fn_00713800() {
 
 // [0x00713840] sub_00713840 (16 bytes)
 namespace lift_00713840 {
-// @name sub_00713840
+// @name call_ctor
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_ctor
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1280,10 +1279,10 @@ void* fn_00713840() {
 
 // [0x00713880] sub_00713880 (16 bytes)
 namespace lift_00713880 {
-// @name sub_00713880
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1298,10 +1297,10 @@ void* fn_00713880() {
 
 // [0x007138C0] sub_007138C0 (16 bytes)
 namespace lift_007138C0 {
-// @name sub_007138C0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1316,10 +1315,10 @@ void* fn_007138C0() {
 
 // [0x00713900] sub_00713900 (16 bytes)
 namespace lift_00713900 {
-// @name sub_00713900
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1334,10 +1333,10 @@ void* fn_00713900() {
 
 // [0x00713960] sub_00713960 (16 bytes)
 namespace lift_00713960 {
-// @name sub_00713960
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1352,10 +1351,10 @@ void* fn_00713960() {
 
 // [0x007139A0] sub_007139A0 (16 bytes)
 namespace lift_007139A0 {
-// @name sub_007139A0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1370,10 +1369,10 @@ void* fn_007139A0() {
 
 // [0x007139E0] sub_007139E0 (16 bytes)
 namespace lift_007139E0 {
-// @name sub_007139E0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1388,10 +1387,10 @@ void* fn_007139E0() {
 
 // [0x00713A20] sub_00713A20 (16 bytes)
 namespace lift_00713A20 {
-// @name sub_00713A20
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1406,10 +1405,10 @@ void* fn_00713A20() {
 
 // [0x00713A60] sub_00713A60 (16 bytes)
 namespace lift_00713A60 {
-// @name sub_00713A60
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1424,10 +1423,10 @@ void* fn_00713A60() {
 
 // [0x00713AA0] sub_00713AA0 (16 bytes)
 namespace lift_00713AA0 {
-// @name sub_00713AA0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1442,10 +1441,10 @@ void* fn_00713AA0() {
 
 // [0x00713AE0] sub_00713AE0 (16 bytes)
 namespace lift_00713AE0 {
-// @name sub_00713AE0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1460,10 +1459,10 @@ void* fn_00713AE0() {
 
 // [0x00713B20] sub_00713B20 (16 bytes)
 namespace lift_00713B20 {
-// @name sub_00713B20
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1478,10 +1477,10 @@ void* fn_00713B20() {
 
 // [0x00713B60] sub_00713B60 (16 bytes)
 namespace lift_00713B60 {
-// @name sub_00713B60
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1496,10 +1495,10 @@ void* fn_00713B60() {
 
 // [0x00713BA0] sub_00713BA0 (16 bytes)
 namespace lift_00713BA0 {
-// @name sub_00713BA0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1514,10 +1513,10 @@ void* fn_00713BA0() {
 
 // [0x00713BE0] sub_00713BE0 (16 bytes)
 namespace lift_00713BE0 {
-// @name sub_00713BE0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1532,10 +1531,10 @@ void* fn_00713BE0() {
 
 // [0x00713C20] sub_00713C20 (16 bytes)
 namespace lift_00713C20 {
-// @name sub_00713C20
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1550,10 +1549,10 @@ void* fn_00713C20() {
 
 // [0x00713C60] sub_00713C60 (16 bytes)
 namespace lift_00713C60 {
-// @name sub_00713C60
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1568,10 +1567,10 @@ void* fn_00713C60() {
 
 // [0x00713CA0] sub_00713CA0 (16 bytes)
 namespace lift_00713CA0 {
-// @name sub_00713CA0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1586,10 +1585,10 @@ void* fn_00713CA0() {
 
 // [0x00713CE0] sub_00713CE0 (16 bytes)
 namespace lift_00713CE0 {
-// @name sub_00713CE0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1604,10 +1603,10 @@ void* fn_00713CE0() {
 
 // [0x00713E00] sub_00713E00 (16 bytes)
 namespace lift_00713E00 {
-// @name sub_00713E00
+// @name call_Ctor
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_Ctor
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1622,10 +1621,10 @@ void* fn_00713E00() {
 
 // [0x00713E90] sub_00713E90 (16 bytes)
 namespace lift_00713E90 {
-// @name sub_00713E90
+// @name call_initWithArg
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_initWithArg
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1640,10 +1639,10 @@ void* fn_00713E90() {
 
 // [0x00713F00] sub_00713F00 (16 bytes)
 namespace lift_00713F00 {
-// @name sub_00713F00
+// @name call_initWithArg
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_initWithArg
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1658,10 +1657,10 @@ void* fn_00713F00() {
 
 // [0x00714030] sub_00714030 (16 bytes)
 namespace lift_00714030 {
-// @name sub_00714030
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1676,10 +1675,10 @@ void* fn_00714030() {
 
 // [0x00714080] sub_00714080 (16 bytes)
 namespace lift_00714080 {
-// @name sub_00714080
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1694,10 +1693,10 @@ void* fn_00714080() {
 
 // [0x007140F0] sub_007140F0 (16 bytes)
 namespace lift_007140F0 {
-// @name sub_007140F0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1712,10 +1711,10 @@ void* fn_007140F0() {
 
 // [0x00714130] sub_00714130 (16 bytes)
 namespace lift_00714130 {
-// @name sub_00714130
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1730,10 +1729,10 @@ void* fn_00714130() {
 
 // [0x00714170] sub_00714170 (16 bytes)
 namespace lift_00714170 {
-// @name sub_00714170
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1748,10 +1747,10 @@ void* fn_00714170() {
 
 // [0x007141B0] sub_007141B0 (16 bytes)
 namespace lift_007141B0 {
-// @name sub_007141B0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1766,10 +1765,10 @@ void* fn_007141B0() {
 
 // [0x007141F0] sub_007141F0 (16 bytes)
 namespace lift_007141F0 {
-// @name sub_007141F0
+// @name call_Unknown
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_Unknown
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1784,10 +1783,10 @@ void* fn_007141F0() {
 
 // [0x00714230] sub_00714230 (16 bytes)
 namespace lift_00714230 {
-// @name sub_00714230
+// @name call_Unknown
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_Unknown
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1802,10 +1801,10 @@ void* fn_00714230() {
 
 // [0x007142A0] sub_007142A0 (16 bytes)
 namespace lift_007142A0 {
-// @name sub_007142A0
+// @name call_Unknown
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_Unknown
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1820,10 +1819,10 @@ void* fn_007142A0() {
 
 // [0x007142E0] sub_007142E0 (16 bytes)
 namespace lift_007142E0 {
-// @name sub_007142E0
+// @name call_Unknown
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_Unknown
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1838,10 +1837,10 @@ void* fn_007142E0() {
 
 // [0x00714320] sub_00714320 (16 bytes)
 namespace lift_00714320 {
-// @name sub_00714320
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1856,10 +1855,10 @@ void* fn_00714320() {
 
 // [0x00714360] sub_00714360 (16 bytes)
 namespace lift_00714360 {
-// @name sub_00714360
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1874,10 +1873,10 @@ void* fn_00714360() {
 
 // [0x007143A0] sub_007143A0 (16 bytes)
 namespace lift_007143A0 {
-// @name sub_007143A0
+// @name call_initWithVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_initWithVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1892,10 +1891,10 @@ void* fn_007143A0() {
 
 // [0x00714410] sub_00714410 (16 bytes)
 namespace lift_00714410 {
-// @name sub_00714410
+// @name call_initWithVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_initWithVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1910,10 +1909,10 @@ void* fn_00714410() {
 
 // [0x00714480] sub_00714480 (16 bytes)
 namespace lift_00714480 {
-// @name sub_00714480
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1928,10 +1927,10 @@ void* fn_00714480() {
 
 // [0x007144C0] sub_007144C0 (16 bytes)
 namespace lift_007144C0 {
-// @name sub_007144C0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1946,10 +1945,10 @@ void* fn_007144C0() {
 
 // [0x00714500] sub_00714500 (16 bytes)
 namespace lift_00714500 {
-// @name sub_00714500
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1964,10 +1963,10 @@ void* fn_00714500() {
 
 // [0x00714540] sub_00714540 (16 bytes)
 namespace lift_00714540 {
-// @name sub_00714540
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -1982,7 +1981,7 @@ void* fn_00714540() {
 
 // [0x00710620] sub_00710620 (74 bytes)
 namespace lift_00710620 {
-// @name sub_00710620
+// @name CopyHugeValueToGlobals
 // @summary Auto-lifted identical-shape clone of 0x007747F0 (CopyHugeValueToGlobals_007747F0).
 namespace lift_007747F0 {
 extern uint32_t mem_00925284;
@@ -1995,7 +1994,7 @@ extern uint32_t mem_00B5F0BC;
 extern uint32_t mem_00B5F0C0;
 extern uint32_t mem_00B5F0C4;
 
-// @name CopyHugeValueToGlobals_007747F0
+// @name CopyHugeValueToGlobals
 // @summary Copies the 8-byte value pointed to by the _HUGE pointer into four consecutive 8-byte globals (0xB605E0..0xB605FC).
 void fn_00710620() {
     // mem_00925284 holds the address of the MSVCR _HUGE double.
@@ -2016,7 +2015,7 @@ void fn_00710620() {
 
 // [0x0071DC80] sub_0071DC80 (44 bytes)
 namespace lift_0071DC80 {
-// @name sub_0071DC80
+// @name IsSentinelValue
 // @summary Auto-lifted identical-shape clone of 0x0079BA10 (IsSentinelValue_0079BA10).
 namespace lift_0079BA10 {
 extern int mem_00B5FE20;
@@ -2030,7 +2029,7 @@ extern int mem_00B60FDC;
 extern int mem_00B60FE0;
 extern int mem_00B60FE4;
 
-// @name IsSentinelValue_0079BA10
+// @name IsSentinelValue
 // @summary Returns true if the argument matches either of two cached sentinel globals, or the third global (returned via sete).
 // @field none
 bool fn_0071DC80(int value) {
@@ -2057,7 +2056,7 @@ bool fn_0071DC80(int value) {
 
 // [0x0071E070] sub_0071E070 (57 bytes)
 namespace lift_0071E070 {
-// @name sub_0071E070
+// @name copyHugeConstantToGlobals
 // @summary Auto-lifted identical-shape clone of 0x0072D210 (copyHugeConstantToGlobals_0072D210).
 namespace lift_0072D210 {
 extern uint32_t mem_00925284;
@@ -2084,7 +2083,7 @@ extern uint32_t mem_00B602F4;
 extern uint32_t mem_00B602F8;
 extern uint32_t mem_00B602FC;
 
-// @name copyHugeConstantToGlobals_0072D210
+// @name copyHugeConstantToGlobals
 // @summary Reads the 8-byte value at the pointer stored in mem_00925284 (_HUGE) and copies it into three 8-byte globals at 0x00B602B0, 0x00B602B8 and 0x00B602C0.
 void __cdecl fn_0071E070(void)
 {
@@ -2189,7 +2188,7 @@ void fn_007106C0(void* self) {
 
 // [0x00710D30]
 namespace lift_00710D30 {
-// @name sub_00710D30 (copy 8-byte constant into 16-slot global table)
+// @name fillQwordSlots
 // @summary Reads the 8-byte value pointed to by mem_00925284 and stores it into 16 consecutive 8-byte slots starting at mem_00B5F298.
 
 extern uint32_t mem_00925284;
@@ -2251,7 +2250,7 @@ void sub_00710D30(void) {
 
 // [0x00712CD0] sub_00712CD0 (278 bytes)
 namespace lift_00712CD0 {
-// @name sub_00712CD0
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
@@ -2319,7 +2318,7 @@ void fn_00712CD0(void) {
 
 // [0x00714C80] sub_00714C80 (278 bytes)
 namespace lift_00714C80 {
-// @name sub_00714C80
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
@@ -2387,7 +2386,7 @@ void fn_00714C80(void) {
 
 // [0x007183D0] sub_007183D0 (278 bytes)
 namespace lift_007183D0 {
-// @name sub_007183D0
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
@@ -2455,7 +2454,7 @@ void fn_007183D0(void) {
 
 // [0x0071E1A0] sub_0071E1A0 (278 bytes)
 namespace lift_0071E1A0 {
-// @name sub_0071E1A0
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
@@ -2532,8 +2531,8 @@ extern void* __fastcall ext_0071F060(void* self);
 extern void ext_006A6C87();
 extern int mem_0099679C;
 
-// @name Unknown::initSubobjectsAndDelegate_0071E510
-// @class Unknown
+// @name FbxImporter::initSubobjectsAndDelegate_0071E510
+// @class FbxImporter
 // @summary Sets the vtable, invokes the 0x006D2160 init thunk on ten embedded subobjects (+0x28..+0x100, in descending order with state codes 9..0), then delegates to 0x0071F060 on self.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x28 void field_0x28
@@ -2617,8 +2616,7 @@ extern int mem_00B5FE5C;
 
 typedef DWORD (*lift_vcall_t)(void* self);
 
-// @name Unknown::ForwardByFlag34
-// @class Unknown
+// @name ForwardByFlag34
 // @summary Invokes vtable slot 52 (offset 0xD0) on self, then forwards arg to ext_006FBD70 if the flag bit 0x01 at self+0x34 is set, otherwise to ext_006FBD30; returns the callee's result.
 // @field Unknown +0x34 BYTE field_0x34
 DWORD fn_00712820(void* self, DWORD arg) {
@@ -2693,9 +2691,8 @@ namespace lift_007152D0 {
 extern void __fastcall ext_00705450(void* self);
 extern void __fastcall ext_00711220(void* self);
 
-// @name fn_007152D0_destroy_subobjects
+// @name destroyEmbeddedSubobjects
 // @summary Destroys five embedded subobjects (+0xE0, +0x168, +0x1F0, +0x290, +0x318) via ext_00711220 in reverse order of declaration, then runs base cleanup ext_00705450 on self.
-// @class Unknown
 // @field Unknown +0x0E0 uint8_t field_0xE0
 // @field Unknown +0x168 uint8_t field_0x168
 // @field Unknown +0x1F0 uint8_t field_0x1F0

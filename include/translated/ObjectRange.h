@@ -8,7 +8,7 @@
 // Recovered field layout for ObjectRange:
 namespace lifted_layout {
 struct ObjectRange_Fields {
-    // +0x4   void**                   begin  (evidence: 0x005010D0)
-    // +0x8   void**                   end  (evidence: 0x005010D0)
+    // +0x4   void**                   begin  (evidence: 0x004BB230, 0x005010D0)
+    // +0x8   void**                   end  (evidence: 0x004BB230, 0x005010D0)
 };
 } // namespace lifted_layout

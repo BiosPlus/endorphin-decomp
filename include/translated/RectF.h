@@ -8,9 +8,12 @@
 // Recovered field layout for RectF:
 namespace lifted_layout {
 struct RectF_Fields {
-    // +0x0   float                    x0  (evidence: 0x00498C50)
-    // +0x4   float                    y0  (evidence: 0x00498C50)
-    // +0x8   float                    x1  (evidence: 0x00498C50)
+    // +0x0   float                    field_0x00  (evidence: 0x00497530) // CONFLICT: multiple definitions at +0x0
+    // +0x0   float                    x0  (evidence: 0x00498C50) // CONFLICT: multiple definitions at +0x0
+    // +0x4   float                    field_0x04  (evidence: 0x00497530) // CONFLICT: multiple definitions at +0x4
+    // +0x4   float                    y0  (evidence: 0x00498C50) // CONFLICT: multiple definitions at +0x4
+    // +0x8   DWORD                    field_0x08  (evidence: 0x00497530) // CONFLICT: multiple definitions at +0x8
+    // +0x8   float                    x1  (evidence: 0x00498C50) // CONFLICT: multiple definitions at +0x8
     // +0xC   float                    y1  (evidence: 0x00498C50)
 };
 } // namespace lifted_layout

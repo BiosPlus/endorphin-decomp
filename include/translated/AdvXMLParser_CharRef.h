@@ -10,6 +10,7 @@
 // Recovered field layout for AdvXMLParser::CharRef:
 namespace lifted_layout {
 struct AdvXMLParser_CharRef_Fields {
-    // +0x24  uint8_t                  field_0x24  (evidence: 0x0063E390, 0x006409B0)
+    // +0x24  int8_t                   field_0x24  (evidence: 0x0063E310) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint8_t                  field_0x24  (evidence: 0x0063E390, 0x006409B0) // CONFLICT: multiple definitions at +0x24
 };
 } // namespace lifted_layout

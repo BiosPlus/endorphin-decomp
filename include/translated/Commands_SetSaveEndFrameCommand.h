@@ -10,6 +10,10 @@
 // Recovered field layout for Commands::SetSaveEndFrameCommand:
 namespace lifted_layout {
 struct Commands_SetSaveEndFrameCommand_Fields {
-    // +0x14  int32_t                  field_0x14  (evidence: 0x0048E6E0)
+    // +0x0   uint32_t                 vtbl  (evidence: 0x0048E270)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0048E270)
+    // +0x14  int32_t                  field_0x14  (evidence: 0x0048E6E0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0048E270) // CONFLICT: multiple definitions at +0x14
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0048E270)
 };
 } // namespace lifted_layout

@@ -30,8 +30,11 @@ struct Primitives_RPRO_Fields {
     // +0x78  float                    field_0x78  (evidence: 0x0053C150)
     // +0x7C  float                    field_0x7c  (evidence: 0x0053C150)
     // +0x80  float                    field_0x80  (evidence: 0x0053C150)
-    // +0xC4  uint8_t                  field_0xc4  (evidence: 0x0053DFD0)
-    // +0xEC  uint8_t                  field_0xec  (evidence: 0x0053DFD0)
-    // +0x108 void*                    sub_object  (evidence: 0x0053C1A0, 0x0053DFD0)
+    // +0xC4  uint8_t                  field_0xC4  (evidence: 0x0052FB80) // CONFLICT: multiple definitions at +0xC4
+    // +0xC4  uint8_t                  field_0xc4  (evidence: 0x0053DFD0) // CONFLICT: multiple definitions at +0xC4
+    // +0xEC  uint8_t                  field_0xEC  (evidence: 0x0052FB80) // CONFLICT: multiple definitions at +0xEC
+    // +0xEC  uint8_t                  field_0xec  (evidence: 0x0053DFD0) // CONFLICT: multiple definitions at +0xEC
+    // +0x108 uint8_t                  field_0x108  (evidence: 0x0052FB80) // CONFLICT: multiple definitions at +0x108
+    // +0x108 void*                    sub_object  (evidence: 0x0053C1A0, 0x0053DFD0) // CONFLICT: multiple definitions at +0x108
 };
 } // namespace lifted_layout

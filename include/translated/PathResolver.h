@@ -12,5 +12,7 @@ struct PathResolver_Fields {
     // +0x34  uint32_t                 field_0x34  (evidence: 0x006606C0)
     // +0x38  uint32_t                 field_0x38  (evidence: 0x006606C0)
     // +0x3C  uint8_t                  skip_last  (evidence: 0x006606C0)
+    // +0x48  Pair_0065F940            field_0x48  (evidence: 0x0065F940)
+    // +0x54  void*                    field_0x54  (evidence: 0x0065F940)
 };
 } // namespace lifted_layout

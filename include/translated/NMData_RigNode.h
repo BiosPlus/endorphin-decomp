@@ -24,7 +24,7 @@ struct NMData_RigNode_Fields {
     // +0x164 uint8_t                  field_0x164  (evidence: 0x005AA900) // CONFLICT: multiple definitions at +0x164
     // +0x168 float                    field_0x168  (evidence: 0x005AAB90)
     // +0x16C float                    field_0x16C  (evidence: 0x005AAB90)
-    // +0x170 std::string              field_0x170  (evidence: 0x005AAB90) // CONFLICT: multiple definitions at +0x170
+    // +0x170 std::string              field_0x170  (evidence: 0x00495250, 0x005AAB90) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint8_t                  field_0x170[28]  (evidence: 0x005AA6C0) // CONFLICT: multiple definitions at +0x170
     // +0x18C uint8_t                  field_0x18C  (evidence: 0x005AA6C0, 0x005AAB90)
     // +0x190 void*                    field_0x190  (evidence: 0x005AA900)

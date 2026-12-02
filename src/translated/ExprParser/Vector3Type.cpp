@@ -204,7 +204,7 @@ extern "C" uint32_t __stdcall fn_0066B5D0(uint32_t* arg1, uint32_t arg2) {
 }
 
 // [0x006719C0] ExprParser::Vector3Type::vfunc_29 (21 bytes)
-// @name ExprParser::Vector3Type::vfunc_29
+// @name ExprParser::Vector3Type::vfunc_43
 // @class ExprParser::Vector3Type
 // @summary Calls ext_006715C0 on the subobject at this+0x08 with two zero arguments and stores its result through the output pointer.
 // @field ExprParser::Vector3Type +0x08 void* field_0x08

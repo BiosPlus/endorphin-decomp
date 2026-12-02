@@ -8,6 +8,8 @@
 // Recovered field layout for PropertyGrid:
 namespace lifted_layout {
 struct PropertyGrid_Fields {
+    // +0x14  uint32_t                 transformRef  (evidence: 0x006AF3E0)
+    // +0x20  DWORD                    field_0x20  (evidence: 0x00407830) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    hWnd  (evidence: 0x006AB800) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    hwnd  (evidence: 0x006AB4F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     m_hWnd  (evidence: 0x006AB710, 0x006AC660) // CONFLICT: multiple definitions at +0x20

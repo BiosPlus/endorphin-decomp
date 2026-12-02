@@ -10,7 +10,21 @@
 // Recovered field layout for NullRenderer:
 namespace lifted_layout {
 struct NullRenderer_Fields {
-    // +0x0   void*                    vftable  (evidence: 0x00534570)
+    // +0x0   void*                    vftable  (evidence: 0x00534570) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x00537B10, 0x0054C570) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00537A30) // CONFLICT: multiple definitions at +0x0
     // +0x4   int32_t                  field_0x04  (evidence: 0x00534570)
+    // +0xC   uint8_t                  field_0x0C  (evidence: 0x0054C570)
+    // +0x10  void*                    field_0x10  (evidence: 0x00537B10) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    selfRef  (evidence: 0x00537A30) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x00537A30) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    field_0x14  (evidence: 0x00537B10) // CONFLICT: multiple definitions at +0x14
+    // +0x18  void*                    embedded  (evidence: 0x00537A30) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0054C570) // CONFLICT: multiple definitions at +0x18
+    // +0x18  void*                    field_0x18  (evidence: 0x00537B10) // CONFLICT: multiple definitions at +0x18
+    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x0054C570)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x0054C570)
+    // +0x24  uint32_t                 subobj_vtable  (evidence: 0x0054C570)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0054C570)
 };
 } // namespace lifted_layout

@@ -182,8 +182,8 @@ extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, con
 extern char mem_00A2E2D8[];
 extern char mem_00A372E0[];
 
-// @name Properties::PointainerVectorType::vfunc_9
-// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>, Properties::GetPropertySource>
+// @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>, Properties::GetTerminalParent>::vfunc_9
+// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>, Properties::GetTerminalParent>
 // @summary Dynamic-casts a6 to the type descriptor pair (0xA2E2D8 -> 0xA35030), passes the cast result with a3 and field +4 of a4 to sub_0049F260 on the value at *a2, then calls initWithOneAndArg(a1, that result); returns a1.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -343,8 +343,8 @@ extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, con
 extern char mem_00A2E2D8[];
 extern char mem_00A418B0[];
 
-// @name Properties::PointainerVectorType::vfunc_9
-// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>, Properties::GetPropertySource>
+// @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>, Properties::GetPropertySource>::vfunc_9
+// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>, Properties::GetPropertySource>
 // @summary Dynamic-casts a6 to the type descriptor pair (0xA2E2D8 -> 0xA35030), passes the cast result with a3 and field +4 of a4 to sub_0049F260 on the value at *a2, then calls initWithOneAndArg(a1, that result); returns a1.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -376,8 +376,8 @@ extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, con
 extern char mem_00A2E2D8[];
 extern char mem_00A40F50[];
 
-// @name Properties::PointainerVectorType::vfunc_9
-// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>, Properties::GetPropertySource>
+// @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::Task>>, Properties::GetPropertySource>::vfunc_9
+// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::Task>>, Properties::GetPropertySource>
 // @summary Dynamic-casts a6 to the type descriptor pair (0xA2E2D8 -> 0xA35030), passes the cast result with a3 and field +4 of a4 to sub_0049F260 on the value at *a2, then calls initWithOneAndArg(a1, that result); returns a1.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -473,8 +473,8 @@ extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, con
 extern char mem_00A2E2D8[];
 extern char mem_00A40EA0[];
 
-// @name Properties::PointainerVectorType::vfunc_9
-// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>, Properties::GetPropertySource>
+// @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<Interpreter>>, Properties::GetPropertySource>::vfunc_9
+// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<Interpreter>>, Properties::GetPropertySource>
 // @summary Dynamic-casts a6 to the type descriptor pair (0xA2E2D8 -> 0xA35030), passes the cast result with a3 and field +4 of a4 to sub_0049F260 on the value at *a2, then calls initWithOneAndArg(a1, that result); returns a1.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -570,8 +570,8 @@ extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, con
 extern char mem_00A2E2D8[];
 extern char mem_00A40928[];
 
-// @name Properties::PointainerVectorType::vfunc_9
-// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>, Properties::GetPropertySource>
+// @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::VariableValue>>, Properties::GetPropertySource>::vfunc_9
+// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::VariableValue>>, Properties::GetPropertySource>
 // @summary Dynamic-casts a6 to the type descriptor pair (0xA2E2D8 -> 0xA35030), passes the cast result with a3 and field +4 of a4 to sub_0049F260 on the value at *a2, then calls initWithOneAndArg(a1, that result); returns a1.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -667,8 +667,8 @@ extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, con
 extern char mem_00A2E2D8[];
 extern char mem_00A948E0[];
 
-// @name Properties::PointainerVectorType::vfunc_9
-// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>, Properties::GetPropertySource>
+// @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::vfunc_9
+// @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>
 // @summary Dynamic-casts a6 to the type descriptor pair (0xA2E2D8 -> 0xA35030), passes the cast result with a3 and field +4 of a4 to sub_0049F260 on the value at *a2, then calls initWithOneAndArg(a1, that result); returns a1.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04

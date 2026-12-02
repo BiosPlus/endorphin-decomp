@@ -14,8 +14,10 @@ struct Connection_Fields {
     // +0x84  Vec2Vector               field_0x84  (evidence: 0x0049A0D0)
     // +0x88  void*                    field_0x88  (evidence: 0x0049A0D0) // CONFLICT: multiple definitions at +0x88
     // +0x88  void*                    pointsFirst  (evidence: 0x004996E0) // CONFLICT: multiple definitions at +0x88
+    // +0x88  uint32_t                 vec_begin  (evidence: 0x004991E0) // CONFLICT: multiple definitions at +0x88
     // +0x8C  void*                    field_0x8C  (evidence: 0x0049A0D0) // CONFLICT: multiple definitions at +0x8C
     // +0x8C  void*                    pointsLast  (evidence: 0x004996E0) // CONFLICT: multiple definitions at +0x8C
+    // +0x8C  uint32_t                 vec_end  (evidence: 0x004991E0) // CONFLICT: multiple definitions at +0x8C
     // +0x94  Vec2                     field_0x94  (evidence: 0x0049A0D0) // CONFLICT: multiple definitions at +0x94
     // +0x94  float                    startX  (evidence: 0x004996E0) // CONFLICT: multiple definitions at +0x94
     // +0x98  float                    startY  (evidence: 0x004996E0)

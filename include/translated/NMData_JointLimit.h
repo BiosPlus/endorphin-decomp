@@ -10,10 +10,19 @@
 // Recovered field layout for NMData::JointLimit:
 namespace lifted_layout {
 struct NMData_JointLimit_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x0061CF90)
-    // +0x4   uint8_t                  field_0x04  (evidence: 0x0061CF90)
-    // +0x8   float                    field_0x08  (evidence: 0x0061CF90)
-    // +0xC   float                    field_0x0C  (evidence: 0x0061CF90)
-    // +0x14  float                    field_0x14  (evidence: 0x0061CF90)
+    // +0x0   DWORD                    field_0x00  (evidence: 0x0061DC40, 0x0061DCA0, 0x0061DD00, 0x0061DD60) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00567040) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x0061CF90) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x00567040, 0x0061CF90)
+    // +0x8   float                    field_0x08  (evidence: 0x00567040, 0x0061CF90)
+    // +0xC   float                    field_0x0C  (evidence: 0x00567040, 0x0061CF90)
+    // +0x10  float                    field_0x10  (evidence: 0x00567040)
+    // +0x14  float                    field_0x14  (evidence: 0x00567040, 0x0061CF90)
+    // +0xA0  float field_0xA0 (array of 5 float slots; element i at +0xA0 + 4*i)  (evidence: 0x00611120)
+    // +0xAC  float                    field_0xAC  (evidence: 0x00611140)
+    // +0xB0  float                    field_0xB0  (evidence: 0x00611140)
+    // +0xB4  float                    field_0xB4  (evidence: 0x00611140)
+    // +0xB8  float                    field_0xB8  (evidence: 0x00611140)
+    // +0xBC  float                    field_0xBC  (evidence: 0x00611140)
 };
 } // namespace lifted_layout

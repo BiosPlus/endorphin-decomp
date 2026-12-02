@@ -7923,8 +7923,8 @@ extern void ext_006A6DD2(void* object, const void* throwInfo) [[noreturn]];
 // Data: throw-type info referenced at 0x009DEC1C.
 extern const unsigned char mem_009DEC1C[];
 
-// @name ExprParser::ReadMethodType<ImageExporter, float, getFrameRate, 0>::vfunc_1
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Returns the float from the held target's vfunc_12 (ImageExporter frame rate); throws a C++ exception if the target pointer is null.
 // @field ExprParser::ValuePtrType +0x00 void* field_0x00
 float fn_004B1FF0(void* self) {
@@ -8150,8 +8150,8 @@ extern void ext_0046C3C0();
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2();
 
-// @name ExprParser::ReadMethodType<NMData::Task, int, getID, 1>::vfunc_3
-// @class ExprParser::ReadMethodType<NMData::Task, int, &public: int __thiscall NMData::Task::getID(void) const, 1>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Returns true if the Task object referenced by this's pointer has a nonzero field at +0x14; throws if the pointer is null.
 // @field ValuePtrType +0x00 void* target
 // @field Task +0x14 uint32_t field_0x14
@@ -8919,8 +8919,8 @@ namespace lift_0068DE60 {
 extern int ext_0052F600(void* self);
 extern void ext_0046C3C0(void* buf);
 
-// @name ExprParser::ReadMethodType<Randomizer,int,getSeed>::vfunc_1
-// @class ExprParser::ReadMethodType<Randomizer, int, {public: int __thiscall Randomizer::getSeed(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Reads the Randomizer seed through the stored object pointer; throws if the object pointer is null.
 // @field ExprParser::ValuePtrType +0x00 void* object
 float fn_0068DE60(void* self) {
@@ -14272,8 +14272,8 @@ namespace lift_004B8920 {
 extern void ext_00672080(void* self, float value); // thiscall(out, float): constructs the float result in place
 extern void ext_0046C3C0(void* self);              // thiscall(temp): builds the error-message temporary
 
-// @name ExprParser::ReadMethodType<NMData::EngineData, float, getUnitMass, 0>::vfunc_0
-// @class ExprParser::ReadMethodType<NMData::EngineData, float, &public: float __thiscall NMData::EngineData::getUnitMass(void) const, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Reads the EngineData unit-mass float (+0x48) from the object referenced by *pobj into the result at out; throws if the object pointer is null.
 // @field NMData::EngineData +0x48 float field_0x48
 void* fn_004B8920(void* self, void* out, void** pobj) {
@@ -15343,8 +15343,8 @@ extern void ext_006A6DD2(void* object, const void* throwInfo);
 // Throw info descriptor referenced by the throw path at 0x009DEC1C.
 extern const unsigned char mem_009DEC1C[];
 
-// @name ExprParser::ReadMethodType<NM::Vector3,float,NM::Vector3::getZ,0>::vfunc_0
-// @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getZ(void) const, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Loads the first pointer at *src; if non-null, reads the float at +0x08 (Z) of that Vector3 and passes it to ext_00672080 on src, returning src; otherwise builds an exception and throws it.
 // @field ExprParser::ValuePtrType +0x00 void* field_0x00
 // @field NM::Vector3 +0x08 float field_0x08
@@ -16015,8 +16015,8 @@ extern void ext_0046C3C0(void* exc);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2(void* exc, void* throwInfo);
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, getUseRenderer, 0>::vfunc_1
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Reads the wrapped ImageExporter::getUseRenderer() result as a float (1.0 if true, 0.0 if false); throws if the wrapped object pointer is null.
 // @field ExprParser::ValuePtrType +0x00 void* field_0x00
 float fn_0046E570(void* self) {
@@ -26304,6 +26304,7 @@ extern void* ext_0046C3C0(void* self);
 extern const uint8_t mem_009DEC1C[];
 
 // @name ExceptionWithMessage::throw_004EA3D0
+// @class ExceptionWithMessage
 // @summary Throws a DerivedException; when the referenced object is non-null, first forwards its flag byte to the default-message thrower.
 // @field Unknown +0x06 uint8_t field_0x06
 void fn_004EA3D0(void* arg) {
@@ -26926,7 +26927,7 @@ extern void* ext_0046C3C0(void* self);
 // RDATA 0x009DEC1C: throw info passed by address as the ThrowInfo argument.
 extern const uint8_t mem_009DEC1C[];
 
-// @name ExceptionWithMessage::throw_004EA3D0
+// @name ExprParser::ReadMethodType<NMData::EngineData, bool, &public: bool __thiscall NMData::EngineData::enableNonSphericalInertialBodies(void) const, 0>::vfunc_5
 // @summary Throws a DerivedException; when the referenced object is non-null, first forwards its flag byte to the default-message thrower.
 // @field Unknown +0x06 uint8_t field_0x06
 void fn_004B8470(void* arg) {
@@ -27743,8 +27744,8 @@ extern void* ext_0046C3C0(void* self);
 // Forwards (exception object, ThrowInfo*) to _CxxThrowException.
 extern void ext_006A6DD2(void* exception_object, const void* throw_info);
 
-// @name ExprParser::DynamicEnumType::vfunc_5
-// @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
+// @name ExprParser::ReadMethodType<EffectorSkeletal, int, &public: int __thiscall EffectorSkeletal::getAngularDriveMode(void) const, 0>::vfunc_5
+// @class ExprParser::ReadMethodType<EffectorSkeletal, int, &public: int __thiscall EffectorSkeletal::getAngularDriveMode(void) const, 0>
 // @summary Virtual slot 5 stub that, when the referenced object is non-null, reports its +0x0C value via a default-message exception, then unconditionally throws a fixed DerivedException.
 // @field ExprParser::DynamicEnumType +0x00 void* field_0x00
 // @field Unknown +0x0C uint32_t field_0x0C
@@ -28662,7 +28663,7 @@ extern void* ext_0046C3C0(void* self);
 // RDATA 0x009DEC1C: throw info passed by address as the ThrowInfo argument.
 extern const uint8_t mem_009DEC1C[];
 
-// @name ExceptionWithMessage::throw_004EA3D0
+// @name ExprParser::ReadMethodType<NMData::VideoPlaneData, bool, &public: bool __thiscall NMData::VideoPlaneData::mustDrawTimeCode(void) const, 0>::vfunc_5
 // @summary Throws a DerivedException; when the referenced object is non-null, first forwards its flag byte to the default-message thrower.
 // @field Unknown +0x06 uint8_t field_0x06
 void fn_005D2890(void* arg) {
@@ -29782,8 +29783,8 @@ extern void* ext_0046C3C0(void* self);
 // Forwards (exception object, ThrowInfo*) to _CxxThrowException.
 extern void ext_006A6DD2(void* exception_object, const void* throw_info);
 
-// @name ExprParser::DynamicEnumType::vfunc_5
-// @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
+// @name ExprParser::ReadMethodType<EffectorSkeletal, int, &public: int __thiscall EffectorSkeletal::getLinearDriveMode(void) const, 0>::vfunc_5
+// @class ExprParser::ReadMethodType<EffectorSkeletal, int, &public: int __thiscall EffectorSkeletal::getLinearDriveMode(void) const, 0>
 // @summary Virtual slot 5 stub that, when the referenced object is non-null, reports its +0x0C value via a default-message exception, then unconditionally throws a fixed DerivedException.
 // @field ExprParser::DynamicEnumType +0x00 void* field_0x00
 // @field Unknown +0x0C uint32_t field_0x0C
@@ -33450,8 +33451,8 @@ struct LiftedDerivedException {
     alignas(16) unsigned char storage[64];
 };
 
-// @name ExprParser::ReadMethodType<EffectorSkeletal>::vfunc_1
-// @class ExprParser::ReadMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredPosition(void) const, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Always throws: if the wrapped EffectorSkeletal pointer is non-null it reports via ext_0046C4E0, then unconditionally throws a DerivedException.
 // @field ExprParser::ValuePtrType +0x00 void* field_0x00
 // @field EffectorSkeletal +0x9c void* field_0x9c
@@ -33755,8 +33756,8 @@ extern void ext_006A6DD2(void* exc, const void* throwInfo);
 // RTTI/ThrowInfo data referenced by the push at 0x0046CEB8.
 extern const unsigned char mem_009DEC1C[];
 
-// @name ExprParser::ReadMethodType<ImageExporter>::vfunc_5
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Reads the bound ImageExporter pointer; if non-null, queries getUseRenderer and throws via the default-message path; always ends by throwing DerivedException.
 // @field ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, 0> +0x00 void* field_0x00
 void fn_0046CE90(void* self) {
@@ -33892,8 +33893,8 @@ extern uint8_t ext_0049AA60(void* self);
 extern void ext_006A6DD2(void* exceptionObject, const void* throwInfo);
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, drawVariables, 0>::vfunc_5
-// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, drawVariables, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Throws an exception; if the stored pointer is non-null, first evaluates it via ext_0049AA60 and throws with that bool result, otherwise throws a DerivedException.
 // @field ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, drawVariables, 0> +0x00 void* field_0x00
 void fn_004A2930(void* self) {
@@ -35322,8 +35323,8 @@ extern void* ext_0046C3C0(void* self);
 // Stack arguments: exception object pointer, then ThrowInfo pointer (0x009DEC1C).
 extern void ext_006A6DD2(void* exception_object, const void* throw_info);
 
-// @name ExprParser::ReadMethodType<DoubleWithProperties, float, getValue, 0>::vfunc_5
-// @class ExprParser::ReadMethodType<DoubleWithProperties, float, &public: float __thiscall DoubleWithProperties::getValue(void) const, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Reads the DoubleWithProperties pointer from self, converts its double value to float and forwards it to the helper; if the pointer is null or the helper returns, throws a DerivedException.
 // @field ExprParser::ReadMethodType<DoubleWithProperties, float, getValue, 0> +0x00 DoubleWithProperties* field_0x00
 // @field DoubleWithProperties +0x00 double field_0x00
@@ -35385,8 +35386,8 @@ extern void ext_0046C3C0();
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2();
 
-// @name ExprParser::ReadMethodType<NMData::DesiredPoseEventData>::vfunc_5 (NMData::DesiredPoseEventData::getEntryBlendPeriod)
-// @class ExprParser::ReadMethodType<NMData::DesiredPoseEventData, float, {public: float __thiscall NMData::DesiredPoseEventData::getEntryBlendPeriod(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Unsupported value accessor stub: always throws an exception (no return path). If the first word of self is non-null it calls the helper chain first; both paths end in a throw.
 // @field ExprParser::ValuePtrType +0x00 void* field_0x00
 float fn_00488E30(void* self) {
@@ -35441,8 +35442,8 @@ extern void ext_0046C3C0();
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2();
 
-// @name ExprParser::ReadMethodType<NMData::GraphEngineData>::getXMax (vfunc_5)
-// @class ExprParser::ReadMethodType<NMData::GraphEngineData, float, {public: float __thiscall NMData::GraphEngineData::getXMax(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Reads the wrapped GraphEngineData pointer; if non-null, queries its XMax value, otherwise throws a DerivedException. Never returns normally.
 // @field ExprParser::ValuePtrType +0x00 void* field_0x00
 void fn_004B21D0(void* self) {
@@ -41332,8 +41333,8 @@ extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2(void* object, const void* throwInfo);
 
-// @name ExprParser::ReadMethodType<NMData::CharacterData, float>::vfunc_5
-// @class ExprParser::ReadMethodType<NMData::CharacterData, float, {[thunk]: __thiscall NMData::CharacterData::`vcall'{128, {flat}}, 4}, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Reads a float via the held CharacterData pointer's virtual getter; throws a default-message exception if the pointer is null or after the read.
 // @field ExprParser::ReadMethodType<NMData::CharacterData, float, {[thunk]: __thiscall NMData::CharacterData::`vcall'{128, {flat}}, 4}, 0> +0x00 void* field_0x00
 void fn_0059F920(void* self) {
@@ -41361,8 +41362,8 @@ extern void ext_0046C4E0(void* a, void* b);
 extern void ext_006A6DD2(void* exc, const void* throwInfo);
 extern unsigned char mem_009DEC1C[];
 
-// @name ExprParser::ReadMethodType<Sensor,getMutableVector3>::vfunc_4
-// @class ExprParser::ReadMethodType<Sensor, NM::Vector3 const &, Sensor::getMutableVector3, 1>
+// @name ExprParser::ReadMethodType<NMData::JointLimit>::vfunc_16 (NMData::JointLimit::getDamping)
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, 0>
 // @summary Calls the virtual getter (slot 14) on the held object, reports it via ext_0046C4E0, then always throws a DerivedException.
 // @field ValuePtrType +0x00 void* field_0x00
 void fn_005FCC10(void* a1, void** a2) {
@@ -87396,7 +87397,7 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
+// @name ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>::vfunc_45
 // @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
@@ -87466,7 +87467,7 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
+// @name ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>::vfunc_46
 // @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
@@ -87536,8 +87537,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -87606,8 +87607,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -88251,7 +88252,7 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
+// @name ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>::vfunc_44
 // @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
@@ -88321,8 +88322,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -88391,8 +88392,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -89175,8 +89176,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<RuntimeEngine, float, {public: float __thiscall RuntimeEngine::getTimeZoomFactor(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<RuntimeEngine, float, {public: float __thiscall RuntimeEngine::getTimeZoomFactor(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004708E0(void** holder, void* unused) {
@@ -89349,8 +89350,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<RuntimeEngine, float, {public: float __thiscall RuntimeEngine::getSimulationFrameRate(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<RuntimeEngine, float, {public: float __thiscall RuntimeEngine::getSimulationFrameRate(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00470C60(void** holder, void* unused) {
@@ -89677,8 +89678,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<RuntimeEngine, bool, {public: bool __thiscall RuntimeEngine::getPlaybackLoopingEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<RuntimeEngine, bool, {public: bool __thiscall RuntimeEngine::getPlaybackLoopingEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -90014,8 +90015,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<RuntimeEngine, float, {public: float __thiscall RuntimeEngine::getPosBufferFrameRate(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<RuntimeEngine, float, {public: float __thiscall RuntimeEngine::getPosBufferFrameRate(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00471710(void** holder, void* unused) {
@@ -90425,8 +90426,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<RuntimeEngine, bool, {public: bool __thiscall RuntimeEngine::getPlaybackLoopingEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<RuntimeEngine, bool, {public: bool __thiscall RuntimeEngine::getPlaybackLoopingEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -90495,8 +90496,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<RuntimeEngine, bool, {public: bool __thiscall RuntimeEngine::getPlaybackLoopingEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<RuntimeEngine, bool, {public: bool __thiscall RuntimeEngine::getPlaybackLoopingEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -90565,8 +90566,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<RuntimeEngine, bool, {public: bool __thiscall RuntimeEngine::getPlaybackLoopingEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<RuntimeEngine, bool, {public: bool __thiscall RuntimeEngine::getPlaybackLoopingEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -90770,8 +90771,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::DesiredPoseEventData, float, {public: float __thiscall NMData::DesiredPoseEventData::getEntryBlendPeriod(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::DesiredPoseEventData, float, {public: float __thiscall NMData::DesiredPoseEventData::getEntryBlendPeriod(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004888D0(void** holder, void* unused) {
@@ -91391,8 +91392,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<GraphEngine, float, {public: float __thiscall GraphEngine::getX(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<GraphEngine, float, {public: float __thiscall GraphEngine::getX(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00490070(void** holder, void* unused) {
@@ -92864,8 +92865,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::State, bool, {public: bool __thiscall NMData::State::isDeactivated(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::State, bool, {public: bool __thiscall NMData::State::isDeactivated(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -92934,8 +92935,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::State, bool, {public: bool __thiscall NMData::State::isDeactivated(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::State, bool, {public: bool __thiscall NMData::State::isDeactivated(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -93004,8 +93005,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::State, bool, {public: bool __thiscall NMData::State::isDeactivated(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::State, bool, {public: bool __thiscall NMData::State::isDeactivated(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -93138,8 +93139,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::State, bool, {public: bool __thiscall NMData::State::isDeactivated(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::State, bool, {public: bool __thiscall NMData::State::isDeactivated(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -93208,8 +93209,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawVariables(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawVariables(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -93278,8 +93279,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawVariables(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawVariables(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -93348,8 +93349,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -93418,8 +93419,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -93723,8 +93724,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditions(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditions(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -93892,8 +93893,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditionNumber(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditionNumber(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -94265,8 +94266,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawVariables(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawVariables(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -94335,8 +94336,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawVariables(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawVariables(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -94504,8 +94505,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -94574,8 +94575,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -94780,8 +94781,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditions(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditions(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -94850,8 +94851,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditions(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditions(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -94920,8 +94921,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditions(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditions(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -94990,8 +94991,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditionNumber(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditionNumber(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -95060,8 +95061,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditionNumber(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditionNumber(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -95130,8 +95131,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditionNumber(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditionNumber(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -95676,8 +95677,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::isEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::isEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -95746,8 +95747,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::isEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::isEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -95952,8 +95953,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::isEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::isEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -96057,8 +96058,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::getVisibility(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::getVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -96127,8 +96128,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::getVisibility(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::getVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -96261,8 +96262,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::getVisibility(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::getVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -96331,8 +96332,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::getVisibility(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::getVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -96400,8 +96401,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::GraphEngineData, float, {public: float __thiscall NMData::GraphEngineData::getXMax(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::GraphEngineData, float, {public: float __thiscall NMData::GraphEngineData::getXMax(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004B2210(void** holder, void* unused) {
@@ -96517,8 +96518,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::GraphEngineData, float, {public: float __thiscall NMData::GraphEngineData::getYMin(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::GraphEngineData, float, {public: float __thiscall NMData::GraphEngineData::getYMin(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004B2500(void** holder, void* unused) {
@@ -96691,8 +96692,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::GraphEngineData, float, {public: float __thiscall NMData::GraphEngineData::getYMax(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::GraphEngineData, float, {public: float __thiscall NMData::GraphEngineData::getYMax(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004B28A0(void** holder, void* unused) {
@@ -96869,8 +96870,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::GraphEngineData, float, {public: float __thiscall NMData::GraphEngineData::getMaxAutoWidth(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::GraphEngineData, float, {public: float __thiscall NMData::GraphEngineData::getMaxAutoWidth(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004B2C80(void** holder, void* unused) {
@@ -97123,8 +97124,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDebugDrawEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDebugDrawEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -98310,8 +98311,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDebugDrawEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDebugDrawEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -100091,8 +100092,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::isEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::isEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -100259,8 +100260,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::ForceEventData, float, {public: float __thiscall NMData::ForceEventData::getRelativeAcceleration(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::ForceEventData, float, {public: float __thiscall NMData::ForceEventData::getRelativeAcceleration(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004C56E0(void** holder, void* unused) {
@@ -100881,8 +100882,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyConstraintData, bool, {public: bool __thiscall NMData::MetaBodyConstraintData::mustKeepOffset(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::MetaBodyConstraintData, bool, {public: bool __thiscall NMData::MetaBodyConstraintData::mustKeepOffset(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -100951,8 +100952,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyConstraintData, bool, {public: bool __thiscall NMData::MetaBodyConstraintData::mustKeepOffset(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::MetaBodyConstraintData, bool, {public: bool __thiscall NMData::MetaBodyConstraintData::mustKeepOffset(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -101021,8 +101022,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyConstraintData, bool, {public: bool __thiscall NMData::MetaBodyConstraintData::mustKeepOffset(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::MetaBodyConstraintData, bool, {public: bool __thiscall NMData::MetaBodyConstraintData::mustKeepOffset(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -101091,8 +101092,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyConstraintData, bool, {public: bool __thiscall NMData::MetaBodyConstraintData::mustKeepOffset(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::MetaBodyConstraintData, bool, {public: bool __thiscall NMData::MetaBodyConstraintData::mustKeepOffset(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -102189,8 +102190,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::IncarnationEventData, float, {public: float __thiscall NMData::IncarnationEventData::getMomentumScaleFactor(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::IncarnationEventData, float, {public: float __thiscall NMData::IncarnationEventData::getMomentumScaleFactor(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004CF050(void** holder, void* unused) {
@@ -103200,8 +103201,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::TransitionEventData, float, {public: float __thiscall NMData::TransitionEventData::getMomentumScaleFactor(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::TransitionEventData, float, {public: float __thiscall NMData::TransitionEventData::getMomentumScaleFactor(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004D1DA0(void** holder, void* unused) {
@@ -103590,8 +103591,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -103724,8 +103725,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -104033,8 +104034,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isVisible(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isVisible(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -104103,8 +104104,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isVisible(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isVisible(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -104173,8 +104174,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isGravityEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isGravityEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -104243,8 +104244,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isGravityEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isGravityEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -104313,8 +104314,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -104383,8 +104384,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -104453,8 +104454,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -104690,8 +104691,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -104760,8 +104761,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -104830,8 +104831,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -104935,8 +104936,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -105005,8 +105006,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -105075,8 +105076,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -105549,8 +105550,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isVisible(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isVisible(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -105619,8 +105620,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isVisible(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isVisible(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -105788,8 +105789,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isGravityEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isGravityEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -105858,8 +105859,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isGravityEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isGravityEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -106027,8 +106028,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -106608,8 +106609,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -106678,8 +106679,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -106783,8 +106784,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isActiveAnimationEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isActiveAnimationEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -106853,8 +106854,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isActiveAnimationEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isActiveAnimationEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -106923,8 +106924,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isActiveAnimationEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isActiveAnimationEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -107436,8 +107437,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::getAnimationVisibility(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::getAnimationVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -107695,8 +107696,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -107765,8 +107766,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -107899,8 +107900,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isActiveAnimationEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isActiveAnimationEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -107968,8 +107969,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, float, {public: float __thiscall NMData::AnimationEventData::getStrength(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, float, {public: float __thiscall NMData::AnimationEventData::getStrength(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004E08C0(void** holder, void* unused) {
@@ -108246,8 +108247,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::getAnimationVisibility(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::getAnimationVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -108316,8 +108317,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::getAnimationVisibility(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::getAnimationVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -108386,8 +108387,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::getAnimationVisibility(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::getAnimationVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -108455,8 +108456,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, float, {public: float __thiscall NMData::AnimationEventData::getEntryBlendPeriod(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, float, {public: float __thiscall NMData::AnimationEventData::getEntryBlendPeriod(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004E1050(void** holder, void* unused) {
@@ -109019,8 +109020,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::AnimationEventData, float, {public: float __thiscall NMData::AnimationEventData::getDummyBufferTime(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::AnimationEventData, float, {public: float __thiscall NMData::AnimationEventData::getDummyBufferTime(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004E21B0(void** holder, void* unused) {
@@ -109811,8 +109812,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<SelectionVariable, bool, {protected: bool __thiscall SelectionVariable::hasValidSymbols(void) const, 0}, 1>::vfunc_43
+// @class ExprParser::ReadMethodType<SelectionVariable, bool, {protected: bool __thiscall SelectionVariable::hasValidSymbols(void) const, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -109881,8 +109882,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<SelectionVariable, bool, {protected: bool __thiscall SelectionVariable::hasValidSymbols(void) const, 0}, 1>::vfunc_44
+// @class ExprParser::ReadMethodType<SelectionVariable, bool, {protected: bool __thiscall SelectionVariable::hasValidSymbols(void) const, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -109951,8 +109952,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<SelectionVariable, bool, {protected: bool __thiscall SelectionVariable::hasValidSymbols(void) const, 0}, 1>::vfunc_45
+// @class ExprParser::ReadMethodType<SelectionVariable, bool, {protected: bool __thiscall SelectionVariable::hasValidSymbols(void) const, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -110021,8 +110022,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<SelectionVariable, bool, {protected: bool __thiscall SelectionVariable::hasValidSymbols(void) const, 0}, 1>::vfunc_46
+// @class ExprParser::ReadMethodType<SelectionVariable, bool, {protected: bool __thiscall SelectionVariable::hasValidSymbols(void) const, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -110154,8 +110155,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getPhi(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getPhi(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004F5480(void** holder, void* unused) {
@@ -110385,8 +110386,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getX(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getX(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004F5870(void** holder, void* unused) {
@@ -110559,8 +110560,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getY(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getY(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004F5BE0(void** holder, void* unused) {
@@ -110737,8 +110738,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getZ(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getZ(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004F5E80(void** holder, void* unused) {
@@ -111778,8 +111779,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getAlpha(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getAlpha(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004F78C0(void** holder, void* unused) {
@@ -112127,8 +112128,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getGamma(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getGamma(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004F7F80(void** holder, void* unused) {
@@ -112358,8 +112359,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getMagnitude(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getMagnitude(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004F8340(void** holder, void* unused) {
@@ -112536,8 +112537,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getTheta(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getTheta(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004F8670(void** holder, void* unused) {
@@ -112942,8 +112943,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getBeta(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getBeta(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004F8C70(void** holder, void* unused) {
@@ -113295,8 +113296,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<EvolveEngine, float, {public: float __thiscall EvolveEngine::getBestFitness(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<EvolveEngine, float, {public: float __thiscall EvolveEngine::getBestFitness(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004FE360(void** holder, void* unused) {
@@ -113644,8 +113645,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<EvolveEngine, float, {public: float __thiscall EvolveEngine::getAverageFitness(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<EvolveEngine, float, {public: float __thiscall EvolveEngine::getAverageFitness(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004FE970(void** holder, void* unused) {
@@ -113993,8 +113994,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<EvolveEngine, float, {public: float __thiscall EvolveEngine::getWorstFitness(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<EvolveEngine, float, {public: float __thiscall EvolveEngine::getWorstFitness(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_004FEF80(void** holder, void* unused) {
@@ -115158,8 +115159,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Chromosome::Descriptor, float, {public: float __thiscall Chromosome::Descriptor::getLowerLimit(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<Chromosome::Descriptor, float, {public: float __thiscall Chromosome::Descriptor::getLowerLimit(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005121E0(void** holder, void* unused) {
@@ -115621,8 +115622,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Chromosome::Descriptor, float, {public: float __thiscall Chromosome::Descriptor::getUpperLimit(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<Chromosome::Descriptor, float, {public: float __thiscall Chromosome::Descriptor::getUpperLimit(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00513D60(void** holder, void* unused) {
@@ -115856,8 +115857,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::RealChannel, float, &public: float __thiscall NMData::RealChannel::getValue(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::RealChannel, float, &public: float __thiscall NMData::RealChannel::getValue(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0051B100(void** holder, void* unused) {
@@ -116885,8 +116886,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getInitialValue(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getInitialValue(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005251A0(void** holder, void* unused) {
@@ -117177,8 +117178,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getBestValue(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getBestValue(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005255C0(void** holder, void* unused) {
@@ -117583,8 +117584,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::NetworkConnectorData, float, &public: float __thiscall NMData::NetworkConnectorData::callTickMethod(void) const, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::NetworkConnectorData, float, &public: float __thiscall NMData::NetworkConnectorData::callTickMethod(void) const, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00526540(void** holder, void* unused) {
@@ -117968,8 +117969,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<ObjectNode, bool, {public: bool __thiscall ObjectNode::getVisibility(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<ObjectNode, bool, {public: bool __thiscall ObjectNode::getVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -118038,8 +118039,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<ObjectNode, bool, {public: bool __thiscall ObjectNode::getVisibility(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<ObjectNode, bool, {public: bool __thiscall ObjectNode::getVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -118108,8 +118109,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<ObjectNode, bool, {public: bool __thiscall ObjectNode::getVisibility(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<ObjectNode, bool, {public: bool __thiscall ObjectNode::getVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -118178,8 +118179,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<ObjectNode, bool, {public: bool __thiscall ObjectNode::getVisibility(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<ObjectNode, bool, {public: bool __thiscall ObjectNode::getVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -118725,8 +118726,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getTX(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getTX(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0058C490(void** holder, void* unused) {
@@ -118956,8 +118957,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getTY(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getTY(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0058C890(void** holder, void* unused) {
@@ -119134,8 +119135,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getTZ(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getTZ(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0058CC40(void** holder, void* unused) {
@@ -119698,8 +119699,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getEulerX(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getEulerX(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0058DA80(void** holder, void* unused) {
@@ -120279,8 +120280,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getEulerY(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getEulerY(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0058E5A0(void** holder, void* unused) {
@@ -120510,8 +120511,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getEulerZ(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getEulerZ(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0058E8A0(void** holder, void* unused) {
@@ -120745,8 +120746,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerX(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerX(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0058FFC0(void** holder, void* unused) {
@@ -120923,8 +120924,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerY(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerY(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00590370(void** holder, void* unused) {
@@ -121101,8 +121102,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTX(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTX(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00590940(void** holder, void* unused) {
@@ -121218,8 +121219,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTY(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTY(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00590BC0(void** holder, void* unused) {
@@ -122084,8 +122085,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerZ(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerZ(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00591C20(void** holder, void* unused) {
@@ -122665,8 +122666,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTZ(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTZ(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00592650(void** holder, void* unused) {
@@ -123111,8 +123112,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<World, float, {public: float __thiscall World::getPhysicsTimeStep(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<World, float, {public: float __thiscall World::getPhysicsTimeStep(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005952D0(void** holder, void* unused) {
@@ -123460,8 +123461,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<World, float, {public: float __thiscall World::getSimulationFrameRate(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<World, float, {public: float __thiscall World::getSimulationFrameRate(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00595EE0(void** holder, void* unused) {
@@ -124081,8 +124082,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<World, float, {public: float __thiscall World::getSimulationFrameTime(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<World, float, {public: float __thiscall World::getSimulationFrameTime(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005984D0(void** holder, void* unused) {
@@ -124430,8 +124431,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<World, float, {public: float __thiscall World::getChannelFrameTimeWithOffset(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<World, float, {public: float __thiscall World::getChannelFrameTimeWithOffset(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005997B0(void** holder, void* unused) {
@@ -124779,8 +124780,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CharacterData, float, {public: float __thiscall NMData::CharacterData::getTotalMass(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CharacterData, float, {public: float __thiscall NMData::CharacterData::getTotalMass(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0059E590(void** holder, void* unused) {
@@ -126460,8 +126461,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, bool, {public: bool __thiscall NMData::MetaBodyData::isInFullPhysics(void) const, 0}, 1>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, bool, {public: bool __thiscall NMData::MetaBodyData::isInFullPhysics(void) const, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -126530,8 +126531,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, bool, {public: bool __thiscall NMData::MetaBodyData::isInFullPhysics(void) const, 0}, 1>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, bool, {public: bool __thiscall NMData::MetaBodyData::isInFullPhysics(void) const, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -126600,8 +126601,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, bool, {public: bool __thiscall NMData::MetaBodyData::isInFullPhysics(void) const, 0}, 1>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, bool, {public: bool __thiscall NMData::MetaBodyData::isInFullPhysics(void) const, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -126670,8 +126671,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, bool, {public: bool __thiscall NMData::MetaBodyData::isInFullPhysics(void) const, 0}, 1>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, bool, {public: bool __thiscall NMData::MetaBodyData::isInFullPhysics(void) const, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -126803,8 +126804,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAbsolutePositionY(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAbsolutePositionY(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005B9110(void** holder, void* unused) {
@@ -128784,8 +128785,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getVolume(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getVolume(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005BB560(void** holder, void* unused) {
@@ -129705,8 +129706,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getLinearVelocityDamping(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getLinearVelocityDamping(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005BC890(void** holder, void* unused) {
@@ -129879,8 +129880,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAngularVelocityDamping(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAngularVelocityDamping(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005BCB80(void** holder, void* unused) {
@@ -131134,8 +131135,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getMass(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getMass(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005BDDE0(void** holder, void* unused) {
@@ -132356,8 +132357,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, float, {protected: float __thiscall NMData::CollisionModelDataBase::getMass(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, float, {protected: float __thiscall NMData::CollisionModelDataBase::getMass(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005C59F0(void** holder, void* unused) {
@@ -132741,8 +132742,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithAncestors(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithAncestors(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -132811,8 +132812,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithAncestors(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithAncestors(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -132980,8 +132981,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithParent(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithParent(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -133050,8 +133051,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithParent(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithParent(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -133120,8 +133121,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithParent(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithParent(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -133289,8 +133290,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithSiblings(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithSiblings(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -133359,8 +133360,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithSiblings(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithSiblings(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -133493,8 +133494,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithAncestors(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithAncestors(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -133563,8 +133564,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithAncestors(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithAncestors(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -133633,8 +133634,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithParent(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithParent(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -133703,8 +133704,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithSiblings(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithSiblings(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -133773,8 +133774,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithSiblings(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithSiblings(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -134386,8 +134387,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, float, {public: float __thiscall NMData::CollisionModelDataBase::getAbsolutePositionY(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, float, {public: float __thiscall NMData::CollisionModelDataBase::getAbsolutePositionY(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005C95F0(void** holder, void* unused) {
@@ -135823,8 +135824,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, float, {public: float __thiscall NMData::CollisionModelDataBase::getVolume(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, float, {public: float __thiscall NMData::CollisionModelDataBase::getVolume(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005CAFC0(void** holder, void* unused) {
@@ -136208,8 +136209,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, bool, {[thunk]: __thiscall NMData::CollisionModelDataBase::`vcall'{244, {flat}}, 0}, 1>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, bool, {[thunk]: __thiscall NMData::CollisionModelDataBase::`vcall'{244, {flat}}, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -136278,8 +136279,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, bool, {[thunk]: __thiscall NMData::CollisionModelDataBase::`vcall'{244, {flat}}, 0}, 1>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, bool, {[thunk]: __thiscall NMData::CollisionModelDataBase::`vcall'{244, {flat}}, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -136348,8 +136349,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, bool, {[thunk]: __thiscall NMData::CollisionModelDataBase::`vcall'{244, {flat}}, 0}, 1>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, bool, {[thunk]: __thiscall NMData::CollisionModelDataBase::`vcall'{244, {flat}}, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -136418,8 +136419,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, bool, {[thunk]: __thiscall NMData::CollisionModelDataBase::`vcall'{244, {flat}}, 0}, 1>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, bool, {[thunk]: __thiscall NMData::CollisionModelDataBase::`vcall'{244, {flat}}, 0}, 1>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -136552,8 +136553,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{108, {flat}}, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{108, {flat}}, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -136622,8 +136623,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{108, {flat}}, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{108, {flat}}, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -136727,8 +136728,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{108, {flat}}, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{108, {flat}}, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -136797,8 +136798,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{108, {flat}}, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::CollisionModelData, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{108, {flat}}, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -136930,8 +136931,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::InertialBodyData, float, {public: float __thiscall NMData::InertialBodyData::getDensity(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::InertialBodyData, float, {public: float __thiscall NMData::InertialBodyData::getDensity(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005CEB80(void** holder, void* unused) {
@@ -137454,8 +137455,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFocalLength(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFocalLength(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005D1EC0(void** holder, void* unused) {
@@ -138612,8 +138613,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getCentreOfInterest(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getCentreOfInterest(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005D3A50(void** holder, void* unused) {
@@ -138847,8 +138848,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFocalLength(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFocalLength(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005D3E90(void** holder, void* unused) {
@@ -139021,8 +139022,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005D4280(void** holder, void* unused) {
@@ -139313,8 +139314,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureY(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureY(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005D47A0(void** holder, void* unused) {
@@ -139658,8 +139659,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getPictureRatio(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getPictureRatio(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005D4F50(void** holder, void* unused) {
@@ -140007,8 +140008,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005D5870(void** holder, void* unused) {
@@ -140221,8 +140222,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -140291,8 +140292,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {private: bool __thiscall NMData::CameraData::isFrustumVisible(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {private: bool __thiscall NMData::CameraData::isFrustumVisible(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -140361,8 +140362,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {private: bool __thiscall NMData::CameraData::isFrustumVisible(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {private: bool __thiscall NMData::CameraData::isFrustumVisible(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -140431,8 +140432,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {private: bool __thiscall NMData::CameraData::isFrustumVisible(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {private: bool __thiscall NMData::CameraData::isFrustumVisible(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -140600,8 +140601,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isSettingsLocked(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isSettingsLocked(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -140670,8 +140671,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isSettingsLocked(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isSettingsLocked(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -140740,8 +140741,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isSettingsLocked(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isSettingsLocked(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -142282,8 +142283,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getSqueezeRatio(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getSqueezeRatio(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005D8580(void** holder, void* unused) {
@@ -142749,8 +142750,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getOverscanRatio(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getOverscanRatio(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005D8C80(void** holder, void* unused) {
@@ -142984,8 +142985,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFrontCutPlane(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFrontCutPlane(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005D9080(void** holder, void* unused) {
@@ -143387,8 +143388,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -143457,8 +143458,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -143527,8 +143528,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -143696,8 +143697,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {private: bool __thiscall NMData::CameraData::isFrustumVisible(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {private: bool __thiscall NMData::CameraData::isFrustumVisible(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -143766,8 +143767,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isSettingsLocked(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isSettingsLocked(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -143949,8 +143950,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFieldOfView(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFieldOfView(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005DA500(void** holder, void* unused) {
@@ -145715,8 +145716,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentTwist(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentTwist(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005E5220(void** holder, void* unused) {
@@ -145950,8 +145951,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing2(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing2(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005E5680(void** holder, void* unused) {
@@ -146317,8 +146318,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing1SizeForValuePtr(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing1SizeForValuePtr(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005E5DB0(void** holder, void* unused) {
@@ -146605,8 +146606,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitTwistSizeForValuePtr(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitTwistSizeForValuePtr(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005E6350(void** holder, void* unused) {
@@ -146779,8 +146780,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing1SizeForValuePtr(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing1SizeForValuePtr(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005E6640(void** holder, void* unused) {
@@ -147356,8 +147357,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentSwing1(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentSwing1(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005E71E0(void** holder, void* unused) {
@@ -147762,8 +147763,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::HingeData, float, {private: float __thiscall NMData::HingeData::getUserCurrentAngle(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::HingeData, float, {private: float __thiscall NMData::HingeData::getUserCurrentAngle(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005E77B0(void** holder, void* unused) {
@@ -148172,8 +148173,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing1(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing1(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005E7F00(void** holder, void* unused) {
@@ -148714,8 +148715,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitTwistSizeForValuePtr(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitTwistSizeForValuePtr(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005E88C0(void** holder, void* unused) {
@@ -149181,8 +149182,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing2SizeForValuePtr(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing2SizeForValuePtr(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005E90F0(void** holder, void* unused) {
@@ -149473,8 +149474,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitRadiusForValuePtr(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitRadiusForValuePtr(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005E95C0(void** holder, void* unused) {
@@ -150115,8 +150116,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing2SizeForValuePtr(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing2SizeForValuePtr(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005EA020(void** holder, void* unused) {
@@ -150407,8 +150408,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitRadiusForValuePtr(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitRadiusForValuePtr(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005EA400(void** holder, void* unused) {
@@ -150524,8 +150525,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentTwist(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentTwist(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005EA610(void** holder, void* unused) {
@@ -150820,8 +150821,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentSwing2(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentSwing2(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005EAC20(void** holder, void* unused) {
@@ -152003,8 +152004,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -152073,8 +152074,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -152618,8 +152619,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<HelperGraphic, float, {public: float __thiscall HelperGraphic::getFSMScale(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<HelperGraphic, float, {public: float __thiscall HelperGraphic::getFSMScale(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005F8370(void** holder, void* unused) {
@@ -152928,8 +152929,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<HelperGraphic, float, {public: float __thiscall HelperGraphic::getFSMAlpha(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<HelperGraphic, float, {public: float __thiscall HelperGraphic::getFSMAlpha(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005F8B10(void** holder, void* unused) {
@@ -153217,8 +153218,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -153287,8 +153288,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -154848,8 +154849,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{96, {flat}}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{96, {flat}}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005FD560(void** holder, void* unused) {
@@ -155197,8 +155198,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{68, {flat}}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{68, {flat}}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005FDAE0(void** holder, void* unused) {
@@ -155428,8 +155429,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{72, {flat}}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{72, {flat}}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005FDF90(void** holder, void* unused) {
@@ -155777,8 +155778,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{76, {flat}}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{76, {flat}}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005FE5A0(void** holder, void* unused) {
@@ -156126,8 +156127,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{80, {flat}}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{80, {flat}}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_005FEBB0(void** holder, void* unused) {
@@ -157019,8 +157020,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<EffectorBase, float, &public: float __thiscall EffectorBase::getTorqueZ(void) const, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<EffectorBase, float, &public: float __thiscall EffectorBase::getTorqueZ(void) const, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00604510(void** holder, void* unused) {
@@ -159518,8 +159519,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getUserValue(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getUserValue(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00613030(void** holder, void* unused) {
@@ -159955,8 +159956,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getUserUpperLimit(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getUserUpperLimit(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00613540(void** holder, void* unused) {
@@ -161026,8 +161027,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserSwing1Size(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserSwing1Size(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_006147E0(void** holder, void* unused) {
@@ -161862,8 +161863,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialSwing2(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialSwing2(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_006165C0(void** holder, void* unused) {
@@ -162193,8 +162194,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isSwingEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isSwingEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -162362,8 +162363,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isLinearEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isLinearEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -162432,8 +162433,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isLinearEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isLinearEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -162502,8 +162503,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isLinearEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isLinearEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -162889,8 +162890,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getUserLowerLimit(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getUserLowerLimit(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00617D50(void** holder, void* unused) {
@@ -163970,8 +163971,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserTwistSize(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserTwistSize(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00618F90(void** holder, void* unused) {
@@ -164372,8 +164373,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserSwing2Size(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserSwing2Size(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00619780(void** holder, void* unused) {
@@ -164550,8 +164551,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserRadiusSize(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserRadiusSize(void) const, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00619BD0(void** holder, void* unused) {
@@ -165424,8 +165425,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::HingeConstraint, float, {private: float __thiscall NMData::HingeConstraint::getUserInitialTwist(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::HingeConstraint, float, {private: float __thiscall NMData::HingeConstraint::getUserInitialTwist(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0061B7B0(void** holder, void* unused) {
@@ -165577,8 +165578,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::HingeConstraint, bool, {private: bool __thiscall NMData::HingeConstraint::isEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::HingeConstraint, bool, {private: bool __thiscall NMData::HingeConstraint::isEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -165647,8 +165648,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::HingeConstraint, bool, {private: bool __thiscall NMData::HingeConstraint::isEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::HingeConstraint, bool, {private: bool __thiscall NMData::HingeConstraint::isEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -165773,8 +165774,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialSwing1(void) const, 0}, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialSwing1(void) const, 0}, 0>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0061C020(void** holder, void* unused) {
@@ -166184,8 +166185,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::HingeConstraint, bool, {private: bool __thiscall NMData::HingeConstraint::isEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::HingeConstraint, bool, {private: bool __thiscall NMData::HingeConstraint::isEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -166254,8 +166255,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::HingeConstraint, bool, {private: bool __thiscall NMData::HingeConstraint::isEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::HingeConstraint, bool, {private: bool __thiscall NMData::HingeConstraint::isEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -166324,8 +166325,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isSwingEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isSwingEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -166394,8 +166395,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isSwingEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isSwingEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -166464,8 +166465,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isSwingEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isSwingEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -166534,8 +166535,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isLinearEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isLinearEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -167809,8 +167810,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Sensors::SensorIntegral, float, &public: float __thiscall Sensors::SensorIntegral::getAverage(void) const, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<Sensors::SensorIntegral, float, &public: float __thiscall Sensors::SensorIntegral::getAverage(void) const, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0062AC80(void** holder, void* unused) {
@@ -173826,8 +173827,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDebugDrawEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDebugDrawEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -173896,8 +173897,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDebugDrawEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDebugDrawEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174001,8 +174002,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactsEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactsEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174071,8 +174072,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactsEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactsEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174176,8 +174177,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactForcesEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactForcesEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174310,8 +174311,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawAABBSEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawAABBSEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174380,8 +174381,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawAABBSEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawAABBSEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174450,8 +174451,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawAABBSEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawAABBSEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174520,8 +174521,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawGeometryEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawGeometryEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174590,8 +174591,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawGeometryEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawGeometryEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174660,8 +174661,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawEnabledOnlyEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawEnabledOnlyEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174730,8 +174731,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawEnabledOnlyEnabled(void) const, 0}, 0>::vfunc_46
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawEnabledOnlyEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174928,8 +174929,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactsEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactsEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -174998,8 +174999,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactsEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactsEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -175132,8 +175133,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactForcesEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactForcesEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -175202,8 +175203,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactForcesEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactForcesEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -175272,8 +175273,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactForcesEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactForcesEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -175377,8 +175378,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawAABBSEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawAABBSEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -175546,8 +175547,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawGeometryEnabled(void) const, 0}, 0>::vfunc_43
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawGeometryEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -175616,8 +175617,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawGeometryEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawGeometryEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -175785,8 +175786,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawEnabledOnlyEnabled(void) const, 0}, 0>::vfunc_44
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawEnabledOnlyEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -175855,8 +175856,8 @@ extern int mem_008A5428;
 // .rdata throw-info descriptor passed to the throw thunk.
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter, bool, isEnabled, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::isEnabled(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawEnabledOnlyEnabled(void) const, 0}, 0>::vfunc_45
+// @class ExprParser::ReadMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawEnabledOnlyEnabled(void) const, 0}, 0>
 // @summary Validates the first stack argument's inner pointer (throws DerivedException if null), tests it through ext_0046C070, stores the flag in a temporary, assigns that into the argument and forwards to vtable slot 43 of arg1's field_0x04 object.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -175924,8 +175925,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<RelationshipRPROMagnet, float, {public: float __thiscall RelationshipRPROMagnet::getCurrentAlpha(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<RelationshipRPROMagnet, float, {public: float __thiscall RelationshipRPROMagnet::getCurrentAlpha(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0064A060(void** holder, void* unused) {
@@ -176273,8 +176274,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<RelationshipRPROMagnet, float, {public: float __thiscall RelationshipRPROMagnet::getCurrentBeta(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<RelationshipRPROMagnet, float, {public: float __thiscall RelationshipRPROMagnet::getCurrentBeta(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0064A670(void** holder, void* unused) {
@@ -176622,8 +176623,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<RelationshipRPROMagnet, float, {public: float __thiscall RelationshipRPROMagnet::getCurrentGamma(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<RelationshipRPROMagnet, float, {public: float __thiscall RelationshipRPROMagnet::getCurrentGamma(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0064AC80(void** holder, void* unused) {
@@ -176914,8 +176915,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitTwistAngle(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitTwistAngle(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00651670(void** holder, void* unused) {
@@ -177206,8 +177207,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle1(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle1(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00651C80(void** holder, void* unused) {
@@ -177327,8 +177328,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle2(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle2(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00652290(void** holder, void* unused) {
@@ -177448,8 +177449,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitTwistAngle(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitTwistAngle(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_006528A0(void** holder, void* unused) {
@@ -177569,8 +177570,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle1(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle1(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00652EB0(void** holder, void* unused) {
@@ -177690,8 +177691,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle2(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle2(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_006534C0(void** holder, void* unused) {
@@ -179327,8 +179328,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_00670280(void** holder, void* unused) {
@@ -180984,8 +180985,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Randomizer, float, {public: float __thiscall Randomizer::rand(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<Randomizer, float, {public: float __thiscall Randomizer::rand(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0068C780(void** holder, void* unused) {
@@ -181105,8 +181106,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Randomizer, float, {public: float __thiscall Randomizer::randDblExc(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<Randomizer, float, {public: float __thiscall Randomizer::randDblExc(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0068CD90(void** holder, void* unused) {
@@ -181226,8 +181227,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Randomizer, float, {public: float __thiscall Randomizer::randExc(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<Randomizer, float, {public: float __thiscall Randomizer::randExc(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0068D3A0(void** holder, void* unused) {
@@ -181347,8 +181348,8 @@ extern uint32_t mem_008A5428;
 // .rdata throw info (u32 0x00000000) passed as the ThrowInfo argument on the error path.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter,float,getFrameRate>::vfunc_42
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
+// @name ExprParser::ReadMethodType<Randomizer, float, {public: float __thiscall Randomizer::gaussian(void) const, 0}, 1>::vfunc_42
+// @class ExprParser::ReadMethodType<Randomizer, float, {public: float __thiscall Randomizer::gaussian(void) const, 0}, 1>
 // @summary Reads the holder's object pointer (throws if null), evaluates the calibration float via ext_0046C080, wraps it through ext_00672080 into a temporary, invokes that object's vfunc slot 42 on the holder, releases the temporary via slot 30, and returns the bool result.
 // @field Unknown +0x00 void* field_0x00
 uint8_t __stdcall fn_0068D9B0(void** holder, void* unused) {
@@ -183811,8 +183812,8 @@ extern void ext_0046C3C0();
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2();
 
-// @name ExprParser::ReadMethodType<NMData::GraphEntryData>::vfunc_42 (NMData::GraphEntryData::isActive)
-// @class ExprParser::ReadMethodType<NMData::GraphEntryData, bool, &public: bool __thiscall NMData::GraphEntryData::isActive(void) const, 0>
+// @name ExprParser::ReadMethodType<NMData::EngineData, bool, &public: bool __thiscall NMData::EngineData::enableNonSphericalInertialBodies(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::EngineData, bool, &public: bool __thiscall NMData::EngineData::enableNonSphericalInertialBodies(void) const, 0>
 // @summary Reads a flag byte from the object referenced by the first stack argument (throws if null), then calls vtable slot 42 of a helper object to obtain a bool.
 // @field Unknown +0x01 uint8_t field_0x01
 bool fn_004B84B0(void* const* slot, uint32_t arg2) {
@@ -184043,8 +184044,8 @@ extern void ext_0046C3C0();
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2();
 
-// @name ExprParser::ReadMethodType<NMData::GraphEntryData>::vfunc_42 (NMData::GraphEntryData::isActive)
-// @class ExprParser::ReadMethodType<NMData::GraphEntryData, bool, &public: bool __thiscall NMData::GraphEntryData::isActive(void) const, 0>
+// @name ExprParser::ReadMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isCollisionEnabled(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isCollisionEnabled(void) const, 0>
 // @summary Reads a flag byte from the object referenced by the first stack argument (throws if null), then calls vtable slot 42 of a helper object to obtain a bool.
 // @field Unknown +0x01 uint8_t field_0x01
 bool fn_004EAA90(void* const* slot, uint32_t arg2) {
@@ -184098,8 +184099,8 @@ extern void ext_0046C3C0();
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2();
 
-// @name ExprParser::ReadMethodType<NMData::GraphEntryData>::vfunc_42 (NMData::GraphEntryData::isActive)
-// @class ExprParser::ReadMethodType<NMData::GraphEntryData, bool, &public: bool __thiscall NMData::GraphEntryData::isActive(void) const, 0>
+// @name ExprParser::ReadMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isGravityEnabled(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isGravityEnabled(void) const, 0>
 // @summary Reads a flag byte from the object referenced by the first stack argument (throws if null), then calls vtable slot 42 of a helper object to obtain a bool.
 // @field Unknown +0x01 uint8_t field_0x01
 bool fn_004EAE10(void* const* slot, uint32_t arg2) {
@@ -184212,8 +184213,8 @@ extern void ext_0046C3C0();
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2();
 
-// @name ExprParser::ReadMethodType<NMData::GraphEntryData>::vfunc_42 (NMData::GraphEntryData::isActive)
-// @class ExprParser::ReadMethodType<NMData::GraphEntryData, bool, &public: bool __thiscall NMData::GraphEntryData::isActive(void) const, 0>
+// @name ExprParser::ReadMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isProjectRootEnabled(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isProjectRootEnabled(void) const, 0>
 // @summary Reads a flag byte from the object referenced by the first stack argument (throws if null), then calls vtable slot 42 of a helper object to obtain a bool.
 // @field Unknown +0x01 uint8_t field_0x01
 bool fn_004EB290(void* const* slot, uint32_t arg2) {
@@ -184326,8 +184327,8 @@ extern void ext_0046C3C0();
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2();
 
-// @name ExprParser::ReadMethodType<NMData::GraphEntryData>::vfunc_42 (NMData::GraphEntryData::isActive)
-// @class ExprParser::ReadMethodType<NMData::GraphEntryData, bool, &public: bool __thiscall NMData::GraphEntryData::isActive(void) const, 0>
+// @name ExprParser::ReadMethodType<NMData::VideoPlaneData, bool, &public: bool __thiscall NMData::VideoPlaneData::mustDrawTimeCode(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::VideoPlaneData, bool, &public: bool __thiscall NMData::VideoPlaneData::mustDrawTimeCode(void) const, 0>
 // @summary Reads a flag byte from the object referenced by the first stack argument (throws if null), then calls vtable slot 42 of a helper object to obtain a bool.
 // @field Unknown +0x01 uint8_t field_0x01
 bool fn_005D6C30(void* const* slot, uint32_t arg2) {
@@ -184440,8 +184441,8 @@ extern void ext_0046C3C0();
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2();
 
-// @name ExprParser::ReadMethodType<NMData::GraphEntryData>::vfunc_42 (NMData::GraphEntryData::isActive)
-// @class ExprParser::ReadMethodType<NMData::GraphEntryData, bool, &public: bool __thiscall NMData::GraphEntryData::isActive(void) const, 0>
+// @name ExprParser::ReadMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isGroundCollisionEnabled(void) const, 0>::vfunc_42
+// @class ExprParser::ReadMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isGroundCollisionEnabled(void) const, 0>
 // @summary Reads a flag byte from the object referenced by the first stack argument (throws if null), then calls vtable slot 42 of a helper object to obtain a bool.
 // @field Unknown +0x01 uint8_t field_0x01
 bool fn_00678AA0(void* const* slot, uint32_t arg2) {
@@ -185871,7 +185872,7 @@ static inline void* vtable_entry(void* obj, size_t byteOffset) {
     return *reinterpret_cast<void**>(vtbl + byteOffset);
 }
 
-// @name ExprParser::ReadMethodType<NM::Vector3,float,getX>::vfunc_43
+// @name ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getX(void) const, 0>::vfunc_44
 // @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getX(void) const, 0>
 // @summary Reads the float behind ctx->field_0x00 into a temporary, releases the temporary, copies the context's field_0x04 into ctx via the assign helper, then forwards (ctx, value) to field_0x04's vtable slot 43; throws DerivedException when field_0x00 is null.
 // @field Unknown +0x00 float* field_0x00 (pointer to the float value to read)
@@ -185946,7 +185947,7 @@ static inline void* vtable_entry(void* obj, size_t byteOffset) {
     return *reinterpret_cast<void**>(vtbl + byteOffset);
 }
 
-// @name ExprParser::ReadMethodType<NM::Vector3,float,getX>::vfunc_43
+// @name ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getX(void) const, 0>::vfunc_46
 // @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getX(void) const, 0>
 // @summary Reads the float behind ctx->field_0x00 into a temporary, releases the temporary, copies the context's field_0x04 into ctx via the assign helper, then forwards (ctx, value) to field_0x04's vtable slot 43; throws DerivedException when field_0x00 is null.
 // @field Unknown +0x00 float* field_0x00 (pointer to the float value to read)
@@ -186021,7 +186022,7 @@ static inline void* vtable_entry(void* obj, size_t byteOffset) {
     return *reinterpret_cast<void**>(vtbl + byteOffset);
 }
 
-// @name ExprParser::ReadMethodType<NM::Vector3,float,getX>::vfunc_43
+// @name ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getX(void) const, 0>::vfunc_45
 // @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getX(void) const, 0>
 // @summary Reads the float behind ctx->field_0x00 into a temporary, releases the temporary, copies the context's field_0x04 into ctx via the assign helper, then forwards (ctx, value) to field_0x04's vtable slot 43; throws DerivedException when field_0x00 is null.
 // @field Unknown +0x00 float* field_0x00 (pointer to the float value to read)
@@ -187126,7 +187127,7 @@ extern void ext_006A6DD2(void* exception, void* throw_info);
 // RDATA throw-info descriptor at 0x009DEC1C.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType::vfunc_44
+// @name ExprParser::ReadMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall Geometry::getFileName(void) const, 0>::vfunc_45
 // @class ExprParser::ReadMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall Geometry::getFileName(void) const, 0>
 // @summary Gets a value from the held object's sub-object via vfunc slot 8, copies it into self via Unknown::assignFromOther, releases the temp, then forwards to vfunc slot 44 of self's field_0x04 (throws if field_0x00 is null).
 // @field ExprParser::ReadMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall Geometry::getFileName(void) const, 0> +0x00 void* field_0x00
@@ -187184,7 +187185,7 @@ extern void ext_006A6DD2(void* exception, void* throw_info);
 // RDATA throw-info descriptor at 0x009DEC1C.
 extern uint32_t mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType::vfunc_44
+// @name ExprParser::ReadMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall Geometry::getFileName(void) const, 0>::vfunc_46
 // @class ExprParser::ReadMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall Geometry::getFileName(void) const, 0>
 // @summary Gets a value from the held object's sub-object via vfunc slot 8, copies it into self via Unknown::assignFromOther, releases the temp, then forwards to vfunc slot 44 of self's field_0x04 (throws if field_0x00 is null).
 // @field ExprParser::ReadMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall Geometry::getFileName(void) const, 0> +0x00 void* field_0x00

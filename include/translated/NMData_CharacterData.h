@@ -10,15 +10,96 @@
 // Recovered field layout for NMData::CharacterData:
 namespace lifted_layout {
 struct NMData_CharacterData_Fields {
+    // +0x0   void*                    field_0x000  (evidence: 0x005A9110) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x0060B240) // CONFLICT: multiple definitions at +0x0
+    // +0x4   void*                    field_0x004  (evidence: 0x005A9110) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0060B240) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  field_0x04  (evidence: 0x0046CE90, 0x00488E30, 0x004A2930, 0x004B21D0, 0x0059F920, 0x005FCC10, 0x00639730, 0x00695740) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x0059F370) // CONFLICT: multiple definitions at +0x4
-    // +0xC   void*                    field_0x0c  (evidence: 0x0059F370)
+    // +0x8   void*                    field_0x008  (evidence: 0x005A9110) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0060B240) // CONFLICT: multiple definitions at +0x8
+    // +0xC   void*                    field_0x00C  (evidence: 0x005A9110) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0c  (evidence: 0x0059F370) // CONFLICT: multiple definitions at +0xC
+    // +0x10  void*                    field_0x010  (evidence: 0x005A9110)
     // +0x14  std::string              field_0x14  (evidence: 0x0059DEE0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0060B240) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    field_0x14  (evidence: 0x0059DFB0) // CONFLICT: multiple definitions at +0x14
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0060B240)
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0060B240)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x0060B240)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0060B240)
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0060B240)
     // +0x30  std::string              field_0x30  (evidence: 0x0059DEE0, 0x0059DFB0)
+    // +0x154 void*                    field_0x154  (evidence: 0x005A9110)
+    // +0x158 void*                    field_0x158  (evidence: 0x005A9110)
+    // +0x15C void*                    field_0x15C  (evidence: 0x005A9110)
+    // +0x160 uint8_t                  field_0x160  (evidence: 0x005A9110)
+    // +0x458 MsvcString               field_0x458  (evidence: 0x005A9110)
+    // +0x474 MsvcString               field_0x474  (evidence: 0x005A9110)
+    // +0x490 MsvcString               field_0x490  (evidence: 0x005A9110)
+    // +0x4AC MsvcString               field_0x4AC  (evidence: 0x005A9110)
+    // +0x4C8 float                    field_0x4C8  (evidence: 0x005A9110)
+    // +0x4CC float                    field_0x4CC  (evidence: 0x005A9110)
+    // +0x4D0 float                    field_0x4D0  (evidence: 0x005A9110)
+    // +0x4D4 uint32_t                 field_0x4D4  (evidence: 0x005A9110)
+    // +0x4D8 uint32_t                 field_0x4D8  (evidence: 0x005A9110)
+    // +0x4DC uint32_t                 field_0x4DC  (evidence: 0x005A9110)
     // +0x4DE uint8_t                  field_0x4de  (evidence: 0x0059D7D0)
     // +0x4E0 uint8_t                  field_0x4e0  (evidence: 0x005A4D60)
+    // +0x4E1 uint8_t                  field_0x4E1  (evidence: 0x005A9110)
+    // +0x4E2 uint8_t                  field_0x4E2  (evidence: 0x005A9110)
+    // +0x4E4 uint8_t                  field_0x4E4  (evidence: 0x005A9110)
+    // +0x4E6 uint8_t                  field_0x4E6  (evidence: 0x005A9110)
+    // +0x4E8 uint32_t                 field_0x4E8  (evidence: 0x005A9110)
+    // +0x4EC float                    field_0x4EC  (evidence: 0x005A9110)
+    // +0x4F0 float                    field_0x4F0  (evidence: 0x005A9110)
     // +0x4F4 void*                    field_0x4f4  (evidence: 0x0059F370)
+    // +0x4F8 uint8_t                  field_0x4F8  (evidence: 0x005A9110)
+    // +0x544 uint8_t                  field_0x544  (evidence: 0x005A9110)
+    // +0x548 void*                    field_0x548  (evidence: 0x005A9110)
+    // +0x54C uint32_t                 field_0x54C  (evidence: 0x005A9110)
+    // +0x550 uint8_t                  field_0x550  (evidence: 0x005A9110)
+    // +0x554 void*                    field_0x554  (evidence: 0x005A9110)
+    // +0x558 uint32_t                 field_0x558  (evidence: 0x005A9110)
+    // +0x55C uint8_t                  field_0x55C  (evidence: 0x005A9110)
+    // +0x560 void*                    field_0x560  (evidence: 0x005A9110)
+    // +0x564 uint32_t                 field_0x564  (evidence: 0x005A9110)
+    // +0x568 uint8_t                  field_0x568  (evidence: 0x005A9110)
+    // +0x56C void*                    field_0x56C  (evidence: 0x005A9110)
+    // +0x570 uint32_t                 field_0x570  (evidence: 0x005A9110)
+    // +0x574 uint8_t                  field_0x574  (evidence: 0x005A9110)
+    // +0x578 void*                    field_0x578  (evidence: 0x005A9110)
+    // +0x57C uint32_t                 field_0x57C  (evidence: 0x005A9110)
+    // +0x580 uint8_t                  field_0x580  (evidence: 0x005A9110)
+    // +0x584 void*                    field_0x584  (evidence: 0x005A9110)
+    // +0x588 uint32_t                 field_0x588  (evidence: 0x005A9110)
+    // +0x58C uint32_t                 field_0x58C  (evidence: 0x005A9110)
+    // +0x590 void*                    field_0x590  (evidence: 0x005A9110)
+    // +0x594 uint32_t                 field_0x594  (evidence: 0x005A9110)
+    // +0x598 uint8_t                  field_0x598  (evidence: 0x005A9110)
+    // +0x59C void*                    field_0x59C  (evidence: 0x005A9110)
+    // +0x5A0 uint32_t                 field_0x5A0  (evidence: 0x005A9110)
+    // +0x5A4 uint32_t                 field_0x5A4  (evidence: 0x005A9110)
+    // +0x5A8 void*                    field_0x5A8  (evidence: 0x005A9110)
+    // +0x5AC uint32_t                 field_0x5AC  (evidence: 0x005A9110)
+    // +0x5B0 uint8_t                  field_0x5B0  (evidence: 0x005A9110)
+    // +0x5BC void*                    field_0x5BC  (evidence: 0x005A9110)
+    // +0x5E0 uint8_t                  field_0x5E0  (evidence: 0x005A9110)
+    // +0x5E4 void*                    field_0x5E4  (evidence: 0x005A9110)
+    // +0x5E8 uint32_t                 field_0x5E8  (evidence: 0x005A9110)
+    // +0x5EC uint32_t                 field_0x5EC  (evidence: 0x005A9110)
     // +0x5F4 void*                    field_0x5f4  (evidence: 0x0059DEE0, 0x0059DFB0)
+    // +0x5F8 uint32_t                 field_0x5F8  (evidence: 0x005A9110)
+    // +0x5FC void*                    field_0x5FC  (evidence: 0x005A9110)
+    // +0x600 uint32_t                 field_0x600  (evidence: 0x005A9110)
+    // +0x604 float                    field_0x604  (evidence: 0x005A9110)
+    // +0x608 uint8_t                  field_0x608  (evidence: 0x005A9110)
+    // +0x618 float                    field_0x618  (evidence: 0x005A9110)
+    // +0x61C uint32_t                 field_0x61C  (evidence: 0x005A9110)
+    // +0x620 uint8_t                  field_0x620  (evidence: 0x005A9110)
+    // +0x64C void*                    field_0x64C  (evidence: 0x005A9110)
+    // +0x650 uint8_t                  field_0x650  (evidence: 0x005A9110)
+    // +0x654 void*                    field_0x654  (evidence: 0x005A9110)
+    // +0x658 uint32_t                 field_0x658  (evidence: 0x005A9110)
 };
 } // namespace lifted_layout

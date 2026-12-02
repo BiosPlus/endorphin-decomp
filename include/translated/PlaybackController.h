@@ -9,14 +9,25 @@
 namespace lifted_layout {
 struct PlaybackController_Fields {
     // +0x30  void*                    field_0x30  (evidence: 0x00474300)
-    // +0xF8  void*                    field_0xf8  (evidence: 0x00474300)
+    // +0xF8  void*                    field_0xF8  (evidence: 0x0046FC50) // CONFLICT: multiple definitions at +0xF8
+    // +0xF8  void*                    field_0xf8  (evidence: 0x00474300) // CONFLICT: multiple definitions at +0xF8
     // +0x108 std::int32_t             frameIndex  (evidence: 0x00474300)
     // +0x10C MultimediaTimer          timer  (evidence: 0x00474300)
     // +0x150 uint8_t                  field_0x150  (evidence: 0x004749D0)
     // +0x174 std::int32_t             totalFrames  (evidence: 0x00474300)
+    // +0x178 int32_t                  field_0x178  (evidence: 0x0046FC50)
     // +0x17C std::uint8_t             isSynchronous  (evidence: 0x00474300)
+    // +0x19C float                    field_0x19C  (evidence: 0x0046FC50)
+    // +0x1F0 void*                    field_0x1F0  (evidence: 0x0046FC50)
+    // +0x218 uint32_t                 field_0x218  (evidence: 0x0046FC50)
+    // +0x240 uint32_t                 field_0x240  (evidence: 0x0046FC50)
+    // +0x268 uint32_t                 field_0x268  (evidence: 0x0046FC50)
+    // +0x270 uint32_t                 field_0x270  (evidence: 0x0046FC50)
     // +0x278 std::uint32_t            field_0x278  (evidence: 0x00474300)
-    // +0x288 std::int32_t             fps  (evidence: 0x00474300)
+    // +0x27C uint32_t                 field_0x27C  (evidence: 0x0046FC50)
+    // +0x280 uint32_t                 field_0x280  (evidence: 0x0046FC50)
+    // +0x288 int32_t                  field_0x288  (evidence: 0x0046FC50) // CONFLICT: multiple definitions at +0x288
+    // +0x288 std::int32_t             fps  (evidence: 0x00474300) // CONFLICT: multiple definitions at +0x288
     // +0x290 std::uint8_t             isActive  (evidence: 0x00474300)
     // +0x291 std::uint8_t             field_0x291  (evidence: 0x00474300)
     // +0x292 std::uint8_t             field_0x292  (evidence: 0x00474300)

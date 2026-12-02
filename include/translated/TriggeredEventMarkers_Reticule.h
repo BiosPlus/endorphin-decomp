@@ -10,6 +10,9 @@
 // Recovered field layout for TriggeredEventMarkers::Reticule:
 namespace lifted_layout {
 struct TriggeredEventMarkers_Reticule_Fields {
+    // +0x0   float                    f0  (evidence: 0x0066A4E0)
+    // +0x4   float                    f1  (evidence: 0x0066A4E0)
+    // +0x8   float                    f2  (evidence: 0x0066A4E0)
     // +0x48  void*                    field_0x48  (evidence: 0x0045A570)
     // +0x70  float**                  field_0x70  (evidence: 0x0045A570)
     // +0x74  float**                  field_0x74  (evidence: 0x0045A570)

@@ -11,9 +11,11 @@ struct ExprParser_Fields {
     // +0x0   std::string <name_string> (embedded basic_string, 0x1C bytes)  (evidence: 0x004B6CC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    expr  (evidence: 0x00680020) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x00475AE0, 0x0067FBC0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 begin  (evidence: 0x0067F9D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x004CB2D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    opStack  (evidence: 0x0067FBC0, 0x0067FD90, 0x00680020) // CONFLICT: multiple definitions at +0x4
-    // +0x8   void*                    valStack  (evidence: 0x0067FBC0, 0x0067FD90, 0x00680020)
+    // +0x8   uint32_t                 end  (evidence: 0x0067F9D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    valStack  (evidence: 0x0067FBC0, 0x0067FD90, 0x00680020) // CONFLICT: multiple definitions at +0x8
     // +0xC   void*                    locals  (evidence: 0x00680020)
     // +0x10  int32_t                  pc  (evidence: 0x00680020)
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00680020) // CONFLICT: multiple definitions at +0x14

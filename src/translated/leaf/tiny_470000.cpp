@@ -7,8 +7,7 @@ namespace lift_004773B0 {
 // Import slot holding the address of MSVCP80 std::basic_string<char>::operator=(const basic_string&).
 extern uint32_t mem_00924FDC;
 
-// @name Unknown::SetByteAndAssignString
-// @class Unknown
+// @name SetByteAndAssignString
 // @summary Stores a flag byte into the owner object at self->+0x28 (+0x1C), then assigns the string argument to that owner via std::string::operator=.
 // @field Unknown +0x28 void* field_0x28
 // @field Unknown +0x1C uint8_t field_0x1c
@@ -24,11 +23,10 @@ void fn_004773B0(void* self, uint8_t flag, const void* rhs) {
 
 // [0x00476B80] sub_00476B80 (28 bytes)
 namespace lift_00476B80 {
-// @name sub_00476B80
+// @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
 namespace lift_005AC820 {
-// @name Unknown::walkLinkUntilFlagSet_005AC820
-// @class Unknown
+// @name walkLinkUntilFlagSet
 // @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
@@ -61,8 +59,7 @@ void fn_00477500(float* first, float* last, const float* value) {
 
 // [0x00476BA0]
 namespace lift_00476BA0 {
-// @name fn_00476BA0 (signed span divided by 3, zero-guarded)
-// @class Unknown
+// @name getElementCountDiv3
 // @summary Returns (field_0x08 - field_0x04) / 3 as int32, or 0 when field_0x04 is 0.
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x08 int32_t field_0x08

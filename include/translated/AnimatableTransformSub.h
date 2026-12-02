@@ -12,23 +12,29 @@ struct AnimatableTransformSub_Fields {
     // +0x0   DWORD                    _vptr_00  (evidence: 0x004953D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vftable_0  (evidence: 0x0060EFE0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable  (evidence: 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable_0x00  (evidence: 0x0060EC30) // CONFLICT: multiple definitions at +0x0
     // +0x4   DWORD vtable1 (set to    0x0095F364)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    _vptr_04  (evidence: 0x004953D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vftable_4  (evidence: 0x0060EFE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtable_04  (evidence: 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vtable_0x04  (evidence: 0x0060EC30) // CONFLICT: multiple definitions at +0x4
     // +0x8   DWORD vtable2 (set to    0x0095F324)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    _vptr_08  (evidence: 0x004953D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vftable_8  (evidence: 0x0060EFE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtable_08  (evidence: 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 vtable_0x08  (evidence: 0x0060EC30) // CONFLICT: multiple definitions at +0x8
     // +0xC   DWORD vtable3 (set to    0x0095F2D4)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD                    _vptr_0C  (evidence: 0x004953D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vftable_c  (evidence: 0x0060EFE0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vtable_0c  (evidence: 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 vtable_0x0C  (evidence: 0x0060EC30) // CONFLICT: multiple definitions at +0xC
     // +0x150 DWORD vtable4 (set to 0x00928EAC, then 0x0095F2C0)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0x150
     // +0x150 DWORD                    field_0x150  (evidence: 0x004953D0) // CONFLICT: multiple definitions at +0x150
     // +0x150 uint32_t                 vftable_150  (evidence: 0x0060EFE0) // CONFLICT: multiple definitions at +0x150
+    // +0x150 uint32_t                 vtable_0x150  (evidence: 0x0060EC30) // CONFLICT: multiple definitions at +0x150
     // +0x150 uint32_t                 vtable_150  (evidence: 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0x150
     // +0x154 DWORD field_0x154        (zeroed)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0x154
+    // +0x154 std::string              field_0x154  (evidence: 0x0060EC30) // CONFLICT: multiple definitions at +0x154
     // +0x154 uint32_t                 vtable_154  (evidence: 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0x154
     // +0x158 float field_0x158        (zeroed)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0x158
     // +0x158 uint32_t                 field_0x158  (evidence: 0x00485540, 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0x158
@@ -42,10 +48,13 @@ struct AnimatableTransformSub_Fields {
     // +0x168 uint8_t                  tree_0x168  (evidence: 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0x168
     // +0x16C float field_0x16c        (zeroed)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0x16C
     // +0x16C void*                    tree_0x168_head  (evidence: 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0x16C
+    // +0x170 uint32_t                 field_0x170  (evidence: 0x0060EC30) // CONFLICT: multiple definitions at +0x170
     // +0x170 std::string field_0x170 (default-constructed via mem_00924FE8)  (evidence: 0x005ABD70) // CONFLICT: multiple definitions at +0x170
     // +0x170 uint32_t                 tree_0x168_size  (evidence: 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0x170
-    // +0x178 uint32_t                 field_0x178  (evidence: 0x005C0E70, 0x005C1060)
-    // +0x17C uint32_t                 field_0x17c  (evidence: 0x005C0E70, 0x005C1060)
+    // +0x174 uint32_t                 field_0x174  (evidence: 0x0060EC30)
+    // +0x178 uint32_t                 field_0x178  (evidence: 0x005C0E70, 0x005C1060, 0x0060EC30)
+    // +0x17C uint32_t                 field_0x17C  (evidence: 0x0060EC30) // CONFLICT: multiple definitions at +0x17C
+    // +0x17C uint32_t                 field_0x17c  (evidence: 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0x17C
     // +0x180 uint32_t                 field_0x180  (evidence: 0x005C0E70, 0x005C1060) // CONFLICT: multiple definitions at +0x180
     // +0x180 std::string              str_180  (evidence: 0x0060EFE0) // CONFLICT: multiple definitions at +0x180
     // +0x184 uint32_t                 field_0x184  (evidence: 0x005C0E70, 0x005C1060)

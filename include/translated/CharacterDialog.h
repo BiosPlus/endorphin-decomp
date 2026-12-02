@@ -12,10 +12,16 @@ namespace lifted_layout {
 struct CharacterDialog_Fields {
     // +0x0   void*                    vtable  (evidence: 0x0040DA50)
     // +0x1B0 uint8_t                  field_0x1B0  (evidence: 0x0040CAA0)
+    // +0x23C uint32_t                 field_0x23c  (evidence: 0x0040ED60)
+    // +0x240 uint32_t                 field_0x240  (evidence: 0x0040ED60)
+    // +0x258 void*                    field_0x258  (evidence: 0x0040ED60)
+    // +0x26C void*                    field_0x26c  (evidence: 0x0040ED60)
+    // +0x298 std::string field_0x298 (copied from as the base string)  (evidence: 0x0040B3C0)
     // +0x2B4 std::string              field_0x2B4  (evidence: 0x0040E2F0)
     // +0x2D0 std::string              field_0x2D0  (evidence: 0x0040E2F0)
     // +0x2EC std::string              field_0x2EC  (evidence: 0x0040E2F0)
     // +0x308 std::string              field_0x308  (evidence: 0x0040E2F0)
     // +0x324 std::string              field_0x324  (evidence: 0x0040E2F0)
+    // +0x490 uint8_t                  field_0x490  (evidence: 0x0040ED60)
 };
 } // namespace lifted_layout

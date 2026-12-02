@@ -10,14 +10,26 @@
 // Recovered field layout for CompoundRenderable:
 namespace lifted_layout {
 struct CompoundRenderable_Fields {
-    // +0x4   uint8_t                  flag  (evidence: 0x00537D80)
+    // +0x0   float                    field_0x00  (evidence: 0x0052EF50)
+    // +0x4   void*                    child  (evidence: 0x005DA150) // CONFLICT: multiple definitions at +0x4
+    // +0x4   float                    field_0x04  (evidence: 0x0052EF50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x005DA150) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x005DA150) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  flag  (evidence: 0x00537D80) // CONFLICT: multiple definitions at +0x4
+    // +0x8   float                    field_0x08  (evidence: 0x0052EF50)
     // +0xC   uint8_t                  field_0x0C  (evidence: 0x00537DE0)
     // +0x10  void*                    field_0x10  (evidence: 0x0052EF20, 0x00535610, 0x00537E00, 0x00545B80, 0x005FF1C0, 0x00672020, 0x00672040, 0x00672060, 0x006722B0, 0x00672490)
     // +0x14  void*                    childPtr  (evidence: 0x00537D80) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    field_0x14  (evidence: 0x00535610, 0x00537AA0, 0x00537B80, 0x00537BB0, 0x00537BF0, 0x00537C10, 0x00537C30, 0x00537C50, 0x00537C70, 0x00537CA0, 0x00537CC0, 0x00537D00, 0x00537D30, 0x00537D60, 0x00537DE0, 0x00537E00, 0x00545B80, 0x005DA150, 0x005DA190, 0x005FF1C0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    ownedObject  (evidence: 0x00537AB0) // CONFLICT: multiple definitions at +0x14
     // +0x18  void* embeddedObj (address only; its vptr is read at +0x18)  (evidence: 0x00537D80) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t*                field_0x18  (evidence: 0x00535610, 0x00537A90, 0x00537CA0, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t                  field_0x18  (evidence: 0x00537AB0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    field_0x18  (evidence: 0x005379F0, 0x00537B80, 0x00537BB0, 0x00537C70, 0x00537CC0, 0x00537D00, 0x00537D30, 0x00537D60) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)  (evidence: 0x00532DB0, 0x00532E00, 0x00532E20, 0x00532E40, 0x00532E60, 0x00537A00) // CONFLICT: multiple definitions at +0x18
+    // +0x44  void*                    field_0x44  (evidence: 0x005DA150)
+    // +0x5C  std::uint32_t            field_0x5C  (evidence: 0x005DA150)
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x005DA150)
+    // +0x64  float                    field_0x64  (evidence: 0x005DA150)
 };
 } // namespace lifted_layout

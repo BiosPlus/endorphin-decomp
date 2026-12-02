@@ -10,7 +10,9 @@
 // Recovered field layout for GWCPropInPlaceFontButton:
 namespace lifted_layout {
 struct GWCPropInPlaceFontButton_Fields {
+    // +0x0   void*                    vtable  (evidence: 0x006B6090)
     // +0x20  uintptr_t                field_0x20  (evidence: 0x006B60E0)
+    // +0x54  void*                    vtable2  (evidence: 0x006B6090)
     // +0x58  void*                    field_0x58  (evidence: 0x006B60E0)
 };
 } // namespace lifted_layout

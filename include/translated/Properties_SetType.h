@@ -9,5 +9,7 @@
 namespace lifted_layout {
 struct Properties_SetType_Fields {
     // +0x0   void*                    container  (evidence: 0x004BBD10, 0x004BBD60)
+    // +0x4   DWORD                    begin  (evidence: 0x004BB160)
+    // +0x8   DWORD                    end  (evidence: 0x004BB160)
 };
 } // namespace lifted_layout

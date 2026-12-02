@@ -8,10 +8,19 @@
 // Recovered field layout for Vector124:
 namespace lifted_layout {
 struct Vector124_Fields {
+    // +0x0   uint8_t                  field_0x00  (evidence: 0x004910E0)
     // +0x4   char*                    field_0x04  (evidence: 0x004920A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x004910E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 field_0x04  (evidence: 0x00491CA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x00491FE0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   PtrVector                field_0x08  (evidence: 0x004910E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   char*                    field_0x08  (evidence: 0x004920A0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 field_0x08  (evidence: 0x00491CA0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x00491FE0) // CONFLICT: multiple definitions at +0x8
-    // +0xC   char*                    field_0x0C  (evidence: 0x004920A0)
+    // +0xC   char*                    field_0x0C  (evidence: 0x004920A0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 field_0x0c  (evidence: 0x00491CA0) // CONFLICT: multiple definitions at +0xC
+    // +0x18  uint8_t                  field_0x18  (evidence: 0x004910E0)
+    // +0x74  float                    field_0x74  (evidence: 0x004910E0)
+    // +0x78  float                    field_0x78  (evidence: 0x004910E0)
 };
 } // namespace lifted_layout

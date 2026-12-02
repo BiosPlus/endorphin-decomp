@@ -8,15 +8,58 @@
 // Recovered field layout for TabDialog:
 namespace lifted_layout {
 struct TabDialog_Fields {
-    // +0x20  void*                    m_hWnd  (evidence: 0x00453620)
+    // +0x4   int32_t                  field_0x04  (evidence: 0x00495420)
+    // +0x8   uint8_t                  field_0x08  (evidence: 0x004950B0)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x00404720) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hwnd  (evidence: 0x0044DD70) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     m_hWnd  (evidence: 0x0044E190) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    m_hWnd  (evidence: 0x00453620) // CONFLICT: multiple definitions at +0x20
+    // +0x28  void*                    field_0x28  (evidence: 0x00495320)
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x00404720)
+    // +0x74  void*                    container  (evidence: 0x00452580) // CONFLICT: multiple definitions at +0x74
+    // +0x74  DWORD                    field_0x74  (evidence: 0x0044CF30) // CONFLICT: multiple definitions at +0x74
+    // +0x74  int                      field_0x74  (evidence: 0x00450000) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint32_t                 field_0x74  (evidence: 0x00452120) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    field_0x74  (evidence: 0x0044E190) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint32_t field_0x74 (node base pointer; +0x160 is the child list)  (evidence: 0x00451BE0) // CONFLICT: multiple definitions at +0x74
+    // +0x78  uint8_t                  field_0x78  (evidence: 0x004512C0, 0x00452120) // CONFLICT: multiple definitions at +0x78
+    // +0x78  unsigned char            field_0x78  (evidence: 0x00450000) // CONFLICT: multiple definitions at +0x78
+    // +0x78  uint8_t                  string_array  (evidence: 0x00452580) // CONFLICT: multiple definitions at +0x78
+    // +0x80  uint32_t                 field_0x80  (evidence: 0x004512C0)
+    // +0x84  uint32_t                 field_0x84  (evidence: 0x004512C0)
+    // +0xA4  int32_t                  field_0xA4  (evidence: 0x00452120) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  int32_t                  field_0xa4  (evidence: 0x004512C0) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  int32_t                  selected_index  (evidence: 0x00452580) // CONFLICT: multiple definitions at +0xA4
     // +0xAC  uint8_t                  m_ctrl1  (evidence: 0x0044F780)
-    // +0x100 uint8_t                  m_tab0Ctrl0  (evidence: 0x0044F780)
+    // +0x100 uint8_t                  m_tab0Ctrl0  (evidence: 0x0044F780) // CONFLICT: multiple definitions at +0x100
+    // +0x100 uint8_t field_0x100 (embedded sub-object; address only)  (evidence: 0x00451BE0) // CONFLICT: multiple definitions at +0x100
+    // +0x170 uint8_t                  field_0x170  (evidence: 0x004512C0)
     // +0x190 HWND                     hwndTab  (evidence: 0x004067E0)
+    // +0x26C uint32_t                 field_0x26C  (evidence: 0x0044F740)
     // +0x560 uint32_t                 vec_proxy  (evidence: 0x004067E0)
     // +0x564 uint8_t*                 vec_first  (evidence: 0x004067E0)
     // +0x568 uint8_t*                 vec_last  (evidence: 0x004067E0)
-    // +0x598 uint8_t                  m_tab0FocusCtrl  (evidence: 0x0044F780)
-    // +0x748 uint8_t                  m_tab1FocusCtrl  (evidence: 0x0044F780)
+    // +0x598 uint8_t                  field_0x598  (evidence: 0x00452120) // CONFLICT: multiple definitions at +0x598
+    // +0x598 uint8_t                  m_tab0FocusCtrl  (evidence: 0x0044F780) // CONFLICT: multiple definitions at +0x598
+    // +0x5B8 void*                    field_0x5B8  (evidence: 0x00452120)
+    // +0x5FC uint8_t                  listBox  (evidence: 0x00451700) // CONFLICT: multiple definitions at +0x5FC
+    // +0x5FC uint8_t field_0x5fc (embedded sub-object; address only)  (evidence: 0x00451BE0) // CONFLICT: multiple definitions at +0x5FC
+    // +0x61C void* hwnd (list box window handle)  (evidence: 0x00451BE0) // CONFLICT: multiple definitions at +0x61C
+    // +0x61C void*                    listBoxHwnd  (evidence: 0x00451700) // CONFLICT: multiple definitions at +0x61C
+    // +0x748 uint8_t                  listbox_ctrl  (evidence: 0x00452580) // CONFLICT: multiple definitions at +0x748
+    // +0x748 uint8_t                  m_tab1FocusCtrl  (evidence: 0x0044F780) // CONFLICT: multiple definitions at +0x748
+    // +0x768 void*                    field_0x768  (evidence: 0x00450B00) // CONFLICT: multiple definitions at +0x768
+    // +0x768 void*                    listbox_hwnd  (evidence: 0x00452580) // CONFLICT: multiple definitions at +0x768
+    // +0x96C uint8_t                  field_0x96C  (evidence: 0x00452120)
+    // +0x98C void*                    field_0x98C  (evidence: 0x00450B00, 0x00452120) // CONFLICT: multiple definitions at +0x98C
+    // +0x98C HWND                     hwnd  (evidence: 0x0044DCF0) // CONFLICT: multiple definitions at +0x98C
+    // +0x9E0 void*                    field_0x9E0  (evidence: 0x00450B00)
+    // +0xA14 char                     field_0xA14  (evidence: 0x00450B00)
+    // +0xA68 char                     field_0xA68  (evidence: 0x00450B00)
+    // +0xABC char                     field_0xABC  (evidence: 0x00450B00)
+    // +0xB10 char                     field_0xB10  (evidence: 0x00450B00)
+    // +0xB64 char                     field_0xB64  (evidence: 0x00450B00)
+    // +0xBB8 char                     field_0xBB8  (evidence: 0x00450B00)
     // +0xC80 uint8_t                  m_tab0ConditionalCtrl  (evidence: 0x0044F780)
     // +0xCF4 unknown                  field_0xCF4  (evidence: 0x0044FF40) // CONFLICT: multiple definitions at +0xCF4
     // +0xCF4 uint8_t                  m_ctrl0  (evidence: 0x0044F780) // CONFLICT: multiple definitions at +0xCF4

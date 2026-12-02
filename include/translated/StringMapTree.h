@@ -8,12 +8,19 @@
 // Recovered field layout for StringMapTree:
 namespace lifted_layout {
 struct StringMapTree_Fields {
-    // +0x4   void*                    head  (evidence: 0x00473C70, 0x00474540, 0x00474A00, 0x00474F00, 0x00478210, 0x00478910) // CONFLICT: multiple definitions at +0x4
+    // +0x0   void* field_0x00 (std::string, copy-constructed from a)  (evidence: 0x0046FB20) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x004727D0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x004727D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    head  (evidence: 0x00473C70, 0x00474540, 0x00474A00, 0x00474F00, 0x00478210, 0x00478910, 0x004EBE70) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    header  (evidence: 0x00476050, 0x004EC1F0, 0x0063FCE0, 0x00674150) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    myhead  (evidence: 0x005A27F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    sentinel  (evidence: 0x00673F40) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x004727D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  field_0x08  (evidence: 0x00624950) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint32_t                 size  (evidence: 0x00473C70, 0x00474A00, 0x00478210, 0x004EC1F0, 0x00673F40) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 size  (evidence: 0x00473C70, 0x00474A00, 0x00478210, 0x004EBE70, 0x004EC1F0, 0x00673F40) // CONFLICT: multiple definitions at +0x8
+    // +0x1C  void* field_0x1c (std::string, copy-constructed from b)  (evidence: 0x0046FB20)
+    // +0x44  uint8_t                  field_0x44  (evidence: 0x004727D0)
+    // +0x45  uint8_t                  field_0x45  (evidence: 0x004727D0)
     // +0x60  uint8_t                  field_0x60  (evidence: 0x00624950)
 };
 } // namespace lifted_layout

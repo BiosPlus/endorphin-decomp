@@ -16,6 +16,7 @@ struct RelationshipRPROJoint_Fields {
     // +0x68  uint32_t                 field_0x68  (evidence: 0x00659770, 0x00659890)
     // +0x6C  uint32_t                 field_0x6c  (evidence: 0x00659770, 0x00659890)
     // +0x70  uint8_t                  field_0x70  (evidence: 0x00659770, 0x00659890)
+    // +0x8C  void*                    field_0x8C  (evidence: 0x0065C2C0)
     // +0xF4  uint32_t                 field_0xf4  (evidence: 0x00659770, 0x00659890)
 };
 } // namespace lifted_layout

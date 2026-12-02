@@ -67,21 +67,22 @@ extern "C" void __fastcall ext_0045E690(void* self);
 #include <string>
 
 // [0x00455BE0] sub_00455BE0 (6 bytes)
-// @name sub_00455BE0
+// @name getGlobalPtr_00936CA0
 // @summary Returns address of global mem_00936CA0.
 extern "C" void* __cdecl fn_00455BE0(void) {
     return &mem_00936CA0;
 }
 
 // [0x00457F50] sub_00457F50 (6 bytes)
-// @name sub_00457F50
+// @name getGlobalPtr_00936F50
 // @summary Returns address of global mem_00936F50.
 extern "C" void* __cdecl fn_00457F50(void) {
     return &mem_00936F50;
 }
 
 // [0x00458200] sub_00458200 (11 bytes)
-// @name sub_00458200
+// @name CSizingControlBarGEx::~CSizingControlBarGEx
+// @class CSizingControlBarGEx
 // @summary Destructor tail-call: restores vtable mem_0093712C and tail-calls base destructor sub_00454BA0.
 extern "C" void __fastcall fn_00458200(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0093712C;
@@ -89,14 +90,15 @@ extern "C" void __fastcall fn_00458200(void* self) {
 }
 
 // [0x004584E0] sub_004584E0 (7 bytes)
-// @name sub_004584E0
+// @name SpinButtonStates::SpinButtonState::initVtable
+// @class SpinButtonStates::SpinButtonState
 // @summary Stores address of mem_00937394 into field at offset +0x0.
 extern "C" void __fastcall fn_004584E0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00937394;
 }
 
 // [0x00458690] sub_00458690 (8 bytes)
-// @name sub_00458690
+// @name forwardMember_0x54
 // @summary Member forwarding thunk: loads subobject pointer at +0x54 and tail-calls sub_004584B0.
 extern "C" void __fastcall fn_00458690(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x54);
@@ -104,14 +106,15 @@ extern "C" void __fastcall fn_00458690(void* self) {
 }
 
 // [0x004589E0] sub_004589E0 (6 bytes)
-// @name sub_004589E0
+// @name getGlobalPtr_009375C8
 // @summary Returns address of global mem_009375C8.
 extern "C" void* __cdecl fn_004589E0(void) {
     return &mem_009375C8;
 }
 
 // [0x00459250] sub_00459250 (11 bytes)
-// @name sub_00459250
+// @name MultiTrackView::TimeRulerMarkerTrack::~TimeRulerMarkerTrack
+// @class MultiTrackView::TimeRulerMarkerTrack
 // @summary Destructor tail-call: restores vtable mem_00937924 and tail-calls base destructor sub_0043BBD0.
 extern "C" void __fastcall fn_00459250(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00937924;
@@ -119,7 +122,8 @@ extern "C" void __fastcall fn_00459250(void* self) {
 }
 
 // [0x004592F0] sub_004592F0 (11 bytes)
-// @name sub_004592F0
+// @name TriggeredEventMarkers::IncarnationMarker::~IncarnationMarker
+// @class TriggeredEventMarkers::IncarnationMarker
 // @summary Destructor tail-call: restores vtable mem_00937934 and tail-calls base destructor sub_004406C0.
 extern "C" void __fastcall fn_004592F0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00937934;
@@ -127,7 +131,8 @@ extern "C" void __fastcall fn_004592F0(void* self) {
 }
 
 // [0x004593A0] sub_004593A0 (11 bytes)
-// @name sub_004593A0
+// @name TriggeredEventMarkers::Reticule::~Reticule
+// @class TriggeredEventMarkers::Reticule
 // @summary Destructor tail-call: restores vtable mem_0093794C and tail-calls base destructor sub_004406C0.
 extern "C" void __fastcall fn_004593A0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0093794C;
@@ -135,14 +140,15 @@ extern "C" void __fastcall fn_004593A0(void* self) {
 }
 
 // [0x0045B670] sub_0045B670 (6 bytes)
-// @name sub_0045B670
+// @name getGlobalPtr_00937BEC
 // @summary Returns address of global mem_00937BEC.
 extern "C" void* __cdecl fn_0045B670(void) {
     return &mem_00937BEC;
 }
 
 // [0x0045B6B0] sub_0045B6B0 (11 bytes)
-// @name sub_0045B6B0
+// @name TransformNodeViewCtrl::~TransformNodeViewCtrl
+// @class TransformNodeViewCtrl
 // @summary Destructor tail-call: restores vtable mem_00937D4C and tail-calls base destructor thunk_MFC80_ord_754.
 extern "C" void __fastcall fn_0045B6B0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00937D4C;
@@ -150,28 +156,29 @@ extern "C" void __fastcall fn_0045B6B0(void* self) {
 }
 
 // [0x0045C2C0] sub_0045C2C0 (6 bytes)
-// @name sub_0045C2C0
+// @name getGlobalPtr_00937E88
 // @summary Returns address of global mem_00937E88.
 extern "C" void* __cdecl fn_0045C2C0(void) {
     return &mem_00937E88;
 }
 
 // [0x0045E4B0] sub_0045E4B0 (6 bytes)
-// @name sub_0045E4B0
+// @name getGlobalPtr_00937FC8
 // @summary Returns address of global mem_00937FC8.
 extern "C" void* __cdecl fn_0045E4B0(void) {
     return &mem_00937FC8;
 }
 
 // [0x0045E920] sub_0045E920 (11 bytes)
-// @name sub_0045E920
+// @name thisAdjustor_0x258_FindOrDefault
 // @summary This-adjustor thunk: adjusts `this` by +0x258 and tail-calls sub_0045E700.
 extern "C" void __fastcall fn_0045E920(void* self) {
     ext_0045E700(static_cast<char*>(self) + 0x258);
 }
 
 // [0x0045E930] sub_0045E930 (11 bytes)
-// @name sub_0045E930
+// @name MultiTrackView::TriggeredEventView::thisAdjustor_0x258_LookupOrDefault
+// @class MultiTrackView::TriggeredEventView
 // @summary This-adjustor thunk: adjusts `this` by +0x258 and tail-calls sub_0045E690.
 extern "C" void __fastcall fn_0045E930(void* self) {
     ext_0045E690(static_cast<char*>(self) + 0x258);
@@ -181,7 +188,7 @@ extern "C" void __fastcall fn_0045E930(void* self) {
 namespace lift_00455BB0 {
 extern void ext_00455B50();
 
-// @name sub_00455BB0
+// @name vfunc_106
 // @summary Auto-lifted identical-shape clone of 0x004554C0 (MultiTrackView::Frame::vfunc_106).
 void fn_00455BB0(void* self) {
     // The original tail-jumps (jmp) to ext_006A60D0; the portable form is a plain call followed by return.
@@ -220,7 +227,6 @@ namespace lift_004586C0 {
 extern uint32_t mem_00925660;
 
 // @name KillOwnerTimerWithId
-// @class Unknown
 // @summary Kills the timer identified by the argument, owned by the window handle at self+0x20.
 // @field Unknown +0x20 HWND field_0x20
 BOOL fn_004586C0(void* self, UINT_PTR timerId) {
@@ -238,8 +244,8 @@ namespace lift_00458FE0 {
 extern int32_t __fastcall ext_00458E10(void* self);
 extern int mem_0093785C;
 
-// @name Unknown::SetVtableAndSendIfWindow
-// @class Unknown
+// @name CSubclassWnd::SetVtableAndSendIfWindow
+// @class CSubclassWnd
 // @summary Sets the vtable to mem_0093785C; if the window handle at +0x1c is non-null, tail-calls SendMessageToFieldWindow, otherwise returns.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x1c void* hwnd
@@ -260,7 +266,8 @@ namespace lift_00458DF0 {
 extern int mem_009255BC;
 extern int mem_0093785C;
 
-// @name descriptiveName: initObjectWithVtableAndZeroedTail
+// @name CSubclassWnd::initVtable
+// @class CSubclassWnd
 // @summary Stores a vtable pointer at +0x00, a global value at +0x14, and zeroes +0x18 and +0x1c.
 // @field field_0x00 uint32_t vtable pointer (0x0093785C)
 // @field field_0x14 uint32_t copied from mem_009255BC
@@ -293,11 +300,10 @@ uint32_t __stdcall fn_00455240(void* self, char* dst, uint32_t count, uint32_t u
 
 // [0x00455CB0] sub_00455CB0 (29 bytes)
 namespace lift_00455CB0 {
-// @name sub_00455CB0
+// @name isModeE81COrE81D
 // @summary Auto-lifted identical-shape clone of 0x004090C0 (sub_004090C0).
 namespace lift_004090C0 {
-// @name sub_004090C0
-// @class (none)
+// @name isModeE81COrE81D
 // @summary Returns 1 if the int at self+0xF4 equals 0xE81C or 0xE81D, otherwise 0.
 // @field Unknown +0xF4 int field_0xF4
 extern int __fastcall fn_00455CB0(void* self) {
@@ -312,7 +318,7 @@ extern int __fastcall fn_00455CB0(void* self) {
 
 // [0x004584A0] sub_004584A0 (10 bytes)
 namespace lift_004584A0 {
-// @name sub_004584A0
+// @name PoseTool::vfunc_28
 // @summary Auto-lifted identical-shape clone of 0x005455F0 (PoseTool::vfunc_28).
 namespace lift_005455F0 {
 // @name PoseTool::vfunc_28
@@ -333,7 +339,7 @@ void* fn_004584A0(void* self) {
 
 // [0x004584B0] sub_004584B0 (10 bytes)
 namespace lift_004584B0 {
-// @name sub_004584B0
+// @name PoseTool::vfunc_28
 // @summary Auto-lifted identical-shape clone of 0x005455F0 (PoseTool::vfunc_28).
 namespace lift_005455F0 {
 // @name PoseTool::vfunc_28
@@ -373,8 +379,7 @@ extern DWORD mem_00AD3E2C;
 // IAT slot for USER32!SendMessageA
 extern LRESULT(__stdcall* mem_00925694)(HWND, UINT, WPARAM, LPARAM);
 
-// @name Unknown::sendMessageToWindow
-// @class Unknown
+// @name sendMessageToWindow
 // @summary Sends the global message id mem_00AD3E2C to the window handle stored at +0x1C, passing self as lParam and 0 as wParam.
 // @field Unknown +0x1C HWND field_0x1C
 LRESULT __thiscall fn_00458E10(void* self) {
@@ -392,7 +397,6 @@ extern DWORD mem_00925664;
 using SetTimerFn = UINT_PTR(__stdcall*)(HWND hWnd, UINT_PTR nIDEvent, UINT uElapse, void* lpTimerFunc);
 
 // @name SetTimerOnWindow
-// @class Unknown
 // @summary Calls SetTimer(this->hwnd, nIDEvent, uElapse, NULL) through the IAT and returns its result.
 // @field Unknown +0x20 HWND field_0x20
 UINT_PTR __thiscall fn_004586A0(void* self, UINT_PTR nIDEvent, UINT uElapse) {

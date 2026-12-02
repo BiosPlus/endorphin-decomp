@@ -8,8 +8,16 @@
 // Recovered field layout for Array0x50:
 namespace lifted_layout {
 struct Array0x50_Fields {
-    // +0x4   uint8_t*                 begin  (evidence: 0x0069EC30)
-    // +0x8   uint8_t*                 end  (evidence: 0x0069EC30)
-    // +0xC   uint8_t*                 end_of_storage  (evidence: 0x0069EC30)
+    // +0x0   uint8_t[0x1C]            field_0x00  (evidence: 0x0069C150)
+    // +0x4   std::uint8_t*            begin  (evidence: 0x0069E880) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 begin  (evidence: 0x0069EB70, 0x0069EC30) // CONFLICT: multiple definitions at +0x4
+    // +0x8   std::uint8_t*            end  (evidence: 0x0069E880) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 end  (evidence: 0x0069EB70, 0x0069EC30) // CONFLICT: multiple definitions at +0x8
+    // +0xC   std::uint8_t*            capEnd  (evidence: 0x0069E880) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 end_of_storage  (evidence: 0x0069EC30) // CONFLICT: multiple definitions at +0xC
+    // +0x1C  uint8_t[0x10]            field_0x1C  (evidence: 0x0069C150)
+    // +0x2C  uint8_t[0x1C]            field_0x2C  (evidence: 0x0069C150)
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x0069C150)
+    // +0x4C  uint32_t                 field_0x4C  (evidence: 0x0069C150)
 };
 } // namespace lifted_layout

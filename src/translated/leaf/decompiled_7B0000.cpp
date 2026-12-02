@@ -37,7 +37,6 @@ static const uint8_t kTable_007B5224[16] = {
 namespace lift_007B8A48 {
 // @name dataTable_007B8A48
 // @summary 24-byte constant table of byte pairs (not executable code): nine {0x00,0x02} pairs followed by {0x01,0x02}, {0x01,0x01}, {0x01,0x02}.
-// @class none
 
 extern const unsigned char mem_007B8A48[24] = {
     0x00, 0x02, 0x00, 0x02, 0x00, 0x02, 0x00, 0x02, 0x00, 0x02,
@@ -85,7 +84,7 @@ void fn_007B0680(void* self, uint32_t a2) {
 namespace lift_007BDA20 {
 extern BYTE mem_007BDA50[];
 
-// @name sub_007BDA20
+// @name initCallbackSlots
 // @summary Stores the address of mem_007BDA50 into three pointer slots (+0x1A0, +0x1A8, +0x1B0) of self and returns 1.
 // @field self +0x1A0 DWORD slotA (pointer to mem_007BDA50)
 // @field self +0x1A8 DWORD slotB (pointer to mem_007BDA50)
@@ -101,7 +100,7 @@ int sub_007BDA20(BYTE* self) {
 
 // [0x007B7044]
 namespace lift_007B7044 {
-// @name sub_007B7044
+// @name accumulateValues
 // @summary Adds byte and dword values from ebx, ecx, and edx into memory and eax
 
 uint32_t sub_007B7044(uint32_t eax, uint32_t ebx, uint32_t ecx, uint32_t edx) {
@@ -164,8 +163,7 @@ void fn_007B2DF0(uint32_t head, uint32_t key, uint32_t* out) {
 
 // [0x007B2E20] sub_007B2E20 (48 bytes)
 namespace lift_007B2E20 {
-// @name UnknownClass::appendToList
-// @class UnknownClass
+// @name appendToList
 // @summary Stores value in the head slot if empty, otherwise appends it to the tail of the +0x10 linked list headed at +0x14.
 // @field UnknownClass +0x14 void* listHead
 // @field UnknownNode +0x10 void* next
@@ -189,8 +187,7 @@ void fn_007B2E20(void* self, void* value) {
 namespace lift_007BD640 {
 extern int ext_007BFDF0(void* arg);
 
-// @name UnknownClass::copyFieldsToSubobjectAndCheck
-// @class UnknownClass
+// @name SwitchCaseIndexTable_007B7084
 // @summary Copies two fields from self into the subobject at self->+0x1cc and returns 1 if ext_007BFDF0 yields 0, else 0.
 // @field UnknownClass +0x1cc void* field_0x1cc
 // @field UnknownClass +0x1d8 uint32_t field_0x1d8
@@ -274,8 +271,7 @@ void fn_007B8E30(void* self) {
 
 // [0x007BF4A0] sub_007BF4A0 (49 bytes)
 namespace lift_007BF4A0 {
-// @name Unknown::applyScaledDeltaToPair
-// @class Unknown
+// @name applyScaledDeltaToPair
 // @summary Adds scale * field_0x1D0 to field_0x1E0 and subtracts it from field_0x1E4; returns 1.
 // @field Unknown +0x1D0 int32_t field_0x1D0
 // @field Unknown +0x1E0 int32_t field_0x1E0
@@ -421,7 +417,7 @@ uint32_t fn_007BEDA0(void* self) {
 
 // [0x007BF2B0] sub_007BF2B0 (63 bytes)
 namespace lift_007BF2B0 {
-// @name Unknown::FillMinusOneTable
+// @name FillMinusOneTable
 // @summary Fills 1125 blocks of 8 dwords (stride 8, walking backward 0x40 per block) plus one trailing dword in a table at self->+0x5c+0x11940 with -1.
 // @field Unknown +0x5c void* field_0x5c
 void fn_007BF2B0(void* self) {
@@ -531,7 +527,7 @@ void fn_007B79F0(const char* str) {
 
 // [0x007B8968] sub_007B8968 (64 bytes)
 namespace lift_007B8968 {
-// @name sub_007B8968_table
+// @name staticFlagTable4x16
 // @summary Static 4x16 byte table (data, not code): each row is one 0 followed by fifteen 1s.
 
 namespace {
@@ -578,8 +574,7 @@ double fn_007BB100(int index) {
 
 // [0x007BE010]
 namespace lift_007BE010 {
-// @name Unknown::StoreRowByteCount
-// @class Unknown
+// @name StoreRowByteCount
 // @summary Computes the row byte count via one of two helpers chosen by flag bit 0x400 at +0x0c and stores it at +0x1cc; always returns 1.
 // @field Unknown +0x0c uint32_t field_0x0c
 // @field Unknown +0x1cc uint32_t field_0x1cc
@@ -605,8 +600,7 @@ uint32_t fn_007BE010(uint8_t* self) {
 
 // [0x007BBBE0]
 namespace lift_007BBBE0 {
-// @name UnknownClass::processRows
-// @class UnknownClass
+// @name processRows
 // @summary Walks a byte range in steps of one row size, calling the row callback stored at self+0x1a4 for each row; returns 1 if the range is fully consumed, 0 if a callback reports failure.
 // @field UnknownClass +0x1a4 void* field_0x1a4
 
@@ -631,8 +625,7 @@ uint32_t fn_007BBBE0(uint8_t* self, uint8_t* base, uint32_t remaining, uint32_t 
 
 // [0x007BBC30]
 namespace lift_007BBC30 {
-// @name Unknown::ForEachRow
-// @class Unknown
+// @name ForEachRow
 // @summary Steps through rows of ComputeRowByteCount bytes from cursor, calling the callback at +0x1a4 per row; returns 1 if all rows were consumed with the callback returning 0, else 0.
 // @field Unknown +0x1a4 void* field_0x1a4 (callback: uint32_t(void* self, uint32_t cursor, uint32_t rowBytes, uint32_t arg))
 
@@ -666,8 +659,7 @@ namespace lift_007BBB90 {
 // Known callee 0x007AF200: Unknown::ComputeRowByteCount (Returns byte count (bits rounded up to bytes) of a row from fields at +0x30/+0x40, optionally scaled by +0x4e when the mode at +0x72 equals 1; returns 0 if +0x34 or +0x30 is zero.)
 extern uint32_t ext_007AF200(const void* self);
 
-// @name Unknown::ForEachRow
-// @class Unknown
+// @name ForEachRow
 // @summary Walks a byte span in row-sized steps, invoking the callback at +0x1a0 per row; returns 1 if the span was fully consumed.
 // @field Unknown +0x1a0 RowFn callback
 uint32_t fn_007BBB90(void* self, uint32_t cursor, uint32_t remaining, uint32_t arg4) {
@@ -707,8 +699,7 @@ static inline void wr32(uintptr_t addr, uint32_t v) {
     std::memcpy(reinterpret_cast<void*>(addr), &v, sizeof v);
 }
 
-// @name Unknown::releaseHandleHolder
-// @class Unknown_Fields
+// @name releaseHandleHolder
 // @summary If self->+0x1CC holds a handle-holder, free its inner handle (+0x5C if +0x40 is set, else +0x64) and the holder itself, then clear the slot.
 // @field Unknown_Fields +0x1CC void* handleHolder (freed via GlobalFree, cleared to 0)
 // @field HandleHolder +0x40 uint32_t field_0x40 (selects which inner-handle slot is used when nonzero)
@@ -739,8 +730,7 @@ namespace lift_007BFCF0 {
 // a function pointer stored in the object at self+0x1CC (+0x20), so no ext_/mem_
 // declarations are needed.
 
-// @name Unknown::StoreWordOrForward_007BFCF0
-// @class Unknown
+// @name StoreWordOrForward_007BFCF0
 // @summary If a1 == 0x13D, store the 16-bit word at a2 into *(self+0x1CC), set bit 31 of self+0x1C and bit 3 of self+0x0C, and return 1; otherwise forward (self, a1, a2) to the function pointer at (*(self+0x1CC))+0x20 and return its result.
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1C uint32_t field_0x1C
@@ -767,7 +757,7 @@ int fn_007BFCF0(void* self, uint32_t a1, const void* a2) {
 
 // [0x007B6F5C] sub_007B6F5C (80 bytes)
 namespace lift_007B6F5C {
-// @name sub_007B6F5C_table
+// @name getFlagTable
 // @summary 80-byte constant data table (10 rows of 8 bytes: 00 01 01 01 01 01 01 01); not executable code
 // @field none
 //
@@ -1000,8 +990,7 @@ void fn_007B1E20(void* self, DWORD mode, DWORD flag) {
 
 // [0x007BFA10] sub_007BFA10 (84 bytes)
 namespace lift_007BFA10 {
-// @name Unknown::forEachChunk_007BFA10
-// @class Unknown
+// @name forEachChunk_007BFA10
 // @summary Calls the sub-object's begin hook; if it succeeds, feeds `count` bytes to its chunk callback in steps of the chunk size.
 // @field Unknown +0x1cc ptr field_0x1cc (sub-object: +0x08 int chunkSize, +0x0c chunk callback, +0x18 begin hook)
 int fn_007BFA10(void* a1, uint8_t* a2, int a3, void* a4, void* a5) {
@@ -1036,7 +1025,6 @@ namespace lift_007BEDE0 {
 extern void __cdecl ext_007BF2B0(void* self);
 
 // @name InitMinusOneTableState_007BEDE0
-// @class Unknown
 // @summary Initializes the state block at self->+0x1cc (rates/limits/counters), sets +0x58 from self->+0x1d8/+0x1dc, fills its -1 table via FillMinusOneTable, and returns 1.
 // @field Unknown +0x1cc void* subobject
 // @field Unknown +0x1d8 std::uint32_t field_0x1d8
@@ -1084,7 +1072,7 @@ namespace lift_007B2210 {
 // Known callee 0x006BA780: Unknown::InitAndReturnSelf (Zero-inits the object's fields, sets its vtable, and returns the same object pointer.)
 extern void* ext_006BA780(void* self);
 
-// @name Unknown::initAndReturnArg
+// @name initAndReturnArg
 // @summary Forwards its single stack argument to ext_006BA780 (Unknown::InitAndReturnSelf) and returns that callee's result (stdcall, 4 bytes of args).
 extern void* fn_007B2210(void* arg) {
     return ext_006BA780(arg);
@@ -1228,6 +1216,7 @@ extern void* ext_007AF5E0(void* a1, uint32_t a2);
 extern void ext_007AF620(uint32_t a1, uint32_t a2, uint32_t a3);
 
 // @name CheckKeyOrForwardToCallback
+// @class TIFFReadDirectoryEntryUniformDouble
 // @summary Returns 1 if a3 equals a2->field_0x04; otherwise looks up an entry for (a1, a2->field_0x00), forwards (a1->field_0x00, 0xAB1430, entry->field_0x10) to the callback, and returns 0.
 // @field Unknown +0x00 uint16_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -1273,14 +1262,13 @@ void __cdecl sub_007BF930(void* a1, int16_t* buf, int32_t byteCount) {
 
 // [0x007BBB40] sub_007BBB40 (70 bytes)
 namespace lift_007BBB40 {
-// @name sub_007BBB40
+// @name ForEachRow
 // @summary Auto-lifted identical-shape clone of 0x007BBB90 (Unknown::ForEachRow).
 namespace lift_007BBB90 {
 // Known callee 0x007AF200: Unknown::ComputeRowByteCount (Returns byte count (bits rounded up to bytes) of a row from fields at +0x30/+0x40, optionally scaled by +0x4e when the mode at +0x72 equals 1; returns 0 if +0x34 or +0x30 is zero.)
 extern uint32_t ext_00798840(const void* self);
 
-// @name Unknown::ForEachRow
-// @class Unknown
+// @name ForEachRow
 // @summary Walks a byte span in row-sized steps, invoking the callback at +0x1a0 per row; returns 1 if the span was fully consumed.
 // @field Unknown +0x1a0 RowFn callback
 uint32_t fn_007BBB40(void* self, uint32_t cursor, uint32_t remaining, uint32_t arg4) {
@@ -1439,7 +1427,7 @@ void fn_007BFC60(void* self, uint32_t a2, uint32_t a3, uint32_t a4) {
 
 // [0x007BF9C0]
 namespace lift_007BF9C0 {
-// @name sub_007BF9C0
+// @name validateAndInvoke
 // @summary Validates via vtable+0x10 and if non-zero invokes vtable+0x0c, returning 1 or 0
 // @field UnknownClass +0x1cc void** field_0x1cc
 int32_t sub_007BF9C0(void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
@@ -1566,8 +1554,7 @@ namespace lift_007BFD80 {
 // Known data: mem_0092525C holds the imported fprintf thunk pointer (MSVCR80.dll!fprintf).
 extern int mem_0092525C;
 
-// @name UnknownClass::debugDumpState
-// @class UnknownClass
+// @name debugDumpState
 // @summary If flag bit 31 is set, prints a debug line describing the object's level, then invokes an optional callback stored in the info block.
 // @field UnknownClass +0x1C uint32_t flags
 // @field UnknownClass +0x1CC UnknownDebugInfo* info
@@ -1609,8 +1596,7 @@ void fn_007BFD80(void* self_ptr, FILE* stream, void* arg) {
 
 // [0x007BA200] sub_007BA200 (112 bytes)
 namespace lift_007BA200 {
-// @name Unknown::BuildMaskedValueResult
-// @class Unknown
+// @name BuildMaskedValueResult
 // @summary Writes a 12-byte result record {u16 tag, u16 kind, u32 1, u32 value}; value is raw (kind 4) or masked and optionally shifted by a field of self (kind 3).
 // @field Unknown +0x150 uint16_t field_0x150 (compared against 0x4D4D)
 // @field Unknown +0x15C uint32_t field_0x15c (pointer; its +0xC dword is the shift count)
@@ -1644,8 +1630,7 @@ void fn_007BA200(void* self, uint16_t tag, void* out, uint32_t mask) {
 
 // [0x007B0FC0] sub_007B0FC0 (112 bytes)
 namespace lift_007B0FC0 {
-// @name Unknown::LookupMaskedValueFloat
-// @class Unknown
+// @name LookupMaskedValueFloat
 // @summary Looks up a shift/mask pair by 16-bit index and returns (masked) value bits as a float; uses shift only when a's format tag is 'MM' (0x4D4D).
 // @field Unknown +0x150 uint16_t format_tag
 // @field Unknown +0x15C uint32_t* shift_table
@@ -1677,8 +1662,7 @@ float fn_007B0FC0(void* a, void* b) {
 namespace lift_007B3120 {
 extern int mem_009251D8;
 
-// @name Unknown::FreeOwnedEntryArray
-// @class Unknown
+// @name FreeOwnedEntryArray
 // @summary Frees each entry's owned pointer (zeroing the entry's second dword), then frees the entry array and the header, and nulls the holder's header pointer.
 // @field Unknown +0x00 uint32_t count
 // @field Unknown +0x04 uint32_t entries
@@ -1717,7 +1701,7 @@ void fn_007B3120(void* self) {
 
 // [0x007B5074]
 namespace lift_007B5074 {
-// @name sub_007B5074
+// @name lookupTableData
 // @summary Data/lookup table at 0x007B5074 (100 bytes, not executable code)
 
 
@@ -1744,7 +1728,7 @@ void sub_007B5074() {
 
 // [0x007BC630] sub_007BC630 (106 bytes)
 namespace lift_007BC630 {
-// @name sub_007BC630
+// @name mapModeFieldsToStatusCode
 // @summary Maps three 16-bit type/mode fields (+0x28, +0x2a, +0x36) to a status code or -1
 // @field unknown +0x28 uint16_t field_0x28
 // @field unknown +0x2a uint16_t field_0x2a
@@ -1825,8 +1809,7 @@ namespace lift_007BF890 {
 // Known callee 0x007AF010: swapBytePairsInBuffer (Swaps the two bytes of each 16-bit pair in a buffer, for `count` pairs (cdecl, args: buffer, count).)
 extern void ext_007AF010(uint8_t* buffer, uint32_t count);
 
-// @name Unknown::AccumulateStridedWords
-// @class Unknown
+// @name AccumulateStridedWords
 // @summary Byte-swaps n = a/2 16-bit words via ext_007AF010, then runs a stride-d prefix accumulation (buf[k+d] += buf[k]) where d = *(self->+0x1CC)->+4.
 // @field Unknown +0x1CC void* field_0x1cc
 void fn_007BF890(void* self, uint8_t* buffer, int32_t a) {
@@ -1865,7 +1848,7 @@ void fn_007BF890(void* self, uint8_t* buffer, int32_t a) {
 
 // [0x007B5158]
 namespace lift_007B5158 {
-// @name sub_007B5158
+// @name jumpTableData
 // @summary Data table misidentified as code (no return instruction)
 
 
@@ -1919,8 +1902,7 @@ extern void* ext_006B9D10(void* self);
 // Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (If the argument's type tag check passes, copies its getter values into this object's allocator; otherwise calls sub_006B9920 on this. Returns this.)
 extern void* ext_006B9E60(void* self, void* arg);
 
-// @name Unknown::initFromArgAndFlag_007B2090
-// @class Unknown
+// @name initFromArgAndFlag_007B2090
 // @summary Initializes this object via ext_006B9D10, runs ext_006B9E60 with the first argument, then stores the low byte of the second argument at +0x4C; returns this.
 // @field Unknown +0x4C uint8_t field_0x4C
 void* fn_007B2090(void* self, void* arg, uint32_t flag) {
@@ -1989,7 +1971,7 @@ namespace lift_007B2430 {
 extern void ext_007AA510(uint32_t idx);
 extern int mem_00B61219;
 
-// @name fn_007B2430
+// @name boundedStrnlen
 // @summary Bounded NUL-terminated string scan: returns index of first NUL within maxlen+1 bytes, reporting errors via ext_007AA510 on NULL input or unterminated string.
 // @field none
 int fn_007B2430(uint32_t ptrValue, int maxlen) {
@@ -2029,7 +2011,7 @@ int fn_007B2430(uint32_t ptrValue, int maxlen) {
 
 // [0x007B78D0]
 namespace lift_007B78D0 {
-// @name sub_007B78D0
+// @name writeUInt32ToStream
 // @summary Copies its uint32 argument into a local, fetches a FILE* via ext_0079EBE0, fwrite()s the local (4 bytes) to it, and reports 0x11 via ext_007AA510 on short write.
 
 extern int32_t ext_0079EBE0(void);
@@ -2220,7 +2202,7 @@ static uint32_t search_tree(uint32_t node, uint32_t key) {
     return 0;
 }
 
-// @name sub_007B2D80
+// @name searchKeyTree
 // @summary Searches the key tree rooted at root for key and stores the matching node address (0 if not found) into *out; with out==NULL it first reports idx 2 via ext_007AA510 and only proceeds if mem_00B61219 is set.
 // @field TreeNode +0x00 uint32_t key
 // @field TreeNode +0x10 uint32_t next_sibling (VA, 0 = end)
@@ -2365,7 +2347,7 @@ extern int mem_00925208;
 extern int mem_009252B4;
 extern int mem_00B61219;
 
-// @name fn_007BB140
+// @name call_thunk_MSVCR80__ftol
 // @summary Maps a double x to an int: 1023 for x >= 15.742, 0 for x <= 0.00024283 (or NaN); otherwise
 //          64*(log2(x)+12), truncated, optionally jittered by rand()/32768 - 0.5 when y != 0.
 // Original asm calls:
@@ -2405,7 +2387,7 @@ int32_t fn_007BB140(double x, uint32_t y) {
 
 // [0x007B7D90]
 namespace lift_007B7D90 {
-// @name fn_007B7D90
+// @name writeThreeUInt32s
 // @summary Writes the three uint32 values at arg+0x0, +0x4, +0x8 via ext_007B78D0, gated by two global byte flags.
 // @field Args +0x00 uint32_t field_0x00 (first value, passed to ext_007B78D0)
 // @field Args +0x04 uint32_t field_0x04 (second value, passed to ext_007B78D0)
@@ -2486,7 +2468,6 @@ extern unsigned char mem_00B61218;
 extern unsigned char mem_00B61219;
 
 // @name ReadVector3FromStream
-// @class (none)
 // @summary Fills a 3-float vector at out with three values read from the stream; the seeded dword defaults are stored first, and Y/Z are only read when the global gating flags allow it.
 // @field Vector3 +0x00 float x
 // @field Vector3 +0x04 float y
@@ -2559,7 +2540,7 @@ void fn_007B7AF0(char** out, uint32_t n) {
 
 // [0x007B7BA0] sub_007B7BA0 (176 bytes)
 namespace lift_007B7BA0 {
-// @name sub_007B7BA0
+// @name fillAndDupString
 // @summary Auto-lifted identical-shape clone of 0x007B7AF0 (fillAndDupString).
 namespace lift_007B7AF0 {
 // Known callee 0x007B7A90: FillFlagBytesUntilZero (Fills buf[0..n] with ext_007B7750() results until a zero byte is produced (or n bytes are written); buf[0] is cleared first. If all n bytes are nonzero and mem_00B61218/mem_00B61219 gating allows, calls fn_007AA510(13).)
@@ -2634,13 +2615,13 @@ void fn_007BCFF0(void* self, void* src, int32_t count) {
 
 // [0x007BD160] sub_007BD160 (58 bytes)
 namespace lift_007BD160 {
-// @name sub_007BD160
+// @name fillCallResults
 // @summary Auto-lifted identical-shape clone of 0x007BCFF0 (fillCallResults_007BCFF0).
 namespace lift_007BCFF0 {
 // Known callee 0x007BB700: sub_007BB700 (240B, cdecl, two stack arguments; returns a dword; semantics not yet identified).
 extern int32_t ext_007BB8E0(void* elem, int32_t value);
 
-// @name fillCallResults_007BCFF0
+// @name fillCallResults
 // @summary Cdecl loop: for i in [0,count), stores ext_007BB700(src + i*12, self->+0x04) into the dword array at self->+0x0C.
 // @field self +0x04 int32_t field_0x04
 // @field self +0x0C uint32_t field_0x0C
@@ -2739,7 +2720,7 @@ void fn_007B25C0(uint32_t count, void** out, const void* recordsA, uint32_t flag
 
 // [0x007B2690] sub_007B2690 (208 bytes)
 namespace lift_007B2690 {
-// @name sub_007B2690
+// @name AllocRecordTable
 // @summary Auto-lifted identical-shape clone of 0x007B25C0 (AllocRecordTable_007B25C0).
 namespace lift_007B25C0 {
 // Known callee 0x007B2C20: AllocBlock1C_CacheOnNull (If *slot is unset, allocates a 0x1C-byte block into it, zeroes the leading dwords and seeds two flag bytes from 0x009996FC; caches index 2 or 1 via ext_007AA510 when slot is NULL, gated by byte 0x00B61219.)
@@ -2752,7 +2733,7 @@ extern void* ext_007B3380(void** out);
 // Portable port calls std::malloc; the slot is only referenced for traceability.
 extern int mem_00925208;
 
-// @name AllocRecordTable_007B25C0
+// @name AllocRecordTable
 // @summary Validates args, allocates an object via 0x007B3380, and clones two source arrays into fresh heap buffers (28*count and 12*count bytes), then runs 0x007B2E50 on the second source.
 // @field Object +0x00 uint16_t flag16
 // @field Object +0x04 uint32_t field_0x04
@@ -2867,8 +2848,7 @@ extern const double mem_00999B50;
 extern const double mem_00999B60;
 extern const double mem_00993828;
 
-// @name Unknown::packBytePairsToWords_007BC360
-// @class Unknown
+// @name packBytePairsToWords_007BC360
 // @summary For each uint32 in a source array: writes (src>>16) as u16, then two u16 values from the low two bytes, each ((b+0.5)/410)*32768 truncated toward zero.
 // @field Unknown +0x0c uint32_t* srcData
 void fn_007BC360(void* self, uint16_t* out, int32_t count) {
@@ -2900,8 +2880,7 @@ extern void ext_0079B140(...);
 // Known callee 0x007BC4F0: ClassifyKey (descriptive; packs three WORD fields into a 0x..-style key and maps it to a result code) (Packs WORD fields +0x28, +0x36, +0x2a into key=(a<<6)|(b<<3)|c, then maps key to 3/1/0/-1.)
 extern int32_t ext_007BC4F0(void* self);
 
-// @name Unknown::classifyAndAllocateBuffer
-// @class Unknown
+// @name classifyAndAllocateBuffer
 // @summary Lazily classifies the key at this+0x18 into the slot pointed to by this+0x1cc, selects a mode (4/2/1) from the slot state, and allocates a 2-byte-per-element buffer of count*elemSize bytes; returns 1 on success, 0 otherwise (after calling the optional hook on failure).
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x1cc void* slot
@@ -2954,7 +2933,6 @@ extern const char mem_00AB25C8[];
 extern const char mem_00AB2580[];
 
 // @name ConfigureRowDecoder
-// @class UnknownClass
 // @summary Validates the row's sample mode at +0x1cc->+0x00 and fills the output record (+0x04 multiplier, +0x08 row byte size); reports bad modes via the hook and returns 0, else returns 1.
 // @field UnknownClass +0x00 uint32_t field_0x00
 // @field UnknownClass +0x0c uint32_t field_0x0c
@@ -3017,7 +2995,7 @@ extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
 // @name AllocNodeAndInsert_007B2570
-// @class Unknown
+// @class Scene3ds
 // @summary Allocates a 0x1C-byte node via AllocBlock1C_CacheOnNull, stores value in its first dword, inserts it into the sorted list at list; returns the node, or NULL when the gate globals reject the call.
 // @field Unknown +0x00 uint32_t field_0x00
 void* fn_007B2570(uint32_t value, void* list) {
@@ -3041,8 +3019,7 @@ namespace lift_007BF6D0 {
 // Known callee 0x007BF630: ConfigureRowDecoder (Validates the row's sample mode at +0x1cc->+0x00 and fills the output record (+0x04 multiplier, +0x08 row byte size); reports bad modes via the hook and returns 0, else returns 1.)
 extern uint32_t ext_007BF630(void* self);
 
-// @name Unknown::bindRowSampleMode_007BF6D0
-// @class Unknown
+// @name bindRowSampleMode_007BF6D0
 // @summary Calls the sub-object's vtable check at +0x2c, validates the row via ConfigureRowDecoder, then selects the sub-object's mode handler (0x8 or 0x10 pointer) and swaps the row's +0x1a4/+0x1ac/+0x1b4 handler slots.
 // @field Unknown +0x1a4 uint32_t field_0x1a4
 // @field Unknown +0x1ac uint32_t field_0x1ac
@@ -3095,8 +3072,7 @@ extern void* ext_007B2570(uint32_t value, void* list);
 // Known callee 0x007B2DF0: ListFindFirstByKey (Walks a singly linked list from head and stores the first node whose dword key matches, or 0 if none.)
 extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
 
-// @name Unknown::findOrAllocByKey_007B2B10
-// @class Unknown
+// @name findOrAllocByKey_007B2B10
 // @summary Looks up the node with key 0xB000 in the list headed at self+0x14; if none is found, allocates and inserts a new node with that value; the result is stored through out.
 // @field Unknown +0x14 uint32_t listHead
 void fn_007B2B10(void* self, uint32_t* out) {
@@ -3119,8 +3095,7 @@ extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* el
 extern void* __thiscall ext_007B2090(void* self, void* arg, uint32_t flag);
 extern uint8_t __thiscall ext_007B2210(void* self, void* arg);
 
-// @name Unknown::addIfAbsent_007B2340
-// @class Unknown
+// @name addIfAbsent_007B2340
 // @summary Searches the dynamic array at +0x8 for an element matching arg; if none matches, allocates a 0x50-byte object, initializes it with (arg, flag), and appends it.
 // @field Unknown +0x08 int32_t count
 // @field Unknown +0x18 void** items
@@ -3362,8 +3337,7 @@ extern void ext_006A5C5C(void* ptr);
 extern void ext_00783AF0(void* self);
 extern int mem_009994DC;
 
-// @name Unknown::releaseSubobjects
-// @class Unknown
+// @name releaseSubobjects
 // @summary Stamps the vtable, passes the +0x4 handle to thunk ext_006A5C5C, then for each non-null child at +0x8/+0xC/+0x10/+0x14 runs releaseEntryGuarded and passes the child to thunk ext_006A5C5C.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -3404,8 +3378,7 @@ extern void ext_006D2250(void* self);
 // thiscall: this (child) in ecx.
 extern void ext_007B1EC0(void* self);
 
-// @name Unknown::releasePointerArray_007B1FC0
-// @class Unknown
+// @name releasePointerArray_007B1FC0
 // @summary Walks the pointer array at +0x10 backwards (count at +0x00), releasing each non-null entry, then calls ResetAndFreeBuffer156 and thunk 0x006D2160 on this.
 // @field Unknown +0x00 int32_t count
 // @field Unknown +0x10 void** entries
@@ -3439,8 +3412,7 @@ extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
 // Known callee 0x0079AF40: AllocGlobalMemory (Calls KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) through the IAT slot and returns the HGLOBAL. Cdecl caller cleans up the argument.)
 extern uint32_t ext_0079AF40(uint32_t size);
 
-// @name Unknown::initBufferState_007BC550
-// @class Unknown
+// @name initBufferState_007BC550
 // @summary If mode word +0x72 is 1, lazily resolves the state word at *(+0x1cc) via sub_007BC630, picks an element-size code from the state (0..3, else dispatch-error), and allocates count*4 bytes via GlobalAlloc; returns 1 on success, 0 otherwise (after calling the optional hook on error paths).
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x24 int32_t field_0x24
@@ -4239,8 +4211,7 @@ extern void ext_007AA510(uint32_t idx);
 extern uint8_t mem_00B61219;
 extern int mem_009251D8;
 
-// @name Unknown::FreePointerArray
-// @class Unknown
+// @name FreePointerArray
 // @summary Frees each non-null pointer in the header's pointer array, frees the array and header, and nulls the holder's header pointer.
 // @field Unknown +0x04 uint32_t count
 // @field Unknown +0x08 uint32_t entries
@@ -4369,7 +4340,7 @@ extern void fn_007B7CE0(uint16_t arg1, uint32_t arg2) {
 
 // [0x007B7EB0]
 namespace lift_007B7EB0 {
-// @name fn_007B7EB0
+// @name call_writeWordToStream
 // @summary Writes the four uint16 values at arg+0x0, +0x2, +0x4, +0x6 via ext_007B7790, gated by two global byte flags.
 // @field Args +0x00 uint16_t field_0x00
 // @field Args +0x02 uint16_t field_0x02
@@ -4673,7 +4644,7 @@ int32_t fn_007BD4E0(void* self) {
 
 // [0x007B4F10]
 namespace lift_007B4F10 {
-// @name sub_007B4F10
+// @name misidentifiedDataTable1
 // @summary Data table misidentified as code (no return instruction)
 
 void sub_007B4F10() {
@@ -4684,7 +4655,7 @@ void sub_007B4F10() {
 
 // [0x007B8860]
 namespace lift_007B8860 {
-// @name sub_007B8860
+// @name misidentifiedDataTable2
 // @summary Data table misidentified as code (no return instruction)
 
 void sub_007B8860() {
@@ -4703,8 +4674,7 @@ extern void ext_00798FF0(void* self, uint32_t a2, uint32_t a3);
 extern uint32_t ext_007AF2F0(const void* self);
 extern uint32_t ext_00798840(uint8_t* self);
 
-// @name UnknownClass::setImageFormatOrCompression
-// @class UnknownClass
+// @name setImageFormatOrCompression
 // @summary Handles property commands 0x10018 (pixel format) and 0x10019 (compression), forwarding other commands to a vtable callback.
 // @field UnknownClass +0x00 uint32_t field_0x00
 // @field UnknownClass +0x188 uint32_t imageByteSize
@@ -4962,8 +4932,7 @@ extern uint32_t fn_007BF1D0(void* a1) {
 
 // [0x007BF760] sub_007BF760 (274 bytes)
 namespace lift_007BF760 {
-// @name Unknown::stridedRunningSum_007BF760
-// @class Unknown
+// @name stridedRunningSum_007BF760
 // @summary In-place byte running sum at stride k (k = *(int*)(*(self+0x1cc)+4)): buf[j] += buf[j-k] for j in [k, k+ceil((n-k)/k)*k), no-op when n <= k.
 // @field Unknown +0x1cc void* field_0x1cc
 void fn_007BF760(void* self, int8_t* buf, int n) {
@@ -5706,7 +5675,6 @@ static inline bool shouldAbort() {
 }
 
 // @name writeMaskedRecordToStream
-// @class Unknown
 // @summary Writes the uint32 at +0x00 and uint16 at +0x04 unconditionally, then for each flag bit in +0x04 that is set (0x0001, 0x0002, 0x0004, 0x0008, 0x0010) writes the matching uint32 field (+0x08, +0x0C, +0x10, +0x14, +0x18) via ext_007B78D0. Aborts early when the stream-error flags indicate failure.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint16_t field_0x04
@@ -5866,7 +5834,6 @@ namespace lift_007BCF90 {
 extern uint16_t ext_007BAE90(double x, int32_t n);
 
 // @name ConvertFloatsToScaledWords_007BCF90
-// @class <ClassName> (optional)
 // @summary For each of count floats read from src, computes a 16-bit scaled log value via ext_007BAE90 (using the flag at self+0x04) and stores it sequentially into the buffer at self+0x0C.
 // @field <ClassName> +0x04 int32_t flag
 // @field <ClassName> +0x0C uint16_t* outBuffer
@@ -5891,8 +5858,7 @@ extern int32_t ext_007BC550(void* self);
 // Known callee 0x007BC450: Unknown::classifyAndAllocateBuffer
 extern int32_t ext_007BC450(void* self);
 
-// @name Unknown::selectBufferModeAndDispatch_007BBC80
-// @class Unknown
+// @name selectBufferModeAndDispatch_007BBC80
 // @summary Dispatches on the mode word at +0x46 (0x804C: classify+allocate, 0x804D: init buffer state, else: forward to hook) and stores per-slot handler pointers into the slot at +0x1cc.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x44 uint16_t field_0x44
@@ -6099,8 +6065,7 @@ extern void sub_007BC400(void* self, unsigned char* dst, int count)
 
 // [0x007BFA70] sub_007BFA70 (328 bytes)
 namespace lift_007BFA70 {
-// @name Unknown::stridedByteDifferenceInPlace_007BFA70
-// @class Unknown
+// @name stridedByteDifferenceInPlace_007BFA70
 // @summary In-place stride-k byte differencing: buf[i] -= buf[i-k] using original values for i in [k, n), where k = *(this->+0x1cc)+4; returns immediately if n <= k.
 // @field Unknown +0x1cc uint32_t field_0x1cc (32-bit pointer to a struct whose +0x4 dword is the stride k)
 void fn_007BFA70(void* self, int8_t* buf, int32_t n) {
@@ -6151,8 +6116,7 @@ extern uint32_t ext_0079AFE0(void* dst, uint32_t val, uint32_t size);
 extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, ...);
 extern int mem_00AB1FEC;
 
-// @name Unknown::decodeL16Rle_007BBDC0
-// @class Unknown
+// @name decodeL16Rle_007BBDC0
 // @summary Two-pass (high byte, then low byte) RLE/literal decoder that ORs 16-bit L16 samples into a row buffer; on short data logs via hook and returns 0.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x164 int32_t row_index
@@ -6261,8 +6225,7 @@ extern uint32_t ext_0079AFE0(void* dst, uint32_t val, uint32_t size);
 extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, ...);
 extern int mem_00AB2064;
 
-// @name Unknown::decodeL16Rle_007BBFD0
-// @class Unknown
+// @name decodeL16Rle_007BBFD0
 // @summary Four-pass (bytes 3..0, shift 24..0) literal/RLE decoder that ORs 8-bit samples into a 32-bit row buffer; on short data logs via hook and returns 0.
 // @field Unknown +0x164 int32_t row_index
 // @field Unknown +0x1CC uint32_t decoder_state
@@ -6364,8 +6327,7 @@ extern void ext_00798FF0(void* self, uint32_t arg1, uint32_t arg2);
 // Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
 extern uint32_t ext_0079AF50(void* hMem);
 
-// @name Unknown::rebuildBlockTables_007B17C0
-// @class Unknown
+// @name rebuildBlockTables_007B17C0
 // @summary Splits a byte total into fixed-size chunks and rebuilds the size/offset tables stored at +0xd0/+0xd4, freeing the previous tables.
 // @field Unknown +0x50 uint32_t field_0x50
 // @field Unknown +0xc8 uint32_t field_0xc8
@@ -6453,7 +6415,6 @@ extern double mem_00993828;  // 0.5
 extern void* mem_009252B4;   // MSVCR80!rand    (IAT slot)
 
 // @name packInt16TriplesToDwords
-// @class Unknown
 // @summary Packs 6-byte (3 x int16) records into dwords; if S+0x04 is nonzero, channels are dithered with rand().
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x0c uint32_t* field_0x0c
@@ -6592,8 +6553,7 @@ uint32_t ext_0079AF50(uint32_t hMem);
     uint32_t ext_00798840(uint8_t* self);
     extern uint32_t mem_009993C8[];
 
-// @name UnknownClass::computeStripByteCounts
-// @class UnknownClass
+// @name computeStripByteCounts
 // @summary Allocates and populates strip/tile byte counts for an image, either from row byte size or remaining stream size.
 // @field UnknownClass +0x18 uint32_t flags
 // @field UnknownClass +0x28 uint32_t imageHeight
@@ -6789,8 +6749,7 @@ extern int32_t ext_007BC550(void* self);
 // Known callee 0x007BC450: Unknown::classifyAndAllocateBuffer
 extern int32_t ext_007BC450(void* self);
 
-// @name Unknown::selectBufferModeAndDispatch_007BC6B0
-// @class Unknown
+// @name selectBufferModeAndDispatch_007BC6B0
 // @summary Dispatches on the mode word at +0x46 (0x804C: classify+allocate, 0x804D: init buffer state, else: forward to hook) and stores per-slot handler pointers into the slot at +0x1cc.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x44 uint16_t field_0x44
@@ -7479,8 +7438,7 @@ exit_block:
 
 // [0x007BDC20]
 namespace lift_007BDC20 {
-// @name Unknown::decodeRunsUntilCount_007BDC20
-// @class Unknown
+// @name decodeRunsUntilCount_007BDC20
 // @summary Repeatedly calls the nibble-stream decoder with the per-call limit at self+0x24, advancing dst by self+0x1d0 per step until count is exhausted; returns 0 if the decoder fails.
 // @field Unknown +0x24 uint32_t field_0x24 (per-call limit passed to decoder)
 // @field Unknown +0x1d0 int32_t field_0x1d0 (per-step dst advance and count decrement)
@@ -7708,8 +7666,7 @@ namespace lift_007BCCA0 {
 // Known callee 0x0079B850: flushStreamBuffer (Flushes the stream write buffer, optionally applying byte lookup encoding, and resets buffer state.)
 extern uint32_t ext_0079B850(void* a1);
 
-// @name Unknown::encodeBitPlaneRle_007BCCA0
-// @class Unknown
+// @name encodeBitPlaneRle_007BCCA0
 // @summary Encodes a dword array into the stream buffer one byte-plane at a time (shifts 24/16/8/0), emitting RLE runs of >=4 equal masked values and literal chunks; flushes via 0x0079B850 when the buffer runs low and returns 0xFFFFFFFF if that flush fails.
 // @field Unknown +0x1cc void* encodeParams
 // @field Unknown +0x1dc int32_t bufLimit
@@ -7858,8 +7815,7 @@ namespace lift_007BC8B0 {
 // Known callee 0x0079B850: flushStreamBuffer (Flushes the stream write buffer, optionally applying byte lookup encoding, and resets buffer state.)
 extern uint32_t ext_0079B850(void* a1);
 
-// @name Unknown::encodeWordBitPlaneRle_007BC8B0
-// @class Unknown
+// @name encodeWordBitPlaneRle_007BC8B0
 // @summary Encodes a 16-bit word array into the stream buffer as two byte planes (high byte, then low byte), emitting RLE runs of 4..129 equal masked values (header = runLen+126), short equal pairs/triples as run headers, and literal chunks of up to 127; flushes via 0x0079B850 when the buffer runs low and returns 0xFFFFFFFF if that flush fails.
 // @field Unknown +0x1cc void* encodeParams
 // @field Unknown +0x1dc int32_t bufLimit
@@ -8001,8 +7957,7 @@ uint32_t fn_007BC8B0(void* a1, void* a2, int32_t a3) {
 
 // [0x007BEA30] sub_007BEA30 (879 bytes)
 namespace lift_007BEA30 {
-// @name Unknown::lzwDecodeToBuffer_007BEA30
-// @class Unknown
+// @name lzwDecodeToBuffer_007BEA30
 // @summary GIF-style LZW decoder: emits up to count bytes into dst from a 9..12-bit code stream at self+0x1E0 using the table at ctx+0x64; resumes skipped output from ctx+0x48; returns 1 on completion, or 0 after calling the optional hook when input ran out early.
 // @field Unknown +0x00 DWORD field_0x00
 // @field Unknown +0x164 DWORD field_0x164
@@ -8295,8 +8250,7 @@ static inline void lift_put8(uint32_t& cursor, uint8_t v) {
     cursor += 1;
 }
 
-// @name Unknown::lzwEncodeChunk_007BEE40
-// @class Unknown
+// @name lzwEncodeChunk_007BEE40
 // @summary LZW-style encoder: packs variable-width dictionary codes from src into the stream output buffer via a 9001-entry hash table, resets the dictionary at code 0xffe, and flushes the stream when the output cursor passes the limit.
 // @field Unknown +0x1cc uint32_t field_0x1cc
 // @field Unknown +0x1d8 uint32_t field_0x1d8
@@ -8489,8 +8443,7 @@ uint32_t fn_007BEE40(void* self, const uint8_t* src, int32_t count) {
 
 // [0x007BE660] sub_007BE660 (944 bytes)
 namespace lift_007BE660 {
-// @name Unknown::lzwDecodeToBuffer_007BE660
-// @class Unknown
+// @name lzwDecodeToBuffer_007BE660
 // @summary GIF-style LZW decoder: emits up to count bytes into dst from a 9..12-bit code stream at self+0x1E0 using the table at ctx+0x64; resumes skipped output from ctx+0x48; returns 1 on completion, or 0 after calling the optional hook when input ran out early.
 // @field Unknown +0x00 DWORD field_0x00
 // @field Unknown +0x164 DWORD field_0x164
@@ -10802,6 +10755,7 @@ extern void ext_007B2E50(void* list, void* node);
 extern void ext_007B2BD0(void* list, const char* name);
 
 // @name insert3dsNodeB010
+// @class Scene3ds
 // @summary Allocates a 0xB010 3DS chunk node, initializes its data fields, inserts it into a sorted list, and adds a 0x80F0 child chunk.
 void fn_007B24C0(const char* name, uint16_t field4, uint16_t field6, const char* childName, void* list) {
     void* node = nullptr;
@@ -13933,8 +13887,7 @@ extern void ext_007A9950(void* self);
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
-// @name Unknown::Count3dsNodesByType
-// @class Unknown
+// @name Count3dsNodesByType
 // @summary Builds the 3DS object table and counts entries whose node type matches the given value.
 // @field Unknown +0x10 void* objectTable
 uint32_t fn_007B2A10(void* self, uint32_t nodeType) {
@@ -13965,7 +13918,7 @@ uint32_t fn_007B2A10(void* self, uint32_t nodeType) {
 
 // [0x007BD7A0]
 namespace lift_007BD7A0 {
-// @name sub_007BD7A0
+// @name call_deflateReset
 // @summary Copies two 32-bit fields into a sub-object, invokes ext_007C19A0 on an interior pointer, and returns 1 if it returned 0.
 // @field Arg0 +0x1CC uint8_t* field_0x1CC
 // @field Arg0 +0x1D8 uint32_t field_0x1D8
@@ -14046,8 +13999,7 @@ extern void fn_007B27D0(uint32_t* db, const char* name, uint32_t tag, uint32_t* 
 
 // [0x007B2A60]
 namespace lift_007B2A60 {
-// @name Unknown::Collect3dsNodeNamesByType
-// @class Unknown
+// @name Collect3dsNodeNamesByType
 // @summary Builds the 3DS object table and collects duplicated names of nodes matching the given type into a PtrArray.
 // @field Unknown +0x10 void* field_0x10
 

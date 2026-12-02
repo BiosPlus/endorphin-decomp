@@ -8,6 +8,15 @@
 // Recovered field layout for GlRenderer:
 namespace lifted_layout {
 struct GlRenderer_Fields {
+    // +0x0   DWORD vtable0 (set to    0x00956FDC)  (evidence: 0x0054EE80) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vptr  (evidence: 0x0054EF50) // CONFLICT: multiple definitions at +0x0
+    // +0x4   DWORD                    field_0x04  (evidence: 0x0054EF50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   DWORD field_0x04 (zeroed; start of the block vector at this+0x04)  (evidence: 0x0054EE80) // CONFLICT: multiple definitions at +0x4
+    // +0x8   DWORD field_0x08         (zeroed)  (evidence: 0x0054EE80) // CONFLICT: multiple definitions at +0x8
+    // +0x8   DWORD                    field_0x08  (evidence: 0x0054EF50) // CONFLICT: multiple definitions at +0x8
+    // +0xC   DWORD field_0x0c         (zeroed)  (evidence: 0x0054EE80) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0c  (evidence: 0x0054EF50) // CONFLICT: multiple definitions at +0xC
+    // +0x20  void*                    vptr_0x20  (evidence: 0x0054EF50)
     // +0x300 uint8_t[4]               field_0x300  (evidence: 0x00535700)
     // +0x4B4 void*                    field_0x4B4  (evidence: 0x00535700)
 };

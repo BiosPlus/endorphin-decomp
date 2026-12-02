@@ -8,6 +8,10 @@
 // Recovered field layout for MaterialExporter:
 namespace lifted_layout {
 struct MaterialExporter_Fields {
+    // +0x60  char[0x4c]               field_0x60  (evidence: 0x00765E20)
     // +0xB0  void*                    file  (evidence: 0x00765AE0)
+    // +0xB4  char[0x4c]               field_0xb4  (evidence: 0x00765E20)
+    // +0x160 DWORD                    field_0x160  (evidence: 0x00702700)
+    // +0x268 DWORD                    field_0x268  (evidence: 0x00702700)
 };
 } // namespace lifted_layout

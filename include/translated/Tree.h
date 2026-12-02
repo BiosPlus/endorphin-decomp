@@ -8,11 +8,25 @@
 // Recovered field layout for Tree:
 namespace lifted_layout {
 struct Tree_Fields {
+    // +0x0   std::string              field_0x00  (evidence: 0x004757F0, 0x00475900, 0x00668090) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    next  (evidence: 0x0048A8F0) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    _Myhead  (evidence: 0x004750C0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    currentNode  (evidence: 0x0048A8F0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x004EC2C0, 0x0053FB40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 head  (evidence: 0x0042C770, 0x005DF840) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    head  (evidence: 0x00402730, 0x004028E0, 0x004205B0, 0x0045E510, 0x00472730, 0x00476360, 0x00487C00, 0x0048AC00, 0x004EFF80, 0x0052A230, 0x0055C490, 0x0059B290, 0x005A4640, 0x005A6220, 0x005AD010, 0x00641960, 0x00668B60, 0x00668D10) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    root  (evidence: 0x00402500) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void*                    child  (evidence: 0x0048A8F0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   DWORD                    field_0x08  (evidence: 0x0053FB40) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x004EC2C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x00402730, 0x004028E0, 0x0048AC00, 0x005A4640) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 size  (evidence: 0x0042C770, 0x004EFF80, 0x005A6220, 0x005DF840) // CONFLICT: multiple definitions at +0x8
+    // +0xC   void*                    stringStorage  (evidence: 0x0048A8F0)
+    // +0x1C  std::vector<std::string> field_0x1C  (evidence: 0x00475900) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void*                    field_0x1C  (evidence: 0x00668090) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  StringArray              field_0x1c  (evidence: 0x004757F0) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  Unknown                  field_0x20  (evidence: 0x00668090)
+    // +0x68  uint8_t                  allocFlag  (evidence: 0x0048A8F0)
+    // +0x69  uint8_t                  doneFlag  (evidence: 0x0048A8F0)
 };
 } // namespace lifted_layout

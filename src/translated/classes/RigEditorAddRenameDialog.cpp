@@ -31,8 +31,8 @@ extern int mem_0093A0CC;
 extern int mem_0093A0C8;
 extern int mem_0093A0C4;
 
-// @name descriptiveName_0040CCC0
-// @class Unknown
+// @name RigEditorAddRenameDialog::vfunc_89
+// @class RigEditorAddRenameDialog
 // @summary If p is non-null and dynamic-casts to one of three RTTI types, prime a1 (MFC80 call + two vfunc calls with "MOV") and return [self+0x7c+4]; otherwise prime a1 with "bfu" and return [self+0x74+4]. Returns 0 if the selected pointer is null.
 // @field Unknown +0x78 uint32_t field_0x78
 // @field Unknown +0x80 uint32_t field_0x80

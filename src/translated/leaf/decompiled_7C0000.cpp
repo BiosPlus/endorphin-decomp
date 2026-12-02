@@ -25,7 +25,7 @@ void fn_007C97A0(void* self, uint32_t value) {
 
 // [0x007C9930]
 namespace lift_007C9930 {
-// @name Unknown::CallHelperThenDispatchAt15C
+// @name CallHelperThenDispatchAt15C
 // @summary Calls ext_007C98C0 on the argument, then calls the indirect target in mem_00AB28C8 with (this+0x40+0x15C, this, this).
 // @field Unknown +0x40 DWORD field_0x40
 
@@ -46,8 +46,7 @@ namespace lift_007C9370 {
 // Known callee 0x007CA120: sub_007CA120 (121 bytes), cdecl, 4 stack args.
 extern uint32_t ext_007CA120(void* a0, void* a1, uint32_t a2, uint32_t a3);
 
-// @name Unknown::forwardWithSubobject
-// @class Unknown
+// @name forwardWithSubobject
 // @summary Calls ext_007CA120 with this->+0x98 as first argument, this+0x12C as second, 0 as third, and arg2 as fourth; returns its result.
 // @field Unknown +0x98 void* field_0x98
 // @field Unknown +0x12C void* field_0x12C
@@ -64,8 +63,7 @@ namespace lift_007C5950 {
 // The CRT helper takes its operand and returns its result on the x87 stack; modelled here as float in/out.
 extern float ext_006A7256(float x);
 
-// @name Unknown::doubleAcosOfField1B0
-// @class Unknown
+// @name doubleAcosOfField1B0
 // @summary Returns 2 * acos(field at +0x1B0), with float rounding at each intermediate step.
 // @field Unknown +0x1B0 float field_0x1B0
 float fn_007C5950(void* self) {
@@ -120,7 +118,7 @@ void sub_007C62B0(uintptr_t obj, float a1, float a2, float a3) {
 
 // [0x007C6DB0]
 namespace lift_007C6DB0 {
-// @name sub_007C6DB0
+// @name initAndInvokeCallback
 // @summary Initializes object via sub_007C6C60 and invokes callback at 0x00AB28C8 with field_0x17c + 0x114 and object
 // @field Object +0x17c uint32_t field_0x17c
 
@@ -178,8 +176,7 @@ namespace lift_007CD550 {
 extern uint32_t ext_007D8700(uint32_t arg0);
 extern void ext_007C9930(void* self);
 
-// @name Unknown::TakeField18ThenDispatchAt15C
-// @class Unknown
+// @name TakeField18ThenDispatchAt15C
 // @summary Clears the pointer-sized slot at +0x18, and if it was non-null, passes it through ext_007D8700 and tail-dispatches the result to ext_007C9930; otherwise returns.
 // @field Unknown +0x18 uint32_t field_0x18
 void fn_007CD550(void* self) {
@@ -199,8 +196,7 @@ void fn_007CD550(void* self) {
 
 // [0x007C97C0]
 namespace lift_007C97C0 {
-// @name Unknown::setFields94And98IfUnlocked
-// @class Unknown
+// @name setFields94And98IfUnlocked
 // @summary Sets 32-bit fields at +0x94 and +0x98 if bit 0 of field +0x9C is clear.
 // @field Unknown +0x94 uint32_t field_0x94
 // @field Unknown +0x98 uint32_t field_0x98
@@ -223,7 +219,6 @@ namespace lift_007C8850 {
 extern uint32_t __cdecl ext_007C8820(uint32_t obj, int32_t index);
 
 // @name GetArrayEntryFieldIfValid
-// @class (none)
 // @summary Returns the dword at +0x20 of the 40-byte entry at index in the array held at obj+0x20, if the entry is valid; otherwise returns the constant 0x0099D280.
 // @field <Owner> +0x20 uint32_t field_0x20
 // @field Entry +0x20 uint32_t field_0x20
@@ -313,8 +308,7 @@ void __cdecl sub_007C1F60(void* self, uint32_t value) {
 
 // [0x007CAFD0] sub_007CAFD0 (49 bytes)
 namespace lift_007CAFD0 {
-// @name Unknown::setXYAndComputeLength
-// @class Unknown
+// @name setXYAndComputeLength
 // @summary Stores x into +0x10, then sets +0x18 to sqrt(x*x + y*y) where y is read from +0x14.
 // @field Unknown +0x10 float field_0x10
 // @field Unknown +0x14 float field_0x14
@@ -335,8 +329,7 @@ extern void __cdecl fn_007CAFD0(void* self, float x) {
 
 // [0x007CCCD0] sub_007CCCD0 (49 bytes)
 namespace lift_007CCCD0 {
-// @name Unknown::clampNonNegativeToFields20And2C
-// @class Unknown
+// @name clampNonNegativeToFields20And2C
 // @summary Stores v into +0x20 and +0x2c, replacing v with 0.0f when v < 0 (NaN and -0.0 pass through).
 // @field Unknown +0x20 float field_0x20
 // @field Unknown +0x2c float field_0x2c
@@ -393,6 +386,7 @@ namespace lift_007CA1A0 {
 extern const double mem_009552D0;
 
 // @name BuildScaledPartialMatrix
+// @class Geometry::SphereType
 // @summary Zeroes six slots of a float matrix and writes 0.4*a*b*b into slots 0, 4 and 8.
 void BuildScaledPartialMatrix(float a, float b, float* out) {
     double t = static_cast<double>(a) * mem_009552D0;
@@ -483,7 +477,7 @@ void* fn_007CC180(void* self, void* a2, float a3, float a4) {
 
 // [0x007CB5F0] sub_007CB5F0 (57 bytes)
 namespace lift_007CB5F0 {
-// @name sub_007CB5F0
+// @name ObjectField::InitFloatsFromArgs
 // @summary Auto-lifted identical-shape clone of 0x007CC180 (ObjectField::InitFloatsFromArgs).
 namespace lift_007CC180 {
 // Known callee 0x007CB940: setNonNegativeFloat_0x10 (Clamps a float to >= 0.0f and stores it at offset +0x10)
@@ -561,7 +555,6 @@ void* fn_007CC1C0(void* self, float x, float y) {
 // [0x007C9AA0] sub_007C9AA0 (63 bytes)
 namespace lift_007C9AA0 {
 // @name SetVec3ByFlag
-// @class Unknown
 // @summary Stores a 3-float vector at offset 0xEC when flag is 0, otherwise at offset 0x12C.
 // @field Unknown +0xEC float field_0xEC
 // @field Unknown +0xF0 float field_0xF0
@@ -582,7 +575,6 @@ namespace lift_007CB010 {
 extern const double mem_00993828; // .rdata double 0.5
 
 // @name ScaleHalfAndSetHypotenuse
-// @class Unknown
 // @summary Stores half of the float argument at +0x14 and sqrt(half^2 + f+0x10^2) at +0x18.
 // @field Unknown +0x10 float field_0x10
 // @field Unknown +0x14 float field_0x14
@@ -600,8 +592,7 @@ void fn_007CB010(void* self, float x) {
 namespace lift_007C93A0 {
 extern void ext_007CA120(DWORD value, void* target);
 
-// @name Unknown::DispatchSelectedSubobject
-// @class Unknown
+// @name DispatchSelectedSubobject
 // @summary Calls ext_007CA120 with a DWORD field and the address of a subobject; flag selects the 0x94/0xEC pair (zero) or the 0x98/0x12C pair (non-zero).
 // @field Unknown +0x94 DWORD field_0x94
 // @field Unknown +0x98 DWORD field_0x98
@@ -621,7 +612,7 @@ void fn_007C93A0(void* self, DWORD flag, [[maybe_unused]] DWORD unused_arg) {
 
 // [0x007C9E80]
 namespace lift_007C9E80 {
-// @name sub_007C9E80
+// @name setFloatAndAbsParam
 // @summary Stores a float parameter, sets a nonzero flag and absolute value for a second float, and clears a field.
 // @field struct +0x1c uint32_t field_0x1c
 // @field struct +0x50 uint32_t field_0x50
@@ -641,7 +632,7 @@ namespace lift_007C8490 {
 // Known callee 0x007C7330: sub_007C7330 (857 bytes). Caller cleans up (cdecl).
 extern void ext_007C7330(void* obj, uint32_t a1, uint32_t a2, float a3, float a4);
 
-// @name dispatchAndStoreOwner
+// @name setField44IfBit0Clear
 // @summary Calls vtable slot 0 of self with 0x5F4; if it returns non-null, stores self at obj+0x5F0 and forwards to sub_007C7330.
 // @field Unknown +0x5F0 uint32_t field_0x5F0
 void fn_007C8490(uint32_t a1, uint32_t a2, float a3, float a4, void* self) {
@@ -660,8 +651,7 @@ void fn_007C8490(uint32_t a1, uint32_t a2, float a3, float a4, void* self) {
 
 // [0x007C9D30] sub_007C9D30 (69 bytes)
 namespace lift_007C9D30 {
-// @name Unknown::storeClampedUnitFloat
-// @class Unknown
+// @name storeClampedUnitFloat
 // @summary Clamps a float to [0,1] (NaN yields 1.0) and stores it at self+0x0C.
 // @field Unknown +0x0C float field_0x0C
 void fn_007C9D30(uint8_t* self, float value) {
@@ -682,8 +672,7 @@ void fn_007C9D30(uint8_t* self, float value) {
 namespace lift_007CCBB0 {
 extern int mem_0094CE80;
 
-// @name Unknown::setClampedValueAndFlag
-// @class Unknown
+// @name setClampedValueAndFlag
 // @summary Stores max(x, 0) (NaN passes through) at +0x18 and sets bit 0x4 at +0x0C when |value| > 1e-6 or NaN, else clears it.
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x18 float field_0x18
@@ -739,8 +728,7 @@ void fn_007CCC30(void* self, float x) {
 namespace lift_007CCC80 {
 extern int mem_0094CE80;
 
-// @name Unknown::storeClampedValueAndUpdateFlag
-// @class Unknown
+// @name storeClampedValueAndUpdateFlag
 // @summary Clamps value to >= 0 (NaN -> 0), stores it at +0x34, then sets flag 0x20 at +0x0C when |value| > epsilon, else clears it.
 // @field Unknown +0x0C DWORD flags
 // @field Unknown +0x34 float field_0x34
@@ -771,8 +759,7 @@ void fn_007CCC80(void* self, float value) {
 namespace lift_007CCB60 {
 extern int mem_0094CE80;
 
-// @name Unknown::storeNonNegativeAndSetMagnitudeFlag
-// @class Unknown
+// @name storeNonNegativeAndSetMagnitudeFlag
 // @summary Stores max(value, 0) (NaN passes through) at self+0x10, then sets bit 1 of self+0x0C when |stored| > epsilon and clears it otherwise.
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x10 float field_0x10
@@ -796,8 +783,7 @@ void fn_007CCB60(uint8_t* self, float value) {
 
 // [0x007CCAB0]
 namespace lift_007CCAB0 {
-// @name Unknown::ResetDefaults
-// @class Unknown
+// @name ResetDefaults
 // @summary Zeroes a 0x44-byte state block and sets float defaults (0.001 at +0x14, FLT_MAX at +0x20 and +0x2C).
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -846,8 +832,7 @@ namespace lift_007C9D80 {
 extern const uint32_t mem_0099D148;
 extern void ext_007C9C90(void* out);
 
-// @name Unknown::InitStruct
-// @class Unknown
+// @name InitStruct
 // @summary Initializes struct fields to zero, sets +0x2C to FLT_MAX, and initializes float4 blocks at +0x30 and +0x40.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -892,7 +877,6 @@ void sub_007C9D80(void* obj) {
 // [0x007C15A0] sub_007C15A0 (80 bytes)
 namespace lift_007C15A0 {
 // @name ReleaseOwnedCallbackHandle
-// @class Unknown
 // @summary If the owner at +0x1C and callback at +0x24 are set, invoke callback(ctx, owner->+0x2C) when non-null, then callback(ctx, owner) and clear +0x1C; returns 0 on success, -2 if a required pointer is null.
 // @field Unknown +0x1C void* field_0x1C
 // @field Unknown +0x24 void (*)(void*, void*) field_0x24
@@ -1187,6 +1171,7 @@ void fn_007C8690(void* self) {
 // [0x007CB8D0]
 namespace lift_007CB8D0 {
 // @name vec3_ComponentwiseMax
+// @class Node
 // @summary Stores componentwise max of two float[3] vectors (a at edx, b at ecx) into out (esi); NaN in b yields b.
 void vec3_ComponentwiseMax(const float* a, const float* b, float* out)
 {
@@ -1202,7 +1187,7 @@ void vec3_ComponentwiseMax(const float* a, const float* b, float* out)
 namespace lift_007C9490 {
 extern void ext_007CA120(int32_t mode, float* vec, int32_t value, uint8_t* sub);
 
-// @name sub_007C9490
+// @name forwardVectorWithSelection
 // @summary Copies a 3-float vector and forwards it with a selected per-object value and subobject to ext_007CA120.
 // @class Unknown (object pointer; class not identified)
 // @field Unknown +0x94 int32_t field_0x94 (read when flag == 0)
@@ -1224,6 +1209,7 @@ void fn_007C9490(uint8_t* self, int32_t flag, float x, float y, float z) {
 // [0x007CA280]
 namespace lift_007CA280 {
 // @name Vec3ComponentMinNanToA
+// @class Node
 // @summary Componentwise select of three floats: out[i] = (a[i] > b[i]) ? b[i] : a[i]; ties and unordered (NaN) pick a.
 // Register convention: a = ecx, b = edx, out = esi. Returns void.
 
@@ -1302,8 +1288,7 @@ int32_t sub_007C8C90(void* self, int32_t* cursor, int32_t* out) {
 
 // [0x007CA830]
 namespace lift_007CA830 {
-// @name sub_007CA830
-// @class (none)
+// @name call_thunk_MSVCR80__CIsqrt
 // @summary Stores half of a, x, y into out[+0x10..+0x18] and writes half the Euclidean length of (a,x,y) to out[+0x1c].
 // @field (none) +0x10 float field_0x10
 // @field (none) +0x14 float field_0x14
@@ -1362,8 +1347,7 @@ namespace lift_007CAF70 {
 // Known callee 0x007CAF30: storeHalfLengthVectorAfterSetup (Runs the 0x007CC8E0 setup with the second argument and count 2, then stores the (a,x,y) vector and half its length into out; returns out.)
 extern unsigned char* ext_007CAF30(unsigned char* out, uint32_t arg2, float a, float x, float y);
 
-// @name allocateAndStoreHalfLengthVector
-// @class Unknown
+// @name setField44IfBit0Clear
 // @summary Requests a 0x20-byte block (count 0x10) via the function pointer at obj+0x08, where obj = self+0xB0; if it returns non-null, stores (a,x,y) and its half-length into it and returns nothing.
 // @field Unknown +0xB0 void* field_0xB0
 // @field Unknown +0x08 void* field_0x08
@@ -1388,8 +1372,7 @@ namespace lift_007C8C50 {
 // Callee 0x007DD160 (Unknown::pairFlagIsClear_007DD160): tests the packed pair flag.
 extern bool ext_007DD160(void* self, int32_t a, int32_t b);
 
-// @name Unknown::pairFlagIsClearForObjects_007C8C50
-// @class Unknown
+// @name pairFlagIsClearForObjects_007C8C50
 // @summary Returns whether the pair flag between the +0x20 ids of two objects is clear, using the first object's +0x0c table.
 // @field Unknown +0x0c void* field_0x0c (table pointer passed as self to the pair-flag lookup)
 // @field Unknown +0x20 int32_t field_0x20 (pair index id)
@@ -1403,10 +1386,10 @@ bool fn_007C8C50(void* first, void* second) {
 
 // [0x007C5FA0] sub_007C5FA0 (35 bytes)
 namespace lift_007C5FA0 {
-// @name sub_007C5FA0
+// @name <none>::CopyVec3FromOffset40
 // @summary Auto-lifted identical-shape clone of 0x007D8450 (CopyVec3FromOffset40).
 namespace lift_007D8450 {
-// @name CopyVec3FromOffset40
+// @name <none>::CopyVec3FromOffset40
 // @class <none>
 // @summary Copies three consecutive floats from self+0x40..+0x48 into out[0..2].
 // @field self +0x40 float field_0x40
@@ -1443,7 +1426,6 @@ void copyVec3To160(unsigned char* dst, const float* src) {
 // [0x007C5C00] sub_007C5C00 (35 bytes)
 namespace lift_007C5C00 {
 // @name copyVec3To190
-// @class UnknownClass
 // @summary Copies three floats from src into self at byte offsets 0x190, 0x194, 0x198.
 // @field UnknownClass +0x190 float field_0x190
 // @field UnknownClass +0x194 float field_0x194
@@ -1458,7 +1440,7 @@ void fn_007C5C00(unsigned char* self, const float* src) {
 
 // [0x007C9D00]
 namespace lift_007C9D00 {
-// @name sub_007C9D00
+// @name storeAbsFloat
 // @summary Stores the absolute value of a float into dst+0x08 (negates when value < 0 or unordered/NaN).
 // @field <Class> +0x08 float field_0x08 (written: abs-like result of the float argument)
 
@@ -1520,8 +1502,7 @@ uint32_t __cdecl fn_007C8820(void* self, int32_t index) {
 
 // [0x007C9E50]
 namespace lift_007C9E50 {
-// @name Unknown::setFlagFromState_007C9E50
-// @class Unknown
+// @name setFlagFromState_007C9E50
 // @summary Sets this+0x04 to 1 if the flag argument is nonzero or any of this+0x00/0x1C/0x50 is nonzero, otherwise to 0.
 // @field Unknown +0x00 int32_t field_0x00
 // @field Unknown +0x04 int32_t field_0x04
@@ -1548,8 +1529,7 @@ namespace lift_007CC5D0 {
 // Known callee 0x007CC200: sub_007CC200 (cdecl, 25 bytes). Called as (result, self).
 extern uint32_t ext_007CC200(uint32_t result, void* self);
 
-// @name Unknown::callAllocAndInit_007CC5D0
-// @class Unknown
+// @name callAllocAndInit_007CC5D0
 // @summary Calls the function pointer at obj+0x08 (obj = self+0xB0) with (0x10, 0x10); if it returns non-null, forwards that result and self to ext_007CC200 and returns its result, otherwise returns 0.
 // @field Unknown +0xB0 uint32_t field_0xB0
 uint32_t fn_007CC5D0(void* self) {
@@ -1578,7 +1558,7 @@ uint32_t fn_007CC5D0(void* self) {
 
 // [0x007CA750]
 namespace lift_007CA750 {
-// @name sub_007CA750
+// @name allocAndInitAligned20
 // @summary Allocates a 20-byte 16-byte-aligned object via field_0xb0 and initializes it with ext_007CA340
 // @field Unknown +0xb0 void* field_0xb0
 
@@ -1658,8 +1638,7 @@ extern std::uint32_t ext_007D4A70(std::uint32_t head);
 // Known callee 0x007D4AA0: Unknown::FindLinkPredecessor (Searches a link structure rooted at the head node (+0x04 chain, then +0x08 chain with back-link checks) for the given key; returns the predecessor node, the matching child, or 0.)
 extern std::uint32_t ext_007D4AA0(std::uint32_t head, std::uint32_t node);
 
-// @name Unknown::ForEachLinkMatch
-// @class Unknown
+// @name ForEachLinkMatch
 // @summary Gets the first node of the link chain at this+0x1D4, then for each node found by ext_007D4AA0 calls callback(node+0x14, context) until no further match; always returns 0.
 // @field Unknown +0x1D4 std::uint8_t field_0x1d4
 // @field LinkNode +0x14 std::uint32_t field_0x14
@@ -1691,8 +1670,7 @@ std::uint32_t fn_007C6810(std::uint32_t self, std::uint32_t callback, std::uint3
 
 // [0x007CDB70] sub_007CDB70 (65 bytes)
 namespace lift_007CDB70 {
-// @name Unknown::AdvanceAlignedCounters
-// @class Unknown
+// @name AdvanceAlignedCounters
 // @summary Rounds the int at +0xAC to the next 4-byte step (signed remainder rule) and increments four counters by 1.
 // @field Unknown +0x74 int32_t field_0x74
 // @field Unknown +0x80 int32_t field_0x80
@@ -1827,7 +1805,6 @@ namespace lift_007CC510 {
 extern void __cdecl ext_007CC4E0(void* a, void* b, float* out);
 
 // @name dotWithOffsetDifference
-// @class Unknown
 // @summary Calls ext_007CC4E0(a, b, tmp); copies v[0..2] into a local, subtracts b's
 //          +0x30/+0x34/+0x38 floats when b != null, and returns dot(tmp, local) as float.
 // @field Unknown +0x30 float field_0x30
@@ -1948,8 +1925,8 @@ void fn_007C53C0(void* self) {
 
 // [0x007C1F90] sub_007C1F90 (128 bytes)
 namespace lift_007C1F90 {
-// @name Unknown::TransferFromSourceStream
-// @class Unknown
+// @name DeflateState::TransferFromSourceStream
+// @class DeflateState
 // @summary Copies min(src->remaining, self->count) bytes from self->src stream into self's output cursor and advances both sides.
 // @field Unknown +0x0c uint8_t* out_cursor
 // @field Unknown +0x10 uint32_t count
@@ -2163,8 +2140,7 @@ static inline T* slot_ptr(const void* base, ptrdiff_t off) {
     return reinterpret_cast<T*>(static_cast<uintptr_t>(lift_field<uint32_t>(const_cast<void*>(base), off)));
 }
 
-// @name Unknown::ProcessIndexedRanges
-// @class Unknown
+// @name ProcessIndexedRanges
 // @summary For index i, run callee 0x007C7900 over the range C[S[i]..S[i]+E[i]) and callee 0x007C7970 over D[P[i]..P[i]+Q[i]) while the status stays zero; if the status is nonzero, invoke the owner's callback at +0x5C4 with (self, i, owner+0x5CC).
 // @field Unknown +0x00 uint32_t* elementsA
 // @field Unknown +0x04 uint32_t* rangeStartB
@@ -2336,8 +2312,7 @@ namespace lift_007C8B30 {
 // Known callee 0x007DD0A0: setItemFlagAndLink (Validates an item index and sets or clears bit 0 of its flags, linking or unlinking it from the list at +0xC0.)
 extern uint8_t ext_007DD0A0(void* self, int32_t index, uint8_t enable);
 
-// @name Unknown::clearItemFlagLink_007C8B30
-// @class Unknown
+// @name clearItemFlagLink_007C8B30
 // @summary Forwards the index at +0x20 and the pointer at +0x0C of the argument to ext_007DD0A0 with enable=0, returning its result as uint8_t.
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x20 int32_t field_0x20
@@ -2455,7 +2430,7 @@ void fn_007C6150(void* self, float* out) {
 
 // [0x007C71C0] sub_007C71C0 (12 bytes)
 namespace lift_007C71C0 {
-// @name sub_007C71C0
+// @name GlobalFreeForwarder
 // @summary Auto-lifted identical-shape clone of 0x0080CA10 (GlobalFreeForwarder).
 namespace lift_0080CA10 {
 // Known callee 0x00859730: sub_00859730 (Auto-lifted identical-shape clone of 0x0079AF50 (GlobalFreeWrapper).)
@@ -2474,8 +2449,7 @@ namespace lift_007C5D00 {
 extern void ext_007C5760(void* p, void* self);
 extern void* mem_00AB28C4;
 
-// @name sub_007C5D00
-// @class Unknown
+// @name call_initObject2
 // @summary Calls the IAT-imported resolver on this+0x15C; if it returns non-null, forwards (result, this) to ext_007C5760 and returns the result.
 // @field Unknown +0x15C uint8_t field_0x15C
 void* fn_007C5D00(void* self) {
@@ -2495,14 +2469,13 @@ void* fn_007C5D00(void* self) {
 
 // [0x007C9BC0] sub_007C9BC0 (46 bytes)
 namespace lift_007C9BC0 {
-// @name sub_007C9BC0
+// @name call_initObject2
 // @summary Auto-lifted identical-shape clone of 0x007C5D00 (sub_007C5D00).
 namespace lift_007C5D00 {
 extern void ext_007C9950(void* p, void* self);
 extern void* mem_00AB28C4;
 
-// @name sub_007C5D00
-// @class Unknown
+// @name call_initObject2
 // @summary Calls the IAT-imported resolver on this+0x15C; if it returns non-null, forwards (result, this) to ext_007C5760 and returns the result.
 // @field Unknown +0x15C uint8_t field_0x15C
 void* fn_007C9BC0(void* self) {
@@ -2523,14 +2496,13 @@ void* fn_007C9BC0(void* self) {
 
 // [0x007C9C60] sub_007C9C60 (46 bytes)
 namespace lift_007C9C60 {
-// @name sub_007C9C60
+// @name call_initObject2
 // @summary Auto-lifted identical-shape clone of 0x007C5D00 (sub_007C5D00).
 namespace lift_007C5D00 {
 extern void ext_007C9BF0(void* p, void* self);
 extern void* mem_00AB28C4;
 
-// @name sub_007C5D00
-// @class Unknown
+// @name call_initObject2
 // @summary Calls the IAT-imported resolver on this+0x15C; if it returns non-null, forwards (result, this) to ext_007C5760 and returns the result.
 // @field Unknown +0x15C uint8_t field_0x15C
 void* fn_007C9C60(void* self) {
@@ -2751,8 +2723,7 @@ extern void* ext_007D8940(void* ctx);
 extern uint32_t ext_007D8700(uint32_t arg0);
 extern void ext_007C97A0(void* self, uint32_t value);
 
-// @name Unknown::linkPairNode
-// @class Unknown
+// @name linkPairNode
 // @summary Builds a packed key from two sub-objects' words, registers the node and links it into this (esi implicit).
 // @field Unknown +0x00 void* first first sub-object
 // @field Unknown +0x04 void* second second sub-object
@@ -2801,8 +2772,7 @@ extern int mem_00993CA0;
 extern int mem_00993828;
 extern int mem_009576E8;
 
-// @name Unknown::buildIdentityAndDerivedScalars_007CBC50
-// @class Unknown
+// @name buildIdentityAndDerivedScalars_007CBC50
 // @summary Reads two floats from src, writes derived scalars to out_a, resets mat4 to identity, and writes a scaled product to out_c.
 // @field Unknown +0x10 float field_0x10
 // @field Unknown +0x14 float field_0x14
@@ -3087,8 +3057,7 @@ extern void ext_007D5DD0(std::uint32_t self);
 extern uintptr_t mem_00AB28BC;
 using IndirectCallFn = void (*)(std::uint32_t);
 
-// @name Unknown::ProcessLinkChainsAndResetSlots
-// @class Unknown
+// @name ProcessLinkChainsAndResetSlots
 // @summary Walks two link chains (keyed on self+0x38 and on self) invoking helpers per node, then runs the free/callback cleanup on the fixed sub-slots and terminates worker threads.
 // @field Unknown +0x38 uint8_t field_0x38 (subobject base; address passed to link lookup, not a direct field access)
 // @field Unknown +0x0a8 uint8_t field_0xa8 (subobject base passed to sub_007D6260)
@@ -3147,8 +3116,7 @@ static inline void* lift_guest_ptr(std::uint32_t addr) {
     return reinterpret_cast<void*>(static_cast<std::uintptr_t>(addr));
 }
 
-// @name Unknown::finalizeAndInvokeOwnerCallback
-// @class Unknown
+// @name finalizeAndInvokeOwnerCallback
 // @summary Runs ProcessLinkChainsAndResetSlots on self, then calls the function pointer stored at owner+0x0C, where owner is the pointer at self+0x5F0, passing self.
 // @field Unknown +0x5f0 uint32_t field_0x5f0 (guest pointer to owner object)
 // @field Owner +0x0c uint32_t field_0xc (guest address of function invoked with self as its single argument)
@@ -3396,6 +3364,7 @@ namespace lift_007CD690 {
 extern void ext_006A7250(void);
 
 // @name computeOrthonormalBasis
+// @class ContactConstraint
 // @summary Computes two unit vectors (edi, ebx) forming an orthonormal basis with input vector esi.
 // @field Vec3 +0x00 float x
 // @field Vec3 +0x04 float y
@@ -3498,7 +3467,7 @@ void __cdecl sub_007C4750(void* s, void* tree, int32_t max_code) {
 namespace lift_007CC3D0 {
 extern uint32_t mem_0099D148;
 
-// @name sub_007CC3D0
+// @name resetBoundsAndMin
 // @summary Zeroes a 3-float vector, sets a float output to FLT_MAX (mem_0099D148), and returns 1
 int32_t sub_007CC3D0(void* arg0, float* outVec, float* outMax) {
     (void)arg0;
@@ -3654,8 +3623,7 @@ void sub_007CE900(
 
 // [0x007C97F0]
 namespace lift_007C97F0 {
-// @name Unknown::activateAndRegister
-// @class Unknown
+// @name activateAndRegister
 // @summary Marks bit 0 at +0x9C, increments counter on +0x40 object, and inserts nodes at +0x60/+0x78 into trees at +0x94/+0x98.
 // @field Unknown +0x40 void* field_0x40
 // @field Unknown +0x44 void* field_0x44
@@ -3835,7 +3803,7 @@ uint32_t ext_007D5AE0(void*);
 uint32_t ext_007D48A0(void*);
 float ext_007CAB40(float);
 
-// @name sub_007CAB80
+// @name transformSignedHalfExtents
 // @summary Transforms a 3D direction into local space, takes signed half-extents, and transforms back to world space.
 void* sub_007CAB80(void* arg0, float* arg1) {
     uint8_t* esi = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D5AE0(arg0)));
@@ -3944,7 +3912,6 @@ void fn_007CE390(void* self, int32_t arg) {
 // [0x007C9F60]
 namespace lift_007C9F60 {
 // @name transformVec3ThroughMatrixPair_007C9F60
-// @class Unknown
 // @summary Transforms a 3-float vector by optional matrix A, then optional matrix B (each null means pass-through/copy); writes 3 floats to out.
 // @field Unknown +0x110 float field_0x110
 // @field Unknown +0x114 float field_0x114
@@ -3991,8 +3958,7 @@ void fn_007C9F60(const void* a, const void* src, const void* b, void* out) {
 
 // [0x007C1480] sub_007C1480 (288 bytes)
 namespace lift_007C1480 {
-// @name Unknown::appendToRingWindow_007C1480
-// @class Unknown
+// @name appendToRingWindow_007C1480
 // @summary Lazily allocates the ring buffer at ctx->+0x1c through callback ctx->+0x20 (size 1<<ring.log2, returns 1 on failure), then appends up to n bytes from ctx->+0x0c (minus already-consumed ctx->+0x10) into the power-of-two ring, wrapping write index and tracking fill count; returns 0 on success.
 // @field Unknown +0x0c void* field_0x0c (source end pointer; data read backwards from here)
 // @field Unknown +0x10 uint32_t field_0x10 (already-consumed byte count)
@@ -4108,8 +4074,7 @@ extern int mem_0092A278;
 extern int mem_0092A270;
 extern int mem_00968ED8;
 
-// @name Unknown::buildAndApplyOrthoFrame
-// @class Unknown
+// @name buildAndApplyOrthoFrame
 // @summary Takes a 3-float direction (x,y,z); if |x^2+y^2+z^2 - 1| > 0.001 normalizes it, builds two orthogonal vectors from it, and passes them through sub_007CA110 against self's +0x94/+0x98 scalars and +0xBC..+0x11C vector slots.
 // @field Unknown +0x94 int32_t field_0x94
 // @field Unknown +0x98 int32_t field_0x98
@@ -4192,8 +4157,7 @@ uint32_t fn_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len) {
 
 // [0x007C8C10]
 namespace lift_007C8C10 {
-// @name Unknown::updatePairAndFlushList_007C8C10
-// @class Unknown
+// @name updatePairAndFlushList_007C8C10
 // @summary Updates the pair state between two items' slot ids via PairTable, then flushes the hashed entry list owned by the table.
 // @field Unknown +0x0C void* pairTable
 // @field Unknown +0x20 uint32_t slotId
@@ -4313,8 +4277,7 @@ extern void __cdecl fn_007CD9D0(int32_t m, int32_t n, int32_t r,
 
 // [0x007CE490] sub_007CE490 (330 bytes)
 namespace lift_007CE490 {
-// @name Unknown::fillStridedTables_007CE490
-// @class Unknown
+// @name fillStridedTables_007CE490
 // @summary Zeroes three strided float columns per row, stores the 3 index-derived float slots, and writes int fields from self+0xa4 and src+0xb4/+0xb8 into a 64-byte-stride row table.
 // @field Unknown +0x00 float* data0
 // @field Unknown +0x04 int32_t rowBase
@@ -4424,8 +4387,7 @@ void fn_007CA5A0(void* self, const void* xform) {
 
 // [0x007C6AA0] sub_007C6AA0 (357 bytes)
 namespace lift_007C6AA0 {
-// @name Unknown::validateNormLimits_007C6AA0
-// @class Unknown
+// @name validateNormLimits_007C6AA0
 // @summary Returns 1 when any of four float-triple squared norms exceeds its limit in b[1..4], or when a flag-gated limit check fails; otherwise 0.
 // @field Unknown +0xb0 float field_0xb0
 // @field Unknown +0xb4 float field_0xb4
@@ -4484,7 +4446,7 @@ int fn_007C6AA0(void* self, const float* b) {
 
 // [0x007CC770]
 namespace lift_007CC770 {
-// @name fn_007CC770
+// @name setTargetLink
 // @summary Updates the target link at +0x28, detaching from any previous target and attaching to the new target or clearing matching fields.
 // @field Unknown +0x28 uint32_t field_0x28
 // @field Unknown +0x170 uint8_t field_0x170
@@ -4696,7 +4658,7 @@ extern uint32_t __cdecl fn_007C27C0(uint8_t* s, uint32_t cur_match) {
 namespace lift_007C6490 {
 extern void ext_007C63B0(const float* mat, float* row0, float* row1, float* row2);
 
-// @name sub_007C6490
+// @name call_invertSymmetricMatrix3x3
 // @summary Clamps the diagonal of a 3x3 matrix, stores it as 3 padded rows, and computes its symmetric inverse.
 // @field Self +0x50 float[4] invRow0
 // @field Self +0x60 float[4] invRow1
@@ -4805,7 +4767,7 @@ void fn_007CB470(void* self, const void* xform) {
 
 // [0x007C61F0]
 namespace lift_007C61F0 {
-// @name sub_007C61F0
+// @name call_toQuaternion
 // @summary Copies a 4x4 matrix into offset +0x110 and converts its rotation part to a quaternion at offset +0xD0.
 // @field Unknown +0xD0 float[4] field_0xD0
 // @field Unknown +0x110 float[16] field_0x110
@@ -4857,7 +4819,7 @@ namespace lift_007CDDE0 {
 extern uint32_t mem_00993860;
 extern uint32_t mem_0092A278;
 
-// @name sub_007CDDE0
+// @name computeConstraintStepValues
 // @summary Computes constraint/solver step values and updates array buffers
 // @field Arg0 +0x00 float field_0x00
 // @field Arg0 +0x04 float field_0x04
@@ -5123,7 +5085,7 @@ int32_t sub_007CC220(void* out_bounds, void* plane_b) {
 
 // [0x007C7750]
 namespace lift_007C7750 {
-// @name sub_007C7750
+// @name debugDrawObjectLists
 // @summary Iterates over a range of objects for a given index, traverses their +0x168/+0x5C linked lists, and invokes a debug-draw callback for flags 1 and 2.
 // @field ObjList +0x00 void** items
 // @field ObjList +0x04 int32_t* startIndices
@@ -5204,8 +5166,7 @@ namespace lift_007C8F80 {
 extern void ext_007D4B30(void* self, uint32_t value);
 extern void ext_007D4970(void* tree, void* node, uint32_t key);
 
-// @name Unknown::initObject
-// @class Unknown
+// @name initObject
 // @summary Initializes object fields, two 4x4 identity matrices, three embedded nodes, and inserts the primary node into arg2's RBTree.
 // @field Unknown +0x00 float[16] field_0x00
 // @field Unknown +0x40 void* field_0x40
@@ -5268,8 +5229,7 @@ namespace lift_007C9860 {
 uint32_t ext_007C9260(void* self);
     void* ext_007D4B90(void* tree, void* node);
 
-// @name Unknown::removeFromTrees
-// @class Unknown
+// @name removeFromTrees
 // @summary Clears bit 0 of field_0x9C, decrements a counter at field_0x40+0x158, and removes two embedded nodes from their respective red-black trees if present.
 // @field Unknown +0x40 void* field_0x40
 // @field Unknown +0x60 uint8_t[0x30] field_0x60
@@ -5339,8 +5299,7 @@ namespace lift_007C9BF0 {
 extern void ext_007C8F80(uint8_t* self, uint8_t* arg2);
 extern void ext_007C9D80(void* obj);
 
-// @name Unknown::initObjectWithStruct
-// @class Unknown
+// @name initObjectWithStruct
 // @summary Initializes object via ext_007C8F80, sets fields at +0xA0..+0xB0, initializes sub-struct at +0x160 via ext_007C9D80, and returns self.
 // @field Unknown +0xA0 uint32_t field_0xA0
 // @field Unknown +0xA4 uint32_t field_0xA4
@@ -5363,8 +5322,7 @@ uint8_t* sub_007C9BF0(uint8_t* self, uint8_t* arg2)
 
 // [0x007C9950]
 namespace lift_007C9950 {
-// @name Unknown::initDerivedObject
-// @class Unknown
+// @name initDerivedObject
 // @summary Calls base object initializer ext_007C8F80, sets vtable/metadata fields, initializes float arrays/vectors to 1.0f, 0.0f, and FLT_MAX (mem_0099D148), and returns self.
 // @field Unknown +0xa0 uint32_t field_0xa0
 // @field Unknown +0xa4 uint32_t field_0xa4
@@ -5453,8 +5411,7 @@ uint8_t* sub_007C9950(uint8_t* self, uint8_t* arg2) {
 
 // [0x007C5760]
 namespace lift_007C5760 {
-// @name Unknown::initObject2
-// @class Unknown
+// @name initObject2
 // @summary Calls initObject and initializes object fields, vtable/callback pointers, zeroed float array, cos(pi/8) values, and FLT_MAX bounds.
 // @field Unknown +0xa0 uint32_t field_0xa0
 // @field Unknown +0xa4 uint32_t field_0xa4
@@ -5662,7 +5619,7 @@ extern void ext_007CA110(int arg0, float* vec, uint32_t field, void* out);
     extern const double mem_0092A270;
     extern const float mem_00968ED8;
 
-// @name sub_007C9550
+// @name buildOrthonormalBasis
 // @summary Normalizes two input vectors if not unit length, computes their cross product, and stores the resulting basis vectors.
 // @field Self +0x94 uint32_t field_0x94
 // @field Self +0x98 uint32_t field_0x98
@@ -5730,7 +5687,7 @@ extern void* __cdecl sub_007C8A80(void* owner, uint32_t axis_mask, int32_t count
 
 // [0x007CDC00]
 namespace lift_007CDC00 {
-// @name sub_007CDC00
+// @name zeroPadAlignedBuffers
 // @summary Zeroes padding elements up to 4-element alignment across buffer arrays and updates counts/offsets.
 // @field Self +0x00 float* field_0x00
 // @field Self +0x04 int32_t field_0x04
@@ -5952,6 +5909,7 @@ bool fn_007CE340(
 // [0x007C84E0]
 namespace lift_007C84E0 {
 // @name initCollisionContext_007C84E0
+// @class VMCSModes::DefaultImplementation
 // @summary Allocates and initializes a 0xB4-byte collision/solver context structure, its buffers, triangle geometry, and sub-objects.
 
     void* __cdecl ext_007D7A20(void);
@@ -6210,7 +6168,7 @@ extern void ext_006A7250(void);
 extern const double mem_009453D8;
 extern const uint32_t mem_0099D8A8;
 
-// @name sub_007CB630
+// @name projectAndOffsetAlongNormal
 // @summary Projects a direction onto a plane normal, offsets the origin along the normal, and advances by a scaled vector.
 void __cdecl fn_007CB630(void* arg0, const float* arg1, float* arg2) {
     uint8_t* edi = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D5AE0(arg0)));
@@ -6275,7 +6233,7 @@ extern void ext_007D4B30(uint8_t* self, uint32_t value);
 extern void ext_007D4B50(uint8_t* self, uint32_t arg1, uint32_t arg2);
 extern void ext_007D4AE0(void* self);
 
-// @name sub_007C5D30
+// @name initRigidBody
 // @summary Initializes a 0x110-byte rigid body / physics object, sets inertia tensor and identity transforms, and links it to the parent object.
 // @field Self +0x00 uint32_t field_0x00
 // @field Self +0x04 uint32_t field_0x04
@@ -6839,8 +6797,7 @@ extern uint32_t ext_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len);
 // Known callee 0x007C38C0: crc32UpdateGuarded (Returns 0 for a null buffer; otherwise tail-calls crc32Update with the same arguments.)
 extern uint32_t ext_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len);
 
-// @name Unknown::readChecksummedChunk_007C23C0 (descriptive; owner class not identified)
-// @class Unknown
+// @name readChecksummedChunk_007C23C0 (descriptive; owner class not identified)
 // @summary Copies min(remaining, want) bytes from the source cursor at +0x00 to dst, advancing the cursor, the position counter at +0x08 and decrementing remaining at +0x04; when the checksum mode at config->+0x18 is 1 (Adler-32) or 2 (CRC-32) the running checksum at +0x30 is updated over the copied bytes. Returns the byte count copied (0 if none).
 // @field Unknown +0x00 uint8_t* srcCursor
 // @field Unknown +0x04 uint32_t remaining
@@ -6965,8 +6922,7 @@ void fn_007C22B0(void* self) {
 
 // [0x007CE5E0]
 namespace lift_007CE5E0 {
-// @name Unknown::fillFrameRows_007CE5E0
-// @class Unknown
+// @name fillFrameRows_007CE5E0
 // @summary Seeds three row-table slots with 1.0, writes per-axis float differences of two float[3] vectors into the row table and an index-addressed float table, and optionally fills a second column set from c-d differences.
 // @field Unknown +0x00 uint8_t* row_table
 // @field Unknown +0x04 int32_t row
@@ -7307,8 +7263,7 @@ void emitPointPair(void* self, const Point3& a, const Point3& b) {
 
 }  // namespace
 
-// @name Unknown::emitTransformedPointPairs_007CBD10
-// @class Unknown
+// @name emitTransformedPointPairs_007CBD10
 // @summary For a tagged object (type byte 5), scales three batches of table records by readFloatAt10 and 0.5*doubleFloatField14, transforms each pair of 3-point groups by the 4x4 matrix in the second argument, and emits every pair to the sink at self->+0x0C->+0xB0.
 // @field Unknown +0x00 uint8_t typeTag
 // @field Unknown +0x0C void* sinkHost
@@ -8281,7 +8236,7 @@ void fn_007C4840(uint8_t* s, int32_t lcodes, int32_t dcodes, int32_t blcodes) {
 
 // [0x007CF820]
 namespace lift_007CF820 {
-// @name sub_007CF820
+// @name buildJointConstraintJacobian
 // @summary Builds 5 or 6 constraint Jacobian rows for a joint, computes wrapped hinge angle and relative quaternion/cross-product terms, and pads constraint buffers.
 // @field Constraint +0x00 void* rowTable
 // @field Constraint +0x04 int32_t rowBase
@@ -8706,7 +8661,6 @@ extern void ext_007CD110(void* arg0, void* arg1, void* arg2, void* arg3);
 extern void ext_007D5870(uint32_t flag, uint32_t value, const char* tag, uint32_t count);
 
 // @name processCollisionBuckets_007CCE40
-// @class Unknown
 // @summary Initializes a pair, repeatedly fills and processes collision buckets from self+0x18 while the fill call returns nonzero, then reports the pass count via ext_007D5870 when more than one pass ran.
 // @field Unknown +0x18 void* field_0x18
 // @field Unknown +0x5F0 uint32_t field_0x5F0 (read from arg3, not self)
@@ -8734,7 +8688,7 @@ void fn_007CCE40(void* self, void* arg2, void* arg3) {
 
 // [0x007C7A70]
 namespace lift_007C7A70 {
-// @name sub_007C7A70
+// @name stepRigidBodyPhysicsAndSolveConstraints
 // @summary Integrates rigid body transforms, allocates solver buffers, dispatches constraint and block-blend solvers, and updates object transforms and debug callbacks.
 // @field listPtr +0x00 void* field_0x00
 // @field listPtr +0x04 int32_t* field_0x04
@@ -9367,8 +9321,7 @@ void fn_007CEA00(void* buf, void* src) {
 
 // [0x007C8140]
 namespace lift_007C8140 {
-// @name Unknown::stepSimulationPartitions_007C8140
-// @class Unknown
+// @name stepSimulationPartitions_007C8140
 // @summary Partitions simulation bodies and constraints into memory-bounded groups, runs the solver per partition, cleans up link sets, and optionally emits debug bounding-box callbacks.
 // @field Unknown +0x38 uint8_t field_0x38
 // @field Unknown +0x70 uint8_t field_0x70
@@ -10269,7 +10222,7 @@ namespace lift_007C1750 {
 extern uint32_t ext_007C1780(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
                              uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
 
-// @name sub_007C1750_forward
+// @name call_deflateInit2
 // @summary Forwards four stack arguments with default constants (8, 15, 8, 0) to sub_007C1780 (0x007C1780) and returns its result.
 uint32_t fn_007C1750(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     return ext_007C1780(a1, a2, 8, 15, 8, 0, a3, a4);
@@ -10316,6 +10269,7 @@ extern void __cdecl fn_007C3BD0(void* obj) {
 // [0x007C19A0]
 namespace lift_007C19A0 {
 // @name deflateReset
+// @class ZlibDeflateWrapper
 // @summary Resets zlib deflate stream and internal state without freeing memory
 // @field z_stream +0x08 uint32_t total_in
 // @field z_stream +0x14 uint32_t total_out
@@ -11102,3 +11056,44 @@ uint32_t __cdecl fn_007C2A00(void* s, int32_t flush) {
     return (flush == 4) ? 3 : 1;
 }
 } // namespace lift_007C2A00
+
+// [0x007C3C40]
+namespace lift_007C3C40 {
+// @name zlib::init_block
+// @class DeflateState
+// @summary Initializes Huffman frequency tables and bit-length counters for a new deflate block.
+// @field DeflateState +0x8C uint16_t dyn_ltree_freq
+// @field DeflateState +0x48C uint16_t dyn_ltree_end_block_freq
+// @field DeflateState +0x980 uint16_t dyn_dtree_freq
+// @field DeflateState +0xA74 uint16_t bl_tree_freq
+// @field DeflateState +0x1698 uint32_t last_lit
+// @field DeflateState +0x16A0 uint32_t opt_len
+// @field DeflateState +0x16A4 uint32_t static_len
+// @field DeflateState +0x16A8 uint32_t matches
+void fn_007C3C40(void* self) {
+    uint8_t* state = static_cast<uint8_t*>(self);
+
+    // Clear literal/length tree frequencies (L_CODES = 286 = 0x11e, 4-byte ct_data stride).
+    for (int i = 0; i < 0x11e; ++i) {
+        *reinterpret_cast<uint16_t*>(state + 0x8c + i * 4) = 0;
+    }
+
+    // Clear distance tree frequencies (D_CODES = 30 = 0x1e, 4-byte ct_data stride).
+    for (int i = 0; i < 0x1e; ++i) {
+        *reinterpret_cast<uint16_t*>(state + 0x980 + i * 4) = 0;
+    }
+
+    // Clear bit-length tree frequencies (BL_CODES = 19 = 0x13, 4-byte ct_data stride).
+    for (int i = 0; i < 0x13; ++i) {
+        *reinterpret_cast<uint16_t*>(state + 0xa74 + i * 4) = 0;
+    }
+
+    *reinterpret_cast<uint32_t*>(state + 0x16a4) = 0;
+    *reinterpret_cast<uint32_t*>(state + 0x16a0) = 0;
+    *reinterpret_cast<uint32_t*>(state + 0x16a8) = 0;
+    *reinterpret_cast<uint32_t*>(state + 0x1698) = 0;
+
+    // Set END_BLOCK (256) frequency to 1: 0x8c + 256 * 4 = 0x48c.
+    *reinterpret_cast<uint16_t*>(state + 0x48c) = 1;
+}
+} // namespace lift_007C3C40

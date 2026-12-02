@@ -10,6 +10,7 @@
 // Recovered field layout for NMData::DesiredPoseData:
 namespace lifted_layout {
 struct NMData_DesiredPoseData_Fields {
+    // +0x4   std::map<std::string,...> field_0x04  (evidence: 0x00623600)
     // +0x8   std::string              field_0x08  (evidence: 0x00623150, 0x006239D0)
     // +0x24  uint8_t                  field_0x24  (evidence: 0x006239D0)
     // +0x28  void*                    field_0x28  (evidence: 0x00623150)

@@ -10,15 +10,43 @@
 // Recovered field layout for NMData::BackGroundData:
 namespace lifted_layout {
 struct NMData_BackGroundData_Fields {
-    // +0x0   void**                   vtable  (evidence: 0x0059DD70, 0x005A9880, 0x005A9960)
-    // +0x4   void*                    base_transform_node  (evidence: 0x005A2FB0)
-    // +0x18  std::string              field_0x18  (evidence: 0x005A2FB0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x004936E0, 0x00493720) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00410420) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x0059DD70, 0x005A9880, 0x005A9960) // CONFLICT: multiple definitions at +0x0
+    // +0x4   void*                    base_transform_node  (evidence: 0x005A2FB0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   StringMapTree            field_0x04  (evidence: 0x005A1BA0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00599F80, 0x005A0AC0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00623010) // CONFLICT: multiple definitions at +0x4
+    // +0x4   char*                    strListBegin  (evidence: 0x006212A0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   DWORD                    end  (evidence: 0x005991D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x004936E0, 0x00493720, 0x00599F80, 0x005A0AC0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x0059FF10) // CONFLICT: multiple definitions at +0x8
+    // +0x8   char*                    strListEnd  (evidence: 0x006212A0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x004936E0, 0x00493720) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0C  (evidence: 0x0059FF10) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x004936E0, 0x00493720)
+    // +0x14  char*                    entryListBegin  (evidence: 0x006212A0)
+    // +0x18  char*                    entryListEnd  (evidence: 0x006212A0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  std::string              field_0x18  (evidence: 0x005A2FB0) // CONFLICT: multiple definitions at +0x18
+    // +0x20  void*                    field_0x20  (evidence: 0x00623010)
+    // +0x24  void*                    field_0x24  (evidence: 0x00623010)
     // +0x74  void**                   field_0x74  (evidence: 0x0059FF60)
     // +0x78  void**                   field_0x78  (evidence: 0x0059FF60)
+    // +0x80  uint8_t*                 elementsBegin  (evidence: 0x00586660)
+    // +0x84  uint8_t*                 elementsEnd  (evidence: 0x00586660)
+    // +0xF4  int32_t                  stage  (evidence: 0x0059C7A0)
+    // +0xFC  uint8_t                  field_0xfc  (evidence: 0x0059C7A0)
     // +0x158 uint32_t                 field_0x158  (evidence: 0x005A68B0)
     // +0x15C void*                    field_0x15c  (evidence: 0x0059D6A0, 0x005A68B0) // CONFLICT: multiple definitions at +0x15C
     // +0x15C void**                   field_0x15c  (evidence: 0x0059E080, 0x005A4810) // CONFLICT: multiple definitions at +0x15C
     // +0x160 void*                    field_0x160  (evidence: 0x005A2FB0, 0x005A5450, 0x005A68B0)
+    // +0x168 uint8_t                  field_0x168  (evidence: 0x0059C7A0)
+    // +0x23C uint32_t                 field_0x23C  (evidence: 0x0059A660)
+    // +0x240 uint32_t                 field_0x240  (evidence: 0x0059A660)
+    // +0x258 void*                    field_0x258  (evidence: 0x00492830)
+    // +0x26C uint32_t                 field_0x26C  (evidence: 0x0059A660)
+    // +0x2CC uint8_t                  field_0x2CC  (evidence: 0x0059A660)
+    // +0x2DC uint32_t                 field_0x2DC  (evidence: 0x0059A660)
     // +0x2E8 void*                    field_0x2e8  (evidence: 0x005A4810)
     // +0x2F8 std::string              field_0x2f8  (evidence: 0x005A2FB0)
     // +0x314 std::string              field_0x314  (evidence: 0x005A2FB0) // CONFLICT: multiple definitions at +0x314
@@ -49,10 +77,19 @@ struct NMData_BackGroundData_Fields {
     // +0x55C void*                    field_0x55c  (evidence: 0x005A2FB0)
     // +0x564 uint8_t                  field_0x564  (evidence: 0x005A32F0) // CONFLICT: multiple definitions at +0x564
     // +0x564 void*                    field_0x564  (evidence: 0x005A4810) // CONFLICT: multiple definitions at +0x564
+    // +0x568 void*                    field_0x568  (evidence: 0x005A13F0)
+    // +0x56C void*                    field_0x56c  (evidence: 0x005A13F0)
+    // +0x570 uint32_t                 field_0x570  (evidence: 0x005A13F0) // CONFLICT: multiple definitions at +0x570
     // +0x570 uint8_t                  field_0x570  (evidence: 0x005A32F0) // CONFLICT: multiple definitions at +0x570
     // +0x570 void*                    field_0x570  (evidence: 0x005A4810) // CONFLICT: multiple definitions at +0x570
-    // +0x57C void*                    field_0x57c  (evidence: 0x005A4810)
-    // +0x588 void*                    field_0x588  (evidence: 0x005A4810)
+    // +0x574 void*                    field_0x574  (evidence: 0x005A1490)
+    // +0x578 void*                    field_0x578  (evidence: 0x005A1490)
+    // +0x57C uint32_t                 field_0x57c  (evidence: 0x005A1490) // CONFLICT: multiple definitions at +0x57C
+    // +0x57C void*                    field_0x57c  (evidence: 0x005A4810) // CONFLICT: multiple definitions at +0x57C
+    // +0x580 void*                    field_0x580  (evidence: 0x005A1530)
+    // +0x584 void*                    field_0x584  (evidence: 0x005A1530)
+    // +0x588 uint32_t                 field_0x588  (evidence: 0x005A1530) // CONFLICT: multiple definitions at +0x588
+    // +0x588 void*                    field_0x588  (evidence: 0x005A4810) // CONFLICT: multiple definitions at +0x588
     // +0x58C void*                    field_0x58c  (evidence: 0x005A2FB0)
     // +0x590 void*                    field_0x590  (evidence: 0x005A2FB0)
     // +0x594 uint32_t                 field_0x594  (evidence: 0x005A6010) // CONFLICT: multiple definitions at +0x594
@@ -74,5 +111,6 @@ struct NMData_BackGroundData_Fields {
     // +0x600 float                    field_0x600  (evidence: 0x005A4810)
     // +0x614 float                    field_0x614  (evidence: 0x005A4810)
     // +0x61C void*                    field_0x61c  (evidence: 0x0059F490, 0x005A4810)
+    // +0x650 void*                    field_0x650  (evidence: 0x005A0490)
 };
 } // namespace lifted_layout

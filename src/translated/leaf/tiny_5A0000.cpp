@@ -6,7 +6,8 @@ extern "C" int mem_0095EEF4;
 #include <cstdint>
 
 // [0x005AA2A0] sub_005AA2A0 (11 bytes)
-// @name sub_005AA2A0
+// @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadUserEditableParts(class AdvXMLParser::Element const &), 0}>::~Element const &), 0}>
+// @class GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadUserEditableParts(class AdvXMLParser::Element const &), 0}>
 // @summary Destructor tail-call: restores vtable mem_0095EEC8 and tail-calls base destructor sub_0065C660.
 extern "C" void __fastcall fn_005AA2A0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0095EEC8;
@@ -14,7 +15,8 @@ extern "C" void __fastcall fn_005AA2A0(void* self) {
 }
 
 // [0x005AA350] sub_005AA350 (11 bytes)
-// @name sub_005AA350
+// @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::~Element const &), 0}>
+// @class GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>
 // @summary Destructor tail-call: restores vtable mem_0095EEF4 and tail-calls base destructor sub_0065C660.
 extern "C" void __fastcall fn_005AA350(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0095EEF4;
@@ -23,11 +25,10 @@ extern "C" void __fastcall fn_005AA350(void* self) {
 
 // [0x005AA9E0] sub_005AA9E0 (23 bytes)
 namespace lift_005AA9E0 {
-// @name sub_005AA9E0
+// @name IndexedTableAddress
 // @summary Auto-lifted identical-shape clone of 0x004D0AF0 (Unknown::IndexedTableAddress).
 namespace lift_004D0AF0 {
-// @name Unknown::IndexedTableAddress
-// @class Unknown
+// @name IndexedTableAddress
 // @summary Returns 0xAE5C68 + 28 * self->field_0x190 (address of a 28-byte entry in a global table).
 // @field Unknown +0x190 DWORD field_0x190
 extern DWORD __fastcall fn_005AA9E0(void* self) {
@@ -39,7 +40,7 @@ extern DWORD __fastcall fn_005AA9E0(void* self) {
 
 // [0x005AC840] sub_005AC840 (27 bytes)
 namespace lift_005AC840 {
-// @name sub_005AC840
+// @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
 namespace lift_00401AF0 {
 // @name FindPredecessorOfFlagged
@@ -60,8 +61,7 @@ void* fn_005AC840(void* arg) {
 
 // [0x005AC820]
 namespace lift_005AC820 {
-// @name Unknown::walkLinkUntilFlagSet_005AC820
-// @class Unknown
+// @name walkLinkUntilFlagSet_005AC820
 // @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)

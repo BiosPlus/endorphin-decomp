@@ -10,8 +10,10 @@
 // Recovered field layout for NMCamIO:
 namespace lifted_layout {
 struct NMCamIO_Fields {
+    // +0x0   void*                    vtable_0x00  (evidence: 0x0055D6E0)
+    // +0x4   void*                    vtable_0x04  (evidence: 0x0055D6E0)
     // +0x6C  float                    field_0x6c  (evidence: 0x0055D770)
     // +0x70  uint8_t                  field_0x70  (evidence: 0x0055D770)
-    // +0x46C void*                    field_0x46c  (evidence: 0x0055D770)
+    // +0x46C void*                    field_0x46c  (evidence: 0x0055D6E0, 0x0055D770)
 };
 } // namespace lifted_layout

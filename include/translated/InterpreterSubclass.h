@@ -9,7 +9,20 @@
 namespace lifted_layout {
 struct InterpreterSubclass_Fields {
     // +0x0   void*                    vtable  (evidence: 0x00526DC0)
-    // +0x38  uint8_t[0x14]            field_0x38  (evidence: 0x00526DC0)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00526C70)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00526C70)
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x00526C70)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x00526C70)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x00526C70)
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00526C70)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x00526C70)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x00526C70)
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x00526C70)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x00526C70)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x00526C70) // CONFLICT: multiple definitions at +0x38
+    // +0x38  uint8_t[0x14]            field_0x38  (evidence: 0x00526DC0) // CONFLICT: multiple definitions at +0x38
+    // +0x3C  uint32_t                 field_0x3c  (evidence: 0x00526C70)
+    // +0x40  uint8_t                  field_0x40  (evidence: 0x00526C70)
     // +0x4C  uint8_t[0x14]            field_0x4C  (evidence: 0x00526DC0)
     // +0x60  uint8_t[0x44]            field_0x60  (evidence: 0x00526DC0)
     // +0xA4  std::string              field_0xA4  (evidence: 0x00526DC0)

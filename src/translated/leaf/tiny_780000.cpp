@@ -37,7 +37,8 @@ extern "C" void fn_00782D20(void) {
 }
 
 // [0x00783250] sub_00783250 (30 bytes)
-// @name sub_00783250
+// @name FileStreamRefOwner::scalarDeletingDestructor
+// @class FileStreamRefOwner
 // @summary MSVC scalar deleting destructor: calls sub_00783270 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00783250(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -49,14 +50,14 @@ extern "C" void* __fastcall fn_00783250(void* self, int edx_unused, unsigned int
 }
 
 // [0x00784640] sub_00784640 (16 bytes)
-// @name sub_00784640
+// @name thunk_StructReset_00784720
 // @summary Pure jump thunk forwarding to sub_00784720.
 extern "C" void fn_00784640(void) {
     ext_00784720();
 }
 
 // [0x00785410] sub_00785410 (30 bytes)
-// @name sub_00785410
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00785430 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00785410(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -68,21 +69,21 @@ extern "C" void* __fastcall fn_00785410(void* self, int edx_unused, unsigned int
 }
 
 // [0x00785440] sub_00785440 (16 bytes)
-// @name sub_00785440
+// @name getSubobject_0x10
 // @summary Returns pointer to subobject/field at offset +0x10.
 extern "C" void* __fastcall fn_00785440(void* self) {
     return static_cast<char*>(self) + 0x10;
 }
 
 // [0x00785470] sub_00785470 (16 bytes)
-// @name sub_00785470
+// @name getSubobject_0x18
 // @summary Returns pointer to subobject/field at offset +0x18.
 extern "C" void* __fastcall fn_00785470(void* self) {
     return static_cast<char*>(self) + 0x18;
 }
 
 // [0x00785870] sub_00785870 (30 bytes)
-// @name sub_00785870
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00785890 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00785870(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -94,7 +95,7 @@ extern "C" void* __fastcall fn_00785870(void* self, int edx_unused, unsigned int
 }
 
 // [0x00785890] sub_00785890 (16 bytes)
-// @name sub_00785890
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_00996F00 and tail-calls base destructor sub_00785430.
 extern "C" void __fastcall fn_00785890(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00996F00;
@@ -102,7 +103,7 @@ extern "C" void __fastcall fn_00785890(void* self) {
 }
 
 // [0x007862D0] sub_007862D0 (30 bytes)
-// @name sub_007862D0
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_007862F0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007862D0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -114,7 +115,7 @@ extern "C" void* __fastcall fn_007862D0(void* self, int edx_unused, unsigned int
 }
 
 // [0x007862F0] sub_007862F0 (16 bytes)
-// @name sub_007862F0
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_00996F30 and tail-calls base destructor sub_00785430.
 extern "C" void __fastcall fn_007862F0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00996F30;
@@ -122,7 +123,7 @@ extern "C" void __fastcall fn_007862F0(void* self) {
 }
 
 // [0x00787000] sub_00787000 (16 bytes)
-// @name sub_00787000
+// @name setField_0x80
 // @summary Setter storing uint8_t argument into field at offset +0x80.
 extern "C" void __fastcall fn_00787000(void* self, int edx_unused, uint8_t value) {
     (void)edx_unused;
@@ -130,7 +131,7 @@ extern "C" void __fastcall fn_00787000(void* self, int edx_unused, uint8_t value
 }
 
 // [0x00787840] sub_00787840 (30 bytes)
-// @name sub_00787840
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00787860 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00787840(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -142,7 +143,7 @@ extern "C" void* __fastcall fn_00787840(void* self, int edx_unused, unsigned int
 }
 
 // [0x00787860] sub_00787860 (16 bytes)
-// @name sub_00787860
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_00996F6C and tail-calls base destructor sub_00785430.
 extern "C" void __fastcall fn_00787860(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00996F6C;
@@ -150,7 +151,8 @@ extern "C" void __fastcall fn_00787860(void* self) {
 }
 
 // [0x00789290] sub_00789290 (30 bytes)
-// @name sub_00789290
+// @name FbxWriter::scalarDeletingDestructor
+// @class FbxWriter
 // @summary MSVC scalar deleting destructor: calls sub_007892B0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00789290(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -162,7 +164,8 @@ extern "C" void* __fastcall fn_00789290(void* self, int edx_unused, unsigned int
 }
 
 // [0x00789880] sub_00789880 (30 bytes)
-// @name sub_00789880
+// @name FbxWriter::scalarDeletingDestructor
+// @class FbxWriter
 // @summary MSVC scalar deleting destructor: calls sub_00723A30 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00789880(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -174,7 +177,7 @@ extern "C" void* __fastcall fn_00789880(void* self, int edx_unused, unsigned int
 }
 
 // [0x00789BA0] sub_00789BA0 (16 bytes)
-// @name sub_00789BA0
+// @name setField_0x0
 // @summary Setter storing int32_t argument into field at offset +0x0.
 extern "C" void __fastcall fn_00789BA0(void* self, int edx_unused, int32_t value) {
     (void)edx_unused;
@@ -182,7 +185,7 @@ extern "C" void __fastcall fn_00789BA0(void* self, int edx_unused, int32_t value
 }
 
 // [0x0078BB10] sub_0078BB10 (30 bytes)
-// @name sub_0078BB10
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_0078BB30 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0078BB10(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -194,7 +197,7 @@ extern "C" void* __fastcall fn_0078BB10(void* self, int edx_unused, unsigned int
 }
 
 // [0x0078BB30] sub_0078BB30 (16 bytes)
-// @name sub_0078BB30
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_00997028 and tail-calls base destructor sub_007892B0.
 extern "C" void __fastcall fn_0078BB30(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00997028;
@@ -202,7 +205,7 @@ extern "C" void __fastcall fn_0078BB30(void* self) {
 }
 
 // [0x0078D830] sub_0078D830 (30 bytes)
-// @name sub_0078D830
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_0078D850 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0078D830(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -215,10 +218,10 @@ extern "C" void* __fastcall fn_0078D830(void* self, int edx_unused, unsigned int
 
 // [0x00780290] sub_00780290 (10 bytes)
 namespace lift_00780290 {
-// @name sub_00780290
+// @name call_destroyField04
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 namespace lift_007AE0A0 {
-// @name sub_007AE0A0
+// @name call_destroyField04
 // @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
@@ -235,7 +238,7 @@ extern void fn_00780290(void) {
 
 // [0x00784510] sub_00784510 (13 bytes)
 namespace lift_00784510 {
-// @name sub_00784510
+// @name ClearGlobalDwordPair
 // @summary Auto-lifted identical-shape clone of 0x00705250 (ClearGlobalDwordPair).
 namespace lift_00705250 {
 extern int mem_00B608F4;
@@ -253,7 +256,7 @@ void fn_00784510(void* self) {
 
 // [0x00784530] sub_00784530 (13 bytes)
 namespace lift_00784530 {
-// @name sub_00784530
+// @name ClearGlobalDwordPair
 // @summary Auto-lifted identical-shape clone of 0x00705250 (ClearGlobalDwordPair).
 namespace lift_00705250 {
 extern int mem_00B608FC;
@@ -271,7 +274,7 @@ void fn_00784530(void* self) {
 
 // [0x00784550] sub_00784550 (13 bytes)
 namespace lift_00784550 {
-// @name sub_00784550
+// @name ClearGlobalDwordPair
 // @summary Auto-lifted identical-shape clone of 0x00705250 (ClearGlobalDwordPair).
 namespace lift_00705250 {
 extern int mem_00B60904;
@@ -289,8 +292,7 @@ void fn_00784550(void* self) {
 
 // [0x0078C220] sub_0078C220 (15 bytes)
 namespace lift_0078C220 {
-// @name Unknown::GetScaledDeltaFromField4
-// @class Unknown
+// @name GetScaledDeltaFromField4
 // @summary Returns (arg - this->field_0x04) >> 4 as an unsigned value (thiscall, callee pops 4).
 // @field Unknown +0x04 uint32_t field_0x04
 uint32_t fn_0078C220(void* self, uint32_t arg) {
@@ -301,8 +303,8 @@ uint32_t fn_0078C220(void* self, uint32_t arg) {
 
 // [0x0078C230] sub_0078C230 (15 bytes)
 namespace lift_0078C230 {
-// @name Unknown::GetScaledOffsetPlusField4
-// @class Unknown
+// @name UnknownObject::incrementCounter1C
+// @class UnknownObject
 // @summary Returns this->field_0x04 + (arg << 4) (thiscall, callee pops 4).
 // @field Unknown +0x04 uint32_t field_0x04
 uint32_t fn_0078C230(void* self, uint32_t arg) {
@@ -313,7 +315,7 @@ uint32_t fn_0078C230(void* self, uint32_t arg) {
 
 // [0x0078C3A0]
 namespace lift_0078C3A0 {
-// @name Unknown::sub_0078C3A0
+// @name selectField28Or04
 // @summary Returns the dword at +0x28 if the dword at +0x20 is nonzero, otherwise the dword at +0x04.
 // @field Unknown +0x04 DWORD field_0x04
 // @field Unknown +0x20 DWORD field_0x20
@@ -328,11 +330,10 @@ DWORD sub_0078C3A0(const void* ecx) {
 
 // [0x00785430] sub_00785430 (16 bytes)
 namespace lift_00785430 {
-// @name sub_00785430
+// @name InitZeroAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x006F8AC0 (Unknown::InitZeroAndDelegate).
 namespace lift_006F8AC0 {
-// @name Unknown::InitZeroAndDelegate
-// @class Unknown
+// @name InitZeroAndDelegate
 // @summary Zeroes the first dword of this and tail-calls fn_006B9960 on this + 4.
 // @field Unknown +0x00 uint32_t field_0x00
 
@@ -347,8 +348,7 @@ void* fn_00785430(void* ecx) {
 
 // [0x00783790] sub_00783790 (16 bytes)
 namespace lift_00783790 {
-// @name Unknown::zeroFourDwords
-// @class Unknown
+// @name zeroFourDwords
 // @summary Zeroes four consecutive uint32_t fields at offsets +0x00..+0x0C and returns this.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -366,8 +366,7 @@ extern void* __fastcall fn_00783790(void* self, int edx_unused) {
 
 // [0x00788D00] sub_00788D00 (16 bytes)
 namespace lift_00788D00 {
-// @name Unknown::resetCounters
-// @class Unknown
+// @name resetCounters
 // @summary Zeroes a dword at offset 0x00 and a byte flag at offset 0x654 of the object.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x654 uint8_t field_0x654
@@ -393,7 +392,6 @@ uint32_t getIndexedDword(void* ecx, uint32_t index) {
 // [0x0078CB80]
 namespace lift_0078CB80 {
 // @name zeroTwoDwordsAt18
-// @class Unknown
 // @summary Zeroes the dwords at this+0x18 and this+0x1c.
 // @field Unknown +0x18 uint32_t field_0x18
 // @field Unknown +0x1c uint32_t field_0x1c
@@ -407,7 +405,6 @@ void zeroTwoDwordsAt18(uint8_t* this_) {
 // [0x00783610] sub_00783610 (22 bytes)
 namespace lift_00783610 {
 // @name descriptiveName: ReturnFlag20IfSubFlag4Set
-// @class Unknown
 // @summary Reads a pointer at this+0x04; if that object's byte at +0x04 is nonzero, returns (object->vtbl-ish dword at +0x00)->dword+0x0C & 0x20, otherwise returns 0.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x00 void* field_0x00
@@ -472,11 +469,10 @@ void fn_00788D10(void* self) {
 
 // [0x007835F0] sub_007835F0 (7 bytes)
 namespace lift_007835F0 {
-// @name sub_007835F0
+// @name ReadF8ObjectByte12C
 // @summary Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).
 namespace lift_0046F910 {
-// @name Unknown::ReadF8ObjectByte12C
-// @class Unknown
+// @name ReadF8ObjectByte12C
 // @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
@@ -489,7 +485,7 @@ uint8_t fn_007835F0(void* self) {
 
 // [0x0078D1E0]
 namespace lift_0078D1E0 {
-// @name sub_0078D1E0 (LeaveCriticalSection on object's stored section)
+// @name leaveCriticalSection
 // @summary Leaves the CRITICAL_SECTION pointed to by the first dword of the object in ecx.
 // @field <unknown> +0x00 void* cs (pointer to CRITICAL_SECTION, read from [ecx])
 
@@ -510,8 +506,7 @@ namespace lift_00783630 {
 extern uint32_t mem_00925194;
 using ClearerrFn = void(__cdecl*)(void*);
 
-// @name Unknown::ClearStreamErrorIfFlagged
-// @class Unknown
+// @name ClearStreamErrorIfFlagged
 // @summary If the byte at child+0x04 is nonzero, call clearerr on the stream pointer stored at child+0x00.
 // @field Unknown +0x04 uint32_t field_04
 void fn_00783630(void* self) {
@@ -528,7 +523,7 @@ void fn_00783630(void* self) {
 
 // [0x00783650] sub_00783650 (25 bytes)
 namespace lift_00783650 {
-// @name sub_00783650
+// @name isNestedFlagBit4Set
 // @summary Reads a flag bit (bit 4 of a dword) from a nested object if a byte flag at the inner object is set; returns 0 otherwise.
 // @field Unknown +0x04 void* inner
 // @field Unknown +0x00 void* inner_first
@@ -550,8 +545,7 @@ uint8_t fn_00783650(void* self) {
 
 // [0x0078D4B0] sub_0078D4B0 (16 bytes)
 namespace lift_0078D4B0 {
-// @name Unknown::getStride24EntryField0
-// @class Unknown
+// @name getStride24EntryField0
 // @summary Returns the uint32_t at offset +0x00 of the 24-byte element at index in the array starting at this+0x00.
 // @field Unknown +0x00 uint32_t field_0x00
 uint32_t __thiscall fn_0078D4B0(void* self, uint32_t index) {

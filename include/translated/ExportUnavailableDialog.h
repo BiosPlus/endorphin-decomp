@@ -10,7 +10,10 @@
 // Recovered field layout for ExportUnavailableDialog:
 namespace lifted_layout {
 struct ExportUnavailableDialog_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x00419720, 0x00535610, 0x00545B80, 0x0055BBD0, 0x005FF1C0)
-    // +0x11C uint8_t                  field_0x11c  (evidence: 0x00461630)
+    // +0x0   void*                    vtable  (evidence: 0x00419720, 0x00535610, 0x00545B80, 0x0055BBD0, 0x005FF1C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable_0x00  (evidence: 0x00419840) // CONFLICT: multiple definitions at +0x0
+    // +0x74  uint32_t                 vtable_0x74  (evidence: 0x00419840)
+    // +0x114 uint32_t                 field_0x114  (evidence: 0x00419840)
+    // +0x11C uint8_t                  field_0x11c  (evidence: 0x00419840, 0x00461630)
 };
 } // namespace lifted_layout

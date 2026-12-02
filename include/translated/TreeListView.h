@@ -8,21 +8,28 @@
 // Recovered field layout for TreeListView:
 namespace lifted_layout {
 struct TreeListView_Fields {
-    // +0x20  HWND                     hwnd  (evidence: 0x006AA2E0, 0x006ABE30) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hwnd  (evidence: 0x006A9190, 0x006AA2E0, 0x006ABE30) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     hwndScroll  (evidence: 0x006AC990) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     m_hWnd  (evidence: 0x006AA590) // CONFLICT: multiple definitions at +0x20
     // +0x54  void*                    field_0x54  (evidence: 0x006AA2E0) // CONFLICT: multiple definitions at +0x54
     // +0x54  void*                    firstVisibleItem  (evidence: 0x006ABE30) // CONFLICT: multiple definitions at +0x54
     // +0x54  void*                    selectedItem  (evidence: 0x006AC990) // CONFLICT: multiple definitions at +0x54
     // +0x58  uint32_t                 firstItem  (evidence: 0x006AA2E0)
-    // +0x5C  void*                    rootItem  (evidence: 0x006ABE30)
-    // +0x68  uint32_t                 field_0x68  (evidence: 0x006AA590) // CONFLICT: multiple definitions at +0x68
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x006A7E00) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  void*                    rootItem  (evidence: 0x006ABE30) // CONFLICT: multiple definitions at +0x5C
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x006AA500, 0x006AA590) // CONFLICT: multiple definitions at +0x68
     // +0x68  uint32_t                 selectedItem  (evidence: 0x006AA2E0) // CONFLICT: multiple definitions at +0x68
+    // +0xE8  int32_t                  field_0xE8  (evidence: 0x006AA500) // CONFLICT: multiple definitions at +0xE8
     // +0xE8  int32_t                  itemHeight  (evidence: 0x006AC990) // CONFLICT: multiple definitions at +0xE8
     // +0xE8  int32_t                  rowHeight  (evidence: 0x006AA2E0, 0x006AA590) // CONFLICT: multiple definitions at +0xE8
+    // +0xF6  std::uint8_t             field_0xf6  (evidence: 0x006A9190)
+    // +0xF8  std::int32_t             field_0xf8  (evidence: 0x006A9190)
+    // +0xFC  std::uint8_t             field_0xfc  (evidence: 0x006A9190)
     // +0x100 uint32_t                 field_0x100  (evidence: 0x006AA2E0)
+    // +0x108 std::uint8_t             child_0x108  (evidence: 0x006A9190) // CONFLICT: multiple definitions at +0x108
     // +0x108 uint8_t                  scrollBar  (evidence: 0x006AA590) // CONFLICT: multiple definitions at +0x108
     // +0x108 uint8_t[1]               scrollTarget  (evidence: 0x006AA2E0) // CONFLICT: multiple definitions at +0x108
+    // +0x128 std::int32_t             field_0x128  (evidence: 0x006A9190) // CONFLICT: multiple definitions at +0x128
     // +0x128 HWND                     scrollBarHwnd  (evidence: 0x006AA590) // CONFLICT: multiple definitions at +0x128
     // +0x128 HWND                     scrollHwnd  (evidence: 0x006AA2E0) // CONFLICT: multiple definitions at +0x128
 };

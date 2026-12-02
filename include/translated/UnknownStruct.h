@@ -8,8 +8,6 @@
 // Recovered field layout for UnknownStruct:
 namespace lifted_layout {
 struct UnknownStruct_Fields {
-    // +0x0   DWORD                    field_0x00  (evidence: 0x0043C930)
-    // +0x4   DWORD                    field_0x04  (evidence: 0x0043C930)
-    // +0x14  void*                    field_0x14  (evidence: 0x00788E50, 0x0078D720)
+    // +0x14  void*                    field_0x14  (evidence: 0x0078D720)
 };
 } // namespace lifted_layout

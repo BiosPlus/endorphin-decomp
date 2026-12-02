@@ -10,7 +10,27 @@
 // Recovered field layout for VMCActionDoc:
 namespace lifted_layout {
 struct VMCActionDoc_Fields {
-    // +0x0   void**                   vtbl  (evidence: 0x004666E0, 0x004673A0)
-    // +0x60  int32_t                  field_0x60  (evidence: 0x004673A0)
+    // +0x0   void*                    field_0x00  (evidence: 0x006678A0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00447E30) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtbl  (evidence: 0x004666E0, 0x004673A0, 0x00468190) // CONFLICT: multiple definitions at +0x0
+    // +0x8   void*                    field_0x08  (evidence: 0x006678A0)
+    // +0xC   std::string              field_0x0C  (evidence: 0x00465FB0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x006678A0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   std::string              field_0x0c  (evidence: 0x00466050) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint8_t                  field_0x10  (evidence: 0x00469800)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x006678A0)
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x00466900)
+    // +0x60  int                      field_0x60  (evidence: 0x004663A0) // CONFLICT: multiple definitions at +0x60
+    // +0x60  int32_t                  field_0x60  (evidence: 0x004673A0) // CONFLICT: multiple definitions at +0x60
+    // +0x68  std::string              field_0x68  (evidence: 0x00465E00)
+    // +0x74  void*                    field_0x74  (evidence: 0x00447E30)
+    // +0xC8  BYTE                     flag  (evidence: 0x00447E30)
+    // +0xD8  void*                    field_0xd8  (evidence: 0x004664A0, 0x004665D0) // CONFLICT: multiple definitions at +0xD8
+    // +0xD8  void*                    ownedObject  (evidence: 0x00466360) // CONFLICT: multiple definitions at +0xD8
+    // +0x108 void* field_0x108 (object passed as this to ext_0043C8F0)  (evidence: 0x00465DC0) // CONFLICT: multiple definitions at +0x108
+    // +0x108 uint32_t field_0x108 (read from the object referenced by mem_00ACDB40)  (evidence: 0x00465DE0) // CONFLICT: multiple definitions at +0x108
+    // +0x18C std::string              field_0x18c  (evidence: 0x00434120)
+    // +0x26C void*                    field_0x26C  (evidence: 0x00466240)
+    // +0x53C std::string              field_0x53C  (evidence: 0x00466240)
 };
 } // namespace lifted_layout

@@ -38,7 +38,6 @@ void allocFromFreeList(uint8_t* self, uint32_t value) {
 // [0x007FC2B0] sub_007FC2B0 (29 bytes)
 namespace lift_007FC2B0 {
 // @name Vec3Dot
-// @class (none)
 // @summary Returns the 3-component dot product of two float vectors (y and x terms summed first, then z).
 // @field Unknown +0x00 float field_0x00 (read via both pointer args: ecx and eax)
 // @field Unknown +0x04 float field_0x04 (read via both pointer args: ecx and eax)

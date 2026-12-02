@@ -34,8 +34,8 @@ namespace lift_0040A910 {
 // Imported MFC80 ordinal 297 (thiscall: self = first arg, then 2 stack args), via indirect slot.
 extern void (*mem_00924FE0)(void* self, void* subobject, int flags);
 
-// @name Unknown::forwardSubobject68ThenMfcOrd297
-// @class Unknown
+// @name AdvXMLParser::CData::vfunc_1
+// @class AdvXMLParser::CData
 // @summary Calls MFC80 ordinal 297 on the argument with (this+0x68, 0) and returns the argument.
 // @field Unknown +0x68 void* subobject
 void* fn_0063E670(void* self, void* arg1) {

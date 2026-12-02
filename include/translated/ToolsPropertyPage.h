@@ -10,15 +10,25 @@
 // Recovered field layout for ToolsPropertyPage:
 namespace lifted_layout {
 struct ToolsPropertyPage_Fields {
+    // +0x0   uint32_t                 vftable  (evidence: 0x0045AD80)
     // +0x88  void*                    field_0x88  (evidence: 0x0045B150)
-    // +0x8C  CWnd                     field_0x8c  (evidence: 0x0045B150)
-    // +0xE0  CWnd                     field_0xe0  (evidence: 0x0045B150)
-    // +0x134 CWnd                     field_0x134  (evidence: 0x0045B150)
+    // +0x8C  uint8_t                  field_0x8C  (evidence: 0x0045AD80) // CONFLICT: multiple definitions at +0x8C
+    // +0x8C  CWnd                     field_0x8c  (evidence: 0x0045B150) // CONFLICT: multiple definitions at +0x8C
+    // +0xE0  uint8_t                  field_0xE0  (evidence: 0x0045AD80) // CONFLICT: multiple definitions at +0xE0
+    // +0xE0  CWnd                     field_0xe0  (evidence: 0x0045B150) // CONFLICT: multiple definitions at +0xE0
+    // +0x134 CWnd                     field_0x134  (evidence: 0x0045B150) // CONFLICT: multiple definitions at +0x134
+    // +0x134 uint8_t                  field_0x134  (evidence: 0x0045AD80) // CONFLICT: multiple definitions at +0x134
+    // +0x188 uint8_t                  field_0x188  (evidence: 0x0045AD80)
     // +0x1A8 void*                    field_0x1a8  (evidence: 0x0045B150)
-    // +0x1DC CWnd                     field_0x1dc  (evidence: 0x0045B150)
-    // +0x230 CWnd                     field_0x230  (evidence: 0x0045B150)
-    // +0x284 CWnd                     field_0x284  (evidence: 0x0045B150)
-    // +0x2D8 CWnd                     field_0x2d8  (evidence: 0x0045B150)
-    // +0x32C CWnd                     field_0x32c  (evidence: 0x0045B150)
+    // +0x1DC uint8_t                  field_0x1DC  (evidence: 0x0045AD80) // CONFLICT: multiple definitions at +0x1DC
+    // +0x1DC CWnd                     field_0x1dc  (evidence: 0x0045B150) // CONFLICT: multiple definitions at +0x1DC
+    // +0x230 CWnd                     field_0x230  (evidence: 0x0045B150) // CONFLICT: multiple definitions at +0x230
+    // +0x230 uint8_t                  field_0x230  (evidence: 0x0045AD80) // CONFLICT: multiple definitions at +0x230
+    // +0x284 CWnd                     field_0x284  (evidence: 0x0045B150) // CONFLICT: multiple definitions at +0x284
+    // +0x284 uint8_t                  field_0x284  (evidence: 0x0045AD80) // CONFLICT: multiple definitions at +0x284
+    // +0x2D8 uint8_t                  field_0x2D8  (evidence: 0x0045AD80) // CONFLICT: multiple definitions at +0x2D8
+    // +0x2D8 CWnd                     field_0x2d8  (evidence: 0x0045B150) // CONFLICT: multiple definitions at +0x2D8
+    // +0x32C uint8_t                  field_0x32C  (evidence: 0x0045AD80) // CONFLICT: multiple definitions at +0x32C
+    // +0x32C CWnd                     field_0x32c  (evidence: 0x0045B150) // CONFLICT: multiple definitions at +0x32C
 };
 } // namespace lifted_layout

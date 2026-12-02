@@ -10,11 +10,21 @@
 // Recovered field layout for Commands::SetTriggeredEventEnabledCommand:
 namespace lifted_layout {
 struct Commands_SetTriggeredEventEnabledCommand_Fields {
-    // +0x10  void*                    field_0x10  (evidence: 0x0048EB50, 0x0048F240)
-    // +0x14  uint8_t                  field_0x14  (evidence: 0x0048E860, 0x0048F240)
-    // +0x15  uint8_t                  field_0x15  (evidence: 0x0048EB50)
-    // +0x1C  uint8_t*                 field_0x1C  (evidence: 0x0048EB50, 0x0048F240)
-    // +0x20  uint8_t*                 field_0x20  (evidence: 0x0048EB50, 0x0048F240)
-    // +0x28  void*                    field_0x28  (evidence: 0x0048F240)
+    // +0x0   uint32_t                 vtable  (evidence: 0x0048F740)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0048F740)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0048F740) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x0048EB50, 0x0048F240) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint8_t                  field_0x14  (evidence: 0x0048E860, 0x0048F240, 0x0048F740)
+    // +0x15  uint8_t                  field_0x15  (evidence: 0x0048EB50, 0x0048F740)
+    // +0x1C  uint8_t*                 field_0x1C  (evidence: 0x0048EB50, 0x0048F240) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0048F740) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x0048F740) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint8_t*                 field_0x20  (evidence: 0x0048EB50, 0x0048F240) // CONFLICT: multiple definitions at +0x20
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x0048F740)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0048F740) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    field_0x28  (evidence: 0x0048F240) // CONFLICT: multiple definitions at +0x28
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x0047D900)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x0047D900)
+    // +0x17C uint8_t field_0x17c (on element object)  (evidence: 0x0047D900)
 };
 } // namespace lifted_layout

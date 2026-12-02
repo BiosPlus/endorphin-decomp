@@ -5,14 +5,15 @@ extern "C" int mem_0095F7EC;
 #include <string>
 
 // [0x005B1140] sub_005B1140 (7 bytes)
-// @name sub_005B1140
+// @name Geometry::GeometryType::initVtable
+// @class Geometry::GeometryType
 // @summary Stores address of mem_0095F7EC into field at offset +0x0.
 extern "C" void __fastcall fn_005B1140(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0095F7EC;
 }
 
 // [0x005B6600] sub_005B6600 (8 bytes)
-// @name sub_005B6600
+// @name vcallSlot_0x100
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x100.
 extern "C" void __fastcall fn_005B6600(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -23,8 +24,7 @@ extern "C" void __fastcall fn_005B6600(void* self) {
 
 // [0x005B11D0]
 namespace lift_005B11D0 {
-// @name UnknownClass::getElementPtr
-// @class UnknownClass
+// @name getElementPtr
 // @summary Returns a pointer to the 32-bit element at the given index in an inline array at offset 0x10.
 // @field UnknownClass +0x10 uint32_t[] field_0x10
 
@@ -36,7 +36,7 @@ uint32_t* __thiscall sub_005B11D0(uintptr_t self, uint32_t index) {
 
 // [0x005B64D0]
 namespace lift_005B64D0 {
-// @name sub_005B64D0_IsField184Equal6
+// @name isField184EqualTo6
 // @summary Returns true if the int32 at this+0x184 equals 6, otherwise false (thiscall, this in ECX).
 // @field Unknown +0x184 int32_t field_0x184
 
@@ -50,8 +50,7 @@ bool sub_005B64D0(const unsigned char* self) {
 namespace lift_005B72E0 {
 extern void ext_005CE9B0(void* self);
 
-// @name Unknown::ForwardToSubobject158
-// @class Unknown
+// @name ForwardToSubobject158
 // @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_005B72E0(void* self) {
@@ -65,6 +64,7 @@ void fn_005B72E0(void* self) {
 // [0x005B1830] sub_005B1830 (17 bytes)
 namespace lift_005B1830 {
 // @name initVtableAndZeroFields_005B1830
+// @class Geometry::AnimationType
 // @summary Thiscall initializer: stores the vtable address 0x0095F83C at [this+0], zeroes [this+4] and [this+8], and returns this.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -79,15 +79,14 @@ void* fn_005B1830(void* self) {
 
 // [0x005B6780] sub_005B6780 (18 bytes)
 namespace lift_005B6780 {
-// @name sub_005B6780
+// @name forwardToChildAt154
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 namespace lift_00433290 {
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
 extern void ext_005CE8F0(void* self, DWORD stackArg);
 
-// @name Unknown::forwardToChildAt154
-// @class Unknown
+// @name forwardToChildAt154
 // @summary Forwards the call to the child object at +0x154 via sub_0044E160; does nothing when the child is null.
 // @field Unknown +0x154 DWORD child
 void fn_005B6780(void* self, DWORD stackArg) {
@@ -102,15 +101,14 @@ void fn_005B6780(void* self, DWORD stackArg) {
 
 // [0x005B7240] sub_005B7240 (18 bytes)
 namespace lift_005B7240 {
-// @name sub_005B7240
+// @name forwardToChildAt154
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 namespace lift_00433290 {
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
 extern void ext_005CE960(void* self, DWORD stackArg);
 
-// @name Unknown::forwardToChildAt154
-// @class Unknown
+// @name forwardToChildAt154
 // @summary Forwards the call to the child object at +0x154 via sub_0044E160; does nothing when the child is null.
 // @field Unknown +0x154 DWORD child
 void fn_005B7240(void* self, DWORD stackArg) {
@@ -125,15 +123,14 @@ void fn_005B7240(void* self, DWORD stackArg) {
 
 // [0x005B7280] sub_005B7280 (18 bytes)
 namespace lift_005B7280 {
-// @name sub_005B7280
+// @name forwardToChildAt154
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 namespace lift_00433290 {
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
 extern void ext_005CE980(void* self, DWORD stackArg);
 
-// @name Unknown::forwardToChildAt154
-// @class Unknown
+// @name forwardToChildAt154
 // @summary Forwards the call to the child object at +0x154 via sub_0044E160; does nothing when the child is null.
 // @field Unknown +0x154 DWORD child
 void fn_005B7280(void* self, DWORD stackArg) {
@@ -148,15 +145,14 @@ void fn_005B7280(void* self, DWORD stackArg) {
 
 // [0x005B72C0] sub_005B72C0 (18 bytes)
 namespace lift_005B72C0 {
-// @name sub_005B72C0
+// @name forwardToChildAt154
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 namespace lift_00433290 {
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
 extern void ext_005CE9A0(void* self, DWORD stackArg);
 
-// @name Unknown::forwardToChildAt154
-// @class Unknown
+// @name forwardToChildAt154
 // @summary Forwards the call to the child object at +0x154 via sub_0044E160; does nothing when the child is null.
 // @field Unknown +0x154 DWORD child
 void fn_005B72C0(void* self, DWORD stackArg) {
@@ -174,8 +170,7 @@ namespace lift_005B7260 {
 // Known callee 0x005CE970: sub_005CE970 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CE0.)
 extern void ext_005CE970(void* self);
 
-// @name Unknown::forwardIfChild
-// @class Unknown
+// @name forwardIfChild
 // @summary Forwards the call to ext_005CE970 when the pointer at +0x158 is non-null; otherwise returns, popping 8 bytes of stack arguments.
 // @field Unknown +0x158 void* field_0x158
 extern void fn_005B7260(void* self, DWORD stackArg0, DWORD stackArg1) {
@@ -193,8 +188,7 @@ extern void fn_005B7260(void* self, DWORD stackArg0, DWORD stackArg1) {
 namespace lift_005B67A0 {
 extern int ext_00647FD0(void* self);
 
-// @name Unknown::ForwardToSubobjectAc
-// @class Unknown
+// @name ForwardToSubobjectAc
 // @summary Reads the pointer at this+0x158; if non-null, tail-forwards to ext_00647FD0 with the pointer's +0xAC field as `this`, otherwise returns 0.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0xAC void* field_0xAC (on the object pointed to by field_0x158)
@@ -212,8 +206,7 @@ int fn_005B67A0(void* self) {
 
 // [0x005B2130] sub_005B2130 (23 bytes)
 namespace lift_005B2130 {
-// @name Unknown::ForwardArgToSubobjectVfunc5
-// @class Unknown
+// @name ForwardArgToSubobjectVfunc5
 // @summary Forwards its single stack argument, together with self, to virtual slot 5 of the object stored at +0x0C; returns that call's result.
 // @field Unknown +0x0C void* field_0x0c
 DWORD fn_005B2130(void* self, DWORD arg) {
@@ -231,8 +224,7 @@ namespace lift_005B6FE0 {
 // Known callee 0x006481E0: sub_006481E0 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
 extern uint32_t ext_006481E0(void* self);
 
-// @name Unknown::ForwardToSubobjectField0x158
-// @class Unknown
+// @name ForwardToSubobjectField0x158
 // @summary If self+0x158 holds a sub-object pointer, tail-forwards to fn_006481E0 on that sub-object (passing its +0xAC pointer); otherwise yields zero.
 // @field Unknown +0x158 uint32_t field_0x158
 // @field Unknown +0xAC uint32_t field_0xac (read from the sub-object at self+0x158, not from self)
@@ -255,8 +247,7 @@ namespace lift_005B6FC0 {
 // Takes its receiver in ECX (the object pointer loaded from +0xAC).
 extern uint32_t ext_006481C0(void* self);
 
-// @name Unknown::ForwardToSubobjectField0x158
-// @class Unknown
+// @name ForwardToSubobjectField0x158
 // @summary If self+0x158 is non-null, forwards to ext_006481C0 with the object at (self+0x158)+0xAC as receiver; otherwise returns 0 (0.0f bit pattern).
 // @field Unknown +0x158 uint32_t field_0x158
 // @field Unknown +0xAC uint32_t field_0xac
@@ -278,8 +269,7 @@ uint32_t fn_005B6FC0(void* self) {
 
 // [0x005B7040] sub_005B7040 (28 bytes)
 namespace lift_005B7040 {
-// @name Unknown::forwardToSubobjectVfunc3_005B7040
-// @class Unknown
+// @name setVtablePtr
 // @summary If self->field_0x158 is null return 0.0f; otherwise call vtable slot 3 of
 //          the object at field_0x158->field_0x30, passing (field_0x158 + 0x24) as argument.
 // @field Unknown +0x158 void* field_0x158
@@ -305,17 +295,16 @@ float fn_005B7040(void* self) {
 
 // [0x005B72A0] sub_005B72A0 (18 bytes)
 namespace lift_005B72A0 {
-// @name sub_005B72A0
+// @name forwardIfChild
 // @summary Auto-lifted identical-shape clone of 0x005C3070 (sub_005C3070).
 namespace lift_005C3070 {
-// @name sub_005C3070
+// @name forwardIfChild
 // @summary Auto-lifted identical-shape clone of 0x005B7260 (Unknown::forwardIfChild).
 namespace lift_005B7260 {
 // Known callee 0x005CE970: sub_005CE970 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CE0.)
 extern void ext_005CE990(void* self);
 
-// @name Unknown::forwardIfChild
-// @class Unknown
+// @name forwardIfChild
 // @summary Forwards the call to ext_005CE970 when the pointer at +0x158 is non-null; otherwise returns, popping 8 bytes of stack arguments.
 // @field Unknown +0x158 void* field_0x158
 extern void fn_005B72A0(void* self, DWORD stackArg0, DWORD stackArg1) {
@@ -346,8 +335,7 @@ float fn_005B11E0(void* self, int32_t index) {
 namespace lift_005B6980 {
 extern uint32_t ext_00647F80(void* self, uint32_t arg);
 
-// @name Unknown::forwardToField158Subobject
-// @class Unknown
+// @name forwardToField158Subobject
 // @summary If this+0x158 is non-null, tail-forwards (same stack arg) to ext_00647F80 with this = (this+0x158)->field_0xac; otherwise returns 0.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0xac void* field_0xac
@@ -364,7 +352,6 @@ uint32_t fn_005B6980(void* self, uint32_t arg) {
 // [0x005B18E0]
 namespace lift_005B18E0 {
 // @name AssignStringAndSetFlag
-// @class Unknown
 // @summary Copy-assigns the std::string argument into this+0x28 and sets the byte flag at this+0x04 to 1.
 // @field Unknown +0x04 uint8_t field_0x04
 // @field Unknown +0x28 std::string field_0x28

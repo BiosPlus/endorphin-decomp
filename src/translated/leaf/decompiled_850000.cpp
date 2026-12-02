@@ -5,7 +5,7 @@
 #include <cstdint>
 
 // [0x0085E04B] sub_0085E04B (5 bytes)
-// @name sub_0085E04B
+// @name nopAddEaxZero
 // @summary Five-byte no-op: `add eax, 0` (opcode 05 with imm32 0), which leaves the register value unchanged; no observable effect beyond flags.
 void fn_0085E04B(void) {
     // Single instruction `add eax, 0x0` (05 00 00 00 00). Adding zero to eax
@@ -14,7 +14,7 @@ void fn_0085E04B(void) {
 }
 
 // [0x0085D85B] sub_0085D85B (5 bytes)
-// @name sub_0085D85B
+// @name nopAddEaxZero
 // @summary No-op: "add eax, 0" (eax unchanged; only flags are touched)
 void fn_0085D85B(void) {
     // add eax, 0 leaves eax unchanged. Its only effect is on the flags,
@@ -22,7 +22,7 @@ void fn_0085D85B(void) {
 }
 
 // [0x0085FC0B] sub_0085FC0B (5 bytes)
-// @name sub_0085FC0B
+// @name nopAddEaxZero
 // @summary No-op: `add eax, 0` (opcode 05 with imm32 0), which leaves eax unchanged; only flags are touched.
 void fn_0085FC0B(void) {
     // Single instruction `add eax, 0x0` (05 00 00 00 00). Adding zero to eax
@@ -31,35 +31,35 @@ void fn_0085FC0B(void) {
 }
 
 // [0x0085D504] sub_0085D504 (12 bytes)
-// @name sub_0085D504
+// @name noop
 // @summary No-op stub (add eax, 0).
 void fn_0085D504(void) {
     // No-op stub (add eax, 0x0).
 }
 
 // [0x0085D554] sub_0085D554 (12 bytes)
-// @name sub_0085D554
+// @name noop
 // @summary No-op stub (add eax, 0).
 void fn_0085D554(void) {
     // No-op stub (add eax, 0x0).
 }
 
 // [0x0085E024] sub_0085E024 (12 bytes)
-// @name sub_0085E024
+// @name noop
 // @summary No-op stub (add eax, 0).
 void fn_0085E024(void) {
     // No-op stub (add eax, 0x0).
 }
 
 // [0x0085FA64] sub_0085FA64 (12 bytes)
-// @name sub_0085FA64
+// @name noop
 // @summary No-op stub (add eax, 0).
 void fn_0085FA64(void) {
     // No-op stub (add eax, 0x0).
 }
 
 // [0x0085FCD4] sub_0085FCD4 (12 bytes)
-// @name sub_0085FCD4
+// @name noop
 // @summary No-op stub (add eax, 0).
 void fn_0085FCD4(void) {
     // No-op stub (add eax, 0x0).
@@ -238,7 +238,7 @@ int32_t __cdecl sub_0085F7B0(const void* buf1, const void* buf2, uint32_t count)
 
 // [0x00858B60] sub_00858B60 (48 bytes)
 namespace lift_00858B60 {
-// @name sub_00858B60
+// @name selectStaticAddressByIndex
 // @summary Auto-lifted identical-shape clone of 0x00782B30 (selectStaticAddressByIndex).
 namespace lift_00782B30 {
 // @name selectStaticAddressByIndex
@@ -256,7 +256,7 @@ uint32_t __cdecl fn_00858B60(uint32_t selector) {
 
 // [0x008597B0]
 namespace lift_008597B0 {
-// @name strncmpSignedChar
+// @name noopAddEaxZero
 // @summary Compares up to n chars of two strings as signed bytes; returns the first signed difference, or 0 if equal or n is 0.
 int strncmpSignedChar(const char* s1, const char* s2, std::size_t n) {
     while (n != 0) {
@@ -298,7 +298,7 @@ namespace lift_00857440 {
 extern uint32_t mem_00AB86EC;
 
 // @name dispatchViaGlobalSlot18
-// @class
+// @class // @summary If the global object pointer at mem_00AB86EC is non-null, calls its slot at +0x18 as a cdecl (a1, a2, a3) function and returns the result; otherwise returns -1.
 // @summary If the global object pointer at mem_00AB86EC is non-null, calls its slot at +0x18 as a cdecl (a1, a2, a3) function and returns the result; otherwise returns -1.
 // @field unknown +0x18 DWORD field_0x18
 int fn_00857440(int a1, int a2, int a3) {
@@ -315,8 +315,7 @@ int fn_00857440(int a1, int a2, int a3) {
 
 // [0x00859300] sub_00859300 (48 bytes)
 namespace lift_00859300 {
-// @name UnknownClass::clearFlagIfKeyMatches
-// @class UnknownClass
+// @name clearFlagIfKeyMatches
 // @summary If obj's flag bit0 is set, clear it when the key matches (following one indirection when flag bit2 is set); returns 0 on success, 0xD on key mismatch, 0 when bit0 is clear.
 // @field UnknownClass +0x00 uint32_t field_0x00
 // @field UnknownClass +0x14 uint32_t field_0x14
@@ -367,7 +366,6 @@ namespace lift_008599F0 {
 extern uint8_t ext_0086CCE0(const void* s);
 
 // @name lookupStringOrLength
-// @class UnknownClass
 // @summary If ext_0086CCE0(s) returns 1, returns the DWORD at s+8; otherwise returns strlen(s).
 // @field UnknownClass +0x08 uint32_t field_0x08
 uint32_t fn_008599F0(const void* s) {
@@ -416,8 +414,7 @@ void fn_0085D860(uint32_t* dst, uint16_t count) {
 
 // [0x00859DD0] sub_00859DD0 (48 bytes)
 namespace lift_00859DD0 {
-// @name Unknown::ReadNextByteOrSentinel
-// @class Unknown
+// @name ReadNextByteOrSentinel
 // @summary Returns the byte at the cursor and advances it, or 0xFF00 when the cursor is at or past the buffer length. If flag bit 2 is set, the buffer header is reached through the pointer at +0x00.
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x14 uint8_t field_0x14
@@ -457,7 +454,7 @@ namespace lift_0085F700 {
 // Known callee 0x0085F730: sub_0085F730 (Empty function (returns immediately).)
 extern void ext_0085F730();
 
-// @name fn_0085F700_offsetCalls
+// @name call_noop
 // @summary Computes pointer+2 and pointer+0x0E and passes each to an empty callee (no observable effect).
 void fn_0085F700(void* self) {
     // Original passes (self+2, 8) and (self+0xE, 0x18) to ext_0085F730.
@@ -699,7 +696,6 @@ namespace lift_0085A3E0 {
 extern uint32_t ext_008596F0(uint32_t handle, uint32_t size);
 
 // @name AppendSentinelEntry
-// @class Unknown
 // @summary Grows the 8-byte-entry block by one slot via LocalBlockResize, zero-fills the new entry and writes -1 into its second dword; returns the old count, or 0xFFFFFFFF if the resize fails.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -1177,7 +1173,7 @@ extern void ext_008203F7();
 extern void ext_0083CAAF();
 extern void ext_00852345(uint32_t packed);
 
-// @name fn_008522E0
+// @name packBigEndianKeyAndCall
 // @summary Packs four stack byte operands (low byte of each) into a big-endian 32-bit key and tail-calls ext_00852345 with it.
 void fn_008522E0(uint8_t b19, uint8_t b1a, uint8_t b1b, uint8_t b1c) {
     // The four ext_ "jb" targets are guarded by CF, which every preceding
@@ -1339,8 +1335,7 @@ namespace lift_0085A370 {
 // Known callee 0x008596F0: LocalBlockResize (cdecl: (handle, size) -> handle)
 extern uint32_t ext_008596F0(uint32_t handle, uint32_t size);
 
-// @name Unknown::AppendEntry
-// @class Unknown
+// @name AppendEntry
 // @summary Grows the 16-byte entry array by one slot (via LocalBlockResize) and initializes the new entry to {-1, 0, 0, 0}; returns the old count, or 0xFFFFFFFF on allocation failure.
 // @field Unknown +0x08 uint32_t count
 // @field Unknown +0x14 uint32_t entries
@@ -1478,8 +1473,7 @@ struct Entry {
     uint32_t count;
 };
 
-// @name Unknown::IncrementOrAppendEntry
-// @class Unknown
+// @name IncrementOrAppendEntry
 // @summary Increments the count of the entry matching key in the growable table, or grows the table by one and appends a new entry (count 1); returns 0 on success, 0xC if the resize fails.
 // @field Unknown +0x00 uint32_t count
 // @field Unknown +0x04 void* entries
@@ -1551,8 +1545,7 @@ void fn_0085E3A0(void* self) {
 
 // [0x0085BB40]
 namespace lift_0085BB40 {
-// @name Unknown::AppendByteGrowable
-// @class Unknown
+// @name AppendByteGrowable
 // @summary Append one byte to a growable byte buffer (optionally via indirection), growing the LocalAlloc'd data block when needed; returns the byte, or 0xFF00 on failure.
 // @field Unknown +0x00 uint8_t* data
 // @field Unknown +0x04 uint32_t high_water
@@ -1959,7 +1952,7 @@ void fn_0085FA70() {
 
 // [0x0085FCE0] sub_0085FCE0 (208 bytes)
 namespace lift_0085FCE0 {
-// @name sub_0085FCE0
+// @name AllocScratchAndPoll
 // @summary Auto-lifted identical-shape clone of 0x0085FA70 (AllocScratchAndPoll_0085FA70).
 namespace lift_0085FA70 {
 // Known callee 0x0085D560: AllocLocalMemory (Allocates a fixed (non-movable) local heap block of the given size via LocalAlloc(LMEM_FIXED, size).)
@@ -1976,7 +1969,7 @@ using LocalFreeFn = void*(__stdcall*)(void* hMem);
 using PollFn      = int32_t(__stdcall*)(int32_t ctx, uint32_t* countPtr, uint32_t arg3, uint32_t arg4, uint32_t* outPtr);
 using SubmitFn    = int32_t(__stdcall*)(int32_t ctx, void* block, uint32_t arg3, uint32_t arg4, uint32_t* outPtr, uint32_t* sizePtr);
 
-// @name AllocScratchAndPoll_0085FA70
+// @name AllocScratchAndPoll
 // @summary If enabled, allocates a 2000-byte LocalAlloc block (retrying once after Sleep(5)), polls and submits it up to 100 times through IAT/global slots, then frees the block.
 void fn_0085FCE0() {
     if (mem_00AB9880 == 0) {
@@ -2405,7 +2398,7 @@ namespace lift_0085D190 {
 // Self-recursive callee (original asm calls itself at 0x0085D1D5).
 extern int ext_0085D190(void* node, int32_t* query, int32_t flag, int (*cb)(void*, void*), void* ctx);
 
-// @name Unknown::walkKeyTree_0085D190
+// @name walkKeyTree_0085D190
 // @summary Walks a sibling/child key tree matching a zero-terminated int32 key path; at the end of the path it counts matches and invokes cb (if non-null) per match (cb returning -1 aborts with -1, returning 0 stops with the count so far); when flag is 0 only the first sibling match at each level is considered. Returns the match count, -1 on abort, or 0 when the path is empty or the tree branch is missing.
 // @field KeyNode +0x00 int32_t key
 // @field KeyNode +0x14 void* firstChild
@@ -2505,7 +2498,7 @@ namespace lift_00852860 {
 uint64_t ext_0085BBC0(uint64_t val, uint32_t shift);
 uint64_t ext_00868690(uint32_t lo, uint32_t hi, uint32_t n);
 
-// @name sub_00852860
+// @name uint64DivideByUint32
 // @summary Bitwise long division: 64-bit dividend by 32-bit divisor, returns 64-bit quotient
 uint64_t sub_00852860(uint32_t dividend_lo, uint32_t dividend_hi, uint32_t divisor)
 {
@@ -2624,8 +2617,7 @@ extern void* ext_008596F0(void* hMem, uint32_t uBytes);
 // Known callee 0x00859780: copyMemoryDwordThenBytes
 extern void* ext_00859780(void* dst, const void* src, size_t n);
 
-// @name Unknown::findOrAppendKeyedEntry_0085A270
-// @class Unknown
+// @name findOrAppendKeyedEntry_0085A270
 // @summary If hint is nonzero, return the index of an existing {len, copy-of-str} entry; otherwise copy str (len bytes) into a new buffer, grow the 8-byte entry table by one and append {key=len, value=copy}, returning the old count. Returns the search result (or 0) on allocation failure.
 // @field Unknown +0x0C DWORD field_0x0C (entry count)
 // @field Unknown +0x18 void* field_0x18 (8-byte {key, value} entry table)
@@ -3068,8 +3060,7 @@ static inline void* load_ptr(const void* base, ptrdiff_t off) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
 }
 
-// @name Unknown::destroyTaggedNode
-// @class Unknown
+// @name destroyTaggedNode
 // @summary Frees a type-tagged node. Tag 1 frees the +0x04 child (unless flag bit 1 is set) and the node; tag 2 frees each 16-byte element's +0x04 pointer (unless its flag bit 0 is set) and the element array at +0x08, then the node; tag 3 recursively destroys the +0x04 child, relinks the +0x08/+0x0c pointers, and frees the node; any other tag just frees the node.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -3198,7 +3189,7 @@ extern void* ext_0086CCC0(void* self);
 // Known callee 0x0086D110: Buffer::RebuildIfFlagged (returns 0, or -2 if allocation fails.)
 extern int32_t ext_0086D110(void* self);
 
-// @name Unknown::allocRecordForSource
+// @name allocRecordForSource
 // @summary Resolves a source pointer through ext_0086CCC0, allocates a record sized by ext_008599F0, rebuilds it via ext_0086D110, and on rebuild failure frees it via ext_00859E90 and returns 0; otherwise returns the record (or 0 if allocation failed).
 uint32_t fn_0085B2E0(void* self) {
     void* resolved = ext_0086CCC0(self);
@@ -3222,8 +3213,7 @@ extern uint32_t ext_0085BC20(void* self);
 extern uint32_t ext_00859DD0(void* self);
 extern uint64_t ext_0085BBC0(uint64_t val, uint32_t shift);
 
-// @name Unknown::ReadSignedBigEndianInt64
-// @class Unknown
+// @name ReadSignedBigEndianInt64
 // @summary Reads up to count big-endian bytes into a sign-extended 64-bit integer and returns bytes read.
 uint32_t fn_0085BC30(void* self, uint32_t count, int64_t* out_val) {
     uint32_t start_pos = ext_0085BC20(self);
@@ -4066,7 +4056,6 @@ static inline T& at(void* base, size_t off) {
 }
 
 // @name removeEntryAndRemapIndices
-// @class Unknown
 // @summary Removes entry `index` from the 8-byte entry array (freeing its block), then remaps all stored indices that reference the removed slot and shrinks/reallocates the array.
 // @field Unknown +0x04 uint32_t recordCount
 // @field Unknown +0x0c uint32_t entryCount
@@ -4275,8 +4264,7 @@ static inline uint32_t ptrToHandle(const void* p) {
 //   +0x3C int32  idxC  (removed via 0x00859FC0 if != -1)
 //   +0x5C uint32 subCount
 //   +0x60 uint32 subHandle (LocalAlloc'd array of 4-byte block indices, freed after use)
-// @name Unknown::removeEntryAndCompact_0085A430
-// @class Unknown
+// @name removeEntryAndCompact_0085A430
 // @summary Removes entry `index` from the 100-byte entry array at self+0x10: releases its referenced sub-entries, frees its sub-array, shifts later entries down, and shrinks the LocalAlloc'd array (resize result stored only if non-NULL or the array is now empty).
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x10 uint32_t field_0x10
@@ -4363,8 +4351,7 @@ extern void ext_00859FC0(void* self, uint32_t index);
 // Known callee 0x00859730: LocalFreeWrapper (Calls KERNEL32!LocalFree on the first stack argument and returns its result.)
 extern uint32_t ext_00859730(void* hMem);
 
-// @name Unknown::releaseAllEntries_0085A650
-// @class Unknown
+// @name releaseAllEntries_0085A650
 // @summary Drains three counted entry arrays by repeatedly removing their last element, then frees the block itself via LocalFree.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -6709,6 +6696,7 @@ extern uint32_t __cdecl fn_008576F0(uint8_t* out, uint32_t* out_len, const uint8
 // [0x008574D0]
 namespace lift_008574D0 {
 // @name rsaPublicEncrypt
+// @class BitStreamCtx
 // @summary Performs RSA PKCS#1 v1.5 type-2 padding and modular exponentiation using a 2048-bit-max public key.
 
 extern int32_t __cdecl ext_00857420(int32_t* out_status, void* rng_ctx);
@@ -7585,7 +7573,6 @@ extern void ext_008693B0(void* self, const uint8_t* data, uint32_t len);
 extern void ext_00869460(uint8_t* digest, void* ctx);
 
 // @name MaskAndDigestBuffer_00857350
-// @class Unknown
 // @summary XOR-scrambles a 16-byte buffer at +0x04 with two external byte streams (walking forward and backward), then MD5-hashes it into the 16-byte digest at +0x18 and sets the length field at +0x14 to 16.
 // @field Unknown +0x04 uint8_t field_0x04
 // @field Unknown +0x13 uint8_t field_0x13

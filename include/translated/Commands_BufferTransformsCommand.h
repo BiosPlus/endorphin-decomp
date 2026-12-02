@@ -11,7 +11,20 @@
 namespace lifted_layout {
 struct Commands_BufferTransformsCommand_Fields {
     // +0x0   void**                   vptr  (evidence: 0x004801F0)
+    // +0x10  void*                    owner  (evidence: 0x00480B00)
+    // +0x14  void*                    releaseObj  (evidence: 0x00480B00)
+    // +0x18  void*                    embeddedObj  (evidence: 0x00480B00) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t sub[0x18] (sub-object passed as `this` to ext_00678DE0)  (evidence: 0x00485D80) // CONFLICT: multiple definitions at +0x18
+    // +0x30  void* ptr30 (sub-object  +0x18)  (evidence: 0x00485D80)
+    // +0x34  uint32_t field_0x34 (sub-object +0x1C)  (evidence: 0x00485D80)
+    // +0x38  uint32_t field_0x38 (sub-object +0x20)  (evidence: 0x00485D80)
     // +0x40  uint8_t                  field_0x40  (evidence: 0x004816F0)
+    // +0x44  void*                    ptr44  (evidence: 0x00485D80)
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x00485D80)
+    // +0x4C  uint32_t                 field_0x4C  (evidence: 0x00485D80)
     // +0x50  uint8_t                  field_0x50  (evidence: 0x004816E0)
+    // +0x54  void*                    ptr54  (evidence: 0x00485D80)
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x00485D80)
+    // +0x5C  uint32_t                 field_0x5C  (evidence: 0x00485D80)
 };
 } // namespace lifted_layout

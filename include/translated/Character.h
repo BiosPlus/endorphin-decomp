@@ -10,8 +10,20 @@
 // Recovered field layout for Character:
 namespace lifted_layout {
 struct Character_Fields {
-    // +0x28  void*                    field_0x28  (evidence: 0x006248E0)
-    // +0x38  void*                    field_0x38  (evidence: 0x006248E0)
-    // +0x48  TreeMap                  field_0x48  (evidence: 0x006248E0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00624B70)
+    // +0x8   uint8_t                  field_0x08  (evidence: 0x00624B70)
+    // +0x18  uint8_t                  field_0x18  (evidence: 0x00624B70)
+    // +0x28  uint8_t                  field_0x28  (evidence: 0x00624B70) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    field_0x28  (evidence: 0x006248E0) // CONFLICT: multiple definitions at +0x28
+    // +0x38  uint8_t                  field_0x38  (evidence: 0x00624B70) // CONFLICT: multiple definitions at +0x38
+    // +0x38  void*                    field_0x38  (evidence: 0x006248E0) // CONFLICT: multiple definitions at +0x38
+    // +0x48  TreeMap                  field_0x48  (evidence: 0x006248E0) // CONFLICT: multiple definitions at +0x48
+    // +0x48  uint8_t                  field_0x48  (evidence: 0x00624B70) // CONFLICT: multiple definitions at +0x48
+    // +0x54  uint8_t                  field_0x54  (evidence: 0x00624B70)
+    // +0x58  void*                    field_0x58  (evidence: 0x00624B70)
+    // +0x5C  uint32_t                 field_0x5C  (evidence: 0x00624B70)
+    // +0x60  uint8_t                  field_0x60  (evidence: 0x00624B70)
+    // +0x64  void*                    field_0x64  (evidence: 0x00624B70)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x00624B70)
 };
 } // namespace lifted_layout

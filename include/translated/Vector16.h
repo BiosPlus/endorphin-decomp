@@ -12,6 +12,7 @@ struct Vector16_Fields {
     // +0x4   uint8_t*                 begin  (evidence: 0x00681730) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint8_t*                 _Mylast  (evidence: 0x00482C50, 0x0055F850, 0x00569510, 0x00681470) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 end  (evidence: 0x00681730) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    end  (evidence: 0x00681410) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint8_t*                 _Myend  (evidence: 0x00482C50, 0x0055F850, 0x00569510, 0x00681470)
 };
 } // namespace lifted_layout

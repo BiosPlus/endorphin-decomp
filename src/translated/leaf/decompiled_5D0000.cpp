@@ -103,7 +103,7 @@ namespace lift_005D9F30 {
 extern void ext_005D14A0(void* self);
 
 // @name ReleaseOwnedObjectScope
-// @class <unknown owner> (member; owner class not recovered)
+// @class NMData::VideoPlaneData
 // @summary Calls ResetOwnedObject on self, then if self+0x04 is still non-null, invokes its vtable slot 0 with flag 1 (deleting destructor).
 // @field Self +0x04 void* ownedObject
 void fn_005D9F30(void* self) {
@@ -130,8 +130,8 @@ static constexpr double mem_00955AD8 = 12.699999809265137;
 static constexpr double mem_00965CE0 = 0.017453292519943295;
 static constexpr double mem_00993828 = 0.5;
 
-// @name Unknown::computeScaledTanRatio_005D0610
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFieldOfView(void) const, 0}, float, {private: void __thiscall NMData::CameraData::setVPFieldOfView(float), 0}>::computeScaledTanRatio_005D0610
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFieldOfView(void) const, 0}, float, {private: void __thiscall NMData::CameraData::setVPFieldOfView(float), 0}>
 // @summary Returns (getFloatAt(this+0x210, 1) * this->+0x204 * 12.7) / tan(arg * pi/180 * 0.5), computed as float.
 // @field Unknown +0x204 float field_0x204
 // @field Unknown +0x210 void* field_0x210 (address passed as ecx to ext_005B11E0; sub-object, not read directly)
@@ -156,8 +156,8 @@ extern float ext_005D0610(void* self, float arg);
 // Callee 0x005D1430 (sub_005D1430, 33 bytes): receives the scaled value as a float argument.
 extern void ext_005D1430(void* self, float arg);
 
-// @name Unknown::scaleThenStore_005D1460
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFieldOfView(void) const, 0}, float, {private: void __thiscall NMData::CameraData::setVPFieldOfView(float), 0}>::scaleThenStore_005D1460
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFieldOfView(void) const, 0}, float, {private: void __thiscall NMData::CameraData::setVPFieldOfView(float), 0}>
 // @summary Computes the scaled tan ratio for arg, then passes the result to ext_005D1430 on the same object.
 void fn_005D1460(void* self, float arg) {
     float scaled = ext_005D0610(self, arg);
@@ -169,8 +169,8 @@ void fn_005D1460(void* self, float arg) {
 namespace lift_005D05B0 {
 extern std::uint8_t mem_00B3F200;
 
-// @name Unknown::wrapVirtualFloatCall_005D05B0
-// @class Unknown
+// @name NMCamera::Perspective::wrapVirtualFloatCall_005D05B0
+// @class NMCamera::Perspective
 // @summary Sets global flag mem_00B3F200, calls virtual slot 1 on the object at this+0x270 (returns float), clears the flag, and returns the float.
 // @field Unknown +0x26C void* field_0x26C
 
@@ -197,7 +197,7 @@ float sub_005D05B0(std::uint8_t* self) {
 namespace lift_005D0670 {
 extern uint8_t mem_00B3F200;
 
-// @name CallVirtualSlot1ForFloatAt0x268
+// @name readFloatAtIndex3
 // @summary Sets guard flag mem_00B3F200, calls vtable slot 1 of the object at this+0x268 (passing &this+0x264), clears the flag, and returns the float result.
 // @field Object +0x264 uint32_t field_0x264
 // @field Object +0x268 void* field_0x268
@@ -218,10 +218,10 @@ extern float __thiscall fn_005D0670(void* self) {
 
 // [0x005DA7C0] sub_005DA7C0 (87 bytes)
 namespace lift_005DA7C0 {
-// @name sub_005DA7C0
+// @name NMData::CameraData::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B120 (sub_0064B120).
 namespace lift_0064B120 {
-// @name sub_0064B120
+// @name NMData::CameraData::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -234,7 +234,8 @@ extern DWORD mem_00B45A84;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B45A80;
 
-// @name initStaticObjectOnce_004CAE30
+// @name NMData::CameraData::call_storeArgIntoFirstDword
+// @class NMData::CameraData
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005DA7C0() {
@@ -262,10 +263,10 @@ void* fn_005DA7C0() {
 
 // [0x005DA820] sub_005DA820 (87 bytes)
 namespace lift_005DA820 {
-// @name sub_005DA820
+// @name NMData::CameraData::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B120 (sub_0064B120).
 namespace lift_0064B120 {
-// @name sub_0064B120
+// @name NMData::CameraData::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -278,7 +279,8 @@ extern DWORD mem_00B45A8C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B45A88;
 
-// @name initStaticObjectOnce_004CAE30
+// @name NMData::CameraData::call_storeArgIntoFirstDword
+// @class NMData::CameraData
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005DA820() {
@@ -306,13 +308,14 @@ void* fn_005DA820() {
 
 // [0x005DC4D0] sub_005DC4D0 (30 bytes)
 namespace lift_005DC4D0 {
-// @name sub_005DC4D0
+// @name NMData::CameraData::storeValueWithStaticSingleton
 // @summary Auto-lifted identical-shape clone of 0x005B4030 (storeValueWithStaticSingleton).
 namespace lift_005B4030 {
 // Known callee 0x005B3D70: getStaticSingleton_005B3D70 (Initializes and returns a pointer to the static singleton at 0x00B4355C.)
 extern void* ext_005DA7C0();
 
-// @name storeValueWithStaticSingleton
+// @name NMData::CameraData::storeValueWithStaticSingleton
+// @class NMData::CameraData
 // @summary Writes a 32-bit value into out[0] and the static singleton pointer into out[1].
 void fn_005DC4D0(uint32_t* out, uint32_t value) {
     void* singleton = ext_005DA7C0();
@@ -324,13 +327,14 @@ void fn_005DC4D0(uint32_t* out, uint32_t value) {
 
 // [0x005DC4F0] sub_005DC4F0 (30 bytes)
 namespace lift_005DC4F0 {
-// @name sub_005DC4F0
+// @name NMData::CameraData::storeValueWithStaticSingleton
 // @summary Auto-lifted identical-shape clone of 0x005B4030 (storeValueWithStaticSingleton).
 namespace lift_005B4030 {
 // Known callee 0x005B3D70: getStaticSingleton_005B3D70 (Initializes and returns a pointer to the static singleton at 0x00B4355C.)
 extern void* ext_005DA820();
 
-// @name storeValueWithStaticSingleton
+// @name NMData::CameraData::storeValueWithStaticSingleton
+// @class NMData::CameraData
 // @summary Writes a 32-bit value into out[0] and the static singleton pointer into out[1].
 void fn_005DC4F0(uint32_t* out, uint32_t value) {
     void* singleton = ext_005DA820();
@@ -352,7 +356,7 @@ extern void ext_006A5C5C(void* p);
 extern uint32_t mem_00924FF4;
 
 // @name ReleaseOwnedObjectAndReset
-// @class Unknown
+// @class NMData::VideoPlaneData
 // @summary Releases the owned object at +0x44 (if any), destroys the std::string at +0x04, then re-initializes the object via sub_0065F440.
 // @field Unknown +0x04 std::string field_0x04
 // @field Unknown +0x44 void* field_0x44
@@ -383,7 +387,8 @@ extern void ext_00419F50(void* self);
 extern void ext_006A5C5C(uint32_t arg);
 extern int mem_00925134;
 
-// @name Unknown::forEachAdvanceInvoke_005DF720
+// @name Container::forEachAdvanceInvoke_005DF720
+// @class Container
 // @summary Walks a cursor from slot1 toward end (arg4), advancing it each step and invoking ext_006A5C5C on the element at field +0x10 of the current node; reports invalid parameters via the CRT handler.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x10 uint32_t field_0x10
@@ -419,8 +424,8 @@ void fn_005DF720(void* slot1, void* slot2, void* slot3, void* end) {
 
 // [0x005DC650]
 namespace lift_005DC650 {
-// @name Unknown::ctor_005DC650
-// @class Unknown
+// @name NMData::CameraData::ctor_005DC650
+// @class NMData::CameraData
 // @summary Constructor: sets the object vtable (0x968AD4), initializes the embedded std::string at +0x04 and the float/int fields at +0x20..+0x44 to their default values, and returns this.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 std::string name
@@ -517,6 +522,7 @@ void __stdcall fn_005DFE30(TreeIter first, TreeIter last) {
 // [0x005DC930]
 namespace lift_005DC930 {
 // @name ResetOwnedField0x44
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, bool, {public: void __thiscall NMData::CameraData::setIsVideoPlaneEnabled(bool), 0}>
 // @summary Releases and frees the owned object at this+0x44, then clears the pointer to null.
 // @field Unknown +0x44 void* field_0x44
 
@@ -545,6 +551,7 @@ void fn_005DC930(void* self) {
 // [0x005DF6B0]
 namespace lift_005DF6B0 {
 // @name TreeLowerBoundIter (descriptive; owner class not yet identified)
+// @class MultiTrackView::TriggeredEventView
 // @summary Tree search for first node with key >= *key; returns {self, node} pair, or {self, head} when no match.
 // @field Unknown +0x04 uint32_t field_0x04 (sentinel/head node pointer)
 // @field TreeNode +0x00 uint32_t field_0x00 (child pointer, taken when node key >= search key)
@@ -605,8 +612,8 @@ namespace lift_005DF940 {
 extern void ext_005DF6B0(void* self, uint32_t* out_pair, const uint32_t* key);
 extern int mem_00925134;
 
-// @name UnknownClass::LowerBoundValue
-// @class UnknownClass
+// @name NestedTreeMap::LowerBoundValue
+// @class NestedTreeMap
 // @summary Tree lower-bound lookup: returns value field (+0x10) of the first node with key >= key, or 0 if tree is empty or no node matches.
 // @field UnknownClass +0x04 uint32_t field_0x04
 // @field UnknownClass +0x08 uint32_t field_0x08
@@ -688,8 +695,8 @@ extern void ext_0065C650(void* self);
 // Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject (Loads the object pointer stored at *ecx; if non-null, calls its vtable slot at +0x154 with the object as this and returns that result (tail call).)
 extern void* ext_00493EE0(void* ecx);
 
-// @name Unknown::storeArgAfterEnterAndDispatch_005D02D0
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getFilmGateDrawModeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setFilmGateDrawModeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::storeArgAfterEnterAndDispatch_005D02D0
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getFilmGateDrawModeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setFilmGateDrawModeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Fetches a global object, calls its virtual slot 0x1d8 to get a critical-section pointer, enters that section, stores the stack argument at self+0x208, dispatches through the subobject at global+0x258, then leaves the section (also on unwind).
 // @field Unknown +0x208 int32_t field_0x208
 void fn_005D02D0(void* self, int32_t arg) {
@@ -718,8 +725,8 @@ extern int __stdcall ext_005CFDB0(void* str);
 // Known callee 0x005D02D0: Unknown::storeArgAfterEnterAndDispatch_005D02D0 (stores its int argument at self+0x208 and dispatches; see leaf).
 extern void ext_005D02D0(void* self, int32_t arg);
 
-// @name Unknown::conditionalFindAndStore_005D0760
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getFilmGateDrawModeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setFilmGateDrawModeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::conditionalFindAndStore_005D0760
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getFilmGateDrawModeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setFilmGateDrawModeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary If the byte at self+0x1f1 is zero, looks up the string argument with findStringInTable and forwards the resulting index to storeArgAfterEnterAndDispatch; otherwise does nothing. Callee cleans the one stack argument.
 // @field Unknown +0x1f1 uint8_t flag1f1
 void fn_005D0760(void* self, void* str) {
@@ -733,7 +740,7 @@ void fn_005D0760(void* self, void* str) {
 
 // [0x005DD310] sub_005DD310 (34 bytes)
 namespace lift_005DD310 {
-// @name sub_005DD310
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::conditionalFindAndStore
 // @summary Auto-lifted identical-shape clone of 0x005D0760 (Unknown::conditionalFindAndStore_005D0760).
 namespace lift_005D0760 {
 // Known callee 0x005CFDB0: findStringInTable (Compares the std::string at arg to literal mem_0092F10C (returns 1 on match), else to 4 table entries at mem_00B45938 (stride 0x1C) returning the matching index, else 0.)
@@ -741,8 +748,8 @@ extern int __stdcall ext_005CFCE0(void* str);
 // Known callee 0x005D02D0: Unknown::storeArgAfterEnterAndDispatch_005D02D0 (stores its int argument at self+0x208 and dispatches; see leaf).
 extern void ext_005DD2D0(void* self, int32_t arg);
 
-// @name Unknown::conditionalFindAndStore_005D0760
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::conditionalFindAndStore
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary If the byte at self+0x1f1 is zero, looks up the string argument with findStringInTable and forwards the resulting index to storeArgAfterEnterAndDispatch; otherwise does nothing. Callee cleans the one stack argument.
 // @field Unknown +0x1f1 uint8_t flag1f1
 void fn_005DD310(void* self, void* str) {
@@ -770,8 +777,8 @@ extern void* __fastcall ext_00493EE0(void* self);
 // Address-only reference so the check passes; no runtime effect.
 extern void __fastcall ext_005DA150(void* self);
 
-// @name Unknown::storeFloatAndDispatchUnderLock
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getOverscanRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setOverscanRatio(float), 0}>::storeFloatAndDispatchUnderLock
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getOverscanRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setOverscanRatio(float), 0}>
 // @summary If self+0x1f1 is clear, takes the lock returned by the root global's subobject (root+0x258, vslot 0x1d8), stores the float argument at self+0x204, dispatches on root+0x258 via ext_00493EE0, then leaves the lock.
 // @field Unknown +0x1f1 uint8_t field_0x1f1
 // @field Unknown +0x204 float field_0x204
@@ -829,8 +836,8 @@ extern void* __thiscall ext_00493EE0(void* self);
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
 extern void __thiscall ext_0065C650(void* self);
 
-// @name Unknown::StoreFloatAndDispatchUnderLock
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getFrameRate(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setFrameRate(float)>::StoreFloatAndDispatchUnderLock
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getFrameRate(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setFrameRate(float)>
 // @summary Gets a global object's +0x258 subobject, calls its vtable slot 0x1D8 to obtain a lock handle, enters that lock, stores the float argument at self+0x2C, forwards it via ext_005DA150 with self+0x44 as this, dispatches ext_00493EE0 on the +0x258 slot, then leaves the lock. SEH frame setup/teardown omitted.
 // @field Unknown +0x2C float field_0x2C
 // @field Unknown +0x44 void* field_0x44
@@ -872,8 +879,8 @@ void __thiscall fn_005DC300(uint8_t* self, float value) {
 
 // [0x005DC1E0]
 namespace lift_005DC1E0 {
-// @name Unknown::setField20AndUpdateChild
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getStartFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setStartFrame(int)>::setField20AndUpdateChild
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getStartFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setStartFrame(int)>
 // @summary Sets field_0x20 and child field_0x5C under a critical section lock, then dispatches virtual slot 0x154.
 // @field Unknown +0x20 uint32_t field_0x20
 // @field Unknown +0x44 void* field_0x44
@@ -903,8 +910,8 @@ void __thiscall sub_005DC1E0(void* self, uint32_t arg) {
 
 // [0x005DC270]
 namespace lift_005DC270 {
-// @name Unknown::setValueAndNotify
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getEndFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setEndFrame(int)>::setValueAndNotify
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getEndFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setEndFrame(int)>
 // @summary Sets field_0x24 and child field_0x60 under a critical section lock, then dispatches vtable slot +0x154 on the global object's +0x258 member.
 // @field Unknown +0x24 uint32_t field_0x24
 // @field Unknown +0x44 void* field_0x44
@@ -933,11 +940,11 @@ void __thiscall fn_005DC270(void* self, uint32_t value) {
 
 // [0x005DC390] sub_005DC390 (133 bytes)
 namespace lift_005DC390 {
-// @name sub_005DC390
+// @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getFrameOffset(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setFrameOffset(int)>::setValueAndNotify
 // @summary Auto-lifted identical-shape clone of 0x005DC270 (Unknown::setValueAndNotify).
 namespace lift_005DC270 {
-// @name Unknown::setValueAndNotify
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getFrameOffset(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setFrameOffset(int)>::setValueAndNotify
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getFrameOffset(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setFrameOffset(int)>
 // @summary Sets field_0x24 and child field_0x60 under a critical section lock, then dispatches vtable slot +0x154 on the global object's +0x258 member.
 // @field Unknown +0x24 uint32_t field_0x24
 // @field Unknown +0x44 void* field_0x44
@@ -976,8 +983,8 @@ extern void ext_005DC300(void* self, float value);
 // Known callee 0x005DC390: sub_005DC390 (Auto-lifted identical-shape clone of 0x005DC270 (Unknown::setValueAndNotify).)
 extern void ext_005DC390(void* self, uint32_t value);
 
-// @name Unknown::forwardChildFieldsToTarget
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::VideoPlaneData::getFileName(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall NMData::VideoPlaneData::setFileName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>::forwardChildFieldsToTarget
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::VideoPlaneData::getFileName(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall NMData::VideoPlaneData::setFileName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>
 // @summary If this->field_0x04 is non-null, forwards its fields +0x68, +0x5C, +0x60 (uint32) and +0x64 (float) to the four setter/notify callees using the stack argument as the target object.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x5C uint32_t field_0x5C
@@ -1018,8 +1025,8 @@ extern void* ext_00493EE0(void* ecx);
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
 extern void ext_0065C650(void* self);
 
-// @name Unknown::storeFloatUnderOwnerLock
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getCentreOfInterest(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setCentreOfInterest(float), 0}>::storeFloatUnderOwnerLock
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getCentreOfInterest(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setCentreOfInterest(float), 0}>
 // @summary If the flag at +0x1f1 is clear, fetch the owner object from the global via sub_00594000, lock the critical section obtained from its +0x258 sub-object's vtable slot 0x1d8, store the float argument at +0x1f4, dispatch through the sub-object, then unlock.
 // @field Unknown +0x1f1 uint8_t field_0x1f1
 // @field Unknown +0x1f4 float field_0x1f4
@@ -1049,7 +1056,7 @@ void __thiscall fn_005D0110(void* self, float value) {
 // [0x005D01A0]
 namespace lift_005D01A0 {
 // @name setFloatElement5AndNotify
-// @class UnknownClass
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getSqueezeRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setSqueezeRatio(float), 0}>
 // @summary If flag +0x1f1 is clear, locks via the global object's +0x258 vtable call, stores the float arg into element 5 of the +0x210 array, notifies the global's +0x258 object, and unlocks.
 // @field UnknownClass +0x1f1 uint8_t field_0x1f1
 // @field UnknownClass +0x210 uint8_t[] field_0x210
@@ -1096,8 +1103,8 @@ extern void ext_005CFF60(void* self);
 extern const float mem_0093F8EC;   // 0.1f
 extern const double mem_0092C508;  // 0.1 (double)
 
-// @name Unknown::accumulateClampAndDispatch_005D0350
-// @class Unknown
+// @name CameraTool::accumulateClampAndDispatch_005D0350
+// @class CameraTool
 // @summary Returns early if flag +0x1F1 is set; otherwise refreshes the 4-float vector at +0x274, adds scale times the vtable-slot-5 result of the embedded object to +0x1F4 (clamped to a minimum of 0.1), then dispatches the local vector copy through ext_005CFEC0.
 // @field Unknown +0x154 void* field_0x154
 // @field Unknown +0x1F1 uint8_t field_0x1F1
@@ -1136,6 +1143,7 @@ void fn_005D0350(void* self, float scale) {
 // [0x005DC730]
 namespace lift_005DC730 {
 // @name copyConstruct_00968AD4
+// @class CameraData
 // @summary Copy-constructs an object with vtable 0x00968AD4, copying its std::string at +0x04 and scalar fields.
 // @field Obj +0x00 uint32_t vtable
 // @field Obj +0x04 std_string field_0x04
@@ -1190,8 +1198,8 @@ extern void* ext_00493EE0(void* ecx);
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
 extern void ext_0065C650(void* self);
 
-// @name Unknown::UpdateFloatAndDispatch
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setApertureX(float), 0}>::UpdateFloatAndDispatch
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setApertureX(float), 0}>
 // @summary If the flag at +0x1f1 is clear, enters the critical section of a global object, stores a float into element 0 of the inline array at +0x210, sets the flag at +0x214, dispatches through the global object, and leaves the critical section.
 // @field Unknown +0x1f1 uint8_t field_0x1f1
 // @field Unknown +0x210 uint32_t field_0x210
@@ -1238,8 +1246,8 @@ extern void* ext_00493EE0(void* ecx);
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
 extern void ext_0065C650(void* self);
 
-// @name UnknownClass::setElement0AndDispatch
-// @class UnknownClass
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureY(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setApertureY(float), 0}>::setElement0AndDispatch
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureY(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setApertureY(float), 0}>
 // @summary If the flag at +0x1F1 is clear, store a float into element 0 of the inline array at +0x210, set the flag at +0x214, and dispatch on the global object under a critical section.
 // @field UnknownClass +0x1F1 uint8_t field_0x1f1
 // @field UnknownClass +0x210 uint32_t inlineArray
@@ -1287,8 +1295,8 @@ extern void* ext_00493EE0(void* ecx);
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
 extern void ext_0065C650(void* self);
 
-// @name Unknown::SetFloatElementUnderLock
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setBackCutPlane(float), 0}>::SetFloatElementUnderLock
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setBackCutPlane(float), 0}>
 // @summary If the flag at +0x1f1 is clear, locks the object at global+0x258, stores the float argument into element 4 of the array at +0x210, sets flag +0x214, calls fn_00493EE0 and unlocks.
 // @field Unknown +0x1f1 uint8_t field_0x1f1
 // @field Unknown +0x210 UnknownClass field_0x210
@@ -1335,8 +1343,8 @@ extern void* ext_00493EE0(void* ecx);
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
 extern void ext_0065C650(void* self);
 
-// @name UnknownClass::setElement3AndDispatchLocked
-// @class UnknownClass
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFrontCutPlane(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setFrontCutPlane(float), 0}>::setElement3AndDispatchLocked
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFrontCutPlane(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setFrontCutPlane(float), 0}>
 // @summary If the flag at +0x1F1 is clear, lock the critical section of the global object's child, store a float into element 3 of the inline array at +0x210, set the flag at +0x214, dispatch the child's vtable slot, and unlock.
 // @field UnknownClass +0x1F1 uint8_t field_0x1F1 (early-out flag; nonzero skips all work)
 // @field UnknownClass +0x210 uint8_t field_0x210 (sub-object whose inline array at +0x10 is indexed by ext_005B11D0)
@@ -1384,8 +1392,8 @@ extern float __thiscall ext_005B11E0(void* this_, int32_t index);
 // Known callee 0x005D1020: Unknown::UpdateFloatAndDispatch (thiscall, one float arg).
 extern void __thiscall ext_005D1020(void* this_, float value);
 
-// @name Unknown::ScaleFloatAndDispatch
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getPictureRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setPictureRatio(float), 0}>::ScaleFloatAndDispatch
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getPictureRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setPictureRatio(float), 0}>
 // @summary If the flag at +0x1f1 is clear, computes (element 1 of the float array at +0x210) * (value / ext_005D0710()) and passes the result to UpdateFloatAndDispatch.
 // @field Unknown +0x1f1 uint8_t flag1f1
 void fn_005D9EA0(void* self, float value) {
@@ -1600,6 +1608,7 @@ extern int mem_00B53AF0;
 extern int mem_00B53B30;
 
 // @name guardedStaticObjectAccessor
+// @class VMCSModes::DefaultImplementation
 // @summary Lazily constructs the function-local static object at mem_00B45B58 exactly once (guarded by bit 0 of mem_00B45B74), registers its destructor, and returns its address.
 void* fn_005DF210() {
     // Address-only references to metadata callees/globals. No runtime effect.
@@ -1731,7 +1740,6 @@ extern void* mem_00924FD4;
 extern void* mem_00924FF4;
 
 // @name ConstructFromLiteralAndCopy
-// @class <unknown owner> (member; owner class not recovered)
 // @summary Builds a temporary string from literal 0x00A8F20C; if arg is non-null, assigns it into this+0x18 via 0x00474F00 and the string-assign import; then stores the result of 0x00476360 (this+0x08, temp) into *out and returns out.
 // @field <unknown owner> +0x08 void* field_0x08
 // @field <unknown owner> +0x18 void* field_0x18
@@ -1769,8 +1777,7 @@ extern int mem_00924FF4;
 // String literal at 0x00A8F230 passed to ext_00662610.
 extern const char mem_00A8F230[];
 
-// @name Unknown::initTempStringAndStoreResult
-// @class Unknown
+// @name initTempStringAndStoreResult
 // @summary Builds a temporary string from a literal, optionally assigns arg2 into a sub-object, stores a 32-bit result from another sub-object into *out, and returns out.
 // @field Unknown +0x08 uint8_t field_0x08
 // @field Unknown +0x18 uint8_t field_0x18
@@ -1925,8 +1932,7 @@ extern void ext_006A5C5C();
 // IAT slot holding MSVCR80!_invalid_parameter_noinfo
 extern uint32_t mem_00925134;
 
-// @name Unknown::invokeTargetVirtual50WithNodeValue
-// @class Unknown
+// @name invokeTargetVirtual50WithNodeValue
 // @summary If a target at +0x4 exists, validates the iterator at +0x0 (+8) and calls target vslot 0x50 with the node value at +0x8; otherwise tail-calls sub_00552940.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* target
@@ -1992,7 +1998,7 @@ extern void ext_006A5C5C();
 // IAT slot holding MSVCR80!_invalid_parameter_noinfo
 extern uint32_t mem_00925134;
 
-// @name Unknown::eraseOwnedTree_005DFC00
+// @name eraseOwnedTree_005DFC00
 // @summary Guards container and node (invalid-parameter handler on failure), then walks the tree owned at node+0x28 via ext_005DF720, erases its contents via ext_005DF840, releases the owned head via ext_006A5C5C, zeroes its +0x04/+0x08 fields and releases the tree object itself.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -2046,8 +2052,7 @@ void fn_005DFC00(void* container, void* node) {
 
 // [0x005DFCD0]
 namespace lift_005DFCD0 {
-// @name Unknown::eraseRange_005DFCD0
-// @class Unknown
+// @name eraseRange_005DFCD0
 // @summary Erases elements in [first, last) from an associative tree container, validating iterators and advancing before each erasure.
 
 extern void ext_005DFC00(void* self, void* container, void* node);
@@ -2085,8 +2090,7 @@ extern void ext_005DFCD0(void* self, void* first_container, void* first_node, vo
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(void* p);
 
-// @name Unknown::clear_005DFEE0
-// @class Unknown
+// @name clear_005DFEE0
 // @summary Erases every element of the tree (first = head->first, last = head), frees the head sentinel node, and zeroes the head pointer and size.
 // @field Unknown +0x04 void* field_0x04 (head sentinel node pointer; its first word is the first element)
 // @field Unknown +0x08 uint32_t field_0x08 (element count, reset to 0)
@@ -2134,8 +2138,8 @@ extern void* __thiscall ext_006619D0(void* self, const void* src);
 extern int mem_00B40644;
 extern int mem_00B40640;
 
-// @name Unknown::updateIfEnabled_005D9E00
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFocalLength(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setFocalLength(float), 0}>::updateIfEnabled_005D9E00
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFocalLength(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setFocalLength(float), 0}>
 // @summary If the flag byte at +0x1F1 is clear, locks the object obtained from the global owner (ext_00594000 +0x258 virtual slot 0x1D8), copies globals into it, calls ext_005D1430 with a1, then calls ext_00493EE0 and unlocks.
 // @field Unknown +0x1F1 uint8_t disabledFlag
 void fn_005D9E00(void* self, float a1) {
@@ -2187,8 +2191,7 @@ extern int mem_00B45A90;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertCStrIntoSortedVectorChecked_005DDDE0
-// @class Unknown
+// @name InsertCStrIntoSortedVectorChecked_005DDDE0
 // @summary Lazily initializes the static object at 0x00B45A90 (guard bit 0 of mem_00B45A94), then builds a temporary std::string from a1 and inserts it into the sorted vector at *self via ext_00475960 with the throw flag set; destroys the temporary afterwards.
 // @field Unknown +0x00 void* field_0x00 (pointer to the sorted vector object; read as *self)
 void fn_005DDDE0(void* self, const char* a1) {
@@ -2232,8 +2235,7 @@ extern int mem_00B45A98;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertStaticNameIntoSortedVector_005DDE90
-// @class Unknown
+// @name InsertStaticNameIntoSortedVector_005DDE90
 // @summary Runs the one-time static initialiser for the object at 0x00B45A98, then inserts a temporary std::string built from name into the sorted vector held at self+0 (throws on duplicate; the temporary is destroyed afterwards).
 // @field Unknown +0x00 void* field_0x00
 void fn_005DDE90(void* self, const char* name) {
@@ -2281,8 +2283,7 @@ extern int mem_00B45AA0;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertStaticNameIntoSortedVector_005DDF40
-// @class Unknown
+// @name InsertStaticNameIntoSortedVector_005DDF40
 // @summary Function-local static-init guard, then inserts a std::string copy of name into the sorted vector held in self's first dword (throws on duplicate).
 // @field Unknown +0x00 void* sortedVector
 void fn_005DDF40(void* self, const char* name) {
@@ -2313,8 +2314,7 @@ extern int mem_00B45AB8;
 extern void* mem_00924FE4; // IAT slot: MSVCP80 basic_string<char>::basic_string(const char*)
 extern void* mem_00924FF4; // IAT slot: MSVCP80 basic_string<char>::~basic_string()
 
-// @name Unknown::InsertStaticNameIntoSortedVector_005DE150
-// @class Unknown
+// @name InsertStaticNameIntoSortedVector_005DE150
 // @summary Lazily builds a function-local static std::string at mem_00B45AB8 and inserts a temporary std::string copy of the argument into the sorted vector at self (first pointer member), with a3 = true.
 // @field Unknown +0x00 void* vectorPtr
 void fn_005DE150(void* self, const char* name) {
@@ -2354,8 +2354,7 @@ extern DWORD mem_00B45AC8; // function-local static object (first DWORD is its v
 extern DWORD mem_00924FE4; // IAT slot: std::string::basic_string(const char*)
 extern DWORD mem_00924FF4; // IAT slot: std::string::~basic_string()
 
-// @name Unknown::InsertNameIntoSortedVector_005DE2B0
-// @class Unknown
+// @name InsertNameIntoSortedVector_005DE2B0
 // @summary Lazily initializes a static name object, builds a std::string from the argument, inserts it uniquely (throwing on duplicate) into the sorted vector at *this, then destroys the temporary.
 // @field Unknown +0x00 void* sortedVectorPtr
 void fn_005DE2B0(void* self, const char* name) {
@@ -2402,8 +2401,7 @@ extern int mem_00B45AC0;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertStaticStringIntoSortedVector_005DE200
-// @class Unknown
+// @name InsertStaticStringIntoSortedVector_005DE200
 // @summary Lazily builds a static std::string at 0xB45AC0 once, then inserts a std::string built from the argument into the sorted vector at self (throwing on duplicate).
 // @field Unknown +0x00 void* field_0x00
 void fn_005DE200(void* self, const char* text) {
@@ -2445,8 +2443,7 @@ extern int mem_00B45AA8;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertNameIntoSortedVector_005DDFF0
-// @class Unknown
+// @name InsertNameIntoSortedVector_005DDFF0
 // @summary Lazily constructs the function-local static object at 0x00B45AA8 once, then inserts a std::string built from name into the sorted vector owned by this.
 // @field Unknown +0x00 void* sortedVector
 void fn_005DDFF0(void* self, const char* name) {
@@ -2480,8 +2477,7 @@ extern int mem_00924FE4;
 // MSVCP80 std::string destructor IAT slot; replaced by the portable std::string temporary below.
 extern int mem_00924FF4;
 
-// @name Unknown::InsertCStrWithStaticSlotChecked_005DE410
-// @class Unknown
+// @name InsertCStrWithStaticSlotChecked_005DE410
 // @summary Lazily initializes the static object at 0x00B45AD8, then builds a std::string from the C-string a1 and inserts it into the sorted vector at this->field_0x00 via ext_00475960 with the duplicate-throw flag set.
 // @field Unknown +0x00 void* field_0x00
 void fn_005DE410(void* self, const char* a1) {
@@ -2515,8 +2511,7 @@ extern DWORD mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(void*, const char*);
 using std_string_dtor_fn = void (__thiscall*)(void*);
 
-// @name Unknown::InsertNameIntoSortedVector_005DE0A0
-// @class Unknown
+// @name InsertNameIntoSortedVector_005DE0A0
 // @summary Builds a temporary std::string from the C string argument and inserts it into the sorted vector referenced by *this, using the static object at mem_00B45AB0 as the second argument; the static object is lazily initialised on first use.
 // @field Unknown +0x00 DWORD field_0x00
 void fn_005DE0A0(void* self, const char* name) {
@@ -2555,8 +2550,7 @@ extern int mem_00B45AD0;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertUniqueName_005DE360
-// @class Unknown
+// @name insertUniqueName_005DE360
 // @summary Lazily initializes the static key object at mem_00B45AD0 (once, guarded by bit 0 of mem_00B45AD4), builds a temporary std::string from the name argument, inserts it into the sorted vector owned by self (first DWORD) with the unique flag set, then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00 (pointer to sorted string vector)
 void fn_005DE360(void* self, const char* name) {
@@ -2599,8 +2593,7 @@ extern int mem_00B45AE0;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertUniqueName_005DE4C0
-// @class Unknown
+// @name insertUniqueName_005DE4C0
 // @summary Lazily initializes a function-local static string, copies a C string into a temporary std::string and inserts it into the sorted vector owned by self (throwing on duplicates).
 // @field Unknown +0x00 void* field_0x00
 void fn_005DE4C0(void* self, const char* a1) {
@@ -2642,8 +2635,7 @@ extern int mem_00924FE4;
 // MSVCP80 std::string destructor IAT slot; replaced by the portable std::string temporary below.
 extern int mem_00924FF4;
 
-// @name Unknown::InsertCStrWithStaticSlotChecked_005DE780
-// @class Unknown
+// @name InsertCStrWithStaticSlotChecked_005DE780
 // @summary Lazily initializes the static object at 0x00B45B00, then builds a std::string from the C-string a1 and inserts it into the sorted vector at this->field_0x00 via ext_00475960 with the duplicate-throw flag set.
 // @field Unknown +0x00 void* field_0x00
 void fn_005DE780(void* self, const char* a1) {
@@ -2674,8 +2666,7 @@ extern int mem_00B45AE8;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertStaticNameIntoSortedVector_005DE570
-// @class Unknown
+// @name insertStaticNameIntoSortedVector_005DE570
 // @summary Lazily constructs a function-local static object (guard bit in mem_00B45AEC), then inserts a std::string built from a1 into the sorted vector at self->+0x00 (throwing on duplicate).
 // @field Unknown +0x00 void* field_0x00
 void fn_005DE570(void* self, const char* a1) {
@@ -2715,8 +2706,7 @@ extern DWORD mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(void*, const char*);
 using std_string_dtor_fn = void (__thiscall*)(void*);
 
-// @name Unknown::InsertNameIntoSortedVector_005DE830
-// @class Unknown
+// @name InsertNameIntoSortedVector_005DE830
 // @summary Builds a temporary std::string from the C string argument and inserts it into the sorted vector referenced by *this, using the static object at mem_00B45B08 as the second argument; the static object is lazily initialised on first use.
 // @field Unknown +0x00 DWORD field_0x00
 void fn_005DE830(void* self, const char* name) {
@@ -2756,8 +2746,7 @@ extern int mem_00B45B18;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertUniqueNameOrThrow_005DE990
-// @class Unknown
+// @name insertUniqueNameOrThrow_005DE990
 // @summary Lazily initializes the static key object at mem_00B45B18 (once, guarded by bit 0 of mem_00B45B1C), builds a temporary std::string from the name argument, inserts it into the sorted vector owned by self (first DWORD) with the unique flag set (throws on duplicate), then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00 (pointer to sorted string vector)
 void fn_005DE990(void* self, const char* name) {
@@ -2796,8 +2785,7 @@ extern int mem_00B45B10;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertNameIntoSortedVector_005DE8E0
-// @class Unknown
+// @name InsertNameIntoSortedVector_005DE8E0
 // @summary Lazily initializes the static object at mem_00B45B10 once, then inserts a copy of the name a1 into the sorted vector held at self+0x00 (throwing if a duplicate is found).
 // @field Unknown +0x00 void* field_0x00
 void fn_005DE8E0(void* self, const char* a1) {
@@ -2828,8 +2816,7 @@ extern int mem_00B45AF8;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertNameIntoSortedVector_005DE6D0
-// @class Unknown
+// @name InsertNameIntoSortedVector_005DE6D0
 // @summary Lazily initializes the static object at mem_00B45AF8, then inserts a std::string built from a1 into the sorted vector held at this (throws on duplicate).
 // @field Unknown +0x00 void* field_0x00
 void fn_005DE6D0(void* self, const char* a1) {
@@ -2864,8 +2851,7 @@ extern int mem_00B45B28;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertNameOnce_005DEAF0
-// @class Unknown
+// @name insertNameOnce_005DEAF0
 // @summary Lazily initializes the static key object at mem_00B45B28, then inserts a temporary std::string copy of name into the sorted vector pointed to by self's first DWORD (throws on duplicate).
 // @field Unknown +0x00 void* sortedVector
 void fn_005DEAF0(void* self, const char* name) {
@@ -2909,8 +2895,7 @@ extern int mem_00B45AF0;   // static object; first DWORD becomes a vtable pointe
 extern int mem_00924FE4;   // MSVCP80 IAT slot: std::string::basic_string(const char*)
 extern int mem_00924FF4;   // MSVCP80 IAT slot: std::string::~basic_string()
 
-// @name Unknown::InsertStringIntoSortedVector_005DE620
-// @class Unknown
+// @name InsertStringIntoSortedVector_005DE620
 // @summary Lazily constructs a function-local static tag object, then inserts a copy of the C string a1 into the sorted vector at *self (throws on duplicate when the flag is set).
 // @field Unknown +0x00 void* field_0x00
 void fn_005DE620(void* self, const char* a1) {
@@ -2994,8 +2979,7 @@ extern int mem_00B45B20;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-// @name Unknown::InsertNameIntoSortedVectorChecked_005DEA40
-// @class Unknown
+// @name InsertNameIntoSortedVectorChecked_005DEA40
 // @summary Lazily initializes the static object at 0xB45B20 once, then inserts a std::string copy of name into the sorted vector held at *self, passing a pointer to the static as context with throw-on-duplicate enabled.
 // @field Unknown +0x00 void* field_0x00
 void fn_005DEA40(void* self, const char* name) {
@@ -3029,8 +3013,7 @@ extern int mem_00B45B30;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertNameIntoSortedVector_005DEBA0
-// @class Unknown
+// @name InsertNameIntoSortedVector_005DEBA0
 // @summary Builds a std::string from a C string and inserts it into the sorted vector at self via ext_00475960 (one-time static init of mem_00B45B30 on first call).
 // @field Unknown +0x00 void* firstElement
 void fn_005DEBA0(void* self, const char* s) {
@@ -3067,8 +3050,7 @@ extern DWORD mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(void*, const char*);
 using std_string_dtor_fn = void (__thiscall*)(void*);
 
-// @name Unknown::InsertStaticNameIntoSortedVectorChecked_005DED00
-// @class Unknown
+// @name InsertStaticNameIntoSortedVectorChecked_005DED00
 // @summary Builds a temporary std::string from the C string argument and inserts it into the sorted vector referenced by *this, passing the static object at mem_00B45B40 as the second argument and throwing on duplicates; the static object is lazily initialised on first use.
 // @field Unknown +0x00 DWORD field_0x00
 void fn_005DED00(void* self, const char* name) {
@@ -3111,8 +3093,7 @@ extern DWORD mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(void*, const char*);
 using std_string_dtor_fn = void (__thiscall*)(void*);
 
-// @name Unknown::InsertStaticNameIntoSortedVectorChecked_005DEDB0
-// @class Unknown
+// @name InsertStaticNameIntoSortedVectorChecked_005DEDB0
 // @summary Builds a temporary std::string from the C string argument and inserts it into the sorted vector referenced by *this, passing the static object at mem_00B45B48 (by slot address) as the second argument and throwing on duplicates; the static object is lazily initialised on first use.
 // @field Unknown +0x00 DWORD field_0x00
 void fn_005DEDB0(void* self, const char* name) {
@@ -3217,7 +3198,7 @@ static inline const char* as_cstr(uint32_t va) {
     return reinterpret_cast<const char*>(static_cast<uintptr_t>(va));
 }
 
-// @name Unknown::RegisterStaticNameTable_005DF030
+// @name RegisterStaticNameTable_005DF030
 // @summary Builds a helper string object from literal 0x00A8F20C via ext_005DEF10 (result lands in this+0x08), then inserts eleven fixed names into that sorted vector through the ext_ insert helpers.
 void fn_005DF030(void* self) {
     // Output slot for ext_005DEF10; the insert helpers take its address as `this`.
@@ -3261,8 +3242,7 @@ static inline void guest_store_u32(uint32_t addr, ptrdiff_t off, uint32_t value)
     *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr) + off) = value;
 }
 
-// @name Unknown::findBoundedNode_005DF780
-// @class Unknown
+// @name findBoundedNode_005DF780
 // @summary Searches the range [+0x04, +0x08) via ext_005DF2B0 and writes (self, node) or (self, end) to out; returns out.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -3312,8 +3292,7 @@ namespace lift_005DFA60 {
 extern void* ext_005DF780(void* self, void* out, void* arg);
 extern unsigned char mem_00925134[];
 
-// @name Unknown::findBoundedNodeData
-// @class Unknown
+// @name findBoundedNodeData
 // @summary Finds a node in range [+0x04,+0x08) via ext_005DF780; returns pointer to node+4 or null.
 // @field Unknown +0x04 void* begin
 // @field Unknown +0x08 void* end
@@ -3440,8 +3419,8 @@ extern void ext_005B1870(void* self);
 extern void ext_005DC6C0(void* self);
 extern void ext_00401D20(void* self);
 
-// @name Unknown::destroy_005DCA20
-// @class Unknown
+// @name NMData::CameraData::destroy_005DCA20
+// @class NMData::CameraData
 // @summary Destructor: sets vptrs, releases handle, destroys embedded array and member objects, then runs Object::~Object_scalar.
 // @field Unknown +0x00 uint32_t vptr_0x00
 // @field Unknown +0x04 uint32_t vptr_0x04
@@ -3471,7 +3450,7 @@ void fn_005DCA20(void* self) {
 
 // [0x005DF0E0]
 namespace lift_005DF0E0 {
-// @name Unknown::RegisterStaticNameTable_005DF0E0
+// @name RegisterStaticNameTable_005DF0E0
 // @summary Initializes a temporary vector handle from a1 via ext_005DEFA0, inserts fifteen fixed names into it, and delegates to ext_005DF030(a1).
 
 
@@ -3541,6 +3520,7 @@ float __fastcall ext_005D0710(void* self);
     void ext_006A73C0(void);
 
 // @name computeFovDegrees
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFieldOfView(void) const, 0}, 0>
 // @summary Computes a field-of-view angle in degrees from camera/sensor parameters, clamping or scaling by a threshold.
 // @field Camera +0x154 void* field_0x154
 // @field Camera +0x204 float field_0x204
@@ -3569,7 +3549,7 @@ float __fastcall fn_005D12A0(void* self) {
 
 // [0x005DFB10] sub_005DFB10 (112 bytes)
 namespace lift_005DFB10 {
-// @name sub_005DFB10
+// @name checkBoundedIndexOrThrow
 // @summary Auto-lifted identical-shape clone of 0x00427FE0 (checkBoundedIndexOrThrow_00427FE0).
 DWORD ext_005DFA60(void* self, DWORD arg);
     void* ext_00404F00(void* out_str, uint8_t flag);
@@ -3614,8 +3594,8 @@ extern int mem_00A9FA20;
 extern int mem_00A9F238;
 extern int mem_00A9F148;
 
-// @name Unknown::parseNamedFields_005D0860
-// @class Unknown
+// @name NMData::CameraData::parseNamedFields_005D0860
+// @class NMData::CameraData
 // @summary Parses named string/int/float/bool properties from obj into this object's fields and refreshes two named sub-objects.
 // @field Unknown +0x04 std::string field_0x04
 // @field Unknown +0x20 uint8_t[12] field_0x20
@@ -3673,8 +3653,8 @@ extern void ext_00662880(void* container, void* key);
 // Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
 extern void ext_004026E0(void* this_ptr);
 
-// @name Unknown::uniqueKeyFromChildList_005DD020
-// @class Unknown
+// @name NMData::CameraData::uniqueKeyFromChildList_005DD020
+// @class NMData::CameraData
 // @summary If the child object at this+0x158 is non-null, collects its string list into a local vector, makes key unique against that list, then tidies the local vector.
 // @field Unknown +0x158 void* field_0x158
 void fn_005DD020(void* self, void* key) {
@@ -3697,8 +3677,7 @@ void fn_005DD020(void* self, void* key) {
 
 // [0x005DFF60]
 namespace lift_005DFF60 {
-// @name Unknown::insertStringCheckedOrThrow_005DFF60
-// @class Unknown
+// @name insertStringCheckedOrThrow_005DFF60
 // @summary Checks self via ext_005DF5C0 (throws ext_006A6DD2 with a prefixed message if nonzero), then inserts a copy of the by-value string arg into the string-keyed tree via ext_00478910; returns out.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
@@ -3749,8 +3728,7 @@ extern void* fn_005DFF60(void* self, void* out, MsvcString arg_str) {
 
 // [0x005DF9B0]
 namespace lift_005DF9B0 {
-// @name Unknown::resolveOrThrowMissing_005DF9B0
-// @class Unknown
+// @name resolveOrThrowMissing_005DF9B0
 // @summary Copies the std::string argument into a local, calls fn_005DF5C0(self); returns its non-null result, otherwise builds an error string from a global and throws it.
 
 // Callee 0x005DF5C0: thiscall(self) -> void* (non-null means "found").
@@ -3799,8 +3777,8 @@ void* fn_005DF9B0(void* self, const void* arg0) {
 
 // [0x005DFBC0]
 namespace lift_005DFBC0 {
-// @name Unknown::copyResolveDispatch_005DFBC0
-// @class Unknown
+// @name EffectorSkeletal::copyResolveDispatch_005DFBC0
+// @class EffectorSkeletal
 // @summary Copy the std::string argument into a local, resolve it via the subobject at +0x04, then dispatch the resolved pointer and the copied value through sub_005DFB10.
 // @field Unknown +0x04 uint8_t field_0x04
 
@@ -3828,8 +3806,8 @@ DWORD __thiscall fn_005DFBC0(void* self, void* hidden, const void* arg) {
 
 // [0x005DFB80]
 namespace lift_005DFB80 {
-// @name Unknown::lookupFloatByString_005DFB80
-// @class Unknown
+// @name Effector::lookupFloatByString_005DFB80
+// @class Effector
 // @summary Copies the std::string argument, resolves it via the subobject at +0x04, then returns the float that fn_005DFB10 points to.
 // @field Unknown +0x04 uint8_t field_0x04
 
@@ -3857,8 +3835,8 @@ float __thiscall fn_005DFB80(void* self, uint32_t p1, const void* p2) {
 
 // [0x005D0980]
 namespace lift_005D0980 {
-// @name Unknown::serialize_005D0980
-// @class Unknown
+// @name NMData::CameraData::serialize_005D0980
+// @class NMData::CameraData
 // @summary Serializes object fields (name string, ints, bool, and float pairs) into child nodes of the target node.
 // @field Unknown +0x04 std::string field_0x04
 // @field Unknown +0x20 int32_t field_0x20
@@ -4018,6 +3996,7 @@ void __stdcall fn_005D9F90(void* self, void* arg) {
 // [0x005DC890]
 namespace lift_005DC890 {
 // @name initOwnedFileHandler
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::VideoPlaneData::getFileName(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall NMData::VideoPlaneData::setFileName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>
 // @summary Allocates an 8-byte file handler object, replaces field_0x44, loads/initializes it, and forwards its fields to self.
 // @field Unknown +0x44 void* field_0x44
 
@@ -4050,7 +4029,8 @@ extern void __thiscall fn_005DC890(void* self) {
 
 // [0x005DC7D0]
 namespace lift_005DC7D0 {
-// @name sub_005DC7D0
+// @name ExprParser::ReadWriteMethodType::initVideoPlaneHandler
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, bool, {public: void __thiscall NMData::CameraData::setIsVideoPlaneEnabled(bool), 0}>
 // @summary Allocates and initializes an 8-byte handler object at field_0x44, loads it with this, and forwards fields 0x20, 0x24, and 0x2C.
 // @field Unknown +0x20 uint32_t field_0x20
 // @field Unknown +0x24 uint32_t field_0x24
@@ -4098,6 +4078,7 @@ extern uint32_t mem_00924FC4;
 extern uint32_t mem_00924FDC;
 
 // @name setOwnedFileHandlerPath
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::VideoPlaneData::getFileName(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall NMData::VideoPlaneData::setFileName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>
 // @summary Compares the string at self+0x4 with the argument under a global lock; if different, assigns it, initializes the owned file handler, and dispatches slot 0x154 on the global sub-object.
 // @field Unknown +0x04 void* field_0x04
 void fn_005DC970(void* self, const void* newPath) {
@@ -4141,6 +4122,7 @@ extern void* ext_00493EE0(void* ecx);
 extern void ext_0065C650(void* self);
 
 // @name SetEnabledWithLock
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, bool, {public: void __thiscall NMData::CameraData::setIsVideoPlaneEnabled(bool), 0}>
 // @summary Stores a boolean flag in self, acquires the global sub-object's lock, initializes or resets the sub-object at +0x1a8 and updates +0x154, dispatches slot 0x154, and releases the lock.
 // @field Unknown +0x154 uint32_t field_0x154
 // @field Unknown +0x1a8 uint8_t field_0x1a8
@@ -4188,8 +4170,7 @@ extern void ext_00548190(void* self, void* arg);
 extern void ext_00531B70(void* self, void* arg);
 extern void ext_005DCBC0(void* self, uint8_t flag);
 
-// @name Unknown::initCamera_005DD090
-// @class Unknown
+// @name initCamera_005DD090
 // @summary Stores arg1 at +0x158; if +0x154 is null, makes key at +0x14 unique, allocates and constructs either Camera (0x100B) or NMCamera::Orthogonal (0x118B) based on +0x260, registers it, and calls SetEnabledWithLock with +0x1f0.
 // @field Unknown +0x14 uint8_t field_0x14
 // @field Unknown +0x154 void* field_0x154
@@ -4223,6 +4204,7 @@ void fn_005DD090(void* self, void* arg1) {
 // [0x005DD2D0]
 namespace lift_005DD2D0 {
 // @name setCameraType_005DD2D0
+// @class ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Sets camera type at +0x260 and reinitializes camera if handle at +0x158 is set
 // @field Unknown +0x154 void* field_0x154
 // @field Unknown +0x158 void* field_0x158
@@ -4260,6 +4242,7 @@ extern void __thiscall ext_0067E020(void* self, void* mat, const float* vec);
 extern void __thiscall ext_005CFFE0(void* self, const float* dir);
 
 // @name Unknown_UpdateTransform_005D0460
+// @class CameraTool
 // @summary Updates an object's transform matrix if enabled and the dot product with a computed vector exceeds 0.01.
 // @field Unknown +0x04 void* embedded_obj
 // @field Unknown +0x1F1 uint8_t disabled_flag
@@ -4422,6 +4405,7 @@ void* __thiscall fn_005DCDA0(void* self, const void* other) {
 // [0x005D0B00]
 namespace lift_005D0B00 {
 // @name ResetAndConfigureDefaults
+// @class NMData::CameraData
 // @summary Releases any existing handle at +0x154, initializes geometry/material/parameter defaults, and updates transform state.
 // @field Self +0x154 uint32_t field_0x154
 // @field Self +0x15C uint8_t[0x4C] field_0x15C

@@ -10,7 +10,12 @@
 // Recovered field layout for QuatChannel:
 namespace lifted_layout {
 struct QuatChannel_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x0051C730)
+    // +0x0   uint32_t                 vtable  (evidence: 0x00519CB0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x0051C730) // CONFLICT: multiple definitions at +0x0
+    // +0x4   char[28]                 field_0x04  (evidence: 0x00519CB0)
+    // +0x20  int32_t                  field_0x20  (evidence: 0x00519CB0)
+    // +0x24  int32_t                  field_0x24  (evidence: 0x00519CB0)
+    // +0x28  int32_t                  field_0x28  (evidence: 0x00519CB0)
     // +0x30  uint32_t                 field_0x30  (evidence: 0x0051C730)
     // +0x34  uint32_t                 field_0x34  (evidence: 0x0051C730)
     // +0x38  uint32_t                 field_0x38  (evidence: 0x0051C730)

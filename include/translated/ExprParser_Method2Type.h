@@ -8,7 +8,16 @@
 // Recovered field layout for ExprParser::Method2Type:
 namespace lifted_layout {
 struct ExprParser_Method2Type_Fields {
+    // +0x0   float                    field_0x00  (evidence: 0x0067C6B0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0066D2B0, 0x0066D3B0, 0x0066D430, 0x00692380) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uintptr_t                field_0x00  (evidence: 0x005B7F50, 0x0066D2B0, 0x0066D3B0, 0x0066D430, 0x00692380) // CONFLICT: multiple definitions at +0x0
     // +0x4   DWORD                    accessorPtr  (evidence: 0x0066DED0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   float                    field_0x04  (evidence: 0x0067C6B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0066D2B0, 0x0066D3B0, 0x0066D430, 0x00692380) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uintptr_t                field_0x04  (evidence: 0x005B7F50, 0x0066D2B0, 0x0066D3B0, 0x0066D430, 0x00692380) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x0066D5B0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   float                    field_0x08  (evidence: 0x0067C6B0)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x004ECA90)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x004ECA90)
 };
 } // namespace lifted_layout

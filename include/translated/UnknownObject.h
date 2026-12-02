@@ -14,18 +14,22 @@ struct UnknownObject_Fields {
     // +0x0   void* vptr (argument object; vtable slot 0 invoked with the flag)  (evidence: 0x00430B10) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* vptr (global object returned by ext_00465B40; vtable slot +0x1A4 read)  (evidence: 0x00430B10) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vtable  (evidence: 0x0043CB70) // CONFLICT: multiple definitions at +0x0
-    // +0x4   DWORD                    field_0x04  (evidence: 0x00489350)
+    // +0x4   DWORD                    field_0x04  (evidence: 0x00489350, 0x0078C230) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0078C230, 0x0078C230) // CONFLICT: multiple definitions at +0x4
     // +0x8   DWORD                    field_0x08  (evidence: 0x00489350)
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x007C6C20) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0x0C  (evidence: 0x00857470, 0x008597B0) // CONFLICT: multiple definitions at +0xC
     // +0x14  void*                    field_0x14  (evidence: 0x00468B10)
     // +0x1C  int32_t                  field_0x1c  (evidence: 0x0078C230, 0x0078CBD0)
-    // +0x20  float                    field_0x20  (evidence: 0x00554D20)
+    // +0x20  DWORD                    field_0x20  (evidence: 0x0078C230) // CONFLICT: multiple definitions at +0x20
+    // +0x20  float                    field_0x20  (evidence: 0x00554D20) // CONFLICT: multiple definitions at +0x20
     // +0x24  uint32_t                 field_0x24  (evidence: 0x00468B10)
-    // +0x28  uint32_t                 field_0x28  (evidence: 0x00468B10)
+    // +0x28  DWORD                    field_0x28  (evidence: 0x0078C230) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x00468B10) // CONFLICT: multiple definitions at +0x28
     // +0x2C  uint8_t                  field_0x2C  (evidence: 0x00468B10)
     // +0x38  int32_t                  field_0x38  (evidence: 0x006AD950)
     // +0x44  uint32_t                 field_0x44  (evidence: 0x006AD0A0)
+    // +0x58  float                    field_0x58  (evidence: 0x007F0BC0)
     // +0x68  BYTE                     field_0x68  (evidence: 0x00489350)
     // +0x69  BYTE                     field_0x69  (evidence: 0x00489350)
     // +0x1CC uint32_t                 field_0x1CC  (evidence: 0x007BD5E0, 0x007BD740) // CONFLICT: multiple definitions at +0x1CC

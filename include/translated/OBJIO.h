@@ -10,8 +10,14 @@
 // Recovered field layout for OBJIO:
 namespace lifted_layout {
 struct OBJIO_Fields {
+    // +0x0   void*                    vtable  (evidence: 0x00573180, 0x00587A20) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x005879A0) // CONFLICT: multiple definitions at +0x0
+    // +0x14  std::string              name  (evidence: 0x00587A20)
+    // +0x54  void*                    vtable2  (evidence: 0x00573180)
     // +0x5C  uint8_t                  field_0x5c  (evidence: 0x005746E0)
     // +0x70  uint8_t                  field_0x70  (evidence: 0x005746E0)
+    // +0x80  void**                   childBegin  (evidence: 0x005879A0)
+    // +0x84  void**                   childEnd  (evidence: 0x005879A0)
     // +0x3D0 uint32_t                 field_0x3d0  (evidence: 0x005746E0)
     // +0x420 uint32_t                 field_0x420  (evidence: 0x005746E0)
 };

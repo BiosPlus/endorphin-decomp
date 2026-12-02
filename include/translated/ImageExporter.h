@@ -10,7 +10,8 @@
 // Recovered field layout for ImageExporter:
 namespace lifted_layout {
 struct ImageExporter_Fields {
-    // +0x0   void*                    field_0x00  (evidence: 0x0046CE90, 0x0046E570, 0x0046F1A0, 0x00488E30, 0x004A2930, 0x004B21D0, 0x004B8920, 0x0059F920, 0x005FCC10, 0x00639730, 0x0066F700, 0x0068DE60, 0x00695740)
+    // +0x0   DWORD                    field_0x00  (evidence: 0x0046F3A0, 0x0046F520, 0x0046F580) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x0046CE90, 0x0046E570, 0x0046F1A0, 0x00488E30, 0x004A2930, 0x004B21D0, 0x004B8920, 0x0059F920, 0x005FCC10, 0x00639730, 0x0066F700, 0x0068DE60, 0x00695740) // CONFLICT: multiple definitions at +0x0
     // +0x8   uint8_t                  field_0x08  (evidence: 0x0046C190)
     // +0xC   int32_t                  field_0x0C  (evidence: 0x0046C190)
     // +0x10  int32_t                  field_0x10  (evidence: 0x0046C190)

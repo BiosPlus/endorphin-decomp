@@ -10,7 +10,9 @@
 // Recovered field layout for Primitives::Cuboid:
 namespace lifted_layout {
 struct Primitives_Cuboid_Fields {
-    // +0x20  int32_t                  field_0x20  (evidence: 0x0053B4F0)
-    // +0x3C  float[3]                 field_0x3C  (evidence: 0x0053B4F0)
+    // +0x20  int32_t                  field_0x20  (evidence: 0x0053B4F0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x0053B4B0) // CONFLICT: multiple definitions at +0x20
+    // +0x3C  float                    field_0x3C  (evidence: 0x0053B4B0) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  float[3]                 field_0x3C  (evidence: 0x0053B4F0) // CONFLICT: multiple definitions at +0x3C
 };
 } // namespace lifted_layout

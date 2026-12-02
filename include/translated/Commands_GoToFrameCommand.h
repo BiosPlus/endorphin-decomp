@@ -10,6 +10,9 @@
 // Recovered field layout for Commands::GoToFrameCommand:
 namespace lifted_layout {
 struct Commands_GoToFrameCommand_Fields {
-    // +0x10  int32_t                  field_0x10  (evidence: 0x0048E420)
+    // +0x0   uint32_t                 vtable  (evidence: 0x0048DFF0)
+    // +0x8   uint32_t                 element  (evidence: 0x0048DFF0)
+    // +0x10  uint32_t                 arg  (evidence: 0x0048DFF0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  int32_t                  field_0x10  (evidence: 0x0048E420) // CONFLICT: multiple definitions at +0x10
 };
 } // namespace lifted_layout

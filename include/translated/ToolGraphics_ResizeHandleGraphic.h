@@ -10,9 +10,18 @@
 // Recovered field layout for ToolGraphics::ResizeHandleGraphic:
 namespace lifted_layout {
 struct ToolGraphics_ResizeHandleGraphic_Fields {
-    // +0x14  uint32_t                 field_0x14  (evidence: 0x0054BF50)
-    // +0x18  float                    field_0x18  (evidence: 0x0054BF50)
-    // +0x1C  float                    field_0x1c  (evidence: 0x0054BF50)
-    // +0x20  float                    field_0x20  (evidence: 0x0054BF50)
+    // +0x4   float                    field_0x04  (evidence: 0x0054B180, 0x0054B780, 0x0054BB30)
+    // +0x8   float                    field_0x08  (evidence: 0x0054B180, 0x0054B780, 0x0054BB30)
+    // +0xC   float                    field_0x0c  (evidence: 0x0054B180, 0x0054B780, 0x0054BB30)
+    // +0x10  int32_t                  field_0x10  (evidence: 0x0054B180, 0x0054B780, 0x0054BB30)
+    // +0x14  int32_t                  field_0x14  (evidence: 0x0054B780) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0054BF50) // CONFLICT: multiple definitions at +0x14
+    // +0x18  float                    field_0x18  (evidence: 0x00549B60, 0x00549F40, 0x0054A070, 0x0054BF50)
+    // +0x1C  float                    field_0x1C  (evidence: 0x00549F40, 0x0054A070) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  float                    field_0x1c  (evidence: 0x00549B60, 0x0054BF50) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  float                    field_0x20  (evidence: 0x00549B60, 0x00549F40, 0x0054A070, 0x0054BF50)
+    // +0x24  void*                    field_0x24  (evidence: 0x00549A30)
+    // +0x28  void*                    field_0x28  (evidence: 0x0054A070) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    quadric  (evidence: 0x00549F40) // CONFLICT: multiple definitions at +0x28
 };
 } // namespace lifted_layout

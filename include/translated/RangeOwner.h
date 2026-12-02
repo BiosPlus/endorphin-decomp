@@ -8,18 +8,46 @@
 // Recovered field layout for RangeOwner:
 namespace lifted_layout {
 struct RangeOwner_Fields {
+    // +0x0   u32                      field_0x00  (evidence: 0x00505770) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vptr  (evidence: 0x00507EB0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vptr  (evidence: 0x005060F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtblPrimary  (evidence: 0x005179E0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   std::uint8_t*            begin  (evidence: 0x00506FE0, 0x0050CB40) // CONFLICT: multiple definitions at +0x4
+    // +0x4   u32                      field_0x04  (evidence: 0x00505770) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0050D130) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x00514B80) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00507850) // CONFLICT: multiple definitions at +0x4
+    // +0x8   std::uint8_t*            end  (evidence: 0x00506FE0, 0x0050CB40) // CONFLICT: multiple definitions at +0x8
+    // +0x8   DWORD                    field_0x08  (evidence: 0x005B5170) // CONFLICT: multiple definitions at +0x8
+    // +0x8   std::string              field_0x08  (evidence: 0x00505770) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0050D130) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x00507850) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vptr_alt  (evidence: 0x00507EB0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtblSecondary  (evidence: 0x005179E0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   std::uint8_t*            capEnd  (evidence: 0x00506FE0, 0x0050CB40) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0c  (evidence: 0x00507850) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vptr_alt2  (evidence: 0x00507EB0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 vtblEmbedded  (evidence: 0x005179E0) // CONFLICT: multiple definitions at +0xC
     // +0x10  OwnedPointerRange        ownedRange  (evidence: 0x005179E0)
+    // +0x14  uint8_t                  field_0x14  (evidence: 0x00514B80)
+    // +0x24  u32                      field_0x24  (evidence: 0x00505770) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 field_0x24  (evidence: 0x00499D20, 0x0049F540, 0x004EBAB0, 0x00577B80, 0x005B5C80) // CONFLICT: multiple definitions at +0x24
     // +0x24  ElementVector            range  (evidence: 0x005A7D20) // CONFLICT: multiple definitions at +0x24
+    // +0x28  float                    field_0x28  (evidence: 0x00505770) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t                 field_0x28  (evidence: 0x00499D20, 0x0049F540, 0x004EBAB0, 0x00507B50, 0x0050D360, 0x00577B80, 0x005B5C80, 0x0067F270, 0x00695E40) // CONFLICT: multiple definitions at +0x28
     // +0x28  uint32_t                 first  (evidence: 0x0059AE40) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  float                    field_0x2C  (evidence: 0x00505770) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0049F540, 0x00507B50, 0x0050D360, 0x0067F270, 0x00695E40) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint32_t                 last  (evidence: 0x0059AE40) // CONFLICT: multiple definitions at +0x2C
+    // +0x30  float                    field_0x30  (evidence: 0x00505770)
+    // +0x34  float                    field_0x34  (evidence: 0x00505770)
+    // +0x38  float                    field_0x38  (evidence: 0x00505770) // CONFLICT: multiple definitions at +0x38
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x00514B80) // CONFLICT: multiple definitions at +0x38
+    // +0x3C  float                    field_0x3C  (evidence: 0x00505770)
+    // +0x40  float                    field_0x40  (evidence: 0x00505770)
+    // +0x44  float                    field_0x44  (evidence: 0x00505770)
+    // +0x48  float                    field_0x48  (evidence: 0x00505770)
+    // +0x4C  float                    field_0x4C  (evidence: 0x00505770)
+    // +0x50  u32                      field_0x50  (evidence: 0x00505770)
 };
 } // namespace lifted_layout

@@ -12,5 +12,7 @@ namespace lifted_layout {
 struct MainPhysicsAdapter_Fields {
     // +0x8   void*                    delegate_0x8  (evidence: 0x00535610, 0x00545B80, 0x005FF1C0, 0x00642740)
     // +0xC   void*                    delegate_0xC  (evidence: 0x00535610, 0x00545B80, 0x005FF1C0, 0x006425F0)
+    // +0x28  void*                    subObjA  (evidence: 0x00648B40)
+    // +0x2C  void*                    subObjB  (evidence: 0x00648B40)
 };
 } // namespace lifted_layout

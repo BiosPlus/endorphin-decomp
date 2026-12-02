@@ -10,6 +10,7 @@
 // Recovered field layout for RenderView:
 namespace lifted_layout {
 struct RenderView_Fields {
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0044B080)
     // +0x4   void*                    field_0x04  (evidence: 0x0044C260, 0x0044C3A0)
     // +0x14  uint8_t                  field_0x14  (evidence: 0x0044C260, 0x0044C3A0)
     // +0x19  uint8_t                  field_0x19  (evidence: 0x0044C3A0)
@@ -17,6 +18,9 @@ struct RenderView_Fields {
     // +0x20  uint32_t                 m_hWnd  (evidence: 0x0044C1B0) // CONFLICT: multiple definitions at +0x20
     // +0x28  uint32_t                 field_0x28  (evidence: 0x0044BE60)
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0044BE60)
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x0044B080)
+    // +0x5C  uint32_t                 field_0x5C  (evidence: 0x0044B080)
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x0044B080)
     // +0x6C  uint8_t                  field_0x6c  (evidence: 0x0044BF40, 0x0044C3A0)
 };
 } // namespace lifted_layout

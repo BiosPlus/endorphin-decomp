@@ -4,7 +4,7 @@
 
 // [0x00610A80] sub_00610A80 (13 bytes)
 namespace lift_00610A80 {
-// @name sub_00610A80
+// @name CompoundSensor::vfunc_19
 // @summary Auto-lifted identical-shape clone of 0x00629B00 (CompoundSensor::vfunc_19).
 namespace lift_00629B00 {
 // @name CompoundSensor::vfunc_19
@@ -24,7 +24,7 @@ uint32_t __thiscall fn_00610A80(void* self) {
 
 // [0x00610A90] sub_00610A90 (13 bytes)
 namespace lift_00610A90 {
-// @name sub_00610A90
+// @name CompoundSensor::vfunc_19
 // @summary Auto-lifted identical-shape clone of 0x00629B00 (CompoundSensor::vfunc_19).
 namespace lift_00629B00 {
 // @name CompoundSensor::vfunc_19
@@ -44,7 +44,7 @@ uint32_t __thiscall fn_00610A90(void* self) {
 
 // [0x00610AA0] sub_00610AA0 (13 bytes)
 namespace lift_00610AA0 {
-// @name sub_00610AA0
+// @name CompoundSensor::vfunc_19
 // @summary Auto-lifted identical-shape clone of 0x00629B00 (CompoundSensor::vfunc_19).
 namespace lift_00629B00 {
 // @name CompoundSensor::vfunc_19
@@ -65,7 +65,6 @@ uint32_t __thiscall fn_00610AA0(void* self) {
 // [0x00610A60] sub_00610A60 (20 bytes)
 namespace lift_00610A60 {
 // @name VirtualSlot66Forward
-// @class <unknown> (vtable dispatcher; receiver class not identified)
 // @summary Forwards its one argument to virtual slot 0x108 (index 66) of the receiver's vtable, passing 0 as the first argument; returns the callee's result.
 // @field <unknown> +0x00 void* vptr
 uint32_t fn_00610A60(void* self, uint32_t arg) {
@@ -82,7 +81,6 @@ uint32_t fn_00610A60(void* self, uint32_t arg) {
 // [0x00610AB0] sub_00610AB0 (20 bytes)
 namespace lift_00610AB0 {
 // @name ForwardArgToVirtualSlot66
-// @class <Unknown> (owning class not yet identified; accessed via vptr at +0x00)
 // @summary Calls virtual slot at vtable offset 0x108 on self with (1, arg) and returns its result.
 // @field <Unknown> +0x00 void* vptr
 
@@ -103,7 +101,6 @@ uint32_t fn_00610AB0(void* self, uint32_t arg) {
 // [0x00610AD0] sub_00610AD0 (20 bytes)
 namespace lift_00610AD0 {
 // @name ForwardArgToVirtualSlot66WithFlag2
-// @class <Unknown> (owning class not yet identified; accessed via vptr at +0x00)
 // @summary Calls virtual slot at vtable offset 0x108 on self with (2, arg) and returns its result.
 // @field <Unknown> +0x00 void* vptr
 

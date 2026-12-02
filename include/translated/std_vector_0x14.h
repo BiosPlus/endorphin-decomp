@@ -8,8 +8,19 @@
 // Recovered field layout for std_vector_0x14:
 namespace lifted_layout {
 struct std_vector_0x14_Fields {
-    // +0x4   void*                    begin  (evidence: 0x0057B100)
-    // +0x8   void*                    end  (evidence: 0x0057B100)
-    // +0xC   void*                    capacity_end  (evidence: 0x0057B100)
+    // +0x4   std::uint8_t*            begin  (evidence: 0x0057A800) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 begin  (evidence: 0x0057B050) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    begin  (evidence: 0x0057B100) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x005577E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    first  (evidence: 0x00557820) // CONFLICT: multiple definitions at +0x4
+    // +0x8   std::uint8_t*            end  (evidence: 0x0057A800) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 end  (evidence: 0x0057B050) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    end  (evidence: 0x0057B100) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x005577E0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    last  (evidence: 0x00557820) // CONFLICT: multiple definitions at +0x8
+    // +0xC   std::uint8_t*            capEnd  (evidence: 0x0057A800) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    capacity_end  (evidence: 0x0057B100) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    end  (evidence: 0x00557820) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x005577E0) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout

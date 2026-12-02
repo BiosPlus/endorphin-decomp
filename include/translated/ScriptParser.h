@@ -8,18 +8,49 @@
 // Recovered field layout for ScriptParser:
 namespace lifted_layout {
 struct ScriptParser_Fields {
-    // +0x0   uint32_t*                controlFlowVec  (evidence: 0x0069F040)
-    // +0x4   uint32_t*                tokenVec  (evidence: 0x0069F040)
-    // +0x8   uint32_t*                constVec  (evidence: 0x0069F040)
+    // +0x0   uint32_t*                controlFlowVec  (evidence: 0x0069F040) // CONFLICT: multiple definitions at +0x0
+    // +0x0   std::string              field_0x00  (evidence: 0x0069C1C0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 begin  (evidence: 0x00698960) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0069B9E0, 0x0069C760) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x4  (evidence: 0x0069D540, 0x0069D750) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t*                tokenVec  (evidence: 0x0069F040) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t*                constVec  (evidence: 0x0069F040) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 end  (evidence: 0x00698960) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x0069B9E0, 0x0069C760) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x8  (evidence: 0x0069D540, 0x0069D750) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t*                 field_0x0C  (evidence: 0x0069AAA0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0xc  (evidence: 0x0069D750) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint8_t*                 field_0x10  (evidence: 0x0069AAA0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x0069C760, 0x0069D540) // CONFLICT: multiple definitions at +0x10
     // +0x14  void*                    symbolTable  (evidence: 0x0069ECE0)
-    // +0x1C  void*                    functionVector  (evidence: 0x0069ECE0)
+    // +0x1C  uint8_t*                 field_0x1C  (evidence: 0x0069AAA0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void*                    functionVector  (evidence: 0x0069ECE0) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x0069C1C0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint8_t*                 field_0x20  (evidence: 0x0069AAA0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint8_t[16]              field_0x20  (evidence: 0x0069C760) // CONFLICT: multiple definitions at +0x20
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x0069C1C0) // CONFLICT: multiple definitions at +0x24
+    // +0x24  void*                    field_0x24  (evidence: 0x0069D750) // CONFLICT: multiple definitions at +0x24
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0069C1C0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    field_0x28  (evidence: 0x0069D750) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint8_t                  field_0x28[0x1C]  (evidence: 0x0069AAA0) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  std::string              field_0x2C  (evidence: 0x0069C1C0)
+    // +0x30  uint8_t[0x10]            field_0x30  (evidence: 0x0069D540) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint8_t[16]              field_0x30  (evidence: 0x0069C760) // CONFLICT: multiple definitions at +0x30
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x0069C1C0)
+    // +0x4C  uint32_t                 field_0x4C  (evidence: 0x0069C1C0)
+    // +0x50  uint8_t                  field_0x50  (evidence: 0x0069D750) // CONFLICT: multiple definitions at +0x50
+    // +0x50  uint8_t[16]              field_0x50  (evidence: 0x0069C760) // CONFLICT: multiple definitions at +0x50
+    // +0x70  uint8_t[0x10]            field_0x70  (evidence: 0x0069D540) // CONFLICT: multiple definitions at +0x70
+    // +0x70  uint8_t[16]              field_0x70  (evidence: 0x0069C760) // CONFLICT: multiple definitions at +0x70
     // +0x80  const char*              source  (evidence: 0x0069F040)
-    // +0x84  void*                    serializedOut  (evidence: 0x0069F040)
+    // +0x84  uint32_t                 field_0x84  (evidence: 0x0069D540, 0x0069D750) // CONFLICT: multiple definitions at +0x84
+    // +0x84  void*                    serializedOut  (evidence: 0x0069F040) // CONFLICT: multiple definitions at +0x84
     // +0x88  uint32_t                 contextArg1  (evidence: 0x0069F040)
     // +0x8C  uint32_t                 contextArg2  (evidence: 0x0069F040)
     // +0x91  uint8_t                  allowEmpty  (evidence: 0x0069F040)
     // +0x92  uint8_t                  resolveSymbols  (evidence: 0x0069F040)
-    // +0x93  uint8_t                  emitTokenFlag  (evidence: 0x0069F040)
+    // +0x93  uint8_t                  emitTokenFlag  (evidence: 0x0069F040) // CONFLICT: multiple definitions at +0x93
+    // +0x93  uint8_t                  field_0x93  (evidence: 0x0069D540, 0x0069D750) // CONFLICT: multiple definitions at +0x93
     // +0x98  uint32_t                 lineNumber  (evidence: 0x0069F040)
     // +0x9C  const char*              sourceStart  (evidence: 0x0069ECE0, 0x0069F040)
     // +0xA0  const char*              tokenStart  (evidence: 0x0069F040)

@@ -6211,8 +6211,8 @@ extern void ext_0067A670(void* self, int arg0);
 extern int mem_00B43C70;
 extern int mem_00B43C6C;
 
-// @name ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addForce(class NM::Vector3 const &), 0}>::vfunc_40
-// @class ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addForce(class NM::Vector3 const &), 0}>
+// @name WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41
+// @class ExprParser::WriteMethodType<EffectorBase, NM::Vector4 const &, &[thunk]: __thiscall EffectorBase::`vcall'{80, {flat}}>
 // @summary Lazily constructs a function-local static object (guarded by bit 0 of mem_00B43C70) and stores its address at +0x04 of the output argument.
 // @field ValuePtr +0x04 void* field_0x04
 void fn_005B7BC0(void* self, void* arg0) {

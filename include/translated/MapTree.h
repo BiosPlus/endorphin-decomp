@@ -8,7 +8,9 @@
 // Recovered field layout for MapTree:
 namespace lifted_layout {
 struct MapTree_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x0057CCE0)
-    // +0x8   void*                    head  (evidence: 0x0057CCE0)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0057CC10) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0057CCE0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0057CC10) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    head  (evidence: 0x0057CCE0) // CONFLICT: multiple definitions at +0x8
 };
 } // namespace lifted_layout

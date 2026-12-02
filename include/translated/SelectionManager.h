@@ -10,7 +10,9 @@ namespace lifted_layout {
 struct SelectionManager_Fields {
     // +0x88  void*                    listener  (evidence: 0x005401A0)
     // +0xB4  void*                    sceneRenderer  (evidence: 0x005401A0)
-    // +0xB8  void*                    selectionVector  (evidence: 0x005401A0)
+    // +0xB8  void*                    buffer  (evidence: 0x0053FC70) // CONFLICT: multiple definitions at +0xB8
+    // +0xB8  void*                    selectionVector  (evidence: 0x005401A0) // CONFLICT: multiple definitions at +0xB8
+    // +0xE0  uint32_t                 rotateCount  (evidence: 0x0053FC70)
     // +0xE5  uint8_t                  field_0xE5  (evidence: 0x005401A0)
 };
 } // namespace lifted_layout

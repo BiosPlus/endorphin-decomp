@@ -88,7 +88,7 @@ void fn_0079BBD0(void* self) {
 
 // [0x0079BC10] sub_0079BC10 (74 bytes)
 namespace lift_0079BC10 {
-// @name sub_0079BC10
+// @name CopyHugeValueToGlobals
 // @summary Auto-lifted identical-shape clone of 0x007747F0 (CopyHugeValueToGlobals_007747F0).
 namespace lift_007747F0 {
 extern uint32_t mem_00925284;
@@ -101,7 +101,7 @@ extern uint32_t mem_00B61014;
 extern uint32_t mem_00B61018;
 extern uint32_t mem_00B6101C;
 
-// @name CopyHugeValueToGlobals_007747F0
+// @name CopyHugeValueToGlobals
 // @summary Copies the 8-byte value pointed to by the _HUGE pointer into four consecutive 8-byte globals (0xB605E0..0xB605FC).
 void fn_0079BC10() {
     // mem_00925284 holds the address of the MSVCR _HUGE double.
@@ -122,7 +122,7 @@ void fn_0079BC10() {
 
 // [0x0079F1D0] sub_0079F1D0 (41 bytes)
 namespace lift_0079F1D0 {
-// @name sub_0079F1D0
+// @name initGlobalsA
 // @summary Auto-lifted identical-shape clone of 0x0079B8F0 (initGlobalsA_0079B8F0).
 namespace lift_0079B8F0 {
 extern uint32_t mem_00B61158;
@@ -130,7 +130,7 @@ extern uint32_t mem_00B61160;
 extern uint32_t mem_00B6115C;
 extern uint32_t mem_00B61164;
 
-// @name initGlobalsA_0079B8F0
+// @name initGlobalsA
 // @summary Stores three constant addresses and a zero into four DWORD globals (static init).
 void fn_0079F1D0(void* self) {
     (void)self;
@@ -181,7 +181,7 @@ bool fn_0079BA10(int value) {
 
 // [0x0079BB80] sub_0079BB80 (57 bytes)
 namespace lift_0079BB80 {
-// @name sub_0079BB80
+// @name copyHugeConstantToGlobals
 // @summary Auto-lifted identical-shape clone of 0x0072D210 (copyHugeConstantToGlobals_0072D210).
 namespace lift_0072D210 {
 extern uint32_t mem_00925284;
@@ -208,7 +208,7 @@ extern uint32_t mem_00B602F4;
 extern uint32_t mem_00B602F8;
 extern uint32_t mem_00B602FC;
 
-// @name copyHugeConstantToGlobals_0072D210
+// @name copyHugeConstantToGlobals
 // @summary Reads the 8-byte value at the pointer stored in mem_00925284 (_HUGE) and copies it into three 8-byte globals at 0x00B602B0, 0x00B602B8 and 0x00B602C0.
 void __cdecl fn_0079BB80(void)
 {
@@ -248,6 +248,7 @@ extern void* __fastcall ext_007052F0(void* self);
 extern void __fastcall ext_0079BAA0(void* self);
 
 // @name ctor_0079B9C0
+// @class Scene3dsImporter
 // @summary Constructor: calls base ctor, installs vtable 0x997530, then runs init routine
 // @field ctor_0079B9C0 +0x00 void* vtable
 extern void* __fastcall fn_0079B9C0(void* self)
@@ -261,7 +262,7 @@ extern void* __fastcall fn_0079B9C0(void* self)
 
 // [0x0079BCB0] sub_0079BCB0 (278 bytes)
 namespace lift_0079BCB0 {
-// @name sub_0079BCB0
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
@@ -329,7 +330,7 @@ void fn_0079BCB0(void) {
 
 // [0x0079F290] sub_0079F290 (73 bytes)
 namespace lift_0079F290 {
-// @name sub_0079F290
+// @name Scene3dsImporter::ObjectInitWithVtable
 // @summary Auto-lifted identical-shape clone of 0x007ABF40 (ObjectInitWithVtable_007ABF40).
 namespace lift_007ABF40 {
 // Known callee 0x007AA710: sub_007AA710 (thiscall, self in ecx)
@@ -337,7 +338,8 @@ extern void __fastcall ext_007AA710(void* self);
 // Known callee 0x007AC040: sub_007AC040 (thiscall, self in ecx)
 extern void __fastcall ext_0079F390(void* self);
 
-// @name ObjectInitWithVtable_007ABF40
+// @name Scene3dsImporter::ObjectInitWithVtable
+// @class Scene3dsImporter
 // @summary Runs the first base-init helper on self, stamps self's vtable pointer to 0x009983DC, then runs the second helper; the SEH frame in the asm only guards these calls and is not reproduced.
 // @field ObjectInitWithVtable +0x00 void* vptr
 void fn_0079F290(void* self) {

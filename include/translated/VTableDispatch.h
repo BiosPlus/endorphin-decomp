@@ -8,9 +8,39 @@
 // Recovered field layout for VTableDispatch:
 namespace lifted_layout {
 struct VTableDispatch_Fields {
-    // +0x0   uint32_t                 vtable_ptr  (evidence: 0x00540D00, 0x00543530, 0x00543580, 0x005435D0)
-    // +0x28  void*                    target  (evidence: 0x006829E0, 0x00689570, 0x0068BDF0)
+    // +0x0   uint8_t                  field_0x00  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable_ptr  (evidence: 0x00540D00, 0x00543530, 0x00543580, 0x005435D0) // CONFLICT: multiple definitions at +0x0
+    // +0x1   uint8_t                  field_0x01  (evidence: 0x00689570, 0x0068BDF0)
+    // +0x2   uint8_t                  field_0x02  (evidence: 0x00689570, 0x0068BDF0)
+    // +0x3   uint8_t                  field_0x03  (evidence: 0x00689570, 0x0068BDF0)
+    // +0x4   uint8_t*                 entriesBegin  (evidence: 0x0068BDF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  field_0x04  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00689570, 0x0068BDF0, 0x0068BDF0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void* field_0x08 (child pointer table base; element i at +0x08 + 60*i)  (evidence: 0x00540D00) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 entriesEnd  (evidence: 0x0068BDF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  field_0x08  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   std::string              field_0x08  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00540D00, 0x00689570, 0x0068BDF0, 0x0068BDF0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t*                 entriesCapacity  (evidence: 0x0068BDF0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00689570, 0x0068BDF0, 0x0068BDF0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  void* field_0x10 (address only; this+0x10 passed as the this-pointer to ext_005111E0)  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  double                   field_0x10  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  std::string              field_0x10  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t                  field_0x10  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t                  field_0x10[]  (evidence: 0x0068BDF0) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0068BDF0)
+    // +0x18  double                   field_0x18  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0068BDF0) // CONFLICT: multiple definitions at +0x18
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x00689570, 0x0068BDF0)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    target  (evidence: 0x006829E0, 0x00689570, 0x0068BDF0) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  uint32_t                 field_0x2C  (evidence: 0x00689570, 0x0068BDF0)
+    // +0x30  double                   field_0x30  (evidence: 0x00689570, 0x0068BDF0)
+    // +0x68  void*                    subobject  (evidence: 0x00689570, 0x0068BDF0)
+    // +0x88  int32_t                  field_0x88  (evidence: 0x00689570, 0x0068BDF0)
     // +0x90  uint8_t                  flag_0x90  (evidence: 0x00540D00, 0x00543530, 0x00543580, 0x005435D0)
     // +0x93  uint8_t                  flag_0x93  (evidence: 0x00540D00, 0x00543530, 0x00543580, 0x005435D0)
+    // +0xF8  DWORD field_0xF8 (element index)  (evidence: 0x00540D00)
 };
 } // namespace lifted_layout

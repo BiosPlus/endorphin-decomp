@@ -35,7 +35,6 @@ void fn_0086B200(void* self) {
 // [0x0086D600] sub_0086D600 (29 bytes)
 namespace lift_0086D600 {
 // @name CopyQwordField1050To1048
-// @class (unknown owner)
 // @summary Copies the two dword halves of the 64-bit field at +0x1050 into +0x1048.
 // @field Unknown +0x1048 uint32_t field_0x1048
 // @field Unknown +0x104C uint32_t field_0x104c

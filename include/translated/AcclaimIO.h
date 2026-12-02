@@ -10,7 +10,9 @@
 // Recovered field layout for AcclaimIO:
 namespace lifted_layout {
 struct AcclaimIO_Fields {
-    // +0x0   void**                   vtable  (evidence: 0x00535610, 0x00545B80, 0x0055BBD0, 0x0055BE30, 0x00584660, 0x00584690, 0x005846F0, 0x005FF1C0)
+    // +0x0   uint32_t                 vftable  (evidence: 0x00584490) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x00535610, 0x00545B80, 0x0055BBD0, 0x0055BE30, 0x00584660, 0x00584690, 0x005846F0, 0x005FF1C0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 vftable_0x4  (evidence: 0x00584490)
     // +0x8   uint8_t                  field_0x08  (evidence: 0x00584730)
     // +0x24  uint8_t                  field_0x24  (evidence: 0x00584730)
     // +0x5C  uint8_t                  field_0x5C  (evidence: 0x00584510, 0x005847C0)
@@ -27,6 +29,7 @@ struct AcclaimIO_Fields {
     // +0x428 uint8_t                  field_0x428  (evidence: 0x0055BE30, 0x00584660)
     // +0x42C uint8_t                  field_0x42C  (evidence: 0x00584510, 0x005847C0)
     // +0x46C uint8_t subobjA (embedded object; vtable slot at +0x38 called)  (evidence: 0x00584610) // CONFLICT: multiple definitions at +0x46C
+    // +0x46C uint8_t                  field_0x46c  (evidence: 0x00584490) // CONFLICT: multiple definitions at +0x46C
     // +0x46C uint8_t                  subobjA  (evidence: 0x0055BE60, 0x005846B0, 0x005846F0, 0x00584730, 0x005847C0) // CONFLICT: multiple definitions at +0x46C
     // +0x4C8 uint8_t                  field_0x4C8  (evidence: 0x005847C0)
     // +0x6E8 uint8_t field_0x6E8 (embedded object; vtable slot at +0x24 called)  (evidence: 0x00584610)
@@ -37,7 +40,8 @@ struct AcclaimIO_Fields {
     // +0x880 uint32_t                 field_0x880  (evidence: 0x005847C0)
     // +0x88C uint32_t                 field_0x88C  (evidence: 0x00584730, 0x005847C0)
     // +0x890 uint32_t                 field_0x890  (evidence: 0x005847C0)
-    // +0x964 uint8_t                  subobjB  (evidence: 0x0055BE60, 0x00584510, 0x005846B0, 0x005846F0)
+    // +0x964 uint8_t                  field_0x964  (evidence: 0x00584490) // CONFLICT: multiple definitions at +0x964
+    // +0x964 uint8_t                  subobjB  (evidence: 0x0055BE60, 0x00584510, 0x005846B0, 0x005846F0) // CONFLICT: multiple definitions at +0x964
     // +0xD78 uint32_t                 field_0xD78  (evidence: 0x00584510)
     // +0xD84 uint32_t                 field_0xD84  (evidence: 0x00584510)
     // +0xD88 uint32_t                 field_0xD88  (evidence: 0x00584510)

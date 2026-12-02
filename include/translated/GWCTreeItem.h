@@ -8,12 +8,38 @@
 // Recovered field layout for GWCTreeItem:
 namespace lifted_layout {
 struct GWCTreeItem_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x006AF530, 0x006AF670)
+    // +0x0   void*                    vtable  (evidence: 0x006AD1D0, 0x006B2AC0)
+    // +0x4   void*                    field_0x04  (evidence: 0x006AF530, 0x006AF670) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    helperObj  (evidence: 0x006AD1D0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint8_t                  field_0x08  (evidence: 0x006AD1D0)
+    // +0xC   uint8_t                  field_0x0c  (evidence: 0x006AD1D0)
+    // +0x10  DWORD                    field_0x10  (evidence: 0x006AD1D0)
     // +0x14  void*                    treeControl  (evidence: 0x006AF960) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    treeCtrl  (evidence: 0x006AF530, 0x006AF670, 0x006AF770) // CONFLICT: multiple definitions at +0x14
-    // +0x1C  void*                    m_parent  (evidence: 0x006A8660)
-    // +0x50  uint8_t[0x14]            childrenArray  (evidence: 0x006AF530, 0x006AF670, 0x006AF770)
-    // +0x54  void**                   childrenData  (evidence: 0x006AF530, 0x006AF670, 0x006AF770)
-    // +0x58  int32_t                  childrenCount  (evidence: 0x006AF530, 0x006AF670, 0x006AF770)
+    // +0x18  DWORD                    field_0x18  (evidence: 0x006AD1D0)
+    // +0x1C  DWORD                    field_0x1c  (evidence: 0x006AD1D0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void*                    m_parent  (evidence: 0x006A8660) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  DWORD                    field_0x20  (evidence: 0x006AD1D0)
+    // +0x24  DWORD                    field_0x24  (evidence: 0x006AD1D0)
+    // +0x28  DWORD                    field_0x28  (evidence: 0x006AD1D0)
+    // +0x2C  DWORD                    field_0x2c  (evidence: 0x006AD1D0)
+    // +0x30  DWORD                    field_0x30  (evidence: 0x006AD1D0)
+    // +0x34  DWORD                    field_0x34  (evidence: 0x006AD1D0)
+    // +0x38  uint8_t                  field_0x38  (evidence: 0x006AD1D0)
+    // +0x3C  DWORD                    field_0x3c  (evidence: 0x006AD1D0)
+    // +0x40  uint8_t                  field_0x40  (evidence: 0x006AD1D0)
+    // +0x41  uint8_t                  field_0x41  (evidence: 0x006AD1D0)
+    // +0x44  DWORD                    field_0x44  (evidence: 0x006AD1D0)
+    // +0x48  DWORD                    field_0x48  (evidence: 0x006B2AC0) // CONFLICT: multiple definitions at +0x48
+    // +0x48  DWORD                    sysColor  (evidence: 0x006AD1D0) // CONFLICT: multiple definitions at +0x48
+    // +0x4C  DWORD                    field_0x4c  (evidence: 0x006AD1D0)
+    // +0x50  uint8_t[0x14]            childrenArray  (evidence: 0x006AF530, 0x006AF670, 0x006AF770) // CONFLICT: multiple definitions at +0x50
+    // +0x50  void*                    field_0x50  (evidence: 0x006B2AC0) // CONFLICT: multiple definitions at +0x50
+    // +0x54  void**                   childrenData  (evidence: 0x006AF530, 0x006AF670, 0x006AF770) // CONFLICT: multiple definitions at +0x54
+    // +0x54  DWORD                    field_0x54  (evidence: 0x006B2AC0) // CONFLICT: multiple definitions at +0x54
+    // +0x58  int32_t                  childrenCount  (evidence: 0x006AF530, 0x006AF670, 0x006AF770) // CONFLICT: multiple definitions at +0x58
+    // +0x58  BYTE                     field_0x58  (evidence: 0x006B2AC0) // CONFLICT: multiple definitions at +0x58
+    // +0xA0  void**                   field_0xA0  (evidence: 0x006A8A00)
+    // +0xA4  int32_t                  field_0xA4  (evidence: 0x006A8A00)
 };
 } // namespace lifted_layout

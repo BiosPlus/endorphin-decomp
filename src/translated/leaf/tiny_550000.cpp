@@ -27,42 +27,44 @@ extern "C" void __fastcall fn_00553750(void* self) {
 }
 
 // [0x00557260] sub_00557260 (8 bytes)
-// @name sub_00557260
+// @name thisAdjustor_0x4_std_vector_string_Tidy
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_004026E0.
 extern "C" void __fastcall fn_00557260(void* self) {
     ext_004026E0(static_cast<char*>(self) + 0x4);
 }
 
 // [0x00557270] sub_00557270 (8 bytes)
-// @name sub_00557270
+// @name thisAdjustor_0xC_std_vector_string_Tidy
 // @summary This-adjustor thunk: adjusts `this` by +0xC and tail-calls sub_004026E0.
 extern "C" void __fastcall fn_00557270(void* self) {
     ext_004026E0(static_cast<char*>(self) + 0xC);
 }
 
 // [0x00558A10] sub_00558A10 (8 bytes)
-// @name sub_00558A10
+// @name thisAdjustor_0x5C_call_assign
 // @summary This-adjustor thunk: adjusts `this` by +0x5C and tail-calls sub_00406FC0.
 extern "C" void __fastcall fn_00558A10(void* self) {
     ext_00406FC0(static_cast<char*>(self) + 0x5C);
 }
 
 // [0x00558A20] sub_00558A20 (11 bytes)
-// @name sub_00558A20
+// @name thisAdjustor_0x16C_call_assign
 // @summary This-adjustor thunk: adjusts `this` by +0x16C and tail-calls sub_00406FC0.
 extern "C" void __fastcall fn_00558A20(void* self) {
     ext_00406FC0(static_cast<char*>(self) + 0x16C);
 }
 
 // [0x0055B770] sub_0055B770 (8 bytes)
-// @name sub_0055B770
+// @name RecordWithArrays::thisAdjustor_0x4_ResetContainers
+// @class RecordWithArrays
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_0055B720.
 extern "C" void __fastcall fn_0055B770(void* self) {
     ext_0055B720(static_cast<char*>(self) + 0x4);
 }
 
 // [0x0055D670] sub_0055D670 (11 bytes)
-// @name sub_0055D670
+// @name Loader<NMData::CameraData>::~CameraData>
+// @class Loader<NMData::CameraData>
 // @summary Destructor tail-call: restores vtable mem_0095841C and tail-calls base destructor sub_0065C660.
 extern "C" void __fastcall fn_0055D670(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0095841C;
@@ -71,7 +73,7 @@ extern "C" void __fastcall fn_0055D670(void* self) {
 
 // [0x00553E40] sub_00553E40 (31 bytes)
 namespace lift_00553E40 {
-// @name sub_00553E40
+// @name vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x0051C7A0 (NMData::QuatChannel::vfunc_9).
 int32_t fn_00553E40(void* self) {
     uint32_t begin = lift_field<uint32_t>(self, 0x4);
@@ -88,6 +90,7 @@ int32_t fn_00553E40(void* self) {
 // [0x005528A0] sub_005528A0 (13 bytes)
 namespace lift_005528A0 {
 // @name SubObject::resetScaleAndIndex
+// @class SubObject
 // @summary Sets the float at +0x0C to 1.0f and the int32 at +0x10 to -1 on the object passed in ecx.
 // @field <unknown> +0x0C float field_0x0c
 // @field <unknown> +0x10 int32_t field_0x10
@@ -114,7 +117,6 @@ void fn_0055DA20(DWORD* self, DWORD a, DWORD b) {
 // [0x00553A30] sub_00553A30 (20 bytes)
 namespace lift_00553A30 {
 // @name SetIndexedSlot (descriptive; owning class not yet identified)
-// @class Unknown
 // @summary Stores a 32-bit value into one of three slots (indices 0..2) at this+0x0C.
 // @field Unknown +0x0C uint32_t field_0x0C (slot[0])
 // @field Unknown +0x10 uint32_t field_0x10 (slot[1])
@@ -130,7 +132,6 @@ void fn_00553A30(void* self, uint32_t index, uint32_t value) {
 // [0x005539D0] sub_005539D0 (20 bytes)
 namespace lift_005539D0 {
 // @name ReadFloatTripleOrZero
-// @class <ClassName> (optional)
 // @summary Returns float element [index] of a 3-float array at self for index 0..2, else 0.0f.
 // @field <ClassName> +0x00 float field_0x00
 // @field <ClassName> +0x04 float field_0x04
@@ -161,7 +162,6 @@ uint8_t GetByteTableEntryOrZero(void* self, uint32_t index) {
 // [0x005539F0] sub_005539F0 (21 bytes)
 namespace lift_005539F0 {
 // @name GetDwordTableEntryOrZero
-// @class Unknown
 // @summary Returns the DWORD at this+0x0C + 4*index for index 0..2, otherwise 0 (__thiscall, 1 stack arg).
 // @field Unknown +0x0C DWORD field_0x0C
 // @field Unknown +0x10 DWORD field_0x10
@@ -177,7 +177,6 @@ DWORD __thiscall fn_005539F0(void* self, DWORD index) {
 // [0x00553A10] sub_00553A10 (24 bytes)
 namespace lift_00553A10 {
 // @name SetFloatAndFlagAt
-// @class Unknown
 // @summary If index (0..2) is in range, stores a float into slot[index] and sets the byte flag at +0x18+index; out-of-range indices are ignored. Callee pops 8 bytes (__thiscall-style, ret 8).
 // @field Unknown +0x00 float field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -197,7 +196,7 @@ void fn_00553A10(void* self, DWORD index, float value) {
 
 // [0x0055E8C0] sub_0055E8C0 (27 bytes)
 namespace lift_0055E8C0 {
-// @name sub_0055E8C0
+// @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
 namespace lift_00401AF0 {
 // @name FindPredecessorOfFlagged
@@ -237,8 +236,7 @@ void fn_00553E80(void* arg) {
 
 // [0x00554510] sub_00554510 (29 bytes)
 namespace lift_00554510 {
-// @name Unknown::getVec4At30_w1
-// @class Unknown
+// @name getVec4At30_w1
 // @summary Writes a vec4 to the caller-supplied return buffer: xyz copied from self+0x30..0x38, w = 1.0f.
 // @field Unknown +0x30 float field_0x30
 // @field Unknown +0x34 float field_0x34
@@ -261,11 +259,10 @@ void fn_00554510(const void* self, float* out) {
 
 // [0x00553E60] sub_00553E60 (31 bytes)
 namespace lift_00553E60 {
-// @name sub_00553E60
+// @name ElementCountFromRange
 // @summary Auto-lifted identical-shape clone of 0x00404D50 (ElementCountFromRange).
 namespace lift_00404D50 {
 // @name ElementCountFromRange
-// @class Unknown
 // @summary Returns 0 if field +0x04 is null; otherwise (field +0x08 - field +0x04) / 88 (signed, truncating).
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x08 int32_t field_0x08

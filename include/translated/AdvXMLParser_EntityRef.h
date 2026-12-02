@@ -10,6 +10,10 @@
 // Recovered field layout for AdvXMLParser::EntityRef:
 namespace lifted_layout {
 struct AdvXMLParser_EntityRef_Fields {
-    // +0x4   std::string              field_0x04  (evidence: 0x00640A10)
+    // +0x0   void*                    vftable  (evidence: 0x0063E980) // CONFLICT: multiple definitions at +0x0
+    // +0x0   DWORD                    vtable  (evidence: 0x0063E240) // CONFLICT: multiple definitions at +0x0
+    // +0x4   std::string              field_0x04  (evidence: 0x0063E980, 0x00640A10)
+    // +0x24  uint8_t                  entityFlag  (evidence: 0x0063FF60) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint8_t                  field_0x24  (evidence: 0x006400A0) // CONFLICT: multiple definitions at +0x24
 };
 } // namespace lifted_layout

@@ -16,9 +16,10 @@ struct ResizeTool_Fields {
     // +0x3C  float                    field_0x3C  (evidence: 0x00545AC0, 0x00545CC0, 0x00546060)
     // +0x40  float                    field_0x40  (evidence: 0x00545AC0, 0x00545CC0, 0x00546060)
     // +0x84  void*                    field_0x84  (evidence: 0x00545AC0, 0x00545CC0, 0x00546060)
-    // +0x88  void*                    field_0x88  (evidence: 0x00535610, 0x00545B80, 0x00546060)
+    // +0x88  void*                    field_0x88  (evidence: 0x00535610, 0x00545B80, 0x00545BE0, 0x00545C40, 0x00546060)
     // +0x98  int32_t                  field_0x98  (evidence: 0x00545CC0, 0x00546060)
-    // +0x9C  void*                    field_0x9C  (evidence: 0x00545AC0, 0x00545CC0, 0x00546060)
+    // +0x9C  unknown                  field_0x9C  (evidence: 0x00545A70) // CONFLICT: multiple definitions at +0x9C
+    // +0x9C  void*                    field_0x9C  (evidence: 0x00545AC0, 0x00545CC0, 0x00546060) // CONFLICT: multiple definitions at +0x9C
     // +0xA4  float                    field_0xA4  (evidence: 0x00545AC0)
     // +0xAC  int32_t                  field_0xAC  (evidence: 0x00535610, 0x00545A60, 0x00545B80, 0x00545CC0, 0x00546060, 0x005FF1C0)
     // +0xB0  int32_t                  field_0xB0  (evidence: 0x00545B50)

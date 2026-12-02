@@ -10,9 +10,10 @@
 // Recovered field layout for RateSynchronizer:
 namespace lifted_layout {
 struct RateSynchronizer_Fields {
-    // +0x8   double                   field_0x08  (evidence: 0x0067B330)
-    // +0x10  double                   field_0x10  (evidence: 0x0067B330)
-    // +0x18  double                   field_0x18  (evidence: 0x0067B330)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0067B390)
+    // +0x8   double                   field_0x08  (evidence: 0x0067B330, 0x0067B390)
+    // +0x10  double                   field_0x10  (evidence: 0x0067B330, 0x0067B390)
+    // +0x18  double                   field_0x18  (evidence: 0x0067B330, 0x0067B390)
     // +0x20  void*                    field_0x20  (evidence: 0x0067B330)
 };
 } // namespace lifted_layout

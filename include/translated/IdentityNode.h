@@ -10,7 +10,11 @@
 // Recovered field layout for IdentityNode:
 namespace lifted_layout {
 struct IdentityNode_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x00535610, 0x00545B80, 0x0059CB90, 0x005FF1C0)
+    // +0x0   void*                    vtable  (evidence: 0x00535610, 0x00545B80, 0x0059CB90, 0x005FF1C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtbl_00  (evidence: 0x00620EB0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 vtbl_04  (evidence: 0x00620EB0)
+    // +0x8   uint32_t                 vtbl_08  (evidence: 0x00620EB0)
+    // +0xC   uint32_t                 vtbl_0C  (evidence: 0x00620EB0)
     // +0x14  void*                    field_0x14  (evidence: 0x00586C70, 0x00587880, 0x00589E30)
     // +0x30  void*                    field_0x30  (evidence: 0x00586C70, 0x00587880, 0x00589E30)
     // +0x4C  void*                    field_0x4c  (evidence: 0x00586C70, 0x00587880, 0x00589E30)
@@ -23,5 +27,6 @@ struct IdentityNode_Fields {
     // +0x94  uint32_t                 field_0x94  (evidence: 0x00587880)
     // +0x98  uint32_t                 field_0x98  (evidence: 0x00587880)
     // +0x9C  uint32_t                 field_0x9c  (evidence: 0x00587880)
+    // +0x150 uint32_t                 vtbl_150  (evidence: 0x00620EB0)
 };
 } // namespace lifted_layout

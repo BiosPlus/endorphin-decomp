@@ -11,11 +11,14 @@ struct StreamWrapper_Fields {
     // +0x0   uint8_t                  opaque  (evidence: 0x0078BBF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable  (evidence: 0x0078BA20, 0x0078BEF0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0078BB40, 0x0078C1D0)
-    // +0x8   void*                    field_0x08  (evidence: 0x00789670)
-    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00789920) // CONFLICT: multiple definitions at +0xC
+    // +0x8   void*                    child08  (evidence: 0x007895C0, 0x007895F0, 0x00789620) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x007892F0, 0x00789590, 0x00789650, 0x00789670) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x007892F0, 0x00789920) // CONFLICT: multiple definitions at +0xC
+    // +0xC   DWORD                    field_0x0c  (evidence: 0x00789590) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x0078BA20) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 mode  (evidence: 0x007898A0) // CONFLICT: multiple definitions at +0xC
-    // +0x14  void*                    field_0x14  (evidence: 0x00789670)
+    // +0x14  void*                    child14  (evidence: 0x007895C0, 0x007895F0, 0x00789620) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    field_0x14  (evidence: 0x007892F0, 0x00789590, 0x00789650, 0x00789670) // CONFLICT: multiple definitions at +0x14
     // +0x18  uint32_t[256]            crcTable  (evidence: 0x00789980) // CONFLICT: multiple definitions at +0x18
     // +0x18  int32_t                  field_0x18  (evidence: 0x0078C0E0, 0x0078C150) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 field_0x18  (evidence: 0x0078BA20, 0x0078BB40) // CONFLICT: multiple definitions at +0x18
@@ -35,8 +38,10 @@ struct StreamWrapper_Fields {
     // +0x2C  uint8_t                  field_0x2c  (evidence: 0x0078C0E0) // CONFLICT: multiple definitions at +0x2C
     // +0x3C  uint8_t[16]              field_0x3C  (evidence: 0x0078C150) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  uint8_t                  field_0x3c  (evidence: 0x0078C0E0) // CONFLICT: multiple definitions at +0x3C
-    // +0x4C  uint8_t                  hashCtx  (evidence: 0x0078BA20)
-    // +0x74  uint8_t                  cipherCtx  (evidence: 0x0078BA20)
+    // +0x4C  uint8_t                  field_0x4C  (evidence: 0x0078BFD0, 0x0078C000) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  uint8_t                  hashCtx  (evidence: 0x0078BA20) // CONFLICT: multiple definitions at +0x4C
+    // +0x74  uint8_t                  cipherCtx  (evidence: 0x0078BA20) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint8_t                  field_0x74  (evidence: 0x0078BFD0, 0x0078C000) // CONFLICT: multiple definitions at +0x74
     // +0xC8  uint32_t                 keyMaterial[4]  (evidence: 0x0078BA20)
 };
 } // namespace lifted_layout

@@ -10,8 +10,26 @@
 // Recovered field layout for AVIIO:
 namespace lifted_layout {
 struct AVIIO_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x00401D00, 0x00477EA0, 0x0065C6D0, 0x0065C830, 0x0065CB50, 0x0065CCE0)
-    // +0x5C  int32_t                  field_0x5C  (evidence: 0x00402220, 0x00402300)
+    // +0x0   std::string              field_0x00  (evidence: 0x00553450) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x00401F10, 0x00403040, 0x00558C10) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00401D00, 0x00477EA0, 0x0065C6D0, 0x0065C830, 0x0065CB50, 0x0065CCE0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable0  (evidence: 0x00402180) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 begin  (evidence: 0x00698240) // CONFLICT: multiple definitions at +0x4
+    // +0x4   StringMapTree            field_0x04  (evidence: 0x006982D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00698390) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    vtable1  (evidence: 0x00402180) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vtable_04  (evidence: 0x00558C10) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vtable_0x04  (evidence: 0x00401F10, 0x00403040) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 end  (evidence: 0x00698240) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t                  field_0x08  (evidence: 0x00558C10) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x00698390) // CONFLICT: multiple definitions at +0x8
+    // +0x1C  DWORD                    field_0x1C  (evidence: 0x00553450)
+    // +0x20  std::string              field_0x20  (evidence: 0x00553450)
+    // +0x24  uint8_t                  field_0x24  (evidence: 0x00558C10)
+    // +0x3C  DWORD                    field_0x3C  (evidence: 0x00553450)
+    // +0x40  uint8_t                  field_0x40  (evidence: 0x00558C10)
+    // +0x5C  int32_t                  field_0x5C  (evidence: 0x00402220, 0x00402300) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint8_t                  field_0x5C  (evidence: 0x00558C10) // CONFLICT: multiple definitions at +0x5C
     // +0x60  int32_t                  field_0x60  (evidence: 0x00402300) // CONFLICT: multiple definitions at +0x60
     // +0x60  int32_t                  frame_count  (evidence: 0x00402220) // CONFLICT: multiple definitions at +0x60
     // +0x64  float                    field_0x64  (evidence: 0x00402300) // CONFLICT: multiple definitions at +0x64
@@ -19,9 +37,35 @@ struct AVIIO_Fields {
     // +0x68  int32_t                  field_0x68  (evidence: 0x00402220, 0x00402300)
     // +0xD0  uint32_t                 field_0xD0  (evidence: 0x00402380, 0x00535610, 0x00545B80, 0x005FF1C0)
     // +0xD4  uint32_t                 field_0xD4  (evidence: 0x004023A0, 0x00535610, 0x00545B80, 0x005FF1C0)
-    // +0x420 void*                    field_0x420  (evidence: 0x00402300)
+    // +0xD8  uint32_t                 field_0xD8  (evidence: 0x004023C0, 0x00468660, 0x00515830, 0x005314C0, 0x00648910, 0x00648920)
+    // +0xDC  void*                    field_0xdc  (evidence: 0x00403400)
+    // +0xE4  void*                    field_0xe4  (evidence: 0x00403400)
+    // +0x16C uint8_t                  field_0x16C  (evidence: 0x00558C10)
+    // +0x27C uint32_t                 field_0x27C  (evidence: 0x00558C10)
+    // +0x280 uint32_t                 field_0x280  (evidence: 0x00558C10)
+    // +0x284 uint32_t                 field_0x284  (evidence: 0x00558C10)
+    // +0x288 uint32_t                 field_0x288  (evidence: 0x00558C10)
+    // +0x3CC uint32_t                 field_0x3CC  (evidence: 0x00558C10)
+    // +0x3D4 uint8_t                  field_0x3D4  (evidence: 0x00558C10)
+    // +0x414 uint32_t                 field_0x414  (evidence: 0x00558C10)
+    // +0x418 uint32_t                 field_0x418  (evidence: 0x00558C10)
+    // +0x41C uint32_t                 field_0x41C  (evidence: 0x00558C10)
+    // +0x420 uint32_t                 field_0x420  (evidence: 0x00558C10) // CONFLICT: multiple definitions at +0x420
+    // +0x420 void*                    field_0x420  (evidence: 0x00402300) // CONFLICT: multiple definitions at +0x420
+    // +0x424 uint32_t                 field_0x424  (evidence: 0x00558C10)
+    // +0x428 uint8_t                  field_0x428  (evidence: 0x00558C10)
+    // +0x42C uint8_t                  field_0x42C  (evidence: 0x00558C10)
+    // +0x438 uint32_t                 field_0x438  (evidence: 0x00558C10)
+    // +0x43C uint8_t                  field_0x43C  (evidence: 0x00558C10)
+    // +0x450 uint32_t                 field_0x450  (evidence: 0x00558C10)
+    // +0x454 uint32_t                 field_0x454  (evidence: 0x00558C10)
+    // +0x458 uint32_t                 field_0x458  (evidence: 0x00558C10)
+    // +0x460 uint32_t                 field_0x460  (evidence: 0x00558C10)
+    // +0x464 uint32_t                 field_0x464  (evidence: 0x00558C10)
+    // +0x468 uint32_t                 field_0x468  (evidence: 0x00558C10)
+    // +0x46C void*                    field_0x46C  (evidence: 0x00401F10, 0x00402180, 0x00403040)
     // +0x470 void*                    avi_player  (evidence: 0x00402220) // CONFLICT: multiple definitions at +0x470
     // +0x470 uint32_t                 field_0x470  (evidence: 0x004023C0, 0x00468660, 0x00515830, 0x005314C0, 0x00535610, 0x00545B80, 0x005FF1C0, 0x00648910, 0x00648920) // CONFLICT: multiple definitions at +0x470
-    // +0x470 void*                    field_0x470  (evidence: 0x00402300, 0x00402380, 0x004023A0, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x470
+    // +0x470 void*                    field_0x470  (evidence: 0x00401F10, 0x00402180, 0x00402300, 0x00402380, 0x004023A0, 0x00403040, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x470
 };
 } // namespace lifted_layout

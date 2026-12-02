@@ -19,7 +19,8 @@ extern "C" uintptr_t mem_009242F8;
 #include <cstring>
 
 // [0x006A2C20] sub_006A2C20 (11 bytes)
-// @name sub_006A2C20
+// @name ExprParser::ParseException::~ParseException
+// @class ExprParser::ParseException
 // @summary Destructor tail-call: restores vtable mem_0098FB84 and tail-calls base destructor sub_00401BB0.
 extern "C" void __fastcall fn_006A2C20(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0098FB84;
@@ -27,14 +28,14 @@ extern "C" void __fastcall fn_006A2C20(void* self) {
 }
 
 // [0x006ACDB0] sub_006ACDB0 (6 bytes)
-// @name sub_006ACDB0
+// @name getGlobalPtr_00990D38
 // @summary Returns address of global mem_00990D38.
 extern "C" void* __cdecl fn_006ACDB0(void) {
     return &mem_00990D38;
 }
 
 // [0x006AD000] sub_006AD000 (9 bytes)
-// @name sub_006AD000
+// @name thisAdjustor_0x8_mem_009244D4
 // @summary This-adjustor thunk: adjusts `this` by +0x8 and forwards through mem_009244D4.
 extern "C" void __fastcall fn_006AD000(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -43,7 +44,7 @@ extern "C" void __fastcall fn_006AD000(void* self) {
 }
 
 // [0x006AD040] sub_006AD040 (9 bytes)
-// @name sub_006AD040
+// @name thisAdjustor_0xC_mem_009242F8
 // @summary This-adjustor thunk: adjusts `this` by +0xC and forwards through mem_009242F8.
 extern "C" void __fastcall fn_006AD040(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -76,7 +77,7 @@ uint32_t sub_006A3F80(uint32_t value) {
 
 // [0x006AD110]
 namespace lift_006AD110 {
-// @name sub_006AD110_getField24
+// @name getField24OrZero
 // @summary Returns the 32-bit value at offset +0x24 if the pointer is non-null, otherwise 0.
 // @field unknown +0x24 uint32_t field_0x24
 uint32_t __thiscall sub_006AD110(uintptr_t self) {
@@ -128,7 +129,6 @@ uint32_t fn_006A2B10(uint32_t index) {
 // [0x006AD170] sub_006AD170 (12 bytes)
 namespace lift_006AD170 {
 // @name storeThroughPointerField_006AD170
-// @class <unknown>
 // @summary Stores the stack argument (32-bit) through the pointer held at this+0x04 (__thiscall, ret 4).
 // @field <unknown> +0x04 uint32_t* field_0x04
 void fn_006AD170(void* self, uint32_t value) {
@@ -139,8 +139,7 @@ void fn_006AD170(void* self, uint32_t value) {
 
 // [0x006A0670]
 namespace lift_006A0670 {
-// @name Unknown::zeroFields4_8_C
-// @class Unknown
+// @name zeroFields4_8_C
 // @summary Zeroes the dwords at this+0x4, this+0x8 and this+0xC, and returns this.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -164,8 +163,7 @@ Unknown* zeroFields4_8_C(Unknown* self) {
 
 // [0x006ACF90]
 namespace lift_006ACF90 {
-// @name sub_006ACF90
-// @class (unknown)
+// @name setByteField40IfNonNull
 // @summary If `this` (ECX) is non-null, store the low byte of the stack argument at this+0x40; stdcall, pops 4.
 // @field (unknown) +0x40 uint8_t field_0x40
 
@@ -179,8 +177,7 @@ void sub_006ACF90(void* ecx, uint8_t arg)
 
 // [0x006AD070] sub_006AD070 (14 bytes)
 namespace lift_006AD070 {
-// @name sub_006AD070
-// @class (unknown)
+// @name setDwordField20IfNonNull
 // @summary If `this` (ECX) is non-null, store the stack argument (dword) at this+0x20; stdcall-style, pops 4.
 // @field (unknown) +0x20 uint32_t field_0x20
 void sub_006AD070(void* ecx, uint32_t arg)
@@ -193,8 +190,7 @@ void sub_006AD070(void* ecx, uint32_t arg)
 
 // [0x006AD080]
 namespace lift_006AD080 {
-// @name Unknown::setField24IfNonNull
-// @class Unknown
+// @name setField24IfNonNull
 // @summary If the object pointer is non-null, store the single stack argument at +0x24; callee pops 4 bytes.
 // @field Unknown +0x24 int32_t field_0x24
 
@@ -215,8 +211,7 @@ void Unknown_setField24IfNonNull(Unknown* self, int32_t arg)
 
 // [0x006AD0E0]
 namespace lift_006AD0E0 {
-// @name Unknown::setField28IfNonNull
-// @class Unknown
+// @name setField28IfNonNull
 // @summary If this is non-null, store the stack argument into this->field_0x28; otherwise do nothing. Callee cleans up 4 bytes.
 // @field Unknown +0x28 int32_t field_0x28
 
@@ -235,8 +230,7 @@ static void setField28IfNonNull_impl(Unknown* self, int32_t value) {
 
 // [0x006AD0F0] sub_006AD0F0 (14 bytes)
 namespace lift_006AD0F0 {
-// @name Unknown::setField2C
-// @class Unknown
+// @name setField2C
 // @summary If self is non-null, store the single stack argument into self->field_0x2c (DWORD).
 // @field Unknown +0x2c DWORD field_0x2c
 
@@ -251,7 +245,6 @@ void fn_006AD0F0(void* self, DWORD value) {
 // [0x006AD960] sub_006AD960 (15 bytes)
 namespace lift_006AD960 {
 // @name ReleaseRefAndNotifyOnZero
-// @class Unknown
 // @summary Decrements the int32 counter at self+0x38; when it reaches zero, calls vtable slot 0 on self with argument 1.
 // @field Unknown +0x38 int32_t field_0x38
 
@@ -274,8 +267,7 @@ void fn_006AD960(void* self) {
 
 // [0x006A7AC0]
 namespace lift_006A7AC0 {
-// @name Unknown::ForwardArgToVirtualSlot140
-// @class Unknown
+// @name ForwardArgToVirtualSlot140
 // @summary Forwards its first stack argument to the virtual method at vtable offset +0x140 on the object in ECX, then returns 0 and pops 8 bytes of arguments.
 // @field Unknown +0x00 void* vtable
 
@@ -293,8 +285,7 @@ int32_t __thiscall fn_006A7AC0(void* self, int32_t arg, int32_t unused) {
 
 // [0x006A7F30] sub_006A7F30 (20 bytes)
 namespace lift_006A7F30 {
-// @name Unknown::ForwardArgToVirtualSlot85
-// @class Unknown
+// @name ForwardArgToVirtualSlot85
 // @summary Forwards the first stack argument to virtual slot 0x154 (index 85) of self's vtable, then returns 0 (callee pops 8 bytes).
 // @field Unknown +0x00 void* vtable
 int32_t fn_006A7F30(void* self, uint32_t arg, [[maybe_unused]] uint32_t unused) {
@@ -307,8 +298,7 @@ int32_t fn_006A7F30(void* self, uint32_t arg, [[maybe_unused]] uint32_t unused) 
 
 // [0x006A7FB0]
 namespace lift_006A7FB0 {
-// @name Unknown::ForwardArgToVirtualSlot59
-// @class Unknown
+// @name ForwardArgToVirtualSlot59
 // @summary Forwards its first stack argument to virtual slot 0x164 (index 89) of the object's vtable, then returns 0.
 // @field Unknown +0x00 void* vtable
 
@@ -326,8 +316,7 @@ DWORD __thiscall fn_006A7FB0(void* self, DWORD arg0, DWORD arg1) {
 
 // [0x006A7F90] sub_006A7F90 (20 bytes)
 namespace lift_006A7F90 {
-// @name Unknown::CallVirtualSlot88WithArg
-// @class Unknown
+// @name CallVirtualSlot88WithArg
 // @summary Thiscall forwarder: loads the vtable from this, calls virtual slot 0x160 (index 88) with the stack argument, then returns 0.
 // @field Unknown +0x00 void* vtable
 extern DWORD __thiscall fn_006A7F90(void* self, DWORD arg) {
@@ -341,8 +330,7 @@ extern DWORD __thiscall fn_006A7F90(void* self, DWORD arg) {
 
 // [0x006A7AE0] sub_006A7AE0 (21 bytes)
 namespace lift_006A7AE0 {
-// @name UnknownClass::CallVfunc144Bool
-// @class UnknownClass
+// @name CallVfunc144Bool
 // @summary Calls the virtual method at vtable offset 0x144 on self, forwarding arg, and returns its result zero-extended to 32 bits.
 // @field UnknownClass +0x00 void* vtable
 uint32_t fn_006A7AE0(void* self, uint32_t arg, uint32_t unused) {
@@ -411,7 +399,7 @@ uint32_t __thiscall sub_006A8160(void* self, uint32_t lParam) {
 
 // [0x006A7F70]
 namespace lift_006A7F70 {
-// @name sub_006A7F70
+// @name dispatchSlot57ReturnZero
 // @summary Forwards two arguments to virtual method at vtable+0x15c and returns 0
 // @field unknown +0x00 uint32_t* vtable
 int32_t __thiscall sub_006A7F70(void* self, uint32_t arg0, uint32_t arg1) {
@@ -425,7 +413,7 @@ int32_t __thiscall sub_006A7F70(void* self, uint32_t arg0, uint32_t arg1) {
 
 // [0x006A7F50]
 namespace lift_006A7F50 {
-// @name sub_006A7F50
+// @name dispatchSlot56ReturnZero
 // @summary Forwards two arguments to virtual method at vtable offset +0x158 and returns 0.
 // @field Object +0x00 uint32_t* vtable
 uint32_t __thiscall sub_006A7F50(void* self, uint32_t arg1, uint32_t arg2) {
@@ -439,8 +427,7 @@ uint32_t __thiscall sub_006A7F50(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x006ACEE0] sub_006ACEE0 (29 bytes)
 namespace lift_006ACEE0 {
-// @name Unknown::setFlagAndForwardByte
-// @class Unknown
+// @name setFlagAndForwardByte
 // @summary Stores the flag at +0x38; if non-zero, stores the pointer argument at +0x3C and copies the byte it points to into the byte at +0x04 of the object referenced by self->+0x04.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x38 uint8_t field_0x38
@@ -459,10 +446,10 @@ extern void fn_006ACEE0(void* self, uint8_t flag, const uint8_t* src) {
 
 // [0x006A4CD0] sub_006A4CD0 (9 bytes)
 namespace lift_006A4CD0 {
-// @name sub_006A4CD0
+// @name setVtable
 // @summary Auto-lifted identical-shape clone of 0x00661980 (setVtable_0093BFB4).
 namespace lift_00661980 {
-// @name setVtable_0093BFB4
+// @name setVtable
 // @summary Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).
 // @field Unknown +0x00 uint32_t field_0x00
 
@@ -474,11 +461,10 @@ void fn_006A4CD0(void* self) {
 
 // [0x006ACFC0] sub_006ACFC0 (7 bytes)
 namespace lift_006ACFC0 {
-// @name sub_006ACFC0
+// @name ReadF8ObjectByte12C
 // @summary Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).
 namespace lift_0046F910 {
-// @name Unknown::ReadF8ObjectByte12C
-// @class Unknown
+// @name ReadF8ObjectByte12C
 // @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
@@ -491,11 +477,10 @@ uint8_t fn_006ACFC0(void* self) {
 
 // [0x006AD090] sub_006AD090 (7 bytes)
 namespace lift_006AD090 {
-// @name sub_006AD090
+// @name ReadF8ObjectByte12C
 // @summary Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).
 namespace lift_0046F910 {
-// @name Unknown::ReadF8ObjectByte12C
-// @class Unknown
+// @name ReadF8ObjectByte12C
 // @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
@@ -508,10 +493,11 @@ uint8_t fn_006AD090(void* self) {
 
 // [0x006AFDC0] sub_006AFDC0 (9 bytes)
 namespace lift_006AFDC0 {
-// @name sub_006AFDC0
+// @name NMCSingleLineLook::setVtable
 // @summary Auto-lifted identical-shape clone of 0x00661980 (setVtable_0093BFB4).
 namespace lift_00661980 {
-// @name setVtable_0093BFB4
+// @name NMCSingleLineLook::setVtable
+// @class NMCSingleLineLook
 // @summary Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).
 // @field Unknown +0x00 uint32_t field_0x00
 

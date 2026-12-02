@@ -8,8 +8,39 @@
 // Recovered field layout for CompositeObj_00559DC0:
 namespace lifted_layout {
 struct CompositeObj_00559DC0_Fields {
-    // +0x0   uint32_t                 vftable_0x00  (evidence: 0x00559DC0)
-    // +0x4   uint32_t                 vftable_0x04  (evidence: 0x00559DC0)
+    // +0x0   void*                    field_0x00  (evidence: 0x0056A0C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vftable_0x00  (evidence: 0x00559DC0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x00569C80) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00569C80) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00569890) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vec_begin  (evidence: 0x0056AE60) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vftable_0x04  (evidence: 0x00559DC0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   MsvcString               field_0x08  (evidence: 0x00569C80) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x00569890) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 vec_end  (evidence: 0x0056AE60) // CONFLICT: multiple definitions at +0x8
+    // +0xC   void*                    field_0x0C  (evidence: 0x00569890) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 vec_cap_end  (evidence: 0x0056AE60) // CONFLICT: multiple definitions at +0xC
+    // +0x24  PtrVector                field_0x24  (evidence: 0x00569C80)
+    // +0x34  uint8_t                  field_0x34  (evidence: 0x00569C80)
+    // +0x44  uint8_t                  field_0x44  (evidence: 0x00569C80)
+    // +0x54  float                    field_0x54  (evidence: 0x0056A0C0)
+    // +0x58  float                    field_0x58  (evidence: 0x0056A0C0)
+    // +0x5C  float                    field_0x5c  (evidence: 0x0056A0C0)
+    // +0x60  float                    field_0x60  (evidence: 0x0056A0C0)
+    // +0x64  float                    field_0x64  (evidence: 0x0056A0C0)
+    // +0x68  float                    field_0x68  (evidence: 0x0056A0C0)
+    // +0x6C  float                    field_0x6c  (evidence: 0x0056A0C0)
+    // +0x70  std::string              field_0x70  (evidence: 0x0056A0C0)
+    // +0x8C  unsigned char            field_0x8c  (evidence: 0x0056A0C0)
+    // +0x1DC std::int32_t             field_0x1dc  (evidence: 0x0056A0C0)
+    // +0x1E0 std::int32_t             field_0x1e0  (evidence: 0x0056A0C0)
+    // +0x1E4 std::uint8_t             field_0x1e4  (evidence: 0x0056A0C0)
+    // +0x1E5 std::uint8_t             field_0x1e5  (evidence: 0x0056A0C0)
+    // +0x1E6 std::uint8_t             field_0x1e6  (evidence: 0x0056A0C0)
+    // +0x1E7 std::uint8_t             field_0x1e7  (evidence: 0x0056A0C0)
+    // +0x1E8 std::string              field_0x1e8  (evidence: 0x0056A0C0)
+    // +0x204 float                    field_0x204  (evidence: 0x0056A0C0)
+    // +0x208 float                    field_0x208  (evidence: 0x0056A0C0)
     // +0x46C uint8_t                  field_0x46C  (evidence: 0x00559DC0)
     // +0x4F4 uint32_t                 field_0x4F4  (evidence: 0x00559DC0)
 };

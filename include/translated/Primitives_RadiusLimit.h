@@ -10,7 +10,10 @@
 // Recovered field layout for Primitives::RadiusLimit:
 namespace lifted_layout {
 struct Primitives_RadiusLimit_Fields {
+    // +0x0   uintptr_t                vtbl0  (evidence: 0x0053C060)
     // +0x4   uint8_t                  field_0x04  (evidence: 0x0053D1E0)
+    // +0x14  uintptr_t                vtbl1  (evidence: 0x0053C060)
     // +0x20  uint32_t                 field_0x20  (evidence: 0x0053D1E0)
+    // +0x48  void*                    quadric  (evidence: 0x0053C060)
 };
 } // namespace lifted_layout

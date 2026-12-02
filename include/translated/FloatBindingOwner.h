@@ -8,6 +8,7 @@
 // Recovered field layout for FloatBindingOwner:
 namespace lifted_layout {
 struct FloatBindingOwner_Fields {
+    // +0x4   std::map<std::string,float> field_0x04  (evidence: 0x005779A0)
     // +0x48C uint8_t                  binding_tree  (evidence: 0x00577B80)
 };
 } // namespace lifted_layout

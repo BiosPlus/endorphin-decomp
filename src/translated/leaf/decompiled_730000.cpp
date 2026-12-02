@@ -10,8 +10,8 @@ namespace lift_00736C90 {
 // Known callee 0x00782E70: sub_00782E70 (Auto-lifted identical-shape clone of 0x007846D0 (SortedArray::findValue).)
 extern uint32_t ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
 
-// @name Unknown::FindInEmbeddedSortedArray
-// @class Unknown
+// @name FbxImporter::FindInEmbeddedSortedArray
+// @class FbxImporter
 // @summary Forwards a key lookup to the SortedArray embedded at this+0xB8 and returns its result (no out-index).
 // @field Unknown +0xB8 SortedArray field_0xB8
 uint32_t fn_00736C90(void* self, uint32_t key) {
@@ -61,8 +61,8 @@ extern void* ext_00715550(void* self);
 // Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250; DynArray teardown.)
 extern void ext_006D2160(void* self);
 
-// @name Unknown::MergeListAndRemapKeys
-// @class Unknown
+// @name FbxImporter::MergeListAndRemapKeys
+// @class FbxImporter
 // @summary Pairwise-scans the root owner's DynArray; matching later elements are removed, notified via child vfunc +0x88, and recorded so nested 32-bit value lists can be remapped to the surviving keys.
 // @field Unknown +0x04 void* child
 // @field Unknown::Owner +0x04 int32_t entryCount
@@ -179,8 +179,8 @@ extern void* __fastcall ext_006C2990(void* self, int edx_unused, int32_t out, in
 // Known callee 0x006C2B60: Unknown::SyncChildByName_006C2B60 (Looks up a child by a fixed name in this->+0xF0 and, if the arg's +0xF0 object is not yet handled, applies it to the child.)
 extern void __fastcall ext_006C2B60(void* self, int edx_unused, void* arg);
 
-// @name Unknown::applyToIndexedChildren_00731BE0
-// @class Unknown
+// @name FbxImporter::applyToIndexedChildren_00731BE0
+// @class FbxImporter
 // @summary Refreshes the embedded container at +0xCC, then for each of the +0xD0 entries looks up the element, computes a value from arg via sub_006C2990 and applies it to the element through sub_006C2B60; returns TRUE.
 // @field Unknown +0xCC EmbeddedObject field_0xCC
 // @field Unknown +0xD0 int32_t count
@@ -259,8 +259,8 @@ extern bool __thiscall ext_00726860(void* self);
 // Known callee 0x007268D0: sub_007268D0 (void, no args).
 extern void __thiscall ext_007268D0(void* self);
 
-// @name Unknown::processIndexedEntries_007336A0
-// @class Unknown
+// @name FbxImporter::processIndexedEntries_007336A0
+// @class FbxImporter
 // @summary Walks the subobject at this+0xAC+4 and, for each entry from table[arg2], calls 0x007338E0 with arg1 while the key lookup succeeds.
 // @field Unknown +0xAC DWORD field_0xAC
 void fn_007336A0(void* self, DWORD arg1, DWORD arg2) {
@@ -325,7 +325,7 @@ void fn_007336A0(void* self, DWORD arg1, DWORD arg2) {
 
 // [0x00731C60] sub_00731C60 (128 bytes)
 namespace lift_00731C60 {
-// @name sub_00731C60
+// @name FbxImporter::applyToIndexedChildren
 // @summary Auto-lifted identical-shape clone of 0x00731BE0 (Unknown::applyToIndexedChildren_00731BE0).
 namespace lift_00731BE0 {
 // Known callee 0x00782F70: sub_00782F70 (175B). Called on the embedded object at this+0xCC with no stack args.
@@ -339,8 +339,8 @@ extern void* __fastcall ext_006C2990(void* self, int edx_unused, int32_t out, in
 // Known callee 0x006C2B60: Unknown::SyncChildByName_006C2B60 (Looks up a child by a fixed name in this->+0xF0 and, if the arg's +0xF0 object is not yet handled, applies it to the child.)
 extern void __fastcall ext_006C2CE0(void* self, int edx_unused, void* arg);
 
-// @name Unknown::applyToIndexedChildren_00731BE0
-// @class Unknown
+// @name FbxImporter::applyToIndexedChildren
+// @class FbxImporter
 // @summary Refreshes the embedded container at +0xCC, then for each of the +0xD0 entries looks up the element, computes a value from arg via sub_006C2990 and applies it to the element through sub_006C2B60; returns TRUE.
 // @field Unknown +0xCC EmbeddedObject field_0xCC
 // @field Unknown +0xD0 int32_t count
@@ -392,8 +392,8 @@ extern bool ext_00726770(void* self, uint32_t key);
 // Unlifted callee 0x00726840 (32B): void.
 extern void ext_00726840(void* self);
 
-// @name Unknown::buildOptionRecords_007391F0
-// @class Unknown
+// @name FbxImporter::buildOptionRecords_007391F0
+// @class FbxImporter
 // @summary Repeatedly allocates a 0x38-byte option record, fills two clamped arrays and two string-match codes from the subobject at self+0xAC+4, and appends each record to the container argument while selection key 0xAADBC8 succeeds.
 // @field Unknown +0xAC void* field_0xAC
 bool __thiscall fn_007391F0(void* self, void* container) {
@@ -458,7 +458,7 @@ bool __thiscall fn_007391F0(void* self, void* container) {
 
 // [0x00734530] sub_00734530 (576 bytes)
 namespace lift_00734530 {
-// @name sub_00734530
+// @name FbxImporter::processIndexedEntries
 // @summary Auto-lifted identical-shape clone of 0x007336A0 (Unknown::processIndexedEntries_007336A0).
 namespace lift_007336A0 {
 extern uint8_t mem_00AAD6AC[];
@@ -492,8 +492,8 @@ extern bool __thiscall ext_00726860(void* self);
 // Known callee 0x007268D0: sub_007268D0 (void, no args).
 extern void __thiscall ext_007268D0(void* self);
 
-// @name Unknown::processIndexedEntries_007336A0
-// @class Unknown
+// @name FbxImporter::processIndexedEntries
+// @class FbxImporter
 // @summary Walks the subobject at this+0xAC+4 and, for each entry from table[arg2], calls 0x007338E0 with arg1 while the key lookup succeeds.
 // @field Unknown +0xAC DWORD field_0xAC
 void fn_00734530(void* self, DWORD arg1, DWORD arg2) {
@@ -559,7 +559,7 @@ void fn_00734530(void* self, DWORD arg1, DWORD arg2) {
 
 // [0x00739E90] sub_00739E90 (496 bytes)
 namespace lift_00739E90 {
-// @name sub_00739E90
+// @name FbxImporter::buildOptionRecords
 // @summary Auto-lifted identical-shape clone of 0x007391F0 (Unknown::buildOptionRecords_007391F0).
 namespace lift_007391F0 {
 // Allocator thunk (thunk_MFC80_ord_762, IAT jump to MFC80 operator new). Cdecl, one size argument, returns the block.
@@ -589,8 +589,8 @@ extern bool ext_00726770(void* self, uint32_t key);
 // Unlifted callee 0x00726840 (32B): void.
 extern void ext_00726840(void* self);
 
-// @name Unknown::buildOptionRecords_007391F0
-// @class Unknown
+// @name FbxImporter::buildOptionRecords
+// @class FbxImporter
 // @summary Repeatedly allocates a 0x38-byte option record, fills two clamped arrays and two string-match codes from the subobject at self+0xAC+4, and appends each record to the container argument while selection key 0xAADBC8 succeeds.
 // @field Unknown +0xAC void* field_0xAC
 bool __thiscall fn_00739E90(void* self, void* container) {
@@ -662,8 +662,8 @@ extern int32_t __thiscall ext_00726AE0(void* self);
 extern bool __thiscall ext_00726770(void* self, uint32_t key);
 extern void __thiscall ext_00726840(void* self);
 
-// @name Unknown::loadConfigFromSubobject
-// @class Unknown
+// @name FbxImporter::loadConfigFromSubobject
+// @class FbxImporter
 // @summary Reads two string settings and three boolean flags from the config object at +0xAC into the output object.
 // @field Unknown +0xAC void* config
 extern void __thiscall fn_00732BF0(void* self, void* out) {
@@ -710,8 +710,8 @@ extern char mem_00AAD944[];
 extern char mem_00AAD934[];
 extern char mem_00AAD928[];
 
-// @name Unknown::classifyKeyIntoState_00737050
-// @class Unknown
+// @name FbxImporter::classifyKeyIntoState_00737050
+// @class FbxImporter
 // @summary Fetches a string from this->+0xAC+4 via selectKeyAndFetchOrDefault (default mem_00B5D2C0), compares it against three literals, and stores 0, 1 or 2 into out+0x540; always returns true.
 // @field Unknown +0xac void* subobj
 // @field Unknown +0x540 int32_t state
@@ -746,7 +746,8 @@ bool fn_00737050(void* self, void* out) {
 
 // [0x00735F30] sub_00735F30 (608 bytes)
 namespace lift_00735F30 {
-// @name sub_00735F30
+// @name FbxImporter::MergeListAndRemapKeys
+// @class FbxImporter
 // @summary Auto-lifted identical-shape clone of 0x00735CD0 (Unknown::MergeListAndRemapKeys).
 // Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
 extern void ext_006D2130(void* self, std::int32_t arg1, std::int32_t arg2);
@@ -867,8 +868,8 @@ void fn_00735F30(void* self, void* root) {
 
 // [0x00737000]
 namespace lift_00737000 {
-// @name Unknown::LoadBoolAndIntFromConfig
-// @class Unknown
+// @name FbxImporter::LoadBoolAndIntFromConfig
+// @class FbxImporter
 // @summary Reads a boolean and an int32 value from the config object at +0xAC and stores them into the target object.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -899,8 +900,8 @@ extern void* __thiscall ext_006E9000(void* self, int32_t index);
 extern const char* __fastcall ext_006BADB0(void* self);
 extern void __thiscall ext_0071C2A0(void* self, void* arg);
 
-// @name Unknown::applyPendingEntries_00731CE0
-// @class Unknown
+// @name FbxImporter::applyPendingEntries_00731CE0
+// @class FbxImporter
 // @summary Iterates pending string array entries at +0xF4, matches names against a table from arg1, and applies matching entries.
 // @field Unknown +0xF4 uint8_t[1] pendingArray
 // @field Unknown +0xF8 int32_t pendingCount
@@ -941,6 +942,7 @@ extern uint8_t __thiscall fn_00731CE0(void* self, void* arg1) {
 // [0x0073CE30]
 namespace lift_0073CE30 {
 // @name populateIndexArrayFromSubobject
+// @class FbxImporter
 // @summary Populates an index array at +0x20 of the resolved subobject from either a keyed subobject at +0xAC or a sequential range.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -1006,8 +1008,8 @@ extern int32_t __fastcall ext_006DEEC0(void* self);
 extern double __thiscall ext_00726BE0(void* self);
 extern void __thiscall ext_00726840(void* self);
 
-// @name Unknown::fillTripleDoubleRows_0073C2A0
-// @class Unknown
+// @name FbxImporter::fillTripleDoubleRows_0073C2A0
+// @class FbxImporter
 // @summary Gated fill: derives a row count from a subobject value, sizes the output container, then writes 3 doubles per row read from the subobject's cursor.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -1065,8 +1067,8 @@ static inline void* lift_ptr32(uint32_t a) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
 }
 
-// @name Unknown::fillNormalsTriples_0073C360
-// @class Unknown
+// @name FbxImporter::fillNormalsTriples_0073C360
+// @class FbxImporter
 // @summary Looks up the "Normals" key in the subobject at this->+0xac+4; if found, sizes the arg-owned container from (value/3) entries and writes three doubles per 0x20-byte entry from ext_00726BE0; always returns true.
 // @field Unknown +0xac uint32_t field_0xac
 bool fn_0073C360(void* self, uint32_t arg) {
@@ -1131,8 +1133,8 @@ static inline void* addr_to_ptr(uint32_t a) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
 }
 
-// @name Unknown::fillPairArrayFromSource_0073CD30
-// @class Unknown
+// @name FbxImporter::fillPairArrayFromSource_0073CD30
+// @class FbxImporter
 // @summary Checks two keyed lookups on the subobject at self+0xAC, derives a pair count from target+0x28 (or half of the indexed value), resets the target's array, then writes count {double,double} pairs from ext_00726BE0; always returns true.
 // @field Unknown +0xAC uint32_t field_0xAC
 // @field Unknown +0x28 int32_t field_0x28 (read from the target argument, not self)
@@ -1284,8 +1286,8 @@ static inline void* sub_of(void* self) {
     return ptr_add(handle_to_ptr(lift_field<int32_t>(self, 0xAC)), 0x04);
 }
 
-// @name Unknown::ensureChildAndSyncEntries_0073C9F0
-// @class Unknown
+// @name FbxImporter::ensureChildAndSyncEntries_0073C9F0
+// @class FbxImporter
 // @summary Finds or creates the owner's entry and its 0x48-byte child, then either repopulates the child's array from the subobject's indexed values or appends one element when the child already exists.
 // @field Unknown +0xAC int32_t field_0xAC
 // @field ChildEntry +0x00 int32_t field_0x00
@@ -1354,7 +1356,8 @@ bool fn_0073C9F0(void* self, int32_t owner) {
 
 // [0x0073C110]
 namespace lift_0073C110 {
-// @name sub_0073C110
+// @name FbxImporter::readVersionedProperties
+// @class FbxImporter
 // @summary Reads versioned properties from the archive subobject at +0xAC and forwards them to the target object.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -1419,8 +1422,8 @@ bool __thiscall fn_0073C110(void* self, void* target) {
 
 // [0x0073C420]
 namespace lift_0073C420 {
-// @name Unknown::configureChildModes_0073C420
-// @class Unknown
+// @name FbxImporter::configureChildModes_0073C420
+// @class FbxImporter
 // @summary Checks flag 0xF88 on member +0xAC, then looks up two string keys to configure or reset the target object's child entries.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -1473,8 +1476,8 @@ extern uint8_t __thiscall fn_0073C420(void* self, void* target) {
 
 // [0x0073C680]
 namespace lift_0073C680 {
-// @name Unknown::loadArrayData_0073C680
-// @class Unknown
+// @name FbxImporter::loadArrayData_0073C680
+// @class FbxImporter
 // @summary Reads an array of values from the subobject at +0xAC into the target object's array at +0x1D4 and a cached container.
 // @field Unknown +0xAC void* field_0xAC
 // @field Target +0x1C4 int32_t count
@@ -1548,8 +1551,8 @@ extern bool __thiscall fn_0073C680(void* self, void* target) {
 
 // [0x0073C830]
 namespace lift_0073C830 {
-// @name Unknown::loadIndexedData_0073C830
-// @class Unknown
+// @name FbxImporter::loadIndexedData_0073C830
+// @class FbxImporter
 // @summary Reads indexed values from the subobject at +0xAC into the target's cached container and cleans up empty mode-2 containers.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -1621,6 +1624,7 @@ extern bool __thiscall fn_0073C830(void* self, void* target) {
 // [0x00731A10]
 namespace lift_00731A10 {
 // @name remapChildTargetsRecursive
+// @class FbxImporter
 // @summary Remaps child target references in arg1's typed sub-object using name lookups and recurses into arg2's child nodes.
 
     void* __thiscall ext_006C30A0(void* self);
@@ -1701,8 +1705,8 @@ extern void __thiscall ext_006D80B0(void* self, int32_t arg1, int32_t arg2);
 extern void __cdecl ext_006D80A0(void);
 extern void __thiscall ext_00726840(void* self);
 
-// @name Unknown::readIndexedEntriesToTarget
-// @class Unknown
+// @name FbxImporter::readIndexedEntriesToTarget
+// @class FbxImporter
 // @summary Reads indexed entries from the subobject at +0xac/+4 for key 0xaae000 and populates target object arrays.
 // @field Unknown +0xac void* field_0xac
 extern bool __thiscall fn_0073C5C0(void* self, void* target) {
@@ -1741,6 +1745,7 @@ extern bool __thiscall ext_00726770(void* self, uint32_t key);
 extern int32_t __thiscall ext_00726AE0(void* self);
 
 // @name readSerializedFields
+// @class FbxImporter
 // @summary Reads 10 keyed integer and boolean fields from the reader at +0xAC into the destination object.
 // @field Self +0xAC void* reader
 // @field Dst +0x1A8 int32_t field_0x1A8
@@ -1792,8 +1797,8 @@ extern bool __thiscall fn_0073CF30(void* self, void* dst) {
 
 // [0x0073CB50]
 namespace lift_0073CB50 {
-// @name Unknown::configureChildModeFromKeys_0073CB50
-// @class Unknown
+// @name FbxImporter::configureChildModeFromKeys_0073CB50
+// @class FbxImporter
 // @summary Looks up string and integer keys on member +0xAC to select a mode and reset the target object's child entry.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -1853,8 +1858,8 @@ extern uint8_t __thiscall fn_0073CB50(void* self, void* target) {
 
 // [0x00736E20]
 namespace lift_00736E20 {
-// @name Unknown::readStringList_00736E20
-// @class Unknown
+// @name FbxImporter::readStringList_00736E20
+// @class FbxImporter
 // @summary Reads a sequence of non-empty strings from the subobject at +0xAC+4 and appends them to the target object.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -1886,6 +1891,7 @@ extern bool __thiscall fn_00736E20(void* self, void* target) {
 // [0x00731DE0]
 namespace lift_00731DE0 {
 // @name loadSelectionAndItems
+// @class FbxImporter
 // @summary Loads a numeric value and a list of string items from the subobject at +0xAC into the target object, replacing its existing items.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -1942,8 +1948,8 @@ bool __thiscall fn_00731DE0(void* self, void* target) {
 
 // [0x00736EA0]
 namespace lift_00736EA0 {
-// @name Unknown::sub_00736EA0
-// @class Unknown
+// @name FbxImporter::applySerializedProperties
+// @class FbxImporter
 // @summary Updates a target object's state and mode from serialized properties at +0xAC.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -2014,7 +2020,8 @@ extern void __thiscall ext_006C2C60(void* self, uint32_t a0, uint32_t a1, uint32
 extern void __thiscall ext_006C2DE0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
 extern void __cdecl ext_006D80A0(void);
 
-// @name sub_00737A70
+// @name FbxImporter::readMappingsAndVectors
+// @class FbxImporter
 // @summary Reads two optional string mappings and two 3-double vectors from the +0xAC reader, applying them to the target object.
 // @field Unknown +0xAC void* field_0xAC
 // @field Unknown +0xCC void* field_0xCC
@@ -2058,8 +2065,8 @@ extern bool __thiscall fn_00737A70(void* self, uint32_t arg0) {
 
 // [0x0073E0D0]
 namespace lift_0073E0D0 {
-// @name Unknown::readAndClassifyString
-// @class Unknown
+// @name FbxImporter::readAndClassifyString
+// @class FbxImporter
 // @summary Advances and reads an indexed string from subobject at +0xAC and maps it to an enum index 0..4 via case-insensitive comparison.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -2092,6 +2099,7 @@ int __thiscall sub_0073E0D0(void* self, uint32_t /*unused*/) {
 // [0x00731F10]
 namespace lift_00731F10 {
 // @name remapNodeIndices_00731F10
+// @class FbxImporter
 // @summary Maps node names from subobject +0x158 against type-7 scene nodes and remaps float indices on elements and their entries.
 
 
@@ -2245,8 +2253,8 @@ static inline void vcall_slot12(void* obj, void* a, void* b) {
     reinterpret_cast<void (*)(void*, void*, void*)>(static_cast<uintptr_t>(fn))(obj, a, b);
 }
 
-// @name Unknown::applyTimeShiftFilterRange_00731550
-// @class Unknown
+// @name FbxImporter::applyTimeShiftFilterRange_00731550
+// @class FbxImporter
 // @summary Derives a 64-bit range from self (directly, or via virtual min/max reduction over child lists), feeds it through a TimeShiftAndScaleFilter and child lists, writes the result back to self+0xE8/+0xF0, and returns true.
 // @field Unknown +0x4C uint8_t field_0x4C
 // @field Unknown +0xE8 int64_t field_0xE8
@@ -2369,8 +2377,8 @@ static inline void* subobject_plus4(void* self) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(p));
 }
 
-// @name Unknown::processSwitcherSelection_00731EA0
-// @class Unknown
+// @name FbxImporter::processSwitcherSelection_00731EA0
+// @class FbxImporter
 // @summary Looks up the "Switcher" key in the subobject at +0xAC; if found and refreshed, loads selection items from arg and then runs the slot-replace and cleanup calls.
 // @field Unknown +0xAC uint32_t field_0xAC
 void fn_00731EA0(void* self, void* arg) {
@@ -2397,8 +2405,8 @@ extern void __thiscall ext_0071DE80(void* self, uint32_t arg0, uint32_t arg1);
 extern void __thiscall ext_00726840(void* self);
 extern void __thiscall ext_007268D0(void* self);
 
-// @name Unknown::processSubobjectKeys_0073AA20
-// @class Unknown
+// @name FbxImporter::processSubobjectKeys_0073AA20
+// @class FbxImporter
 // @summary Probes the +0xAC+4 subobject with two keys; on success it refreshes the child slot and feeds a default double into the 0x0071DE80 setter, then resets the subobject. Always returns true.
 // @field Unknown +0xAC void* subobject
 bool fn_0073AA20(void* self, void* arg) {
@@ -2449,8 +2457,8 @@ extern void __thiscall ext_006E7FA0(void* self, uint32_t value);
 extern void __thiscall ext_007268D0(void* self);
 extern void __thiscall ext_00726840(void* self);
 
-// @name Unknown::applySubobjectState_007355B0
-// @class Unknown
+// @name FbxImporter::applySubobjectState_007355B0
+// @class FbxImporter
 // @summary Gates on a key lookup in the +0xAC subobject, then rebuilds a keyed string temporary and pushes the resulting values into the target object, finishing with a subobject refresh.
 // @field Unknown +0xAC void* field_0xAC
 extern void __thiscall fn_007355B0(void* self, uint32_t arg0) {
@@ -2503,8 +2511,8 @@ extern void __thiscall fn_007355B0(void* self, uint32_t arg0) {
 
 // [0x007313F0]
 namespace lift_007313F0 {
-// @name Unknown::buildIndexedByteBuffer_007313F0
-// @class Unknown
+// @name FbxImporter::buildIndexedByteBuffer_007313F0
+// @class FbxImporter
 // @summary Gates on keyed lookups, builds a child object, fills a byte buffer from indexed reads, and returns the child on success (else calls the child's vslot 0xA0 and returns 0).
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC void* field_0xAC
@@ -2589,8 +2597,8 @@ extern void ext_006E8580(void* self, double c0, double c1, double c2, double c3)
 // Known callee 0x006D80A0: sub_006D80A0 (empty function)
 extern void ext_006D80A0();
 
-// @name Unknown::fillDoublesAndDispatch_00732460
-// @class Unknown
+// @name FbxImporter::fillDoublesAndDispatch_00732460
+// @class FbxImporter
 // @summary Validates the +0xAC subobject chain, reads four doubles from it when the key lookups succeed, and forwards them as a Color4d block.
 // @field Unknown +0xAC void* field_0xAC
 void fn_00732460(void* self, void* other) {
@@ -2644,8 +2652,8 @@ extern void ext_006E8620(void* self, double c0, double c1, double c2, double c3)
 extern void ext_007268D0(void* self);
 extern void ext_006D80A0();
 
-// @name Unknown::readPropertiesAndDispatch_007325C0
-// @class Unknown
+// @name FbxImporter::readPropertiesAndDispatch_007325C0
+// @class FbxImporter
 // @summary Validates the +0xAC subobject chain, reads boolean, integer, scalar double, and Color4d properties, and dispatches them to the target object.
 // @field Unknown +0xAC void* field_0xAC
 void fn_007325C0(void* self, void* other) {
@@ -2716,8 +2724,8 @@ extern double __thiscall ext_00726BE0(void* self);
 extern int __cdecl ext_00743480(const char* arg);
 extern int __cdecl ext_007435A0(const char* str);
 
-// @name Unknown::buildOptionRecords_007393E0
-// @class Unknown
+// @name FbxImporter::buildOptionRecords_007393E0
+// @class FbxImporter
 // @summary Repeatedly allocates a 0x38-byte record, populates two string-match codes and a 3-double vector array from the subobject at self+0xAC+4, and appends each record to container while key 0xAADBB4 succeeds.
 // @field Unknown +0xAC void* field_0xAC
 bool __thiscall fn_007393E0(void* self, void* container) {
@@ -2788,8 +2796,8 @@ bool __thiscall fn_007393E0(void* self, void* container) {
 
 // [0x00739970]
 namespace lift_00739970 {
-// @name Unknown::readSelectionEntries
-// @class Unknown
+// @name FbxImporter::readSelectionEntries
+// @class FbxImporter
 // @summary Reads selection entries from the +0xAC subobject into an output DynamicArray.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -2905,8 +2913,8 @@ extern int __cdecl ext_007435A0(const char* str);
 extern void* ext_0077FAB0(void* self);
 extern void* ext_0077FAC0(void* self, uint32_t arg1);
 
-// @name Unknown::buildOptionRecords_00739C00
-// @class Unknown
+// @name FbxImporter::buildOptionRecords_00739C00
+// @class FbxImporter
 // @summary Repeatedly allocates a 0x38-byte record, populates its two dynamic arrays (double pairs and uint32 values) and string-match codes from the subobject at self+0xAC+4, and appends each record to container while key 0xAADB7C succeeds.
 // @field Unknown +0xAC void* field_0xAC
 bool __thiscall fn_00739C00(void* self, void* container) {
@@ -3016,8 +3024,8 @@ extern void ext_006E8790(void* self, uint8_t value);
 extern double ext_00726C20(void* self, uint32_t key, double dflt);
 extern void ext_006E87B0(void* self, double val);
 
-// @name Unknown::readVectorPairsAndDispatch_007321A0
-// @class Unknown
+// @name FbxImporter::readVectorPairsAndDispatch_007321A0
+// @class FbxImporter
 // @summary Validates the +0xAC subobject chain, reads a count of vector pairs with flags, and dispatches them along with a trailing flag and clamped double to the target object.
 // @field Unknown +0xAC void* field_0xAC
 void fn_007321A0(void* self, void* other) {
@@ -3096,7 +3104,8 @@ void fn_007321A0(void* self, void* other) {
 
 // [0x00735300]
 namespace lift_00735300 {
-// @name sub_00735300
+// @name FbxImporter::readExtensionBlock
+// @class FbxImporter
 // @summary Reads a configuration/extension block and populates an array of items on the target object.
 // @field Unknown +0xAC void* readerHolder
 
@@ -3261,8 +3270,8 @@ extern void __cdecl ext_006D80A0(void);
 extern void __thiscall ext_00726840(void* self);
 extern void __thiscall ext_007268D0(void* self);
 
-// @name Unknown::buildQuadOptionRecords_00739640
-// @class Unknown
+// @name FbxImporter::buildQuadOptionRecords_00739640
+// @class FbxImporter
 // @summary Repeatedly allocates a 0x38-byte record, populates two string-match codes, 4-double quads, and optional integer entries from self+0xAC+4, and appends each record to container while key 0xAADBA0 succeeds.
 // @field Unknown +0xAC void* field_0xAC
 bool __thiscall fn_00739640(void* self, void* container) {
@@ -3343,8 +3352,8 @@ bool __thiscall fn_00739640(void* self, void* container) {
 
 // [0x00735140]
 namespace lift_00735140 {
-// @name Unknown::readEntries_00735140
-// @class Unknown
+// @name FbxImporter::readEntries_00735140
+// @class FbxImporter
 // @summary Reads up to count entries from the +0xAC reader subobject and inserts them into the target container.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -3414,6 +3423,7 @@ bool __thiscall fn_00735140(void* self, void* dstContainer, uint8_t flagOverride
 // [0x0073D110]
 namespace lift_0073D110 {
 // @name loadColorAndIndexBuffers
+// @class FbxImporter
 // @summary Loads color and index arrays from a serialized subobject into a target entry and validates element counts.
 // @field Unknown +0xac void* field_0xac
 // @field Unknown +0x28 uint32_t field_0x28
@@ -3559,8 +3569,8 @@ bool __thiscall fn_0073D110(void* self, void* target) {
 
 // [0x00734FA0]
 namespace lift_00734FA0 {
-// @name Unknown::readObjects_00734FA0
-// @class Unknown
+// @name FbxImporter::readObjects_00734FA0
+// @class FbxImporter
 // @summary Reads entries from the +0xAC reader subobject, creates items in the destination container, and records valid ones.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -3652,8 +3662,8 @@ void __thiscall ext_006B9D70(void* self);
 void __cdecl ext_006A5C5C(void* ptr);
 void __thiscall ext_006D2160(void* self);
 
-// @name Unknown::applyConfigMappings
-// @class Unknown
+// @name FbxImporter::applyConfigMappings
+// @class FbxImporter
 // @summary Loads config entries from +0xAC, matches them against named child objects in arg1, applies properties, and cleans up unmatched entries.
 // @field Unknown +0xAC void* config_subobject
 void __thiscall fn_00732840(void* self, void* arg1) {
@@ -3772,8 +3782,8 @@ static inline void* subobject_plus4(void* self) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(p));
 }
 
-// @name Unknown::applyGoboManagerChild_007327E0
-// @class Unknown
+// @name FbxImporter::applyGoboManagerChild_007327E0
+// @class FbxImporter
 // @summary Looks up the "GoboManager" key in the subobject at +0xAC; if found and refreshed, applies config mappings from arg, then runs the slot-replace call, and always runs the cleanup call on the subobject.
 // @field Unknown +0xAC uint32_t field_0xAC
 void fn_007327E0(void* self, void* arg) {
@@ -3806,6 +3816,7 @@ extern uint32_t __fastcall ext_006C35B0(void* self, int edx_unused, int32_t idx)
 extern void __thiscall ext_007268D0(void* self);
 
 // @name loadVec3EntriesFromSubobject
+// @class FbxImporter
 // @summary Loads two indexed sets of flag and vec3 double entries from the +0xAC subobject into arg0.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -3869,8 +3880,8 @@ extern bool __thiscall fn_007385E0(void* self, void* target) {
 
 // [0x00738CB0]
 namespace lift_00738CB0 {
-// @name Unknown::loadAttributes_00738CB0
-// @class Unknown
+// @name FbxImporter::loadAttributes_00738CB0
+// @class FbxImporter
 // @summary Loads six attribute option arrays from the +0xAC subobject, iterates over entries and sub-entries, and populates matching records in the target container.
 // @field Unknown +0xAC void* m_subobject
 
@@ -4015,8 +4026,8 @@ bool __thiscall fn_00738CB0(void* self, void* container) {
 
 // [0x0073AAB0]
 namespace lift_0073AAB0 {
-// @name Unknown::deserializeAndSetup_0073AAB0
-// @class Unknown
+// @name FbxImporter::deserializeAndSetup_0073AAB0
+// @class FbxImporter
 // @summary Deserializes object parameters, vector/matrix fields, and trigger/child nodes from the +0xAC subobject into the target object.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -4205,7 +4216,8 @@ bool __thiscall fn_0073AAB0(void* self, void* target) {
 
 // [0x0073A4B0]
 namespace lift_0073A4B0 {
-// @name sub_0073A4B0
+// @name initOrUpdateTargetSubObjects
+// @class Class_0073xxxx
 // @summary Initializes or updates two sub-objects on a target looked up from arg0/arg1 using properties read from this->field_0xAC.
 // @field Unknown +0xAC void* field_0xAC
 // @field Unknown +0x1B8 int32_t field_0x1B8
@@ -4457,8 +4469,8 @@ extern uint8_t __thiscall ext_0079CD60(void* self, void* list, void* factory);
 extern void __thiscall ext_00742E60(void* self, void* arg0);
 extern void __thiscall ext_006D2160(void* self);
 
-// @name Unknown::loadPropertiesAndInherit_00736D80
-// @class Unknown
+// @name FbxImporter::loadPropertiesAndInherit_00736D80
+// @class FbxImporter
 // @summary Fetches a key on the +0xAC subobject, loads properties into a temporary list using arg0's +0xF4 factory, inherits items into arg0, and cleans up the list.
 // @field Unknown +0xAC void* field_0xAC
 // @field Unknown +0xF4 void* field_0xF4
@@ -4489,7 +4501,8 @@ extern void __thiscall ext_007268D0(void* self);
 extern void __thiscall ext_00726840(void* self);
 extern int32_t __thiscall ext_006FD740(void* self, uint32_t key, int32_t limit);
 
-// @name sub_0073A380
+// @name populateFromPropertiesOrFallback
+// @class Class_0073xxxx
 // @summary Reads entries from the property subobject at +0xAC and populates target, falling back to copying +0x1C8 items if none found.
 // @field Unknown +0xAC void* field_0xAC
 // @field Unknown +0x1B8 int32_t field_0x1B8
@@ -4541,8 +4554,8 @@ extern bool __thiscall fn_0073A380(void* self, void* target) {
 
 // [0x007318F0]
 namespace lift_007318F0 {
-// @name Unknown::connectPendingNodes_007318F0
-// @class Unknown
+// @name FbxImporter::connectPendingNodes_007318F0
+// @class FbxImporter
 // @summary Flushes the embedded pending string array at +0xB8, connects each entry's children to matching entries by name, and connects any remaining unconnected entries to arg1.
 // @field Unknown +0xB8 uint8_t[4] field_0xB8
 // @field Unknown +0xBC int32_t field_0xBC
@@ -4629,8 +4642,7 @@ extern void ext_006D2160(void* self);
 extern double mem_00995B48;
 extern double mem_009939D8;
 
-// @name Unknown::loadOrDeserializeProperties_0073EF50
-// @class Unknown
+// @name loadOrDeserializeProperties_0073EF50
 // @summary Loads or deserializes node properties, transforms, and child callbacks from the +0xAC serialization subobject into the target object.
 // @field Unknown +0xAC void* field_0xAC
 uint8_t fn_0073EF50(void* self, void* target) {
@@ -4732,8 +4744,8 @@ uint8_t fn_0073EF50(void* self, void* target) {
 
 // [0x00731870]
 namespace lift_00731870 {
-// @name Unknown::finalizeAndApply_00731870
-// @class Unknown
+// @name FbxImporter::finalizeAndApply_00731870
+// @class FbxImporter
 // @summary Connects pending nodes, optionally remaps child targets, and applies indexed children updates when enabled by flag 0xF88 on field_0xAC.
 // @field Unknown +0xAC void* field_0xAC
 // @field Unknown +0xB4 void* field_0xB4
@@ -4779,8 +4791,8 @@ extern uint8_t __fastcall fn_00731870(void* self, int edx_unused, void* arg)
 
 // [0x0073A080]
 namespace lift_0073A080 {
-// @name Unknown::loadAndRegisterNodes_0073A080
-// @class Unknown
+// @name Class_0073xxxx::loadAndRegisterNodes_0073A080
+// @class Class_0073xxxx
 // @summary Loads and deserializes nodes from the +0xAC subobject when enabled by +0xB4 flag 1, registering valid nodes into the target or releasing them via vtable +0x80.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC void* field_0xAC
@@ -4833,8 +4845,8 @@ extern uint8_t __fastcall fn_0073A080(void* self, int edx_unused, void* arg)
 
 // [0x00737120]
 namespace lift_00737120 {
-// @name Unknown::loadFromConfig_00737120
-// @class Unknown
+// @name FbxImporter::loadFromConfig_00737120
+// @class FbxImporter
 // @summary Loads a vector/channel configuration block from the +0xAC subobject into a temporary object initialized from arg0->field_0x4C8.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -4950,8 +4962,8 @@ bool __thiscall fn_00737120(void* self, void* arg0) {
 
 // [0x0073F7E0]
 namespace lift_0073F7E0 {
-// @name Unknown::readNodeData_0073F7E0
-// @class Unknown
+// @name Class_0073xxxx::readNodeData_0073F7E0
+// @class Class_0073xxxx
 // @summary Parses node properties, transforms, and optional sub-transforms from a reader into a target object.
 // @field Unknown +0xAC void* reader
 // @field Unknown +0x08 uint32_t field_0x08
@@ -5160,8 +5172,7 @@ extern bool __thiscall fn_0073F7E0(void* self, void* dst) {
 
 // [0x0073E150]
 namespace lift_0073E150 {
-// @name Unknown::loadCameraOrObjectProperties_0073E150
-// @class Unknown
+// @name loadCameraOrObjectProperties_0073E150
 // @summary Loads camera/object properties from the +0xAC reader into the target object, branching on reader flag +0xF88.
 // @field Unknown +0xAC void* reader
 
@@ -5426,8 +5437,8 @@ uint8_t __thiscall sub_0073E150(void* self, void* target) {
 
 // [0x0073A1D0]
 namespace lift_0073A1D0 {
-// @name Unknown::loadAndRegisterNodes_0073A1D0
-// @class Unknown
+// @name Class_0073xxxx::loadAndRegisterNodes_0073A1D0
+// @class Class_0073xxxx
 // @summary Loads and deserializes nodes from the +0xAC subobject when enabled by +0xB4 flag 4, registering valid nodes into the target or releasing them via vtable +0x7C.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC void* field_0xAC
@@ -5480,8 +5491,8 @@ extern uint8_t __fastcall fn_0073A1D0(void* self, int edx_unused, void* arg)
 
 // [0x0073A120]
 namespace lift_0073A120 {
-// @name Unknown::loadAndRegisterTextures_0073A120
-// @class Unknown
+// @name Class_0073xxxx::loadAndRegisterTextures_0073A120
+// @class Class_0073xxxx
 // @summary Loads and deserializes textures from the +0xAC subobject when enabled by +0xB4 flag 2, inserting valid textures into +0x1B8 or releasing them via vtable +0x88.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC void* field_0xAC
@@ -5550,8 +5561,8 @@ extern void __thiscall ext_006C6350(void* self);
 // Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
 extern void __thiscall ext_006D2160(void* self);
 
-// @name Unknown::loadAndSyncProperties_00738B90
-// @class Unknown
+// @name FbxImporter::loadAndSyncProperties_00738B90
+// @class FbxImporter
 // @summary Builds a temporary clamped helper, fills it via owner's virtual slot +0x10, loads properties from this+0xAC using owner+0xF0, applies node callbacks and state sync on owner, then returns true.
 // @field Unknown +0xAC void* field_0xAC
 uint8_t __thiscall fn_00738B90(void* self, void* owner) {
@@ -5582,6 +5593,7 @@ uint8_t __thiscall fn_00738B90(void* self, void* owner) {
 // [0x00733C80]
 namespace lift_00733C80 {
 // @name loadParametersFromSubobject
+// @class FbxImporter
 // @summary Iterates over parameter entries in the +0xAC subobject and populates the target parameter table.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -5659,8 +5671,8 @@ extern void __thiscall fn_00733C80(void* self, void* arg0) {
 
 // [0x00736820]
 namespace lift_00736820 {
-// @name Unknown::resolveOrLoadImage_00736820
-// @class Unknown
+// @name FbxImporter::resolveOrLoadImage_00736820
+// @class FbxImporter
 // @summary Resolves a path or loads a TIFF image from config entries and dispatches to registered handlers.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC uint8_t* field_0xAC
@@ -5772,8 +5784,8 @@ void* __thiscall fn_00736820(void* self, void* out, void* unused_arg) {
 
 // [0x0073F420]
 namespace lift_0073F420 {
-// @name Unknown::loadTextureProperties_0073F420
-// @class Unknown
+// @name FbxImporter::loadTextureProperties_0073F420
+// @class FbxImporter
 // @summary Loads texture/material properties from serialization subobject (+0xAC), processes TIFF/image files, and propagates names to the target object.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC void* field_0xAC
@@ -5993,8 +6005,8 @@ void __cdecl ext_006A5C5C(void* ptr);
 void __thiscall ext_006D2250(void* self);
 void __thiscall ext_006D2160(void* self);
 
-// @name Unknown::loadAndResolveImagePaths
-// @class Unknown
+// @name FbxImporter::loadAndResolveImagePaths
+// @class FbxImporter
 // @summary Loads image path mappings from config and resolves normalized/relative paths on matching scene nodes.
 // @field Unknown +0xAC void* config_subobject
 
@@ -6181,7 +6193,8 @@ extern void __stdcall sub_00738C30(uintptr_t arg1, uintptr_t arg2) {
 
 // [0x00738B10]
 namespace lift_00738B10 {
-// @name sub_00738B10
+// @name FbxImporter::processNodes
+// @class FbxImporter
 // @summary Repeatedly calls ext_006E5EE0 with field_0xAC+4 and ext_006C9360(ext_006DC460(arg0)) until it returns 0, then returns 1.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -6212,8 +6225,8 @@ extern void __thiscall ext_0072CEF0(uint8_t* self, int32_t index, uint8_t value)
 extern uint8_t __thiscall ext_006D6250(void* self, uint32_t arg1, void* arg2, uint32_t arg3);
 extern bool __thiscall ext_006D5190(void* self, void* item);
 
-// @name Unknown::importFbxScene_00734EE0
-// @class Unknown
+// @name FbxImporter::importFbxScene_00734EE0
+// @class FbxImporter
 // @summary Obtains a temporary FBX loader, loads a scene summary, clears specific channel flags, imports using arg1+0xB8, releases the loader, and returns the import result.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC uint32_t field_0xAC
@@ -6243,8 +6256,8 @@ uint8_t __thiscall fn_00734EE0(void* self, void* arg1) {
 
 // [0x007348E0]
 namespace lift_007348E0 {
-// @name Unknown::loadSlotFromConfig_007348E0
-// @class Unknown
+// @name FbxImporter::loadSlotFromConfig_007348E0
+// @class FbxImporter
 // @summary Looks up a slot index and target key from config, reads its 5 boolean flags, and updates the slot in arg1.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -6317,6 +6330,7 @@ void __thiscall fn_007348E0(void* self, void* target) {
 // [0x00736CB0]
 namespace lift_00736CB0 {
 // @name loadObjectFromReader_00736CB0
+// @class FbxImporter
 // @summary Loads and initializes a target object's properties, transforms, and child state from reader/config subobjects at +0xAC and +0xB4.
 // @field Unknown +0xAC void* field_0xAC
 // @field Unknown +0xB4 void* field_0xB4
@@ -6397,6 +6411,7 @@ extern void* __thiscall ext_006B9E60(void* self, void* arg);
 extern uint8_t __thiscall ext_006F8E50(void* self, int32_t idx, const void* src);
 
 // @name resolveAndSetSlot_00734770
+// @class FbxImporter
 // @summary Resolves two keys from this+0xAC, looks up an entry in this+0xB8, and sets slot idx on arg1.
 // @field Unknown +0xAC void* field_0xAC
 extern void __thiscall fn_00734770(void* self, void* arg1, int32_t arg2) {
@@ -6439,8 +6454,8 @@ extern void __thiscall fn_00734770(void* self, void* arg1, int32_t arg2) {
 
 // [0x00734B50]
 namespace lift_00734B50 {
-// @name Unknown::setSlotFromConfig_00734B50
-// @class Unknown
+// @name FbxImporter::setSlotFromConfig_00734B50
+// @class FbxImporter
 // @summary Looks up a slot index and target key from config and sets the slot in target to 1 if found.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -6487,8 +6502,8 @@ void __thiscall fn_00734B50(void* self, void* target) {
 
 // [0x007338E0]
 namespace lift_007338E0 {
-// @name Unknown::readTransformEntry_007338E0
-// @class Unknown
+// @name FbxImporter::readTransformEntry_007338E0
+// @class FbxImporter
 // @summary Reads a transform entry's name, parent/target, and 9 transform doubles from the stream at +0xAC and stores it via setEntry_006F75B0.
 // @field Unknown +0xAC void* field_0xac
 
@@ -6565,8 +6580,8 @@ extern void __thiscall fn_007338E0(void* self, void* obj, int32_t index) {
 
 // [0x00734C90]
 namespace lift_00734C90 {
-// @name Unknown::readScene_00734C90
-// @class Unknown
+// @name FbxImporter::readScene_00734C90
+// @class FbxImporter
 // @summary Reads entries from the +0xAC reader subobject, importing FBX scenes or creating objects in the destination container.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -6674,8 +6689,8 @@ extern void __thiscall ext_006B9D70(void* self);
 
 extern int mem_00AABEBC;
 
-// @name Unknown::processIndexedVec3Entries_0073A260
-// @class Unknown
+// @name Class_0073xxxx::processIndexedVec3Entries_0073A260
+// @class Class_0073xxxx
 // @summary Checks byte flag 5 on field_0xB4 and processes entries for key 0x00AABEBC from the subobject at field_0xAC+4, accumulating vec3 samples and registering or removing each allocated item.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC void* field_0xAC
@@ -6728,7 +6743,8 @@ bool __thiscall fn_0073A260(void* self, void* arg1) {
 
 // [0x00730670]
 namespace lift_00730670 {
-// @name sub_00730670
+// @name FbxImporter::loadItems
+// @class FbxImporter
 // @summary Loads items from the +0xAC reader subobject into +0xB8 and initializes them via +0x04, updating progress on +0xB0.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC void* field_0xAC
@@ -6830,8 +6846,8 @@ extern bool __thiscall fn_00730670(void* self) {
 
 // [0x00733FE0]
 namespace lift_00733FE0 {
-// @name Unknown::loadFromConfig_00733FE0
-// @class Unknown
+// @name FbxImporter::loadFromConfig_00733FE0
+// @class FbxImporter
 // @summary Loads type, lock flags, body part slots, and effector links from config into target.
 // @field Unknown +0xAC void* configObject
 
@@ -6942,8 +6958,8 @@ void __thiscall fn_00733FE0(void* self, void* target) {
 
 // [0x0073D4B0]
 namespace lift_0073D4B0 {
-// @name Unknown::loadSerializedData_0073D4B0
-// @class Unknown
+// @name FbxImporter::loadSerializedData_0073D4B0
+// @class FbxImporter
 // @summary Dispatches deserialization of geometry, attributes, or nodes from the +0xAC subobject into target depending on flag 0xF88.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -7029,8 +7045,8 @@ bool __thiscall fn_0073D4B0(void* self, void* target) {
 
 // [0x0073DCD0]
 namespace lift_0073DCD0 {
-// @name Unknown::loadSceneOrNode_0073DCD0
-// @class Unknown
+// @name FbxImporter::loadSceneOrNode_0073DCD0
+// @class FbxImporter
 // @summary Loads scene/node properties, parameters, and 3D point entries from the +0xAC subobject into the target object, then dispatches to either subsystem init or attribute/node loaders.
 // @field Unknown +0xAC void* field_0xAC
 // @field Unknown +0x1C8 int32_t field_0x1C8
@@ -7147,8 +7163,8 @@ bool __thiscall fn_0073DCD0(void* self, void* target) {
 
 // [0x0073D5F0]
 namespace lift_0073D5F0 {
-// @name Unknown::loadSerializedData_0073D5F0
-// @class Unknown
+// @name FbxImporter::loadSerializedData_0073D5F0
+// @class FbxImporter
 // @summary Deserializes table/grid dimensions, mode flags, 4-double cells, and row/column arrays from the +0xAC subobject into target, then runs post-load initialization.
 // @field Unknown +0x08 void* field_0x08
 // @field Unknown +0xAC void* field_0xAC
@@ -7329,8 +7345,8 @@ bool __thiscall fn_0073D5F0(void* self, void* target) {
 
 // [0x00730CE0]
 namespace lift_00730CE0 {
-// @name Unknown::importSceneItems_00730CE0
-// @class Unknown
+// @name FbxImporter::importSceneItems_00730CE0
+// @class FbxImporter
 // @summary Imports scene items across four keyed categories, updating progress and processing curves.
 // @field Unknown +0xac void* field_0xac
 // @field Unknown +0xb0 void* progressObj
@@ -7568,8 +7584,8 @@ uint8_t __thiscall fn_00730CE0(void* self, void* arg1, void* arg2, void* arg3) {
 
 // [0x00732F10]
 namespace lift_00732F10 {
-// @name Unknown::loadSerializedData_00732F10
-// @class Unknown
+// @name FbxImporter::loadSerializedData_00732F10
+// @class FbxImporter
 // @summary Loads serialized properties, mode, transform entries, indexed entries, parameters, and config from the +0xAC subobject into the target object.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -7707,7 +7723,8 @@ void __thiscall fn_00732F10(void* self, void* arg0, uint32_t* arg1) {
 
 // [0x00730040]
 namespace lift_00730040 {
-// @name sub_00730040
+// @name FbxImporter::dispatchEntryPairs
+// @class FbxImporter
 // @summary Iterates over entries in arg2, queries subobject at +0xAC+4, and dispatches pairs of strings to sub_00730220.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -7789,8 +7806,8 @@ void __thiscall ext_006B9D70(void* self);
 void __thiscall ext_00722F80(void* self);
 uint8_t __thiscall ext_00731550(void* self, uint32_t arg1, uint32_t arg2);
 
-// @name Unknown::importSceneWithFallback_00730AC0
-// @class Unknown
+// @name FbxImporter::importSceneWithFallback_00730AC0
+// @class FbxImporter
 // @summary Imports scene items from a resolved file or fallback subobject, reporting errors and applying time-shift range on success.
 // @field Unknown +0x08 uint8_t errorReporter
 // @field Unknown +0xAC void* subobject_0xAC
@@ -7854,8 +7871,8 @@ extern uint8_t __thiscall fn_00730AC0(void* self, uint32_t arg1, uint32_t arg2) 
 
 // [0x00732CC0]
 namespace lift_00732CC0 {
-// @name Unknown::loadEntriesFromSubobject_00732CC0
-// @class Unknown
+// @name FbxImporter::loadEntriesFromSubobject_00732CC0
+// @class FbxImporter
 // @summary Loads entries from the +0xAC subobject into the target container and resolves mode-1 target references.
 // @field Unknown +0xAC void* serializerSubobject
 
@@ -7975,8 +7992,8 @@ extern uint8_t __thiscall ext_006BC800(void* self, const char* s);
 extern int mem_00AAD2D0;
 extern int mem_00AAD2C0;
 
-// @name Unknown::importSceneItems_00730830
-// @class Unknown
+// @name FbxImporter::importSceneItems_00730830
+// @class FbxImporter
 // @summary Iterates over indexed scene item keys, matches them against the +0xB4 item array, imports matching items into arg1's list, and updates arg1 if its +0x108 key matches.
 // @field Unknown +0xAC void* pSubobjectOwner
 // @field Unknown +0xB4 void* pItemTable
@@ -8055,8 +8072,8 @@ uint8_t __thiscall fn_00730830(void* self, void* arg1) {
 
 // [0x00730220]
 namespace lift_00730220 {
-// @name Unknown::dispatchLoadByType_00730220
-// @class Unknown
+// @name FbxImporter::dispatchLoadByType_00730220
+// @class FbxImporter
 // @summary Dispatches loading and registration of scene, node, camera, texture, deformer, FBX, material, and animation objects by type string.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC void* field_0xAC
@@ -8322,8 +8339,8 @@ uint32_t __thiscall ext_006BB7D0(void* self);
 uintptr_t __thiscall ext_006BB820(void* self);
 uint8_t __thiscall ext_006BB7E0(void* self, uint32_t index);
 
-// @name Unknown::loadViewportAndRenderConfig_00735700
-// @class Unknown
+// @name FbxImporter::loadViewportAndRenderConfig_00735700
+// @class FbxImporter
 // @summary Resets viewport and render state, then loads viewport target, camera slots, and render/extension settings from the +0xAC config subobject.
 // @field Unknown +0xAC void* config_subobject
 
@@ -8475,8 +8492,8 @@ void __thiscall fn_00735700(void* self, void* arg) {
 
 // [0x00737BE0]
 namespace lift_00737BE0 {
-// @name Unknown::loadObjectNode_00737BE0
-// @class Unknown
+// @name FbxImporter::loadObjectNode_00737BE0
+// @class FbxImporter
 // @summary Deserializes an object node by type tag from the +0xAC reader into +0x04 and attaches it to target.
 // @field Unknown +0x04 void* container
 // @field Unknown +0xAC void* reader
@@ -8743,8 +8760,8 @@ bool __thiscall fn_00737BE0(void* self, void* target) {
 
 // [0x0073B010]
 namespace lift_0073B010 {
-// @name Unknown::loadCameraSettings_0073B010
-// @class Unknown
+// @name FbxImporter::loadCameraSettings_0073B010
+// @class FbxImporter
 // @summary Reads camera, viewport, and rendering settings from the archive/reader at +0xAC into the target object.
 // @field Unknown +0xAC void* reader
 // @field Unknown +0xF4 StringMap stringMap

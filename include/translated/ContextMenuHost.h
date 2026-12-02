@@ -8,6 +8,10 @@
 // Recovered field layout for ContextMenuHost:
 namespace lifted_layout {
 struct ContextMenuHost_Fields {
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x00437970)
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00437970)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x00437970)
     // +0x100 void*                    field_0x100  (evidence: 0x0043A100)
+    // +0x26C uint32_t                 field_0x26c  (evidence: 0x00437970)
 };
 } // namespace lifted_layout

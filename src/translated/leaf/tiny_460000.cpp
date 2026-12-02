@@ -84,28 +84,29 @@ extern "C" void* __cdecl fn_004605E0(void) {
 }
 
 // [0x004614A0] sub_004614A0 (6 bytes)
-// @name sub_004614A0
+// @name getGlobalPtr_00938684
 // @summary Returns address of global mem_00938684.
 extern "C" void* __cdecl fn_004614A0(void) {
     return &mem_00938684;
 }
 
 // [0x00461650] sub_00461650 (6 bytes)
-// @name sub_00461650
+// @name getGlobalPtr_00938918
 // @summary Returns address of global mem_00938918.
 extern "C" void* __cdecl fn_00461650(void) {
     return &mem_00938918;
 }
 
 // [0x004622D0] sub_004622D0 (6 bytes)
-// @name sub_004622D0
+// @name getGlobalPtr_00938B58
 // @summary Returns address of global mem_00938B58.
 extern "C" void* __cdecl fn_004622D0(void) {
     return &mem_00938B58;
 }
 
 // [0x00462380] sub_00462380 (11 bytes)
-// @name sub_00462380
+// @name Properties::ValidatingValue::~ValidatingValue
+// @class Properties::ValidatingValue
 // @summary Destructor tail-call: restores vtable mem_00938B9C and tail-calls base destructor sub_006AEB40.
 extern "C" void __fastcall fn_00462380(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00938B9C;
@@ -113,7 +114,7 @@ extern "C" void __fastcall fn_00462380(void* self) {
 }
 
 // [0x004624B0] sub_004624B0 (8 bytes)
-// @name sub_004624B0
+// @name forwardMember_0x74
 // @summary Member forwarding thunk: loads subobject pointer at +0x74 and tail-calls sub_00462B10.
 extern "C" void __fastcall fn_004624B0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x74);
@@ -121,14 +122,14 @@ extern "C" void __fastcall fn_004624B0(void* self) {
 }
 
 // [0x00462820] sub_00462820 (6 bytes)
-// @name sub_00462820
+// @name getGlobalPtr_00938D48
 // @summary Returns address of global mem_00938D48.
 extern "C" void* __cdecl fn_00462820(void) {
     return &mem_00938D48;
 }
 
 // [0x00463580] sub_00463580 (10 bytes)
-// @name sub_00463580
+// @name vcallSlot_0x15C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x15C.
 extern "C" void __fastcall fn_00463580(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -138,42 +139,42 @@ extern "C" void __fastcall fn_00463580(void* self) {
 }
 
 // [0x004645A0] sub_004645A0 (6 bytes)
-// @name sub_004645A0
+// @name getGlobalPtr_00939338
 // @summary Returns address of global mem_00939338.
 extern "C" void* __cdecl fn_004645A0(void) {
     return &mem_00939338;
 }
 
 // [0x00464DC0] sub_00464DC0 (6 bytes)
-// @name sub_00464DC0
+// @name getGlobalPtr_00939948
 // @summary Returns address of global mem_00939948.
 extern "C" void* __cdecl fn_00464DC0(void) {
     return &mem_00939948;
 }
 
 // [0x00465450] sub_00465450 (6 bytes)
-// @name sub_00465450
+// @name getGlobalPtr_009399F0
 // @summary Returns address of global mem_009399F0.
 extern "C" void* __cdecl fn_00465450(void) {
     return &mem_009399F0;
 }
 
 // [0x004658B0] sub_004658B0 (6 bytes)
-// @name sub_004658B0
+// @name getGlobalPtr_00939BA8
 // @summary Returns address of global mem_00939BA8.
 extern "C" void* __cdecl fn_004658B0(void) {
     return &mem_00939BA8;
 }
 
 // [0x004658C0] sub_004658C0 (6 bytes)
-// @name sub_004658C0
+// @name getGlobal_00AD6C80
 // @summary Returns global int32 value from mem_00AD6C80.
 extern "C" int32_t __cdecl fn_004658C0(void) {
     return mem_00AD6C80;
 }
 
 // [0x00465F10] sub_00465F10 (8 bytes)
-// @name sub_00465F10
+// @name forwardMember_0x58
 // @summary Member forwarding thunk: loads subobject pointer at +0x58 and tail-calls sub_00468B50.
 extern "C" void __fastcall fn_00465F10(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x58);
@@ -181,7 +182,7 @@ extern "C" void __fastcall fn_00465F10(void* self) {
 }
 
 // [0x00465F20] sub_00465F20 (8 bytes)
-// @name sub_00465F20
+// @name forwardMember_0x58
 // @summary Member forwarding thunk: loads subobject pointer at +0x58 and tail-calls sub_00468B30.
 extern "C" void __fastcall fn_00465F20(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x58);
@@ -189,7 +190,8 @@ extern "C" void __fastcall fn_00465F20(void* self) {
 }
 
 // [0x004675D0] sub_004675D0 (11 bytes)
-// @name sub_004675D0
+// @name VMCActionDocManager::~VMCActionDocManager
+// @class VMCActionDocManager
 // @summary Destructor tail-call: restores vtable mem_00939D3C and tail-calls base destructor thunk_MFC80_ord_612.
 extern "C" void __fastcall fn_004675D0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00939D3C;
@@ -197,7 +199,8 @@ extern "C" void __fastcall fn_004675D0(void* self) {
 }
 
 // [0x00467F40] sub_00467F40 (11 bytes)
-// @name sub_00467F40
+// @name VMCActionSaveDialog::~VMCActionSaveDialog
+// @class VMCActionSaveDialog
 // @summary Destructor tail-call: restores vtable mem_00939DDC and tail-calls base destructor thunk_MFC80_ord_630.
 extern "C" void __fastcall fn_00467F40(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00939DDC;
@@ -205,14 +208,14 @@ extern "C" void __fastcall fn_00467F40(void* self) {
 }
 
 // [0x00467F50] sub_00467F50 (6 bytes)
-// @name sub_00467F50
+// @name getGlobalPtr_00939F5C
 // @summary Returns address of global mem_00939F5C.
 extern "C" void* __cdecl fn_00467F50(void) {
     return &mem_00939F5C;
 }
 
 // [0x00468170] sub_00468170 (7 bytes)
-// @name sub_00468170
+// @name forwardMember_0x0
 // @summary Member forwarding thunk: loads subobject pointer at +0x0 and tail-calls sub_0065C650.
 extern "C" void __fastcall fn_00468170(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x0);
@@ -220,14 +223,14 @@ extern "C" void __fastcall fn_00468170(void* self) {
 }
 
 // [0x00468180] sub_00468180 (6 bytes)
-// @name sub_00468180
+// @name getGlobal_00AD7CD8
 // @summary Returns global int32 value from mem_00AD7CD8.
 extern "C" int32_t __cdecl fn_00468180(void) {
     return mem_00AD7CD8;
 }
 
 // [0x00468F30] sub_00468F30 (8 bytes)
-// @name sub_00468F30
+// @name forwardMember_0x2C
 // @summary Member forwarding thunk: loads subobject pointer at +0x2C and tail-calls sub_004AEC70.
 extern "C" void __fastcall fn_00468F30(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x2C);
@@ -235,7 +238,7 @@ extern "C" void __fastcall fn_00468F30(void* self) {
 }
 
 // [0x00468F40] sub_00468F40 (8 bytes)
-// @name sub_00468F40
+// @name forwardMember_0x2C
 // @summary Member forwarding thunk: loads subobject pointer at +0x2C and tail-calls sub_004AEC80.
 extern "C" void __fastcall fn_00468F40(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x2C);
@@ -243,7 +246,7 @@ extern "C" void __fastcall fn_00468F40(void* self) {
 }
 
 // [0x00469170] sub_00469170 (8 bytes)
-// @name sub_00469170
+// @name forwardMember_0x2C
 // @summary Member forwarding thunk: loads subobject pointer at +0x2C and tail-calls sub_004AEC90.
 extern "C" void __fastcall fn_00469170(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x2C);
@@ -251,7 +254,7 @@ extern "C" void __fastcall fn_00469170(void* self) {
 }
 
 // [0x0046C060] sub_0046C060 (9 bytes)
-// @name sub_0046C060
+// @name thisAdjustor_0x28_mem_00924FDC
 // @summary This-adjustor thunk: adjusts `this` by +0x28 and forwards through mem_00924FDC.
 extern "C" void __fastcall fn_0046C060(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -260,7 +263,8 @@ extern "C" void __fastcall fn_0046C060(void* self) {
 }
 
 // [0x0046C5E0] sub_0046C5E0 (30 bytes)
-// @name sub_0046C5E0
+// @name Obj::scalarDeletingDestructor
+// @class Obj
 // @summary MSVC scalar deleting destructor: calls sub_0046C120 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0046C5E0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -272,14 +276,14 @@ extern "C" void* __fastcall fn_0046C5E0(void* self, int edx_unused, unsigned int
 }
 
 // [0x0046F7F0] sub_0046F7F0 (6 bytes)
-// @name sub_0046F7F0
+// @name getGlobal_00AD89B8
 // @summary Returns global int32 value from mem_00AD89B8.
 extern "C" int32_t __cdecl fn_0046F7F0(void) {
     return mem_00AD89B8;
 }
 
 // [0x0046F920] sub_0046F920 (11 bytes)
-// @name sub_0046F920
+// @name vfunc_9_off_10
 // @summary Auto-lifted identical-shape clone of 0x004A9B50 (NMData::State::vfunc_9_off_10).
 void fn_0046F920(void* self) {
     // Embedded subobject at +0x228; its first dword is its vtable pointer.
@@ -292,7 +296,7 @@ void fn_0046F920(void* self) {
 
 // [0x00462A80]
 namespace lift_00462A80 {
-// @name sub_00462A80
+// @name setNestedField04Flag
 // @summary Sets field_0x4 of the object referenced by this->field_0x4 to 1.
 // @field unknown +0x04 uint32_t field_0x04
 void __thiscall sub_00462A80(uint8_t* this_ptr) {
@@ -303,7 +307,7 @@ void __thiscall sub_00462A80(uint8_t* this_ptr) {
 
 // [0x00465B00] sub_00465B00 (11 bytes)
 namespace lift_00465B00 {
-// @name sub_00465B00
+// @name callGlobalThunk00430D40
 // @summary Auto-lifted identical-shape clone of 0x0041B3B0 (callGlobalThunk00430D40).
 namespace lift_0041B3B0 {
 // @name callGlobalThunk00430D40
@@ -322,7 +326,7 @@ extern void fn_00465B00(void) {
 
 // [0x00465B10] sub_00465B10 (11 bytes)
 namespace lift_00465B10 {
-// @name sub_00465B10
+// @name callGlobalThunk00430D40
 // @summary Auto-lifted identical-shape clone of 0x0041B3B0 (callGlobalThunk00430D40).
 namespace lift_0041B3B0 {
 // @name callGlobalThunk00430D40
@@ -354,8 +358,7 @@ void __stdcall sub_004684C0(uint8_t value) {
 
 // [0x0046C110] sub_0046C110 (13 bytes)
 namespace lift_0046C110 {
-// @name Unknown::GetFieldF138ViaF8
-// @class Unknown
+// @name GetFieldF138ViaF8
 // @summary Returns the float at +0x138 of the sub-object pointed to by self+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x138 float field_0x138
@@ -368,8 +371,7 @@ float fn_0046C110(void* self) {
 
 // [0x0046F910] sub_0046F910 (13 bytes)
 namespace lift_0046F910 {
-// @name Unknown::ReadF8ObjectByte12C
-// @class Unknown
+// @name ReadF8ObjectByte12C
 // @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
@@ -381,7 +383,7 @@ uint8_t fn_0046F910(void* self) {
 
 // [0x0046FE50] sub_0046FE50 (19 bytes)
 namespace lift_0046FE50 {
-// @name sub_0046FE50
+// @name OglRenderer::vfunc_71
 // @summary Auto-lifted identical-shape clone of 0x005355B0 (OglRenderer::vfunc_71).
 namespace lift_005355B0 {
 // @name OglRenderer::vfunc_71
@@ -399,7 +401,7 @@ uint8_t fn_0046FE50(void* self) {
 
 // [0x0046FE70] sub_0046FE70 (19 bytes)
 namespace lift_0046FE70 {
-// @name sub_0046FE70
+// @name OglRenderer::vfunc_71
 // @summary Auto-lifted identical-shape clone of 0x005355B0 (OglRenderer::vfunc_71).
 namespace lift_005355B0 {
 // @name OglRenderer::vfunc_71
@@ -417,8 +419,7 @@ uint8_t fn_0046FE70(void* self) {
 
 // [0x00465B20] sub_00465B20 (16 bytes)
 namespace lift_00465B20 {
-// @name Unknown::ReleaseOrNotifyChild
-// @class UnknownClass
+// @name ReleaseOrNotifyChild
 // @summary If the pointer stored at self+0x00 is non-null, calls its vtable slot 2 with argument 1.
 // @field UnknownClass +0x00 void* field_0x00
 void fn_00465B20(void* self) {
@@ -451,8 +452,7 @@ DWORD fn_00468A30(void* self) {
 
 // [0x00468AC0] sub_00468AC0 (16 bytes)
 namespace lift_00468AC0 {
-// @name Unknown::GetChildFieldOrZero
-// @class Unknown
+// @name GetChildFieldOrZero
 // @summary If the flag byte at +0x10 is nonzero, returns the dword at (*(this+0x14)) +0x24; otherwise returns 0.
 // @field Unknown +0x10 BYTE field_0x10
 // @field Unknown +0x14 DWORD field_0x14
@@ -468,8 +468,7 @@ DWORD fn_00468AC0(void* self) {
 
 // [0x0046FAA0] sub_0046FAA0 (16 bytes)
 namespace lift_0046FAA0 {
-// @name Unknown::NotifyChildIfPresent
-// @class Unknown
+// @name NotifyChildIfPresent
 // @summary If the child pointer at +0x00 is nonnull, calls the child's vtable slot at +0x10 (thiscall, arg 1); otherwise does nothing.
 // @field Unknown +0x00 DWORD field_0x00
 void fn_0046FAA0(void* self) {
@@ -488,11 +487,10 @@ void fn_0046FAA0(void* self) {
 
 // [0x0046FA80] sub_0046FA80 (19 bytes)
 namespace lift_0046FA80 {
-// @name sub_0046FA80
+// @name NotifyChildIfPresent
 // @summary Auto-lifted identical-shape clone of 0x0046FAA0 (Unknown::NotifyChildIfPresent).
 namespace lift_0046FAA0 {
-// @name Unknown::NotifyChildIfPresent
-// @class Unknown
+// @name NotifyChildIfPresent
 // @summary If the child pointer at +0x00 is nonnull, calls the child's vtable slot at +0x10 (thiscall, arg 1); otherwise does nothing.
 // @field Unknown +0x00 DWORD field_0x00
 void fn_0046FA80(void* self) {
@@ -512,11 +510,10 @@ void fn_0046FA80(void* self) {
 
 // [0x0046F8F0] sub_0046F8F0 (19 bytes)
 namespace lift_0046F8F0 {
-// @name sub_0046F8F0
+// @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
 namespace lift_005304A0 {
-// @name Unknown::SetByteAt1D8
-// @class Unknown
+// @name SetByteAt1D8
 // @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
@@ -535,8 +532,7 @@ void __thiscall fn_0046F8F0(Unknown* self, uint8_t value) {
 
 // [0x00468580]
 namespace lift_00468580 {
-// @name Unknown::invokeChildVfunc0
-// @class Unknown
+// @name invokeChildVfunc0
 // @summary Thiscall with no stack args. If *(this+0x00) is non-null, loads the pointer at (that+0x10), then calls vtable slot 0 of that object with this = (that+0x10) and one int argument of 1.
 // @field Unknown +0x00 void* field_0x00
 
@@ -557,10 +553,10 @@ void Unknown_invokeChildVfunc0(void* self) {
 
 // [0x0046FE10] sub_0046FE10 (25 bytes)
 namespace lift_0046FE10 {
-// @name sub_0046FE10
+// @name OglRenderer::vfunc_0
 // @summary Auto-lifted identical-shape clone of 0x00535610 (ExportDialog::vfunc_0).
 namespace lift_00535610 {
-// @name OglRenderer::vfunc_34
+// @name OglRenderer::vfunc_0
 // @class OglRenderer
 // @summary Stores a byte argument into byte +0xC4 of the object referenced by this->+0x38->+0x64.
 // @field OglRenderer +0x38 void* field_0x38
@@ -576,10 +572,10 @@ void fn_0046FE10(void* self, uint8_t value) {
 
 // [0x0046FE30] sub_0046FE30 (25 bytes)
 namespace lift_0046FE30 {
-// @name sub_0046FE30
+// @name OglRenderer::vfunc_0
 // @summary Auto-lifted identical-shape clone of 0x00535610 (ExportDialog::vfunc_0).
 namespace lift_00535610 {
-// @name OglRenderer::vfunc_34
+// @name OglRenderer::vfunc_0
 // @class OglRenderer
 // @summary Stores a byte argument into byte +0xC4 of the object referenced by this->+0x38->+0x64.
 // @field OglRenderer +0x38 void* field_0x38
@@ -616,7 +612,7 @@ namespace lift_00468730 {
 // Known callee 0x0046FE30: sub_0046FE30 (Auto-lifted identical-shape clone of 0x00535610 (ExportDialog::vfunc_0).)
 extern void __thiscall ext_0046FE30(void* self, uint8_t value);
 
-// @name forwardToLinkedIfFlagged
+// @name VirtualSlot1Thunk
 // @summary If the flag byte at +0x10 is set, forward (value) to the object at +0x14; otherwise do nothing.
 // @field field_0x10 uint8_t flag
 // @field field_0x14 void* linked
@@ -639,7 +635,6 @@ extern void ext_00433290(void* self, DWORD stackArg);
 extern void* mem_00ACDB40;
 
 // @name ForwardToChildIfFlagSet
-// @class Unknown
 // @summary Forwards one stack argument to forwardToChildAt154 on the global object when its +0x20 field is nonzero; otherwise returns (ret 4).
 // @field Unknown +0x20 DWORD field_0x20
 void fn_00465EF0(DWORD stackArg) {
@@ -656,8 +651,7 @@ void fn_00465EF0(DWORD stackArg) {
 
 // [0x0046FDA0] sub_0046FDA0 (25 bytes)
 namespace lift_0046FDA0 {
-// @name Unknown::setSubobject1E0Value
-// @class Unknown
+// @name setSubobject1E0Value
 // @summary Stores the single stack argument into field +0x1E0 of the object reached via self->+0xCC->+0x26C (thiscall, ret 4).
 // @field Unknown +0xCC void* field_0xcc
 // @field Unknown +0x26C void* field_0x26c
@@ -676,11 +670,10 @@ void fn_0046FDA0(void* self, int32_t value) {
 
 // [0x0046FDC0] sub_0046FDC0 (25 bytes)
 namespace lift_0046FDC0 {
-// @name sub_0046FDC0
+// @name setSubobject1E0Value
 // @summary Auto-lifted identical-shape clone of 0x0046FDA0 (Unknown::setSubobject1E0Value).
 namespace lift_0046FDA0 {
-// @name Unknown::setSubobject1E0Value
-// @class Unknown
+// @name setSubobject1E0Value
 // @summary Stores the single stack argument into field +0x1E0 of the object reached via self->+0xCC->+0x26C (thiscall, ret 4).
 // @field Unknown +0xCC void* field_0xcc
 // @field Unknown +0x26C void* field_0x26c
@@ -717,7 +710,7 @@ void fn_00468B10(void* self, uint32_t* out_ecx, uint32_t* out_edx, uint8_t* out_
 
 // [0x0046FBA0] sub_0046FBA0 (27 bytes)
 namespace lift_0046FBA0 {
-// @name sub_0046FBA0
+// @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
 namespace lift_00401AF0 {
 // @name FindPredecessorOfFlagged
@@ -738,8 +731,7 @@ void* fn_0046FBA0(void* arg) {
 
 // [0x0046C2A0] sub_0046C2A0 (27 bytes)
 namespace lift_0046C2A0 {
-// @name Unknown::CallSlot1B0OfChildField20
-// @class Unknown
+// @name CallSlot1B0OfChildField20
 // @summary If the object at +0x20 is non-null, calls its vtable slot +0x1B0 with (-1, -1) and returns that result; otherwise returns 0.
 // @field Unknown +0x20 void* field_0x20
 int32_t fn_0046C2A0(void* self) {
@@ -757,11 +749,10 @@ int32_t fn_0046C2A0(void* self) {
 
 // [0x0046FB80] sub_0046FB80 (28 bytes)
 namespace lift_0046FB80 {
-// @name sub_0046FB80
+// @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
 namespace lift_005AC820 {
-// @name Unknown::walkLinkUntilFlagSet_005AC820
-// @class Unknown
+// @name walkLinkUntilFlagSet
 // @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
@@ -783,7 +774,7 @@ void* fn_0046FB80(void* a) {
 
 // [0x00469C90] sub_00469C90 (30 bytes)
 namespace lift_00469C90 {
-// @name fn_00469C90 (fillDwordRangeFromSource)
+// @name fillDwordRange
 // @summary Writes the DWORD at *src into every 4-byte slot in [dst, end); no-op when dst == end.
 // (no @class: free function, no member field access)
 void fn_00469C90(uint32_t* dst, uint32_t* end, const uint32_t* src) {
@@ -826,8 +817,7 @@ void fn_00465ED0(void* self) {
 
 // [0x0046FF50] sub_0046FF50 (31 bytes)
 namespace lift_0046FF50 {
-// @name Unknown::SetValueAndForwardToChild
-// @class Unknown
+// @name SetValueAndForwardToChild
 // @summary Stores the 32-bit stack argument at this+0x174, then also stores it at this->+0xcc->+0x26c->+0x1fc.
 // @field Unknown +0xcc void* field_0xcc
 // @field Unknown +0x174 uint32_t field_0x174
@@ -848,7 +838,6 @@ extern void ext_00435B30(void* self);
 extern void* mem_00ACDB40;
 
 // @name CheckedForwardEraseTail
-// @class Unknown
 // @summary If the global object pointer is non-null and its +0x20 field is nonzero, tail-forward to sub_00435B30; otherwise return.
 // @field Unknown +0x20 int32_t field_0x20
 void fn_00465E80(void* self) {
@@ -861,7 +850,7 @@ void fn_00465E80(void* self) {
 
 // [0x00468660] sub_00468660 (7 bytes)
 namespace lift_00468660 {
-// @name sub_00468660
+// @name AVIIO::vfunc_23
 // @summary Auto-lifted identical-shape clone of 0x004023C0 (AVIIO::vfunc_23).
 namespace lift_004023C0 {
 // @name AVIIO::vfunc_23
@@ -937,8 +926,7 @@ bool sub_004646A0() {
 
 // [0x0046FE90]
 namespace lift_0046FE90 {
-// @name Unknown::RequestStopIfNotFlagged
-// @class Unknown
+// @name RequestStopIfNotFlagged
 // @summary If the byte at this+0x152 is zero, requests stop via ext_0046F930; otherwise returns without action.
 // @field Unknown +0x152 uint8_t field_0x152
 
@@ -956,8 +944,7 @@ namespace lift_004694E0 {
 // Known callee 0x004B08A0: hasBitFlag (Checks whether the bit flag corresponding to the given index is set in the object's flags field at +0x10.)
 extern bool ext_004B08A0(void* self, uint32_t index);
 
-// @name Unknown::hasBitFlagIfEnabled
-// @class Unknown
+// @name hasBitFlagIfEnabled
 // @summary Returns false if the byte at +0x10 is zero or the child pointer at +0x1C is null; otherwise forwards the bit-flag query for index to the child via hasBitFlag.
 // @field Unknown +0x10 uint8_t field_0x10
 // @field Unknown +0x1C void* field_0x1C
@@ -976,7 +963,6 @@ bool fn_004694E0(void* self, uint32_t index) {
 // [0x00463950]
 namespace lift_00463950 {
 // @name sendMessage0x1009FromField2E4
-// @class Unknown
 // @summary Sends window message 0x1009 (WM_USER+0x1009-style custom msg, wParam=0, lParam=0) to the HWND stored at this+0x2E4 via SendMessageA.
 // @field Unknown +0x2E4 void* field_0x2e4
 
@@ -998,8 +984,7 @@ namespace lift_00469180 {
 // Tail-forwards to 0x004B0820 (sub_004B0820) with a re-based self pointer.
 extern void ext_004B0820(void* self, DWORD arg);
 
-// @name Unknown::forwardToSubobject_00469180
-// @class Unknown
+// @name forwardToSubobject_00469180
 // @summary If byte at +0x10 is set, forward arg to 0x004B0820 using (this->+0x14->+0x34 + 8) as self; otherwise return.
 // @field Unknown +0x10 uint8_t field_0x10
 // @field Unknown +0x14 void* field_0x14
@@ -1017,14 +1002,13 @@ void fn_00469180(void* self, DWORD arg) {
 
 // [0x004691A0] sub_004691A0 (23 bytes)
 namespace lift_004691A0 {
-// @name sub_004691A0
+// @name forwardToSubobject
 // @summary Auto-lifted identical-shape clone of 0x00469180 (Unknown::forwardToSubobject_00469180).
 namespace lift_00469180 {
 // Tail-forwards to 0x004B0820 (sub_004B0820) with a re-based self pointer.
 extern void ext_004B01C0(void* self, DWORD arg);
 
-// @name Unknown::forwardToSubobject_00469180
-// @class Unknown
+// @name forwardToSubobject
 // @summary If byte at +0x10 is set, forward arg to 0x004B0820 using (this->+0x14->+0x34 + 8) as self; otherwise return.
 // @field Unknown +0x10 uint8_t field_0x10
 // @field Unknown +0x14 void* field_0x14

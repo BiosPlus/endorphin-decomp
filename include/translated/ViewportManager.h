@@ -10,23 +10,54 @@
 // Recovered field layout for ViewportManager:
 namespace lifted_layout {
 struct ViewportManager_Fields {
+    // +0x0   int                      field_0x00  (evidence: 0x004D0260) // CONFLICT: multiple definitions at +0x0
+    // +0x0   int32_t                  field_0x00  (evidence: 0x00540DD0, 0x00540E10) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x005519A0, 0x00552170) // CONFLICT: multiple definitions at +0x0
+    // +0x4   int                      field_0x04  (evidence: 0x004D0260) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  field_0x04  (evidence: 0x00540E10) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  field_0x04  (evidence: 0x00541C20, 0x005428E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x4
-    // +0x8   int32_t                  field_0x08  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x8
+    // +0x4   int32_t                  rectLeft  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   int32_t                  field_0x08  (evidence: 0x00540E10, 0x00541F30) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  field_0x08  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  pane0  (evidence: 0x005428E0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  rectTop  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   int32_t                  field_0x0C  (evidence: 0x00540E10) // CONFLICT: multiple definitions at +0xC
+    // +0xC   int32_t                  rectRight  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  int32_t                  field_0x10  (evidence: 0x00540E10) // CONFLICT: multiple definitions at +0x10
+    // +0x10  int32_t                  rectBottom  (evidence: 0x00540DD0) // CONFLICT: multiple definitions at +0x10
     // +0x1C  uint8_t                  field_0x1c  (evidence: 0x00541C20, 0x00541F30) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t                  pane0Flag  (evidence: 0x005428E0) // CONFLICT: multiple definitions at +0x1C
+    // +0x30  float[3]                 field_0x30  (evidence: 0x005484E0)
+    // +0x3C  float[3]                 field_0x3c  (evidence: 0x005484E0)
+    // +0x44  float                    field_0x44  (evidence: 0x005484E0) // CONFLICT: multiple definitions at +0x44
     // +0x44  int32_t                  field_0x44  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x44
     // +0x44  uint8_t                  field_0x44  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0x44
     // +0x44  uint8_t                  pane1  (evidence: 0x005428E0) // CONFLICT: multiple definitions at +0x44
+    // +0x48  float                    field_0x48  (evidence: 0x005484E0)
+    // +0x4C  float                    field_0x4c  (evidence: 0x005484E0)
+    // +0x50  float                    field_0x50  (evidence: 0x005484E0)
+    // +0x54  float                    field_0x54  (evidence: 0x005484E0)
+    // +0x58  float                    field_0x58  (evidence: 0x005484E0) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint8_t                  field_0x58  (evidence: 0x00541C20, 0x00541F30) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint8_t                  pane1Flag  (evidence: 0x005428E0) // CONFLICT: multiple definitions at +0x58
+    // +0x5C  float                    field_0x5c  (evidence: 0x005484E0)
+    // +0x60  float                    field_0x60  (evidence: 0x005484E0)
+    // +0x64  float                    field_0x64  (evidence: 0x005484E0)
+    // +0x68  float[14]                field_0x68  (evidence: 0x005484E0)
+    // +0x80  float                    field_0x80  (evidence: 0x00548790) // CONFLICT: multiple definitions at +0x80
     // +0x80  int32_t                  field_0x80  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint8_t                  field_0x80  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint8_t                  pane2  (evidence: 0x005428E0) // CONFLICT: multiple definitions at +0x80
+    // +0x84  float                    field_0x84  (evidence: 0x00548790)
+    // +0x88  float                    field_0x88  (evidence: 0x00548790)
+    // +0x8C  float                    field_0x8c  (evidence: 0x00548790)
+    // +0x90  float                    field_0x90  (evidence: 0x00548790)
+    // +0x94  float                    field_0x94  (evidence: 0x00548790) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint8_t                  field_0x94  (evidence: 0x00541C20, 0x00541F30) // CONFLICT: multiple definitions at +0x94
     // +0x94  uint8_t                  pane2Flag  (evidence: 0x005428E0) // CONFLICT: multiple definitions at +0x94
+    // +0x98  float                    field_0x98  (evidence: 0x00548790)
+    // +0x9C  float                    field_0x9c  (evidence: 0x00548790)
     // +0xBC  int32_t                  field_0xbc  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  uint8_t                  field_0xbc  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  uint8_t                  pane3  (evidence: 0x005428E0) // CONFLICT: multiple definitions at +0xBC
@@ -34,6 +65,7 @@ struct ViewportManager_Fields {
     // +0xD0  uint8_t                  pane3Flag  (evidence: 0x005428E0) // CONFLICT: multiple definitions at +0xD0
     // +0xF8  DWORD                    field_0xf8  (evidence: 0x00541220, 0x00541F30) // CONFLICT: multiple definitions at +0xF8
     // +0xF8  uint32_t                 field_0xf8  (evidence: 0x00541C20, 0x005428E0) // CONFLICT: multiple definitions at +0xF8
+    // +0xF8  uint8_t                  field_0xf8  (evidence: 0x005519A0) // CONFLICT: multiple definitions at +0xF8
     // +0xFC  DWORD                    field_0xfc  (evidence: 0x00541220)
     // +0x100 uint32_t                 field_0x100  (evidence: 0x00541C20) // CONFLICT: multiple definitions at +0x100
     // +0x100 void*                    field_0x100  (evidence: 0x00541F30) // CONFLICT: multiple definitions at +0x100

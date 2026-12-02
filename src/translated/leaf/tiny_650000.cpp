@@ -26,14 +26,16 @@ extern "C" int mem_0093BF24;
 #include <cstdint>
 
 // [0x0065C660] sub_0065C660 (7 bytes)
-// @name sub_0065C660
+// @name LoadableFromXMLBase::initVtable
+// @class LoadableFromXMLBase
 // @summary Stores address of mem_00928E8C into field at offset +0x0.
 extern "C" void __fastcall fn_0065C660(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00928E8C;
 }
 
 // [0x0065C7F0] sub_0065C7F0 (11 bytes)
-// @name sub_0065C7F0
+// @name InvalidXMLException::~InvalidXMLException
+// @class InvalidXMLException
 // @summary Destructor tail-call: restores vtable mem_009849C8 and tail-calls base destructor sub_00401BB0.
 extern "C" void __fastcall fn_0065C7F0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009849C8;
@@ -41,7 +43,8 @@ extern "C" void __fastcall fn_0065C7F0(void* self) {
 }
 
 // [0x0065F440] sub_0065F440 (7 bytes)
-// @name sub_0065F440
+// @name SymbolSource::initVtable
+// @class SymbolSource
 // @summary Stores address of mem_0093BF24 into field at offset +0x0.
 extern "C" void __fastcall fn_0065F440(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0093BF24;
@@ -80,7 +83,6 @@ void fn_0065BD80(void* self) {
 // [0x0065C320] sub_0065C320 (23 bytes)
 namespace lift_0065C320 {
 // @name CopyBlock64FromOffset0x0C
-// @class Unknown
 // @summary Copies 64 bytes (16 dwords) from self+0x0C into the caller-supplied destination buffer (thiscall, 1 stack arg, ret 4).
 // @field Unknown +0x0C uint32_t[16] field_0x0C
 void fn_0065C320(void* self, void* dst) {
@@ -91,7 +93,8 @@ void fn_0065C320(void* self, void* dst) {
 
 // [0x0065F280] sub_0065F280 (24 bytes)
 namespace lift_0065F280 {
-// @name CopyDwords16FromIndirectSrcToIndirectDst
+// @name CriticalSectionLock::adjustThisAndCall
+// @class CriticalSectionLock
 // @summary Copies 16 DWORDs (64 bytes) from *src into *dst; dst comes in ECX, src is the single stack argument (ret 4).
 void fn_0065F280(void** dst_holder, const void* const* src_holder) {
     // Original: mov eax,ecx; ecx=[esp+8]; esi=[ecx]; edi=[eax]; ecx=16; rep movsd
@@ -102,11 +105,10 @@ void fn_0065F280(void** dst_holder, const void* const* src_holder) {
 
 // [0x0065B120] sub_0065B120 (28 bytes)
 namespace lift_0065B120 {
-// @name sub_0065B120
+// @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
 namespace lift_005AC820 {
-// @name Unknown::walkLinkUntilFlagSet_005AC820
-// @class Unknown
+// @name walkLinkUntilFlagSet
 // @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
@@ -154,10 +156,10 @@ void __thiscall fn_0065D0A0(void* ecx, FLOAT value) {
 
 // [0x0065A8B0] sub_0065A8B0 (9 bytes)
 namespace lift_0065A8B0 {
-// @name sub_0065A8B0
+// @name setVtable
 // @summary Auto-lifted identical-shape clone of 0x00661980 (setVtable_0093BFB4).
 namespace lift_00661980 {
-// @name setVtable_0093BFB4
+// @name setVtable
 // @summary Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).
 // @field Unknown +0x00 uint32_t field_0x00
 

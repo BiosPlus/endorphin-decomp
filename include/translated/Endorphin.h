@@ -8,6 +8,15 @@
 // Recovered field layout for Endorphin:
 namespace lifted_layout {
 struct Endorphin_Fields {
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00504640)
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x00504800)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00504640)
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x00504640)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x00504640)
+    // +0x14  uint8_t                  field_0x14  (evidence: 0x00504800)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x00504640)
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00504640)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x00504640)
     // +0x568 void*                    field_0x568  (evidence: 0x005A2F70)
     // +0x5E0 void*                    field_0x5e0  (evidence: 0x005A2F30, 0x005A4AE0)
     // +0x5E4 void*                    field_0x5e4  (evidence: 0x005A4220, 0x005A4AE0)

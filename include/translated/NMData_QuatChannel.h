@@ -10,6 +10,7 @@
 // Recovered field layout for NMData::QuatChannel:
 namespace lifted_layout {
 struct NMData_QuatChannel_Fields {
+    // +0x0   DWORD                    field_0x00  (evidence: 0x0051AA00)
     // +0x4   void*                    field_0x04  (evidence: 0x0051A130)
     // +0x30  uint32_t                 field_0x30  (evidence: 0x0051ADC0, 0x0051C7A0, 0x0051C7C0) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint32_t                 keyBegin  (evidence: 0x0051C3E0) // CONFLICT: multiple definitions at +0x30

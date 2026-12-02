@@ -12,5 +12,6 @@ struct SceneWriter_Fields {
     // +0xAC  void*                    writerObj  (evidence: 0x0072FB20) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    writerWrapper  (evidence: 0x0072F230) // CONFLICT: multiple definitions at +0xAC
     // +0xB4  void*                    sceneConfig  (evidence: 0x0072F230)
+    // +0x1B8 int32_t[6]               field_0x1B8  (evidence: 0x0072CED0)
 };
 } // namespace lifted_layout

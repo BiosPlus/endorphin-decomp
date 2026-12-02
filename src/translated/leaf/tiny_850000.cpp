@@ -5,28 +5,28 @@ extern "C" void ext_00868180(void);
 #include <cstring>
 
 // [0x0085DA80] sub_0085DA80 (16 bytes)
-// @name sub_0085DA80
+// @name noop
 // @summary Empty function (returns immediately).
 extern "C" void __cdecl fn_0085DA80(void) {
     return;
 }
 
 // [0x0085DE10] sub_0085DE10 (16 bytes)
-// @name sub_0085DE10
+// @name thunk_initDynamicModule
 // @summary Pure jump thunk forwarding to sub_00868180.
 extern "C" void fn_0085DE10(void) {
     ext_00868180();
 }
 
 // [0x0085E210] sub_0085E210 (16 bytes)
-// @name sub_0085E210
+// @name noop
 // @summary Empty function (returns immediately).
 extern "C" void __cdecl fn_0085E210(void) {
     return;
 }
 
 // [0x0085F730] sub_0085F730 (16 bytes)
-// @name sub_0085F730
+// @name noop
 // @summary Empty function (returns immediately).
 extern "C" void __cdecl fn_0085F730(void) {
     return;
@@ -58,7 +58,7 @@ uint8_t ToUpperAscii(uint8_t ch) {
 
 // [0x00856FE0]
 namespace lift_00856FE0 {
-// @name sub_00856FE0
+// @name copyUint32AndReturnZero
 // @summary Copies a 32-bit value from a source pointer to a destination pointer and returns 0.
 // @field stack +0x04 ptr dst (first argument, written through)
 // @field stack +0x08 ptr src (second argument, read through)
@@ -72,7 +72,7 @@ uint32_t sub_00856FE0(uint32_t* dst, const uint32_t* src) {
 
 // [0x00859D30]
 namespace lift_00859D30 {
-// @name sub_00859D30
+// @name resolveIndirectField04
 // @summary Follows an indirection when flag 0x4 is set at +0x14, then returns the pointer at +0x4.
 // @field Unknown +0x00 ptr field_0x00
 // @field Unknown +0x04 ptr field_0x04
@@ -229,7 +229,7 @@ void fn_00852427(void* esi) {
 
 // [0x008596E0] sub_008596E0 (16 bytes)
 namespace lift_008596E0 {
-// @name sub_008596E0
+// @name AllocGlobalMemory
 // @summary Auto-lifted identical-shape clone of 0x0079AF40 (AllocGlobalMemory).
 namespace lift_0079AF40 {
 // IAT slot for KERNEL32!GlobalAlloc. The slot holds the resolved function address at runtime.

@@ -10,11 +10,18 @@
 // Recovered field layout for NMData::FluidObjectData:
 namespace lifted_layout {
 struct NMData_FluidObjectData_Fields {
-    // +0x0   void**                   vptr  (evidence: 0x004801F0, 0x00480220, 0x00480250, 0x0048DF90, 0x0048DFC0, 0x0048E0F0, 0x004A96B0, 0x004AFDE0, 0x004B00E0, 0x005AC640, 0x005AC6B0, 0x005AC720, 0x005AC750, 0x005AC7C0, 0x005AC7F0, 0x005C3270, 0x0065F5E0, 0x0065F790, 0x0065F7C0)
+    // +0x0   void**                   vptr  (evidence: 0x004801F0, 0x00480220, 0x00480250, 0x0048DF90, 0x0048DFC0, 0x0048E0F0, 0x004A96B0, 0x004AFDE0, 0x004B00E0, 0x005AC640, 0x005AC6B0, 0x005AC720, 0x005AC750, 0x005AC7C0, 0x005AC7F0, 0x005C3270, 0x0065F5E0, 0x0065F790, 0x0065F7C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x005CC5C0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x005CC5C0)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x005CC5C0)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x005CC5C0)
     // +0x14  std::string              field_0x14  (evidence: 0x005C32E0)
     // +0x74  uint32_t                 field_0x74  (evidence: 0x005CCF60)
     // +0x78  uint32_t                 field_0x78  (evidence: 0x005CCF60)
-    // +0x158 void*                    field_0x158  (evidence: 0x005C4520, 0x005CC490, 0x005CC6C0, 0x005CCF60)
+    // +0x150 uint32_t                 field_0x150  (evidence: 0x005CC5C0)
+    // +0x154 uint32_t                 field_0x154  (evidence: 0x005CC5C0)
+    // +0x158 uint32_t                 field_0x158  (evidence: 0x005CC5C0) // CONFLICT: multiple definitions at +0x158
+    // +0x158 void*                    field_0x158  (evidence: 0x005C4520, 0x005CC490, 0x005CC6C0, 0x005CCF60) // CONFLICT: multiple definitions at +0x158
     // +0x15C void*                    field_0x15c  (evidence: 0x005C4520, 0x005C46F0)
     // +0x160 uint8_t                  field_0x160  (evidence: 0x005C4520, 0x005C46F0)
     // +0x17C std::string              field_0x17c  (evidence: 0x005C44A0, 0x005C4520, 0x005C46F0)

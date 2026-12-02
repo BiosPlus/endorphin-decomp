@@ -10,6 +10,8 @@
 // Recovered field layout for GWCHotKeyPropertiesFactory:
 namespace lifted_layout {
 struct GWCHotKeyPropertiesFactory_Fields {
-    // +0x0   void**                   vtable  (evidence: 0x006B1840)
+    // +0x0   uint32_t                 vftable  (evidence: 0x006B1830) // CONFLICT: multiple definitions at +0x0
+    // +0x0   DWORD                    vtable  (evidence: 0x006B3C90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x006B1840) // CONFLICT: multiple definitions at +0x0
 };
 } // namespace lifted_layout

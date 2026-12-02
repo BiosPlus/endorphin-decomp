@@ -10,6 +10,13 @@
 // Recovered field layout for NMData::TopLevelState:
 namespace lifted_layout {
 struct NMData_TopLevelState_Fields {
+    // +0x0   DWORD                    vftable  (evidence: 0x006828F0)
+    // +0x4   DWORD                    field_0x04  (evidence: 0x006828F0)
+    // +0x8   void*                    treeHead  (evidence: 0x006828F0)
+    // +0xC   DWORD                    treeSize  (evidence: 0x006828F0)
+    // +0x10  void*                    stringVector  (evidence: 0x006828F0)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x006826D0)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x006826D0)
     // +0x14C uint8_t                  field_0x14C  (evidence: 0x004EBD50) // CONFLICT: multiple definitions at +0x14C
     // +0x14C uint8_t field_0x14C (address only, not read or written here)  (evidence: 0x004EBE10) // CONFLICT: multiple definitions at +0x14C
 };

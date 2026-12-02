@@ -12,10 +12,15 @@ namespace lifted_layout {
 struct NullRelationship_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x00535610, 0x00545B80, 0x005FF1C0, 0x00645A80) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x00646220) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable_0x00  (evidence: 0x006461B0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   void*                    vtable_0x04  (evidence: 0x006461B0)
+    // +0x8   void*                    vtable_0x08  (evidence: 0x006461B0)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00645730, 0x00645880, 0x00645940)
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00645730, 0x00645880, 0x00645940)
-    // +0x68  uint32_t                 field_0x68  (evidence: 0x00645570, 0x00645A80) // CONFLICT: multiple definitions at +0x68
+    // +0x64  uint8_t                  field_0x64  (evidence: 0x006461B0)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x00645570, 0x00645A80, 0x006461B0) // CONFLICT: multiple definitions at +0x68
     // +0x68  void*                    field_0x68  (evidence: 0x00645AD0) // CONFLICT: multiple definitions at +0x68
+    // +0x6C  uint8_t[0x40]            field_0x6C  (evidence: 0x006461B0) // CONFLICT: multiple definitions at +0x6C
     // +0x6C  float[16]                field_0x6c  (evidence: 0x00645AD0) // CONFLICT: multiple definitions at +0x6C
     // +0x6C  uint32_t                 field_0x6c[16]  (evidence: 0x00645570) // CONFLICT: multiple definitions at +0x6C
 };

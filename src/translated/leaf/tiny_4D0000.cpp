@@ -2,7 +2,7 @@
 #include "lift_compat.h"
 
 // [0x004D0AE0] sub_004D0AE0 (13 bytes)
-// @name sub_004D0AE0
+// @name setField_0x194
 // @summary Setter storing float argument into field at offset +0x194.
 extern "C" void __fastcall fn_004D0AE0(void* self, int edx_unused, float value) {
     (void)edx_unused;
@@ -10,7 +10,7 @@ extern "C" void __fastcall fn_004D0AE0(void* self, int edx_unused, float value) 
 }
 
 // [0x004DDE80] sub_004DDE80 (13 bytes)
-// @name sub_004DDE80
+// @name setField_0x998
 // @summary Setter storing float argument into field at offset +0x998.
 extern "C" void __fastcall fn_004DDE80(void* self, int edx_unused, float value) {
     (void)edx_unused;
@@ -18,7 +18,7 @@ extern "C" void __fastcall fn_004DDE80(void* self, int edx_unused, float value) 
 }
 
 // [0x004DDE90] sub_004DDE90 (13 bytes)
-// @name sub_004DDE90
+// @name setField_0x994
 // @summary Setter storing float argument into field at offset +0x994.
 extern "C" void __fastcall fn_004DDE90(void* self, int edx_unused, float value) {
     (void)edx_unused;
@@ -38,7 +38,7 @@ void sub_004DDE00() {
 
 // [0x004DE160]
 namespace lift_004DE160 {
-// @name sub_004DE160
+// @name computeField15cMinus9a0Plus1
 // @summary Returns (this->field_0x15c - this->field_0x9a0) + 1 as a 32-bit signed value.
 // @field self +0x15C int32_t field_0x15c
 // @field self +0x9A0 int32_t field_0x9a0
@@ -54,7 +54,6 @@ int32_t sub_004DE160(void* self) {
 // [0x004D0B60] sub_004D0B60 (21 bytes)
 namespace lift_004D0B60 {
 // @name GetTableEntry28Address
-// @class (none)
 // @summary Returns the address of entry `index` in a 28-byte-stride table based at 0x00AE5C10 (0xAE5C10 + index * 28).
 void* fn_004D0B60(uint32_t index) {
     constexpr uintptr_t kTableBase = 0x00AE5C10u;
@@ -64,8 +63,7 @@ void* fn_004D0B60(uint32_t index) {
 
 // [0x004D0AF0] sub_004D0AF0 (23 bytes)
 namespace lift_004D0AF0 {
-// @name Unknown::IndexedTableAddress
-// @class Unknown
+// @name IndexedTableAddress
 // @summary Returns 0xAE5C68 + 28 * self->field_0x190 (address of a 28-byte entry in a global table).
 // @field Unknown +0x190 DWORD field_0x190
 extern DWORD __fastcall fn_004D0AF0(void* self) {

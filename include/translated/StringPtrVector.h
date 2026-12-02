@@ -9,7 +9,8 @@
 namespace lifted_layout {
 struct StringPtrVector_Fields {
     // +0x4   uint32_t                 begin  (evidence: 0x004BBC90)
-    // +0x8   uint32_t                 end  (evidence: 0x004BBC90)
+    // +0x8   uint32_t                 end  (evidence: 0x004BBC90) // CONFLICT: multiple definitions at +0x8
+    // +0x8   DWORD                    field_0x08  (evidence: 0x004BA060) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 capacity  (evidence: 0x004BBC90)
 };
 } // namespace lifted_layout

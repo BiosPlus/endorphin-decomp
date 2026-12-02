@@ -13,7 +13,7 @@ extern "C" void* __cdecl fn_0080EFC0(void) {
 
 // [0x00803980] sub_00803980 (13 bytes)
 namespace lift_00803980 {
-// @name fn_00803980 (returns **a - *b)
+// @name diffDerefInt32
 // @summary Returns the int32 value behind a double pointer (arg0) minus the int32 value behind a pointer (arg1).
 // (free function; no class, so no @class or @field entries)
 int32_t fn_00803980(int32_t** a, const int32_t* b) {
@@ -36,7 +36,7 @@ DWORD fn_0080A690(DWORD value) {
 
 // [0x0080FBB0]
 namespace lift_0080FBB0 {
-// @name sub_0080FBB0_getField08
+// @name getField08
 // @summary Returns the 32-bit value at +0x08 of the object pointer passed as the single stack argument.
 // @field <Unknown> +0x08 uint32_t field_0x08
 

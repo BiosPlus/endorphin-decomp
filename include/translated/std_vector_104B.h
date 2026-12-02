@@ -8,7 +8,10 @@
 // Recovered field layout for std_vector_104B:
 namespace lifted_layout {
 struct std_vector_104B_Fields {
-    // +0x4   uint32_t                 _Myfirst  (evidence: 0x0054F6F0)
-    // +0x8   uint32_t                 _Mylast  (evidence: 0x0054F6F0)
+    // +0x4   uint32_t                 _Myfirst  (evidence: 0x0054F6F0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::uint8_t*            begin  (evidence: 0x0054F420) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 _Mylast  (evidence: 0x0054F6F0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   std::uint8_t*            end  (evidence: 0x0054F420) // CONFLICT: multiple definitions at +0x8
+    // +0xC   std::uint8_t*            capEnd  (evidence: 0x0054F420)
 };
 } // namespace lifted_layout

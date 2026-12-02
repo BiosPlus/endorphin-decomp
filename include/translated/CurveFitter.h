@@ -9,6 +9,8 @@
 namespace lifted_layout {
 struct CurveFitter_Fields {
     // +0x0   void**                   vtable  (evidence: 0x007AB920)
+    // +0x48  int32_t                  field_0x48  (evidence: 0x006CADF0)
+    // +0x4C  int32_t                  field_0x4c  (evidence: 0x006CADF0)
     // +0x78  double                   tolerance  (evidence: 0x007AB920)
     // +0x80  int32_t                  depth  (evidence: 0x007AB920) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint32_t                 field_0x80  (evidence: 0x007AB760) // CONFLICT: multiple definitions at +0x80

@@ -51,21 +51,21 @@ extern "C" int mem_00AA8788;
 #include <cstdint>
 
 // [0x00700500] sub_00700500 (6 bytes)
-// @name sub_00700500
+// @name getGlobal_00B5E5D0
 // @summary Returns global int32 value from mem_00B5E5D0.
 extern "C" int32_t __cdecl fn_00700500(void) {
     return mem_00B5E5D0;
 }
 
 // [0x00700510] sub_00700510 (6 bytes)
-// @name sub_00700510
+// @name getGlobalPtr_00B5E5C8
 // @summary Returns address of global mem_00B5E5C8.
 extern "C" void* __cdecl fn_00700510(void) {
     return &mem_00B5E5C8;
 }
 
 // [0x00700590] sub_00700590 (30 bytes)
-// @name sub_00700590
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_007005B0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00700590(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -77,7 +77,7 @@ extern "C" void* __fastcall fn_00700590(void* self, int edx_unused, unsigned int
 }
 
 // [0x00700820] sub_00700820 (30 bytes)
-// @name sub_00700820
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00700840 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00700820(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -89,21 +89,21 @@ extern "C" void* __fastcall fn_00700820(void* self, int edx_unused, unsigned int
 }
 
 // [0x007019D0] sub_007019D0 (6 bytes)
-// @name sub_007019D0
+// @name getGlobal_00B5E768
 // @summary Returns global int32 value from mem_00B5E768.
 extern "C" int32_t __cdecl fn_007019D0(void) {
     return mem_00B5E768;
 }
 
 // [0x007019E0] sub_007019E0 (6 bytes)
-// @name sub_007019E0
+// @name getGlobalPtr_00B5E760
 // @summary Returns address of global mem_00B5E760.
 extern "C" void* __cdecl fn_007019E0(void) {
     return &mem_00B5E760;
 }
 
 // [0x00701BE0] sub_00701BE0 (30 bytes)
-// @name sub_00701BE0
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00701C10 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00701BE0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -115,14 +115,15 @@ extern "C" void* __fastcall fn_00701BE0(void* self, int edx_unused, unsigned int
 }
 
 // [0x00701C00] sub_00701C00 (16 bytes)
-// @name sub_00701C00
+// @name Node::thunk_~Node_00711220
+// @class Node
 // @summary Pure jump thunk forwarding to sub_00711220.
 extern "C" void fn_00701C00(void) {
     ext_00711220();
 }
 
 // [0x00702110] sub_00702110 (30 bytes)
-// @name sub_00702110
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00702130 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00702110(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -134,28 +135,28 @@ extern "C" void* __fastcall fn_00702110(void* self, int edx_unused, unsigned int
 }
 
 // [0x007021F0] sub_007021F0 (16 bytes)
-// @name sub_007021F0
+// @name getGlobal_00B5E75C
 // @summary Returns global int32 value from mem_00B5E75C.
 extern "C" int32_t __cdecl fn_007021F0(void) {
     return mem_00B5E75C;
 }
 
 // [0x00702200] sub_00702200 (16 bytes)
-// @name sub_00702200
+// @name thisAdjustor_0x114_getField_0x0
 // @summary This-adjustor thunk: adjusts `this` by +0x114 and tail-calls sub_006E7460.
 extern "C" void __fastcall fn_00702200(void* self) {
     ext_006E7460(static_cast<char*>(self) + 0x114);
 }
 
 // [0x00702210] sub_00702210 (16 bytes)
-// @name sub_00702210
+// @name thisAdjustor_0x160_getField_0x0
 // @summary This-adjustor thunk: adjusts `this` by +0x160 and tail-calls sub_006E7460.
 extern "C" void __fastcall fn_00702210(void* self) {
     ext_006E7460(static_cast<char*>(self) + 0x160);
 }
 
 // [0x00702410] sub_00702410 (16 bytes)
-// @name sub_00702410
+// @name setField_0x108
 // @summary Setter storing int32_t argument into field at offset +0x108.
 extern "C" void __fastcall fn_00702410(void* self, int edx_unused, int32_t value) {
     (void)edx_unused;
@@ -163,105 +164,106 @@ extern "C" void __fastcall fn_00702410(void* self, int edx_unused, int32_t value
 }
 
 // [0x00702420] sub_00702420 (16 bytes)
-// @name sub_00702420
+// @name getField_0x108
 // @summary Getter returning int32_t field at offset +0x108.
 extern "C" int32_t __fastcall fn_00702420(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x108));
 }
 
 // [0x00702460] sub_00702460 (16 bytes)
-// @name sub_00702460
+// @name getField_0xF8
 // @summary Getter returning int32_t field at offset +0xF8.
 extern "C" int32_t __fastcall fn_00702460(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0xF8));
 }
 
 // [0x00702470] sub_00702470 (16 bytes)
-// @name sub_00702470
+// @name getField_0xFC
 // @summary Getter returning int32_t field at offset +0xFC.
 extern "C" int32_t __fastcall fn_00702470(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0xFC));
 }
 
 // [0x00702480] sub_00702480 (16 bytes)
-// @name sub_00702480
+// @name getField_0x100
 // @summary Getter returning int32_t field at offset +0x100.
 extern "C" int32_t __fastcall fn_00702480(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x100));
 }
 
 // [0x00702490] sub_00702490 (16 bytes)
-// @name sub_00702490
+// @name getField_0x104
 // @summary Getter returning int32_t field at offset +0x104.
 extern "C" int32_t __fastcall fn_00702490(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x104));
 }
 
 // [0x007025B0] sub_007025B0 (16 bytes)
-// @name sub_007025B0
+// @name getField_0x10C
 // @summary Getter returning int32_t field at offset +0x10C.
 extern "C" int32_t __fastcall fn_007025B0(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x10C));
 }
 
 // [0x00703B50] sub_00703B50 (16 bytes)
-// @name sub_00703B50
+// @name getSubobject_0x1AC
 // @summary Returns pointer to subobject/field at offset +0x1AC.
 extern "C" void* __fastcall fn_00703B50(void* self) {
     return static_cast<char*>(self) + 0x1AC;
 }
 
 // [0x00703BA0] sub_00703BA0 (16 bytes)
-// @name sub_00703BA0
+// @name getSubobject_0x258
 // @summary Returns pointer to subobject/field at offset +0x258.
 extern "C" void* __fastcall fn_00703BA0(void* self) {
     return static_cast<char*>(self) + 0x258;
 }
 
 // [0x00703BD0] sub_00703BD0 (16 bytes)
-// @name sub_00703BD0
+// @name getSubobject_0x248
 // @summary Returns pointer to subobject/field at offset +0x248.
 extern "C" void* __fastcall fn_00703BD0(void* self) {
     return static_cast<char*>(self) + 0x248;
 }
 
 // [0x007045E0] sub_007045E0 (6 bytes)
-// @name sub_007045E0
+// @name getGlobal_00B5E9B8
 // @summary Returns global int32 value from mem_00B5E9B8.
 extern "C" int32_t __cdecl fn_007045E0(void) {
     return mem_00B5E9B8;
 }
 
 // [0x007045F0] sub_007045F0 (6 bytes)
-// @name sub_007045F0
+// @name getGlobal_00B5E9B0
 // @summary Returns global int32 value from mem_00B5E9B0.
 extern "C" int32_t __cdecl fn_007045F0(void) {
     return mem_00B5E9B0;
 }
 
 // [0x00704600] sub_00704600 (6 bytes)
-// @name sub_00704600
+// @name getGlobalPtr_00B5E9A8
 // @summary Returns address of global mem_00B5E9A8.
 extern "C" void* __cdecl fn_00704600(void) {
     return &mem_00B5E9A8;
 }
 
 // [0x00704610] sub_00704610 (6 bytes)
-// @name sub_00704610
+// @name getGlobal_00AABD2C
 // @summary Returns global int32 value from mem_00AABD2C.
 extern "C" int32_t __cdecl fn_00704610(void) {
     return mem_00AABD2C;
 }
 
 // [0x00704620] sub_00704620 (6 bytes)
-// @name sub_00704620
+// @name getGlobal_00AABD28
 // @summary Returns global int32 value from mem_00AABD28.
 extern "C" int32_t __cdecl fn_00704620(void) {
     return mem_00AABD28;
 }
 
 // [0x00704760] sub_00704760 (30 bytes)
-// @name sub_00704760
+// @name Node::scalarDeletingDestructor
+// @class Node
 // @summary MSVC scalar deleting destructor: calls sub_00704780 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00704760(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -273,7 +275,7 @@ extern "C" void* __fastcall fn_00704760(void* self, int edx_unused, unsigned int
 }
 
 // [0x00704CE0] sub_00704CE0 (30 bytes)
-// @name sub_00704CE0
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00704D00 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00704CE0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -285,28 +287,29 @@ extern "C" void* __fastcall fn_00704CE0(void* self, int edx_unused, unsigned int
 }
 
 // [0x00705400] sub_00705400 (6 bytes)
-// @name sub_00705400
+// @name getGlobal_00B5EB78
 // @summary Returns global int32 value from mem_00B5EB78.
 extern "C" int32_t __cdecl fn_00705400(void) {
     return mem_00B5EB78;
 }
 
 // [0x00705410] sub_00705410 (6 bytes)
-// @name sub_00705410
+// @name getGlobal_00B5EB58
 // @summary Returns global int32 value from mem_00B5EB58.
 extern "C" int32_t __cdecl fn_00705410(void) {
     return mem_00B5EB58;
 }
 
 // [0x00705420] sub_00705420 (6 bytes)
-// @name sub_00705420
+// @name getGlobalPtr_00B5EB50
 // @summary Returns address of global mem_00B5EB50.
 extern "C" void* __cdecl fn_00705420(void) {
     return &mem_00B5EB50;
 }
 
 // [0x00705430] sub_00705430 (30 bytes)
-// @name sub_00705430
+// @name Node::scalarDeletingDestructor
+// @class Node
 // @summary MSVC scalar deleting destructor: calls sub_00705450 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00705430(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -318,35 +321,35 @@ extern "C" void* __fastcall fn_00705430(void* self, int edx_unused, unsigned int
 }
 
 // [0x007057C0] sub_007057C0 (16 bytes)
-// @name sub_007057C0
+// @name returnZero
 // @summary Returns constant 0.
 extern "C" int32_t __stdcall fn_007057C0(int a1, int a2, int a3) {
     return 0;
 }
 
 // [0x0070AB10] sub_0070AB10 (6 bytes)
-// @name sub_0070AB10
+// @name getGlobal_00B5EBA0
 // @summary Returns global int32 value from mem_00B5EBA0.
 extern "C" int32_t __cdecl fn_0070AB10(void) {
     return mem_00B5EBA0;
 }
 
 // [0x0070AB20] sub_0070AB20 (6 bytes)
-// @name sub_0070AB20
+// @name getGlobal_00B5EBB0
 // @summary Returns global int32 value from mem_00B5EBB0.
 extern "C" int32_t __cdecl fn_0070AB20(void) {
     return mem_00B5EBB0;
 }
 
 // [0x0070AB30] sub_0070AB30 (6 bytes)
-// @name sub_0070AB30
+// @name getGlobalPtr_00B5EBA8
 // @summary Returns address of global mem_00B5EBA8.
 extern "C" void* __cdecl fn_0070AB30(void) {
     return &mem_00B5EBA8;
 }
 
 // [0x0070ADD0] sub_0070ADD0 (30 bytes)
-// @name sub_0070ADD0
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_0070ADF0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0070ADD0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -358,14 +361,14 @@ extern "C" void* __fastcall fn_0070ADD0(void* self, int edx_unused, unsigned int
 }
 
 // [0x0070AF50] sub_0070AF50 (16 bytes)
-// @name sub_0070AF50
+// @name getField_0x4F8
 // @summary Getter returning int32_t field at offset +0x4F8.
 extern "C" int32_t __fastcall fn_0070AF50(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x4F8));
 }
 
 // [0x0070B020] sub_0070B020 (30 bytes)
-// @name sub_0070B020
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_0070B040 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0070B020(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -377,7 +380,7 @@ extern "C" void* __fastcall fn_0070B020(void* self, int edx_unused, unsigned int
 }
 
 // [0x0070BFF0] sub_0070BFF0 (16 bytes)
-// @name sub_0070BFF0
+// @name setField_0x198
 // @summary Setter storing uint8_t argument into field at offset +0x198.
 extern "C" void __fastcall fn_0070BFF0(void* self, int edx_unused, uint8_t value) {
     (void)edx_unused;
@@ -385,28 +388,30 @@ extern "C" void __fastcall fn_0070BFF0(void* self, int edx_unused, uint8_t value
 }
 
 // [0x0070C000] sub_0070C000 (16 bytes)
-// @name sub_0070C000
+// @name getField_0x198
 // @summary Getter returning uint8_t field at offset +0x198.
 extern "C" uint8_t __fastcall fn_0070C000(void* self) {
     return static_cast<uint8_t>(lift_field<uint8_t>(self, 0x198));
 }
 
 // [0x0070C370] sub_0070C370 (16 bytes)
-// @name sub_0070C370
+// @name FbxImporter::thunk_GetFloatAtChainedValue
+// @class FbxImporter
 // @summary Pure jump thunk forwarding to sub_0070BE80.
 extern "C" void fn_0070C370(void) {
     ext_0070BE80();
 }
 
 // [0x0070C3A0] sub_0070C3A0 (16 bytes)
-// @name sub_0070C3A0
+// @name thunk_getNormalizedValueClamped
 // @summary Pure jump thunk forwarding to sub_0070BF00.
 extern "C" void fn_0070C3A0(void) {
     ext_0070BF00();
 }
 
 // [0x0070CD10] sub_0070CD10 (30 bytes)
-// @name sub_0070CD10
+// @name ObjectBase::scalarDeletingDestructor
+// @class ObjectBase
 // @summary MSVC scalar deleting destructor: calls sub_0070CD30 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0070CD10(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -418,28 +423,28 @@ extern "C" void* __fastcall fn_0070CD10(void* self, int edx_unused, unsigned int
 }
 
 // [0x0070CEF0] sub_0070CEF0 (16 bytes)
-// @name sub_0070CEF0
+// @name thisAdjustor_0x40_ResetAndFreeBuffer156
 // @summary This-adjustor thunk: adjusts `this` by +0x40 and tail-calls sub_006D2250.
 extern "C" void __fastcall fn_0070CEF0(void* self) {
     ext_006D2250(static_cast<char*>(self) + 0x40);
 }
 
 // [0x0070CF00] sub_0070CF00 (16 bytes)
-// @name sub_0070CF00
+// @name getField_0x58
 // @summary Getter returning int32_t field at offset +0x58.
 extern "C" int32_t __fastcall fn_0070CF00(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x58));
 }
 
 // [0x0070E380] sub_0070E380 (16 bytes)
-// @name sub_0070E380
+// @name thisAdjustor_0xD0
 // @summary This-adjustor thunk: adjusts `this` by +0xD0 and tail-calls sub_00714580.
 extern "C" void __fastcall fn_0070E380(void* self) {
     ext_00714580(static_cast<char*>(self) + 0xD0);
 }
 
 // [0x0070E6F0] sub_0070E6F0 (30 bytes)
-// @name sub_0070E6F0
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_0070E710 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0070E6F0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -451,14 +456,14 @@ extern "C" void* __fastcall fn_0070E6F0(void* self, int edx_unused, unsigned int
 }
 
 // [0x0070EAF0] sub_0070EAF0 (16 bytes)
-// @name sub_0070EAF0
+// @name getField_0x5C
 // @summary Getter returning int32_t field at offset +0x5C.
 extern "C" int32_t __fastcall fn_0070EAF0(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x5C));
 }
 
 // [0x0070EC20] sub_0070EC20 (16 bytes)
-// @name sub_0070EC20
+// @name setField_0x58
 // @summary Setter storing int32_t argument into field at offset +0x58.
 extern "C" void __fastcall fn_0070EC20(void* self, int edx_unused, int32_t value) {
     (void)edx_unused;
@@ -466,35 +471,35 @@ extern "C" void __fastcall fn_0070EC20(void* self, int edx_unused, int32_t value
 }
 
 // [0x0070F2D0] sub_0070F2D0 (16 bytes)
-// @name sub_0070F2D0
+// @name getField_0x2D0
 // @summary Getter returning int32_t field at offset +0x2D0.
 extern "C" int32_t __fastcall fn_0070F2D0(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x2D0));
 }
 
 // [0x0070F330] sub_0070F330 (16 bytes)
-// @name sub_0070F330
+// @name getField_0x2E0
 // @summary Getter returning int32_t field at offset +0x2E0.
 extern "C" int32_t __fastcall fn_0070F330(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x2E0));
 }
 
 // [0x0070FB60] sub_0070FB60 (6 bytes)
-// @name sub_0070FB60
+// @name getGlobal_00B5EEC8
 // @summary Returns global int32 value from mem_00B5EEC8.
 extern "C" int32_t __cdecl fn_0070FB60(void) {
     return mem_00B5EEC8;
 }
 
 // [0x0070FB70] sub_0070FB70 (6 bytes)
-// @name sub_0070FB70
+// @name getGlobalPtr_00B5EEC0
 // @summary Returns address of global mem_00B5EEC0.
 extern "C" void* __cdecl fn_0070FB70(void) {
     return &mem_00B5EEC0;
 }
 
 // [0x0070FB80] sub_0070FB80 (30 bytes)
-// @name sub_0070FB80
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_0072B7E0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0070FB80(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -506,14 +511,14 @@ extern "C" void* __fastcall fn_0070FB80(void* self, int edx_unused, unsigned int
 }
 
 // [0x0070FC20] sub_0070FC20 (6 bytes)
-// @name sub_0070FC20
+// @name getGlobalPtr_00AA87B0
 // @summary Returns address of global mem_00AA87B0.
 extern "C" void* __cdecl fn_0070FC20(void) {
     return &mem_00AA87B0;
 }
 
 // [0x0070FE00] sub_0070FE00 (30 bytes)
-// @name sub_0070FE00
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_0070FE20 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0070FE00(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -525,14 +530,14 @@ extern "C" void* __fastcall fn_0070FE00(void* self, int edx_unused, unsigned int
 }
 
 // [0x0070FEB0] sub_0070FEB0 (6 bytes)
-// @name sub_0070FEB0
+// @name getGlobalPtr_00AA8788
 // @summary Returns address of global mem_00AA8788.
 extern "C" void* __cdecl fn_0070FEB0(void) {
     return &mem_00AA8788;
 }
 
 // [0x00704630] sub_00704630 (23 bytes)
-// @name sub_00704630
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_00704630(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x160) = a0;
@@ -540,7 +545,7 @@ void fn_00704630(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x007046C0] sub_007046C0 (23 bytes)
-// @name sub_007046C0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_007046C0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x518) = a0;
@@ -548,7 +553,7 @@ void fn_007046C0(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x0070AD40] sub_0070AD40 (23 bytes)
-// @name sub_0070AD40
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_0070AD40(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x3E0) = a0;
@@ -556,7 +561,7 @@ void fn_0070AD40(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x0070AD70] sub_0070AD70 (23 bytes)
-// @name sub_0070AD70
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_0070AD70(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x468) = a0;
@@ -564,7 +569,7 @@ void fn_0070AD70(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x0070ADA0] sub_0070ADA0 (23 bytes)
-// @name sub_0070ADA0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_0070ADA0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x4F0) = a0;
@@ -573,7 +578,7 @@ void fn_0070ADA0(void* self, uint32_t a0, uint32_t a1) {
 
 // [0x00700980] sub_00700980 (16 bytes)
 namespace lift_00700980 {
-// @name sub_00700980
+// @name VMCSModes::DefaultImplementation::vfunc_16
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
 namespace lift_004F9840 {
 // @name VMCSModes::DefaultImplementation::vfunc_16
@@ -604,7 +609,7 @@ void fn_00705250(void* self) {
 
 // [0x00705270] sub_00705270 (13 bytes)
 namespace lift_00705270 {
-// @name sub_00705270
+// @name ClearGlobalDwordPair
 // @summary Auto-lifted identical-shape clone of 0x00705250 (ClearGlobalDwordPair).
 namespace lift_00705250 {
 extern int mem_00B5EB80;
@@ -622,13 +627,13 @@ void fn_00705270(void* self) {
 
 // [0x00704FD0] sub_00704FD0 (17 bytes)
 namespace lift_00704FD0 {
-// @name sub_00704FD0
+// @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
 namespace lift_00515840 {
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
 extern int __thiscall ext_006E7460(void* self);
 
-// @name getChannelCountAt0xA4
+// @name call_vfunc_9
 // @summary Loads the pointer at this+0x04 and tail-calls ext_00508BA0 with (that pointer + 0xA4) as this; returns its result.
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00704FD0(void* self) {
@@ -640,8 +645,7 @@ extern int __thiscall fn_00704FD0(void* self) {
 
 // [0x007057E0] sub_007057E0 (15 bytes)
 namespace lift_007057E0 {
-// @name Unknown::sub_007057E0
-// @class Unknown
+// @name hasAnyBitSet78
 // @summary Returns true if any bit of the argument mask is set in the object's field at +0x78.
 // @field Unknown +0x78 uint32_t field_0x78
 bool fn_007057E0(void* self, uint32_t mask) {
@@ -653,8 +657,7 @@ bool fn_007057E0(void* self, uint32_t mask) {
 // [0x007057D0]
 namespace lift_007057D0 {
 namespace lift_007057D0 {
-// @name Unknown::sub_007057D0
-// @class Unknown
+// @name hasAnyBitSet74
 // @summary Returns true when (arg & this->field_0x74) is nonzero (thiscall, one stack arg, ret 4).
 // @field Unknown +0x74 uint32_t field_0x74
 
@@ -669,11 +672,10 @@ bool Unknown_sub_007057D0(const void* self, uint32_t arg) {
 
 // [0x007008C0] sub_007008C0 (16 bytes)
 namespace lift_007008C0 {
-// @name sub_007008C0
+// @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
 namespace lift_005304A0 {
-// @name Unknown::SetByteAt1D8
-// @class Unknown
+// @name SetByteAt1D8
 // @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
@@ -692,11 +694,10 @@ void __thiscall fn_007008C0(Unknown* self, uint8_t value) {
 
 // [0x00700910] sub_00700910 (16 bytes)
 namespace lift_00700910 {
-// @name sub_00700910
+// @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
 namespace lift_005304A0 {
-// @name Unknown::SetByteAt1D8
-// @class Unknown
+// @name SetByteAt1D8
 // @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
@@ -715,11 +716,10 @@ void __thiscall fn_00700910(Unknown* self, uint8_t value) {
 
 // [0x00700930] sub_00700930 (16 bytes)
 namespace lift_00700930 {
-// @name sub_00700930
+// @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
 namespace lift_005304A0 {
-// @name Unknown::SetByteAt1D8
-// @class Unknown
+// @name SetByteAt1D8
 // @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
@@ -738,11 +738,10 @@ void __thiscall fn_00700930(Unknown* self, uint8_t value) {
 
 // [0x00700950] sub_00700950 (16 bytes)
 namespace lift_00700950 {
-// @name sub_00700950
+// @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
 namespace lift_005304A0 {
-// @name Unknown::SetByteAt1D8
-// @class Unknown
+// @name SetByteAt1D8
 // @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
@@ -761,11 +760,10 @@ void __thiscall fn_00700950(Unknown* self, uint8_t value) {
 
 // [0x00700970] sub_00700970 (16 bytes)
 namespace lift_00700970 {
-// @name sub_00700970
+// @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
 namespace lift_006DE3E0 {
-// @name Unknown::GetIndirectUInt32At98
-// @class Unknown
+// @name GetIndirectUInt32At98
 // @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
@@ -780,7 +778,7 @@ extern uint32_t __fastcall fn_00700970(void* self) {
 
 // [0x007010E0] sub_007010E0 (16 bytes)
 namespace lift_007010E0 {
-// @name sub_007010E0
+// @name storeNegatedHuge
 // @summary Auto-lifted identical-shape clone of 0x006DD960 (fn_006DD960 (MSVCR _HUGE negated into global)).
 namespace lift_006DD960 {
 // Globals accessed by this function.
@@ -789,7 +787,7 @@ extern uint32_t mem_00925284;
 // mem_00B5DC10: global double destination.
 extern double mem_00B5E7C8;
 
-// @name fn_007010E0 (MSVCR _HUGE negated into global)
+// @name storeNegatedHuge
 // @summary Loads *_HUGE (double), negates it, and stores the result into mem_00B5DC10.
 void fn_006DD960(void) {
     // eax = [mem_00925284]  (pointer to _HUGE)
@@ -802,7 +800,7 @@ void fn_006DD960(void) {
 
 // [0x0070F760] sub_0070F760 (16 bytes)
 namespace lift_0070F760 {
-// @name sub_0070F760
+// @name storeNegatedHuge
 // @summary Auto-lifted identical-shape clone of 0x006DD960 (fn_006DD960 (MSVCR _HUGE negated into global)).
 namespace lift_006DD960 {
 // Globals accessed by this function.
@@ -811,7 +809,7 @@ extern uint32_t mem_00925284;
 // mem_00B5DC10: global double destination.
 extern double mem_00B5EED0;
 
-// @name fn_0070F760 (MSVCR _HUGE negated into global)
+// @name storeNegatedHuge
 // @summary Loads *_HUGE (double), negates it, and stores the result into mem_00B5DC10.
 void fn_006DD960(void) {
     // eax = [mem_00925284]  (pointer to _HUGE)
@@ -879,8 +877,7 @@ void fn_0070F730(void* self) {
 
 // [0x007046E0] sub_007046E0 (24 bytes)
 namespace lift_007046E0 {
-// @name Unknown::CopyPairFromSubobject0x5A0
-// @class Unknown
+// @name CopyPairFromSubobject0x5A0
 // @summary Copies the two DWORDs at this+0x5A0 and this+0x5A4 into the DWORD pair pointed to by the single stack argument (thiscall, ret 4).
 // @field Unknown +0x5A0 DWORD field_0x5A0
 // @field Unknown +0x5A4 DWORD field_0x5A4
@@ -924,7 +921,7 @@ DWORD fn_00709C90(void* self) {
 
 // [0x0070FBD0]
 namespace lift_0070FBD0 {
-// @name sub_0070FBD0
+// @name destroyAndDelete
 // @summary Calls virtual method at vtable +0x10 on this, then invokes scalar deleting destructor at vtable +0x8 with flag 1.
 // @field Unknown +0x00 uint32_t* vtable
 void __thiscall sub_0070FBD0(void* self, uint32_t /*unused*/) {
@@ -942,11 +939,10 @@ void __thiscall sub_0070FBD0(void* self, uint32_t /*unused*/) {
 
 // [0x00700570] sub_00700570 (26 bytes)
 namespace lift_00700570 {
-// @name sub_00700570
+// @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
 namespace lift_006C12B0 {
-// @name Unknown::ForwardArgToSubobjectSlotB0
-// @class Unknown
+// @name ForwardArgToSubobjectSlotB0
 // @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_00700570(void* self, int edx_unused, int arg) {
@@ -965,11 +961,10 @@ extern int __fastcall fn_00700570(void* self, int edx_unused, int arg) {
 
 // [0x00701BC0] sub_00701BC0 (26 bytes)
 namespace lift_00701BC0 {
-// @name sub_00701BC0
+// @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
 namespace lift_006C12B0 {
-// @name Unknown::ForwardArgToSubobjectSlotB0
-// @class Unknown
+// @name ForwardArgToSubobjectSlotB0
 // @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_00701BC0(void* self, int edx_unused, int arg) {
@@ -988,11 +983,10 @@ extern int __fastcall fn_00701BC0(void* self, int edx_unused, int arg) {
 
 // [0x0070FDA0] sub_0070FDA0 (26 bytes)
 namespace lift_0070FDA0 {
-// @name sub_0070FDA0
+// @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
 namespace lift_006C12B0 {
-// @name Unknown::ForwardArgToSubobjectSlotB0
-// @class Unknown
+// @name ForwardArgToSubobjectSlotB0
 // @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_0070FDA0(void* self, int edx_unused, int arg) {
@@ -1011,11 +1005,10 @@ extern int __fastcall fn_0070FDA0(void* self, int edx_unused, int arg) {
 
 // [0x0070FDE0] sub_0070FDE0 (26 bytes)
 namespace lift_0070FDE0 {
-// @name sub_0070FDE0
+// @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
 namespace lift_006C12B0 {
-// @name Unknown::ForwardArgToSubobjectSlotB0
-// @class Unknown
+// @name ForwardArgToSubobjectSlotB0
 // @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_0070FDE0(void* self, int edx_unused, int arg) {
@@ -1055,11 +1048,10 @@ void fn_00705740(void* self) {
 
 // [0x00700550] sub_00700550 (31 bytes)
 namespace lift_00700550 {
-// @name sub_00700550
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Auto-lifted identical-shape clone of 0x006C12D0 (Unknown::ForwardToSubobjectVirtual0xB8).
 namespace lift_006C12D0 {
-// @name Unknown::ForwardToSubobjectVirtual0xB8
-// @class Unknown
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Forwards two stack arguments (in original order) to virtual slot 0xB8 of the embedded sub-object at +0x1B78 and returns its result.
 // @field Unknown +0x1B78 void* subobjVtbl
 
@@ -1080,11 +1072,10 @@ DWORD fn_00700550(void* self, DWORD arg1, DWORD arg2) {
 
 // [0x00701BA0] sub_00701BA0 (31 bytes)
 namespace lift_00701BA0 {
-// @name sub_00701BA0
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Auto-lifted identical-shape clone of 0x006C12D0 (Unknown::ForwardToSubobjectVirtual0xB8).
 namespace lift_006C12D0 {
-// @name Unknown::ForwardToSubobjectVirtual0xB8
-// @class Unknown
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Forwards two stack arguments (in original order) to virtual slot 0xB8 of the embedded sub-object at +0x1B78 and returns its result.
 // @field Unknown +0x1B78 void* subobjVtbl
 
@@ -1107,7 +1098,7 @@ DWORD fn_00701BA0(void* self, DWORD arg1, DWORD arg2) {
 namespace lift_007053E0 {
 extern int32_t mem_00B5EB78;
 
-// @name sub_007053E0
+// @name IsValueOneOfGlobalSentinels
 // @summary Auto-lifted identical-shape clone of 0x006C03A0 (IsValueOneOfGlobalSentinels).
 namespace lift_006C03A0 {
 extern int mem_00B5EB78;
@@ -1127,11 +1118,10 @@ extern uint8_t __stdcall fn_007053E0(DWORD value) {
 
 // [0x0070FD80] sub_0070FD80 (31 bytes)
 namespace lift_0070FD80 {
-// @name sub_0070FD80
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Auto-lifted identical-shape clone of 0x006C12D0 (Unknown::ForwardToSubobjectVirtual0xB8).
 namespace lift_006C12D0 {
-// @name Unknown::ForwardToSubobjectVirtual0xB8
-// @class Unknown
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Forwards two stack arguments (in original order) to virtual slot 0xB8 of the embedded sub-object at +0x1B78 and returns its result.
 // @field Unknown +0x1B78 void* subobjVtbl
 
@@ -1152,11 +1142,10 @@ DWORD fn_0070FD80(void* self, DWORD arg1, DWORD arg2) {
 
 // [0x0070FDC0] sub_0070FDC0 (31 bytes)
 namespace lift_0070FDC0 {
-// @name sub_0070FDC0
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Auto-lifted identical-shape clone of 0x006C12D0 (Unknown::ForwardToSubobjectVirtual0xB8).
 namespace lift_006C12D0 {
-// @name Unknown::ForwardToSubobjectVirtual0xB8
-// @class Unknown
+// @name ForwardToSubobjectVirtual0xB8
 // @summary Forwards two stack arguments (in original order) to virtual slot 0xB8 of the embedded sub-object at +0x1B78 and returns its result.
 // @field Unknown +0x1B78 void* subobjVtbl
 
@@ -1182,7 +1171,7 @@ extern void ext_007641C0(void* self);
 extern uint8_t mem_00B5E9A0;
 extern uint8_t mem_00B5E948;
 
-// @name Unknown::InitOnceForwardToSubobject (descriptive)
+// @name InitOnceForwardToSubobject (descriptive)
 // @summary One-shot guard: if bit 0 of mem_00B5E9A0 is clear, set it and forward &mem_00B5E948 to ext_007641C0; otherwise return.
 void fn_00704C20(void* self) {
     (void)self;
@@ -1197,7 +1186,7 @@ void fn_00704C20(void* self) {
 
 // [0x0070F340] sub_0070F340 (16 bytes)
 namespace lift_0070F340 {
-// @name sub_0070F340
+// @name getField_0x2F8
 // @summary Getter returning int32_t field at offset +0x2F8.
 extern int32_t __fastcall fn_0070F340(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x2F8));
@@ -1206,14 +1195,13 @@ extern int32_t __fastcall fn_0070F340(void* self) {
 
 // [0x007008B0] sub_007008B0 (16 bytes)
 namespace lift_007008B0 {
-// @name sub_007008B0
+// @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
 namespace lift_0071C8D0 {
-// @name sub_0071C8D0
+// @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
 namespace lift_0071C970 {
-// @name Unknown::getByteViaPtr0x0C_0x1960
-// @class Unknown
+// @name getByteViaPtr0x0C_0x1960
 // @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
@@ -1227,14 +1215,13 @@ uint8_t __thiscall fn_007008B0(uint8_t* self) {
 
 // [0x00700920] sub_00700920 (16 bytes)
 namespace lift_00700920 {
-// @name sub_00700920
+// @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
 namespace lift_0071C8D0 {
-// @name sub_0071C8D0
+// @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
 namespace lift_0071C970 {
-// @name Unknown::getByteViaPtr0x0C_0x1960
-// @class Unknown
+// @name getByteViaPtr0x0C_0x1960
 // @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
@@ -1248,14 +1235,13 @@ uint8_t __thiscall fn_00700920(uint8_t* self) {
 
 // [0x00700960] sub_00700960 (16 bytes)
 namespace lift_00700960 {
-// @name sub_00700960
+// @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
 namespace lift_0071C8D0 {
-// @name sub_0071C8D0
+// @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
 namespace lift_0071C970 {
-// @name Unknown::getByteViaPtr0x0C_0x1960
-// @class Unknown
+// @name getByteViaPtr0x0C_0x1960
 // @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
@@ -1270,7 +1256,6 @@ uint8_t __thiscall fn_00700960(uint8_t* self) {
 // [0x00702400]
 namespace lift_00702400 {
 // @name GetSubobjectByteField408
-// @class Unknown
 // @summary Loads the pointer at this+0x268 and returns the byte at ptr+0x408 in the low 8 bits of EAX (upper 24 bits keep the pointer's upper bits).
 // @field Unknown +0x268 uint32_t field_0x268
 // @field Unknown +0x408 uint8_t field_0x408
@@ -1285,8 +1270,7 @@ uint32_t GetSubobjectByteField408(const uint8_t* self) {
 
 // [0x00704DA0]
 namespace lift_00704DA0 {
-// @name sub_00704DA0
-// @class Unknown
+// @name getSubobjectByte7CC
 // @summary Returns the byte at this->field_0xF0->field_0x7CC, merged into the low byte of the return value.
 // @field Unknown +0xF0 ptr field_0xF0
 // @field Unknown +0x7CC u8 field_0x7CC
@@ -1304,7 +1288,6 @@ uint32_t __fastcall sub_00704DA0(void* ecx) {
 // [0x00702780] sub_00702780 (16 bytes)
 namespace lift_00702780 {
 // @name GetSubobjectField490
-// @class Unknown
 // @summary Returns the dword at +0x490 of the object pointed to by this->+0x268.
 // @field Unknown +0x268 void* field_0x268
 // @field Unknown +0x490 DWORD field_0x490
@@ -1345,7 +1328,6 @@ uint32_t Object_GetArrayElementD0(uint8_t* self, uint32_t index) {
 namespace lift_00705160 {
 namespace lift_00705160 {
 // @name GetSubobjectByteField7CD
-// @class Unknown
 // @summary Loads the pointer at this+0xF0 and returns the byte at ptr+0x7CD in the low 8 bits of EAX (upper 24 bits keep the pointer's upper bits).
 // @field Unknown +0xF0 uint32_t field_0xf0
 // @field Unknown +0x7CD uint8_t field_0x7cd
@@ -1362,7 +1344,6 @@ uint32_t GetSubobjectByteField7CD(const uint8_t* self) {
 // [0x00704EB0] sub_00704EB0 (16 bytes)
 namespace lift_00704EB0 {
 // @name ForwardToSubobjectVirtual154
-// @class Unknown
 // @summary Tail-calls virtual slot 0x154 (index 85) of the subobject stored at this+0xF0, passing that subobject as this.
 // @field Unknown +0xF0 void* subobject
 // Note: the original ends in `jmp [eax+0x154]`, so any stack arguments are forwarded

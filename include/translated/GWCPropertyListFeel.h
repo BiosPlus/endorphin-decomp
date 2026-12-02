@@ -15,5 +15,14 @@ struct GWCPropertyListFeel_Fields {
     // +0xC   void*                    field_0x0C  (evidence: 0x006B2960)
     // +0x10  BYTE                     field_0x10  (evidence: 0x006B2960)
     // +0x11  BYTE                     field_0x11  (evidence: 0x006B2960)
+    // +0x20  DWORD                    field_0x20  (evidence: 0x006B6C60)
+    // +0x54  void*                    field_0x54  (evidence: 0x006B6F70)
+    // +0x58  BYTE                     field_0x58  (evidence: 0x006B6C60)
+    // +0x5C  DWORD                    field_0x5C  (evidence: 0x006B6C60)
+    // +0x60  uint8_t                  field_0x60  (evidence: 0x006B6F70)
+    // +0x61  uint8_t                  field_0x61  (evidence: 0x006B6F70)
+    // +0x6C  void*                    child  (evidence: 0x006B6C60) // CONFLICT: multiple definitions at +0x6C
+    // +0x6C  void*                    field_0x6c  (evidence: 0x006B6F70) // CONFLICT: multiple definitions at +0x6C
+    // +0x70  uint8_t                  field_0x70  (evidence: 0x006B6F70)
 };
 } // namespace lifted_layout

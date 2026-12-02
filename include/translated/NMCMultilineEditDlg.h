@@ -10,10 +10,14 @@
 // Recovered field layout for NMCMultilineEditDlg:
 namespace lifted_layout {
 struct NMCMultilineEditDlg_Fields {
-    // +0x74  void*                    field_0x74  (evidence: 0x006B7CA0, 0x006B7D60)
-    // +0x78  BYTE                     field_0x78  (evidence: 0x006B7D60)
+    // +0x0   void*                    vtable  (evidence: 0x006B7C30)
+    // +0x74  CString                  field_0x74  (evidence: 0x006B7C30) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    field_0x74  (evidence: 0x006B7CA0, 0x006B7D60) // CONFLICT: multiple definitions at +0x74
+    // +0x78  BYTE                     field_0x78  (evidence: 0x006B7D60) // CONFLICT: multiple definitions at +0x78
+    // +0x78  CString                  field_0x78  (evidence: 0x006B7C30) // CONFLICT: multiple definitions at +0x78
     // +0x7C  int                      lineCount  (evidence: 0x006B7CA0)
-    // +0x88  void*                    field_0x88  (evidence: 0x006B7CA0)
+    // +0x88  BYTE                     field_0x88  (evidence: 0x006B7C30) // CONFLICT: multiple definitions at +0x88
+    // +0x88  void*                    field_0x88  (evidence: 0x006B7CA0) // CONFLICT: multiple definitions at +0x88
     // +0x1A4 void*                    field_0x1a4  (evidence: 0x006B7D60)
 };
 } // namespace lifted_layout

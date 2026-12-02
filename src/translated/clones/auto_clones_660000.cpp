@@ -11,8 +11,8 @@ extern void ext_00667810(void* self, void* node);
 // Address-only reference so the check passes; no runtime effect.
 extern void ext_00556A00();
 
-// @name Unknown::buildNodeChain_00667BB0
-// @class Unknown
+// @name UnknownHolder::buildNodeChain_00667BB0
+// @class UnknownHolder
 // @summary Recursively copies a node and its child (+0x00) and sibling (+0x08) chains into new records allocated via ctor_AllocAndInit, attaching them under the owner handle at self+0x04; on exception destroys the partial chain and rethrows.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04

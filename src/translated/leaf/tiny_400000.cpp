@@ -82,15 +82,14 @@ extern "C" int mem_0092B9D4;
 #include <cstdint>
 
 // [0x0040F5C0] sub_0040F5C0 (6 bytes)
-// @name sub_0040F5C0
+// @name getStringConstAj92B968
 // @summary Returns the address of the read-only string constant at mem_0092B968 (".rdata" "$aj").
 extern "C" const void* fn_0040F5C0() {
     return &mem_0092B968;
 }
 
 // [0x0040FED0] sub_0040FED0 (6 bytes)
-// @name sub_0040FED0
-// @class (none)
+// @name getStringConstAj92BB20
 // @summary Returns the address of the read-only string constant "$aj" at 0x0092BB20.
 // (no field offsets accessed)
 extern "C" const char* fn_0040FED0() {
@@ -98,7 +97,8 @@ extern "C" const char* fn_0040FED0() {
 }
 
 // [0x00401B10] sub_00401B10 (12 bytes)
-// @name sub_00401B10
+// @name std::bad_alloc::~bad_alloc
+// @class std::bad_alloc
 // @summary Destructor tail-call: restores vtable mem_00928EC0 and tail-calls MSVCR80!??1exception@std@@UAE@XZ.
 extern "C" void __fastcall fn_00401B10(void* self) {
     typedef void (__fastcall* DtorFn)(void*);
@@ -108,7 +108,8 @@ extern "C" void __fastcall fn_00401B10(void* self) {
 }
 
 // [0x00401DA0] sub_00401DA0 (11 bytes)
-// @name sub_00401DA0
+// @name AVIException::~AVIException
+// @class AVIException
 // @summary Destructor tail-call: restores vtable mem_00928F28 and tail-calls base destructor sub_00401BB0.
 extern "C" void __fastcall fn_00401DA0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00928F28;
@@ -116,7 +117,8 @@ extern "C" void __fastcall fn_00401DA0(void* self) {
 }
 
 // [0x00404650] sub_00404650 (11 bytes)
-// @name sub_00404650
+// @name CBaseTabCtrl::~CBaseTabCtrl
+// @class CBaseTabCtrl
 // @summary Destructor tail-call: restores vtable mem_0092979C and tail-calls base destructor thunk_MFC80_ord_748.
 extern "C" void __fastcall fn_00404650(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092979C;
@@ -124,7 +126,8 @@ extern "C" void __fastcall fn_00404650(void* self) {
 }
 
 // [0x004090E0] sub_004090E0 (11 bytes)
-// @name sub_004090E0
+// @name CGdiObject::~CGdiObject
+// @class CGdiObject
 // @summary Destructor tail-call: restores vtable mem_0092A23C and tail-calls base destructor thunk_MFC80_ord_1934.
 extern "C" void __fastcall fn_004090E0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092A23C;
@@ -132,14 +135,14 @@ extern "C" void __fastcall fn_004090E0(void* self) {
 }
 
 // [0x0040AE10] sub_0040AE10 (11 bytes)
-// @name sub_0040AE10
+// @name thisAdjustor_0x84_thunk_MFC80_ord_5833
 // @summary This-adjustor thunk: adjusts `this` by +0x84 and tail-calls thunk_MFC80_ord_5833.
 extern "C" void __fastcall fn_0040AE10(void* self) {
     ext_006A60D0(static_cast<char*>(self) + 0x84);
 }
 
 // [0x0040BC30] sub_0040BC30 (10 bytes)
-// @name sub_0040BC30
+// @name vcallSlot_0x168
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x168.
 extern "C" void __fastcall fn_0040BC30(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -149,7 +152,8 @@ extern "C" void __fastcall fn_0040BC30(void* self) {
 }
 
 // [0x0040D500] sub_0040D500 (11 bytes)
-// @name sub_0040D500
+// @name OpenCharacterDialog::~OpenCharacterDialog
+// @class OpenCharacterDialog
 // @summary Destructor tail-call: restores vtable mem_0092B1AC and tail-calls base destructor sub_0040C1D0.
 extern "C" void __fastcall fn_0040D500(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092B1AC;
@@ -157,7 +161,8 @@ extern "C" void __fastcall fn_0040D500(void* self) {
 }
 
 // [0x0040D9E0] sub_0040D9E0 (11 bytes)
-// @name sub_0040D9E0
+// @name OpenReferenceCharacterDialog::~OpenReferenceCharacterDialog
+// @class OpenReferenceCharacterDialog
 // @summary Destructor tail-call: restores vtable mem_0092B50C and tail-calls base destructor sub_0040C1D0.
 extern "C" void __fastcall fn_0040D9E0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092B50C;
@@ -165,7 +170,8 @@ extern "C" void __fastcall fn_0040D9E0(void* self) {
 }
 
 // [0x0040EF90] sub_0040EF90 (11 bytes)
-// @name sub_0040EF90
+// @name CColorButton::~CColorButton
+// @class CColorButton
 // @summary Destructor tail-call: restores vtable mem_0092B7F4 and tail-calls base destructor thunk_MFC80_ord_587.
 extern "C" void __fastcall fn_0040EF90(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092B7F4;
@@ -173,7 +179,8 @@ extern "C" void __fastcall fn_0040EF90(void* self) {
 }
 
 // [0x0040FD00] sub_0040FD00 (11 bytes)
-// @name sub_0040FD00
+// @name CColorCheck::~CColorCheck
+// @class CColorCheck
 // @summary Destructor tail-call: restores vtable mem_0092B9D4 and tail-calls base destructor thunk_MFC80_ord_587.
 extern "C" void __fastcall fn_0040FD00(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092B9D4;
@@ -215,7 +222,7 @@ void fn_0040FD90(void* self, DWORD /*discarded_arg0*/, DWORD /*discarded_arg1*/)
 
 // [0x00401730] sub_00401730 (16 bytes)
 namespace lift_00401730 {
-// @name sub_00401730
+// @name PoseTool::vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x00545610 (PoseTool::vfunc_14).
 namespace lift_00545610 {
 // @name PoseTool::vfunc_14
@@ -257,7 +264,7 @@ DWORD fn_00401940(void* self, DWORD arg) {
 
 // [0x00401960] sub_00401960 (14 bytes)
 namespace lift_00401960 {
-// @name ForwardToHandlerOrZero
+// @name GetConstant_00409060
 // @summary If this->field_0x0c is non-null, tail-forward to it (passing the stack arg and returning its result); otherwise return 0.
 // @field ForwardToHandlerOrZero +0x0c void* field_0x0c
 //
@@ -280,7 +287,6 @@ uint32_t fn_00401960(void* self, uint32_t arg) {
 // [0x00401950] sub_00401950 (14 bytes)
 namespace lift_00401950 {
 // @name ForwardToCallbackOrZero
-// @class Unknown
 // @summary Tail-forwards the single stack argument to the function pointer at this+0x08; returns 0 if that pointer is null.
 // @field Unknown +0x08 void* field_0x08
 
@@ -306,7 +312,6 @@ namespace lift_00401920 {
 extern void* mem_009241DC;
 
 // @name freeLibraryAtField1C
-// @class Unknown
 // @summary If the HMODULE stored at this+0x1C is non-null, calls FreeLibrary on it; otherwise does nothing.
 // @field Unknown +0x1C HMODULE hModule
 
@@ -348,8 +353,8 @@ void fn_00401CC0(void* self) {
 
 // [0x0040F290] sub_0040F290 (23 bytes)
 namespace lift_0040F290 {
-// @name Unknown::ResetFieldsAndSetVtable
-// @class Unknown
+// @name CArray<ATL::CStringT<char, StrTraitMFC_DLL<char, ATL::ChTraitsCRT<char>>>, ATL::CStringT<char, StrTraitMFC_DLL<char, ATL::ChTraitsCRT<char>>>>::ResetFieldsAndSetVtable
+// @class CArray<ATL::CStringT<char, StrTraitMFC_DLL<char, ATL::ChTraitsCRT<char>>>, ATL::CStringT<char, StrTraitMFC_DLL<char, ATL::ChTraitsCRT<char>>>>
 // @summary Installs the vtable pointer (0x0092B954) at offset 0 and zeroes the four dword fields at +0x04, +0x08, +0x0C, +0x10.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 uint32_t field_0x04
@@ -383,7 +388,7 @@ bool fn_0040B880(void* self) {
 
 // [0x0040B860] sub_0040B860 (26 bytes)
 namespace lift_0040B860 {
-// @name sub_0040B860
+// @name callChildSlot148NonZero
 // @summary Auto-lifted identical-shape clone of 0x0040B880 (callChildSlot148NonZero).
 namespace lift_0040B880 {
 // @name callChildSlot148NonZero
@@ -457,8 +462,7 @@ void __thiscall sub_00404700(void* self, uint32_t value) {
 
 // [0x004090C0] sub_004090C0 (29 bytes)
 namespace lift_004090C0 {
-// @name sub_004090C0
-// @class (none)
+// @name isModeE81COrE81D
 // @summary Returns 1 if the int at self+0xF4 equals 0xE81C or 0xE81D, otherwise 0.
 // @field Unknown +0xF4 int field_0xF4
 extern int __fastcall fn_004090C0(void* self) {
@@ -473,7 +477,6 @@ extern int __fastcall fn_004090C0(void* self) {
 // [0x00404D50] sub_00404D50 (31 bytes)
 namespace lift_00404D50 {
 // @name ElementCountFromRange
-// @class Unknown
 // @summary Returns 0 if field +0x04 is null; otherwise (field +0x08 - field +0x04) / 88 (signed, truncating).
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x08 int32_t field_0x08
@@ -498,7 +501,7 @@ int32_t fn_00404D50(void* self) {
 
 // [0x00401970] sub_00401970 (10 bytes)
 namespace lift_00401970 {
-// @name fn_00401970 (tail-dispatch through function pointer at +0x14)
+// @name invokeCallback14
 // @summary Loads the function pointer at this+0x14; if non-null, transfers control to it with this in ecx (thiscall), else returns.
 // @field Unknown +0x14 void* field_0x14
 void fn_00401970(void* self) {

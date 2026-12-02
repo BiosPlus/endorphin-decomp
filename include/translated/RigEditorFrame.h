@@ -10,10 +10,23 @@
 // Recovered field layout for RigEditorFrame:
 namespace lifted_layout {
 struct RigEditorFrame_Fields {
+    // +0x0   void**                   vtable  (evidence: 0x0044CCF0)
     // +0x4   void*                    delegate_0x4  (evidence: 0x00454500, 0x00535610, 0x00545B80, 0x005FF1C0)
     // +0xC   void*                    delegate_0xC  (evidence: 0x00453F30, 0x00453F40, 0x004544F0, 0x00535610, 0x00545B80, 0x005FF1C0)
     // +0x20  void*                    field_0x20  (evidence: 0x0044D0E0)
+    // +0x74  uint32_t                 field_0x74  (evidence: 0x004513B0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    field_0x74  (evidence: 0x00451180) // CONFLICT: multiple definitions at +0x74
+    // +0x78  uint8_t                  field_0x78  (evidence: 0x00451180, 0x004513B0)
+    // +0xA4  int32_t                  field_0xa4  (evidence: 0x004513B0)
+    // +0xAA  uint8_t                  field_0xAA  (evidence: 0x004515C0) // CONFLICT: multiple definitions at +0xAA
+    // +0xAA  uint8_t                  field_0xaa  (evidence: 0x004513B0) // CONFLICT: multiple definitions at +0xAA
     // +0x150 uint32_t                 field_0x150  (evidence: 0x0044CD30, 0x0044D0C0, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x150
     // +0x150 void*                    field_0x150  (evidence: 0x0044D0E0) // CONFLICT: multiple definitions at +0x150
+    // +0x170 std::string              field_0x170  (evidence: 0x004515C0)
+    // +0x18C int32_t                  field_0x18C  (evidence: 0x004515C0)
+    // +0x22C void*                    field_0x22C  (evidence: 0x004515C0)
+    // +0x458 std::string              field_0x458  (evidence: 0x0044CCF0)
+    // +0x5B8 uint32_t                 field_0x5b8  (evidence: 0x00452E20)
+    // +0x61C uint32_t                 field_0x61c  (evidence: 0x00452E20)
 };
 } // namespace lifted_layout

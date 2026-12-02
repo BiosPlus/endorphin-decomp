@@ -42,6 +42,7 @@ DWORD ext_0049D360(void* arg);
 void ext_0055DA20(DWORD* self, DWORD a, DWORD b);
 
 // @name initPairWithMemberLookup
+// @class NMData::NetworkConnectorData
 // @summary Calls ext_0049D360 on (this + 4) and initializes outPair with (result, this + 4), returning outPair.
 // @field Unknown +0x04 DWORD field_0x04
 DWORD* fn_00870320(void* self, DWORD* outPair) {
@@ -110,7 +111,7 @@ extern void* ext_0063E960(void* this_ptr);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to MSVCR80!_CxxThrowException; never returns).
 extern void ext_006A6DD2(void* exception_object, uint32_t throw_info);
 
-// @name sub_00870E40
+// @name throwFieldException
 // @summary Builds a 0x14-byte exception object from this-fields +0x10/+0x08/+0x04/+0x14 and a stack argument, then throws it.
 // @field self +0x04 uint32_t field_0x04
 // @field self +0x08 uint32_t field_0x08
@@ -341,7 +342,7 @@ bool fn_008718C0(void* self, const char* str) {
 
 // [0x008703F0] sub_008703F0 (111 bytes)
 namespace lift_008703F0 {
-// @name sub_008703F0
+// @name NMData::MetaBodyData::vfunc_6
 // @summary Auto-lifted identical-shape clone of 0x005C0E00 (NMData::MetaBodyData::vfunc_6).
 namespace lift_005C0E00 {
 // @name NMData::MetaBodyData::vfunc_6
@@ -405,6 +406,7 @@ extern int mem_0099F174;
 extern int mem_0099F170;
 
 // @name parseStandaloneDeclaration
+// @class TextCursor
 // @summary Matches "standalone=" then a quoted "yes" or "no" value, writing 1 or 0 to *out; returns false if "standalone" is absent.
 bool fn_008719F0(void* self, uint8_t* out) {
     if (!ext_008718C0(self, reinterpret_cast<const char*>(&mem_0099F178))) {
@@ -527,7 +529,7 @@ extern void ext_00870E40(void* self, uint32_t arg1);
 // Callee 0x00871130: called with ecx=self and one stack argument; returns bool in al.
 extern uint8_t fn_00871130(void* self, void* arg);
 
-// @name Unknown::checkXmlTagAndThrow
+// @name checkXmlTagAndThrow
 // @summary If fn_00871130(self, obj) succeeds and obj has type 3 whose first three chars equal "xml" (case-insensitive), calls ext_00870E40(self, 0x19); returns 1 on success path, 0 if ext_00871130 fails.
 // @field Unknown +0x04 char[16] field_0x04
 // @field Unknown +0x14 int32_t type
@@ -570,8 +572,8 @@ static auto& mem_00924FF4 = *reinterpret_cast<void(__thiscall**)(void*)>(0x00924
 extern const char mem_0099F154[];
 extern const char mem_0099F148[];
 
-// @name Unknown::checkNameAndSetFlag4C
-// @class Unknown
+// @name TextCursor::checkNameAndSetFlag4C
+// @class TextCursor
 // @summary If arg's name string at +0x04 equals "mem_0099F154" (len 9 at +0x18), calls virtual slot 2 on arg to get an object, compares its string at +0x00 against "mem_0099F148" (len 8 at +0x14), and stores the boolean result to self+0x4C.
 // @field Unknown +0x4C bool flag4C
 // @field Unknown +0x00 void* vtable (arg object)
@@ -639,7 +641,7 @@ void* __thiscall fn_008709B0(void* self, uint32_t arg) {
 
 // [0x00870AD0] sub_00870AD0 (148 bytes)
 namespace lift_00870AD0 {
-// @name sub_00870AD0
+// @name NMData::Marker::Marker
 // @summary Auto-lifted identical-shape clone of 0x008709B0 (NMData::Marker::Marker).
 namespace lift_008709B0 {
 extern void __thiscall ext_0058F200(void* self);
@@ -685,8 +687,8 @@ extern void __thiscall ext_00401D20(void* self);
 // MSVCP80 std::basic_string<char> destructor, reached through its IAT slot.
 extern uint32_t mem_00924FF4;
 
-// @name Unknown::dtorResetVtblsAndString_00870A50
-// @class Unknown
+// @name NMData::Marker::dtorResetVtblsAndString_00870A50
+// @class NMData::Marker
 // @summary Destructor body: re-points the object's vtable slots at +0x00/+0x04/+0x08/+0x0C and +0x150, destroys the std::string member at +0x154 through the MSVCP80 IAT slot, then tail-calls the base destructor ext_00401D20.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -718,6 +720,7 @@ uint8_t ext_00870E90();
 void ext_00870EF0();
 
 // @name ReadHexUInt32
+// @class TextCursor
 // @summary Reads a run of hex digits from a text cursor, accumulating them into *out; returns 1 if at least one digit was read (pushing back the terminator), otherwise 0.
 uint8_t fn_00870FE0(uint32_t* out) {
     auto is_hex = [](uint8_t ch) -> bool {
@@ -927,6 +930,7 @@ namespace lift_00872830 {
 extern int mem_00924E28;
 
 // @name __allrem_00872830
+// @class TimeValue
 // @summary Signed 64-bit remainder (CRT __allrem); result takes the sign of the dividend.
 extern int64_t __stdcall fn_00872830(int64_t dividend, int64_t divisor) {
     (void)&mem_00924E28; // metadata-only reference to the IAT thunk slot
@@ -1024,6 +1028,7 @@ bool __thiscall fn_008715E0(void* self, void* cursor) {
 // [0x00871760]
 namespace lift_00871760 {
 // @name ParseXmlCharRef
+// @class TextCursor
 // @summary Parses an XML numeric character reference (decimal or hex) from a StreamReader and allocates a token/node object for it.
 
 
@@ -1284,6 +1289,7 @@ void* fn_00871E20(void* self, uint32_t arg2) {
 // [0x00871EA0]
 namespace lift_00871EA0 {
 // @name readCharRefOrEntityOrThrow_00871EA0
+// @class XmlNode
 // @summary Reads a char/entity reference via fn_00871E20; if none is produced, throws via fn_00870E40, then forwards the node to fn_00640240 on self.
 
 // Externals referenced by the original asm.
@@ -1727,7 +1733,8 @@ extern void* __cdecl fn_008722F0(void* cursor, uint8_t* out_self_closing, uint32
 
 // [0x00870350]
 namespace lift_00870350 {
-// @name sub_00870350
+// @name NMData::NetworkConnectorData::resolveNamedObject
+// @class NMData::NetworkConnectorData
 // @summary Looks up an object by name at this+4 and delegates to ext_00685900 if found, or falls back to ext_00671F30.
 // @field Unknown +0x04 void* field_0x04
 

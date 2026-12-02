@@ -10,8 +10,17 @@
 // Recovered field layout for PoseLoader:
 namespace lifted_layout {
 struct PoseLoader_Fields {
-    // +0x4   std::string              field_0x04  (evidence: 0x00521470)
-    // +0x8   std::string              field_0x08  (evidence: 0x00521C00)
-    // +0x24  UnknownClass             field_0x24  (evidence: 0x00521C00)
+    // +0x0   void*                    vtable  (evidence: 0x00521360)
+    // +0x4   std::string              field_0x04  (evidence: 0x00521470) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    vtable2  (evidence: 0x00521360) // CONFLICT: multiple definitions at +0x4
+    // +0x8   std::string              field_0x08  (evidence: 0x00521C00) // CONFLICT: multiple definitions at +0x8
+    // +0x8   std::string              name  (evidence: 0x00521360) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    tree_0x08  (evidence: 0x00521B70) // CONFLICT: multiple definitions at +0x8
+    // +0x18  void*                    tree_0x18  (evidence: 0x00521B70)
+    // +0x24  uint8_t[0x40]            data_0x24  (evidence: 0x00521B70) // CONFLICT: multiple definitions at +0x24
+    // +0x24  UnknownClass             field_0x24  (evidence: 0x00521C00) // CONFLICT: multiple definitions at +0x24
+    // +0x24  void*                    sub_0x24  (evidence: 0x00521360) // CONFLICT: multiple definitions at +0x24
+    // +0x64  std::string              str_0x64  (evidence: 0x00521B70)
+    // +0x80  uint32_t                 field_0x80  (evidence: 0x00521B70)
 };
 } // namespace lifted_layout

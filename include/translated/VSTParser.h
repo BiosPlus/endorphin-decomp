@@ -10,7 +10,10 @@
 // Recovered field layout for VSTParser:
 namespace lifted_layout {
 struct VSTParser_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x00579290)
+    // +0x0   void*                    vptr  (evidence: 0x005760E0)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x005760E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00579290) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00579290)
+    // +0x27C void*                    field_0x27c  (evidence: 0x00577600)
 };
 } // namespace lifted_layout

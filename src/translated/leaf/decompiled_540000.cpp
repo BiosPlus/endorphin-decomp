@@ -46,13 +46,14 @@ float fn_005478C0(uint32_t ecx) {
 
 // [0x005478D0] sub_005478D0 (14 bytes)
 namespace lift_005478D0 {
-// @name sub_005478D0
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, 0>::readFloatAtIndex3
 // @summary Auto-lifted identical-shape clone of 0x00611160 (readFloatAtIndex3).
 namespace lift_00611160 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
 
-// @name readFloatAtIndex3
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, 0>::readFloatAtIndex3
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, 0>
 // @summary Returns element 3 of the float array held by the sub-object at this+0x08.
 // @field Unknown +0x08 uint32_t field_0x08
 float fn_005478D0(uint32_t ecx) {
@@ -86,7 +87,7 @@ uint32_t fn_00543530(void* self) {
 
 // [0x00543580] sub_00543580 (21 bytes)
 namespace lift_00543580 {
-// @name sub_00543580
+// @name VTableDispatch::ClearFlagsAndTailCallSlot16
 // @summary Auto-lifted identical-shape clone of 0x00543530 (VTableDispatch::ClearFlagsAndTailCallSlot16).
 namespace lift_00543530 {
 // @name VTableDispatch::ClearFlagsAndTailCallSlot16
@@ -113,7 +114,7 @@ uint32_t fn_00543580(void* self) {
 
 // [0x005435D0] sub_005435D0 (21 bytes)
 namespace lift_005435D0 {
-// @name sub_005435D0
+// @name VTableDispatch::ClearFlagsAndTailCallSlot16
 // @summary Auto-lifted identical-shape clone of 0x00543530 (VTableDispatch::ClearFlagsAndTailCallSlot16).
 namespace lift_00543530 {
 // @name VTableDispatch::ClearFlagsAndTailCallSlot16
@@ -143,8 +144,8 @@ namespace lift_00540D00 {
 // Virtual slot 7 (vtable offset 0x1C) on a child object, called thiscall with no extra args.
 typedef DWORD(__thiscall* ChildSlot7Fn)(void* self);
 
-// @name Unknown::ForwardToIndexedChildSlot7
-// @class Unknown
+// @name VTableDispatch::readFloatAtIndex3
+// @class VTableDispatch
 // @summary Picks child [self+0x08 + 60*index] where index = [self+0xF8], then tail-forwards the call to that child's vtable slot 7 and returns its result.
 // @field Unknown +0x08 void* field_0x08 (child pointer table base; element i at +0x08 + 60*i)
 // @field Unknown +0xF8 DWORD field_0xF8 (element index)
@@ -164,7 +165,7 @@ DWORD fn_00540D00(void* self) {
 
 // [0x005434C0]
 namespace lift_005434C0 {
-// @name sub_005434C0
+// @name checkOrDispatchSlot8
 // @summary Returns 1 if this->field_0x88 is null; otherwise tail-dispatches vtable slot 8 (+0x20) on the object at field_0x88 and returns its result.
 // @field Unknown +0x88 ptr field_0x88 (pointer to child object; owner class not identified)
 
@@ -185,8 +186,7 @@ namespace lift_00548240 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(void* self, uint32_t index);
 
-// @name sub_00548240
-// @class <unknown>
+// @name call_ReadFloatArrayElement
 // @summary Returns 1.0f if this+0xA0 is null; otherwise returns ext_005B11E0(this+0xA0+0x210, 5), i.e. element 5 of the float array of the sub-object at +0xA0.
 // @field <unknown> +0xA0 void* field_0xa0
 float fn_00548240(void* self) {
@@ -204,8 +204,7 @@ namespace lift_005481C0 {
 // Callee: sub_005B11E0 (getFloatAt) — float __thiscall(this, uint32_t index)
 float ext_005B11E0(void* self, uint32_t index);
 
-// @name Unknown::GetFloatFromChildOrDouble
-// @class Unknown
+// @name GetFloatFromChildOrDouble
 // @summary If the pointer at +0xA0 is set, return child float [3] (child at +0x210); otherwise return the double at +0xD0.
 // @field Unknown +0xA0 void* field_0xA0
 // @field Unknown +0xD0 double field_0xD0
@@ -223,8 +222,8 @@ double fn_005481C0(void* self) {
 namespace lift_00540E10 {
 extern void ext_00548110(int32_t height, int32_t width);
 
-// @name Unknown::setValueAndNotifyExtent
-// @class Unknown
+// @name ViewportManager::setValueAndNotifyExtent
+// @class ViewportManager
 // @summary Stores the argument at self+0; if it is nonzero, passes the (bottom-top, right-left) extent of the 16-byte block at self+4..self+0x10 to ext_00548110.
 // @field Unknown +0x00 int32_t field_0x00
 // @field Unknown +0x04 int32_t field_0x04
@@ -288,8 +287,7 @@ void fn_00543550(void* self, uint32_t arg0, uint32_t arg1) {
 
 // [0x005435F0] sub_005435F0 (40 bytes)
 namespace lift_005435F0 {
-// @name UnknownClass::forwardVirtual58AndClearFlags
-// @class UnknownClass
+// @name forwardVirtual58AndClearFlags
 // @summary Forwards two args to virtual slot +0x58 on self, then clears byte flags at +0x92 and +0x95.
 // @field UnknownClass +0x92 uint8_t field_0x92
 // @field UnknownClass +0x95 uint8_t field_0x95
@@ -351,6 +349,7 @@ extern float mem_00955D10; // 180.0f
 extern float mem_0093F7B8; // -1.0f
 
 // @name initDefaultFloats
+// @class LightList
 // @summary Sets a flag byte and seeds several float fields with default values (0, 180, 1, -1).
 // @field <ClassName> +0x04 uint8_t field_0x04
 // @field <ClassName> +0x14 float field_0x14
@@ -376,10 +375,11 @@ void fn_0054E3D0(void* self) {
 
 // [0x0054F370] sub_0054F370 (41 bytes)
 namespace lift_0054F370 {
-// @name sub_0054F370
+// @name std_vector_104B::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
 namespace lift_0044C4D0 {
-// @name DWORD_RangeCopy_thiscall
+// @name std_vector_104B::DWORD_RangeCopy_thiscall
+// @class std_vector_104B
 // @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_0054F170(const DWORD* first, const DWORD* last, DWORD* out);
@@ -427,6 +427,7 @@ DWORD __thiscall fn_005434F0(void* self) {
 // [0x00543E00]
 namespace lift_00543E00 {
 // @name accumulateClampedFloat
+// @class ForceApplicationTool
 // @summary Adds a float delta to the field at +0x14, clamps low to 0.1f, and resets to 0.1f when above 1.0.
 // @field Unknown +0x14 float field_0x14
 
@@ -458,7 +459,7 @@ namespace lift_00540DD0 {
 extern void ext_00548110(int32_t width, int32_t height);
 
 // @name SetRectAndCallSize
-// @class Unknown
+// @class ViewportManager
 // @summary If self's flag at +0x00 is nonzero, copies the 4-dword rect src into self+0x04..+0x10 and calls sub_00548110 with (right-left, bottom-top).
 // @field Unknown +0x00 int32_t field_0x00
 // @field Unknown +0x04 int32_t rectLeft
@@ -492,6 +493,7 @@ using GlCullFaceFn = void(__stdcall*)(GLenum mode);
 using GlEnableFn = void(__stdcall*)(GLenum cap);
 
 // @name ApplyFillCullStateIfEnabled
+// @class SceneRenderer
 // @summary If the object's enabled byte is set and the argument is 0x1C02, set polygon mode to GL_FILL on both faces, cull back faces, and enable GL_CULL_FACE.
 // @field Unknown +0x14 BYTE enabled
 void __thiscall fn_00540510(void* self, DWORD arg) {
@@ -539,7 +541,7 @@ void* fn_0054F0D0(const uint8_t* begin, const uint8_t* end, uint8_t* dest) {
 namespace lift_0054F120 {
 extern void ext_0054F030(uint32_t self, uint32_t elem);
 
-// @name Unknown::RelocateRangeBackward_0054F120
+// @name RelocateRangeBackward_0054F120
 // @summary Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.
 uint32_t fn_0054F120(uint32_t begin, uint32_t end, uint32_t value) {
     constexpr int32_t kElemSize = 0x68; // 104 bytes per element
@@ -567,7 +569,8 @@ namespace lift_0054F290 {
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
 extern uint32_t ext_0054F120(uint32_t begin, uint32_t end, uint32_t value);
 
-// @name Unknown::RelocateRangeBackwardWrapper_0054F290
+// @name std_vector_104B::RelocateRangeBackwardWrapper_0054F290
+// @class std_vector_104B
 // @summary Forwards its three stack arguments unchanged to RelocateRangeBackward (0x0054F120) and returns that result; the original stack shuffling only reorders copies of the arguments.
 uint32_t fn_0054F290(uint32_t begin, uint32_t end, uint32_t value) {
     return ext_0054F120(begin, end, value);
@@ -591,8 +594,8 @@ void fn_00547080(const float* a, float* out, const float* b) {
 
 // [0x00545A70]
 namespace lift_00545A70 {
-// @name Unknown::DestroyMemberThenBase_00545A70
-// @class Unknown
+// @name ResizeTool::DestroyMemberThenBase_00545A70
+// @class ResizeTool
 // @summary Runs the member-subobject teardown at this+0x9C, then the base teardown on this (MSVC EH-guarded).
 // @field Unknown +0x9C unknown field_0x9C
 
@@ -615,8 +618,8 @@ extern void __thiscall ext_00532B40(void* self);
 // Known callee 0x00543320: sub_00543320 (Stores address of mem_009560E4 into field at offset +0x0.)
 extern void __fastcall ext_00543320(void* self);
 
-// @name Unknown::dtor_00540130
-// @class Unknown
+// @name CameraTool::dtor_00540130
+// @class CameraTool
 // @summary Destroys the embedded object at +0x98 and then runs the owner's post-destruction hook sub_00543320.
 // @field Unknown +0x98 Unknown field_0x98
 void fn_00540130(void* self) {
@@ -632,6 +635,7 @@ extern void __fastcall ext_00549920(void* self);
 extern void __fastcall ext_00543320(void* self);
 
 // @name ResetSubobjectAndFinalize_00544BE0
+// @class TranslateTool
 // @summary Calls the helper on the subobject at this+0x98 with state 0, then calls the helper on this with state -1.
 // @field ResetSubobjectAndFinalize_00544BE0 +0x98 uint8_t field_0x98
 void fn_00544BE0(void* self) {
@@ -691,8 +695,7 @@ namespace lift_0054FCB0 {
 extern void ext_0066A760(void* self);
 extern int mem_00924FF4;
 
-// @name Unknown::destroyMembers
-// @class Unknown
+// @name destroyMembers
 // @summary Resets the vtable slot, tears down the sub-object at +0x820, then destroys the std::string at +0x804.
 // @field Unknown +0x000 uint32_t field_0x00
 // @field Unknown +0x804 std::string field_0x804
@@ -727,8 +730,7 @@ extern void ext_0063E006(void* quadric);
 // Vtable of this class.
 extern int mem_00956D34;
 
-// @name Unknown::dtor_0054A0E0
-// @class Unknown
+// @name dtor_0054A0E0
 // @summary Destructor: installs vtable, deletes the GLU quadric at +0x18, tears down subobject at +0x1c, then calls sub_00552850.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x18 void* quadric
@@ -747,8 +749,7 @@ extern void ext_005D9EF0(void* self);
 // Known callee 0x005404B0: CopyFloat14 (Copies a 14-float (56-byte) block from src into self and returns self.)
 extern void* ext_005404B0(void* self, const void* src);
 
-// @name Unknown::initOrCopyBlock
-// @class Unknown
+// @name initOrCopyBlock
 // @summary If the pointer at +0xa0 is set, forward to InitTimerFloor on it; otherwise copy the 56-byte block at +0x30 into +0x68 and tail-call the object's vtable slot 0x44.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x30 float block_0x30[14]
@@ -792,8 +793,8 @@ bool __thiscall sub_00546570(const float* self, const float* other) {
 
 // [0x00545C40] sub_00545C40 (94 bytes)
 namespace lift_00545C40 {
-// @name Unknown::fillFloat4FromQuery
-// @class Unknown
+// @name ResizeTool::fillFloat4FromQuery
+// @class ResizeTool
 // @summary Writes 1.0 to a 4-float output array, calls vtable slot 0x28 on the object at this+0x88 to get an int code, then fills the array with value (code 1), with value at out[0..1] (code 2 and index 0 or 1), or with value at out[index] otherwise.
 // @field Unknown +0x88 void* field_0x88
 void fn_00545C40(void* self, float* out, int32_t index, float value) {
@@ -853,7 +854,8 @@ void fn_005450C0(void* self) {
 
 // [0x00545BE0]
 namespace lift_00545BE0 {
-// @name sub_00545BE0
+// @name ResizeTool::getAxisColor
+// @class ResizeTool
 // @summary Initializes a 4-float vector to 1.0f, queries a subobject vtable method, and sets RGB/component values.
 // @field Unknown +0x88 void* field_0x88
 void __thiscall sub_00545BE0(void* self, float* out, int32_t index, float value) {
@@ -892,8 +894,7 @@ extern void ext_00545840(void* self);
 // Vtable address stored at object +0x00.
 extern int mem_00956944;
 
-// @name Unknown::InitWithArgsAndSubobject9C
-// @class Unknown
+// @name InitWithArgsAndSubobject9C
 // @summary Constructor-style init: runs base init with two args, initializes subobject at +0x9C, sets vtable at +0x00, runs sub_00545840, and returns this.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x9C uint8_t field_0x9c
@@ -936,8 +937,8 @@ Vec3* __fastcall fn_00540D60(Vec3* self) {
 
 // [0x0054C570]
 namespace lift_0054C570 {
-// @name Unknown::ctor_0054C570
-// @class Unknown
+// @name NullRenderer::ctor_0054C570
+// @class NullRenderer
 // @summary Constructs the object, initializes base and embedded subobject, and invokes subobject virtual init.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x0C uint8_t field_0x0C
@@ -980,8 +981,7 @@ extern void __fastcall ext_00493D90(void* self);
 // Known callee 0x0065C660: sub_0065C660 (Stores address of mem_00928E8C into field at offset +0x0.)
 extern void __fastcall ext_0065C660(void* self);
 
-// @name Unknown::initSubobjectsAndResetVptr
-// @class Unknown
+// @name initSubobjectsAndResetVptr
 // @summary Sets the vptr to mem_009548FC, runs ext_00493D90 on the sub-objects at +0x28, +0x18 and +0x8 (flags 2, 1, 0), then tail-calls ext_0065C660 on self, which rewrites the vptr.
 // @field Unknown +0x00 void* vptr
 extern void __fastcall fn_0054E360(void* self) {
@@ -1002,8 +1002,8 @@ extern void (*mem_00925414)(void);
 extern void (*mem_009254B0)(float, float, float);
 extern void (*mem_00925404)(void);
 
-// @name Unknown::drawScaledSphere_0054A070
-// @class Unknown
+// @name ToolGraphics::ResizeHandleGraphic::drawScaledSphere_0054A070
+// @class ToolGraphics::ResizeHandleGraphic
 // @summary Draws a GLU sphere inside a push/pop matrix scaled by the reciprocals of three stored floats.
 // @field Unknown +0x18 float field_0x18
 // @field Unknown +0x1C float field_0x1C
@@ -1075,7 +1075,7 @@ extern void __fastcall ext_0065C660(void* self);
 extern uint32_t mem_00956E2C;
 extern void (__fastcall* mem_00924FF4)(void* self);
 
-// @name sub_0054C890_dtor
+// @name call_initVtable
 // @summary Destructor that resets vtable, destroys three std::string fields, and calls base destructor.
 // @field Self +0x00 uint32_t vtable
 // @field Self +0x18 std::string field_0x18
@@ -1096,8 +1096,7 @@ namespace lift_00540F80 {
 extern void* ext_00538530(void* self);
 extern void ext_00538550(void* self, float value, uint8_t byteA, uint8_t byteB);
 
-// @name Unknown::InitWithSubobject
-// @class Unknown
+// @name InitWithSubobject
 // @summary Zero-initializes fields, constructs subobject at +0x18 with 0.05f and flags (1, 1), and sets +0x34/+0x38; returns this.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -1132,7 +1131,7 @@ void* __thiscall fn_00540F80(void* self) {
 
 // [0x005435A0]
 namespace lift_005435A0 {
-// @name sub_005435A0
+// @name resetAndClearFlags
 // @summary Calls vtable+0x50(arg1, arg2) on this and clears byte fields at +0x91 and +0x94
 // @field Unknown +0x00 void** vtable
 // @field Unknown +0x91 uint8_t field_0x91
@@ -1155,8 +1154,8 @@ extern void (*mem_009254CC)(float angle, float x, float y, float z);
 // rdata float -90.0f (u32 0xC2B40000).
 extern const float mem_00955D14;
 
-// @name Unknown::applyXRotation_00547B70
-// @class Unknown
+// @name SceneRenderer::applyXRotation_00547B70
+// @class SceneRenderer
 // @summary If the byte at the pointer stored in +0x24 is zero, issues glRotatef(-90, 1, 0, 0).
 // @field Unknown +0x24 uint8_t* field_0x24
 void fn_00547B70(void* self) {
@@ -1237,6 +1236,7 @@ extern void ext_0054F1E0(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint3
 extern void ext_0054F170();
 
 // @name initArrayElement
+// @class std_vector_104B
 // @summary Initializes an element in an array of 0x68-byte structs via ext_0054F1E0 and returns its pointer.
 uint32_t __stdcall sub_0054F2C0(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     (void)&ext_0054F170;
@@ -1281,7 +1281,8 @@ extern void __fastcall ext_00537E70(void* self);
 extern void __fastcall ext_00543320(void* self);
 extern char mem_00956944;
 
-// @name sub_005457B0_dtor
+// @name JointTool::~JointTool
+// @class JointTool
 // @summary Destructor: sets vtable 0x956944, destroys member at +0x9C, then calls base dtor.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x9C char field_0x9C
@@ -1298,7 +1299,8 @@ namespace lift_005432A0 {
 extern uintptr_t mem_00925134;
 extern void __thiscall ext_005434E0(void* self, uint32_t arg0);
 
-// @name sub_005432A0
+// @name RuntimeEngine::forEachElement
+// @class RuntimeEngine
 // @summary Iterates over a vector of pointers at +0x4 and calls sub_005434E0 on each element with arg0
 // @field Unknown +0x08 uint32_t* field_0x08
 // @field Unknown +0x0C uint32_t* field_0x0C
@@ -1360,7 +1362,7 @@ extern uint8_t mem_0092C520[];
 extern uint32_t mem_00924FE8;
 extern uint32_t mem_00924FD4;
 
-// @name sub_0054C700
+// @name constructObjectWithString
 // @summary Constructor that initializes vtable, sets field_0x4 to 0xE, and initializes a std::string at +0x8 with a constant string.
 // @field Class +0x00 uint32_t vptr
 // @field Class +0x04 uint32_t field_0x4
@@ -1480,8 +1482,7 @@ extern void ext_005436B0(void* self, void* arg1, void* arg2);
 // .rdata float 0.5 (u32 0x3F000000)
 extern float mem_009324A4;
 
-// @name Unknown::ConstructWithEmbeddedSubobject
-// @class Unknown
+// @name ConstructWithEmbeddedSubobject
 // @summary Runs base init with two args, sets vtable, then initializes the embedded subobject at +0x98 (float 0.5, flags 1 and 1); returns this.
 // @field Unknown +0x00 uint32_t vtable
 void* fn_00543790(void* self, void* arg1, void* arg2) {
@@ -1539,8 +1540,8 @@ namespace lift_00543C00 {
 // Known callee 0x005480F0: Unknown_GetOrComputeVec4_005480F0 (Tail-calls ext_005CFF60 on the child object at +0xA0 if non-null, otherwise returns pointer to +0x80.)
 extern void* ext_005480F0(void* self);
 
-// @name Unknown::updateVec4FromChild_00543C00
-// @class Unknown
+// @name CameraTool::updateVec4FromChild_00543C00
+// @class CameraTool
 // @summary Fetches a float4 from the child's indexed table via ext_005480F0 and stores it into this+0x34..+0x40, with the z/y components swapped and negated depending on the child's flag byte.
 // @field Unknown +0x34 float field_0x34
 // @field Unknown +0x38 float field_0x38
@@ -1581,8 +1582,8 @@ extern uint8_t mem_00956264[];
 void __fastcall ext_0054A0E0(void* self);
 void __fastcall ext_00543320(void* self);
 
-// @name Unknown::dtor_00544130
-// @class Unknown
+// @name ForceApplicationTool::dtor_00544130
+// @class ForceApplicationTool
 // @summary Destructor: installs vtables, tears down subobject at +0xb0, deletes object at +0xa8, and calls base destructor.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x98 void* vtable_0x98
@@ -1613,7 +1614,6 @@ namespace lift_0054D220 {
 extern int mem_00924FE8;
 
 // @name ConstructStringBlocks_0054D220
-// @class Unknown
 // @summary Thiscall constructor body: sets vtable, default-constructs three std::string members, zeroes trailing flags, returns this.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x3d uint8_t flag_3d
@@ -1665,8 +1665,8 @@ inline Fn import_from_slot(int slot) {
     return reinterpret_cast<Fn>(static_cast<uintptr_t>(static_cast<uint32_t>(slot)));
 }
 
-// @name Unknown::BuildFontDisplayLists
-// @class Unknown
+// @name OglRenderer::BuildFontDisplayLists
+// @class OglRenderer
 // @summary Creates a 96-glyph bitmap display-list font (ASCII 32..127) from the name string at +0x08 and the height at +0x04, selected into the given DC.
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x08 std::string field_0x08
@@ -1715,7 +1715,7 @@ inline void call_virtual(void* obj, ptrdiff_t vtable_offset) {
 } // namespace
 
 // @name Container::setCurrentIndex
-// @class Unknown
+// @class Container
 // @summary Bounds-checked index selection into a pointer vector; swaps the current element and notifies old/new via vtable.
 // @field Unknown +0x00 int index
 // @field Unknown +0x08 void** begin
@@ -1817,8 +1817,8 @@ extern void* ext_0054F0D0(const uint8_t* begin, const uint8_t* end, uint8_t* des
 extern int mem_00925134;
 
 // Thiscall with 5 stack args (ret 0x14). Arg1 is a hidden result pointer receiving two pointers.
-// @name Unknown::CopyRangeAndDestroyTail_0054F210
-// @class Unknown
+// @name LightList::CopyRangeAndDestroyTail_0054F210
+// @class LightList
 // @summary Guards two checked iterator args, copies [srcBegin, this->end) to dest via ext_0054F0D0, destroys the stale tail elements (virtual dtor with flag 0) and updates this->end; returns the pair {checked first, srcBegin} (or {arg2, arg3} when no copy is needed).
 // @field Unknown +0x08 uint8_t* elemEnd
 void fn_0054F210(void* self, uint8_t** out, uint8_t* arg2, uint8_t* arg3, uint8_t* arg4, uint8_t* arg5) {
@@ -1866,8 +1866,8 @@ extern void ext_00669E40(void* self, float a0, float a1, float a2, float a3);
 // CRT invalid-parameter handler slot (IAT entry for _invalid_parameter_noinfo).
 extern int mem_00925134;
 
-// @name Unknown::InitStateAndCopyTail_0054F300
-// @class Unknown
+// @name LightList::InitStateAndCopyTail_0054F300
+// @class LightList
 // @summary Sets the state flags, stores the float4 {0,0,0,1} at self+0x04, then runs the checked iterator guard and tail copy via ext_0054F210 on the iterator at self+0x18.
 // @field Unknown +0x14 uint8_t flag14
 // @field Unknown +0x15 uint8_t flag15
@@ -1912,8 +1912,7 @@ extern void ext_0066A310(void* self);
 // Vtable address 0x0095704C stored at offset 0 of the object.
 extern int mem_0095704C;
 
-// @name Unknown::InitIdentityAndState_0054F3A0
-// @class Unknown
+// @name InitIdentityAndState_0054F3A0
 // @summary Stores the class vtable, writes identity vec4 at +0x04, zeroes three dwords at +0x1c/+0x20/+0x24, then calls ext_0054F300 on self; returns self.
 // @field Unknown +0x00 void* vptr
 // @field Unknown +0x04 float vec4[4]
@@ -1933,8 +1932,7 @@ extern void* fn_0054F3A0(void* self) {
 
 // [0x00547220]
 namespace lift_00547220 {
-// @name Unknown::ctor_00547220
-// @class Unknown
+// @name ctor_00547220
 // @summary Two-argument constructor: base-initialises self, installs vtable 0x956B74, constructs the TranslateHandleGraphic subobject at +0x98, zeroes four floats at +0xB4..+0xC0, runs ext_005470D0, and returns self. The original SEH frame (fs:[0] try-state) is dropped as it is not portable; it only guards the callees' exceptions.
 // @field Unknown +0x00 uint32_t vftable
 // @field Unknown +0x98 ToolGraphics::TranslateHandleGraphic handle_graphic
@@ -2027,8 +2025,8 @@ extern BOOLEAN ext_00547AD0(void* self);
 // Known callee 0x005CFEC0: Unknown::transformAndDispatch_005CFEC0 (Returns early if flag +0x1F1 is set; otherwise fetches a 4x4 matrix from the embedded object's vtable slot 5, derives a transformed point via sub_0053B470 and Vector4Add, then calls vtable slot 0 of the embedded object with the matrix buffer and global mem_00B40644.)
 extern void ext_005CFEC0(void* self, int edx_unused, const float* a);
 
-// @name Unknown::forwardOrStoreVec4_00547AF0
-// @class Unknown
+// @name OglRenderer::forwardOrStoreVec4_00547AF0
+// @class OglRenderer
 // @summary If embedded object at +0xA0 exists, forward arg to it; otherwise optionally store a 4-float vector at +0x80 and notify via vtable slot 17, or pass it to vtable slot 18 when flag==1.
 // @field Unknown +0x00 void** vtable
 // @field Unknown +0x80 float vec4_x
@@ -2075,8 +2073,8 @@ extern const double mem_0092C508;  // 0.1 (double)
 extern const float mem_0093F8EC;   // 0.1f (u32 0x3DCCCCCD)
 extern const char mem_00925134[];  // .rdata string "P{b" (metadata only, not accessed here)
 
-// @name Unknown::forwardOrAccumulateClamped_00547D10
-// @class Unknown
+// @name CameraTool::forwardOrAccumulateClamped_00547D10
+// @class CameraTool
 // @summary If the pointer at +0xA0 is set, forwards scale to ext_005D0350 on it; otherwise adds scale times the vtable-slot-5 result (on this+0x70) into the float at +0x70 (clamped to a minimum of 0.1), then calls vtable slot 0x44.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x70 float field_0x70
@@ -2122,7 +2120,7 @@ void __thiscall fn_00547D10(void* self, float scale) {
 
 // [0x00541AB0]
 namespace lift_00541AB0 {
-// @name sub_00541AB0
+// @name processTreeOrIndexedElement
 // @summary If flag at +0x13d is set, iterate over tree at +0x10c calling ext_00547E50 on each node's +0x28 pointer; otherwise call ext_00547E50 on the element at +0x8 + idx*0x3c.
 // @field Unknown +0x08 void* field_0x08
 // @field Unknown +0xf8 uint32_t field_0xf8
@@ -2173,8 +2171,7 @@ void fn_00541AB0(void* self) {
 
 // [0x00544F30]
 namespace lift_00544F30 {
-// @name Unknown::dtor_00544F30
-// @class Unknown
+// @name dtor_00544F30
 // @summary Destructor that resets vtables, frees field_0x250 via MFC80!ord_764, clears fields, and destroys subobjects.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x98 void* subobject_vtable_0x98
@@ -2220,8 +2217,8 @@ extern void __fastcall ext_00544F30(void* self);
 extern char mem_0095651C[];
 extern char mem_0095641C[];
 
-// @name Unknown::ctor_00544920
-// @class Unknown
+// @name ReshapeTool::ctor_00544920
+// @class ReshapeTool
 // @summary Sets two vtable pointers, runs subobject destructor ext_00544F30 on this+0x9C, then calls ext_00543320 on this.
 // @field Unknown +0x00 uint32_t field_0x00 (vtable pointer, set to mem_0095651C)
 // @field Unknown +0x98 uint32_t field_0x98 (vtable pointer, set to mem_0095641C)
@@ -2485,7 +2482,7 @@ extern void __fastcall ext_0053F690(void* self);
 extern void __fastcall ext_0053F6A0(void* self, DWORD arg0, DWORD value);
 
 // @name ConditionalChildRefreshAndNotify
-// @class Unknown
+// @class SnapTranslateTool
 // @summary Gated child refresh: when flag bit0 set and +0x144 == 6, forces child flags, calls child vfunc +0x44 and thunk 0x53F690, then optionally calls self vfunc +0x68; returns byte at +0x260.
 // @field Unknown +0x144 DWORD field_0x144
 // @field Unknown +0x164 void* child_subobject
@@ -2538,8 +2535,8 @@ extern void __cdecl ext_0054F1E0(uint8_t* end, int one, const void* a, void* sel
 extern void __thiscall ext_0054F6F0(void* self, uint8_t* flag_out, void* self_again, uint8_t* end, const void* value);
 extern void (*mem_00925134)(void);
 
-// @name Unknown::emplaceBack_0054F7A0
-// @class Unknown
+// @name LightList::emplaceBack_0054F7A0
+// @class LightList
 // @summary Appends a 0x68-byte element copy (from a reference argument) to a begin/end/capacity vector; fast path constructs in place, slow path calls the reallocating helper sub_0054F6F0.
 // @field Unknown +0x04 uint8_t* begin
 // @field Unknown +0x08 uint8_t* end
@@ -2575,7 +2572,7 @@ extern void __thiscall fn_0054F7A0(void* self, const void* value) {
 
 // [0x00541580] sub_00541580 (168 bytes)
 namespace lift_00541580 {
-// @name sub_00541580
+// @name ViewportManager::ResolveOrThrowMissing
 // @summary Auto-lifted identical-shape clone of 0x00479620 (ResolveOrThrowMissing).
 namespace lift_00479620 {
 // Callee 0x005DF5C0: thiscall(self) -> void* (non-null means "found").
@@ -2598,7 +2595,8 @@ using CharCtorFn = void(__thiscall*)(void* self, const char* src);
 using DtorFn = void(__thiscall*)(void* self);
 } // namespace
 
-// @name ResolveOrThrowMissing
+// @name ViewportManager::ResolveOrThrowMissing
+// @class ViewportManager
 // @summary Copies the std::string argument into a local, calls sub_005DF5C0(self); returns its non-null result, otherwise builds an error string from a global and throws it.
 void* fn_00541580(void* self, const void* arg0) {
     // Local frame, addressed with the same offsets as the original esp-relative slots:
@@ -2758,8 +2756,8 @@ extern void ext_00673C20(void* self);
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (MSVC iterator debug checks; boilerplate, not ported).
 extern int mem_00925134;
 
-// @name Unknown::forwardScaleToItems_005417E0
-// @class Unknown
+// @name CameraTool::forwardScaleToItems_005417E0
+// @class CameraTool
 // @summary Forwards scale to the target of each list node (node+0x28) when flag +0x13D is set, otherwise forwards it to the indexed slot selected by +0xF8; list walk stops when cursor reaches the sentinel at +0x110.
 // @field Unknown +0x08 void* slotTable
 // @field Unknown +0xF8 uint32_t slotIndex
@@ -2803,7 +2801,7 @@ void fn_005417E0(void* self, float scale) {
 
 // [0x00541890] sub_00541890 (171 bytes)
 namespace lift_00541890 {
-// @name sub_00541890
+// @name CameraTool::forwardScaleToItems
 // @summary Auto-lifted identical-shape clone of 0x005417E0 (Unknown::forwardScaleToItems_005417E0).
 namespace lift_005417E0 {
 // Known callee 0x00547D10: Unknown::forwardOrAccumulateClamped_00547D10 (thiscall, float arg on stack, callee pops.)
@@ -2813,8 +2811,8 @@ extern void ext_00673C20(void* self);
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (MSVC iterator debug checks; boilerplate, not ported).
 extern int mem_00925134;
 
-// @name Unknown::forwardScaleToItems_005417E0
-// @class Unknown
+// @name CameraTool::forwardScaleToItems
+// @class CameraTool
 // @summary Forwards scale to the target of each list node (node+0x28) when flag +0x13D is set, otherwise forwards it to the indexed slot selected by +0xF8; list walk stops when cursor reaches the sentinel at +0x110.
 // @field Unknown +0x08 void* slotTable
 // @field Unknown +0xF8 uint32_t slotIndex
@@ -2859,7 +2857,7 @@ void fn_00541890(void* self, float scale) {
 
 // [0x00541940] sub_00541940 (171 bytes)
 namespace lift_00541940 {
-// @name sub_00541940
+// @name CameraTool::forwardScaleToItems
 // @summary Auto-lifted identical-shape clone of 0x005417E0 (Unknown::forwardScaleToItems_005417E0).
 namespace lift_005417E0 {
 // Known callee 0x00547D10: Unknown::forwardOrAccumulateClamped_00547D10 (thiscall, float arg on stack, callee pops.)
@@ -2869,8 +2867,8 @@ extern void ext_00673C20(void* self);
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (MSVC iterator debug checks; boilerplate, not ported).
 extern int mem_00925134;
 
-// @name Unknown::forwardScaleToItems_005417E0
-// @class Unknown
+// @name CameraTool::forwardScaleToItems
+// @class CameraTool
 // @summary Forwards scale to the target of each list node (node+0x28) when flag +0x13D is set, otherwise forwards it to the indexed slot selected by +0xF8; list walk stops when cursor reaches the sentinel at +0x110.
 // @field Unknown +0x08 void* slotTable
 // @field Unknown +0xF8 uint32_t slotIndex
@@ -2926,8 +2924,7 @@ extern uint32_t mem_00A9F054;
 extern uint32_t mem_00A9F37C;
 extern uint32_t mem_00A9EE44;
 
-// @name Unknown::initChildrenFromArg_00547900
-// @class Unknown
+// @name initChildrenFromArg_00547900
 // @summary Calls the object's vtable slot 2 with the argument, then runs a series of ext_006404E0 lookups on the argument, forwards the results into child/sub-object initializers (ext_00640110, ext_00427550, ext_0067C620) and copies float triples from this+0x48, +0x58 into ext_0067C620; returns the argument.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x30 void* subobjectA
@@ -2981,7 +2978,7 @@ void* fn_00547900(void* self, void* a1) {
 
 // [0x005479D0] sub_005479D0 (217 bytes)
 namespace lift_005479D0 {
-// @name sub_005479D0
+// @name initChildrenFromArg
 // @summary Auto-lifted identical-shape clone of 0x00547900 (Unknown::initChildrenFromArg_00547900).
 namespace lift_00547900 {
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
@@ -2995,8 +2992,7 @@ extern uint32_t mem_00A9F054;
 extern uint32_t mem_00A9F37C;
 extern uint32_t mem_00A9EE44;
 
-// @name Unknown::initChildrenFromArg_00547900
-// @class Unknown
+// @name initChildrenFromArg
 // @summary Calls the object's vtable slot 2 with the argument, then runs a series of ext_006404E0 lookups on the argument, forwards the results into child/sub-object initializers (ext_00640110, ext_00427550, ext_0067C620) and copies float triples from this+0x48, +0x58 into ext_0067C620; returns the argument.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x30 void* subobjectA
@@ -3053,8 +3049,7 @@ void* fn_005479D0(void* self, void* a1) {
 namespace lift_00543BC0 {
 extern void ext_005417E0(void* self, float scale);
 
-// @name Unknown::scaleDoubledShortToTarget
-// @class Unknown
+// @name scaleDoubledShortToTarget
 // @summary Doubles a short argument, multiplies by a scale factor and forwards it to the object at +0x84.
 // @field Unknown +0x84 void* target
 // @field Unknown +0xC0 float scale
@@ -3079,8 +3074,7 @@ extern void ext_006A7250();
 extern double mem_0092C508; // (double)0.1f
 extern float mem_0093F8EC;  // 0.1f
 
-// @name Unknown::updateClampedScaleFromVectorLength
-// @class Unknown
+// @name updateClampedScaleFromVectorLength
 // @summary Calls vtable slot +0x80, computes s = sqrt(sqrt(len(f8,f4,fC)) / fA0), clamps it to [0.1, 1.0] into +0xC4, refreshes ext_00480430(this+4), then tail-calls vtable slot +0x68 of the object at +0xA8 and returns its result.
 // @field Unknown +0x04 float field_0x04
 // @field Unknown +0x08 float field_0x08
@@ -3139,8 +3133,8 @@ extern void __fastcall ext_005450C0(void* self);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(DWORD arg);
 
-// @name Unknown::ResetAndInitSubobjects_00545540
-// @class Unknown
+// @name PoseTool::ResetAndInitSubobjects_00545540
+// @class PoseTool
 // @summary Sets the object's vtable and embedded-subobject vtable, releases the handle at +0x340 if set, zeroes the handle fields, then initializes the subobjects at +0x254, +0x16C, +0xA4 and finally runs the post-init hook.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x98 void* embedded_vtable
@@ -3178,8 +3172,8 @@ extern bool ext_00480010(const float* self);
 // Import slot for MSVCR80!_invalid_parameter_noinfo (debug iterator asserts, omitted); reference only.
 extern int mem_00925134;
 
-// @name Unknown::dispatchToListEntries_00541730
-// @class Unknown
+// @name ViewportWindow::dispatchToListEntries_00541730
+// @class ViewportWindow
 // @summary If the enable byte at +0x13d is set, walk the list headed at +0x10c and forward (a, *flagp) to each entry's +0x28 object; otherwise forward once to the indexed entry selected by +0xF8.
 // @field Unknown +0x08 void* field_0x08
 // @field Unknown +0xf8 uint32_t field_0xf8
@@ -3230,8 +3224,8 @@ extern uint8_t ext_00480010(const float* self);
 // Original call: ecx = self->field_84, stack = (a, flagp), callee cleans stack.
 extern void ext_00541730(void* self, const float* a, const int32_t* flagp);
 
-// @name Unknown::forwardIfNotAccepted_00543640
-// @class Unknown
+// @name ViewportWindow::forwardIfNotAccepted_00543640
+// @class ViewportWindow
 // @summary If self->field_88 (S) is non-null, takes X = S->vfunc+0x18(self->vfunc+0x78(self), arg); if ext_00480010(X) is false, forwards float4 {X+0x30, X+0x34, X+0x38, 1.0f} and &arg to ext_00541730 on self->field_84.
 // @field Unknown +0x84 void* field_84
 // @field Unknown +0x88 void* field_88
@@ -3290,8 +3284,7 @@ static inline void* ptr32(uint32_t a) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
 }
 
-// @name Unknown::collectUnknownNamesIntoRange_00542FE0
-// @class Unknown
+// @name collectUnknownNamesIntoRange_00542FE0
 // @summary Walks the list at this+0x10c, takes each node's string via vtable slot 7, and push_backs strings not matching a known name into the range object.
 // @field Unknown +0x110 uint32_t field_0x110
 void fn_00542FE0(void* self, void* range) {
@@ -3363,6 +3356,7 @@ extern void* mem_00924FF4;   // MSVCP80 basic_string dtor
 extern char  mem_00956E80;   // needle string literal
 
 // @name anyDisplayDeviceStringMatches_0054CC60
+// @class OglRenderer
 // @summary Enumerates display devices via EnumDisplayDevicesA and returns true if any device's DeviceString contains the needle literal at 0x00956E80.
 bool fn_0054CC60() {
     using FnEnumDisplayDevicesA = BOOL(__stdcall*)(const char* lpDevice, DWORD iDevNum,
@@ -3487,8 +3481,8 @@ extern void* ext_005491B0(void* self);
 extern void ext_00673C20(void* self);
 extern void* mem_00925134;
 
-// @name Unknown::applyVec4ToNodeList
-// @class Unknown
+// @name OglRenderer::applyVec4ToNodeList
+// @class OglRenderer
 // @summary Stores a flag at +0x13D, computes two values from the element selected by index field_0xF8, then walks the list at +0x10C and forwards those values to each node's +0x28 object.
 // @field Unknown +0x08 void* field_0x08
 // @field Unknown +0xF8 uint32_t elementIndex
@@ -3549,8 +3543,7 @@ void fn_00541B50(void* self, uint8_t flag) {
 
 // [0x005426F0]
 namespace lift_005426F0 {
-// @name Unknown::selectEntryByName
-// @class Unknown
+// @name selectEntryByName
 // @summary Looks up a string key in the tree map at +0x10C and, if found, passes the result to setValueAndNotifyExtent on the 60-byte entry at +8 + index*60.
 // @field Unknown +0x08 uint8_t[60] entries
 // @field Unknown +0xF8 int32_t activeIndex
@@ -3584,8 +3577,7 @@ extern void (__thiscall* mem_00924FE0)(void* dst, const void* src);
 extern void (__thiscall* mem_00924FE4)(void* dst, const char* src);
 extern const char* mem_00A44BB8[4];
 
-// @name Unknown::removeAndReplaceEntry
-// @class Unknown
+// @name removeAndReplaceEntry
 // @summary Looks up an object's name in a map at +0x10C, updates matching slots at +0x8..+0xF8 with fallback entries, and erases the object's entry.
 // @field Unknown +0x08 void*[4] slot_0x08 (stride 0x3C)
 // @field Unknown +0x10C TreeMap entries
@@ -3629,7 +3621,8 @@ void __thiscall fn_00542740(void* self, void* obj) {
 namespace lift_00547D70 {
 extern void __thiscall ext_005D03D0(void* self, float arg0);
 
-// @name sub_00547D70
+// @name CameraTool::setFloatOrDelegate
+// @class CameraTool
 // @summary Updates a float field or delegates to a child object depending on state
 // @field Unknown +0x28 uint8_t* field_0x28
 // @field Unknown +0x6c float field_0x6c
@@ -3675,8 +3668,7 @@ struct MsvcString0x1C {
 using GetNameFn = const void* (__thiscall*)(void* obj);
 using DtorFn = void (__thiscall*)(void* self);
 
-// @name Unknown::selectModeOrEntryByName
-// @class Unknown
+// @name selectModeOrEntryByName
 // @summary Matches a by-value std::string key against four sub-object names (at +0x44, +0x08, +0xBC, +0x80) to set mode at +0xF8 (1, 0, 3, 2), or falls back to selectEntryByName, then destroys the key.
 // @field Unknown +0x08 void* field_0x08
 // @field Unknown +0x44 void* field_0x44
@@ -3718,8 +3710,7 @@ void __thiscall fn_005427E0(void* self, MsvcString0x1C key) {
 
 // [0x005430B0]
 namespace lift_005430B0 {
-// @name Unknown::ctorWithArrayAndTreeMap
-// @class Unknown
+// @name ctorWithArrayAndTreeMap
 // @summary Constructs an object with vtable 0x00956064, initializes a 4-element array at +0x08, an empty tree map at +0x10c, and a float4 (1,0,0,1) at +0x118.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 uint8_t field_0x04
@@ -3789,7 +3780,7 @@ void* __thiscall sub_005430B0(void* self) {
 namespace lift_00548280 {
 extern uint32_t mem_00924FE8;
 
-// @name sub_00548280
+// @name initNamedObject
 // @summary Constructor initializing vtable, std::string member, float/double fields, and flags
 // @field Obj +0x00 uint32_t vtable
 // @field Obj +0x08 char[28] name_str
@@ -3936,8 +3927,8 @@ extern void ext_0054ED50(void* self, uint32_t newCap);
 extern uint32_t ext_00480920(void);
 extern void ext_00484E90(void* self, uint32_t value);
 
-// @name Unknown::ctorWithBlock64VectorAt04
-// @class Unknown
+// @name GlRenderer::ctorWithBlock64VectorAt04
+// @class GlRenderer
 // @summary Initializes the object: installs the vtable 0x00956FDC at +0x00, zeroes the three dwords at +0x04/+0x08/+0x0C, reserves 0x40 elements in the 64-byte block vector at +0x04, appends one block with the value returned by ext_00480920, and returns this. SEH frame setup/teardown omitted.
 // @field Unknown +0x00 DWORD vtable0 (set to 0x00956FDC)
 // @field Unknown +0x04 DWORD field_0x04 (zeroed; start of the block vector at this+0x04)
@@ -3972,8 +3963,8 @@ extern uint32_t mem_00925474;   // IAT slot: OPENGL32!glGetIntegerv
 
 using GlGetIntegervFn = void(__stdcall*)(uint32_t pname, int32_t* data);
 
-// @name Unknown::ctorGlQuery_0054EF50
-// @class Unknown
+// @name GlRenderer::ctorGlQuery_0054EF50
+// @class GlRenderer
 // @summary Installs the vtable at +0x00, zeroes +0x04, constructs the sub-object at +0x0c via ext_0054EE80, installs the second vtable at +0x20, queries GL state 0xD36 into +0x08 and subtracts 3 from it; returns this.
 // @field Unknown +0x00 void* vptr
 // @field Unknown +0x04 DWORD field_0x04
@@ -4001,8 +3992,8 @@ extern void ext_005D0530(void* self, const float* offset);
 // CRT float->int32 truncation helper (_ftol2_sse): takes st0, returns int32 in eax.
 extern int32_t ext_006A6DE0(float value);
 
-// @name Unknown::applyOffsetAndDispatch
-// @class Unknown
+// @name CameraTool::applyOffsetAndDispatch
+// @class CameraTool
 // @summary Builds a translation matrix from the vec4 returned by ext_005480F0, calls vfunc 10 with truncated float args, then forwards to child +0xA0 or subtracts the resulting vec4 from the stored offset floats and calls vfunc 17.
 // @field Unknown +0x24 uint8_t* flagPtr
 // @field Unknown +0x80 float field_0x80
@@ -4066,8 +4057,8 @@ extern void ext_00673C20(void* self);
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (MSVC iterator debug checks; boilerplate, not ported).
 extern int mem_00925134;
 
-// @name Unknown::forwardOffsetToItems_005419F0
-// @class Unknown
+// @name CameraTool::forwardOffsetToItems_005419F0
+// @class CameraTool
 // @summary Forwards two float args to the target of each list node (node+0x28) when flag +0x13D is set, otherwise to the indexed slot selected by +0xF8; list walk stops when cursor reaches the sentinel at +0x110.
 // @field Unknown +0x08 void* slotTable
 // @field Unknown +0xF8 uint32_t slotIndex
@@ -4126,8 +4117,8 @@ extern void* mem_009253D0; // glTranslatef
 extern double mem_00956A88; // 0.7070000171661377
 extern double mem_00956D28; // 45.0
 
-// @name Unknown::drawLineWithPartialDisks
-// @class Unknown
+// @name ToolGraphics::ResizeHandleGraphic::drawLineWithPartialDisks
+// @class ToolGraphics::ResizeHandleGraphic
 // @summary Draws a GL_LINES segment between two points derived from (a, b), then two translated GLU partial disks using the quadric at self+0x24.
 // @field Unknown +0x24 void* field_0x24
 void fn_00549A30(void* self, float a, float b) {
@@ -4190,8 +4181,8 @@ using GlVoidFn = void (*)();
 using GlScale3Fn = void (*)(float, float, float);
 using GlRotateFn = void (*)(float, float, float, float);
 
-// @name Unknown::drawScaledCappedCylinder
-// @class Unknown
+// @name ToolGraphics::ResizeHandleGraphic::drawScaledCappedCylinder
+// @class ToolGraphics::ResizeHandleGraphic
 // @summary Push matrix, apply reciprocal scale from self, draw a cylinder of radius a and length 2*b along Z, then draw two end caps (disks) with a 180-degree flip between them.
 // @field Unknown +0x18 float field_0x18
 // @field Unknown +0x1C float field_0x1C
@@ -4247,8 +4238,8 @@ using GlFourInts = void (__stdcall*)(int, int, int, int);
 using GlFloatFn  = void (__stdcall*)(float);
 using GlPtrFn    = void (__stdcall*)(const void*);
 
-// @name Unknown::drawWireQuadOrtho_00540890
-// @class Unknown
+// @name ViewportWindow::drawWireQuadOrtho_00540890
+// @class ViewportWindow
 // @summary Sets a 2D ortho projection sized (a,b), then draws a wireframe quad from a 60-byte record at +0x0C + 60*index, colored by the pointer at +0x12C.
 // @field Unknown +0xf8 uint32_t field_0xf8
 // @field Unknown +0x128 void* field_0x128
@@ -4338,6 +4329,7 @@ extern const double mem_0092C508;
 extern const float mem_0093F8EC;
 
 // @name constructRotateHelperPanel_005447E0
+// @class ForceApplicationTool
 // @summary Constructor: sets vtables and default float fields, builds the embedded handle graphic at +0xB0, allocates and constructs a 0xE8-byte RotateTool helper, swaps it into +0xA8 (releasing the old one), and clamps the value at +0xC4 into [0.1, 1.0].
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x98 void* field_0x98
@@ -4411,6 +4403,7 @@ extern void* mem_00925404; // glPopMatrix
 extern void* mem_0092552C; // glPopAttrib
 
 // @name drawQuadWithIdentityRotation_0054B030
+// @class ToolGraphics::ResizeHandleGraphic
 // @summary Pushes GL state, translates by (a, a, a), resets the modelview rotation/scale block to identity while keeping translation, and draws a GL_QUADS square of half-size a in the XY plane.
 void __stdcall fn_0054B030(float a) {
     using GlPushAttribFn = void(__stdcall*)(unsigned int);
@@ -4627,8 +4620,8 @@ void fn_00540720(void* self) {
 
 // [0x00541260]
 namespace lift_00541260 {
-// @name Unknown::exportRecord_00541260
-// @class Unknown
+// @name OglRenderer::exportRecord_00541260
+// @class OglRenderer
 // @summary Resets output record, copies header fields and four strings, then populates seven 0x54-byte records from a tree map.
 // @field Unknown +0x04 uint8_t field_0x04
 // @field Unknown +0x08 void* field_0x08
@@ -4729,7 +4722,7 @@ void __thiscall fn_00541260(void* self_ptr, void* out_ptr) {
 
 // [0x00544FD0]
 namespace lift_00544FD0 {
-// @name sub_00544FD0
+// @name initAndRegisterSubobjects
 // @summary Constructor: initializes base, sets vtables, constructs subobjects at +0x9C and +0x164, initializes fields at +0x250..+0x261, and registers +0x98 with both subobjects.
 // @field Self +0x00 uint32_t vtable
 // @field Self +0x98 uint32_t field_0x98
@@ -4784,7 +4777,7 @@ void* fn_00544FD0(void* self, uint32_t a1, uint32_t a2) {
 
 // [0x00545680]
 namespace lift_00545680 {
-// @name sub_00545680
+// @name initCompositeController
 // @summary Constructor-style init: base-initializes self, sets vtables, constructs three subobjects at +0xa4, +0x16c, and +0x254, zeroes state at +0x340..+0x350, registers subobjects with +0x98, and initializes +0x168 to 0.05f.
 // @field Self +0x00 uint32_t vtable
 // @field Self +0x98 uint32_t subobj_98_vtable
@@ -4848,7 +4841,7 @@ void* fn_00545680(void* self, uint32_t a1, uint32_t a2) {
 
 // [0x00544B30]
 namespace lift_00544B30 {
-// @name sub_00544B30
+// @name constructCompositeWithSubobject
 // @summary Constructor: initializes base, sets vtables, constructs subobject at +0x9C via sub_00544FD0, and registers +0x98 with it.
 // @field Self +0x00 uint32_t vtable
 // @field Self +0x98 uint32_t field_0x98
@@ -4892,6 +4885,7 @@ static void set_normalized_rect(void* pane, int32_t x0, int32_t y0, int32_t x1, 
 }
 
 // @name LayoutViewports
+// @class ViewportManager
 // @summary Updates four viewport pane rects based on total dimensions and split-view flag
 // @field ViewportContainer +0x08 uint8_t[0x3c] pane_0
 // @field ViewportContainer +0x44 uint8_t[0x3c] pane_1
@@ -4956,7 +4950,8 @@ extern const float mem_00956CA0;
 extern const double mem_00956C98;
 extern const float mem_00956C90;
 
-// @name sub_00547DC0
+// @name CameraTool::call_Unknown_UpdateTransform
+// @class CameraTool
 // @summary Updates and clamps a float field to [-1.57, 1.57] or delegates to a child object depending on state
 // @field Unknown +0x28 uint8_t* field_0x28
 // @field Unknown +0x68 float field_0x68
@@ -5002,6 +4997,7 @@ extern void ext_0063E042(void);
 extern void* mem_009253C8;
 
 // @name applyCameraViewTransform
+// @class SceneRenderer
 // @summary Applies the camera view transform via glMultMatrixf on an inverted subobject transform or gluLookAt using camera eye, center, and up vectors.
 // @field Camera +0x80 float centerX
 // @field Camera +0x84 float centerY
@@ -5188,8 +5184,7 @@ extern int mem_00925134;
 extern int mem_00A9ED7C;
 extern int mem_00924FF4;
 
-// @name Unknown::exportAndInitChildren_00541410
-// @class Unknown
+// @name exportAndInitChildren_00541410
 // @summary Exports a record to a temporary buffer, serializes it into arg0, and initializes matching children from the list at +0x10C.
 // @field Unknown +0x10C void* listContainer
 // @field ListNode +0x28 void* targetObj
@@ -5262,8 +5257,7 @@ extern void* mem_0092549C;
 extern void* mem_00925498;
 extern void* mem_00925488;
 
-// @name Unknown::drawIndexedPrimitivesWithNormalsAndTexCoords
-// @class Unknown
+// @name drawIndexedPrimitivesWithNormalsAndTexCoords
 // @summary Immediate-mode OpenGL draw of index-referenced primitives (tri, quad, or polygon) with per-vertex texture coordinates and normals.
 // @field Unknown +0x0c int primitiveCount
 // @field Unknown +0x10 void** vertexTable
@@ -5442,8 +5436,8 @@ extern uint32_t mem_009570A4;
 extern const char mem_00957098[];
 extern const char mem_00957080[];
 
-// @name Unknown::initTempPath_0054FBB0
-// @class Unknown
+// @name Primitives::File::initTempPath_0054FBB0
+// @class Primitives::File
 // @summary Initializes vtable, string at +0x804 with temp path (falling back to static manager lookup), buffer at +0x820, and appends suffix.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x804 std::string field_0x804
@@ -5493,6 +5487,7 @@ extern uint32_t ext_0054E420(uint32_t val);
 extern uint8_t mem_009548FC[];
 
 // @name ctorFromXmlNode
+// @class LightList
 // @summary Installs vtable, initialises three vec4 subobjects at +0x08/+0x18/+0x28, zeroes float fields at +0x38..+0x64, runs default-float init, and loads Light data from the XML node argument.
 // @field ctorFromXmlNode +0x00 void* vtable
 // @field ctorFromXmlNode +0x08 float[4] field_0x08
@@ -5567,8 +5562,8 @@ static uint32_t findNamedValue(void* obj, uint32_t key) {
     return canonicalizeFinderResult(ext_0063F530(obj, key, 0u, 1u));
 }
 
-// @name Unknown::loadNamedFloatBlocks_00548790
-// @class Unknown
+// @name ViewportManager::loadNamedFloatBlocks_00548790
+// @class ViewportManager
 // @summary Resolves several named entries via the finder, loads float triples into this+0x68/0x74/0x80..0x8C and this+0x90..0x9C (normalized), then invokes vtable slot 0x44.
 // @field Unknown +0x80 float field_0x80
 // @field Unknown +0x84 float field_0x84
@@ -5671,8 +5666,8 @@ static uint32_t findNamedValue(void* obj, uint32_t key) {
     return canonicalizeFinderResult(ext_0063F530(obj, key, 0u, 1u));
 }
 
-// @name Unknown::loadNamedFloatBlocks_005484E0
-// @class Unknown
+// @name ViewportManager::loadNamedFloatBlocks_005484E0
+// @class ViewportManager
 // @summary Resolves several named entries via the finder, loads float triples into this+0x30/0x48..0x54/0x58..0x64 (normalized)/0x3C (or -1 at +0x44), copies 14 floats to this+0x68, then invokes vtable slot 0x44.
 // @field Unknown +0x30 float[3] field_0x30
 // @field Unknown +0x3c float[3] field_0x3c
@@ -5773,8 +5768,8 @@ void __cdecl ext_0054F1B0(std::uint8_t* begin, std::uint8_t* end, const void* va
 std::uint32_t __cdecl ext_0054F290(std::uint8_t* begin, std::uint8_t* end, std::uint8_t* dst);
 void __fastcall ext_0054E360(void* self);
 
-// @name Unknown::insertCopiesOfRecord104
-// @class Unknown
+// @name std_vector_104B::insertCopiesOfRecord104
+// @class std_vector_104B
 // @summary Inserts `count` copies of the 0x68-byte record at *value before pos in a begin/end/cap vector, reallocating with geometric growth when capacity is short; throws if the result would exceed max size.
 // @field Unknown +0x04 std::uint8_t* begin
 // @field Unknown +0x08 std::uint8_t* end
@@ -6027,6 +6022,7 @@ static inline const char* call_string_c_str(void* str) {
 }
 
 // @name SerializeNodeProperties_0054C940
+// @class RenderProperties
 // @summary Builds a tree of named child nodes under arg1 and under the node created from self's named keys, writing the int, bool, float and string properties stored at self+0x80..0xCC into them.
 // @field SerializeNodeProperties_0054C940 +0x80 uint32_t field_0x80
 // @field SerializeNodeProperties_0054C940 +0x84 uint32_t field_0x84
@@ -6119,6 +6115,7 @@ void __thiscall fn_0054C940(void* self, void* arg1) {
 // [0x00549B60]
 namespace lift_00549B60 {
 // @name drawScaledBox
+// @class ToolGraphics::ResizeHandleGraphic
 // @summary Scales by the inverse of fields at +0x18..+0x20 and draws an axis-aligned box with OpenGL quads.
 // @field Unknown +0x18 float field_0x18
 // @field Unknown +0x1c float field_0x1c
@@ -6233,8 +6230,8 @@ void __thiscall ext_00549F40(void* self, float a, float b);
 void __thiscall ext_00549B60(void* self, float hx, float hy, float hz);
 void __stdcall ext_0054B030(float a);
 
-// @name Unknown::drawMarkerCross_0054B780
-// @class Unknown
+// @name ToolGraphics::ResizeHandleGraphic::drawMarkerCross_0054B780
+// @class ToolGraphics::ResizeHandleGraphic
 // @summary Draws a colored marker at the object's scaled position (sphere/cylinder/box variants chosen by a flag) plus three axis line segments and a quad, with optional GL_LINE/GL_FILL polygon mode and name push.
 // @field Unknown +0x04 float field_0x04
 // @field Unknown +0x08 float field_0x08
@@ -6391,8 +6388,8 @@ void __thiscall ext_00549F40(void* self, float a, float b);
 void __thiscall ext_00549A30(void* self, float a, float b);
 void __stdcall ext_0054B030(float a);
 
-// @name Unknown::drawSelectableMarker_0054BB30
-// @class Unknown
+// @name ToolGraphics::ResizeHandleGraphic::drawSelectableMarker_0054BB30
+// @class ToolGraphics::ResizeHandleGraphic
 // @summary Draws a scaled marker (two GL line segments, a scaled cylinder and line pairs, then a quad) with per-piece colors, GL_LINE/GL_FILL polygon mode, and GL_SELECT name push/pop around each piece.
 // @field Unknown +0x04 float field_0x04
 // @field Unknown +0x08 float field_0x08
@@ -6609,7 +6606,7 @@ int32_t __thiscall fn_005401A0(void* self, void* pickRect, uint32_t arg2, uint8_
 
 // [0x00548AB0]
 namespace lift_00548AB0 {
-// @name sub_00548AB0
+// @name renderTexturedOverlayQuad
 // @summary Renders an OpenGL textured overlay quad and optional dashed/blended viewport frame
 // @field Viewport +0xA0 void* field_0xA0
 // @field Viewport +0xA4 void* field_0xA4
@@ -6805,8 +6802,8 @@ void __thiscall ext_00549B60(void* self, float hx, float hy, float hz);
 void __thiscall ext_00549A30(void* self, float a, float b);
 void __stdcall ext_0054B030(float a);
 
-// @name Unknown::drawSelectableTranslationGizmo_0054B180
-// @class Unknown
+// @name ToolGraphics::ResizeHandleGraphic::drawSelectableTranslationGizmo_0054B180
+// @class ToolGraphics::ResizeHandleGraphic
 // @summary Draws a 3-axis translation gizmo (axis lines with scaled end boxes, three partial-disk arcs, and a center quad) with per-piece highlight colors and GL_SELECT name push/pop.
 // @field Unknown +0x04 float field_0x04
 // @field Unknown +0x08 float field_0x08
@@ -6970,7 +6967,8 @@ void __thiscall fn_0054B180(void* self, int32_t mode, int32_t arg2) {
 
 // [0x0054D420]
 namespace lift_0054D420 {
-// @name sub_0054D420
+// @name RenderProperties::deserializeFromXml
+// @class RenderProperties
 // @summary Deserializes properties and 3D float parameters from an XML node and its child list
 // @field Unknown +0x80 int32_t field_0x80
 // @field Unknown +0x84 int32_t field_0x84
@@ -7364,7 +7362,7 @@ extern float mem_0094CBDC;
 extern float mem_00940690;
 
 // @name initViewAndCameraDefaults
-// @class Unknown
+// @class OglRenderer
 // @summary Initializes viewport/camera-related defaults on this, assigns three std::string members, then calls ViewportManager::initDefaultCameras and Unknown::initSceneDefaults on the sub-objects at +0xd0/+0xd4.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -7466,8 +7464,8 @@ void fn_0054D0D0(void* self) {
 
 // [0x0054D2A0] sub_0054D2A0 (369 bytes)
 namespace lift_0054D2A0 {
-// @name Unknown::initViewportOnce_0054D2A0
-// @class Unknown
+// @name OglRenderer::initViewportOnce_0054D2A0
+// @class OglRenderer
 // @summary One-time guarded init that builds two std::string args, calls forwardTo on the static object, fires virtual slot 8 with the result, relayouts the view at +0xd0, and optionally sets +0x3a from a display-device check; on exception shows a MessageBox and reinitializes view defaults.
 // @field Unknown +0x00 void* vtbl
 // @field Unknown +0x3A uint8_t field_0x3a

@@ -20,21 +20,21 @@ extern "C" int mem_00B5E0B0;
 #include <cstdint>
 
 // [0x006E7460] sub_006E7460 (16 bytes)
-// @name sub_006E7460
+// @name getField_0x0
 // @summary Getter returning int32_t field at offset +0x0.
 extern "C" int32_t __fastcall fn_006E7460(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x0));
 }
 
 // [0x006E9420] sub_006E9420 (16 bytes)
-// @name sub_006E9420
+// @name getField_0x64
 // @summary Getter returning int32_t field at offset +0x64.
 extern "C" int32_t __fastcall fn_006E9420(void* self) {
     return static_cast<int32_t>(lift_field<int32_t>(self, 0x64));
 }
 
 // [0x006E9A20] sub_006E9A20 (30 bytes)
-// @name sub_006E9A20
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_006E9A40 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006E9A20(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -46,35 +46,36 @@ extern "C" void* __fastcall fn_006E9A20(void* self, int edx_unused, unsigned int
 }
 
 // [0x006E9AD0] sub_006E9AD0 (16 bytes)
-// @name sub_006E9AD0
+// @name returnConst_0X8
 // @summary Returns constant 0x8.
 extern "C" int32_t __cdecl fn_006E9AD0(void) {
     return 0x8;
 }
 
 // [0x006EA090] sub_006EA090 (6 bytes)
-// @name sub_006EA090
+// @name getGlobal_00B5DF20
 // @summary Returns global int32 value from mem_00B5DF20.
 extern "C" int32_t __cdecl fn_006EA090(void) {
     return mem_00B5DF20;
 }
 
 // [0x006EA0A0] sub_006EA0A0 (6 bytes)
-// @name sub_006EA0A0
+// @name getGlobal_00B5DF18
 // @summary Returns global int32 value from mem_00B5DF18.
 extern "C" int32_t __cdecl fn_006EA0A0(void) {
     return mem_00B5DF18;
 }
 
 // [0x006EA0B0] sub_006EA0B0 (6 bytes)
-// @name sub_006EA0B0
+// @name getGlobalPtr_00B5DF10
 // @summary Returns address of global mem_00B5DF10.
 extern "C" void* __cdecl fn_006EA0B0(void) {
     return &mem_00B5DF10;
 }
 
 // [0x006EA170] sub_006EA170 (30 bytes)
-// @name sub_006EA170
+// @name Object::scalarDeletingDestructor
+// @class Object
 // @summary MSVC scalar deleting destructor: calls sub_006EA190 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006EA170(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -86,28 +87,28 @@ extern "C" void* __fastcall fn_006EA170(void* self, int edx_unused, unsigned int
 }
 
 // [0x006EF8A0] sub_006EF8A0 (6 bytes)
-// @name sub_006EF8A0
+// @name getGlobal_00B5E0A8
 // @summary Returns global int32 value from mem_00B5E0A8.
 extern "C" int32_t __cdecl fn_006EF8A0(void) {
     return mem_00B5E0A8;
 }
 
 // [0x006EF8B0] sub_006EF8B0 (6 bytes)
-// @name sub_006EF8B0
+// @name getGlobal_00B5E0B8
 // @summary Returns global int32 value from mem_00B5E0B8.
 extern "C" int32_t __cdecl fn_006EF8B0(void) {
     return mem_00B5E0B8;
 }
 
 // [0x006EF8C0] sub_006EF8C0 (6 bytes)
-// @name sub_006EF8C0
+// @name getGlobalPtr_00B5E0B0
 // @summary Returns address of global mem_00B5E0B0.
 extern "C" void* __cdecl fn_006EF8C0(void) {
     return &mem_00B5E0B0;
 }
 
 // [0x006EF930] sub_006EF930 (23 bytes)
-// @name sub_006EF930
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006EF930(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x490) = a0;
@@ -115,7 +116,7 @@ void fn_006EF930(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006EF960] sub_006EF960 (23 bytes)
-// @name sub_006EF960
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006EF960(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x5A0) = a0;
@@ -123,7 +124,7 @@ void fn_006EF960(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006EF990] sub_006EF990 (23 bytes)
-// @name sub_006EF990
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006EF990(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x6B0) = a0;
@@ -131,7 +132,7 @@ void fn_006EF990(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006EF9D0] sub_006EF9D0 (23 bytes)
-// @name sub_006EF9D0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006EF9D0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x7C0) = a0;
@@ -139,7 +140,7 @@ void fn_006EF9D0(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006EFCE0] sub_006EFCE0 (23 bytes)
-// @name sub_006EFCE0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006EFCE0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x1B10) = a0;
@@ -147,7 +148,7 @@ void fn_006EFCE0(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006EFD20] sub_006EFD20 (23 bytes)
-// @name sub_006EFD20
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006EFD20(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x1C20) = a0;
@@ -155,7 +156,7 @@ void fn_006EFD20(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006EFD90] sub_006EFD90 (23 bytes)
-// @name sub_006EFD90
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006EFD90(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x1D30) = a0;
@@ -163,7 +164,7 @@ void fn_006EFD90(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006EFE30] sub_006EFE30 (23 bytes)
-// @name sub_006EFE30
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006EFE30(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x1E40) = a0;
@@ -171,7 +172,7 @@ void fn_006EFE30(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006EFED0] sub_006EFED0 (23 bytes)
-// @name sub_006EFED0
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006EFED0(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x1F50) = a0;
@@ -179,7 +180,7 @@ void fn_006EFED0(void* self, uint32_t a0, uint32_t a1) {
 }
 
 // [0x006EFF70] sub_006EFF70 (23 bytes)
-// @name sub_006EFF70
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_006EFF70(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x2060) = a0;
@@ -188,11 +189,10 @@ void fn_006EFF70(void* self, uint32_t a0, uint32_t a1) {
 
 // [0x006E7FA0] sub_006E7FA0 (16 bytes)
 namespace lift_006E7FA0 {
-// @name sub_006E7FA0
+// @name SetField08
 // @summary Auto-lifted identical-shape clone of 0x006BB7B0 (Unknown::SetField08).
 namespace lift_006BB7B0 {
-// @name Unknown::SetField08
-// @class Unknown
+// @name SetField08
 // @summary Loads the pointer stored at this+0 and writes the single stack argument to its +0x08 slot.
 // @field Unknown +0x08 DWORD field_0x08
 void fn_006E7FA0(void* self, DWORD value) {
@@ -204,11 +204,10 @@ void fn_006E7FA0(void* self, DWORD value) {
 
 // [0x006E86A0] sub_006E86A0 (16 bytes)
 namespace lift_006E86A0 {
-// @name sub_006E86A0
+// @name SetField08
 // @summary Auto-lifted identical-shape clone of 0x006BB7B0 (Unknown::SetField08).
 namespace lift_006BB7B0 {
-// @name Unknown::SetField08
-// @class Unknown
+// @name SetField08
 // @summary Loads the pointer stored at this+0 and writes the single stack argument to its +0x08 slot.
 // @field Unknown +0x08 DWORD field_0x08
 void fn_006E86A0(void* self, DWORD value) {
@@ -220,11 +219,10 @@ void fn_006E86A0(void* self, DWORD value) {
 
 // [0x006E7FB0] sub_006E7FB0 (16 bytes)
 namespace lift_006E7FB0 {
-// @name sub_006E7FB0
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E7FB0(void* self) {
@@ -239,11 +237,10 @@ uint32_t fn_006E7FB0(void* self) {
 
 // [0x006E7FC0] sub_006E7FC0 (16 bytes)
 namespace lift_006E7FC0 {
-// @name sub_006E7FC0
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E7FC0(void* self) {
@@ -258,11 +255,10 @@ uint32_t fn_006E7FC0(void* self) {
 
 // [0x006E7FD0] sub_006E7FD0 (16 bytes)
 namespace lift_006E7FD0 {
-// @name sub_006E7FD0
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E7FD0(void* self) {
@@ -277,11 +273,10 @@ uint32_t fn_006E7FD0(void* self) {
 
 // [0x006E7FE0] sub_006E7FE0 (16 bytes)
 namespace lift_006E7FE0 {
-// @name sub_006E7FE0
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E7FE0(void* self) {
@@ -296,11 +291,10 @@ uint32_t fn_006E7FE0(void* self) {
 
 // [0x006E7FF0] sub_006E7FF0 (16 bytes)
 namespace lift_006E7FF0 {
-// @name sub_006E7FF0
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E7FF0(void* self) {
@@ -315,11 +309,10 @@ uint32_t fn_006E7FF0(void* self) {
 
 // [0x006E8000] sub_006E8000 (16 bytes)
 namespace lift_006E8000 {
-// @name sub_006E8000
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E8000(void* self) {
@@ -334,11 +327,10 @@ uint32_t fn_006E8000(void* self) {
 
 // [0x006E8010] sub_006E8010 (16 bytes)
 namespace lift_006E8010 {
-// @name sub_006E8010
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E8010(void* self) {
@@ -353,11 +345,10 @@ uint32_t fn_006E8010(void* self) {
 
 // [0x006E8020] sub_006E8020 (16 bytes)
 namespace lift_006E8020 {
-// @name sub_006E8020
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E8020(void* self) {
@@ -372,11 +363,10 @@ uint32_t fn_006E8020(void* self) {
 
 // [0x006E8030] sub_006E8030 (16 bytes)
 namespace lift_006E8030 {
-// @name sub_006E8030
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E8030(void* self) {
@@ -391,11 +381,10 @@ uint32_t fn_006E8030(void* self) {
 
 // [0x006E8040] sub_006E8040 (16 bytes)
 namespace lift_006E8040 {
-// @name sub_006E8040
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E8040(void* self) {
@@ -410,11 +399,10 @@ uint32_t fn_006E8040(void* self) {
 
 // [0x006E86B0] sub_006E86B0 (16 bytes)
 namespace lift_006E86B0 {
-// @name sub_006E86B0
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E86B0(void* self) {
@@ -429,11 +417,10 @@ uint32_t fn_006E86B0(void* self) {
 
 // [0x006E8810] sub_006E8810 (16 bytes)
 namespace lift_006E8810 {
-// @name sub_006E8810
+// @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
 namespace lift_006BB7D0 {
 // @name GetVtableSlot3
-// @class Unknown
 // @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_006E8810(void* self) {
@@ -448,8 +435,7 @@ uint32_t fn_006E8810(void* self) {
 
 // [0x006E3A40] sub_006E3A40 (16 bytes)
 namespace lift_006E3A40 {
-// @name Unknown::IsField68Equal2
-// @class Unknown
+// @name IsField68Equal2
 // @summary Returns 1 if the dword at this+0x68 equals 2, otherwise 0 (cmp/sete/ret).
 // @field Unknown +0x68 int32_t field_0x68
 uint8_t fn_006E3A40(void* self) {
@@ -462,8 +448,7 @@ namespace lift_006E7F90 {
 // Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
 extern int32_t __fastcall ext_006E7460(void* self);
 
-// @name Unknown::GetIndirectInt32Plus8
-// @class Unknown
+// @name call_getField_0x0
 // @summary Loads the pointer stored at +0x00 of self, offsets it by 8, and tail-calls the int32 getter at 0x006E7460 on that sub-object.
 // @field Unknown +0x00 uint32_t field_0x00
 __declspec(noinline) extern int32_t __fastcall fn_006E7F90(void* self) {
@@ -475,8 +460,7 @@ __declspec(noinline) extern int32_t __fastcall fn_006E7F90(void* self) {
 
 // [0x006E8050] sub_006E8050 (16 bytes)
 namespace lift_006E8050 {
-// @name Unknown::GetVtableSlot80
-// @class Unknown
+// @name GetVtableSlot80
 // @summary Returns the 32-bit value stored at vtable offset +0x80 of the object's vtable.
 // @field Unknown +0x00 uint32_t field_0x00 (vtable pointer, dereferenced to read slot +0x80)
 uint32_t fn_006E8050(void* self) {
@@ -487,11 +471,10 @@ uint32_t fn_006E8050(void* self) {
 
 // [0x006E8060] sub_006E8060 (16 bytes)
 namespace lift_006E8060 {
-// @name sub_006E8060
+// @name GetVtableSlot80
 // @summary Auto-lifted identical-shape clone of 0x006E8050 (Unknown::GetVtableSlot80).
 namespace lift_006E8050 {
-// @name Unknown::GetVtableSlot80
-// @class Unknown
+// @name GetVtableSlot80
 // @summary Returns the 32-bit value stored at vtable offset +0x80 of the object's vtable.
 // @field Unknown +0x00 uint32_t field_0x00 (vtable pointer, dereferenced to read slot +0x80)
 uint32_t fn_006E8060(void* self) {
@@ -503,11 +486,10 @@ uint32_t fn_006E8060(void* self) {
 
 // [0x006E8070] sub_006E8070 (16 bytes)
 namespace lift_006E8070 {
-// @name sub_006E8070
+// @name GetVtableSlot80
 // @summary Auto-lifted identical-shape clone of 0x006E8050 (Unknown::GetVtableSlot80).
 namespace lift_006E8050 {
-// @name Unknown::GetVtableSlot80
-// @class Unknown
+// @name GetVtableSlot80
 // @summary Returns the 32-bit value stored at vtable offset +0x80 of the object's vtable.
 // @field Unknown +0x00 uint32_t field_0x00 (vtable pointer, dereferenced to read slot +0x80)
 uint32_t fn_006E8070(void* self) {
@@ -519,11 +501,10 @@ uint32_t fn_006E8070(void* self) {
 
 // [0x006E8080] sub_006E8080 (16 bytes)
 namespace lift_006E8080 {
-// @name sub_006E8080
+// @name GetVtableSlot80
 // @summary Auto-lifted identical-shape clone of 0x006E8050 (Unknown::GetVtableSlot80).
 namespace lift_006E8050 {
-// @name Unknown::GetVtableSlot80
-// @class Unknown
+// @name GetVtableSlot80
 // @summary Returns the 32-bit value stored at vtable offset +0x80 of the object's vtable.
 // @field Unknown +0x00 uint32_t field_0x00 (vtable pointer, dereferenced to read slot +0x80)
 uint32_t fn_006E8080(void* self) {
@@ -537,14 +518,13 @@ uint32_t fn_006E8080(void* self) {
 namespace lift_006E8900 {
 extern void __fastcall ext_006D2250(void* self);
 
-// @name sub_006E8900
+// @name call_getField_0x0
 // @summary Auto-lifted identical-shape clone of 0x006E7F90 (sub_006E6340).
 namespace lift_006E7F90 {
 // Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
 extern int32_t __fastcall ext_006D2250(void* self);
 
-// @name Unknown::GetIndirectInt32Plus8
-// @class Unknown
+// @name call_getField_0x0
 // @summary Loads the pointer stored at +0x00 of self, offsets it by 8, and tail-calls the int32 getter at 0x006E7460 on that sub-object.
 // @field Unknown +0x00 uint32_t field_0x00
 __declspec(noinline) extern int32_t __fastcall fn_006E8900(void* self) {
@@ -557,8 +537,7 @@ __declspec(noinline) extern int32_t __fastcall fn_006E8900(void* self) {
 
 // [0x006E8780] sub_006E8780 (16 bytes)
 namespace lift_006E8780 {
-// @name Unknown::GetIndirectDoublePlus58
-// @class Unknown
+// @name GetIndirectDoublePlus58
 // @summary Returns the double at offset +0x58 of the object pointed to by the first dword of self (thiscall, result in ST0).
 // @field Unknown +0x58 double field_0x58
 double fn_006E8780(void* self) {
@@ -569,8 +548,7 @@ double fn_006E8780(void* self) {
 
 // [0x006E8610] sub_006E8610 (16 bytes)
 namespace lift_006E8610 {
-// @name Unknown::GetByteAtIndirect20
-// @class Unknown
+// @name GetByteAtIndirect20
 // @summary Loads the pointer at this+0x00 and returns the byte at that pointer's +0x20 offset.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x20 uint8_t field_0x20
@@ -583,8 +561,7 @@ uint8_t fn_006E8610(void* self) {
 
 // [0x006E8740] sub_006E8740 (16 bytes)
 namespace lift_006E8740 {
-// @name Unknown::GetIndirectDouble50
-// @class Unknown
+// @name GetIndirectDouble50
 // @summary Returns the double at +0x50 of the object pointed to by the first dword of this (thiscall, result in st0).
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x50 double field_0x50
@@ -596,7 +573,7 @@ double fn_006E8740(void* self) {
 
 // [0x006E86E0]
 namespace lift_006E86E0 {
-// @name sub_006E86E0
+// @name getInnerDouble60
 // @summary Returns the double at offset 0x60 of the object pointed to by this+0x00.
 // @field Unknown +0x00 void* ptr_0x00
 // @field Unknown +0x60 double field_0x60
@@ -609,7 +586,7 @@ double sub_006E86E0(void* self) {
 
 // [0x006E8790]
 namespace lift_006E8790 {
-// @name sub_006E8790
+// @name setInnerByte68
 // @summary Stores the byte argument at offset 0x68 of the object pointed to by this+0x00.
 // @field Unknown +0x00 void* ptr_0x00
 // @field Unknown +0x68 uint8_t field_0x68
@@ -622,11 +599,10 @@ void sub_006E8790(void* self, uint8_t value) {
 
 // [0x006E87A0] sub_006E87A0 (16 bytes)
 namespace lift_006E87A0 {
-// @name sub_006E87A0
+// @name GetByteAtIndirect20
 // @summary Auto-lifted identical-shape clone of 0x006E8610 (Unknown::GetByteAtIndirect20).
 namespace lift_006E8610 {
-// @name Unknown::GetByteAtIndirect20
-// @class Unknown
+// @name GetByteAtIndirect20
 // @summary Loads the pointer at this+0x00 and returns the byte at that pointer's +0x20 offset.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x20 uint8_t field_0x20
@@ -640,11 +616,10 @@ uint8_t fn_006E87A0(void* self) {
 
 // [0x006E8800] sub_006E8800 (16 bytes)
 namespace lift_006E8800 {
-// @name sub_006E8800
+// @name GetIndirectDouble50
 // @summary Auto-lifted identical-shape clone of 0x006E8740 (Unknown::GetIndirectDouble50).
 namespace lift_006E8740 {
-// @name Unknown::GetIndirectDouble50
-// @class Unknown
+// @name GetIndirectDouble50
 // @summary Returns the double at +0x50 of the object pointed to by the first dword of this (thiscall, result in st0).
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x50 double field_0x50
@@ -657,7 +632,7 @@ double fn_006E8800(void* self) {
 
 // [0x006E8600]
 namespace lift_006E8600 {
-// @name sub_006E8600
+// @name setInnerByte20
 // @summary Dereferences field_0x00 and sets its byte at offset 0x20 to the given value
 // @field unknown +0x00 uint8_t* field_0x00
 
@@ -669,7 +644,7 @@ void __thiscall sub_006E8600(void* this_ptr, uint8_t value) {
 
 // [0x006EF800] sub_006EF800 (16 bytes)
 namespace lift_006EF800 {
-// @name sub_006EF800
+// @name setField_0xC
 // @summary Setter storing int32_t argument into field at offset +0xC.
 extern void __fastcall fn_006EF800(void* self, int edx_unused, int32_t value) {
     (void)edx_unused;

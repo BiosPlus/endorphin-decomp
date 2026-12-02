@@ -8,8 +8,10 @@
 // Recovered field layout for FloatVectorLike:
 namespace lifted_layout {
 struct FloatVectorLike_Fields {
-    // +0x4   float*                   field_0x04  (evidence: 0x0047B170)
-    // +0x8   float*                   field_0x08  (evidence: 0x0047B170)
+    // +0x4   float*                   field_0x04  (evidence: 0x0047B170) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0047A9C0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   float*                   field_0x08  (evidence: 0x0047B170) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0047A9C0) // CONFLICT: multiple definitions at +0x8
     // +0xC   float*                   field_0x0C  (evidence: 0x0047B170)
 };
 } // namespace lifted_layout

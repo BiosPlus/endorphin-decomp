@@ -10,6 +10,83 @@
 // Recovered field layout for MultiTrackView::SimpleRangeMarker:
 namespace lifted_layout {
 struct MultiTrackView_SimpleRangeMarker_Fields {
-    // +0x0   void**                   vtable  (evidence: 0x00442860)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void* vtable (written with mem_009326EC)  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vptr  (evidence: 0x004419A0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x00441C10, 0x00441C10) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x00442860) // CONFLICT: multiple definitions at +0x0
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x8
+    // +0xC   std::string              field_0x0C  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void* field_0x0c (address taken only; no type information recovered)  (evidence: 0x00440770, 0x00441C10) // CONFLICT: multiple definitions at +0xC
+    // +0xD   uint8_t                  field_0x0d  (evidence: 0x00441C10)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x00441C10)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x00441C10)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x00441C10)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    field_0x20  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x20
+    // +0x20  DWORD                    hwnd  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x20
+    // +0x24  void*                    field_0x24  (evidence: 0x00441C10)
+    // +0x28  std::string              field_0x28  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x28
+    // +0x28  std::string field_0x28 (compared against "" via MSVCP80 operator!=)  (evidence: 0x00440770, 0x00441C10) // CONFLICT: multiple definitions at +0x28
+    // +0x30  uint8_t                  field_0x30  (evidence: 0x00441C10)
+    // +0x34  void*                    field_0x34  (evidence: 0x00441C10)
+    // +0x44  void*                    imageListAddMaskedProc  (evidence: 0x00441C10)
+    // +0x48  ... sub-object S offsets used: +0xFC int32 (limit), +0x110 double, +0x118 double, +0x120 double  (evidence: 0x00441AC0) // CONFLICT: multiple definitions at +0x48
+    // +0x48  void*                    field_0x48  (evidence: 0x00441AC0, 0x00441E30) // CONFLICT: multiple definitions at +0x48
+    // +0x48  uint8_t* field_0x48 (pointer to sub-object; +0x1B4 is passed to pen lookup)  (evidence: 0x004426E0) // CONFLICT: multiple definitions at +0x48
+    // +0x48  uint8_t* field_0x48 (pointer to sub-object; +0x1B4 is passed to the pen lookup)  (evidence: 0x004425C0) // CONFLICT: multiple definitions at +0x48
+    // +0x50  double                   field_0x50  (evidence: 0x00441C10)
+    // +0x58  void* field_58 (embedded object's vptr; slot 0 is called)  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x58
+    // +0x58  double                   field_0x58  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x58
+    // +0x58  void*                    field_0x58  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x58
+    // +0x5C  void*                    field_0x5c  (evidence: 0x00441C10)
+    // +0x64  void*                    child  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x64
+    // +0x64  void*                    childObject  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x64
+    // +0x64  uint32_t                 field_0x64  (evidence: 0x00441C10, 0x00441C10) // CONFLICT: multiple definitions at +0x64
+    // +0x64  void*                    field_0x64  (evidence: 0x00441C10, 0x00441C10, 0x00441C10) // CONFLICT: multiple definitions at +0x64
+    // +0x64  DWORD                    handler  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x64
+    // +0x64  void* field_0x64 (child object pointer; type unknown)  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x64
+    // +0x68  void*                    field_0x68  (evidence: 0x00441C10, 0x00441C10) // CONFLICT: multiple definitions at +0x68
+    // +0x68  void*                    subobject  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x68
+    // +0x74  DWORD                    field_0x74  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void                     field_0x74  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    field_0x74  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x74
+    // +0x78  uint8_t                  field_0x78  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x78
+    // +0x78  void                     field_0x78  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x78
+    // +0x78  uint8_t                  field_0x78[]  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x78
+    // +0x7C  uint32_t                 field_0x7C  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x7C
+    // +0x7C  HWND                     hwnd  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0x7C
+    // +0x89  uint8_t                  field_0x89  (evidence: 0x00441C10)
+    // +0x8B  uint8_t field_0x8b (enable flag; function returns immediately when zero)  (evidence: 0x004425C0) // CONFLICT: multiple definitions at +0x8B
+    // +0x8B  uint8_t field_0x8b (enable flag; returns immediately when zero)  (evidence: 0x004426E0) // CONFLICT: multiple definitions at +0x8B
+    // +0x8C  uint8_t                  field_0x8c  (evidence: 0x004419A0)
+    // +0x8D  uint8_t                  field_0x8d  (evidence: 0x004419A0, 0x00441C10)
+    // +0x90  double                   field_0x90  (evidence: 0x00441C10)
+    // +0x98  double                   field_0x98  (evidence: 0x00441C10)
+    // +0xA0  uint8_t                  showLabel  (evidence: 0x00441E30)
+    // +0xA1  uint8_t                  field_0xa1  (evidence: 0x00441C10)
+    // +0xA2  uint8_t field_0xa2 (enable flag; returns immediately when zero)  (evidence: 0x004426E0)
+    // +0xA9  uint8_t                  flag  (evidence: 0x00441C10)
+    // +0xAC  uint8_t                  field_0xAC  (evidence: 0x00441C10)
+    // +0xC8  BYTE                     flag  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  DWORD                    selectionBuffer  (evidence: 0x00441C10) // CONFLICT: multiple definitions at +0xC8
+    // +0xCC  DWORD                    field_0xcc  (evidence: 0x00441C10)
+    // +0xD0  unknown field_0xd0 (embedded sub-object; its address is passed as this to the callee)  (evidence: 0x00441C10)
+    // +0xEC  DWORD                    field_0xec  (evidence: 0x00441C10)
+    // +0xF4  uint8_t                  field_0xf4  (evidence: 0x00441C10)
+    // +0x148 uint8_t                  field_0x148  (evidence: 0x00441C10)
+    // +0x15C uint8_t[] embedded_subobject (address only; not dereferenced at this level)  (evidence: 0x00441C10)
+    // +0x1C4 std::string              field_0x1c4  (evidence: 0x00441C10)
+    // +0x1E0 std::string              field_0x1e0  (evidence: 0x00441C10)
+    // +0x26C uint32_t                 field_0x26C  (evidence: 0x00441C10)
+    // +0x458 std::string              field_0x458  (evidence: 0x00441C10)
+    // +0x5B8 HWND                     field_0x5B8  (evidence: 0x00441C10)
+    // +0x61C HWND                     hwnd  (evidence: 0x00441C10)
+    // +0x768 HWND                     field_0x768  (evidence: 0x00441C10)
+    // +0x9C0 uint8_t                  field_0x9C0  (evidence: 0x00441C10)
+    // +0xC80 uint8_t                  field_0xC80  (evidence: 0x00441C10)
 };
 } // namespace lifted_layout

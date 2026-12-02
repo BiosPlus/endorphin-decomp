@@ -11,6 +11,8 @@
 namespace lifted_layout {
 struct AdvXMLParser_CData_Fields {
     // +0x20  DWORD                    field_0x20  (evidence: 0x0063E670)
-    // +0x24  std::string              m_text  (evidence: 0x00640DE0)
+    // +0x24  std::string              field_0x24  (evidence: 0x0063E9E0) // CONFLICT: multiple definitions at +0x24
+    // +0x24  std::string              m_text  (evidence: 0x00640DE0) // CONFLICT: multiple definitions at +0x24
+    // +0x68  void*                    subobject  (evidence: 0x0063E670)
 };
 } // namespace lifted_layout

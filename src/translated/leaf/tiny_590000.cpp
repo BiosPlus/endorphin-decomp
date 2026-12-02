@@ -22,7 +22,7 @@ extern "C" int32_t __cdecl fn_00594000(void) {
 #include <cstddef>
 
 // [0x00594010] sub_00594010 (11 bytes)
-// @name sub_00594010
+// @name forwardMember_0xF8
 // @summary Member forwarding thunk: loads subobject pointer at +0xF8 and tail-calls sub_00642650.
 extern "C" void __fastcall fn_00594010(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xF8);
@@ -30,7 +30,7 @@ extern "C" void __fastcall fn_00594010(void* self) {
 }
 
 // [0x00594070] sub_00594070 (11 bytes)
-// @name sub_00594070
+// @name forwardMember_0xF8
 // @summary Member forwarding thunk: loads subobject pointer at +0xF8 and tail-calls sub_00642620.
 extern "C" void __fastcall fn_00594070(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xF8);
@@ -38,7 +38,7 @@ extern "C" void __fastcall fn_00594070(void* self) {
 }
 
 // [0x005940C0] sub_005940C0 (11 bytes)
-// @name sub_005940C0
+// @name forwardMember_0xF8
 // @summary Member forwarding thunk: loads subobject pointer at +0xF8 and tail-calls sub_006425C0.
 extern "C" void __fastcall fn_005940C0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xF8);
@@ -46,7 +46,7 @@ extern "C" void __fastcall fn_005940C0(void* self) {
 }
 
 // [0x005945D0] sub_005945D0 (8 bytes)
-// @name sub_005945D0
+// @name vcallSlot_0x158
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x158.
 extern "C" void __fastcall fn_005945D0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -56,7 +56,7 @@ extern "C" void __fastcall fn_005945D0(void* self) {
 }
 
 // [0x005945E0] sub_005945E0 (8 bytes)
-// @name sub_005945E0
+// @name vcallSlot_0x15C
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x15C.
 extern "C" void __fastcall fn_005945E0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -66,7 +66,7 @@ extern "C" void __fastcall fn_005945E0(void* self) {
 }
 
 // [0x00594620] sub_00594620 (11 bytes)
-// @name sub_00594620
+// @name forwardMember_0x26C
 // @summary Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A4A0.
 extern "C" void __fastcall fn_00594620(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x26C);
@@ -74,7 +74,7 @@ extern "C" void __fastcall fn_00594620(void* self) {
 }
 
 // [0x00594630] sub_00594630 (11 bytes)
-// @name sub_00594630
+// @name forwardMember_0x26C
 // @summary Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A4E0.
 extern "C" void __fastcall fn_00594630(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x26C);
@@ -82,7 +82,7 @@ extern "C" void __fastcall fn_00594630(void* self) {
 }
 
 // [0x00594640] sub_00594640 (11 bytes)
-// @name sub_00594640
+// @name forwardMember_0x26C
 // @summary Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A580.
 extern "C" void __fastcall fn_00594640(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x26C);
@@ -90,7 +90,7 @@ extern "C" void __fastcall fn_00594640(void* self) {
 }
 
 // [0x0059DCA0] sub_0059DCA0 (13 bytes)
-// @name sub_0059DCA0
+// @name setField_0x618
 // @summary Setter storing float argument into field at offset +0x618.
 extern "C" void __fastcall fn_0059DCA0(void* self, int edx_unused, float value) {
     (void)edx_unused;
@@ -98,21 +98,21 @@ extern "C" void __fastcall fn_0059DCA0(void* self, int edx_unused, float value) 
 }
 
 // [0x0059DCB0] sub_0059DCB0 (11 bytes)
-// @name sub_0059DCB0
+// @name thisAdjustor_0x620_loadAndCopyTransformsLoop_004969D0
 // @summary This-adjustor thunk: adjusts `this` by +0x620 and tail-calls sub_004969D0.
 extern "C" void __fastcall fn_0059DCB0(void* self) {
     ext_004969D0(static_cast<char*>(self) + 0x620);
 }
 
 // [0x0059DCC0] sub_0059DCC0 (11 bytes)
-// @name sub_0059DCC0
+// @name thisAdjustor_0x620_findMatchAndRebuild_00496D00
 // @summary This-adjustor thunk: adjusts `this` by +0x620 and tail-calls sub_00496D00.
 extern "C" void __fastcall fn_0059DCC0(void* self) {
     ext_00496D00(static_cast<char*>(self) + 0x620);
 }
 
 // [0x0059DEB0] sub_0059DEB0 (8 bytes)
-// @name sub_0059DEB0
+// @name vcallSlot_0x80
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x80.
 extern "C" void __fastcall fn_0059DEB0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -122,7 +122,7 @@ extern "C" void __fastcall fn_0059DEB0(void* self) {
 }
 
 // [0x0059DEC0] sub_0059DEC0 (8 bytes)
-// @name sub_0059DEC0
+// @name vcallSlot_0xFC
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0xFC.
 extern "C" void __fastcall fn_0059DEC0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -132,7 +132,7 @@ extern "C" void __fastcall fn_0059DEC0(void* self) {
 }
 
 // [0x0059DED0] sub_0059DED0 (11 bytes)
-// @name sub_0059DED0
+// @name forwardMember_0x5FC
 // @summary Member forwarding thunk: loads subobject pointer at +0x5FC and tail-calls sub_006750B0.
 extern "C" void __fastcall fn_0059DED0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x5FC);
@@ -141,11 +141,10 @@ extern "C" void __fastcall fn_0059DED0(void* self) {
 
 // [0x00594700] sub_00594700 (13 bytes)
 namespace lift_00594700 {
-// @name sub_00594700
+// @name GetFieldF138ViaF8
 // @summary Auto-lifted identical-shape clone of 0x0046C110 (Unknown::GetFieldF138ViaF8).
 namespace lift_0046C110 {
-// @name Unknown::GetFieldF138ViaF8
-// @class Unknown
+// @name GetFieldF138ViaF8
 // @summary Returns the float at +0x138 of the sub-object pointed to by self+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x138 float field_0x138
@@ -159,13 +158,13 @@ float fn_00594700(void* self) {
 
 // [0x005946C0] sub_005946C0 (14 bytes)
 namespace lift_005946C0 {
-// @name sub_005946C0
+// @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
 namespace lift_00515840 {
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
 extern int __thiscall ext_004C49C0(void* self);
 
-// @name getChannelCountAt0xA4
+// @name call_vfunc_9
 // @summary Loads the pointer at this+0x04 and tail-calls ext_00508BA0 with (that pointer + 0xA4) as this; returns its result.
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_005946C0(void* self) {
@@ -191,8 +190,7 @@ void fn_00594020(void* self, int32_t value) {
 
 // [0x00594040] sub_00594040 (21 bytes)
 namespace lift_00594040 {
-// @name UnknownClass::RaiseFieldF4ToMax
-// @class UnknownClass
+// @name RaiseFieldF4ToMax
 // @summary Stores the argument into the object's int field at +0xF4 if it is greater than the current value (signed max-assign); thiscall, callee pops 4 bytes.
 // @field UnknownClass +0xF4 int32_t field_0xF4
 void fn_00594040(void* self, int32_t value) {
@@ -205,7 +203,7 @@ void fn_00594040(void* self, int32_t value) {
 
 // [0x0059DE20] sub_0059DE20 (26 bytes)
 namespace lift_0059DE20 {
-// @name descriptiveName: MinFloatPtr
+// @name getGlobalInt32
 // @summary Returns the pointer whose float value is smaller; on ties or NaN returns the second pointer.
 // Note: the disassembly is cdecl-style (args at [esp+4], [esp+8]); the first arg is `a` (ecx),
 // the second is `b` (edx). The return is `b` unless `*a < *b`, in which case it is `a`.
@@ -228,7 +226,7 @@ float* __cdecl sub_0059DE40(float* a, float* b) {
 
 // [0x00594310] sub_00594310 (27 bytes)
 namespace lift_00594310 {
-// @name sub_00594310
+// @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
 namespace lift_00401AF0 {
 // @name FindPredecessorOfFlagged
@@ -249,7 +247,7 @@ void* fn_00594310(void* arg) {
 
 // [0x0059DE00] sub_0059DE00 (27 bytes)
 namespace lift_0059DE00 {
-// @name sub_0059DE00
+// @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
 namespace lift_00401AF0 {
 // @name FindPredecessorOfFlagged
@@ -309,10 +307,10 @@ void* fn_005942F0(void* self) {
 
 // [0x00594810] sub_00594810 (30 bytes)
 namespace lift_00594810 {
-// @name sub_00594810
+// @name descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)
 // @summary Auto-lifted identical-shape clone of 0x004442C0 (descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)).
 namespace lift_004442C0 {
-// @name descriptiveName: fn_00594810 (walk first-link chain until flag at +0xC1 is set)
+// @name descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)
 // @summary Starting from the object at arg, follows the dword at offset 0 of each node (linked chain) until it reaches a node whose byte at +0xC1 is nonzero; returns the node preceding that node (or arg itself if the first node already matches).
 // @field field_0xC1 +0xC1 uint8_t flag
 void fn_004442C0(void* self) {

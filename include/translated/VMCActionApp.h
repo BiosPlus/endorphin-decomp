@@ -10,10 +10,51 @@
 // Recovered field layout for VMCActionApp:
 namespace lifted_layout {
 struct VMCActionApp_Fields {
-    // +0x20  void*                    field_0x20  (evidence: 0x00465540)
+    // +0x0   MsvcString               field_0x00  (evidence: 0x00426A00) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x0041B3D0, 0x00449A30) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00461510, 0x00461960) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 message  (evidence: 0x004650B0)
+    // +0x10  uint32_t                 sentinelPtr  (evidence: 0x006679D0)
+    // +0x14  int32_t                  field_0x14  (evidence: 0x006781F0)
+    // +0x1C  uint8_t                  field_0x1C  (evidence: 0x00461C70)
+    // +0x20  void*                    field_0x20  (evidence: 0x00465540) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    m_hWnd  (evidence: 0x004650B0) // CONFLICT: multiple definitions at +0x20
+    // +0x38  int32_t                  field_0x38  (evidence: 0x00461C70) // CONFLICT: multiple definitions at +0x38
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x004650B0) // CONFLICT: multiple definitions at +0x38
+    // +0x40  void**                   field_0x40  (evidence: 0x004650B0)
+    // +0x44  void**                   field_0x44  (evidence: 0x004650B0)
     // +0x4C  uint32_t                 field_0x4c  (evidence: 0x00465540)
     // +0x58  void*                    field_0x58  (evidence: 0x00465540)
+    // +0x5C  int32_t                  field_0x5c  (evidence: 0x0044BD20)
+    // +0x60  int32_t                  field_0x60  (evidence: 0x0044BD20)
     // +0x68  char*                    field_0x68  (evidence: 0x00465540)
+    // +0x74  void*                    subobject  (evidence: 0x004609C0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  uint32_t                 vtable_0x74  (evidence: 0x0041B3D0, 0x00449A30) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    vtable_74  (evidence: 0x00461510) // CONFLICT: multiple definitions at +0x74
     // +0xA4  uint8_t                  field_0xa4  (evidence: 0x00465540)
+    // +0xB4  int32_t                  field_0xB4  (evidence: 0x004652C0)
+    // +0x100 void*                    field_0x100  (evidence: 0x00435B50, 0x004650B0)
+    // +0x108 void*                    field_0x108  (evidence: 0x00435B50)
+    // +0x110 void*                    field_0x110  (evidence: 0x00435B50)
+    // +0x114 void*                    field_0x114  (evidence: 0x00435B50) // CONFLICT: multiple definitions at +0x114
+    // +0x114 uint32_t                 subobject_vtable  (evidence: 0x0041B3D0, 0x00449A30) // CONFLICT: multiple definitions at +0x114
+    // +0x114 void*                    vtable_114  (evidence: 0x00461510) // CONFLICT: multiple definitions at +0x114
+    // +0x118 uint32_t                 field_0x118  (evidence: 0x00461510) // CONFLICT: multiple definitions at +0x118
+    // +0x118 uint32_t                 subobject_word_0x118  (evidence: 0x0041B3D0, 0x00449A30) // CONFLICT: multiple definitions at +0x118
+    // +0x11C uint8_t                  flag_0x11C  (evidence: 0x0041B3D0) // CONFLICT: multiple definitions at +0x11C
+    // +0x11C uint32_t                 subobject_vtable_0x11C  (evidence: 0x00449A30) // CONFLICT: multiple definitions at +0x11C
+    // +0x120 void                     field_0x120  (evidence: 0x0041B3D0)
+    // +0x124 void*                    field_0x124  (evidence: 0x00435B50)
+    // +0x170 uint32_t                 subobject_vtable_0x170  (evidence: 0x00449A30)
+    // +0x194 void                     field_0x194  (evidence: 0x0041B3D0)
+    // +0x1C4 void                     field_0x1C4  (evidence: 0x00449A30) // CONFLICT: multiple definitions at +0x1C4
+    // +0x1C4 std::string              field_0x1c4  (evidence: 0x004499D0) // CONFLICT: multiple definitions at +0x1C4
+    // +0x1E0 void                     field_0x1E0  (evidence: 0x00449A30) // CONFLICT: multiple definitions at +0x1E0
+    // +0x1E0 std::string              field_0x1e0  (evidence: 0x004499D0) // CONFLICT: multiple definitions at +0x1E0
+    // +0x1FC void                     field_0x1FC  (evidence: 0x00449A30)
+    // +0x248 uint8_t                  field_0x248  (evidence: 0x0045E8A0)
+    // +0x24C uint8_t                  field_0x24C  (evidence: 0x0045E8A0)
+    // +0x250 uint8_t                  field_0x250  (evidence: 0x0045E8A0)
+    // +0x270 void                     field_0x270  (evidence: 0x00449A30)
 };
 } // namespace lifted_layout

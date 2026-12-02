@@ -13,5 +13,6 @@ struct HasRelativeToBufferTMPtr_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00532320, 0x005323C0, 0x00532620)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x005323C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x00532320, 0x00532620) // CONFLICT: multiple definitions at +0x8
+    // +0x38  void*                    field_0x38  (evidence: 0x0053B0E0)
 };
 } // namespace lifted_layout

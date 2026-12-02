@@ -11,5 +11,9 @@
 namespace lifted_layout {
 struct RuntimeEngine_CaptureTicker_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x00473C30)
+    // +0x14  int32_t                  countMinusOne  (evidence: 0x00472D80)
+    // +0x30  void*                    owner  (evidence: 0x00472D80)
+    // +0xF8  void*                    rangeOwner  (evidence: 0x00472D80)
+    // +0x158 uint32_t                 cachedNodeValue  (evidence: 0x00472D80)
 };
 } // namespace lifted_layout

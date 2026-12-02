@@ -10,8 +10,13 @@
 // Recovered field layout for RotateTool:
 namespace lifted_layout {
 struct RotateTool_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x00535610, 0x00545B80, 0x00546870, 0x00546FA0, 0x005471D0, 0x00547200, 0x005FF1C0)
-    // +0x4   float[16]                field_0x04  (evidence: 0x00546610, 0x00546870, 0x00546990)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x006B9950) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vftable  (evidence: 0x006B9950) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00535610, 0x00545B80, 0x00546870, 0x00546FA0, 0x005471D0, 0x00547200, 0x005FF1C0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_04  (evidence: 0x006B9950) // CONFLICT: multiple definitions at +0x4
+    // +0x4   float[16]                field_0x04  (evidence: 0x00546610, 0x00546870, 0x00546990) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x006B9950) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x006B9950)
     // +0x34  float                    field_0x34  (evidence: 0x00546610)
     // +0x38  float                    field_0x38  (evidence: 0x00546610)
     // +0x3C  float                    field_0x3C  (evidence: 0x00546610)

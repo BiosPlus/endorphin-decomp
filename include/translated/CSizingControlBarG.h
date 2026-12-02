@@ -10,8 +10,16 @@
 // Recovered field layout for CSizingControlBarG:
 namespace lifted_layout {
 struct CSizingControlBarG_Fields {
-    // +0x20  void*                    field_0x20  (evidence: 0x00454DB0)
+    // +0x0   void*                    _vptr  (evidence: 0x00455020) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00454D10) // CONFLICT: multiple definitions at +0x0
+    // +0x20  void*                    field_0x20  (evidence: 0x00454DB0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hwnd  (evidence: 0x00457100) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    hwnd  (evidence: 0x00454D10) // CONFLICT: multiple definitions at +0x20
+    // +0x108 DWORD                    field_0x108  (evidence: 0x00455020)
     // +0x10C int32_t                  field_0x10C  (evidence: 0x00454DB0)
     // +0x110 int32_t                  field_0x110  (evidence: 0x00454DB0)
+    // +0x114 int32_t                  field_0x114  (evidence: 0x00454D10)
+    // +0x118 int32_t                  field_0x118  (evidence: 0x00454D10)
+    // +0x120 DWORD                    field_0x120  (evidence: 0x00455020)
 };
 } // namespace lifted_layout

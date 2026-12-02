@@ -8,6 +8,7 @@
 // Recovered field layout for NodeManager:
 namespace lifted_layout {
 struct NodeManager_Fields {
+    // +0x0   uint32_t field_0x00 (on subobject returned by ext_0071E680, i.e. self+0x40)  (evidence: 0x00711A20)
     // +0xD0  void**                   field_0xd0  (evidence: 0x00708C60)
 };
 } // namespace lifted_layout

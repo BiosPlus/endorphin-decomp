@@ -10,11 +10,26 @@
 // Recovered field layout for CSMMotionIO:
 namespace lifted_layout {
 struct CSMMotionIO_Fields {
+    // +0x0   void*                    vtable  (evidence: 0x00571DD0)
+    // +0x4   int32_t                  field_0x04  (evidence: 0x0066AA40) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x00572B90) // CONFLICT: multiple definitions at +0x4
+    // +0x8   std::string              name  (evidence: 0x00571E80)
+    // +0x54  void*                    vtable2  (evidence: 0x00571DD0)
     // +0x5C  uint8_t[4]               field_0x5c  (evidence: 0x00572CC0)
-    // +0x16C int32_t                  field_0x16c  (evidence: 0x005722F0)
-    // +0x170 int32_t                  field_0x170  (evidence: 0x005722F0)
-    // +0x414 void*                    field_0x414  (evidence: 0x005722F0)
-    // +0x420 void*                    field_0x420  (evidence: 0x005722F0)
+    // +0x16C uint32_t                 field_0x16C  (evidence: 0x00571E80) // CONFLICT: multiple definitions at +0x16C
+    // +0x16C int32_t                  field_0x16c  (evidence: 0x005722F0) // CONFLICT: multiple definitions at +0x16C
+    // +0x16C uint8_t[0x14]            unitConverter  (evidence: 0x005720D0) // CONFLICT: multiple definitions at +0x16C
+    // +0x170 int32_t                  field_0x170  (evidence: 0x005722F0) // CONFLICT: multiple definitions at +0x170
+    // +0x170 uint32_t                 field_0x170  (evidence: 0x00571E80) // CONFLICT: multiple definitions at +0x170
+    // +0x180 uint8_t                  swapNegateYZ  (evidence: 0x005720D0)
+    // +0x3D4 uint8_t[0x1c]            derivedStringBase  (evidence: 0x005720D0)
+    // +0x3F0 uint32_t                 field_0x3F0  (evidence: 0x00571E80)
+    // +0x3F4 uint8_t[0x1c]            headerFormatString  (evidence: 0x005720D0)
+    // +0x410 int32_t                  field_0x410  (evidence: 0x00571E80)
+    // +0x414 void*                    containerOwner  (evidence: 0x005720D0) // CONFLICT: multiple definitions at +0x414
+    // +0x414 void*                    field_0x414  (evidence: 0x00571E80, 0x005722F0) // CONFLICT: multiple definitions at +0x414
+    // +0x420 uint32_t                 evalParam  (evidence: 0x005720D0) // CONFLICT: multiple definitions at +0x420
+    // +0x420 void*                    field_0x420  (evidence: 0x00571E80, 0x005722F0) // CONFLICT: multiple definitions at +0x420
     // +0x424 void*                    field_0x424  (evidence: 0x005722F0)
 };
 } // namespace lifted_layout

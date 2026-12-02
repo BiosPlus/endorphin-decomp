@@ -10,9 +10,13 @@
 // Recovered field layout for GWCPropInPlaceList:
 namespace lifted_layout {
 struct GWCPropInPlaceList_Fields {
+    // +0x0   uint32_t                 vtable  (evidence: 0x006B6A30)
     // +0x20  void*                    m_hWnd  (evidence: 0x006B70B0)
+    // +0x58  uint32_t                 vtable_sub  (evidence: 0x006B6A30)
     // +0x60  uint8_t                  field_0x60  (evidence: 0x006B70B0)
-    // +0x6C  void*                    field_0x6C  (evidence: 0x006B70B0)
-    // +0x70  uint8_t                  field_0x70  (evidence: 0x006B70B0)
+    // +0x61  uint8_t                  field_0x61  (evidence: 0x006B6A30)
+    // +0x6C  void*                    field_0x6C  (evidence: 0x006B70B0) // CONFLICT: multiple definitions at +0x6C
+    // +0x6C  void*                    field_0x6c  (evidence: 0x006B6A30) // CONFLICT: multiple definitions at +0x6C
+    // +0x70  uint8_t                  field_0x70  (evidence: 0x006B6A30, 0x006B70B0)
 };
 } // namespace lifted_layout

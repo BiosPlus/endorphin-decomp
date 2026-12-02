@@ -8,8 +8,11 @@
 // Recovered field layout for std_vector_0x3C:
 namespace lifted_layout {
 struct std_vector_0x3C_Fields {
-    // +0x4   uint8_t*                 begin  (evidence: 0x0057DCE0, 0x0057E170)
-    // +0x8   uint8_t*                 end  (evidence: 0x0057DCE0, 0x0057E170)
-    // +0xC   uint8_t*                 end_of_storage  (evidence: 0x0057DCE0)
+    // +0x4   uint8_t*                 begin  (evidence: 0x0057DCE0, 0x0057E170) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 field_0x04  (evidence: 0x0057D340, 0x0057D9C0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint8_t*                 end  (evidence: 0x0057DCE0, 0x0057E170) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 field_0x08  (evidence: 0x0057D340, 0x0057D9C0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t*                 end_of_storage  (evidence: 0x0057DCE0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 field_0x0c  (evidence: 0x0057D340) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout

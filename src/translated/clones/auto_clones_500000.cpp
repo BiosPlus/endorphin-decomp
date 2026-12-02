@@ -14,8 +14,8 @@ extern void __thiscall ext_0050B960(void* self);
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (called indirectly through [0x925134]).
 extern void (*mem_00925134)();
 
-// @name Unknown::copyFromSourceRange_0050C520
-// @class Unknown
+// @name NMData::TaskManager::copyFromSourceRange_0050C520
+// @class NMData::TaskManager
 // @summary Copy-constructs the 36-byte-element vector self from the vector src: allocates a buffer sized to src's element count, sets begin/end/capacity, then copies the elements; on exception destroys self and rethrows. Returns self.
 // @field Unknown +0x04 uint8_t* field_0x04
 // @field Unknown +0x08 uint8_t* field_0x08

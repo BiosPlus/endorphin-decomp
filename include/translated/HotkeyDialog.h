@@ -10,15 +10,24 @@
 // Recovered field layout for HotkeyDialog:
 namespace lifted_layout {
 struct HotkeyDialog_Fields {
-    // +0x20  HWND                     field_0x20  (evidence: 0x00421070)
-    // +0x74  uint8_t                  field_0x74  (evidence: 0x004201B0, 0x004202E0, 0x00421AC0)
-    // +0x94  void*                    field_0x94  (evidence: 0x004202E0, 0x00421070, 0x00421AC0)
-    // +0xC8  void*                    field_0xc8  (evidence: 0x004201B0, 0x004202E0, 0x00421070)
-    // +0xCC  uint8_t                  field_0xcc  (evidence: 0x004201B0, 0x00421070)
+    // +0x0   uint32_t                 vtable  (evidence: 0x0041FC70)
+    // +0x20  HWND                     field_0x20  (evidence: 0x00421070) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hwnd  (evidence: 0x0041FF10) // CONFLICT: multiple definitions at +0x20
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0042E770) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  PfnInvoke3               pfnInvoke3  (evidence: 0x0041FDA0) // CONFLICT: multiple definitions at +0x2C
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x0042E770)
+    // +0x3C  void*                    cachedProc  (evidence: 0x0041FD70)
+    // +0x74  uint8_t                  field_0x74  (evidence: 0x0041FC70, 0x004201B0, 0x004202E0, 0x00421AC0) // CONFLICT: multiple definitions at +0x74
+    // +0x74  void*                    field_0x74  (evidence: 0x00420A90) // CONFLICT: multiple definitions at +0x74
+    // +0x94  HWND                     field_0x94  (evidence: 0x00420A90) // CONFLICT: multiple definitions at +0x94
+    // +0x94  void*                    field_0x94  (evidence: 0x004202E0, 0x00421070, 0x00421AC0) // CONFLICT: multiple definitions at +0x94
+    // +0xC8  void*                    field_0xc8  (evidence: 0x004201B0, 0x004202E0, 0x00420A90, 0x00421070)
+    // +0xCC  uint8_t                  field_0xcc  (evidence: 0x0041FC70, 0x004201B0, 0x00421070)
     // +0xEC  void*                    hwnd  (evidence: 0x004201B0, 0x00421070)
-    // +0x120 uint8_t                  field_0x120  (evidence: 0x00421070)
+    // +0x120 uint8_t                  field_0x120  (evidence: 0x0041FC70, 0x00421070)
     // +0x124 uint32_t                 field_0x124  (evidence: 0x00421070)
-    // +0x128 uint8_t                  field_0x128  (evidence: 0x004201B0, 0x00421AC0)
-    // +0x17C uint8_t                  field_0x17c  (evidence: 0x004201B0)
+    // +0x128 uint8_t                  field_0x128  (evidence: 0x0041FC70, 0x004201B0, 0x00421AC0)
+    // +0x17C std::string              field_0x17c  (evidence: 0x0041FC70) // CONFLICT: multiple definitions at +0x17C
+    // +0x17C uint8_t                  field_0x17c  (evidence: 0x004201B0) // CONFLICT: multiple definitions at +0x17C
 };
 } // namespace lifted_layout

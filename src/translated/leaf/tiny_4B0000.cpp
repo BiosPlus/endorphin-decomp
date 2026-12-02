@@ -13,7 +13,8 @@ extern "C" void __fastcall fn_004B01B0(void* self) {
 extern "C" void __fastcall ext_004BBC20(void* self);
 
 // [0x004B0840] sub_004B0840 (11 bytes)
-// @name sub_004B0840
+// @name ViewManager::~ViewManager
+// @class ViewManager
 // @summary Destructor tail-call: restores vtable mem_0094200C and tail-calls base destructor sub_0065C660.
 extern "C" void __fastcall fn_004B0840(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0094200C;
@@ -21,7 +22,7 @@ extern "C" void __fastcall fn_004B0840(void* self) {
 }
 
 // [0x004B0EC0] sub_004B0EC0 (10 bytes)
-// @name sub_004B0EC0
+// @name setField_0x2C
 // @summary Setter storing float argument into field at offset +0x2C.
 extern "C" void __fastcall fn_004B0EC0(void* self, int edx_unused, float value) {
     (void)edx_unused;
@@ -29,7 +30,7 @@ extern "C" void __fastcall fn_004B0EC0(void* self, int edx_unused, float value) 
 }
 
 // [0x004BBF50] sub_004BBF50 (8 bytes)
-// @name sub_004BBF50
+// @name thisAdjustor_0x60_findValueAtIterator
 // @summary This-adjustor thunk: adjusts `this` by +0x60 and tail-calls sub_004BBC20.
 extern "C" void __fastcall fn_004BBF50(void* self) {
     ext_004BBC20(static_cast<char*>(self) + 0x60);
@@ -37,8 +38,7 @@ extern "C" void __fastcall fn_004BBF50(void* self) {
 
 // [0x004BF680] sub_004BF680 (20 bytes)
 namespace lift_004BF680 {
-// @name Unknown::InitStateDefault
-// @class Unknown
+// @name InitStateDefault
 // @summary Initializes object state: sets dword +0x00 to 0x0C, dword +0x04 to 0, byte +0x08 to 1; returns this in eax.
 // @field Unknown +0x00 int32_t field_0x00
 // @field Unknown +0x04 int32_t field_0x04

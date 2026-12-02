@@ -3,7 +3,8 @@
 extern "C" int mem_0093F994;
 
 // [0x004EB9D0] sub_004EB9D0 (7 bytes)
-// @name sub_004EB9D0
+// @name GuiBaseElement::initVtable
+// @class GuiBaseElement
 // @summary Stores address of mem_0093F994 into field at offset +0x0.
 extern "C" void __fastcall fn_004EB9D0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0093F994;
@@ -14,6 +15,7 @@ namespace lift_004EB9B0 {
 extern int mem_0093F994;
 
 // @name initVtableAndFlags
+// @class GuiBaseElement
 // @summary Stores the vtable address 0x0093F994 at +0x00 and sets two byte flags (+0x04 = 0, +0x05 = 1).
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint8_t field_0x04
@@ -28,8 +30,7 @@ void fn_004EB9B0(void* self) {
 
 // [0x004E9BB0] sub_004E9BB0 (23 bytes)
 namespace lift_004E9BB0 {
-// @name Unknown::InitFlagBytes
-// @class Unknown
+// @name InitFlagBytes
 // @summary Sets byte flags at +0x04 and +0x05 to 1, and clears bytes +0x06 through +0x09.
 // @field Unknown +0x04 BYTE field_0x04
 // @field Unknown +0x05 BYTE field_0x05
@@ -50,7 +51,6 @@ void fn_004E9BB0(void* self) {
 // [0x004EF2B0] sub_004EF2B0 (27 bytes)
 namespace lift_004EF2B0 {
 // @name CopyPairOut
-// @class <Unknown> (free function; self is passed in ECX)
 // @summary Copies two DWORD fields (+0x04, +0x08) of self into the out-pointer argument at [out+0], [out+4].
 // @field <Unknown> +0x04 DWORD field_0x04
 // @field <Unknown> +0x08 DWORD field_0x08
@@ -68,7 +68,6 @@ namespace lift_004E1D40 {
 extern void* ext_004E1D10(void* self, int32_t arg);
 
 // @name syncFrameDeltaAndDispatchOffset
-// @class <unknown>
 // @summary Subtracts the int32 at self+0x9D0 from arg and tail-calls fn_004E1D10(self, adjusted_arg).
 // @field <unknown> +0x9D0 int32_t field_0x9D0
 void* __thiscall fn_004E1D40(void* self, int32_t arg) {

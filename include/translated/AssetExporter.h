@@ -8,9 +8,25 @@
 // Recovered field layout for AssetExporter:
 namespace lifted_layout {
 struct AssetExporter_Fields {
-    // +0x4   void*                    handlerManager  (evidence: 0x0075AFE0, 0x0077D4D0)
+    // +0x0   uint32_t                 vtable  (evidence: 0x007831E0)
+    // +0x4   void*                    field_0x04  (evidence: 0x007831E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    handlerManager  (evidence: 0x0075AFE0, 0x0077D4D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 wrapper  (evidence: 0x00783410, 0x007835B0) // CONFLICT: multiple definitions at +0x4
+    // +0xC   uint8_t                  field_0x0C  (evidence: 0x007831E0)
+    // +0x10  <embedded object>        field_0x10  (evidence: 0x0071C300) // CONFLICT: multiple definitions at +0x10
+    // +0x10  BYTE                     field_0x10  (evidence: 0x0072CB00) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x0072BF70) // CONFLICT: multiple definitions at +0x10
+    // +0x15  uint8_t                  isOpen  (evidence: 0x007285D0)
+    // +0x18  subobject                field_0x18  (evidence: 0x0072BF70) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t                  field_0x18  (evidence: 0x0072C060) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t                  field_0x18[0x4C]  (evidence: 0x00726550) // CONFLICT: multiple definitions at +0x18
+    // +0x4C  int32_t                  count  (evidence: 0x006E91E0)
+    // +0x5C  DWORD                    table  (evidence: 0x006E91E0)
+    // +0x64  uint8_t                  field_0x64  (evidence: 0x0072BF70)
     // +0xAC  void*                    archiveWriter  (evidence: 0x0075AFE0, 0x0077D4D0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    field_0xAC  (evidence: 0x0075A890, 0x0077D240) // CONFLICT: multiple definitions at +0xAC
     // +0xB4  void*                    field_0xB4  (evidence: 0x0077D240)
+    // +0x148 uint8_t                  field_0x148[0x4C]  (evidence: 0x00726550)
+    // +0x238 StringMap                field_0x238  (evidence: 0x007285D0)
 };
 } // namespace lifted_layout

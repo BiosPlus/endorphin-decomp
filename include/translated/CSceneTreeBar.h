@@ -8,6 +8,8 @@
 // Recovered field layout for CSceneTreeBar:
 namespace lifted_layout {
 struct CSceneTreeBar_Fields {
+    // +0x3C  void*                    cachedProc  (evidence: 0x00444360)
+    // +0x44  DWORD                    field_0x44  (evidence: 0x00444390)
     // +0x150 void*                    field_0x150  (evidence: 0x00444830)
     // +0x154 void*                    m_imageList  (evidence: 0x00444830)
     // +0x158 void*                    m_imageListHandle  (evidence: 0x00444830)

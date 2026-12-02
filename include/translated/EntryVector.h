@@ -11,5 +11,6 @@ struct EntryVector_Fields {
     // +0x4   uint8_t*                 begin  (evidence: 0x0057EEA0, 0x006898A0)
     // +0x8   uint8_t*                 end  (evidence: 0x0057EEA0, 0x006898A0)
     // +0xC   uint8_t*                 cap_end  (evidence: 0x0057EEA0, 0x006898A0)
+    // +0x10  std::string              field_0x10  (evidence: 0x00688B20)
 };
 } // namespace lifted_layout

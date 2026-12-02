@@ -48,8 +48,7 @@ extern uint32_t __fastcall fn_006C3450(void* self, int edx_unused, int32_t idx) 
 
 // [0x006C3470] sub_006C3470 (32 bytes)
 namespace lift_006C3470 {
-// @name Unknown::GetEntryAddressAlt
-// @class Unknown
+// @name GetEntryAddressAlt
 // @summary Returns the 32-bit address of entry idx in a 496-byte-stride table at this->field_0xF0 + 0x1D38.
 // @field Unknown +0xF0 uint32_t field_0xF0
 
@@ -67,11 +66,11 @@ extern uint32_t __fastcall fn_006C3470(void* self, int edx_unused, int32_t idx) 
 
 // [0x006C3500] sub_006C3500 (32 bytes)
 namespace lift_006C3500 {
-// @name sub_006C3500
+// @name Node::GetEntryAddressAlt
 // @summary Auto-lifted identical-shape clone of 0x006C3470 (Unknown::GetEntryAddressAlt).
 namespace lift_006C3470 {
-// @name Unknown::GetEntryAddressAlt
-// @class Unknown
+// @name Node::GetEntryAddressAlt
+// @class Node
 // @summary Returns the 32-bit address of entry idx in a 496-byte-stride table at this->field_0xF0 + 0x1D38.
 // @field Unknown +0xF0 uint32_t field_0xF0
 
@@ -90,11 +89,11 @@ extern uint32_t __fastcall fn_006C3500(void* self, int edx_unused, int32_t idx) 
 
 // [0x006C3590] sub_006C3590 (32 bytes)
 namespace lift_006C3590 {
-// @name sub_006C3590
+// @name Node::GetEntryAddressAlt
 // @summary Auto-lifted identical-shape clone of 0x006C3470 (Unknown::GetEntryAddressAlt).
 namespace lift_006C3470 {
-// @name Unknown::GetEntryAddressAlt
-// @class Unknown
+// @name Node::GetEntryAddressAlt
+// @class Node
 // @summary Returns the 32-bit address of entry idx in a 496-byte-stride table at this->field_0xF0 + 0x1D38.
 // @field Unknown +0xF0 uint32_t field_0xF0
 
@@ -113,11 +112,11 @@ extern uint32_t __fastcall fn_006C3590(void* self, int edx_unused, int32_t idx) 
 
 // [0x006C35B0] sub_006C35B0 (32 bytes)
 namespace lift_006C35B0 {
-// @name sub_006C35B0
+// @name FbxImporter::GetEntryAddressAlt
 // @summary Auto-lifted identical-shape clone of 0x006C3470 (Unknown::GetEntryAddressAlt).
 namespace lift_006C3470 {
-// @name Unknown::GetEntryAddressAlt
-// @class Unknown
+// @name FbxImporter::GetEntryAddressAlt
+// @class FbxImporter
 // @summary Returns the 32-bit address of entry idx in a 496-byte-stride table at this->field_0xF0 + 0x1D38.
 // @field Unknown +0xF0 uint32_t field_0xF0
 
@@ -136,8 +135,8 @@ extern uint32_t __fastcall fn_006C35B0(void* self, int edx_unused, int32_t idx) 
 
 // [0x006C9A90]
 namespace lift_006C9A90 {
-// @name Unknown::InitDefaults
-// @class Unknown
+// @name KeyframeTrack::InitDefaults
+// @class KeyframeTrack
 // @summary Zeroes the 0x18-byte state block at this, stores 0.33333334f at +0x04, and returns this.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -167,8 +166,8 @@ uint8_t* sub_006C9A90(uint8_t* ecx) {
 
 // [0x006C9DA0]
 namespace lift_006C9DA0 {
-// @name Unknown::SetFlags0x300000
-// @class Unknown
+// @name KeyframeTrack::SetFlags0x300000
+// @class KeyframeTrack
 // @summary Copies bits 20-21 (0x300000) of the stack argument into the same bits of the dword at this+0x10; other bits are preserved.
 // @field Unknown +0x10 uint32_t flags
 
@@ -187,8 +186,8 @@ void Unknown_SetFlags0x300000(Unknown* self, uint32_t arg) {
 
 // [0x006C9D00]
 namespace lift_006C9D00 {
-// @name Unknown::SetBits0F00
-// @class Unknown
+// @name KeyframeTrack::SetBits0F00
+// @class KeyframeTrack
 // @summary Replaces bits 8-11 (mask 0xF00) of the dword at this+0x10 with the same bits of the stack argument; all other bits are preserved.
 // @field Unknown +0x10 uint32_t field_0x10
 
@@ -211,8 +210,8 @@ namespace lift_006C59C0 {
 // Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
 extern int32_t __fastcall ext_006E7460(void* self);
 
-// @name Unknown::GetChildByIndex
-// @class Unknown
+// @name FbxImporter::GetChildByIndex
+// @class FbxImporter
 // @summary Returns the int32_t result of ext_006E7460 applied to the child pointer at index in the array stored at self+0x104.
 // @field Unknown +0x104 void** childArray
 int32_t fn_006C59C0(void* self, uint32_t index) {
@@ -223,8 +222,8 @@ int32_t fn_006C59C0(void* self, uint32_t index) {
 
 // [0x006C9CE0]
 namespace lift_006C9CE0 {
-// @name Unknown::SetFlag0x100
-// @class Unknown
+// @name KeyframeTrack::SetFlag0x100
+// @class KeyframeTrack
 // @summary Copies bit 8 of the stack argument into bit 8 (0x100) of the dword at this+0x10; other bits are preserved.
 // @field Unknown +0x10 DWORD flags
 
@@ -243,8 +242,7 @@ void Unknown_SetFlag0x100(Unknown* self, DWORD arg) {
 
 // [0x006C9F00]
 namespace lift_006C9F00 {
-// @name Unknown::GetField0x08Pair
-// @class Unknown
+// @name GetField0x08Pair
 // @summary Copies the two DWORDs at this+0x08 and this+0x0C into the caller-supplied out buffer and returns it (thiscall, hidden out pointer, ret 4).
 // @field Unknown +0x08 DWORD field_0x08
 // @field Unknown +0x0C DWORD field_0x0C
@@ -258,6 +256,7 @@ DWORD* fn_006C9F00(BYTE* self, DWORD* out) {
 // [0x006CA2D0] sub_006CA2D0 (32 bytes)
 namespace lift_006CA2D0 {
 // @name CopyTriplet_ToOffset08
+// @class KeyframeTrack
 // @summary If src is non-null, copy three 32-bit words from *src into self+0x08 (thiscall, one stack arg, ret 4).
 void fn_006CA2D0(void* self, const uint32_t* src) {
     if (src == nullptr) {
@@ -272,8 +271,8 @@ void fn_006CA2D0(void* self, const uint32_t* src) {
 // [0x006CE080] sub_006CE080 (32 bytes)
 namespace lift_006CE080 {
 namespace lift_006CE080 {
-// @name Unknown::SetValues0x48
-// @class Unknown
+// @name KeyframeTrack::SetValues0x48
+// @class KeyframeTrack
 // @summary Stores two dwords and one double-as-float into this at +0x48, +0x4C, +0x50; returns 0 (ret 0x10).
 // @field Unknown +0x48 uint32_t field_0x48
 // @field Unknown +0x4C uint32_t field_0x4C
@@ -313,8 +312,8 @@ void fn_006CA6B0(void* dst, void* self) {
 
 // [0x006CE0A0] sub_006CE0A0 (32 bytes)
 namespace lift_006CE0A0 {
-// @name Unknown::IsNotSentinel48
-// @class Unknown
+// @name KeyframeTrack::IsNotSentinel48
+// @class KeyframeTrack
 // @summary Returns 0 when the qword at +0x48 is the sentinel (-1, 0x7FFFFFFF); otherwise 1.
 // @field Unknown +0x48 uint32_t field_0x48
 // @field Unknown +0x4C uint32_t field_0x4C
@@ -334,14 +333,13 @@ int fn_006CE0A0(void* self) {
 
 // [0x006CA4F0] sub_006CA4F0 (16 bytes)
 namespace lift_006CA4F0 {
-// @name sub_006CA4F0
+// @name TestFlag0x08At0x78
 // @summary Auto-lifted identical-shape clone of 0x00711A90 (Unknown::TestFlag0x08At0x78).
 namespace lift_00711A90 {
 // Known callee 0x00711D20: Unknown::TestMaskedFieldAt0x78 (Returns true when (this->field_0x78 & mask) is nonzero, else false.)
 extern bool ext_006D0370(void* self, DWORD mask);
 
-// @name Unknown::TestFlag0x08At0x78
-// @class Unknown
+// @name TestFlag0x08At0x78
 // @summary Tests bit 0x08 of the flags word at this+0x78 by tail-forwarding to TestMaskedFieldAt0x78 and returns its result.
 bool fn_006CA4F0(void* self) {
     return ext_006D0370(self, 0x0u);
@@ -354,8 +352,7 @@ namespace lift_006C1BB0 {
 extern char mem_00AA8C8C[];
 extern char mem_00AA8C94[];
 
-// @name SelectRrSsOrRrsString
-// @class <ClassName> (optional)
+// @name NotifySlot17IfSelfLinkedWrapper
 // @summary Maps selector 0/1 to "RrSs", 2 to "Rrs", and anything else to null.
 // @field <ClassName> +0x00 <type> <fieldName>
 const char* fn_006C1BB0(uint32_t selector) {
@@ -442,7 +439,7 @@ void* fn_006C2CB0(void* self, void* arg1) {
 
 // [0x006C2E30] sub_006C2E30 (48 bytes)
 namespace lift_006C2E30 {
-// @name sub_006C2E30
+// @name ForwardOffsetFieldToCalleeReturnArg
 // @summary Auto-lifted identical-shape clone of 0x006C2CB0 (ForwardOffsetFieldToCalleeReturnArg).
 namespace lift_006C2CB0 {
 // @name ForwardOffsetFieldToCalleeReturnArg
@@ -462,8 +459,8 @@ void* fn_006C2E30(void* self, void* arg1) {
 
 // [0x006C33F0] sub_006C33F0 (48 bytes)
 namespace lift_006C33F0 {
-// @name Unknown::setTableEntryByte
-// @class Unknown
+// @name FbxImporter::setTableEntryByte
+// @class FbxImporter
 // @summary Stores a byte into a 496-byte-stride table entry: table[index * 496 + 0x1E7C] = value.
 // @field Unknown +0xF0 void* tablePtr
 void fn_006C33F0(void* self, uint32_t index, uint8_t value) {
@@ -476,8 +473,8 @@ void fn_006C33F0(void* self, uint32_t index, uint8_t value) {
 
 // [0x006C33C0]
 namespace lift_006C33C0 {
-// @name Unknown::loadRecordDwordByIndex
-// @class Unknown
+// @name FbxExporter::loadRecordDwordByIndex
+// @class FbxExporter
 // @summary Computes index * 496 (index*31*16), adds the base pointer stored at +0xF0 and the constant 0x1E78, loads a dword from that address, and writes it through the out-pointer.
 // @field Unknown +0xf0 uint32_t field_0xf0
 void __thiscall fn_006C33C0(void* self, uint32_t index, uint32_t* out) {
@@ -491,8 +488,8 @@ void __thiscall fn_006C33C0(void* self, uint32_t index, uint32_t* out) {
 
 // [0x006C3070]
 namespace lift_006C3070 {
-// @name sub_006C3070
-// @class UnknownClass
+// @name ObjLoader::getField158IfType2
+// @class ObjLoader
 // @summary Returns field_0x158 if non-null and its vtable[0]() returns 2, else 0.
 // @field UnknownClass +0x158 uint32_t field_0x158
 uint32_t __thiscall sub_006C3070(uintptr_t self) {
@@ -512,6 +509,7 @@ uint32_t __thiscall sub_006C3070(uintptr_t self) {
 // [0x006C3EE0]
 namespace lift_006C3EE0 {
 // @name scaleVec3ToOut
+// @class FbxImporter
 // @summary out[i] = in[i] * scalar for i in 0..2 (three doubles); cdecl, args: out, in, scalar
 // @field Vec3d +0x00 double x
 // @field Vec3d +0x08 double y
@@ -526,8 +524,8 @@ void fn_006C3EE0(double* out, const double* in, double scalar) {
 
 // [0x006C9D30]
 namespace lift_006C9D30 {
-// @name Unknown::setMaskedBitsField10
-// @class Unknown
+// @name KeyframeTrack::setMaskedBitsField10
+// @class KeyframeTrack
 // @summary Replaces the bits of this+0x10 selected by (arg2 & 0x3000000) with the same bits of arg1; other bits are kept.
 // @field Unknown +0x10 uint32_t field_0x10
 
@@ -547,8 +545,8 @@ uint32_t Unknown_setMaskedBitsField10(Unknown* self, uint32_t value, uint32_t fl
 
 // [0x006C9D70]
 namespace lift_006C9D70 {
-// @name Unknown::mergeMaskedBitsField10
-// @class Unknown
+// @name KeyframeTrack::mergeMaskedBitsField10
+// @class KeyframeTrack
 // @summary Replaces bits 28-29 (mask 0x30000000) of field +0x10 with the same bits from the first argument, selected by the second argument's mask bits.
 // @field Unknown +0x10 uint32_t field_0x10
 
@@ -567,8 +565,8 @@ void Unknown_mergeMaskedBitsField10(Unknown* self, uint32_t value, uint32_t mask
 
 // [0x006C9F20]
 namespace lift_006C9F20 {
-// @name Unknown::setBits16to19Field10
-// @class Unknown
+// @name KeyframeTrack::setBits16to19Field10
+// @class KeyframeTrack
 // @summary Sets the 4-bit value at bits 16..19 of field +0x10 to 1 if flag is nonzero, else 0.
 // @field Unknown +0x10 uint32_t field_0x10
 void fn_006C9F20(void* self, uint8_t flag) {
@@ -584,8 +582,7 @@ void fn_006C9F20(void* self, uint8_t flag) {
 // [0x006C9DC0] sub_006C9DC0 (48 bytes)
 namespace lift_006C9DC0 {
 namespace lift_006C9DC0 {
-// @name Unknown::GetScaledOrRawValue
-// @class Unknown
+// @name GetScaledOrRawValue
 // @summary For idx < 2 returns the float at this+0x14+4*idx; otherwise returns int16 at this+0x18+2*idx scaled by 0.00010001f.
 // @field Unknown +0x14 float field_0x14
 // @field Unknown +0x18 float field_0x18
@@ -610,8 +607,8 @@ extern float __fastcall fn_006C9DC0(void* self, int edx_unused, int32_t idx) {
 
 // [0x006C3360]
 namespace lift_006C3360 {
-// @name sub_006C3360
-// @class Unknown
+// @name FbxImporter::setEntryField1f04
+// @class FbxImporter
 // @summary Sets a 32-bit field at offset 0x1f04 in an indexed 0x1f0-byte entry of the subobject at this+0xf0
 // @field Unknown +0xf0 uint32_t field_0xf0
 void __thiscall sub_006C3360(void* self, uint32_t index, uint32_t value) {
@@ -623,7 +620,7 @@ void __thiscall sub_006C3360(void* self, uint32_t index, uint32_t value) {
 
 // [0x006C31E0]
 namespace lift_006C31E0 {
-// @name sub_006C31E0
+// @name getField158IfType9
 // @summary Returns field_0x158 if non-null and its vtable[0]() returns 9, otherwise 0.
 // @field Unknown +0x158 uint32_t field_0x158
 
@@ -696,8 +693,7 @@ void __cdecl sub_006C8E60() {
 
 // [0x006CA020] sub_006CA020 (64 bytes)
 namespace lift_006CA020 {
-// @name Unknown::getEntryPtr
-// @class Unknown
+// @name getEntryPtr
 // @summary Returns self->field_0x20[n / 100] + 40 * (n % 25), using signed division/modulo on the int argument n.
 // @field Unknown +0x20 void** field_0x20
 void* fn_006CA020(void* self, int n) {
@@ -716,6 +712,7 @@ extern uint32_t ext_006C9D20(void* self);
 extern void* ext_006CA060(void* self, int32_t arg);
 
 // @name CheckCountedSelfFlag18
+// @class KeyframeTrack
 // @summary For count > 0, resolve a pointer via ext_006CA060(self, count-1), call ext_006CA060(self, count) for its side effect, then return whether bit 0x02000000 of ext_006C9D20(ptr) is set; returns false when count <= 0.
 bool fn_006CC6B0(void* self, int32_t count) {
     if (count <= 0) {
@@ -736,8 +733,8 @@ extern void* ext_006CA060(void* self, int32_t arg);
 // Known callee 0x006C9D60: Unknown::GetMaskedFlags30 (Returns the bits 28-29 (mask 0x30000000) of the dword at this+0x10.)
 extern uint32_t ext_006C9D60(void* self);
 
-// @name Unknown::HasFlag29OfFirstOfRange
-// @class Unknown
+// @name KeyframeTrack::HasFlag29OfFirstOfRange
+// @class KeyframeTrack
 // @summary For count > 0, resolves the element at (count - 1) and the element at count via ext_006CA060, then returns true if bit 29 (0x20000000) of ext_006C9D60(first) is set; false for count <= 0.
 bool fn_006CC950(void* self, int32_t count) {
     if (count <= 0) {
@@ -755,8 +752,8 @@ bool fn_006CC950(void* self, int32_t count) {
 
 // [0x006CC810]
 namespace lift_006CC810 {
-// @name Unknown::GetCountedFlagScaledValue
-// @class Unknown
+// @name KeyframeTrack::GetCountedFlagScaledValue
+// @class KeyframeTrack
 // @summary If the counted self-flag check passes for count, return the scaled int16 value (index 3) of the element resolved at count-1; otherwise return the constant 1/3.
 
 extern bool ext_006CC6B0(void* self, int32_t count);
@@ -786,8 +783,8 @@ extern void* __fastcall ext_006CA060(void* self, int edx_unused, int32_t idx);
 // Original: __fastcall-style (ecx = self, one stack arg), `ret 4`.
 extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx);
 
-// @name Unknown::GetScaledValueOfPrevElementIfFlagged
-// @class Unknown
+// @name KeyframeTrack::GetScaledValueOfPrevElementIfFlagged
+// @class KeyframeTrack
 // @summary If HasFlag29OfFirstOfRange(count) is set, returns GetScaledOrRawValue(element at count-1, 5); otherwise returns 0.0f.
 float __fastcall fn_006CCAB0(void* self, int edx_unused, int32_t count) {
     (void)edx_unused;
@@ -801,8 +798,7 @@ float __fastcall fn_006CCAB0(void* self, int edx_unused, int32_t count) {
 
 // [0x006C0580] sub_006C0580 (74 bytes)
 namespace lift_006C0580 {
-// @name Unknown::CopyBlock1E8ToOut_006C0580
-// @class Unknown
+// @name CopyBlock1E8ToOut_006C0580
 // @summary Copies five dwords from self+0x1E8..0x1F8 and self+0x1FC into out, sets out+0x18 to double 1.0, returns out.
 // @field Unknown +0x1E8 uint32_t field_0x1E8
 // @field Unknown +0x1EC uint32_t field_0x1EC
@@ -839,8 +835,7 @@ void* fn_006C0580(void* self, void* out) {
 
 // [0x006C0730] sub_006C0730 (74 bytes)
 namespace lift_006C0730 {
-// @name Unknown::CopyStateTo_006C0730
-// @class Unknown
+// @name CopyStateTo_006C0730
 // @summary Copies five dwords and one dword from self into the output record, then writes the constant double 1.0 at +0x18.
 // @field Unknown +0x3c8 uint32_t field_0x3c8
 // @field Unknown +0x3cc uint32_t field_0x3cc
@@ -866,7 +861,6 @@ void fn_006C0730(void* self, void* out) {
 // [0x006C0610]
 namespace lift_006C0610 {
 // @name CopySnapshotWithUnitWeight_006C0610
-// @class Unknown
 // @summary Copies six dwords from self+0x288..+0x29c into out[0..0x14], then writes 0 at out+0x18 and the double 1.0 at out+0x18 (high dword at out+0x1c).
 // @field Unknown +0x288 uint32_t field_0x288
 // @field Unknown +0x28c uint32_t field_0x28c
@@ -932,10 +926,10 @@ void fn_006C06A0(void* self, void* result) {
 
 // [0x006C07C0] sub_006C07C0 (74 bytes)
 namespace lift_006C07C0 {
-// @name sub_006C07C0
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -971,10 +965,10 @@ void fn_006C07C0(void* self, void* result) {
 
 // [0x006C0850] sub_006C0850 (74 bytes)
 namespace lift_006C0850 {
-// @name sub_006C0850
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -1010,10 +1004,10 @@ void fn_006C0850(void* self, void* result) {
 
 // [0x006C0900] sub_006C0900 (74 bytes)
 namespace lift_006C0900 {
-// @name sub_006C0900
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -1049,10 +1043,10 @@ void fn_006C0900(void* self, void* result) {
 
 // [0x006C0990] sub_006C0990 (74 bytes)
 namespace lift_006C0990 {
-// @name sub_006C0990
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -1088,10 +1082,10 @@ void fn_006C0990(void* self, void* result) {
 
 // [0x006C0B50] sub_006C0B50 (74 bytes)
 namespace lift_006C0B50 {
-// @name sub_006C0B50
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -1127,10 +1121,10 @@ void fn_006C0B50(void* self, void* result) {
 
 // [0x006C0BE0] sub_006C0BE0 (74 bytes)
 namespace lift_006C0BE0 {
-// @name sub_006C0BE0
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -1166,10 +1160,10 @@ void fn_006C0BE0(void* self, void* result) {
 
 // [0x006C0C90] sub_006C0C90 (74 bytes)
 namespace lift_006C0C90 {
-// @name sub_006C0C90
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -1205,10 +1199,10 @@ void fn_006C0C90(void* self, void* result) {
 
 // [0x006C0D20] sub_006C0D20 (74 bytes)
 namespace lift_006C0D20 {
-// @name sub_006C0D20
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -1244,10 +1238,10 @@ void fn_006C0D20(void* self, void* result) {
 
 // [0x006C0F40] sub_006C0F40 (74 bytes)
 namespace lift_006C0F40 {
-// @name sub_006C0F40
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -1283,10 +1277,10 @@ void fn_006C0F40(void* self, void* result) {
 
 // [0x006C0FD0] sub_006C0FD0 (74 bytes)
 namespace lift_006C0FD0 {
-// @name sub_006C0FD0
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -1322,10 +1316,10 @@ void fn_006C0FD0(void* self, void* result) {
 
 // [0x006C1120] sub_006C1120 (74 bytes)
 namespace lift_006C1120 {
-// @name sub_006C1120
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -1361,10 +1355,10 @@ void fn_006C1120(void* self, void* result) {
 
 // [0x006C11B0] sub_006C11B0 (74 bytes)
 namespace lift_006C11B0 {
-// @name sub_006C11B0
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
 namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
+// @name CopyStateAndWriteUnitDouble
 // @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
@@ -1419,7 +1413,8 @@ extern uint32_t __stdcall fn_006C1B40(uint32_t index) {
 
 // [0x006C2DE0]
 namespace lift_006C2DE0 {
-// @name sub_006C2DE0
+// @name FbxImporter::forwardMember138Args
+// @class FbxImporter
 // @summary Forwards field_0x138 and a 32-byte stack argument to sub_007873F0, then invokes sub_006D80A0
 // @field Unknown +0x138 uint8_t[] field_0x138
 
@@ -1442,7 +1437,8 @@ namespace lift_006C2C60 {
 extern void __thiscall ext_007873F0(void* this_ptr, void* arg0);
 extern void __cdecl ext_006D80A0(void);
 
-// @name sub_006C2C60
+// @name FbxImporter::forwardMember118Args
+// @class FbxImporter
 // @summary Forwards member at +0x118 and stack argument block to sub_007873F0.
 // @field Unknown +0x118 uint8_t field_0x118
 extern void __thiscall fn_006C2C60(
@@ -1464,7 +1460,8 @@ extern uint32_t __fastcall ext_006C9C30(void* self);
 extern uint32_t __fastcall ext_006C9CD0(void* self);
 extern uint32_t __fastcall ext_006C9D20(void* self);
 
-// @name sub_006CC6F0
+// @name KeyframeTrack::hasMatchingItemFlags
+// @class KeyframeTrack
 // @summary Checks whether the item at index (when index < count - 1) has matching flag bits (0x08, 0x0D00, and 0x01000000).
 
 bool __fastcall fn_006CC6F0(void* self, int32_t /*edx*/, int32_t index) {
@@ -1493,6 +1490,7 @@ bool __fastcall fn_006CC6F0(void* self, int32_t /*edx*/, int32_t index) {
 // [0x006CC990]
 namespace lift_006CC990 {
 // @name checkItemFlagsAtIndex
+// @class KeyframeTrack
 // @summary Checks if index < count - 1 and the item at index has specific flag bits set.
 
 int32_t __thiscall ext_006CA6A0(void* self);
@@ -1547,7 +1545,7 @@ void sub_006C3C10(uint32_t out_ptr, uint32_t a_ptr, uint32_t b_ptr) {
 namespace lift_006C8440 {
 extern void ext_006D80A0(void);
 
-// @name sub_006C8440_dtor
+// @name call_noop
 // @summary Destructor that invokes empty subobject destructors at +0xa8 and +0x28.
 // @field Unknown +0xa8 void* field_0xa8
 // @field Unknown +0x28 void* field_0x28
@@ -1563,8 +1561,7 @@ namespace lift_006C84B0 {
 extern void* __fastcall ext_00714570(void* self);
 extern void __fastcall ext_006C8510(void* self);
 
-// @name Unknown::InitWithSubobject
-// @class Unknown
+// @name InitWithSubobject
 // @summary Initializes subobject at +0x8, initializes self via ext_006C8510, and returns self.
 // @field Unknown +0x8 uint8_t field_0x8
 extern void* __fastcall fn_006C84B0(void* self) {
@@ -1577,8 +1574,8 @@ extern void* __fastcall fn_006C84B0(void* self) {
 
 // [0x006C92D0]
 namespace lift_006C92D0 {
-// @name Unknown::PruneFlag08Children
-// @class Unknown
+// @name Object::PruneFlag08Children
+// @class Object
 // @summary Recursively removes child items whose flag 0x08 is set via vtable calls.
 // @field Unknown +0x00 void** vtable
 
@@ -1611,8 +1608,8 @@ extern bool __fastcall ext_006CC6F0(void* self, int32_t /*edx*/, int32_t index);
 extern void* __fastcall ext_006CA060(void* self, int32_t /*edx*/, int32_t index);
 extern float __fastcall ext_006C9DC0(void* self, int32_t /*edx*/, int32_t idx);
 
-// @name Unknown::GetSlot2OrDefaultThird
-// @class Unknown
+// @name KeyframeTrack::GetSlot2OrDefaultThird
+// @class KeyframeTrack
 // @summary Returns GetScaledOrRawValue(2) on the item at index if valid, otherwise 1/3.
 float __fastcall fn_006CC850(void* self, int32_t /*edx*/, int32_t index) {
     if (ext_006CC6F0(self, 0, index)) {
@@ -1630,6 +1627,7 @@ extern void* __fastcall ext_006CA060(void* self, int edx_unused, int32_t index);
 extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx);
 
 // @name getItemScaledValue4IfFlagged
+// @class KeyframeTrack
 // @summary Returns scaled value at index 4 of the item at index if its flags pass check, otherwise 0.0f.
 float __fastcall fn_006CCAF0(void* self, int edx_unused, int32_t index) {
     if (!ext_006CC990(self, 0, index)) {
@@ -1642,13 +1640,13 @@ float __fastcall fn_006CCAF0(void* self, int edx_unused, int32_t index) {
 
 // [0x006C1AF0] sub_006C1AF0 (18 bytes)
 namespace lift_006C1AF0 {
-// @name sub_006C1AF0
+// @name (none; free function)::ThunkCallVirtualSlot4OverArray
 // @summary Auto-lifted identical-shape clone of 0x0079DB50 (ThunkCallVirtualSlot4OverArray).
 namespace lift_0079DB50 {
 // Known callee 0x007857A0: callVirtualSlot4OverArray (Walks a uint32 array and calls virtual slot 4 on this for each element, alternating which return values are kept; returns the final flag (initially true).)
 extern uint8_t ext_00705790(void* self, const uint32_t* values);
 
-// @name ThunkCallVirtualSlot4OverArray
+// @name (none; free function)::ThunkCallVirtualSlot4OverArray
 // @class (none; free function)
 // @summary Forwards its two stack arguments to callVirtualSlot4OverArray (ext_007857A0) and returns that flag unchanged.
 uint8_t __stdcall fn_006C1AF0(void* self, const uint32_t* values) {
@@ -1751,8 +1749,8 @@ namespace lift_006CA520 {
 // Known callee 0x006D0370: sub_006D0370 (Sets enabled state at +0x1C and, when enabling with positive count at +0x64, invokes callbacks in +0x78 with +0x90 args and calls sub_006D03D0.)
 extern uint32_t __thiscall ext_006D0370(void* self, uint8_t flag);
 
-// @name Unknown::resetCountersAndEnable
-// @class Unknown
+// @name KeyframeTrack::resetCountersAndEnable
+// @class KeyframeTrack
 // @summary Resets the two range fields at +0x48/+0x4c, increments the counter at +0x18, then calls ext_006D0370 with flag=1.
 // @field Unknown +0x18 int32_t field_0x18
 // @field Unknown +0x48 int32_t field_0x48
@@ -1771,8 +1769,7 @@ namespace lift_006CA540 {
 // Known callee 0x006D0370: sub_006D0370 (Sets enabled state at +0x1C and, when enabling with positive count at +0x64, invokes callbacks in +0x78 with +0x90 args and calls sub_006D03D0.)
 extern uint32_t ext_006D0370(void* self, uint8_t flag);
 
-// @name Unknown::setValueAndEnable
-// @class Unknown
+// @name setValueAndEnable
 // @summary Resets two range fields to sentinel values, bumps the counter at +0x18, stores the stack argument at +0x24, then calls ext_006D0370 with flag 1 and returns its result.
 // @field Unknown +0x18 uint32_t field_0x18
 // @field Unknown +0x24 uint32_t field_0x24
@@ -1789,13 +1786,13 @@ extern uint32_t fn_006CA540(void* self, uint32_t value) {
 
 // [0x006C9320] sub_006C9320 (16 bytes)
 namespace lift_006C9320 {
-// @name sub_006C9320
+// @name initAndReturnArg
 // @summary Auto-lifted identical-shape clone of 0x007B2210 (Unknown::initAndReturnArg).
 namespace lift_007B2210 {
 // Known callee 0x006BA780: Unknown::InitAndReturnSelf (Zero-inits the object's fields, sets its vtable, and returns the same object pointer.)
 extern void* ext_006B9EC0(void* self);
 
-// @name Unknown::initAndReturnArg
+// @name initAndReturnArg
 // @summary Forwards its single stack argument to ext_006BA780 (Unknown::InitAndReturnSelf) and returns that callee's result (stdcall, 4 bytes of args).
 extern void* fn_006C9320(void* arg) {
     return ext_006B9EC0(arg);
@@ -1805,7 +1802,7 @@ extern void* fn_006C9320(void* arg) {
 
 // [0x006C3520]
 namespace lift_006C3520 {
-// @name sub_006C3520
+// @name processIndexedElement
 // @summary Computes element pointer at *(this + 0xF0) + index * 0x1F0 + 0x1D98 and calls ext_007873F0 with &arg2
 // @field Unknown +0xF0 uint32_t field_0xF0
 
@@ -1842,8 +1839,7 @@ extern void __thiscall fn_006C3520(
 
 // [0x006C83D0]
 namespace lift_006C83D0 {
-// @name Unknown::InitWithSubObjects
-// @class Unknown
+// @name InitWithSubObjects
 // @summary Zeroes fields at +0x10..+0x1C, initializes sub-objects at +0x28 and +0xA8, calls sub_006C8490, and returns this.
 // @field Unknown +0x10 uint32_t field_0x10
 // @field Unknown +0x14 uint32_t field_0x14
@@ -1871,7 +1867,7 @@ void* __fastcall fn_006C83D0(void* ecx) {
 
 // [0x006C9DF0]
 namespace lift_006C9DF0 {
-// @name sub_006C9DF0
+// @name call_thunk_MSVCR80__ftol
 // @summary Sets a float or scaled 16-bit integer parameter by index, clamping indices 2 and 3.
 // @field Unknown +0x14 float[2] field_0x14
 // @field Unknown +0x1C uint16_t[] field_0x1C
@@ -1904,8 +1900,7 @@ extern uint32_t __thiscall ext_006C9CD0(void* self);
 extern float __thiscall ext_006C9DC0(void* self, int32_t idx);
 extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
 
-// @name Unknown::ScaleFirstTwoValues
-// @class Unknown
+// @name ScaleFirstTwoValues
 // @summary Scales the first two float parameters by a given factor when flag bits match 0x8 and 0x400/0xC00.
 extern void __thiscall fn_006C9EA0(void* self, float scale) {
     if (ext_006C9C30(self) != 8) {
@@ -1943,10 +1938,10 @@ float __cdecl sub_006CD650(float t, float target, float c2, float c3) {
 
 // [0x006C3490] sub_006C3490 (112 bytes)
 namespace lift_006C3490 {
-// @name sub_006C3490
+// @name processIndexedElement
 // @summary Auto-lifted identical-shape clone of 0x006C3520 (sub_006C3520).
 namespace lift_006C3520 {
-// @name sub_006C3520
+// @name processIndexedElement
 // @summary Computes element pointer at *(this + 0xF0) + index * 0x1F0 + 0x1D98 and calls ext_007873F0 with &arg2
 // @field Unknown +0xF0 uint32_t field_0xF0
 
@@ -1985,6 +1980,7 @@ extern void __thiscall fn_006C3490(
 // [0x006C3040] sub_006C3040 (48 bytes)
 namespace lift_006C3040 {
 // @name GetReadyChildOrNull_006C3040
+// @class FbxExporter
 // @summary Returns the object at self+0x158 if it is non-null and its vtable slot 0 returns 1; otherwise returns null.
 // @field Unknown +0x158 void* field_0x158
 void* fn_006C3040(void* self) {
@@ -2003,8 +1999,8 @@ void* fn_006C3040(void* self) {
 
 // [0x006C3120] sub_006C3120 (48 bytes)
 namespace lift_006C3120 {
-// @name Unknown::getFieldObjIfStatus5
-// @class Unknown
+// @name FbxExporter::getFieldObjIfStatus5
+// @class FbxExporter
 // @summary Returns this->field_0x158 if its vtable slot 0 returns 5, otherwise nullptr.
 // @field Unknown +0x158 void* field_0x158
 void* fn_006C3120(void* self) {
@@ -2028,7 +2024,7 @@ void* fn_006C3120(void* self) {
 // [0x006C3150]
 namespace lift_006C3150 {
 // @name CheckChildReturnsSix_006C3150
-// @class Unknown
+// @class FbxExporter
 // @summary Returns this->field_0x158 if it is non-null and its vtable slot 0 returns 6; otherwise returns 0.
 // @field Unknown +0x158 uint32_t field_0x158
 uint32_t __thiscall fn_006C3150(void* self) {
@@ -2049,8 +2045,8 @@ uint32_t __thiscall fn_006C3150(void* self) {
 
 // [0x006C30F0] sub_006C30F0 (48 bytes)
 namespace lift_006C30F0 {
-// @name Unknown::GetSubobject158IfVirtualReturns4
-// @class Unknown
+// @name FbxExporter::GetSubobject158IfVirtualReturns4
+// @class FbxExporter
 // @summary If the DWORD at +0x158 is non-null and its vtable slot 0 returns 4, returns that pointer; otherwise returns 0.
 // @field Unknown +0x158 DWORD field_0x158
 DWORD fn_006C30F0(void* self) {
@@ -2076,8 +2072,8 @@ DWORD fn_006C30F0(void* self) {
 
 // [0x006C3180] sub_006C3180 (48 bytes)
 namespace lift_006C3180 {
-// @name Unknown::GetChildIfVirtualReturnsSeven
-// @class Unknown
+// @name ObjLoader::GetChildIfVirtualReturnsSeven
+// @class ObjLoader
 // @summary Returns the pointer at +0x158 if its vtable slot 0 returns 7, otherwise nullptr.
 // @field Unknown +0x158 void* field_0x158
 void* fn_006C3180(void* self) {
@@ -2096,8 +2092,7 @@ void* fn_006C3180(void* self) {
 
 // [0x006C31B0] sub_006C31B0 (48 bytes)
 namespace lift_006C31B0 {
-// @name Unknown::GetSubobject158IfVirtualReturns8
-// @class Unknown
+// @name GetSubobject158IfVirtualReturns8
 // @summary Calls vtable slot 0 on the object at +0x158; if it returns 8, returns that object pointer, else 0.
 // @field Unknown +0x158 void* field_0x158
 uint32_t fn_006C31B0(void* self) {
@@ -2119,8 +2114,8 @@ uint32_t fn_006C31B0(void* self) {
 
 // [0x006C3390]
 namespace lift_006C3390 {
-// @name Unknown::SetEntryFieldAt1E78
-// @class Unknown
+// @name FbxImporter::SetEntryFieldAt1E78
+// @class FbxImporter
 // @summary Stores a 32-bit value at this->field_0xF0 + index*496 + 0x1E78 (stride 496 = 31<<4).
 // @field Unknown +0xF0 DWORD field_0xF0
 void fn_006C3390(void* self, DWORD index, DWORD value) {
@@ -2139,6 +2134,7 @@ extern uint32_t mem_00B5D768;
 extern void (*mem_009251D8)(void*);
 
 // @name FreeTrackedBlock_006CA090
+// @class KeyframeTrack
 // @summary Frees a heap block, subtracting its size from the global counter when the pointer is non-null.
 void fn_006CA090(void* block, uint32_t size) {
     if (block != nullptr) {
@@ -2212,8 +2208,8 @@ void __cdecl sub_006C8E30()
 
 // [0x006C9C40]
 namespace lift_006C9C40 {
-// @name Unknown::applyModeBits10
-// @class Unknown
+// @name KeyframeTrack::applyModeBits10
+// @class KeyframeTrack
 // @summary Replaces bits 1-3 of field +0x10 with arg; when the current mode is 0x8 it is left alone, and arg==8 first reconfigures params 2-5.
 // @field Unknown +0x10 uint32_t field_0x10 (bitfield; bits 1-3 are the mode bits)
 
@@ -2251,8 +2247,8 @@ extern uint32_t __fastcall ext_006DEEA0(const uint8_t* self);
 // Known callee 0x007641C0: sub_007641C0 (This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006B9D70.)
 extern void __fastcall ext_007641C0(void* self);
 
-// @name Unknown::ReleaseChildAndTeardown
-// @class Unknown
+// @name Object::ReleaseChildAndTeardown
+// @class Object
 // @summary Prunes flag-0x08 children from the child at +0x4c, deletes that child via vtable slot 0, then tears down the subobject at +0x50 and the base via sub_006B9D70.
 // @field Unknown +0x4c void* field_0x4c
 // @field Unknown +0x50 uint8_t field_0x50
@@ -2278,8 +2274,7 @@ void fn_006C9250(void* self) {
 
 // [0x006C9B70]
 namespace lift_006C9B70 {
-// @name Unknown::InitSixArgs_006C9B70
-// @class Unknown
+// @name InitSixArgs_006C9B70
 // @summary Forwards six stack arguments to a sequence of field setters on this (bits, float array slots, flag setters).
 
 extern void ext_0079E5B0(void* self, uint32_t a1, uint32_t a2);
@@ -2306,8 +2301,8 @@ extern void fn_006C9B70(void* self, uint32_t a1, uint32_t a2, uint32_t a3,
 
 // [0x006C2ED0]
 namespace lift_006C2ED0 {
-// @name Unknown::HasNonZeroChildValue
-// @class Unknown
+// @name ObjExporter::HasNonZeroChildValue
+// @class ObjExporter
 // @summary Looks up child "name 0xAA88C4" under this->+0xF0; returns 1 if its virtual slot 0x7C yields a nonzero, non-NaN value, else 0.
 // @field Unknown +0xF0 void* field_0xF0
 
@@ -2349,8 +2344,8 @@ using VirtFlagPtrFn = void(__thiscall*)(void*, void*, int32_t, int32_t, int32_t)
 // Virtual slot +0x80 on the found child: one double argument, callee cleans up.
 using VirtDoubleFn = void(__thiscall*)(void*, double);
 
-// @name Unknown::NotifyNamedChild
-// @class Unknown
+// @name ObjLoader::NotifyNamedChild
+// @class ObjLoader
 // @summary Finds the child named by string 0x00AA88C4 under the sub-object at +0xF0; always calls vtable slot +0x8C of the embedded object at that sub-object +0x1C08 with a pointer to the flag, and if a child was found calls its vtable slot +0x80 with (flag & 0xFF) as a double.
 // @field Unknown +0xF0 void* field_0xF0 (sub-object pointer; used as this for ext_00708000 and as base for the +0x1C08 embedded object)
 void __thiscall fn_006C2E60(void* self, uint32_t flag) {
@@ -2380,8 +2375,8 @@ namespace lift_006C4D70 {
 // Calling convention: __thiscall (self in ECX), index and elem on the stack.
 extern void ext_006D2170(void* self, int32_t index, const void* elem);
 
-// @name Unknown::appendToArray_006C4D70
-// @class Unknown
+// @name FbxImporter::appendToArray_006C4D70
+// @class FbxImporter
 // @summary Appends the 32-bit value a1 to the DynamicArray embedded at +0x4D0 (index = current count, read from the array's first dword).
 // @field Unknown +0x4D0 DynamicArray field_0x4D0
 // @field DynamicArray +0x00 int32_t count
@@ -2406,8 +2401,7 @@ extern int32_t ext_006C3030(void* self);
 // Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
 extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
 
-// @name Unknown::insertAllFromSource_006C78D0
-// @class Unknown
+// @name insertAllFromSource_006C78D0
 // @summary For each entry of the owner's sub-array (count at +0xc0 of the +0xf0 object), inserts it into the array at arg; then, if the getter at +0x158 yields a non-null object, invokes its vtable slot 6 with arg.
 // @field Unknown +0xf0 void* subObject
 // @field Unknown +0xf0->+0xc0 int32_t count
@@ -2443,8 +2437,8 @@ extern void* ext_006B9D80(void* self, const char* s);
 // Known callee 0x006D2170: DynamicArray::InsertAt (thiscall: inserts elem at index, clamped to count, grows buffer)
 extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
 
-// @name Unknown::appendNewCString_006C5940
-// @class Unknown
+// @name FbxImporter::appendNewCString_006C5940
+// @class FbxImporter
 // @summary Allocates a 0x4C-byte object, initializes it from a C string, and appends it to the DynamicArray at this+0xF4 (appends null if allocation failed).
 // @field Unknown +0xf4 DynamicArray field_0xf4
 void fn_006C5940(void* self, const char* s) {
@@ -2462,17 +2456,16 @@ void fn_006C5940(void* self, const char* s) {
 
 // [0x006C1B10] sub_006C1B10 (19 bytes)
 namespace lift_006C1B10 {
-// @name sub_006C1B10
+// @name call_applyNodeByMappedName
 // @summary Auto-lifted identical-shape clone of 0x00704B00 (sub_00704B00).
 namespace lift_00704B00 {
-// @name sub_00704B00
+// @name call_applyNodeByMappedName
 // @summary Auto-lifted identical-shape clone of 0x00704D60 (Unknown::forwardArgToMember_00704D60).
 namespace lift_00704D60 {
 // Known callee 0x006D3B50: Unknown::insertVirtualResultIntoArray_006D3B50 (Calls virtual slot 0x48 on self with arg1; if it returns non-zero, appends that result to the DynamicArray at +0xdc. Returns the virtual call's result.)
 extern int32_t ext_006DC8E0(void* self, int32_t arg1);
 
-// @name Unknown::forwardArgToMember_00704D60
-// @class Unknown
+// @name call_applyNodeByMappedName
 // @summary Forwards arg1 to fn_006D3B50 using the object pointer stored at this+0xb4 as its receiver; returns that call's result.
 // @field Unknown +0xb4 void* member
 int32_t fn_006C1B10(void* self, int32_t arg1) {
@@ -2486,10 +2479,10 @@ int32_t fn_006C1B10(void* self, int32_t arg1) {
 
 // [0x006CA0E0] sub_006CA0E0 (96 bytes)
 namespace lift_006CA0E0 {
-// @name sub_006CA0E0
+// @name Node::allocAndConstructObject
 // @summary Auto-lifted identical-shape clone of 0x007721F0 (sub_007721F0).
 namespace lift_007721F0 {
-// @name sub_007721F0
+// @name Node::allocAndConstructObject
 // @summary Auto-lifted identical-shape clone of 0x00771F60 (allocAndConstructObject).
 namespace lift_00771F60 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
@@ -2499,7 +2492,8 @@ extern void* ext_006A5C62(size_t size);
 // __thiscall: object pointer in ecx, returns the object pointer.
 extern void* ext_006CA140(void* self);
 
-// @name allocAndConstructObject
+// @name Node::allocAndConstructObject
+// @class Node
 // @summary Allocates a 0x34-byte object; if allocation succeeds, runs its constructor and returns it, otherwise returns NULL.
 void* fn_006CA0E0() {
     void* obj = ext_006A5C62(0x98);
@@ -2514,7 +2508,8 @@ void* fn_006CA0E0() {
 
 // [0x006C9F80]
 namespace lift_006C9F80 {
-// @name sub_006C9F80
+// @name KeyframeTrack::setModeAndNotify
+// @class KeyframeTrack
 // @summary Sets field_0x30 and calls sub_006D03E0 with (0x10, -1)
 // @field unknown +0x30 uint32_t field_0x30
 
@@ -2549,8 +2544,8 @@ void fn_006C8F90(void* self) {
 namespace lift_006C9FB0 {
 extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2);
 
-// @name Unknown::setFieldAt34AndInit
-// @class Unknown
+// @name KeyframeTrack::setFieldAt34AndInit
+// @class KeyframeTrack
 // @summary Stores the first stack argument at this+0x34, then calls ext_006D03E0(self, 0x10, -1) and returns its result.
 // @field Unknown +0x34 uint32_t field_0x34
 uint32_t fn_006C9FB0(void* self, uint32_t arg0) {
@@ -2561,13 +2556,13 @@ uint32_t fn_006C9FB0(void* self, uint32_t arg0) {
 
 // [0x006C9FE0] sub_006C9FE0 (32 bytes)
 namespace lift_006C9FE0 {
-// @name sub_006C9FE0
+// @name KeyframeTrack::setFieldAt34AndInit
 // @summary Auto-lifted identical-shape clone of 0x006C9FB0 (Unknown::setFieldAt34AndInit).
 namespace lift_006C9FB0 {
 extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2);
 
-// @name Unknown::setFieldAt34AndInit
-// @class Unknown
+// @name KeyframeTrack::setFieldAt34AndInit
+// @class KeyframeTrack
 // @summary Stores the first stack argument at this+0x34, then calls ext_006D03E0(self, 0x10, -1) and returns its result.
 // @field Unknown +0x34 uint32_t field_0x34
 uint32_t fn_006C9FE0(void* self, uint32_t arg0) {
@@ -2579,13 +2574,13 @@ uint32_t fn_006C9FE0(void* self, uint32_t arg0) {
 
 // [0x006CA000] sub_006CA000 (32 bytes)
 namespace lift_006CA000 {
-// @name sub_006CA000
+// @name KeyframeTrack::setFieldAt34AndInit
 // @summary Auto-lifted identical-shape clone of 0x006C9FB0 (Unknown::setFieldAt34AndInit).
 namespace lift_006C9FB0 {
 extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2);
 
-// @name Unknown::setFieldAt34AndInit
-// @class Unknown
+// @name KeyframeTrack::setFieldAt34AndInit
+// @class KeyframeTrack
 // @summary Stores the first stack argument at this+0x34, then calls ext_006D03E0(self, 0x10, -1) and returns its result.
 // @field Unknown +0x34 uint32_t field_0x34
 uint32_t fn_006CA000(void* self, uint32_t arg0) {
@@ -2600,7 +2595,7 @@ namespace lift_006C3250 {
 extern void* ext_006BB1A0(uintptr_t arg);
 extern void ext_006E6C30(void* self, void* a, void* b, void* c);
 
-// @name Unknown::initPairIfReady_006C3250
+// @name initPairIfReady_006C3250
 // @summary Calls ext_006BB1A0(0xAA88EC); if it yields a non-null object, forwards self and two sub-object addresses (self+0x8, self+0x10) to ext_006E6C30 on that object. Always returns self.
 // @field none (only the addresses self+0x8 and self+0x10 are computed and passed; no dereference)
 void* fn_006C3250(void* self) {
@@ -2615,13 +2610,13 @@ void* fn_006C3250(void* self) {
 
 // [0x006C32C0] sub_006C32C0 (48 bytes)
 namespace lift_006C32C0 {
-// @name sub_006C32C0
+// @name initPairIfReady
 // @summary Auto-lifted identical-shape clone of 0x006C3250 (Unknown::initPairIfReady_006C3250).
 namespace lift_006C3250 {
 extern void* ext_006BB1A0(uintptr_t arg);
 extern void ext_006E6C30(void* self, void* a, void* b, void* c);
 
-// @name Unknown::initPairIfReady_006C3250
+// @name initPairIfReady
 // @summary Calls ext_006BB1A0(0xAA88EC); if it yields a non-null object, forwards self and two sub-object addresses (self+0x8, self+0x10) to ext_006E6C30 on that object. Always returns self.
 // @field none (only the addresses self+0x8 and self+0x10 are computed and passed; no dereference)
 void* fn_006C32C0(void* self) {
@@ -2637,13 +2632,13 @@ void* fn_006C32C0(void* self) {
 
 // [0x006C3330] sub_006C3330 (48 bytes)
 namespace lift_006C3330 {
-// @name sub_006C3330
+// @name initPairIfReady
 // @summary Auto-lifted identical-shape clone of 0x006C3250 (Unknown::initPairIfReady_006C3250).
 namespace lift_006C3250 {
 extern void* ext_006BB1A0(uintptr_t arg);
 extern void ext_006E6C30(void* self, void* a, void* b, void* c);
 
-// @name Unknown::initPairIfReady_006C3250
+// @name initPairIfReady
 // @summary Calls ext_006BB1A0(0xAA88EC); if it yields a non-null object, forwards self and two sub-object addresses (self+0x8, self+0x10) to ext_006E6C30 on that object. Always returns self.
 // @field none (only the addresses self+0x8 and self+0x10 are computed and passed; no dereference)
 void* fn_006C3330(void* self) {
@@ -2665,8 +2660,8 @@ extern void* __stdcall ext_006BB1A0(DWORD key);
 extern void __thiscall ext_006E69A0(void* self, DWORD a0, DWORD a1, DWORD a2,
                                         DWORD a3, DWORD a4, DWORD a5);
 
-// @name Unknown::forwardSixFieldsIfKeyed_006C3210
-// @class Unknown
+// @name ObjLoader::forwardSixFieldsIfKeyed_006C3210
+// @class ObjLoader
 // @summary If ext_006BB1A0(0xAA88EC) returns nonzero, forwards six DWORD fields of the argument struct to ext_006E69A0 with the result as this.
 // @field Unknown +0x00 DWORD field_0x00
 // @field Unknown +0x04 DWORD field_0x04
@@ -2691,7 +2686,7 @@ __stdcall void fn_006C3210(void* self) {
 
 // [0x006C3280] sub_006C3280 (64 bytes)
 namespace lift_006C3280 {
-// @name sub_006C3280
+// @name ObjLoader::forwardSixFieldsIfKeyed
 // @summary Auto-lifted identical-shape clone of 0x006C3210 (Unknown::forwardSixFieldsIfKeyed_006C3210).
 namespace lift_006C3210 {
 // sub_006BB1A0: stdcall, one argument, returns a pointer in eax (null gates the call; callee cleans stack).
@@ -2700,8 +2695,8 @@ extern void* __stdcall ext_006BB1A0(DWORD key);
 extern void __thiscall ext_006E69A0(void* self, DWORD a0, DWORD a1, DWORD a2,
                                         DWORD a3, DWORD a4, DWORD a5);
 
-// @name Unknown::forwardSixFieldsIfKeyed_006C3210
-// @class Unknown
+// @name ObjLoader::forwardSixFieldsIfKeyed
+// @class ObjLoader
 // @summary If ext_006BB1A0(0xAA88EC) returns nonzero, forwards six DWORD fields of the argument struct to ext_006E69A0 with the result as this.
 // @field Unknown +0x00 DWORD field_0x00
 // @field Unknown +0x04 DWORD field_0x04
@@ -2727,7 +2722,7 @@ __stdcall void fn_006C3280(void* self) {
 
 // [0x006C32F0] sub_006C32F0 (64 bytes)
 namespace lift_006C32F0 {
-// @name sub_006C32F0
+// @name ObjLoader::forwardSixFieldsIfKeyed
 // @summary Auto-lifted identical-shape clone of 0x006C3210 (Unknown::forwardSixFieldsIfKeyed_006C3210).
 namespace lift_006C3210 {
 // sub_006BB1A0: stdcall, one argument, returns a pointer in eax (null gates the call; callee cleans stack).
@@ -2736,8 +2731,8 @@ extern void* __stdcall ext_006BB1A0(DWORD key);
 extern void __thiscall ext_006E69A0(void* self, DWORD a0, DWORD a1, DWORD a2,
                                         DWORD a3, DWORD a4, DWORD a5);
 
-// @name Unknown::forwardSixFieldsIfKeyed_006C3210
-// @class Unknown
+// @name ObjLoader::forwardSixFieldsIfKeyed
+// @class ObjLoader
 // @summary If ext_006BB1A0(0xAA88EC) returns nonzero, forwards six DWORD fields of the argument struct to ext_006E69A0 with the result as this.
 // @field Unknown +0x00 DWORD field_0x00
 // @field Unknown +0x04 DWORD field_0x04
@@ -2769,6 +2764,7 @@ extern void* __stdcall ext_006C9960(uint32_t a, uint32_t b, uint32_t c);
 extern int32_t __fastcall ext_006CA6A0(void* self);
 
 // @name ForwardCheckGetter_006C9900
+// @class FbxExporter
 // @summary Calls 0x006C9960 with the three stack args; if it yields a non-null object, returns whether its +0x24 getter is non-zero.
 uint8_t __stdcall fn_006C9900(uint32_t a, uint32_t b, uint32_t c) {
     void* obj = ext_006C9960(a, b, c);
@@ -2781,7 +2777,7 @@ uint8_t __stdcall fn_006C9900(uint32_t a, uint32_t b, uint32_t c) {
 
 // [0x006C9930] sub_006C9930 (48 bytes)
 namespace lift_006C9930 {
-// @name sub_006C9930
+// @name FbxExporter::ForwardCheckGetter
 // @summary Auto-lifted identical-shape clone of 0x006C9900 (ForwardCheckGetter_006C9900).
 namespace lift_006C9900 {
 // Known callee 0x006C9960: sub_006C9960 (112B), stdcall with 3 DWORD args, returns object pointer or 0.
@@ -2789,7 +2785,8 @@ extern void* __stdcall ext_006C99D0(uint32_t a, uint32_t b, uint32_t c);
 // Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24), __fastcall, ECX = self.
 extern int32_t __fastcall ext_006CA6A0(void* self);
 
-// @name ForwardCheckGetter_006C9900
+// @name FbxExporter::ForwardCheckGetter
+// @class FbxExporter
 // @summary Calls 0x006C9960 with the three stack args; if it yields a non-null object, returns whether its +0x24 getter is non-zero.
 uint8_t __stdcall fn_006C9930(uint32_t a, uint32_t b, uint32_t c) {
     void* obj = ext_006C99D0(a, b, c);
@@ -2807,8 +2804,8 @@ extern void __fastcall ext_006FB650(void* self, int edx_unused, void* a, int b);
 extern unsigned char __fastcall ext_006FC200(void* self, int edx_unused, void* a);
 extern uint32_t __fastcall ext_00708000(void* self, int edx_unused, const char* name);
 
-// @name Unknown::SyncChildByName_006C2B60
-// @class Unknown
+// @name FbxImporter::SyncChildByName_006C2B60
+// @class FbxImporter
 // @summary Looks up a child by a fixed name in this->+0xF0 and, if the arg's +0xF0 object is not yet handled, applies it to the child.
 // @field Unknown +0xF0 void* field_0xF0
 extern void __fastcall fn_006C2B60(void* self, int edx_unused, void* arg)
@@ -2826,15 +2823,15 @@ extern void __fastcall fn_006C2B60(void* self, int edx_unused, void* arg)
 
 // [0x006C2CE0] sub_006C2CE0 (80 bytes)
 namespace lift_006C2CE0 {
-// @name sub_006C2CE0
+// @name FbxImporter::SyncChildByName
 // @summary Auto-lifted identical-shape clone of 0x006C2B60 (Unknown::SyncChildByName_006C2B60).
 namespace lift_006C2B60 {
 extern void __fastcall ext_006FB650(void* self, int edx_unused, void* a, int b);
 extern unsigned char __fastcall ext_006FC200(void* self, int edx_unused, void* a);
 extern uint32_t __fastcall ext_00708000(void* self, int edx_unused, const char* name);
 
-// @name Unknown::SyncChildByName_006C2B60
-// @class Unknown
+// @name FbxImporter::SyncChildByName
+// @class FbxImporter
 // @summary Looks up a child by a fixed name in this->+0xF0 and, if the arg's +0xF0 object is not yet handled, applies it to the child.
 // @field Unknown +0xF0 void* field_0xF0
 extern void __fastcall fn_006C2CE0(void* self, int edx_unused, void* arg)
@@ -2865,8 +2862,8 @@ static inline void* as_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
 }
 
-// @name Unknown::invokeNamedChildEntry_006C2BB0
-// @class Unknown
+// @name CameraExporter::invokeNamedChildEntry_006C2BB0
+// @class CameraExporter
 // @summary Looks up a named child under self->+0xF0, validates a list head against a global key, and forwards the matched node's payload to ext_006C1B30; returns 0 on any miss.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -2922,7 +2919,7 @@ uint32_t fn_006C2BB0(void* self) {
 
 // [0x006C2D30] sub_006C2D30 (176 bytes)
 namespace lift_006C2D30 {
-// @name sub_006C2D30
+// @name invokeNamedChildEntry
 // @summary Auto-lifted identical-shape clone of 0x006C2BB0 (Unknown::invokeNamedChildEntry_006C2BB0).
 namespace lift_006C2BB0 {
 extern uint32_t ext_00708000(void* self, const char* name);
@@ -2937,8 +2934,7 @@ static inline void* as_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
 }
 
-// @name Unknown::invokeNamedChildEntry_006C2BB0
-// @class Unknown
+// @name invokeNamedChildEntry
 // @summary Looks up a named child under self->+0xF0, validates a list head against a global key, and forwards the matched node's payload to ext_006C1B30; returns 0 on any miss.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -3001,8 +2997,8 @@ extern uint32_t ext_006C9C30(void* self);
 extern uint32_t ext_006C9D30(void* self, uint32_t value, uint32_t flags);
 extern void ext_006D03E0(void* self, int32_t a, int32_t b);
 
-// @name Unknown::setSlotFlag24IfMode8
-// @class Unknown
+// @name KeyframeTrack::setSlotFlag24IfMode8
+// @class KeyframeTrack
 // @summary If index is below count-1 and the slot's flag nibble equals 8, sets/clears bit 0x1000000 and notifies.
 extern void sub_006CC7B0(void* self, int32_t index, uint8_t flag) {
     int32_t count = ext_006CA6A0(self);
@@ -3025,8 +3021,8 @@ extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t fla
 extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
 extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b);
 
-// @name Unknown::applyCountWithSlotFlag
-// @class Unknown
+// @name KeyframeTrack::applyCountWithSlotFlag
+// @class KeyframeTrack
 // @summary For count > 0, looks up slot count-1, and if its flag bits equal 8 sets a masked bit and param 3; then forwards (0x10, count) to sub_006D03E0.
 extern void __thiscall sub_006CC890(void* self, int32_t count, float value) {
     if (count > 0) {
@@ -3049,8 +3045,8 @@ extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t fla
 extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
 extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b);
 
-// @name Unknown::setSlotParam2IfFlagged
-// @class Unknown
+// @name KeyframeTrack::setSlotParam2IfFlagged
+// @class KeyframeTrack
 // @summary Sets param 2 on a slot when its flag nibble is 8, then notifies via ext_006D03E0.
 void __thiscall sub_006CC8F0(void* self, int32_t index, float value)
 {
@@ -3102,8 +3098,8 @@ extern int32_t __fastcall ext_006DEEC0(void* self);
 // Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
 extern void* __thiscall ext_006E7440(void* self, DWORD index);
 
-// @name Unknown::resolveChain_006C9960
-// @class Unknown
+// @name FbxExporter::resolveChain_006C9960
+// @class FbxExporter
 // @summary Resolves up to three optional handles through this->field_0x4c and the ext_006DE7C0 lookup, then returns the int32 value from ext_006DEEC0 on the final handle; on failure, calls ext_006E7440 on this+0x50 with index 0 and returns 0.
 // @field Unknown +0x4c void* field_0x4c
 int32_t __thiscall fn_006C9960(void* self, void* a, void* b, void* c) {
@@ -3168,8 +3164,8 @@ extern void ext_006C9D30(void* self, uint32_t value, uint32_t flags);
 // Known callee 0x006D03E0: sub_006D03E0 (112B, signature not yet established; called as (this, 0x10, count).)
 extern void ext_006D03E0(void* self, int32_t a, int32_t b);
 
-// @name Unknown::setTailFlagAndNotify
-// @class Unknown
+// @name KeyframeTrack::setTailFlagAndNotify
+// @class KeyframeTrack
 // @summary For count > 0: fetch the element at count-1, optionally touch element at count when below the +0x24 bound, and if its flag nibble equals 8 set/clear bit 0x2000000 from the flag byte and notify via ext_006D03E0(self, 0x10, count).
 void fn_006CC740(void* self, int32_t count, uint8_t flag) {
     if (count > 0) {
@@ -3189,7 +3185,7 @@ void fn_006CC740(void* self, int32_t count, uint8_t flag) {
 
 // [0x006CC9E0] sub_006CC9E0 (112 bytes)
 namespace lift_006CC9E0 {
-// @name sub_006CC9E0
+// @name KeyframeTrack::setTailFlagAndNotify
 // @summary Auto-lifted identical-shape clone of 0x006CC740 (Unknown::setTailFlagAndNotify).
 namespace lift_006CC740 {
 // Known callee 0x006CA060: sub_006CA060 (takes an index, returns the element pointer used as the next `this`).
@@ -3203,8 +3199,8 @@ extern void ext_006C9D70(void* self, uint32_t value, uint32_t flags);
 // Known callee 0x006D03E0: sub_006D03E0 (112B, signature not yet established; called as (this, 0x10, count).)
 extern void ext_006D03E0(void* self, int32_t a, int32_t b);
 
-// @name Unknown::setTailFlagAndNotify
-// @class Unknown
+// @name KeyframeTrack::setTailFlagAndNotify
+// @class KeyframeTrack
 // @summary For count > 0: fetch the element at count-1, optionally touch element at count when below the +0x24 bound, and if its flag nibble equals 8 set/clear bit 0x2000000 from the flag byte and notify via ext_006D03E0(self, 0x10, count).
 void fn_006CC9E0(void* self, int32_t count, uint8_t flag) {
     if (count > 0) {
@@ -3228,7 +3224,8 @@ namespace lift_006C9340 {
 // Known callee 0x006E5150: sub_006E5150 (Auto-lifted identical-shape clone of 0x006C4BB0 (clampInt64PairBounds).)
 extern void __stdcall ext_006E5150(int64_t* p, int64_t* q);
 
-// @name Unknown::forwardInt64PairToClamp
+// @name CameraExporter::forwardInt64PairToClamp
+// @class CameraExporter
 // @summary Reads this+0x4c (value unused), then forwards the two stack arguments to 0x006E5150 (stdcall, callee pops 8 bytes).
 // @field Unknown +0x4c uint32_t field_0x4c
 void fn_006C9340(void* self, int64_t* p, int64_t* q) {
@@ -3245,8 +3242,8 @@ extern void __thiscall ext_006C78B0(void* self, uint8_t value);
 // Known callee 0x00714990: Unknown::SetByteAndForwardIfChild (Stores the byte argument at +0xDD and forwards it to the child at +0xD8 via ext_006C78B0 when that child pointer is non-null.)
 extern void __thiscall ext_00714990(void* self, uint8_t value);
 
-// @name Unknown::forwardByteToChild_006C3420
-// @class Unknown
+// @name FBXIO::forwardByteToChild_006C3420
+// @class FBXIO
 // @summary Forwards a byte to the child at +0x4C8 via SetByteAndForwardIfChild; if no child exists, sets the byte directly on self.
 // @field Unknown +0x4C8 void* field_0x4C8
 void fn_006C3420(void* self, uint8_t value) {
@@ -3352,8 +3349,7 @@ extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t fla
 extern void __thiscall ext_006C9F20(void* self, uint8_t flag);
 extern void __thiscall ext_006C9DA0(void* self, uint32_t arg);
 
-// @name Unknown::initParams
-// @class Unknown
+// @name initParams
 // @summary Initializes an object by forwarding 12 stack arguments to base init, field setters, bit-field setters and indexed float params, then clears two flag fields.
 extern void __thiscall fn_006C9AB0(void* self, uint32_t a1, uint32_t a2, int32_t a3,
                                        uint32_t a4, uint32_t a5, float a6, float a7,
@@ -3385,8 +3381,7 @@ extern void* __thiscall ext_006B9E60(void* self, void* arg);
 extern void* __thiscall ext_006B9EC0(void* self, const char* s);
 extern char mem_00AA8CC4[];
 
-// @name Unknown::initOrCopyFromChild_006C7940
-// @class Unknown
+// @name initOrCopyFromChild_006C7940
 // @summary Builds a temporary from the child at +0x158 (via its vtable slot 7) or a constant string, initOrCopy's it into out, then destroys the temporary; returns out.
 // @field Unknown +0x158 void* field_0x158
 void* __thiscall fn_006C7940(void* self, void* out) {
@@ -3413,8 +3408,7 @@ void* __thiscall fn_006C7940(void* self, void* out) {
 
 // [0x006CA140]
 namespace lift_006CA140 {
-// @name Unknown::ctor_006CA140
-// @class Unknown
+// @name ctor_006CA140
 // @summary Constructor initializing object fields, two sub-objects, vtable, and scaling a global timer/value.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x08 float field_0x08
@@ -3553,8 +3547,8 @@ float sub_006CD6D0(float (*fn)(float, uint32_t, uint32_t, uint32_t),
 
 // [0x006C2F50]
 namespace lift_006C2F50 {
-// @name Unknown::SetChild0158
-// @class Unknown
+// @name ObjLoader::SetChild0158
+// @class ObjLoader
 // @summary Replaces the child pointer at +0x158, detaching the old child and attaching the new one, then updates state flags at +0x160 and +0x164.
 // @field Unknown +0x158 void* field_0x158
 // @field Child +0x04 void* parent
@@ -3617,6 +3611,7 @@ extern void* __thiscall fn_006C2F50(void* self, void* newChild) {
 // [0x006CD330]
 namespace lift_006CD330 {
 // @name setField14AndNotify
+// @class KeyframeTrack
 // @summary Stores a 32-bit value at +0x14, calls ext_006D03E0(self, 1, -1), and increments the counter at +0x18.
 // @field +0x14 uint32_t field_0x14
 // @field +0x18 uint32_t field_0x18
@@ -3641,8 +3636,8 @@ extern uint32_t ext_006C9C30(void* self);
 extern void ext_006C9D70(void* self, uint32_t value, uint32_t maskSource);
 extern void ext_006D03E0(void* self, uint32_t mask, int32_t value);
 
-// @name Unknown::setSlotFlag28IfMode8
-// @class Unknown
+// @name KeyframeTrack::setSlotFlag28IfMode8
+// @class KeyframeTrack
 // @summary If index is below count-1 and the slot's flag nibble equals 8, sets/clears bit 0x10000000 and notifies.
 extern void sub_006CCA50(void* self, int32_t index, uint8_t flag) {
     int32_t count = ext_006CA6A0(self);
@@ -3665,8 +3660,8 @@ extern void __thiscall ext_006C9D70(void* self, uint32_t value, uint32_t maskSou
 extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
 extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
 
-// @name Unknown::applyCountWithSlotFlag5
-// @class Unknown
+// @name KeyframeTrack::applyCountWithSlotFlag5
+// @class KeyframeTrack
 // @summary For count > 0, looks up slot count-1, and if its flag bits equal 8 sets bits 28-29 and param 5; then forwards (0x10, count) to sub_006D03E0.
 extern void __thiscall sub_006CCB30(void* self, int32_t count, float value) {
     if (count > 0) {
@@ -3689,8 +3684,8 @@ extern uint32_t __thiscall ext_006C9D70(void* self, uint32_t value, uint32_t mas
 extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
 extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b);
 
-// @name Unknown::setSlotParam4IfFlagged
-// @class Unknown
+// @name KeyframeTrack::setSlotParam4IfFlagged
+// @class KeyframeTrack
 // @summary Sets param 4 on a slot when its flag nibble is 8, then notifies via ext_006D03E0.
 void __thiscall sub_006CCB90(void* self, int32_t index, float value)
 {
@@ -3708,7 +3703,8 @@ void __thiscall sub_006CCB90(void* self, int32_t index, float value)
 
 // [0x006CA2F0]
 namespace lift_006CA2F0 {
-// @name sub_006CA2F0
+// @name KeyframeTrack::clear
+// @class KeyframeTrack
 // @summary Clears a paged block array by freeing all allocated 0x400-byte blocks and the page table, resetting state fields, and notifying the embedded RangeTracker.
 // @field self +0x20 void** blockTable
 // @field self +0x24 uint32_t count
@@ -3753,7 +3749,8 @@ extern void __fastcall fn_006CA2F0(void* self, void* /*edx*/) {
 
 // [0x006CC310]
 namespace lift_006CC310 {
-// @name sub_006CC310
+// @name KeyframeTrack::setParameter
+// @class KeyframeTrack
 // @summary Updates an element's parameter at index and notifies listeners if index is in range.
 // @field Unknown +0x48 int32_t field_0x48
 // @field Unknown +0x4c int32_t field_0x4c
@@ -3800,8 +3797,7 @@ extern void __thiscall ext_006CA2F0(void* self);
 extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
 extern void __thiscall ext_006D2160(void* self);
 
-// @name Unknown::destroy_006CA250
-// @class Unknown
+// @name destroy_006CA250
 // @summary Destructor that sets the vtable, clears the paged block array, updates the RangeTracker, and destroys two member subobjects.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x1C uint8_t field_0x1C
@@ -3867,8 +3863,8 @@ void __cdecl sub_006C4340(void* out, double angleX, double angleY, double angleZ
 
 // [0x006CA6D0]
 namespace lift_006CA6D0 {
-// @name Unknown::setEntryChecked
-// @class Unknown
+// @name KeyframeTrack::setEntryChecked
+// @class KeyframeTrack
 // @summary Validates ordering of a 64-bit key against adjacent entries, copies entry fields at index, and notifies range tracker.
 // @field Unknown +0x24 int32_t field_0x24
 // @field Unknown +0x48 int32_t field_0x48
@@ -3976,7 +3972,8 @@ void __cdecl sub_006C4440(void* out, const void* angles) {
 
 // [0x006CC4F0]
 namespace lift_006CC4F0 {
-// @name sub_006CC4F0
+// @name KeyframeTrack::setParameter
+// @class KeyframeTrack
 // @summary Updates an element's parameter at index (with optional pair computation) and notifies listeners.
 // @field Unknown +0x48 int32_t field_0x48
 // @field Unknown +0x4c int32_t field_0x4c
@@ -4049,8 +4046,8 @@ extern void* ext_006CA060(void* self, int32_t index, uint32_t zero, float value)
 // Known callee 0x006C9DF0: sub_006C9DF0 (Sets a float or scaled 16-bit integer parameter by index, clamping indices 2 and 3.)
 extern void ext_006C9DF0(void* self, int32_t index, float value);
 
-// @name Unknown::updateSlotParamsAndNotify
-// @class Unknown
+// @name KeyframeTrack::updateSlotParamsAndNotify
+// @class KeyframeTrack
 // @summary Applies the parameter/flag setters to a slot (index-gated), then notifies via CC310/CC4F0 or CA060/C9DF0 depending on the slot's flag nibble.
 // (no direct field accesses in this function; all state is read/written through the callees above)
 void fn_006CC3E0(void* self, int32_t index, float arg2, float arg3, uint32_t arg4,
@@ -4102,8 +4099,8 @@ extern void* ext_006CA0C0(int32_t n);
 // Known callee 0x006CA090: FreeTrackedBlock_006CA090 (Frees a heap block, subtracting its size from the global counter when the pointer is non-null.)
 extern void ext_006CA090(void* block, uint32_t size);
 
-// @name Unknown::reserveChunkedElems_006CA570
-// @class Unknown
+// @name KeyframeTrack::reserveChunkedElems_006CA570
+// @class KeyframeTrack
 // @summary Grows a chunk-pointer table (capacity in 1600-element steps, 25 elements per 1024-byte chunk) to hold n elements, copying and freeing the old table on growth.
 // @field Unknown +0x20 void** chunkTable
 // @field Unknown +0x28 int32_t capacity
@@ -4157,8 +4154,7 @@ extern uint32_t ext_006D0370(void* self, uint8_t flag);
 // Known callee 0x006CA570: Unknown::reserveChunkedElems_006CA570 (Grows a chunk-pointer table (capacity in 1600-element steps, 25 elements per 1024-byte chunk) to hold n elements, copying and freeing the old table on growth.)
 extern void ext_006CA570(void* self, int32_t n);
 
-// @name Unknown::disableAndReserveElems_006CA500
-// @class Unknown
+// @name disableAndReserveElems_006CA500
 // @summary Clears the enabled flag via 0x006D0370 (flag 0), then grows the chunk table to hold n elements via 0x006CA570.
 void fn_006CA500(void* self, int32_t n) {
     ext_006D0370(self, 0);
@@ -4172,8 +4168,8 @@ extern void ext_006CA570(void* self, int32_t n);
 extern void* ext_006CA020(void* self, int32_t n, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
 extern void ext_006C9AB0(void* self, uint32_t a1, uint32_t a2, int32_t a3, uint32_t a4, uint32_t a5, float a6, float a7, uint32_t a8);
 
-// @name Unknown::appendEntry_006CAE80
-// @class Unknown
+// @name FbxImporter::appendEntry_006CAE80
+// @class FbxImporter
 // @summary Increments the element count at +0x24, grows the chunk table, initializes the new entry slot and returns the previous count.
 // @field Unknown +0x18 int32_t field_0x18
 // @field Unknown +0x24 int32_t count
@@ -4208,8 +4204,8 @@ extern uint32_t ext_006CA540(void* self, uint32_t value);
 // Known callee 0x006D03E0: sub_006D03E0 (Updates an embedded RangeTracker at +0x54, increments counters at +0x18, and invokes registered callbacks if enabled.)
 extern void ext_006D03E0(void* self, void* edx, uint32_t mask, int32_t value);
 
-// @name Unknown::copyStateFrom_006CE720
-// @class Unknown
+// @name KeyframeTrack::copyStateFrom_006CE720
+// @class KeyframeTrack
 // @summary Copies state from a source object into self; when flag is set, also deep-copies the chunk table (256-dword chunks) and re-initialises the range state, otherwise clears self first. Bumps the counter at +0x18 and notifies the RangeTracker at +0x54.
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x0C uint32_t field_0x0C
@@ -4294,8 +4290,7 @@ extern void* __fastcall ext_006CA140(void* self);
 // thiscall-style: ecx = self, two stack arguments (src, flag); callee pops.
 extern void ext_006CE720(void* self, void* edx, void* src, uint32_t flag);
 
-// @name Unknown::cloneState_006CE800
-// @class Unknown
+// @name cloneState_006CE800
 // @summary Allocates a 0x98-byte object, constructs it, and copies state from self into it (full deep copy via copyStateFrom when the four range arguments match the full-range sentinel, otherwise a field-by-field copy); returns the new object.
 // @field Unknown +0x14 uint32_t field_0x14
 // @field Unknown +0x18 uint32_t field_0x18
@@ -4334,8 +4329,7 @@ extern void* __thiscall ext_007873F0(void* self, void* arg);
 // Known callee 0x006D80A0: sub_006D80A0 (empty thiscall; used as temp-object destructor thunk).
 extern void __thiscall ext_006D80A0(void* self);
 
-// @name Unknown::initSubobjects_006C25E0
-// @class Unknown
+// @name initSubobjects_006C25E0
 // @summary Fills two 0x20-byte temporaries with constant words, chains sub-objects at +0x20..+0x140 through sub_007873F0, clears the flags at +0x160/+0x164/+0x1e8, sets +0x1ec to 1, and destroys the temporaries.
 // @field Unknown +0x20 uint8_t field_0x20
 // @field Unknown +0x40 uint8_t field_0x40
@@ -4392,8 +4386,7 @@ void fn_006C25E0(void* self) {
 
 // [0x006C7A10]
 namespace lift_006C7A10 {
-// @name Unknown::buildItemsIntoOut_006C7A10
-// @class Unknown
+// @name buildItemsIntoOut_006C7A10
 // @summary Builds a temporary item list (from this->+0x158 virtual source or a fallback string ctor), constructs out_obj from it via ext_006E72D0, then frees both temporary item lists.
 // @field Unknown +0x158 void* source
 
@@ -4484,8 +4477,7 @@ extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
 // Known callee 0x006CA520: Unknown::resetCountersAndEnable (Resets the two range fields at +0x48/+0x4c, increments the counter at +0x18, then calls ext_006D0370 with flag=1.)
 extern uint32_t __thiscall ext_006CA520(void* self);
 
-// @name Unknown::scaleEntriesAndUpdateRange
-// @class Unknown
+// @name scaleEntriesAndUpdateRange
 // @summary Scales per-entry floats (selected by a flag) and refreshes the embedded range tracker from the first/last flagged entry indices.
 // @field Unknown +0x1D uint8_t field_0x1D
 // @field Unknown +0x24 int32_t field_0x24
@@ -4556,8 +4548,8 @@ extern int32_t __fastcall ext_006DEEC0(void* self);
 // Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440
 extern void* __thiscall ext_006E7440(void* self, DWORD index);
 
-// @name Unknown::resolveChainById_006C99D0
-// @class Unknown
+// @name FbxExporter::resolveChainById_006C99D0
+// @class FbxExporter
 // @summary Resolves up to two optional path lookups via ext_006DE7C0 and an optional ID lookup via ext_006DE970 from this->field_0x4c, returning ext_006DEEC0 on the final node; on failure, calls ext_006E7440 on this+0x50 with index 0 and returns 0.
 // @field Unknown +0x4c void* field_0x4c
 int32_t __thiscall fn_006C99D0(void* self, char* a, char* b, uint32_t id) {
@@ -4620,8 +4612,7 @@ static inline void* as_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
 }
 
-// @name Unknown::invokeActiveEntry_006C2720
-// @class Unknown
+// @name invokeActiveEntry_006C2720
 // @summary Fetches a target object via vfunc +0x0C, resolves its keyed entry if needed, validates the indexed 12-byte slot, and forwards the payload to ext_006C1B30.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -4691,8 +4682,7 @@ static inline void* as_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
 }
 
-// @name Unknown::invokeIndexedChildEntry_006C28D0
-// @class Unknown
+// @name invokeIndexedChildEntry_006C28D0
 // @summary Fetches a child object via vfunc +0x0C, validates an indexed 12-byte slot against a global key, and forwards the matched node's payload to ext_006C1B30; returns 0 on any miss.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -4880,6 +4870,7 @@ void __cdecl sub_006C8200(double* out, const double* a, const double* b) {
 // [0x006C2990]
 namespace lift_006C2990 {
 // @name findChildByName_006C2990
+// @class FBXIO
 // @summary Searches an object's child entries for one matching the given name, optionally recursing into children.
 // @field Unknown +0xF0 uint32_t field_0xF0
 
@@ -4952,7 +4943,8 @@ extern void* __thiscall fn_006C2990(void* self, const char* name, uint32_t recur
 
 // [0x006CBBD0]
 namespace lift_006CBBD0 {
-// @name sub_006CBBD0
+// @name KeyframeTrack::updateAndPropagateParam
+// @class KeyframeTrack
 // @summary Updates an element's parameter at index-1 (with optional pair computation) and propagates to index if needed.
 // @field Unknown +0x48 int32_t field_0x48
 // @field Unknown +0x4c int32_t field_0x4c
@@ -5027,7 +5019,8 @@ extern void __thiscall fn_006CBBD0(void* self, int32_t index, float value) {
 
 // [0x006CB8E0]
 namespace lift_006CB8E0 {
-// @name sub_006CB8E0
+// @name KeyframeTrack::updateAndPropagateParamEx
+// @class KeyframeTrack
 // @summary Updates an element's parameter at index-1 (with optional pair computation) and propagates to index if needed.
 // @field Unknown +0x48 int32_t field_0x48
 // @field Unknown +0x4c int32_t field_0x4c
@@ -5113,8 +5106,8 @@ extern uint32_t ext_006C9CD0(void* self);
 extern void ext_006CBBD0(void* self, int32_t index, float value);
 extern void ext_006CB8E0(void* self, int32_t index, float value);
 
-// @name Unknown::updateSlotParamsAndNotifyTail
-// @class Unknown
+// @name KeyframeTrack::updateSlotParamsAndNotifyTail
+// @class KeyframeTrack
 // @summary Applies parameter/flag setters to a slot when 0 < index < count, then updates via CBBD0 or CB8E0 based on current and previous slot flags.
 void fn_006CBAC0(void* self, int32_t index, float arg1, float arg2, uint8_t arg3,
                  float arg4, uint8_t arg5, float arg6) {
@@ -5204,8 +5197,7 @@ extern uint32_t* __thiscall ext_006D23B0(void* self, uint32_t a0, uint32_t a1, u
 extern void* __thiscall ext_007873F0(void* self, void* arg);
 extern void __thiscall ext_006D80A0(void* self);
 
-// @name Unknown::initSubobjects_006C1350
-// @class Unknown
+// @name initSubobjects_006C1350
 // @summary Initializes sub-objects at +0x00..+0x140 and +0x168, chains them through sub_007873F0 with two 0x20-byte temporaries, sets state fields at +0x160/+0x164/+0x1e8/+0x1ec, and returns self.
 // @field Unknown +0x20 uint8_t field_0x20
 // @field Unknown +0x40 uint8_t field_0x40
@@ -5268,8 +5260,7 @@ void* __thiscall fn_006C1350(void* self) {
 
 // [0x006C1DD0]
 namespace lift_006C1DD0 {
-// @name Unknown::dtor_006C1DD0
-// @class Unknown
+// @name dtor_006C1DD0
 // @summary Destructor that resets referenced slots, frees subobject at +0x4C8, destroys items at +0xF0/+0xF4, tears down member subobjects, and calls base destructor.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0xF0 void* field_0xF0
@@ -5430,8 +5421,7 @@ void __cdecl fn_006C3FB0(double* out, const double* a, const double* b) {
 
 // [0x006CAEF0]
 namespace lift_006CAEF0 {
-// @name Unknown::FindTimestampIndex
-// @class Unknown
+// @name FindTimestampIndex
 // @summary Binary-like linear search from a cached index to find the fractional index of a 64-bit timestamp
 // @field Unknown +0x24 int32_t count
 // @field Unknown +0x44 int32_t cachedIndex
@@ -5556,8 +5546,8 @@ extern double __fastcall fn_006CAEF0(void* self, DWORD /*unused*/, int64_t targe
 
 // [0x006CABD0]
 namespace lift_006CABD0 {
-// @name Unknown::insertEntry_006CABD0
-// @class Unknown
+// @name KeyframeTrack::insertEntry_006CABD0
+// @class KeyframeTrack
 // @summary Inserts or updates a timestamped 40-byte entry in a chunked array (25 entries per 1024-byte chunk) and notifies the range tracker.
 // @field Unknown +0x18 int32_t changeCount
 // @field Unknown +0x20 void** chunks
@@ -5672,8 +5662,8 @@ using VSlot14Byte = void (*)(void* self, int32_t arg);
 
 // The 744-byte range holds eight functions: the entry at 0x006C8520 plus helpers below.
 
-// @name Unknown::equals16
-// @class Unknown
+// @name equals16
+// @class FbxImporter
 // @summary Returns 1 if the four uint32 words at +0x00..+0x0C of self and other are all identical, else 0.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -5823,8 +5813,8 @@ namespace lift_006C4CF0 {
 // Known callee 0x006C8520: Unknown::equals16 (Returns 1 if the four uint32 words at +0x00..+0x0C of self and other are all identical, else 0.)
 extern uint8_t ext_006C8520(void* self, const void* other);
 
-// @name Unknown::findRecord16
-// @class Unknown
+// @name findRecord16
+// @class FbxImporter
 // @summary Scans the 16-byte records at +0x4E0 (count at +0x4D0) for one equal to the 4-word key passed on the stack; returns its index or -1.
 // @field Unknown +0x4D0 int32_t recordCount
 // @field Unknown +0x4E0 uint8_t* records
@@ -5893,8 +5883,8 @@ inline uint32_t dyn_at(void* arr, int32_t i) {
 
 } // namespace
 
-// @name Unknown::applyStateAndRefreshLists_006C5600
-// @class Unknown
+// @name FBXIO::applyStateAndRefreshLists_006C5600
+// @class FBXIO
 // @summary Returns true when the object's current state matches arg1; otherwise reports a state code via ext_006E7440 (returns false) or, in the normal path, rebuilds the keyed lists on the current/arg1 objects (recursing once for arg3 == 1) and returns true.
 // @field Unknown +0x4E8 uint8_t field_0x4E8
 
@@ -6064,8 +6054,7 @@ void fn_006C7DB0(void* out_raw, const void* mat_raw) {
 
 // [0x006C19F0]
 namespace lift_006C19F0 {
-// @name Unknown::handleConnectionEvent_006C19F0
-// @class Unknown
+// @name handleConnectionEvent_006C19F0
 // @summary Validates and updates connection state on arg5 when arg3 == this, then dispatches to ext_00707A90.
 
 
@@ -6124,8 +6113,8 @@ uint8_t __thiscall fn_006C19F0(
 
 // [0x006CCE40]
 namespace lift_006CCE40 {
-// @name Unknown::FindTimestampIndexWithWrap
-// @class Unknown
+// @name KeyframeTrack::FindTimestampIndexWithWrap
+// @class KeyframeTrack
 // @summary Evaluates a fractional timestamp index with pre/post boundary clamping, looping, or ping-pong wrapping.
 // @field Unknown +0x24 int32_t count
 // @field Unknown +0x34 uint32_t preWrapCycles
@@ -6289,8 +6278,7 @@ extern double __fastcall fn_006CCE40(void* self, uint32_t /*unused*/, int64_t ta
 
 // [0x006C2080]
 namespace lift_006C2080 {
-// @name Unknown::resetState_006C2080
-// @class Unknown
+// @name resetState_006C2080
 // @summary Resets sub-objects, flags, and vector/scale fields in the struct at +0xf0.
 // @field Unknown +0xf0 uint8_t* field_0xf0
 
@@ -6445,8 +6433,8 @@ uint8_t __thiscall sub_006C27E0(void* self, void* other)
 
 // [0x006C7230]
 namespace lift_006C7230 {
-// @name Unknown::CopyConfigToTarget
-// @class Unknown
+// @name FbxExporter::CopyConfigToTarget
+// @class FbxExporter
 // @summary Copies 24-byte blocks, scalar fields, and 3-channel byte/subobject data from field_0x4C8 and field_0xF0 into field_0xF0.
 // @field Unknown +0xF0 void* field_0xF0
 // @field Unknown +0x4C8 void* field_0x4C8
@@ -6706,6 +6694,7 @@ void __cdecl sub_006C5A50(uint8_t* out, const uint8_t* a, const uint8_t* b) {
 // [0x006C6350]
 namespace lift_006C6350 {
 // @name SyncAndResetSimulationState
+// @class FbxImporter
 // @summary Synchronizes simulation state at +0xF0 with subobject at +0x4C8, resetting transform/state buffers when non-zero.
 // @field Unknown +0xF0 void* field_0xF0
 // @field Unknown +0x4C8 void* field_0x4C8
@@ -6879,8 +6868,7 @@ extern void* __thiscall ext_006B9D20(void* self, void* obj);
 extern void* __thiscall ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
 extern uint32_t __thiscall ext_006DE1A0(void* self, uint32_t arg0);
 
-// @name Unknown::copyCtor_006C91E0
-// @class Unknown
+// @name copyCtor_006C91E0
 // @summary Copy-constructs base/sub-objects at +0x00 and +0x50 and clones field +0x4C from obj.
 // @field Unknown +0x4C uint32_t field_0x4C
 // @field Unknown +0x50 uint8_t field_0x50
@@ -6894,8 +6882,7 @@ void* __thiscall fn_006C91E0(void* self, void* obj) {
 
 // [0x006C1BE0]
 namespace lift_006C1BE0 {
-// @name Unknown::ctor_006C1BE0
-// @class Unknown
+// @name ctor_006C1BE0
 // @summary Constructs object: calls base initializer with args and sub-object at +0x4E8, initializes embedded sub-objects, sets vtable 0x9937A8, allocates and initializes child objects at +0xF0 and +0x4C8, and runs post-init setup.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0xF0 void* field_0xf0
@@ -6998,7 +6985,6 @@ namespace lift_006CE020 {
 extern float __thiscall ext_006CD350(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
 
 // @name getCachedFloatValue
-// @class Unknown
 // @summary Returns a cached float at +0x50 if (arg0, arg1) match (+0x48, +0x4C), otherwise recomputes via ext_006CD350 and caches it.
 // @field Unknown +0x48 uint32_t field_0x48
 // @field Unknown +0x4C uint32_t field_0x4C
@@ -7019,8 +7005,7 @@ extern void* __thiscall ext_006B9D80(void* self, const char* s);
 extern void* __thiscall ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
 extern uint32_t __cdecl ext_006DDC90(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
 
-// @name Unknown::ctor_006C9170
-// @class Unknown
+// @name ctor_006C9170
 // @summary Constructs base/sub-objects at +0x00 and +0x50 and initializes field +0x4C.
 // @field Unknown +0x4C uint32_t field_0x4C
 // @field Unknown +0x50 uint8_t field_0x50
@@ -7037,8 +7022,8 @@ namespace lift_006C35D0 {
 uint32_t __thiscall ext_006C2720(void* self);
 void __thiscall ext_006C4550(void* self, uint32_t index);
 
-// @name Unknown::getEntryPtr_006C35D0
-// @class Unknown
+// @name Node::getEntryPtr_006C35D0
+// @class Node
 // @summary Returns a pointer to an entry in the 0x1f0-byte stride table at +0xf0, walking the parent chain and calling ext_006C4550 if forced or uninitialized.
 // @field Unknown +0xf0 uint8_t* field_0xf0
 void* __thiscall sub_006C35D0(void* self, uint32_t index, uint8_t force) {
@@ -7059,8 +7044,8 @@ void* __thiscall sub_006C35D0(void* self, uint32_t index, uint8_t force) {
 
 // [0x006CADF0]
 namespace lift_006CADF0 {
-// @name Unknown::initAndInsert_006CADF0
-// @class Unknown
+// @name CurveFitter::initAndInsert_006CADF0
+// @class CurveFitter
 // @summary Initializes a local 40-byte entry, configures object fields and range, and inserts the entry.
 // @field Unknown +0x48 int32_t field_0x48
 // @field Unknown +0x4c int32_t field_0x4c
@@ -7090,7 +7075,8 @@ extern void __thiscall fn_006CADF0(void* self, uint32_t a0, uint32_t a1, uint32_
 
 // [0x006CC600]
 namespace lift_006CC600 {
-// @name sub_006CC600
+// @name KeyframeTrack::getParameter
+// @class KeyframeTrack
 // @summary Retrieves an element's parameter at index, computing it from the next value if needed.
 
 
@@ -7125,8 +7111,8 @@ extern float __thiscall fn_006CC600(void* self, int32_t index) {
 
 // [0x006C3C60]
 namespace lift_006C3C60 {
-// @name Unknown::getEntryBasisSignedLengths_006C3C60
-// @class Unknown
+// @name ObjExporter::getEntryBasisSignedLengths_006C3C60
+// @class ObjExporter
 // @summary Ensures the entry at index in the 0x1f0-byte stride table at +0xf0 is initialized, computes the signed lengths of its three 3D basis vectors at +0x1e80, +0x1ea0, and +0x1ec0, and writes the result to out_ptr.
 // @field Unknown +0xf0 void* entryTable
 
@@ -7173,8 +7159,8 @@ extern void* __thiscall fn_006C3C60(void* self, void* out_ptr, uint32_t index, u
 
 // [0x006C3710] sub_006C3710 (1280 bytes)
 namespace lift_006C3710 {
-// @name Unknown::getEntryEulerAnglesDeg_006C3710
-// @class Unknown
+// @name ObjExporter::getEntryEulerAnglesDeg_006C3710
+// @class ObjExporter
 // @summary Extracts Euler angles (degrees) from the 4x4 double matrix of an entry in the +0xf0 table into a caller-provided output vector.
 // @field Unknown +0xf0 uint32_t entryTablePtr
 
@@ -7263,8 +7249,8 @@ void* fn_006C3710(void* self, void* out_raw, uint32_t index, uint8_t force) {
 
 // [0x006C3640]
 namespace lift_006C3640 {
-// @name Unknown::getEntryData_006C3640
-// @class Unknown
+// @name ObjExporter::getEntryData_006C3640
+// @class ObjExporter
 // @summary Fetches an entry from the 0x1f0-byte stride table at +0xf0 (via ext_006C35D0), copies 24 bytes from +0x1e80+0x60..+0x74, and forwards to ext_006D2390.
 // @field Unknown +0xf0 void* table
 
@@ -7443,6 +7429,7 @@ extern void __fastcall fn_006C4550(void* self, int edx_unused, int32_t index) {
 // [0x006CC290]
 namespace lift_006CC290 {
 // @name buildItemStateBlock
+// @class KeyframeTrack
 // @summary Initializes a 0x18-byte item state block at out from several helper queries at index and returns out.
 
 uint8_t* __thiscall ext_006C9A90(uint8_t* buf);
@@ -7486,7 +7473,8 @@ extern void* __thiscall ext_006CA020(void* self, int n);
 extern uint32_t mem_00993838;
 extern double mem_00991558;
 
-// @name sub_006CCD20
+// @name Channel::evaluateFloat
+// @class Channel
 // @summary Interpolates or retrieves a float value from entry at index arg0 based on mode and flags.
 // @field Unknown +0x24 uint32_t field_0x24
 float __thiscall fn_006CCD20(void* self, int arg0) {
@@ -7541,7 +7529,7 @@ extern float __thiscall ext_006CBF00(void* self, int arg0);
 extern uint32_t mem_00993838;
 extern double mem_00991558;
 
-// @name sub_006CCBF0
+// @name evaluateChannelFloat
 // @summary Interpolates or retrieves a float value from entry at index arg0 based on mode and flags.
 // @field Unknown +0x24 uint32_t field_0x24
 float __thiscall fn_006CCBF0(void* self, int arg0) {
@@ -7600,8 +7588,8 @@ extern double (*mem_0092520C)(double);
     void __thiscall ext_006CE0C0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
     void __thiscall ext_006CADF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
 
-// @name Unknown::FindOrInsertTimestamp_006CAA90
-// @class Unknown
+// @name EulerCurveFilter::FindOrInsertTimestamp_006CAA90
+// @class EulerCurveFilter
 // @summary Finds the index for a 64-bit timestamp, or inserts/updates an entry if not already present.
 extern int32_t __thiscall fn_006CAA90(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
     int64_t target = (static_cast<int64_t>(a1) << 32) | a0;
@@ -7639,8 +7627,8 @@ extern int32_t __thiscall fn_006CAA90(void* self, uint32_t a0, uint32_t a1, uint
 
 // [0x006CEBB0]
 namespace lift_006CEBB0 {
-// @name Unknown::DeleteTimeRange
-// @class Unknown
+// @name KeyframeTrack::DeleteTimeRange
+// @class KeyframeTrack
 // @summary Finds exclusive index bounds for two timestamps and delegates range processing to ext_006CE8B0.
 
 extern int32_t __fastcall ext_006CA6A0(void* self);
@@ -7675,7 +7663,8 @@ extern uint8_t __fastcall fn_006CEBB0(void* self, DWORD /*unused*/, int64_t t1, 
 
 // [0x006CBDB0]
 namespace lift_006CBDB0 {
-// @name sub_006CBDB0
+// @name KeyframeTrack::getElementParameter
+// @class KeyframeTrack
 // @summary Computes or retrieves an element's parameter at index based on the current and previous elements.
 
 void* __thiscall ext_006CA060(void* self, int32_t index);
@@ -7747,8 +7736,8 @@ struct SlotParams_006CA7D0 {
     float arg6;
 };
 
-// @name Unknown::removeSlotAtIndex
-// @class Unknown
+// @name KeyframeTrack::removeSlotAtIndex
+// @class KeyframeTrack
 // @summary Removes a slot at the given index from a chunked array of 25-slot blocks, shifts subsequent slots, and notifies listeners.
 // @field Unknown +0x14 float field_0x14
 // @field Unknown +0x20 uint8_t** chunks
@@ -7809,8 +7798,8 @@ extern int32_t __fastcall fn_006CA7D0(void* self, void* /*edx*/, int32_t index) 
 
 // [0x006C4DB0]
 namespace lift_006C4DB0 {
-// @name Unknown::removeRecord16
-// @class Unknown
+// @name FbxImporter::removeRecord16
+// @class FbxImporter
 // @summary Finds a 16-byte record by 4-word key, removes it from +0x4D0, and includes helper/property-building methods in the same block.
 // @field Unknown +0xF0 void* field_0xF0
 // @field Unknown +0x168 uint8_t field_0x168
@@ -7981,6 +7970,7 @@ extern void __fastcall sub_006C4E50(void* self, void* /*edx*/, void* arg0) {
 // [0x006CB860]
 namespace lift_006CB860 {
 // @name buildItemStateBlock2
+// @class KeyframeTrack
 // @summary Initializes a 0x18-byte item state block at out from several helper queries at index and returns out.
 
 uint8_t* __thiscall ext_006C9A90(uint8_t* buf);
@@ -8012,8 +8002,8 @@ void* __fastcall fn_006CB860(void* self, int32_t /*edx*/, void* out, int32_t ind
 
 // [0x006CE8B0]
 namespace lift_006CE8B0 {
-// @name Unknown::removeSlotRange
-// @class Unknown
+// @name KeyframeTrack::removeSlotRange
+// @class KeyframeTrack
 // @summary Removes a range of slots [startIndex, endIndex] from the chunked 25-slot block array and updates the remaining slots and range tracker.
 // @field Unknown +0x20 void** pages
 // @field Unknown +0x24 int32_t count

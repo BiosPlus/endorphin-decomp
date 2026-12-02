@@ -9,5 +9,8 @@
 namespace lifted_layout {
 struct RectOwner_Fields {
     // +0x14  void*                    inner  (evidence: 0x006ACE20)
+    // +0x20  void*                    field_0x20  (evidence: 0x006ABF70)
+    // +0x54  void*                    field_0x54  (evidence: 0x006ABF70)
+    // +0x100 uint32_t                 field_0x100  (evidence: 0x006ABF70)
 };
 } // namespace lifted_layout

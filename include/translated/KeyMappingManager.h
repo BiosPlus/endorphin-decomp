@@ -10,17 +10,24 @@
 // Recovered field layout for KeyMappingManager:
 namespace lifted_layout {
 struct KeyMappingManager_Fields {
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00429150, 0x0042BD00) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vftable  (evidence: 0x0042E860) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x004272F0, 0x0042E950) // CONFLICT: multiple definitions at +0x0
     // +0x4   std::map<std::string,...> field_0x04  (evidence: 0x0042C600) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0042E950) // CONFLICT: multiple definitions at +0x4
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x0042E860)
-    // +0xC   uint32_t                 field_0x0C  (evidence: 0x0042E860)
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x0042E860)
-    // +0x14  uint32_t                 field_0x14  (evidence: 0x0042E950)
+    // +0x4   void*                    field_0x04  (evidence: 0x00429100) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00429150, 0x0042BD00, 0x0042E860)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00429150, 0x0042E860) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x0042BD00) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x00429150, 0x0042BD00, 0x0042E860)
+    // +0x14  uint8_t[0x1C] field_0x14 (std::string)  (evidence: 0x0042BD00) // CONFLICT: multiple definitions at +0x14
+    // +0x14  std::string              field_0x14  (evidence: 0x00429150) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0042E950) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    field_0x14  (evidence: 0x00429100) // CONFLICT: multiple definitions at +0x14
     // +0x18  uint32_t                 field_0x18  (evidence: 0x0042E860)
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x0042E860)
     // +0x20  uint32_t                 field_0x20  (evidence: 0x0042E860)
+    // +0x24  KeyMappingManager        keyMapping  (evidence: 0x0042C840) // CONFLICT: multiple definitions at +0x24
     // +0x24  void*                    subVtable  (evidence: 0x0042E4B0, 0x0042E950) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 subobj_vftable  (evidence: 0x0042E860) // CONFLICT: multiple definitions at +0x24
     // +0x28  void*                    field_0x28  (evidence: 0x00428470)

@@ -10,7 +10,12 @@
 // Recovered field layout for CDLCharacterIO:
 namespace lifted_layout {
 struct CDLCharacterIO_Fields {
-    // +0x414 void*                    field_0x414  (evidence: 0x00571B90)
+    // +0x0   uint32_t                 vtable_0  (evidence: 0x005702F0)
+    // +0x4   uint32_t                 vtable_1  (evidence: 0x005702F0)
+    // +0x88  uint32_t                 field_0x88  (evidence: 0x00570790)
+    // +0x414 void*                    field_0x414  (evidence: 0x00553640, 0x00571B90)
     // +0x424 void*                    field_0x424  (evidence: 0x00571B90)
+    // +0x46C std::string              field_0x46C  (evidence: 0x005702F0) // CONFLICT: multiple definitions at +0x46C
+    // +0x46C std::string              field_0x46c  (evidence: 0x00570790) // CONFLICT: multiple definitions at +0x46C
 };
 } // namespace lifted_layout

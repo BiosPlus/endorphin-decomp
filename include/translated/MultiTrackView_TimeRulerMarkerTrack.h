@@ -10,9 +10,11 @@
 // Recovered field layout for MultiTrackView::TimeRulerMarkerTrack:
 namespace lifted_layout {
 struct MultiTrackView_TimeRulerMarkerTrack_Fields {
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00459920)
     // +0x18  void*                    field_0x18  (evidence: 0x00459F20)
     // +0x1C  void*                    field_0x1c  (evidence: 0x00459F20)
-    // +0x24  void*                    view  (evidence: 0x00459F20)
-    // +0x28  int32_t                  field_0x28  (evidence: 0x00459F20)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x00459920) // CONFLICT: multiple definitions at +0x24
+    // +0x24  void*                    view  (evidence: 0x00459F20) // CONFLICT: multiple definitions at +0x24
+    // +0x28  int32_t                  field_0x28  (evidence: 0x00459920, 0x00459F20)
 };
 } // namespace lifted_layout

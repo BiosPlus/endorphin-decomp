@@ -10,7 +10,10 @@
 // Recovered field layout for XMLDocumentLoader:
 namespace lifted_layout {
 struct XMLDocumentLoader_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x00682020)
-    // +0x8   void*                    field_0x08  (evidence: 0x00682020, 0x00682100)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00681FE0)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00681FE0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00682020) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00681FE0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x00494940, 0x00682020, 0x00682100) // CONFLICT: multiple definitions at +0x8
 };
 } // namespace lifted_layout

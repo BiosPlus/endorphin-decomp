@@ -10,6 +10,11 @@
 // Recovered field layout for NMData::Constraint:
 namespace lifted_layout {
 struct NMData_Constraint_Fields {
+    // +0x0   uint32_t                 vptr  (evidence: 0x00612270)
+    // +0x8   uint8_t                  field_0x08  (evidence: 0x00612270)
+    // +0x54  uint8_t                  field_0x54  (evidence: 0x00612270)
+    // +0xB8  int32_t                  field_0xB8  (evidence: 0x00612270)
+    // +0xBC  uint32_t                 field_0xBC  (evidence: 0x00612270)
     // +0x154 float                    field_0x154  (evidence: 0x00612650) // CONFLICT: multiple definitions at +0x154
     // +0x154 uint8_t                  field_0x154  (evidence: 0x00611270) // CONFLICT: multiple definitions at +0x154
     // +0x158 float                    field_0x158  (evidence: 0x00612650)

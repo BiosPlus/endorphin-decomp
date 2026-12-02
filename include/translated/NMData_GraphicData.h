@@ -10,12 +10,27 @@
 // Recovered field layout for NMData::GraphicData:
 namespace lifted_layout {
 struct NMData_GraphicData_Fields {
-    // +0x0   void*                    field_0x00  (evidence: 0x00620120)
-    // +0x4   void*                    field_0x04  (evidence: 0x0061FE60, 0x0061FEA0, 0x00620120)
-    // +0xC   void* field_0x0C (address of subobject only; not read or written here)  (evidence: 0x00620120)
-    // +0x10  void*                    field_0x10  (evidence: 0x00620040)
+    // +0x0   void*                    field_0x00  (evidence: 0x006200A0, 0x00620120)
+    // +0x4   void*                    field_0x04  (evidence: 0x0061FE60, 0x0061FEA0, 0x006200A0, 0x00620120) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  flag04  (evidence: 0x005B5A10) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void*                    field_0x08  (evidence: 0x006200A0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  kindSelector  (evidence: 0x005B5A10) // CONFLICT: multiple definitions at +0x8
+    // +0xC   void*                    field_0x0C  (evidence: 0x006200A0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void* field_0x0C (address of subobject only; not read or written here)  (evidence: 0x00620120) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    ownedObject  (evidence: 0x005B5A10) // CONFLICT: multiple definitions at +0xC
+    // +0x10  void*                    field_0x10  (evidence: 0x00620040) // CONFLICT: multiple definitions at +0x10
+    // +0x10  float                    slot10  (evidence: 0x005B5A10) // CONFLICT: multiple definitions at +0x10
+    // +0x14  float                    slot14  (evidence: 0x005B5A10)
+    // +0x18  float                    slot18  (evidence: 0x005B5A10)
+    // +0x1C  float                    slot1C  (evidence: 0x005B5A10)
+    // +0x20  float                    slot20  (evidence: 0x005B5A10)
+    // +0x24  float                    slot24  (evidence: 0x005B5A10)
+    // +0x28  std::string              name28  (evidence: 0x005B5A10)
+    // +0x44  uint8_t                  flag44  (evidence: 0x005B5A10)
     // +0x148 void*                    field_0x148  (evidence: 0x0061FE60, 0x0061FEA0, 0x0061FEF0)
-    // +0x150 DWORD                    field_150  (evidence: 0x004A9B50, 0x00587D40)
-    // +0x154 uint8_t field_0x154 (address of subobject only; not read or written here)  (evidence: 0x0061FF40, 0x0061FF80)
+    // +0x150 void*                    field_0x150  (evidence: 0x006200A0) // CONFLICT: multiple definitions at +0x150
+    // +0x150 DWORD                    field_150  (evidence: 0x004A9B50, 0x00587D40) // CONFLICT: multiple definitions at +0x150
+    // +0x154 Geometry                 field_0x154  (evidence: 0x006200A0) // CONFLICT: multiple definitions at +0x154
+    // +0x154 uint8_t field_0x154 (address of subobject only; not read or written here)  (evidence: 0x0061FF40, 0x0061FF80) // CONFLICT: multiple definitions at +0x154
 };
 } // namespace lifted_layout

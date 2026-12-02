@@ -65,7 +65,7 @@ const std::uint8_t* fn_0081150C(void* self) {
 
 // [0x008102D0]
 namespace lift_008102D0 {
-// @name sub_008102D0
+// @name setObjectFlag2000
 // @summary Sets (flag != 0) or clears (flag == 0) bit 0x2000 in the dword at +0x4 of the object referenced by the first argument's +0x4 pointer.
 // @field ObjA +0x04 ptr<ObjB> ptr_b
 // @field ObjB +0x04 uint32 flags
@@ -93,7 +93,6 @@ void sub_008102D0(ObjA* a, uint32_t flag) {
 // [0x008103C0] sub_008103C0 (42 bytes)
 namespace lift_008103C0 {
 // @name SetIndirectFlag0x1000
-// @class Unknown
 // @summary Sets or clears bit 0x1000 (bit 12) in the dword at +0x04 of the object referenced by self+0x04, based on a flag argument.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x04 DWORD field_0x04
@@ -146,7 +145,6 @@ void fn_00810370(void* arg0, uint32_t flag) {
 // [0x00810460] sub_00810460 (42 bytes)
 namespace lift_00810460 {
 // @name SetOrClearFlag0x400ViaIndirect4
-// @class Unknown
 // @summary If arg2 != 0, set 0x400 in the dword at (*(self+0x04))+0x04; otherwise clear it.
 // @field Unknown +0x04 void* field_0x04 (pointer to inner object)
 // @field Unknown +0x04 uint32_t flags (on inner object; bit 0x400 set/cleared)
@@ -164,8 +162,7 @@ void fn_00810460(void* self, int enable) {
 
 // [0x00810270] sub_00810270 (64 bytes)
 namespace lift_00810270 {
-// @name Unknown::GetInnerFlagBit2
-// @class Unknown
+// @name GetInnerFlagBit2
 // @summary Follows self->+0x04 ->+0x04 to a flags DWORD and returns its bit 2 (0 or 1).
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown_Inner +0x04 void* field_0x04
@@ -179,7 +176,7 @@ DWORD fn_00810270(void* self) {
 
 // [0x00810180] sub_00810180 (17 bytes: 0x810180..0x810190, ends in ret)
 namespace lift_00810180 {
-// @name sub_00810180
+// @name hasChildBit6Flag
 // @summary Returns bit 6 (0x40) of the dword at +0x04 of the object referenced by self+0x04.
 // @field unknown +0x04 void* field_0x04
 // @field unknown +0x04 uint32_t field_0x04
@@ -196,8 +193,7 @@ uint32_t fn_00810180(void* self) {
 
 // [0x00810200] sub_00810200 (64 bytes)
 namespace lift_00810200 {
-// @name Unknown::QueryLinkedFlagBit3
-// @class Unknown
+// @name QueryLinkedFlagBit3
 // @summary Returns bit 3 of the flags dword reached via self->link (self+0x4 -> link, link+0x4 -> flags).
 // @field Unknown +0x04 uint32_t field_0x04 (self -> link pointer)
 // @field Unknown +0x04 uint32_t field_0x04 (link -> flags dword)
@@ -238,7 +234,7 @@ void fn_00810C30(void* self) {
 
 // [0x00811190] sub_00811190 (32 bytes)
 namespace lift_00811190 {
-// @name sub_00811190
+// @name LocalBlockResizeThunk
 // @summary Auto-lifted identical-shape clone of 0x0080B540 (LocalBlockResizeThunk).
 namespace lift_0080B540 {
 // @name LocalBlockResizeThunk
@@ -260,7 +256,6 @@ extern void ext_0080EB80(uint8_t* dst, size_t size, const uint8_t* src);
 extern int mem_00AB6AC4;
 
 // @name CopyStringToStaticBuffer
-// @class (none)
 // @summary Copies a string into the global 64-byte buffer at mem_00AB6AC4 via CopyStringToFixedBuffer.
 // @field (none)
 void fn_008106D0(const uint8_t* src) {
@@ -380,8 +375,7 @@ int fn_008101C0(void* self) {
 
 // [0x008115A0] sub_008115A0 (112 bytes)
 namespace lift_008115A0 {
-// @name Unknown::EnumerateIndexedFlags
-// @class Unknown
+// @name EnumerateIndexedFlags
 // @summary Walks indices from self+0x0C, calling self+0x04(self, &index) each step; writes each visited index byte to out, NUL-terminates out, returns 1.
 // @field Unknown +0x04 void(*)(void*,int32_t*) pfnCallback
 // @field Unknown +0x0C int32_t currentIndex
@@ -419,7 +413,7 @@ extern uint32_t ext_00811190(void* p0, void* p1);
 // Byte table written in 256-entry rows (row base = 0x000, 0x100, ... 0xFF00).
 extern uint8_t mem_00B73EA0[];
 
-// @name sub_00811110 (Fill64KFlagTable)
+// @name call_LocalBlockResizeThunk
 // @summary For each of 256 rows, calls ext_00811190 for every byte value 0..255 and records the values that return nonzero into mem_00B73EA0 (compacted per row, terminated by a 0 byte).
 void fn_00811110() {
     // Stack frame: bytes at +0xc..+0xf are the argument scratch area; +0x10 is the row counter.
@@ -448,12 +442,12 @@ void fn_00811110() {
 
 // [0x008106F0] sub_008106F0 (60 bytes)
 namespace lift_008106F0 {
-// @name sub_008106F0
+// @name callWithPackedFrame
 // @summary Auto-lifted identical-shape clone of 0x0080DC20 (callWithPackedFrame_0080DC20).
 namespace lift_0080DC20 {
 extern uint32_t ext_00810730(void* args, void* unused0, void* constAddr, uint32_t a3, void* frame, void* unused1);
 
-// @name callWithPackedFrame_0080DC20
+// @name callWithPackedFrame
 // @summary Packs the first two arguments and a pointer to the fourth into a stack frame and forwards it with a3 to ext_0080DC60, returning that call's result.
 uint32_t fn_008106F0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     struct Frame {
@@ -838,8 +832,7 @@ extern const char mem_00AB6B84[];
 extern const char mem_00AB6B90[];
 extern const char mem_00AB6B9C[];
 
-// @name Unknown::parseBracketExpressionCounts_00810C70
-// @class Unknown
+// @name parseBracketExpressionCounts_00810C70
 // @summary Parses a bracket expression at *offset in base, bumping per-char counters in self (int32[256]) and toggling 0x20 (negation) in *flags; returns 0 at ']'/NUL, -1 on malformed input, or -2/-7 minus (offset<<8) on range errors.
 // @field Unknown +0x000 int32_t counts[256] (counter per signed char code; overlaps the named fields below)
 // @field Unknown +0x0B4 int32_t counts['-'] (dash counter)

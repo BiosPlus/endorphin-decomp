@@ -11,12 +11,27 @@
 namespace lifted_layout {
 struct RigManager_Fields {
     // +0x0   DWORD                    vtable  (evidence: 0x00495A60)
-    // +0xC   DWORD                    field_0x0c  (evidence: 0x00495A60)
-    // +0x10  DWORD                    field_0x10  (evidence: 0x00495A60)
+    // +0x4   uint32_t                 end  (evidence: 0x006640A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  field_0x04  (evidence: 0x00496220) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 capacity  (evidence: 0x006640A0)
+    // +0xC   DWORD                    field_0x0c  (evidence: 0x00495A60) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 names_begin  (evidence: 0x00495B20) // CONFLICT: multiple definitions at +0xC
+    // +0x10  DWORD                    field_0x10  (evidence: 0x00495A60) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 names_end  (evidence: 0x00495B20) // CONFLICT: multiple definitions at +0x10
     // +0x14  DWORD                    field_0x14  (evidence: 0x00495A60)
-    // +0x1C  DWORD                    field_0x1c  (evidence: 0x00495A60)
-    // +0x20  DWORD                    field_0x20  (evidence: 0x00495A60)
-    // +0x24  DWORD                    field_0x24  (evidence: 0x00495A60)
-    // +0x28  DWORD                    field_0x28  (evidence: 0x00495A60)
+    // +0x18  void*                    field_0x18  (evidence: 0x00496220)
+    // +0x1C  int32_t*                 field_0x1C  (evidence: 0x00496220) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  DWORD                    field_0x1c  (evidence: 0x00495A60) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  DWORD                    field_0x20  (evidence: 0x00495A60) // CONFLICT: multiple definitions at +0x20
+    // +0x20  int32_t*                 field_0x20  (evidence: 0x00496220) // CONFLICT: multiple definitions at +0x20
+    // +0x24  DWORD                    field_0x24  (evidence: 0x00495A60) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x0063F4E0) // CONFLICT: multiple definitions at +0x24
+    // +0x28  DWORD                    field_0x28  (evidence: 0x00495A60, 0x0063EC10) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x004943B0, 0x0063F4E0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    field_0x28  (evidence: 0x00495490) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  DWORD                    field_0x2C  (evidence: 0x0063EC10) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint32_t                 field_0x2C  (evidence: 0x0063F4E0) // CONFLICT: multiple definitions at +0x2C
+    // +0x170 uint32_t                 recordsBegin  (evidence: 0x004D4550)
+    // +0x174 uint32_t                 recordsEnd  (evidence: 0x004D4550)
 };
 } // namespace lifted_layout

@@ -17,5 +17,7 @@ struct GWCPropertyButtonFeel_Fields {
     // +0x11  BYTE                     field_0x11  (evidence: 0x006B22A0)
     // +0x12  BYTE                     field_0x12  (evidence: 0x006B22A0)
     // +0x13  BYTE                     field_0x13  (evidence: 0x006B22A0)
+    // +0xD4  void*                    child  (evidence: 0x006B6030)
+    // +0xD8  int                      value  (evidence: 0x006B6030)
 };
 } // namespace lifted_layout

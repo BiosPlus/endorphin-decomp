@@ -10,7 +10,10 @@
 // Recovered field layout for RigEditorAddRenameDialog:
 namespace lifted_layout {
 struct RigEditorAddRenameDialog_Fields {
-    // +0x78  uint32_t                 field_0x78  (evidence: 0x0044FE30)
-    // +0x80  uint32_t                 field_0x80  (evidence: 0x0044FE30)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0044FB70)
+    // +0x78  uint32_t                 field_0x78  (evidence: 0x0044FE30, 0x0044FE30)
+    // +0x80  uint32_t                 field_0x80  (evidence: 0x0044FE30, 0x0044FE30)
+    // +0x3B4 uint32_t                 field_0x3B4  (evidence: 0x0044FB70)
+    // +0x3BC uint32_t                 field_0x3BC  (evidence: 0x0044FB70)
 };
 } // namespace lifted_layout

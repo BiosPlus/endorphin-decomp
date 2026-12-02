@@ -10,7 +10,23 @@
 // Recovered field layout for NodeView:
 namespace lifted_layout {
 struct NodeView_Fields {
+    // +0x0   void*                    vtable  (evidence: 0x00447290)
+    // +0x4   uint8_t* field_0x04 (range begin; range struct is the single stack argument)  (evidence: 0x004B0DD0)
+    // +0x8   uint8_t* field_0x08 (range end)  (evidence: 0x004B0DD0)
     // +0xC   void*                    field_0x0C  (evidence: 0x00444520)
+    // +0x14  void*                    field_0x14  (evidence: 0x00469500)
+    // +0x1C  void*                    field_0x1c  (evidence: 0x00469500)
     // +0x2C  void*                    field_0x2C  (evidence: 0x00446990)
+    // +0x80  DWORD                    field_0x80  (evidence: 0x00446360)
+    // +0x84  DWORD                    field_0x84  (evidence: 0x00446360)
+    // +0x144 uint32_t                 field_0x144  (evidence: 0x00447290)
+    // +0x148 uint32_t                 field_0x148  (evidence: 0x00447290)
+    // +0x14C uint32_t                 field_0x14C  (evidence: 0x00447290)
+    // +0x150 uint32_t                 field_0x150  (evidence: 0x00447290)
+    // +0x17C void* field_0x17c (optional subobject; when non-null it is queried and vtable slot 8 is called)  (evidence: 0x004B0DD0) // CONFLICT: multiple definitions at +0x17C
+    // +0x17C void*                    field_0x17c  (evidence: 0x00446360) // CONFLICT: multiple definitions at +0x17C
+    // +0x180 void* field_0x180 (optional subobject; when non-null it receives the forwarded calls)  (evidence: 0x004B0DD0) // CONFLICT: multiple definitions at +0x180
+    // +0x180 void*                    field_0x180  (evidence: 0x00446360) // CONFLICT: multiple definitions at +0x180
+    // +0x1B8 uint8_t                  field_0x1B8  (evidence: 0x00447290)
 };
 } // namespace lifted_layout

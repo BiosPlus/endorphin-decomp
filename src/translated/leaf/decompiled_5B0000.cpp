@@ -54,12 +54,13 @@ void __thiscall fn_005B67C0(uint8_t* self, float value) {
 
 // [0x005B7000] sub_005B7000 (32 bytes)
 namespace lift_005B7000 {
-// @name sub_005B7000
+// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAngularVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setAngularVelocityDamping(float), 0}>::ForwardFloatToNestedAc
 // @summary Auto-lifted identical-shape clone of 0x005B67C0 (ForwardFloatToNestedAc).
 namespace lift_005B67C0 {
 void __thiscall ext_00648180(void* self, float value);
 
-// @name ForwardFloatToNestedAc
+// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAngularVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setAngularVelocityDamping(float), 0}>::ForwardFloatToNestedAc
+// @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAngularVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setAngularVelocityDamping(float), 0}>
 // @summary If self+0x158 is non-null, forwards the float argument to the object at (self+0x158)->+0xAC via 0x00647F50.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0xAC void* field_0xAC
@@ -76,12 +77,13 @@ void __thiscall fn_005B7000(uint8_t* self, float value) {
 
 // [0x005B7020] sub_005B7020 (32 bytes)
 namespace lift_005B7020 {
-// @name sub_005B7020
+// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getLinearVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setLinearVelocityDamping(float), 0}>::ForwardFloatToNestedAc
 // @summary Auto-lifted identical-shape clone of 0x005B67C0 (ForwardFloatToNestedAc).
 namespace lift_005B67C0 {
 void __thiscall ext_006481A0(void* self, float value);
 
-// @name ForwardFloatToNestedAc
+// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getLinearVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setLinearVelocityDamping(float), 0}>::ForwardFloatToNestedAc
+// @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getLinearVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setLinearVelocityDamping(float), 0}>
 // @summary If self+0x158 is non-null, forwards the float argument to the object at (self+0x158)->+0xAC via 0x00647F50.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0xAC void* field_0xAC
@@ -101,8 +103,7 @@ namespace lift_005B6BC0 {
 // Known callee 0x005CE9E0: sub_005CE9E0 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647E60.)
 extern void ext_005CE9E0(void* self, void* arg);
 
-// @name Unknown::forwardToSubobjectAt1D0IfSet
-// @class Unknown
+// @name forwardToSubobjectAt1D0IfSet
 // @summary If the pointer at +0x158 is non-null, forwards the address of the subobject at +0x1D0 to ext_005CE9E0 using that pointer as the receiver.
 // @field Unknown +0x158 void* field_158
 // @field Unknown +0x1D0 void* field_1D0
@@ -121,8 +122,8 @@ namespace lift_005B6C20 {
 // Original passes the argument on the stack (push eax) and the object in ecx.
 extern void ext_005CEA00(void* self, void* arg);
 
-// @name Unknown::forwardFieldE8IfField158Set
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1>::forwardFieldE8IfField158Set
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1>
 // @summary If the pointer at +0x158 is non-null, forwards the address of the subobject at +0x1E8 to ext_005CEA00 using +0x158 as the receiver; otherwise does nothing.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0x1E8 void* field_0x1e8
@@ -141,8 +142,8 @@ namespace lift_005B6C50 {
 // The original call passes one extra stack argument (lea of this+0x1F4); declared here to match the call site.
 extern void __fastcall ext_005CEA10(void* self, void* arg);
 
-// @name Unknown::forwardToSubobjectAt1F4
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getTorque(void) const, 0}, 1>::forwardToSubobjectAt1F4
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getTorque(void) const, 0}, 1>
 // @summary Forwards this+0x1F4 to ext_005CEA10 using the subobject at +0x158 when it is non-null.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0x1F4 uint8_t field_0x1F4
@@ -161,8 +162,8 @@ namespace lift_005B6B60 {
 // Called with ecx = subobject pointer (fastcall self) and one stack argument.
 extern void ext_005CE9C0(void* self, void* arg);
 
-// @name Unknown::forwardToSubobjectAt158
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getLinearVelocity(void) const, 0}, 1>::forwardToSubobjectAt158
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getLinearVelocity(void) const, 0}, 1>
 // @summary Forwards to ext_005CE9C0 with the +0x1B8 member address when the subobject pointer at +0x158 is non-null.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0x1B8 void* field_0x1b8
@@ -180,8 +181,8 @@ namespace lift_005B6BF0 {
 // Calling convention as used here: first argument in ecx (self), second argument pushed on the stack.
 extern void ext_005CE9F0(void* self, void* arg);
 
-// @name Unknown::forwardToSubobject158
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getAngularAcceleration(void) const, 0}, 1>::forwardToSubobject158
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getAngularAcceleration(void) const, 0}, 1>
 // @summary If the pointer at +0x158 is non-null, forwards this+0x1dc to ext_005CE9F0 using that pointer as self.
 // @field Unknown +0x158 void* field_0x158
 void fn_005B6BF0(void* self) {
@@ -198,8 +199,8 @@ namespace lift_005B6B90 {
 // The original passes a second argument on the stack (this+0x1C4); it is kept here as a plain parameter.
 extern void ext_005CE9D0(void* self, void* stackArg);
 
-// @name Unknown::forwardToSubobject158
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getAngularVelocity(void) const, 0}, 1>::forwardToSubobject158
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getAngularVelocity(void) const, 0}, 1>
 // @summary If the pointer at +0x158 is non-null, forwards this+0x1C4 to ext_005CE9D0 on that pointer.
 // @field Unknown +0x158 uint32_t field_0x158
 // @field Unknown +0x1C4 uint8_t field_0x1C4
@@ -215,8 +216,7 @@ void fn_005B6B90(void* self) {
 
 // [0x005B1B60] sub_005B1B60 (34 bytes)
 namespace lift_005B1B60 {
-// @name Unknown::copyVec4AndSetFlag04
-// @class Unknown
+// @name copyVec4AndSetFlag04
 // @summary Copies four floats from the source pointer into self+0x10..0x1c and sets the byte flag at self+0x04 to 1.
 // @field Unknown +0x04 uint8_t field_0x04
 // @field Unknown +0x10 float field_0x10
@@ -235,7 +235,8 @@ void fn_005B1B60(void* self, const void* src) {
 
 // [0x005B34C0]
 namespace lift_005B34C0 {
-// @name sub_005B34C0
+// @name ObjLoader::areRangesEmpty
+// @class ObjLoader
 // @summary Returns TRUE if the three 16-byte entries at this+0x04, +0x14, +0x24 all hold empty ranges (begin==0 or (end-begin)>>2 == 0); FALSE otherwise.
 // @field Unknown +0x04 DWORD field_0x04
 // @field Unknown +0x08 DWORD field_0x08
@@ -268,8 +269,8 @@ BOOL __thiscall sub_005B34C0(void* ecx) {
 namespace lift_005B68F0 {
 extern double mem_00928E78;
 
-// @name Unknown::ComputeScaledSubObjectValue
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getMass(void) const, 0}, 0>::ComputeScaledSubObjectValue
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getMass(void) const, 0}, 0>
 // @summary Returns 1000 * sub->[0x70] * vcall(sub->[0x30], &sub->[0x24]) for sub = self->[0x158], or 0.0 if sub is null.
 // @field Unknown +0x158 void* subObject
 // @field SubObject +0x24 void* embeddedAt24
@@ -298,8 +299,7 @@ float fn_005B68F0(void* self) {
 // [0x005B1B90]
 namespace lift_005B1B90 {
 namespace lift_005B1B90 {
-// @name Unknown::ForwardQuadToSubobjectOrZero
-// @class Unknown
+// @name ForwardQuadToSubobjectOrZero
 // @summary For index < 3, copies four floats from +0x10..+0x1C into a local array and forwards (index, array) to vtable slot 9 of the subobject at +0x0C; otherwise returns 0.0f.
 // @field Unknown +0x0C void* field_0x0C
 // @field Unknown +0x10 float field_0x10
@@ -332,8 +332,7 @@ float fn_005B1B90(void* self, int32_t index) {
 
 // [0x005B51E0]
 namespace lift_005B51E0 {
-// @name Unknown::ResetFields_005B51E0
-// @class Unknown
+// @name ResetFields_005B51E0
 // @summary Stores the class vtable value at +0x00 and zeroes twelve dword fields of the object (SEH frame setup/teardown elided).
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x08 uint32_t field_0x08
@@ -373,7 +372,7 @@ void Unknown_ResetFields_005B51E0(std::uint8_t* self) {
 
 // [0x005B1FA0]
 namespace lift_005B1FA0 {
-// @name sub_005B1FA0
+// @name updateAndClampField
 // @summary Updates field_0x10 based on field_0x08 mode, clamps to >= 0.0f, and zeroes field_0x14 and field_0x18
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x10 float field_0x10
@@ -471,6 +470,7 @@ void* fn_005B3D70() {
 // [0x005B3DD0]
 namespace lift_005B3DD0 {
 // @name getStaticObject_005B3DD0
+// @class Geometry::FileType
 // @summary Lazily initializes and returns the static singleton object at 0x00B43564
 
 
@@ -531,6 +531,7 @@ void* fn_005B8180() {
 // [0x005B3E30]
 namespace lift_005B3E30 {
 // @name getSingleton_005B3E30
+// @class Geometry
 // @summary Lazily initializes and returns the singleton object at 0x00B4356C.
 
 extern DWORD mem_00B4356C;
@@ -715,6 +716,7 @@ namespace lift_005B4050 {
 extern void* ext_005B3DD0(uint32_t);
 
 // @name StoreValueWithStaticSingleton_005B4050
+// @class Geometry::FileType
 // @summary Writes the value argument to out->+0x00 and the lazily-initialized static singleton (from 0x005B3DD0) to out->+0x04.
 // @field StoredPair +0x00 uint32_t value
 // @field StoredPair +0x04 void* singleton
@@ -736,6 +738,7 @@ namespace lift_005B4130 {
 extern void* ext_005B3E30();
 
 // @name storeValueAndSingleton_005B4130
+// @class Geometry
 // @summary Writes a value to out+0x00 and the lazily-initialized singleton pointer to out+0x04.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -861,8 +864,8 @@ extern void ext_00647F20(void* self, float* matrix);
 // Known callee 0x00694880: sub_00694880 (51B). Matrix pointer in the thiscall register, destination on the stack.
 extern void ext_00694880(float* matrix, void* dst);
 
-// @name Unknown::applyIdentityAndGetSubobject
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTSA(void) const, 0}, 0>::applyIdentityAndGetSubobject
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTSA(void) const, 0}, 0>
 // @summary If the pointer at +0x158 is set, forwards an identity 3x3 float matrix through the child at +0xAC and ext_00694880; always returns the address of the subobject at +0x1A0.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0x1A0 uint8_t field_0x1A0 (subobject; only its address is taken)
@@ -898,8 +901,8 @@ extern void __fastcall ext_00647F20(void* self, void* edx_unused, void* arg);
 // Known callee 0x00694840: sub_00694840 (51 bytes), __fastcall(this=ecx, stack arg), callee-cleanup.
 extern void __fastcall ext_00694840(void* self, void* edx_unused, void* arg);
 
-// @name Unknown::refreshChildWithIdentity
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTS(void) const, 0}, 0>::refreshChildWithIdentity
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTS(void) const, 0}, 0>
 // @summary If the pointer at +0x158 is set, passes its subobject (+0xAC) and a 3x3 identity float matrix to ext_00647F20, then calls ext_00694840 with the matrix and this+0x194; returns this+0x194.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0x194 uint8_t field_0x194
@@ -926,7 +929,7 @@ void* fn_005B6A10(void* self) {
 
 // [0x005B6AF0] sub_005B6AF0 (99 bytes)
 namespace lift_005B6AF0 {
-// @name sub_005B6AF0
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, 0>::applyIdentityAndGetSubobject
 // @summary Auto-lifted identical-shape clone of 0x005B6A80 (Unknown::applyIdentityAndGetSubobject).
 namespace lift_005B6A80 {
 // Known callee 0x00647F20: sub_00647F20 (Member forwarding thunk: loads subobject pointer at +0xA4 and tail-calls sub_0065A980.)
@@ -935,8 +938,8 @@ extern void ext_00647F20(void* self, float* matrix);
 // Known callee 0x00694880: sub_00694880 (51B). Matrix pointer in the thiscall register, destination on the stack.
 extern void ext_00694D80(float* matrix, void* dst);
 
-// @name Unknown::applyIdentityAndGetSubobject
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, 0>::applyIdentityAndGetSubobject
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, 0>
 // @summary If the pointer at +0x158 is set, forwards an identity 3x3 float matrix through the child at +0xAC and ext_00694880; always returns the address of the subobject at +0x1A0.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0x1A0 uint8_t field_0x1A0 (subobject; only its address is taken)
@@ -969,6 +972,7 @@ void* fn_005B6AF0(void* self) {
 // [0x005B0E60]
 namespace lift_005B0E60 {
 // @name getTypeName
+// @class ToolEngine
 // @summary Constructs a std::string from a name lookup table indexed by field_0x08.
 // @field Self +0x08 uint32_t field_0x08
 
@@ -986,7 +990,7 @@ void* __thiscall sub_005B0E60(void* self, void* out_str) {
 
 // [0x005B1930]
 namespace lift_005B1930 {
-// @name sub_005B1930
+// @name constructWithVtableAndString
 // @summary Constructor that sets vtable 0x0095FCF4 and default-constructs std::string at +0x04
 // @field Self +0x00 uint32_t vtable
 // @field Self +0x04 std::string field_0x04
@@ -1143,8 +1147,7 @@ extern void ext_00661980(void* self);
 // Import slot for std::basic_string<char> default constructor (MSVCP80); holds the ctor address.
 extern int mem_00924FE8;
 
-// @name Unknown::ctor_005B3500
-// @class Unknown
+// @name ctor_005B3500
 // @summary Runs ext_00661980 on this, sets flag +0x04, installs vtable 0x0095F88C, zeroes +0x0C/+0x48, default-constructs a std::string at +0x28, and zeroes the float block +0x10..+0x24.
 // @field Unknown +0x00 DWORD vtable
 // @field Unknown +0x04 BYTE flag04
@@ -1239,6 +1242,7 @@ void lift_string_dtor(void* self) {
 }  // namespace
 
 // @name getTypeNameOrThrow
+// @class ExprParser::ReadMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall Geometry::getTypeNameNonConst(void) const, 0>
 // @summary Throws DerivedException if obj is null; otherwise fills a temp string via getTypeName(obj), copy-constructs *out from it, destroys the temp, and returns out.
 // Stdcall with two stack args: out (hidden string return slot) and obj (self, loaded into ECX for the callee).
 void* __stdcall fn_005B1220(void* out, void* obj) {
@@ -1262,8 +1266,8 @@ extern void ext_00673C20(void* self);
 // CRT _invalid_parameter_noinfo IAT slot: boilerplate assert calls, no-ops in release. Metadata only.
 extern int mem_00925134;
 
-// @name Unknown::notifyAcceptingEntries
-// @class Unknown
+// @name NMData::MetaBodyData::notifyAcceptingEntries
+// @class NMData::MetaBodyData
 // @summary Walks the intrusive list whose sentinel is at +0x15C; for each entry whose object at node+0x28 accepts (vtable +0x6C), forwards arg to its subobject at +0x0C (vtable +0x10).
 // @field Unknown +0x160 void* field_0x160
 void fn_005BEDD0(void* self, uint32_t arg) {
@@ -1310,13 +1314,14 @@ void fn_005BEDD0(void* self, uint32_t arg) {
 
 // [0x005BEE60] sub_005BEE60 (254 bytes)
 namespace lift_005BEE60 {
-// @name sub_005BEE60
+// @name Registrar::validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x005A2540 (sub_005A2540).
 namespace lift_005A2540 {
-// @name sub_005A2540
+// @name Registrar::validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 namespace lift_004796D0 {
-// @name sub_004796D0
+// @name Registrar::validateStateAndDelegate
+// @class Registrar
 // @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
@@ -1369,7 +1374,7 @@ extern void* fn_005BEE60(void* self, void* out, MsvcString arg_str) {
 
 // [0x005BEF60] sub_005BEF60 (247 bytes)
 namespace lift_005BEF60 {
-// @name sub_005BEF60
+// @name TreeMap::eraseAndDeleteByKey
 // @summary Auto-lifted identical-shape clone of 0x00541630 (TreeMap::eraseAndDeleteByKey).
 namespace lift_00541630 {
 // @name TreeMap::eraseAndDeleteByKey
@@ -1443,13 +1448,14 @@ void __thiscall fn_005BEF60(void* self, uint8_t key_buf[28]) {
 
 // [0x005BF130] sub_005BF130 (254 bytes)
 namespace lift_005BF130 {
-// @name sub_005BF130
+// @name Registrar::validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x005A2540 (sub_005A2540).
 namespace lift_005A2540 {
-// @name sub_005A2540
+// @name Registrar::validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 namespace lift_004796D0 {
-// @name sub_004796D0
+// @name Registrar::validateStateAndDelegate
+// @class Registrar
 // @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
@@ -1502,7 +1508,7 @@ extern void* fn_005BF130(void* self, void* out, MsvcString arg_str) {
 
 // [0x005BF230] sub_005BF230 (247 bytes)
 namespace lift_005BF230 {
-// @name sub_005BF230
+// @name TreeMap::eraseAndDeleteByKey
 // @summary Auto-lifted identical-shape clone of 0x00541630 (TreeMap::eraseAndDeleteByKey).
 namespace lift_00541630 {
 // @name TreeMap::eraseAndDeleteByKey
@@ -1576,7 +1582,7 @@ void __thiscall fn_005BF230(void* self, uint8_t key_buf[28]) {
 
 // [0x005BFDE0] sub_005BFDE0 (247 bytes)
 namespace lift_005BFDE0 {
-// @name sub_005BFDE0
+// @name TreeMap::eraseAndDeleteByKey
 // @summary Auto-lifted identical-shape clone of 0x00541630 (TreeMap::eraseAndDeleteByKey).
 namespace lift_00541630 {
 // @name TreeMap::eraseAndDeleteByKey
@@ -1650,7 +1656,7 @@ void __thiscall fn_005BFDE0(void* self, uint8_t key_buf[28]) {
 
 // [0x005BFEE0] sub_005BFEE0 (247 bytes)
 namespace lift_005BFEE0 {
-// @name sub_005BFEE0
+// @name TreeMap::eraseAndDeleteByKey
 // @summary Auto-lifted identical-shape clone of 0x00541630 (TreeMap::eraseAndDeleteByKey).
 namespace lift_00541630 {
 // @name TreeMap::eraseAndDeleteByKey
@@ -1724,7 +1730,7 @@ void __thiscall fn_005BFEE0(void* self, uint8_t key_buf[28]) {
 
 // [0x005BFFE0] sub_005BFFE0 (247 bytes)
 namespace lift_005BFFE0 {
-// @name sub_005BFFE0
+// @name TreeMap::eraseAndDeleteByKey
 // @summary Auto-lifted identical-shape clone of 0x00541630 (TreeMap::eraseAndDeleteByKey).
 namespace lift_00541630 {
 // @name TreeMap::eraseAndDeleteByKey
@@ -1823,7 +1829,7 @@ void __thiscall fn_005BF460(void* self, void* obj)
 
 // [0x005BF4A0] sub_005BF4A0 (59 bytes)
 namespace lift_005BF4A0 {
-// @name sub_005BF4A0
+// @name Commands::RemoveCollisionModelCommand::removeObjectByName
 // @summary Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).
 namespace lift_005BF460 {
 extern void __stdcall ext_00587470(void* obj);
@@ -1833,7 +1839,8 @@ extern uint32_t mem_00924FE0;
 typedef void* (__thiscall* GetNameFn)(void* self);
 typedef void* (__thiscall* StrCopyCtorFn)(void* self, const void* src);
 
-// @name Owner::removeObjectByName
+// @name Commands::RemoveCollisionModelCommand::removeObjectByName
+// @class Commands::RemoveCollisionModelCommand
 // @summary If obj is non-null, notify it, then erase its name key from the map at +0x15C.
 // @field Owner +0x15C TreeMap nameMap
 void __thiscall fn_005BF4A0(void* self, void* obj)
@@ -1852,7 +1859,7 @@ void __thiscall fn_005BF4A0(void* self, void* obj)
 
 // [0x005BF570] sub_005BF570 (59 bytes)
 namespace lift_005BF570 {
-// @name sub_005BF570
+// @name removeObjectByName
 // @summary Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).
 namespace lift_005BF460 {
 extern void __stdcall ext_00587470(void* obj);
@@ -1862,7 +1869,7 @@ extern uint32_t mem_00924FE0;
 typedef void* (__thiscall* GetNameFn)(void* self);
 typedef void* (__thiscall* StrCopyCtorFn)(void* self, const void* src);
 
-// @name Owner::removeObjectByName
+// @name removeObjectByName
 // @summary If obj is non-null, notify it, then erase its name key from the map at +0x15C.
 // @field Owner +0x15C TreeMap nameMap
 void __thiscall fn_005BF570(void* self, void* obj)
@@ -1881,7 +1888,7 @@ void __thiscall fn_005BF570(void* self, void* obj)
 
 // [0x005BF5B0] sub_005BF5B0 (59 bytes)
 namespace lift_005BF5B0 {
-// @name sub_005BF5B0
+// @name Commands::RemoveFluidObjectCommand::removeObjectByName
 // @summary Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).
 namespace lift_005BF460 {
 extern void __stdcall ext_00587470(void* obj);
@@ -1891,7 +1898,8 @@ extern uint32_t mem_00924FE0;
 typedef void* (__thiscall* GetNameFn)(void* self);
 typedef void* (__thiscall* StrCopyCtorFn)(void* self, const void* src);
 
-// @name Owner::removeObjectByName
+// @name Commands::RemoveFluidObjectCommand::removeObjectByName
+// @class Commands::RemoveFluidObjectCommand
 // @summary If obj is non-null, notify it, then erase its name key from the map at +0x15C.
 // @field Owner +0x15C TreeMap nameMap
 void __thiscall fn_005BF5B0(void* self, void* obj)
@@ -1958,8 +1966,8 @@ void fn_005B1BE0(void* self, float a1) {
 
 // [0x005B6D20] sub_005B6D20 (98 bytes)
 namespace lift_005B6D20 {
-// @name Unknown::updateIdentityTransform
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTS(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTS(class NM::Vector3 const &), 0}>::updateIdentityTransform
+// @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTS(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTS(class NM::Vector3 const &), 0}>
 // @summary If field +0x158 is set, builds a 3x3 identity matrix, calls sub_006951A0 with it and a1, then calls sub_00647FB0 on the object at +0x158 (+0xAC) with the matrix.
 // @field Unknown +0x158 void* field_0x158
 
@@ -1996,11 +2004,11 @@ extern void __thiscall fn_005B6D20(void* self, float a1) {
 
 // [0x005B6D90] sub_005B6D90 (98 bytes)
 namespace lift_005B6D90 {
-// @name sub_005B6D90
+// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTSA(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTSA(class NM::Vector3 const &), 0}>::updateIdentityTransform
 // @summary Auto-lifted identical-shape clone of 0x005B6D20 (Unknown::updateIdentityTransform).
 namespace lift_005B6D20 {
-// @name Unknown::updateIdentityTransform
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTSA(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTSA(class NM::Vector3 const &), 0}>::updateIdentityTransform
+// @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTSA(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTSA(class NM::Vector3 const &), 0}>
 // @summary If field +0x158 is set, builds a 3x3 identity matrix, calls sub_006951A0 with it and a1, then calls sub_00647FB0 on the object at +0x158 (+0xAC) with the matrix.
 // @field Unknown +0x158 void* field_0x158
 
@@ -2038,11 +2046,11 @@ extern void __thiscall fn_005B6D90(void* self, float a1) {
 
 // [0x005B6E00] sub_005B6E00 (98 bytes)
 namespace lift_005B6E00 {
-// @name sub_005B6E00
+// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationSE(class NM::Vector3 const &), 0}>::updateIdentityTransform
 // @summary Auto-lifted identical-shape clone of 0x005B6D20 (Unknown::updateIdentityTransform).
 namespace lift_005B6D20 {
-// @name Unknown::updateIdentityTransform
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationSE(class NM::Vector3 const &), 0}>::updateIdentityTransform
+// @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationSE(class NM::Vector3 const &), 0}>
 // @summary If field +0x158 is set, builds a 3x3 identity matrix, calls sub_006951A0 with it and a1, then calls sub_00647FB0 on the object at +0x158 (+0xAC) with the matrix.
 // @field Unknown +0x158 void* field_0x158
 
@@ -2080,8 +2088,8 @@ extern void __thiscall fn_005B6E00(void* self, float a1) {
 
 // [0x005B1CA0]
 namespace lift_005B1CA0 {
-// @name Unknown::updateWithLockedVirtualCall_005B1CA0
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<Geometry, float, &private: float __thiscall Geometry::getParam1(void) const, float, &private: void __thiscall Geometry::setParam1(float)>::updateWithLockedVirtualCall_005B1CA0
+// @class ExprParser::ReadWriteMethodType<Geometry, float, &private: float __thiscall Geometry::getParam1(void) const, float, &private: void __thiscall Geometry::setParam1(float)>
 // @summary Locks a handle from the global-owned object, optionally calls vslot+4 on field_0x48 with a 4-float vector, stores arg into field_0x14, sets field_0x04, dispatches via ext_00493EE0, then unlocks.
 // @field Unknown +0x04 uint8_t field_0x04
 // @field Unknown +0x10 float field_0x10
@@ -2225,7 +2233,7 @@ void fn_005BF060(void* self) {
 
 // [0x005BF330] sub_005BF330 (206 bytes)
 namespace lift_005BF330 {
-// @name sub_005BF330
+// @name TreeMap::eraseEmptyKey
 // @summary Auto-lifted identical-shape clone of 0x005BF060 (TreeMap::eraseEmptyKey).
 namespace lift_005BF060 {
 // Known callee 0x0041FF30: sub_0041FF30 (314B). thiscall(self, str, key_flag).
@@ -2332,7 +2340,7 @@ void fn_005BF400(void* self, void** obj) {
 
 // [0x005BF510] sub_005BF510 (93 bytes)
 namespace lift_005BF510 {
-// @name sub_005BF510
+// @name Registrar::attach
 // @summary Auto-lifted identical-shape clone of 0x005BF400 (Registrar::attach).
 namespace lift_005BF400 {
 extern void ext_00587920(void* self, void* obj, int flag);
@@ -2369,7 +2377,7 @@ extern uint32_t ext_006404E0(void* self, uint32_t arg);
 extern uint8_t mem_00B53B30[];
 extern void (*mem_00925134)();
 
-// @name sub_005B4070
+// @name transformVectorElements
 // @summary Applies an op to each 0x30-byte element of a vector, returning a (possibly transformed) value; returns a default if empty
 // @field Vec +0x04 uint32_t begin
 // @field Vec +0x08 uint32_t end
@@ -2391,8 +2399,8 @@ uint32_t sub_005B4070(uint32_t vec, uint32_t a2, uint32_t a3, uint32_t a4) {
 
 // [0x005B70E0] sub_005B70E0 (241 bytes)
 namespace lift_005B70E0 {
-// @name Unknown::transformPointToStaticVec4
-// @class Unknown
+// @name ExprParser::FunctionType<NMData::MetaBodyData, NM::Vector3 const &, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getNearestGeomPoint(class NM::Vector3 const &), 0}>::transformPointToStaticVec4
+// @class ExprParser::FunctionType<NMData::MetaBodyData, NM::Vector3 const &, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getNearestGeomPoint(class NM::Vector3 const &), 0}>
 // @summary Transforms a 3D point by a sub-object matrix and stores the result in a static Vec4 (returned as pointer)
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x158 void* field_0x158
@@ -2454,8 +2462,7 @@ extern void* fn_005B70E0(void* self, const float* pt) {
 
 // [0x005B1AB0] sub_005B1AB0 (165 bytes)
 namespace lift_005B1AB0 {
-// @name Unknown::scaleByAbsComponents_005B1AB0
-// @class Unknown
+// @name scaleByAbsComponents_005B1AB0
 // @summary Scales four float fields by absolute components of a 3-float vector argument (mode 4/5 uses x,z,y for +0x10/+0x14/+0x18; otherwise x,y,z plus x into +0x1C); sets flag byte +0x04 to 1.
 // @field Unknown +0x04 uint8_t field_0x04
 // @field Unknown +0x08 int32_t field_0x08
@@ -2486,8 +2493,7 @@ extern void __fastcall fn_005B1AB0(void* self, int edx_unused, const float* v) {
 
 // [0x005B1E20] sub_005B1E20 (166 bytes)
 namespace lift_005B1E20 {
-// @name Unknown::ClampDerivedFloatPair_005B1E20
-// @class Unknown
+// @name ClampDerivedFloatPair_005B1E20
 // @summary Selects a float pair from +0x10/+0x14/+0x18 by (+0x08 - 1), then clamps both results to >= 0 and writes them back to +0x10/+0x14.
 // @field Unknown +0x08 int32_t field_0x08
 // @field Unknown +0x10 float field_0x10
@@ -2532,8 +2538,7 @@ void fn_005B1E20(void* self) {
 namespace lift_005B1EE0 {
 extern const double mem_00993CA0;
 
-// @name Unknown::computeClampedPair_005B1EE0
-// @class Unknown
+// @name computeClampedPair_005B1EE0
 // @summary Picks two floats from three inputs by a mode index (1..5), clamps negatives to zero, and writes them back to +0x10/+0x14.
 // @field Unknown +0x08 int32_t field_0x08
 // @field Unknown +0x10 float field_0x10
@@ -2657,8 +2662,8 @@ inline void zeroThreeSlots(void* base, ptrdiff_t off) {
 
 } // namespace
 
-// @name Unknown::releaseOwnedHandlesAndReset
-// @class Unknown
+// @name Geometry::MeshType::releaseOwnedHandlesAndReset
+// @class Geometry::MeshType
 // @summary Releases the non-null DWORD handles held in the object's slot groups (via MFC80 ord_764), clears those slots, and then calls sub_005B1140 on the object. The slot group at +0x34 is handed (as `this`) to sub_005739E0 when its +0x38 member is non-null.
 // @field Unknown +0x08 DWORD field_0x08
 // @field Unknown +0x0C DWORD field_0x0c
@@ -2713,8 +2718,7 @@ extern void* mem_00924FF4;
 
 using StringDtorFn = void (__thiscall*)(void*);
 
-// @name Unknown::reset_005B0D90
-// @class Unknown
+// @name reset_005B0D90
 // @summary Sets vtables, destroys the std::string at +0x64, erases both tree-like members (heads at +0x1C and +0x0C), frees their header nodes, zeroes head/size, then calls ext_0065C660 on self.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -2767,8 +2771,8 @@ void fn_005B0D90(void* self) {
 
 // [0x005BE8B0]
 namespace lift_005BE8B0 {
-// @name Unknown::notifyListeners_005BE8B0
-// @class Unknown
+// @name VMCSModes::DefaultImplementation::notifyListeners_005BE8B0
+// @class VMCSModes::DefaultImplementation
 // @summary Increments a global counter, iterates over observers in container +0x15c calling vfunc +0xfc, then updates +0x158 via ext_005CF340.
 // @field Unknown +0x04 void* subobj_0x04
 // @field Unknown +0x158 void* field_0x158
@@ -2927,6 +2931,7 @@ struct TreeIter {
 };
 
 // @name PairwiseForwardTreePeers
+// @class NMData::FixedPathJointData
 // @summary Iterates all unordered pairs of elements in the tree at +0x15C and forwards each pair's +0x28 payload via ext_005C40C0.
 // @field Self +0x15C uint8_t tree_base
 // @field Self +0x160 void* tree_head
@@ -2984,8 +2989,7 @@ void fn_005BEC50(void* self) {
 
 // [0x005B2010] sub_005B2010 (284 bytes)
 namespace lift_005B2010 {
-// @name Unknown::ComputeClampedTriple
-// @class Unknown
+// @name ComputeClampedTriple
 // @summary Picks a float triple from +0x10/+0x14/+0x18 by mode at +0x08 (mode-1 in 0..4), clamps negatives to 0, and writes back to +0x10/+0x14/+0x18.
 // @field Unknown +0x08 int32_t field_0x08
 // @field Unknown +0x10 float field_0x10
@@ -3049,8 +3053,8 @@ inline Fn iat(const int& slot) {
 
 } // namespace
 
-// @name Unknown::compareFloatRangesThenThrowOnLengthMismatch
-// @class Unknown
+// @name NMData::AnimationEventData::compareFloatRangesThenThrowOnLengthMismatch
+// @class NMData::AnimationEventData
 // @summary Walks two float ranges in lockstep calling ext_0051A2D0 per pair; if the ranges differ in length, builds a std::string message from context and throws.
 void fn_005B28E0(void* self, float* begin1, float* end1, float* begin2, float* end2,
                  void* context, [[maybe_unused]] void* unused_arg6) {
@@ -3167,8 +3171,8 @@ extern void __thiscall ext_005739E0(void* self, DWORD arg1, DWORD arg2);
 // Invalid-parameter handler, called through an IAT slot (MSVCR80!_invalid_parameter_noinfo).
 extern void (*mem_00925134)();
 
-// @name Unknown::copyBlockRangeAndStore_005B5170
-// @class Unknown
+// @name RangeOwner::copyBlockRangeAndStore_005B5170
+// @class RangeOwner
 // @summary Validates the out-pointer pair, copies a 48-byte block range into the buffer at this+0x08 via ext_005B4800 when the range ends differ, updates the buffer pointer, and writes the out pair (a2, a3) to the out pointer a1.
 // @field Unknown +0x08 DWORD field_0x08
 void __thiscall fn_005B5170(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5)
@@ -3275,8 +3279,8 @@ void fn_005BE710(void* map, void* s) {
 
 // [0x005BFA80]
 namespace lift_005BFA80 {
-// @name Unknown::applyKeyedScaleToTransforms_005BFA80
-// @class Unknown
+// @name NMData::MetaBodyData::applyKeyedScaleToTransforms_005BFA80
+// @class NMData::MetaBodyData
 // @summary For each element of the self vector, looks up a string key from the element's vtable slot 9 in the tree map at self->+0x20c->+0x18c->+0x5e0, and rewrites the found transform as identity plus the scaled translation column derived from info->mode and the float triple v.
 // @field Unknown +0x20C void* sub_20c
 // @field Unknown +0x80 uint8_t* items_begin
@@ -3374,8 +3378,7 @@ extern int mem_00924ECC;   // operator+(string, const char*)
 extern int mem_00924FD8;   // basic_string::operator+=
 extern int mem_00924FF4;   // basic_string dtor
 
-// @name Unknown::buildNamedChildrenFromRanges
-// @class Unknown
+// @name buildNamedChildrenFromRanges
 // @summary For each of the three int ranges in the object, concatenate formatted ints into a string and set it as the name of a child under parent.
 // @field Unknown +0x04 uint32_t range0Begin
 // @field Unknown +0x08 uint32_t range0End
@@ -3598,6 +3601,7 @@ extern uint32_t mem_009250DC;
 extern uint32_t mem_00925134;
 
 // @name parseIntListsFromNamedProperties
+// @class RangeOwner
 // @summary Parses three space-separated integer lists from named properties into three vectors
 // @field Self +0x04 uint32_t* vec0_first
 // @field Self +0x08 uint32_t* vec0_last
@@ -3785,7 +3789,7 @@ using EntryVfunc2Fn = void(__thiscall*)(void* self, uint32_t* out, void* str);
 using StringCtorFn = void(__thiscall*)(void* self, const char* s);
 using StringDtorFn = void(__thiscall*)(void* self);
 
-// @name sub_005B64E0
+// @name resolveAndQuerySymbolEntry
 // @summary Resolves a symbol, dynamic-casts it, looks up or creates an entry, and queries its vfunc_2 or falls back to sub_00671F30.
 // @field Self +0x20C void* field_0x20C
 uint32_t* __thiscall fn_005B64E0(void* self, uint32_t* out, void* name) {
@@ -3830,7 +3834,8 @@ uint32_t* __thiscall fn_005B64E0(void* self, uint32_t* out, void* name) {
 
 // [0x005B71E0]
 namespace lift_005B71E0 {
-// @name sub_005B71E0
+// @name NMData::MetaBodyData::getAreaToNormal
+// @class ExprParser::FunctionType<NMData::MetaBodyData, float, NM::Vector3 const &, {public: float __thiscall NMData::MetaBodyData::getAreaToNormal(class NM::Vector3 const &), 0}>
 // @summary Transforms a 3D point into local space via a subobject matrix and queries a child object if present, returning 0.0f otherwise.
 // @field Self +0x4 void* field_0x4
 // @field Self +0x158 void* field_0x158
@@ -3868,7 +3873,8 @@ extern float __thiscall ext_005CE8B0(void* self, float* out, float* vec);
 extern uint32_t mem_00B40640;
 extern float mem_0096091C;
 
-// @name sub_005B7060
+// @name NMData::MetaBodyData::getDistanceToPoint
+// @class ExprParser::FunctionType<NMData::MetaBodyData, float, NM::Vector3 const &, {public: float __thiscall NMData::MetaBodyData::getDistanceToPoint(class NM::Vector3 const &), 0}>
 // @summary Transforms a 3D point into local space and queries a child object, returning FLT_MAX if absent.
 // @field Self +0x04 void* field_0x04
 // @field Self +0x158 void* field_0x158
@@ -3894,8 +3900,7 @@ float __thiscall fn_005B7060(void* self, const float* pos) {
 
 // [0x005B0080]
 namespace lift_005B0080 {
-// @name Unknown::resolveAndProcessMappedPairs
-// @class Unknown
+// @name resolveAndProcessMappedPairs
 // @summary Clears the vector at +0x78, iterates over strings in +0x68, looks each up in +0x4c, resolves original and replaced-string objects via +0x58, and dispatches by mode at +0x0.
 // @field Unknown +0x00 uint32_t mode
 // @field Unknown +0x4c void* nameSet
@@ -4038,8 +4043,8 @@ void __thiscall fn_005B0080(void* self) {
 
 // [0x005B67E0]
 namespace lift_005B67E0 {
-// @name Unknown::getEulerAngles_005B67E0
-// @class Unknown
+// @name NMData::MetaBodyConstraintData::getEulerAngles_005B67E0
+// @class NMData::MetaBodyConstraintData
 // @summary Extracts a 3x3 rotation matrix from the subobject at +0x158 (or identity if null) and converts it to Euler angles.
 // @field Unknown +0x158 void* field_0x158
 
@@ -4142,7 +4147,6 @@ inline R vcall(void* obj, int slot, Args... args) {
 }  // namespace
 
 // @name BuildNamedMarkerChildren
-// @class Unknown
 // @summary Creates four Marker children (0x178 bytes each) with identity-plus-translation matrices, labels them from this node's name and index, attaches them via addChild, and registers each by name.
 // @field Unknown +0x14 MsvcString name
 void fn_005BE460(void* self, void* a1, void* a2) {
@@ -4224,8 +4228,8 @@ extern void __fastcall ext_00647F20(void* self, void* edx_unused, void* arg);
 // Known callee 0x00694B60: sub_00694B60 (EulerAnglesFromHMatrixReordered), __fastcall(mat=ecx, edx unused, order, out on stack).
 extern void __fastcall ext_00694B60(const float* mat, void* edx_unused, int order, float* out);
 
-// @name Unknown::updateChildEulerAngles
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientation(void) const, 0}, 0>::updateChildEulerAngles
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientation(void) const, 0}, 0>
 // @summary If the pointer at +0x158 is set, passes its subobject (+0xAC) and a 3x3 identity float matrix to ext_00647F20, then converts the same matrix to Euler angles via ext_00694B60 (order 0) into this+0x188; returns this+0x188.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0x188 float field_0x188
@@ -4282,8 +4286,8 @@ static inline void* as_ptr(int32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
 }
 
-// @name Unknown::advancePhasedChildList_5BE9F0
-// @class Unknown
+// @name NMData::FixedPathJointData::advancePhasedChildList_5BE9F0
+// @class NMData::FixedPathJointData
 // @summary Resumes a 3-phase state machine (state at +0x184: 5 -> 4 -> 2 -> 0) up to the phase given by the first stack arg, running per-child list walks over the list whose head pointer is at +0x160.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x154 int32_t field_0x154
@@ -4370,8 +4374,8 @@ void fn_005BE9F0(void* self, int32_t stop, void* arg) {
 
 // [0x005B6CB0]
 namespace lift_005B6CB0 {
-// @name Unknown::updateEulerMatrixTransform
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientation(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientation(class NM::Vector3 const &), 0}>::updateEulerMatrixTransform
+// @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientation(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientation(class NM::Vector3 const &), 0}>
 // @summary If field +0x158 is set, builds an identity 3x3 matrix, passes it with order 0 and the angle pointer a1 to buildEulerMatrix_00694A70, then calls sub_00647FB0 on the object at +0x158 (+0xAC) with the matrix.
 // @field Unknown +0x158 void* field_0x158
 
@@ -4483,8 +4487,7 @@ inline const char* cstr_from_mem(int v) {
 
 }  // namespace
 
-// @name Unknown::buildChildNameTree_005B44B0
-// @class Unknown
+// @name buildChildNameTree_005B44B0
 // @summary Resets the named child tree under self, emits per-index float rows into child objects, and walks a float vector via sub_005B4070.
 // @field Unknown +0x08 uint32_t selector
 // @field Unknown +0x0C void* vtableObj
@@ -4588,8 +4591,7 @@ inline void* allocWithVtable(std::uint32_t size, std::uint32_t vtable) {
 
 } // namespace
 
-// @name Unknown::replaceKindObject_005B5380
-// @class Unknown
+// @name replaceKindObject_005B5380
 // @summary Replaces the owned polymorphic object at +0x0C with a new one chosen by selector (0..0x17), refilling zero-valued float slots from +0x10 first; returns the new object or null.
 // @field Unknown +0x0C void* ownedObject
 // @field Unknown +0x10 float field_0x10
@@ -4680,8 +4682,8 @@ extern void* __fastcall ext_005B5380(void* self, int edx_unused, int selector);
 extern int mem_0093F8EC;
 extern int mem_00924EA8;
 
-// @name Unknown::resetKindState_005B5A10
-// @class Unknown
+// @name NMData::GraphicData::resetKindState_005B5A10
+// @class NMData::GraphicData
 // @summary Destroys the owned polymorphic object at +0x0C, selects kind 1 via replaceKindObject, clears float slots to 0 (+0x10 to 0.1f), resets the string at +0x28, and sets the flags at +0x04 and +0x44.
 // @field Unknown +0x04 uint8_t flag04
 // @field Unknown +0x08 int32_t kindSelector
@@ -4740,8 +4742,7 @@ extern bool (*mem_00924FC0)(const char* lhs, const char* rhs);
 // Table of 24 const char* entries (32-bit pointers) at 0x00A88A40.
 extern std::uint32_t mem_00A88A40[24];
 
-// @name Unknown::setKindByName_005B5A70
-// @class Unknown
+// @name setKindByName_005B5A70
 // @summary Scans the 24-entry name table for a match with name; on a hit, updates the kind index and owned objects, and calls the vtable slot 0 of the secondary object unless the owned object was null on entry.
 // @field Unknown +0x04 std::uint8_t kindFlag
 // @field Unknown +0x08 std::int32_t kindIndex
@@ -4784,8 +4785,7 @@ namespace lift_005B5990 {
 extern void* ext_005B5380(void* self, std::uint32_t selector);
 extern uint32_t mem_00924FDC;
 
-// @name Unknown::copyAssign_005B5990
-// @class Unknown
+// @name copyAssign_005B5990
 // @summary Copy-assigns from another Unknown: re-selects the owned polymorphic object at +0x0C when the selector changes, copies scalar/float fields and a 28-byte string at +0x28, then swaps the owned object's state via vtable calls
 // @field Unknown +0x04 uint8_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -4847,8 +4847,7 @@ void* __thiscall fn_005B5990(void* self, const void* other) {
 
 // [0x005B5780]
 namespace lift_005B5780 {
-// @name Unknown::ctor_005B5780
-// @class Unknown
+// @name ctor_005B5780
 // @summary Constructs an object: runs the base ctor (ext_00661980), sets flag +0x04 to 1, installs vtable 0x0095F88C, stores the selector argument at +0x08, zeroes +0x0C, default-constructs a std::string at +0x28, calls ext_005B5380 with the selector to build the owned object at +0x0C, zeroes the float block +0x10..+0x24, sets +0x44 to 1 and +0x48 to 0, and returns this. SEH frame setup/teardown omitted.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 uint8_t field_0x04
@@ -4908,8 +4907,8 @@ namespace lift_005B5B50 {
 extern void ext_005B5A70(void* self, const char* name);
 extern uint32_t mem_00924FF4;
 
-// @name Unknown::setKindByNameArgs_005B5B50
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall Geometry::getTypeNameNonConst(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, &public: void __thiscall Geometry::setTypeString(class std::basic_string<char, std::char_traits<char>, std::allocator<char>>)>::setKindByNameArgs_005B5B50
+// @class ExprParser::ReadWriteMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall Geometry::getTypeNameNonConst(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, &public: void __thiscall Geometry::setTypeString(class std::basic_string<char, std::char_traits<char>, std::allocator<char>>)>
 // @summary Packs seven stack args into a name block, calls setKindByName_005B5A70 with it, then runs the string destructor through the IAT slot.
 extern void __thiscall fn_005B5B50(
     void* this_ptr,
@@ -4931,8 +4930,7 @@ extern uint8_t mem_00924FE8[];
 void __fastcall ext_00661980(void* self);
 void* __thiscall ext_005B5990(void* self, const void* other);
 
-// @name Unknown::copyCtor_005B5BA0
-// @class Unknown
+// @name copyCtor_005B5BA0
 // @summary Copy-constructs from another Unknown: installs vtable, default-constructs the string at +0x28, releases the owned object at +0x0c, then copy-assigns from other.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x04 uint8_t field_0x04
@@ -4967,8 +4965,7 @@ void* __thiscall fn_005B5BA0(void* self, const void* other) {
 
 // [0x005B5810]
 namespace lift_005B5810 {
-// @name Unknown::ctorFromVector_005B5810
-// @class Unknown
+// @name ctorFromVector_005B5810
 // @summary Constructs an object like ctor_005B5780 (base ctor, flag +0x04 = 1, vtable 0x0095F88C, selector at +0x08, owned object via ext_005B5380, std::string at +0x28, flag +0x44 = 1, +0x48 = 0), then copies three floats from the vector argument into +0x10..+0x18 and zeroes +0x1C..+0x24. SEH frame setup/teardown omitted.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 uint8_t field_0x04
@@ -5034,8 +5031,8 @@ extern void* __thiscall ext_005B5380(void* self, std::uint32_t selector);
 // Import slot holding the address of MSVCP80 std::basic_string<char>::basic_string().
 extern uint32_t mem_00924FE8;
 
-// @name Unknown::ctorWithFloats_005B58C0
-// @class Unknown
+// @name NMData::CameraData::ctorWithFloats_005B58C0
+// @class NMData::CameraData
 // @summary Constructs the object: sets vtable 0x0095F88C and flag +0x04, stores kind at +0x08, zeroes +0x0C, default-constructs std::string at +0x28, replaces the owned object at +0x0C via ext_005B5380(kind), sets flag +0x44, copies up to 6 float values from the trailing doubles into +0x10.. zero-padding the remaining slots, clears +0x48, and returns self.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 uint8_t flag
@@ -5094,8 +5091,7 @@ extern void __fastcall ext_005B0080(void* self);
 extern void __fastcall ext_005AE8C0(void* self);
 extern void __fastcall ext_005AF8B0(void* self);
 
-// @name Unknown::reconcileAndPruneSets
-// @class Unknown
+// @name reconcileAndPruneSets
 // @summary Partitions, filters, resolves mapped pairs, rebuilds string sets, and prunes trees by tag.
 void __fastcall fn_005B02E0(void* self) {
     ext_005AE5B0(self);
@@ -5108,8 +5104,7 @@ void __fastcall fn_005B02E0(void* self) {
 
 // [0x005B5E50]
 namespace lift_005B5E50 {
-// @name Unknown::loadFromConfig_005B5E50
-// @class Unknown
+// @name loadFromConfig_005B5E50
 // @summary Loads kind, secondary object properties, float parameters, and mesh/geometry vectors from a configuration source.
 // @field Unknown +0x04 uint8_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08

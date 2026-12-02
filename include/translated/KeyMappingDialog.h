@@ -8,15 +8,29 @@
 // Recovered field layout for KeyMappingDialog:
 namespace lifted_layout {
 struct KeyMappingDialog_Fields {
+    // +0x0   uint32_t                 vtbl  (evidence: 0x00421E00)
+    // +0x14  void*                    field_0x14  (evidence: 0x00428BD0)
+    // +0x24  void*                    field_0x24  (evidence: 0x00428BD0)
+    // +0x74  uint32_t                 field_0x74  (evidence: 0x00421E00) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint8_t                  field_0x74  (evidence: 0x00421650) // CONFLICT: multiple definitions at +0x74
     // +0x74  uint8_t[32]              field_0x74  (evidence: 0x004216F0) // CONFLICT: multiple definitions at +0x74
     // +0x94  uint32_t                 field_0x94  (evidence: 0x004216F0)
+    // +0xC8  uint8_t                  field_0xC8[0x1C]  (evidence: 0x00421E00) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  uint32_t                 field_0xc8  (evidence: 0x004216F0) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  void*                    field_0xc8  (evidence: 0x00420D10) // CONFLICT: multiple definitions at +0xC8
     // +0xCC  uint32_t                 field_0xcc  (evidence: 0x00420D10) // CONFLICT: multiple definitions at +0xCC
     // +0xCC  uint8_t[32]              field_0xcc  (evidence: 0x004216F0) // CONFLICT: multiple definitions at +0xCC
+    // +0xE4  uint8_t                  field_0xE4[0x1C]  (evidence: 0x00421E00)
     // +0xEC  uint32_t                 field_0xec  (evidence: 0x004216F0) // CONFLICT: multiple definitions at +0xEC
     // +0xEC  uint32_t                 hwndList  (evidence: 0x00420D10) // CONFLICT: multiple definitions at +0xEC
+    // +0x100 uint8_t                  field_0x100[0x1C]  (evidence: 0x00421E00)
+    // +0x11C uint32_t                 field_0x11C  (evidence: 0x00421E00)
+    // +0x170 uint32_t                 field_0x170  (evidence: 0x00421E00)
     // +0x17C uint32_t                 currentCommandName  (evidence: 0x00420D10)
+    // +0x1C4 uint8_t                  field_0x1C4  (evidence: 0x00421E00)
+    // +0x1C5 uint8_t                  field_0x1C5  (evidence: 0x00421E00)
+    // +0x1C6 uint8_t                  field_0x1C6  (evidence: 0x00421E00)
+    // +0x1C8 uint8_t                  field_0x1C8[0x1C]  (evidence: 0x00421E00)
+    // +0x1E8 uint32_t                 field_0x1E8  (evidence: 0x00421E00)
 };
 } // namespace lifted_layout

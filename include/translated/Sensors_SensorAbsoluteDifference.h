@@ -10,8 +10,11 @@
 // Recovered field layout for Sensors::SensorAbsoluteDifference:
 namespace lifted_layout {
 struct Sensors_SensorAbsoluteDifference_Fields {
-    // +0x2C  void*                    field_0x2c  (evidence: 0x0063DA00)
-    // +0x30  void*                    field_0x30  (evidence: 0x0063DA00)
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0063D990) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void*                    field_0x2c  (evidence: 0x0063DA00) // CONFLICT: multiple definitions at +0x2C
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x0063D990) // CONFLICT: multiple definitions at +0x30
+    // +0x30  void*                    field_0x30  (evidence: 0x0063DA00) // CONFLICT: multiple definitions at +0x30
+    // +0x38  float                    field_0x38  (evidence: 0x0063D990)
     // +0x3C  float                    diff_x  (evidence: 0x0063DA00)
     // +0x40  float                    diff_y  (evidence: 0x0063DA00)
     // +0x44  float                    diff_z  (evidence: 0x0063DA00)

@@ -10,15 +10,21 @@
 // Recovered field layout for Properties::TestControl:
 namespace lifted_layout {
 struct Properties_TestControl_Fields {
-    // +0x8   uint8_t[0x10]            field_0x08  (evidence: 0x00674210)
+    // +0x0   uint8_t[0x1C] m_str0 (std::string copy of arg a)  (evidence: 0x006738D0)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00673E00) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t[0x10]            field_0x08  (evidence: 0x00674210) // CONFLICT: multiple definitions at +0x8
     // +0xC   int32_t*                 field_0x0c  (evidence: 0x004F05C0)
     // +0x10  int32_t*                 field_0x10  (evidence: 0x004F05C0)
     // +0x18  uint8_t[0x08]            field_0x18  (evidence: 0x00674210)
+    // +0x1C  uint8_t[0x1C] m_str1 (std::string copy of arg b)  (evidence: 0x006738D0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string              field_0x1c  (evidence: 0x004F0530) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00674210) // CONFLICT: multiple definitions at +0x1C
     // +0x24  DWORD                    field_0x24  (evidence: 0x004F05C0) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 field_0x24  (evidence: 0x00674210) // CONFLICT: multiple definitions at +0x24
     // +0x28  DWORD                    field_0x28  (evidence: 0x004F05C0)
-    // +0x40  DWORD                    field_0x40  (evidence: 0x004F0510)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x006738D0)
+    // +0x3C  uint32_t                 field_0x3C  (evidence: 0x006738D0)
+    // +0x40  DWORD                    field_0x40  (evidence: 0x004F0510) // CONFLICT: multiple definitions at +0x40
+    // +0x40  uint32_t                 field_0x40  (evidence: 0x006738D0) // CONFLICT: multiple definitions at +0x40
 };
 } // namespace lifted_layout

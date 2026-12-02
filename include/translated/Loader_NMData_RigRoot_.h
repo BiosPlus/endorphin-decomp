@@ -11,5 +11,9 @@
 namespace lifted_layout {
 struct Loader_NMData_RigRoot__Fields {
     // +0x0   void* field_0x00 (vtable pointer)  (evidence: 0x004947E0)
+    // +0x4   void*                    field_0x04  (evidence: 0x004DB940)
+    // +0x170 void*                    field_0x170  (evidence: 0x004DB940)
+    // +0x174 void*                    field_0x174  (evidence: 0x004DB940)
+    // +0x19C void*                    field_0x19C  (evidence: 0x004DB940)
 };
 } // namespace lifted_layout

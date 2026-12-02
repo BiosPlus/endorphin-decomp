@@ -9,7 +9,7 @@
 namespace lifted_layout {
 struct List_Fields {
     // +0x0   int32_t                  count  (evidence: 0x0071F5E0)
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x004A0660, 0x004A18F0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x004A0660, 0x004A13D0, 0x004A18F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x004A13D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    head  (evidence: 0x0049E4E0, 0x004A1320, 0x004A1450, 0x004C46D0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 field_0x08  (evidence: 0x004A0660, 0x004A13D0, 0x004A18F0) // CONFLICT: multiple definitions at +0x8

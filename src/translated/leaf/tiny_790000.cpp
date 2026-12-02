@@ -55,14 +55,14 @@ extern "C" int32_t __cdecl fn_0079BA50(void) {
 #include <cstring>
 
 // [0x0079BA60] sub_0079BA60 (6 bytes)
-// @name sub_0079BA60
+// @name getGlobalPtr_00B60FB0
 // @summary Returns address of global mem_00B60FB0.
 extern "C" void* __cdecl fn_0079BA60(void) {
     return &mem_00B60FB0;
 }
 
 // [0x0079BA70] sub_0079BA70 (30 bytes)
-// @name sub_0079BA70
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_0079BA90 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0079BA70(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -74,7 +74,7 @@ extern "C" void* __fastcall fn_0079BA70(void* self, int edx_unused, unsigned int
 }
 
 // [0x0079BA90] sub_0079BA90 (16 bytes)
-// @name sub_0079BA90
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_00997530 and tail-calls base destructor sub_00705450.
 extern "C" void __fastcall fn_0079BA90(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00997530;
@@ -82,7 +82,7 @@ extern "C" void __fastcall fn_0079BA90(void* self) {
 }
 
 // [0x0079C210] sub_0079C210 (16 bytes)
-// @name sub_0079C210
+// @name setField_0xF88
 // @summary Setter storing uint8_t argument into field at offset +0xF88.
 extern "C" void __fastcall fn_0079C210(void* self, int edx_unused, uint8_t value) {
     (void)edx_unused;
@@ -90,14 +90,15 @@ extern "C" void __fastcall fn_0079C210(void* self, int edx_unused, uint8_t value
 }
 
 // [0x0079D6F0] sub_0079D6F0 (11 bytes)
-// @name sub_0079D6F0
+// @name call_callSubobjectSlot0
 // @summary This-adjustor thunk: adjusts `this` by -0xF50 and tail-calls sub_0079C1F0.
 extern "C" void __fastcall fn_0079D6F0(void* self) {
     ext_0079C1F0(static_cast<char*>(self) - 0xF50);
 }
 
 // [0x0079D890] sub_0079D890 (30 bytes)
-// @name sub_0079D890
+// @name SubObject::scalarDeletingDestructor
+// @class SubObject
 // @summary MSVC scalar deleting destructor: calls sub_0079D8B0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0079D890(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -109,28 +110,28 @@ extern "C" void* __fastcall fn_0079D890(void* self, int edx_unused, unsigned int
 }
 
 // [0x0079D980] sub_0079D980 (8 bytes)
-// @name sub_0079D980
+// @name thisAdjustor_0x50_getField_0x0
 // @summary This-adjustor thunk: adjusts `this` by +0x50 and tail-calls sub_006E7460.
 extern "C" void __fastcall fn_0079D980(void* self) {
     ext_006E7460(static_cast<char*>(self) + 0x50);
 }
 
 // [0x0079D990] sub_0079D990 (11 bytes)
-// @name sub_0079D990
+// @name thisAdjustor_0x9C_getField_0x0
 // @summary This-adjustor thunk: adjusts `this` by +0x9C and tail-calls sub_006E7460.
 extern "C" void __fastcall fn_0079D990(void* self) {
     ext_006E7460(static_cast<char*>(self) + 0x9C);
 }
 
 // [0x0079DAB0] sub_0079DAB0 (8 bytes)
-// @name sub_0079DAB0
+// @name call_dispatchVirtualSlot4IfNonNull
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls sub_0079D730.
 extern "C" void __fastcall fn_0079DAB0(void* self) {
     ext_0079D730(static_cast<char*>(self) - 0x4);
 }
 
 // [0x0079DB00] sub_0079DB00 (30 bytes)
-// @name sub_0079DB00
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_0079DB20 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0079DB00(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -142,7 +143,7 @@ extern "C" void* __fastcall fn_0079DB00(void* self, int edx_unused, unsigned int
 }
 
 // [0x0079DB20] sub_0079DB20 (16 bytes)
-// @name sub_0079DB20
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_009976F8 and tail-calls base destructor sub_00785430.
 extern "C" void __fastcall fn_0079DB20(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009976F8;
@@ -150,7 +151,7 @@ extern "C" void __fastcall fn_0079DB20(void* self) {
 }
 
 // [0x0079E650] sub_0079E650 (30 bytes)
-// @name sub_0079E650
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_0079E670 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0079E650(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -162,49 +163,49 @@ extern "C" void* __fastcall fn_0079E650(void* self, int edx_unused, unsigned int
 }
 
 // [0x0079E7F0] sub_0079E7F0 (11 bytes)
-// @name sub_0079E7F0
+// @name thisAdjustor_0x118_thunk_ResetAndFreeBuffer156
 // @summary This-adjustor thunk: adjusts `this` by +0x118 and tail-calls sub_006D2160.
 extern "C" void __fastcall fn_0079E7F0(void* self) {
     ext_006D2160(static_cast<char*>(self) + 0x118);
 }
 
 // [0x0079E940] sub_0079E940 (8 bytes)
-// @name sub_0079E940
+// @name call_callVirtualSlot2IfNonNull
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls sub_0079E610.
 extern "C" void __fastcall fn_0079E940(void* self) {
     ext_0079E610(static_cast<char*>(self) - 0x4);
 }
 
 // [0x0079EBD0] sub_0079EBD0 (16 bytes)
-// @name sub_0079EBD0
+// @name getGlobal_00B61148
 // @summary Returns global int32 value from mem_00B61148.
 extern "C" int32_t __cdecl fn_0079EBD0(void) {
     return mem_00B61148;
 }
 
 // [0x0079F330] sub_0079F330 (6 bytes)
-// @name sub_0079F330
+// @name getGlobal_00B61168
 // @summary Returns global int32 value from mem_00B61168.
 extern "C" int32_t __cdecl fn_0079F330(void) {
     return mem_00B61168;
 }
 
 // [0x0079F340] sub_0079F340 (6 bytes)
-// @name sub_0079F340
+// @name getGlobal_00B61160
 // @summary Returns global int32 value from mem_00B61160.
 extern "C" int32_t __cdecl fn_0079F340(void) {
     return mem_00B61160;
 }
 
 // [0x0079F350] sub_0079F350 (6 bytes)
-// @name sub_0079F350
+// @name getGlobalPtr_00B61158
 // @summary Returns address of global mem_00B61158.
 extern "C" void* __cdecl fn_0079F350(void) {
     return &mem_00B61158;
 }
 
 // [0x0079F360] sub_0079F360 (30 bytes)
-// @name sub_0079F360
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_0079F380 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_0079F360(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -216,7 +217,7 @@ extern "C" void* __fastcall fn_0079F360(void* self, int edx_unused, unsigned int
 }
 
 // [0x0079DD10] sub_0079DD10 (23 bytes)
-// @name sub_0079DD10
+// @name vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x0052EFA0 (Primitives::Animation::vfunc_14).
 void fn_0079DD10(void* self, uint32_t a0, uint32_t a1) {
     lift_field<uint32_t>(self, 0x80) = a0;
@@ -242,8 +243,7 @@ BOOL fn_0079AE40(void* /*unused*/, const void* lpBaseAddress) {
 
 // [0x0079E610] sub_0079E610 (14 bytes)
 namespace lift_0079E610 {
-// @name Unknown::callVirtualSlot2IfNonNull
-// @class Unknown
+// @name callVirtualSlot2IfNonNull
 // @summary If the object pointer is non-null, invokes its vtable slot 2 with argument 1; the single stack argument is popped by the callee (ret 4).
 // @field Unknown +0x00 void** vtable
 void fn_0079E610(void* self, int32_t /*stackArg, popped by callee*/) {
@@ -274,8 +274,7 @@ extern DWORD __cdecl fn_0079ADC0(DWORD hFile) {
 
 // [0x0079D730] sub_0079D730 (14 bytes)
 namespace lift_0079D730 {
-// @name Unknown::dispatchVirtualSlot4IfNonNull
-// @class Unknown
+// @name dispatchVirtualSlot4IfNonNull
 // @summary If self is non-null, calls its vtable slot 4 (+0x10 on the 32-bit layout) with argument 1; the incoming dword argument is ignored.
 // @field Unknown +0x00 void* vtable
 void fn_0079D730(void* self, uint32_t /*unused*/) {
@@ -293,8 +292,7 @@ void fn_0079D730(void* self, uint32_t /*unused*/) {
 namespace lift_0079EB70 {
 extern uint32_t mem_00B61148;
 
-// @name Unknown::getByteViaGlobalPtr0x0C
-// @class Unknown
+// @name getByteViaGlobalPtr0x0C
 // @summary Returns the byte at offset 0x0C of the object whose pointer is stored in global mem_00B61148.
 // @field Unknown +0x0C uint8_t field_0x0C
 uint8_t fn_0079EB70(void) {
@@ -320,8 +318,7 @@ void fn_00790D40(void* self, uint32_t arg) {
 
 // [0x00790D60] sub_00790D60 (17 bytes)
 namespace lift_00790D60 {
-// @name Unknown::setFieldOc
-// @class Unknown
+// @name scalarDeletingDestructor
 // @summary Stores a value into field +0x0C and clears field +0x2C (thiscall, one stack arg).
 // @field Unknown +0x0c uint32_t field_0x0c
 // @field Unknown +0x2c uint32_t field_0x2c
@@ -347,8 +344,7 @@ void __thiscall fn_00790DA0(void* self, uint32_t value) {
 
 // [0x0079C1F0] sub_0079C1F0 (17 bytes)
 namespace lift_0079C1F0 {
-// @name Unknown::callSubobjectSlot0
-// @class Unknown
+// @name callSubobjectSlot0
 // @summary If self is non-null, invoke virtual slot 0 of the subobject at self+0x04 with arg 1.
 // @field Unknown +0x04 void* subVptr
 void fn_0079C1F0(void* self) {
@@ -369,8 +365,7 @@ void fn_0079C1F0(void* self) {
 
 // [0x0079DCE0]
 namespace lift_0079DCE0 {
-// @name descriptiveName_0079DCE0
-// @class (none: this-pointer class not identified)
+// @name scalarDeletingDestructor
 // @summary thiscall: copies two dwords from *(arg1) into this+0x78 and this+0x7c, returns with 4 bytes of args popped.
 // @field <unknown> +0x78 uint32_t field_0x78
 // @field <unknown> +0x7c uint32_t field_0x7c
@@ -386,7 +381,7 @@ void __thiscall descriptiveName_0079DCE0(void* self, const uint32_t* src) {
 
 // [0x0079ADA0]
 namespace lift_0079ADA0 {
-// @name CloseHandleResultToStatus
+// @name scalarDeletingDestructor
 // @summary Closes the handle in arg0 via KERNEL32 CloseHandle and returns 0 on success, -1 on failure.
 
 // IAT slot holding KERNEL32!CloseHandle
@@ -406,7 +401,6 @@ static inline int32_t closeHandleToStatus(uint32_t handle)
 // [0x00790DE0] sub_00790DE0 (24 bytes)
 namespace lift_00790DE0 {
 // @name ResetStateAndSetField1C
-// @class <Unknown>
 // @summary Stores the stack argument into +0x1C, sets +0x5C to 1 and clears +0x2C.
 // @field <Unknown> +0x1C DWORD field_0x1C
 // @field <Unknown> +0x2C DWORD field_0x2C
@@ -421,8 +415,7 @@ void fn_00790DE0(void* self, DWORD value) {
 
 // [0x00790DC0] sub_00790DC0 (24 bytes)
 namespace lift_00790DC0 {
-// @name Unknown::InitValueAndClearFlags
-// @class Unknown
+// @name InitValueAndClearFlags
 // @summary Stores a 32-bit argument at +0x18, sets the flag word at +0x5C to 1, and clears the word at +0x28.
 // @field Unknown +0x18 uint32_t value
 // @field Unknown +0x28 uint32_t field_0x28
@@ -436,8 +429,7 @@ void fn_00790DC0(void* self, uint32_t value) {
 
 // [0x00790E20]
 namespace lift_00790E20 {
-// @name Unknown::initFieldsStoreArg
-// @class Unknown
+// @name initFieldsStoreArg
 // @summary Thiscall setter: sets +0x5C to 1, stores the stack argument at +0x24, and clears +0x2C; callee pops 4 bytes.
 // @field Unknown +0x24 uint32_t field_0x24
 // @field Unknown +0x2C uint32_t field_0x2C
@@ -481,8 +473,7 @@ extern void ext_00783880(void* self);
 extern int mem_0099773C;
 extern int mem_0099772C;
 
-// @name sub_0079E670
-// @class Unknown
+// @name call_DestroyEntriesAndBase
 // @summary Stores two rdata vtable-like pointers into this+0x00/+0x04, advances this by 8, and tail-calls DestroyEntriesAndBase.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -498,7 +489,7 @@ namespace lift_0079F380 {
 extern int mem_009977F0;
 extern void __fastcall ext_007AA880(void* self);
 
-// @name sub_0079F380
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_009977F0 and tail-calls base destructor sub_007AA880.
 extern void __fastcall fn_0079F380(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009977F0;

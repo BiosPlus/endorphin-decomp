@@ -15,7 +15,8 @@ extern "C" void __fastcall fn_00521350(void* self) {
 }
 
 // [0x00528AB0] sub_00528AB0 (7 bytes)
-// @name sub_00528AB0
+// @name Updateable::initVtable
+// @class Updateable
 // @summary Stores address of mem_00953454 into field at offset +0x0.
 extern "C" void __fastcall fn_00528AB0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00953454;
@@ -46,8 +47,7 @@ void fn_00528C70(void* self) {
 // [0x00528B90] sub_00528B90 (17 bytes)
 namespace lift_00528B90 {
 // Original convention: thiscall with one stack argument, callee pops 4 (ret 4).
-// @name Unknown::setPeerWithBackLink
-// @class Unknown
+// @name setPeerWithBackLink
 // @summary Stores the argument at this+0x04; if it is non-null, writes this into argument+0x08.
 // @field Unknown +0x04 void* peer
 void fn_00528B90(void* self, void* peer) {
@@ -127,10 +127,10 @@ uint32_t fn_00528C10(void* self, uint32_t a0, uint32_t a1) {
 
 // [0x00528BD0] sub_00528BD0 (21 bytes)
 namespace lift_00528BD0 {
-// @name sub_00528BD0
+// @name ForwardVirtual44 (descriptive; owner class not yet identified)
 // @summary Auto-lifted identical-shape clone of 0x0041C6D0 (Unknown::ForwardVirtual44 (descriptive; owner class not yet identified)).
 namespace lift_0041C6D0 {
-// @name Unknown::ForwardVirtual44 (descriptive; owner class not yet identified)
+// @name ForwardVirtual44 (descriptive; owner class not yet identified)
 // @summary Forwards the call to the object at self+0x08 via its vtable slot at +0x44; returns 0 if that object is null.
 // @field Unknown +0x08 void* field_0x08
 uint32_t fn_00528BD0(void* self) {
@@ -151,7 +151,7 @@ uint32_t fn_00528BD0(void* self) {
 
 // [0x0052A070] sub_0052A070 (27 bytes)
 namespace lift_0052A070 {
-// @name sub_0052A070
+// @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
 namespace lift_00401AF0 {
 // @name FindPredecessorOfFlagged
@@ -172,11 +172,10 @@ void* fn_0052A070(void* arg) {
 
 // [0x0052A1A0] sub_0052A1A0 (28 bytes)
 namespace lift_0052A1A0 {
-// @name sub_0052A1A0
+// @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
 namespace lift_005AC820 {
-// @name Unknown::walkLinkUntilFlagSet_005AC820
-// @class Unknown
+// @name walkLinkUntilFlagSet
 // @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
@@ -198,7 +197,7 @@ void* fn_0052A1A0(void* a) {
 
 // [0x00528CA0]
 namespace lift_00528CA0 {
-// @name sub_00528CA0
+// @name safeFree
 // @summary Frees the pointer passed as the single stdcall argument if it is non-null (wrapper around MSVCR80 free).
 // @field none
 

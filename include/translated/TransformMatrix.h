@@ -8,6 +8,15 @@
 // Recovered field layout for TransformMatrix:
 namespace lifted_layout {
 struct TransformMatrix_Fields {
+    // +0x0   DWORD                    field_0x00  (evidence: 0x00554420)
+    // +0x4   DWORD                    field_0x04  (evidence: 0x00554420)
+    // +0x8   DWORD                    field_0x08  (evidence: 0x00554420)
+    // +0xC   DWORD                    field_0x0C  (evidence: 0x00554420)
+    // +0x10  DWORD                    field_0x10  (evidence: 0x00554420)
+    // +0x14  DWORD                    field_0x14  (evidence: 0x00554420)
+    // +0x18  DWORD                    field_0x18  (evidence: 0x00554420)
+    // +0x1C  DWORD                    field_0x1C  (evidence: 0x00554420)
+    // +0x20  DWORD                    field_0x20  (evidence: 0x00554420)
     // +0x30  float                    tx  (evidence: 0x0067E020)
     // +0x34  float                    ty  (evidence: 0x0067E020)
     // +0x38  float                    tz  (evidence: 0x0067E020)

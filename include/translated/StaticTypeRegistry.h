@@ -8,7 +8,14 @@
 // Recovered field layout for StaticTypeRegistry:
 namespace lifted_layout {
 struct StaticTypeRegistry_Fields {
+    // +0x0   uint32_t                 vftable  (evidence: 0x00587C00)
     // +0x4   void*                    field_0x04  (evidence: 0x00589990)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00587C00)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00587C00)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x00587C00)
     // +0x14  void*                    field_0x14  (evidence: 0x00589990)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x00587C00)
+    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x00587C00)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x00587C00)
 };
 } // namespace lifted_layout

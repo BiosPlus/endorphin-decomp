@@ -12,5 +12,7 @@ namespace lifted_layout {
 struct ExprParser_Operators_FunctionN_Fields {
     // +0x4   uint8_t*                 argsBegin  (evidence: 0x006A2420)
     // +0x8   uint8_t*                 argsEnd  (evidence: 0x006A2420)
+    // +0x1C  void*                    field_0x1c  (evidence: 0x00699950)
+    // +0x20  void*                    field_0x20  (evidence: 0x00699950)
 };
 } // namespace lifted_layout

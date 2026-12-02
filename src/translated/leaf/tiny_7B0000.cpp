@@ -4,7 +4,8 @@ extern "C" void __fastcall ext_007B22B0(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 
 // [0x007B2290] sub_007B2290 (30 bytes)
-// @name sub_007B2290
+// @name TempFileDeleterList::scalarDeletingDestructor
+// @class TempFileDeleterList
 // @summary MSVC scalar deleting destructor: calls sub_007B22B0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007B2290(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -17,10 +18,10 @@ extern "C" void* __fastcall fn_007B2290(void* self, int edx_unused, unsigned int
 
 // [0x007B1E90] sub_007B1E90 (10 bytes)
 namespace lift_007B1E90 {
-// @name sub_007B1E90
+// @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 namespace lift_007AE0A0 {
-// @name sub_007AE0A0
+// @name call_thunk_detachAndRelease
 // @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
@@ -37,10 +38,10 @@ extern void fn_007B1E90(void) {
 
 // [0x007B1EB0] sub_007B1EB0 (10 bytes)
 namespace lift_007B1EB0 {
-// @name sub_007B1EB0
+// @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 namespace lift_007AE0A0 {
-// @name sub_007AE0A0
+// @name call_thunk_detachAndRelease
 // @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
@@ -57,10 +58,10 @@ extern void fn_007B1EB0(void) {
 
 // [0x007B1F70] sub_007B1F70 (10 bytes)
 namespace lift_007B1F70 {
-// @name sub_007B1F70
+// @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 namespace lift_007AE0A0 {
-// @name sub_007AE0A0
+// @name call_thunk_detachAndRelease
 // @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
@@ -77,10 +78,10 @@ extern void fn_007B1F70(void) {
 
 // [0x007B1F90] sub_007B1F90 (10 bytes)
 namespace lift_007B1F90 {
-// @name sub_007B1F90
+// @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 namespace lift_007AE0A0 {
-// @name sub_007AE0A0
+// @name call_thunk_detachAndRelease
 // @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
@@ -97,10 +98,10 @@ extern void fn_007B1F90(void) {
 
 // [0x007B2080] sub_007B2080 (10 bytes)
 namespace lift_007B2080 {
-// @name sub_007B2080
+// @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 namespace lift_007AE0A0 {
-// @name sub_007AE0A0
+// @name call_thunk_detachAndRelease
 // @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
@@ -117,7 +118,7 @@ extern void fn_007B2080(void) {
 
 // [0x007B2310]
 namespace lift_007B2310 {
-// @name sub_007B2310
+// @name returnThisIfArgEquals2
 // @summary Returns ecx when the first stack argument equals 2, otherwise 0; callee pops 8 bytes of arguments.
 uint32_t sub_007B2310(uint32_t ecx_in, uint32_t arg0, uint32_t /*arg1*/) {
     return (arg0 - 2u) == 0u ? ecx_in : 0u;
@@ -152,7 +153,7 @@ DWORD fn_007B1F40(DWORD ecx_in, DWORD arg0, DWORD arg1) {
 namespace lift_007BADD0 {
 extern uint8_t mem_007BADF0[];
 
-// @name sub_007BADD0
+// @name initCallbackFields
 // @summary Sets fields at +0x18C and +0x194 to 0x007BADF0 and returns 1.
 // @field Unknown +0x18C uint32_t field_0x18C
 // @field Unknown +0x194 uint32_t field_0x194

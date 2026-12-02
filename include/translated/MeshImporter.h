@@ -8,13 +8,31 @@
 // Recovered field layout for MeshImporter:
 namespace lifted_layout {
 struct MeshImporter_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x00746020) // CONFLICT: multiple definitions at +0x4
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x006E8A20) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x006D3660) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x006D3690) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x006E8A20) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0071CE40, 0x00746020) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    materialResolver  (evidence: 0x00746180) // CONFLICT: multiple definitions at +0x4
+    // +0xC   int32_t                  field_0x0C  (evidence: 0x006FD740) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0C  (evidence: 0x0071CE40) // CONFLICT: multiple definitions at +0xC
+    // +0x10  DynamicArray             field_0x10  (evidence: 0x006FDE80)
+    // +0x28  int32_t                  defaultCount  (evidence: 0x006D7990)
+    // +0x34  DynamicArray             dynArray  (evidence: 0x006D3660) // CONFLICT: multiple definitions at +0x34
+    // +0x34  int32_t                  elemCount  (evidence: 0x006E90D0) // CONFLICT: multiple definitions at +0x34
+    // +0x34  DynamicArray             field_0x34  (evidence: 0x006D3690) // CONFLICT: multiple definitions at +0x34
+    // +0x34  int32_t                  field_0x34  (evidence: 0x006D3630) // CONFLICT: multiple definitions at +0x34
+    // +0x3C  void*                    field_0x3c  (evidence: 0x00747580)
+    // +0x40  uint8_t                  field_0x40  (evidence: 0x00747580)
+    // +0x44  void**                   elemData  (evidence: 0x006E90D0) // CONFLICT: multiple definitions at +0x44
+    // +0x44  const char*              field_0x44  (evidence: 0x00747580) // CONFLICT: multiple definitions at +0x44
     // +0xAC  uint8_t                  field_0xAC  (evidence: 0x00746180)
     // +0xAD  uint8_t                  field_0xAD  (evidence: 0x00746180)
     // +0xB4  uint8_t                  useSmoothingGroups  (evidence: 0x00746180)
     // +0xB5  uint8_t                  skipScale  (evidence: 0x00746180)
-    // +0xC8  double                   scale  (evidence: 0x00746180)
+    // +0xBC  uint32_t*                field_0xbc  (evidence: 0x007475B0)
+    // +0xC8  double                   field_0xc8  (evidence: 0x007475B0) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  double                   scale  (evidence: 0x00746180) // CONFLICT: multiple definitions at +0xC8
     // +0xDC  uint32_t                 field_0xDC  (evidence: 0x00746020)
     // +0xF0  void**                   field_0xF0  (evidence: 0x00746020)
     // +0x108 int32_t*                 field_0x108  (evidence: 0x00746020)

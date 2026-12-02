@@ -10,15 +10,23 @@
 // Recovered field layout for UtilityGraphics::SpiralArrow:
 namespace lifted_layout {
 struct UtilityGraphics_SpiralArrow_Fields {
-    // +0x14  void*                    glu_quadric  (evidence: 0x00539940)
+    // +0x0   uint32_t                 vtable  (evidence: 0x0053A4B0)
+    // +0x14  void*                    glu_quadric  (evidence: 0x00539940) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    quadric  (evidence: 0x0053A4B0) // CONFLICT: multiple definitions at +0x14
     // +0x18  int32_t                  vertex_count  (evidence: 0x00539940)
     // +0x1C  float                    arrow_height  (evidence: 0x00539940)
     // +0x20  float                    arrow_radius  (evidence: 0x00539940)
     // +0x24  float                    angle_rad  (evidence: 0x00539940)
-    // +0x28  float                    axis_x  (evidence: 0x00539940)
-    // +0x2C  float                    axis_y  (evidence: 0x00539940)
-    // +0x30  float                    axis_z  (evidence: 0x00539940)
-    // +0x38  float*                   vertices_begin  (evidence: 0x00539940)
-    // +0x3C  float*                   vertices_end  (evidence: 0x00539940)
+    // +0x28  float                    axis_x  (evidence: 0x00539940) // CONFLICT: multiple definitions at +0x28
+    // +0x28  float                    field_0x28  (evidence: 0x0053A4B0) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  float                    axis_y  (evidence: 0x00539940) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  float                    field_0x2c  (evidence: 0x0053A4B0) // CONFLICT: multiple definitions at +0x2C
+    // +0x30  float                    axis_z  (evidence: 0x00539940) // CONFLICT: multiple definitions at +0x30
+    // +0x30  float                    field_0x30  (evidence: 0x0053A4B0) // CONFLICT: multiple definitions at +0x30
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x0053A4B0) // CONFLICT: multiple definitions at +0x38
+    // +0x38  float*                   vertices_begin  (evidence: 0x00539940) // CONFLICT: multiple definitions at +0x38
+    // +0x3C  uint32_t                 field_0x3c  (evidence: 0x0053A4B0) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  float*                   vertices_end  (evidence: 0x00539940) // CONFLICT: multiple definitions at +0x3C
+    // +0x40  uint32_t                 field_0x40  (evidence: 0x0053A4B0)
 };
 } // namespace lifted_layout

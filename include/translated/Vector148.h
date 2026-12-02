@@ -8,7 +8,24 @@
 // Recovered field layout for Vector148:
 namespace lifted_layout {
 struct Vector148_Fields {
-    // +0x4   char*                    begin  (evidence: 0x00686B60)
-    // +0x8   char*                    end  (evidence: 0x00686B60)
+    // +0x0   void*                    vtable_00  (evidence: 0x0049BD50)
+    // +0x4   char*                    begin  (evidence: 0x00686B60) // CONFLICT: multiple definitions at +0x4
+    // +0x4   int32_t                  field_0x04  (evidence: 0x00682E20) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 field_0x04  (evidence: 0x00686830) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    vtable_04  (evidence: 0x0049BD50) // CONFLICT: multiple definitions at +0x4
+    // +0x8   char*                    end  (evidence: 0x00686B60) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  field_0x08  (evidence: 0x00682E20) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 field_0x08  (evidence: 0x00686830) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    vtable_08  (evidence: 0x0049BD50) // CONFLICT: multiple definitions at +0x8
+    // +0xC   char[28]                 field_0x0c  (evidence: 0x0049BD50) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 field_0x0c  (evidence: 0x00686830) // CONFLICT: multiple definitions at +0xC
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0049BD50)
+    // +0x2C  char[28]                 field_0x2c  (evidence: 0x0049BD50)
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x0049BD50)
+    // +0x4C  void*                    field_0x4c  (evidence: 0x0049BD50)
+    // +0x50  char[28]                 field_0x50  (evidence: 0x0049BD50)
+    // +0x6C  char[28]                 field_0x6c  (evidence: 0x0049BD50)
+    // +0x88  uint32_t                 field_0x88  (evidence: 0x0049BD50)
+    // +0x8C  uint32_t                 field_0x8c  (evidence: 0x0049BD50)
 };
 } // namespace lifted_layout

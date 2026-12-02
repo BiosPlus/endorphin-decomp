@@ -10,10 +10,12 @@
 // Recovered field layout for GWCPropInPlaceEdit:
 namespace lifted_layout {
 struct GWCPropInPlaceEdit_Fields {
+    // +0x20  HWND                     field_0x20  (evidence: 0x00407850) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    field_0x20  (evidence: 0x006B7AC0) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     hostWnd  (evidence: 0x006B7A30) // CONFLICT: multiple definitions at +0x20
-    // +0x20  HWND                     hwnd  (evidence: 0x006B76D0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hwnd  (evidence: 0x006B76D0, 0x006B7A30) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    m_hWnd  (evidence: 0x006B0D30, 0x006B0F60, 0x006B6CF0, 0x006B7460) // CONFLICT: multiple definitions at +0x20
+    // +0x38  HWND                     altHwnd  (evidence: 0x006B7A30)
     // +0x54  void*                    field_0x54  (evidence: 0x006B0F60, 0x006B6CF0) // CONFLICT: multiple definitions at +0x54
     // +0x54  void*                    view  (evidence: 0x006B76D0) // CONFLICT: multiple definitions at +0x54
     // +0x58  void*                    field_0x58  (evidence: 0x006B0F60)

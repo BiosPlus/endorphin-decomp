@@ -8,6 +8,8 @@
 // Recovered field layout for MenuManager:
 namespace lifted_layout {
 struct MenuManager_Fields {
+    // +0x8   uint8_t*                 entriesBegin  (evidence: 0x00427EA0)
+    // +0xC   uint8_t*                 entriesEnd  (evidence: 0x00427EA0)
     // +0x20  void*                    hWnd  (evidence: 0x00439FD0)
     // +0x60  uint32_t                 hAccel  (evidence: 0x00439FD0)
     // +0xE4  void*                    keyBindingMap  (evidence: 0x004385D0) // CONFLICT: multiple definitions at +0xE4

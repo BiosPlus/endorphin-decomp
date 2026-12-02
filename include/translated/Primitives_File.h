@@ -10,12 +10,19 @@
 // Recovered field layout for Primitives::File:
 namespace lifted_layout {
 struct Primitives_File_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x0053CAA0)
-    // +0x14  uint32_t                 vtable_secondary  (evidence: 0x0053CAA0)
+    // +0x0   uint32_t                 vtable  (evidence: 0x0053CAA0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x0054FBB0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtbl0  (evidence: 0x0053BCA0) // CONFLICT: multiple definitions at +0x0
+    // +0x14  uint32_t                 vtable_secondary  (evidence: 0x0053CAA0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 vtbl1  (evidence: 0x0053BCA0) // CONFLICT: multiple definitions at +0x14
     // +0x1C  uint32_t                 flags  (evidence: 0x0053DB40)
     // +0x20  void*                    field_0x20  (evidence: 0x0053BD50)
-    // +0x3C  uint8_t                  field_0x3C  (evidence: 0x0053BD50, 0x0053CAA0, 0x0053DB40)
-    // +0x86C uint32_t                 field_0x86C  (evidence: 0x0053BD10, 0x0053BD50, 0x0053CAA0, 0x0053DB40)
+    // +0x3C  uint8_t                  field_0x3C  (evidence: 0x0053BD50, 0x0053CAA0, 0x0053DB40) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  uint8_t                  subObject  (evidence: 0x0053BCA0) // CONFLICT: multiple definitions at +0x3C
+    // +0x804 std::string              field_0x804  (evidence: 0x0054FBB0)
+    // +0x820 void*                    field_0x820  (evidence: 0x0054FBB0)
+    // +0x86C uint32_t                 field_0x86C  (evidence: 0x0053BD10, 0x0053BD50, 0x0053CAA0, 0x0053DB40) // CONFLICT: multiple definitions at +0x86C
+    // +0x86C uint8_t                  initArg  (evidence: 0x0053BCA0) // CONFLICT: multiple definitions at +0x86C
     // +0x870 uint32_t                 field_0x870  (evidence: 0x0053BD10, 0x0053CAA0)
     // +0x874 uint32_t                 field_0x874  (evidence: 0x0053BD10, 0x0053CAA0)
     // +0x878 uint32_t                 field_0x878  (evidence: 0x0053BD10, 0x0053CAA0)

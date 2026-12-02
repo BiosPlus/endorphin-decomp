@@ -9,12 +9,28 @@
 namespace lifted_layout {
 struct ContactGroupProcessor_Fields {
     // +0x0   uint32_t                 flags  (evidence: 0x007DFC20)
-    // +0x8   void*                    context  (evidence: 0x007DF800)
-    // +0x14  int32_t**                activeCells  (evidence: 0x007DFC20)
-    // +0x1C  int32_t                  activeCellCount  (evidence: 0x007DFC20)
-    // +0x2C  uint8_t*                 entries  (evidence: 0x007DF800)
-    // +0x34  int32_t                  entryCount  (evidence: 0x007DF800)
-    // +0x44  int32_t                  field_0x44  (evidence: 0x007DFC20)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x007DEF80)
+    // +0x8   void*                    context  (evidence: 0x007DF800) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x007DEF80) // CONFLICT: multiple definitions at +0x8
+    // +0xC   int32_t                  count  (evidence: 0x007DD130) // CONFLICT: multiple definitions at +0xC
+    // +0xC   int32_t                  field_0x0C  (evidence: 0x007DEF80) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint8_t*                 entries  (evidence: 0x007DD130)
+    // +0x14  int32_t**                activeCells  (evidence: 0x007DFC20) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x007DEF80) // CONFLICT: multiple definitions at +0x14
+    // +0x1C  int32_t                  activeCellCount  (evidence: 0x007DFC20) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  int32_t                  field_0x1C  (evidence: 0x007DEF80) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x007DEF80)
+    // +0x24  int32_t                  field_0x24  (evidence: 0x007DEF80)
+    // +0x28  int32_t                  field_0x28  (evidence: 0x007DEF80)
+    // +0x2C  uint8_t*                 entries  (evidence: 0x007DF800) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint32_t                 field_0x2C  (evidence: 0x007DEF80) // CONFLICT: multiple definitions at +0x2C
+    // +0x30  int32_t                  field_0x30  (evidence: 0x007DEF80)
+    // +0x34  int32_t                  entryCount  (evidence: 0x007DF800) // CONFLICT: multiple definitions at +0x34
+    // +0x34  int32_t                  field_0x34  (evidence: 0x007DEF80) // CONFLICT: multiple definitions at +0x34
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x007DEF80)
+    // +0x3C  int32_t                  field_0x3C  (evidence: 0x007DEF80)
+    // +0x40  int32_t                  field_0x40  (evidence: 0x007DEF80)
+    // +0x44  int32_t                  field_0x44  (evidence: 0x007DEF80, 0x007DFC20)
     // +0x48  int32_t                  field_0x48  (evidence: 0x007DFC20) // CONFLICT: multiple definitions at +0x48
     // +0x48  int32_t                  pairIndex  (evidence: 0x007DF800) // CONFLICT: multiple definitions at +0x48
     // +0x4C  int32_t                  field_0x4c  (evidence: 0x007DFC20) // CONFLICT: multiple definitions at +0x4C

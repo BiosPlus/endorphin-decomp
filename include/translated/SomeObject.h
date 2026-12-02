@@ -12,7 +12,8 @@ struct SomeObject_Fields {
     // +0x0   void*                    vtable  (evidence: 0x004468D0) // CONFLICT: multiple definitions at +0x0
     // +0x4   int32_t                  id  (evidence: 0x00569A40) // CONFLICT: multiple definitions at +0x4
     // +0x4   std_vector_string        strings_04  (evidence: 0x0046AC80) // CONFLICT: multiple definitions at +0x4
-    // +0x8   std::string              name  (evidence: 0x00569A40, 0x00569DF0, 0x00569E60)
+    // +0x8   void*                    end  (evidence: 0x00569830) // CONFLICT: multiple definitions at +0x8
+    // +0x8   std::string              name  (evidence: 0x00569A40, 0x00569DF0, 0x00569E60) // CONFLICT: multiple definitions at +0x8
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00713D10)
     // +0x14  OwnedPointerRange        range_14  (evidence: 0x0046AC80)
     // +0x24  field_0x24               intVector  (evidence: 0x00569A40) // CONFLICT: multiple definitions at +0x24

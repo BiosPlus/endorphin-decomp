@@ -9,8 +9,14 @@
 namespace lifted_layout {
 struct Class_00406640_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x00406640)
+    // +0x38  std::vector<std::string> field_0x38  (evidence: 0x00402B60)
+    // +0x50  std::string              field_0x50  (evidence: 0x00402B60)
     // +0x74  uint8_t                  field_0x74  (evidence: 0x00406640)
+    // +0x8C  std::string              field_0x8c  (evidence: 0x00402B60)
+    // +0xBC  std::string              field_0xbc  (evidence: 0x00402B60)
     // +0xC8  uint8_t                  field_0xc8  (evidence: 0x00406640)
+    // +0xD8  std::string              field_0xd8  (evidence: 0x00402B60)
+    // +0xF4  std::string              field_0xf4  (evidence: 0x00402B60)
     // +0x11C uint8_t                  field_0x11c  (evidence: 0x00406640)
     // +0x170 uint8_t                  field_0x170  (evidence: 0x00406640)
     // +0x1C4 uint8_t                  field_0x1c4  (evidence: 0x00406640)

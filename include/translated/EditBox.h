@@ -10,6 +10,8 @@
 // Recovered field layout for EditBox:
 namespace lifted_layout {
 struct EditBox_Fields {
-    // +0x20  void*                    m_hWnd  (evidence: 0x004154A0)
+    // +0x20  HWND                     field_0x20  (evidence: 0x00415430) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    m_hWnd  (evidence: 0x004154A0) // CONFLICT: multiple definitions at +0x20
+    // +0x38  HWND                     field_0x38  (evidence: 0x00415430)
 };
 } // namespace lifted_layout

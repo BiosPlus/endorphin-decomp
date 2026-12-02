@@ -8,7 +8,14 @@
 // Recovered field layout for Properties::PointainerVectorType:
 namespace lifted_layout {
 struct Properties_PointainerVectorType_Fields {
+    // +0x0   uint32_t                 vtable  (evidence: 0x0049B400)
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0049EDF0, 0x004B52F0, 0x0050B780, 0x0050B8C0, 0x00517820, 0x00527DD0, 0x0060AF60)
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x0049EDF0, 0x004B52F0, 0x0050B780, 0x0050B8C0, 0x00517820, 0x00527DD0, 0x0060AF60)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0049B400, 0x0049EDF0, 0x004B52F0, 0x0050B780, 0x0050B8C0, 0x00517820, 0x00527DD0, 0x0060AF60)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0049B400)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0049B400)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0049B400)
+    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x0049B400)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x0049B400)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x0049B400)
 };
 } // namespace lifted_layout

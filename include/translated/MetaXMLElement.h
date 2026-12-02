@@ -10,8 +10,23 @@
 // Recovered field layout for MetaXMLElement:
 namespace lifted_layout {
 struct MetaXMLElement_Fields {
-    // +0x10  std::string              field_0x10  (evidence: 0x0068BA70)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00687BF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x00687B40) // CONFLICT: multiple definitions at +0x0
+    // +0x4   std::uint8_t*            begin  (evidence: 0x00689270) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00687BF0, 0x00689C40, 0x0068AB70, 0x0068ACB0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x00687B40) // CONFLICT: multiple definitions at +0x4
+    // +0x8   std::uint8_t*            end  (evidence: 0x00689270) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  field_0x08  (evidence: 0x00687BF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   std::string              field_0x08  (evidence: 0x00687B40) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00689C40) // CONFLICT: multiple definitions at +0x8
+    // +0xC   std::uint8_t*            capEnd  (evidence: 0x00689270) // CONFLICT: multiple definitions at +0xC
+    // +0xC   int32_t                  field_0x0c  (evidence: 0x00687BF0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  std::string              field_0x10  (evidence: 0x00687BF0, 0x0068BA70) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t                  field_0x10  (evidence: 0x0068ACB0) // CONFLICT: multiple definitions at +0x10
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x0068B7F0)
     // +0x4C  uint32_t                 field_0x4c  (evidence: 0x0068BA70)
     // +0x94  std::string              field_0x94  (evidence: 0x0068BA70)
+    // +0x130 uint8_t                  field_0x130  (evidence: 0x0068ACB0)
+    // +0x140 uint8_t                  field_0x140  (evidence: 0x0068AB70)
 };
 } // namespace lifted_layout

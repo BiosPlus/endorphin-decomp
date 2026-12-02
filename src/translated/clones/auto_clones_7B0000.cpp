@@ -18,16 +18,16 @@ void fn_007B1E80() {
 
 // [0x007B1F60] sub_007B1F60 (10 bytes)
 namespace lift_007B1F60 {
-// @name sub_007B1F60
+// @name detachAndReleaseAtExit
 // @summary Auto-lifted identical-shape clone of 0x00704BE0 (sub_00704BE0).
 namespace lift_00704BE0 {
-// @name sub_00704BE0
+// @name detachAndReleaseAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_007B1F70(void);
 extern void ext_007B1F80(void);
 
-// @name sub_007AE0F0
+// @name detachAndReleaseAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_007B1F60(void) {
     ext_007B1F70();

@@ -10,6 +10,7 @@
 // Recovered field layout for NMData::InertialBodyData:
 namespace lifted_layout {
 struct NMData_InertialBodyData_Fields {
+    // +0x0   DWORD                    field_0x00  (evidence: 0x005CF420)
     // +0x20  uint8_t                  field_0x20  (evidence: 0x005CE7A0)
     // +0xAC  void*                    field_0xac  (evidence: 0x005CE7A0)
 };

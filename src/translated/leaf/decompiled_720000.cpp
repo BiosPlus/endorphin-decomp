@@ -46,8 +46,7 @@ bool fn_00724FA0(void* self) {
 
 // [0x00724FB0]
 namespace lift_00724FB0 {
-// @name Unknown::DecrementClampZero
-// @class Unknown
+// @name DecrementClampZero
 // @summary Returns max(0, this->field_0x194 - 1) as a signed 32-bit value.
 // @field Unknown +0x194 int32_t field_0x194
 
@@ -61,8 +60,7 @@ uint32_t fn_00724FB0(uint8_t* ecx) {
 
 // [0x0072CEB0]
 namespace lift_0072CEB0 {
-// @name Unknown::SetArray1B8Element
-// @class Unknown
+// @name SetArray1B8Element
 // @summary Stores a 32-bit value into slot [index] of a 6-entry int array at this+0x1B8; out-of-range indices are ignored.
 // @field Unknown +0x1B8 int32_t field_0x1B8 (int32_t[6] array, indexed 0..5)
 
@@ -77,8 +75,8 @@ void Unknown_SetArray1B8Element(uint8_t* self, int32_t index, int32_t value) {
 
 // [0x007266A0]
 namespace lift_007266A0 {
-// @name Unknown::ForwardSubObject0x250Value
-// @class Unknown
+// @name FbxImporter::ForwardSubObject0x250Value
+// @class FbxImporter
 // @summary Reads the pointer-sized value at this+0x250; if non-zero, tail-forwards to fn_006BC380 with that value as self, otherwise returns 0.
 // @field Unknown +0x250 int32_t field_0x250
 
@@ -95,8 +93,8 @@ extern int32_t __fastcall fn_007266A0(void* self) {
 
 // [0x0072CED0]
 namespace lift_0072CED0 {
-// @name Unknown::GetArrayEntry1B8
-// @class Unknown
+// @name SceneWriter::GetArrayEntry1B8
+// @class SceneWriter
 // @summary Returns entry idx (0..5) of the int32 array at this+0x1B8, or 0 if idx is out of range.
 // @field Unknown +0x1B8 int32_t[6] field_0x1B8
 
@@ -110,8 +108,7 @@ int32_t Unknown_GetArrayEntry1B8(const uint8_t* self, int32_t idx) {
 
 // [0x0072CEF0] sub_0072CEF0 (32 bytes)
 namespace lift_0072CEF0 {
-// @name Unknown::SetArray1A9Element
-// @class Unknown
+// @name SetArray1A9Element
 // @summary Stores a byte into slot [index] of a 13-entry byte array at this+0x1A9; out-of-range indices are ignored.
 // @field Unknown +0x1A9 uint8_t field_0x1A9 (uint8_t[13] array, indexed 0..12)
 void fn_0072CEF0(uint8_t* self, int32_t index, uint8_t value) {
@@ -124,8 +121,7 @@ void fn_0072CEF0(uint8_t* self, int32_t index, uint8_t value) {
 
 // [0x0072CF10] sub_0072CF10 (32 bytes)
 namespace lift_0072CF10 {
-// @name Unknown::GetByte1A9Checked
-// @class Unknown
+// @name GetByte1A9Checked
 // @summary Returns byte at this+0x1A9+index for index in [0,13); returns 0 for out-of-range index.
 // @field Unknown +0x1A9 uint8_t[13] byte1A9Array
 extern uint8_t __fastcall fn_0072CF10(void* self, int edx_unused, int index) {
@@ -169,7 +165,8 @@ void sub_00725E10(uint8_t* buf, const uint8_t* end) {
 
 // [0x0072B180] sub_0072B180 (48 bytes)
 namespace lift_0072B180 {
-// @name getPackedStateBits
+// @name FbxImporter::scalarDeletingDtor
+// @class FbxImporter
 // @summary Returns (ptr != 0 ? 4 : 3) shifted by 12 or 14 depending on the second field's value (0x40 / 0x80), else 0.
 // @field field_0x00 DWORD
 // @field field_0x04 DWORD
@@ -194,8 +191,7 @@ namespace lift_0072B220 {
 // Called cdecl with one 4-byte argument (12); returns allocated pointer in eax.
 extern void* ext_006A5C62(unsigned int size);
 
-// @name Unknown::allocZeroedBlock12
-// @class Unknown
+// @name allocZeroedBlock12
 // @summary Allocates a 12-byte zeroed block, stores its pointer at [this+0x00] (null on failure), and returns this.
 // @field Unknown +0x00 void* field_0x00
 void* fn_0072B220(void* self) {
@@ -212,8 +208,7 @@ void* fn_0072B220(void* self) {
 namespace lift_0072B250 {
 extern void ext_006A5C5C(void* arg);
 
-// @name Unknown::releaseOwnedHandle
-// @class Unknown
+// @name releaseOwnedHandle
 // @summary Releases the handle at +0x08 of the object referenced by *this, clears that slot, then releases the object itself.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x08 void* field_0x08
@@ -230,8 +225,7 @@ void fn_0072B250(void* self) {
 
 // [0x0072BC70] sub_0072BC70 (48 bytes)
 namespace lift_0072BC70 {
-// @name Unknown::getIndexedDword
-// @class Unknown
+// @name getIndexedDword
 // @summary Returns the uint32 at index from the array at +0x160, or 0 if index is negative or >= count at +0x150.
 // @field Unknown +0x150 int32_t field_0x150
 // @field Unknown +0x160 uint32_t* field_0x160
@@ -250,8 +244,7 @@ namespace lift_0072BDD0 {
 // Known callee 0x0072BC70: Unknown::getIndexedDword (Returns the uint32 at index from the array at +0x160, or 0 if index is negative or >= count at +0x150.)
 extern uint32_t __thiscall ext_0072BC70(void* self, int32_t index);
 
-// @name Unknown::getIndexedDwordOffset50
-// @class Unknown
+// @name getIndexedDwordOffset50
 // @summary Fetches the indexed dword via ext_0072BC70; if it is non-zero returns it plus 0x50, otherwise returns the constant 0xB60020.
 uint32_t fn_0072BDD0(void* self, int32_t index) {
     const uint32_t value = ext_0072BC70(self, index);
@@ -269,8 +262,7 @@ extern uint32_t __thiscall ext_0072BC70(void* self, int32_t index);
 // Known callee 0x006E7460: sub_006E7460 (thiscall getter, returns int32 at +0x0).
 extern int32_t __thiscall ext_006E7460(void* self);
 
-// @name Unknown::getIndexedDwordOrDefault
-// @class Unknown
+// @name getIndexedDwordOrDefault
 // @summary Looks up the dword at index via getIndexedDword; if it is 0, substitutes the global object at 0x00B600B8, then returns the int32 read by sub_006E7460 from that object.
 // (No fields accessed directly in this function; field offsets belong to the callees.)
 int32_t __thiscall fn_0072BDB0(void* self, int32_t index) {
@@ -360,8 +352,7 @@ inline void* vtable_entry(void* obj, size_t index) {
     return vtable[index];
 }
 
-// @name Unknown::ForwardVtableCallsToChild
-// @class Unknown
+// @name ForwardVtableCallsToChild
 // @summary Calls vslot+0x24 on the child at this+0x10 (result t), then vslot+0x14 with (a1, 0x10) returning its result r, then vslot+0x28 with t; returns r.
 // @field Unknown +0x10 void* field_0x10
 uint32_t fn_00725300(void* self, uint32_t a1) {
@@ -393,8 +384,8 @@ extern void* ext_0072B180(void* self);
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 extern void* ext_006A5C62(void* arg);
 
-// @name Unknown::ReplaceSubobjectValue
-// @class Unknown
+// @name FbxImporter::ReplaceSubobjectValue
+// @class FbxImporter
 // @summary Releases the old word at subobject+0x08 via MFC80 ord_764, stores the argument at subobject+0x04, runs sub_0072B180 on the subobject, and stores any non-null result (passed through MFC80 ord_762) back at subobject+0x08.
 // @field Unknown +0x00 void* field_0x00 (pointer to subobject; dereferenced to reach +0x04/+0x08)
 // @field Unknown +0x04 DWORD field_0x04 (subobject field; receives stack argument)
@@ -417,8 +408,7 @@ void fn_0072B1E0(void* self, DWORD value) {
 namespace lift_0072DA80 {
 extern void ext_006B9D70(void* self);
 
-// @name Unknown::CleanupSubobjects
-// @class Unknown
+// @name CleanupSubobjects
 // @summary Invokes ext_006B9D70 on the subobjects at this+0x50 and this+0x04 (member cleanup), in that order.
 // @field Unknown +0x04 void field_0x04
 // @field Unknown +0x50 void field_0x50
@@ -451,8 +441,7 @@ struct Unknown;
 
 extern Unknown* ext_006B9960(Unknown* ecx);
 
-// @name Unknown::InitSubobjects
-// @class Unknown
+// @name InitSubobjects
 // @summary Calls ext_006B9960 on six embedded subobjects (+0x00, +0x4C, +0x98, +0xE4, +0x130, +0x17C), then zeroes the dword at +0x1C8.
 // @field Unknown +0x00 Unknown field_0x00
 // @field Unknown +0x4C Unknown field_0x4C
@@ -475,8 +464,8 @@ void fn_0072B130(void* self) {
 
 // [0x00724E30]
 namespace lift_00724E30 {
-// @name Unknown::CopyStridedQuadFromSubobject
-// @class Unknown
+// @name FbxWriter::CopyStridedQuadFromSubobject
+// @class FbxWriter
 // @summary Fetches a 160-byte block from this->field_0x10 via vtable slot 5, then copies four unaligned dwords (at +0x26, +0x2A, +0x2E, +0x32) into the caller's 16-byte output.
 // @field Unknown +0x10 void* field_0x10
 
@@ -527,7 +516,7 @@ int32_t fn_007266C0(void* self, uint32_t key) {
 
 // [0x00728570]
 namespace lift_00728570 {
-// @name sub_00728570
+// @name call_getField_0x0
 // @summary Iterates field_0xee4 times calling vtable +0x3c on field_0x10 with 0xaad0b8 when preconditions hold
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -611,7 +600,7 @@ namespace lift_0072C0B0 {
 extern void* ext_006A5C62(uint32_t size);
 extern void ext_00782D00(void* self, uint32_t arg);
 
-// @name sub_0072C0B0_ctor
+// @name initWrapperWithAllocator
 // @summary Initializes field_0x04 with arg0, allocates a 0x14-byte object via ext_006A5C62, initializes it with ext_00782D00, stores it at field_0x00, and returns self.
 // @field Self +0x00 void* field_0x00
 // @field Self +0x04 uint32_t field_0x04
@@ -632,6 +621,7 @@ void* __thiscall fn_0072C0B0(void* self, uint32_t arg0) {
 // [0x0072B280]
 namespace lift_0072B280 {
 // @name ConstructEmbeddedBufferAndSetVtable
+// @class Class_0073xxxx
 // @summary Runs fn_006D7880 on this with arg1, then writes the vtable pointer 0x00996810 at +0x00 and returns this.
 
 extern void* __thiscall ext_006D7880(void* self, uint32_t arg1);
@@ -646,6 +636,7 @@ extern void* __thiscall fn_0072B280(void* self, uint32_t arg1) {
 // [0x007267D0]
 namespace lift_007267D0 {
 // @name clearIndexedEntryField
+// @class FbxImporter
 // @summary Finds a sub-object by key in field_0x250, validates an index against its count, and clears offset +0x1C of the indexed item.
 // @field Self +0x250 void* field_0x250
 
@@ -683,7 +674,7 @@ extern bool __thiscall fn_007267D0(void* self, uint32_t key, int32_t index) {
 
 // [0x0072B2F0] sub_0072B2F0 (25 bytes)
 namespace lift_0072B2F0 {
-// @name sub_0072B2F0
+// @name ConstructEmbeddedBufferAndSetVtable
 // @summary Auto-lifted identical-shape clone of 0x0072B280 (ConstructEmbeddedBufferAndSetVtable).
 namespace lift_0072B280 {
 // @name ConstructEmbeddedBufferAndSetVtable
@@ -701,17 +692,17 @@ extern void* __thiscall fn_0072B2F0(void* self, uint32_t arg1) {
 
 // [0x0072CB00] sub_0072CB00 (32 bytes)
 namespace lift_0072CB00 {
-// @name sub_0072CB00
+// @name AssetExporter::CallArgWithSubObjectAddr0x10
 // @summary Auto-lifted identical-shape clone of 0x00702F60 (sub_00702F60).
 namespace lift_00702F60 {
-// @name sub_00702F60
+// @name AssetExporter::CallArgWithSubObjectAddr0x10
 // @summary Auto-lifted identical-shape clone of 0x0071B020 (Unknown::CallArgWithSubObjectAddr0x10).
 namespace lift_0071B020 {
 // Known callee 0x006D2390: ForwardArgToCalleeReturnThis (Forwards its single stack argument to sub_007873F0 with the same this pointer, then returns this.)
 extern void* ext_006B9D20(void* self, uint32_t arg1);
 
-// @name Unknown::CallArgWithSubObjectAddr0x10
-// @class Unknown
+// @name AssetExporter::CallArgWithSubObjectAddr0x10
+// @class AssetExporter
 // @summary Calls 0x006D2390 with arg as this and (self + 0x10) as its stack argument, then returns arg.
 // @field Unknown +0x10 BYTE field_0x10
 void* fn_0072CB00(void* self, void* arg) {
@@ -730,7 +721,6 @@ namespace lift_007299C0 {
 extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
 
 // @name FillStride32SlotsWithOne
-// @class Unknown
 // @summary For count = self->field_0x28 entries, takes base = self->field_0x38 and walks it in 0x20-byte steps; for each entry writes the double 1.0 into the 8 bytes at entry+0x18 (via ext_006D23F0(entry, 3)).
 // @field Unknown +0x28 int32_t field_0x28
 // @field Unknown +0x38 uint32_t field_0x38
@@ -758,8 +748,8 @@ extern void ext_006A5C5C(void* arg);
 // Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
 extern void ext_006B9D70(void* thisptr);
 
-// @name Unknown::resetAndReleaseSubobject
-// @class Unknown
+// @name AssetExporter::resetAndReleaseSubobject
+// @class AssetExporter
 // @summary If +0x10 is non-null, passes it to ext_006A5C5C; clears the byte at +0x64; then calls ext_006B9D70 on the embedded subobject at +0x18 (thiscall). SEH frame from the original is dropped.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x18 subobject field_0x18
@@ -785,8 +775,8 @@ extern int32_t ext_006B99C0(void* self);
 // Known callee 0x006D23F0: Unknown::GetAddressAt8 (Returns this + 8 * index; thiscall, one stack argument.)
 extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
 
-// @name Unknown::initMatchingEntryDoubles
-// @class Unknown
+// @name Scene3ds::initMatchingEntryDoubles
+// @class Scene3ds
 // @summary If the self array has matching entries, takes the first match's object and writes double 1.0 into the 8-byte element at index 3 of each 0x20-byte stride of its array.
 // @field Unknown +0x08 int32_t count
 // @field Unknown +0x18 uint32_t arrayBase
@@ -979,8 +969,7 @@ double fn_00722C20(double a, double b, double c) {
 
 // [0x0072AF80]
 namespace lift_0072AF80 {
-// @name Unknown::InitSixSubObjects
-// @class Unknown
+// @name InitSixSubObjects
 // @summary Initializes six embedded 0x4c-byte sub-objects via ext_006B9D10, clears field_0x1c8, and returns this.
 // @field Unknown +0x00 uint8_t[0x4c] field_0x00
 // @field Unknown +0x4c uint8_t[0x4c] field_0x4c
@@ -1006,7 +995,7 @@ void* __thiscall fn_0072AF80(void* self) {
 
 // [0x0072B010]
 namespace lift_0072B010 {
-// @name sub_0072B010
+// @name call_thunk_detachAndRelease
 // @summary Destroys six 0x4c-byte sub-objects in reverse order via ext_006B9D70.
 // @field sub_0072B010 +0x00 void* field_0x00
 // @field sub_0072B010 +0x4c void* field_0x4c
@@ -1080,8 +1069,8 @@ extern void ext_006D2250(void* self);
 // Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
 extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
 
-// @name Unknown::resetArraysAndAppend_00724610
-// @class Unknown
+// @name FbxWriter::resetArraysAndAppend_00724610
+// @class FbxWriter
 // @summary Resets the arrays at +0x194 and +0x1ac, then appends the vtable-slot 0x24 result of the object at +0x10 to the first array and the dword at +0x04 to the second.
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x10 void* sourceObject
@@ -1113,8 +1102,8 @@ BOOLEAN fn_00724610(void* self) {
 
 // [0x00728370]
 namespace lift_00728370 {
-// @name Unknown::forwardStringOrDefault_00728370
-// @class Unknown
+// @name FbxWriter::forwardStringOrDefault_00728370
+// @class FbxWriter
 // @summary If arg1 is zero, calls ext_006E7410 with (0xa, 0xaad070) on self+0xef0 and returns 0; otherwise, if the flag at +0x15 is set, forwards (arg1, arg2) to the vtable slot 7 method of the object at +0x10 and returns 1.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -1148,8 +1137,8 @@ void __thiscall ext_006B9D70(void* self, void* a1, void* a2, int32_t a3);
 // Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (If the argument's type tag check passes, copies its getter values into this object's allocator; otherwise calls sub_006B9920 on this. Returns this.)
 void* __thiscall ext_006B9E60(void* self, void* arg);
 
-// @name Unknown::guardedConditionalCopy_0072C060
-// @class Unknown
+// @name AssetExporter::guardedConditionalCopy_0072C060
+// @class AssetExporter
 // @summary Runs conditionalAllocAndCopy on the subobject at +0x18 with the argument's address, then runs the cleanup thunk on a stack-resident guard object.
 // @field Unknown +0x18 uint8_t field_0x18
 void __thiscall fn_0072C060(uint8_t* self, void* arg) {
@@ -1166,8 +1155,8 @@ namespace lift_0072DBE0 {
 // Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (If the argument's type tag check passes, copies its getter values into this object's allocator; otherwise calls sub_006B9920 on this. Returns this.)
 extern void* __thiscall ext_006B9E60(void* self, void* arg);
 
-// @name Unknown::conditionalCopyPairs_0072DBE0
-// @class Unknown
+// @name FBXIO::conditionalCopyPairs_0072DBE0
+// @class FBXIO
 // @summary If the flag byte at +0x108 is set, runs ext_006B9E60 on two sub-objects and copies two 8-byte pairs into the caller's out-buffers; returns the flag.
 // @field Unknown +0x108 uint8_t flag
 // @field Unknown +0x10c uint8_t field_0x10c (only its address is passed to ext_006B9E60)
@@ -1201,8 +1190,7 @@ extern int32_t ext_006E7460(void* self);
 // Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
 extern void* ext_006E7440(void* self, DWORD index);
 
-// @name Unknown::conditionalRefresh_007283B0
-// @class Unknown
+// @name conditionalRefresh_007283B0
 // @summary If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -1257,8 +1245,8 @@ extern const char mem_00AACF78[];
 // .rdata import slot for MSVCR80!sprintf (0x00925218). Metadata-only reference.
 extern int mem_00925218;
 
-// @name Unknown::formatFieldsAndInit_00725AE0
-// @class Unknown
+// @name FbxWriter::formatFieldsAndInit_00725AE0
+// @class FbxWriter
 // @summary Formats seven dwords at +0x1cc..+0x1e4 with a constant format string into a 24-byte stack buffer, passes it to initAssignCString on the target, and returns the target.
 // @field Unknown +0x1cc uint32_t field_0x1cc
 // @field Unknown +0x1d0 uint32_t field_0x1d0
@@ -1292,8 +1280,8 @@ extern void* __thiscall ext_006E73B0(void* self, DWORD arg1, DWORD arg2);
 // Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
 extern void* __thiscall ext_006B9D10(void* self);
 
-// @name Unknown::ctorInitSubobjects_0072CF30
-// @class Unknown
+// @name FBXIO::ctorInitSubobjects_0072CF30
+// @class FBXIO
 // @summary Constructor-style init: stores arg1 at this+0x04, initializes the sub-object at this+0x08 with (0x00AAD18C, 8), initializes the sub-object at this+0x60, sets the vtable at this+0x00 to 0x00996B1C, and returns this.
 // @field Unknown +0x00 DWORD vtable
 // @field Unknown +0x04 DWORD field_0x04
@@ -1312,8 +1300,8 @@ namespace lift_0072B0A0 {
 // Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (If the argument's type tag check passes, copies its getter values into this object's allocator; otherwise calls sub_006B9920 on this. Returns this.)
 extern void* ext_006B9E60(void* self, void* arg);
 
-// @name Unknown::copyEmbeddedObjects_0072B0A0
-// @class Unknown
+// @name FBXIO::copyEmbeddedObjects_0072B0A0
+// @class FBXIO
 // @summary For each embedded sub-object at +0x00, +0x4C, +0x98, +0xE4, +0x130, +0x17C, calls conditionalAllocAndCopy(this_sub, other_sub); then copies the DWORD at +0x1C8 from other to this. Returns this.
 // @field Unknown +0x00 void* field_0x00 (embedded object; address only, passed as this)
 // @field Unknown +0x4C void* field_0x4c (embedded object; address only, passed as this)
@@ -1344,8 +1332,8 @@ extern const char mem_00aacfb4[];
 // IAT slot for MSVCR80!sprintf in the original binary.
 extern const uint32_t mem_00925218;
 
-// @name Unknown::formatFieldsAndAssign_00725D60
-// @class Unknown
+// @name FbxWriter::formatFieldsAndAssign_00725D60
+// @class FbxWriter
 // @summary Formats seven int fields of this into a 20-byte buffer via sprintf, assigns it to the target object, and returns the target.
 // @field Unknown +0x1cc int32_t field_0x1cc
 // @field Unknown +0x1d0 int32_t field_0x1d0
@@ -1389,8 +1377,7 @@ extern void ext_006B9D70(void* self);
 extern const char mem_00AAD100[];  // "BindPose"
 extern const char mem_00AAD0F4[];  // "RestPose"
 
-// @name Unknown::initPoseName_0072BA60
-// @class Unknown
+// @name initPoseName_0072BA60
 // @summary Builds a pose-name string in a temporary ("BindPose", or "RestPose" when the byte at +0x14C is 'r') and initializes dst from it, then tears the temporary down. Returns dst.
 // @field Unknown +0x14C uint8_t field_0x14c
 extern void* __thiscall fn_0072BA60(void* self, void* dst) {
@@ -1425,8 +1412,7 @@ extern int mem_00B60110;
 extern int mem_00B60114;
 extern int mem_00996834;
 
-// @name Unknown::setVtableAndChain_0072B330
-// @class Unknown
+// @name setVtableAndChain_0072B330
 // @summary Writes vtable 0x00996834 into the object at +0x00, then tail-calls ext_0077FA20 on the same object.
 // @field Unknown +0x00 uint32_t vtable
 void fn_0072B330(void* self) {
@@ -1458,6 +1444,7 @@ extern int32_t __fastcall ext_0070F340(void* self);
 extern void __thiscall ext_0078D420(void* self, int32_t idx1, int32_t idx2, int32_t arg3, int32_t arg4);
 
 // @name ProcessItemLinks
+// @class Scene3ds
 // @summary For each item in self's pointer table, reads three getter values and inserts link entries into ctx for each of the getter-1 pairs.
 // @field Unknown +0x00 int32_t count
 // @field Unknown +0x10 void** items
@@ -1485,17 +1472,16 @@ void fn_0072ADA0(void* self, void* ctx) {
 
 // [0x0072B7F0] sub_0072B7F0 (19 bytes)
 namespace lift_0072B7F0 {
-// @name sub_0072B7F0
+// @name forwardArgToMember
 // @summary Auto-lifted identical-shape clone of 0x00704B00 (sub_00704B00).
 namespace lift_00704B00 {
-// @name sub_00704B00
+// @name forwardArgToMember
 // @summary Auto-lifted identical-shape clone of 0x00704D60 (Unknown::forwardArgToMember_00704D60).
 namespace lift_00704D60 {
 // Known callee 0x006D3B50: Unknown::insertVirtualResultIntoArray_006D3B50 (Calls virtual slot 0x48 on self with arg1; if it returns non-zero, appends that result to the DynamicArray at +0xdc. Returns the virtual call's result.)
 extern int32_t ext_006DC8E0(void* self, int32_t arg1);
 
-// @name Unknown::forwardArgToMember_00704D60
-// @class Unknown
+// @name forwardArgToMember
 // @summary Forwards arg1 to fn_006D3B50 using the object pointer stored at this+0xb4 as its receiver; returns that call's result.
 // @field Unknown +0xb4 void* member
 int32_t fn_0072B7F0(void* self, int32_t arg1) {
@@ -1509,10 +1495,10 @@ int32_t fn_0072B7F0(void* self, int32_t arg1) {
 
 // [0x0072CB90] sub_0072CB90 (96 bytes)
 namespace lift_0072CB90 {
-// @name sub_0072CB90
+// @name FbxReader::allocAndConstructObject
 // @summary Auto-lifted identical-shape clone of 0x007721F0 (sub_007721F0).
 namespace lift_007721F0 {
-// @name sub_007721F0
+// @name FbxReader::allocAndConstructObject
 // @summary Auto-lifted identical-shape clone of 0x00771F60 (allocAndConstructObject).
 namespace lift_00771F60 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
@@ -1522,7 +1508,8 @@ extern void* ext_006A5C62(size_t size);
 // __thiscall: object pointer in ecx, returns the object pointer.
 extern void* ext_0072CBF0(void* self);
 
-// @name allocAndConstructObject
+// @name FbxReader::allocAndConstructObject
+// @class FbxReader
 // @summary Allocates a 0x34-byte object; if allocation succeeds, runs its constructor and returns it, otherwise returns NULL.
 void* fn_0072CB90() {
     void* obj = ext_006A5C62(0x1D0);
@@ -1559,7 +1546,7 @@ extern void* __cdecl fn_00722CA0(uint32_t* out, int32_t arg1, void* src, int32_t
 
 // [0x00722D00] sub_00722D00 (95 bytes)
 namespace lift_00722D00 {
-// @name sub_00722D00
+// @name computePairFromSource
 // @summary Auto-lifted identical-shape clone of 0x00722CA0 (computePairFromSource).
 namespace lift_00722CA0 {
 extern int32_t __fastcall ext_006CA6A0(void* self);
@@ -1585,7 +1572,7 @@ extern void* __cdecl fn_00722D00(uint32_t* out, int32_t arg1, void* src, int32_t
 
 // [0x00722D60] sub_00722D60 (95 bytes)
 namespace lift_00722D60 {
-// @name sub_00722D60
+// @name computePairFromSource
 // @summary Auto-lifted identical-shape clone of 0x00722CA0 (computePairFromSource).
 namespace lift_00722CA0 {
 extern int32_t __fastcall ext_006CA6A0(void* self);
@@ -1611,7 +1598,7 @@ extern void* __cdecl fn_00722D60(uint32_t* out, int32_t arg1, void* src, int32_t
 
 // [0x00722DC0] sub_00722DC0 (95 bytes)
 namespace lift_00722DC0 {
-// @name sub_00722DC0
+// @name computePairFromSource
 // @summary Auto-lifted identical-shape clone of 0x00722CA0 (computePairFromSource).
 namespace lift_00722CA0 {
 extern int32_t __fastcall ext_006CA6A0(void* self);
@@ -1637,14 +1624,13 @@ extern void* __cdecl fn_00722DC0(uint32_t* out, int32_t arg1, void* src, int32_t
 
 // [0x0072B750] sub_0072B750 (30 bytes)
 namespace lift_0072B750 {
-// @name sub_0072B750
+// @name initWithValue
 // @summary Auto-lifted identical-shape clone of 0x006EA030 (Unknown::initWithValue).
 namespace lift_006EA030 {
 extern void ext_007052F0();
 extern int mem_00996858;
 
-// @name Unknown::initWithValue
-// @class Unknown
+// @name initWithValue
 // @summary Calls base-init helper sub_007052F0 on this, stores vtable pointer 0x00993D2C at +0x00, stores arg at +0xE0, returns this (thiscall, 1 stack arg, ret 4).
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0xE0 uint32_t field_0xE0
@@ -1666,6 +1652,7 @@ namespace lift_007264F0 {
 extern void* __stdcall ext_007262E0(uint32_t flags, void* a1, void* a2, uint32_t tag);
 
 // @name passThroughArg1WithTag_007264F0
+// @class FbxWriter
 // @summary Calls ext_007262E0(0, a1, a2, 0xAACC5C) and returns a1 (__stdcall, 2 args, ret 8).
 extern void* __stdcall fn_007264F0(void* a1, void* a2) {
     ext_007262E0(0u, a1, a2, 0x00AACC5Cu);
@@ -1675,13 +1662,13 @@ extern void* __stdcall fn_007264F0(void* a1, void* a2) {
 
 // [0x00726520] sub_00726520 (48 bytes)
 namespace lift_00726520 {
-// @name sub_00726520
+// @name passThroughArg1WithTag
 // @summary Auto-lifted identical-shape clone of 0x007264F0 (passThroughArg1WithTag_007264F0).
 namespace lift_007264F0 {
 // 0x007262E0 (528B): __stdcall (callee pops its 4 args), returns void*; result ignored here.
 extern void* __stdcall ext_007262E0(uint32_t flags, void* a1, void* a2, uint32_t tag);
 
-// @name passThroughArg1WithTag_007264F0
+// @name passThroughArg1WithTag
 // @summary Calls ext_007262E0(0, a1, a2, 0xAACC5C) and returns a1 (__stdcall, 2 args, ret 8).
 extern void* __stdcall fn_00726520(void* a1, void* a2) {
     ext_007262E0(0u, a1, a2, 0xAACFFCu);
@@ -1711,7 +1698,7 @@ extern uint32_t __thiscall fn_00726AA0(void* self, uint32_t key, uint32_t defaul
 
 // [0x00726B40] sub_00726B40 (64 bytes)
 namespace lift_00726B40 {
-// @name sub_00726B40
+// @name selectKeyAndFetchOrDefault
 // @summary Auto-lifted identical-shape clone of 0x00726AA0 (selectKeyAndFetchOrDefault).
 namespace lift_00726AA0 {
 extern bool __thiscall ext_00726770(void* self, uint32_t key);
@@ -1745,8 +1732,8 @@ extern uint32_t __fastcall ext_00728D40(void* self);
 // Known callee 0x00728D50: This-adjustor thunk (this += 0xEF0) that tail-calls sub_00755000. Caller uses its eax result as the second forwarded argument.
 extern uint32_t __fastcall ext_00728D50(void* self);
 
-// @name Unknown::releasePendingSubobject_0072DAD0
-// @class Unknown
+// @name FbxImporter::releasePendingSubobject_0072DAD0
+// @class FbxImporter
 // @summary Releases the pending subobject at +0xAC (virtual slot 0 with arg 1, then clears the pointer), first issuing an assignStringByIndex call on self+8 whose index depends on the subobject's state; returns true only when the subobject was ready and released directly.
 // @field Unknown +0xAC void* pending_subobject
 // Note: 0x72DAD0 is a thiscall with no stack args (ret 0). The subobject at pending+4 has a vtable whose slot 0 is called with stack arg 1 (virtual release).
@@ -1792,7 +1779,7 @@ __thiscall bool fn_0072DAD0(void* self) {
 
 // [0x0072BBC0] sub_0072BBC0 (163 bytes)
 namespace lift_0072BBC0 {
-// @name sub_0072BBC0
+// @name dispatchFilteredChildren
 // @summary Auto-lifted identical-shape clone of 0x00710470 (Unknown::dispatchFilteredChildren).
 namespace lift_00710470 {
 // Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
@@ -1808,8 +1795,7 @@ extern void ext_006DD040(void* self, void* item, void* arg);
 extern void* ext_006B9D80(void* ecx, const char* s);
 extern int mem_008BCB18;
 
-// @name Unknown::dispatchFilteredChildren
-// @class Unknown
+// @name dispatchFilteredChildren
 // @summary For each child in the count-sized array of the subobject at +0xF4, if CompareArgWithTwo accepts it, build a temporary from its getSubobjectField value, call sub_006DD040 with (child, arg), then destroy the temporary.
 // @field Unknown +0xF4 void* field_0xF4
 // @field UnknownSubobject +0xC0 int32_t field_0xC0
@@ -1849,8 +1835,7 @@ extern uint32_t __thiscall ext_00789BB0(void* self);
 extern uint32_t __thiscall ext_0078CBE0(void* self);
 extern uint32_t __thiscall ext_0078C3A0(void* self);
 
-// @name Unknown::getIndexedEntryValue
-// @class Unknown
+// @name getIndexedEntryValue
 // @summary Looks up an entry via the object at +0x250 and returns its value, or 0 if absent.
 // @field Unknown +0x250 void* lookupSource
 uint32_t fn_00726900(void* self) {
@@ -1869,8 +1854,8 @@ uint32_t ext_00789BB0(void* self);
 uint32_t ext_0078CBE0(void* self);
 uint8_t ext_0078C410(const void* self, int32_t index);
 
-// @name Unknown::getCurrentEntryLastByte
-// @class Unknown
+// @name KeyframeTrack::getCurrentEntryLastByte
+// @class KeyframeTrack
 // @summary Looks up the entry via field 0x250 and returns the last byte of the string at its indexed position, or 'S' if unavailable.
 // @field Unknown +0x250 void* lookupSource
 uint8_t sub_00726980(void* self)
@@ -1896,8 +1881,7 @@ extern uint32_t __fastcall ext_00789BB0(void* self);
 extern uint32_t __fastcall ext_0078CBE0(void* self);
 extern int32_t __thiscall ext_0078C690(void* self, int32_t index, uint8_t flag);
 
-// @name Unknown::advanceAndReadIndexedValue
-// @class Unknown
+// @name advanceAndReadIndexedValue
 // @summary Advances the cursor (+0x1C) of the current indexed object and returns the value at the previous index, or 0 if unavailable.
 // @field Unknown +0x16 uint8_t flag
 // @field Unknown +0x250 void* source
@@ -1926,8 +1910,8 @@ extern uint64_t __fastcall ext_0078C830(void* self, int, int32_t index, uint8_t 
 extern uint32_t __fastcall ext_00789BB0(void* self);
 extern uint32_t __fastcall ext_0078CBE0(void* self);
 
-// @name Unknown::readLastCounted64
-// @class Unknown
+// @name KeyframeTrack::readLastCounted64
+// @class KeyframeTrack
 // @summary Looks up a sub-object, increments its counter at +0x1C, then reads the 64-bit value at the previous index.
 // @field Unknown +0x16 uint8_t swap
 // @field Unknown +0x250 void* lookup
@@ -1949,8 +1933,7 @@ uint64_t fn_00726B80(void* self) {
 
 // [0x00726E20] sub_00726E20 (112 bytes)
 namespace lift_00726E20 {
-// @name Unknown::takeIndexedEntry_00726E20
-// @class Unknown
+// @name takeIndexedEntry_00726E20
 // @summary Looks up an entry through self+0x250, bumps its counter at +0x1C, then fetches the indexed field via ext_0078C8C0 and returns its result (0 when the lookup fails).
 // @field Unknown +0x16 uint8_t field_0x16
 // @field Unknown +0x250 void* field_0x250
@@ -1986,7 +1969,7 @@ uint8_t* fn_00726E20(void* self, uint32_t* out) {
 
 // [0x007287E0]
 namespace lift_007287E0 {
-// @name sub_007287E0
+// @name writeLineToStream
 // @summary Writes a string and newline to the stream at +0x10 if preconditions hold, updating error status at +0xef0.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -2044,8 +2027,8 @@ extern void __fastcall fn_007287E0(void* self, void* /*edx*/, const char* text) 
 
 // [0x00724C60]
 namespace lift_00724C60 {
-// @name Unknown::writeHeaderAndCheckStatus_00724C60
-// @class Unknown
+// @name FbxWriter::writeHeaderAndCheckStatus_00724C60
+// @class FbxWriter
 // @summary Writes a header and clamped timeout/size value to stream at +0x10 if flag at +0x15 is set, then checks status via vtable +0x30 and assigns string index 11 on +0xEF0 on failure.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x10 void* field_0x10
@@ -2104,8 +2087,7 @@ extern void __fastcall ext_006D2250(void* self);
 extern void __fastcall ext_006B9D70(void* self);
 extern void __cdecl ext_006A5C5C(void* ptr);
 
-// @name Unknown::constructFromTempList_0072BAF0
-// @class Unknown
+// @name constructFromTempList_0072BAF0
 // @summary Builds out_obj from a default temporary inline-buffer list, then destroys and frees the temp's items and resets its buffer; returns out_obj.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x04 int32_t count
@@ -2140,8 +2122,8 @@ extern uint32_t mem_00AACB24;
 extern uint32_t mem_00AACB28;
 extern uint8_t mem_00AACB2C[4];
 
-// @name Unknown::buildKeyBlock
-// @class Unknown
+// @name FbxWriter::buildKeyBlock
+// @class FbxWriter
 // @summary Formats this's fields into a temp string, fills a 16-byte block with constants and XOR-chains it with the string and a constant key.
 void __fastcall fn_00725BE0(void* self, void* /*edx*/, uint8_t* out)
 {
@@ -2195,8 +2177,8 @@ extern void ext_006A5C62(void);
 extern void* ext_006B9D20(void* self, void* obj);
 extern void ext_00782D00(void* self, uint32_t arg);
 
-// @name Unknown::getPendingStringArrayDwordOrGlobal
-// @class Unknown
+// @name FbxImporter::getPendingStringArrayDwordOrGlobal
+// @class FbxImporter
 // @summary If the object at +0x250 is non-null, returns the indexed first dword of that object via ext_00789C60; otherwise returns the address of mem_00B5D2C0.
 // @field Unknown +0x250 void* field_0x250
 uint32_t fn_007266F0(void* self, int32_t index) {
@@ -2247,8 +2229,8 @@ extern int32_t ext_00725A60(void* self, int32_t p0, int32_t p1, int32_t p2, int3
 // Known callee 0x00725A90: splitTimeValue_00725A90 (Splits a signed 32-bit value into quotient by 1,000,000, hundreds digit of (value % 1000), and (value % 100), writing each through an out-pointer.)
 extern void ext_00725A90(int32_t value, int32_t p1, int32_t p2, int32_t p3);
 
-// @name Unknown::splitViaSubobject_0072DBB0
-// @class Unknown
+// @name FBXIO::splitViaSubobject_0072DBB0
+// @class FBXIO
 // @summary Fetches a subobject pointer at +0xAC, calls 0x00725A60 with (0, a, b, c) and passes its result plus the remaining args to splitTimeValue_00725A90.
 // @field Unknown +0xac void* subobject
 void fn_0072DBB0(void* self, int32_t a, int32_t b, int32_t c) {
@@ -2268,8 +2250,7 @@ extern uint32_t mem_00AAD034;
 extern char mem_00AAD040[];
 extern char mem_00AAD0B0[];
 
-// @name Unknown::advanceFieldEntry
-// @class Unknown
+// @name advanceFieldEntry
 // @summary If the sub-object at +0xef0 has a negative value and the stream at +0x10 is ready, advances entry counters, writes separators and optionally flags state.
 // @field Unknown +0x10 void* stream
 // @field Unknown +0x15 uint8_t flag_0x15
@@ -2349,8 +2330,7 @@ extern void ext_007641C0(void* self);
 // Vtable for this class (data reference, written to [self+0x00]).
 extern int mem_00996988;
 
-// @name Unknown::resetChildren_0072B990
-// @class Unknown
+// @name resetChildren_0072B990
 // @summary Sets the vtable, notifies the owner at +0xF0, tears down each child in the pointer array at +0x160 (count at +0x150), resets the list and subobject at +0xF4, then calls releaseChildrenAndDestroy.
 // @field Unknown +0x00 void* vfptr
 // @field Unknown +0xF0 void* owner
@@ -2383,8 +2363,8 @@ namespace lift_00724190 {
 // MSVCR80 IAT slot for _stricmp (0x9251D0); holds the function pointer.
 extern void* mem_009251D0;
 
-// @name Unknown::readTaggedHeader_00724190
-// @class Unknown
+// @name FbxWriter::readTaggedHeader_00724190
+// @class FbxWriter
 // @summary Asks the stream at this+0x10 whether it has data; if so reads a 21-byte tag and compares it case-insensitively to the literal at 0x00AACDF4. Reads a 1-byte skipped byte, a 1-byte big-endian flag, and a 4-byte value (byte-swapped when the flag is set). On tag match stores the flag at +0x16 and the value at +0x04 and returns 1; otherwise releases the stream handle via vtable slot 10 and returns 0.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x10 void* field_0x10
@@ -2453,8 +2433,7 @@ extern void ext_00725E10(void* self, uint8_t* buf, uint32_t end);
 // Known callee 0x006B9D70: sub_006B9D70 (thunk to sub_006B9970; used here as local object cleanup)
 extern void ext_006B9D70(void* self);
 
-// @name Unknown::xorChainCompare16_00725C90
-// @class Unknown
+// @name xorChainCompare16_00725C90
 // @summary Formats a local object, runs four chained XOR passes over two 16-byte buffers, and returns whether they match.
 // (No direct field accesses on self: it is only passed through to callees, so no @field lines.)
 bool fn_00725C90(void* self, uint8_t* buf1, uint8_t* buf2) {
@@ -2481,8 +2460,7 @@ extern int32_t __fastcall ext_006CD320(void* self);
 // Known callee 0x0078ABA0: Unknown::releaseChildAndClear (Releases the child object at +0x3C (if non-null), passes it to the MFC80 free thunk, clears the slot, and returns this.)
 extern void* __fastcall ext_0078ABA0(void* self);
 
-// @name Unknown::replaceChildSlot_007268D0
-// @class Unknown
+// @name replaceChildSlot_007268D0
 // @summary If the +0x250 slot holds an object, query its replacement via ext_006CD320; if one is returned, store it in the slot and release the previous object via ext_0078ABA0.
 // @field Unknown +0x250 void* childSlot
 void fn_007268D0(void* self) {
@@ -2512,8 +2490,8 @@ extern void __thiscall ext_00789AD0(void* self);
 extern void __thiscall ext_00789BE0(void* self);
 extern int mem_00B5D2C0;
 
-// @name Unknown::resetStateAndAssignName_00724F00
-// @class Unknown
+// @name FbxWriter::resetStateAndAssignName_00724F00
+// @class FbxWriter
 // @summary Releases owned children (via 0x789BE0 or 0x789AD0 + free), clears bookkeeping fields, assigns the C string at mem_00B5D2C0 into the sub-object at +0x1EC, and zeroes three counters at +0xEE4..+0xEEC. Returns TRUE.
 // @field Unknown +0x1C4 int32_t field_0x1c4
 // @field Unknown +0x1C8 uint32_t field_0x1c8
@@ -2577,8 +2555,7 @@ extern void ext_00714580(void* self);
 // Known callee 0x0072B750: sub_0072B750 (Auto-lifted identical-shape clone of 0x006EA030 (Unknown::initWithValue).)
 extern void* ext_0072B750(void* self, void* arg);
 
-// @name Unknown::initWithCStringAndFlag_0072B890
-// @class Unknown
+// @name initWithCStringAndFlag_0072B890
 // @summary Constructor-style init: sets vtable, initializes sub-objects at +0xF4 and +0x150, allocates a 0xE4-byte object into +0xF0, and returns this.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0xF0 uint32_t field_0xF0
@@ -2621,8 +2598,7 @@ void* fn_0072B890(void* self, int32_t unused, const char* s, int32_t arg3) {
 
 // [0x0072CD20]
 namespace lift_0072CD20 {
-// @name Unknown::Destruct0072CD20
-// @class Unknown
+// @name Destruct0072CD20
 // @summary Destructor that destroys an array of 3-field elements at +0xf0, frees the array buffer, destroys two member objects at +0x15c and +0x108, and calls the base destructor.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0xf0 uint32_t count
@@ -2710,8 +2686,8 @@ double* __cdecl sub_00720170(void* /*unused*/, double* dst, const double* a, con
 
 // [0x00723A40]
 namespace lift_00723A40 {
-// @name Unknown::resetState_00723A40
-// @class Unknown
+// @name FbxImporter::resetState_00723A40
+// @class FbxImporter
 // @summary Resets object state, clears string/buffer/array sub-objects, and releases optional owned child at +0x258.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -2824,7 +2800,8 @@ void fn_00722570(double* out, const double* a_ptr, const double* b_ptr, const do
 
 // [0x0072DB90]
 namespace lift_0072DB90 {
-// @name sub_0072DB90
+// @name FBXIO::getStatusCode
+// @class FBXIO
 // @summary Returns 2 if inner+0x1b is nonzero, else 1 if inner+0x19 is nonzero, else 0.
 // @field Self +0xAC uintptr_t field_0xAC
 // @field Inner +0x1B uint8_t field_0x1B
@@ -2843,6 +2820,7 @@ extern uint32_t __thiscall sub_0072DB90(void* self) {
 // [0x00726710]
 namespace lift_00726710 {
 // @name clearIndexedEntryFieldByKey
+// @class FbxImporter
 // @summary Finds a sub-object by key in field_0x250, validates an index against its count, and clears offset +0x1C of the indexed item.
 // @field Self +0x250 void* field_0x250
 
@@ -2900,8 +2878,8 @@ extern uint32_t __thiscall ext_00789BB0(void* self);
 extern uint32_t __thiscall ext_0078CBE0(void* self);
 extern uint8_t __thiscall ext_0078C440(const void* self, int32_t index, int32_t flag);
 
-// @name Unknown::advanceAndReadChar
-// @class Unknown
+// @name KeyframeTrack::advanceAndReadChar
+// @class KeyframeTrack
 // @summary Advances the cursor (+0x1C) of the current indexed object and returns the byte at the previous index, or 0 if unavailable.
 // @field Unknown +0x16 uint8_t flag
 // @field Unknown +0x250 void* source
@@ -2929,6 +2907,7 @@ extern uint8_t __thiscall ext_007269C0(void* self);
 extern void __thiscall ext_00726840(void* self);
 
 // @name selectKeyAndReadByteOrDefault
+// @class KeyframeTrack
 // @summary If key selection succeeds, reads a byte then finalizes and returns it; otherwise returns the default argument.
 extern uint8_t __thiscall fn_00726A00(void* self, uint32_t key, uint8_t defaultValue)
 {
@@ -2943,8 +2922,7 @@ extern uint8_t __thiscall fn_00726A00(void* self, uint32_t key, uint8_t defaultV
 
 // [0x0072CE00]
 namespace lift_0072CE00 {
-// @name Unknown::resetState_0072CE00
-// @class Unknown
+// @name resetState_0072CE00
 // @summary Resets callbacks, destroys and frees the pointer array at +0xF0, reinitializes subobjects at +0x108 and +0x15C, and resets state fields at +0x154..+0x1CF.
 // @field Unknown +0xF0 uint32_t field_0xF0
 // @field Unknown +0x100 void** field_0x100
@@ -3007,8 +2985,7 @@ void __thiscall fn_0072CE00(void* self) {
 
 // [0x0072CBF0]
 namespace lift_0072CBF0 {
-// @name Unknown::ctor_0072CBF0
-// @class Unknown
+// @name ctor_0072CBF0
 // @summary Constructs object by calling base constructor, initializing array at +0xF0 and subobjects at +0x108 and +0x15C, setting vtable 0x9969F0, and resetting state.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0xF0 void* field_0xF0
@@ -3130,8 +3107,7 @@ void __thiscall ext_00782D00(void* self, DWORD arg);
 void* __thiscall ext_006B9D10(void* self);
 void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
 
-// @name Unknown::initComposite_0072D520
-// @class Unknown
+// @name initComposite_0072D520
 // @summary Constructs a composite object: initializes base via 0x0072CF30, stores arg2 at +0xB0, initializes four 0x14-byte sub-objects, two string/object members, a container at +0x1B8, sets vtable 0x00996B38 and flag bytes, and returns this.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0xAC uint32_t field_0xAC
@@ -3180,8 +3156,8 @@ void* __thiscall fn_0072D520(void* self, DWORD arg1, DWORD arg2) {
 
 // [0x00725840]
 namespace lift_00725840 {
-// @name Unknown::writeHeaderAndFooter_00725840
-// @class Unknown
+// @name FbxWriter::writeHeaderAndFooter_00725840
+// @class FbxWriter
 // @summary Aligns stream to 16 bytes, writes a 128-byte header and 16-byte footer, and checks for stream errors.
 // @field Unknown +0x10 void* stream
 // @field Unknown +0x16 uint8_t swapEndian
@@ -3250,8 +3226,8 @@ extern uint8_t __thiscall fn_00725840(void* self, uint32_t arg1, uint32_t arg2) 
 
 // [0x007257F0]
 namespace lift_007257F0 {
-// @name Unknown::writeKeyBlockAndFooter
-// @class Unknown
+// @name FbxWriter::writeKeyBlockAndFooter
+// @class FbxWriter
 // @summary Builds a 16-byte key block, writes it to the stream, and writes the header/footer.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1a4 uint32_t* field_0x1a4
@@ -3304,8 +3280,8 @@ static inline void* vtSlot(void* obj, ptrdiff_t byteOff) {
     return lift_field<void*>(vtbl, byteOff);
 }
 
-// @name Unknown::writeFieldRecord_00728260
-// @class Unknown
+// @name FbxWriter::writeFieldRecord_00728260
+// @class FbxWriter
 // @summary Writes a record (optional 'R' prefix and a 4-byte value, optionally big-endian) to the writer at +0x10 and updates the per-index tables; returns true on success, or reports "Field not opened" when no record is active.
 // @field Unknown +0x10 void* writer
 // @field Unknown +0x15 uint8_t field_0x15
@@ -3365,8 +3341,8 @@ uint8_t fn_00728260(void* self, uint32_t arg1) {
 
 // [0x00728230]
 namespace lift_00728230 {
-// @name Unknown::writeAndForward_00728230
-// @class Unknown
+// @name FbxWriter::writeAndForward_00728230
+// @class FbxWriter
 // @summary If the active flag at +0x15 is set, writes arg2 via 0x00728260; on success forwards (arg1, arg2) to 0x00728370 and returns its result. Otherwise returns 0.
 // @field Unknown +0x15 uint8_t active
 
@@ -3409,6 +3385,7 @@ extern uintptr_t mem_009251D8;
 extern const double mem_0092A278;
 
 // @name accumulateScaledEntryWeights_0072AE70
+// @class Scene3ds
 // @summary Builds a per-slot double accumulator from weighted |D*w| entries, then forwards each non-zero slot to fn_0070F2E0.
 void __stdcall fn_0072AE70(int32_t a, void* b, void* c, void* d) {
     using CallocFn = void* (*)(size_t, size_t);
@@ -3537,8 +3514,7 @@ extern void* __thiscall ext_006DBE10(void* self, DWORD unused, void* arg);
 // Known callee 0x006DADE0: DivideQwordByConstant (Loads int64 at *self, divides by constant 0x0000000AC0E8D7B0, returns quotient as double.)
 extern double __thiscall ext_006DADE0(void* self);
 
-// @name Unknown::neighborSlopeRatioPair
-// @class Unknown
+// @name neighborSlopeRatioPair
 // @summary For entry n of a table at self, computes float-delta / int64-span ratios against the next (n+1) and previous (n-1) entries, stores them into out0/out1, and propagates the boundary value.
 void fn_007221A0(void* a1, void* a2, void* self, int32_t n) {
     void* const cur = ext_006CA020(self, n);
@@ -3612,8 +3588,8 @@ extern int mem_00AACECC;   // " All rights reserved."
 extern int mem_00AACE94;   // " ----------------------------------------------------"
 extern int mem_00B5D2C0;   // global string passed to the stream writer
 
-// @name Unknown::writeFbxBanner_00724D00
-// @class Unknown
+// @name FbxWriter::writeFbxBanner_00724D00
+// @class FbxWriter
 // @summary Builds a " FBX <a>.<b>.<c> project file" string from the int at +0x04 and the split of that value, writes it and the copyright/banner lines to the stream at +0x10, and clears the flag at +0x1c8.
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x1c8 int32_t field_0x1c8
@@ -3666,8 +3642,8 @@ void ext_00782D00(void* self, DWORD arg);
 void* ext_006E73B0(void* self, DWORD arg1, DWORD arg2);
 void ext_00723A40(void* self);
 
-// @name Unknown::initSubobjects_00722E20
-// @class Unknown
+// @name FbxImporter::initSubobjects_00722E20
+// @class FbxImporter
 // @summary Initializes sub-objects at +0x18..+0x1EC (zero-init via 006B9D10; InitClampedMin1 at +0x194 and +0x1AC with self-pointers at +0x14), sets counter -1 at +0x1C4, inits +0x238 and +0xEF0, zeroes +0x24C..+0x258 and +0xF48, sets vtable 0x996808, runs resetState and returns this.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x0C uint32_t field_0x0C
@@ -3738,8 +3714,8 @@ extern uint32_t __thiscall ext_0078CBE0(void* self);
 extern double __thiscall ext_0078C6F0(void* self, int32_t index, uint8_t flag);
 extern double mem_0092A278;   // x87 zero/default constant (fld qword)
 
-// @name Unknown::readNextDouble_00726BE0
-// @class Unknown
+// @name KeyframeTrack::readNextDouble_00726BE0
+// @class KeyframeTrack
 // @summary Fetches the indexed source object, advances its cursor (+0x1C), and reads a double at the previous index; returns the default constant when any step yields null.
 // @field Unknown +0x16 uint8_t flag
 // @field Unknown +0x250 void* source
@@ -3769,8 +3745,8 @@ extern bool __thiscall ext_00726770(void* self, uint32_t key);
 extern double __thiscall ext_00726BE0(void* self);
 extern void __thiscall ext_00726840(void* self);
 
-// @name Unknown::readDoubleOrDefault_00726C20
-// @class Unknown
+// @name FbxWriter::readDoubleOrDefault_00726C20
+// @class FbxWriter
 // @summary Selects the key in the subobject; if found, reads the next double and returns it after a follow-up call, otherwise returns the caller-supplied default.
 extern double __thiscall fn_00726C20(void* self, uint32_t key, double dflt) {
     if (!ext_00726770(self, key)) {
@@ -3791,8 +3767,7 @@ extern double ext_00726BE0(void* self);
 // Known callee 0x00726840 (32B, no name)
 extern void ext_00726840(void* self);
 
-// @name Unknown::readDoublesOrCopyQwords_00726DB0
-// @class Unknown
+// @name readDoublesOrCopyQwords_00726DB0
 // @summary If the key selects a subobject, fill count doubles at dst via readNextDouble and finish; otherwise copy count 8-byte entries from src to dst (when src is non-null).
 void fn_00726DB0(void* self, uint32_t key, void* dst, const void* src, uint32_t count) {
     if (ext_00726770(self, key)) {
@@ -3837,8 +3812,8 @@ extern double ext_00726BE0(void* self);
 // Known callee 0x006DAE00: Unknown::storeScaledInt64_006DAE00 (Multiplies constant 0xAC0E8D7B0 by the given double, truncates to int64 and stores it at this+0.)
 extern void ext_006DAE00(void* self, void* /*edx*/, double scale);
 
-// @name Unknown::readDispatchedInt64_00726CB0
-// @class Unknown
+// @name KeyframeTrack::readDispatchedInt64_00726CB0
+// @class KeyframeTrack
 // @summary Dispatches on the byte at +0x15 and the value at +0x1C4 to either read a 64-bit value directly or read a double, scale it and truncate it to int64; the result is written through the out pointer.
 // @field Unknown +0x15 uint8_t field_0x15
 // @field Unknown +0x1C4 uint32_t field_0x1C4
@@ -3874,8 +3849,8 @@ extern void fn_00726CB0(void* self, uint64_t* out) {
 
 // [0x00726C60]
 namespace lift_00726C60 {
-// @name Unknown::readKeyedInt64_00726C60
-// @class Unknown
+// @name FbxImporter::readKeyedInt64_00726C60
+// @class FbxImporter
 // @summary If the key is found, reads a 64-bit value via fn_00726CB0 and runs cleanup ext_00726840; always writes the result (0 when not found) through out.
 
 extern bool __thiscall ext_00726770(void* self, uint32_t key);
@@ -3905,8 +3880,7 @@ extern void ext_00726CB0(void* self, uint64_t* out);
 // Callee 0x00726840 (32B, no name recovered): cleanup on self, called only after both reads succeed.
 extern void ext_00726840(void* self);
 
-// @name Unknown::readKeyedInt64Pair_00726D40
-// @class Unknown
+// @name readKeyedInt64Pair_00726D40
 // @summary If the key selects a subobject, reads two 64-bit values via ext_00726CB0 into out[0] and out[1], runs cleanup ext_00726840; otherwise writes zeros to out.
 extern void __thiscall fn_00726D40(void* self, uint64_t* out, uint32_t key) {
     uint64_t first = 0;
@@ -4013,8 +3987,8 @@ static inline uint8_t* lift_ptr(int32_t v) {
     return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
 }
 
-// @name Unknown::buildXorMixedString_00726030
-// @class Unknown
+// @name FbxExporter::buildXorMixedString_00726030
+// @class FbxExporter
 // @summary Seeds a string from the first char of the argument XOR 0x40, then for i in [1,n) appends (self[i-1] ^ arg[i] ^ key[i % key.len]) where key is the string "?|/?*".
 // @field Unknown +0x00 char* str_data
 // @field Unknown +0x04 int32_t str_len
@@ -4069,8 +4043,8 @@ static inline uint8_t* lift_ptr(int32_t v) {
     return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
 }
 
-// @name Unknown::buildXorMixedStringByValue_00726180
-// @class Unknown
+// @name FbxImporter::buildXorMixedStringByValue_00726180
+// @class FbxImporter
 // @summary Seeds the target string from args[0] XOR 0x40, then for i in [1,n) appends (args[i-1] ^ args[i] ^ key[i % key.len]) where key is "?|/?*"; args is a 0x50-byte by-value string block.
 // @field Unknown +0x00 char* str_data
 // @field Unknown +0x04 int32_t str_len
@@ -4113,8 +4087,8 @@ namespace lift_00728880 {
 // Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
 extern void* ext_006E7440(void* self, uint32_t index);
 
-// @name Unknown::storeIndexedRecord
-// @class Unknown
+// @name FbxWriter::storeIndexedRecord
+// @class FbxWriter
 // @summary Gated on byte +0x15: stores index into the current 16-byte record at +0x264, serializes record words through the object at +0x10 (byte-swapped copies when byte +0x16 is set), then calls ext_006E7440 with (this+0xef0, 11) if the vtable check at slot +0x30 is nonzero.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -4197,8 +4171,8 @@ namespace lift_007289E0 {
 extern void* ext_00728880(void* self, uint32_t index);
 extern void* ext_006E7440(void* self, uint32_t index);
 
-// @name Unknown::commitIndexedRecord_007289E0
-// @class Unknown
+// @name FbxWriter::commitIndexedRecord_007289E0
+// @class FbxWriter
 // @summary Gated on byte +0x15: reads a value via vtable slot +0x24, stores it with the index into the current 16-byte record at +0x264 (zeroing the other record words), serializes the record words via vtable slot +0x1c, then calls ext_006E7440 with (this+0xef0, 11) if vtable slot +0x30 returns nonzero.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -4267,8 +4241,8 @@ extern bool ext_006BA780(void* ecx, void* arg);
 // Known callee 0x006B9D70: pure thunk to sub_006B9970
 extern void ext_006B9D70(void* ecx);
 
-// @name Unknown::initTempsAndValidate_00725E40
-// @class Unknown
+// @name FbxImporter::initTempsAndValidate_00725E40
+// @class FbxImporter
 // @summary If this+0x1e8 is set, builds two temporaries and validates them via ext_006BA780; clears the flag on success and returns the validation result.
 // @field Unknown +0x1e8 uint8_t field_0x1e8
 // @field Unknown +0x1ec void* field_0x1ec
@@ -4312,8 +4286,7 @@ extern void ext_00728570(void* self);
 extern void ext_007289E0(void* self);
 extern void* ext_006E7440(void* self, uint32_t index);
 
-// @name Unknown::conditionalAdvance_007284D0
-// @class Unknown
+// @name conditionalAdvance_007284D0
 // @summary If the getter at this+0xEF0 returns <= -1 and vslot 11 on the object at +0x10 is true, either (byte +0x15 == 0) decrements +0xEE4, calls ext_00728570, notifies via vslot 15, and clears +0x25C, or (else) calls ext_007289E0 and decrements +0x260 and +0xEE4; then if vslot 12 is nonzero calls ext_006E7440 on this+0xEF0 with index 11.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -4460,8 +4433,8 @@ void __cdecl fn_007205F0(void* headNode, void* filterArray, int32_t splitKey, vo
 
 // [0x00727800]
 namespace lift_00727800 {
-// @name Unknown::writeChar_00727800
-// @class Unknown
+// @name KeyframeTrack::writeChar_00727800
+// @class KeyframeTrack
 // @summary Writes a single char/byte value to the stream in text or binary mode, updating counts and error state.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -4554,7 +4527,8 @@ extern void __thiscall fn_00727800(void* self, char val) {
 
 // [0x0072BEC0]
 namespace lift_0072BEC0 {
-// @name sub_0072BEC0
+// @name FbxImporter::findMatchingObjectMatrix
+// @class FbxImporter
 // @summary Searches an array of objects at +0x160 for one matching arg1 and compares its matrix at +0x50 against arg2.
 // @field Unknown +0x150 int32_t field_0x150
 // @field Unknown +0x160 void** field_0x160
@@ -4591,8 +4565,7 @@ bool __thiscall fn_0072BEC0(void* self, void* arg1, const void* arg2, int32_t* o
 
 // [0x00727C80]
 namespace lift_00727C80 {
-// @name Unknown::writeInt32_00727C80
-// @class Unknown
+// @name writeInt32_00727C80
 // @summary Writes a 32-bit integer value to the stream in text or binary mode, updating counts and error state.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -4698,7 +4671,8 @@ extern void __thiscall fn_00727C80(void* self, int32_t val) {
 
 // [0x0072BE10]
 namespace lift_0072BE10 {
-// @name sub_0072BE10
+// @name FbxImporter::checkSiblingsAndSelf
+// @class FbxImporter
 // @summary Checks sibling objects in the +0xb4 list and self via ext_0072BEC0 when +0x14c is 'b'.
 // @field Self +0xb4 void* field_0xb4
 // @field Self +0x14c uint8_t field_0x14c
@@ -4734,8 +4708,8 @@ bool __thiscall fn_0072BE10(void* self, void* arg1, const void* arg2, int32_t* a
 
 // [0x00727E30]
 namespace lift_00727E30 {
-// @name Unknown::writeInt64_00727E30
-// @class Unknown
+// @name KeyframeTrack::writeInt64_00727E30
+// @class KeyframeTrack
 // @summary Writes a 64-bit integer value to the stream in text or binary mode, updating counts and error state.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -4845,7 +4819,8 @@ extern void __thiscall fn_00727E30(void* self, int64_t val) {
 
 // [0x0072BCA0]
 namespace lift_0072BCA0 {
-// @name sub_0072BCA0
+// @name FbxImporter::findOrInsertEntry
+// @class FbxImporter
 // @summary Validates/finds an entry via ext_0072BE10 and, if not found (-1), allocates and initializes a 0xD8-byte object and inserts it into the DynamicArray at +0x150.
 // @field Unknown +0x150 DynamicArray field_0x150
 
@@ -4892,8 +4867,8 @@ int32_t __thiscall fn_0072BCA0(void* self, const char* arg1, const void* arg2, u
 
 // [0x00723950]
 namespace lift_00723950 {
-// @name Unknown::verifyStreamCrc32
-// @class Unknown
+// @name FbxWriter::verifyStreamCrc32
+// @class FbxWriter
 // @summary Verifies the stream CRC-32 checksum when enabled and assigns error index 6 on failure.
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x0C void* stream
@@ -4947,8 +4922,7 @@ bool __thiscall fn_00723950(void* self) {
 
 // [0x00727FE0]
 namespace lift_00727FE0 {
-// @name Unknown::writeDouble_00727FE0
-// @class Unknown
+// @name writeDouble_00727FE0
 // @summary Writes a 64-bit double value to the stream in text or binary mode, updating counts and error state.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -5057,8 +5031,8 @@ extern void __thiscall fn_00727FE0(void* self, double val) {
 
 // [0x007281B0]
 namespace lift_007281B0 {
-// @name Unknown::writeInt64OrDouble_007281B0
-// @class Unknown
+// @name KeyframeTrack::writeInt64OrDouble_007281B0
+// @class KeyframeTrack
 // @summary Writes a 64-bit integer directly if version >= 2001, otherwise converts it via DivideQwordByConstant and writes it as a double.
 // @field Unknown +0x1c4 uint32_t field_0x1c4
 
@@ -5084,8 +5058,7 @@ extern void __thiscall fn_007281B0(void* self, int64_t val) {
 namespace lift_00728200 {
 extern void __thiscall ext_007281B0(void* self, int64_t val);
 
-// @name Unknown::writeTwoInt64OrDouble_00728200
-// @class Unknown
+// @name writeTwoInt64OrDouble_00728200
 // @summary Writes two 64-bit integer or double values sequentially via ext_007281B0.
 void __thiscall fn_00728200(void* self, int64_t val1, int64_t val2) {
     ext_007281B0(self, val1);
@@ -5100,8 +5073,8 @@ extern uint32_t __fastcall ext_0078CBE0(void* self);
 extern const char* __thiscall ext_0078C490(void* self, int32_t index, uint8_t swap);
 extern const char mem_00B5D2C0[];
 
-// @name Unknown::advanceAndReadIndexedString
-// @class Unknown
+// @name FbxImporter::advanceAndReadIndexedString
+// @class FbxImporter
 // @summary Advances the cursor (+0x1C) of the current indexed object and returns the string at the previous index, or a default string if unavailable.
 // @field Unknown +0x16 uint8_t swap
 // @field Unknown +0x250 void* source
@@ -5153,8 +5126,7 @@ extern void __thiscall fn_00725440(void* self) {
 
 // [0x00725180]
 namespace lift_00725180 {
-// @name Unknown::validateAndLoadMetadata_00725180
-// @class Unknown
+// @name validateAndLoadMetadata_00725180
 // @summary Loads FileId/Source and CreationTime metadata, validates against child buffer and frame index.
 // @field Unknown +0x1C4 int32_t field_0x1C4
 
@@ -5233,8 +5205,8 @@ extern bool __thiscall fn_00725180(void* self) {
 
 // [0x007285D0]
 namespace lift_007285D0 {
-// @name Unknown::writeFileToArchive_007285D0
-// @class Unknown
+// @name AssetExporter::writeFileToArchive_007285D0
+// @class AssetExporter
 // @summary Opens one of two candidate file paths, checks/registers the primary name in the map at +0x238, writes a field record with its size, and streams the file contents in 512KB chunks.
 // @field Unknown +0x15 uint8_t isOpen
 // @field Unknown +0x238 StringMap field_0x238
@@ -5392,8 +5364,8 @@ extern void __cdecl fn_0072C600(
 
 // [0x0072CFB0]
 namespace lift_0072CFB0 {
-// @name Unknown::dtor_0072CFB0
-// @class Unknown
+// @name FbxImporter::dtor_0072CFB0
+// @class FbxImporter
 // @summary Destructor: sets vtable 0x00996B1C, destroys member at +0x60 via ext_006B9D70, and destroys base/member at +0x8 via ext_007641C0.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x08 uint8_t field_0x08
@@ -5587,8 +5559,7 @@ using VArg1   = void (__thiscall*)(void*, void*);
 using VArg2   = void (__thiscall*)(void*, void*, uint32_t);
 } // namespace
 
-// @name Unknown::serializeStringRecord_007275F0
-// @class Unknown
+// @name serializeStringRecord_007275F0
 // @summary Gated on byte +0x15: either quotes the input string into a temporary and emits it through the object at +0x10, or stores the unquoted string length/pointer and writes a 16-byte record at +0x264 indexed by +0x260; then refreshes +0xEE8/+0xEEC from +0xEE4 and optionally assigns index 11 via the subobject at +0xEF0.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -5706,8 +5677,7 @@ extern int mem_00AA9190;
 extern int mem_00AAD334;
 extern int mem_00AAD328;
 
-// @name Unknown::writeImageRecord_0072F760
-// @class Unknown
+// @name writeImageRecord_0072F760
 // @summary Writes an image record (Thumbnail, Version, Format, Size, ImageEncoding, ImageData) through the sub-object at +0xAC+4; returns true (al=1) always, bailing out early after the first check fails.
 // @field Unknown +0xAC void* writerSubobject
 extern uint8_t __thiscall fn_0072F760(void* self, void* arg) {
@@ -5761,7 +5731,8 @@ extern uint8_t __thiscall fn_0072F760(void* self, void* arg) {
 
 // [0x00724380]
 namespace lift_00724380 {
-// @name sub_00724380
+// @name FbxWriter::parseVersionHeader
+// @class FbxWriter
 // @summary Parses a version/header string from the stream at +0x10 and sets the version code at +0x4.
 // @field Class +0x4 uint32_t field_0x4
 // @field Class +0x10 void* field_0x10
@@ -6034,8 +6005,7 @@ void fn_007227B0(double* out, double* x_ptr, const double* b_ptr, const double* 
 
 // [0x007279A0]
 namespace lift_007279A0 {
-// @name Unknown::writeString_007279A0
-// @class Unknown
+// @name writeString_007279A0
 // @summary Writes a string to the output stream in text or binary mode, updating line column/chunk stats and checking for stream errors.
 // @field Unknown +0x10 void* stream
 // @field Unknown +0x15 uint8_t isBinary
@@ -6194,8 +6164,8 @@ extern void __thiscall ext_007279A0(void* self, int32_t value);
 extern void __fastcall ext_006B9D70(void* self);
 extern int mem_008BDC58;
 
-// @name Unknown::writeTempValue_0072FD70
-// @class Unknown
+// @name SceneWriter::writeTempValue_0072FD70
+// @class SceneWriter
 // @summary Reads an int32 from a stack-local temporary object and writes it to this, then destroys the temporary.
 extern void __fastcall fn_0072FD70(void* self) {
     // metadata-only references (not real accesses): SEH frame scope-table constant
@@ -6216,8 +6186,7 @@ extern void __thiscall ext_007283B0(void* self);
 extern void __fastcall ext_006B9D70(void* self);
 extern int mem_008C1B08;
 
-// @name Unknown::writeTempStringRecord_00724BF0
-// @class Unknown
+// @name writeTempStringRecord_00724BF0
 // @summary Reads an int32 from a stack-passed temporary object, emits it with the record writers, then destroys the temporary.
 extern void __thiscall fn_00724BF0(void* self, uint32_t arg, void* temp) {
     // metadata-only references (not real accesses): SEH frame scope-table constant
@@ -6252,8 +6221,8 @@ extern void ext_006B9D70(void* self);
 // String literal in .rdata passed as first argument to ext_007275F0.
 extern const char mem_00AACF70[];
 
-// @name Unknown::stageAndEmitString_00725F40
-// @class Unknown
+// @name FbxExporter::stageAndEmitString_00725F40
+// @class FbxExporter
 // @summary Gated on flags, stages a string temporary and emits it through the writer, then sets the done flag at +0x1E8.
 // @field Unknown +0x15 uint8_t field_0x15
 // @field Unknown +0x1E8 uint8_t field_0x1E8
@@ -6500,7 +6469,6 @@ extern const double mem_00993C68;
 extern const double mem_009937E8;
 
 // @name applyModalTransform
-// @class Unknown
 // @summary Dispatches on self->mode (+0x54): negates or reciprocates an n-element double array, negates a 3-vector record, or converts a 3-angle (degrees) input into a 3-vector of Euler angles extracted from a 4x4 matrix.
 // @field Unknown +0x00 void* vtable (dereferenced; slot +0x14 is queried for the count n)
 // @field Unknown +0x54 int32_t mode (switch selector, 0..4)
@@ -6790,8 +6758,7 @@ namespace lift_00723920 {
 extern uint8_t __thiscall ext_00725940(void* self);
 extern void __thiscall ext_00723A40(void* self);
 
-// @name Unknown::finalizeIfReady_00723920
-// @class Unknown
+// @name finalizeIfReady_00723920
 // @summary If the child at +0x10 reports ready (vtable +0x2c returns nonzero), finalizes the writer and calls the child's vtable +0x10 release; then resets state and returns 1.
 // @field Unknown +0x10 void* field_0x10
 extern uint8_t __thiscall fn_00723920(void* self) {
@@ -6826,8 +6793,8 @@ extern void* ext_006A5C62(uint32_t size);
 // Constructor-style init: stores four args at +0x04..+0x10, zeroes +0x14, sets vtable; returns self.
 extern void* ext_00789260(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint8_t a4);
 
-// @name Unknown::initChildRecord_00723B30
-// @class Unknown
+// @name FbxWriter::initChildRecord_00723B30
+// @class FbxWriter
 // @summary Finalizes the child at this+0x10 when ready, allocates a 0x18-byte record and constructs it into this+0x0c/+0x10, then clears the flag at this+0xf48.
 // @field Unknown +0x0c void* field_0x0c
 // @field Unknown +0x10 void* field_0x10
@@ -6862,8 +6829,8 @@ extern void __thiscall ext_00782D20(void* self);
 extern void __thiscall ext_006B9D70(void* self);
 extern void __thiscall ext_006D2160(void* self);
 
-// @name Unknown::ctor_00722F80
-// @class Unknown
+// @name FbxImporter::ctor_00722F80
+// @class FbxImporter
 // @summary Constructor that installs the vtable, finalizes the +0x10 child, then initializes ten embedded subobjects in reverse order.
 // @field Unknown +0x00 const uint8_t* vtable
 // @field Unknown +0x18 void* field_0x18
@@ -6901,8 +6868,7 @@ extern int32_t __thiscall ext_007266C0(void* self, uint32_t key);
 extern void __fastcall ext_0079C210(void* self, int edx_unused, uint8_t value);
 extern uint8_t __thiscall ext_00725940(void* self);
 
-// @name Unknown::dispatchSplitTimeValue_0072FDD0
-// @class Unknown
+// @name dispatchSplitTimeValue_0072FDD0
 // @summary Splits a time value via subobject; if it yields (5, 8, 0) runs the keyed lookup/finalize path, otherwise sets the flag at +0xAC to 0 or 1.
 // @field Unknown +0xAC void* field_0xAC
 extern void __thiscall fn_0072FDD0(void* self, uint8_t flag) {
@@ -6947,8 +6913,8 @@ extern void __thiscall fn_0072FDD0(void* self, uint8_t flag) {
 
 // [0x0072A720]
 namespace lift_0072A720 {
-// @name Unknown::rebuildChildrenFromValue_0072A720
-// @class Unknown
+// @name Scene3ds::rebuildChildrenFromValue_0072A720
+// @class Scene3ds
 // @summary Loads the pointer at this+0, appends its value via ext_006D36F0, rebuilds the child array from arg via ext_006FE020, then calls ext_0070E3B0 with arg as flags and returns the appended value.
 // @field Unknown +0x00 void* field_0x00
 
@@ -6973,8 +6939,8 @@ namespace lift_0072B2D0 {
 // Known callee 0x006FE010: Unknown::rebuildChildArrayForwarder_006FE010 (Forwards its first stack argument to Unknown::rebuildChildArray (006FE020) with the same this pointer, then returns.)
 extern void ext_006FE010(void* self, void* arg);
 
-// @name Unknown::forwardRebuildChildArrayUsingField8
-// @class Unknown
+// @name Scene3ds::forwardRebuildChildArrayUsingField8
+// @class Scene3ds
 // @summary Calls the rebuildChildArray forwarder (006FE010) with this and the stack argument, then returns this.
 // @field Unknown +0x08 uint32_t field_0x08
 void* fn_0072B2D0(void* self, void* arg) {
@@ -6994,8 +6960,7 @@ extern uint32_t __thiscall ext_0078AAF0(void* self, uint32_t arg);
 extern uint8_t __thiscall ext_0078A640(void* self);
 extern void* __thiscall ext_006E7440(void* self, uint32_t index);
 
-// @name Unknown::refreshSubobject_00726860
-// @class Unknown
+// @name refreshSubobject_00726860
 // @summary Looks up the entry for the +0x250 subobject; if valid and in range, replaces the subobject with a new child and dispatches it, otherwise assigns the fallback string at +0xEF0 and returns false.
 // @field Unknown +0x250 void* field_0x250
 // @field Unknown +0xEF0 uint8_t field_0xEF0
@@ -7056,8 +7021,8 @@ extern void __thiscall ext_007268D0(void* self);
 // Callee 0x00726840: sub_00726840 (32B, no recovered signature; takes this only)
 extern void __thiscall ext_00726840(void* self);
 
-// @name Unknown::populateFromSubobject_0072F8D0
-// @class Unknown
+// @name FbxImporter::populateFromSubobject_0072F8D0
+// @class FbxImporter
 // @summary Returns 0 unless arg matches a fixed string; otherwise fills a result object's string fields from keyed lookups on the +0xAC subobject and returns that object (or 0 on early failure).
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC void* field_0xac
@@ -7164,8 +7129,8 @@ void ext_007268D0(void* self);
 extern int mem_00AAD3CC;
 extern int mem_00AAD3D8;
 
-// @name Unknown::processObjectTypeEntries_0072FEB0
-// @class Unknown
+// @name FbxImporter::processObjectTypeEntries_0072FEB0
+// @class FbxImporter
 // @summary Validates the subobject's "Definitions" and "ObjectType" keys, then for each indexed string finds or creates a matching entry and appends new ones to the list.
 // @field Unknown +0xAC void* pSubobjectOwner
 bool __thiscall fn_0072FEB0(void* self, void* arg1, void* list) {
@@ -7227,8 +7192,8 @@ bool __thiscall fn_0072FEB0(void* self, void* arg1, void* list) {
 
 // [0x00723E40]
 namespace lift_00723E40 {
-// @name Unknown::loadSectionData_00723E40
-// @class Unknown
+// @name FbxWriter::loadSectionData_00723E40
+// @class FbxWriter
 // @summary Opens a chunked/tokenized stream and reads versioned configuration and metadata fields into the target object.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x10 void* field_0x10
@@ -7351,8 +7316,7 @@ bool __thiscall fn_00723E40(void* self, uint32_t arg1, void* arg2) {
 
 // [0x00724FE0]
 namespace lift_00724FE0 {
-// @name Unknown::loadFrame_00724FE0
-// @class Unknown
+// @name loadFrame_00724FE0
 // @summary Loads and validates a frame object by index, caching frame 0 and resolving metadata/string state.
 // @field Unknown +0x10 uint32_t field_0x10
 // @field Unknown +0x15 uint8_t field_0x15
@@ -7438,8 +7402,7 @@ extern bool __thiscall fn_00724FE0(void* self, int32_t frameIndex) {
 
 // [0x0072FA60]
 namespace lift_0072FA60 {
-// @name Unknown::loadSceneInfo_0072FA60
-// @class Unknown
+// @name loadSceneInfo_0072FA60
 // @summary Queries "SceneInfo" and "Type" on the +0xAC+0x4 subobject, populates a result via sub_0072F8D0, and cleans up.
 // @field Unknown +0xAC void* field_0xAC
 
@@ -7492,8 +7455,7 @@ namespace lift_00724FD0 {
 // Known callee 0x00724FE0: Unknown::loadFrame_00724FE0 (Loads and validates a frame object by index, caching frame 0 and resolving metadata/string state.)
 extern bool __thiscall ext_00724FE0(void* self, int32_t frameIndex);
 
-// @name Unknown::loadFrameNext_00724FD0
-// @class Unknown
+// @name loadFrameNext_00724FD0
 // @summary Calls loadFrame on this with frameIndex + 1 and returns its bool result.
 bool __thiscall fn_00724FD0(void* self, int32_t index) {
     return ext_00724FE0(self, index + 1);
@@ -7547,8 +7509,8 @@ extern const char mem_00AACCCC[];
 extern const char mem_00AACCC0[];
 extern const char mem_00AACCB8[];
 
-// @name Unknown::writeFbxHeaderExtension_00724850
-// @class Unknown
+// @name FbxWriter::writeFbxHeaderExtension_00724850
+// @class FbxWriter
 // @summary Writes the FBXHeaderExtension block including version, encryption, optional camera resolution, creation timestamp, creator string, and other flags.
 // @field Unknown +0x04 int32_t fbxVersion
 // @field Unknown +0x15 uint8_t field_0x15
@@ -7661,8 +7623,8 @@ static inline void* subobject_plus4(void* self) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(p));
 }
 
-// @name Unknown::loadAndUpdateSceneInfo_0072EF40
-// @class Unknown
+// @name FbxImporter::loadAndUpdateSceneInfo_0072EF40
+// @class FbxImporter
 // @summary Looks up the key at 0x00AAD2D8 in the +0xAC+0x4 subobject; if refreshed, releases the existing +0xB4+0x154 object via +0x4 vtable+0xA4, loads new scene info, and updates the slot.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0xAC uint32_t field_0xAC
@@ -7766,8 +7728,8 @@ inline void* gptr(uint32_t v) { return reinterpret_cast<void*>(static_cast<uintp
 
 } // namespace
 
-// @name Unknown::buildLinksAndNormalizeSubtables
-// @class Unknown
+// @name Scene3ds::buildLinksAndNormalizeSubtables
+// @class Scene3ds
 // @summary Walks the item table of arg1, builds per-item link and sub-object state, accumulates scaled weights into arg3, then tears down the temporaries.
 // @field Unknown +0x00 void* field_0x00
 void fn_0072A990(void* self, void* a1, int32_t a2, void* a3, [[maybe_unused]] void* a4, void* a5) {
@@ -7873,8 +7835,7 @@ void fn_0072A990(void* self, void* a1, int32_t a2, void* a3, [[maybe_unused]] vo
 
 // [0x00720260]
 namespace lift_00720260 {
-// @name Unknown::dispatchCombineOp
-// @class Unknown
+// @name dispatchCombineOp
 // @summary Dispatches one of four array/rotation combination operations based on field +0x54.
 // @field Unknown +0x54 uint32_t field_0x54
 
@@ -7916,8 +7877,8 @@ extern void __thiscall ext_0072A990(void* self, void* arr1, int32_t val1, void* 
 extern void __thiscall ext_0070CED0(void* self, uint32_t value);
 extern void __thiscall ext_006D2160(void* self);
 
-// @name Unknown::rebuildAndNormalizeLinks
-// @class Unknown
+// @name Scene3ds::rebuildAndNormalizeLinks
+// @class Scene3ds
 // @summary Copies entries from arg1 into a temporary array, notifies self->field_0x00 of arg2's entries, resets arg2, calls buildLinksAndNormalizeSubtables, and repopulates arg2.
 // @field Unknown +0x00 void* field_0x00
 void __thiscall sub_0072A850(void* self, void* arg1, void* arg2, void* arg3) {
@@ -8135,7 +8096,7 @@ extern void* __thiscall ext_006B9E60(void* self, void* arg);
 extern void __thiscall ext_006B9D70(void* self);
 
 // @name ResolveAndSetPath
-// @class Unknown
+// @class FbxImporter
 // @summary Resolves a path relative to the base directory at +0x18, stores it in the field at +0x148, and returns its value.
 // @field Unknown +0x18 void* field_0x18
 // @field Unknown +0x148 void* field_0x148
@@ -8175,8 +8136,8 @@ extern const char mem_00AACFDC[];
 extern const char mem_00B5D2C0[];
 extern int (__cdecl *mem_00925218)(char* buffer, const char* format, ...);
 
-// @name Unknown::resolveOrCreateSubdir_007262E0
-// @class Unknown
+// @name FbxWriter::resolveOrCreateSubdir_007262E0
+// @class FbxWriter
 // @summary Builds a subdirectory path from self+0x64 and suffix, checks/creates it, and initializes out with the path or empty string.
 // @field Unknown +0x64 uint8_t[0x4C] field_0x64
 // @field Unknown +0xef0 uint8_t[0x10] field_0xef0
@@ -8260,7 +8221,6 @@ extern int (__cdecl *mem_00925218)(char* buffer, const char* format, ...);
 extern const char mem_00AAD004[];
 
 // @name generateUniqueNameAndDir
-// @class Unknown
 // @summary Generates a unique name by appending an incrementing suffix until not found in the sorted array at +0x238, and optionally creates the directory if it does not exist.
 // @field Unknown +0x238 SortedArray field_0x238
 void __thiscall fn_00727400(void* self, void* basePrefix, void* suffix, void* outName, uint8_t createDir) {
@@ -8335,6 +8295,7 @@ extern void ext_006B9D70(void* self);
 extern char mem_00AA9444[];
 
 // @name resolveAndStoreRelativePath_00726550
+// @class AssetExporter
 // @summary Appends a fixed suffix to the string at +0x18, computes a relative path against arg1, stores it in +0x148, and returns its C string.
 // @field Unknown +0x18 uint8_t field_0x18[0x4C]
 // @field Unknown +0x148 uint8_t field_0x148[0x4C]
@@ -8487,8 +8448,8 @@ extern uint8_t __thiscall fn_00724670(void* self, void* cameraInfo) {
 
 // [0x00723BA0]
 namespace lift_00723BA0 {
-// @name Unknown::openAndValidateStream_00723BA0
-// @class Unknown
+// @name FbxWriter::openAndValidateStream_00723BA0
+// @class FbxWriter
 // @summary Opens and validates a versioned/encrypted stream, checking version compatibility and optional CRC-32, and initializes offset tables.
 // @field Unknown +0x04 uint32_t versionCode
 // @field Unknown +0x10 void* stream
@@ -8739,8 +8700,7 @@ uint8_t __thiscall fn_00723640(void* self, const char* filePath, uint8_t flag1, 
 
 // [0x00726E90]
 namespace lift_00726E90 {
-// @name Unknown::resolveAndCacheFile_00726E90
-// @class Unknown
+// @name resolveAndCacheFile_00726E90
 // @summary Resolves a file path across target, temp, or cwd directories, caches it if found, or extracts/writes it from an indexed entry.
 // @field Unknown +0x64 uint8_t[0x4C] field_0x64
 // @field Unknown +0x238 uint8_t[] field_0x238
@@ -8978,8 +8938,8 @@ static inline void call_vslot_0x08(void* obj, int32_t arg1, const char* arg2) {
     reinterpret_cast<VSlot2Fn>(vt[0x08 / sizeof(void*)])(obj, arg1, arg2);
 }
 
-// @name Unknown::openFile_00723490
-// @class Unknown
+// @name FbxImporter::openFile_00723490
+// @class FbxImporter
 // @summary Initializes child record, resolves directory/basename/full path strings, opens the file via child stream, and validates/initializes the stream.
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x10 void* field_0x10
@@ -9334,8 +9294,7 @@ void* __thiscall ext_006B9E60(void* self, void* arg);
 int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
 bool __thiscall ext_006BA780(void* self, void* arg);
 
-// @name Unknown::loadConfigEntries
-// @class Unknown
+// @name loadConfigEntries
 // @summary Clears existing entries in +0xB4/+0xF0, loads new entries from +0xAC config, and selects the default or first entry.
 // @field Unknown +0xAC void* config_subobject
 // @field Unknown +0xB4 void* target_subobject
@@ -9823,8 +9782,7 @@ static inline uint32_t addr32(const void* p) {
     return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
 }
 
-// @name Unknown::loadSummaryAndMerge_0072DC80
-// @class Unknown
+// @name loadSummaryAndMerge_0072DC80
 // @summary Reads an FBX Summary into a scratch object, merges its child objects, item array and count with other, writes the header/takes, then destroys the scratch object.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0xac uint32_t field_0xac
@@ -9905,8 +9863,7 @@ bool fn_0072DC80(void* self, void* other) {
 
 // [0x00729A60]
 namespace lift_00729A60 {
-// @name Unknown::buildGridMeshUVs
-// @class Unknown
+// @name buildGridMeshUVs
 // @summary Builds a grid mesh of quad faces (split into triangles) with UV coordinates, supporting optional horizontal/vertical wrapping and winding flip.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -10072,6 +10029,7 @@ void __stdcall fn_00729A60(void* self, void* arg1, int32_t countX, int32_t count
 // [0x0072C870]
 namespace lift_0072C870 {
 // @name writeTiffImage_0072C870
+// @class AssetExporter
 // @summary Writes an image struct to a TIFF file using libtiff tags and WriteScanline.
 // @field Image +0x00 uint32_t width
 // @field Image +0x04 int32_t height
@@ -10166,6 +10124,7 @@ uint8_t fn_0072C870(void* filename_obj, void* img, uint32_t /*unused*/, uint8_t 
 // [0x0072C1D0]
 namespace lift_0072C1D0 {
 // @name LoadTiffToImage
+// @class FbxImporter
 // @summary Opens a TIFF file, decodes its strips (RGB or YCbCr) into an output image object, and optionally deletes the file.
 
     int32_t __fastcall ext_006E7460(void* self);
@@ -10305,8 +10264,8 @@ extern uint8_t __cdecl fn_0072C1D0(TiffPathArg arg0, void* outObj, uint8_t delet
 
 // [0x00728DF0]
 namespace lift_00728DF0 {
-// @name Unknown::triangulateAndCopyMesh_00728DF0
-// @class Unknown
+// @name Scene3ds::triangulateAndCopyMesh_00728DF0
+// @class Scene3ds
 // @summary Copies mesh data from src into a newly appended mesh object, triangulating polygons with more than 3 vertices.
 // @field Unknown +0x00 void* owner
 // @field Unknown +0x1C4 DynamicArray<12B> polygons
@@ -10405,7 +10364,8 @@ void* __thiscall fn_00728DF0(void* self, void* src) {
 
 // [0x00729730]
 namespace lift_00729730 {
-// @name sub_00729730
+// @name FbxExporter::cloneObjectWithGrid
+// @class FbxExporter
 // @summary Clones an object into a new entry from self[0], optionally transposing its 2D 32-byte element grid and remapping indexed entries.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x1A8 int32_t field_0x1a8
@@ -10513,7 +10473,8 @@ void* __thiscall fn_00729730(void* self, void* src, uint8_t transpose_grid, uint
 
 // [0x0072A750]
 namespace lift_0072A750 {
-// @name sub_0072A750
+// @name Scene3ds::populateSceneObjects
+// @class Scene3ds
 // @summary Iterates over entries in arg1, configures each via arg3's vtable, allocates and initializes a sub-object on self->field_0x00, and populates it via arg2.
 // @field Unknown +0x00 void* field_0x00
 
@@ -10585,8 +10546,7 @@ extern void __thiscall fn_0072A750(
 
 // [0x00720D80]
 namespace lift_00720D80 {
-// @name Unknown::combineHierarchy
-// @class Unknown
+// @name combineHierarchy
 // @summary Recursively combines hierarchy node values into dst based on index matching against a sorted array.
 // @field Unknown +0x40 void* child
 // @field Unknown +0x58 int32_t nodeId
@@ -10631,6 +10591,7 @@ extern void __cdecl fn_00720D80(void* self, double* dst, void* arg2, void* arg3,
 // [0x00722040]
 namespace lift_00722040 {
 // @name dispatchNodeExport
+// @class FbxImporter
 // @summary Dispatches node export/validation using one of two stack-allocated helper objects based on mem_00AACAD8.
 
 
@@ -10683,8 +10644,8 @@ extern void __thiscall ext_00729A60(void* self, void* arg1, void* arg2, int32_t 
 extern void __thiscall ext_006DE130(void* self, int32_t unused_stack_arg);
 extern void __thiscall ext_0078D2D0(void* self);
 
-// @name Unknown::buildSubdividedGridMesh_007290D0
-// @class Unknown
+// @name Scene3ds::buildSubdividedGridMesh_007290D0
+// @class Scene3ds
 // @summary Rebuilds child objects from arg, configures a 0x250-byte grid generator, populates and normalizes links, generates grid mesh UVs, and returns the rebuilt object.
 // @field Unknown +0x1a8 uint32_t field_0x1a8
 // @field Unknown +0x1ac uint32_t field_0x1ac
@@ -10799,8 +10760,8 @@ static inline void** vtable_of(void* obj) {
     return *reinterpret_cast<void***>(obj);
 }
 
-// @name Unknown::buildMeshFromSurface_00729280
-// @class Unknown
+// @name Scene3ds::buildMeshFromSurface_00729280
+// @class Scene3ds
 // @summary Allocates and configures a surface/grid builder from arg's parameters, populates vertex/UV/link buffers, builds the grid mesh, and releases temporary buffers.
 // @field Unknown +0x1A8 uint32_t field_0x1A8
 // @field Unknown +0x1AC uint32_t field_0x1AC
@@ -10927,8 +10888,8 @@ int32_t __thiscall fn_00729280(void* self, void* arg) {
 
 // [0x007294F0]
 namespace lift_007294F0 {
-// @name Unknown::rebuildChildAndCopyStates_007294F0
-// @class Unknown
+// @name Scene3ds::rebuildChildAndCopyStates_007294F0
+// @class Scene3ds
 // @summary Rebuilds the child mesh/grid on arg, clones and copies state nodes across elements, notifies self's vtable[30], and cleans up temporary cloned states.
 
 
@@ -11026,7 +10987,7 @@ uint8_t __thiscall sub_007294F0(void* self, void* arg) {
 
 // [0x00720780]
 namespace lift_00720780 {
-// @name sub_00720780
+// @name combineModifierListsAndUnwrapEuler
 // @summary Combines two lists of modifier items with an input value and unwraps Euler angles when mode is 2.
 // @field Unknown +0x54 int32_t mode
 // @field Unknown +0x58 uint32_t field_0x58
@@ -11193,8 +11154,8 @@ extern void __cdecl fn_00720780(
 
 // [0x0072DEF0]
 namespace lift_0072DEF0 {
-// @name Unknown::loadSceneAndConfig_0072DEF0
-// @class Unknown
+// @name FbxImporter::loadSceneAndConfig_0072DEF0
+// @class FbxImporter
 // @summary Loads scene and configuration data into the target object, managing progress, temporary maps, and subobject updates.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x08 uint8_t field_0x08
@@ -11533,7 +11494,8 @@ uint8_t fn_0072DEF0(void* self, void* arg0, void* arg1, void* arg2) {
 
 // [0x00720EA0]
 namespace lift_00720EA0 {
-// @name sub_00720EA0
+// @name FbxImporter::sampleAndMergeChannelData
+// @class FbxImporter
 // @summary Samples, filters, and copies/merges node channel data over a time range.
 // @field Node +0x54 int32_t field_0x54
 // @field Node +0x58 int32_t field_0x58

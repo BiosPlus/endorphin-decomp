@@ -15,7 +15,9 @@ struct RecordWithArrays_Fields {
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x0055AEA0)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x0055AEA0)
     // +0x14  uint8_t                  field_0x14  (evidence: 0x0055AEA0)
-    // +0x18  RecordVector44           field_0x18  (evidence: 0x0055AEA0)
-    // +0x28  ArrayBlock               field_0x28  (evidence: 0x0055AEA0)
+    // +0x18  void* field_0x18 (record vector; passed to ext_00559C80)  (evidence: 0x0055B720) // CONFLICT: multiple definitions at +0x18
+    // +0x18  RecordVector44           field_0x18  (evidence: 0x0055AEA0) // CONFLICT: multiple definitions at +0x18
+    // +0x28  void* field_0x28 (std::vector<std::string>; passed to ext_004026E0)  (evidence: 0x0055B720) // CONFLICT: multiple definitions at +0x28
+    // +0x28  ArrayBlock               field_0x28  (evidence: 0x0055AEA0) // CONFLICT: multiple definitions at +0x28
 };
 } // namespace lifted_layout

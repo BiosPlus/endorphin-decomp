@@ -10,41 +10,108 @@
 // Recovered field layout for NMData::BehaviourData:
 namespace lifted_layout {
 struct NMData_BehaviourData_Fields {
-    // +0x0   void**                   vptr  (evidence: 0x004A9A70, 0x004A9B70, 0x004AD080)
-    // +0x4   void**                   field_0x04  (evidence: 0x004AA020)
-    // +0xC   void*                    field_0x0c  (evidence: 0x004AA020, 0x004AD340)
+    // +0x0   void**                   vptr  (evidence: 0x004A9A70, 0x004A9B70, 0x004AD080) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x0051F9E0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 begin  (evidence: 0x00520BF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0051EAC0, 0x0051F9E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void**                   field_0x04  (evidence: 0x004AA020) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x4  (evidence: 0x005F9B90) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vtable_0x04  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 end  (evidence: 0x00520BF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t                  field_0x08  (evidence: 0x0051F9E0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 vtable_0x08  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x8
+    // +0x9   uint8_t                  field_0x09  (evidence: 0x0051E440, 0x0051F9E0)
+    // +0xC   uint32_t                 capEnd  (evidence: 0x00520BF0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t                  field_0x0C  (evidence: 0x0051F9E0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   std::string              field_0x0c  (evidence: 0x004AC8B0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0c  (evidence: 0x004AA020, 0x004AD340) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t                  field_0xc  (evidence: 0x005F9B90) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 vtable_0x0C  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0xC
     // +0x10  void*                    field_0x10  (evidence: 0x004ABF60, 0x004AD340)
-    // +0x30  std::string              field_0x30  (evidence: 0x004ACCD0)
+    // +0x30  std::string              field_0x30  (evidence: 0x004AC8B0, 0x004ACCD0)
+    // +0x54  uint32_t                 field_0x54  (evidence: 0x0051E000)
+    // +0x58  void*                    field_0x58  (evidence: 0x0051E000)
     // +0x5C  uint8_t                  field_0x5c  (evidence: 0x004ABE70)
-    // +0x15C int32_t                  field_0x15c  (evidence: 0x004ABAE0)
-    // +0x160 int32_t                  field_0x160  (evidence: 0x004ABAE0)
+    // +0x68  uint8_t                  field_0x68  (evidence: 0x0051EAC0, 0x0051F9E0)
+    // +0xB8  uint32_t                 field_0xb8  (evidence: 0x0051E000)
+    // +0xBC  void*                    field_0xbc  (evidence: 0x0051E000)
+    // +0xC4  uint8_t                  field_0xC4  (evidence: 0x0051E440, 0x0051F9E0)
+    // +0xE8  uint32_t                 field_0xe8  (evidence: 0x005F9B90)
+    // +0x124 uint32_t                 field_0x124  (evidence: 0x0051EAC0, 0x0051F9E0)
+    // +0x128 uint32_t                 field_0x128  (evidence: 0x0051EAC0, 0x0051F9E0)
+    // +0x12C uint32_t                 field_0x12C  (evidence: 0x0051F9E0)
+    // +0x134 uint8_t*                 elems_begin  (evidence: 0x0051E360) // CONFLICT: multiple definitions at +0x134
+    // +0x134 uint32_t                 field_0x134  (evidence: 0x0051F9E0) // CONFLICT: multiple definitions at +0x134
+    // +0x138 uint8_t*                 elems_end  (evidence: 0x0051E360) // CONFLICT: multiple definitions at +0x138
+    // +0x138 uint32_t                 field_0x138  (evidence: 0x0051F9E0) // CONFLICT: multiple definitions at +0x138
+    // +0x13C uint32_t                 field_0x13C  (evidence: 0x0051F9E0)
+    // +0x140 subobject                field_0x140  (evidence: 0x004EC300) // CONFLICT: multiple definitions at +0x140
+    // +0x140 uint8_t                  field_0x140  (evidence: 0x0051F9E0) // CONFLICT: multiple definitions at +0x140
+    // +0x144 uint8_t*                 elemBegin  (evidence: 0x0051E440) // CONFLICT: multiple definitions at +0x144
+    // +0x144 uint32_t                 field_0x144  (evidence: 0x0051E4B0, 0x0051EAC0, 0x0051F9E0) // CONFLICT: multiple definitions at +0x144
+    // +0x148 uint8_t*                 elemEnd  (evidence: 0x0051E440) // CONFLICT: multiple definitions at +0x148
+    // +0x148 uint32_t                 field_0x148  (evidence: 0x0051E4B0, 0x0051EAC0, 0x0051F9E0) // CONFLICT: multiple definitions at +0x148
+    // +0x14C uint32_t                 field_0x14C  (evidence: 0x0051F9E0)
+    // +0x150 uint32_t                 field_0x150  (evidence: 0x0051EAC0, 0x0051F9E0) // CONFLICT: multiple definitions at +0x150
+    // +0x150 uint32_t                 vtable_0x150  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x150
+    // +0x154 void*                    field_0x154  (evidence: 0x0051F9E0) // CONFLICT: multiple definitions at +0x154
+    // +0x154 uint32_t                 vtable_0x154  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x154
+    // +0x158 uint8_t                  field_0x158  (evidence: 0x0051F9E0, 0x005F9B90) // CONFLICT: multiple definitions at +0x158
+    // +0x158 uint32_t                 vtable_0x158  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x158
+    // +0x15C uint32_t                 field_0x15C  (evidence: 0x0051F9E0) // CONFLICT: multiple definitions at +0x15C
+    // +0x15C int32_t                  field_0x15c  (evidence: 0x004ABAE0) // CONFLICT: multiple definitions at +0x15C
+    // +0x160 int32_t                  field_0x160  (evidence: 0x004ABAE0) // CONFLICT: multiple definitions at +0x160
+    // +0x160 uint32_t                 field_0x160  (evidence: 0x0051F9E0) // CONFLICT: multiple definitions at +0x160
+    // +0x164 uint32_t                 field_0x164  (evidence: 0x0051F9E0)
     // +0x168 uint32_t                 field_0x168  (evidence: 0x00486C20, 0x004A9C60, 0x004A9C90, 0x004ACCD0) // CONFLICT: multiple definitions at +0x168
+    // +0x168 uint8_t                  field_0x168  (evidence: 0x005F9B90) // CONFLICT: multiple definitions at +0x168
     // +0x168 void*                    field_0x168  (evidence: 0x004ABAE0, 0x004AD080, 0x004AD340) // CONFLICT: multiple definitions at +0x168
     // +0x17C uint8_t                  field_0x17c  (evidence: 0x00486C20, 0x004ABAE0)
-    // +0x180 void*                    field_0x180  (evidence: 0x004A9A70, 0x004AB9D0, 0x004ACCD0, 0x004AD080, 0x004AD340)
-    // +0x184 uint32_t                 field_0x184  (evidence: 0x004ABF60) // CONFLICT: multiple definitions at +0x184
+    // +0x180 uint32_t                 field_0x180  (evidence: 0x004ABFF0) // CONFLICT: multiple definitions at +0x180
+    // +0x180 void*                    field_0x180  (evidence: 0x004A9A70, 0x004AB9D0, 0x004ACCD0, 0x004AD080, 0x004AD340) // CONFLICT: multiple definitions at +0x180
+    // +0x180 void*                    rbtree_head_ptr  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x180
+    // +0x184 uint32_t                 field_0x184  (evidence: 0x004ABF60, 0x004AC750) // CONFLICT: multiple definitions at +0x184
     // +0x184 void*                    field_0x184  (evidence: 0x004ABAE0, 0x004AD340) // CONFLICT: multiple definitions at +0x184
+    // +0x1A0 int32_t                  field_0x1a0  (evidence: 0x005F9B90)
+    // +0x1C0 uint8_t                  field_0x1c0  (evidence: 0x005F9B90)
+    // +0x20C uint8_t                  field_0x20c  (evidence: 0x005F9B90)
     // +0x228 void*                    field_0x228  (evidence: 0x004A9B50)
-    // +0x2F0 void*                    field_0x2f0  (evidence: 0x004ABF60, 0x004AD340)
-    // +0x2F4 uint32_t                 field_0x2f4  (evidence: 0x004ACCD0)
-    // +0x2F8 uint32_t                 field_0x2f8  (evidence: 0x004ACCD0)
-    // +0x2FC uint32_t                 field_0x2fc  (evidence: 0x004ACCD0)
-    // +0x300 uint32_t                 field_0x300  (evidence: 0x004ACCD0)
-    // +0x304 int32_t                  field_0x304  (evidence: 0x004AB9D0, 0x004ACCD0, 0x004AD080)
-    // +0x308 uint32_t                 field_0x308  (evidence: 0x004ACCD0)
-    // +0x30C std::string              field_0x30c  (evidence: 0x004AB9D0, 0x004ACCD0, 0x004AD080)
+    // +0x2F0 uint32_t                 field_0x2F0  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x2F0
+    // +0x2F0 void*                    field_0x2f0  (evidence: 0x004ABF60, 0x004AD340) // CONFLICT: multiple definitions at +0x2F0
+    // +0x2F4 uint32_t                 field_0x2F4  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x2F4
+    // +0x2F4 uint32_t                 field_0x2f4  (evidence: 0x004ACCD0) // CONFLICT: multiple definitions at +0x2F4
+    // +0x2F8 uint32_t                 field_0x2F8  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x2F8
+    // +0x2F8 uint32_t                 field_0x2f8  (evidence: 0x004ACCD0) // CONFLICT: multiple definitions at +0x2F8
+    // +0x2FC uint32_t                 field_0x2FC  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x2FC
+    // +0x2FC uint32_t                 field_0x2fc  (evidence: 0x004ACCD0) // CONFLICT: multiple definitions at +0x2FC
+    // +0x300 uint32_t                 field_0x300  (evidence: 0x004AC750, 0x004ACCD0)
+    // +0x304 int32_t                  field_0x304  (evidence: 0x004AB9D0, 0x004ACCD0, 0x004AD080) // CONFLICT: multiple definitions at +0x304
+    // +0x304 uint32_t                 field_0x304  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x304
+    // +0x308 uint32_t                 field_0x308  (evidence: 0x004AC750, 0x004ACCD0)
+    // +0x30C void                     field_0x30C  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x30C
+    // +0x30C std::string              field_0x30c  (evidence: 0x004AB9D0, 0x004AC8B0, 0x004ACCD0, 0x004AD080) // CONFLICT: multiple definitions at +0x30C
     // +0x328 std::string              field_0x328  (evidence: 0x004A9A70, 0x004ABAE0, 0x004AD080) // CONFLICT: multiple definitions at +0x328
     // +0x328 uint8_t                  field_0x328  (evidence: 0x004AD340) // CONFLICT: multiple definitions at +0x328
-    // +0x360 uint8_t                  field_0x360  (evidence: 0x004ABAE0)
-    // +0x364 uint8_t                  field_0x364  (evidence: 0x004ABAE0, 0x004ACCD0, 0x004AD340)
+    // +0x328 void                     field_0x328  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x328
+    // +0x344 void                     field_0x344  (evidence: 0x004AC750)
+    // +0x360 uint8_t                  field_0x360  (evidence: 0x004ABAE0, 0x004AC750)
+    // +0x364 uint8_t                  field_0x364  (evidence: 0x004ABAE0, 0x004ACCD0, 0x004AD340) // CONFLICT: multiple definitions at +0x364
+    // +0x364 void                     field_0x364  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x364
     // +0x368 void**                   field_0x368  (evidence: 0x004AB9D0, 0x004AD080)
     // +0x3C8 uint8_t                  field_0x3c8  (evidence: 0x004ABAE0, 0x004AD340)
-    // +0x3CC int32_t*                 field_0x3cc  (evidence: 0x004AD340)
+    // +0x3CC uint32_t                 field_0x3CC  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x3CC
+    // +0x3CC int32_t*                 field_0x3cc  (evidence: 0x004AD340) // CONFLICT: multiple definitions at +0x3CC
+    // +0x3D0 uint32_t                 field_0x3D0  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x3D0
     // +0x3D0 int32_t*                 field_0x3d0  (evidence: 0x004AD340) // CONFLICT: multiple definitions at +0x3D0
     // +0x3D0 void**                   field_0x3d0  (evidence: 0x004ABE70) // CONFLICT: multiple definitions at +0x3D0
-    // +0x3D4 void**                   field_0x3d4  (evidence: 0x004ABE70)
+    // +0x3D4 uint32_t                 field_0x3D4  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x3D4
+    // +0x3D4 void**                   field_0x3d4  (evidence: 0x004ABE70) // CONFLICT: multiple definitions at +0x3D4
     // +0x3D8 uint8_t                  field_0x3d8  (evidence: 0x004ABF60, 0x004AD340)
-    // +0x3DC int32_t*                 field_0x3dc  (evidence: 0x004ABF60, 0x004AD340)
-    // +0x3E0 int32_t*                 field_0x3e0  (evidence: 0x004ABF60, 0x004AD340)
+    // +0x3DC uint32_t                 field_0x3DC  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x3DC
+    // +0x3DC int32_t*                 field_0x3dc  (evidence: 0x004ABF60, 0x004AD340) // CONFLICT: multiple definitions at +0x3DC
+    // +0x3E0 uint32_t                 field_0x3E0  (evidence: 0x004AC750) // CONFLICT: multiple definitions at +0x3E0
+    // +0x3E0 int32_t*                 field_0x3e0  (evidence: 0x004ABF60, 0x004AD340) // CONFLICT: multiple definitions at +0x3E0
+    // +0x3E4 uint32_t                 field_0x3E4  (evidence: 0x004AC750)
 };
 } // namespace lifted_layout

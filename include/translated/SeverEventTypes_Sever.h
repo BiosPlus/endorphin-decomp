@@ -12,5 +12,7 @@ namespace lifted_layout {
 struct SeverEventTypes_Sever_Fields {
     // +0x8   void**                   field_0x08  (evidence: 0x004C78A0)
     // +0xC   void**                   field_0x0C  (evidence: 0x004C78A0)
+    // +0x17A uint8_t                  field_0x17A  (evidence: 0x004C78A0)
+    // +0x22C void*                    field_0x22C  (evidence: 0x004C78A0)
 };
 } // namespace lifted_layout

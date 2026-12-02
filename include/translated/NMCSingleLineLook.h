@@ -10,6 +10,7 @@
 // Recovered field layout for NMCSingleLineLook:
 namespace lifted_layout {
 struct NMCSingleLineLook_Fields {
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x006AFDC0)
     // +0x4   void*                    field_0x04  (evidence: 0x006AFDF0, 0x006AFF20)
 };
 } // namespace lifted_layout

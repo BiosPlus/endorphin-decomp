@@ -10,10 +10,24 @@
 // Recovered field layout for SelectionMethodEgalitarianElitist:
 namespace lifted_layout {
 struct SelectionMethodEgalitarianElitist_Fields {
-    // +0xC   void*                    owner  (evidence: 0x00518150)
+    // +0x0   uint32_t                 vtable  (evidence: 0x005180D0)
+    // +0x8   double*                  begin  (evidence: 0x00511870) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t                  field_0x08  (evidence: 0x00510BD0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   double*                  end  (evidence: 0x00511870) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0C  (evidence: 0x00510BD0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    owner  (evidence: 0x00518150) // CONFLICT: multiple definitions at +0xC
+    // +0x10  double                   field_0x10  (evidence: 0x00510BD0)
+    // +0x14  uint32_t                 children_begin  (evidence: 0x00508570)
+    // +0x18  uint32_t                 children_end  (evidence: 0x00508570) // CONFLICT: multiple definitions at +0x18
+    // +0x18  double                   field_0x18  (evidence: 0x00510BD0) // CONFLICT: multiple definitions at +0x18
+    // +0x20  double                   field_0x20  (evidence: 0x00508570, 0x00510BD0)
+    // +0x28  uint8_t                  field_0x28  (evidence: 0x00508570, 0x00510BD0)
     // +0x30  double                   scaleFactor  (evidence: 0x00518150)
+    // +0x38  OwnedPointerRange        range  (evidence: 0x005180D0)
     // +0x3C  void**                   childBegin  (evidence: 0x00518150)
     // +0x40  void**                   childEnd  (evidence: 0x00518150)
     // +0x44  void**                   childCapEnd  (evidence: 0x00518150)
+    // +0x54  float                    max_val  (evidence: 0x00511870)
+    // +0x58  float                    min_val  (evidence: 0x00511870)
 };
 } // namespace lifted_layout

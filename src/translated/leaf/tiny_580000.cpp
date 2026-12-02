@@ -6,7 +6,6 @@ namespace lift_00584AE0 {
 extern uint8_t mem_00B58DFC;
 
 // @name descriptiveName_00584AE0
-// @class <ClassName> (optional)
 // @summary Returns 1 if global flag mem_00B58DFC is set and this+0x8C is clear, else 0.
 // @field <ClassName> +0x8C uint8_t field_0x8C
 int fn_00584AE0(void* self) {

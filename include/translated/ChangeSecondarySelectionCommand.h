@@ -10,11 +10,16 @@
 // Recovered field layout for ChangeSecondarySelectionCommand:
 namespace lifted_layout {
 struct ChangeSecondarySelectionCommand_Fields {
-    // +0x0   void**                   vptr  (evidence: 0x004AFDE0)
+    // +0x0   void**                   vptr  (evidence: 0x004AFDE0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x004E7970) // CONFLICT: multiple definitions at +0x0
+    // +0x4   void*                    field_0x04  (evidence: 0x004AF870)
+    // +0x8   void*                    field_0x08  (evidence: 0x004AF870)
     // +0x10  void*                    child  (evidence: 0x004AFE10, 0x004AFE30)
     // +0x14  uint8_t                  field_0x14  (evidence: 0x004AFE10, 0x004AFE30)
     // +0x34  uint8_t                  field_0x34  (evidence: 0x004AFE30)
     // +0x54  uint8_t                  field_0x54  (evidence: 0x004AFE10)
     // +0x74  uint32_t                 field_0x74  (evidence: 0x004AFE10, 0x004AFE30)
+    // +0x104 void*                    field_0x104  (evidence: 0x004AF870)
+    // +0x120 uint32_t                 field_0x120  (evidence: 0x004AF870)
 };
 } // namespace lifted_layout

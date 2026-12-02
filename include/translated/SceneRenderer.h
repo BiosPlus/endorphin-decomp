@@ -8,8 +8,26 @@
 // Recovered field layout for SceneRenderer:
 namespace lifted_layout {
 struct SceneRenderer_Fields {
+    // +0x0   uint32_t ptr_0x00 (pointer value used as "self" for copyFieldsFrom)  (evidence: 0x004BF710) // CONFLICT: multiple definitions at +0x0
+    // +0x0   DWORD                    cursor_ptr  (evidence: 0x004BF6A0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x004BF760) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x004BF760) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x005CFBE0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t field_0x04 (embedded object; only its address is taken)  (evidence: 0x004BF710) // CONFLICT: multiple definitions at +0x4
+    // +0x10  void*                    field_0x10  (evidence: 0x00530520)
+    // +0x14  BYTE                     enabled  (evidence: 0x00540510)
+    // +0x24  uint8_t*                 field_0x24  (evidence: 0x00547B70)
     // +0x38  void*                    overlayTable  (evidence: 0x005348E0)
     // +0x40  int32_t                  frameCounter  (evidence: 0x005348E0)
+    // +0x4C  void*                    field_0x4c  (evidence: 0x00530520)
+    // +0x64  uint32_t                 field_0x64  (evidence: 0x004BF760)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x004BF760) // CONFLICT: multiple definitions at +0x68
+    // +0x68  void*                    field_0x68  (evidence: 0x00530520) // CONFLICT: multiple definitions at +0x68
+    // +0x6C  uint32_t                 field_0x6c  (evidence: 0x004BF760) // CONFLICT: multiple definitions at +0x6C
+    // +0x6C  int32_t                  seq_limit  (evidence: 0x004BF6A0) // CONFLICT: multiple definitions at +0x6C
+    // +0x70  DWORD                    advance_count  (evidence: 0x004BF6A0) // CONFLICT: multiple definitions at +0x70
+    // +0x70  uint32_t                 field_0x70  (evidence: 0x004BF760) // CONFLICT: multiple definitions at +0x70
+    // +0x74  uint8_t                  field_0x74  (evidence: 0x004BF760)
     // +0x9C  RotatedNode              orientationNode  (evidence: 0x005348E0)
     // +0xA4  uint8_t[]                viewEntries  (evidence: 0x005362C0)
     // +0x194 int32_t                  activeViewIndex  (evidence: 0x005362C0) // CONFLICT: multiple definitions at +0x194
@@ -17,6 +35,7 @@ struct SceneRenderer_Fields {
     // +0x198 int32_t                  renderedViewIndex  (evidence: 0x005362C0) // CONFLICT: multiple definitions at +0x198
     // +0x198 uint32_t                 stateB  (evidence: 0x005348E0) // CONFLICT: multiple definitions at +0x198
     // +0x224 void*                    sceneGraph  (evidence: 0x005348E0)
+    // +0x284 uint8_t[64]              field_0x284  (evidence: 0x005CFBE0)
     // +0x328 uint8_t                  lightingEnabled  (evidence: 0x005348E0)
     // +0x378 uint8_t                  orientationEnabled  (evidence: 0x005348E0)
     // +0x41C uint8_t                  cursorSource  (evidence: 0x005348E0)

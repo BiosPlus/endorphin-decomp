@@ -47,13 +47,14 @@ extern void __thiscall fn_005CF3E0(void* self) {
 
 // [0x005CF930] sub_005CF930 (14 bytes)
 namespace lift_005CF930 {
-// @name sub_005CF930
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, 0>::readFloatAtIndex3
 // @summary Auto-lifted identical-shape clone of 0x00611160 (readFloatAtIndex3).
 namespace lift_00611160 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
 
-// @name readFloatAtIndex3
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, 0>::readFloatAtIndex3
+// @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, 0>
 // @summary Returns element 3 of the float array held by the sub-object at this+0x08.
 // @field Unknown +0x08 uint32_t field_0x08
 float fn_005CF930(uint32_t ecx) {
@@ -64,11 +65,10 @@ float fn_005CF930(uint32_t ecx) {
 
 // [0x005C4780] sub_005C4780 (25 bytes)
 namespace lift_005C4780 {
-// @name sub_005C4780
+// @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Auto-lifted identical-shape clone of 0x00594790 (Unknown::releaseHeldObject (descriptive; owner class not identified)).
 namespace lift_00594790 {
-// @name Unknown::releaseHeldObject (descriptive; owner class not identified)
-// @class Unknown
+// @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Reads a pointer at +0x00 of self; if non-null, invokes ext_00675650 with it as the this-pointer, then passes it to ext_006A5C5C as a single cdecl argument.
 // @field Unknown +0x00 void* heldPtr
 
@@ -89,11 +89,10 @@ void fn_005C4780(void* self) {
 
 // [0x005CEA30] sub_005CEA30 (25 bytes)
 namespace lift_005CEA30 {
-// @name sub_005CEA30
+// @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Auto-lifted identical-shape clone of 0x00594790 (Unknown::releaseHeldObject (descriptive; owner class not identified)).
 namespace lift_00594790 {
-// @name Unknown::releaseHeldObject (descriptive; owner class not identified)
-// @class Unknown
+// @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Reads a pointer at +0x00 of self; if non-null, invokes ext_00675650 with it as the this-pointer, then passes it to ext_006A5C5C as a single cdecl argument.
 // @field Unknown +0x00 void* heldPtr
 
@@ -138,7 +137,7 @@ namespace lift_005CE8D0 {
 uint32_t __thiscall ext_00648370(void* self, uint32_t arg1, uint32_t arg2);
 
 // @name Forwarder::ForwardToSubobjectAC
-// @class Unknown
+// @class Forwarder
 // @summary Forwards its stack argument to sub_00648370 with the object at +0xac as "this", passing the original this pointer and the argument.
 // @field Unknown +0xac void* field_0xac
 uint32_t __thiscall fn_005CE8D0(void* self, uint32_t arg1) {
@@ -184,8 +183,8 @@ namespace lift_005C3030 {
 extern void ext_005B7260(void* self, DWORD stackArg0, DWORD stackArg1);
 extern int mem_00B40640;
 
-// @name Unknown::forwardToChildWithOffset30
-// @class Unknown
+// @name ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addForce(class NM::Vector3 const &), 0}>::forwardToChildWithOffset30
+// @class ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addForce(class NM::Vector3 const &), 0}>
 // @summary If the child pointer at +0x164 is non-null, queries the subobject at +0x4 via its vtable slot +0x14 using the global mem_00B40640, then forwards arg0 and (result + 0x30) to the child via ext_005B7260.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x164 void* field_0x164
@@ -234,8 +233,8 @@ void fn_005C40C0(void* self, void* peer) {
 
 // [0x005C39B0]
 namespace lift_005C39B0 {
-// @name Unknown::getZeroVec4Ptr
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getAngularAcceleration(void) const, 0}, 1>::getZeroVec4Ptr
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getAngularAcceleration(void) const, 0}, 1>
 // @summary If this+0x164 is non-null, forwards to ext_005B6BF0 with that pointer as self; otherwise lazily zeroes a static 4-float block (guarded by bit 0 of mem_00AE5598) and returns its address.
 // @field Unknown +0x164 DWORD field_0x164
 
@@ -274,8 +273,8 @@ extern float mem_00AE558C;
 extern float mem_00AE5590;
 extern float mem_00AE5594;
 
-// @name Unknown::forwardToSubobject158OrZeroVec3
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getAngularVelocity(void) const, 0}, 1>::forwardToSubobject158OrZeroVec3
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getAngularVelocity(void) const, 0}, 1>
 // @summary If this+0x164 is non-null, forwards to that subobject via ext_005B6B90; otherwise lazily zeroes a three-float global block and returns its address.
 // @field Unknown +0x164 uint32_t subobject164
 float* fn_005C3930(void* self) {
@@ -296,8 +295,8 @@ float* fn_005C3930(void* self) {
 
 // [0x005C3970] sub_005C3970 (60 bytes)
 namespace lift_005C3970 {
-// @name Unknown::getDefaultZeroVec3
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getLinearAcceleration(void) const, 0}, 1>::getDefaultZeroVec3
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getLinearAcceleration(void) const, 0}, 1>
 // @summary If the pointer at +0x164 is set, tail-forwards to ext_005B6BC0 with it; otherwise lazily zeroes a static 3-float block (once, guarded by a flag bit) and returns its address.
 // @field Unknown +0x164 void* field_0x164
 
@@ -392,7 +391,7 @@ extern StringEqualFn mem_00924FC4;
 // Start of a 2-entry table of 28-byte std::string-sized records at 0xB45854..0xB4588C.
 extern uint8_t mem_00B45854;
 
-// @name Unknown::FindEntryIndex
+// @name FindEntryIndex
 // @summary Scans the 2-entry string table and returns the index of the first entry equal to key, or 0 if none match.
 int __stdcall fn_005CFCE0(const void* key) {
     constexpr uintptr_t kEntryStride = 0x1C;
@@ -434,12 +433,13 @@ uint32_t __stdcall findNamedEntryIndex(const void* arg) {
 
 // [0x005CC750] sub_005CC750 (30 bytes)
 namespace lift_005CC750 {
-// @name sub_005CC750
+// @name NMData::CollisionModelData::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
 namespace lift_0046F6A0 {
 DWORD ext_005CBF80();  // ConstructOnce_0046F580
 
-// @name StoreValueAndSingleton
+// @name NMData::CollisionModelData::StoreValueAndSingleton
+// @class NMData::CollisionModelData
 // @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
@@ -455,12 +455,13 @@ DWORD* fn_005CC750(DWORD* dst, DWORD value) {
 
 // [0x005CC770] sub_005CC770 (30 bytes)
 namespace lift_005CC770 {
-// @name sub_005CC770
+// @name NMData::CollisionModelData::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
 namespace lift_0046F6A0 {
 DWORD ext_005CBFE0();  // ConstructOnce_0046F580
 
-// @name StoreValueAndSingleton
+// @name NMData::CollisionModelData::StoreValueAndSingleton
+// @class NMData::CollisionModelData
 // @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
@@ -476,12 +477,13 @@ DWORD* fn_005CC770(DWORD* dst, DWORD value) {
 
 // [0x005CC790] sub_005CC790 (30 bytes)
 namespace lift_005CC790 {
-// @name sub_005CC790
+// @name NMData::CollisionModelData::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
 namespace lift_0046F6A0 {
 DWORD ext_005CC040();  // ConstructOnce_0046F580
 
-// @name StoreValueAndSingleton
+// @name NMData::CollisionModelData::StoreValueAndSingleton
+// @class NMData::CollisionModelData
 // @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
@@ -497,12 +499,13 @@ DWORD* fn_005CC790(DWORD* dst, DWORD value) {
 
 // [0x005CC7B0] sub_005CC7B0 (30 bytes)
 namespace lift_005CC7B0 {
-// @name sub_005CC7B0
+// @name NMData::CollisionModelData::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
 namespace lift_0046F6A0 {
 DWORD ext_005CC0A0();  // ConstructOnce_0046F580
 
-// @name StoreValueAndSingleton
+// @name NMData::CollisionModelData::StoreValueAndSingleton
+// @class NMData::CollisionModelData
 // @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
@@ -518,12 +521,13 @@ DWORD* fn_005CC7B0(DWORD* dst, DWORD value) {
 
 // [0x005CF4A0] sub_005CF4A0 (30 bytes)
 namespace lift_005CF4A0 {
-// @name sub_005CF4A0
+// @name NMData::InertialBodyData::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
 namespace lift_0046F6A0 {
 DWORD ext_005CF420();  // ConstructOnce_0046F580
 
-// @name StoreValueAndSingleton
+// @name NMData::InertialBodyData::StoreValueAndSingleton
+// @class NMData::InertialBodyData
 // @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
@@ -539,7 +543,7 @@ DWORD* fn_005CF4A0(DWORD* dst, DWORD value) {
 
 // [0x005C6E00] sub_005C6E00 (87 bytes)
 namespace lift_005C6E00 {
-// @name sub_005C6E00
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -552,7 +556,7 @@ extern DWORD mem_00B4445C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44458;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6E00() {
@@ -579,7 +583,7 @@ void* fn_005C6E00() {
 
 // [0x005C6E60] sub_005C6E60 (87 bytes)
 namespace lift_005C6E60 {
-// @name sub_005C6E60
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -592,7 +596,7 @@ extern DWORD mem_00B44464;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44460;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6E60() {
@@ -619,7 +623,7 @@ void* fn_005C6E60() {
 
 // [0x005C6EC0] sub_005C6EC0 (87 bytes)
 namespace lift_005C6EC0 {
-// @name sub_005C6EC0
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -632,7 +636,7 @@ extern DWORD mem_00B4446C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44468;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6EC0() {
@@ -659,7 +663,7 @@ void* fn_005C6EC0() {
 
 // [0x005C6F20] sub_005C6F20 (87 bytes)
 namespace lift_005C6F20 {
-// @name sub_005C6F20
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -672,7 +676,7 @@ extern DWORD mem_00B44474;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44470;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6F20() {
@@ -699,7 +703,7 @@ void* fn_005C6F20() {
 
 // [0x005C6F80] sub_005C6F80 (87 bytes)
 namespace lift_005C6F80 {
-// @name sub_005C6F80
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -712,7 +716,7 @@ extern DWORD mem_00B4447C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44478;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6F80() {
@@ -739,7 +743,7 @@ void* fn_005C6F80() {
 
 // [0x005C6FE0] sub_005C6FE0 (87 bytes)
 namespace lift_005C6FE0 {
-// @name sub_005C6FE0
+// @name Vector::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -752,7 +756,8 @@ extern DWORD mem_00B44484;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44480;
 
-// @name initStaticObjectOnce_004CAE30
+// @name Vector::initStaticObjectOnce
+// @class Vector
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6FE0() {
@@ -779,7 +784,7 @@ void* fn_005C6FE0() {
 
 // [0x005C7040] sub_005C7040 (87 bytes)
 namespace lift_005C7040 {
-// @name sub_005C7040
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -792,7 +797,7 @@ extern DWORD mem_00B4448C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44488;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7040() {
@@ -819,7 +824,7 @@ void* fn_005C7040() {
 
 // [0x005C70A0] sub_005C70A0 (87 bytes)
 namespace lift_005C70A0 {
-// @name sub_005C70A0
+// @name Vector::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -832,7 +837,8 @@ extern DWORD mem_00B44494;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44490;
 
-// @name initStaticObjectOnce_004CAE30
+// @name Vector::initStaticObjectOnce
+// @class Vector
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C70A0() {
@@ -859,7 +865,7 @@ void* fn_005C70A0() {
 
 // [0x005C7100] sub_005C7100 (87 bytes)
 namespace lift_005C7100 {
-// @name sub_005C7100
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -872,7 +878,7 @@ extern DWORD mem_00B4449C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44498;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7100() {
@@ -899,7 +905,7 @@ void* fn_005C7100() {
 
 // [0x005C7160] sub_005C7160 (87 bytes)
 namespace lift_005C7160 {
-// @name sub_005C7160
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -912,7 +918,7 @@ extern DWORD mem_00B444A4;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444A0;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7160() {
@@ -939,7 +945,7 @@ void* fn_005C7160() {
 
 // [0x005C71C0] sub_005C71C0 (87 bytes)
 namespace lift_005C71C0 {
-// @name sub_005C71C0
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -952,7 +958,7 @@ extern DWORD mem_00B444AC;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444A8;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C71C0() {
@@ -979,7 +985,7 @@ void* fn_005C71C0() {
 
 // [0x005C7220] sub_005C7220 (87 bytes)
 namespace lift_005C7220 {
-// @name sub_005C7220
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -992,7 +998,7 @@ extern DWORD mem_00B444B4;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444B0;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7220() {
@@ -1019,7 +1025,7 @@ void* fn_005C7220() {
 
 // [0x005C7280] sub_005C7280 (87 bytes)
 namespace lift_005C7280 {
-// @name sub_005C7280
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -1032,7 +1038,7 @@ extern DWORD mem_00B444BC;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444B8;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7280() {
@@ -1059,7 +1065,7 @@ void* fn_005C7280() {
 
 // [0x005C72E0] sub_005C72E0 (87 bytes)
 namespace lift_005C72E0 {
-// @name sub_005C72E0
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -1072,7 +1078,7 @@ extern DWORD mem_00B444C4;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444C0;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C72E0() {
@@ -1099,7 +1105,7 @@ void* fn_005C72E0() {
 
 // [0x005C7340] sub_005C7340 (87 bytes)
 namespace lift_005C7340 {
-// @name sub_005C7340
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -1112,7 +1118,7 @@ extern DWORD mem_00B444CC;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444C8;
 
-// @name initStaticObjectOnce_004CAE30
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7340() {
@@ -1139,7 +1145,7 @@ void* fn_005C7340() {
 
 // [0x005CBF80] sub_005CBF80 (87 bytes)
 namespace lift_005CBF80 {
-// @name sub_005CBF80
+// @name NMData::CollisionModelData::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -1152,7 +1158,8 @@ extern DWORD mem_00B4451C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44518;
 
-// @name initStaticObjectOnce_004CAE30
+// @name NMData::CollisionModelData::initStaticObjectOnce
+// @class NMData::CollisionModelData
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005CBF80() {
@@ -1179,7 +1186,7 @@ void* fn_005CBF80() {
 
 // [0x005CBFE0] sub_005CBFE0 (87 bytes)
 namespace lift_005CBFE0 {
-// @name sub_005CBFE0
+// @name NMData::CollisionModelData::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -1192,7 +1199,8 @@ extern DWORD mem_00B44524;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44520;
 
-// @name initStaticObjectOnce_004CAE30
+// @name NMData::CollisionModelData::initStaticObjectOnce
+// @class NMData::CollisionModelData
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005CBFE0() {
@@ -1219,7 +1227,7 @@ void* fn_005CBFE0() {
 
 // [0x005CC040] sub_005CC040 (87 bytes)
 namespace lift_005CC040 {
-// @name sub_005CC040
+// @name NMData::CollisionModelData::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -1232,7 +1240,8 @@ extern DWORD mem_00B4452C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44528;
 
-// @name initStaticObjectOnce_004CAE30
+// @name NMData::CollisionModelData::initStaticObjectOnce
+// @class NMData::CollisionModelData
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005CC040() {
@@ -1259,7 +1268,7 @@ void* fn_005CC040() {
 
 // [0x005CC0A0] sub_005CC0A0 (87 bytes)
 namespace lift_005CC0A0 {
-// @name sub_005CC0A0
+// @name NMData::CollisionModelData::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -1272,7 +1281,8 @@ extern DWORD mem_00B44534;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44530;
 
-// @name initStaticObjectOnce_004CAE30
+// @name NMData::CollisionModelData::initStaticObjectOnce
+// @class NMData::CollisionModelData
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005CC0A0() {
@@ -1299,7 +1309,7 @@ void* fn_005CC0A0() {
 
 // [0x005CF420] sub_005CF420 (87 bytes)
 namespace lift_005CF420 {
-// @name sub_005CF420
+// @name NMData::InertialBodyData::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
@@ -1312,7 +1322,8 @@ extern DWORD mem_00B44C20;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44C1C;
 
-// @name initStaticObjectOnce_004CAE30
+// @name NMData::InertialBodyData::initStaticObjectOnce
+// @class NMData::InertialBodyData
 // @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005CF420() {
@@ -1350,6 +1361,7 @@ extern uint8_t mem_00B4450C;
 extern char mem_00B444F0[];
 
 // @name GetOnceInitString_005C7D20
+// @class Vector
 // @summary Lazily initializes the global string at 0x00B444F0 once and returns its address.
 void* fn_005C7D20(void) {
     if ((mem_00B4450C & 1u) == 0) {
@@ -1367,8 +1379,8 @@ namespace lift_005C3A30 {
 extern void* ext_00648480(void* self);
 extern int mem_00B40640;
 
-// @name UnknownClass::GetCachedVec3Ptr
-// @class UnknownClass
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getAbsolutePosition(void) const, 0}, 1>::GetCachedVec3Ptr
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getAbsolutePosition(void) const, 0}, 1>
 // @summary Returns a pointer to a cached float[3] at this+0x170: refreshed from the object returned by ext_00648480(this+0x16C) when the flag at +0x168 is set and +0x16C is non-null, otherwise returns the callback result at this+0x04 plus 0x30.
 // @field UnknownClass +0x04 void* field_0x04
 // @field UnknownClass +0x168 uint8_t field_0x168
@@ -1403,8 +1415,7 @@ float* fn_005C3A30(void* self) {
 
 // [0x005C3AA0]
 namespace lift_005C3AA0 {
-// @name UnknownClass::GetCachedVec3Y
-// @class UnknownClass
+// @name GetCachedVec3Y
 // @summary Returns the Y component (element 1) of the cached vec3 obtained from GetCachedVec3Ptr.
 
 float* ext_005C3A30(void* self);
@@ -1417,11 +1428,11 @@ float fn_005C3AA0(void* self) {
 
 // [0x005C38F0] sub_005C38F0 (60 bytes)
 namespace lift_005C38F0 {
-// @name sub_005C38F0
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getLinearVelocity(void) const, 0}, 1>::getDefaultZeroVec3
 // @summary Auto-lifted identical-shape clone of 0x005C3970 (Unknown::getDefaultZeroVec3).
 namespace lift_005C3970 {
-// @name Unknown::getDefaultZeroVec3
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getLinearVelocity(void) const, 0}, 1>::getDefaultZeroVec3
+// @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getLinearVelocity(void) const, 0}, 1>
 // @summary If the pointer at +0x164 is set, tail-forwards to ext_005B6BC0 with it; otherwise lazily zeroes a static 3-float block (once, guarded by a flag bit) and returns its address.
 // @field Unknown +0x164 void* field_0x164
 
@@ -1563,7 +1574,6 @@ extern uint32_t mem_00924FC4;
 extern uint8_t ext_std_string_operator_eq(const void* lhs, const void* rhs);
 
 // @name TableFindStringIndex
-// @class <unknown>
 // @summary Returns the index of the first 28-byte element in the global array whose std::string matches self+0x17C, or 0 if none.
 // @field <unknown> +0x17C std::string field_0x17C
 int fn_005C3FB0(void* self) {
@@ -1593,7 +1603,8 @@ int fn_005C3FB0(void* self) {
 
 // [0x005C3EA0]
 namespace lift_005C3EA0 {
-// @name sub_005C3EA0
+// @name NMData::CollisionModelDataBase::setMaterialNameIndex
+// @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Stores an index at +0x198 and copies the corresponding string from global vector mem_00B44C08 into +0x17c
 // @field this +0x17c std::string field_0x17c
 // @field this +0x198 uint32_t field_0x198
@@ -1629,7 +1640,7 @@ extern float* ext_00547080(const float* a, float* out, const float* b);
 extern int mem_00B40644;
 
 // @name Unknown_ComputeTransformedVec4_005CFF60
-// @class Unknown
+// @class CameraTool
 // @summary Gets a 16-float matrix from the embedded object at +0x04 (vtable slot 0x14), transforms it with a negated float at +0x1F4 via sub_0053B470 and Vector4Add, and copies the resulting 4 floats into +0x274.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x1F4 float field_0x1F4
@@ -1672,6 +1683,7 @@ void fn_005CFF60(void* self) {
 // [0x005C3F40]
 namespace lift_005C3F40 {
 // @name getStringVectorElementOrEmpty
+// @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Returns a copy of the std::string at index in the global vector [0x00B44C08, 0x00B44C0C), or an empty std::string if out of bounds.
 
 
@@ -1711,6 +1723,7 @@ extern void* ext_00493EE0(void* ecx);
 extern void ext_0065C650(void* self);
 
 // @name GlobalSubobjectLockedDispatch
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, bool, &public: bool __thiscall NMData::VideoPlaneData::mustDrawTimeCode(void) const, bool, &public: void __thiscall NMData::VideoPlaneData::setMustDrawTimeCode(bool)>
 // @summary Stores a byte flag in self, takes the lock returned by the global sub-object's slot 0x1d8, dispatches slot 0x154 on that sub-object, then releases the lock.
 // @field Unknown +0x30 uint8_t field_0x30
 void fn_005CFB60(void* self, uint8_t flag) {
@@ -1752,6 +1765,7 @@ extern void ext_0065C650(void* self);
 extern void* ext_00493EE0(void* ecx);
 
 // @name setFloat40AndDispatchUnderLock
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getYOffset(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setYOffset(float)>
 // @summary Gets the global owner object, calls its slot 0x1D8 to obtain a lock object, stores the float argument at self+0x40 while holding that lock, then runs the 0x154 dispatch on the owner's +0x258 sub-object and releases the lock.
 // @field Unknown +0x40 float field_0x40
 void fn_005CFAE0(void* self, float value) {
@@ -1788,7 +1802,7 @@ static inline void* ptr_at(const void* base, ptrdiff_t off) {
 }
 
 // @name lockedDispatchAndStoreFloat
-// @class Unknown
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getXScale(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setXScale(float)>
 // @summary Gets the sub-object at root+0x258 from ext_00594000(), calls its vtable slot 0x1d8 to obtain a lock object, enters that lock, stores the float argument at self+0x34, dispatches via ext_00493EE0 on the root slot, then leaves the lock.
 // @field Unknown +0x258 void* subObjectSlot
 // @field Self +0x34 float field_0x34
@@ -1830,7 +1844,7 @@ extern void* ext_00493EE0(void* ecx);
 extern void ext_0065C650(void* self);
 
 // @name setFloat38AndDispatchLocked
-// @class Unknown
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getYScale(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setYScale(float)>
 // @summary Locks the object returned by the global-owner vfunc (slot +0x1d8) of ext_00594000's object at +0x258, stores the float argument at self+0x38, dispatches slot +0x154 of the object at +0x258, then unlocks.
 // @field Unknown +0x38 float field_0x38
 // @field Unknown +0x258 void* field_0x258
@@ -1883,6 +1897,7 @@ using VirtualGetFn = void* (__thiscall*)(void* self);
 } // namespace
 
 // @name setFloatAndDispatchUnderCriticalSection
+// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getXOffset(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setXOffset(float)>
 // @summary Under a CriticalSectionLock taken from the global's object at +0x258, stores a float arg at self+0x3c and calls dispatchVirtualSlot154 on that field.
 // @field Unknown +0x3c float field_0x3c
 void __thiscall fn_005CF9E0(void* self, float value) {
@@ -1962,8 +1977,8 @@ extern DWORD mem_00B40644;
 extern void* __fastcall ext_0053B470(void* self, int edx_unused, void* p, float f);
 extern void ext_00547080(const float* a, float* out, const float* b);
 
-// @name Unknown::transformAndDispatch_005CFEC0
-// @class Unknown
+// @name OglRenderer::transformAndDispatch_005CFEC0
+// @class OglRenderer
 // @summary Returns early if flag +0x1F1 is set; otherwise fetches a 4x4 matrix from the embedded object's vtable slot 5, derives a transformed point via sub_0053B470 and Vector4Add, then calls vtable slot 0 of the embedded object with the matrix buffer and global mem_00B40644.
 // @field Unknown +0x4 unknown field_0x4
 // @field Unknown +0x1F1 uint8_t field_0x1F1
@@ -2096,6 +2111,7 @@ void* sub_005C3390(void* out_str) {
 // [0x005CDFB0]
 namespace lift_005CDFB0 {
 // @name getStaticObject_00B44578
+// @class StaticObject_00B44578
 // @summary Lazy-initializes and returns a pointer to the static object at 0x00B44578
 
 
@@ -2245,8 +2261,7 @@ extern void* ext_005B8180();
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertCStringUniqueWithThrow_005C1FE0
-// @class Unknown
+// @name insertCStringUniqueWithThrow_005C1FE0
 // @summary Builds a temporary std::string from a1, inserts it uniquely into the vector at *self passing the lazily-fetched static object's address as a2 with the throw-on-duplicate flag set, then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 
@@ -2286,8 +2301,7 @@ extern void* ext_005B81E0();
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertCStringUniqueWithThrow_005C2060
-// @class Unknown
+// @name insertCStringUniqueWithThrow_005C2060
 // @summary Builds a temporary std::string from a1, inserts it uniquely into the vector at *self passing the lazily-fetched static object's address as a2 with the throw-on-duplicate flag set, then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 
@@ -2344,8 +2358,7 @@ struct StringDtorGuard {
 
 } // namespace
 
-// @name Unknown::insertCStringUniqueWithThrow_005C20E0
-// @class Unknown
+// @name insertCStringUniqueWithThrow_005C20E0
 // @summary Builds a temporary std::string from the C string argument, fetches the static singleton, and inserts the string into the sorted vector referenced by this+0x00 (unique; throws if it is already present).
 // @field Unknown +0x00 void* field_0x00
 void __thiscall fn_005C20E0(void* self, const char* name) {
@@ -2372,8 +2385,7 @@ extern void* ext_005B82A0();
 extern int mem_00924FE4;  // basic_string::basic_string(const char*)
 extern int mem_00924FF4;  // basic_string::~basic_string()
 
-// @name Unknown::insertCStringUniqueWithThrow_005C2160
-// @class Unknown
+// @name insertCStringUniqueWithThrow_005C2160
 // @summary Builds a temporary std::string from a1, inserts it uniquely into the vector at *self passing the lazily-fetched singleton's address as a2 with the throw-on-duplicate flag set, then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 
@@ -2412,8 +2424,7 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;   // MSVCP80 basic_string(const char*) IAT slot
 extern int mem_00924FF4;   // MSVCP80 basic_string::~basic_string IAT slot
 
-// @name Unknown::insertCStringUniqueWithThrow_005C21E0
-// @class Unknown
+// @name insertCStringUniqueWithThrow_005C21E0
 // @summary Fetches the singleton from getSingleton_005B8300, builds a std::string from the C-string argument and inserts it uniquely (throwing on duplicate) into the vector pointed to by *self.
 // @field Unknown +0x00 void* field_0x00
 void fn_005C21E0(void* self, const char* s) {
@@ -2443,8 +2454,7 @@ extern void* __thiscall ext_005B8360();
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertCStringUniqueWithThrow_005C2260
-// @class Unknown
+// @name insertCStringUniqueWithThrow_005C2260
 // @summary Builds a temporary std::string from arg1 and inserts it into the sorted vector at self->field_0x00, passing the singleton from ext_005B8360 as a2 and throwing on duplicates (a3 = true).
 // @field Unknown +0x00 void* field_0x00
 void fn_005C2260(void* self, const char* arg1) {
@@ -2484,8 +2494,7 @@ extern void* __thiscall ext_005B83C0();
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertCStringUniqueWithThrow_005C22E0
-// @class Unknown
+// @name insertCStringUniqueWithThrow_005C22E0
 // @summary Builds a temporary std::string from arg1 and inserts it into the sorted vector at self->field_0x00, passing the singleton from ext_005B83C0 as a2 and throwing on duplicates (a3 = true).
 // @field Unknown +0x00 void* field_0x00
 void fn_005C22E0(void* self, const char* arg1) {
@@ -2525,8 +2534,7 @@ extern void* ext_005B8420();
 extern int mem_00924FE4; // MSVCP80 std::string(const char*) ctor, IAT slot
 extern int mem_00924FF4; // MSVCP80 std::string dtor, IAT slot
 
-// @name Unknown::insertCStringUniqueWithThrow_005C2410
-// @class Unknown
+// @name insertCStringUniqueWithThrow_005C2410
 // @summary Builds a temporary std::string from the C-string argument and inserts it into the vector at *this via ext_00475960 (throw-on-duplicate), then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 void fn_005C2410(void* self, const char* name) {
@@ -2567,8 +2575,7 @@ extern int mem_00924FE4;
 // MSVCP80 std::string destructor IAT slot (thiscall)
 extern int mem_00924FF4;
 
-// @name Unknown::insertUniqueRegisteredName_005C2490
-// @class Unknown
+// @name insertUniqueRegisteredName_005C2490
 // @summary Builds a std::string from name, inserts it into the vector at *self via InsertUniqueOrThrow (throwing on duplicate), and destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 void fn_005C2490(void* self, const char* name) {
@@ -2599,8 +2606,7 @@ extern int mem_00924FE4;
 // MSVCP80 std::string destructor IAT slot (thiscall).
 extern int mem_00924FF4;
 
-// @name Unknown::insertUniqueNameFromStatic_005C2510
-// @class Unknown
+// @name insertUniqueNameFromStatic_005C2510
 // @summary Builds a std::string copy of the C string argument and inserts it into the vector owned by self (first DWORD), using the static object from getOrInitStaticObject as the lookup key holder; the temporary string is destroyed afterwards.
 // @field Unknown +0x00 void* field_0x00
 void fn_005C2510(void* self, const char* name) {
@@ -2630,8 +2636,7 @@ extern void ext_005B8540();
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertNamedEntry_005C2590
-// @class Unknown
+// @name insertNamedEntry_005C2590
 // @summary Builds a std::string from the C string a1 and inserts it into the vector held at this->+0x00 using the static object returned by ext_005B8540 as the key; throws on duplicate when the internal flag is set.
 // @field Unknown +0x00 void* field_0x00
 void fn_005C2590(void* self, const char* a1) {
@@ -2664,8 +2669,7 @@ extern DWORD mem_00924FF4;
 typedef void(__thiscall* StringCtorFn)(void* self, const char* s);
 typedef void(__thiscall* StringDtorFn)(void* self);
 
-// @name Unknown::SubmitNameUnique_005C2610
-// @class Unknown
+// @name SubmitNameUnique_005C2610
 // @summary Builds a std::string from name and inserts it uniquely into the vector held at +0x00, throwing on duplicates.
 // @field Unknown +0x00 void* vectorPtr
 void fn_005C2610(void* self, const char* name) {
@@ -2701,8 +2705,7 @@ static void call_thiscall_slot(uint32_t slot, void* thisp) {
     reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(slot))(thisp);
 }
 
-// @name Unknown::BuildNameFromLiteral_005C2CF0
-// @class Unknown
+// @name BuildNameFromLiteral_005C2CF0
 // @summary Builds a temp string from a literal, optionally updates self+0x18, then stores self+0x8 result into *out and returns out.
 // @field Unknown +0x08 uint8_t field_0x08
 // @field Unknown +0x18 uint8_t field_0x18
@@ -2735,8 +2738,7 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-// @name Unknown::InsertNameIntoSortedVector_005C28A0
-// @class Unknown
+// @name InsertNameIntoSortedVector_005C28A0
 // @summary Builds a std::string from the stack argument and inserts it into the sorted vector at self->field_0x00 (uniqueness check, may throw).
 // @field Unknown +0x00 void* field_0x00
 void fn_005C28A0(void* self, const char* name) {
@@ -2771,8 +2773,8 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name Unknown::resolveStringKeyedValue_005CE260
-// @class Unknown
+// @name ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>::resolveStringKeyedValue_005CE260
+// @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Builds a std::string from literal 0x00A8C910; when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
@@ -2817,8 +2819,7 @@ using StringCtorFromCStrFn = void (__thiscall*)(void* self, const char* s);
 using StringDtorFn = void (__thiscall*)(void* self);
 }
 
-// @name Unknown::InsertUniqueStringOrThrow_005CD1D0
-// @class Unknown
+// @name InsertUniqueStringOrThrow_005CD1D0
 // @summary Copies a C string into a std::string temporary and inserts it uniquely into the sorted vector at *this (throws if duplicate and a3 set).
 // @field Unknown +0x00 void* field_0x00
 void fn_005CD1D0(void* self, const char* name) {
@@ -2849,8 +2850,7 @@ extern void ext_00475960();
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertCStringUnique_005CD250
-// @class Unknown
+// @name insertCStringUnique_005CD250
 // @summary Builds a std::string from the C string argument and inserts it into the sorted vector at self->+0x00 (throwing on duplicate), passing a fresh value from ext_005C6E60 as the second argument.
 // @field Unknown +0x00 void* field_0x00
 void fn_005CD250(void* self, const char* text) {
@@ -2915,7 +2915,6 @@ extern int mem_00924FE4;
 extern int mem_00924FF4;
 
 // @name insertLiteralIntoSortedVector_005CD350
-// @class Unknown
 // @summary Gets a pointer from ext_005C6F20, builds a temporary std::string from the C-string argument, passes it with that pointer and flag 1 to ext_00475960 on this->field_0x00, then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 void fn_005CD350(void* self, const char* arg) {
@@ -3026,8 +3025,7 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertUniqueName_005CD3D0
-// @class Unknown
+// @name insertUniqueName_005CD3D0
 // @summary Builds a std::string from name, inserts it into the sorted vector at this+0 (throws on duplicate), then destroys the temp.
 // @field Unknown +0x00 void* vectorPtr
 void fn_005CD3D0(void* self, const char* name) {
@@ -3153,8 +3151,7 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;  // std::string ctor IAT slot (metadata only)
 extern int mem_00924FF4;  // std::string dtor IAT slot (metadata only)
 
-// @name Unknown::insertUniqueKey_005CD4D0
-// @class Unknown
+// @name insertUniqueKey_005CD4D0
 // @summary Builds a std::string from text, inserts it into the vector held at this+0x00 with a3=true (duplicate throws), then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 void fn_005CD4D0(void* self, const char* text) {
@@ -3180,7 +3177,7 @@ using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
 // @name Vector::InsertStaticInitString_005CD550
-// @class Unknown
+// @class Vector
 // @summary Builds a temporary std::string from a const char* name, then inserts it into the sorted vector owned by *this via ext_00475960 with a static-init slot and flag 1; the string is destroyed afterwards.
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_005CD550(uint32_t this_ptr, uint32_t arg0) {
@@ -3212,8 +3209,7 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertUniqueName_005CD5D0
-// @class Unknown
+// @name insertUniqueName_005CD5D0
 // @summary Looks up a lifted helper value, builds a temporary std::string from name, and inserts it uniquely into the vector referenced by this (throws if already present).
 // @field Unknown +0x00 void* field_0x00
 void fn_005CD5D0(void* self, const char* name) {
@@ -3256,8 +3252,7 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertUniqueName_005CD650
-// @class Unknown
+// @name insertUniqueName_005CD650
 // @summary Builds a std::string from a C string and inserts it into the sorted vector pointed to by self+0; throws if already present.
 // @field Unknown +0x00 void* sortedVector
 void fn_005CD650(void* self, const char* name) {
@@ -3293,8 +3288,7 @@ extern int mem_00924FF4;
 using std_string_ctor_fn = void (__thiscall*)(void*, const char*);
 using std_string_dtor_fn = void (__thiscall*)(void*);
 
-// @name Unknown::insertNamedStringUnique_005CD780
-// @class Unknown
+// @name insertNamedStringUnique_005CD780
 // @summary Fetches the static-init slot via ext_005C71C0, builds a temporary std::string from the C string argument, inserts it into the vector at this->[0] with flag true, then destroys the temporary.
 // @field Unknown +0x00 uint32_t field_0x00
 void fn_005CD780(void* self, const char* name) {
@@ -3361,8 +3355,7 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4; // MSVCP80 basic_string(const char*) import slot
 extern int mem_00924FF4; // MSVCP80 basic_string::~basic_string import slot
 
-// @name Unknown::InsertStaticNameIntoSortedVector_005CDA90
-// @class Unknown
+// @name InsertStaticNameIntoSortedVector_005CDA90
 // @summary Initialises a static object via sub_005C7280, builds a std::string from the const char* argument, and inserts it into the sorted vector referenced by self with the duplicate-throws flag set.
 // @field Unknown +0x00 void* field_0x00
 void __thiscall fn_005CDA90(void* self, const char* name) {
@@ -3387,8 +3380,7 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern void* mem_00924FE4;  // std::basic_string<char>::basic_string(const char*)
 extern void* mem_00924FF4;  // std::basic_string<char>::~basic_string()
 
-// @name Unknown::InsertNameIntoStaticSortedVector_005CDB10
-// @class Unknown
+// @name InsertNameIntoStaticSortedVector_005CDB10
 // @summary Registers a name: builds a std::string from name, inserts it into the sorted static vector pointed to by *this (throw on duplicate), then destroys the temporary string.
 // @field Unknown +0x00 void* sortedVectorPtr
 void fn_005CDB10(void* self, const char* name) {
@@ -3417,8 +3409,7 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern void* mem_00924FE4;  // std::basic_string<char>::basic_string(const char*)
 extern void* mem_00924FF4;  // std::basic_string<char>::~basic_string()
 
-// @name Unknown::InsertNameIntoStaticSortedVector_005CDB90
-// @class Unknown
+// @name InsertNameIntoStaticSortedVector_005CDB90
 // @summary Initialises a static object via sub_005C7340, builds a std::string from name, inserts it into the sorted vector pointed to by *this (throw on duplicate), then destroys the temporary string.
 // @field Unknown +0x00 void* sortedVectorPtr
 void __thiscall fn_005CDB90(void* self, const char* name) {
@@ -3455,8 +3446,7 @@ inline void* image_addr(uint32_t va) {
 }
 } // namespace
 
-// @name Unknown::insertCStrWithStaticKeyIntoVector_005C17B0
-// @class Unknown
+// @name insertCStrWithStaticKeyIntoVector_005C17B0
 // @summary Lazily initializes the static object at 0x00B43D44 (guard bit 0 at 0x00B43D48, vtable 0x009620F4), builds a temporary std::string from the argument, inserts it into the vector at this->[0] via sub_00475960 with the static object as the key slot and flag 1, then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 void fn_005C17B0(void* self, const char* arg) {
@@ -3563,8 +3553,7 @@ extern int mem_00924FF4;
 using StringCtorFn = void(__thiscall*)(void* self, const char* s);
 using StringDtorFn = void(__thiscall*)(void* self);
 
-// @name Unknown::registerNameOnce_005C1860
-// @class Unknown
+// @name registerNameOnce_005C1860
 // @summary Lazily initializes a function-local static guard/slot, builds a temporary std::string from the name argument, inserts it into the vector at self->[0] via ext_00475960 with a3=true, then destroys the temporary.
 // @field Unknown +0x00 void* vector
 void fn_005C1860(void* self, const char* name) {
@@ -3689,8 +3678,7 @@ extern int mem_00B43D54;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertLiteralIntoSortedVector
-// @class Unknown
+// @name insertLiteralIntoSortedVector
 // @summary Lazily initializes a function-local static std::string, builds a temporary std::string from the stack argument, inserts it into the sorted vector at this->field_0x00 (throwing on duplicates via ext_00475960), then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 void fn_005C1910(void* self, const char* arg) {
@@ -3741,8 +3729,7 @@ extern int mem_00B43D5C;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertNameOnce_005C19C0
-// @class Unknown
+// @name InsertNameOnce_005C19C0
 // @summary One-time initializes a static object (guard bit 0 of mem_00B43D60), then inserts a copy of the given std::string into the sorted vector at self+0x00 with duplicate-throwing semantics.
 // @field Unknown +0x00 void* field_0x00
 void fn_005C19C0(void* self, const char* name) {
@@ -3807,8 +3794,8 @@ extern void ext_006A5C5C(void* p);
 // Known callee 0x00647C70: sub_00647C70 (__thiscall, two stack args)
 extern void __thiscall ext_00647C70(void* self, uint32_t arg1, uint32_t arg2);
 
-// @name Unknown::replaceOwnedObject_005CF340
-// @class Unknown
+// @name VMCSModes::DefaultImplementation::replaceOwnedObject_005CF340
+// @class VMCSModes::DefaultImplementation
 // @summary Replaces the object owned at +0xac with a freshly allocated 0xa8-byte object, destroying and freeing the previous one, then calls the follow-up initializer.
 // @field Unknown +0xac void* ownedObject
 void __thiscall fn_005CF340(void* self, uint32_t arg1) {
@@ -3848,8 +3835,7 @@ extern int mem_00B43D64;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::InsertNameOrThrow_005C1A70
-// @class Unknown
+// @name InsertNameOrThrow_005C1A70
 // @summary Lazily initializes a function-local static object, then inserts a std::string built from name into the sorted vector held at *self (throws on duplicate).
 // @field Unknown +0x00 void* field_0x00
 void fn_005C1A70(void* self, const char* name) {
@@ -3872,14 +3858,14 @@ void fn_005C1A70(void* self, const char* name) {
 
 // [0x005CC520] sub_005CC520 (124 bytes)
 namespace lift_005CC520 {
-// @name sub_005CC520
+// @name NMData::CollisionModelData::ctor
 // @summary Auto-lifted identical-shape clone of 0x005CC2F0 (NMData::CollisionModelData::ctor_005CC2F0).
 namespace lift_005CC2F0 {
 // Known callee 0x005C4020: NMData::CollisionModelData::vfunc_33 (Sets the string at +0x17C from a literal, clears the u32 at +0x198, sets three flag bytes to 1 and clears one, then chains to the base class vfunc_33.)
 extern void ext_005C44A0(void* self);
 extern void ext_005CC100(void* self);
 
-// @name NMData::CollisionModelData::ctor_005CC2F0
+// @name NMData::CollisionModelData::ctor
 // @class NMData::CollisionModelData
 // @summary Constructor body: runs base init (ext_005CC100), installs the vtable pointers at +0x00..+0x0C and +0x150..+0x158, then calls ext_005C4020 (vfunc_33).
 // @field NMData::CollisionModelData +0x00 uint32_t vptr_primary
@@ -3922,8 +3908,7 @@ extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, 
 using str_ctor_fn = void (__thiscall*)(void* self, const char* s);
 using str_dtor_fn = void (__thiscall*)(void* self);
 
-// @name Unknown::InsertStaticNameOrThrow_005C1B20
-// @class Unknown
+// @name InsertStaticNameOrThrow_005C1B20
 // @summary Lazily initializes a static object, copies C string a1 into a std::string temp and inserts it into the sorted vector at *self (throws on duplicate).
 // @field Unknown +0x00 void* field_0x00
 void __thiscall fn_005C1B20(void* self, const char* a1) {
@@ -3963,8 +3948,7 @@ extern int mem_00924FE4;
 // MSVCP80 std::string destructor IAT slot (thiscall, no stack args).
 extern int mem_00924FF4;
 
-// @name Unknown::InsertCStrIntoSortedVectorChecked_005C1BD0
-// @class Unknown
+// @name InsertCStrIntoSortedVectorChecked_005C1BD0
 // @summary Lazily initializes a guarded static object, builds a temporary MSVC std::string from the C-string arg, inserts it into the sorted vector at this->field_0x00 via ext_00475960 with the throw flag set, then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 void fn_005C1BD0(void* self, const char* arg) {
@@ -4071,8 +4055,7 @@ void fn_005C1C80(void* self, const char* arg) {
 
 // [0x005C2360] sub_005C2360 (165 bytes)
 namespace lift_005C2360 {
-// @name Unknown::InsertCStrIntoSortedVectorUnique_005C2360
-// @class Unknown
+// @name InsertCStrIntoSortedVectorUnique_005C2360
 // @summary One-time static init of the object at 0xB43D84, then builds a temporary std::string from a C string and inserts it into the sorted vector at *this via ext_00475960 with the duplicate-throw flag set; destroys the temporary afterwards.
 // @field Unknown +0x00 void* field_0x00
 
@@ -4128,8 +4111,7 @@ extern int mem_00B43D8C;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertNameOnce
-// @class Unknown
+// @name insertNameOnce
 // @summary Lazily initializes a function-local static object (guarded by bit 0 of mem_00B43D90), then builds a std::string from the C-string argument and inserts it into the sorted vector at this->field_0x00 with the duplicate-throw flag set.
 // @field Unknown +0x00 void* field_0x00
 void fn_005C2690(void* self, const char* a1) {
@@ -4243,8 +4225,7 @@ struct TempStdString {
 
 }  // namespace
 
-// @name Unknown::insertStaticNameKey_005C27F0
-// @class Unknown
+// @name insertStaticNameKey_005C27F0
 // @summary Lazily constructs a static std::string at 0x00B43D9C, then inserts a copy of the given C string into the sorted vector at self->field_0x00 (throws on duplicate).
 // @field Unknown +0x00 void* field_0x00
 void fn_005C27F0(void* self, const char* name) {
@@ -4336,8 +4317,7 @@ extern int mem_00B43DAC;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::addUniqueNameOrThrow_005C29D0
-// @class Unknown
+// @name addUniqueNameOrThrow_005C29D0
 // @summary Lazily initializes a static object (guard bit 0 of mem_00B43DB0), builds a temporary std::string from a1, inserts it uniquely into the vector owned by self (throwing on duplicate), then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 void __thiscall fn_005C29D0(void* self, const char* a1) {
@@ -4372,6 +4352,7 @@ void __thiscall fn_005C29D0(void* self, const char* a1) {
 // [0x005CE450]
 namespace lift_005CE450 {
 // @name resolveTransformNodeMaterialName_005CE450
+// @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Resolves "TransformNode" from arg0 and registers "materialName" with a static helper object.
 
 
@@ -4419,8 +4400,7 @@ inline uint32_t lift_addr(const void* p) {
 }
 } // namespace
 
-// @name Unknown::insertNameUniqueOnce
-// @class Unknown
+// @name insertNameUniqueOnce
 // @summary Lazily runs the one-time static init (guard bit 0 of 0xB43DB8, then stores vtable 0x961F44 into 0xB43DB4), builds a std::string from the C-string argument, inserts it into the sorted vector at self->field_0x00 with the throw-on-duplicate flag set, and destroys the temporary.
 // @field Unknown +0x00 uint32_t field_0x00
 void fn_005C2A80(void* self, uint32_t name) {
@@ -4466,7 +4446,6 @@ extern int mem_00924FE4;
 extern int mem_00924FF4;
 
 // @name insertStaticNameUnique_005C2B30
-// @class Unknown
 // @summary Lazily initializes a function-static object, then inserts a std::string built from the argument into the sorted vector at this->[0]; rethrows via the callee when the name is a duplicate.
 // @field Unknown +0x00 void* sortedVector
 void fn_005C2B30(void* self, const char* name) {
@@ -4605,8 +4584,7 @@ extern int mem_00B44548;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertUniqueCString_005CD8B0
-// @class Unknown
+// @name insertUniqueCString_005CD8B0
 // @summary Builds a std::string copy of the C string a1 and inserts it into the sorted vector held at self+0 via ext_00475960 (duplicate-throw flag set).
 // @field Unknown +0x00 void* field_0x00
 void fn_005CD8B0(void* self, const char* a1) {
@@ -4646,8 +4624,7 @@ extern BYTE mem_00B44550[];         // function-local static object storage
 extern DWORD mem_00924FE4;          // IAT slot: std::string(const char*) ctor (MSVCP80)
 extern DWORD mem_00924FF4;          // IAT slot: std::string dtor (MSVCP80)
 
-// @name Unknown::insertUniqueCStringThrowOnDup_005CD960
-// @class Unknown
+// @name insertUniqueCStringThrowOnDup_005CD960
 // @summary Lazily initializes a static object, copies a1 into a temporary std::string, inserts it into the sorted vector at self->[0] (throwing on duplicate), then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 
@@ -4685,8 +4662,7 @@ extern int mem_00B44558;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertNameUnique_005CDC10
-// @class Unknown
+// @name insertNameUnique_005CDC10
 // @summary Lazily initializes a static std::string, then inserts a copy of the C string a1 into the sorted vector owned by self (*self).
 // @field Unknown +0x00 void* sortedVectorPtr
 void fn_005CDC10(void* self, const char* a1) {
@@ -4726,8 +4702,7 @@ extern int mem_00B44560;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-// @name Unknown::insertStaticNameUnique_005CDCC0
-// @class Unknown
+// @name insertStaticNameUnique_005CDCC0
 // @summary Lazily initializes a function-local static (guard bit 0 of mem_00B44564), builds a temporary std::string from name, inserts it into the sorted vector at *self via ext_00475960 with throw-on-duplicate enabled, then destroys the temporary.
 // @field Unknown +0x00 void* sortedVector
 void fn_005CDCC0(void* self, const char* name) {
@@ -4787,8 +4762,7 @@ struct TempStringGuard {
 
 } // namespace
 
-// @name Unknown::registerStaticName_005CDD70
-// @class Unknown
+// @name registerStaticName_005CDD70
 // @summary Lazily initializes the static object at 0x00B44568, then inserts a temporary std::string built from the argument into the sorted vector pointed to by the first DWORD of self.
 // @field Unknown +0x00 void* vectorPtr
 void fn_005CDD70(void* self, const char* name) {
@@ -4896,8 +4870,8 @@ template <typename T> static inline T& fld(void* p, uintptr_t off) {
     return *reinterpret_cast<T*>(reinterpret_cast<uint8_t*>(p) + off);
 }
 
-// @name Unknown::~Unknown_scalar
-// @class Unknown
+// @name NMData::CollisionModelDataBase::~Unknown_scalar
+// @class NMData::CollisionModelDataBase
 // @summary Destructor: resets vtables, destroys std::string member, releases owned object at +0x16C, deletes object at +0x15C, then runs base destructor.
 // @field Unknown +0x00 void* vtable0
 // @field Unknown +0x04 void* vtable1
@@ -4974,8 +4948,7 @@ inline void* as_ptr(uint32_t v) { return reinterpret_cast<void*>(static_cast<uin
 inline uint32_t as_u32(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
 }
 
-// @name Unknown::collectChildrenIntoVector_005C0230
-// @class Unknown
+// @name collectChildrenIntoVector_005C0230
 // @summary Erases [begin,end) from the vector argument, collects child nodes of self's root into a temporary vector, re-appends each node's +0x22C value into the vector argument, and frees the temporary buffer.
 // @field Unknown +0x20C void* field_0x20C (root node pointer; null means nothing to collect)
 // Vector argument (stack arg, begin/end/cap at +0x04/+0x08/+0x0C, same layout used by push_back/reserve):
@@ -5063,8 +5036,8 @@ F fnAt(DWORD slot) {
     return reinterpret_cast<F>(static_cast<uintptr_t>(slot));
 }
 
-// @name Unknown::lookupStringEntryAndAssign
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<NMData::CollisionModelDataBase, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CollisionModelDataBase::getMaterialName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::lookupStringEntryAndAssign
+// @class ExprParser::ReadWriteMethodType<NMData::CollisionModelDataBase, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CollisionModelDataBase::getMaterialName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Scans the global 28-byte entry table (mem_00B44C08..mem_00B44C0C) for an entry whose string equals arg; on a match assigns this+0x17C = arg and forwards arg to this+0x16C if non-null, otherwise builds an exception message and throws.
 // @field Unknown +0x16C void* field_0x16C
 // @field Unknown +0x17C std::string field_0x17C
@@ -5396,6 +5369,7 @@ float* __thiscall ext_00547820(const float* self, float* out, const float* rhs);
     extern double mem_00996B98;
 
 // @name alignTransformXAxis_005CFFE0
+// @class CameraTool
 // @summary Aligns an object's transform matrix X-axis with a given direction vector and orthonormalizes the matrix.
 // @field Object +0x04 void* transformComponent
 // @field Object +0x25C uint32_t isActive
@@ -5442,6 +5416,7 @@ void __thiscall fn_005CFFE0(void* self, const float* dir) {
 // [0x005CFBE0]
 namespace lift_005CFBE0 {
 // @name getInvertedTransform
+// @class SceneRenderer
 // @summary Fetches a 64-byte transform via vtable+0x14 on subobject +0x4, copies it to +0x284, inverts it in place, and returns &field_0x284.
 // @field unknown +0x04 void* field_0x04
 // @field unknown +0x284 uint8_t[64] field_0x284
@@ -5466,8 +5441,8 @@ void* __thiscall fn_005CFBE0(void* self) {
 
 // [0x005C3DB0]
 namespace lift_005C3DB0 {
-// @name Unknown::TransformPointAndQuerySubobject
-// @class Unknown
+// @name ExprParser::FunctionType<NMData::CollisionModelDataBase, float, NM::Vector3 const&, getAreaToNormal>::TransformPointAndQuerySubobject
+// @class ExprParser::FunctionType<NMData::CollisionModelDataBase, float, NM::Vector3 const&, getAreaToNormal>
 // @summary Transforms a 3D point into local space using subobject vfunc5's matrix and queries the subobject at +0x15C.
 // @field Unknown +0x04 void* subobject_vtable_0x04
 // @field Unknown +0x15C void* field_0x15C
@@ -5538,8 +5513,8 @@ float __thiscall fn_005C3C20(void* self, const float* pos) {
 
 // [0x005C3CB0] sub_005C3CB0 (241 bytes)
 namespace lift_005C3CB0 {
-// @name Unknown::transformPointToStaticVec4_005C3CB0
-// @class Unknown
+// @name ExprParser::FunctionType<NMData::CollisionModelDataBase, NM::Vector3 const &, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getNearestGeomPoint(class NM::Vector3 const &), 0}>::transformPointToStaticVec4_005C3CB0
+// @class ExprParser::FunctionType<NMData::CollisionModelDataBase, NM::Vector3 const &, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getNearestGeomPoint(class NM::Vector3 const &), 0}>
 // @summary Transforms a 3D point by an embedded sub-object matrix and stores the result in a static Vec4 (returned as pointer)
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x15C void* field_0x15c
@@ -5601,7 +5576,8 @@ extern void* fn_005C3CB0(void* self, const float* pt) {
 
 // [0x005C0360]
 namespace lift_005C0360 {
-// @name sub_005C0360
+// @name NMData::MetaBodyData::removeMatchingEntries
+// @class NMData::MetaBodyData
 // @summary Collects matching entries from a sub-object's tree by name, erases them from the tree, and removes them from this+0x7c vector
 // @field Unknown +0x14 uint8_t[28] field_0x14
 // @field Unknown +0x7c uint32_t[4] field_0x7c
@@ -5735,8 +5711,8 @@ extern void ext_00466910(void* self);
 // MSVCR80!_invalid_parameter_noinfo, reached through its IAT slot.
 extern int mem_00925134;
 
-// @name Unknown::advanceNodeAndApplyMotion_005C1310
-// @class Unknown
+// @name NMData::MetaBodyData::advanceNodeAndApplyMotion_005C1310
+// @class NMData::MetaBodyData
 // @summary Validates the node link pair in p, advances the node, and applies a blended relative motion between the frame pair held at self+0x158.
 // @field Unknown +0x00 uint8_t p_flag (p is the first stack argument; offsets below are relative to p)
 // @field Unknown +0x04 void* self_sub_obj (self's embedded object; its vtable slot +0x14 is called)
@@ -5794,8 +5770,8 @@ extern uint32_t __cdecl ext_00480920();
 extern void __thiscall ext_00648420(void* self, void* a, uint32_t b, uint32_t c);
 extern uint32_t mem_00B40640;
 
-// @name Unknown::relayRelinkWithDefaults_5C8560
-// @class Unknown
+// @name NMData::FixedPathJointData::relayRelinkWithDefaults_5C8560
+// @class NMData::FixedPathJointData
 // @summary Relays a relink call through self->+0x16C, resolving default payload/id arguments when omitted.
 // @field Unknown +0x04 void* vtable_0x04
 // @field Unknown +0x16C void* field_0x16C
@@ -5845,8 +5821,8 @@ static inline void* as_ptr(int32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
 }
 
-// @name Unknown::advancePhasedChildListForward_5C1D50
-// @class Unknown
+// @name NMData::FixedPathJointData::advancePhasedChildListForward_5C1D50
+// @class NMData::FixedPathJointData
 // @summary Advances a forward multi-phase state machine (state at +0x184: 0 -> 2 -> 4 -> 5 -> 6) up to the target phase, walking the child list at +0x160.
 // @field Unknown +0x154 uint8_t field_0x154
 // @field Unknown +0x158 void* field_0x158
@@ -5935,8 +5911,8 @@ namespace lift_005C2BE0 {
 extern void __thiscall ext_005C1D50(void* self, int32_t targetPhase, int32_t arg2);
 extern void __thiscall ext_005BE9F0(void* self, int32_t targetPhase, int32_t arg2);
 
-// @name Unknown::setPhasedState_5C2BE0
-// @class Unknown
+// @name NMData::FixedPathJointData::setPhasedState_5C2BE0
+// @class NMData::FixedPathJointData
 // @summary Normalizes the target phase (mapping 1->0, 3->2, and 4->2 when field_0x158 is 0) and advances or rewinds the phased state machine at +0x184.
 // @field Unknown +0x158 int32_t field_0x158
 // @field Unknown +0x184 int32_t field_0x184
@@ -5971,8 +5947,8 @@ extern void ext_005C3760(void* self);
 extern void ext_00673C20(void* self);
 extern uint32_t mem_00925134;
 
-// @name Unknown::applyPhaseAndTraverseNodes
-// @class Unknown
+// @name ToolEngine::applyPhaseAndTraverseNodes
+// @class ToolEngine
 // @summary Sets phase 0 via setPhasedState, forwards through the object at +0x158 when present, then walks the node list at +0x160 calling 0x005C3740/0x005C3760 on each node's +0x28 object and advancing the iterator.
 // @field Unknown +0x004 uint32_t field_0x4
 // @field Unknown +0x158 uint32_t field_0x158
@@ -6100,8 +6076,8 @@ static inline bool float3_all_zero(const void* base, ptrdiff_t off) {
            lift_field<float>(base, off + 8) == 0.0f;
 }
 
-// @name Unknown::buildNamedChildAndFloatRows_005CE560
-// @class Unknown
+// @name NMData::MetaBodyData::buildNamedChildAndFloatRows_005CE560
+// @class NMData::MetaBodyData
 // @summary Creates a named child under parent, sets its string name and float rows from this object's fields, and feeds vector fields to named child entries.
 // @field Unknown +0x08 MsvcString name
 // @field Unknown +0x24 uint8_t field_0x24
@@ -6186,8 +6162,8 @@ extern void __fastcall ext_005CE4F0(void* self);
 extern int mem_00924EA8;
 extern int mem_0092C8C4;
 
-// @name Unknown::initSubobjects_005CE520
-// @class Unknown
+// @name NMData::MetaBodyData::initSubobjects_005CE520
+// @class NMData::MetaBodyData
 // @summary Clears the string at +0x08, resets the subobject at +0x24 via resetKindState, sets the float at +0x70 to 0.75, calls sub_005CE4F0 on the subobject at +0x74, zeroes the dword at +0xB0, and stores the address of +0x04 into +0x6C.
 // @field Unknown +0x08 std::string name08
 // @field Unknown +0x24 Unknown subobject24
@@ -6230,8 +6206,7 @@ extern void ext_005CE520(void* self);
 // IAT slot holding the MSVCP80 std::basic_string<char> default constructor (thiscall).
 extern int mem_00924FE8;
 
-// @name Unknown::ctor_005CF150
-// @class Unknown
+// @name ctor_005CF150
 // @summary Constructor: installs vtables on this and the embedded subobject at +0x04, default-constructs a std::string at +0x08, constructs the subobject at +0x24, zeroes the float block at +0x74..+0xA8, runs sub-initializers, and returns this.
 // @field Unknown +0x00 DWORD field_0x00
 // @field Unknown +0x04 DWORD field_0x04
@@ -6309,8 +6284,8 @@ namespace {
 using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
 } // namespace
 
-// @name Unknown::copyCtor_005CF210
-// @class Unknown
+// @name Node::copyCtor_005CF210
+// @class Node
 // @summary Copy-constructs from another Unknown: installs vtables, copy-constructs the string at +0x08, copy-constructs the nested Unknown at +0x24, copies the float at +0x70, copies 14 floats at +0x74, and clears the dword at +0xac.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -6357,8 +6332,8 @@ extern void* ext_005B5BA0(void* self, const void* other);
 // cdecl, one size argument; returns allocated pointer.
 extern void* ext_006A5C62(uint32_t size);
 
-// @name Unknown::replaceCopy_005C3690
-// @class Unknown
+// @name ToolEngine::replaceCopy_005C3690
+// @class ToolEngine
 // @summary Allocates a 0x4c-byte object, copy-constructs it from other, replaces the owned object at +0x15c (deleting the old one through vtable slot 0), and links the new object's +0x48 back to this+0x158.
 // @field Unknown +0x15c void* field_0x15c
 void* fn_005C3690(void* self, const void* other) {
@@ -6611,8 +6586,8 @@ extern uint8_t mem_00965820[];
 extern uint8_t mem_00965818[];
 extern uint8_t mem_0096580C[];
 
-// @name Unknown::ctorFromOther_005CC5C0
-// @class Unknown
+// @name NMData::FluidObjectData::ctorFromOther_005CC5C0
+// @class NMData::FluidObjectData
 // @summary Constructor: runs base init, installs vtable and string/callback pointers, then copy-assigns from the other object.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 uint32_t field_0x04
@@ -6897,8 +6872,8 @@ void* fn_005C1060(void* self, const void* other) {
 
 // [0x005CF4C0]
 namespace lift_005CF4C0 {
-// @name Unknown::loadFromConfig_005CF4C0
-// @class Unknown
+// @name NMData::MetaBodyData::loadFromConfig_005CF4C0
+// @class NMData::MetaBodyData
 // @summary Initializes subobjects and loads named properties, floats, vectors, and geometry from a config container.
 // @field Unknown +0x08 uint8_t[28] field_0x08
 // @field Unknown +0x24 uint8_t[76] field_0x24

@@ -10,6 +10,7 @@
 // Recovered field layout for UtilityGraphics::PhysicsDebug:
 namespace lifted_layout {
 struct UtilityGraphics_PhysicsDebug_Fields {
-    // +0x14  void*                    field_0x14  (evidence: 0x00539DF0)
+    // +0x0   void*                    field_0x00  (evidence: 0x0053A3E0)
+    // +0x14  void*                    field_0x14  (evidence: 0x00539DF0, 0x0053A3E0)
 };
 } // namespace lifted_layout

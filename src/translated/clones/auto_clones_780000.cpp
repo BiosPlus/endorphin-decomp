@@ -7,7 +7,7 @@
 
 // [0x00784820]
 namespace lift_00784820 {
-// @name sub_00784820
+// @name callPair784830
 // @summary Calls sub_00784830 and tail-calls sub_00784840.
 
 
@@ -22,13 +22,13 @@ void sub_00784820() {
 
 // [0x00780260] sub_00780260 (10 bytes)
 namespace lift_00780260 {
-// @name sub_00780260
+// @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00780270(void);
 extern void ext_00780280(void);
 
-// @name sub_007AE0F0
+// @name initObjectVtableAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00780260(void) {
     ext_00780270();
@@ -115,7 +115,7 @@ void sub_00785F60() {
 
 // [0x00785FF0] sub_00785FF0 (74 bytes)
 namespace lift_00785FF0 {
-// @name sub_00785FF0
+// @name initHugeDoubleGlobals
 // @summary Auto-lifted identical-shape clone of 0x006BBA40 (fn_006BBA40 (copyHugeDoubleToGlobals)).
 namespace lift_006BBA40 {
 extern uint32_t mem_00B609F0;
@@ -128,7 +128,7 @@ extern uint32_t mem_00B60A08;
 extern uint32_t mem_00B60A0C;
 extern uint32_t mem_00925284;
 
-// @name fn_00785FF0 (copyHugeDoubleToGlobals)
+// @name initHugeDoubleGlobals
 // @summary Copies the 8-byte double pointed to by the _HUGE pointer into four consecutive 8-byte globals.
 void fn_006BBA40(void) {
     // mem_00925284 holds the address of _HUGE (a double); read its two 32-bit halves.
@@ -150,7 +150,7 @@ void fn_006BBA40(void) {
 
 // [0x00787560] sub_00787560 (74 bytes)
 namespace lift_00787560 {
-// @name sub_00787560
+// @name initHugeDoubleGlobals
 // @summary Auto-lifted identical-shape clone of 0x006BBA40 (fn_006BBA40 (copyHugeDoubleToGlobals)).
 namespace lift_006BBA40 {
 extern uint32_t mem_00B60B70;
@@ -163,7 +163,7 @@ extern uint32_t mem_00B60B88;
 extern uint32_t mem_00B60B8C;
 extern uint32_t mem_00925284;
 
-// @name fn_00787560 (copyHugeDoubleToGlobals)
+// @name initHugeDoubleGlobals
 // @summary Copies the 8-byte double pointed to by the _HUGE pointer into four consecutive 8-byte globals.
 void fn_006BBA40(void) {
     // mem_00925284 holds the address of _HUGE (a double); read its two 32-bit halves.
@@ -185,13 +185,13 @@ void fn_006BBA40(void) {
 
 // [0x00780270] sub_00780270 (16 bytes)
 namespace lift_00780270 {
-// @name sub_00780270
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x007140F0 (sub_007140F0).
 namespace lift_007140F0 {
-// @name sub_007140F0
+// @name call_call_initObjectVtable
 // @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
 namespace lift_00780270 {
-// @name initGlobalArray_00B608A0
+// @name call_call_initObjectVtable
 // @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
 
 
@@ -207,7 +207,7 @@ void* fn_00780270() {
 
 // [0x007844A0] sub_007844A0 (41 bytes)
 namespace lift_007844A0 {
-// @name sub_007844A0
+// @name initGlobalConstantWords
 // @summary Auto-lifted identical-shape clone of 0x006F9380 (sub_006F9380_initGlobals).
 namespace lift_006F9380 {
 extern uint32_t mem_00B60908;
@@ -215,7 +215,7 @@ extern uint32_t mem_00B60910;
 extern uint32_t mem_00B6090C;
 extern uint32_t mem_00B60914;
 
-// @name sub_006F9380_initGlobals
+// @name initGlobalConstantWords
 // @summary Stores four constant words into globals mem_00B5E248/250/24C/254 (no class context).
 void fn_007844A0(void* self) {
     (void)self;
@@ -229,7 +229,7 @@ void fn_007844A0(void* self) {
 
 // [0x00787520] sub_00787520 (36 bytes)
 namespace lift_00787520 {
-// @name sub_00787520
+// @name SetNegHugeGlobals
 // @summary Auto-lifted identical-shape clone of 0x006FFEE0 (SetNegHugeGlobals_006FFEE0).
 namespace lift_006FFEE0 {
 namespace lift_006FFEE0 {
@@ -239,7 +239,7 @@ extern double mem_00B60B58;
 extern double mem_00B60B60;
 extern double mem_00B60B68;
 
-// @name SetNegHugeGlobals_006FFEE0
+// @name SetNegHugeGlobals
 // @summary Sets three global doubles to -_HUGE (negative infinity), loading _HUGE through the pointer stored at mem_00925284.
 void fn_00787520() {
     const double* huge = mem_00925284;
@@ -253,10 +253,10 @@ void fn_00787520() {
 
 // [0x0078D2C0] sub_0078D2C0 (8 bytes)
 namespace lift_0078D2C0 {
-// @name sub_0078D2C0
+// @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x0044C9A0 (sub_0044C9A0).
 namespace lift_0044C9A0 {
-// @name sub_0044C9A0
+// @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
 namespace lift_00437DE0 {
 // @name callSub00437DC0WithOne
@@ -273,7 +273,7 @@ void fn_0078D2C0() {
 
 // [0x007874D0] sub_007874D0 (57 bytes)
 namespace lift_007874D0 {
-// @name sub_007874D0
+// @name copyHugeConstantToGlobals
 // @summary Auto-lifted identical-shape clone of 0x0072D210 (copyHugeConstantToGlobals_0072D210).
 namespace lift_0072D210 {
 extern uint32_t mem_00925284;
@@ -300,7 +300,7 @@ extern uint32_t mem_00B602F4;
 extern uint32_t mem_00B602F8;
 extern uint32_t mem_00B602FC;
 
-// @name copyHugeConstantToGlobals_0072D210
+// @name copyHugeConstantToGlobals
 // @summary Reads the 8-byte value at the pointer stored in mem_00925284 (_HUGE) and copies it into three 8-byte globals at 0x00B602B0, 0x00B602B8 and 0x00B602C0.
 void __cdecl fn_007874D0(void)
 {
@@ -336,7 +336,7 @@ void __cdecl fn_007874D0(void)
 
 // [0x00786090] sub_00786090 (278 bytes)
 namespace lift_00786090 {
-// @name sub_00786090
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
@@ -404,7 +404,7 @@ void fn_00786090(void) {
 
 // [0x00787600] sub_00787600 (278 bytes)
 namespace lift_00787600 {
-// @name sub_00787600
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.

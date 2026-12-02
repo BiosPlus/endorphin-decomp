@@ -10,7 +10,14 @@
 // Recovered field layout for MultiTrackView::MultiTrackViewStates::DragSelectState:
 namespace lifted_layout {
 struct MultiTrackView_MultiTrackViewStates_DragSelectState_Fields {
+    // +0x0   void* vtable (written with mem_009326EC)  (evidence: 0x00442C40)
     // +0x4   void*                    field_0x04  (evidence: 0x00443520, 0x00443750)
     // +0x8   void*                    field_0x08  (evidence: 0x00443500, 0x00443520, 0x00443750)
+    // +0x80  void*                    vec80  (evidence: 0x0043F4C0)
+    // +0x84  uint32_t                 vecBegin  (evidence: 0x0043F3A0)
+    // +0x88  uint32_t                 vecEnd  (evidence: 0x0043F3A0)
+    // +0x94  uint32_t                 elemBegin  (evidence: 0x0043F2E0)
+    // +0x98  uint32_t                 elemEnd  (evidence: 0x0043F2E0)
+    // +0xA0  uint32_t                 lastAddedObj  (evidence: 0x0043F3A0)
 };
 } // namespace lifted_layout

@@ -10,18 +10,26 @@
 // Recovered field layout for MultiTrackView::MultiTrackViewStates::MoveState:
 namespace lifted_layout {
 struct MultiTrackView_MultiTrackViewStates_MoveState_Fields {
-    // +0x4   void*                    stateManager  (evidence: 0x00442C90, 0x00443C30)
-    // +0x8   void*                    field_0x08  (evidence: 0x00442C70, 0x00442C90, 0x00443EE0) // CONFLICT: multiple definitions at +0x8
+    // +0x4   void*                    field_0x04  (evidence: 0x00443AE0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    stateManager  (evidence: 0x00442C90, 0x00443C30) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void*                    field_0x08  (evidence: 0x00442C70, 0x00442C90, 0x00443AE0, 0x00443EE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    view  (evidence: 0x00443C30) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint8_t                  field_0x0c  (evidence: 0x00442C90, 0x00443EE0)
-    // +0x10  void**                   field_0x10  (evidence: 0x00443EE0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x00443960) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void**                   field_0x10  (evidence: 0x00443AE0, 0x00443EE0) // CONFLICT: multiple definitions at +0x10
     // +0x10  void**                   selectionBegin  (evidence: 0x00443C30) // CONFLICT: multiple definitions at +0x10
-    // +0x14  void**                   field_0x14  (evidence: 0x00443EE0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x00443960) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void**                   field_0x14  (evidence: 0x00443AE0, 0x00443EE0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void**                   selectionEnd  (evidence: 0x00443C30) // CONFLICT: multiple definitions at +0x14
+    // +0x18  uint32_t                 begin  (evidence: 0x0043BCA0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x00443960) // CONFLICT: multiple definitions at +0x18
+    // +0x1C  uint32_t                 end  (evidence: 0x0043BCA0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  POINT                    field_0x1c  (evidence: 0x00443EE0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t                  field_0x1c  (evidence: 0x00443650) // CONFLICT: multiple definitions at +0x1C
     // +0x28  double                   field_0x28  (evidence: 0x00443EE0)
     // +0x30  uint8_t                  cancelFlag  (evidence: 0x00443C30) // CONFLICT: multiple definitions at +0x30
-    // +0x30  uint8_t                  field_0x30  (evidence: 0x00442C70, 0x00443EE0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint8_t                  field_0x30  (evidence: 0x00442C70, 0x00443960, 0x00443EE0) // CONFLICT: multiple definitions at +0x30
+    // +0x90  double                   field_0x90  (evidence: 0x00441060)
+    // +0x98  double                   field_0x98  (evidence: 0x00441090)
 };
 } // namespace lifted_layout

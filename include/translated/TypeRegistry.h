@@ -9,6 +9,7 @@
 namespace lifted_layout {
 struct TypeRegistry_Fields {
     // +0x0   uint8_t                  useVirtualTypeName  (evidence: 0x00678E40)
+    // +0x4   SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>> searchMap  (evidence: 0x00678E10)
     // +0x18  void*                    parentTypeTree  (evidence: 0x00678E40)
     // +0x20  uint32_t                 parentTypeTreeSize  (evidence: 0x00678E40)
 };

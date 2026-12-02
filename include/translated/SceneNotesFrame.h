@@ -10,9 +10,11 @@
 // Recovered field layout for SceneNotesFrame:
 namespace lifted_layout {
 struct SceneNotesFrame_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x00451B20)
+    // +0x0   u32                      field_0x00  (evidence: 0x00455280) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00451B20) // CONFLICT: multiple definitions at +0x0
     // +0x20  uint32_t                 hWnd  (evidence: 0x004554E0)
-    // +0x12C uint8_t                  mfc_member  (evidence: 0x00451B20)
+    // +0x12C u8                       field_0x12c  (evidence: 0x00455280) // CONFLICT: multiple definitions at +0x12C
+    // +0x12C uint8_t                  mfc_member  (evidence: 0x00451B20) // CONFLICT: multiple definitions at +0x12C
     // +0x144 uint32_t                 field_0x144  (evidence: 0x004552A0, 0x004554E0) // CONFLICT: multiple definitions at +0x144
     // +0x144 void*                    sub_vtable_144  (evidence: 0x00451B20) // CONFLICT: multiple definitions at +0x144
     // +0x148 void*                    sub_vtable_148  (evidence: 0x00451B20)

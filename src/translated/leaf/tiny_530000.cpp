@@ -10,7 +10,7 @@ extern "C" void __fastcall ext_00533CF0(void* self);
 #include <cstring>
 
 // [0x0053F894] sub_0053F894 (5 bytes)
-// @name sub_0053F894
+// @name epilogueDiscardTwoAndRet4
 // @summary Epilogue tail: discards two saved stack slots and returns, removing a 4-byte argument from the caller's stack (stdcall-style cleanup).
 // @field Unknown +0x00 uint32_t field_0x00
 //
@@ -23,42 +23,44 @@ void __stdcall fn_0053F894(uint32_t arg_unused) {
 }
 
 // [0x00530640] sub_00530640 (6 bytes)
-// @name sub_00530640
+// @name getGlobal_00A44B84
 // @summary Returns global int32 value from mem_00A44B84.
 extern "C" int32_t __cdecl fn_00530640(void) {
     return mem_00A44B84;
 }
 
 // [0x00531B60] sub_00531B60 (8 bytes)
-// @name sub_00531B60
+// @name PointerVector::thisAdjustor_0x4_destroyAndFree
+// @class PointerVector
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_00531AE0.
 extern "C" void __fastcall fn_00531B60(void* self) {
     ext_00531AE0(static_cast<char*>(self) + 0x4);
 }
 
 // [0x00532B90] sub_00532B90 (7 bytes)
-// @name sub_00532B90
+// @name Renderer::initVtable
+// @class Renderer
 // @summary Stores address of mem_00954474 into field at offset +0x0.
 extern "C" void __fastcall fn_00532B90(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00954474;
 }
 
 // [0x00532C70] sub_00532C70 (8 bytes)
-// @name sub_00532C70
+// @name thisAdjustor_0x18_dtor_00532B40
 // @summary This-adjustor thunk: adjusts `this` by +0x18 and tail-calls sub_00532B40.
 extern "C" void __fastcall fn_00532C70(void* self) {
     ext_00532B40(static_cast<char*>(self) + 0x18);
 }
 
 // [0x00532C90] sub_00532C90 (11 bytes)
-// @name sub_00532C90
+// @name thisAdjustor_0x9C_LayoutViewports
 // @summary This-adjustor thunk: adjusts `this` by +0x9C and tail-calls sub_00541000.
 extern "C" void __fastcall fn_00532C90(void* self) {
     ext_00541000(static_cast<char*>(self) + 0x9C);
 }
 
 // [0x0053F690] sub_0053F690 (11 bytes)
-// @name sub_0053F690
+// @name forwardMember_0xB4
 // @summary Member forwarding thunk: loads subobject pointer at +0xB4 and tail-calls sub_00533CF0.
 extern "C" void __fastcall fn_0053F690(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xB4);
@@ -67,7 +69,8 @@ extern "C" void __fastcall fn_0053F690(void* self) {
 
 // [0x0053F550]
 namespace lift_0053F550 {
-// @name sub_0053F550
+// @name NullRenderer::initVtable
+// @class NullRenderer
 // @summary Sets the vtable pointer at offset 0 of the object in ecx and returns this.
 // @field Object +0x00 uint32_t vftable
 
@@ -84,7 +87,7 @@ uint32_t __thiscall sub_0053F550(uint32_t self) {
 namespace lift_00530650 {
 extern int32_t mem_00A44B84;
 
-// @name sub_00530650
+// @name setGlobalU32FromArg
 // @summary Auto-lifted identical-shape clone of 0x004A24A0 (setGlobalU32FromArg).
 namespace lift_004A24A0 {
 extern uint32_t mem_00A44B84;
@@ -140,13 +143,13 @@ void fn_00532B80() {
 
 // [0x00530690] sub_00530690 (14 bytes)
 namespace lift_00530690 {
-// @name sub_00530690
+// @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
 namespace lift_00515840 {
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
 extern int __thiscall ext_00540D00(void* self);
 
-// @name getChannelCountAt0xA4
+// @name call_vfunc_9
 // @summary Loads the pointer at this+0x04 and tail-calls ext_00508BA0 with (that pointer + 0xA4) as this; returns its result.
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00530690(void* self) {
@@ -158,13 +161,13 @@ extern int __thiscall fn_00530690(void* self) {
 
 // [0x00530720] sub_00530720 (14 bytes)
 namespace lift_00530720 {
-// @name sub_00530720
+// @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
 namespace lift_00515840 {
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
 extern int __thiscall ext_00542FE0(void* self);
 
-// @name getChannelCountAt0xA4
+// @name call_vfunc_9
 // @summary Loads the pointer at this+0x04 and tail-calls ext_00508BA0 with (that pointer + 0xA4) as this; returns its result.
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00530720(void* self) {
@@ -176,13 +179,13 @@ extern int __thiscall fn_00530720(void* self) {
 
 // [0x00530730] sub_00530730 (14 bytes)
 namespace lift_00530730 {
-// @name sub_00530730
+// @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
 namespace lift_00515840 {
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
 extern int __thiscall ext_00542740(void* self);
 
-// @name getChannelCountAt0xA4
+// @name call_vfunc_9
 // @summary Loads the pointer at this+0x04 and tail-calls ext_00508BA0 with (that pointer + 0xA4) as this; returns its result.
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00530730(void* self) {
@@ -194,8 +197,7 @@ extern int __thiscall fn_00530730(void* self) {
 
 // [0x005304A0]
 namespace lift_005304A0 {
-// @name Unknown::SetByteAt1D8
-// @class Unknown
+// @name SetByteAt1D8
 // @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
@@ -213,7 +215,7 @@ void __thiscall fn_005304A0(Unknown* self, uint8_t value) {
 
 // [0x00532DB0] sub_00532DB0 (26 bytes)
 namespace lift_00532DB0 {
-// @name sub_00532DB0
+// @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
 namespace lift_00537A00 {
 extern void ext_0054C6E0(void* self, void* arg);
@@ -234,7 +236,7 @@ void fn_00532DB0(void* self, void* arg) {
 
 // [0x00532E00] sub_00532E00 (26 bytes)
 namespace lift_00532E00 {
-// @name sub_00532E00
+// @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
 namespace lift_00537A00 {
 extern void ext_0054C6E0(void* self, void* arg);
@@ -255,7 +257,7 @@ void fn_00532E00(void* self, void* arg) {
 
 // [0x00532E20] sub_00532E20 (26 bytes)
 namespace lift_00532E20 {
-// @name sub_00532E20
+// @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
 namespace lift_00537A00 {
 extern void ext_0054C6E0(void* self, void* arg);
@@ -276,7 +278,7 @@ void fn_00532E20(void* self, void* arg) {
 
 // [0x00532E40] sub_00532E40 (26 bytes)
 namespace lift_00532E40 {
-// @name sub_00532E40
+// @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
 namespace lift_00537A00 {
 extern void ext_0054C6E0(void* self, void* arg);
@@ -297,8 +299,7 @@ void fn_00532E40(void* self, void* arg) {
 
 // [0x00538CF0] sub_00538CF0 (24 bytes)
 namespace lift_00538CF0 {
-// @name Unknown::SetFloatsFields18_1C_20
-// @class Unknown
+// @name SetFloatsFields18_1C_20
 // @summary Stores three stack float arguments into this+0x20, this+0x18 and this+0x1C (callee-cleans 12 bytes).
 // @field Unknown +0x18 float field_0x18
 // @field Unknown +0x1C float field_0x1c
@@ -316,8 +317,7 @@ void __fastcall fn_00538CF0(void* self, void* /*edx, unused*/, float arg1, float
 
 // [0x00538550] sub_00538550 (24 bytes)
 namespace lift_00538550 {
-// @name Unknown::SetFloatAndFlagBytes
-// @class Unknown
+// @name SetFloatAndFlagBytes
 // @summary Stores a float at +0x14 and two byte values at +0x18 and +0x19 of self (thiscall, callee pops 12 bytes).
 // @field Unknown +0x14 float field_0x14
 // @field Unknown +0x18 uint8_t field_0x18
@@ -332,8 +332,8 @@ void fn_00538550(void* self, float value, uint8_t byteA, uint8_t byteB) {
 
 // [0x00532B60]
 namespace lift_00532B60 {
-// @name Unknown::initVtableAndFlags
-// @class Unknown
+// @name Renderable::initVtableAndFlags
+// @class Renderable
 // @summary Stores the vtable address at +0x00, sets flag bytes at +0x04 and +0x0C to 1, and zeroes the dwords at +0x08 and +0x10.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint8_t field_0x04
@@ -373,8 +373,7 @@ void fn_00533CF0(void* self) {
 
 // [0x00532C50] sub_00532C50 (30 bytes)
 namespace lift_00532C50 {
-// @name fn_00532C50
-// @class <unknown>
+// @name copyFloat4
 // @summary Copies four floats from self+0x38..self+0x44 into the caller-provided 16-byte output (returned by hidden pointer).
 // @field <unknown> +0x38 float field_0x38
 // @field <unknown> +0x3C float field_0x3C
@@ -409,7 +408,7 @@ void fn_00538FA0(void* self, float f0, float f1, DWORD d0, DWORD d1) {
 
 // [0x005314C0] sub_005314C0 (10 bytes)
 namespace lift_005314C0 {
-// @name sub_005314C0
+// @name AVIIO::vfunc_23
 // @summary Auto-lifted identical-shape clone of 0x004023C0 (AVIIO::vfunc_23).
 namespace lift_004023C0 {
 // @name AVIIO::vfunc_23

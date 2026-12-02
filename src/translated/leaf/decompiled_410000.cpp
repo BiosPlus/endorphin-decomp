@@ -76,7 +76,8 @@ extern void ext_006A5E00(LRESULT result);
 // IAT slot for USER32!SendMessageA (value at 0x00925694).
 extern uintptr_t mem_00925694;
 
-// @name fn_0041FF10_sendMsg1018ThenForward
+// @name HotkeyDialog::call_thunk_MFC80_ord_2372
+// @class HotkeyDialog
 // @summary Sends message 0x1018 (wParam=0, lParam=0) to the handle stored at self+0x20, then forwards the SendMessageA result to ext_006A5E00.
 // @field Unknown +0x20 HWND hwnd
 void fn_0041FF10(void* self) {
@@ -101,8 +102,8 @@ inline void* as_ptr(uint32_t v) {
 
 } // namespace
 
-// @name Unknown::DelegateVfunc5ToField4
-// @class Unknown
+// @name Properties::PropertiesControl::DelegateVfunc5ToField4
+// @class Properties::PropertiesControl
 // @summary Passes arg through ext_006AD180, then tail-dispatches to vtable slot 5 (+0x14) of the object stored at self+0x4, passing the result as its argument.
 // @field Unknown +0x04 uint32_t field_0x04
 uint32_t fn_0041CBD0(void* self, uint32_t arg) {
@@ -124,13 +125,13 @@ uint32_t fn_0041CBD0(void* self, uint32_t arg) {
 
 // [0x0041DE10] sub_0041DE10 (27 bytes)
 namespace lift_0041DE10 {
-// @name sub_0041DE10
+// @name ArrayOf56::DestroyRangeForward
 // @summary Auto-lifted identical-shape clone of 0x005694F0 (DestroyRangeForward_005694F0).
 namespace lift_005694F0 {
 extern void __cdecl ext_0041DD40(int a1, int a2, void* self, int a4);
 
-// @name DestroyRangeForward_005694F0
-// @class (none)
+// @name ArrayOf56::DestroyRangeForward
+// @class ArrayOf56
 // @summary Forwards two stack arguments plus the incoming ECX value to ext_005693E0 (range destroy helper).
 void fn_0041DE10(void* self, int edx_unused, int a1, int a2) {
     // Original: push a2, push ecx, push a2, push a1, call ext_005693E0(a1, a2, self, a2).
@@ -164,6 +165,7 @@ extern void __fastcall ext_00454BA0(void* self);
 extern uint32_t mem_009242F4; // .rdata IAT slot holding MFC80 ord_578
 
 // @name ReleaseSubobjectAndChainDestructor
+// @class Properties::PropertyViewFrame
 // @summary Sets the object vtable, calls MFC80 ord_578 on the subobject at +0x12c, then tail-calls the base destructor.
 // @field Unknown +0x00 u32 field_0x00
 // @field Unknown +0x12c u8 field_0x12c
@@ -206,8 +208,7 @@ void fn_0041FEF0(void* self, DWORD arg) {
 
 // [0x0041CEB0] sub_0041CEB0 (35 bytes)
 namespace lift_0041CEB0 {
-// @name UnknownClass::forwardToSubobjectSlot4
-// @class UnknownClass
+// @name forwardToSubobjectSlot4
 // @summary Calls vtable slot 4 of the subobject at +0x04 with (arg1, self, 0, 0), then returns arg1.
 // @field UnknownClass +0x04 void* field_0x04
 // Note: the original pushes the caller's saved ESI into the callee's 3rd stack slot;
@@ -251,8 +252,7 @@ extern void ext_006A5C5C(void* arg);
 extern int mem_00924F48;  // IAT slot: MSVCP80 basic_streambuf dtor (base-class tail jump)
 extern int mem_009242E4;  // IAT slot: KERNEL32!DeleteCriticalSection (stdcall)
 
-// @name UnknownClass::teardown_00413C40
-// @class UnknownClass
+// @name teardown_00413C40
 // @summary Destructor-style teardown: resets vptr to 0x92c230, deletes the CRITICAL_SECTION at +0x44, calls ext_006A5C5C(+0x3c), then tail-jumps to the MSVCP80 basic_streambuf dtor with the same this.
 // @field UnknownClass +0x00 uint32_t vptr
 // @field UnknownClass +0x3c void* field_0x3c
@@ -297,7 +297,8 @@ void* __cdecl sub_0041A160(const void* first, const void* last, void* destEnd) {
 
 // [0x00414EC0]
 namespace lift_00414EC0 {
-// @name sub_00414EC0
+// @name VectorU64::appendWithZeroFlag
+// @class VectorU64
 // @summary Forwards arguments with a zeroed flag byte to sub_004148F0
 
 extern uint32_t __cdecl ext_004148F0(
@@ -333,10 +334,11 @@ uint32_t __thiscall sub_0041FEC0(void* this_ptr, int32_t* pIndex) {
 
 // [0x0041DDE0] sub_0041DDE0 (41 bytes)
 namespace lift_0041DDE0 {
-// @name sub_0041DDE0
+// @name Vector32::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
 namespace lift_0044C4D0 {
-// @name DWORD_RangeCopy_thiscall
+// @name Vector32::DWORD_RangeCopy_thiscall
+// @class Vector32
 // @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_00472870(const DWORD* first, const DWORD* last, DWORD* out);
@@ -350,7 +352,7 @@ DWORD* __thiscall fn_0041DDE0(void* self, const DWORD* first, const DWORD* last,
 
 // [0x0041C5D0]
 namespace lift_0041C5D0 {
-// @name sub_0041C5D0
+// @name forwardToChildSlot18
 // @summary Stores two 32-bit fields on this and forwards the call to vtable+0x18 on field_0x08 if non-null
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x0C uint32_t field_0x0c
@@ -371,7 +373,7 @@ uint8_t __thiscall sub_0041C5D0(uintptr_t self, uint32_t arg1, uint32_t arg2, ui
 
 // [0x0041C540]
 namespace lift_0041C540 {
-// @name sub_0041C540
+// @name forwardToChildSlot0C
 // @summary Stores two parameters at +0x0c and +0x10 and forwards all three arguments to child vtable+0x0c if present.
 // @field Self +0x08 void* field_0x08
 // @field Self +0x0c uint32_t field_0x0c
@@ -437,8 +439,8 @@ extern void ext_006A5C5C(void* p);
 // .rdata slot 0x00924FF4 holds the address of the MSVCP80 basic_string destructor.
 extern int mem_00924FF4;
 
-// @name Unknown::resetPtrAndStringMembers
-// @class Unknown
+// @name SymbolResolver::resetPtrAndStringMembers
+// @class SymbolResolver
 // @summary Frees the pointer at +0x24 if set, zeroes +0x24/+0x28/+0x2C, then destroys the std::string at +0x04.
 // @field Unknown +0x04 std::string strMember
 // @field Unknown +0x24 void* ptrMember
@@ -466,7 +468,8 @@ void fn_0041DDA0(void* self) {
 
 // [0x00414260]
 namespace lift_00414260 {
-// @name sub_00414260
+// @name MultiTrackView::SimpleRangeMarker::forwardToSlot64
+// @class MultiTrackView::SimpleRangeMarker
 // @summary Forwards two MFC80 ord_2902/ord_876 results from arg3 along with arg1 and arg2 to vtable+0x64
 // @field Self +0x00 uint32_t* vtable
 
@@ -488,7 +491,8 @@ namespace lift_004142A0 {
 extern uint32_t mem_0092431C;
 extern uint32_t mem_00924300;
 
-// @name sub_004142A0
+// @name GWCPropertyValue::dispatchToSlot70
+// @class GWCPropertyValue
 // @summary Calls MFC80!ord_2902 and MFC80!ord_876 on arg1, then dispatches result to this->vtable+0x70
 // @field Self +0x00 void** vtable
 uint32_t __thiscall sub_004142A0(void* self, void* arg1, uint32_t arg2, uint32_t arg3) {
@@ -505,6 +509,7 @@ uint32_t __thiscall sub_004142A0(void* self, void* arg1, uint32_t arg2, uint32_t
 // [0x0041CB40]
 namespace lift_0041CB40 {
 // @name dynamicCastSubobject0x10
+// @class Properties::PropertiesControl
 // @summary Dereferences an object wrapper, forwards virtual call at +0x10, and dynamic_casts the result.
 
 
@@ -531,10 +536,10 @@ void* __stdcall fn_0041CB40(void* arg0) {
 
 // [0x00411590] sub_00411590 (54 bytes)
 namespace lift_00411590 {
-// @name sub_00411590
+// @name ResourceHolder::destroyObjectAndFreeField
 // @summary Auto-lifted identical-shape clone of 0x005FF040 (ResourceHolder::ReleaseAndReset).
 namespace lift_005FF040 {
-// @name ResourceHolder::ReleaseAndReset
+// @name ResourceHolder::destroyObjectAndFreeField
 // @class ResourceHolder
 // @summary Sets the vtable, releases the handle at +0x08 via thunk_MFC80_ord_764 if non-null, zeroes +0x08/+0x0C/+0x10, then tail-calls base cleanup fn_0065F440(this).
 // @field ResourceHolder +0x00 uint32_t vtable
@@ -566,8 +571,7 @@ extern void __fastcall fn_00411590(void* self) {
 
 // [0x00410290] sub_00410290 (57 bytes)
 namespace lift_00410290 {
-// @name Unknown::forwardFieldsToArg1AndReturnSubfield
-// @class Unknown
+// @name forwardFieldsToArg1AndReturnSubfield
 // @summary Calls vtable slot 13 then slot 14 of arg1 with this+0x5C and this+0x60; returns dword at this+0x58 (or 0 if this+0x54 is null).
 // @field Unknown +0x58 uint32_t field_0x58
 // @field Unknown +0x5C uint32_t field_0x5C
@@ -600,7 +604,7 @@ extern uint32_t __thiscall fn_00410290(void* self, void* arg1, uint32_t stackArg
 
 // [0x0041B540]
 namespace lift_0041B540 {
-// @name fn_0041B540
+// @name call_thunk_MFC80_ord_5731
 // @summary Sets transparent background mode and white text color on a CDC, then returns a brush handle from this+0x114
 // @field this +0x114 uint32_t field_0x114
 // @field this +0x118 uint32_t field_0x118
@@ -662,7 +666,6 @@ extern void ext_006A5FDA(void* self, int arg);
 extern uintptr_t mem_00925694;
 
 // @name CheckButtonStateAndNotifyChildren
-// @class UnknownClass
 // @summary Queries a button's check state via BM_GETCHECK (0xF0) and forwards the boolean result to two child sub-objects.
 // @field UnknownClass +0x808 void* field_0x808
 // @field UnknownClass +0x85C void* field_0x85c
@@ -684,8 +687,8 @@ namespace lift_0041CB00 {
 // Known callee 0x006AD180: getDerefField0x4 (Reads a pointer at offset 0x4 and returns the dereferenced 32-bit value.)
 extern uint32_t __thiscall ext_006AD180(void* self);
 
-// @name Unknown::DispatchDerefPair
-// @class Unknown
+// @name Properties::PropertiesControl::DispatchDerefPair
+// @class Properties::PropertiesControl
 // @summary Derefs arg1 (and arg2 when nonzero) via ext_006AD180, then calls vtable slot 4 of the object at self+0x4 with (y, x), where y is deref(arg2) or 0 and x is deref(arg1).
 // @field Unknown +0x04 void* field_0x04
 extern uint32_t __thiscall fn_0041CB00(void* self, uint32_t arg1, uint32_t arg2) {
@@ -710,8 +713,8 @@ namespace lift_0041CAB0 {
 // Known callee 0x006AD180: getDerefField0x4 (Reads a pointer at offset 0x4 and returns the dereferenced 32-bit value.)
 uint32_t __thiscall ext_006AD180(void* self);
 
-// @name Unknown::setFlagAndDispatch
-// @class Unknown
+// @name Properties::PropertiesControl::setFlagAndDispatch
+// @class Properties::PropertiesControl
 // @summary Sets this+0x2c to 1, dereferences a and b (b optional, 0 if null) via getDerefField0x4, then calls vtable slot 3 of the object at this+0x4 with the two results.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x2c uint8_t field_0x2c
@@ -738,7 +741,6 @@ void __thiscall fn_0041CAB0(void* self, void* a, void* b) {
 // [0x0041C660] sub_0041C660 (68 bytes)
 namespace lift_0041C660 {
 // @name forwardScaledVirtualCall_0041C660
-// @class Unknown
 // @summary If this->+0x08 is non-null, calls its vtable slot 13 with (arg1, arg2 / 120, arg3, arg4); otherwise returns 0.
 // @field Unknown +0x08 void* field_0x08
 
@@ -770,8 +772,7 @@ extern void ext_006A6010(uint32_t arg0, int arg1);
 extern int mem_0093A0CC;  // .rdata dword 0x00FFFFFF (loaded and pushed as a value)
 extern int mem_0093A0C4;  // .rdata "bfu" (dword loaded and pushed as a value)
 
-// @name Unknown::configureAndReadLink
-// @class Unknown
+// @name configureAndReadLink
 // @summary Calls ext_006A6010(arg1, 1), invokes vtable slots +0x38 and +0x34 on arg1 with two constants, then returns the dword at this+0x1B8 (or 0 when this+0x1B4 is null). Callee pops 12 bytes; the two trailing stack args are unused.
 // @field Unknown +0x1B4 uint8_t field_0x1b4[]
 // @field Unknown +0x1B8 uint32_t field_0x1b8
@@ -814,8 +815,7 @@ static void* lift_ptr(uint32_t value) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(value));
 }
 
-// @name Unknown::DispatchSubobjectDynamicCast
-// @class Unknown
+// @name DispatchSubobjectDynamicCast
 // @summary Forwards to subobject at +0x10 of the object returned by ext_006AD180, then
 //          dynamic-casts the returned pointer and, on success, calls the two helpers.
 // @field Unknown +0x04 void* field_0x04 (read indirectly via ext_006AD180, not directly here)
@@ -845,8 +845,7 @@ void fn_0041CB80(void* self) {
 
 // [0x0041CF00] sub_0041CF00 (76 bytes)
 namespace lift_0041CF00 {
-// @name Unknown::CopyFromSource_0041CF00
-// @class Unknown
+// @name CopyFromSource_0041CF00
 // @summary Copies a (value, object) pair into self; value comes from virtual slot 0x70 of the source object, or 0 if there is no object.
 // @field Unknown +0x00 uint32_t value
 // @field Unknown +0x04 void* object
@@ -926,8 +925,7 @@ void fn_00419B90(void* self, void* pMalloc) {
 
 // [0x0041CF50] sub_0041CF50 (85 bytes)
 namespace lift_0041CF50 {
-// @name Unknown::assignFromOther_0041CF50
-// @class Unknown
+// @name assignFromOther_0041CF50
 // @summary Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -967,8 +965,8 @@ namespace lift_0041C820 {
 // Allocator: called cdecl with a byte count (0x10 here); returns NULL on failure.
 extern void* __cdecl ext_006A5C62(size_t size);
 
-// @name Unknown::ctorAllocNode_0041C820
-// @class Unknown
+// @name MultiTrackView::TriggeredEventView::ctorAllocNode_0041C820
+// @class MultiTrackView::TriggeredEventView
 // @summary Sets the vtable word, allocates a 0x10-byte node (zeroing its +0x4/+0x8/+0xC words) and stores it at +0x04 (or NULL if allocation fails); returns this.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 void* field_0x04
@@ -1025,7 +1023,7 @@ void* __thiscall sub_00414D30(void* self, float x0, float y0, float x1, float y1
 
 // [0x00410390]
 namespace lift_00410390 {
-// @name sub_00410390
+// @name isKnownStateString
 // @summary Checks virtual predicate at +0x28 and compares string at +0x458 against three known values
 // @field unknown +0x00 void* vtable
 // @field unknown +0x458 std::string field_0x458
@@ -1117,6 +1115,7 @@ namespace lift_00415ED0 {
 extern void* ext_00404BE0(void* self, uint32_t mode);
 
 // @name InitWithDefaultMode
+// @class GWCPropertyEditFeel
 // @summary Calls InitWithMode(self, 0), then stores the constant 0x0092C764 into the first dword of self (vtable slot), and returns self.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00415ED0(void* self) {
@@ -1139,6 +1138,7 @@ extern uint32_t mem_00ACC540;
 extern int mem_00ACC524;
 
 // @name GetStaticObject_0041D980
+// @class SortedVector
 // @summary Lazily constructs a function-local static at mem_00ACC524 on first call (guard bit 0 in mem_00ACC540), registers its teardown, and returns its address.
 void* fn_0041D980() {
     if ((mem_00ACC540 & 1u) == 0) {
@@ -1181,8 +1181,8 @@ extern void* mem_00925650;
 extern void* mem_0092561C;
 extern void* mem_00925694;
 
-// @name Unknown::notifyParentWithCtrlId
-// @class Unknown
+// @name EditBox::notifyParentWithCtrlId
+// @class EditBox
 // @summary Sends WM_NOTIFY (code NM_RETURN) to the parent window of this control if that parent is still a valid window.
 // @field Unknown +0x20 HWND field_0x20
 // @field Unknown +0x38 HWND field_0x38
@@ -1239,8 +1239,7 @@ struct LowerBoundResult {
     uint32_t node;  // found node, or the header node when not found
 };
 
-// @name Unknown::LowerBoundNode
-// @class Unknown
+// @name LowerBoundNode
 // @summary Tree lower_bound on a 32-bit unsigned key: returns {this, node} for the first node whose key is not less than the argument, or {this, header} when none matches.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field TreeNode +0x00 uint32_t left
@@ -1310,7 +1309,7 @@ int fn_00416C30(void* obj) {
 
 // [0x00419F50] sub_00419F50 (108 bytes)
 namespace lift_00419F50 {
-// @name sub_00419F50
+// @name TreeIterator::increment
 // @summary Auto-lifted identical-shape clone of 0x005E0B20 (TreeIterator::increment).
 namespace lift_005E0B20 {
 // MSVCR80!_invalid_parameter_noinfo, loaded through IAT slot mem_00925134.
@@ -1568,8 +1567,7 @@ static inline uint32_t guest_u32(uint32_t addr, ptrdiff_t off) {
     return *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(addr) + static_cast<uintptr_t>(off));
 }
 
-// @name Unknown::lowerBoundValue_0041A530
-// @class Unknown
+// @name lowerBoundValue_0041A530
 // @summary Looks up the tree's lower_bound for a 32-bit key and returns the 32-bit value stored at node+0x10; returns 0 when the tree is empty or no node matches.
 // @field Unknown +0x04 uint32_t header
 // @field Unknown +0x08 uint32_t field_0x08
@@ -1654,6 +1652,7 @@ uint32_t __thiscall fn_0041C7C0(uint32_t self, uint32_t index) {
 // [0x00419840]
 namespace lift_00419840 {
 // @name Destructor_00419840
+// @class ExportUnavailableDialog
 // @summary Destructor restoring primary/secondary vtables and tearing down member subobjects and base class.
 // @field UnknownClass +0x00 uint32_t vtable_0x00
 // @field UnknownClass +0x74 uint32_t vtable_0x74
@@ -1685,7 +1684,7 @@ extern void __fastcall fn_00419840(void* self) {
 
 // [0x00413990] sub_00413990 (40 bytes)
 namespace lift_00413990 {
-// @name sub_00413990
+// @name teardown
 // @summary Auto-lifted identical-shape clone of 0x00413C40 (UnknownClass::teardown_00413C40).
 namespace lift_00413C40 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
@@ -1694,8 +1693,7 @@ extern void ext_006A5C5C(void* arg);
 extern int mem_00924F9C;  // IAT slot: MSVCP80 basic_streambuf dtor (base-class tail jump)
 extern int mem_009242E4;  // IAT slot: KERNEL32!DeleteCriticalSection (stdcall)
 
-// @name UnknownClass::teardown_00413C40
-// @class UnknownClass
+// @name teardown
 // @summary Destructor-style teardown: resets vptr to 0x92c230, deletes the CRITICAL_SECTION at +0x44, calls ext_006A5C5C(+0x3c), then tail-jumps to the MSVCP80 basic_streambuf dtor with the same this.
 // @field UnknownClass +0x00 uint32_t vptr
 // @field UnknownClass +0x3c void* field_0x3c
@@ -1723,7 +1721,7 @@ extern void __thiscall fn_00413990(void* self) {
 
 // [0x0041FD70] sub_0041FD70 (42 bytes)
 namespace lift_0041FD70 {
-// @name sub_0041FD70
+// @name HotkeyDialog::GetOrResolveProcAddress
 // @summary Auto-lifted identical-shape clone of 0x006A7FF0 (Unknown::GetOrResolveProcAddress).
 namespace lift_006A7FF0 {
 // Known callee 0x0041FD20: Unknown::GetOrLoadModule (Returns cached module handle at +0x4; otherwise resolves it by name via GetModuleHandleA, falling back to LoadLibraryA (sets +0x8 flag on load path).)
@@ -1733,8 +1731,8 @@ extern HMODULE ext_0041FD20(void* self);
 typedef void* (__stdcall *GetProcAddressFn)(HMODULE, LPCSTR);
 extern GetProcAddressFn mem_009241D8;
 
-// @name Unknown::GetOrResolveProcAddress
-// @class Unknown
+// @name HotkeyDialog::GetOrResolveProcAddress
+// @class HotkeyDialog
 // @summary Returns the cached GetProcAddress result at +0x3C, resolving it from the loaded module (name at 0x00990980) on first use; result is written through out.
 // @field Unknown +0x3C void* cachedProc
 void fn_0041FD70(void* self, void** out) {
@@ -1750,7 +1748,7 @@ void fn_0041FD70(void* self, void** out) {
 
 // [0x0041FD10]
 namespace lift_0041FD10 {
-// @name sub_0041FD10
+// @name call_thunk_MFC80_ord_6236
 // @summary Calls the MFC80 ord_6236 import with a zero argument; stdcall, pops 8 bytes of arguments on return.
 
 extern void ext_006A608E(DWORD arg0);
@@ -1788,7 +1786,8 @@ namespace lift_0041A070 {
 // Indirect import slot called via `call dword ptr [0x925134]` (MSVCR80!_invalid_parameter_noinfo).
 extern void (*mem_00925134)(void);
 
-// @name fn_0041A070_checkKeyAndDiffField4
+// @name VectorU8::checkedDiff
+// @class VectorU8
 // @summary Asserts self->[0] is nonzero and equal to other->[0] (else invalid-parameter handler), then returns self->[4] - other->[4].
 // @field Unknown +0x00 DWORD field_0x00
 // @field Unknown +0x04 DWORD field_0x04
@@ -1807,6 +1806,7 @@ namespace lift_00410420 {
 extern uint8_t __fastcall ext_00410390(void* self);
 
 // @name checkVirtualPredicateAndStrEq
+// @class NMData::BackGroundData
 // @summary Returns 0 if the virtual predicate at vtable+0x28 is true or ext_00410390 returns true; otherwise returns 1.
 // @field unknown +0x00 void* vtable
 uint8_t __fastcall fn_00410420(void* self) {
@@ -1850,7 +1850,7 @@ int32_t fn_00414880(void* self, void* other) {
 
 // [0x0041C570]
 namespace lift_0041C570 {
-// @name sub_0041C570
+// @name forwardVirtualCall10
 // @summary Forwards a 3-argument virtual call (vtable +0x10) to the delegate at +0x08 if non-null, returning false otherwise.
 // @field Unknown +0x08 void* field_0x08
 
@@ -1869,7 +1869,7 @@ extern uint8_t __thiscall sub_0041C570(void* self, uint32_t arg1, uint32_t arg2,
 
 // [0x0041C5A0]
 namespace lift_0041C5A0 {
-// @name sub_0041C5A0
+// @name forwardVirtualCall14
 // @summary Forwards a 3-argument virtual call (vtable +0x14) to the delegate at +0x8, or returns false if null.
 // @field unknown +0x8 void* field_0x8
 bool __thiscall sub_0041C5A0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
@@ -1909,8 +1909,7 @@ uint32_t* fn_00410D10(void* self, uint32_t* out) {
 
 // [0x0041C630] sub_0041C630 (45 bytes)
 namespace lift_0041C630 {
-// @name Unknown::storeArgsForwardVirtual_0041C630
-// @class Unknown
+// @name storeArgsForwardVirtual_0041C630
 // @summary Stores two args into self+0x14/+0x18, then forwards all three args to vtable slot 0x30 of the object at self+0x08 (returns 0 if that object is null).
 // @field Unknown +0x08 void* field_0x08
 // @field Unknown +0x14 DWORD field_0x14
@@ -1975,6 +1974,7 @@ namespace lift_004103F0 {
 extern uint8_t ext_00410390(void* self);
 
 // @name isVirtualPredicateOrCheck_004103F0
+// @class VMCSModes::DefaultImplementation
 // @summary Evaluates virtual predicate at vtable+0x28; if false, falls back to ext_00410390 twice-gated check; returns 1 or 0.
 // @field Unknown +0x00 void* vtable
 uint32_t fn_004103F0(void* self) {
@@ -2002,7 +2002,7 @@ namespace lift_00412E20 {
 extern void (*mem_00925134)(void);
 
 // @name frontOrZero
-// @class Unknown
+// @class MultiTrackView::TriggeredEventView
 // @summary Returns the first uint32 of a [begin, end) buffer at self+0x08/+0x0C, or 0 if the range is empty; calls the invalid-parameter handler when begin is out of range.
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x0C uint32_t field_0x0C
@@ -2065,8 +2065,7 @@ extern void* __cdecl fn_0041CDE0(void* first, void* last, void* dest)
 
 // [0x00416B20]
 namespace lift_00416B20 {
-// @name Unknown::SendMessageAndInvalidate
-// @class Unknown
+// @name SendMessageAndInvalidate
 // @summary Sends message 0x147 to the window at +0x1A8, stores the result at +0x188 of the sub-object at +0x184, then invalidates the window at +0x20 of that sub-object.
 // @field Unknown +0x184 void* field_0x184
 // @field Unknown +0x1A8 HWND field_0x1a8
@@ -2103,7 +2102,6 @@ extern int mem_00924FA8;
 extern int mem_00924FAC;
 
 // @name DebugDumpStreamBuffers
-// @class Unknown
 // @summary Calls the MFC80 thunk, then passes this->field_0x1ac to the narrow-stream rdbuf and this->field_0x1b0 to the wide-stream rdbuf.
 // @field Unknown +0x1AC uint32_t field_0x1ac
 // @field Unknown +0x1B0 uint32_t field_0x1b0
@@ -2149,8 +2147,7 @@ extern void fn_00415430(void* self);
 
 using SendMessageAFn = LRESULT(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
 
-// @name Unknown::ResetWindowState
-// @class Unknown
+// @name ResetWindowState
 // @summary Calls an MFC80 helper, then sends WM 0xB8 to the window handle at +0x20 and, if that succeeds, WM 0xB9 followed by a call to fn_00415430.
 // @field Unknown +0x20 HWND field_0x20
 void fn_00415540(void* self) {
@@ -2299,6 +2296,7 @@ extern void fn_00419F50(void* self);
 extern int mem_00925134;
 
 // @name TreeIterator_EraseRange
+// @class Container
 // @summary Walks a tree iterator from first toward last_cont, advancing it and deleting each visited node's payload (vtable slot 1, scalar-deleting dtor).
 // @field TreeNode +0x04 uint32_t field_0x04
 // @field TreeNode +0x10 void* field_0x10
@@ -2348,7 +2346,7 @@ void fn_0041A200(uint32_t first_node, uint32_t first_cont, uint32_t head, uint32
 
 // [0x00410230]
 namespace lift_00410230 {
-// @name sub_00410230
+// @name destroyMfcObject
 // @summary Destructor that resets vtable pointers at +0x0 and +0x54 and calls MFC80 base/member destructors
 // @field Self +0x00 uint32_t vftable
 // @field Self +0x54 uint32_t member_vftable
@@ -2370,8 +2368,8 @@ void __thiscall fn_00410230(void* self) {
 namespace lift_0041E070 {
 extern void ext_0041DCF0(void* self);
 
-// @name initObjectAndCallCtorHelper
-// @class <unknown>
+// @name AdvXMLParser-style constructor (sub_0041E070)
+// @class GWCPropertyEditFeel
 // @summary Constructor-like init: sets vptr to 0x92df58, zeroes members, sets a byte flag, calls ext_0041DCF0(this), returns this.
 // @field <unknown> +0x00 DWORD _vptr
 // @field <unknown> +0x04 DWORD field_0x04
@@ -2467,8 +2465,8 @@ extern int32_t ext_00458FE0(void* self);
 extern uint32_t mem_009242E4;
 extern uint32_t mem_00924EF0;
 
-// @name Unknown::shutdown
-// @class Unknown
+// @name CEditLog::shutdown
+// @class CEditLog
 // @summary Resets the vtable, notifies the window, deletes the critical section at +0x2C, destroys the string at +0x48, then runs SetVtableAndSendIfWindow.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x2C uint8_t field_0x2C
@@ -2494,6 +2492,7 @@ void fn_004155E0(void* self) {
 // [0x0041D9E0]
 namespace lift_0041D9E0 {
 // @name allocArray56
+// @class std::bad_alloc
 // @summary Allocates an array of 56-byte elements with overflow check, throwing std::bad_alloc on overflow.
 
 
@@ -2519,7 +2518,7 @@ extern void* fn_0041D9E0(uint32_t count) {
 
 // [0x0041CE40]
 namespace lift_0041CE40 {
-// @name sub_0041CE40
+// @name call_call_initStaticObjectTable
 // @summary Constructs a temporary std::string from a C-string, passes it to ext_006720E0, and returns this.
 
 
@@ -2658,7 +2657,7 @@ extern uint32_t mem_00924300;
 extern uint32_t mem_009251E4;
 extern uint32_t mem_009242F4;
 
-// @name sub_0041BA60
+// @name call_thunk_MFC80_ord_3761
 // @summary Reads an integer from a child window's text and passes it to a virtual method on field_0x1ec.
 // @field UnknownClass +0x134 uint8_t[1] field_0x134
 // @field UnknownClass +0x1ec void* field_0x1ec
@@ -2737,7 +2736,7 @@ using StrDtorFn = void (__thiscall*)(void* self);
 }  // namespace
 
 // @name SubobjectStringLookupSetFlag
-// @class Unknown
+// @class MultiTrackView::MultiTrackViewStates::WaitState
 // @summary Builds a temporary std::string from a subobject query, forwards it with an int32-derived key to sub_00594620, and stores (self->+0x37 == 0) into the returned object's +0x4E6 byte when non-null.
 // @field Unknown +0x18 void* field_0x18
 // @field Unknown +0x37 uint8_t field_0x37
@@ -2781,8 +2780,7 @@ using ThisCallVoidArg   = void (__thiscall*)(void* self, void* arg);
 using ThisCallVoidFloat = void (__thiscall*)(void* self, float arg);
 using CdeclAtof         = double (__cdecl*)(const char* s);
 
-// @name Unknown::ParseFloatAndStore_0041B960
-// @class Unknown
+// @name ParseFloatAndStore_0041B960
 // @summary Reads a string via MFC CString helpers, converts it with atof, and forwards the float to a virtual method on the object at +0x1ec.
 // @field Unknown +0x8c void* field_0x8c
 // @field Unknown +0x1ec void* field_0x1ec
@@ -2835,8 +2833,7 @@ static uint8_t call_vslot_0x90(void* obj) {
     return fn(obj);
 }
 
-// @name Unknown::SyncCheckStateToChildren
-// @class Unknown
+// @name SyncCheckStateToChildren
 // @summary Reads a button's check state via BM_GETCHECK, derives a flag from a child's vtable query, forwards it to two child objects, and stores the checked flag at [[+0x78]+0xA8].
 // @field Unknown +0x3e4 uint32_t field_0x3e4
 // @field Unknown +0x74 void* field_0x74
@@ -2883,8 +2880,7 @@ using ThisCallStrRet = const char*(__thiscall*)(void* self);
 using CdeclAtof = double(__cdecl*)(const char* s);
 } // namespace
 
-// @name Unknown::SetFloatFromString_0041B9E0
-// @class Unknown
+// @name SetFloatFromString_0041B9E0
 // @summary Reads a CString from embedded object +0xe0, converts it with atof, and passes the float to the virtual method at vtable slot 15 of the object at +0x1ec.
 // @field Unknown +0xe0 uint8_t field_0xe0 (embedded object; its address is passed as `this` to the thunk)
 // @field Unknown +0x1ec void* field_0x1ec (object pointer; vtable slot 15 = +0x3c takes a float)
@@ -2920,8 +2916,7 @@ extern int mem_00925628;
 // Import slot for MSVCR80!_invalid_parameter_noinfo (iterator debug checks, elided).
 extern int mem_00925134;
 
-// @name Unknown::FindElementContainingPoint
-// @class Unknown
+// @name FindElementContainingPoint
 // @summary Linear scan over a [begin,end) pointer vector at self+0x08; returns the first element whose RECT at +0x30 contains the POINT, else nullptr.
 // @field Unknown +0x08 void** begin
 // @field Unknown +0x0C void** end
@@ -2960,8 +2955,8 @@ extern void ext_006A5FF2(void);
 // Known callee 0x006A624A: thunk_MFC80_ord_604 (IAT jump thunk forwarding to MFC80!ord_604.) Called with this in ECX.
 extern void __fastcall ext_006A624A(void* self);
 
-// @name Unknown::DestroyMembersAndBase
-// @class Unknown
+// @name GettingStartedDialog::DestroyMembersAndBase
+// @class GettingStartedDialog
 // @summary Destructor body: installs this class's vtable, destroys the members at +0x194 and +0x120, installs the embedded vtable at +0x114, then runs the base-class teardown thunks.
 // @field Unknown +0x00 void* vfptr_primary
 // @field Unknown +0x74 void* vfptr_secondary
@@ -3040,7 +3035,7 @@ void fn_00410D40(void* self) {
 
 // [0x00416710]
 namespace lift_00416710 {
-// @name sub_00416710_dtor
+// @name destroyFourControlDialog
 // @class sub_00416710
 // @summary Destructor for object with vftable 0x0092c92c, destroying four embedded MFC controls and base class.
 // @field sub_00416710 +0x00 uint32_t vftable
@@ -3083,8 +3078,8 @@ using StrCtor = void (__thiscall*)(void* self, const char* s);
 using StrDtor = void (__thiscall*)(void* self);
 }
 
-// @name Unknown::updateCountFromVector
-// @class Unknown
+// @name MultiTrackView::CompositeEventTrack::updateCountFromVector
+// @class MultiTrackView::CompositeEventTrack
 // @summary Looks up a target object via ext_00594000, fetches a C-string from the embedded source at +0x18 into a temporary std::string, passes it to ext_00594620, and stores the element count of the self vector (end-begin)/4 into the returned object at +0x4E8.
 // @field Unknown +0x08 DWORD vec_begin
 // @field Unknown +0x0C DWORD vec_end
@@ -3218,7 +3213,7 @@ extern void* __thiscall fn_00413AF0(void* self, uint32_t arg0) {
 
 // [0x0041AFF0] sub_0041AFF0 (121 bytes)
 namespace lift_0041AFF0 {
-// @name sub_0041AFF0
+// @name SomeContainer::clearAndReset
 // @summary Auto-lifted identical-shape clone of 0x004F1BD0 (SomeContainer::clearAndReset).
 namespace lift_004F1BD0 {
 // Known callee 0x004F1430: clearAndFreePointerRange (Walks the 4-byte pointer range [first,last) of a checked container: for each non-null element, clears it via sub_004F0430 and frees it via the MFC80 thunk, with container validity checks.)
@@ -3264,8 +3259,8 @@ void fn_0041AFF0(void* self) {
 
 // [0x0041FC70] sub_0041FC70 (147 bytes)
 namespace lift_0041FC70 {
-// @name Unknown::~Unknown
-// @class Unknown
+// @name HotkeyDialog::~Unknown
+// @class HotkeyDialog
 // @summary Destructor: resets the vptr, destroys the std::string at +0x17C, then tears down the subobjects at +0x128, +0x120, +0xCC, +0x74 and finally this.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x74 uint8_t field_0x74
@@ -3308,8 +3303,7 @@ extern void ext_006A6250(void);
 extern int mem_0093A0E8;
 extern int mem_0092407C;
 
-// @name Unknown::initWithSolidBrush
-// @class Unknown
+// @name initWithSolidBrush
 // @summary Runs the MFC80 base init on sub-object at +0x114, sets vtables at +0x00/+0x74/+0x114, initializes +0x11C, and creates a GDI solid brush passed to the +0x114 sub-object.
 // @field Unknown +0x00 void* vftable
 // @field Unknown +0x74 void* field_0x74
@@ -3347,8 +3341,7 @@ extern void* ext_004197A0(void* self, DWORD a1);
 // Allocator: cdecl, one byte-count argument; returns NULL on failure.
 extern void* __cdecl ext_006A5C62(size_t size);
 
-// @name Unknown::allocInitWithSolidBrush
-// @class Unknown
+// @name allocInitWithSolidBrush
 // @summary Allocates a 0x190-byte object and, if the allocation succeeds, passes it to Unknown::initWithSolidBrush (a1 = 0); returns that result, or NULL when allocation fails.
 void* fn_004198C0() {
     // Original MSVC SEH frame (fs:[0] push/pop and the unwind-state slot) is compiler scaffolding and is omitted.
@@ -3362,7 +3355,7 @@ void* fn_004198C0() {
 
 // [0x0041B610] sub_0041B610 (91 bytes)
 namespace lift_0041B610 {
-// @name sub_0041B610
+// @name allocInitWithSolidBrush
 // @summary Auto-lifted identical-shape clone of 0x004198C0 (Unknown::allocInitWithSolidBrush).
 namespace lift_004198C0 {
 // Known callee 0x004197A0: Unknown::initWithSolidBrush (Runs the MFC80 base init on sub-object at +0x114, sets vtables at +0x00/+0x74/+0x114, initializes +0x11C, and creates a GDI solid brush passed to the +0x114 sub-object.)
@@ -3371,8 +3364,7 @@ extern void* ext_0041B3D0(void* self, DWORD a1);
 // Allocator: cdecl, one byte-count argument; returns NULL on failure.
 extern void* __cdecl ext_006A5C62(size_t size);
 
-// @name Unknown::allocInitWithSolidBrush
-// @class Unknown
+// @name allocInitWithSolidBrush
 // @summary Allocates a 0x190-byte object and, if the allocation succeeds, passes it to Unknown::initWithSolidBrush (a1 = 0); returns that result, or NULL when allocation fails.
 void* fn_0041B610() {
     // Original MSVC SEH frame (fs:[0] push/pop and the unwind-state slot) is compiler scaffolding and is omitted.
@@ -3387,7 +3379,7 @@ void* fn_0041B610() {
 
 // [0x00416B90]
 namespace lift_00416B90 {
-// @name sub_00416B90
+// @name destroyMfcMemberSubobjects
 // @class CObject_0092CBCC
 // @summary Destructor that resets vtable and destroys five MFC member subobjects before base destructor
 // @field CObject_0092CBCC +0x00 uint32_t vftable
@@ -3418,8 +3410,8 @@ void __thiscall fn_00416B90(void* this_ptr) {
 
 // [0x0041DE30]
 namespace lift_0041DE30 {
-// @name UnknownClass::destructor_0041DE30
-// @class UnknownClass
+// @name Class_00437B10::destructor_0041DE30
+// @class Class_00437B10
 // @summary Destructor that cleans up sub-objects and frees memory via MFC80
 // @field UnknownClass +0x00 uint32_t vftable
 // @field UnknownClass +0x08 void* field_0x08
@@ -3648,6 +3640,7 @@ void fn_00413230(void* self) {
 // [0x004160F0]
 namespace lift_004160F0 {
 // @name measureTextSize
+// @class CEnTabCtrl
 // @summary Measures text extent using DrawTextA and GetTextExtentPoint32A
 // @field CDC +0x04 HDC m_hDC
 // @field CDC +0x08 HDC m_hAttribDC
@@ -3715,7 +3708,7 @@ extern void __thiscall ext_00413230(void* self);
 extern int mem_00925134;
 
 // @name SetFlagAndRunVectorSummaries
-// @class Unknown
+// @class MultiTrackView::MultiTrackViewStates::WaitState
 // @summary Stores the flag byte at +0x37, walks the [+0x08, +0x0C) range in 4-byte steps with bounds asserts, then calls the two helper routines (0x00412C20, 0x00413230) on self.
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x0C uint32_t field_0x0c
@@ -3762,8 +3755,8 @@ void ext_00413230(void* self);
 extern void* mem_00925134; // _invalid_parameter_noinfo import slot (debug guard, omitted)
 extern void* mem_009251EC; // memmove_s import slot (replaced by std::memmove)
 
-// @name Unknown::eraseElementAt_00413350
-// @class Unknown
+// @name MultiTrackView::CompositeEventTrack::eraseElementAt_00413350
+// @class MultiTrackView::CompositeEventTrack
 // @summary Erases the 4-byte pointer-vector element at index idx (vector begin +0x08, end +0x0C), shifts the tail down, shrinks end by one element, refreshes derived state via fn_00413230 and fn_00412CE0; returns false if the target is already end.
 // @field Unknown +0x08 uint8_t* vec_begin
 // @field Unknown +0x0C uint8_t* vec_end
@@ -3823,7 +3816,7 @@ using StrDtorFn = void (__thiscall*)(void* self);
 }  // namespace
 
 // @name SubobjectNameLookupSetFlag
-// @class Unknown
+// @class MultiTrackView::TriggeredEventView
 // @summary Builds a temporary std::string from the string at this+0x18, looks up a subobject via sub_00594620 keyed by the global from sub_00594000; when found, calls fn_004132D0 with flag = (subobject+0x4E6 byte == 0).
 // @field Unknown +0x18 uint8_t field_0x18
 void fn_004133F0(void* self) {
@@ -4046,7 +4039,6 @@ extern void ext_00596300(uint32_t end, uint32_t one, uint32_t arg1_a, uint32_t s
 extern int mem_00925134;
 
 // @name Container_EmplaceOrGrow_00412690
-// @class Unknown
 // @summary Appends an 8-byte element when capacity allows (via sub_00596300, advancing end); otherwise calls sub_004115D0 to handle growth.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -4081,7 +4073,7 @@ void fn_00412690(void* self, uint32_t arg1) {
 
 // [0x0041E540] sub_0041E540 (90 bytes)
 namespace lift_0041E540 {
-// @name sub_0041E540
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).
 namespace lift_004C9860 {
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
@@ -4096,7 +4088,7 @@ extern void __thiscall ext_0041E4C0(void* self);
 // __cdecl: one stack argument (0x00918AE0), caller pops.
 extern void ext_006A6C87(DWORD arg);
 
-// @name initStaticObjectOnce_004C9860
+// @name initStaticObjectOnce
 // @summary One-time initializer for the static object at mem_00AE3D94: under a local SEH frame, runs ext_004C94E0 on the object and ext_006A6C87(0x918AE0) on first call, marks the guard bit, and returns the object's address.
 void* fn_0041E540() {
     // Local SEH registration record: [0] = previous frame, [1] = handler (0x0088BD3E), [2] = trylevel.
@@ -4175,7 +4167,6 @@ extern int mem_00872E38;
 
 // @name ReleaseOwnedNode_004151D0
 // @summary Thiscall: reads the owned pointer at +0x04, walks it via ext_00414E60 and ext_005DF840 (re-reading the pointer and its first dword before each), releases the pointer via ext_006A5C5C, then zeroes +0x04 and +0x08.
-// @class Unknown
 // @field Unknown +0x04 uint32_t ownedPtr
 // @field Unknown +0x08 uint32_t field_0x08
 void fn_004151D0(void* self) {
@@ -4203,7 +4194,7 @@ void fn_004151D0(void* self) {
 
 // [0x00415250] sub_00415250 (126 bytes)
 namespace lift_00415250 {
-// @name sub_00415250
+// @name ReleaseOwnedNode
 // @summary Auto-lifted identical-shape clone of 0x004151D0 (ReleaseOwnedNode_004151D0).
 namespace lift_004151D0 {
 // Known callee 0x00414E60: TreeIterator::releaseChildrenUntil (thiscall: ecx = this, then four stack words).
@@ -4215,9 +4206,8 @@ extern void ext_006A5C5C(uint32_t p);
 // SEH scope table referenced only by the frame prologue/epilogue (boilerplate).
 extern int mem_00875928;
 
-// @name ReleaseOwnedNode_004151D0
+// @name ReleaseOwnedNode
 // @summary Thiscall: reads the owned pointer at +0x04, walks it via ext_00414E60 and ext_005DF840 (re-reading the pointer and its first dword before each), releases the pointer via ext_006A5C5C, then zeroes +0x04 and +0x08.
-// @class Unknown
 // @field Unknown +0x04 uint32_t ownedPtr
 // @field Unknown +0x08 uint32_t field_0x08
 void fn_00415250(void* self) {
@@ -4246,7 +4236,7 @@ void fn_00415250(void* self) {
 
 // [0x0041ACE0] sub_0041ACE0 (126 bytes)
 namespace lift_0041ACE0 {
-// @name sub_0041ACE0
+// @name Container::ReleaseOwnedNode
 // @summary Auto-lifted identical-shape clone of 0x004151D0 (ReleaseOwnedNode_004151D0).
 namespace lift_004151D0 {
 // Known callee 0x00414E60: TreeIterator::releaseChildrenUntil (thiscall: ecx = this, then four stack words).
@@ -4258,9 +4248,9 @@ extern void ext_006A5C5C(uint32_t p);
 // SEH scope table referenced only by the frame prologue/epilogue (boilerplate).
 extern int mem_00872E38;
 
-// @name ReleaseOwnedNode_004151D0
+// @name Container::ReleaseOwnedNode
 // @summary Thiscall: reads the owned pointer at +0x04, walks it via ext_00414E60 and ext_005DF840 (re-reading the pointer and its first dword before each), releases the pointer via ext_006A5C5C, then zeroes +0x04 and +0x08.
-// @class Unknown
+// @class Container
 // @field Unknown +0x04 uint32_t ownedPtr
 // @field Unknown +0x08 uint32_t field_0x08
 void fn_0041ACE0(void* self) {
@@ -4355,8 +4345,7 @@ extern void ext_006A5F50(void* self, const char* s);
 extern void* mem_00924FF0;
 extern void* mem_00924FF4;
 
-// @name Unknown::readIntAndStoreOrRefreshString
-// @class Unknown
+// @name readIntAndStoreOrRefreshString
 // @summary Reads an int via readIntFromAccessor on the field at +0x8C; if positive, stores it at inner+0x168 (inner = this+0x88). Otherwise formats the stored int at inner+0x168 into a std::string and assigns its c_str() to the field at +0x8C.
 // @field Unknown +0x88 void* field_0x88
 // @field Unknown +0x8C void* field_0x8C
@@ -4388,7 +4377,7 @@ void fn_00416FB0(void* self) {
 
 // [0x00417050] sub_00417050 (158 bytes)
 namespace lift_00417050 {
-// @name sub_00417050
+// @name readIntAndStoreOrRefreshString
 // @summary Auto-lifted identical-shape clone of 0x00416FB0 (Unknown::readIntAndStoreOrRefreshString).
 namespace lift_00416FB0 {
 // Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
@@ -4401,8 +4390,7 @@ extern void ext_006A5F50(void* self, const char* s);
 extern void* mem_00924FF0;
 extern void* mem_00924FF4;
 
-// @name Unknown::readIntAndStoreOrRefreshString
-// @class Unknown
+// @name readIntAndStoreOrRefreshString
 // @summary Reads an int via readIntFromAccessor on the field at +0x8C; if positive, stores it at inner+0x168 (inner = this+0x88). Otherwise formats the stored int at inner+0x168 into a std::string and assigns its c_str() to the field at +0x8C.
 // @field Unknown +0x88 void* field_0x88
 // @field Unknown +0x8C void* field_0x8C
@@ -4435,7 +4423,7 @@ void fn_00417050(void* self) {
 
 // [0x004170F0] sub_004170F0 (158 bytes)
 namespace lift_004170F0 {
-// @name sub_004170F0
+// @name readIntAndStoreOrRefreshString
 // @summary Auto-lifted identical-shape clone of 0x00416FB0 (Unknown::readIntAndStoreOrRefreshString).
 namespace lift_00416FB0 {
 // Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
@@ -4448,8 +4436,7 @@ extern void ext_006A5F50(void* self, const char* s);
 extern void* mem_00924FF0;
 extern void* mem_00924FF4;
 
-// @name Unknown::readIntAndStoreOrRefreshString
-// @class Unknown
+// @name readIntAndStoreOrRefreshString
 // @summary Reads an int via readIntFromAccessor on the field at +0x8C; if positive, stores it at inner+0x168 (inner = this+0x88). Otherwise formats the stored int at inner+0x168 into a std::string and assigns its c_str() to the field at +0x8C.
 // @field Unknown +0x88 void* field_0x88
 // @field Unknown +0x8C void* field_0x8C
@@ -4610,8 +4597,7 @@ extern int mem_00924FE4;
 
 using StringCtorFn = void (*)(void* self, const char* s);
 
-// @name Unknown::insertUniqueOrThrow_0041A5A0
-// @class Unknown
+// @name insertUniqueOrThrow_0041A5A0
 // @summary Throws if the tree already has a nonzero value for key; otherwise inserts the (key,value) pair via insertUniqueAtHint and returns value.
 uint32_t __thiscall fn_0041A5A0(void* self, uint32_t key, uint32_t value) {
     if (ext_0041A530(self, key) != 0) {
@@ -4640,7 +4626,7 @@ uint32_t __thiscall fn_0041A5A0(void* self, uint32_t key, uint32_t value) {
 
 // [0x0041A650] sub_0041A650 (172 bytes)
 namespace lift_0041A650 {
-// @name sub_0041A650
+// @name insertUniqueOrThrow
 // @summary Auto-lifted identical-shape clone of 0x0041A5A0 (Unknown::insertUniqueOrThrow_0041A5A0).
 namespace lift_0041A5A0 {
 // Known callee 0x0041A530: Unknown::lowerBoundValue_0041A530 (thiscall, key -> 32-bit value at node+0x10, 0 if none).
@@ -4661,8 +4647,7 @@ extern int mem_00924FE4;
 
 using StringCtorFn = void (*)(void* self, const char* s);
 
-// @name Unknown::insertUniqueOrThrow_0041A5A0
-// @class Unknown
+// @name insertUniqueOrThrow
 // @summary Throws if the tree already has a nonzero value for key; otherwise inserts the (key,value) pair via insertUniqueAtHint and returns value.
 uint32_t __thiscall fn_0041A650(void* self, uint32_t key, uint32_t value) {
     if (ext_0041A530(self, key) != 0) {
@@ -4708,8 +4693,8 @@ extern uintptr_t mem_0092420C;
 
 typedef int32_t (__stdcall* PfnInvoke3)(uint32_t, uint32_t, uint32_t);
 
-// @name Unknown::invokeResolvedProcWithLastError_0041FDA0
-// @class Unknown
+// @name HotkeyDialog::invokeResolvedProcWithLastError_0041FDA0
+// @class HotkeyDialog
 // @summary Resolves a proc via GetOrResolveProcAddress, calls the function pointer at this+0x2c with three stack args, and on -1 saves/restores GetLastError around a cleanup call.
 // @field Unknown +0x2c PfnInvoke3 pfnInvoke3
 int32_t fn_0041FDA0(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
@@ -4837,8 +4822,7 @@ namespace lift_0041A920 {
 extern void ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
 extern void (*mem_00925134)();
 
-// @name Unknown::push_back_0041A920
-// @class Unknown
+// @name push_back_0041A920
 // @summary Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.
 // @field Unknown +0x04 uint32_t field_0x04 (vector begin pointer)
 // @field Unknown +0x08 uint32_t field_0x08 (vector end pointer)
@@ -4872,8 +4856,7 @@ void fn_0041A920(void* self, uint32_t valuePtr) {
 
 // [0x0041A830]
 namespace lift_0041A830 {
-// @name Unknown::getOrInsertEntry_0041A830
-// @class Unknown
+// @name getOrInsertEntry_0041A830
 // @summary Looks up an entry in the tree at +0x18 by key, creating and inserting a new 8-byte object if absent, then forwards it to arg1.
 // @field Unknown +0x18 void* field_0x18
 
@@ -4916,8 +4899,7 @@ static inline void* guest_ptr(uint32_t addr) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
 }
 
-// @name Unknown::getOrInsertValue_0041A790
-// @class Unknown
+// @name getOrInsertValue_0041A790
 // @summary Looks up a key derived from three args in the tree; if absent, allocates an 8-byte object, constructs it from the args, inserts it under the key, then notifies the arg1 owner with the resulting value.
 void __thiscall fn_0041A790(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     // Key packs a3 into the top byte, OR-ed with a2 and a4 (as in the original shl/or sequence).
@@ -4951,7 +4933,6 @@ extern void* mem_00924FF0;
 extern void* mem_00924FF4;
 
 // @name readIntFieldOrFormatString_00417190
-// @class <unknown>
 // @summary Reads an int via ext_00416C30 into obj->field_0x174 on success; on failure formats the stored int to a string and passes its c_str to ext_006A5F50.
 // @field <unknown> +0x88 void* field_0x88
 // @field <unknown> +0x174 int32_t field_0x174
@@ -4981,8 +4962,8 @@ void fn_00417190(void* self) {
 
 // [0x0041DF10]
 namespace lift_0041DF10 {
-// @name Unknown::copyStringVector
-// @class Unknown
+// @name Properties::GWCPropertiesControlDriver::copyStringVector
+// @class Properties::GWCPropertiesControlDriver
 // @summary Clears destination string vector and copies all 32-byte string elements from this+0x04..0x0C into it.
 // @field Unknown +0x04 uint32_t vec_proxy
 // @field Unknown +0x08 uint32_t vec_begin
@@ -5066,8 +5047,7 @@ namespace lift_00412D70 {
 // so those calls are omitted here. The reference is kept for the metadata check.
 extern int mem_00925134;
 
-// @name Unknown::indexOfNonZeroValue
-// @class Unknown
+// @name indexOfNonZeroValue
 // @summary Returns the element index of `value` within the [+0x08, +0x0C) uint32 range (0 if value is 0 or not found).
 // @field Unknown +0x08 uint32_t rangeBegin
 // @field Unknown +0x0C uint32_t rangeEnd
@@ -5111,8 +5091,8 @@ extern void* ext_00412EC0(void* self, const POINT* pt);
 // Known callee 0x0043B400: Unknown::indexOfField10NonZero (Returns 0 if this->field_0x10 is zero, otherwise forwards field_0x10 and this to ext_00412D70 and returns its result.)
 extern int32_t ext_0043B400(void* self);
 
-// @name Unknown::isPointHitAvailable
-// @class Unknown
+// @name MultiTrackView::MultiTrackViewStates::WaitState::isPointHitAvailable
+// @class MultiTrackView::MultiTrackViewStates::WaitState
 // @summary Returns 1 when the POINT hits an element (via ext_00412EC0) whose ext_0043B400 result is zero and whose pt->x is below 15; otherwise 0.
 int32_t __thiscall fn_00412F50(void* self, const POINT* pt) {
     void* element = ext_00412EC0(self, pt);
@@ -5131,7 +5111,8 @@ int32_t __thiscall fn_00412F50(void* self, const POINT* pt) {
 
 // [0x00419C20]
 namespace lift_00419C20 {
-// @name fn_00419C20
+// @name Dialog::Dialog
+// @class Dialog
 // @summary Constructor initializing base class, CString members, fields, and shell folder location.
 // @field Unknown +0x00 uint32_t vftable
 // @field Unknown +0x54 uint32_t field_0x54
@@ -5185,8 +5166,8 @@ extern void __fastcall ext_006A5C6E(void* self);
 // Known callee 0x006A6220: thunk_MFC80_ord_516 (IAT jump thunk forwarding to MFC80!ord_516.)
 extern void ext_006A6220();
 
-// @name Unknown::initVtablesAndSubobjects_00416820
-// @class Unknown
+// @name MultiTrackView::TriggeredEventView::initVtablesAndSubobjects_00416820
+// @class MultiTrackView::TriggeredEventView
 // @summary Initializes the object's vtable pointer and three embedded subobjects (at +0x88, +0xDC, +0x130, +0x188) by running the MFC80 base-init thunks and stamping each vtable slot; returns self.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x88 uint32_t field_0x88
@@ -5263,7 +5244,6 @@ inline TriVertex16 makeVertex(int32_t x, int32_t y, uint32_t color) {
 } // namespace
 
 // @name drawHorizontalGradientRect_00419FC0
-// @class Unknown
 // @summary Draws a horizontal two-color gradient fill over the rect (x0,y0)-(x1,y1) on the HDC stored at +0x04 of the first argument (0 if that argument is null), going from color c0 at the left vertex to color c1 at the right vertex, via MSIMG32!GradientFill with GRADIENT_FILL_RECT_H.
 // @field Unknown +0x04 HDC hdc
 void fn_00419FC0(void* self, const int32_t* rect, uint32_t c0, uint32_t c1) {
@@ -5295,8 +5275,8 @@ extern uint32_t mem_0093A0E8;
 // GDI32!CreateSolidBrush IAT slot (value 0x00628CF4).
 extern void* mem_0092407C;
 
-// @name Unknown::initBrushedSubobjects_0041B3D0
-// @class Unknown
+// @name VMCActionApp::initBrushedSubobjects_0041B3D0
+// @class VMCActionApp
 // @summary Sets up the object's SEH-guarded init: runs MFC base init, stamps vtables and flag, initializes two sub-objects, and creates a solid brush for the embedded child at +0x114.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x74 uint32_t vtable_0x74
@@ -5352,8 +5332,7 @@ typedef int (__stdcall* MultiByteToWideCharFn)(UINT codePage, DWORD flags, LPCST
 // Virtual slot 3 (vtable offset 0x0C) of the object: thiscall(LPCWSTR wide, uint32 arg).
 typedef void(__thiscall* WideDispatchFn)(void* self, LPCWSTR wide, uint32_t arg);
 
-// @name Unknown::convertAnsiToWideAndDispatch_00415720
-// @class Unknown
+// @name convertAnsiToWideAndDispatch_00415720
 // @summary Converts a NUL-terminated ANSI string to a UTF-16 buffer (stack for <=0x400 chars, heap otherwise) and passes it to the object's virtual slot 3 with the second argument, then frees the heap buffer if used.
 // @field Unknown +0x00 void** vtable
 void __thiscall fn_00415720(void* self, const char* src, uint32_t arg) {
@@ -5734,8 +5713,8 @@ extern int mem_009242F4;
 extern int mem_0092C26C;
 extern int mem_0092A23C;
 
-// @name Unknown::destructWithMemberCleanup_00413F90
-// @class Unknown
+// @name ConsoleWnd::destructWithMemberCleanup_00413F90
+// @class ConsoleWnd
 // @summary Derived-class destructor: sets vtables, releases owned sub-objects via their scalar-deleting dtor (slot 0), then tail-calls the base destructor.
 // @field Unknown +0x0 void* vptr
 // @field Unknown +0x12c uint8_t field_0x12c
@@ -5911,8 +5890,8 @@ extern void ext_0041AE00();
 extern int mem_00925134;
 extern int mem_00924084;
 
-// @name Unknown::appendValueAndRefresh_00413750
-// @class Unknown
+// @name MultiTrackView::CompositeEventTrack::appendValueAndRefresh_00413750
+// @class MultiTrackView::CompositeEventTrack
 // @summary If value is nonzero, appends count copies of value to the vector at self+0x4 (push_back when it exactly fills to the end, otherwise range-insert), then refreshes the summary fields via ext_00413230 and ext_00412CE0; returns false when value is zero.
 // @field Unknown +0x08 void* field_0x8
 // @field Unknown +0x0C void* field_0xc
@@ -5959,6 +5938,7 @@ extern void* mem_00925548;   // SHELL32!SHGetPathFromIDListA
 extern void* mem_009242F8;   // MFC80!ord_784
 
 // @name BrowseForFolderToPath
+// @class Properties::PropertiesControl
 // @summary Shows the SHBrowseForFolder dialog (owner from the thunk object's +0x20 window handle, title from the stack argument); on success stores the chosen path into self via MFC80!ord_784. Returns non-zero if a folder was picked (or, on a failed SHGetMalloc, if the IMalloc pointer is non-null).
 BOOL fn_004199B0(void* self, LPCSTR title) {
     // Layout of BROWSEINFOA as written by the original (32-bit field sizes preserved).
@@ -6061,8 +6041,7 @@ extern uint32_t ext_00415D50(uint32_t packed, float factor);
 extern int mem_0092C8C4;
 extern int mem_00925680;
 
-// @name Unknown::scaleSysColorByFactor_0041604C
-// @class Unknown
+// @name scaleSysColorByFactor_0041604C
 // @summary Picks a packed RGB DWORD (the field at +0x58 unless it is -1, in which case COLOR_BTNFACE via USER32!GetSysColor(15)) and scales it by 0.75 through ext_00415D50; when both edx and eax are zero it uses GetSysColor(15) unconditionally.
 // @field Unknown +0x58 int32_t field_0x58
 uint32_t fn_0041604C(void* self, uint32_t edx_in, uint32_t eax_in, uint32_t stack_arg) {
@@ -6102,8 +6081,7 @@ static uint32_t scaleSysColor_00415FBA() {
 }
 
 // [0x00415FB3] sub_00415FB3 (67 bytes)
-// @name Unknown::followSysColorChain_00415FB3
-// @class Unknown
+// @name followSysColorChain_00415FB3
 // @summary Follows a this->+0x54 chain (stop at -1) or, at the -1 end, returns GetSysColor(15); stdcall ret 4.
 // @field Unknown +0x54 int32_t field_0x54
 uint32_t fn_00415FB3(void* self, uint32_t eaxFlag) {
@@ -6127,7 +6105,8 @@ uint32_t fn_00415FB3(void* self, uint32_t eaxFlag) {
 
 // [0x0041BE00]
 namespace lift_0041BE00 {
-// @name sub_0041BE00_dtor
+// @name GridPropertyPage::~GridPropertyPage
+// @class GridPropertyPage
 // @summary Destructor for an MFC dialog/window class, deleting 4 owned subobjects and destroying 4 embedded controls.
 // @field Self +0x00 uint32_t vftable_0x00
 // @field Self +0x88 uint32_t vftable_0x88
@@ -6212,6 +6191,7 @@ static inline void* vslot(void* obj, ptrdiff_t off) {
 }
 
 // @name resolveAndSelectItem
+// @class Properties::PropertiesControl
 // @summary Resolves an item via dynamicCastSubobject0x10, item array lookup (id 0), or sub_0041D040, then registers it and invokes vtable slot 0xD4.
 // @field Unknown +0x0C void* field_0x0C
 void fn_0041DB60(void* self, void* arg0) {
@@ -6239,6 +6219,7 @@ void fn_0041DB60(void* self, void* arg0) {
 // [0x00419A90]
 namespace lift_00419A90 {
 // @name CWnd_DispatchOrThrow
+// @class CSomething
 // @summary Ensures CWnd m_hWnd is attached (throwing OLE exception on failure) and dispatches action 1, 2, or 3 via vtable
 // @field CWnd +0x20 uint32_t m_hWnd
 
@@ -6312,8 +6293,8 @@ extern int mem_00924FE4;
 extern int mem_00924FD0;
 extern int mem_00924FF4;
 
-// @name Unknown::ConstructFormattedExceptionMessage
-// @class unknown
+// @name VMCSModes::DefaultImplementation::ConstructFormattedExceptionMessage
+// @class VMCSModes::DefaultImplementation
 // @summary Builds msg = arg1 + lit2 + lit1, constructs the exception-style object at self from msg via fn_00403560, and sets the vtable to 0x0092C4C4. Returns self.
 // @field unknown +0x00 uint32_t vptr
 void* fn_00414410(void* self, const void* arg1, uint32_t /*unused*/) {
@@ -6345,8 +6326,7 @@ void* fn_00414410(void* self, const void* arg1, uint32_t /*unused*/) {
 
 // [0x00417650]
 namespace lift_00417650 {
-// @name UnknownClass::fn_00417650
-// @class UnknownClass
+// @name resetScaleAndWindowText
 // @summary Resets field_0x78+0x10 to 1.0f, optionally updates field_0x78+0x24 from a looked-up object's +0x4f0, and sets window text at +0x218.
 // @field UnknownClass +0x78 void* field_0x78
 // @field UnknownClass +0x84 void* field_0x84
@@ -6471,8 +6451,8 @@ extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
 extern void (__thiscall* mem_00924FF4)(void* self);
 extern void (*mem_00925134)();
 
-// @name Unknown::ctor_004135C0
-// @class Unknown
+// @name MultiTrackView::TriggeredEventView::ctor_004135C0
+// @class MultiTrackView::TriggeredEventView
 // @summary Constructor: sets vtable 0x92C1B4, zeroes range fields, stores a1 at +0x14, constructs two objects from a2 at +0x18/+0x1C, fills range at +0x20 via ext_00406510, push_backs a string built from a global name lookup, then calls ext_004133F0(this).
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x08 uint32_t field_0x08
@@ -6554,8 +6534,8 @@ extern void* ext_0043BB40(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg
 extern void ext_00413710(void* self, void* obj);
 extern void ext_00410D40(void* self);
 
-// @name Unknown::ctor_004114D0
-// @class Unknown
+// @name MultiTrackView::TriggeredEventView::ctor_004114D0
+// @class MultiTrackView::TriggeredEventView
 // @summary Constructor: runs base ctor ext_004135C0, sets vtable 0x92BE30, stores arg3 at +0x50, zeroes +0x58/+0x5C/+0x60, then allocates and initializes arg1 0x40-byte objects (each registered via ext_00413710), finishes via ext_00410D40; returns this.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x50 uint32_t field_0x50
@@ -6705,8 +6685,7 @@ extern int mem_00925134;
 extern int mem_009242F4;
 extern int mem_00924FF4;
 
-// @name Unknown::dtor_00413480
-// @class Unknown
+// @name dtor_00413480
 // @summary Destructor: releases each owned element (virtual deleting dtor), frees the element array, destroys a string array (stride 0x1C), and destroys two embedded members.
 // @field Unknown +0x00 void* vptr
 // @field Unknown +0x08 void** vecBegin
@@ -6801,8 +6780,8 @@ extern uint32_t mem_0093A0D4;
 extern uint32_t mem_0093A0E0;
 extern uint32_t mem_0093A0DC;
 
-// @name Unknown::initFontsAndSetFields_0041D890
-// @class Unknown
+// @name GWCPropertyEditFeel::initFontsAndSetFields_0041D890
+// @class GWCPropertyEditFeel
 // @summary Runs base init, sets vptr, stores the arg at +0x144, applies color/value setup and font/DC init, then returns self.
 // @field Unknown +0x00 uint32_t vptr
 // @field Unknown +0x144 uint32_t field_0x144
@@ -6838,8 +6817,7 @@ extern int mem_00924FE4;
 extern int mem_00924FD0;
 extern int mem_00924FF4;
 
-// @name Unknown::ConstructPrefixedExceptionMessage_004142E0
-// @class unknown
+// @name ConstructPrefixedExceptionMessage_004142E0
 // @summary Builds msg = arg1 + lit2 + lit1 from two .rdata literals, constructs the exception-style object at self from msg via fn_00403560, and sets the vtable to 0x0092C4C4. Returns self.
 // @field unknown +0x00 uint32_t vptr
 void* fn_004142E0(void* self, const void* arg1) {
@@ -6889,8 +6867,7 @@ extern int mem_00924FD0;
 extern int mem_00924FF4;
 extern int mem_00924FE0;
 
-// @name Unknown::ConstructDecoratedExceptionMessage_0041FF30
-// @class unknown
+// @name ConstructDecoratedExceptionMessage_0041FF30
 // @summary Builds msg = arg1 + lit2 + arg2 + lit1 from two .rdata literals, constructs the exception-style object at self from msg via fn_00403560, sets the vtable to 0x0092E2E0, copy-constructs the std::string at +0x28 from arg2. Returns self.
 // @field unknown +0x00 uint32_t vptr
 // @field unknown +0x28 std::string message
@@ -6933,8 +6910,8 @@ extern void ext_006A5FDA(void* self, uint32_t arg);
 // Known callee 0x006629B0: fileExistsFromString (Returns 1 if _stat64i32(c_str(*self), buf) succeeds (returns 0), else 0.)
 extern int ext_006629B0(void* self);
 
-// @name Unknown::refreshStateFlags_004174F0
-// @class Unknown
+// @name ExportDialog::refreshStateFlags_004174F0
+// @class ExportDialog
 // @summary Gate on a vfunc check and a sub-object flag; push six state values into sub-objects at +0x610..+0x7b4 via ext_006A5FDA, zeroing them all when the gate fails.
 // @field Unknown +0x74 void* field_0x74
 // @field Unknown +0x78 void* field_0x78
@@ -6988,8 +6965,7 @@ void fn_004174F0(void* self) {
 
 // [0x00418870]
 namespace lift_00418870 {
-// @name Unknown::syncCheckStateFromWindow_00418870
-// @class Unknown
+// @name syncCheckStateFromWindow_00418870
 // @summary Sends BM_GETCHECK (0xF0) to the control at +0x630, stores (state==1) into sub-object +0x78 +0xB8, then refreshes state flags and the UI callback.
 // @field Unknown +0x78 void* subObject
 // @field Unknown +0x630 uint32_t hwnd
@@ -7031,8 +7007,8 @@ void __thiscall ext_006A610C(void* self, uint32_t value);
 // Imported slot 0x00925134: MSVCR80!_invalid_parameter_noinfo
 extern void (*mem_00925134)();
 
-// @name Unknown::emitTagBytesAndNotify_0041AB80
-// @class Unknown
+// @name MultiTrackView::CompositeEventTrack::emitTagBytesAndNotify_0041AB80
+// @class MultiTrackView::CompositeEventTrack
 // @summary Emits (count-of-items minus range-used)/2 pairs of tag bytes {0x06,0x02} into the byte range at +0x28, then reports the item range and lookup result to the owner arg1.
 // @field Unknown +0x28 uint32_t tagBegin
 // @field Unknown +0x2c uint32_t tagEnd
@@ -7135,8 +7111,7 @@ extern int mem_0093A0D4;
 extern int mem_0093A0E0;
 extern int mem_0093A0DC;
 
-// @name Unknown::createChildControlsAndStreams_00414070
-// @class Unknown
+// @name createChildControlsAndStreams_00414070
 // @summary Validates via +0xE8 check, creates two MFC child controls, applies font and colour settings, caches cout/wcout streambufs, and forwards constants to the sub-object.
 // @field Unknown +0x94 uint32_t styleFlags
 // @field Unknown +0x144 void* subWindow
@@ -7234,6 +7209,7 @@ using CStrFn = const char*(__thiscall*)(void* self);
 using StringDtorFn = void(__thiscall*)(void* self);
 
 // @name syncDialogControls
+// @class EventViewPrefs
 // @summary Syncs a checkbox state, three formatted integer edit controls, and their enabled states from the backing object at +0x88.
 // @field Dialog +0x88 void* field_0x88
 // @field Dialog +0x8C CWnd edit_1
@@ -7285,8 +7261,8 @@ void* __thiscall ext_00413850(void* self, void* owner);
 void* __thiscall ext_00413AF0(void* self, uint32_t arg0);
 void __thiscall ext_006A5FFE(void* self, void* brush);
 
-// @name Unknown::ctor_00413DF0
-// @class Unknown
+// @name GWCPropertyEditFeel::ctor_00413DF0
+// @class GWCPropertyEditFeel
 // @summary Constructor calling base init, setting vtables, allocating CEditLog and streambuf helpers, and creating a solid brush.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x144 uint32_t subobj_0x144_vtable
@@ -7372,6 +7348,7 @@ typedef int (__stdcall *InvalidateRect_t)(uint32_t hWnd, const void* lpRect, int
 typedef int (__stdcall *UpdateWindow_t)(uint32_t hWnd);
 
 // @name applyColorSettingsAndRepaint
+// @class Dialog
 // @summary Applies five color/style fields from self to its subobject at +0x0C and repaints the associated window if valid.
 // @field Self +0x0C void* subobject
 // @field Self +0x30 uint32_t field_0x30
@@ -7505,8 +7482,8 @@ void __thiscall ext_006A6322(void* self, uint32_t a, uint32_t b, uint32_t c);
 // Imported slot 0x00925134: MSVCR80!_invalid_parameter_noinfo
 extern void (*mem_00925134)();
 
-// @name Unknown::emitTagBytesForChildren_0041A990
-// @class Unknown
+// @name TimelineView::emitTagBytesForChildren_0041A990
+// @class TimelineView
 // @summary Iterates child objects in +0x48..+0x4c, emits (itemCount - tagUsed)/2 pairs of tag bytes {0x06, 0x02} into +0x28, and reports each child's item range to arg1.
 // @field Unknown +0x28 uint32_t tagBegin
 // @field Unknown +0x2c uint32_t tagEnd
@@ -7611,8 +7588,8 @@ extern int mem_00924FDC;
 extern int mem_00924FF4;
 extern const char mem_00928B5D[];
 
-// @name Unknown::updateLabelFromPath
-// @class Unknown
+// @name ExportDialog::updateLabelFromPath
+// @class ExportDialog
 // @summary Extracts the filename from *(this+0x78)+0x8C if non-empty and passes it to this+0x418 via thunk_MFC80_ord_6067.
 // @field Unknown +0x78 void* field_0x78
 // @field Unknown +0x418 void* field_0x418
@@ -7665,8 +7642,8 @@ extern void* mem_00924FF4; // MSVCP80!std::string::~basic_string
 extern uint8_t mem_00ACAFCC;
 extern uint8_t mem_00ACAFB0;
 
-// @name Unknown::updateLabelFromFileName_00417340
-// @class Unknown
+// @name ExportDialog::updateLabelFromFileName_00417340
+// @class ExportDialog
 // @summary Extracts the filename from the path at +0x80, prepends a prefix from mem_00ACAFCC or mem_00ACAFB0 based on +0x78->+0x88, and sets it on +0x370.
 // @field Unknown +0x78 void* field_0x78
 // @field Unknown +0x80 uint8_t field_0x80
@@ -7706,7 +7683,7 @@ extern const uint32_t mem_0093A0C0;
 extern const uintptr_t mem_00925694;
 
 // @name initFontAndLabel
-// @class Unknown
+// @class ExportDialog
 // @summary Creates a font on the object at +0x368, sends WM_SETFONT to the window at +0x390, and updates the label from the filename.
 // @field Unknown +0x368 void* field_0x368
 // @field Unknown +0x390 uint32_t field_0x390
@@ -7797,7 +7774,8 @@ uint32_t __cdecl sub_004145C0(void* dc_wrapper, const int32_t* rect, const float
 
 // [0x0041D410]
 namespace lift_0041D410 {
-// @name sub_0041D410
+// @name Properties::PropertiesControl::convertPropertyValue
+// @class Properties::PropertiesControl
 // @summary Converts a typed property/variant value from src into dst using a temporary pair and virtual dispatch.
 // @field VariantData +0x58 uint8_t/uint32_t/double value
 
@@ -7889,8 +7867,8 @@ extern void* ext_006A89B0(void* self, uint32_t targetId);
 extern uint32_t ext_006AD180(void* self);
 extern void ext_0041D410(void* self, void* outPair, void* item);
 
-// @name Unknown::setItemPropertyById
-// @class Unknown
+// @name Properties::PropertiesControl::setItemPropertyById
+// @class Properties::PropertiesControl
 // @summary Finds an item by ID via field_0x0c, converts its property into a temporary pair, dispatches it to field_0x04's vtable slot 1, and releases the pair holder if non-null.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x0c void* field_0x0c
@@ -7925,8 +7903,7 @@ void __thiscall ext_006A5C6E(void* self);
 void* __cdecl ext_006A5C62(uint32_t size);
 void* __thiscall ext_00458C00(void* self, uint32_t arg1);
 
-// @name Unknown::ctor_0041BBF0
-// @class Unknown
+// @name ctor_0041BBF0
 // @summary Constructor calling base MFC constructor, setting vtables, initializing four embedded subobjects at +0x8C/+0xE0/+0x134/+0x188, and allocating four 0x58-byte helpers at +0x1DC..+0x1E8.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x88 uint32_t subobj_0x88_vtable
@@ -8012,6 +7989,7 @@ extern const char mem_00ACAF94[];
 extern const char mem_00B59208[];
 
 // @name ResolveCompanionFile
+// @class ExportDialog
 // @summary Splits the path at this+0x88, checks if a companion file exists on disk, and stores its path at this+0xac and base name at this+0x90.
 // @field Object +0x88 CStringA field_0x88
 // @field Object +0x90 std::string field_0x90
@@ -8091,8 +8069,8 @@ extern void ext_006A5F6E(void* self);
 extern void* mem_00924FF4;
 extern void* mem_009242F4;
 
-// @name Unknown::~Unknown
-// @class Unknown
+// @name ExportDialog::~Unknown
+// @class ExportDialog
 // @summary Destructor body for a large MFC dialog/window object: installs vtables at +0x00 and +0x368, tears down 25 MFC control subobjects, 2 std::string members, 3 MFC80::ord_578 members, and base class via MFC80!ord_605.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x80 uint8_t field_0x80
@@ -8201,8 +8179,7 @@ extern char mem_0092CE4C;
 extern char mem_00AD7ADC;
 extern char mem_0092CE48;
 
-// @name Unknown::onBrowseFile_00417750
-// @class Unknown
+// @name onBrowseFile_00417750
 // @summary Opens a file dialog filtered by the target type, verifies the selected extension, updates the path, and refreshes labels.
 // @field Unknown +0x74 void* field_0x74
 // @field Unknown +0x78 void* field_0x78
@@ -8372,6 +8349,7 @@ extern const char mem_0092D580[];
 extern int mem_00AD6BC8;
 
 // @name loadRecentDirAndEnterState_0041B300
+// @class GettingStartedDialog
 // @summary Looks up the indexed-3 entry string for 0x92D580 from the static object at 0xB59548 and passes it to saveRecentDirAndEnterState_004653B0 on 0xAD6BC8.
 void fn_0041B300() {
     (void)&mem_00924FE4;
@@ -8409,8 +8387,8 @@ extern uint32_t mem_00925134;   // _invalid_parameter_noinfo guard slot (failure
 extern uint32_t mem_00925688;   // USER32!InvalidateRect IAT slot
 extern uint32_t mem_0092568C;   // USER32!UpdateWindow IAT slot
 
-// @name Unknown::eraseElementAndRefresh_004118A0
-// @class Unknown
+// @name MultiTrackView::CompositeEventTrack::eraseElementAndRefresh_004118A0
+// @class MultiTrackView::CompositeEventTrack
 // @summary Erases element idx from the pointer vector at this+0x08, gathers the sub-vector values of the remaining elements into a temporary vector, dispatches them via the owner at this+0x30, invalidates and updates the owner window, then frees the temporary buffer.
 // @field Unknown +0x08 uint32_t* field_0x08_begin
 // @field Unknown +0x0C uint32_t* field_0x0C_end
@@ -8498,8 +8476,8 @@ extern void (*mem_00925134)(void);                                 // MSVCR80!_i
 extern void* mem_00925688;                                     // USER32!InvalidateRect IAT slot
 extern void* mem_0092568C;                                     // USER32!UpdateWindow IAT slot
 
-// @name Unknown::rebuildAndDispatch_00411680
-// @class Unknown
+// @name MultiTrackView::CompositeEventTrack::rebuildAndDispatch_00411680
+// @class MultiTrackView::CompositeEventTrack
 // @summary Creates a 0x40-byte helper object, pushes it through ext_00413750, collects the entries in [this+0x08 + arg0*4, end) into a temp vector, dispatches each entry's inner list, then invalidates and updates the owner window and dispatches via ext_0043DC90.
 // @field Unknown +0x08 uint32_t* field_0x08
 // @field Unknown +0x0C uint32_t* field_0x0C
@@ -8575,6 +8553,7 @@ bool __thiscall fn_00411680(void* self, uint32_t arg0) {
 // [0x0041D090]
 namespace lift_0041D090 {
 // @name editFileOrFolderProperty
+// @class Properties::PropertiesControl
 // @summary Shows a file or folder picker dialog for a property item (modes 13-15) and updates its value
 // @field PropertyInfo +0x48 int32_t mode
 // @field PropertyInfo +0xd8 std::string fileFilter
@@ -8865,8 +8844,7 @@ inline void construct_subobject(void* self, std::uintptr_t off, std::uint32_t vf
 
 }  // namespace
 
-// @name Unknown::construct_00417990
-// @class Unknown
+// @name construct_00417990
 // @summary Constructor: stamps vfptr 0x92CE5C, initializes MFC80 subobjects at +0x80..+0x88 (ord_297/ord_304 with empty string), three std::strings, and 28 embedded MFC80 subobjects with per-slot vfptrs; forwards arg1 to 0x00417630; returns this.
 // @field Unknown +0x00 std::uint32_t vfptr
 // @field Unknown +0x74 std::uint32_t field_0x74
@@ -9010,6 +8988,7 @@ using GetScrollInfo_t = int(__stdcall*)(HWND, int, SCROLLINFO*);
 using GetCaretPos_t = int(__stdcall*)(POINT*);
 
 // @name flushPendingText
+// @class CEditLog
 // @summary Flushes buffered wide text to an edit control if selection/scroll conditions allow
 // @field Class +0x1C HWND hwndEdit
 // @field Class +0x28 uint8_t isUpdating
@@ -9339,8 +9318,8 @@ inline int32_t as_i32(const void* p) {
 
 } // namespace
 
-// @name Unknown::computeClampedRangeAndEmit_00410DD0
-// @class Unknown
+// @name MultiTrackView::CompositeEventTrack::computeClampedRangeAndEmit_00410DD0
+// @class MultiTrackView::CompositeEventTrack
 // @summary Derives a clamped int32 range from this+0x30/+0x3c..+0x48 and a float scale in a2, calls the emitter sub_00419EF0 for the first branch, or walks a 4-byte float buffer at this+0x30->+0x238 and emits one range per in-bounds element (branch on this+0x50->+0x188 == 0 / 1).
 // @field Unknown +0x30 void* field_0x30
 // @field Unknown +0x3c int32_t field_0x3c
@@ -9500,8 +9479,7 @@ extern int32_t ext_006AC230(void* self, int32_t desired);
 
 static constexpr uint32_t kVtable_0092DBE4 = 0x0092DBE4u;
 
-// @name Unknown::ctor_0041C9F0
-// @class Unknown
+// @name ctor_0041C9F0
 // @summary Constructs the object by calling base constructor 0x006A95E0, setting vtable 0x0092DBE4, storing arg at +0x1A0, and initializing sub-states with 1 and 0x32.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x1A0 uint32_t field_0x1A0
@@ -9542,8 +9520,7 @@ extern int mem_0092DF38;  // .rdata "PropertiesCtrl"
 extern int mem_0093A0BC;  // .rdata u32 0x00939F88
 extern int mem_0093A0B0;  // .rdata u32 0x00000055
 
-// @name Unknown::recreateSubobjects_0041DBC0
-// @class Unknown
+// @name recreateSubobjects_0041DBC0
 // @summary Replaces the object at +0x0C with a fresh 0x1A4-byte constructed object, creates a child control via vtable slot 0x60, replaces the object at +0x08 with a fresh 0x10-byte constructed object, then applies color settings and repaints.
 // @field Unknown +0x08 void* field_0x08
 // @field Unknown +0x0C void* field_0x0C
@@ -9622,6 +9599,7 @@ extern uint32_t mem_00924FF4; // MSVCP80!basic_string dtor
 extern uint32_t mem_009242F4; // MFC80!ord_578 (CString dtor)
 
 // @name populateComboFromEntryList
+// @class ExportDialog
 // @summary Repopulates combo +0x7d4 from the list returned by loadEntryFromFile(+0x74) for the text of the selected item in combo +0x780 (via +0x760); selects the entry equal to +0x78+0xf4, defaulting to index 0.
 // @field Self +0x74 void* field_0x74
 // @field Self +0x78 void* field_0x78
@@ -9726,6 +9704,7 @@ extern uint32_t mem_00924FF0; // MSVCP80!basic_string::c_str
 extern uint32_t mem_00924FC4; // MSVCP80!operator==(const basic_string&, const basic_string&)
 
 // @name populateFilteredFileCombo
+// @class ExportDialog
 // @summary Refills combo +0x780 with the entries of the list refreshed by 0x00558220 (this+0x74, filter this+0xac), then selects the entry equal to *(this+0x78)+0xd8 (defaulting to index 0).
 // @field Self +0x74 void* field_0x74
 // @field Self +0x78 void* field_0x78
@@ -9790,8 +9769,8 @@ extern uint32_t mem_00925694; // USER32!SendMessageA (IAT slot)
 extern uint32_t mem_00924FF0; // MSVCP80!basic_string::c_str
 extern uint32_t mem_00924300; // MFC80!ord_876 (CString -> LPCSTR)
 
-// @name Unknown::refreshComboState_00418BE0
-// @class Unknown
+// @name ExportDialog::refreshComboState_00418BE0
+// @class ExportDialog
 // @summary Pushes two state values into the controls of this+0x78 and this+0x630/+0x684, rebuilds the list at +0x72c with three CString entries and the current index from *(this+0x78)+0xb4, sets this+0x664 from the string at this+0x90, and conditionally calls populateFilteredFileCombo (arg1) and populateComboFromEntryList (arg2).
 // @field Unknown +0x78 uint32_t field_0x78
 // @field Unknown +0x90 uint8_t field_0x90
@@ -9846,8 +9825,7 @@ void __thiscall fn_00418BE0(void* self, uint8_t arg1, uint8_t arg2) {
 
 // [0x00418CD0]
 namespace lift_00418CD0 {
-// @name Unknown::refreshComboState_00418CD0
-// @class Unknown
+// @name refreshComboState_00418CD0
 // @summary Calls refreshComboState_00418BE0 with arg1=0 and arg2=1 (refresh without file-combo repopulate, with entry-list repopulate).
 
 extern void __thiscall ext_00418BE0(void* self, uint8_t arg1, uint8_t arg2);
@@ -9878,8 +9856,7 @@ void __thiscall ext_004174F0(void* self);
 extern void* (__thiscall* mem_00924FDC)(void* self, const void* src);  // MSVCP80 std::string::operator=(const string&)
 extern void (__thiscall* mem_00924FF4)(void* self);                    // MSVCP80 std::string::~string()
 
-// @name Unknown::loadStringsAndRefreshCombo_00418CE0
-// @class Unknown
+// @name loadStringsAndRefreshCombo_00418CE0
 // @summary If the subobject at +0x74 reports ready (vtable slot +0x94), builds a guard object, assigns strings 1 and 0 into +0x90 and +0xac, refreshes the combo state with flags (1,1) and the state flags, and destroys the guard.
 // @field Unknown +0x74 void* field_0x74 // subobject; vtable slot +0x94 reports ready and gates the whole body
 // @field Unknown +0x90 uint8_t field_0x90[0x1c] // std::string (string assigned from index 0)
@@ -9960,8 +9937,8 @@ inline int32_t fistpSample(float v, const void* P) {
 
 }  // namespace
 
-// @name Unknown::drawPairedBands_00412720
-// @class Unknown
+// @name MultiTrackView::CompositeEventTrack::drawPairedBands_00412720
+// @class MultiTrackView::CompositeEventTrack
 // @summary Walks the self+0x54 float-pair vector; for each pair maps the samples through the scale/offset at P+0x110..0x120 (P = self+0x30), clamps the resulting integer range, then either fills bands via drawHorizontalGradientRect/FillSolidRect or appends rect-band records to the container at P+0x208.
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x0C uint32_t field_0x0C

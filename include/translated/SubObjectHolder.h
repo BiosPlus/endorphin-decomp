@@ -9,5 +9,6 @@
 namespace lifted_layout {
 struct SubObjectHolder_Fields {
     // +0xC   pointer                  field_0x0C  (evidence: 0x00642630, 0x006426D0, 0x00642720, 0x00648A20)
+    // +0x28  void*                    field_0x28  (evidence: 0x006489F0)
 };
 } // namespace lifted_layout

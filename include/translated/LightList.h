@@ -10,10 +10,28 @@
 // Recovered field layout for LightList:
 namespace lifted_layout {
 struct LightList_Fields {
-    // +0x4   float[4]                 field_0x04  (evidence: 0x0054F850)
-    // +0x14  uint8_t                  field_0x14  (evidence: 0x0054F850)
-    // +0x15  uint8_t                  field_0x15  (evidence: 0x0054F850)
-    // +0x16  uint8_t                  field_0x16  (evidence: 0x0054F850)
+    // +0x4   uint8_t*                 begin  (evidence: 0x0054F7A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   float[4]                 field_0x04  (evidence: 0x0054F850) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x0054E3D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   float                    float4Value  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint8_t*                 elemEnd  (evidence: 0x0054F210) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 end  (evidence: 0x0054F7A0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t*                 capacity_end  (evidence: 0x0054F7A0)
+    // +0x14  float                    field_0x14  (evidence: 0x0054E3D0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint8_t                  field_0x14  (evidence: 0x0054F850) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint8_t                  flag14  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x14
+    // +0x15  uint8_t                  field_0x15  (evidence: 0x0054F850) // CONFLICT: multiple definitions at +0x15
+    // +0x15  uint8_t                  flag15  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x15
+    // +0x16  uint8_t                  field_0x16  (evidence: 0x0054F850) // CONFLICT: multiple definitions at +0x16
+    // +0x16  uint8_t                  flag16  (evidence: 0x0054F300) // CONFLICT: multiple definitions at +0x16
     // +0x18  uint8_t[12]              field_0x18  (evidence: 0x0054F850)
+    // +0x1C  uint8_t*                 iterBegin  (evidence: 0x0054F300)
+    // +0x20  uint8_t*                 iterEnd  (evidence: 0x0054F300)
+    // +0x24  float                    field_0x24  (evidence: 0x0054E3D0)
+    // +0x34  float                    field_0x34  (evidence: 0x0054E3D0)
+    // +0x48  float                    field_0x48  (evidence: 0x0054E3D0)
+    // +0x4C  float                    field_0x4C  (evidence: 0x0054E3D0)
+    // +0x58  float                    field_0x58  (evidence: 0x0054E3D0)
+    // +0x5C  float                    field_0x5C  (evidence: 0x0054E3D0)
 };
 } // namespace lifted_layout

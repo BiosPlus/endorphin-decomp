@@ -5,7 +5,7 @@ extern "C" void __fastcall ext_005DC480(void* self);
 #include <cstdint>
 
 // [0x005DC420] sub_005DC420 (8 bytes)
-// @name sub_005DC420
+// @name forwardMember_0x44
 // @summary Member forwarding thunk: loads subobject pointer at +0x44 and tail-calls sub_005DA190.
 extern "C" void __fastcall fn_005DC420(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x44);
@@ -13,7 +13,7 @@ extern "C" void __fastcall fn_005DC420(void* self) {
 }
 
 // [0x005DC960] sub_005DC960 (8 bytes)
-// @name sub_005DC960
+// @name forwardMember_0x44
 // @summary Member forwarding thunk: loads subobject pointer at +0x44 and tail-calls sub_005DC480.
 extern "C" void __fastcall fn_005DC960(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x44);
@@ -22,7 +22,7 @@ extern "C" void __fastcall fn_005DC960(void* self) {
 
 // [0x005D0AF0]
 namespace lift_005D0AF0 {
-// @name sub_005D0AF0
+// @name hasNonzeroField44_04
 // @summary Returns 1 if the object at this+0x44 has a nonzero dword at offset +0x4, else 0.
 // @field Unknown +0x44 void* field_0x44
 // @field Unknown +0x04 uint32_t field_0x04
@@ -36,7 +36,7 @@ uint8_t sub_005D0AF0(void* self) {
 
 // [0x005DA190] sub_005DA190 (17 bytes)
 namespace lift_005DA190 {
-// @name sub_005DA190
+// @name CompoundRenderable::vfunc_19
 // @summary Auto-lifted identical-shape clone of 0x00537C10 (CompoundRenderable::vfunc_19).
 namespace lift_00537C10 {
 // @name CompoundRenderable::vfunc_19
@@ -58,8 +58,7 @@ void* fn_005DA190(void* self) {
 
 // [0x005DA110]
 namespace lift_005DA110 {
-// @name Unknown::setChildField5C
-// @class Unknown
+// @name setChildField5C
 // @summary If this->field_0x04 is non-null, store the argument at ptr->field_0x5C.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x5C std::uint32_t field_0x5C
@@ -75,8 +74,7 @@ void sub_005DA110(std::uint8_t* self, std::uint32_t arg) {
 
 // [0x005DA130]
 namespace lift_005DA130 {
-// @name Unknown::SetChildField60
-// @class Unknown
+// @name SetChildField60
 // @summary If this->field_0x04 is non-null, store the stack argument at child->field_0x60 (thiscall, ret 4).
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x60 uint32_t field_0x60
@@ -90,8 +88,8 @@ void fn_005DA130(void* self, uint32_t value) {
 
 // [0x005DA150] sub_005DA150 (17 bytes)
 namespace lift_005DA150 {
-// @name Unknown::setChildField64
-// @class Unknown
+// @name CompoundRenderable::forwardToSubobject44
+// @class CompoundRenderable
 // @summary Stores the float argument into field +0x64 of the child object at this+0x04, if that child pointer is non-null.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x64 float field_0x64
@@ -106,8 +104,7 @@ extern void __thiscall fn_005DA150(void* self, int edx_unused, float value) {
 
 // [0x005DA170] sub_005DA170 (17 bytes)
 namespace lift_005DA170 {
-// @name Unknown::setChildField68
-// @class Unknown
+// @name setChildField68
 // @summary If the child pointer at +0x04 is non-null, store the stdcall argument into the child's +0x68 field.
 // @field Unknown +0x04 void* child
 void fn_005DA170(void* self, int32_t value) {
@@ -134,11 +131,10 @@ void* fn_005D1480(void* self, DWORD arg) {
 
 // [0x005D07F0] sub_005D07F0 (23 bytes)
 namespace lift_005D07F0 {
-// @name sub_005D07F0
+// @name IndexedTableAddress
 // @summary Auto-lifted identical-shape clone of 0x004D0AF0 (Unknown::IndexedTableAddress).
 namespace lift_004D0AF0 {
-// @name Unknown::IndexedTableAddress
-// @class Unknown
+// @name IndexedTableAddress
 // @summary Returns 0xAE5C68 + 28 * self->field_0x190 (address of a 28-byte entry in a global table).
 // @field Unknown +0x190 DWORD field_0x190
 extern DWORD __fastcall fn_005D07F0(void* self) {
@@ -150,11 +146,10 @@ extern DWORD __fastcall fn_005D07F0(void* self) {
 
 // [0x005D0810] sub_005D0810 (23 bytes)
 namespace lift_005D0810 {
-// @name sub_005D0810
+// @name IndexedTableAddress
 // @summary Auto-lifted identical-shape clone of 0x004D0AF0 (Unknown::IndexedTableAddress).
 namespace lift_004D0AF0 {
-// @name Unknown::IndexedTableAddress
-// @class Unknown
+// @name IndexedTableAddress
 // @summary Returns 0xAE5C68 + 28 * self->field_0x190 (address of a 28-byte entry in a global table).
 // @field Unknown +0x190 DWORD field_0x190
 extern DWORD __fastcall fn_005D0810(void* self) {

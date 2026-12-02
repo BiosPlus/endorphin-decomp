@@ -45,7 +45,7 @@ namespace lift_004D0E00 {
 extern void* ext_004D0B60(uint32_t index);
 
 // @name GetTableEntryForSelfIndex
-// @class (none)
+// @class ExprParser::ReadMethodType<NMData::TransitionEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::TransitionEventData::getWindowTypeName(void) const, 0}, 0>
 // @summary Reads the uint32 index stored at self+0x188 and returns the 28-byte-stride table entry address for it.
 // @field self +0x188 uint32_t field_0x188
 extern void* fn_004D0E00(void* self) {
@@ -56,11 +56,10 @@ extern void* fn_004D0E00(void* self) {
 
 // [0x004D2C70] sub_004D2C70 (25 bytes)
 namespace lift_004D2C70 {
-// @name sub_004D2C70
+// @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Auto-lifted identical-shape clone of 0x00594790 (Unknown::releaseHeldObject (descriptive; owner class not identified)).
 namespace lift_00594790 {
-// @name Unknown::releaseHeldObject (descriptive; owner class not identified)
-// @class Unknown
+// @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Reads a pointer at +0x00 of self; if non-null, invokes ext_00675650 with it as the this-pointer, then passes it to ext_006A5C5C as a single cdecl argument.
 // @field Unknown +0x00 void* heldPtr
 
@@ -81,11 +80,10 @@ void fn_004D2C70(void* self) {
 
 // [0x004DA800] sub_004DA800 (25 bytes)
 namespace lift_004DA800 {
-// @name sub_004DA800
+// @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Auto-lifted identical-shape clone of 0x00594790 (Unknown::releaseHeldObject (descriptive; owner class not identified)).
 namespace lift_00594790 {
-// @name Unknown::releaseHeldObject (descriptive; owner class not identified)
-// @class Unknown
+// @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Reads a pointer at +0x00 of self; if non-null, invokes ext_00675650 with it as the this-pointer, then passes it to ext_006A5C5C as a single cdecl argument.
 // @field Unknown +0x00 void* heldPtr
 
@@ -109,7 +107,8 @@ namespace lift_004DE330 {
 extern void ext_0067E990(void* self, uint32_t arg);
 extern int mem_00B40640;
 
-// @name Unknown::CopyRecordAndForward
+// @name NMData::AnimationEventData::CopyRecordAndForward
+// @class NMData::AnimationEventData
 // @summary Copies a 64-byte record from the source pointer into self+0x38, then calls the object at self+0x30 (vtable slot 5) with the global mem_00B40640 and forwards the returned value to ext_0067E990 on self+0x38.
 // @field Unknown +0x30 void* subObject
 // @field Unknown +0x38 uint8_t recordCopy[0x40]
@@ -172,6 +171,7 @@ extern DWORD mem_00AE55B8;
 extern DWORD mem_00AE55B4;
 
 // @name initStaticObjectOnce_004D2590
+// @class NMData::TransitionEventData
 // @summary One-time initializer for the static object at mem_00AE55B4; returns its address.
 // (No @class: free function.) (No @field: the function does not access any member offset of a class; it only touches globals mem_00AE55B8 and mem_00AE55B4.)
 void* fn_004D2590() {
@@ -194,6 +194,7 @@ extern DWORD mem_00AE55C0;
 extern DWORD mem_00AE55BC;
 
 // @name initStaticObjectOnce_004D25F0
+// @class NMData::TransitionEventData
 // @summary One-time initializer guard: on first call sets bit 0 of mem_00AE55C0, runs ext_0067A670 on mem_00AE55BC, then sets mem_00AE55BC to 0x947CBC; returns &mem_00AE55BC.
 // Note: the original pushes an SEH frame (fs:[0]) around this; it has no observable effect on the result and is omitted.
 // The stack argument passed to ext_0067A670 in the original is a stack slot that is overwritten afterwards, so 0 is passed here.
@@ -215,6 +216,7 @@ extern DWORD mem_00AE55C8;
 extern DWORD mem_00AE55C4;
 
 // @name initStaticObjectOnce_004D2650
+// @class NMData::TransitionEventData
 // @summary One-time initializer guarded by bit 0 of mem_00AE55C8; initializes mem_00AE55C4 and returns its address.
 void* fn_004D2650() {
     // Guard bit 0 of mem_00AE55C8: run the initializer only once.
@@ -233,6 +235,7 @@ namespace lift_004D26F0 {
 extern void* ext_004D2590();
 
 // @name storeValueAndStaticObjectAddr
+// @class NMData::TransitionEventData
 // @summary Stores a 32-bit value at dst[0] and the address of the one-time static object (from ext_004D2590) at dst[1].
 void fn_004D26F0(uint32_t* dst, uint32_t value) {
     void* obj = ext_004D2590();
@@ -247,6 +250,7 @@ namespace lift_004D2730 {
 extern void* ext_004D2650();
 
 // @name storeValueAndStaticObjectAddr_004D2730
+// @class NMData::TransitionEventData
 // @summary Writes the value into dst[0] and the address returned by initStaticObjectOnce_004D2650 into dst[1].
 void fn_004D2730(DWORD* dst, DWORD value) {
     DWORD staticAddr = static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_004D2650()));
@@ -261,6 +265,7 @@ namespace lift_004D2710 {
 extern DWORD ext_004D25F0();
 
 // @name storeValueWithStaticObjectAddr
+// @class NMData::TransitionEventData
 // @summary Writes value into dst[0] and the address returned by initStaticObjectOnce_004D25F0 into dst[1].
 // @field Unknown +0x00 DWORD field_0x00
 // @field Unknown +0x04 DWORD field_0x04
@@ -344,7 +349,6 @@ extern uint32_t mem_00924FC4;
 extern uint8_t mem_00AE5C68[];
 
 // @name FindNameIndexInTable
-// @class Unknown
 // @summary Scans a 5-entry static string table for the given name; stores the matching index (or 0) at self+0x190.
 // @field Unknown +0x190 int32_t field_0x190
 void fn_004D0D40(void* self, const void* name) {
@@ -429,6 +433,7 @@ namespace lift_004DDE10 {
 extern int mem_00924FF0;
 
 // @name CallVfunc8WithCStr
+// @class VMCSModes::DefaultImplementation
 // @summary Passes the C string of a std::string argument to virtual slot +0x08 of self and returns its result.
 // @field Unknown +0x00 void* vtable
 DWORD fn_004DDE10(void* self, const void* str) {
@@ -452,8 +457,8 @@ extern void* ext_00594000(void);
 // Known callee 0x00642680: sub_00642680 (Member forwarding thunk: loads subobject pointer at +0xC and tail-calls sub_00648960.)
 extern void ext_00642680(void* self);
 
-// @name Unknown::forwardToSubobjects_004D3DE0
-// @class Unknown
+// @name NMData::RigEventData::forwardToSubobjects_004D3DE0
+// @class NMData::RigEventData
 // @summary If flag is nonzero, fetch a global object, read its 32-bit subobject pointer at +0xF8, and invoke ext_00642680 on it once per element of self's count at +0x1EC.
 // @field Unknown +0x1EC int32_t field_0x1ec
 void fn_004D3DE0(void* self, uint8_t flag) {
@@ -480,8 +485,8 @@ extern uint32_t mem_00925134;
 // Import slot holding MSVCP80 std::basic_string<char>::basic_string(const basic_string&).
 extern uint32_t mem_00924FE0;
 
-// @name Unknown::copyStringElementAt
-// @class Unknown
+// @name ExprParser::DynamicEnumType<NMData::RigEventData>::copyStringElementAt
+// @class ExprParser::DynamicEnumType<NMData::RigEventData>
 // @summary Bounds-checks index against the element count of a vector of 28-byte std::string elements at self+0x458/+0x45C, then copy-constructs that element into out and returns out.
 // @field Unknown +0x458 uint8_t* field_0x458
 // @field Unknown +0x45C uint8_t* field_0x45c
@@ -512,7 +517,8 @@ extern void(__cdecl* mem_00925134)(void);
 // IAT slot 0x00924FE0: MSVCP80 std::basic_string<char>::basic_string(const basic_string&) (thiscall, 1 arg).
 extern void*(__thiscall* mem_00924FE0)(void* self, const void* src);
 
-// @name Unknown::getStringElement (descriptive; owner class not yet identified)
+// @name ExprParser::DynamicEnumType<NMData::RigEventData>::getStringElement (descriptive; owner class not yet identified)
+// @class ExprParser::DynamicEnumType<NMData::RigEventData>
 // @summary Copy-constructs the std::string at index `index` of the 28-byte-stride string array delimited by the begin/end pointers at +0x448/+0x44C into `out`; invalid_parameter if the array is empty or index >= count. Returns `out`.
 // @field Unknown +0x448 uint8_t* field_0x448
 // @field Unknown +0x44C uint8_t* field_0x44c
@@ -633,8 +639,8 @@ extern DWORD ext_00528BB0(void* self, DWORD arg0, DWORD arg1);
 // the debug-iterator assertions are dropped, the reference is kept for the check.
 extern int mem_00925134;
 
-// @name Unknown::visitChildRangeDispatch22C
-// @class Unknown
+// @name NMData::RigEventData::visitChildRangeDispatch22C
+// @class NMData::RigEventData
 // @summary For each DWORD child pointer in [this->field_0x04, this->field_0x08) (end re-read each iteration), if child->field_0x22c is non-null and this->field_0x1fa is set, call ext_00586A50(child->field_0x22c, 0x400, 0).
 // @field Unknown +0x04 DWORD field_0x04
 // @field Unknown +0x08 DWORD field_0x08
@@ -679,8 +685,8 @@ extern uint32_t ext_0063EFE0(void* self, const char* name);
 extern int mem_00A9FAE8;
 extern int mem_00A9FAEC;
 
-// @name sub_004D0260
-// @class unknown
+// @name ViewportManager::parseTwoNamedInts
+// @class ViewportManager
 // @summary Looks up two named items in the container passed as arg1 and parses an int from each item's string property into self+0x00 and self+0x04.
 // @field unknown +0x00 int field_0x00
 // @field unknown +0x04 int field_0x04
@@ -709,7 +715,7 @@ extern int32_t ext_00594000(void);
 extern int mem_00925134;
 
 // @name SubsystemHost::broadcastFlagThenDispatch
-// @class Unknown
+// @class SubsystemHost
 // @summary Stores a flag byte, forwards it to every pointer in the list at +0x334..+0x338 via vtable slot 8 of each element's +0x0C sub-object, then tail-dispatches on the object returned by ext_00594000() at +0x258.
 // @field Unknown +0x191 uint8_t field_0x191
 // @field Unknown +0x334 void** componentsBegin
@@ -740,7 +746,7 @@ void* fn_004D9CE0(void* self, uint8_t flag) {
 
 // [0x004D5560] sub_004D5560 (138 bytes)
 namespace lift_004D5560 {
-// @name sub_004D5560
+// @name copyStringFromDocumentOrThrow
 // @summary Auto-lifted identical-shape clone of 0x004C0280 (Unknown::copyStringFromDocumentOrThrow).
 namespace lift_004C0280 {
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs an ExceptionWithMessage-derived exception with a fixed message and installs its vtable).
@@ -753,7 +759,7 @@ extern void ext_006A6DD2();
 extern int mem_00924FE0;
 extern int mem_00924FF4;
 
-// @name Unknown::copyStringFromDocumentOrThrow
+// @name copyStringFromDocumentOrThrow
 // @summary If the second argument is null, throws a DerivedException; otherwise copies the string produced by Document::vfunc_1 into the first argument and returns it.
 // @field  none (no class-relative field offsets accessed)
 void* __stdcall fn_004D5560(void* arg1, void* arg2) {
@@ -784,6 +790,7 @@ void* __stdcall fn_004D5560(void* arg1, void* arg2) {
 // [0x004D9BC0]
 namespace lift_004D9BC0 {
 // @name invalidateChildrenAndHierarchy
+// @class NMData::RigEventData
 // @summary If field_0x1fa is non-zero, notifies each element in the vector at field_0x20c via 0x00528BB0(0x1000, 0) and recurses on this+0x10 via 0x00586A50(0x1000, 0).
 // @field Self +0x10 uint8_t field_0x10
 // @field Self +0x1FA uint8_t field_0x1fa
@@ -845,7 +852,7 @@ extern int mem_00924FE8;
 extern int mem_00924FF4;
 
 // @name InitTwoInlineArrays
-// @class Unknown
+// @class World
 // @summary Initializes an object's header fields, runs array init on the inline buffer at +0x18 (28-byte elements, 4 entries) and at +0x90 (84-byte elements, 7 entries), then returns self.
 // @field Unknown +0x00 int32_t field_0x00
 // @field Unknown +0x04 int32_t field_0x04
@@ -916,7 +923,7 @@ void __thiscall fn_004D3940(void* self, void* arg) {
 
 // [0x004D3880] sub_004D3880 (140 bytes)
 namespace lift_004D3880 {
-// @name sub_004D3880
+// @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x0049A930 (Unknown::lookupStringKeyedValue_0049A930).
 namespace lift_0049A930 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
@@ -930,8 +937,7 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name Unknown::lookupStringKeyedValue_0049A930
-// @class Unknown
+// @name lookupStringKeyedValue
 // @summary Clone of Unknown::lookupStringKeyedValue (0x00476430) using literal 0x00A34FEC: builds a std::string, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
@@ -964,7 +970,7 @@ uint32_t* fn_004D3880(void* self, uint32_t* out, uint32_t key) {
 
 // [0x004DDB40] sub_004DDB40 (140 bytes)
 namespace lift_004DDB40 {
-// @name sub_004DDB40
+// @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x0049A930 (Unknown::lookupStringKeyedValue_0049A930).
 namespace lift_0049A930 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
@@ -978,8 +984,7 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name Unknown::lookupStringKeyedValue_0049A930
-// @class Unknown
+// @name lookupStringKeyedValue
 // @summary Clone of Unknown::lookupStringKeyedValue (0x00476430) using literal 0x00A34FEC: builds a std::string, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
@@ -1017,8 +1022,7 @@ namespace lift_004D3910 {
 extern void* __stdcall ext_006798D0(void* out, uint32_t key);
 extern uint32_t* __thiscall ext_004D3880(void* self);
 
-// @name Unknown::resolveViaKey_004D3910
-// @class Unknown
+// @name resolveViaKey_004D3910
 // @summary Saves the incoming this value in a stack slot, resolves it through ext_006798D0 with constant key 0x93e1b8, and forwards the result as `this` to ext_004D3880, returning its result.
 uint32_t* fn_004D3910(void* self) {
     void* slot = self;  // push ecx ; lea eax,[esp] -> out-pointer to the saved value
@@ -1038,8 +1042,7 @@ extern int mem_00AE5D58;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertCStringUnique_004DB240
-// @class Unknown
+// @name insertCStringUnique_004DB240
 // @summary Lazily initializes a function-local static object, builds a temporary std::string from a1, inserts it uniquely into the vector at *self (throwing on duplicate), then destroys the temporary.
 // @field Unknown +0x00 void* field_0x00
 
@@ -1091,8 +1094,7 @@ extern int mem_00AE5D60;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertCStringUniqueWithThrow_004DB2F0
-// @class Unknown
+// @name insertCStringUniqueWithThrow_004DB2F0
 // @summary Inserts a std::string built from a C string into the sorted vector at *self, throwing on duplicate (uses a function-local static guarded by mem_00AE5D64 bit 0).
 // @field Unknown +0x00 void* vectorPtr
 void fn_004DB2F0(void* self, const char* text) {
@@ -1128,8 +1130,7 @@ extern int mem_00AE5D68;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertCStringUniqueWithThrow_004DB3A0
-// @class Unknown
+// @name insertCStringUniqueWithThrow_004DB3A0
 // @summary Copies a C string into a std::string temporary and inserts it into the sorted vector at *self, throwing on duplicate; lazily constructs a static object on first use.
 // @field Unknown +0x00 void* field_0x00
 void fn_004DB3A0(void* self, const char* a1) {
@@ -1182,8 +1183,7 @@ extern int mem_00AE5D70;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertCStringUniqueWithThrow_004DB450
-// @class Unknown
+// @name insertCStringUniqueWithThrow_004DB450
 // @summary Copies a C string into a std::string temporary and inserts it into the sorted vector at *self, throwing on duplicate; lazily constructs a static object on first use.
 // @field Unknown +0x00 void* field_0x00
 void fn_004DB450(void* self, const char* a1) {
@@ -1236,8 +1236,7 @@ extern int mem_00AE5D78;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name Unknown::insertCStringUniqueWithThrow_004DB500
-// @class Unknown
+// @name insertCStringUniqueWithThrow_004DB500
 // @summary Copies a C string into a std::string temporary and inserts it into the sorted vector at *self, throwing on duplicate; lazily constructs a static object on first use.
 // @field Unknown +0x00 void* field_0x00
 void fn_004DB500(void* self, const char* a1) {
@@ -1291,8 +1290,7 @@ extern int mem_00924FF4; // MSVCP80 ~basic_string() IAT slot
 using StrCtorFn = void(__thiscall*)(void* self, const char* s);
 using StrDtorFn = void(__thiscall*)(void* self);
 
-// @name Unknown::insertCStringUniqueWithThrow_004DB5B0
-// @class Unknown
+// @name insertCStringUniqueWithThrow_004DB5B0
 // @summary Builds a temporary std::string from a1 and inserts it into the sorted vector pointed to by this+0 via ext_00475960 with throw-on-duplicate enabled.
 // @field Unknown +0x0 void* field_0x00 (pointer to the sorted vector object)
 void __thiscall fn_004DB5B0(void* self, const char* a1) {
@@ -1335,8 +1333,7 @@ extern unsigned char mem_00AE5D88[];
 extern int mem_00924FE4; // MSVCP80 basic_string(const char*) IAT slot
 extern int mem_00924FF4; // MSVCP80 ~basic_string() IAT slot
 
-// @name Unknown::insertCStringUniqueWithThrow_004DB660
-// @class Unknown
+// @name insertCStringUniqueWithThrow_004DB660
 // @summary Builds a temporary std::string from a1 and inserts it into the sorted vector pointed to by this+0 via ext_00475960 with throw-on-duplicate enabled, using a one-time-initialized static object at mem_00AE5D88 as the a2 reference.
 // @field Unknown +0x00 void* field_0x00 (pointer to the sorted vector object)
 void fn_004DB660(void* self, const char* a1) {
@@ -1382,8 +1379,7 @@ extern int mem_00924FF4;             // MSVCP80 ~basic_string() IAT slot
 using StrCtorFn = void(__thiscall*)(void* self, const char* s);
 using StrDtorFn = void(__thiscall*)(void* self);
 
-// @name Unknown::insertCStringUniqueWithThrow_004DB710
-// @class Unknown
+// @name insertCStringUniqueWithThrow_004DB710
 // @summary Builds a temporary std::string from a1 and inserts it into the sorted vector pointed to by this+0 via ext_00475960 with throw-on-duplicate enabled.
 // @field Unknown +0x00 void* field_0x00 (pointer to the sorted vector object)
 void __thiscall fn_004DB710(void* self, const char* a1) {
@@ -1440,8 +1436,7 @@ struct TempStringGuard {
 
 }  // namespace
 
-// @name Unknown::insertCStringUniqueWithThrow_004DB7C0
-// @class Unknown
+// @name insertCStringUniqueWithThrow_004DB7C0
 // @summary Builds a std::string from msg and inserts it into the sorted vector at *self; one-time-initialises a static object at mem_00AE5D98 first.
 // @field Unknown +0x00 void* sortedVector
 void fn_004DB7C0(void* self, const char* msg) {
@@ -1476,8 +1471,7 @@ extern unsigned char mem_00AE5DA0[]; // static object storage (first DWORD = vta
 extern int mem_00924FE4;             // MSVCP80 basic_string(const char*) IAT slot
 extern int mem_00924FF4;             // MSVCP80 ~basic_string() IAT slot
 
-// @name Unknown::insertCStringUniqueWithThrow_004DB870
-// @class Unknown
+// @name insertCStringUniqueWithThrow_004DB870
 // @summary Builds a temporary std::string from a1 and inserts it into the sorted vector pointed to by this+0 via ext_00475960 with throw-on-duplicate enabled, using a one-time-initialized static object at mem_00AE5DA0 as the a2 reference.
 // @field Unknown +0x00 void* field_0x00 (pointer to the sorted vector object)
 void fn_004DB870(void* self, const char* a1) {
@@ -1553,7 +1547,6 @@ inline bool msvc_str_equal(const void* a, const void* b) {
 } // namespace
 
 // @name findFirstNonMatchingEntry_004D8C30
-// @class Unknown
 // @summary Scans the 28-byte std::string vector at +0x448/+0x44c and returns the index of the first entry that differs from the argument string, or the element count if none differ.
 // @field Unknown +0x448 void* entriesBegin
 // @field Unknown +0x44c void* entriesEnd
@@ -1590,7 +1583,7 @@ int fn_004D8C30(void* self, const void* param) {
 
 // [0x004D8D70] sub_004D8D70 (313 bytes)
 namespace lift_004D8D70 {
-// @name sub_004D8D70
+// @name findFirstNonMatchingEntry
 // @summary Auto-lifted identical-shape clone of 0x004D8C30 (findFirstNonMatchingEntry_004D8C30).
 namespace lift_004D8C30 {
 // Element count of the owning vector (sub_004D4160, returns size()).
@@ -1634,8 +1627,7 @@ inline bool msvc_str_equal(const void* a, const void* b) {
 
 } // namespace
 
-// @name findFirstNonMatchingEntry_004D8C30
-// @class Unknown
+// @name findFirstNonMatchingEntry
 // @summary Scans the 28-byte std::string vector at +0x448/+0x44c and returns the index of the first entry that differs from the argument string, or the element count if none differ.
 // @field Unknown +0x448 void* entriesBegin
 // @field Unknown +0x44c void* entriesEnd
@@ -1675,8 +1667,7 @@ int fn_004D8D70(void* self, const void* param) {
 namespace lift_004D26B0 {
 extern void __fastcall ext_005ABA70(void* self, int edx_unused, uint32_t arg);
 
-// @name Unknown::constructWithVtables_004D26B0
-// @class Unknown
+// @name constructWithVtables_004D26B0
 // @summary Forwards its stack argument to sub_005ABA70 on this, then installs four vtable-style
 //          pointers at +0x00..+0x0C and a fifth at +0x150; returns this.
 // @field Unknown +0x00 uint32_t vtbl_00
@@ -1708,8 +1699,8 @@ extern int mem_00925134;
 extern int mem_00A2FB54;
 extern int mem_00A2E2F8;
 
-// @name Unknown::castRangeInsert_004DA820
-// @class Unknown
+// @name NMData::RigEventData::castRangeInsert_004DA820
+// @class NMData::RigEventData
 // @summary Erases arg2's full range, then for each 28-byte element of arg1 calls a vtable[6] lookup, dynamic-casts the result, and forwards non-null casts to sub_0041A920.
 // @field Unknown +0x00 void** vtable
 // @field Unknown +0x04 uint8_t* field_0x04
@@ -1777,8 +1768,8 @@ extern int32_t ext_00594000(void);
 // Known callee 0x006A6DE0: sub_006A6DE0 (171B; double on FPU stack, returns int in eax.)
 extern int32_t ext_006A6DE0(double value);
 
-// @name Unknown::ScaleMaxElementIntoField
-// @class Unknown
+// @name NMData::AnimationEventData::ScaleMaxElementIntoField
+// @class NMData::AnimationEventData
 // @summary Multiplies the max element of the sub-list at +0x18C by a float field of the object at global pointer, stores the int conversion result at +0x9D0.
 // @field Unknown +0x18C List listObj
 // @field Unknown +0x9D0 int32_t resultInt
@@ -1804,8 +1795,8 @@ namespace lift_004D0050 {
 // MSVC std::string::clear (MSVCP80) is reached through the IAT slot at mem_00924EA8.
 extern uint32_t mem_00924EA8;
 
-// @name Unknown::resetStringTablesAndFloats_004D0050
-// @class Unknown
+// @name NMData::SceneData::resetStringTablesAndFloats_004D0050
+// @class NMData::SceneData
 // @summary Resets header fields, clears four inline std::string slots and seven 0x54-byte records (string + 14 floats) to zero.
 // @field Unknown +0x00 int32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -1885,8 +1876,8 @@ extern void ext_00586AD0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
 
 extern int mem_00925134;
 
-// @name Unknown::applyToChildRange_004D9A00
-// @class Unknown
+// @name NMData::RigEventData::applyToChildRange_004D9A00
+// @class NMData::RigEventData
 // @summary Walks the DWORD object-pointer range [this+0x04, this+0x08); for each object with a non-zero +0x22C field, forwards to its children via ext_00586A50/ext_00586AD0 (gated by this+0x1FA).
 // @field Unknown +0x04 DWORD rangeBegin
 // @field Unknown +0x08 DWORD rangeEnd
@@ -1926,8 +1917,8 @@ namespace lift_004D1F00 {
 extern void __fastcall ext_0059DCA0(void* self, int edx_unused, float value);
 extern int mem_00B40640;
 
-// @name Unknown::updateClampedAccumulator_004D1F00
-// @class Unknown
+// @name NMData::TransitionEventData::updateClampedAccumulator_004D1F00
+// @class NMData::TransitionEventData
 // @summary Adds field +0x1c into field +0x18, clamps the sum to [0,1], forwards it to ext_0059DCA0, then copies a 64-byte record from a sub-object query into a local buffer and passes it to two virtual calls (vtable slot 0xAC) on optional children at +0x1d0 and +0x1cc.
 // @field Unknown +0x18 float field_0x18
 // @field Unknown +0x1c float field_0x1c
@@ -2005,8 +1996,8 @@ extern int mem_00924FDC; // std::string::operator=(const std::string&)
 // .rdata literal at 0x0092AB70, appended to the diagnostic when the field is non-empty.
 extern char mem_0092AB70[];
 
-// @name Unknown::checkVec4AgainstLimitWithContext
-// @class Unknown
+// @name ExprParser::Vector4Type::checkVec4AgainstLimitWithContext
+// @class ExprParser::Vector4Type
 // @summary Runs checkVec4AgainstLimit(a1, v, limit-at-self); on any exception, rebuilds the diagnostic string at self+0x1c (prefixed with the literal when non-empty) and rethrows.
 // @field Unknown +0x00 double field_0x00
 // @field Unknown +0x1c std::string field_0x1c
@@ -2043,7 +2034,7 @@ extern void __thiscall ext_00586A50(void* self, uint32_t a0, uint32_t a1);
 extern void(__cdecl* mem_00925134)(void);
 
 // @name applyStyleAndUpdateTree
-// @class Unknown
+// @class NMData::RigEventData
 // @summary If enabled at +0x1FA, updates each item in the +0x20C vector and the embedded child tree at +0x10 using 0x1000, +0x1FC, and base+0x168.
 // @field Unknown +0x10 uint8_t field_0x10
 // @field Unknown +0x1FA uint8_t field_0x1FA
@@ -2110,8 +2101,8 @@ extern void __thiscall fn_004D9AC0(void* self) {
 
 // [0x004D0100]
 namespace lift_004D0100 {
-// @name Unknown::initChildSlots_004D0100
-// @class Unknown
+// @name NMData::SceneData::initChildSlots_004D0100
+// @class NMData::SceneData
 // @summary Creates a named child node from arg1, fills its sub-slots from self's string and offsets 0x1C/0x28/0x38/0x48, and returns the child node.
 // @field Unknown +0x1C void* field_0x1c
 // @field Unknown +0x28 void* field_0x28
@@ -2230,8 +2221,8 @@ void fn_004DDBD0(void* arg0) {
 
 // [0x004D2930]
 namespace lift_004D2930 {
-// @name Unknown::updateStateAndResetChildren
-// @class Unknown
+// @name NMData::TransitionEventData::updateStateAndResetChildren
+// @class NMData::TransitionEventData
 // @summary Notifies optional subobjects at +0x1cc/+0x1d0, updates primary object at +0x00 if present, and resets elements in vector at +0x08.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x08 void* vec_field_0x08
@@ -2321,8 +2312,8 @@ extern const float mem_009324A4;
 extern void __thiscall ext_004D2930(void* self);
 extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
 
-// @name Unknown::resetAndClearSubobjects
-// @class Unknown
+// @name NMData::TransitionEventData::resetAndClearSubobjects
+// @class NMData::TransitionEventData
 // @summary Updates state, deletes subobjects at +0x1cc/+0x1d0, resets member at +0x38, erases vector at +0x08, and resets float/pointer fields
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x08 uint8_t field_0x08
@@ -2386,8 +2377,8 @@ extern void ext_00495250(void* self);
 extern void ext_00493D90(void* self);
 extern void ext_006A5C5C(void* p);
 
-// @name Unknown::destroy_004D2B40
-// @class Unknown
+// @name NMData::TransitionEventData::destroy_004D2B40
+// @class NMData::TransitionEventData
 // @summary Resets state, deletes subobjects at +0x1d0 and +0x1cc, destroys members at +0x38 and +0x28, and frees the vector buffer at +0x0c..+0x14.
 // @field Unknown +0x0c void* field_0x0c
 // @field Unknown +0x10 void* field_0x10
@@ -2456,8 +2447,8 @@ extern void ext_004D2B40(void* self);
 extern void ext_006A5C5C(void* arg);
 extern void ext_004C2330(void* self);
 
-// @name Unknown::destroy_004D3290
-// @class Unknown
+// @name NMData::TransitionEventData::destroy_004D3290
+// @class NMData::TransitionEventData
 // @summary Destructor that resets vtable pointers, runs vfunc_87, destroys member at +0x198, releases owned subobject at +0x18c, and calls base destructor.
 // @field Unknown +0x00 uint32_t vftable
 // @field Unknown +0x04 uint32_t vftable_0x04
@@ -2555,8 +2546,7 @@ extern void ext_006A5C5C(void* ptr);
 extern void (*mem_00925134)(void);
 extern void (*mem_00924FF4)(void);
 
-// @name Unknown::rebuildFromNamedObject_004DB070
-// @class Unknown
+// @name rebuildFromNamedObject_004DB070
 // @summary Erases the vector at this+0x330, looks up a named object via arg1, collects its range at +0x7C, appends each element to this+0x330 while updating each element's flag/owner, and frees the temporary buffer.
 // @field Unknown +0x184 uint8_t field_0x184
 // @field Unknown +0x191 uint8_t field_0x191
@@ -2614,8 +2604,8 @@ void __thiscall fn_004DB070(void* self, void* arg1) {
 
 // [0x004D0360]
 namespace lift_004D0360 {
-// @name Unknown::loadTransformData_004D0360
-// @class Unknown
+// @name NMData::SceneData::loadTransformData_004D0360
+// @class NMData::SceneData
 // @summary Clears the object's name string, zeroes 14 floats, and populates name, two vec3s, and two vec4s from a named-entry container.
 // @field Unknown +0x00 std::string name
 // @field Unknown +0x1c float[3] field_0x1c
@@ -2877,8 +2867,8 @@ void* fn_004D2E10(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3,
 
 // [0x004D9DF0]
 namespace lift_004D9DF0 {
-// @name Unknown::initWithAnimatableTransformAndDefaults
-// @class Unknown
+// @name NMData::SourceRigNode::initWithAnimatableTransformAndDefaults
+// @class NMData::SourceRigNode
 // @summary Initializes base fields, constructs an AnimatableTransformSub at +0x10, sets vtables, identity matrix and float/state defaults, and stores three constructor arguments.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -2987,8 +2977,8 @@ extern void* mem_00924E5C;  // std::ostream::operator<<(int)
 extern void* mem_00924E98;  // std::ostream::operator<<(ostream& (*)(ostream&))
 extern int mem_00925134;    // _invalid_parameter_noinfo
 
-// @name Unknown::dumpHierarchy_004D9780
-// @class Unknown
+// @name NMData::RigEventData::dumpHierarchy_004D9780
+// @class NMData::RigEventData
 // @summary Logs node info to std::cout if ext_005E1740 returns false, then recursively traverses children in [node+0x1D4, node+0x1D8).
 // @field Unknown +0x18C void* field_0x18C
 // @field Unknown +0x1D4 uint32_t field_0x1D4
@@ -3035,8 +3025,8 @@ void fn_004D9780(void* self, void* node, int arg1) {
 
 // [0x004D9D70]
 namespace lift_004D9D70 {
-// @name Unknown::dumpHierarchyIfEnabled_004D9D70
-// @class Unknown
+// @name NMData::RigEventData::dumpHierarchyIfEnabled_004D9D70
+// @class NMData::RigEventData
 // @summary Dumps the hierarchy starting at (field_0x214 + 0x160) if field_0x210 is non-zero
 // @field Unknown +0x210 uint8_t field_0x210
 // @field Unknown +0x214 uint32_t field_0x214
@@ -3059,8 +3049,8 @@ void fn_004D9D70(void* self, int arg1) {
 
 // [0x004DA310]
 namespace lift_004DA310 {
-// @name Unknown::evaluateDesiredPose_004DA310
-// @class Unknown
+// @name NMData::RigEventData::evaluateDesiredPose_004DA310
+// @class NMData::RigEventData
 // @summary Evaluates desired pose event data over a frame range when enabled, updating simulation state.
 // @field Unknown +0x1f0 int32_t field_0x1f0
 // @field Unknown +0x204 uint32_t field_0x204
@@ -3231,8 +3221,8 @@ void* __thiscall fn_004D2F60(void* self, const void* other) {
 
 // [0x004D0530]
 namespace lift_004D0530 {
-// @name Unknown::serialize_004D0530
-// @class Unknown
+// @name NMData::SceneData::serialize_004D0530
+// @class NMData::SceneData
 // @summary Serializes object fields, sub-blocks, string slots, flags, and 7 child slots into a newly created node.
 // @field Unknown +0x00 int32_t field_0x00
 // @field Unknown +0x04 int32_t field_0x04
@@ -3327,8 +3317,8 @@ extern void __thiscall ext_004E87D0(void* self, void* a1);
 // Known callee 0x004E8050: Object::releaseAllOwnedBuffers_004E8050
 extern void __thiscall ext_004E8050(void* self);
 
-// @name Unknown::RunSelectionPass
-// @class Unknown
+// @name NMData::AnimationEventData::RunSelectionPass
+// @class NMData::AnimationEventData
 // @summary Builds two scratch objects, makes a virtual call through field_0x154 to fill output slots, constructs a helper, runs SelectionBuffer::vfunc_28 on the sub-object at +0x16C, then releases the helper buffers.
 // @field Unknown +0x154 void* field_0x154
 // @field Unknown +0x16C uint8_t field_0x16C
@@ -3390,8 +3380,8 @@ struct PushIter {
 
 } // namespace
 
-// @name Unknown::forwardChildSlotsAndApplyMotions_004D9F50
-// @class Unknown
+// @name NMData::RigEventData::forwardChildSlotsAndApplyMotions_004D9F50
+// @class NMData::RigEventData
 // @summary Forwards each non-null child in the self slot array to its slot 7, then applies a unit-blend node motion for every node in the list at X+0x598 (X = self+0x214).
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -3449,8 +3439,8 @@ extern void ext_004D9C60();
 // Known callee 0x004D9BC0: invalidateChildrenAndHierarchy (If field_0x1fa is non-zero, notifies each element in the vector at field_0x20c via 0x00528BB0(0x1000, 0) and recurses on this+0x10 via 0x00586A50(0x1000, 0).)
 extern void ext_004D9BC0();
 
-// @name Unknown::flushPendingChildren_004DA060
-// @class Unknown
+// @name NMData::RigEventData::flushPendingChildren_004DA060
+// @class NMData::RigEventData
 // @summary If the pending flag at +0x211 is set, runs the child forwarding, child dispatch and invalidation helpers, then clears the flag.
 // @field Unknown +0x211 uint8_t pendingFlag
 void fn_004DA060(void* self) {
@@ -3476,8 +3466,8 @@ extern void ext_0065C640(void* self);
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
 extern void ext_0065C650(void* self);
 
-// @name Unknown::flushAndResetFloats_004DA090
-// @class Unknown
+// @name NMData::RigEventData::flushAndResetFloats_004DA090
+// @class NMData::RigEventData
 // @summary Flushes pending children and the vector tail, then under a lock obtained via virtual calls resets a block of float fields at +0x1a4..+0x1e0.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1a4 float field_0x1a4
@@ -3539,8 +3529,8 @@ void fn_004DA090(void* self) {
 
 // [0x004DBD90]
 namespace lift_004DBD90 {
-// @name Unknown::guardedRebuild_004DBD90
-// @class Unknown
+// @name ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>::guardedRebuild_004DBD90
+// @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>
 // @summary Flushes pending children if flagged, stores an argument, and rebuilds the named-object list under a critical section with a re-entrancy guard on the global object.
 // @field Unknown +0x168 void* field_0x168
 // @field Unknown +0x18C void* field_0x18c
@@ -3600,8 +3590,8 @@ extern void __fastcall ext_00495250(void* self);
 // Known callee 0x006246B0: OwnedPointerRange::clearAndFreeChecked (Validates the range bounds, deletes every element via deleteRangeChecked, frees the begin block, and resets the range to empty.)
 extern void __fastcall ext_006246B0(void* self);
 
-// @name Unknown::destructorBody_004DA2B0
-// @class Unknown
+// @name NMData::RigEventData::destructorBody_004DA2B0
+// @class NMData::RigEventData
 // @summary Destructor body: flushes pending children, destroys the subobject at +0x10, then clears and frees the owned pointer range at self.
 // @field Unknown +0x10 uint8_t field_0x10
 extern void __fastcall fn_004DA2B0(void* self) {
@@ -3621,8 +3611,8 @@ extern void ext_00495250(void* self);
 extern void ext_004DA2B0(void* self);
 extern void ext_004C2330(void* this_ptr);
 
-// @name Unknown::destructorBody_004DADE0
-// @class Unknown
+// @name NMData::RigEventData::destructorBody_004DADE0
+// @class NMData::RigEventData
 // @summary Destructor body: resets vtables, tidies the vectors at +0x454/+0x444, destroys subobjects at +0x3E8/+0x398/+0x348, frees the owned pointer at +0x334, destroys the string at +0x19C, flushes/frees the child at +0x18C, then runs the base teardown ext_004C2330.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -3702,8 +3692,8 @@ static void invalid_parameter_noinfo() {
     (*reinterpret_cast<void (**)()>(&mem_00925134))();
 }
 
-// @name Unknown::syncAndDispatch_004D27D0
-// @class Unknown
+// @name NMData::TransitionEventData::syncAndDispatch_004D27D0
+// @class NMData::TransitionEventData
 // @summary Syncs float state into the child object at [self], propagates ranges/flags to child trees, copies four floats into the child at +0x608..+0x614, runs the setter, then dispatches to the pointers at +0x1CC and +0x1D0.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x0C uint8_t* field_0x0c
@@ -3809,8 +3799,8 @@ inline void* G(uint32_t addr) {
 
 } // namespace
 
-// @name Unknown::updateStateAndDispatchChildren_004D9880
-// @class Unknown
+// @name NMData::RigEventData::updateStateAndDispatchChildren_004D9880
+// @class NMData::RigEventData
 // @summary Caches the state word from the object at self+0x214 into self+0x1F4, optionally runs the state-update sequence (flag != 0), forwards to the global subobject thunks unless their flags are set, then dispatches each non-null child in the [self+0x04, self+0x08) array to 0x005E12D0.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -3890,8 +3880,7 @@ struct Str28 {
     uint8_t bytes[28];
 };
 
-// @name Unknown::resizeStringVector
-// @class Unknown
+// @name resizeStringVector
 // @summary Resizes a vector of 28-byte std::string elements to n: grows by inserting n-size copies of val before end via ext_0040E8D0 when n > size, shrinks via ext_00406510 when n < size, no-op otherwise; then destroys the string val via the IAT dtor slot.
 // @field Unknown +0x04 uint8_t* begin
 // @field Unknown +0x08 uint8_t* end
@@ -3956,8 +3945,7 @@ extern uint32_t mem_00924FDC;
 // MSVCP80 IAT slot: std::basic_string<char>::~basic_string(), __thiscall.
 extern uint32_t mem_00924FF4;
 
-// @name Unknown::bindLiteralRecords_004D3A40
-// @class Unknown
+// @name bindLiteralRecords_004D3A40
 // @summary Assigns two literal std::strings into this+0x3B4 and this+0x404, then registers this+0x180 as the target of two records at this+0x398 and this+0x3E8 via assignFirstRecordAndRebind.
 // @field Unknown +0x180 uint8_t field_0x180
 // @field Unknown +0x398 uint8_t field_0x398
@@ -4018,8 +4006,7 @@ extern int mem_00924FDC;  // MSVCP80 std::basic_string<char> operator= (IAT slot
 extern int mem_00924EA8;  // MSVCP80 std::basic_string<char> clear (IAT slot)
 extern int mem_00AE6004;  // global std::string constant
 
-// @name Unknown::syncTwoRecordStrings_004D3E40
-// @class Unknown
+// @name syncTwoRecordStrings_004D3E40
 // @summary If the 28-byte record vector at +0x16C has exactly 2 records, assign string constants into record[0] and record[1] of the vectors reached through the vtable objects at +0x400 and +0x3B0, or clear and reset the strings at +0x3E8 and +0x398 when those views are empty or mismatched.
 // @field Unknown +0x16C uint8_t field_0x16C
 // @field Unknown +0x170 uint32_t recordBegin
@@ -4129,8 +4116,8 @@ extern int mem_00AE6004;  // global std::string constant (empty-string sentinel)
 using LiftEmptyFn = bool(__thiscall*)(void*);
 using LiftInvalidParamFn = void(__cdecl*)();
 
-// @name Unknown::selectSecondStringRecord_004D3FD0
-// @class Unknown
+// @name ExprParser::ReadMethodType<NMData::RigEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RigEventData::getSourceName(void) const, 0}, 0>::selectSecondStringRecord_004D3FD0
+// @class ExprParser::ReadMethodType<NMData::RigEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RigEventData::getSourceName(void) const, 0}, 0>
 // @summary Runs syncTwoRecordStrings, then returns &records[1] if it is non-empty, else the global empty-string constant.
 // @field Unknown +0x170 std::string* recordsBegin
 // @field Unknown +0x174 std::string* recordsEnd
@@ -4190,8 +4177,8 @@ extern int mem_00925134;
 typedef void* (*ResolverRecordFn)(void* self, uint32_t record, int a1, int a2, int a3, int a4,
                                   uint32_t srcType, uint32_t dstType, int a7);
 
-// @name Unknown::resolveFirstTwoRecords_004D4550
-// @class Unknown
+// @name RigManager::resolveFirstTwoRecords_004D4550
+// @class RigManager
 // @summary Clears two out-pointers, syncs record strings, then stores RTTI-cast results of resolver virtual calls on the first and second 28-byte records.
 // @field Unknown +0x170 uint32_t recordsBegin
 // @field Unknown +0x174 uint32_t recordsEnd
@@ -4235,8 +4222,7 @@ void fn_004D4550(void* self, void** outA, void** outB) {
 
 // [0x004DA510]
 namespace lift_004DA510 {
-// @name Unknown::refreshFilteredFileList_004DA510
-// @class Unknown
+// @name refreshFilteredFileList_004DA510
 // @summary Resolves the first two records, rebuilds the filtered file-name vector at +0x444, and pushes a default string when the vector has no spare capacity.
 // @field Unknown +0x444 std::vector<std::string> field_0x444
 // @field Unknown +0x448 void* field_0x448
@@ -4284,8 +4270,8 @@ void fn_004DA510(void* self) {
 
 // [0x004DB940]
 namespace lift_004DB940 {
-// @name Unknown::rebuildCharacterImportRecords_004DB940
-// @class Unknown
+// @name Loader<NMData::RigRoot>::rebuildCharacterImportRecords_004DB940
+// @class Loader<NMData::RigRoot>
 // @summary Fetches the static object, forwards the "CharacterImport" key plus arg through ext_00669AD0 into a local string, sends the subobject's pair of vtable values into ext_00586300, runs the two sync helpers, and if the 28-byte string vector at +0x170 is non-empty rebuilds it through ext_004DB070; always tears down the helper and the local string.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x170 void* field_0x170
@@ -4526,8 +4512,8 @@ void __thiscall fn_004DC370(void* self) {
 
 // [0x004DBD10]
 namespace lift_004DBD10 {
-// @name Unknown::setIndexAndRebuildElement_004DBD10
-// @class Unknown
+// @name ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>::setIndexAndRebuildElement_004DBD10
+// @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>
 // @summary Stores an index at +0x43c (no-op if unchanged), resets +0x440, computes the element pointer from the +0x448/+0x44c vector, and calls the rebuild and populate helpers with the +0x168 value.
 // @field Unknown +0x168 uint32_t field_0x168
 // @field Unknown +0x43c uint32_t field_0x43c
@@ -4582,8 +4568,7 @@ extern uint32_t __thiscall ext_004D4160(void* self);
 extern uint32_t __thiscall ext_004D8C30(void* self, const void* str);
 extern void __thiscall ext_004DB940(void* self, const void* elem);
 
-// @name Unknown::selectCharacterImportEntry_004DBBE0
-// @class Unknown
+// @name selectCharacterImportEntry_004DBBE0
 // @summary Resolves the first two records, finds the index of the argument string (falling back to two default names), stores it at +0x43c, rebuilds the matching 28-byte element when valid, and clears the flag at +0x188.
 // @field Unknown +0x188 uint8_t field_0x188
 // @field Unknown +0x43c uint32_t field_0x43c
@@ -4638,8 +4623,7 @@ void __thiscall sub_004DBBE0(void* self, const void* str) {
 
 // [0x004DCC80]
 namespace lift_004DCC80 {
-// @name Unknown::assignFirstRecordAndRefreshEntries_004DCC80
-// @class Unknown
+// @name assignFirstRecordAndRefreshEntries_004DCC80
 // @summary Validates the 28-byte record vector (at +0x170/+0x174), assigns the argument string into the second record, rebinds the entry at +0x398, then refreshes the selected/matching entries from the two temporary strings and the container at +0x168.
 // @field Unknown +0x168 void* field_0x168
 // @field Unknown +0x170 void* field_0x170
@@ -4699,8 +4683,8 @@ void fn_004DCC80(void* self, const void* str) {
 
 // [0x004DCB90]
 namespace lift_004DCB90 {
-// @name Unknown::refreshSelectionFromString_004DCB90
-// @class Unknown
+// @name NMData::RigEventData::refreshSelectionFromString_004DCB90
+// @class NMData::RigEventData
 // @summary Validates the 28-byte record vector, assigns the argument string into the first record, rebuilds the derived entries, and updates the matching index and flag.
 // @field Unknown +0x168 void* field_0x168
 // @field Unknown +0x170 void* field_0x170
@@ -4834,8 +4818,8 @@ static inline void parse_int_004D0760(void* self, ptrdiff_t off, uint32_t key, u
     ext_0053F5F0(&lift_field<uint8_t>(self, off), &slot);
 }
 
-// @name Unknown::loadNamedTransformHeader_004D0760
-// @class Unknown
+// @name NMData::SceneData::loadNamedTransformHeader_004D0760
+// @class NMData::SceneData
 // @summary Resets the object, parses ints and bool flags from named items of a node, fills four std::string slots, and walks the node's record range to populate 0x54-byte records; clears or sets the validity flag at +0x8d.
 // @field Unknown +0x00 int32_t field_0x00
 // @field Unknown +0x04 int32_t field_0x04
@@ -5396,7 +5380,8 @@ extern void* __thiscall fn_004DC710(void* self, void* other) {
 
 // [0x004D3370]
 namespace lift_004D3370 {
-// @name sub_004D3370
+// @name NMData::TransitionEventData::initIndicatorNodes
+// @class NMData::TransitionEventData
 // @summary Initializes state from arg0, configures node visibility/flags and transforms, and creates/updates up to two child indicator nodes based on mode.
 // @field Self +0x00 void* field_0x00
 // @field Self +0x04 uint32_t field_0x04
@@ -5674,6 +5659,7 @@ extern void __thiscall ext_0067E820(float* self, const float* rhs);
 extern void (*mem_00925134)();
 
 // @name updateItemTransforms
+// @class NMData::RigEventData
 // @summary Updates transforms for each item in [+0x04, +0x08) and applies the first item's transform to +0x1A4 when +0x211 is zero.
 // @field Unknown +0x04 uint8_t** itemsBegin
 // @field Unknown +0x08 uint8_t** itemsEnd
@@ -5747,8 +5733,8 @@ void __thiscall sub_004D95C0(void* self) {
 
 // [0x004DA740]
 namespace lift_004DA740 {
-// @name Unknown::updateSimulation_004DA740
-// @class Unknown
+// @name NMData::RigEventData::updateSimulation_004DA740
+// @class NMData::RigEventData
 // @summary Updates transforms, hierarchy, state, desired pose, and child trees when the target object at +0x214 is present.
 // @field Unknown +0x211 uint8_t field_0x211
 // @field Unknown +0x214 uint32_t field_0x214
@@ -5794,8 +5780,8 @@ void __thiscall fn_004DA740(void* self, uint32_t arg1, uint32_t arg2, int arg3) 
 
 // [0x004DCE50]
 namespace lift_004DCE50 {
-// @name Unknown::buildNodeHierarchy_004DCE50
-// @class Unknown
+// @name NMData::RigEventData::buildNodeHierarchy_004DCE50
+// @class NMData::RigEventData
 // @summary Recursively clones a node hierarchy, binds transforms and optional attachment nodes from two source trees, and registers created nodes.
 // @field Unknown +0x1fa uint8_t field_0x1fa
 // @field Unknown +0x1fc uint8_t field_0x1fc
@@ -6086,8 +6072,8 @@ void __thiscall fn_004DCE50(void* self, void* arg0, void* arg1, void* arg2, void
 
 // [0x004DD7A0]
 namespace lift_004DD7A0 {
-// @name Unknown::cloneNodeHierarchy_004DD7A0
-// @class Unknown
+// @name NMData::RigEventData::cloneNodeHierarchy_004DD7A0
+// @class NMData::RigEventData
 // @summary Refreshes this object's cached transform block from a source record, then resolves an RTTI-checked attachment node, copies its transform, walks a sibling chain, and clones the node hierarchy into this object.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1A4 uint8_t field_0x1a4
@@ -6261,8 +6247,8 @@ extern void __thiscall ext_004DA2B0(void* self);
 extern void __cdecl ext_006A5C5C(void* p);
 extern void __thiscall ext_004DD7A0(void* newObj, void* owner, uint32_t arg1, uint32_t arg2);
 
-// @name Unknown::replaceOwnedAndClone_004DDA90
-// @class Unknown
+// @name NMData::RigEventData::replaceOwnedAndClone_004DDA90
+// @class NMData::RigEventData
 // @summary Allocates and initializes a 0x218-byte object, destroys and frees the previously owned object at +0x18c, stores the new one there, then clones the node hierarchy into it.
 // @field Unknown +0x18c void* ownedObject
 // @field Unknown +0x438 uint8_t flag

@@ -10,10 +10,37 @@
 // Recovered field layout for NMData::TaskManager:
 namespace lifted_layout {
 struct NMData_TaskManager_Fields {
-    // +0x8   void*                    field_0x08  (evidence: 0x0050B710)
-    // +0xC   unknown                  field_0x0C  (evidence: 0x0050B710, 0x0050DAC0)
-    // +0x10  unknown                  field_0x10  (evidence: 0x0050AC30)
-    // +0x20  unknown                  field_0x20  (evidence: 0x0050B710, 0x0050DAC0)
-    // +0x24  unknown                  field_0x24  (evidence: 0x0050AC30)
+    // +0x0   uint32_t                 vtable  (evidence: 0x00508A50, 0x0050D4B0)
+    // +0x4   uint8_t*                 begin  (evidence: 0x00509DE0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   Vec36                    entries  (evidence: 0x0050D5A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 entriesBegin  (evidence: 0x0050C7D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              field_0x04  (evidence: 0x00508950, 0x00508A50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0050D4B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x004BEB50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 field_0x04  (evidence: 0x0050C520) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint8_t*                 end  (evidence: 0x00509DE0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 entriesEnd  (evidence: 0x0050C7D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0050D4B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 field_0x08  (evidence: 0x0050C520) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x0050B710) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t*                 entriesCap  (evidence: 0x0050C7D0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   int32_t                  field_0x0C  (evidence: 0x00508800) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 field_0x0C  (evidence: 0x0050C520) // CONFLICT: multiple definitions at +0xC
+    // +0xC   unknown                  field_0x0C  (evidence: 0x0050B710, 0x0050DAC0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x0050D4B0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 limit  (evidence: 0x00509DE0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0050D4B0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t                  field_0x10  (evidence: 0x004BEB50, 0x0050D7C0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  unknown                  field_0x10  (evidence: 0x0050AC30) // CONFLICT: multiple definitions at +0x10
+    // +0x14  OwnedPointerRange        field_0x14  (evidence: 0x004BEB50) // CONFLICT: multiple definitions at +0x14
+    // +0x14  int32_t                  field_0x14  (evidence: 0x0050D4B0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0050D5A0, 0x0050D820) // CONFLICT: multiple definitions at +0x14
+    // +0x20  float                    field_0x20  (evidence: 0x00508950, 0x00508A50, 0x00508A50) // CONFLICT: multiple definitions at +0x20
+    // +0x20  unknown                  field_0x20  (evidence: 0x0050B710, 0x0050DAC0) // CONFLICT: multiple definitions at +0x20
+    // +0x24  OwnedPointerRange        field_0x24  (evidence: 0x004BEB50) // CONFLICT: multiple definitions at +0x24
+    // +0x24  float                    field_0x24  (evidence: 0x00508950, 0x00508A50) // CONFLICT: multiple definitions at +0x24
+    // +0x24  unknown                  field_0x24  (evidence: 0x0050AC30) // CONFLICT: multiple definitions at +0x24
+    // +0x28  void**                   vec_begin  (evidence: 0x0050D7C0)
+    // +0x2C  void**                   vec_end  (evidence: 0x0050D7C0)
 };
 } // namespace lifted_layout

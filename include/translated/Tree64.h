@@ -8,7 +8,8 @@
 // Recovered field layout for Tree64:
 namespace lifted_layout {
 struct Tree64_Fields {
-    // +0x4   void*                    head  (evidence: 0x00625FF0, 0x00626210)
+    // +0x4   void*                    head  (evidence: 0x00625FF0, 0x00626210) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    holder  (evidence: 0x00624F10) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 size  (evidence: 0x00625FF0)
 };
 } // namespace lifted_layout

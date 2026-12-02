@@ -10,9 +10,12 @@
 // Recovered field layout for CColorButton:
 namespace lifted_layout {
 struct CColorButton_Fields {
+    // +0x20  void*                    m_hWnd  (evidence: 0x0040F7D0)
     // +0x54  uint32_t                 field_0x54  (evidence: 0x0040FAE0)
     // +0x58  uint32_t                 field_0x58  (evidence: 0x0040FAE0)
-    // +0x5C  uint32_t                 field_0x5C  (evidence: 0x0040FAE0)
+    // +0x5C  uint32_t                 field_0x5C  (evidence: 0x0040FAE0) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x0040F5D0) // CONFLICT: multiple definitions at +0x5C
     // +0x60  uint32_t                 field_0x60  (evidence: 0x0040FAE0)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x0040F5D0)
 };
 } // namespace lifted_layout

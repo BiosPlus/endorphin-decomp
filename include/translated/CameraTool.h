@@ -10,24 +10,53 @@
 // Recovered field layout for CameraTool:
 namespace lifted_layout {
 struct CameraTool_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x0041B2F0, 0x00535610, 0x00540100, 0x00540110, 0x00545630, 0x00545B80, 0x005FF1C0)
-    // +0x4   uint8_t[64]              field_0x04  (evidence: 0x00543470, 0x00543D70)
-    // +0x34  float                    field_0x34  (evidence: 0x005433F0)
-    // +0x38  float                    field_0x38  (evidence: 0x005433F0)
-    // +0x3C  float                    field_0x3c  (evidence: 0x005433F0)
-    // +0x40  float                    field_0x40  (evidence: 0x005433F0)
+    // +0x0   void*                    vtable  (evidence: 0x0041B2F0, 0x00535610, 0x00540100, 0x00540110, 0x00545630, 0x00545B80, 0x00547D10, 0x005FF1C0)
+    // +0x4   void*                    embedded_obj  (evidence: 0x005D0460) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t[64]              field_0x04  (evidence: 0x00543470, 0x00543D70) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x005CFF60) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void*                    slotTable  (evidence: 0x005417E0, 0x00541890, 0x00541940, 0x005419F0)
+    // +0x24  uint8_t*                 flagPtr  (evidence: 0x00548FC0)
+    // +0x28  uint8_t*                 field_0x28  (evidence: 0x00547D70, 0x00547DC0)
+    // +0x34  float                    field_0x34  (evidence: 0x005433F0, 0x00543C00)
+    // +0x38  float                    field_0x38  (evidence: 0x005433F0, 0x00543C00)
+    // +0x3C  float                    field_0x3c  (evidence: 0x005433F0, 0x00543C00)
+    // +0x40  float                    field_0x40  (evidence: 0x005433F0, 0x00543C00)
     // +0x44  uint8_t[64]              field_0x44  (evidence: 0x00543470)
+    // +0x68  float                    field_0x68  (evidence: 0x00547DC0)
+    // +0x6C  float                    field_0x6c  (evidence: 0x00547D70)
+    // +0x70  float                    field_0x70  (evidence: 0x00547D10)
     // +0x74  float                    field_0x74  (evidence: 0x005433F0)
     // +0x78  float                    field_0x78  (evidence: 0x005433F0)
     // +0x7C  float                    field_0x7c  (evidence: 0x005433F0)
-    // +0x80  float                    field_0x80  (evidence: 0x005433F0)
-    // +0x84  void*                    field_0x84  (evidence: 0x00543930, 0x00543D70)
-    // +0x88  void*                    field_0x88  (evidence: 0x005433F0, 0x00543470, 0x00543930)
-    // +0x98  void*                    field_0x98  (evidence: 0x00543D70)
+    // +0x80  float                    field_0x80  (evidence: 0x005433F0, 0x00548FC0)
+    // +0x84  uint8_t child_flag_at_0x04 (child+0x04)  (evidence: 0x00543C00) // CONFLICT: multiple definitions at +0x84
+    // +0x84  uint32_t child_count_at_0xf8 (child+0xf8)  (evidence: 0x00543C00) // CONFLICT: multiple definitions at +0x84
+    // +0x84  void*                    child  (evidence: 0x00543C00) // CONFLICT: multiple definitions at +0x84
+    // +0x84  uint32_t child_table_at_0x08 (child+0x08, indexed by count*15)  (evidence: 0x00543C00) // CONFLICT: multiple definitions at +0x84
+    // +0x84  float                    field_0x84  (evidence: 0x00548FC0) // CONFLICT: multiple definitions at +0x84
+    // +0x84  void*                    field_0x84  (evidence: 0x00543930, 0x00543D70) // CONFLICT: multiple definitions at +0x84
+    // +0x88  float                    field_0x88  (evidence: 0x00548FC0) // CONFLICT: multiple definitions at +0x88
+    // +0x88  void*                    field_0x88  (evidence: 0x005433F0, 0x00543470, 0x00543930) // CONFLICT: multiple definitions at +0x88
+    // +0x98  Unknown                  field_0x98  (evidence: 0x00540130) // CONFLICT: multiple definitions at +0x98
+    // +0x98  void*                    field_0x98  (evidence: 0x00543D70) // CONFLICT: multiple definitions at +0x98
+    // +0xA0  void*                    field_0xA0  (evidence: 0x00548FC0) // CONFLICT: multiple definitions at +0xA0
+    // +0xA0  void*                    field_0xa0  (evidence: 0x00547D10, 0x00547D70, 0x00547DC0) // CONFLICT: multiple definitions at +0xA0
     // +0xB4  float                    field_0xb4  (evidence: 0x00543930, 0x00543C60)
     // +0xB8  float                    field_0xb8  (evidence: 0x00543930, 0x00543C60)
     // +0xBC  float                    field_0xbc  (evidence: 0x00543930, 0x00543C60)
     // +0xC0  float                    field_0xc0  (evidence: 0x00543C60)
     // +0xC4  uint8_t                  field_0xc4  (evidence: 0x00543C60, 0x00543D70)
+    // +0xF8  uint32_t                 slotIndex  (evidence: 0x005417E0, 0x00541890, 0x00541940, 0x005419F0)
+    // +0x10C void*                    cursorContainer  (evidence: 0x005419F0)
+    // +0x110 void*                    listSentinelPtr  (evidence: 0x005417E0, 0x00541890, 0x00541940, 0x005419F0)
+    // +0x13D uint8_t                  useListFlag  (evidence: 0x005417E0, 0x00541890, 0x00541940, 0x005419F0)
+    // +0x154 void*                    field_0x154  (evidence: 0x005D0350)
+    // +0x1F1 uint8_t                  disabled_flag  (evidence: 0x005D0460) // CONFLICT: multiple definitions at +0x1F1
+    // +0x1F1 uint8_t                  field_0x1F1  (evidence: 0x005D0350) // CONFLICT: multiple definitions at +0x1F1
+    // +0x1F4 float                    field_0x1F4  (evidence: 0x005CFF60, 0x005D0350)
+    // +0x274 float                    field_0x274  (evidence: 0x005CFF60)
+    // +0x278 float                    field_0x278  (evidence: 0x005CFF60)
+    // +0x27C float                    field_0x27C  (evidence: 0x005CFF60)
+    // +0x280 float                    field_0x280  (evidence: 0x005CFF60)
 };
 } // namespace lifted_layout

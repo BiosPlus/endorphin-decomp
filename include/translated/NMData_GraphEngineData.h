@@ -10,7 +10,10 @@
 // Recovered field layout for NMData::GraphEngineData:
 namespace lifted_layout {
 struct NMData_GraphEngineData_Fields {
-    // +0x8   void*                    field_0x08  (evidence: 0x004B48E0, 0x004B5940)
+    // +0x0   uint32_t field_0x00 (vtable pointer; overwritten to 0x0093BF24 by callee 0x0065F440)  (evidence: 0x004B5610)
+    // +0x4   uint32_t field_0x04 (vtable pointer, 0x009432F0)  (evidence: 0x004B5610)
+    // +0x8   uint8_t field_0x08[] (Vector sub-object, passed as this to Vector_destroyAndReset)  (evidence: 0x004B5610) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x004B48E0, 0x004B5940) // CONFLICT: multiple definitions at +0x8
     // +0xC   void*                    field_0x0c  (evidence: 0x004B5940)
 };
 } // namespace lifted_layout

@@ -11,7 +11,8 @@
 namespace lifted_layout {
 struct EffectorSkeletal_Fields {
     // +0x0   void*                    field_0x00  (evidence: 0x00630D00)
-    // +0x4   void*                    field_0x04  (evidence: 0x00630810)
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x005DFBC0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00630810) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00630BD0, 0x00630EA0, 0x00630F60) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x00630A70, 0x00630B20, 0x00630F80) // CONFLICT: multiple definitions at +0x8
     // +0xC   void*                    field_0x0C  (evidence: 0x00630A70, 0x00630B20, 0x00630BD0, 0x00630EA0, 0x00630F80)

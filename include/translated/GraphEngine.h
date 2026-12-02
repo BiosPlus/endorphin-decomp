@@ -10,6 +10,22 @@
 // Recovered field layout for GraphEngine:
 namespace lifted_layout {
 struct GraphEngine_Fields {
-    // +0x60  void* field_0x60 (accessed as +0x58 from +0x8 subobject)  (evidence: 0x00491270)
+    // +0x4   void*                    arg0  (evidence: 0x004911B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 begin  (evidence: 0x00491B60) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 end  (evidence: 0x00491B60)
+    // +0xC   uint32_t                 capEnd  (evidence: 0x00491B60) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x004911B0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x004911B0)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x004911B0)
+    // +0x18  uint8_t                  sub_obj_0x18  (evidence: 0x004911B0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t[16]              vec_0x18  (evidence: 0x00492210) // CONFLICT: multiple definitions at +0x18
+    // +0x40  uint32_t                 field_0x40  (evidence: 0x00492210)
+    // +0x44  uint32_t                 field_0x44  (evidence: 0x00492210)
+    // +0x48  uint8_t                  field_0x48  (evidence: 0x00492210)
+    // +0x50  double                   field_0x50  (evidence: 0x00492210)
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x00492210) // CONFLICT: multiple definitions at +0x60
+    // +0x60  void* field_0x60 (accessed as +0x58 from +0x8 subobject)  (evidence: 0x00491270) // CONFLICT: multiple definitions at +0x60
+    // +0x74  float                    field_0x74  (evidence: 0x004911B0)
+    // +0x78  float                    field_0x78  (evidence: 0x004911B0)
 };
 } // namespace lifted_layout

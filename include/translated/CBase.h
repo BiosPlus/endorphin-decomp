@@ -8,7 +8,25 @@
 // Recovered field layout for CBase:
 namespace lifted_layout {
 struct CBase_Fields {
+    // +0x0   u32                      field_0x00  (evidence: 0x004584C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x004584C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x00430260) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x004584C0)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x004584C0)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x004584C0)
     // +0x20  HMODULE                  hModule  (evidence: 0x004474D0)
+    // +0x54  void*                    field_0x54  (evidence: 0x004584C0)
+    // +0x60  int32_t                  field_0x60  (evidence: 0x00430260)
+    // +0x74  DWORD                    field_0x74  (evidence: 0x004584C0)
+    // +0x98  int32_t                  field_0x98  (evidence: 0x004584C0)
+    // +0xF4  uint8_t                  field_0xf4  (evidence: 0x00430260) // CONFLICT: multiple definitions at +0xF4
+    // +0xF4  int field_0xF4 (read indirectly via callees; not accessed directly here)  (evidence: 0x004584C0) // CONFLICT: multiple definitions at +0xF4
+    // +0x100 void*                    field_0x100  (evidence: 0x00430260)
+    // +0x120 DWORD                    field_0x120  (evidence: 0x004584C0)
+    // +0x128 BYTE                     field_0x128  (evidence: 0x004584C0)
+    // +0x12C u8                       field_0x12c  (evidence: 0x004584C0)
+    // +0x13C std::string              field_0x13c  (evidence: 0x004584C0)
+    // +0x26C int32_t                  field_0x26C  (evidence: 0x00430260)
     // +0x2D0 void*                    field_0x2D0  (evidence: 0x00430260, 0x00433FF0, 0x00441C10, 0x00443700, 0x0044B100, 0x0044B110, 0x0044B120, 0x0044B130, 0x0044B140, 0x0044B150, 0x0044B160, 0x0044B170, 0x0044B180, 0x0044B190, 0x0044B1A0, 0x0044B1B0, 0x0044B1C0, 0x0044B1D0, 0x004584C0, 0x0045E4A0)
 };
 } // namespace lifted_layout

@@ -8,7 +8,7 @@ extern "C" uintptr_t mem_00924FDC;
 extern "C" void __fastcall ext_00515B70(void* self);
 
 // [0x004F1210] sub_004F1210 (30 bytes)
-// @name sub_004F1210
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_004F0B10 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_004F1210(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -20,7 +20,7 @@ extern "C" void* __fastcall fn_004F1210(void* self, int edx_unused, unsigned int
 }
 
 // [0x004F4E00] sub_004F4E00 (10 bytes)
-// @name sub_004F4E00
+// @name setField_0x30
 // @summary Setter storing float argument into field at offset +0x30.
 extern "C" void __fastcall fn_004F4E00(void* self, int edx_unused, float value) {
     (void)edx_unused;
@@ -28,7 +28,7 @@ extern "C" void __fastcall fn_004F4E00(void* self, int edx_unused, float value) 
 }
 
 // [0x004F4E10] sub_004F4E10 (10 bytes)
-// @name sub_004F4E10
+// @name setField_0x34
 // @summary Setter storing float argument into field at offset +0x34.
 extern "C" void __fastcall fn_004F4E10(void* self, int edx_unused, float value) {
     (void)edx_unused;
@@ -36,7 +36,7 @@ extern "C" void __fastcall fn_004F4E10(void* self, int edx_unused, float value) 
 }
 
 // [0x004F4E20] sub_004F4E20 (10 bytes)
-// @name sub_004F4E20
+// @name setField_0x38
 // @summary Setter storing float argument into field at offset +0x38.
 extern "C" void __fastcall fn_004F4E20(void* self, int edx_unused, float value) {
     (void)edx_unused;
@@ -44,21 +44,22 @@ extern "C" void __fastcall fn_004F4E20(void* self, int edx_unused, float value) 
 }
 
 // [0x004F9820] sub_004F9820 (7 bytes)
-// @name sub_004F9820
+// @name VMCSMode::initVtable
+// @class VMCSMode
 // @summary Stores address of mem_0094C1E4 into field at offset +0x0.
 extern "C" void __fastcall fn_004F9820(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0094C1E4;
 }
 
 // [0x004FDA90] sub_004FDA90 (8 bytes)
-// @name sub_004FDA90
+// @name thisAdjustor_0x44_compareAfterVirtualStep_0050F0B0
 // @summary This-adjustor thunk: adjusts `this` by +0x44 and tail-calls sub_0050F0B0.
 extern "C" void __fastcall fn_004FDA90(void* self) {
     ext_0050F0B0(static_cast<char*>(self) + 0x44);
 }
 
 // [0x004FDD60] sub_004FDD60 (9 bytes)
-// @name sub_004FDD60
+// @name thisAdjustor_0xC_mem_00924FDC
 // @summary This-adjustor thunk: adjusts `this` by +0xC and forwards through mem_00924FDC.
 extern "C" void __fastcall fn_004FDD60(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -67,7 +68,7 @@ extern "C" void __fastcall fn_004FDD60(void* self) {
 }
 
 // [0x004FFF60] sub_004FFF60 (11 bytes)
-// @name sub_004FFF60
+// @name forwardMember_0x13C
 // @summary Member forwarding thunk: loads subobject pointer at +0x13C and tail-calls sub_00515B70.
 extern "C" void __fastcall fn_004FFF60(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x13C);
@@ -76,8 +77,7 @@ extern "C" void __fastcall fn_004FFF60(void* self) {
 
 // [0x004FDC80] sub_004FDC80 (21 bytes)
 namespace lift_004FDC80 {
-// @name Unknown::ForwardFloatToSubobjectSlot1
-// @class Unknown
+// @name ForwardFloatToSubobjectSlot1
 // @summary Loads the object pointer at this+0x48 and invokes its vtable slot 1 (thiscall, ecx=object) with the float argument.
 // @field Unknown +0x48 void* field_0x48
 void fn_004FDC80(void* self, float value) {
@@ -93,6 +93,7 @@ namespace lift_004F4D20 {
 extern int mem_0094CC14;
 
 // @name initVtableAndStoreTwoArgs
+// @class VMCSModes::RuntimeEngineNotLoadedMode
 // @summary __thiscall initializer: stores vtable pointer at +0x00, then the two stack arguments at +0x04 and +0x08 (callee cleans 8 bytes).
 // @field <Unknown> +0x00 <DWORD> vtable
 // @field <Unknown> +0x04 <DWORD> field_0x04
@@ -109,7 +110,7 @@ namespace lift_004F9800 {
 extern int mem_0094DDEC;
 
 // @name initVtableAndStoreTwoArgsAlt
-// @class Unknown
+// @class VMCSModes::DefaultImplementation
 // @summary __thiscall initializer: stores the two stack arguments at +0x04 and +0x08, then sets the vtable pointer at +0x00 to mem_0094DDEC (callee cleans 8 bytes).
 // @field Unknown +0x00 DWORD vtable
 // @field Unknown +0x04 DWORD field_0x04
@@ -123,8 +124,7 @@ void fn_004F9800(void* self, DWORD arg1, DWORD arg2) {
 
 // [0x004F9950] sub_004F9950 (29 bytes)
 namespace lift_004F9950 {
-// @name Unknown::copyVec3WithZeroW_004F9950
-// @class Unknown
+// @name copyVec3WithZeroW_004F9950
 // @summary Copies three floats from self+0x30..0x38 to out[0..2] and sets out[3] = 0.0f (Vec3 -> Vec4 with w = 0).
 // @field Unknown +0x30 float field_0x30
 // @field Unknown +0x34 float field_0x34
@@ -140,7 +140,6 @@ void fn_004F9950(void* self, float* out) {
 // [0x004FD800] sub_004FD800 (6 bytes)
 namespace lift_004FD800 {
 // @name WriteZeroThroughPtrField
-// @class Unknown
 // @summary Loads the pointer stored at self+0x00 and writes a zero byte to the location it points to.
 // @field Unknown +0x00 uint8_t* field_0x00
 void fn_004FD800(void* self) {

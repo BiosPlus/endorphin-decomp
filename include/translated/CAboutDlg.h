@@ -11,9 +11,14 @@
 namespace lifted_layout {
 struct CAboutDlg_Fields {
     // +0x20  void*                    hwnd  (evidence: 0x00464E30)
-    // +0x11C uint8_t                  field_0x11c  (evidence: 0x00464E30)
-    // +0x170 uint8_t                  field_0x170  (evidence: 0x00464E30)
-    // +0x1C4 uint8_t                  field_0x1c4  (evidence: 0x00464E30)
-    // +0x218 uint8_t                  field_0x218  (evidence: 0x00464E30)
+    // +0x114 uint32_t                 field_0x114  (evidence: 0x00464CC0)
+    // +0x11C void*                    field_0x11C  (evidence: 0x00464CC0) // CONFLICT: multiple definitions at +0x11C
+    // +0x11C uint8_t                  field_0x11c  (evidence: 0x00464E30) // CONFLICT: multiple definitions at +0x11C
+    // +0x170 uint8_t                  field_0x170  (evidence: 0x00464E30) // CONFLICT: multiple definitions at +0x170
+    // +0x170 void*                    field_0x170  (evidence: 0x00464CC0) // CONFLICT: multiple definitions at +0x170
+    // +0x1C4 void*                    field_0x1C4  (evidence: 0x00464CC0) // CONFLICT: multiple definitions at +0x1C4
+    // +0x1C4 uint8_t                  field_0x1c4  (evidence: 0x00464E30) // CONFLICT: multiple definitions at +0x1C4
+    // +0x218 uint8_t                  field_0x218  (evidence: 0x00464E30) // CONFLICT: multiple definitions at +0x218
+    // +0x218 void*                    field_0x218  (evidence: 0x00464CC0) // CONFLICT: multiple definitions at +0x218
 };
 } // namespace lifted_layout

@@ -6,7 +6,7 @@
 #include <cstring>
 
 // [0x0086086B] sub_0086086B (5 bytes)
-// @name sub_0086086B
+// @name nopAddEaxZero
 // @summary No-op: "add eax, 0" (eax unchanged; only flags are touched)
 void fn_0086086B(void) {
     // add eax, 0x0 (05 00 00 00 00) leaves eax unchanged. Its only effect is
@@ -14,7 +14,7 @@ void fn_0086086B(void) {
 }
 
 // [0x0086F15B] sub_0086F15B (5 bytes)
-// @name sub_0086F15B
+// @name nopAddEaxZero
 // @summary No-op: `add eax, 0` (opcode 05 with imm32 0), which leaves eax unchanged; only flags are touched.
 void fn_0086F15B(void) {
     // Single instruction `add eax, 0x0` (05 00 00 00 00). Adding zero to eax
@@ -23,7 +23,7 @@ void fn_0086F15B(void) {
 }
 
 // [0x00860E8B] sub_00860E8B (5 bytes)
-// @name sub_00860E8B
+// @name nopAddEaxZero
 // @summary No-op: "add eax, 0" (eax unchanged; only flags are touched)
 void fn_00860E8B(void) {
     // add eax, 0x0 (05 00 00 00 00) leaves eax unchanged. Its only effect is
@@ -31,35 +31,35 @@ void fn_00860E8B(void) {
 }
 
 // [0x008607F4] sub_008607F4 (12 bytes)
-// @name sub_008607F4
+// @name noop
 // @summary No-op stub (add eax, 0).
 void fn_008607F4(void) {
     // No-op stub (add eax, 0x0).
 }
 
 // [0x008609F4] sub_008609F4 (12 bytes)
-// @name sub_008609F4
+// @name noop
 // @summary No-op stub (add eax, 0).
 void fn_008609F4(void) {
     // No-op stub (add eax, 0x0).
 }
 
 // [0x008683E4] sub_008683E4 (12 bytes)
-// @name sub_008683E4
+// @name noop
 // @summary No-op stub (add eax, 0).
 void fn_008683E4(void) {
     // No-op stub (add eax, 0x0).
 }
 
 // [0x0086C014] sub_0086C014 (12 bytes)
-// @name sub_0086C014
+// @name noop
 // @summary No-op stub (add eax, 0).
 void fn_0086C014(void) {
     // No-op stub (add eax, 0x0).
 }
 
 // [0x0086CA64] sub_0086CA64 (12 bytes)
-// @name sub_0086CA64
+// @name noop
 // @summary No-op stub (add eax, 0).
 void fn_0086CA64(void) {
     // No-op stub (add eax, 0x0).
@@ -179,7 +179,7 @@ void fn_00869380(void* self) {
 
 // [0x0086EFD0] sub_0086EFD0 (48 bytes)
 namespace lift_0086EFD0 {
-// @name SetFiveSlotsInvalidAndClearTopBits
+// @name noopAddEaxZero
 // @summary Fills five 32-bit slots with 0xFFFFFFFF, then clears bits 30..31 of slot 0.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -297,8 +297,7 @@ void fn_0086F160(const DWORD* a, const DWORD* b, DWORD* out) {
 
 // [0x0086B180] sub_0086B180 (63 bytes)
 namespace lift_0086B180 {
-// @name Unknown::ShiftLeft5DwordsCarryBit29
-// @class Unknown
+// @name ShiftLeft5DwordsCarryBit29
 // @summary Shifts a 5-DWORD value at self left by one bit (word 4 is LSB end, word 0 is MSB end), feeding bit 29 of word 0 into word 4, then clears bits 30-31 of word 0.
 // @field Unknown +0x00 DWORD field_0x00
 // @field Unknown +0x04 DWORD field_0x04
@@ -476,7 +475,7 @@ int fn_00869330(const unsigned char* s1, const unsigned char* s2, unsigned int n
 
 // [0x00869F90]
 namespace lift_00869F90 {
-// @name sub_00869F90
+// @name subtractWithBorrow
 // @summary Word-wise subtract-with-borrow over a uint32 array; returns final borrow flag (0/1). Returns 0 when count == 0.
 
 uint32_t sub_00869F90(uint32_t* dst, const uint32_t* src1, const uint32_t* src2, uint32_t count) {
@@ -1132,7 +1131,6 @@ extern uint32_t ext_0085C170(uint32_t key);
 extern uint32_t ext_0085C130(uint32_t value);
 
 // @name ComputeRecordSize
-// @class Unknown
 // @summary Returns ext_0085C170(low 28 bits of the first dword) plus a tail term; when the tail dword at +0x0C is -1 the result is that base plus 3, otherwise it is base + ext_0085C130(tail) + tail.
 // @field Unknown +0x00 uint32_t header_word
 // @field Unknown +0x0C int32_t tail_value
@@ -1515,7 +1513,7 @@ void fn_008602A0(const uint8_t* mode_ptr, int32_t* out_quotient, int32_t* out_di
 
 // [0x00864B80] sub_00864B80 (144 bytes)
 namespace lift_00864B80 {
-// @name sub_00864B80
+// @name chunkedRangeDispatch
 // @summary Auto-lifted identical-shape clone of 0x00864AF0 (chunkedRangeDispatch).
 namespace lift_00864AF0 {
 extern int32_t ext_00864790(uint32_t, uint32_t, uint32_t, uint32_t,
@@ -1682,7 +1680,7 @@ static inline uint32_t addr_of(const void* p) {
 }
 
 // @name StreamState::initFromSource
-// @class Unknown
+// @class StreamState
 // @summary Fills a stream-state record from a source stream: clones the handle, reads a tagged int and a varint, seeks if the flag bit is clear, and returns the GetField08 delta from entry.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -3224,6 +3222,7 @@ void fn_0086EA60(const void* x, const void* curve, void* out) {
 // [0x00869FE0]
 namespace lift_00869FE0 {
 // @name bigint_mul
+// @class BitStreamCtx
 // @summary Multiplies two n-limb unsigned 32-bit big integers into a 2n-limb result.
 
 void sub_00869FE0(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t n) {
@@ -3853,8 +3852,7 @@ extern int mem_00924210;
 
 using LocalFreeFn = void*(__stdcall*)(void* hMem);
 
-// @name Unknown::initHardlockAndSync_00867CA0
-// @class Unknown
+// @name initHardlockAndSync_00867CA0
 // @summary Initializes Hardlock network, exchanges 0x100-byte session blocks with fn_008681F0 (retry loops), copies the block back, frees it and stores accumulated fields at +0x22/+0x38.
 // @field Unknown +0x18 uint16_t field_0x18
 // @field Unknown +0x1A uint16_t field_0x1A
@@ -6132,6 +6130,7 @@ extern void __cdecl ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, ui
 extern void __cdecl ext_0084D8E8(void* ptr);
 
 // @name big_uint_powmod
+// @class BitStreamCtx
 // @summary Computes modular exponentiation (a^e mod m) for n-limb unsigned 32-bit big integers using 2-bit windowed exponentiation.
 void __cdecl sub_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n) {
     uint32_t* acc = static_cast<uint32_t*>(ext_0081CEBA(0x104));
@@ -10453,7 +10452,7 @@ extern uint8_t mem_00BC93A0[];
 extern uint8_t mem_00BC8FA0[];
 extern uint8_t mem_00BC8DA0[];
 
-// @name fn_00865C80
+// @name dispatchNetworkCryptoCommand
 // @summary Dispatches and processes network/crypto command operations on a session context.
 // @field SessionCtx +0x12 uint8_t* data_ptr
 // @field SessionCtx +0x16 uint16_t data_len_blocks

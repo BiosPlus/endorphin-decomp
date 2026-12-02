@@ -10,10 +10,19 @@
 // Recovered field layout for NMData::EffectorWithMemoryData:
 namespace lifted_layout {
 struct NMData_EffectorWithMemoryData_Fields {
-    // +0x4   std::string              field_0x04  (evidence: 0x0060BC20, 0x0060C2C0)
+    // +0x0   uint32_t                 vtable  (evidence: 0x00607E70)
+    // +0x4   uint32_t                 begin  (evidence: 0x00697730, 0x006977E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              field_0x04  (evidence: 0x0060BC20, 0x0060C2C0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 end  (evidence: 0x00697730, 0x006977E0)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x006977E0)
+    // +0x10  uint32_t                 selfPtr  (evidence: 0x00697730, 0x006977E0)
+    // +0x14  uint32_t                 cursorStart  (evidence: 0x00697730, 0x006977E0)
+    // +0x18  float                    sum  (evidence: 0x00697730)
     // +0x5C  float                    field_0x5c  (evidence: 0x0060C910, 0x0060D3E0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  float                    m_integralGradient  (evidence: 0x0060BF00, 0x0060CE80) // CONFLICT: multiple definitions at +0x5C
+    // +0x60  float                    field_0x60  (evidence: 0x00607E70) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint32_t                 field_0x60  (evidence: 0x0060C910, 0x0060D3E0) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint32_t                 m_memorySpan  (evidence: 0x0060BF00, 0x0060CE80) // CONFLICT: multiple definitions at +0x60
+    // +0x6C  uint8_t                  field_0x6c  (evidence: 0x00607E70)
 };
 } // namespace lifted_layout

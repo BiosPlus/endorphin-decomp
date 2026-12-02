@@ -83,7 +83,7 @@ void fn_007E5280(float* out, uint32_t n) {
 // [0x007E4870]
 namespace lift_007E4870 {
 // @name TransformVector3ByMatrixColumns
-// @class Unknown
+// @class Cylinder
 // @summary Multiplies a 3-float input vector by the 3x3 part of a 4-float-row matrix (row-vector convention) and writes a 3-float result; original is __thiscall with callee-cleanup of 8 bytes (two pointer args).
 // @field Unknown +0x00 float field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -120,7 +120,8 @@ void TransformVector3ByMatrixColumns(const void* self, const float* in, float* o
 
 // [0x007E80E0] sub_007E80E0 (103 bytes)
 namespace lift_007E80E0 {
-// @name CopyFloat16
+// @name reciprocalOrZero_007EC6E0
+// @class Vec3
 // @summary Copies 16 consecutive 32-bit floats (64 bytes) from src to dst and returns dst.
 void fn_007E80E0(float* dst, const float* src) {
     for (int i = 0; i < 16; ++i) {
@@ -465,6 +466,7 @@ void sub_007E6580(const float* dir, const float* origin, float** outPtr, const f
 // [0x007E7FD0]
 namespace lift_007E7FD0 {
 // @name projectOntoSegment
+// @class Triangle
 // @summary Projects a point onto a line segment, clamping to endpoints and returning whether it fell strictly inside.
 // @field Vec3 +0x00 float x
 // @field Vec3 +0x04 float y
@@ -660,7 +662,7 @@ extern uint32_t mem_0093C1A8;
 extern uint32_t mem_0099D148;
 extern double mem_00958CC8;
 
-// @name sub_007E6300
+// @name computeAxisPairBounds
 // @summary Compute min/max bounds across 3 axis pairs using bitmask and quadratic threshold checks
 void sub_007E6300(void* arg0, float* arg1, float* arg2, int32_t arg3, float* arg4, float* arg5) {
     *(uint32_t*)arg4 = mem_0093C1A8;
@@ -828,7 +830,7 @@ extern int fn_007E3FF0(
 
 // [0x007EF6F0]
 namespace lift_007EF6F0 {
-// @name sub_007EF6F0
+// @name intersectSegmentHalfSpace
 // @summary Tests segment intersection against a half-space plane defined by a 3x4 transform and outputs hit point, normal, and signed distance
 
 extern uint32_t ext_007C7000(uint32_t arg0);
@@ -906,8 +908,7 @@ static inline T& field_ref(void* base, std::size_t off) {
     return *reinterpret_cast<T*>(static_cast<std::uint8_t*>(base) + off);
 }
 
-// @name Unknown::updateIndexedTables_007EFF60
-// @class Unknown
+// @name updateIndexedTables_007EFF60
 // @summary Fans out per-index values from three side tables (via this+0x1fc, this+0x19c, this+0x228) into a set of this's accumulator and copy fields.
 // @field Unknown +0x004 uint32_t field_0x004
 // @field Unknown +0x008 uint32_t field_0x008
@@ -1590,8 +1591,7 @@ extern int mem_0099EC8C;   // float 0x00800000 (FLT_MIN guard for reciprocal)
 extern int mem_0099ECC8;   // double 0.9999999999
 extern int mem_0099ECC0;   // double threshold (qword at 0x0099ECC0)
 
-// @name Unknown::clipCenterRayPairAndEmit_007ECDF0
-// @class Unknown
+// @name clipCenterRayPairAndEmit_007ECDF0
 // @summary Clips six offset rays (center +0x30 +/- A*t, B*t, D*u) against slabs via ext_007FB860/ext_007ECCD0; if none emitted, emits one center-based endpoint chosen by |D.z|^2 thresholds.
 // @field Unknown +0x30 float field_0x30
 // @field Unknown +0x34 float field_0x34
@@ -1686,8 +1686,7 @@ extern void ext_007E4770(void* self);
 extern void ext_007ECDF0(void* eax, void* ecx, void* esi, float** outCursor, float t, float u, void* D);
 extern int mem_0099ECA0;   // qword double threshold (read as double at 0x0099ECA0)
 
-// @name Unknown::buildPerpBasisAndClip_007ED130
-// @class Unknown
+// @name buildPerpBasisAndClip_007ED130
 // @summary Builds a 2D perpendicular basis from this XY (fallback (0,1,0)/(1,0,0) when |XY|^2 <= threshold), writes G = field_0x38 - |Z|*a5 - |W.z|*a4 to *outP, and if a3 > G clips via ext_007ECDF0 and returns true.
 // @field Unknown +0x20 float field_0x20
 // @field Unknown +0x24 float field_0x24
@@ -1755,7 +1754,7 @@ extern float ext_007EC6E0(float x);
 extern int mem_0094CE80;   // .rdata u32 0x358637BD (~1e-6f)
 extern int mem_0099EC8C;   // .rdata u32 0x00800000 (FLT_MIN)
 
-// @name Unknown::raySphereClosestHit_007EF3A0
+// @name raySphereClosestHit_007EF3A0
 // @summary Ray/sphere test along segment B->C against a sphere centred at Q+0x30 (radius from readFloatAt10); writes hit data to O and returns 1 on hit, 0 otherwise.
 // @field Unknown +0x04 float field_0x04 (O[1]: hit x, or B.x when inside sphere)
 // @field Unknown +0x08 float field_0x08 (O[2]: hit y, or B.y when inside sphere)
@@ -1866,6 +1865,7 @@ extern uint32_t mem_0099EC98;
 extern uint32_t mem_0099EC90;
 
 // @name intersectRayCylinderZ
+// @class OrientedBoxClip
 // @summary Clips a ray interval [tMin, tMax] against a Z-aligned finite cylinder.
 extern uint8_t fn_007E8FC0(
     const float* origin,
@@ -1977,7 +1977,7 @@ extern uint8_t ext_007E8FC0(const float* origin, const float* dir, float* tMin, 
 
 // @name clipCylinderSegmentToPool
 // @summary Clips a ray against a Z-aligned cylinder and, on hit, writes the two clipped endpoints into a bump-allocated vec3 pool.
-// @class none
+// @class OrientedBoxClip
 extern uint8_t fn_007E4A30(const float* origin, const float* dir, uint8_t** poolCursor, float radius, float halfHeight, float tStart, float scale)
 {
     float tMin = tStart;
@@ -2039,7 +2039,6 @@ namespace lift_007E9320 {
 extern uint8_t ext_007E8FC0(const float* origin, const float* dir, float* tMin, float* tMax, float radius, float halfHeight, float scale);
 
 // @name clipCylinderSegmentPairToPool
-// @class none
 // @summary Clips a ray against a Z-aligned cylinder and writes up to two hit points (origin + dir*t) into a bump-allocated vec3 pool.
 extern void fn_007E9320(const float* origin, const float* dir, uint8_t** poolCursor, float radius, float halfHeight, float tEnd, float tStart, float scale)
 {
@@ -2087,8 +2086,7 @@ extern int mem_0099D158;
 extern int mem_0094CE80;
 extern int mem_0092A280;
 
-// @name Unknown::clipPerpBasisRecords_007ED290
-// @class Unknown
+// @name clipPerpBasisRecords_007ED290
 // @summary Builds a perpendicular basis from two object pointers, clips it against a plane test, and appends transformed 40-byte records (points plus flags) to the output buffer.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -2202,7 +2200,7 @@ extern uint8_t fn_007ED290(void* self, void* dst)
 
 // [0x007E1350]
 namespace lift_007E1350 {
-// @name sub_007E1350
+// @name computeOrientedSegmentContacts
 // @summary Computes oriented segment contacts between two objects and appends them to the output buffer.
 
 extern uint32_t ext_007C6F70(uint32_t arg0);
@@ -3172,6 +3170,7 @@ void sub_007E6B80(const void* arg0, float** out_pts, float /*unused_arg2*/, cons
 // [0x007E4B60]
 namespace lift_007E4B60 {
 // @name clipBoxEdgesToPlane
+// @class OrientedBoxClip
 // @summary Clips box edges against a plane and appends intersection points to an output buffer
 // @field arg3 +0x0c float* planeNormal
 
@@ -5494,8 +5493,7 @@ extern double mem_0099D158;
 extern uint32_t mem_0094CE80;
 extern double mem_0092A280;
 
-// @name Unknown::intersectBoxCylinderContacts_007EEDB0
-// @class Unknown
+// @name intersectBoxCylinderContacts_007EEDB0
 // @summary Runs box-cylinder SAT intersection, classifies the contact normal, and appends transformed 40-byte contact records to the output buffer.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -6668,8 +6666,7 @@ extern uint8_t ext_007EA220(
 
 extern double mem_0092A280;
 
-// @name Unknown::intersectCylinderBoxContacts_007EC400
-// @class Unknown
+// @name intersectCylinderBoxContacts_007EC400
 // @summary Runs cylinder-box SAT intersection, transforms the contact normal and qualifying contact points, and appends 40-byte contact records.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04

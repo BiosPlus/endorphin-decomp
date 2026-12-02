@@ -8,7 +8,11 @@
 // Recovered field layout for ObjectWithChild:
 namespace lifted_layout {
 struct ObjectWithChild_Fields {
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x004948C0)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x004948C0)
     // +0x154 int32_t                  field_0x154  (evidence: 0x005AA830)
     // +0x190 void*                    field_0x190  (evidence: 0x005AA830, 0x005ABBE0)
+    // +0x414 void*                    field_0x414  (evidence: 0x00565F00)
+    // +0x494 void*                    field_0x494  (evidence: 0x00565120)
 };
 } // namespace lifted_layout

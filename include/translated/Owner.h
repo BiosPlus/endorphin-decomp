@@ -8,16 +8,20 @@
 // Recovered field layout for Owner:
 namespace lifted_layout {
 struct Owner_Fields {
+    // +0x0   uint32_t bucket_base (pointer to 20-byte bucket array)  (evidence: 0x007F0B30) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    field_0x00  (evidence: 0x0067ECF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vector  (evidence: 0x0050F4A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x007DD040) // CONFLICT: multiple definitions at +0x0
     // +0x4   Node                     node  (evidence: 0x005A3580) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    subobject  (evidence: 0x0058A9E0) // CONFLICT: multiple definitions at +0x4
-    // +0x8   void*                    field_0x08  (evidence: 0x007DD040)
-    // +0xC   uint32_t field_0xc (guest address of function invoked with self as its single argument)  (evidence: 0x007C7310)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x006658F0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x007DD040) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t field_0xc (guest address of function invoked with self as its single argument)  (evidence: 0x007C7310) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t node_pool_base (pointer to 8-byte node storage)  (evidence: 0x007F0B30) // CONFLICT: multiple definitions at +0xC
     // +0x10  uint32_t                 field_0x10  (evidence: 0x007DD040) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    field_0x10  (evidence: 0x00531B70) // CONFLICT: multiple definitions at +0x10
-    // +0x14  uint32_t                 field_0x14  (evidence: 0x00668F50, 0x007DD040)
+    // +0x14  uint32_t node_pool_count (number of nodes allocated so far)  (evidence: 0x007F0B30) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x00668F50, 0x007DD040) // CONFLICT: multiple definitions at +0x14
     // +0x18  uint32_t                 field_0x18  (evidence: 0x0078AAF0)
     // +0x20  void*                    field_0x20  (evidence: 0x007CAF70) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  flag_0x20  (evidence: 0x0078AAF0) // CONFLICT: multiple definitions at +0x20

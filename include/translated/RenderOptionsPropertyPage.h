@@ -10,8 +10,12 @@
 // Recovered field layout for RenderOptionsPropertyPage:
 namespace lifted_layout {
 struct RenderOptionsPropertyPage_Fields {
-    // +0xA8  void*                    field_0xa8  (evidence: 0x0044AF40)
+    // +0xA8  void*                    field_0xa8  (evidence: 0x0044A900, 0x0044AF40)
     // +0xDC  int32_t                  field_0xdc  (evidence: 0x0044AF40)
+    // +0xE0  void*                    field_0xe0  (evidence: 0x0044A900)
+    // +0xF0  uint32_t                 field_0xf0  (evidence: 0x0044A900)
+    // +0xF4  uint8_t                  field_0xf4  (evidence: 0x0044A900)
     // +0x168 void*                    field_0x168  (evidence: 0x0044AF40)
+    // +0x19C uint8_t                  field_0x19c  (evidence: 0x0044A900)
 };
 } // namespace lifted_layout

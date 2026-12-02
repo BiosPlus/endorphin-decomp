@@ -10,7 +10,48 @@
 // Recovered field layout for SaveCharacterDialog:
 namespace lifted_layout {
 struct SaveCharacterDialog_Fields {
+    // +0x0   void* field_0x00 (pointer written from vtable call result; later passed to CriticalSectionLock::enter)  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    heldPtr  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vfptr  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vptr  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0040BE90)
+    // +0x8   HDC                      field_0x08  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x8
+    // +0xC   std::string              field_0x0C  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0xC
+    // +0x20  DWORD                    field_0x20  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     field_0x20  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hwnd  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x20
+    // +0x54  uint32_t                 field_0x54  (evidence: 0x0040BE90, 0x0040BE90)
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x0040BE90)
+    // +0x5C  uint32_t                 field_0x5C  (evidence: 0x0040BE90)
+    // +0x60  uint32_t                 arg1_saved  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x60
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x60
+    // +0x64  uint32_t                 arg2_saved  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x64
+    // +0x64  uint32_t                 field_0x64  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x64
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x68
+    // +0x68  void*                    subobject  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x68
+    // +0x6C  uint32_t                 field_0x6C  (evidence: 0x0040BE90)
+    // +0x84  uint8_t[]                field_0x84  (evidence: 0x0040BE90)
+    // +0xA4  HWND                     hwnd  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0xA4
+    // +0xA4  uint32_t                 hwnd  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0xA4
+    // +0xDC  void*                    field_0xdc  (evidence: 0x0040BE90)
+    // +0xE4  void*                    field_0xe4  (evidence: 0x0040BE90)
     // +0x1B0 void*                    field_0x1B0  (evidence: 0x0040D640)
     // +0x340 std::string              field_0x340  (evidence: 0x0040D640)
+    // +0x360 void*                    field_0x360  (evidence: 0x0040BE90)
+    // +0x3C4 void*                    field_0x3C4  (evidence: 0x0040BE90)
+    // +0x46C void*                    aviFile  (evidence: 0x0040BE90)
+    // +0x470 void*                    aviStreamA  (evidence: 0x0040BE90)
+    // +0x4C4 uint32_t                 field_0x4C4  (evidence: 0x0040BE90)
+    // +0x500 void*                    aviStreamB  (evidence: 0x0040BE90)
+    // +0x564 int32_t                  field_0x564  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x564
+    // +0x564 DWORD                    recordsBegin  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x564
+    // +0x568 int32_t                  field_0x568  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x568
+    // +0x568 DWORD                    recordsEnd  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x568
+    // +0x684 int32_t                  field_0x684  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x684
+    // +0x684 DWORD                    recordIndex  (evidence: 0x0040BE90) // CONFLICT: multiple definitions at +0x684
 };
 } // namespace lifted_layout

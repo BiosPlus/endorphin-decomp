@@ -39,14 +39,14 @@ extern "C" int mem_00998A0C;
 extern "C" void __fastcall ext_007AEBE0(void* self);
 
 // [0x007AA850] sub_007AA850 (6 bytes)
-// @name sub_007AA850
+// @name getGlobalPtr_00B61220
 // @summary Returns address of global mem_00B61220.
 extern "C" void* __cdecl fn_007AA850(void) {
     return &mem_00B61220;
 }
 
 // [0x007AA860] sub_007AA860 (30 bytes)
-// @name sub_007AA860
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_007AA880 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007AA860(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -58,7 +58,7 @@ extern "C" void* __fastcall fn_007AA860(void* self, int edx_unused, unsigned int
 }
 
 // [0x007AB350] sub_007AB350 (30 bytes)
-// @name sub_007AB350
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_007AB370 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007AB350(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -70,7 +70,7 @@ extern "C" void* __fastcall fn_007AB350(void* self, int edx_unused, unsigned int
 }
 
 // [0x007AB370] sub_007AB370 (11 bytes)
-// @name sub_007AB370
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_00998398 and tail-calls base destructor sub_00785430.
 extern "C" void __fastcall fn_007AB370(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00998398;
@@ -78,7 +78,7 @@ extern "C" void __fastcall fn_007AB370(void* self) {
 }
 
 // [0x007ABBF0] sub_007ABBF0 (30 bytes)
-// @name sub_007ABBF0
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_007ABC10 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007ABBF0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -90,14 +90,14 @@ extern "C" void* __fastcall fn_007ABBF0(void* self, int edx_unused, unsigned int
 }
 
 // [0x007ABC10] sub_007ABC10 (16 bytes)
-// @name sub_007ABC10
+// @name storeGlobalPtr_0x0
 // @summary Stores address of mem_009983BC into field at offset +0x0.
 extern "C" void __fastcall fn_007ABC10(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009983BC;
 }
 
 // [0x007ABC80] sub_007ABC80 (30 bytes)
-// @name sub_007ABC80
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_007ABCA0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007ABC80(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -109,28 +109,28 @@ extern "C" void* __fastcall fn_007ABC80(void* self, int edx_unused, unsigned int
 }
 
 // [0x007ABFE0] sub_007ABFE0 (6 bytes)
-// @name sub_007ABFE0
+// @name getGlobal_00B61248
 // @summary Returns global int32 value from mem_00B61248.
 extern "C" int32_t __cdecl fn_007ABFE0(void) {
     return mem_00B61248;
 }
 
 // [0x007ABFF0] sub_007ABFF0 (6 bytes)
-// @name sub_007ABFF0
+// @name getGlobal_00B61240
 // @summary Returns global int32 value from mem_00B61240.
 extern "C" int32_t __cdecl fn_007ABFF0(void) {
     return mem_00B61240;
 }
 
 // [0x007AC000] sub_007AC000 (6 bytes)
-// @name sub_007AC000
+// @name getGlobalPtr_00B61238
 // @summary Returns address of global mem_00B61238.
 extern "C" void* __cdecl fn_007AC000(void) {
     return &mem_00B61238;
 }
 
 // [0x007AC010] sub_007AC010 (30 bytes)
-// @name sub_007AC010
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_007AC030 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007AC010(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -142,7 +142,7 @@ extern "C" void* __fastcall fn_007AC010(void* self, int edx_unused, unsigned int
 }
 
 // [0x007AC030] sub_007AC030 (16 bytes)
-// @name sub_007AC030
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_009983DC and tail-calls base destructor sub_007AA880.
 extern "C" void __fastcall fn_007AC030(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009983DC;
@@ -150,28 +150,28 @@ extern "C" void __fastcall fn_007AC030(void* self) {
 }
 
 // [0x007AC260] sub_007AC260 (6 bytes)
-// @name sub_007AC260
+// @name getGlobal_00B61260
 // @summary Returns global int32 value from mem_00B61260.
 extern "C" int32_t __cdecl fn_007AC260(void) {
     return mem_00B61260;
 }
 
 // [0x007AC270] sub_007AC270 (6 bytes)
-// @name sub_007AC270
+// @name getGlobal_00B61258
 // @summary Returns global int32 value from mem_00B61258.
 extern "C" int32_t __cdecl fn_007AC270(void) {
     return mem_00B61258;
 }
 
 // [0x007AC280] sub_007AC280 (6 bytes)
-// @name sub_007AC280
+// @name getGlobalPtr_00B61250
 // @summary Returns address of global mem_00B61250.
 extern "C" void* __cdecl fn_007AC280(void) {
     return &mem_00B61250;
 }
 
 // [0x007AC290] sub_007AC290 (30 bytes)
-// @name sub_007AC290
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_007AC2B0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007AC290(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -183,7 +183,7 @@ extern "C" void* __fastcall fn_007AC290(void* self, int edx_unused, unsigned int
 }
 
 // [0x007AE1D0] sub_007AE1D0 (30 bytes)
-// @name sub_007AE1D0
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_007AE1F0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007AE1D0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -195,7 +195,7 @@ extern "C" void* __fastcall fn_007AE1D0(void* self, int edx_unused, unsigned int
 }
 
 // [0x007AE1F0] sub_007AE1F0 (11 bytes)
-// @name sub_007AE1F0
+// @name destructor
 // @summary Destructor tail-call: restores vtable mem_00998A0C and tail-calls base destructor sub_00785430.
 extern "C" void __fastcall fn_007AE1F0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00998A0C;
@@ -203,7 +203,7 @@ extern "C" void __fastcall fn_007AE1F0(void* self) {
 }
 
 // [0x007AEBC0] sub_007AEBC0 (30 bytes)
-// @name sub_007AEBC0
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_007AEBE0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007AEBC0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -218,7 +218,7 @@ extern "C" void* __fastcall fn_007AEBC0(void* self, int edx_unused, unsigned int
 namespace lift_007ABBE0 {
 extern uint32_t mem_009983BC;
 
-// @name sub_007ABBE0
+// @name initVtable009983BC
 // @summary Sets vtable pointer mem_009983BC at offset 0 of this and returns this
 // @field Object +0x00 uint32_t vptr
 void* __thiscall sub_007ABBE0(void* self) {
@@ -229,7 +229,7 @@ void* __thiscall sub_007ABBE0(void* self) {
 
 // [0x007AE0A0]
 namespace lift_007AE0A0 {
-// @name sub_007AE0A0
+// @name call_thunk_detachAndRelease
 // @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
@@ -270,10 +270,10 @@ extern void fn_007AE120(void) {
 
 // [0x007AE080] sub_007AE080 (10 bytes)
 namespace lift_007AE080 {
-// @name sub_007AE080
+// @name call_InitAndReturnSelf
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 namespace lift_007AE0A0 {
-// @name sub_007AE0A0
+// @name call_InitAndReturnSelf
 // @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
@@ -290,10 +290,10 @@ extern void fn_007AE080(void) {
 
 // [0x007AE0C0] sub_007AE0C0 (10 bytes)
 namespace lift_007AE0C0 {
-// @name sub_007AE0C0
+// @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 namespace lift_007AE0A0 {
-// @name sub_007AE0A0
+// @name call_thunk_detachAndRelease
 // @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
@@ -310,10 +310,10 @@ extern void fn_007AE0C0(void) {
 
 // [0x007AE100] sub_007AE100 (10 bytes)
 namespace lift_007AE100 {
-// @name sub_007AE100
+// @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 namespace lift_007AE0A0 {
-// @name sub_007AE0A0
+// @name call_thunk_detachAndRelease
 // @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
@@ -330,8 +330,7 @@ extern void fn_007AE100(void) {
 
 // [0x007AEEB0] sub_007AEEB0 (14 bytes)
 namespace lift_007AEEB0 {
-// @name Unknown::getField60IfField58
-// @class Unknown
+// @name getField60IfField58
 // @summary Returns the DWORD at +0x60 when the DWORD at +0x58 is nonzero; otherwise returns 0.
 // @field Unknown +0x58 DWORD field_58
 // @field Unknown +0x60 DWORD field_60
@@ -345,8 +344,7 @@ DWORD fn_007AEEB0(void* self) {
 
 // [0x007AEC60]
 namespace lift_007AEC60 {
-// @name sub_007AEC60
-// @class (unknown)
+// @name clearFields58To60
 // @summary Zeroes three dword fields (+0x58, +0x5c, +0x60) of the object passed in ECX.
 // @field (unknown) +0x58 uint32_t field_0x58
 // @field (unknown) +0x5c uint32_t field_0x5c
@@ -376,7 +374,6 @@ void sub_007A9BD0(uint8_t* a1) {
 // [0x007AEEF0] sub_007AEEF0 (22 bytes)
 namespace lift_007AEEF0 {
 // @name IsUnlimitedOrFieldAtLeastLimit
-// @class (none)
 // @summary Returns 1 if field +0x58 is zero; otherwise returns 1 when field +0x60 >= field +0x5c (unsigned), else 0.
 // @field (unknown) +0x58 DWORD field_0x58
 // @field (unknown) +0x5c DWORD field_0x5c
@@ -415,7 +412,6 @@ namespace lift_007AF620 {
 extern uint32_t mem_00AAFC28;  // .data u32 0x0079B070: cdecl callback pointer
 
 // @name ForwardToCallbackWithArgPtr
-// @class <ClassName> (optional)
 // @summary If the global callback pointer is set, call it cdecl with (a1, a2, &a3) and return.
 void fn_007AF620(uint32_t a1, uint32_t a2, uint32_t a3) {
     using Callback = void (__cdecl*)(uint32_t, uint32_t, uint32_t*);
@@ -430,7 +426,6 @@ void fn_007AF620(uint32_t a1, uint32_t a2, uint32_t a3) {
 // [0x007AEEE0]
 namespace lift_007AEEE0 {
 // @name descriptiveName: IsNonZeroAt58
-// @class Unknown
 // @summary Returns 1 if the dword at this+0x58 is nonzero, otherwise 0.
 // @field Unknown +0x58 uint32_t field_0x58
 

@@ -10,7 +10,7 @@
 namespace lifted_layout {
 struct MultiTrackView_MarkerTrack_Fields {
     // +0x8   void*                    field_0x08  (evidence: 0x0043C160)
-    // +0x10  void*                    field_0x10  (evidence: 0x0043C160)
+    // +0x10  void*                    field_0x10  (evidence: 0x0043B420, 0x0043C160)
     // +0x14  void*                    field_0x14  (evidence: 0x0043BD40)
     // +0x18  void**                   markers_begin  (evidence: 0x0043BD40)
     // +0x1C  void**                   markers_end  (evidence: 0x0043BD40)

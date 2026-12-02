@@ -17,7 +17,7 @@ extern "C" int mem_0092DF34;
 #include <cstring>
 
 // [0x00661A00] sub_00661A00 (8 bytes)
-// @name sub_00661A00
+// @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065D570.
 extern "C" void __fastcall fn_00661A00(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
@@ -25,7 +25,7 @@ extern "C" void __fastcall fn_00661A00(void* self) {
 }
 
 // [0x00661A60] sub_00661A60 (8 bytes)
-// @name sub_00661A60
+// @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065D6C0.
 extern "C" void __fastcall fn_00661A60(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
@@ -33,7 +33,7 @@ extern "C" void __fastcall fn_00661A60(void* self) {
 }
 
 // [0x00661A70] sub_00661A70 (8 bytes)
-// @name sub_00661A70
+// @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065DD60.
 extern "C" void __fastcall fn_00661A70(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
@@ -41,7 +41,7 @@ extern "C" void __fastcall fn_00661A70(void* self) {
 }
 
 // [0x00661A80] sub_00661A80 (8 bytes)
-// @name sub_00661A80
+// @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065E440.
 extern "C" void __fastcall fn_00661A80(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
@@ -49,7 +49,7 @@ extern "C" void __fastcall fn_00661A80(void* self) {
 }
 
 // [0x00661A90] sub_00661A90 (8 bytes)
-// @name sub_00661A90
+// @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065E260.
 extern "C" void __fastcall fn_00661A90(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
@@ -57,7 +57,7 @@ extern "C" void __fastcall fn_00661A90(void* self) {
 }
 
 // [0x00661AA0] sub_00661AA0 (8 bytes)
-// @name sub_00661AA0
+// @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065DEE0.
 extern "C" void __fastcall fn_00661AA0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
@@ -65,7 +65,7 @@ extern "C" void __fastcall fn_00661AA0(void* self) {
 }
 
 // [0x00661AB0] sub_00661AB0 (8 bytes)
-// @name sub_00661AB0
+// @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065D350.
 extern "C" void __fastcall fn_00661AB0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
@@ -73,7 +73,7 @@ extern "C" void __fastcall fn_00661AB0(void* self) {
 }
 
 // [0x00661AC0] sub_00661AC0 (8 bytes)
-// @name sub_00661AC0
+// @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065D2B0.
 extern "C" void __fastcall fn_00661AC0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
@@ -81,7 +81,7 @@ extern "C" void __fastcall fn_00661AC0(void* self) {
 }
 
 // [0x00661AD0] sub_00661AD0 (8 bytes)
-// @name sub_00661AD0
+// @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065D300.
 extern "C" void __fastcall fn_00661AD0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
@@ -89,21 +89,22 @@ extern "C" void __fastcall fn_00661AD0(void* self) {
 }
 
 // [0x00665810] sub_00665810 (7 bytes)
-// @name sub_00665810
+// @name Command::initVtable
+// @class Command
 // @summary Stores address of mem_00987A04 into field at offset +0x0.
 extern "C" void __fastcall fn_00665810(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00987A04;
 }
 
 // [0x00665870] sub_00665870 (6 bytes)
-// @name sub_00665870
+// @name getGlobal_00B59420
 // @summary Returns global int32 value from mem_00B59420.
 extern "C" int32_t __cdecl fn_00665870(void) {
     return mem_00B59420;
 }
 
 // [0x006667D0] sub_006667D0 (7 bytes)
-// @name sub_006667D0
+// @name forwardMember_0x0
 // @summary Member forwarding thunk: loads subobject pointer at +0x0 and tail-calls sub_006667A0.
 extern "C" void __fastcall fn_006667D0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x0);
@@ -111,7 +112,8 @@ extern "C" void __fastcall fn_006667D0(void* self) {
 }
 
 // [0x0066AC80] sub_0066AC80 (7 bytes)
-// @name sub_0066AC80
+// @name ClassFactoryBase::initVtable
+// @class ClassFactoryBase
 // @summary Stores address of mem_0092DF34 into field at offset +0x0.
 extern "C" void __fastcall fn_0066AC80(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092DF34;
@@ -120,6 +122,7 @@ extern "C" void __fastcall fn_0066AC80(void* self) {
 // [0x00661980] sub_00661980 (9 bytes)
 namespace lift_00661980 {
 // @name setVtable_0093BFB4
+// @class PropertySource
 // @summary Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).
 // @field Unknown +0x00 uint32_t field_0x00
 
@@ -157,7 +160,6 @@ uint32_t __thiscall sub_006658A0(void* self) {
 // [0x00665880] sub_00665880 (14 bytes)
 namespace lift_00665880 {
 // @name SetFlagIfClear
-// @class <Unknown> (free function taking object in ecx)
 // @summary If the dword at +0x0C is zero, set it to 1; otherwise leave it unchanged.
 // @field <Unknown> +0x0C int32_t field_0x0C
 void fn_00665880(void* self) {
@@ -170,8 +172,7 @@ void fn_00665880(void* self) {
 
 // [0x00666CB0]
 namespace lift_00666CB0 {
-// @name Unknown::sub_00666CB0
-// @class Unknown
+// @name clearSubobjectByte04
 // @summary If this->+0x94 is non-null, clears the byte at +0x04 of the pointed-to object.
 // @field Unknown +0x94 void* field_0x94
 
@@ -185,8 +186,7 @@ void sub_00666CB0(uint8_t* ecx) {
 
 // [0x006616C0] sub_006616C0 (16 bytes)
 namespace lift_006616C0 {
-// @name Unknown::ForwardToSubobject7
-// @class Unknown
+// @name ForwardToSubobject7
 // @summary Forwards a call to virtual slot 7 of the object stored at +0x00, passing the address of this+0x04 as the single argument.
 // @field Unknown +0x00 void* subobject
 void fn_006616C0(void* self) {
@@ -202,11 +202,10 @@ void fn_006616C0(void* self) {
 
 // [0x00666CC0] sub_00666CC0 (17 bytes)
 namespace lift_00666CC0 {
-// @name sub_00666CC0
+// @name getByteAt09OfPtr12C
 // @summary Auto-lifted identical-shape clone of 0x0049ABC0 (Unknown::getByteAt09OfPtr12C).
 namespace lift_0049ABC0 {
-// @name Unknown::getByteAt09OfPtr12C
-// @class Unknown
+// @name getByteAt09OfPtr12C
 // @summary Returns byte +0x09 of the pointer stored at +0x12C, or 0 if that pointer is null.
 // @field Unknown +0x12C void* field_0x12C
 uint8_t fn_00666CC0(void* self) {
@@ -238,11 +237,10 @@ void fn_0066A310(void* self) {
 
 // [0x0066B080] sub_0066B080 (21 bytes)
 namespace lift_0066B080 {
-// @name sub_0066B080
+// @name GetTableEntry28Address
 // @summary Auto-lifted identical-shape clone of 0x004D0B60 (GetTableEntry28Address).
 namespace lift_004D0B60 {
 // @name GetTableEntry28Address
-// @class (none)
 // @summary Returns the address of entry `index` in a 28-byte-stride table based at 0x00AE5C10 (0xAE5C10 + index * 28).
 void* fn_0066B080(uint32_t index) {
     constexpr uintptr_t kTableBase = 0xB599C0u;
@@ -268,8 +266,7 @@ float fn_00661A40(void* self) {
 
 // [0x006616F0] (25 bytes)
 namespace lift_006616F0 {
-// @name Unknown::forwardToInnerVfunc8 (descriptive; owner class not identified)
-// @class Unknown
+// @name forwardToInnerVfunc8 (descriptive; owner class not identified)
 // @summary Forwards (this+4, arg) to vfunc slot 8 (vtable +0x20) of the object pointed to by the first member.
 // @field Unknown +0x00 void* field_0x00 (pointer to inner object whose vtable slot 8 is invoked)
 
@@ -292,7 +289,7 @@ uint32_t fn_006616F0(void* thisPtr, void* arg) {
 
 // [0x006618A0] sub_006618A0 (25 bytes)
 namespace lift_006618A0 {
-// @name sub_006618A0
+// @name forwardToSlot3
 // @summary Forwards arg1 to virtual slot 3 of the object pointed to by self+0, passing self+4 as the first argument (thiscall, ret 4).
 // @field field_0x00 +0x00 void* field_0x00
 // @field field_0x04 +0x04 void field_0x04 (embedded subobject; address only, passed to callee)
@@ -317,11 +314,10 @@ void fn_006618A0(void* self, void* arg1) {
 
 // [0x00661950] sub_00661950 (25 bytes)
 namespace lift_00661950 {
-// @name sub_00661950
+// @name forwardToInnerVfunc8 (descriptive; owner class not identified)
 // @summary Auto-lifted identical-shape clone of 0x006616F0 (Unknown::forwardToInnerVfunc8 (descriptive; owner class not identified)).
 namespace lift_006616F0 {
-// @name Unknown::forwardToInnerVfunc8 (descriptive; owner class not identified)
-// @class Unknown
+// @name forwardToInnerVfunc8 (descriptive; owner class not identified)
 // @summary Forwards (this+4, arg) to vfunc slot 8 (vtable +0x20) of the object pointed to by the first member.
 // @field Unknown +0x00 void* field_0x00 (pointer to inner object whose vtable slot 8 is invoked)
 
@@ -347,7 +343,8 @@ uint32_t fn_00661950(void* thisPtr, void* arg) {
 namespace lift_006657F0 {
 extern int mem_00987A04;
 
-// @name Unknown::InitVtblAndArg
+// @name Command::InitVtblAndArg
+// @class Command
 // @summary Stores the vtable pointer (0x00987A04), a stack argument at +0x04, and zeroes +0x08/+0x0C; returns self.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 uint32_t field_0x04
@@ -364,7 +361,7 @@ void* fn_006657F0(void* self, uint32_t arg) {
 
 // [0x006649B0]
 namespace lift_006649B0 {
-// @name sub_006649B0_isWhitespace
+// @name isWhitespace
 // @summary Returns 1 if the byte is ASCII whitespace (space, tab, CR, LF), otherwise 0.
 
 int sub_006649B0_isWhitespace(unsigned char c) {
@@ -382,8 +379,7 @@ int sub_006649B0_isWhitespace(unsigned char c) {
 
 // [0x00669E60]
 namespace lift_00669E60 {
-// @name Unknown::copyFloat4From
-// @class Unknown
+// @name copyFloat4From
 // @summary Copies four consecutive 32-bit floats from the source pointer (stack arg) into this object (ECX).
 // @field Unknown +0x00 float field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -418,8 +414,7 @@ void fn_00669E40(void* self, float a0, float a1, float a2, float a3) {
 
 // [0x006616D0]
 namespace lift_006616D0 {
-// @name Unknown::IsSameDwordPair
-// @class Unknown
+// @name IsSameDwordPair
 // @summary Returns 1 if both leading DWORDs of *this and *other match, else 0 (stdcall-style, one stack arg, ret 4).
 // @field Unknown +0x00 int32_t field_0x00
 // @field Unknown +0x04 int32_t field_0x04
@@ -437,8 +432,7 @@ int fn_006616D0(void* self, const void* other) {
 
 // [0x00666C90]
 namespace lift_00666C90 {
-// @name Unknown::FindParentOfFirstFlaggedChild
-// @class Unknown
+// @name FindParentOfFirstFlaggedChild
 // @summary Walks the +0x08 link chain starting at the child of self; returns the node whose +0x08 child is the first node with byte +0xC1 != 0 (returns self if its own child is already flagged). Ret 4 (one stack arg).
 // @field Unknown +0x08 void* field_0x08
 // @field Unknown +0xC1 uint8_t field_0xC1
@@ -458,7 +452,7 @@ void* fn_00666C90(void* self) {
 
 // [0x006616B0] sub_006616B0 (9 bytes)
 namespace lift_006616B0 {
-// @name sub_006616B0
+// @name forwardVtable0B4_viaFirstField
 // @summary Auto-lifted identical-shape clone of 0x00493E00 (forwardVtable0B4_viaFirstField).
 namespace lift_00493E00 {
 // @name forwardVtable0B4_viaFirstField
@@ -481,7 +475,7 @@ intptr_t fn_006616B0(void* self) {
 
 // [0x00661880] sub_00661880 (9 bytes)
 namespace lift_00661880 {
-// @name sub_00661880
+// @name forwardVtable0B4_viaFirstField
 // @summary Auto-lifted identical-shape clone of 0x00493E00 (forwardVtable0B4_viaFirstField).
 namespace lift_00493E00 {
 // @name forwardVtable0B4_viaFirstField
@@ -504,11 +498,10 @@ intptr_t fn_00661880(void* self) {
 
 // [0x00661A30] sub_00661A30 (10 bytes)
 namespace lift_00661A30 {
-// @name sub_00661A30
+// @name GetFieldF138ViaF8
 // @summary Auto-lifted identical-shape clone of 0x0046C110 (Unknown::GetFieldF138ViaF8).
 namespace lift_0046C110 {
-// @name Unknown::GetFieldF138ViaF8
-// @class Unknown
+// @name GetFieldF138ViaF8
 // @summary Returns the float at +0x138 of the sub-object pointed to by self+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x138 float field_0x138
@@ -522,7 +515,7 @@ float fn_00661A30(void* self) {
 
 // [0x006658B0]
 namespace lift_006658B0 {
-// @name fn_006658B0 (dword at +0x24 nonzero test)
+// @name isField24NonZero
 // @summary Returns 1 if the dword at this+0x24 is nonzero, otherwise 0 (thiscall, this in ECX).
 // @field field_0x24 is accessed via a raw offset because the owning class is unknown.
 

@@ -8,6 +8,7 @@
 // Recovered field layout for XmlWriter:
 namespace lifted_layout {
 struct XmlWriter_Fields {
+    // +0x4   void*                    header  (evidence: 0x00641350)
     // +0x8   void*                    out_str  (evidence: 0x00641C50)
     // +0x11  uint8_t                  field_0x11  (evidence: 0x00641C50)
 };

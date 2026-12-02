@@ -10,11 +10,19 @@
 // Recovered field layout for Commands::MirrorCommand:
 namespace lifted_layout {
 struct Commands_MirrorCommand_Fields {
-    // +0x0   void**                   vptr  (evidence: 0x005AC640)
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x005AC560)
-    // +0x14  void*                    target  (evidence: 0x005AC560, 0x005AC5C0)
-    // +0x18  uint32_t                 field_0x18  (evidence: 0x005AC560)
-    // +0x28  uint8_t                  field_0x28  (evidence: 0x005AC5C0)
-    // +0x68  uint8_t                  field_0x68[64]  (evidence: 0x005AC5C0)
+    // +0x0   void**                   vptr  (evidence: 0x005AC640) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtbl  (evidence: 0x005AC9C0) // CONFLICT: multiple definitions at +0x0
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x005AC560, 0x005AC9C0)
+    // +0x14  void*                    field_0x14  (evidence: 0x005AC9C0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    target  (evidence: 0x005AC560, 0x005AC5C0) // CONFLICT: multiple definitions at +0x14
+    // +0x18  float                    field_0x18  (evidence: 0x005AC9C0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x005AC560) // CONFLICT: multiple definitions at +0x18
+    // +0x1C  float                    field_0x1C  (evidence: 0x005AC9C0)
+    // +0x20  float                    field_0x20  (evidence: 0x005AC9C0)
+    // +0x24  float                    field_0x24  (evidence: 0x005AC9C0)
+    // +0x28  uint8_t                  field_0x28  (evidence: 0x005AC5C0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  float                    field_0x28[16]  (evidence: 0x005AC9C0) // CONFLICT: multiple definitions at +0x28
+    // +0x68  float                    field_0x68[16]  (evidence: 0x005AC9C0) // CONFLICT: multiple definitions at +0x68
+    // +0x68  uint8_t                  field_0x68[64]  (evidence: 0x005AC5C0) // CONFLICT: multiple definitions at +0x68
 };
 } // namespace lifted_layout

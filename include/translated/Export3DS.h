@@ -8,8 +8,19 @@
 // Recovered field layout for Export3DS:
 namespace lifted_layout {
 struct Export3DS_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x00766B00)
+    // +0x0   DWORD*                   field_0x00  (evidence: 0x006E85D0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vftable  (evidence: 0x00771C10, 0x007ABCA0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x00771B90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x006BAC80) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x007ABCA0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00766B00) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  field_0x4  (evidence: 0x006BAC80) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint8_t                  field_0x08  (evidence: 0x00766B00)
+    // +0x1C  uint8_t[20]              field_0x1C  (evidence: 0x00771B90) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  int32_t                  list_count  (evidence: 0x00771C10, 0x00771E00) // CONFLICT: multiple definitions at +0x1C
+    // +0x2C  uint8_t[4]               field_0x2C  (evidence: 0x00771B90) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  void**                   list_items  (evidence: 0x00771C10, 0x00771E00) // CONFLICT: multiple definitions at +0x2C
+    // +0x30  void*                    field_0x30  (evidence: 0x00771B90)
     // +0xAC  uint8_t                  field_0xAC  (evidence: 0x00766B00)
     // +0xAD  uint8_t                  field_0xAD  (evidence: 0x00766B00)
     // +0xAE  uint8_t                  field_0xAE  (evidence: 0x00766B00)
@@ -22,8 +33,10 @@ struct Export3DS_Fields {
     // +0xB4  uint8_t                  field_0xB4  (evidence: 0x00766B00)
     // +0xB5  uint8_t                  field_0xB5  (evidence: 0x00766B00) // CONFLICT: multiple definitions at +0xB5
     // +0xB5  uint8_t                  hasCustomScale  (evidence: 0x00766920) // CONFLICT: multiple definitions at +0xB5
-    // +0xBC  void*                    field_0xBC  (evidence: 0x00766B00) // CONFLICT: multiple definitions at +0xBC
+    // +0xB8  void*                    field_0xB8  (evidence: 0x00771AF0)
+    // +0xBC  void*                    field_0xBC  (evidence: 0x00766B00, 0x00771AF0) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  void*                    sceneHandle  (evidence: 0x00766920) // CONFLICT: multiple definitions at +0xBC
+    // +0xC0  uint32_t                 field_0xC0  (evidence: 0x00771AF0) // CONFLICT: multiple definitions at +0xC0
     // +0xC0  void*                    field_0xC0  (evidence: 0x00766B00) // CONFLICT: multiple definitions at +0xC0
     // +0xC0  void*                    sceneSettings  (evidence: 0x00766920) // CONFLICT: multiple definitions at +0xC0
     // +0xC8  double                   customScale  (evidence: 0x00766920) // CONFLICT: multiple definitions at +0xC8

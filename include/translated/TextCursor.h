@@ -8,9 +8,12 @@
 // Recovered field layout for TextCursor:
 namespace lifted_layout {
 struct TextCursor_Fields {
+    // +0x0   void* vtable (arg        object)  (evidence: 0x008716C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x0063F960) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00870EF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 line_start  (evidence: 0x008722F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              name  (evidence: 0x008715E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string name (arg    object)  (evidence: 0x008716C0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 cursor  (evidence: 0x00870EF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x008710F0, 0x00871130, 0x008711F0, 0x008712A0, 0x008718C0, 0x00871F00, 0x00872070) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 line_cur  (evidence: 0x008722F0) // CONFLICT: multiple definitions at +0x8
@@ -18,10 +21,16 @@ struct TextCursor_Fields {
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00870EF0, 0x008710F0, 0x00871130, 0x008711F0, 0x008712A0, 0x008718C0, 0x00871F00, 0x00872070) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 line_num  (evidence: 0x008722F0) // CONFLICT: multiple definitions at +0x10
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00870EF0, 0x008710F0, 0x00871130, 0x008711F0, 0x008712A0, 0x008718C0, 0x00871F00, 0x00872070, 0x008722F0)
-    // +0x18  uint32_t                 field_0x18  (evidence: 0x00870EF0)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x00870EF0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t nameLen (arg    object)  (evidence: 0x008716C0) // CONFLICT: multiple definitions at +0x18
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x00872200) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 node_seq  (evidence: 0x008722F0) // CONFLICT: multiple definitions at +0x1C
     // +0x3C  uint8_t                  field_0x3C  (evidence: 0x00871BD0)
+    // +0x40  uint32_t                 field_0x40  (evidence: 0x0063F960)
+    // +0x44  uint32_t                 field_0x44  (evidence: 0x0063F960)
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x0063F960)
+    // +0x4C  uint8_t                  field_0x4c  (evidence: 0x0063F960) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  bool                     flag4C  (evidence: 0x008716C0) // CONFLICT: multiple definitions at +0x4C
     // +0x58  uint8_t                  field_0x58  (evidence: 0x00871BD0)
     // +0x5C  uint32_t                 span_length  (evidence: 0x008715E0)
     // +0x60  uint32_t                 saved_pos  (evidence: 0x008715E0)

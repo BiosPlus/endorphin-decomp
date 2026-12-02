@@ -10,7 +10,18 @@
 // Recovered field layout for SelectionBuffer:
 namespace lifted_layout {
 struct SelectionBuffer_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x004E7370, 0x004E8710, 0x004E8790, 0x004E87F0, 0x004E8810, 0x004E8830, 0x004E8850, 0x004E8870, 0x004E8890, 0x004E88B0, 0x004E88D0)
+    // +0x0   void*                    vtable  (evidence: 0x004E7370, 0x004E8710, 0x004E8790, 0x004E87F0, 0x004E8810, 0x004E8830, 0x004E8850, 0x004E8870, 0x004E8890, 0x004E88B0, 0x004E88D0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vtable  (evidence: 0x004E89E0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 begin  (evidence: 0x004E8380, 0x004E8AB0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 field_0x04  (evidence: 0x004E89E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    first  (evidence: 0x004E9040, 0x004E9110) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t[3]              selectionVec  (evidence: 0x004E91E0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 end  (evidence: 0x004E8380, 0x004E8AB0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 field_0x08  (evidence: 0x004E89E0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    last  (evidence: 0x004E9040, 0x004E9110) // CONFLICT: multiple definitions at +0x8
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x004E91E0)
+    // +0x20  uint8_t                  field_0x20  (evidence: 0x004E91E0)
+    // +0x94  uint32_t                 parent  (evidence: 0x004E8380)
     // +0xD8  uint8_t                  field_0xd8  (evidence: 0x004E8790)
     // +0xE8  uint8_t                  dirtyFlag  (evidence: 0x004E8790)
 };

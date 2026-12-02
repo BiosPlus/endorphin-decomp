@@ -8,7 +8,35 @@
 // Recovered field layout for TextureVideoClip:
 namespace lifted_layout {
 struct TextureVideoClip_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x00702010)
+    // +0x0   void*                    _vptr  (evidence: 0x007124C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x006FA790) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void* field_0x00 (vtable pointer)  (evidence: 0x006BAB80) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vfptr  (evidence: 0x00701480) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x00702010) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x006DC200) // CONFLICT: multiple definitions at +0x0
+    // +0x4   int32_t                  field_0x04  (evidence: 0x006FA790) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void* field_0x04 (base sub-object passed to initAndAssignCString)  (evidence: 0x006BAB80) // CONFLICT: multiple definitions at +0x4
+    // +0x8   int32_t                  field_0x08  (evidence: 0x006FA790) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x006FA950) // CONFLICT: multiple definitions at +0x8
+    // +0x10  void*                    field_0x10  (evidence: 0x006FA5E0)
+    // +0x14  int32_t                  field_0x14  (evidence: 0x006FA5E0)
+    // +0x18  int32_t                  field_0x18  (evidence: 0x006FA5E0)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x006FA950)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x006FA950)
+    // +0x80  DWORD                    field_0x80  (evidence: 0x007124C0)
+    // +0x84  DWORD                    field_0x84  (evidence: 0x007124C0)
+    // +0x88  DWORD                    field_0x88  (evidence: 0x007124C0)
+    // +0x9C  void* field_0x9C (range sub-object passed to InitClampedMin1)  (evidence: 0x006BAB80)
+    // +0xB0  void* field_0xB0 (data pointer, set to this+0xAC)  (evidence: 0x006BAB80)
+    // +0xB4  uint32_t field_0xB4      (zeroed)  (evidence: 0x006BAB80)
+    // +0xB8  void*                    field_0xB8  (evidence: 0x006DC200)
+    // +0xCC  void*                    field_0xCC  (evidence: 0x006DC200)
+    // +0xD0  void*                    field_0xD0  (evidence: 0x006DC200)
+    // +0xE0  uint8_t                  field_0xE0  (evidence: 0x00701480)
+    // +0xE4  void*                    field_0xE4  (evidence: 0x006DC200)
+    // +0xE8  int32_t                  field_0xE8  (evidence: 0x006DC200) // CONFLICT: multiple definitions at +0xE8
+    // +0xE8  uint32_t                 field_0xE8  (evidence: 0x006DCB40) // CONFLICT: multiple definitions at +0xE8
+    // +0xEC  int32_t                  field_0xEC  (evidence: 0x006DC200)
     // +0xF0  int32_t                  field_0xf0  (evidence: 0x007039C0)
     // +0xF4  int32_t                  field_0xf4  (evidence: 0x007039C0)
     // +0xF8  int32_t                  field_0xf8  (evidence: 0x007039C0)
@@ -20,13 +48,24 @@ struct TextureVideoClip_Fields {
     // +0x110 int32_t                  field_0x110  (evidence: 0x007039C0)
     // +0x114 void*                    field_0x114  (evidence: 0x00702010)
     // +0x160 void*                    field_0x160  (evidence: 0x00702010)
+    // +0x168 uint8_t                  field_0x168  (evidence: 0x00701480)
     // +0x1AC void*                    field_0x1AC  (evidence: 0x00702010)
+    // +0x1F0 uint8_t                  field_0x1F0  (evidence: 0x00701480)
     // +0x1F8 void*                    field_0x1F8  (evidence: 0x00702010) // CONFLICT: multiple definitions at +0x1F8
     // +0x1F8 uint8_t                  field_0x1f8  (evidence: 0x007039C0) // CONFLICT: multiple definitions at +0x1F8
     // +0x248 uint8_t                  field_0x248  (evidence: 0x007039C0) // CONFLICT: multiple definitions at +0x248
     // +0x248 void*                    field_0x248  (evidence: 0x00702010) // CONFLICT: multiple definitions at +0x248
     // +0x258 uint8_t                  field_0x258  (evidence: 0x007039C0) // CONFLICT: multiple definitions at +0x258
     // +0x258 void*                    field_0x258  (evidence: 0x00702010) // CONFLICT: multiple definitions at +0x258
-    // +0x268 void*                    field_0x268  (evidence: 0x00702010, 0x007039C0)
+    // +0x268 void*                    field_0x268  (evidence: 0x00702010, 0x007027F0, 0x007028A0, 0x00702950, 0x00702AF0, 0x007039C0)
+    // +0x278 uint8_t                  field_0x278  (evidence: 0x00701480)
+    // +0x300 uint8_t                  field_0x300  (evidence: 0x00701480)
+    // +0x388 uint8_t                  field_0x388  (evidence: 0x00701480)
+    // +0x410 uint8_t                  field_0x410  (evidence: 0x00701480)
+    // +0x498 uint8_t                  field_0x498  (evidence: 0x00701480)
+    // +0x520 uint8_t                  field_0x520  (evidence: 0x00701480)
+    // +0x5C0 uint8_t                  field_0x5C0  (evidence: 0x00701480)
+    // +0x660 uint8_t                  field_0x660  (evidence: 0x00701480)
+    // +0x6F0 uint32_t                 field_0x6F0  (evidence: 0x00701480)
 };
 } // namespace lifted_layout

@@ -8,10 +8,19 @@
 // Recovered field layout for Vector84:
 namespace lifted_layout {
 struct Vector84_Fields {
+    // +0x0   std::string              field_0x00  (evidence: 0x00663060)
     // +0x4   void*                    _Myfirst  (evidence: 0x005586F0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 begin  (evidence: 0x00578450) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x005587E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uintptr_t                first  (evidence: 0x00578FD0) // CONFLICT: multiple definitions at +0x4
     // +0x8   void*                    _Mylast  (evidence: 0x005586F0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 end  (evidence: 0x00578450) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x005587E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uintptr_t                last  (evidence: 0x00578FD0) // CONFLICT: multiple definitions at +0x8
-    // +0xC   void*                    _Myend  (evidence: 0x005586F0)
+    // +0xC   void*                    _Myend  (evidence: 0x005586F0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 end_of_storage  (evidence: 0x00578450) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x005587E0) // CONFLICT: multiple definitions at +0xC
+    // +0x1C  std::string              field_0x1c  (evidence: 0x00663060)
+    // +0x38  std::string              field_0x38  (evidence: 0x00663060)
 };
 } // namespace lifted_layout

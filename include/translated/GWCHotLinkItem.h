@@ -11,10 +11,19 @@
 namespace lifted_layout {
 struct GWCHotLinkItem_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x006ACDF0, 0x006AD810)
-    // +0x14  void*                    field_0x14  (evidence: 0x006ACDF0, 0x006AD810, 0x006B2C20, 0x006B2E30)
+    // +0x14  void*                    field_0x14  (evidence: 0x006ACDF0, 0x006AD810, 0x006B2C20, 0x006B2E30) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    ownerObj  (evidence: 0x006B2D70) // CONFLICT: multiple definitions at +0x14
+    // +0x20  HWND                     hwnd  (evidence: 0x006AC710)
     // +0x3C  uint8_t*                 field_0x3c  (evidence: 0x006AD810)
+    // +0x50  uint8_t                  field_0x50  (evidence: 0x006B2D70)
     // +0x54  DWORD                    field_0x54  (evidence: 0x006B2EE0) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint32_t                 field_0x54  (evidence: 0x006B2C20) // CONFLICT: multiple definitions at +0x54
-    // +0x58  uint8_t                  field_0x58  (evidence: 0x006B2E30)
+    // +0x54  uint32_t                 owner  (evidence: 0x006AC710) // CONFLICT: multiple definitions at +0x54
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x006AC710) // CONFLICT: multiple definitions at +0x58
+    // +0x58  uint8_t                  field_0x58  (evidence: 0x006B2E30) // CONFLICT: multiple definitions at +0x58
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x006AC710)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x006AC710)
+    // +0x128 HWND                     field_0x128  (evidence: 0x006AC710)
+    // +0x198 uint8_t                  field_0x198  (evidence: 0x006AC710)
 };
 } // namespace lifted_layout

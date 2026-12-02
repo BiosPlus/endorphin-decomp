@@ -552,8 +552,8 @@ extern uint32_t fn_0066C300(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 
 // [0x00692380]
 namespace lift_00692380 {
-// @name ExprParser::Method2Type<ValuePtrArrayObject, int, ValuePtr const &, setElement>::vfunc_49
-// @class ExprParser::Method2Type<ValuePtrArrayObject, int, ValuePtr const &, setElement>
+// @name ExprParser::Method2Type::vfunc_49
+// @class ExprParser::Method2Type
 // @summary Calls virtual slot 2 on the object at arg3+4 with (arg3, arg4, *arg2, 0), forwards the result as the argument to ext_004ECA90 on *arg2, zeroes the out buffer at *arg2 via ext_00671F30 and returns *arg2.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -783,8 +783,8 @@ extern void ext_0067A670();
 extern uint32_t mem_00B59694; // one-time init guard word (bit 0 = initialized)
 extern uint32_t mem_00B59690; // function-local static object storage
 
-// @name ExprParser::Method2Type::vfunc_40 (cartesianAtoB_TSA)
-// @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TSA(class NM::Vector3 const &, NM::Vector3 const &)>
+// @name ExprParser::Method2Type::vfunc_49
+// @class ExprParser::Method2Type
 // @summary Lazily initializes the function-local static object at mem_00B59690 once, then stores its address at +0x04 of the argument.
 // @field ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TSA(class NM::Vector3 const &, NM::Vector3 const &)> +0x04 void* field_0x04
 void fn_0066D2B0(void* self) {
@@ -911,8 +911,8 @@ extern void ext_0067A670(uint32_t this_ecx); // ctor for mem_00B596A8, called wi
 extern uint32_t mem_00B596A8;                // static object storage (first dword = vtable)
 extern uint32_t mem_00B596AC;                // one-time-init guard word (bit 0 = initialized)
 
-// @name ExprParser::Method2Type::vfunc_40 (orientationTwistSwingAtoB)
-// @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAtoB(class NM::Vector3 const &, NM::Vector3 const &)>
+// @name ExprParser::Method2Type::vfunc_49
+// @class ExprParser::Method2Type
 // @summary Lazily constructs the static object at mem_00B596A8 once (guarded by bit 0 of mem_00B596AC), then stores its address into the out-pointer's +0x04 slot.
 // @field ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAtoB(class NM::Vector3 const &, NM::Vector3 const &)> +0x04 uint32_t field_0x04
 //
@@ -940,7 +940,7 @@ extern void ext_0067A670(void* self);
 extern int mem_00B596A4; // guard word for the function-local static (bit 0 = initialized)
 extern int mem_00B596A0; // function-local static object (its first dword is a vtable pointer)
 
-// @name ExprParser::Method2Type::vfunc_40
+// @name ExprParser::Method2Type::vfunc_49
 // @class ExprParser::Method2Type
 // @summary Lazily initializes the static object at 0x00B596A0 (once, guarded by bit 0 of 0x00B596A4) and writes its address to the out-pointer's +4 slot.
 

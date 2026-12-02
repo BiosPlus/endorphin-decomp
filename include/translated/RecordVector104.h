@@ -8,8 +8,11 @@
 // Recovered field layout for RecordVector104:
 namespace lifted_layout {
 struct RecordVector104_Fields {
-    // +0x4   uint32_t                 begin  (evidence: 0x00508370)
-    // +0x8   uint32_t                 end  (evidence: 0x00508370)
-    // +0xC   uint32_t                 cap_end  (evidence: 0x00508370)
+    // +0x4   void* field_0x04         (begin)  (evidence: 0x005053D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 begin  (evidence: 0x00508370) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void* field_0x08         (end)  (evidence: 0x005053D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 end  (evidence: 0x00508370) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 cap_end  (evidence: 0x00508370) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void* field_0x0C (capacity end)  (evidence: 0x005053D0) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout

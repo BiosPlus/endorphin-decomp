@@ -8,11 +8,13 @@
 // Recovered field layout for RBTree:
 namespace lifted_layout {
 struct RBTree_Fields {
-    // +0x0   void*                    root  (evidence: 0x007D4970, 0x007D4B90)
+    // +0x0   void*                    root  (evidence: 0x007D4970, 0x007D4B90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   std::string copy (MSVCP80 basic_string copy ctor, via mem_00924FE0 IAT slot)  (evidence: 0x00475840) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    head  (evidence: 0x0042C1D0, 0x00475E50, 0x00476150, 0x00492F00, 0x004935F0, 0x004ADB20, 0x004ADD20, 0x004F0700, 0x0056EE50, 0x005966C0, 0x005A0000, 0x005AD1F0, 0x00622B40, 0x00679270) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* head (sentinel node; head->parent is root, head->left is leftmost, head->right is rightmost)  (evidence: 0x005EC610) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 size  (evidence: 0x0042C1D0, 0x00475E50, 0x00476150, 0x00492F00, 0x004935F0, 0x004ADB20, 0x004ADD20, 0x004F0700, 0x0056EE50, 0x005966C0, 0x005A0000, 0x005AD1F0, 0x005EC610, 0x00679270)
     // +0x18  int32_t                  count  (evidence: 0x007D4970, 0x007D4B90)
+    // +0x1C  <unknown> field_0x1C (copy-initialized by ext_00532900)  (evidence: 0x00475840)
     // +0x20  int32_t(*)(void*,void*)  compare  (evidence: 0x007D4970)
 };
 } // namespace lifted_layout

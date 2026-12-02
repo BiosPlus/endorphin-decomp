@@ -34,14 +34,15 @@ extern "C" int32_t __cdecl fn_004A2490(void) {
 }
 
 // [0x004A5850] sub_004A5850 (8 bytes)
-// @name sub_004A5850
+// @name thisAdjustor_0x4
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_004E81C0.
 extern "C" void __fastcall fn_004A5850(void* self) {
     ext_004E81C0(static_cast<char*>(self) + 0x4);
 }
 
 // [0x004A96A0] sub_004A96A0 (11 bytes)
-// @name sub_004A96A0
+// @name VersionControlManager::~VersionControlManager
+// @class VersionControlManager
 // @summary Destructor tail-call: restores vtable mem_00941484 and tail-calls base destructor sub_0065C660.
 extern "C" void __fastcall fn_004A96A0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00941484;
@@ -49,14 +50,15 @@ extern "C" void __fastcall fn_004A96A0(void* self) {
 }
 
 // [0x004AD960] sub_004AD960 (8 bytes)
-// @name sub_004AD960
+// @name SearchableMap<NM::thisAdjustor_0x10_Vector4
+// @class SearchableMap<NM
 // @summary This-adjustor thunk: adjusts `this` by +0x10 and tail-calls SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>>::vfunc_0.
 extern "C" void __fastcall fn_004AD960(void* self) {
     ext_00668D80(static_cast<char*>(self) + 0x10);
 }
 
 // [0x004AEC70] sub_004AEC70 (8 bytes)
-// @name sub_004AEC70
+// @name forwardMember_0x8
 // @summary Member forwarding thunk: loads subobject pointer at +0x8 and tail-calls sub_00678110.
 extern "C" void __fastcall fn_004AEC70(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x8);
@@ -64,7 +66,7 @@ extern "C" void __fastcall fn_004AEC70(void* self) {
 }
 
 // [0x004AEC80] sub_004AEC80 (8 bytes)
-// @name sub_004AEC80
+// @name forwardMember_0x8
 // @summary Member forwarding thunk: loads subobject pointer at +0x8 and tail-calls sub_00676C70.
 extern "C" void __fastcall fn_004AEC80(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x8);
@@ -72,7 +74,8 @@ extern "C" void __fastcall fn_004AEC80(void* self) {
 }
 
 // [0x004AF860] sub_004AF860 (8 bytes)
-// @name sub_004AF860
+// @name ContainerOwner::thisAdjustor_0x8_applyToChildren
+// @class ContainerOwner
 // @summary This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_004E78B0.
 extern "C" void __fastcall fn_004AF860(void* self) {
     ext_004E78B0(static_cast<char*>(self) + 0x8);
@@ -80,7 +83,7 @@ extern "C" void __fastcall fn_004AF860(void* self) {
 
 // [0x004AEC90]
 namespace lift_004AEC90 {
-// @name sub_004AEC90
+// @name getOffset08Plus30
 // @summary Reads a 32-bit value at offset +0x08 and returns it plus 0x30.
 // @field Unknown +0x08 uint32_t field_0x08
 
@@ -120,8 +123,7 @@ extern void __fastcall fn_004A57F0(void* self, int edx_unused, DWORD value) {
 
 // [0x004AECC0] sub_004AECC0 (25 bytes)
 namespace lift_004AECC0 {
-// @name Unknown::getSubobjectElementCount
-// @class Unknown
+// @name getSubobjectElementCount
 // @summary Returns the number of 8-byte elements in the sub-object's range (end - begin) / 8, or 0 if begin is null.
 // @field Unknown +0x08 void* subobject
 // @field Subobject +0x24 uint32_t begin
@@ -147,10 +149,10 @@ int fn_004AECC0(void* self) {
 
 // [0x004A5900] sub_004A5900 (30 bytes)
 namespace lift_004A5900 {
-// @name sub_004A5900
+// @name descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)
 // @summary Auto-lifted identical-shape clone of 0x004442C0 (descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)).
 namespace lift_004442C0 {
-// @name descriptiveName: fn_004A5900 (walk first-link chain until flag at +0xC1 is set)
+// @name descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)
 // @summary Starting from the object at arg, follows the dword at offset 0 of each node (linked chain) until it reaches a node whose byte at +0xC1 is nonzero; returns the node preceding that node (or arg itself if the first node already matches).
 // @field field_0xC1 +0xC1 uint8_t flag
 void fn_004442C0(void* self) {
@@ -171,7 +173,7 @@ void fn_004442C0(void* self) {
 
 // [0x004A58E0]
 namespace lift_004A58E0 {
-// @name Unknown::FindFirstFlaggedNextLink
+// @name FindFirstFlaggedNextLink
 // @summary Starting at arg->+0x08, follows +0x08 links until a node whose byte at +0xAD is nonzero is found.
 // @field Node +0x08 Node* next
 // @field Node +0xAD uint8_t flag
@@ -196,7 +198,7 @@ void sub_004A58E0(Node* arg) {
 
 // [0x004A5880] sub_004A5880 (11 bytes)
 namespace lift_004A5880 {
-// @name sub_004A5880
+// @name ReshapeTool::vfunc_23
 // @summary Auto-lifted identical-shape clone of 0x00544C50 (ReshapeTool::vfunc_23).
 namespace lift_00544C50 {
 // @name ReshapeTool::vfunc_23
@@ -204,8 +206,8 @@ namespace lift_00544C50 {
 // @summary Auto-lifted identical-shape clone of 0x00536CE0 (OglRenderer::vfunc_91).
 // @field ReshapeTool +0x9C void* field_0x9C
 namespace lift_00536CE0 {
-// @name OglRenderer::vfunc_91
-// @class OglRenderer
+// @name ReshapeTool::vfunc_23
+// @class ReshapeTool
 // @summary Forwards the call to virtual slot +0x3C of the object held at this+0x27C, passing this+0x27C as the receiver.
 // @field OglRenderer +0x27C void* field_0x27C
 void fn_004A5880(void* self) {

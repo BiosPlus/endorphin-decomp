@@ -146,7 +146,7 @@ void fn_0077F720(void) {
 
 // [0x0077F6D0] sub_0077F6D0 (57 bytes)
 namespace lift_0077F6D0 {
-// @name sub_0077F6D0
+// @name copyHugeConstantToGlobals
 // @summary Auto-lifted identical-shape clone of 0x0072D210 (copyHugeConstantToGlobals_0072D210).
 namespace lift_0072D210 {
 extern uint32_t mem_00925284;
@@ -173,7 +173,7 @@ extern uint32_t mem_00B602F4;
 extern uint32_t mem_00B602F8;
 extern uint32_t mem_00B602FC;
 
-// @name copyHugeConstantToGlobals_0072D210
+// @name copyHugeConstantToGlobals
 // @summary Reads the 8-byte value at the pointer stored in mem_00925284 (_HUGE) and copies it into three 8-byte globals at 0x00B602B0, 0x00B602B8 and 0x00B602C0.
 void __cdecl fn_0077F6D0(void)
 {
@@ -209,7 +209,7 @@ void __cdecl fn_0077F6D0(void)
 
 // [0x00774890] sub_00774890 (278 bytes)
 namespace lift_00774890 {
-// @name sub_00774890
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
@@ -277,7 +277,7 @@ void fn_00774890(void) {
 
 // [0x0077F800] sub_0077F800 (278 bytes)
 namespace lift_0077F800 {
-// @name sub_0077F800
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.

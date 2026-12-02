@@ -9,6 +9,10 @@
 namespace lifted_layout {
 struct RigGroupDialog_Fields {
     // +0x74  uint32_t                 field_0x74  (evidence: 0x00453CD0)
-    // +0x768 void*                    listbox_hwnd  (evidence: 0x00453CD0)
+    // +0xAC  uint8_t[32]              field_0xAC  (evidence: 0x0044DAE0)
+    // +0xCC  void*                    field_0xCC  (evidence: 0x0044DAE0)
+    // +0x748 uint8_t[32]              field_0x748  (evidence: 0x0044DBF0)
+    // +0x768 void*                    field_0x768  (evidence: 0x0044DBF0, 0x00450220) // CONFLICT: multiple definitions at +0x768
+    // +0x768 void*                    listbox_hwnd  (evidence: 0x00453CD0) // CONFLICT: multiple definitions at +0x768
 };
 } // namespace lifted_layout

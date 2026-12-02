@@ -10,6 +10,7 @@
 // Recovered field layout for GWCRGBPropertiesFactory:
 namespace lifted_layout {
 struct GWCRGBPropertiesFactory_Fields {
-    // +0x0   void*                    vtable  (evidence: 0x006B1250)
+    // +0x0   DWORD                    vtable  (evidence: 0x006B3A90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x006B1250) // CONFLICT: multiple definitions at +0x0
 };
 } // namespace lifted_layout

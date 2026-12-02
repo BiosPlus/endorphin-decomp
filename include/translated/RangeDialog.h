@@ -14,6 +14,7 @@ struct RangeDialog_Fields {
     // +0x74  SpinButtonModel          spinModel  (evidence: 0x00449630) // CONFLICT: multiple definitions at +0x74
     // +0x74  SpinButtonModel          spin_model  (evidence: 0x00449720) // CONFLICT: multiple definitions at +0x74
     // +0x78  CWnd                     edit_start  (evidence: 0x00449460, 0x00449720) // CONFLICT: multiple definitions at +0x78
+    // +0x78  void*                    field_0x78  (evidence: 0x004490F0, 0x00449160) // CONFLICT: multiple definitions at +0x78
     // +0x78  CWnd                     startEdit  (evidence: 0x00449630) // CONFLICT: multiple definitions at +0x78
     // +0xCC  void*                    field_0xcc  (evidence: 0x00449460)
     // +0xD0  CWnd                     edit_end  (evidence: 0x00449460, 0x00449720) // CONFLICT: multiple definitions at +0xD0

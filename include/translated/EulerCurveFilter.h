@@ -8,9 +8,16 @@
 // Recovered field layout for EulerCurveFilter:
 namespace lifted_layout {
 struct EulerCurveFilter_Fields {
-    // +0x10  uint8_t[8]               field_0x10  (evidence: 0x007865F0)
-    // +0x18  uint8_t[8]               field_0x18  (evidence: 0x007865F0)
-    // +0x20  uint8_t[1]               field_0x20  (evidence: 0x007865F0)
+    // +0x0   void*                    vtable_ptr  (evidence: 0x007AE190)
+    // +0x10  DWORD                    field_0x10  (evidence: 0x007AE190) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint8_t[8]               field_0x10  (evidence: 0x007865F0) // CONFLICT: multiple definitions at +0x10
+    // +0x14  DWORD                    field_0x14  (evidence: 0x007AE190)
+    // +0x18  DWORD                    field_0x18  (evidence: 0x007AE190) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t[8]               field_0x18  (evidence: 0x007865F0) // CONFLICT: multiple definitions at +0x18
+    // +0x1C  DWORD                    field_0x1c  (evidence: 0x007AE190)
+    // +0x20  uint8_t                  field_0x20  (evidence: 0x007AE280) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint8_t[1]               field_0x20  (evidence: 0x007865F0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    field_0x20  (evidence: 0x007AE420) // CONFLICT: multiple definitions at +0x20
     // +0x78  double                   field_0x78  (evidence: 0x007865F0)
     // +0x80  uint8_t                  field_0x80  (evidence: 0x007865F0)
 };

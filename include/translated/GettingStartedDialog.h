@@ -10,7 +10,12 @@
 // Recovered field layout for GettingStartedDialog:
 namespace lifted_layout {
 struct GettingStartedDialog_Fields {
+    // +0x0   void*                    vfptr_primary  (evidence: 0x0041B480)
+    // +0x74  void*                    vfptr_secondary  (evidence: 0x0041B480)
+    // +0xB4  int32_t                  field_0xB4  (evidence: 0x00465290)
+    // +0x114 void*                    vfptr_embedded  (evidence: 0x0041B480)
     // +0x11C uint8_t                  field_0x11C  (evidence: 0x0041B2A0)
-    // +0x120 void*                    field_0x120  (evidence: 0x0041B2A0)
+    // +0x120 void*                    field_0x120  (evidence: 0x0041B2A0, 0x0041B480)
+    // +0x194 void*                    field_0x194  (evidence: 0x0041B480)
 };
 } // namespace lifted_layout

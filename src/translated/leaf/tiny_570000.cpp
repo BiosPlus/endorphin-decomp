@@ -17,13 +17,13 @@ extern "C" void __fastcall fn_00574CF0(void* self) {
 namespace lift_005760E0 {
 extern int mem_0095993C;
 
-// @name sub_005760E0
+// @name VSTParser::initVtable
 // @summary Auto-lifted identical-shape clone of 0x0041C750 (sub_0041C750).
 namespace lift_0041C750 {
 extern int mem_0095993C;
 
-// @name sub_0041C750
-// @class Unknown
+// @name VSTParser::initVtable
+// @class VSTParser
 // @summary Constructor-style init: stores vtable mem_0092DB1C at +0x0 and the single stack argument at +0x4.
 // @field Unknown +0x00 void* vptr
 // @field Unknown +0x04 uint32_t field_0x04
@@ -39,8 +39,7 @@ namespace lift_0057BB20 {
 // IAT slot holding the MSVCP80 std::basic_string<char> default constructor.
 extern int mem_00924FE8;
 
-// @name Unknown::StoreValueAndInitString
-// @class Unknown
+// @name StoreValueAndInitString
 // @summary Stores the DWORD argument at offset 0, then default-constructs an std::string at offset 4; returns self.
 // @field Unknown +0x00 DWORD field_00
 // @field Unknown +0x04 std::string field_04
@@ -75,8 +74,7 @@ void fn_00576240(uint8_t* dst, uint8_t* dstEnd, const uint8_t* src) {
 
 // [0x005731D0] sub_005731D0 (31 bytes)
 namespace lift_005731D0 {
-// @name Unknown::GetElementCount
-// @class Unknown
+// @name GetElementCount
 // @summary Returns (end - begin) / 12 for a 12-byte element array, or 0 when begin is null.
 // @field Unknown +0x04 uint32_t field_0x04 (begin pointer)
 // @field Unknown +0x08 uint32_t field_0x08 (end pointer)
@@ -94,7 +92,7 @@ int32_t fn_005731D0(void* self) {
 
 // [0x00571DD0] sub_00571DD0 (18 bytes)
 namespace lift_00571DD0 {
-// @name sub_00571DD0
+// @name CSMMotionIO::resetVtablesAndTailDestruct
 // @summary Auto-lifted identical-shape clone of 0x006B6090 (Unknown::resetVtablesAndTailDestruct).
 namespace lift_006B6090 {
 // Known callee 0x006B5090: sub_006B5090_dtor (Destructor that resets vtables, deletes member at +0xd4, destroys member at +0x68, destroys member at +0x5c via MFC80_ord_1934, and calls base destructor MFC80_ord_760.)
@@ -102,8 +100,8 @@ extern void ext_00558920(void* self);
 extern int mem_00957BBC;
 extern int mem_00957BB0;
 
-// @name Unknown::resetVtablesAndTailDestruct
-// @class Unknown
+// @name CSMMotionIO::resetVtablesAndTailDestruct
+// @class CSMMotionIO
 // @summary Sets the primary vtable at +0x00 and the secondary vtable at +0x54, then tail-calls the base destructor sub_006B5090.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x54 void* vtable2
@@ -117,7 +115,7 @@ void fn_00571DD0(void* self) {
 
 // [0x00573180] sub_00573180 (18 bytes)
 namespace lift_00573180 {
-// @name sub_00573180
+// @name OBJIO::resetVtablesAndTailDestruct
 // @summary Auto-lifted identical-shape clone of 0x006B6090 (Unknown::resetVtablesAndTailDestruct).
 namespace lift_006B6090 {
 // Known callee 0x006B5090: sub_006B5090_dtor (Destructor that resets vtables, deletes member at +0xd4, destroys member at +0x68, destroys member at +0x5c via MFC80_ord_1934, and calls base destructor MFC80_ord_760.)
@@ -125,8 +123,8 @@ extern void ext_00558920(void* self);
 extern int mem_00957CB4;
 extern int mem_00957CA8;
 
-// @name Unknown::resetVtablesAndTailDestruct
-// @class Unknown
+// @name OBJIO::resetVtablesAndTailDestruct
+// @class OBJIO
 // @summary Sets the primary vtable at +0x00 and the secondary vtable at +0x54, then tail-calls the base destructor sub_006B5090.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x54 void* vtable2
@@ -140,7 +138,7 @@ void fn_00573180(void* self) {
 
 // [0x00579890] sub_00579890 (18 bytes)
 namespace lift_00579890 {
-// @name sub_00579890
+// @name VSKIO::resetVtablesAndTailDestruct
 // @summary Auto-lifted identical-shape clone of 0x006B6090 (Unknown::resetVtablesAndTailDestruct).
 namespace lift_006B6090 {
 // Known callee 0x006B5090: sub_006B5090_dtor (Destructor that resets vtables, deletes member at +0xd4, destroys member at +0x68, destroys member at +0x5c via MFC80_ord_1934, and calls base destructor MFC80_ord_760.)
@@ -148,8 +146,8 @@ extern void ext_005797D0(void* self);
 extern int mem_00957EA4;
 extern int mem_00957E98;
 
-// @name Unknown::resetVtablesAndTailDestruct
-// @class Unknown
+// @name VSKIO::resetVtablesAndTailDestruct
+// @class VSKIO
 // @summary Sets the primary vtable at +0x00 and the secondary vtable at +0x54, then tail-calls the base destructor sub_006B5090.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x54 void* vtable2

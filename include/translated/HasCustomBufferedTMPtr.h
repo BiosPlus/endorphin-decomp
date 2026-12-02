@@ -12,5 +12,6 @@ namespace lifted_layout {
 struct HasCustomBufferedTMPtr_Fields {
     // +0x4   uint32_t                 field_0x4  (evidence: 0x005324E0, 0x00532510, 0x00532530, 0x00532560, 0x00532590, 0x00532700, 0x00532720, 0x00535610, 0x0053A570, 0x0053A710, 0x00545B80, 0x005FF1C0)
     // +0x8   uint32_t                 field_0x8  (evidence: 0x005324E0, 0x00532510, 0x00532530, 0x00532560, 0x00532590, 0x00532700, 0x00532720, 0x00535610, 0x0053A570, 0x0053A710, 0x00545B80, 0x005FF1C0)
+    // +0x38  void*                    ownedObject  (evidence: 0x0053B090)
 };
 } // namespace lifted_layout

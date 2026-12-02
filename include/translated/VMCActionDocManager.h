@@ -10,6 +10,9 @@
 // Recovered field layout for VMCActionDocManager:
 namespace lifted_layout {
 struct VMCActionDocManager_Fields {
-    // +0x0   void*                    field_0x00  (evidence: 0x00467F00)
+    // +0x0   void*                    field_0x00  (evidence: 0x00467F00) // CONFLICT: multiple definitions at +0x0
+    // +0x0   DWORD                    vtable  (evidence: 0x00467F60) // CONFLICT: multiple definitions at +0x0
+    // +0x8   void*                    field_0x08  (evidence: 0x00467780) // CONFLICT: multiple definitions at +0x8
+    // +0x8   FilterNode*              filterListHead  (evidence: 0x00467AC0) // CONFLICT: multiple definitions at +0x8
 };
 } // namespace lifted_layout

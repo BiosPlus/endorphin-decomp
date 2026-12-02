@@ -8,28 +8,17 @@
 // Recovered field layout for <Unknown>:
 namespace lifted_layout {
 struct _Unknown__Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x0067EC70) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    field_0x00  (evidence: 0x00663F90) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    vptr  (evidence: 0x006D7B50) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vptr  (evidence: 0x00610AB0, 0x00610AD0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   <DWORD>                  vtable  (evidence: 0x004F4D20) // CONFLICT: multiple definitions at +0x0
     // +0x0   void**                   vtable  (evidence: 0x006DE6E0) // CONFLICT: multiple definitions at +0x0
-    // +0x4   uint32_t                 begin  (evidence: 0x004AEFF0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   <DWORD>                  field_0x04  (evidence: 0x004F4D20) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    field_0x04  (evidence: 0x004EF2B0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x0067EC70, 0x00810300) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00810300) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x00810300) // CONFLICT: multiple definitions at +0x4
-    // +0x8   uint32_t                 end  (evidence: 0x004AEFF0) // CONFLICT: multiple definitions at +0x8
-    // +0x8   <DWORD>                  field_0x08  (evidence: 0x004F4D20) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    field_0x08  (evidence: 0x004EF2B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0080FBB0) // CONFLICT: multiple definitions at +0x8
-    // +0xC   uint32_t                 capacity  (evidence: 0x004AEFF0) // CONFLICT: multiple definitions at +0xC
-    // +0xC   int32_t                  field_0x0C  (evidence: 0x00665880) // CONFLICT: multiple definitions at +0xC
-    // +0xC   uint8_t**                vec_first  (evidence: 0x004B4CD0) // CONFLICT: multiple definitions at +0xC
-    // +0x10  uint8_t**                vec_last  (evidence: 0x004B4CD0)
+    // +0xC   int32_t                  field_0x0C  (evidence: 0x00665880)
     // +0x1C  DWORD                    field_0x1C  (evidence: 0x00790DE0)
-    // +0x20  int32_t                  count  (evidence: 0x006DE6E0) // CONFLICT: multiple definitions at +0x20
-    // +0x20  HWND                     hwnd  (evidence: 0x0041FEF0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  int32_t                  count  (evidence: 0x006DE6E0)
     // +0x28  uint32_t                 field_0x28  (evidence: 0x00711DA0)
     // +0x2C  DWORD                    field_0x2C  (evidence: 0x00790DE0)
     // +0x5C  DWORD                    field_0x5C  (evidence: 0x00790DE0)
@@ -52,8 +41,5 @@ struct _Unknown__Fields {
     // +0x1C4 BYTE                     field_0x1C4  (evidence: 0x006D7BE0)
     // +0x1C5 BYTE                     field_0x1C5  (evidence: 0x006D7BE0)
     // +0x1C8 DWORD                    field_0x1C8  (evidence: 0x006D7BE0)
-    // +0x3B4 void*                    field_0x3b4  (evidence: 0x00480530)
-    // +0x3DC <embedded>               field_0x3dc  (evidence: 0x00480530)
-    // +0x3E8 <embedded>               field_0x3e8  (evidence: 0x00480530)
 };
 } // namespace lifted_layout

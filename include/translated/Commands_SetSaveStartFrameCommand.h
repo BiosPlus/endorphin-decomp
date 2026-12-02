@@ -10,6 +10,10 @@
 // Recovered field layout for Commands::SetSaveStartFrameCommand:
 namespace lifted_layout {
 struct Commands_SetSaveStartFrameCommand_Fields {
-    // +0x14  int32_t                  field_0x14  (evidence: 0x0048E630)
+    // +0x0   uint32_t                 vtable  (evidence: 0x0048E200)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0048E200)
+    // +0x14  int32_t                  field_0x14  (evidence: 0x0048E630) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x0048E200) // CONFLICT: multiple definitions at +0x14
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0048E200)
 };
 } // namespace lifted_layout

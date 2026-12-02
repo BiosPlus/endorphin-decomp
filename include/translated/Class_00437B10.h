@@ -8,7 +8,13 @@
 // Recovered field layout for Class_00437B10:
 namespace lifted_layout {
 struct Class_00437B10_Fields {
-    // +0x0   uint32_t                 vptr  (evidence: 0x00437B10)
+    // +0x0   uint32_t                 vftable  (evidence: 0x0041DE30) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vptr  (evidence: 0x00437B10) // CONFLICT: multiple definitions at +0x0
+    // +0x8   void*                    field_0x08  (evidence: 0x0041DE30)
+    // +0xC   void*                    field_0x0C  (evidence: 0x0041DE30)
+    // +0x20  void*                    field_0x20  (evidence: 0x0041DE30)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x0041DE30)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0041DE30)
     // +0xD4  uint32_t                 field_0xd4  (evidence: 0x00437B10)
     // +0xD8  void*                    field_0xd8  (evidence: 0x00437B10)
     // +0xDC  void*                    field_0xdc  (evidence: 0x00437B10)

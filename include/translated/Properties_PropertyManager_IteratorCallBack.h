@@ -10,10 +10,44 @@
 // Recovered field layout for Properties::PropertyManager::IteratorCallBack:
 namespace lifted_layout {
 struct Properties_PropertyManager_IteratorCallBack_Fields {
-    // +0x4   void*                    field_0x4  (evidence: 0x00677870)
-    // +0x8   void**                   field_0x8  (evidence: 0x00677870)
-    // +0xC   void*                    field_0xc  (evidence: 0x00677870)
-    // +0x10  void*                    field_0x10  (evidence: 0x00677870)
-    // +0x14  void*                    field_0x14  (evidence: 0x00677870)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x004EF310) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x00661840, 0x00661860) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x00676D70) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x004EF310, 0x00676D70) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00661860) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x4  (evidence: 0x00677870) // CONFLICT: multiple definitions at +0x4
+    // +0x8   void*                    childRecord  (evidence: 0x00676D70) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x004EF310, 0x004EF8D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x006764D0, 0x00676EC0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void**                   field_0x8  (evidence: 0x00677870) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x004EF310) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0xc  (evidence: 0x00677870) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    node  (evidence: 0x00676D70) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 descriptorA  (evidence: 0x00676D70) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x004EF310) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x006768F0, 0x00677870) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint32_t                 descriptorB  (evidence: 0x00676D70) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x004EF310) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    field_0x14  (evidence: 0x00677870) // CONFLICT: multiple definitions at +0x14
+    // +0x18  char[28]                 field_0x18  (evidence: 0x004EF310) // CONFLICT: multiple definitions at +0x18
+    // +0x18  void*                    field_0x18  (evidence: 0x006768F0) // CONFLICT: multiple definitions at +0x18
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x004EF310)
+    // +0x38  void*                    field_0x38  (evidence: 0x004EF310, 0x00673AB0)
+    // +0x3C  uint32_t                 field_0x3c  (evidence: 0x004EF310)
+    // +0x40  uint32_t                 field_0x40  (evidence: 0x004EF310)
+    // +0x44  void*                    field_0x44  (evidence: 0x004EF310, 0x00673AB0)
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x004EF310)
+    // +0x4C  void*                    field_0x4c  (evidence: 0x004EF310, 0x00673AB0)
+    // +0x50  uint32_t                 field_0x50  (evidence: 0x004EF310)
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x004EF310)
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x004EF310)
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x004EF310)
+    // +0x64  uint8_t                  field_0x64  (evidence: 0x004EF310)
+    // +0x65  uint8_t                  field_0x65  (evidence: 0x004EF310)
+    // +0x66  uint8_t                  field_0x66  (evidence: 0x004EF310)
+    // +0x67  uint8_t                  field_0x67  (evidence: 0x004EF310)
+    // +0x6C  void*                    field_0x6c  (evidence: 0x00676EC0)
+    // +0x134 uint8_t*                 field_0x134  (evidence: 0x00688490)
+    // +0x138 uint8_t*                 field_0x138  (evidence: 0x00688490)
 };
 } // namespace lifted_layout

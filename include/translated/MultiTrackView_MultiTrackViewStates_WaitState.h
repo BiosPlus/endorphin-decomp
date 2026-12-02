@@ -10,11 +10,29 @@
 // Recovered field layout for MultiTrackView::MultiTrackViewStates::WaitState:
 namespace lifted_layout {
 struct MultiTrackView_MultiTrackViewStates_WaitState_Fields {
+    // +0x0   void*                    vptr  (evidence: 0x0043C9D0)
     // +0x4   void*                    field_0x04  (evidence: 0x00442A40, 0x00442B20, 0x00442E70)
-    // +0x8   void*                    field_0x08  (evidence: 0x00442B20, 0x00442DC0, 0x00443200) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x004132D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x004429C0, 0x00442B20, 0x00442DC0, 0x00443200) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    owner  (evidence: 0x00442A40, 0x00442E70, 0x004430A0) // CONFLICT: multiple definitions at +0x8
-    // +0xC   uint8_t                  field_0x0c  (evidence: 0x00442B20, 0x00443200)
-    // +0xD   uint8_t                  field_0x0d  (evidence: 0x00442DC0)
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x004132D0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t                  field_0x0c  (evidence: 0x00442B20, 0x00443200) // CONFLICT: multiple definitions at +0xC
+    // +0xD   uint8_t                  field_0x0d  (evidence: 0x004429C0, 0x00442DC0)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00442DC0, 0x00442E70, 0x00443200)
+    // +0x18  void*                    field_0x18  (evidence: 0x00412C20)
+    // +0x37  uint8_t                  field_0x37  (evidence: 0x00412C20) // CONFLICT: multiple definitions at +0x37
+    // +0x37  uint8_t                  flag_0x37  (evidence: 0x004132D0) // CONFLICT: multiple definitions at +0x37
+    // +0x58  void**                   field_0x58  (evidence: 0x0043E090)
+    // +0x5C  void**                   field_0x5c  (evidence: 0x0043E090)
+    // +0x84  void**                   vec_begin  (evidence: 0x0043DA60)
+    // +0x88  void**                   vec_end  (evidence: 0x0043DA60)
+    // +0xDC  uint32_t                 field_0xdc  (evidence: 0x0043E140)
+    // +0x110 double                   field_0x110  (evidence: 0x0043E140)
+    // +0x118 double                   field_0x118  (evidence: 0x0043E140)
+    // +0x120 double                   field_0x120  (evidence: 0x0043E140)
+    // +0x178 uint8_t                  enabled  (evidence: 0x0043E140)
+    // +0x17C uint32_t                 field_0x17c  (evidence: 0x0043E140)
+    // +0x180 uint32_t                 field_0x180  (evidence: 0x0043E140)
+    // +0x1B4 uint8_t                  field_0x1b4  (evidence: 0x0043E140)
 };
 } // namespace lifted_layout

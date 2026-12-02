@@ -10,6 +10,7 @@ namespace lifted_layout {
 struct ExceptionWithMessage_Fields {
     // +0x0   uint32_t                 vftable  (evidence: 0x00401B60) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtable  (evidence: 0x0046C320) // CONFLICT: multiple definitions at +0x0
+    // +0x6   uint8_t                  field_0x06  (evidence: 0x004EA3D0)
     // +0xC   std::string              field_0x0c  (evidence: 0x00401B60)
 };
 } // namespace lifted_layout

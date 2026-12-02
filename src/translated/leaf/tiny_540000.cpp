@@ -9,7 +9,7 @@ extern "C" int mem_00956F94;
 #include <cstring>
 
 // [0x00548FBB] sub_00548FBB (5 bytes)
-// @name sub_00548FBB
+// @name epiloguePopEsiAddEsp30
 // @summary Epilogue fragment: pops saved esi and releases 0x30 bytes of stack locals; no portable C++ equivalent for the stack unwind, so the body is empty.
 void fn_00548FBB(void* self) {
     // Intentionally empty. The three bytes are `pop esi; add esp, 0x30; ret`,
@@ -20,7 +20,7 @@ void fn_00548FBB(void* self) {
 }
 
 // [0x005405B0] sub_005405B0 (7 bytes)
-// @name sub_005405B0
+// @name forwardMember_0x0
 // @summary Member forwarding thunk: loads subobject pointer at +0x0 and tail-calls sub_00548AB0.
 extern "C" void __fastcall fn_005405B0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x0);
@@ -28,14 +28,15 @@ extern "C" void __fastcall fn_005405B0(void* self) {
 }
 
 // [0x00543320] sub_00543320 (7 bytes)
-// @name sub_00543320
+// @name Tool::initVtable
+// @class Tool
 // @summary Stores address of mem_009560E4 into field at offset +0x0.
 extern "C" void __fastcall fn_00543320(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009560E4;
 }
 
 // [0x005438F0] sub_005438F0 (11 bytes)
-// @name sub_005438F0
+// @name forwardMember_0x84
 // @summary Member forwarding thunk: loads subobject pointer at +0x84 and tail-calls sub_00541AB0.
 extern "C" void __fastcall fn_005438F0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x84);
@@ -43,7 +44,7 @@ extern "C" void __fastcall fn_005438F0(void* self) {
 }
 
 // [0x00547D00] sub_00547D00 (11 bytes)
-// @name sub_00547D00
+// @name forwardMember_0xA4
 // @summary Member forwarding thunk: loads subobject pointer at +0xA4 and tail-calls sub_005DC420.
 extern "C" void __fastcall fn_00547D00(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xA4);
@@ -51,7 +52,8 @@ extern "C" void __fastcall fn_00547D00(void* self) {
 }
 
 // [0x0054E890] sub_0054E890 (7 bytes)
-// @name sub_0054E890
+// @name MatrixStackManager::initVtable
+// @class MatrixStackManager
 // @summary Stores address of mem_00956F94 into field at offset +0x0.
 extern "C" void __fastcall fn_0054E890(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00956F94;
@@ -59,10 +61,10 @@ extern "C" void __fastcall fn_0054E890(void* self) {
 
 // [0x00548260] sub_00548260 (20 bytes)
 namespace lift_00548260 {
-// @name sub_00548260
+// @name <ClassName> (unknown; receiver type not yet identified)::GetPointerChainDword10
 // @summary Auto-lifted identical-shape clone of 0x004407B0 (GetPointerChainDword10).
 namespace lift_004407B0 {
-// @name GetPointerChainDword10
+// @name <ClassName> (unknown; receiver type not yet identified)::GetPointerChainDword10
 // @class <ClassName> (unknown; receiver type not yet identified)
 // @summary Returns the DWORD at +0x10 of the pointer stored at self+0x44, or 0 if that pointer is null.
 // @field <ClassName> +0x44 void* field_0x44
@@ -107,8 +109,7 @@ void fn_0054C7F0() {
 
 // [0x00543900] sub_00543900 (17 bytes)
 namespace lift_00543900 {
-// @name sub_00543900
-// @class <Unknown>
+// @name toggleSubobjectFlag84_04
 // @summary Toggles a byte flag (at sub-object +0x04) to its logical NOT; sub-object pointer lives at self+0x84.
 // @field <Unknown> +0x84 uint8_t* field_0x84
 void __thiscall fn_00543900(uint8_t* self) {
@@ -139,7 +140,6 @@ float fn_00548220(void* self) {
 // [0x005480D0]
 namespace lift_005480D0 {
 // @name GetFloatViaIndirectOrInline
-// @class <unknown>
 // @summary Returns float at this+0x1F4 of the object pointed to by this+0xA0 if non-null, else float at this+0x70.
 // @field <unknown> +0x70 float field_0x70
 // @field <unknown> +0xA0 void* field_0xA0
@@ -185,7 +185,6 @@ extern float __fastcall fn_00548200(void* self) {
 // [0x00543300] sub_00543300 (23 bytes)
 namespace lift_00543300 {
 // @name ResetHeaderFields
-// @class <unknown>
 // @summary Stores 10 in the first DWORD of the object and zeroes four DWORDs at +0x08..+0x14; returns self.
 // @field <unknown> +0x00 DWORD field_0x00
 // @field <unknown> +0x08 DWORD field_0x08
@@ -211,8 +210,7 @@ void* fn_00543300(void* self) {
 
 // [0x0054E400]
 namespace lift_0054E400 {
-// @name Unknown::SetFloatFromFlagInverted
-// @class Unknown
+// @name SetFloatFromFlagInverted
 // @summary Stores 1.0f at this+0x44 when the byte argument is zero, otherwise 0.0f.
 // @field Unknown +0x44 float field_0x44
 void fn_0054E400(void* self, uint8_t flag) {
@@ -230,8 +228,7 @@ typedef uint32_t (__thiscall *VirtualLookupFn)(void* self, uint32_t key);
 // MSVCP80 operator==(const std::string&, const char*), cdecl, returns bool.
 typedef BOOLEAN (__cdecl *StringEqualsFn)(uint32_t lhs_string, uint32_t rhs_cstr);
 
-// @name Unknown::VirtualLookupEqualsGlobalKey
-// @class Unknown
+// @name VirtualLookupEqualsGlobalKey
 // @summary Looks up a global key via virtual slot 7 and compares the resulting std::string against that same key.
 // @field Unknown +0x00 void* vtable
 BOOLEAN __thiscall fn_00547AD0(void* self) {
@@ -249,8 +246,7 @@ BOOLEAN __thiscall fn_00547AD0(void* self) {
 
 // [0x00549A10] sub_00549A10 (24 bytes)
 namespace lift_00549A10 {
-// @name Unknown::CopyFloat3FromPtrTo18_1C_20
-// @class Unknown
+// @name CopyFloat3FromPtrTo18_1C_20
 // @summary Copies three floats from the pointer argument into this+0x18, this+0x1C and this+0x20 (callee-cleans 4 bytes).
 // @field Unknown +0x18 float field_0x18
 // @field Unknown +0x1C float field_0x1c
@@ -267,8 +263,7 @@ void __thiscall fn_00549A10(void* self, const float* src) {
 
 // [0x00540F60] sub_00540F60 (25 bytes)
 namespace lift_00540F60 {
-// @name Unknown::setFieldsFromArg (descriptive; owner class not identified)
-// @class Unknown
+// @name setFieldsFromArg (descriptive; owner class not identified)
 // @summary Stores one stack argument into four dword fields of the object at ECX.
 // @field Unknown +0x40 DWORD field_0x40
 // @field Unknown +0x7C DWORD field_0x7C
@@ -285,7 +280,7 @@ void fn_00540F60(void* self, DWORD /*unused_arg0*/, DWORD value) {
 
 // [0x00547CE0]
 namespace lift_00547CE0 {
-// @name sub_00547CE0
+// @name isFieldA4FlagSet
 // @summary Returns 1 if this->field_0xA4 is non-null and its byte at +0x30 is nonzero, else 0.
 // @field Unknown +0xA4 ptr field_0xA4 (pointer to sub-object; owner class not identified)
 // @field Unknown +0x30 u8 field_0x30 (flag byte inside sub-object at field_0xA4)
@@ -304,7 +299,7 @@ int sub_00547CE0(void* self) {
 
 // [0x005481E0] sub_005481E0 (27 bytes)
 namespace lift_005481E0 {
-// @name sub_005481E0
+// @name hasNonZeroField208
 // @summary Returns 1 if this->+0xA0 is non-null and that object's +0x208 dword is non-zero; otherwise 0.
 // @field Object +0xA0 void* ptr_a0
 // @field Object +0x208 DWORD field_208
@@ -324,7 +319,7 @@ BYTE sub_005481E0(BYTE* self) {
 
 // [0x00543210] sub_00543210 (10 bytes)
 namespace lift_00543210 {
-// @name sub_00543210
+// @name PoseTool::vfunc_28
 // @summary Auto-lifted identical-shape clone of 0x005455F0 (PoseTool::vfunc_28).
 namespace lift_005455F0 {
 // @name PoseTool::vfunc_28

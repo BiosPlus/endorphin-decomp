@@ -9,8 +9,12 @@
 namespace lifted_layout {
 struct SomeContainer_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0041AFF0, 0x004F1BD0)
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x0041AFF0, 0x004F1BD0)
-    // +0xC   uint32_t                 field_0x0C  (evidence: 0x0041AFF0, 0x004F1BD0)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0041AFF0, 0x004F1430, 0x004F1BD0)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x0041AFF0, 0x004F0430, 0x004F1BD0)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x004F0430)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x004F0430)
+    // +0x18  StringPairList           stringPairs  (evidence: 0x004F0430)
+    // +0x1C  uint32_t                 stringPairsHead  (evidence: 0x004F0430)
     // +0x54  void*                    buf54  (evidence: 0x0069B920)
     // +0x58  void*                    buf58  (evidence: 0x0069B920)
     // +0x5C  void*                    buf5c  (evidence: 0x0069B920)

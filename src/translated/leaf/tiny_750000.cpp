@@ -7,7 +7,7 @@ extern "C" void __fastcall ext_00755000(void* self);
 extern "C" void __fastcall ext_007555B0(void* self);
 
 // [0x00754F80] sub_00754F80 (30 bytes)
-// @name sub_00754F80
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00754FA0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00754F80(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -19,21 +19,22 @@ extern "C" void* __fastcall fn_00754F80(void* self, int edx_unused, unsigned int
 }
 
 // [0x00755000] sub_00755000 (16 bytes)
-// @name sub_00755000
+// @name thisAdjustor_0x8_getField_0x0
 // @summary This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006E7460.
 extern "C" void __fastcall fn_00755000(void* self) {
     ext_006E7460(static_cast<char*>(self) + 0x8);
 }
 
 // [0x00755010] sub_00755010 (16 bytes)
-// @name sub_00755010
+// @name thisAdjustor_0x8_thisAdjustor_0x8_getField_0x0
 // @summary This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_00755000.
 extern "C" void __fastcall fn_00755010(void* self) {
     ext_00755000(static_cast<char*>(self) + 0x8);
 }
 
 // [0x00755590] sub_00755590 (30 bytes)
-// @name sub_00755590
+// @name FbxExporter::scalarDeletingDestructor
+// @class FbxExporter
 // @summary MSVC scalar deleting destructor: calls sub_007555B0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00755590(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -63,7 +64,7 @@ uint32_t fn_007558B0(void* self) {
 
 // [0x00756ED0]
 namespace lift_00756ED0 {
-// @name sub_00756ED0
+// @name setFields00And04
 // @summary Sets two 32-bit fields at +0x00 and +0x04 from the two arguments.
 // @field unknown +0x00 uint32_t field_0x00
 // @field unknown +0x04 uint32_t field_0x04

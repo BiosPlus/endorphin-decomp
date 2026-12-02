@@ -18,7 +18,7 @@ extern void __fastcall fn_00870E30(void* self) {
 namespace lift_00872730 {
 extern DWORD mem_00AC5B50[];
 
-// @name sub_00872730
+// @name vfunc_0_off_C
 // @summary Auto-lifted identical-shape clone of 0x00587D40 (NMData::GraphicData::vfunc_0_off_C).
 DWORD NMData_GraphicData_vfunc_0_off_C(const void* self) {
     const DWORD index = lift_field<DWORD>(self, 0x4);
@@ -33,7 +33,6 @@ void fn_00872730(void* self) {
 // [0x00871860] sub_00871860 (15 bytes)
 namespace lift_00871860 {
 // @name Unknown_CallVtableSlot0_IfNonNull
-// @class Unknown
 // @summary If the pointer stored at *self is non-null, invoke its vtable slot 0 as a thiscall with argument 1.
 // @field Unknown +0x00 void* field_0x00
 
@@ -70,7 +69,8 @@ void fn_00871860(void* self) {
 namespace lift_008703B0 {
 extern int mem_0094F63C;
 
-// @name Unknown::ctorResetFields_008703B0
+// @name NMData::VariableDataOwner::ctorResetFields_008703B0
+// @class NMData::VariableDataOwner
 // @summary Stores a vtable-style pointer at +0x00, zeroes the three dwords at +0x08..+0x10, and returns self.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x08 uint32_t field_0x08
@@ -89,7 +89,8 @@ void* fn_008703B0(void* self) {
 
 // [0x00870E10]
 namespace lift_00870E10 {
-// @name sub_00870E10
+// @name AdvXMLParser::Parser::initVtable
+// @class AdvXMLParser::Parser
 // @summary Constructor initializing vtable pointer and member fields
 // @field sub_00870E10 +0x00 uint32_t vftable
 // @field sub_00870E10 +0x04 uint32_t field_0x04

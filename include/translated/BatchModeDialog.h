@@ -10,7 +10,19 @@
 // Recovered field layout for BatchModeDialog:
 namespace lifted_layout {
 struct BatchModeDialog_Fields {
-    // +0x20  void*                    hwnd  (evidence: 0x00407470)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00404D70) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 tag  (evidence: 0x00404C60) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint8_t*                 begin  (evidence: 0x004073C0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              field_0x04  (evidence: 0x00404C60, 0x00404CD0, 0x00404D70) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 field_0x04  (evidence: 0x00406AD0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint8_t*                 end  (evidence: 0x004073C0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 field_0x08  (evidence: 0x00406AD0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t*                 cap  (evidence: 0x004073C0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 field_0x0c  (evidence: 0x00406AD0) // CONFLICT: multiple definitions at +0xC
+    // +0x20  std::string              field_0x20  (evidence: 0x00404C60, 0x00404CD0, 0x00404D70) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    hwnd  (evidence: 0x00407470) // CONFLICT: multiple definitions at +0x20
+    // +0x3C  std::string              field_0x3C  (evidence: 0x00404C60) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  std::string              field_0x3c  (evidence: 0x00404CD0, 0x00404D70) // CONFLICT: multiple definitions at +0x3C
     // +0x94  void*                    comboHwnd  (evidence: 0x00407470)
     // +0x170 uint8_t                  field_0x170  (evidence: 0x00407470)
     // +0x560 uint8_t                  field_0x560  (evidence: 0x00407470)

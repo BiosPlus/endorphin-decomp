@@ -10,10 +10,22 @@
 // Recovered field layout for ExprParser::Vector4Type:
 namespace lifted_layout {
 struct ExprParser_Vector4Type_Fields {
+    // +0x0   float* field_0x00 (arg1: dereferenced to get dst Vector4*)  (evidence: 0x0066B860) // CONFLICT: multiple definitions at +0x0
     // +0x0   float*                   data  (evidence: 0x0066B990) // CONFLICT: multiple definitions at +0x0
+    // +0x0   double                   field_0x00  (evidence: 0x004D02B0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   float                    field_0x00  (evidence: 0x00694720) // CONFLICT: multiple definitions at +0x0
     // +0x0   float*                   field_0x00  (evidence: 0x0066B8E0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 freeListHead  (evidence: 0x00671690) // CONFLICT: multiple definitions at +0x0
+    // +0x4   float                    field_0x04  (evidence: 0x00694720) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00671690) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x0066B7F0, 0x0066B8E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void* field_0x04 (destination operand holder; inner object's vtable slot 6 returns float* to 4 floats)  (evidence: 0x0066D190) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (source operand holder; inner object's vtable slot 6 returns const float* to 4 floats)  (evidence: 0x0066D190) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (source operand; its vtable slot 6 returns float* to 4 floats)  (evidence: 0x0066B8A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void* field_0x04 (arg2: inner object pointer whose vtable slot 6 yields src)  (evidence: 0x0066B860) // CONFLICT: multiple definitions at +0x4
+    // +0x8   float                    field_0x08  (evidence: 0x00694720)
+    // +0xC   float                    field_0x0C  (evidence: 0x00694720)
+    // +0x14  uint8_t                  lock_0x14  (evidence: 0x00671690)
+    // +0x1C  std::string              field_0x1c  (evidence: 0x004D02B0)
 };
 } // namespace lifted_layout

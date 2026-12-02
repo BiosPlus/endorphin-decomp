@@ -33,7 +33,7 @@ void fn_005C3640(void* self) {
 }
 
 // [0x005C3650] sub_005C3650 (8 bytes)
-// @name sub_005C3650
+// @name vcallSlot_0xF4
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0xF4.
 extern "C" void __fastcall fn_005C3650(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -43,21 +43,21 @@ extern "C" void __fastcall fn_005C3650(void* self) {
 }
 
 // [0x005CE8B0] sub_005CE8B0 (8 bytes)
-// @name sub_005CE8B0
+// @name thisAdjustor_0x24_0x005B2110
 // @summary This-adjustor thunk: adjusts `this` by +0x24 and tail-calls 0x005B2110.
 extern "C" void __fastcall fn_005CE8B0(void* self) {
     ext_005B2110(static_cast<char*>(self) + 0x24);
 }
 
 // [0x005CE8C0] sub_005CE8C0 (8 bytes)
-// @name sub_005CE8C0
+// @name thisAdjustor_0x24_ForwardArgToSubobjectVfunc5
 // @summary This-adjustor thunk: adjusts `this` by +0x24 and tail-calls sub_005B2130.
 extern "C" void __fastcall fn_005CE8C0(void* self) {
     ext_005B2130(static_cast<char*>(self) + 0x24);
 }
 
 // [0x005CE930] sub_005CE930 (11 bytes)
-// @name sub_005CE930
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647F70.
 extern "C" void __fastcall fn_005CE930(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -65,7 +65,7 @@ extern "C" void __fastcall fn_005CE930(void* self) {
 }
 
 // [0x005CE960] sub_005CE960 (11 bytes)
-// @name sub_005CE960
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CB0.
 extern "C" void __fastcall fn_005CE960(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -73,7 +73,7 @@ extern "C" void __fastcall fn_005CE960(void* self) {
 }
 
 // [0x005CE970] sub_005CE970 (11 bytes)
-// @name sub_005CE970
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CE0.
 extern "C" void __fastcall fn_005CE970(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -81,7 +81,7 @@ extern "C" void __fastcall fn_005CE970(void* self) {
 }
 
 // [0x005CE980] sub_005CE980 (11 bytes)
-// @name sub_005CE980
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647D30.
 extern "C" void __fastcall fn_005CE980(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -89,7 +89,7 @@ extern "C" void __fastcall fn_005CE980(void* self) {
 }
 
 // [0x005CE990] sub_005CE990 (11 bytes)
-// @name sub_005CE990
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647D60.
 extern "C" void __fastcall fn_005CE990(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -97,7 +97,7 @@ extern "C" void __fastcall fn_005CE990(void* self) {
 }
 
 // [0x005CE9A0] sub_005CE9A0 (11 bytes)
-// @name sub_005CE9A0
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647DB0.
 extern "C" void __fastcall fn_005CE9A0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -105,7 +105,7 @@ extern "C" void __fastcall fn_005CE9A0(void* self) {
 }
 
 // [0x005CE9B0] sub_005CE9B0 (11 bytes)
-// @name sub_005CE9B0
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647DE0.
 extern "C" void __fastcall fn_005CE9B0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -113,7 +113,7 @@ extern "C" void __fastcall fn_005CE9B0(void* self) {
 }
 
 // [0x005CE9C0] sub_005CE9C0 (11 bytes)
-// @name sub_005CE9C0
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647E20.
 extern "C" void __fastcall fn_005CE9C0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -121,7 +121,7 @@ extern "C" void __fastcall fn_005CE9C0(void* self) {
 }
 
 // [0x005CE9D0] sub_005CE9D0 (11 bytes)
-// @name sub_005CE9D0
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647E40.
 extern "C" void __fastcall fn_005CE9D0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -129,7 +129,7 @@ extern "C" void __fastcall fn_005CE9D0(void* self) {
 }
 
 // [0x005CE9E0] sub_005CE9E0 (11 bytes)
-// @name sub_005CE9E0
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647E60.
 extern "C" void __fastcall fn_005CE9E0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -137,7 +137,7 @@ extern "C" void __fastcall fn_005CE9E0(void* self) {
 }
 
 // [0x005CE9F0] sub_005CE9F0 (11 bytes)
-// @name sub_005CE9F0
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647E80.
 extern "C" void __fastcall fn_005CE9F0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -145,7 +145,7 @@ extern "C" void __fastcall fn_005CE9F0(void* self) {
 }
 
 // [0x005CEA00] sub_005CEA00 (11 bytes)
-// @name sub_005CEA00
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647EA0.
 extern "C" void __fastcall fn_005CEA00(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -153,7 +153,7 @@ extern "C" void __fastcall fn_005CEA00(void* self) {
 }
 
 // [0x005CEA10] sub_005CEA10 (11 bytes)
-// @name sub_005CEA10
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647EC0.
 extern "C" void __fastcall fn_005CEA10(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -161,7 +161,7 @@ extern "C" void __fastcall fn_005CEA10(void* self) {
 }
 
 // [0x005CEA20] sub_005CEA20 (11 bytes)
-// @name sub_005CEA20
+// @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647EE0.
 extern "C" void __fastcall fn_005CEA20(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
@@ -172,7 +172,7 @@ extern "C" void __fastcall fn_005CEA20(void* self) {
 namespace lift_005CF910 {
 extern uint8_t mem_00B3F200;
 
-// @name sub_005CF910
+// @name clearGlobalFlagB3F200
 // @summary Clears the global byte flag at 0x00B3F200 to 0.
 void sub_005CF910() {
     mem_00B3F200 = 0;
@@ -181,13 +181,12 @@ void sub_005CF910() {
 
 // [0x005C3170] sub_005C3170 (16 bytes)
 namespace lift_005C3170 {
-// @name sub_005C3170
+// @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
 namespace lift_005B72E0 {
 extern void ext_005B72E0(void* self);
 
-// @name Unknown::ForwardToSubobject158
-// @class Unknown
+// @name ForwardToSubobject158
 // @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_005C3170(void* self) {
@@ -201,13 +200,12 @@ void fn_005C3170(void* self) {
 
 // [0x005CE910] sub_005CE910 (16 bytes)
 namespace lift_005CE910 {
-// @name sub_005CE910
+// @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
 namespace lift_005B72E0 {
 extern void ext_00648120(void* self);
 
-// @name Unknown::ForwardToSubobject158
-// @class Unknown
+// @name ForwardToSubobject158
 // @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_005CE910(void* self) {
@@ -221,13 +219,12 @@ void fn_005CE910(void* self) {
 
 // [0x005CE920] sub_005CE920 (16 bytes)
 namespace lift_005CE920 {
-// @name sub_005CE920
+// @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
 namespace lift_005B72E0 {
 extern void ext_00648150(void* self);
 
-// @name Unknown::ForwardToSubobject158
-// @class Unknown
+// @name ForwardToSubobject158
 // @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_005CE920(void* self) {
@@ -241,15 +238,14 @@ void fn_005CE920(void* self) {
 
 // [0x005C30F0] sub_005C30F0 (18 bytes)
 namespace lift_005C30F0 {
-// @name sub_005C30F0
+// @name forwardToChildAt154
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 namespace lift_00433290 {
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
 extern void ext_005B72C0(void* self, DWORD stackArg);
 
-// @name Unknown::forwardToChildAt154
-// @class Unknown
+// @name forwardToChildAt154
 // @summary Forwards the call to the child object at +0x154 via sub_0044E160; does nothing when the child is null.
 // @field Unknown +0x154 DWORD child
 void fn_005C30F0(void* self, DWORD stackArg) {
@@ -264,15 +260,14 @@ void fn_005C30F0(void* self, DWORD stackArg) {
 
 // [0x005CE8F0] sub_005CE8F0 (18 bytes)
 namespace lift_005CE8F0 {
-// @name sub_005CE8F0
+// @name forwardToChildAt154
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 namespace lift_00433290 {
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
 extern void ext_006483A0(void* self, DWORD stackArg);
 
-// @name Unknown::forwardToChildAt154
-// @class Unknown
+// @name forwardToChildAt154
 // @summary Forwards the call to the child object at +0x154 via sub_0044E160; does nothing when the child is null.
 // @field Unknown +0x154 DWORD child
 void fn_005CE8F0(void* self, DWORD stackArg) {
@@ -287,14 +282,13 @@ void fn_005CE8F0(void* self, DWORD stackArg) {
 
 // [0x005C3070] sub_005C3070 (18 bytes)
 namespace lift_005C3070 {
-// @name sub_005C3070
+// @name forwardIfChild
 // @summary Auto-lifted identical-shape clone of 0x005B7260 (Unknown::forwardIfChild).
 namespace lift_005B7260 {
 // Known callee 0x005CE970: sub_005CE970 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CE0.)
 extern void ext_005B7260(void* self);
 
-// @name Unknown::forwardIfChild
-// @class Unknown
+// @name forwardIfChild
 // @summary Forwards the call to ext_005CE970 when the pointer at +0x158 is non-null; otherwise returns, popping 8 bytes of stack arguments.
 // @field Unknown +0x158 void* field_0x158
 extern void fn_005C3070(void* self, DWORD stackArg0, DWORD stackArg1) {
@@ -311,14 +305,13 @@ extern void fn_005C3070(void* self, DWORD stackArg0, DWORD stackArg1) {
 
 // [0x005C30D0] sub_005C30D0 (18 bytes)
 namespace lift_005C30D0 {
-// @name sub_005C30D0
+// @name forwardIfChild
 // @summary Auto-lifted identical-shape clone of 0x005B7260 (Unknown::forwardIfChild).
 namespace lift_005B7260 {
 // Known callee 0x005CE970: sub_005CE970 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CE0.)
 extern void ext_005B72A0(void* self);
 
-// @name Unknown::forwardIfChild
-// @class Unknown
+// @name forwardIfChild
 // @summary Forwards the call to ext_005CE970 when the pointer at +0x158 is non-null; otherwise returns, popping 8 bytes of stack arguments.
 // @field Unknown +0x158 void* field_0x158
 extern void fn_005C30D0(void* self, DWORD stackArg0, DWORD stackArg1) {
@@ -359,7 +352,6 @@ int fn_005C3110(void* self) {
 // [0x005CE940] sub_005CE940 (20 bytes)
 namespace lift_005CE940 {
 // @name ForwardFieldAC_ToSubobjectVirtualSlot1
-// @class Unknown
 // @summary Forwards the dword at this+0xAC to virtual slot 1 of the subobject at this+0x30.
 // @field Unknown +0x30 void* field_0x30
 // @field Unknown +0xAC uint32_t field_0xAC
@@ -392,7 +384,6 @@ namespace lift_005C3130 {
 extern int mem_00B40640;
 
 // @name ForwardGlobalArgAndAdd16
-// @class Unknown
 // @summary Calls the callback stored at obj->field_14 (obj = this->field_04), passing this+4 and a global, then returns its result + 0x10.
 // @field Unknown +0x04 void* field_04
 // @field Unknown +0x14 void* field_14
@@ -411,7 +402,6 @@ namespace lift_005C3150 {
 extern int mem_00B40640;
 
 // @name CallSlot14ThenAdd20
-// @class Unknown
 // @summary Calls virtual slot 0x14 of the object at self+0x04 with self+0x04 as this and the global mem_00B40640 as its single argument, then returns the result plus 0x20.
 // @field Unknown +0x04 void* field_0x04
 uint32_t fn_005C3150(void* self) {
@@ -427,13 +417,13 @@ uint32_t fn_005C3150(void* self) {
 
 // [0x005CFCC0] sub_005CFCC0 (23 bytes)
 namespace lift_005CFCC0 {
-// @name sub_005CFCC0
+// @name GetRecordByIndex
 // @summary Auto-lifted identical-shape clone of 0x004CE810 (Unknown::GetRecordByIndex).
 namespace lift_004CE810 {
 // Table of 28-byte records at 0x00AE5290.
 extern uint8_t mem_00B45854[];
 
-// @name Unknown::GetRecordByIndex
+// @name GetRecordByIndex
 // @summary Returns the address of record `index` in the 28-byte-stride table at 0x00AE5290 (stdcall, ret 4).
 // (no @class / @field: the function touches no struct fields)
 void* __stdcall fn_005CFCC0(uint32_t index) {
@@ -445,8 +435,7 @@ void* __stdcall fn_005CFCC0(uint32_t index) {
 
 // [0x005C3C00] sub_005C3C00 (25 bytes)
 namespace lift_005C3C00 {
-// @name Unknown::getValueViaChild
-// @class Unknown
+// @name getValueViaChild
 // @summary Returns 0.0f if the pointer at +0x15C is null; otherwise forwards to the vtable slot 3 method of the object at (ptr+0x0C), passing ptr as argument, and returns its float result.
 // @field Unknown +0x15C void* field_0x15c
 

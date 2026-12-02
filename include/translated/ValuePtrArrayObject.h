@@ -10,7 +10,25 @@
 // Recovered field layout for ValuePtrArrayObject:
 namespace lifted_layout {
 struct ValuePtrArrayObject_Fields {
-    // +0x8   uint8_t*                 m_begin  (evidence: 0x00692A80, 0x00692DD0)
-    // +0xC   uint8_t*                 m_end  (evidence: 0x00692A80, 0x00692DD0)
+    // +0x0   DWORD                    vtable  (evidence: 0x004C2290) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable_0x00  (evidence: 0x00682EE0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   DWORD                    field_0x04  (evidence: 0x004C2290) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00490AA0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vtable_0x04  (evidence: 0x00682EE0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   BYTE                     entry_buf  (evidence: 0x004C2290) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x00490AA0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 m_begin  (evidence: 0x00692A80, 0x00692DD0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 vtable_0x08  (evidence: 0x00682EE0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   std::string              field_0x0C  (evidence: 0x00682EE0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0C  (evidence: 0x00490AA0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint8_t*                 m_end  (evidence: 0x00692A80, 0x00692DD0) // CONFLICT: multiple definitions at +0xC
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x00682EE0)
+    // +0x2C  uint8_t                  field_0x2C  (evidence: 0x00682EE0)
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x00682EE0)
+    // +0x4C  uint32_t                 field_0x4C  (evidence: 0x00682EE0)
+    // +0x50  std::string              field_0x50  (evidence: 0x00682EE0)
+    // +0x6C  std::string              field_0x6C  (evidence: 0x00682EE0)
+    // +0x88  uint32_t                 field_0x88  (evidence: 0x00682EE0)
+    // +0x8C  uint32_t                 field_0x8C  (evidence: 0x00682EE0)
 };
 } // namespace lifted_layout

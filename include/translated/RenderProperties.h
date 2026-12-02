@@ -42,6 +42,20 @@ struct RenderProperties_Fields {
     // +0x60  std::string              field_0x60  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0x60
     // +0x60  uint8_t field_0x60[28] (std::string, c_str passed as child name)  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0x60
     // +0x7C  int32_t                  field_0x7c  (evidence: 0x0054CD50, 0x0054DAE0)
+    // +0x80  int32_t                  field_0x80  (evidence: 0x0054D420)
+    // +0x84  int32_t                  field_0x84  (evidence: 0x0054D420)
+    // +0x88  int32_t                  field_0x88  (evidence: 0x0054D420)
+    // +0x8C  int32_t                  field_0x8c  (evidence: 0x0054D420)
+    // +0x90  int32_t                  field_0x90  (evidence: 0x0054D420)
+    // +0x94  int32_t                  field_0x94  (evidence: 0x0054D420)
+    // +0x98  uint8_t                  field_0x98  (evidence: 0x0054D420)
+    // +0x9C  std::string              field_0x9c  (evidence: 0x0054D420)
+    // +0xB8  float                    field_0xb8  (evidence: 0x0054D420)
+    // +0xBC  float                    field_0xbc  (evidence: 0x0054D420)
+    // +0xC0  float                    field_0xc0  (evidence: 0x0054D420)
+    // +0xC4  float                    field_0xc4  (evidence: 0x0054D420)
+    // +0xC8  float                    field_0xc8  (evidence: 0x0054D420)
+    // +0xCC  float                    field_0xcc  (evidence: 0x0054D420)
     // +0xD0  void* field_0xd0 (optional export target, passed as this to ext_00541410)  (evidence: 0x0054CD50) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  void*                    field_0xd0  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0xD0
     // +0xD4  void*                    field_0xd4  (evidence: 0x0054DAE0) // CONFLICT: multiple definitions at +0xD4

@@ -24,7 +24,8 @@ extern "C" void __fastcall ext_00680800(void* self);
 #include <cstdint>
 
 // [0x00515820] sub_00515820 (11 bytes)
-// @name sub_00515820
+// @name NMData::EvolverRuntimeOptions::~EvolverRuntimeOptions
+// @class NMData::EvolverRuntimeOptions
 // @summary Destructor tail-call: restores vtable mem_00951934 and tail-calls base destructor sub_0065F440.
 extern "C" void __fastcall fn_00515820(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00951934;
@@ -32,7 +33,8 @@ extern "C" void __fastcall fn_00515820(void* self) {
 }
 
 // [0x00517DE0] sub_00517DE0 (11 bytes)
-// @name sub_00517DE0
+// @name PhysicalEvaluator::~PhysicalEvaluator
+// @class PhysicalEvaluator
 // @summary Destructor tail-call: restores vtable mem_0094F084 and tail-calls base destructor sub_00503CD0.
 extern "C" void __fastcall fn_00517DE0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0094F084;
@@ -40,7 +42,8 @@ extern "C" void __fastcall fn_00517DE0(void* self) {
 }
 
 // [0x0051DDD0] sub_0051DDD0 (8 bytes)
-// @name sub_0051DDD0
+// @name ExprParser::thisAdjustor_0x5C_initStaticRegistries_00680800
+// @class ExprParser
 // @summary This-adjustor thunk: adjusts `this` by +0x5C and tail-calls sub_00680800.
 extern "C" void __fastcall fn_0051DDD0(void* self) {
     ext_00680800(static_cast<char*>(self) + 0x5C);
@@ -51,7 +54,7 @@ namespace lift_00515840 {
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
 extern int __thiscall ext_00508BA0(void* self);
 
-// @name getChannelCountAt0xA4
+// @name call_vfunc_9
 // @summary Loads the pointer at this+0x04 and tail-calls ext_00508BA0 with (that pointer + 0xA4) as this; returns its result.
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00515840(void* self) {
@@ -62,8 +65,7 @@ extern int __thiscall fn_00515840(void* self) {
 
 // [0x0051DDB0] sub_0051DDB0 (17 bytes)
 namespace lift_0051DDB0 {
-// @name Unknown::linkBackPointerAtField0xBC
-// @class Unknown
+// @name linkBackPointerAtField0xBC
 // @summary If the object's field at +0xBC is non-null, store `this` into that child's +0xC4 field.
 // @field Unknown +0xBC uint32_t field_0xbc
 // @field Unknown +0xC4 uint32_t field_0xc4
@@ -89,8 +91,7 @@ void fn_005184B0(void* out, uint32_t a, uint32_t b) {
 
 // [0x0051DE50]
 namespace lift_0051DE50 {
-// @name Unknown::GetElementCount12
-// @class Unknown
+// @name GetElementCount12
 // @summary Returns (end - begin) / 12 for the 12-byte element range at +0x4/+0x8, or 0 if begin is null.
 // @field Unknown +0x04 uint32_t field_0x04 (begin)
 // @field Unknown +0x08 uint32_t field_0x08 (end)
@@ -112,8 +113,7 @@ int32_t Unknown_GetElementCount12(const Unknown* self) {
 
 // [0x005184D0] sub_005184D0 (31 bytes)
 namespace lift_005184D0 {
-// @name Unknown::WrapSignedValueByField4
-// @class Unknown
+// @name WrapSignedValueByField4
 // @summary Wraps a signed int into [0, b) style range using the modulus at +0x04: negative values get b added, values >= b get b subtracted.
 // @field Unknown +0x04 int32_t field_0x04
 void fn_005184D0(void* self, int32_t* value) {
@@ -130,7 +130,7 @@ void fn_005184D0(void* self, int32_t* value) {
 
 // [0x00515830] sub_00515830 (7 bytes)
 namespace lift_00515830 {
-// @name sub_00515830
+// @name AVIIO::vfunc_23
 // @summary Auto-lifted identical-shape clone of 0x004023C0 (AVIIO::vfunc_23).
 namespace lift_004023C0 {
 // @name AVIIO::vfunc_23
@@ -150,6 +150,7 @@ uint32_t fn_00515830(void* self) {
 // [0x00519CE0]
 namespace lift_00519CE0 {
 // @name SetVptrAndTailDtor_00519CE0
+// @class NMData::Channel
 // @summary Stores the vtable address 0x0095219C at offset 0 of the object, then tail-jumps to the IAT-bound std::basic_string destructor with this = object + 4.
 
 extern const char mem_00924FF4[];  // .idata IAT slot holding MSVCP80!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ

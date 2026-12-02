@@ -196,8 +196,7 @@ extern void* ext_006B9D80(void* ecx, const char* s);
 extern int mem_00B5D2C0;
 extern int mem_00B600B8;
 
-// @name Unknown::initAssignCString_0072B820
-// @class Unknown
+// @name initAssignCString_0072B820
 // @summary Thunk: passes the address of the constant C string mem_00B5D2C0 and object mem_00B600B8 to initAssignCString_006B9D80 and returns its result.
 void* fn_0072B820() {
     return ext_006B9D80(
@@ -208,7 +207,7 @@ void* fn_0072B820() {
 
 // [0x0072B500] sub_0072B500 (278 bytes)
 namespace lift_0072B500 {
-// @name sub_0072B500
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
@@ -276,7 +275,7 @@ void fn_0072B500(void) {
 
 // [0x0072D340] sub_0072D340 (278 bytes)
 namespace lift_0072D340 {
-// @name sub_0072D340
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.

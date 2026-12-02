@@ -10,14 +10,29 @@
 // Recovered field layout for NMData::MagnetJointData:
 namespace lifted_layout {
 struct NMData_MagnetJointData_Fields {
-    // +0x4   void*                    vptr_TransformInterface  (evidence: 0x005F0FA0)
-    // +0x14  std::string              field_0x14  (evidence: 0x005F3370)
+    // +0x0   uint32_t                 vtable  (evidence: 0x005F0AE0)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x005F0AE0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    vptr_TransformInterface  (evidence: 0x005F0FA0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x005F0AE0)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x005F0AE0)
+    // +0x14  StdString                field_0x14  (evidence: 0x005F0AE0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  std::string              field_0x14  (evidence: 0x005F3370) // CONFLICT: multiple definitions at +0x14
     // +0x148 uint8_t                  field_0x148  (evidence: 0x005F0FA0)
+    // +0x150 uint32_t                 field_0x150  (evidence: 0x005F0AE0)
+    // +0x154 uint32_t                 field_0x154  (evidence: 0x005F0AE0)
     // +0x178 uint8_t                  field_0x178  (evidence: 0x005E2AB0, 0x005EC320)
-    // +0x17C void*                    field_0x17c  (evidence: 0x005EC320, 0x005EE590, 0x005F3370)
-    // +0x180 void*                    field_0x180  (evidence: 0x005EC320, 0x005EE590, 0x005F3370)
-    // +0x184 void*                    field_0x184  (evidence: 0x005EC320, 0x005EE590, 0x005F3370)
+    // +0x17C void*                    field_0x17C  (evidence: 0x005F0AE0) // CONFLICT: multiple definitions at +0x17C
+    // +0x17C void*                    field_0x17c  (evidence: 0x005EC320, 0x005EE590, 0x005F3370) // CONFLICT: multiple definitions at +0x17C
+    // +0x180 void*                    field_0x180  (evidence: 0x005EC320, 0x005EE590, 0x005F0AE0, 0x005F3370)
+    // +0x184 void*                    field_0x184  (evidence: 0x005EC320, 0x005EE590, 0x005F0AE0, 0x005F3370)
     // +0x190 void*                    field_0x190  (evidence: 0x005EC320)
-    // +0x2FC uint32_t                 field_0x2FC  (evidence: 0x005EC320, 0x005EE590, 0x005F3370)
+    // +0x2F8 uint32_t                 field_0x2F8  (evidence: 0x005F0AE0)
+    // +0x2FC uint32_t                 field_0x2FC  (evidence: 0x005EC320, 0x005EE590, 0x005F0AE0, 0x005F3370)
+    // +0x300 float                    field_0x300  (evidence: 0x005F0AE0)
+    // +0x304 float                    field_0x304  (evidence: 0x005F0AE0)
+    // +0x308 float                    field_0x308  (evidence: 0x005F0AE0)
+    // +0x30C float                    field_0x30C  (evidence: 0x005F0AE0)
+    // +0x310 float                    field_0x310  (evidence: 0x005F0AE0)
+    // +0x314 float                    field_0x314  (evidence: 0x005F0AE0)
 };
 } // namespace lifted_layout

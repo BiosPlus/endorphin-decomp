@@ -8,10 +8,17 @@
 // Recovered field layout for Vector72:
 namespace lifted_layout {
 struct Vector72_Fields {
+    // +0x0   std::string              field_0x00  (evidence: 0x00620F80)
+    // +0x4   std::uint8_t*            begin  (evidence: 0x006217D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    begin  (evidence: 0x00621BF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    first  (evidence: 0x00621CA0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   std::uint8_t*            end  (evidence: 0x006217D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    end  (evidence: 0x00621BF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    last  (evidence: 0x00621CA0) // CONFLICT: multiple definitions at +0x8
-    // +0xC   void*                    end  (evidence: 0x00621CA0)
+    // +0xC   std::uint8_t*            capEnd  (evidence: 0x006217D0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    end  (evidence: 0x00621CA0) // CONFLICT: multiple definitions at +0xC
+    // +0x1C  std::string              field_0x1c  (evidence: 0x00620F80)
+    // +0x38  double                   field_0x38  (evidence: 0x00620F80)
+    // +0x40  double                   field_0x40  (evidence: 0x00620F80)
 };
 } // namespace lifted_layout

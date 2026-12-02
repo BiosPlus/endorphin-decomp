@@ -9,7 +9,18 @@
 // Recovered field layout for Evaluator:
 namespace lifted_layout {
 struct Evaluator_Fields {
-    // +0x20  BYTE                     field_0x20  (evidence: 0x00503A10, 0x00535610, 0x00545B80, 0x005FF1C0)
-    // +0x28  DOUBLE                   field_0x28  (evidence: 0x00503A10, 0x00535610, 0x00545B80, 0x005FF1C0)
+    // +0x0   uint32_t                 vtable  (evidence: 0x00503CD0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtablePtr  (evidence: 0x00503CA0) // CONFLICT: multiple definitions at +0x0
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00503CA0)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00503CA0)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x00503CA0, 0x00503CD0)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x00503CA0, 0x00503CD0)
+    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x00503CA0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00503CD0) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  BYTE                     field_0x20  (evidence: 0x00503A10, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint8_t                  field_0x20  (evidence: 0x00503CA0) // CONFLICT: multiple definitions at +0x20
+    // +0x21  uint8_t                  field_0x21  (evidence: 0x00503CA0)
+    // +0x28  DOUBLE                   field_0x28  (evidence: 0x00503A10, 0x00535610, 0x00545B80, 0x005FF1C0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  double                   field_0x28  (evidence: 0x00503CA0) // CONFLICT: multiple definitions at +0x28
 };
 } // namespace lifted_layout

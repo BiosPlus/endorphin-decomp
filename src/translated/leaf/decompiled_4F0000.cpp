@@ -30,6 +30,7 @@ void fn_004F28C0(void* self) {
 // [0x004F27E0]
 namespace lift_004F27E0 {
 // @name descriptiveName_004F27E0
+// @class VMCSModes::RunEvolutionMode
 // @summary Thiscall initializer: calls ext_004F4D20(this, arg1, arg2), stores the @MO vtable at +0x00, returns this.
 // @field Unknown +0x00 DWORD vtable
 
@@ -65,7 +66,7 @@ float fn_004F4ED0(void* self) {
 
 // [0x004FDEF0]
 namespace lift_004FDEF0 {
-// @name sub_004FDEF0_dtor
+// @name destroyTwoStringMembers
 // @class sub_004FDEF0_Class
 // @summary Destroys two std::string members at +0x34 and +0x18, then calls base destructor sub_00665810.
 // @field sub_004FDEF0_Class +0x18 void* field_0x18
@@ -86,7 +87,8 @@ extern void __fastcall fn_004FDEF0(void* self) {
 
 // [0x004F91F0]
 namespace lift_004F91F0 {
-// @name initStaticObjectOnce
+// @name ReleaseNestedCriticalSection
+// @class NMData::SkeletalCalibrationVariables (inferred from callee ext_004F4EA0; not confirmed)
 // @summary One-time initializer for the static object at 0x00AE9F24 guarded by the bit in 0x00AE9F28; returns the object's address.
 // @field mem_00AE9F28 bit0 guard flag (set before the constructor runs)
 
@@ -113,6 +115,7 @@ extern DWORD mem_00AE9F30; // init guard flags (bit 0 = initialized)
 extern DWORD mem_00AE9F2C; // function-local static object storage
 
 // @name getLazyStaticObject
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Lazily initializes a function-local static object once and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_004F9250() {
@@ -132,6 +135,7 @@ extern DWORD mem_00AE9F34;
 void __thiscall ext_0067A670(void* self);
 
 // @name getStaticSingleton_004F92B0
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Lazily initializes a static object at 0x00AE9F34 guarded by 0x00AE9F38 and returns its address.
 void* fn_004F92B0() {
     if ((mem_00AE9F38 & 1u) == 0u) {
@@ -146,6 +150,7 @@ void* fn_004F92B0() {
 // [0x004F9510]
 namespace lift_004F9510 {
 // @name InitPairWithZeroCall
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Calls ext_004F91F0(0) and stores arg2 and the result into a 2-dword output struct, returning out.
 
 extern uint32_t ext_004F91F0(uint32_t arg);
@@ -162,6 +167,7 @@ void* fn_004F9510(void* out, uint32_t val) {
 // [0x004F9530]
 namespace lift_004F9530 {
 // @name initPairWithLazyStatic
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Initializes a 2-DWORD struct with a given value and the lazy static object pointer, returning the struct pointer.
 
 extern void* ext_004F9250();
@@ -182,6 +188,7 @@ extern uint32_t mem_00AE9F44;
 extern DWORD __thiscall ext_0067A670(void* self);
 
 // @name getStaticObject_004F9370
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Lazily initializes and returns the static object at 0x00AE9F44.
 void* fn_004F9370() {
     if ((mem_00AE9F48 & 1u) == 0) {
@@ -200,6 +207,7 @@ extern uint32_t mem_00AE9F4C;
 extern void ext_0067A670(void* self);
 
 // @name getStaticObject_004F93D0
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Lazily initializes and returns a pointer to static object mem_00AE9F4C
 void* fn_004F93D0() {
     if ((mem_00AE9F50 & 1u) == 0) {
@@ -214,6 +222,7 @@ void* fn_004F93D0() {
 // [0x004F9430]
 namespace lift_004F9430 {
 // @name getSingleton_004F9430
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Lazily initializes and returns the singleton object at 0x00AE9F54.
 
 
@@ -234,6 +243,7 @@ void* __cdecl fn_004F9430() {
 // [0x004F9310]
 namespace lift_004F9310 {
 // @name getStaticSingleton_004F9310
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Lazily initializes and returns the static singleton object at 0x00AE9F3C.
 
 
@@ -255,6 +265,7 @@ void* fn_004F9310() {
 // [0x004FF940]
 namespace lift_004FF940 {
 // @name getStaticSingleton_004FF940
+// @class UnknownOwner
 // @summary Lazily initializes and returns the static singleton object at 0x00AEB274.
 
 
@@ -281,6 +292,7 @@ extern uint32_t mem_0094DC0C;
 extern void ext_0067A670(void* self);
 
 // @name getOrInitSingleton_004F9490
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Lazily initializes the global object at 0x00AE9F5C once and returns its address.
 void* fn_004F9490() {
     if ((static_cast<uint8_t>(mem_00AE9F60) & 1u) == 0u) {
@@ -336,6 +348,7 @@ namespace lift_004F95B0 {
 extern void* ext_004F93D0();
 
 // @name storeValueAndStaticObject
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Writes `value` into out[0] and the lazily-initialized static object pointer into out[1].
 void fn_004F95B0(uint32_t* out, uint32_t value) {
     void* obj = ext_004F93D0();
@@ -350,6 +363,7 @@ namespace lift_004F95D0 {
 extern void* ext_004F9430();
 
 // @name storeValueAndSingleton
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Writes a 32-bit value into out[0] and the lazily-created singleton pointer into out[1].
 void fn_004F95D0(void* out, uint32_t value) {
     uint32_t singleton = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_004F9430()));
@@ -364,6 +378,7 @@ namespace lift_004F9570 {
 extern void* ext_004F9310();
 
 // @name pairWithStaticSingleton
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Stores value in dst[0] and the lazily-initialized static singleton in dst[1]; returns dst.
 void* fn_004F9570(void** dst, void* value) {
     void* singleton = ext_004F9310();
@@ -379,6 +394,7 @@ namespace lift_004F9590 {
 extern void* ext_004F9370();
 
 // @name storePairWithStaticObject
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Writes value into out[0] and the lazily-initialized static object pointer into out[1].
 void fn_004F9590(DWORD* out, DWORD value) {
     void* obj = ext_004F9370();
@@ -393,6 +409,7 @@ namespace lift_004F9550 {
 extern void* ext_004F92B0();
 
 // @name storeValueAndStaticSingleton
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Stores the given value in out[0] and the address of the lazily-initialized static singleton in out[1].
 // Note: no class context; out is treated as a raw two-word record, so no @class or @field lines are emitted.
 void fn_004F9550(uint32_t* out, uint32_t value) {
@@ -409,6 +426,7 @@ namespace lift_004F95F0 {
 extern void* ext_004F9490(DWORD arg);
 
 // @name storeValueAndInitSingleton
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Writes value into out[0] and the lazily-initialized singleton address (via ext_004F9490) into out[1].
 // Note: no class context; out is treated as a raw two-word record, so no @class or @field lines are emitted.
 void fn_004F95F0(DWORD* out, DWORD value) {
@@ -450,6 +468,7 @@ extern int mem_00AE9F20;
 extern int mem_00AE9F1C;
 
 // @name initAndGetStaticSingleton_004F9190
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Guarded one-time initializer: on first call sets guard bit 0 of mem_00AE9F20, runs the 0x0067A670 helper on the object at mem_00AE9F1C, writes its vtable-like value 0x94CE8C, and returns the object's address.
 void* fn_004F9190() {
     // The original wraps this in an x86 SEH frame (fs:[0] push/restore with a
@@ -516,6 +535,7 @@ extern DWORD mem_00AEB2A8;
 extern DWORD mem_00AEB2A4;
 
 // @name initStaticSingletonOnce_004FFB80
+// @class Vector
 // @summary Lazily initializes the static object at mem_00AEB2A4 once (guarded by bit 0 of mem_00AEB2A8) and returns its address.
 void* fn_004FFB80() {
     if ((mem_00AEB2A8 & 1u) == 0) {
@@ -556,6 +576,7 @@ extern DWORD mem_00AEB2B0;
 extern DWORD mem_00AEB2AC;
 
 // @name initStaticSingletonWithVtable_004FFBE0
+// @class StringKeyHolder
 // @summary One-time guarded initialization of the static object at 0x00AEB2AC; returns its address.
 // @field StaticObject +0x00 DWORD field_0x00
 void* fn_004FFBE0() {
@@ -575,6 +596,7 @@ namespace lift_004F94F0 {
 extern void* ext_004F9190(uint32_t flag);
 
 // @name storePairWithStaticSingleton
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Writes value to pair[0] and the address of the guarded static singleton (from ext_004F9190(0)) to pair[1].
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -593,6 +615,7 @@ extern int mem_00AEB2B8;  // init guard; bit 0 = initialized/initializing
 extern int mem_00AEB2B4;  // static object storage (first DWORD = vtable pointer)
 
 // @name getOrInitStaticVtableObject_004FFC40
+// @class FitnessKeys
 // @summary Lazily initializes the static object at mem_00AEB2B4 (guard bit 0 in mem_00AEB2B8), then returns its address.
 // The original wraps the body in an MSVC SEH frame (fs:[0] push/pop); that frame is runtime
 // bookkeeping with no portable equivalent and is omitted here.
@@ -615,6 +638,7 @@ extern int mem_00AEB2C8;
 extern int mem_00AEB2C4;
 
 // @name initStaticObjectWithVtable_004FFD00
+// @class FitnessKeys
 // @summary One-time guarded init of global object at 0x00AEB2C4: runs ctor 0x0067A670 then sets vtable 0x0094EB0C; returns the object's address.
 // @field Unknown_AEB2C4 +0x00 DWORD field_0x00
 void* fn_004FFD00(void* /*unused*/) {
@@ -639,6 +663,7 @@ extern DWORD mem_00AEB2C0; // guard word; bit 0 = initialized/initializing
 extern DWORD mem_00AEB2BC; // static object storage; first DWORD is its vtable pointer
 
 // @name getOrInitStaticSingletonWithVtable_004FFCA0
+// @class FitnessKeys
 // @summary Returns the address of a static singleton, constructing it once (guarded by bit 0 of mem_00AEB2C0) and then writing its vtable pointer 0x0094EA34.
 // @field StaticObject_00AEB2BC +0x00 DWORD field_0x00
 void* fn_004FFCA0() {
@@ -705,8 +730,7 @@ namespace lift_004F0A90 {
 // Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
 extern void ext_00661980(void* self);
 
-// @name Unknown::ctor_004F0A90
-// @class Unknown
+// @name ctor_004F0A90
 // @summary Constructor: sets own vtable, constructs embedded subobject at +0x4 (its own vtable), stores stack arg at +0x8, zeroes +0x10..+0x28 slots, returns this.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x04 uint32_t subobjectVtable
@@ -749,7 +773,8 @@ void* fn_004F0A90(void* self, uint32_t arg) {
 
 // [0x004FDAA0]
 namespace lift_004FDAA0 {
-// @name sub_004FDAA0
+// @name ExprParser::ExpressionContainerType::ExpressionContainerType
+// @class ExprParser::ExpressionContainerType
 // @summary Constructor-like initialization: copies a std::string at +0x00, queries vtable+0x70 on arg2->+0x04 if non-null, and stores results at +0x1C and +0x20
 // @field Self +0x00 std::string name
 // @field Self +0x1C uint32_t field_0x1C
@@ -790,7 +815,8 @@ namespace lift_004FDE90 {
 extern void __fastcall ext_00665810(void* self);
 extern const uint32_t mem_00924FF4;
 
-// @name sub_004FDE90
+// @name Commands::RemoveCollisionModelCommand::call_initVtable
+// @class Commands::RemoveCollisionModelCommand
 // @summary Deletes the child object at +0x18 if non-null, then calls ext_00665810.
 // @field Self +0x18 void* field_0x18
 extern void __fastcall fn_004FDE90(void* self) {
@@ -860,8 +886,8 @@ extern void* ext_006657F0(void* self, uint32_t arg);
 // IAT slot holding the std::string copy-constructor thunk (MSVCP80).
 extern int mem_00924FE0;
 
-// @name Unknown::InitFromArgs
-// @class Unknown
+// @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::InitFromArgs
+// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>
 // @summary Four-argument initializer: runs base init, stores vtable and two args, then copy-constructs two std::string members (one from a virtual call on a3, one from a4).
 // @field Unknown +0x00 uint32_t vtbl
 // @field Unknown +0x08 uint32_t field_0x08
@@ -950,7 +976,8 @@ extern void ext_004EFDF0(void* self);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; releases a heap block).
 extern void ext_006A5C5C(void* p);
 
-// @name Unknown::clearStringPairsAndRelease
+// @name SomeContainer::clearStringPairsAndRelease
+// @class SomeContainer
 // @summary Clears the embedded StringPairList at +0x18, releases its head block at +0x1C, releases the block at +0x0C if set, and zeroes the +0x0C/+0x10/+0x14 slots.
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x10 uint32_t field_0x10
@@ -987,6 +1014,7 @@ extern void ext_004EFDF0(void* self);
 extern uint32_t mem_00925134;
 
 // @name clearStringPairsAndEraseInt32Range
+// @class StringPairContainer
 // @summary Clears the StringPairList at +0x18, zeroes two counters, then erases the [first,last) int32 range of the sub-object at +0x08 (with validity checks).
 // @field Unknown +0x0C uint32_t rangeFirst
 // @field Unknown +0x10 uint32_t rangeLast
@@ -1132,8 +1160,8 @@ extern void(__cdecl* mem_00925134)(void);
 // Element destructor-like callee, thiscall with one argument in ECX.
 extern void __fastcall ext_00493D90(void* self);
 
-// @name Unknown::eraseRange8 (descriptive; owner class not yet identified)
-// @class Unknown
+// @name Node::eraseRange8 (descriptive; owner class not yet identified)
+// @class Node
 // @summary Erases the 8-byte-element range [first,last) from a vector-like container whose end pointer is at +0x08: moves the tail down onto first, destroys the now-stale trailing elements via ext_00493D90, updates end, and returns the pair {first-or-a2, first} through the hidden out pointer. Calls invalid_parameter when the first sentinel is null or differs from the second sentinel.
 // @field Unknown +0x08 uint8_t* field_0x08
 uint8_t** fn_004F0340(void* self, uint8_t** out, uint8_t* sentinelA, uint8_t* first,
@@ -1183,8 +1211,8 @@ extern uint8_t** __thiscall ext_004F0340(void* self, uint8_t** out, uint8_t* sen
 // IAT slot holding MSVCR80!_invalid_parameter_noinfo (loaded into ebp in the original).
 extern uint32_t mem_00925134;
 
-// @name Unknown::eraseFromBeginToEnd8
-// @class Unknown
+// @name Vector8::eraseFromBeginToEnd8
+// @class Vector8
 // @summary Validates that begin <= end on a vector-like container (fields +0x04/+0x08), then erases [begin, end) via ext_004F0340, using the container itself as both sentinels.
 // @field Unknown +0x04 uint8_t* field_0x04
 // @field Unknown +0x08 uint8_t* m_end
@@ -1273,6 +1301,7 @@ extern void ext_006A5C5C(void* p);
 extern uint32_t mem_00925134;
 
 // @name clearAndFreePointerRange
+// @class SomeContainer
 // @summary Walks the 4-byte pointer range [first,last) of a checked container: for each non-null element, clears it via sub_004F0430 and frees it via the MFC80 thunk, with container validity checks.
 // @field Unknown +0x08 uint32_t field_0x08
 void fn_004F1430(uint32_t container, uint32_t first, uint32_t expected, uint32_t last) {
@@ -1374,8 +1403,7 @@ extern void ext_0065F440(void* self);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(void* arg);
 
-// @name Unknown::ResetOwnedBuffers
-// @class Unknown
+// @name ResetOwnedBuffers
 // @summary Tidies the string vector at +0x1C, releases the pointer held at +0x10 (if any), zeroes +0x10..+0x18, then notifies the subobject at +0x04.
 // @field Unknown +0x04 void field_0x04
 // @field Unknown +0x10 DWORD field_0x10
@@ -1419,8 +1447,8 @@ extern int mem_0094EC74;
 extern int mem_00A2F4F4;
 extern int mem_00A40528;
 
-// @name Unknown::initVtblAndDynCast
-// @class Unknown
+// @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::initVtblAndDynCast
+// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>
 // @summary Sets the vtable, stores two stack args, performs RTTI dynamic_cast on the second arg, and falls back to storing it when the cast fails; returns this.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x08 uint32_t field_0x08
@@ -1483,7 +1511,6 @@ using ThisCallVoid1 = void(__thiscall*)(void* self, void* arg);
 using ThisCallPtr2 = void*(__thiscall*)(void* self, void* out, void* arg);
 
 // @name CopyAssignStringHandleRange
-// @class Unknown
 // @summary Copy-assigns a range of 0x24-byte elements src[first,last) into dst (element-wise); releases the old dst handle, copies the src handle and its value, and returns dst advanced past the copied elements (dst on empty range).
 // @field Unknown +0x00 std::string field_0x00
 // @field Unknown +0x1c uint32_t field_0x1c
@@ -1544,6 +1571,7 @@ extern uint32_t mem_00AEA5B0;
 extern uint8_t mem_00AEA594[];
 
 // @name initStaticObjectOnce_004F9EA0
+// @class ThisObject
 // @summary One-time initializer for the static object at mem_00AEA594 guarded by bit0 of mem_00AEA5B0; on first call sets the guard, runs ext_00662610 on the object, registers the cleanup via ext_006A6C87, and returns the object's address. The MSVC SEH frame setup/teardown is compiler bookkeeping and is not modeled.
 // @field mem_00AEA5B0 bit0 guard flag (set before the constructor runs)
 void* fn_004F9EA0(void) {
@@ -1563,7 +1591,8 @@ extern void* __thiscall ext_004FDD70(void* self, void* a1, uint32_t a2, uint32_t
 extern void* __cdecl ext_00665870(void);
 extern uint32_t __thiscall ext_00666670(void* self, void* obj);
 
-// @name sub_004FDF80
+// @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::createAndRegister
+// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>
 // @summary Allocates and constructs a 0x28-byte object via ext_004FDD70 and registers it with ext_00666670 on the global manager from ext_00665870.
 uint32_t __thiscall fn_004FDF80(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     void* obj = ext_006A5C62(0x28);
@@ -1582,8 +1611,8 @@ extern void* __fastcall ext_004FDE10(void* self, void* edx, void* owner, uint32_
 extern int32_t __cdecl ext_00665870(void);
 extern void __fastcall ext_00666670(void* self, void* edx, void* obj);
 
-// @name Unknown::CreateAndRegisterChild
-// @class Unknown
+// @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::CreateAndRegisterChild
+// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>
 // @summary Allocates a 0x50-byte object, initializes it with this and three args, and registers it with the global manager.
 extern void __fastcall fn_004FE000(void* self, void* edx, uint32_t a1, uint32_t a2, uint32_t a3)
 {
@@ -1906,8 +1935,8 @@ extern void __thiscall ext_0067DAD0(void* self, float* p);
 extern void __thiscall ext_0067E410(void* self, int zero, float* p);
 extern void __thiscall ext_00694B60(void* self, int zero, float* p);
 
-// @name Unknown::initFromScalar_004F5170
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getAlpha(void) const, float, &public: void __thiscall MatrixWithProperties::setAlpha(float)>::initFromScalar_004F5170
+// @class ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getAlpha(void) const, float, &public: void __thiscall MatrixWithProperties::setAlpha(float)>
 // @summary Builds a 3-float local frame (1.0 slots at 4/8/12) from a float argument, calls three helpers, and returns (ret 4).
 void fn_004F5170(void* self, float x) {
     // Local frame: frame[k] corresponds to the original stack slot at 4*k
@@ -2089,6 +2118,7 @@ extern void ext_004F0140(void* self, uint32_t arg);
 extern void ext_006A5C5C(void* p);
 
 // @name createObjectWithSubobject
+// @class _Tree
 // @summary Allocates a 0x3C-byte object, stores three dwords and a sub-object init argument, then sets a flag byte; frees the block and rethrows if sub-object init throws. Returns the object (or null if allocation fails).
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -2124,6 +2154,7 @@ extern void ext_0067DAD0(float* m);
 extern void ext_00694B60(void* self, int a, float* m);
 
 // @name buildIdentityAndGetElement1
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getBeta(void) const, 0>
 // @summary Builds a 12-float matrix (1.0 at indices 3,7,11), calls helpers on it, returns element [1].
 float sub_004F4F80()
 {
@@ -2142,7 +2173,8 @@ extern void ext_0067DAD0();
 extern void ext_00694B60();
 extern void ext_0067E410();
 
-// @name sub_004F51F0
+// @name MatrixWithProperties::setBeta
+// @class ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getBeta(void) const, float, &public: void __thiscall MatrixWithProperties::setBeta(float)>
 // @summary Builds a local identity-like float block, sets element 1 to the argument, and passes it to a callee on this.
 void fn_004F51F0(void* self, float value) {
     float m[12] = {0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
@@ -2158,6 +2190,7 @@ void fn_004F51F0(void* self, float value) {
 // [0x004FB660]
 namespace lift_004FB660 {
 // @name ThrowIfNullLookup
+// @class VMCSModes::DefaultImplementation
 // @summary Calls sub_005DF5C0 with a copy of the string arg; returns result or throws an exception built from a global message.
 
 extern void* ext_005DF5C0(void* self, std::string name);
@@ -2192,7 +2225,7 @@ extern void ext_004A6970(void* self, const void* arg);
 extern int mem_00924FE0;
 
 // @name copyConstruct_004F03D0
-// @class Unknown
+// @class TreeMap
 // @summary Copy-constructs an object from a const source: copies a std::string at +0x00 and a PtrVector at +0x1c, returns this.
 // @field Unknown +0x00 std::string field_0x00
 // @field Unknown +0x1c PtrVector field_0x1c
@@ -2246,8 +2279,8 @@ extern void ext_0065C640(void* self);
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
 extern void ext_0065C650(void* self);
 
-// @name Unknown::scaleByInverseRatioUnderLock_004F71B0
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getMagnitude(void) const, float, &public: void __thiscall MatrixWithProperties::setMagnitude(float)>::scaleByInverseRatioUnderLock_004F71B0
+// @class ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getMagnitude(void) const, float, &public: void __thiscall MatrixWithProperties::setMagnitude(float)>
 // @summary Under a lock from the object at global+0x258, scales this by arg / sub_004F4EA0(this), then dispatches the slot-0x154 call on that field.
 // @field Unknown +0x258 void* field_0x258
 
@@ -2338,6 +2371,7 @@ bool fn_004F01A0(void* a, void* b) {
 // [0x004FBE90]
 namespace lift_004FBE90 {
 // @name copyDynamicCastPointers
+// @class VMCSModes::DefaultImplementation
 // @summary Clears the destination pointer vector, then appends each source element that dynamic-casts successfully.
 // @field PtrVector +0x04 uint32_t begin
 // @field PtrVector +0x08 uint32_t end
@@ -2408,8 +2442,7 @@ extern void* ext_006775F0(void* self, uint32_t a1, uint32_t a2);
 extern void ext_00678100();
 extern int mem_00925134;
 
-// @name Unknown::ensureItemCount_004F0D90
-// @class Unknown
+// @name ensureItemCount_004F0D90
 // @summary Appends newly allocated 0x2C-byte items to the pointer vector at +0x24C until its size reaches the limit argument.
 // @field Unknown +0x250 uint32_t itemsBegin
 // @field Unknown +0x254 uint32_t itemsEnd
@@ -2475,7 +2508,8 @@ void fn_004F0D90(void* self, uint32_t limit) {
 
 // [0x004FAB30]
 namespace lift_004FAB30 {
-// @name sub_004FAB30
+// @name VMCSModes::DefaultImplementation::updateTargetFromRenderer
+// @class VMCSModes::DefaultImplementation
 // @summary Updates target object field_0x3d0 from renderer or fallback global list, invokes vfunc_30 on arg2, and calls vfunc_AC on self.
 // @field Self +0x08 void* field_0x08
 // @field Target +0x3d0 uint32_t field_0x3d0
@@ -2602,8 +2636,8 @@ static inline const char* rdata_str(int raw) {
     return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(raw)));
 }
 
-// @name Unknown::loadItemProps_004FD8A0
-// @class Unknown
+// @name NMData::EvolveEngineData::loadItemProps_004FD8A0
+// @class NMData::EvolveEngineData
 // @summary Looks up seven named items in the container and parses one float, four ints, and two bools into self.
 // @field Unknown +0x04 float field_0x04
 // @field Unknown +0x08 int field_0x08
@@ -2715,6 +2749,7 @@ extern DWORD* ext_004F95F0(DWORD* dst, DWORD value);
 extern void ext_00671F30(DWORD* out);
 
 // @name dispatchInterfaceQuery
+// @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Dispatches on selector (sel - 0x2B0) to one of nine initializers passed this as value, else zeroes dst via sub_00671F30; returns dst.
 DWORD* fn_004F9610(void* self, DWORD* dst, DWORD sel) {
     const DWORD value = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
@@ -2742,8 +2777,8 @@ DWORD* fn_004F9610(void* self, DWORD* dst, DWORD sel) {
 
 // [0x004F40C0] Unknown::editSequence_004F40C0 (276 bytes)
 namespace lift_004F40C0 {
-// @name Unknown::editSequence_004F40C0
-// @class Unknown
+// @name VMCSModes::EditMode::editSequence_004F40C0
+// @class VMCSModes::EditMode
 // @summary Re-entrant edit sequence: bumps a global nesting depth, enters the edit session on the context at self->+08->+14, runs vtable-driven edit steps on the session at ctx->+34, sets a flag on the object reached through the global lookup, and clears the active flag and requests stop when the outermost call unwinds.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x08 void* field_0x08
@@ -2823,8 +2858,8 @@ extern void ext_0067DE10(void* self);
 extern void ext_004C5010(void* self, float scale);
 extern void* ext_00493EE0(void* self);
 
-// @name Unknown::setFromSinCosAngles_004F5040
-// @class Unknown
+// @name NMData::SkeletalCalibrationVariables (inferred from callee vfunc_13 on the same self; not confirmed)::setFromSinCosAngles_004F5040
+// @class NMData::SkeletalCalibrationVariables (inferred from callee vfunc_13 on the same self; not confirmed)
 // @summary Under the lock of the object at global+0x258, writes three components from sin/cos of two angles and scales arg1, resets self via setFromIdentity3x3, scales via 004C5010, then dispatches the slot-0x154 call on that field.
 // @field Unknown +0x00 float field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -2874,8 +2909,8 @@ extern void __thiscall fn_004F5040(void* self, float a, float b, float c) {
 
 // [0x004F7110]
 namespace lift_004F7110 {
-// @name Unknown::setFromSinCosDegrees_004F7110
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getTheta(void) const, float, &public: void __thiscall MatrixWithProperties::setTheta(float)>::setFromSinCosDegrees_004F7110
+// @class ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getTheta(void) const, float, &public: void __thiscall MatrixWithProperties::setTheta(float)>
 // @summary Reads two float inputs from self's helpers and forwards them with an angle in degrees converted to radians into ext_004F5040.
 
 extern float ext_004F4EA0(void* self);
@@ -2916,8 +2951,8 @@ void __thiscall fn_004F7160(void* self, float arg) {
 
 // [0x004F3690]
 namespace lift_004F3690 {
-// @name Unknown::runNestedEditTransaction_004F3690
-// @class Unknown
+// @name VMCSModes::EditMode::runNestedEditTransaction_004F3690
+// @class VMCSModes::EditMode
 // @summary Re-entrant edit transaction: bumps a global nesting counter, runs vtable-driven edit steps on the container reached through self+0x08, sets a flag on the object behind the global lookup, and clears the active flag when the outermost call unwinds.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x08 void* field_0x08
@@ -3116,8 +3151,7 @@ extern int mem_00924FDC;
 extern int mem_00924FF4;
 extern int mem_00924FEC;
 
-// @name Unknown::collectChildStringsIntoMap_004F1EF0
-// @class Unknown
+// @name collectChildStringsIntoMap_004F1EF0
 // @summary For the indexed node in this->+0x24 vector, builds each child's chain string and, for non-empty results, pushes the child into the TreeMap at this+0x60 keyed by that string.
 // @field Unknown +0x24 uint32_t* nodeVecBegin
 // @field Unknown +0x28 uint32_t* nodeVecEnd
@@ -3174,8 +3208,7 @@ extern void ext_004F0FB0(void* self, void* node);
 // Known callee 0x004F1EF0: Unknown::collectChildStringsIntoMap_004F1EF0 (For the indexed node in this->+0x24 vector, builds each child's chain string and, for non-empty results, pushes the child into the TreeMap at this+0x60 keyed by that string.)
 extern void ext_004F1EF0(void* self, int32_t idx);
 
-// @name Unknown::clearKeyMapAndCollectAll_004F1FF0
-// @class Unknown
+// @name clearKeyMapAndCollectAll_004F1FF0
 // @summary Erases the TreeMap at this+0x60 (rooted at the node pointed to by this+0x64), resets it to empty, then runs collectChildStringsIntoMap for every index in [0, this+0x30).
 // @field Unknown +0x30 int32_t field_0x30
 // @field Unknown +0x60 void* keyMap
@@ -3230,8 +3263,7 @@ static void erase_tree_at(void* self, size_t offset) {
     lift_field<uint32_t>(tree, 0x08) = 0;
 }
 
-// @name Unknown::destroy_004F1D90
-// @class Unknown
+// @name destroy_004F1D90
 // @summary Sets vtable, destroys the pointer vector at +0x24c, erases the range trees at +0x240/+0x234 and +0x60, disposes subobjects at +0x1c8/+0x70/+0x50/+0x38/+0x20/+0x10, zeroing range heads after each release.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -3287,8 +3319,7 @@ void fn_004F1D90(void* self) {
 
 // [0x004F2040]
 namespace lift_004F2040 {
-// @name Unknown::countMatchingRun_004F2040
-// @class Unknown
+// @name countMatchingRun_004F2040
 // @summary Counts consecutive matching entries after index in item 0's sub-vector that also match across all items and pass element/string checks.
 // @field Unknown +0x24 void** items_begin
 // @field Unknown +0x28 void** items_end
@@ -3369,7 +3400,7 @@ int32_t __thiscall fn_004F2040(void* self, void* vec, int32_t start_index) {
 
 // [0x004F1230]
 namespace lift_004F1230 {
-// @name sub_004F1230
+// @name populateTypedVector
 // @summary Resizes this+0x0C vector to match arg1's size and populates it via dynamic_cast, clearing on failure.
 // @field Unknown +0x0C uint8_t[] field_0x0C
 
@@ -3474,8 +3505,7 @@ void* __thiscall ext_00661650(void* self, void* arg);
 void __thiscall ext_00493D90(void* self);
 extern void (__cdecl* mem_00925134)(void);
 
-// @name Unknown::addItemAndBind_004F1340
-// @class Unknown
+// @name addItemAndBind_004F1340
 // @summary Dynamically casts arg2+0x10, grows the vector at +0x24C, initializes the new item with arg1, and binds it to arg2+0x10.
 // @field Unknown +0x250 void** field_0x250
 // @field Unknown +0x254 void** field_0x254
@@ -3583,8 +3613,7 @@ uint32_t* __thiscall sub_004F02C0(void* self, const uint32_t* key_ptr) {
 
 // [0x004F1850]
 namespace lift_004F1850 {
-// @name Unknown::insertItem_004F1850
-// @class Unknown
+// @name insertItem_004F1850
 // @summary Inserts a new list node at +0x50 from arg0's first element, binds it, and registers it in maps at +0x234 and +0x240
 // @field Unknown +0x4c void* field_0x4c
 // @field Unknown +0x50 void* field_0x50
@@ -3697,7 +3726,8 @@ extern void* ext_0043D780();
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name sub_004F21C0
+// @name constructContainerObject
+// @class Sub_004AED20
 // @summary Constructor initializing vtables, scalar fields, container sentinel nodes, subobjects at +0x70 and +0x1C8, and registering a callback/name via vtable slot 2.
 // @field Unknown +0x00 void* vptr
 // @field Unknown +0x04 void* vptr_0x04
@@ -3801,6 +3831,7 @@ extern void* ext_00435D00(void* os, const char* str);
 extern void ext_0067AFB0(void* self);
 
 // @name startWorkerThread_004FFFA0
+// @class VMCSModes::RunEvolutionMode
 // @summary Marks the object as active at +0xA8, logs a message to std::cout with std::endl, and starts the worker thread once.
 // @field Unknown +0xA8 uint8_t field_0xA8
 void fn_004FFFA0(void* self) {
@@ -3823,6 +3854,7 @@ extern void* ext_00435D00(void* os, const char* str);
 extern void ext_0067AFB0(void* self);
 
 // @name logAndStartWorkerThread_004FFF70
+// @class VMCSModes::RunEvolutionMode
 // @summary Logs a string with std::endl to std::cout and tail-calls startWorkerThreadOnce_0067AFB0.
 void fn_004FFF70(void* self) {
     void* os = ext_00435D00(mem_00924FA0, mem_0094EDBC);
@@ -3864,8 +3896,8 @@ void fn_004FFFE0(void* self) {
 
 // [0x004FFEF0]
 namespace lift_004FFEF0 {
-// @name Unknown::sub_004FFEF0
-// @class Unknown
+// @name VMCSModes::DefaultImplementation::logAndForwardState
+// @class VMCSModes::DefaultImplementation
 // @summary Conditionally logs a field from subobject +0x13c, passes it to subobject +0xa4, and forwards +0xa4.
 // @field Unknown +0xa4 void* subobject_a4
 // @field Unknown +0x13c void* subobject_13c
@@ -4052,8 +4084,7 @@ extern void* __thiscall ext_004F1C50(void* self, const std::string* key);
 extern void* mem_00925134;
 extern void* mem_00924FF4;
 
-// @name Unknown::processMatchingRun_004F2390
-// @class Unknown
+// @name processMatchingRun_004F2390
 // @summary Validates matching virtual-call results across items, inserts arg0, and inserts matching run elements from +0x24 via +0x60 map.
 // @field Unknown +0x24 void** field_0x24
 // @field Unknown +0x28 void** field_0x28
@@ -4131,8 +4162,7 @@ void __thiscall fn_004F2390(void* self, void* arg0, int32_t* arg1) {
 
 // [0x004F2590]
 namespace lift_004F2590 {
-// @name Unknown::rebuildItems_004F2590
-// @class Unknown
+// @name rebuildItems_004F2590
 // @summary Clears cached lists/trees, rebuilds items from +0x24[0]->+0xc via +0x60 map, and notifies +0x4c.
 // @field Unknown +0x24 void* vec_begin
 // @field Unknown +0x28 void* vec_end
@@ -4239,6 +4269,7 @@ extern void ext_0067DAD0(float* m);
 extern void ext_00694B60(const float* mat, int order, float* out);
 
 // @name eulerAnglesFromIdentityHMatrix
+// @class Acclaim2MotionIO
 // @summary Fills a 3x3 identity matrix in a local buffer, passes it through ext_0067DAD0, then converts it to Euler angles via ext_00694B60.
 void sub_004F4E50(int order, float* out)
 {
@@ -4256,6 +4287,7 @@ extern void ext_0067DAD0(float* m);
 extern void ext_00694B60(void* self, int a, float* m);
 
 // @name eulerAngleXFromIdentityHMatrix
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getAlpha(void) const, 0>
 // @summary Builds a 3x4 identity-style matrix (1.0 at indices 3,7,11), converts it to Euler angles via helpers, returns the first Euler angle.
 float sub_004F4F20()
 {
@@ -4274,6 +4306,7 @@ extern void ext_0067DAD0(float* m);
 extern void ext_00694B60(void* self, int a, float* m);
 
 // @name buildIdentityAndEulerAngles_004F4FE0
+// @class ExprParser::ReadMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getGamma(void) const, 0>
 // @summary Builds a 12-float matrix (1.0 at indices 3,7,11), calls helpers on it, returns element [2].
 float sub_004F4FE0()
 {
@@ -4292,8 +4325,8 @@ extern void __thiscall ext_0067DAD0(void* self, float* p);
 extern void __thiscall ext_0067E410(void* self, int zero, float* p);
 extern void __thiscall ext_00694B60(void* self, int zero, float* p);
 
-// @name Unknown::setEulerZ_004F5270
-// @class Unknown
+// @name ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getGamma(void) const, float, &public: void __thiscall MatrixWithProperties::setGamma(float)>::setEulerZ_004F5270
+// @class ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getGamma(void) const, float, &public: void __thiscall MatrixWithProperties::setGamma(float)>
 // @summary Extracts Euler angles from self's rotation matrix, overwrites the third angle (Z) with the argument, and rebuilds the matrix.
 void fn_004F5270(void* self, float z) {
     float frame[13] = {};
@@ -4538,7 +4571,7 @@ extern void __thiscall ext_00493D90(void* self);
 extern void __cdecl ext_006A5C5C(void* ptr);
 extern uintptr_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
 
-// @name Unknown::rebuildBindings_004F1670
+// @name rebuildBindings_004F1670
 // @summary Assigns an 8-byte-element vector, updates the bound target, ensures PropertyManager/StringPairContainer capacity, and rebuilds each item's bindings and deduplicated chain names.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x14 void** field_0x14
@@ -4633,8 +4666,7 @@ void __thiscall ext_004F1670(void* self, const void* arg1, void* arg2);
 void __thiscall ext_004F1FF0(void* self);
 void __thiscall ext_004F2590(void* self);
 
-// @name Unknown::initializeBindings_004F2750
-// @class Unknown
+// @name initializeBindings_004F2750
 // @summary Validates that the 8-byte-element vector in arg1 has more than 1 element, then rebuilds bindings, collects keys, and rebuilds items.
 bool __thiscall fn_004F2750(void* self, const void* arg1, void* arg2) {
     const uint8_t* vec = static_cast<const uint8_t*>(arg1);
@@ -4798,8 +4830,8 @@ inline uint8_t str_empty(void* self) {
 }
 } // namespace lift_004FB710
 
-// @name Unknown::buildEntryTable_004FB710
-// @class Unknown
+// @name VMCSModes::DefaultImplementation::buildEntryTable_004FB710
+// @class VMCSModes::DefaultImplementation
 // @summary Builds two sub-objects from a context object, copies string entries from a vector into them, registers nodes, and returns the secondary sub-object (or null).
 // @field Unknown +0x08 void* owner
 void* fn_004FB710(void* self, void* vec, void* ctx) {
@@ -4958,8 +4990,8 @@ inline void* as_ptr(uint32_t v) {
 
 } // namespace
 
-// @name Unknown::dispatchNamedEvent_004FD750
-// @class Unknown
+// @name VMCSModes::DefaultImplementation::dispatchNamedEvent_004FD750
+// @class VMCSModes::DefaultImplementation
 // @summary Builds a named animation event via the global object, wraps the acquired object, dispatches the event through the global's vtable slot +0x60 when a5 is set, then releases the wrapper.
 // @field Unknown +0x38 void* field_0x38
 void* fn_004FD750(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {

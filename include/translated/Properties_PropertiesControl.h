@@ -10,6 +10,11 @@
 // Recovered field layout for Properties::PropertiesControl:
 namespace lifted_layout {
 struct Properties_PropertiesControl_Fields {
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0041CBD0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0041CAB0, 0x0041CB00, 0x0041DAD0) // CONFLICT: multiple definitions at +0x4
+    // +0xC   void*                    field_0x0C  (evidence: 0x0041DB60) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0c  (evidence: 0x0041DAD0) // CONFLICT: multiple definitions at +0xC
+    // +0x2C  uint8_t                  field_0x2c  (evidence: 0x0041CAB0)
     // +0x1A0 void*                    delegate_0x1A0  (evidence: 0x0041CFB0, 0x0041CFC0, 0x0041CFD0, 0x0041D010, 0x0041DAA0, 0x0041DD20, 0x0041DD30)
 };
 } // namespace lifted_layout

@@ -5,7 +5,7 @@ extern "C" uintptr_t mem_00924FDC;
 #include <cstring>
 
 // [0x004C0EA0] sub_004C0EA0 (8 bytes)
-// @name sub_004C0EA0
+// @name vcallSlot_0x170
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x170.
 extern "C" void __fastcall fn_004C0EA0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -15,7 +15,7 @@ extern "C" void __fastcall fn_004C0EA0(void* self) {
 }
 
 // [0x004C0FE0] sub_004C0FE0 (8 bytes)
-// @name sub_004C0FE0
+// @name vcallSlot_0x114
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x114.
 extern "C" void __fastcall fn_004C0FE0(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -25,7 +25,7 @@ extern "C" void __fastcall fn_004C0FE0(void* self) {
 }
 
 // [0x004C1710] sub_004C1710 (8 bytes)
-// @name sub_004C1710
+// @name vcallSlot_0x110
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x110.
 extern "C" void __fastcall fn_004C1710(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -35,7 +35,7 @@ extern "C" void __fastcall fn_004C1710(void* self) {
 }
 
 // [0x004C6F50] sub_004C6F50 (12 bytes)
-// @name sub_004C6F50
+// @name thisAdjustor_0x180_mem_00924FDC
 // @summary This-adjustor thunk: adjusts `this` by +0x180 and forwards through mem_00924FDC.
 extern "C" void __fastcall fn_004C6F50(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -44,7 +44,7 @@ extern "C" void __fastcall fn_004C6F50(void* self) {
 }
 
 // [0x004CA560] sub_004CA560 (8 bytes)
-// @name sub_004CA560
+// @name vcallSlot_0x160
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x160.
 extern "C" void __fastcall fn_004CA560(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -54,7 +54,7 @@ extern "C" void __fastcall fn_004CA560(void* self) {
 }
 
 // [0x004CE570] sub_004CE570 (13 bytes)
-// @name sub_004CE570
+// @name setField_0x18C
 // @summary Setter storing float argument into field at offset +0x18C.
 extern "C" void __fastcall fn_004CE570(void* self, int edx_unused, float value) {
     (void)edx_unused;
@@ -80,13 +80,12 @@ void fn_004C0340() {
 
 // [0x004CCAF0] sub_004CCAF0 (16 bytes)
 namespace lift_004CCAF0 {
-// @name sub_004CCAF0
+// @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
 namespace lift_005B72E0 {
 extern void ext_004CC720(void* self);
 
-// @name Unknown::ForwardToSubobject158
-// @class Unknown
+// @name ForwardToSubobject158
 // @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_004CCAF0(void* self) {
@@ -100,13 +99,12 @@ void fn_004CCAF0(void* self) {
 
 // [0x004CCB00] sub_004CCB00 (16 bytes)
 namespace lift_004CCB00 {
-// @name sub_004CCB00
+// @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
 namespace lift_005B72E0 {
 extern void ext_004CC9E0(void* self);
 
-// @name Unknown::ForwardToSubobject158
-// @class Unknown
+// @name ForwardToSubobject158
 // @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_004CCB00(void* self) {
@@ -120,8 +118,7 @@ void fn_004CCB00(void* self) {
 
 // [0x004CB3E0]
 namespace lift_004CB3E0 {
-// @name Unknown::GetFieldOr0x188Address
-// @class Unknown
+// @name GetFieldOr0x188Address
 // @summary Returns (cached field at +0x180) + 0x18 if non-null; otherwise returns the address of the embedded slot at +0x188.
 // @field Unknown +0x180 DWORD field_0x180
 // @field Unknown +0x188 DWORD field_0x188
@@ -137,8 +134,7 @@ DWORD fn_004CB3E0(void* self) {
 
 // [0x004CB400] sub_004CB400 (21 bytes)
 namespace lift_004CB400 {
-// @name Unknown::ResolveFieldOrOffset
-// @class Unknown
+// @name ResolveFieldOrOffset
 // @summary Returns this+0x180 pointer advanced by 0x24 if non-null, else the address of this+0x194.
 // @field Unknown +0x180 void* field_0x180
 // @field Unknown +0x194 void* field_0x194
@@ -156,7 +152,7 @@ namespace lift_004CE810 {
 // Table of 28-byte records at 0x00AE5290.
 extern uint8_t mem_00AE5290[];
 
-// @name Unknown::GetRecordByIndex
+// @name GetRecordByIndex
 // @summary Returns the address of record `index` in the 28-byte-stride table at 0x00AE5290 (stdcall, ret 4).
 // (no @class / @field: the function touches no struct fields)
 void* __stdcall fn_004CE810(uint32_t index) {
@@ -169,8 +165,7 @@ void* __stdcall fn_004CE810(uint32_t index) {
 namespace lift_004CA570 {
 extern void* mem_00AE29D0;
 
-// @name Unknown::SetIndexClamped0To4
-// @class Unknown
+// @name SetIndexClamped0To4
 // @summary Stores arg if it is in 0..4 into this+0x184, then sets byte +4 of the global object at mem_00AE29D0 (if non-null) to 1.
 // @field Unknown +0x184 DWORD field_0x184
 void __thiscall fn_004CA570(void* self, DWORD value) {
@@ -187,7 +182,7 @@ void __thiscall fn_004CA570(void* self, DWORD value) {
 
 // [0x004C4DC0] sub_004C4DC0 (10 bytes)
 namespace lift_004C4DC0 {
-// @name sub_004C4DC0
+// @name GWCCategoryWithButtonsItem::vfunc_11
 // @summary Auto-lifted identical-shape clone of 0x006B0480 (GWCCategoryWithButtonsItem::vfunc_11).
 namespace lift_006B0480 {
 // @name GWCCategoryWithButtonsItem::vfunc_11
@@ -206,7 +201,7 @@ void* fn_004C4DC0(void* self) {
 
 // [0x004CA300] sub_004CA300 (10 bytes)
 namespace lift_004CA300 {
-// @name sub_004CA300
+// @name GWCCategoryWithButtonsItem::vfunc_11
 // @summary Auto-lifted identical-shape clone of 0x006B0480 (GWCCategoryWithButtonsItem::vfunc_11).
 namespace lift_006B0480 {
 // @name GWCCategoryWithButtonsItem::vfunc_11

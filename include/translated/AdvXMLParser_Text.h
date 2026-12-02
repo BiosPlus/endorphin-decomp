@@ -10,6 +10,6 @@
 // Recovered field layout for AdvXMLParser::Text:
 namespace lifted_layout {
 struct AdvXMLParser_Text_Fields {
-    // +0x24  std::string              field_0x24  (evidence: 0x00641DF0)
+    // +0x24  std::string              field_0x24  (evidence: 0x0063E1A0, 0x00641DF0)
 };
 } // namespace lifted_layout

@@ -10,6 +10,7 @@
 // Recovered field layout for MultiTrackView::MultiTrackViewStates::ResizeLeftState:
 namespace lifted_layout {
 struct MultiTrackView_MultiTrackViewStates_ResizeLeftState_Fields {
+    // +0x0   void*                    vtable  (evidence: 0x004436B0)
     // +0x4   void*                    field_0x04  (evidence: 0x00444090)
     // +0x8   void*                    owner  (evidence: 0x004436D0, 0x00444090, 0x00444120)
     // +0xC   int32_t                  cursorX  (evidence: 0x004436D0) // CONFLICT: multiple definitions at +0xC

@@ -8,6 +8,8 @@
 // Recovered field layout for NestedTreeMap:
 namespace lifted_layout {
 struct NestedTreeMap_Fields {
-    // +0x4   TreeMap                  field_0x04  (evidence: 0x005DFAD0)
+    // +0x4   TreeMap                  field_0x04  (evidence: 0x005DFAD0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x005DF940) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x005DF940)
 };
 } // namespace lifted_layout

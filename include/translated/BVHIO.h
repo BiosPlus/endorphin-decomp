@@ -10,6 +10,14 @@
 // Recovered field layout for BVHIO:
 namespace lifted_layout {
 struct BVHIO_Fields {
+    // +0x0   DWORD                    field_0x00  (evidence: 0x005595A0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00570230) // CONFLICT: multiple definitions at +0x0
+    // +0x4   DWORD                    field_0x04  (evidence: 0x005595A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00570230) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    headNode  (evidence: 0x00559B60) // CONFLICT: multiple definitions at +0x4
+    // +0x8   DWORD                    field_0x08  (evidence: 0x005595A0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x00559B60) // CONFLICT: multiple definitions at +0x8
+    // +0x2D  BYTE                     field_0x2D  (evidence: 0x005595A0)
     // +0x108 int32_t                  field_0x108  (evidence: 0x0056E630)
     // +0x10C int32_t                  field_0x10C  (evidence: 0x0056E630)
     // +0x110 int32_t                  field_0x110  (evidence: 0x0056E630)
@@ -17,11 +25,18 @@ struct BVHIO_Fields {
     // +0x16C int32_t                  startFrame  (evidence: 0x0056EAC0)
     // +0x170 int32_t                  endFrame  (evidence: 0x0056EAC0)
     // +0x27C uint32_t                 field_0x27C  (evidence: 0x0056E310)
+    // +0x3D4 std::string              formatString  (evidence: 0x0056E8F0)
     // +0x414 uint32_t                 skeletonData  (evidence: 0x0056EAC0, 0x0056FD30)
     // +0x420 uint32_t                 timeline  (evidence: 0x0056E630, 0x0056EAC0)
     // +0x424 uint32_t                 progressCallback  (evidence: 0x0056E630, 0x0056EAC0)
     // +0x42C uint8_t                  field_0x42C  (evidence: 0x0056E630, 0x0056FD30)
     // +0x46C uint32_t                 field_0x46C  (evidence: 0x0056E630)
+    // +0x470 void*                    field_0x470  (evidence: 0x00570230)
+    // +0x474 uint32_t                 field_0x474  (evidence: 0x00570230)
+    // +0x478 uint32_t                 field_0x478  (evidence: 0x00570230)
+    // +0x47C uint32_t                 field_0x47C  (evidence: 0x00570230)
     // +0x480 uint8_t                  field_0x480  (evidence: 0x0056FD30)
+    // +0x484 void*                    field_0x484  (evidence: 0x00570230)
+    // +0x488 uint32_t                 field_0x488  (evidence: 0x00570230)
 };
 } // namespace lifted_layout

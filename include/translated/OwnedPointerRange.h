@@ -18,5 +18,8 @@ struct OwnedPointerRange_Fields {
     // +0x8   void*                    last  (evidence: 0x004A6A10, 0x0056AF60, 0x0056B040) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x004A6A10, 0x0056AF60, 0x0056B040) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x004EFE80, 0x006246B0) // CONFLICT: multiple definitions at +0xC
+    // +0x70  std::string              field_0x70  (evidence: 0x00569D10)
+    // +0x8C  uint8_t                  field_0x8c  (evidence: 0x00569D10)
+    // +0x1E8 std::string              field_0x1e8  (evidence: 0x00569D10)
 };
 } // namespace lifted_layout

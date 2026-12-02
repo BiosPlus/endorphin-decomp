@@ -18,7 +18,7 @@ extern "C" uint16_t fn_007DAD40() {
 }
 
 // [0x007D8700] sub_007D8700 (5 bytes)
-// @name sub_007D8700
+// @name identityUint32
 // @summary Returns its first stack argument unchanged (mov eax, [esp+4]; ret).
 // @field none
 extern "C" uint32_t fn_007D8700(uint32_t arg0) {
@@ -26,7 +26,7 @@ extern "C" uint32_t fn_007D8700(uint32_t arg0) {
 }
 
 // [0x007D7A20] sub_007D7A20 (6 bytes)
-// @name sub_007D7A20
+// @name getGlobalPtr_0099E074
 // @summary Returns address of global mem_0099E074.
 extern "C" void* __cdecl fn_007D7A20(void) {
     return &mem_0099E074;
@@ -77,7 +77,6 @@ void fn_007D4AE0(void* self) {
 // [0x007D5BB0] sub_007D5BB0 (12 bytes)
 namespace lift_007D5BB0 {
 // @name setField20_007D5BB0
-// @class <unknown>
 // @summary Stores a 32-bit value (second stack arg) into the object's +0x20 field.
 // @field <unknown> +0x20 DWORD field_20
 void fn_007D5BB0(void* self, DWORD value) {
@@ -87,11 +86,10 @@ void fn_007D5BB0(void* self, DWORD value) {
 
 // [0x007D86F0] sub_007D86F0 (15 bytes)
 namespace lift_007D86F0 {
-// @name sub_007D86F0
+// @name setField20
 // @summary Auto-lifted identical-shape clone of 0x007D5BB0 (setField20_007D5BB0).
 namespace lift_007D5BB0 {
-// @name setField20_007D5BB0
-// @class <unknown>
+// @name setField20
 // @summary Stores a 32-bit value (second stack arg) into the object's +0x20 field.
 // @field <unknown> +0x20 DWORD field_20
 void fn_007D86F0(void* self, DWORD value) {
@@ -102,11 +100,10 @@ void fn_007D86F0(void* self, DWORD value) {
 
 // [0x007DCFF0] sub_007DCFF0 (12 bytes)
 namespace lift_007DCFF0 {
-// @name sub_007DCFF0
+// @name setField20
 // @summary Auto-lifted identical-shape clone of 0x007D5BB0 (setField20_007D5BB0).
 namespace lift_007D5BB0 {
-// @name setField20_007D5BB0
-// @class <unknown>
+// @name setField20
 // @summary Stores a 32-bit value (second stack arg) into the object's +0x20 field.
 // @field <unknown> +0x20 DWORD field_20
 void fn_007DCFF0(void* self, DWORD value) {
@@ -117,10 +114,10 @@ void fn_007DCFF0(void* self, DWORD value) {
 
 // [0x007DFDB0] sub_007DFDB0 (12 bytes)
 namespace lift_007DFDB0 {
-// @name sub_007DFDB0
+// @name setFlag30
 // @summary Auto-lifted identical-shape clone of 0x007D4AE0 (setFlag30_007D4AE0).
 namespace lift_007D4AE0 {
-// @name setFlag30_007D4AE0
+// @name setFlag30
 // @summary Stores the constant 1 as a 32-bit value at offset 0x30 of the object pointed to by the first argument.
 // @field <unknown> +0x30 uint32_t field_0x30
 void fn_007DFDB0(void* self) {
@@ -133,7 +130,6 @@ void fn_007DFDB0(void* self) {
 // [0x007D85D0] sub_007D85D0 (12 bytes)
 namespace lift_007D85D0 {
 // @name setField58_007D85D0
-// @class <unknown>
 // @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007D85D0(void* self, float value) {
@@ -160,7 +156,6 @@ int sub_007D4B10(int /*unused*/, void* obj) {
 // [0x007DA8D0]
 namespace lift_007DA8D0 {
 // @name ZeroThreeDwords
-// @class Unknown
 // @summary Zeroes the dword at offsets +0x00, +0x04 and +0x08 of the object pointed to by the first argument.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -177,7 +172,7 @@ void ZeroThreeDwords(void* self) {
 
 // [0x007D4B20] sub_007D4B20 (16 bytes)
 namespace lift_007D4B20 {
-// @name sub_007D4B20_callVirtualSlot0xCWithArg
+// @name invokeCallback0C
 // @summary Calls the function pointer stored at obj+0xc with the first argument, passing obj as the receiver; returns the callee's result.
 // @field Unknown +0x0c void* field_0xc
 uint32_t fn_007D4B20(uint32_t arg, void* obj) {
@@ -229,8 +224,7 @@ extern uint32_t __cdecl fn_007DFDC0(void* arg1, void* arg2) {
 
 // [0x007D9610]
 namespace lift_007D9610 {
-// @name Unknown::PopIndexedSlot
-// @class Unknown
+// @name PopIndexedSlot
 // @summary Pops the element at index count from a counted array: stores it to the first dword and decrements count.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x08 uint32_t count
@@ -248,8 +242,7 @@ void sub_007D9610(uint32_t* self) {
 
 // [0x007D4B30]
 namespace lift_007D4B30 {
-// @name Unknown::InitFieldsAndStoreValue
-// @class Unknown
+// @name InitFieldsAndStoreValue
 // @summary Stores the second argument at +0x14, then zeroes the fields at +0x00, +0x04 and +0x08.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -266,11 +259,10 @@ void sub_007D4B30(uint8_t* self, uint32_t value) {
 
 // [0x007D8710] sub_007D8710 (22 bytes)
 namespace lift_007D8710 {
-// @name sub_007D8710
+// @name ReturnSelfIfFieldB0IsNine
 // @summary Auto-lifted identical-shape clone of 0x007C58E0 (ReturnSelfIfFieldB0IsNine).
 namespace lift_007C58E0 {
 // @name ReturnSelfIfFieldB0IsNine
-// @class Unknown
 // @summary Returns self if the uint32 at +0xB0 equals 9, otherwise returns NULL (cdecl, one arg).
 // @field Unknown +0xB0 uint32_t field_0xB0
 void* fn_007D8710(void* self) {
@@ -378,7 +370,7 @@ void fn_007D8450(const void* self, void* out) {
 
 // [0x007D8470] sub_007D8470 (26 bytes)
 namespace lift_007D8470 {
-// @name CopyVec3FromOffset4C
+// @name ReturnZeroWord
 // @summary Copies three consecutive floats at src+0x4C..0x54 into out[0..2] (cdecl, void).
 // @field Unknown +0x4c float field_0x4c
 // @field Unknown +0x50 float field_0x50
@@ -421,8 +413,7 @@ void sub_007D85E0(void* dst, const void* src) {
 
 // [0x007D85B0] sub_007D85B0 (26 bytes)
 namespace lift_007D85B0 {
-// @name Unknown::SetVec3Field4C
-// @class Unknown
+// @name SetVec3Field4C
 // @summary Stores three float arguments into consecutive float fields at +0x4C, +0x50 and +0x54.
 // @field Unknown +0x4C float field_0x4C
 // @field Unknown +0x50 float field_0x50
@@ -466,7 +457,6 @@ uint32_t sub_007D4760(IndexedPointerArray* self) {
 // [0x007D4780] sub_007D4780 (28 bytes)
 namespace lift_007D4780 {
 // @name decrementAndStoreSlot
-// @class Unknown
 // @summary If the element count at +0x0C is positive, decrement it and store the value into the slot at the new count inside the array whose base pointer is at +0x08.
 // @field Unknown +0x08 DWORD* field_0x08
 // @field Unknown +0x0C INT field_0x0C
@@ -484,7 +474,7 @@ void fn_007D4780(void* self, DWORD value) {
 
 // [0x007DCAA0]
 namespace lift_007DCAA0 {
-// @name sub_007DCAA0
+// @name invokeCallbackPair
 // @summary Reads the DWORD at arg1[0], invokes arg2's callback at +0x0C with it, then invokes the callback again with arg1.
 // @field Unknown +0x00 uintptr_t field_0x00
 // @field Unknown +0x0C ProcPtr field_0x0C
@@ -513,7 +503,7 @@ uint32_t loadDwordFromPtrArg(void* p) {
 
 // [0x007D48A0] sub_007D48A0 (8 bytes)
 namespace lift_007D48A0 {
-// @name descriptiveName: fn_007D48A0 (dword at +0x04 getter)
+// @name ReturnZeroWord
 // @summary Returns the dword stored at offset +0x04 of the object passed as the first argument.
 // @field Unknown +0x04 uint32_t field_0x04
 uint32_t fn_007D48A0(void* self) {
@@ -523,7 +513,7 @@ uint32_t fn_007D48A0(void* self) {
 
 // [0x007D5BC0] sub_007D5BC0 (8 bytes)
 namespace lift_007D5BC0 {
-// @name sub_007D5BC0
+// @name readDwordAt0x0C
 // @summary Auto-lifted identical-shape clone of 0x007CC9F0 (readDwordAt0x0C).
 namespace lift_007CC9F0 {
 // @name readDwordAt0x0C
@@ -537,7 +527,7 @@ uint32_t fn_007D5BC0(void* self) {
 
 // [0x007D8490] sub_007D8490 (8 bytes)
 namespace lift_007D8490 {
-// @name sub_007D8490
+// @name readFloatAt10
 // @summary Auto-lifted identical-shape clone of 0x007CB970 (readFloatAt10).
 namespace lift_007CB970 {
 // @name readFloatAt10
@@ -551,7 +541,7 @@ float fn_007D8490(void* self) {
 
 // [0x007D8730] sub_007D8730 (11 bytes)
 namespace lift_007D8730 {
-// @name sub_007D8730
+// @name readDwordAt0x0C
 // @summary Auto-lifted identical-shape clone of 0x007CC9F0 (readDwordAt0x0C).
 namespace lift_007CC9F0 {
 // @name readDwordAt0x0C
@@ -565,7 +555,7 @@ uint32_t fn_007D8730(void* self) {
 
 // [0x007D8740] sub_007D8740 (11 bytes)
 namespace lift_007D8740 {
-// @name sub_007D8740
+// @name readDwordAt0x0C
 // @summary Auto-lifted identical-shape clone of 0x007CC9F0 (readDwordAt0x0C).
 namespace lift_007CC9F0 {
 // @name readDwordAt0x0C
@@ -579,7 +569,7 @@ uint32_t fn_007D8740(void* self) {
 
 // [0x007DB720] sub_007DB720 (8 bytes)
 namespace lift_007DB720 {
-// @name sub_007DB720
+// @name readDwordAt0x0C
 // @summary Auto-lifted identical-shape clone of 0x007CC9F0 (readDwordAt0x0C).
 namespace lift_007CC9F0 {
 // @name readDwordAt0x0C
@@ -593,7 +583,7 @@ uint32_t fn_007DB720(void* self) {
 
 // [0x007DB730] sub_007DB730 (8 bytes)
 namespace lift_007DB730 {
-// @name sub_007DB730
+// @name readDwordAt0x0C
 // @summary Auto-lifted identical-shape clone of 0x007CC9F0 (readDwordAt0x0C).
 namespace lift_007CC9F0 {
 // @name readDwordAt0x0C
@@ -631,7 +621,7 @@ int32_t fn_007D47A0(void* self) {
 
 // [0x007D48B0] sub_007D48B0 (11 bytes)
 namespace lift_007D48B0 {
-// @name sub_007D48B0
+// @name Diff_0x14_minus_0x0C
 // @summary Auto-lifted identical-shape clone of 0x007D47A0 (Diff_0x14_minus_0x0C).
 namespace lift_007D47A0 {
 // @name Diff_0x14_minus_0x0C

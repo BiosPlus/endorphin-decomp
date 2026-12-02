@@ -9,6 +9,11 @@
 namespace lifted_layout {
 struct TimelineView_Fields {
     // +0x20  HWND                     hWnd  (evidence: 0x0043FA70)
+    // +0x28  uint32_t                 tagBegin  (evidence: 0x0041A990)
+    // +0x2C  uint32_t                 tagEnd  (evidence: 0x0041A990)
+    // +0x30  uint32_t                 tagCap  (evidence: 0x0041A990)
+    // +0x48  uint32_t                 childBegin  (evidence: 0x0041A990)
+    // +0x4C  uint32_t                 childEnd  (evidence: 0x0041A990)
     // +0x64  uint8_t                  field_0x64  (evidence: 0x0043FA70)
     // +0x90  uint8_t                  field_0x90  (evidence: 0x0043FA70)
     // +0x94  int32_t*                 hitElementsBegin  (evidence: 0x0043FA70)
@@ -20,13 +25,22 @@ struct TimelineView_Fields {
     // +0xD8  uint32_t                 lineColor1  (evidence: 0x0043FA70)
     // +0xDC  uint32_t                 lineColor2  (evidence: 0x0043FA70)
     // +0xE0  uint32_t                 highlightColor  (evidence: 0x0043FA70)
-    // +0xFC  int32_t                  maxEntryWidth  (evidence: 0x0043FA70)
+    // +0xE8  double                   field_0xe8  (evidence: 0x0043CA30)
+    // +0xF0  double                   field_0xf0  (evidence: 0x0043CA30)
+    // +0xFC  int32_t                  field_0xfc  (evidence: 0x0043CA30) // CONFLICT: multiple definitions at +0xFC
+    // +0xFC  int32_t                  maxEntryWidth  (evidence: 0x0043FA70) // CONFLICT: multiple definitions at +0xFC
+    // +0x100 double                   field_0x100  (evidence: 0x0043CA30)
+    // +0x108 double                   field_0x108  (evidence: 0x0043CA30)
+    // +0x110 double                   field_0x110  (evidence: 0x0043CA30)
+    // +0x118 double                   field_0x118  (evidence: 0x0043CA30)
+    // +0x120 double                   field_0x120  (evidence: 0x0043CA30)
     // +0x164 uint8_t                  showTooltip1  (evidence: 0x0043FA70)
     // +0x165 uint8_t                  showTooltip2  (evidence: 0x0043FA70)
     // +0x166 uint8_t                  field_0x166  (evidence: 0x004405B0) // CONFLICT: multiple definitions at +0x166
     // +0x166 uint8_t                  suppressPaint  (evidence: 0x00440690) // CONFLICT: multiple definitions at +0x166
     // +0x174 int32_t                  tooltipPadding  (evidence: 0x0043FA70)
     // +0x194 uint8_t                  backbufferBitmap  (evidence: 0x0043FA70)
+    // +0x1A4 int32_t                  field_0x1a4  (evidence: 0x0043CA30)
     // +0x1AC int32_t                  backbufferWidth  (evidence: 0x0043FA70)
     // +0x1B0 int32_t                  backbufferHeight  (evidence: 0x0043FA70)
     // +0x1B4 uint8_t                  penCache  (evidence: 0x0043FA70)

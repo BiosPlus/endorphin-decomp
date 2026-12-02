@@ -8,8 +8,14 @@
 // Recovered field layout for CompositeObj_0055A140:
 namespace lifted_layout {
 struct CompositeObj_0055A140_Fields {
-    // +0x0   uint32_t                 vftable_0x00  (evidence: 0x0055A140)
-    // +0x4   uint32_t                 vftable_0x04  (evidence: 0x0055A140)
+    // +0x0   DWORD                    field_0x00  (evidence: 0x00556A00, 0x00557160) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vftable_0x00  (evidence: 0x0055A140) // CONFLICT: multiple definitions at +0x0
+    // +0x4   DWORD                    field_0x04  (evidence: 0x00556A00, 0x00557160, 0x00558660) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vftable_0x04  (evidence: 0x0055A140) // CONFLICT: multiple definitions at +0x4
+    // +0x8   DWORD                    field_0x08  (evidence: 0x00556A00, 0x00557160, 0x00558660)
+    // +0xC   uint8_t                  field_0x0C  (evidence: 0x00556A00)
+    // +0x2C  BYTE                     field_0x2C  (evidence: 0x00556A00)
+    // +0x2D  BYTE                     field_0x2D  (evidence: 0x00556A00, 0x00557160)
     // +0x46C uint8_t                  field_0x46C  (evidence: 0x0055A140)
     // +0x488 uint32_t                 field_0x488  (evidence: 0x0055A140)
     // +0x48C uint32_t                 vftable_0x48C  (evidence: 0x0055A140)

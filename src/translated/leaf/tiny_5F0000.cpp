@@ -25,7 +25,7 @@ void* fn_005FCB30(void* self) {
 }
 
 // [0x005F5110] sub_005F5110 (13 bytes)
-// @name sub_005F5110
+// @name setField_0x17C
 // @summary Setter storing float argument into field at offset +0x17C.
 extern "C" void __fastcall fn_005F5110(void* self, int edx_unused, float value) {
     (void)edx_unused;
@@ -48,7 +48,6 @@ namespace lift_005F5190 {
 extern int mem_00B40640;
 
 // @name forwardToSubobjectCallback
-// @class Unknown
 // @summary Loads the pointer at self+0x04, reads a function pointer at its +0x08, and calls it with (self+0x04) as this and the global mem_00B40640 as its single argument.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x08 void (*)(void*, int) field_0x08
@@ -66,8 +65,7 @@ void fn_005F5190(void* self) {
 namespace lift_005F5140 {
 extern int mem_00B40640;
 
-// @name Unknown::ForwardSubobjectVirtualPlus30
-// @class Unknown
+// @name ForwardSubobjectVirtualPlus30
 // @summary Calls virtual slot 2 of the object at this+0x04 with (this+0x04, mem_00B40640) and returns the result + 0x30.
 // @field Unknown +0x04 void* field_04
 
@@ -88,11 +86,10 @@ int fn_005F5140(void* self) {
 
 // [0x005F5280] sub_005F5280 (23 bytes)
 namespace lift_005F5280 {
-// @name sub_005F5280
+// @name IndexedTableAddress
 // @summary Auto-lifted identical-shape clone of 0x004D0AF0 (Unknown::IndexedTableAddress).
 namespace lift_004D0AF0 {
-// @name Unknown::IndexedTableAddress
-// @class Unknown
+// @name IndexedTableAddress
 // @summary Returns 0xAE5C68 + 28 * self->field_0x190 (address of a 28-byte entry in a global table).
 // @field Unknown +0x190 DWORD field_0x190
 extern DWORD __fastcall fn_005F5280(void* self) {

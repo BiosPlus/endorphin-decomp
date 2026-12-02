@@ -10,6 +10,7 @@
 // Recovered field layout for NMData::HingeLimit:
 namespace lifted_layout {
 struct NMData_HingeLimit_Fields {
+    // +0x0   DWORD                    field_0x00  (evidence: 0x0061DDC0, 0x0061DE20, 0x0061DE80, 0x0061DEE0, 0x0061DF40, 0x0061DFA0, 0x0061E000, 0x0061E060)
     // +0xC   float                    field_0x0C  (evidence: 0x0046CE90, 0x0046E570, 0x00488E30, 0x004A2930, 0x004B21D0, 0x0059F920, 0x005FCC10, 0x00618360, 0x00639730, 0x0066F700, 0x00695740)
     // +0x20  uint8_t[1]               field_0x20  (evidence: 0x006120D0)
 };

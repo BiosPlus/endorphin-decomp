@@ -8,8 +8,13 @@
 // Recovered field layout for Vector_56B:
 namespace lifted_layout {
 struct Vector_56B_Fields {
-    // +0x4   uint8_t*                 begin  (evidence: 0x0057FEC0, 0x00689FF0)
-    // +0x8   uint8_t*                 end  (evidence: 0x0057FEC0, 0x00689FF0)
-    // +0xC   uint8_t*                 capacity_end  (evidence: 0x0057FEC0, 0x00689FF0)
+    // +0x4   uint8_t*                 begin  (evidence: 0x0057FEC0, 0x00689FF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0057FBA0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0057F660) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint8_t*                 end  (evidence: 0x0057FEC0, 0x00689FF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0057FBA0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x0057F660) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint8_t*                 capacity_end  (evidence: 0x0057FEC0, 0x00689FF0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0c  (evidence: 0x0057F660) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout

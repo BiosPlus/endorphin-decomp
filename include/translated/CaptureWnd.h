@@ -8,10 +8,30 @@
 // Recovered field layout for CaptureWnd:
 namespace lifted_layout {
 struct CaptureWnd_Fields {
-    // +0x20  uint32_t                 hwnd  (evidence: 0x0044BF70, 0x0044BFE0, 0x0044C0F0)
+    // +0x10  void*                    field_0x10  (evidence: 0x005309F0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 owner  (evidence: 0x00530940, 0x00530B00) // CONFLICT: multiple definitions at +0x10
+    // +0x14  DWORD                    field_0x14  (evidence: 0x00530B00) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x005309F0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  DWORD                    storedA1  (evidence: 0x00530940) // CONFLICT: multiple definitions at +0x14
+    // +0x18  DWORD                    field_0x18  (evidence: 0x00530B00) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x005309F0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  DWORD                    storedA2  (evidence: 0x00530940) // CONFLICT: multiple definitions at +0x18
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x005309F0)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x005309F0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint32_t                 hwnd  (evidence: 0x0044BF70, 0x0044BFE0, 0x0044C0F0) // CONFLICT: multiple definitions at +0x20
+    // +0x4C  uint32_t                 field_0x4c  (evidence: 0x00530B00) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  void*                    field_0x4c  (evidence: 0x005309F0) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  uint32_t                 flagsObj  (evidence: 0x00530940) // CONFLICT: multiple definitions at +0x4C
     // +0x64  uint32_t                 has_target  (evidence: 0x0044BF70, 0x0044BFE0, 0x0044C0F0)
-    // +0x68  void*                    target  (evidence: 0x0044BF70, 0x0044BFE0, 0x0044C0F0)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x00530B00) // CONFLICT: multiple definitions at +0x68
+    // +0x68  void*                    field_0x68  (evidence: 0x005309F0) // CONFLICT: multiple definitions at +0x68
+    // +0x68  void*                    target  (evidence: 0x0044BF70, 0x0044BFE0, 0x0044C0F0) // CONFLICT: multiple definitions at +0x68
     // +0x76  uint8_t                  field_0x76  (evidence: 0x0044BFE0)
     // +0x78  uint8_t                  capturing  (evidence: 0x0044BF70, 0x0044C0F0)
+    // +0x7C  uint8_t                  field_0x7c  (evidence: 0x005309F0, 0x00530B00)
+    // +0x7D  uint8_t                  field_0x7d  (evidence: 0x005309F0)
+    // +0x84  BYTE                     field_0x84  (evidence: 0x00530740) // CONFLICT: multiple definitions at +0x84
+    // +0x84  uint8_t                  field_0x84  (evidence: 0x005309F0, 0x00530B00) // CONFLICT: multiple definitions at +0x84
+    // +0x86  BYTE                     field_0x86  (evidence: 0x00530740)
 };
 } // namespace lifted_layout

@@ -9,7 +9,16 @@
 // Recovered field layout for CSubclassWnd:
 namespace lifted_layout {
 struct CSubclassWnd_Fields {
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00458DF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x00458DF0, 0x00458FE0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00458DF0)
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x00458DF0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x00458DF0) // CONFLICT: multiple definitions at +0x10
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00458F00)
-    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00458F00)
+    // +0x1C  HWND                     field_0x1c  (evidence: 0x00458DF0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00458F00) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void*                    hwnd  (evidence: 0x00458DF0, 0x00458FE0) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  HWND                     field_0x20  (evidence: 0x00458DF0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     ownerHwnd  (evidence: 0x00458DF0) // CONFLICT: multiple definitions at +0x20
 };
 } // namespace lifted_layout

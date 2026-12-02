@@ -10,11 +10,22 @@
 // Recovered field layout for NMCAutoCompleteEdit:
 namespace lifted_layout {
 struct NMCAutoCompleteEdit_Fields {
+    // +0x0   DWORD                    vfptr  (evidence: 0x006B95F0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x006B8600) // CONFLICT: multiple definitions at +0x0
     // +0x20  void*                    hwnd  (evidence: 0x006B8BE0, 0x006B9350)
-    // +0x54  DWORD                    field_0x54  (evidence: 0x006B8470)
-    // +0x58  void*                    subobject  (evidence: 0x006B8470)
+    // +0x54  DWORD                    field_0x54  (evidence: 0x006B8470, 0x006B95F0) // CONFLICT: multiple definitions at +0x54
+    // +0x54  int32_t                  field_0x54  (evidence: 0x006B8600) // CONFLICT: multiple definitions at +0x54
+    // +0x58  DWORD                    field_0x58  (evidence: 0x006B95F0) // CONFLICT: multiple definitions at +0x58
+    // +0x58  int32_t                  field_0x58  (evidence: 0x006B8600) // CONFLICT: multiple definitions at +0x58
+    // +0x58  void*                    subobject  (evidence: 0x006B8470) // CONFLICT: multiple definitions at +0x58
     // +0x5C  void*                    subobject  (evidence: 0x006B8BE0, 0x006B9350)
     // +0x7C  void*                    popupHwnd  (evidence: 0x006B8BE0, 0x006B9350)
-    // +0x114 uint32_t                 field_0x114  (evidence: 0x006B9350)
+    // +0xBC  std::string              field_0xbc  (evidence: 0x006B8600)
+    // +0xD8  std::string              field_0xd8  (evidence: 0x006B8600)
+    // +0xF4  std::string              field_0xf4  (evidence: 0x006B8600)
+    // +0x110 int32_t                  field_0x110  (evidence: 0x006B8600)
+    // +0x114 int32_t                  field_0x114  (evidence: 0x006B8600) // CONFLICT: multiple definitions at +0x114
+    // +0x114 uint32_t                 field_0x114  (evidence: 0x006B9350) // CONFLICT: multiple definitions at +0x114
+    // +0x118 uint8_t                  field_0x118  (evidence: 0x006B8600)
 };
 } // namespace lifted_layout

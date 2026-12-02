@@ -8,14 +8,29 @@
 // Recovered field layout for AcclaimImporter:
 namespace lifted_layout {
 struct AcclaimImporter_Fields {
-    // +0x5C  uint8_t                  angleScaler  (evidence: 0x00570BB0)
+    // +0x0   DWORD                    field_0x00  (evidence: 0x0067DC60, 0x0067DCD0)
+    // +0x4   DWORD                    field_0x04  (evidence: 0x0067DC60, 0x0067DCD0)
+    // +0x8   DWORD                    field_0x08  (evidence: 0x0067DC60, 0x0067DCD0)
+    // +0xC   DWORD                    field_0x0C  (evidence: 0x0067DC60, 0x0067DCD0)
+    // +0x10  DWORD                    field_0x10  (evidence: 0x0067DC60, 0x0067DCD0)
+    // +0x14  DWORD                    field_0x14  (evidence: 0x0067DC60, 0x0067DCD0)
+    // +0x18  DWORD                    field_0x18  (evidence: 0x0067DC60, 0x0067DCD0)
+    // +0x1C  DWORD                    field_0x1C  (evidence: 0x0067DC60, 0x0067DCD0)
+    // +0x20  DWORD                    field_0x20  (evidence: 0x0067DC60, 0x0067DCD0)
+    // +0x30  float                    field_0x30  (evidence: 0x00570570)
+    // +0x34  float                    field_0x34  (evidence: 0x00570570)
+    // +0x38  float                    field_0x38  (evidence: 0x00570570)
+    // +0x5C  uint8_t                  angleScaler  (evidence: 0x00570BB0) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint8_t[1]               field_0x5C  (evidence: 0x00570850) // CONFLICT: multiple definitions at +0x5C
     // +0x78  float                    scaleFactor  (evidence: 0x00570BB0)
     // +0x84  uint32_t                 rootOrder  (evidence: 0x00571970)
+    // +0x17C void*                    childNode  (evidence: 0x00570930)
     // +0x414 void*                    field_0x414  (evidence: 0x00571970) // CONFLICT: multiple definitions at +0x414
     // +0x414 void*                    skeletonOwner  (evidence: 0x00570BB0) // CONFLICT: multiple definitions at +0x414
     // +0x420 uint32_t                 frameIndex  (evidence: 0x00570BB0)
     // +0x424 void*                    field_0x424  (evidence: 0x00571970)
     // +0x46C MsvcString               currentToken  (evidence: 0x00570BB0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C uint8_t[28]              currentToken  (evidence: 0x00571970) // CONFLICT: multiple definitions at +0x46C
+    // +0x46C std::string              field_0x46c  (evidence: 0x005703C0, 0x00570700, 0x00570A90) // CONFLICT: multiple definitions at +0x46C
 };
 } // namespace lifted_layout

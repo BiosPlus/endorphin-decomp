@@ -8,7 +8,8 @@
 // Recovered field layout for Collector:
 namespace lifted_layout {
 struct Collector_Fields {
-    // +0x0   uint32_t                 vtable  (evidence: 0x00486300, 0x00486430)
+    // +0x0   uint32_t                 vtable  (evidence: 0x00486300, 0x00486430) // CONFLICT: multiple definitions at +0x0
+    // +0x0   DWORD                    vtable_ptr  (evidence: 0x00482990) // CONFLICT: multiple definitions at +0x0
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00486300, 0x00486430) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    field_0x10  (evidence: 0x00484A70, 0x00484CA0) // CONFLICT: multiple definitions at +0x10
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00486300, 0x00486430) // CONFLICT: multiple definitions at +0x14
@@ -21,7 +22,8 @@ struct Collector_Fields {
     // +0x20  uint32_t                 field_0x20  (evidence: 0x00486300, 0x00486430) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t**                field_0x20  (evidence: 0x00484CA0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void**                   field_0x20  (evidence: 0x00484A70) // CONFLICT: multiple definitions at +0x20
-    // +0x24  uint32_t                 field_0x24  (evidence: 0x00486300, 0x00486430)
+    // +0x24  DWORD                    field_0x24  (evidence: 0x00482990) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x00486300, 0x00486430) // CONFLICT: multiple definitions at +0x24
     // +0x28  uint8_t                  field_0x28  (evidence: 0x00484A70, 0x00484CA0, 0x00486300, 0x00486430)
     // +0x50  uint8_t                  field_0x50  (evidence: 0x00486300, 0x00486430)
     // +0x54  uint32_t                 field_0x54  (evidence: 0x00486300)

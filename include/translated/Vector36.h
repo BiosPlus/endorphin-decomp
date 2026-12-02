@@ -9,8 +9,12 @@
 namespace lifted_layout {
 struct Vector36_Fields {
     // +0x4   uintptr_t                _last  (evidence: 0x00429050) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::uint8_t*            begin  (evidence: 0x00428C20) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    begin  (evidence: 0x00428F30) // CONFLICT: multiple definitions at +0x4
     // +0x8   uintptr_t                _end  (evidence: 0x00429050) // CONFLICT: multiple definitions at +0x8
+    // +0x8   std::uint8_t*            end  (evidence: 0x00428C20) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    end  (evidence: 0x00428F30) // CONFLICT: multiple definitions at +0x8
+    // +0x8   std::string              field_0x08  (evidence: 0x00688BE0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   std::uint8_t*            capEnd  (evidence: 0x00428C20)
 };
 } // namespace lifted_layout

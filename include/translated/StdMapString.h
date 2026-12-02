@@ -8,7 +8,8 @@
 // Recovered field layout for StdMapString:
 namespace lifted_layout {
 struct StdMapString_Fields {
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0059B120) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 head  (evidence: 0x0059B170) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    header  (evidence: 0x00667EA0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    header  (evidence: 0x004774B0, 0x00667EA0) // CONFLICT: multiple definitions at +0x4
 };
 } // namespace lifted_layout

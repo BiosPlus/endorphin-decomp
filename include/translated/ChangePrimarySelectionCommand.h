@@ -11,13 +11,25 @@
 namespace lifted_layout {
 struct ChangePrimarySelectionCommand_Fields {
     // +0x0   void**                   vptr  (evidence: 0x004B00E0)
-    // +0x8   void*                    field_0x08  (evidence: 0x00665820)
-    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00665820)
+    // +0x4   uint32_t                 cached_element  (evidence: 0x004AFA00) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x004AFBF0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    vec_field_0x04  (evidence: 0x004E7EC0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint8_t field_0x08 (sub-object, passed by address to ext_004E8340)  (evidence: 0x004AFC20) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x004AFB60, 0x00665820) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    m_subobject  (evidence: 0x004AF8D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 provider  (evidence: 0x004AFA00) // CONFLICT: multiple definitions at +0x8
+    // +0x8   int32_t*                 vec_begin  (evidence: 0x004E7EC0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00665820) // CONFLICT: multiple definitions at +0xC
+    // +0xC   int32_t*                 vec_end  (evidence: 0x004E7EC0) // CONFLICT: multiple definitions at +0xC
     // +0x18  void*                    field_0x18  (evidence: 0x0048F920, 0x004B0130)
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x0048F920, 0x004B0130)
-    // +0x20  uint32_t                 field_0x20  (evidence: 0x0048F920, 0x004B0130)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x0048F920, 0x004B0130) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint8_t                  flag_0x20  (evidence: 0x004E7EC0) // CONFLICT: multiple definitions at +0x20
     // +0x38  void*                    field_0x38  (evidence: 0x0048F920, 0x004B0130)
     // +0x3C  uint32_t                 field_0x3C  (evidence: 0x0048F920, 0x004B0130)
     // +0x40  uint32_t                 field_0x40  (evidence: 0x0048F920, 0x004B0130)
+    // +0x104 uint8_t                  field_0x104  (evidence: 0x004AFBF0)
+    // +0x23C uint8_t                  field_0x23c  (evidence: 0x004AFBF0)
+    // +0x361 uint8_t                  field_0x361  (evidence: 0x004AFB60)
 };
 } // namespace lifted_layout

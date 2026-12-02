@@ -12,6 +12,8 @@ namespace lifted_layout {
 struct GWCPropertyItem_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x006AD600)
     // +0x14  void*                    field_0x14  (evidence: 0x006AD600)
+    // +0x38  uint8_t                  field_0x38  (evidence: 0x006AD580)
+    // +0x3C  uint8_t*                 field_0x3c  (evidence: 0x006AD580)
     // +0x40  uint8_t                  field_0x40  (evidence: 0x006AD600)
     // +0x44  void*                    field_0x44  (evidence: 0x006AD600)
 };

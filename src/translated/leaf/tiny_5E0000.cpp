@@ -4,7 +4,7 @@
 
 // [0x005E1360] sub_005E1360 (13 bytes)
 namespace lift_005E1360 {
-// @name sub_005E1360_forwardVirtualSlot1Field234
+// @name dispatchVtable1At234
 // @summary Loads the pointer at this+0x234 and tail-dispatches its vtable slot 1 with that pointer as `this`, returning the callee's result.
 // @field Unknown +0x234 void* field_0x234
 
@@ -26,7 +26,7 @@ uint32_t fn_005E1360(void* self) {
 
 // [0x005E1350] sub_005E1350 (16 bytes)
 namespace lift_005E1350 {
-// @name sub_005E1350
+// @name PoseTool::vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x00545610 (PoseTool::vfunc_14).
 namespace lift_00545610 {
 // @name PoseTool::vfunc_14
@@ -87,8 +87,7 @@ void fn_005E0AB0(void* self) {
 
 // [0x005E12F0] sub_005E12F0 (18 bytes)
 namespace lift_005E12F0 {
-// @name Unknown::forwardToChildSlot7
-// @class Unknown
+// @name forwardToChildSlot7
 // @summary If the child pointer at +0x234 is non-null, tail-calls its vtable slot at byte offset 0x1C with the child as this; otherwise returns.
 // @field Unknown +0x234 void* child
 void fn_005E12F0(void* self) {
@@ -129,7 +128,6 @@ uint8_t fn_005E1310(void* self) {
 // [0x005E1740] sub_005E1740 (23 bytes)
 namespace lift_005E1740 {
 // @name QueryChildVirtualOrTrue
-// @class <unknown> (object type not identified; only offset +0x234 is known)
 // @summary Forwards a virtual query (vtable slot 54) to the object at +0x234 if present, otherwise returns 1.
 // @field <unknown> +0x234 uint32_t field_0x234
 // (vtable slot at +0xD8 used on the child object; no fields accessed on the child itself)
@@ -164,8 +162,7 @@ namespace lift_005E1330 {
 // passing the subobject as `this` and the original self as the single stack argument.
 extern void ext_VirtualCall0xCC_StackArg(void* subobject, void* stackArg);
 
-// @name Unknown::ForwardVCall0xCCToSubobjectField0x234
-// @class Unknown
+// @name ForwardVCall0xCCToSubobjectField0x234
 // @summary If the subobject at +0x234 is non-null, call its virtual slot 0xCC with self as the stack argument.
 // @field Unknown +0x234 void* field_0x234
 void fn_005E1330(void* self) {
@@ -178,7 +175,7 @@ void fn_005E1330(void* self) {
 
 // [0x005E0B00] sub_005E0B00 (27 bytes)
 namespace lift_005E0B00 {
-// @name sub_005E0B00
+// @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
 namespace lift_00401AF0 {
 // @name FindPredecessorOfFlagged
@@ -199,11 +196,10 @@ void* fn_005E0B00(void* arg) {
 
 // [0x005E0AE0] sub_005E0AE0 (28 bytes)
 namespace lift_005E0AE0 {
-// @name sub_005E0AE0
+// @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
 namespace lift_005AC820 {
-// @name Unknown::walkLinkUntilFlagSet_005AC820
-// @class Unknown
+// @name walkLinkUntilFlagSet
 // @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
@@ -225,7 +221,8 @@ void* fn_005E0AE0(void* a) {
 
 // [0x005E2C70] sub_005E2C70 (29 bytes)
 namespace lift_005E2C70 {
-// @name descriptiveName: storeWordThenCopyBlock16
+// @name PoseTool::dispatchSubobjectSlot1
+// @class PoseTool
 // @summary Writes a dword to out[0], then copies a 16-dword by-value block (cdecl stack args) into out[1..16]; returns out.
 // @field <none> +0x00 uint32_t first
 // @field <none> +0x04 uint32_t block[16] (bytes +0x04..+0x43)

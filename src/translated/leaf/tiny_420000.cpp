@@ -26,14 +26,14 @@ extern "C" int* fn_00422C60() {
 #include <cstdint>
 
 // [0x00425D80] sub_00425D80 (6 bytes)
-// @name sub_00425D80
+// @name getConstantPtr0092ECB8
 // @summary Returns the address of the global constant mem_0092ECB8 (initialised to 0x006A5FCE).
 extern "C" int* fn_00425D80() {
     return &mem_0092ECB8;
 }
 
 // [0x00421C00] sub_00421C00 (9 bytes)
-// @name sub_00421C00
+// @name thisAdjustor_0x4_mem_00924FF4
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and forwards through mem_00924FF4.
 extern "C" void __fastcall fn_00421C00(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -42,7 +42,8 @@ extern "C" void __fastcall fn_00421C00(void* self) {
 }
 
 // [0x004225D0] sub_004225D0 (11 bytes)
-// @name sub_004225D0
+// @name CImageButton::~CImageButton
+// @class CImageButton
 // @summary Destructor tail-call: restores vtable mem_0092E8F4 and tail-calls base destructor thunk_MFC80_ord_587.
 extern "C" void __fastcall fn_004225D0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092E8F4;
@@ -50,7 +51,7 @@ extern "C" void __fastcall fn_004225D0(void* self) {
 }
 
 // [0x0042F750] sub_0042F750 (8 bytes)
-// @name sub_0042F750
+// @name thisAdjustor_0x4_getStringFieldOrFallback_00584A10
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_00584A10.
 extern "C" void __fastcall fn_0042F750(void* self) {
     ext_00584A10(static_cast<char*>(self) + 0x4);
@@ -58,8 +59,7 @@ extern "C" void __fastcall fn_0042F750(void* self) {
 
 // [0x00422CE0]
 namespace lift_00422CE0 {
-// @name SetFieldAndOffsetField78
-// @class Unknown
+// @name getGlobalConstPtr
 // @summary Stores the argument at this+0x74 and stores argument + 0x5C at this+0x78 (__thiscall, ret 4).
 // @field Unknown +0x74 DWORD field_0x74
 // @field Unknown +0x78 DWORD field_0x78
@@ -71,13 +71,12 @@ void fn_00422CE0(void* self, DWORD value) {
 
 // [0x0042FC20] sub_0042FC20 (16 bytes)
 namespace lift_0042FC20 {
-// @name sub_0042FC20
+// @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
 namespace lift_005B72E0 {
 extern void ext_0044B5E0(void* self);
 
-// @name Unknown::ForwardToSubobject158
-// @class Unknown
+// @name ForwardToSubobject158
 // @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0042FC20(void* self) {
@@ -91,13 +90,12 @@ void fn_0042FC20(void* self) {
 
 // [0x0042FEC0] sub_0042FEC0 (16 bytes)
 namespace lift_0042FEC0 {
-// @name sub_0042FEC0
+// @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
 namespace lift_005B72E0 {
 extern void ext_0044B6B0(void* self);
 
-// @name Unknown::ForwardToSubobject158
-// @class Unknown
+// @name ForwardToSubobject158
 // @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0042FEC0(void* self) {
@@ -111,8 +109,7 @@ void fn_0042FEC0(void* self) {
 
 // [0x0042FAA0] sub_0042FAA0 (17 bytes)
 namespace lift_0042FAA0 {
-// @name Unknown::toggleFlagF5
-// @class Unknown
+// @name toggleFlagF5
 // @summary Logically negates the byte flag at this+0xF5 in place (sets it to 1 if it was 0, otherwise 0).
 // @field Unknown +0xF5 uint8_t field_0xF5
 void fn_0042FAA0(void* self) {
@@ -123,7 +120,7 @@ void fn_0042FAA0(void* self) {
 
 // [0x00420590] sub_00420590 (27 bytes)
 namespace lift_00420590 {
-// @name sub_00420590
+// @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
 namespace lift_00401AF0 {
 // @name FindPredecessorOfFlagged
@@ -160,8 +157,7 @@ int32_t __thiscall sub_00422E00(void* self, uint32_t lParam, uint32_t wParam) {
 
 // [0x004275C0] sub_004275C0 (31 bytes)
 namespace lift_004275C0 {
-// @name CallVtableSlot2ThenReturnArg
-// @class (none)
+// @name getDefaultConstantPtr
 // @summary Loads the object pointer stored at *this, calls its vtable slot at +0x08 with (arg, 0), and returns arg.
 // Note: the original reuses a saved-ECX stack slot as the second argument and the epilogue depends on
 // the callee's stack cleanup; the portable form below only models the call and the returned value.
@@ -186,14 +182,13 @@ uint32_t __thiscall fn_004275C0(void* self, uint32_t arg) {
 
 // [0x00427370] sub_00427370 (28 bytes)
 namespace lift_00427370 {
-// @name sub_00427370
+// @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x00476B80 (sub_00476B80).
 namespace lift_00476B80 {
-// @name sub_00476B80
+// @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
 namespace lift_005AC820 {
-// @name Unknown::walkLinkUntilFlagSet_005AC820
-// @class Unknown
+// @name walkLinkUntilFlagSet
 // @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
@@ -231,8 +226,7 @@ void* fn_00426960(void* self) {
 
 // [0x0042EA50]
 namespace lift_0042EA50 {
-// @name Unknown::ReleaseWindowDCFromArg
-// @class Unknown
+// @name ReleaseWindowDCFromArg
 // @summary Thiscall helper taking one stack argument. Calls USER32!ReleaseDC with hWnd = this->field_0x20 and hDC = arg->field_0x04, and returns its result.
 // @field Unknown +0x20 HWND hWnd
 // @field Unknown +0x04 HDC hDC

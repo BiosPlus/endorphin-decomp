@@ -10,7 +10,13 @@
 // Recovered field layout for AdvXMLParser::NodeContainer:
 namespace lifted_layout {
 struct AdvXMLParser_NodeContainer_Fields {
-    // +0x28  uint8_t*                 field_0x28  (evidence: 0x00640EE0)
-    // +0x2C  uint8_t*                 field_0x2C  (evidence: 0x00640EE0)
+    // +0x0   uint32_t                 vfptr  (evidence: 0x0063F350)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0063F350) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint8_t*                 field_0x28  (evidence: 0x00640EE0) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  uint8_t*                 field_0x2C  (evidence: 0x00640EE0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0063F350) // CONFLICT: multiple definitions at +0x2C
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x0063F350)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x0063F350)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x0063F350)
 };
 } // namespace lifted_layout

@@ -8,6 +8,21 @@
 // Recovered field layout for Dialog:
 namespace lifted_layout {
 struct Dialog_Fields {
+    // +0x0   void*                    heldPtr  (evidence: 0x0040A910) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vfptr  (evidence: 0x0040A910) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vftable  (evidence: 0x00419C20) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vptr  (evidence: 0x0040A910) // CONFLICT: multiple definitions at +0x0
+    // +0xC   std::string              field_0x0C  (evidence: 0x0040A910)
+    // +0x20  DWORD                    field_0x20  (evidence: 0x0040A910) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     field_0x20  (evidence: 0x0040A910) // CONFLICT: multiple definitions at +0x20
+    // +0x54  uint32_t                 field_0x54  (evidence: 0x00419C20)
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x00419C20)
+    // +0x5C  uint32_t                 field_0x5C  (evidence: 0x00419C20)
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x00419C20)
+    // +0x64  uint32_t                 field_0x64  (evidence: 0x00419C20)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x00419C20) // CONFLICT: multiple definitions at +0x68
+    // +0x68  void*                    subobject  (evidence: 0x0040A910) // CONFLICT: multiple definitions at +0x68
+    // +0x6C  void*                    field_0x6C  (evidence: 0x00419C20)
     // +0x78  CString                  field_0x78  (evidence: 0x00449D30)
     // +0x88  void*                    field_0x88  (evidence: 0x00416E00, 0x004478C0)
     // +0x8C  CWnd                     edit_1  (evidence: 0x00416E00) // CONFLICT: multiple definitions at +0x8C
@@ -16,22 +31,53 @@ struct Dialog_Fields {
     // +0xB0  void*                    field_0xb0  (evidence: 0x00401740)
     // +0xB4  void*                    field_0xb4  (evidence: 0x00401740)
     // +0xBC  CString                  field_0xBC  (evidence: 0x004237D0)
-    // +0xD4  CFont                    field_0xD4  (evidence: 0x004237D0)
-    // +0xDC  CWnd                     field_0xDC  (evidence: 0x004237D0)
+    // +0xC4  std::uint32_t            field_0xc4  (evidence: 0x0045D270)
+    // +0xC8  std::uint32_t            field_0xc8  (evidence: 0x0045D270)
+    // +0xCC  std::uint32_t            field_0xcc  (evidence: 0x0045D270)
+    // +0xD0  std::uint32_t            field_0xd0  (evidence: 0x0045D270)
+    // +0xD4  CFont                    field_0xD4  (evidence: 0x004237D0) // CONFLICT: multiple definitions at +0xD4
+    // +0xD4  std::uint32_t            field_0xd4  (evidence: 0x0045D270) // CONFLICT: multiple definitions at +0xD4
+    // +0xD8  std::uint32_t            field_0xd8  (evidence: 0x0045D270)
+    // +0xDC  CWnd                     field_0xDC  (evidence: 0x004237D0) // CONFLICT: multiple definitions at +0xDC
+    // +0xDC  std::uint32_t            field_0xdc  (evidence: 0x0045D270) // CONFLICT: multiple definitions at +0xDC
+    // +0xDC  void*                    field_0xdc  (evidence: 0x0040A910) // CONFLICT: multiple definitions at +0xDC
     // +0xE0  CWnd                     edit_2  (evidence: 0x00416E00) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  char[0x54]               field_0xe0  (evidence: 0x004478C0) // CONFLICT: multiple definitions at +0xE0
+    // +0xE0  std::uint32_t            field_0xe0  (evidence: 0x0045D270) // CONFLICT: multiple definitions at +0xE0
+    // +0xE4  std::uint32_t            field_0xe4  (evidence: 0x0045D270) // CONFLICT: multiple definitions at +0xE4
+    // +0xE4  void*                    field_0xe4  (evidence: 0x0040A910) // CONFLICT: multiple definitions at +0xE4
+    // +0xE8  void*                    field_0xe8  (evidence: 0x0040B8A0)
     // +0xFC  HWND                     field_0xFC  (evidence: 0x004237D0)
     // +0x134 char[0x54]               field_0x134  (evidence: 0x004478C0)
     // +0x154 void*                    checkbox_hwnd  (evidence: 0x00416E00)
     // +0x164 void*                    field_0x164  (evidence: 0x00401520, 0x00401740)
     // +0x168 void*                    field_0x168  (evidence: 0x00401520)
     // +0x16C void*                    field_0x16c  (evidence: 0x00401520)
+    // +0x184 int32_t                  field_0x184  (evidence: 0x006A7CA0)
     // +0x188 char[0x54]               field_0x188  (evidence: 0x004478C0)
     // +0x1DC CWnd                     edit_3  (evidence: 0x00416E00)
     // +0x1FC void*                    field_0x1fc  (evidence: 0x004478C0)
     // +0x230 char[0x54]               field_0x230  (evidence: 0x004478C0)
     // +0x284 char[0x54]               field_0x284  (evidence: 0x004478C0)
-    // +0x298 std::string              field_0x298  (evidence: 0x0040CAF0)
+    // +0x288 std::uint32_t            field_0x288  (evidence: 0x0045D270)
+    // +0x28C std::uint32_t            field_0x28c  (evidence: 0x0045D270)
+    // +0x290 std::uint32_t            field_0x290  (evidence: 0x0045D270)
+    // +0x294 std::uint32_t            field_0x294  (evidence: 0x0045D270)
+    // +0x298 std::string              field_0x298  (evidence: 0x0040AAB0, 0x0040B8A0, 0x0040CAF0) // CONFLICT: multiple definitions at +0x298
+    // +0x298 std::uint32_t            field_0x298  (evidence: 0x0045D270) // CONFLICT: multiple definitions at +0x298
+    // +0x29C std::uint32_t            field_0x29c  (evidence: 0x0045D270)
+    // +0x2A0 std::uint32_t            field_0x2a0  (evidence: 0x0045D270)
+    // +0x2A4 std::uint32_t            field_0x2a4  (evidence: 0x0045D270)
+    // +0x2A8 std::uint32_t            field_0x2a8  (evidence: 0x0045D270)
+    // +0x2AC std::uint32_t            field_0x2ac  (evidence: 0x0045D270)
+    // +0x2B0 std::uint32_t            field_0x2b0  (evidence: 0x0045D270)
+    // +0x2B4 std::uint32_t            field_0x2b4  (evidence: 0x0045D270)
+    // +0x2B8 std::uint32_t            field_0x2b8  (evidence: 0x0045D270)
+    // +0x2BC std::uint32_t            field_0x2bc  (evidence: 0x0045D270)
+    // +0x2C0 std::uint32_t            field_0x2c0  (evidence: 0x0045D270)
+    // +0x2C4 std::uint32_t            field_0x2c4  (evidence: 0x0045D270)
+    // +0x2C8 std::uint32_t            field_0x2c8  (evidence: 0x0045D270)
+    // +0x2CC void*                    field_0x2cc  (evidence: 0x0045D270)
     // +0x2D8 char[0x54]               field_0x2d8  (evidence: 0x004478C0)
     // +0x32C char[0x54]               field_0x32c  (evidence: 0x004478C0)
     // +0x340 std::string              field_0x340  (evidence: 0x0040B9A0)

@@ -10,7 +10,15 @@
 // Recovered field layout for AdvXMLParser::Element:
 namespace lifted_layout {
 struct AdvXMLParser_Element_Fields {
-    // +0x4   std::string              name  (evidence: 0x00640FA0)
+    // +0x0   uint8_t field_0x00 (bit 0 = suppress flag)  (evidence: 0x00640CD0)
+    // +0x4   uint8_t                  field_0x04  (evidence: 0x006407C0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              name  (evidence: 0x00640FA0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   const char*              src  (evidence: 0x006408F0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   std::string*             dst  (evidence: 0x006408F0)
+    // +0xC   int32_t                  count  (evidence: 0x006408F0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t field_0x0C (count, decremented)  (evidence: 0x00640CD0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint8_t field_0x10 (one-shot byte)  (evidence: 0x00640CD0)
+    // +0x11  uint8_t                  flag  (evidence: 0x006408F0)
     // +0x28  void**                   childrenBegin  (evidence: 0x0063EEF0, 0x00640FA0)
     // +0x2C  void**                   childrenEnd  (evidence: 0x0063EEF0, 0x00640FA0)
     // +0x40  void**                   attrBegin  (evidence: 0x00640FA0)

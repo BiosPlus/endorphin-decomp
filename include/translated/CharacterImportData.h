@@ -8,6 +8,13 @@
 // Recovered field layout for CharacterImportData:
 namespace lifted_layout {
 struct CharacterImportData_Fields {
+    // +0x0   void*                    vtable_primary  (evidence: 0x004C2410)
+    // +0x4   void*                    vtable_secondary  (evidence: 0x004C2410)
+    // +0x18  uint32_t                 tag_word  (evidence: 0x004C2410)
+    // +0x1C  char[28]                 name_string  (evidence: 0x004C2410)
+    // +0x38  int32_t                  value_38  (evidence: 0x004C2410)
+    // +0x3C  char[28]                 array_block  (evidence: 0x004C2410)
+    // +0x4C  int32_t                  value_4c  (evidence: 0x004C2410)
     // +0x180 uint32_t                 vtable_180  (evidence: 0x004DC710)
     // +0x184 uint32_t                 vtable_184  (evidence: 0x004DC710)
     // +0x188 uint8_t                  dirtyFlag  (evidence: 0x004DC710)

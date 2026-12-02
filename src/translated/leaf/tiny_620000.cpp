@@ -26,21 +26,22 @@ void* fn_0062A580(void* self) {
 #include <cstdint>
 
 // [0x006244C0] sub_006244C0 (8 bytes)
-// @name sub_006244C0
+// @name thisAdjustor_0x28_forwardStringToSubobject_005DFEB0
 // @summary This-adjustor thunk: adjusts `this` by +0x28 and tail-calls sub_005DFEB0.
 extern "C" void __fastcall fn_006244C0(void* self) {
     ext_005DFEB0(static_cast<char*>(self) + 0x28);
 }
 
 // [0x006244D0] sub_006244D0 (8 bytes)
-// @name sub_006244D0
+// @name thisAdjustor_0x38_forwardStringToSubobject
 // @summary This-adjustor thunk: adjusts `this` by +0x38 and tail-calls sub_005E0130.
 extern "C" void __fastcall fn_006244D0(void* self) {
     ext_005E0130(static_cast<char*>(self) + 0x38);
 }
 
 // [0x006268F0] sub_006268F0 (11 bytes)
-// @name sub_006268F0
+// @name NMData::EffectorSkeletalData::~EffectorSkeletalData
+// @class NMData::EffectorSkeletalData
 // @summary Destructor tail-call: restores vtable mem_00977734 and tail-calls base destructor sub_0060BA10.
 extern "C" void __fastcall fn_006268F0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00977734;
@@ -52,6 +53,7 @@ namespace lift_00622750 {
 extern const char mem_0097707C[];
 
 // @name InitTaggedZeroFloatTriple
+// @class NMData::HingeCalibrationVariables
 // @summary Stores the tag address mem_0097707C at +0x00 and zeroes three floats at +0x04, +0x08, +0x0C; returns self.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -68,7 +70,7 @@ void* InitTaggedZeroFloatTriple(void* self) {
 
 // [0x00624D10] sub_00624D10 (27 bytes)
 namespace lift_00624D10 {
-// @name sub_00624D10
+// @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
 namespace lift_00401AF0 {
 // @name FindPredecessorOfFlagged
@@ -89,11 +91,10 @@ void* fn_00624D10(void* arg) {
 
 // [0x00624CF0] sub_00624CF0 (28 bytes)
 namespace lift_00624CF0 {
-// @name sub_00624CF0
+// @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
 namespace lift_005AC820 {
-// @name Unknown::walkLinkUntilFlagSet_005AC820
-// @class Unknown
+// @name walkLinkUntilFlagSet
 // @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
@@ -131,11 +132,10 @@ void fn_00624E80(uint32_t* out, uint32_t a, uint32_t b) {
 
 // [0x00620F60] sub_00620F60 (31 bytes)
 namespace lift_00620F60 {
-// @name sub_00620F60
+// @name ElementCountFromRange
 // @summary Auto-lifted identical-shape clone of 0x00404D50 (ElementCountFromRange).
 namespace lift_00404D50 {
 // @name ElementCountFromRange
-// @class Unknown
 // @summary Returns 0 if field +0x04 is null; otherwise (field +0x08 - field +0x04) / 88 (signed, truncating).
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x08 int32_t field_0x08

@@ -10,10 +10,22 @@
 // Recovered field layout for ThreeLayerNet:
 namespace lifted_layout {
 struct ThreeLayerNet_Fields {
+    // +0x0   uint32_t                 vtable  (evidence: 0x00523160)
+    // +0x4   std::uint8_t*            begin  (evidence: 0x00523290) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 begin  (evidence: 0x00523630) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    m_begin  (evidence: 0x00505DC0) // CONFLICT: multiple definitions at +0x4
+    // +0x8   std::uint8_t*            end  (evidence: 0x00523290) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t*                 end  (evidence: 0x00523630) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    m_end  (evidence: 0x00505DC0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   std::uint8_t*            capEnd  (evidence: 0x00523290) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    m_capacity  (evidence: 0x00505DC0) // CONFLICT: multiple definitions at +0xC
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x00523760) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  field_0x20  (evidence: 0x005242F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    field_0x20  (evidence: 0x005228A0, 0x00522AE0) // CONFLICT: multiple definitions at +0x20
-    // +0x24  void*                    field_0x24  (evidence: 0x00522AE0)
-    // +0x28  void*                    field_0x28  (evidence: 0x00522AE0)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x00523760) // CONFLICT: multiple definitions at +0x24
+    // +0x24  void*                    field_0x24  (evidence: 0x00522AE0) // CONFLICT: multiple definitions at +0x24
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x00523760) // CONFLICT: multiple definitions at +0x28
+    // +0x28  void*                    field_0x28  (evidence: 0x00522AE0) // CONFLICT: multiple definitions at +0x28
     // +0x40  uint32_t*                field_0x40  (evidence: 0x005242F0) // CONFLICT: multiple definitions at +0x40
     // +0x40  void**                   field_0x40  (evidence: 0x00522AE0) // CONFLICT: multiple definitions at +0x40
     // +0x44  uint32_t*                field_0x44  (evidence: 0x005242F0) // CONFLICT: multiple definitions at +0x44
@@ -22,12 +34,19 @@ struct ThreeLayerNet_Fields {
     // +0x54  void**                   field_0x54  (evidence: 0x00522AE0) // CONFLICT: multiple definitions at +0x54
     // +0x58  uint32_t*                field_0x58  (evidence: 0x005242F0) // CONFLICT: multiple definitions at +0x58
     // +0x58  void**                   field_0x58  (evidence: 0x00522AE0) // CONFLICT: multiple definitions at +0x58
-    // +0xC0  int32_t                  num_inputs  (evidence: 0x005228A0, 0x00522AE0, 0x005242F0)
+    // +0xC0  int32_t                  field_0xC0  (evidence: 0x00523760) // CONFLICT: multiple definitions at +0xC0
+    // +0xC0  int32_t                  num_inputs  (evidence: 0x005228A0, 0x00522AE0, 0x005242F0) // CONFLICT: multiple definitions at +0xC0
+    // +0xC4  int32_t                  field_0xC4  (evidence: 0x00523760) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  uint32_t                 field_0xC4  (evidence: 0x005221D0, 0x00523580) // CONFLICT: multiple definitions at +0xC4
     // +0xC4  int32_t                  num_hidden  (evidence: 0x005228A0, 0x00522AE0, 0x005242F0) // CONFLICT: multiple definitions at +0xC4
-    // +0xC8  int32_t                  num_outputs  (evidence: 0x005228A0, 0x00522AE0, 0x005242F0)
+    // +0xC8  int32_t                  field_0xC8  (evidence: 0x00523760) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  int32_t                  num_outputs  (evidence: 0x005228A0, 0x00522AE0, 0x005242F0) // CONFLICT: multiple definitions at +0xC8
     // +0xCC  uint32_t                 field_0xCC  (evidence: 0x00523580) // CONFLICT: multiple definitions at +0xCC
     // +0xCC  void*                    hidden_outputs  (evidence: 0x005228A0) // CONFLICT: multiple definitions at +0xCC
+    // +0xD0  uint32_t                 field_0xD0  (evidence: 0x00523160)
+    // +0xD4  uint32_t                 field_0xD4  (evidence: 0x00523160)
+    // +0xD8  uint32_t                 field_0xD8  (evidence: 0x00523160)
+    // +0xDC  uint8_t                  field_0xDC  (evidence: 0x00523760)
     // +0xE0  uint8_t*                 field_0xE0  (evidence: 0x005242F0)
     // +0xE4  uint8_t*                 field_0xE4  (evidence: 0x005242F0)
 };

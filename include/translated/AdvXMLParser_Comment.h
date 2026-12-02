@@ -10,6 +10,7 @@
 // Recovered field layout for AdvXMLParser::Comment:
 namespace lifted_layout {
 struct AdvXMLParser_Comment_Fields {
+    // +0x0   void**                   vtable  (evidence: 0x0063E500)
     // +0x24  std::string              m_text  (evidence: 0x00640D00, 0x00640DE0)
 };
 } // namespace lifted_layout

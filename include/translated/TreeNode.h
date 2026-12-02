@@ -26,6 +26,7 @@ struct TreeNode_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0041A200, 0x005A0910, 0x00641A40, 0x007D4AA0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 field_0x04  (evidence: 0x005AC930) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x004028E0, 0x00402D70, 0x00414E00, 0x005A0970, 0x0063FCE0, 0x00668C90, 0x00674150) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 ownedPtr  (evidence: 0x00402CF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   TreeNode*                parent  (evidence: 0x005DF300, 0x00624D30) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 parent  (evidence: 0x0041A190, 0x0042C770, 0x005AC8C0, 0x005DF840, 0x005FF000, 0x00624DC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uintptr_t                parent  (evidence: 0x00666C00) // CONFLICT: multiple definitions at +0x4
@@ -36,7 +37,7 @@ struct TreeNode_Fields {
     // +0x4   void* field_0x04 (parent link, walked upward)  (evidence: 0x0052F7D0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t field_0x08      (link)  (evidence: 0x00594330) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    _Right  (evidence: 0x004C4A00, 0x0052A650, 0x0055D600) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x00641A40, 0x007D4AA0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00402CF0, 0x00641A40, 0x007D4AA0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  field_0x08  (evidence: 0x00567670) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 field_0x08  (evidence: 0x005AC930) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x004AE040, 0x00668740, 0x00673F40) // CONFLICT: multiple definitions at +0x8
@@ -72,13 +73,16 @@ struct TreeNode_Fields {
     // +0x14  BYTE                     color  (evidence: 0x00402500) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  color  (evidence: 0x005DF300) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t first_child (VA, 0 = none)  (evidence: 0x007B2D80) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint8_t*                 rangeBegin  (evidence: 0x00621B70) // CONFLICT: multiple definitions at +0x14
     // +0x15  BYTE                     isNil  (evidence: 0x00402500) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  isNil  (evidence: 0x0045E510, 0x005D0670, 0x005DF270) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  is_nil  (evidence: 0x004F02C0) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t                  isnil  (evidence: 0x004028E0, 0x0041A190, 0x005DF300) // CONFLICT: multiple definitions at +0x15
     // +0x15  uint8_t field_0x15 (nil flag; nonzero = sentinel/end of walk)  (evidence: 0x005DF6B0) // CONFLICT: multiple definitions at +0x15
+    // +0x18  uint8_t*                 rangeEnd  (evidence: 0x00621B70)
     // +0x19  uint8_t                  is_nil  (evidence: 0x005FD330, 0x00624D30, 0x00624F10) // CONFLICT: multiple definitions at +0x19
     // +0x19  uint8_t                  isnil  (evidence: 0x005AC8C0, 0x00624DC0) // CONFLICT: multiple definitions at +0x19
+    // +0x1C  uint8_t*                 rangeCapacity  (evidence: 0x00621B70)
     // +0x21  uint8_t                  is_nil  (evidence: 0x00493330)
     // +0x28  void*                    _Value  (evidence: 0x0052A650) // CONFLICT: multiple definitions at +0x28
     // +0x28  void*                    childContainer  (evidence: 0x0055CC10) // CONFLICT: multiple definitions at +0x28

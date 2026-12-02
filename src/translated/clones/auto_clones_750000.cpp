@@ -39,7 +39,7 @@ void fn_00755270(void* self) {
 namespace lift_007558C0 {
 extern void ext_0072CB90(uint32_t arg);
 
-// @name sub_007558C0
+// @name vfunc_5
 // @summary Auto-lifted identical-shape clone of 0x00551A10 (NMCamera::Orthogonal::vfunc_5).
 void fn_007558C0(uint32_t arg) {
     ext_0072CB90(arg);
@@ -48,7 +48,7 @@ void fn_007558C0(uint32_t arg) {
 
 // [0x007551E0] sub_007551E0 (57 bytes)
 namespace lift_007551E0 {
-// @name sub_007551E0
+// @name copyHugeConstantToGlobals
 // @summary Auto-lifted identical-shape clone of 0x0072D210 (copyHugeConstantToGlobals_0072D210).
 namespace lift_0072D210 {
 extern uint32_t mem_00925284;
@@ -75,7 +75,7 @@ extern uint32_t mem_00B602F4;
 extern uint32_t mem_00B602F8;
 extern uint32_t mem_00B602FC;
 
-// @name copyHugeConstantToGlobals_0072D210
+// @name copyHugeConstantToGlobals
 // @summary Reads the 8-byte value at the pointer stored in mem_00925284 (_HUGE) and copies it into three 8-byte globals at 0x00B602B0, 0x00B602B8 and 0x00B602C0.
 void __cdecl fn_007551E0(void)
 {
@@ -111,8 +111,7 @@ void __cdecl fn_007551E0(void)
 
 // [0x007554F0]
 namespace lift_007554F0 {
-// @name Unknown::initWithTwoArgs_007554F0
-// @class Unknown
+// @name initWithTwoArgs_007554F0
 // @summary Initializes base object with arg1, sets fields at +0xAC..+0xC0, initializes sub-objects at +0xC4 and +0xD8 with 0x14, sets vtable to 0x00996C10, and returns this.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0xAC uint32_t field_0xAC
@@ -148,7 +147,7 @@ void* fn_007554F0(void* self, DWORD arg1, DWORD arg2) {
 
 // [0x00755310] sub_00755310 (278 bytes)
 namespace lift_00755310 {
-// @name sub_00755310
+// @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
 namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
@@ -233,8 +232,8 @@ extern void* __thiscall ext_0072BDD0(void* self, int32_t index);
 // sub_0072BDF0 (32B): single stack argument, callee pops it (stdcall-style), returns a byte in AL.
 extern uint8_t __stdcall ext_0072BDF0(int32_t index);
 
-// @name Unknown::processEntries_00759D40
-// @class Unknown
+// @name FbxExporter::processEntries_00759D40
+// @class FbxExporter
 // @summary Runs arg+0x150 iterations; each refreshes the sub-object at self+0xAC+4, reads an indexed table and feeds 16 dword pairs to ext_00727FE0, and (unless arg+0x14C == 'b') also feeds a byte from ext_0072BDF0 to ext_00727C80.
 // @field Unknown +0xAC void* field_0xAC
 // @field Unknown +0x14C uint8_t arg_field_0x14C

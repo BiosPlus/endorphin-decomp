@@ -8,7 +8,8 @@
 // Recovered field layout for RangeNode:
 namespace lifted_layout {
 struct RangeNode_Fields {
-    // +0x0   void*                    field_0x00  (evidence: 0x007AD9A0)
+    // +0x0   void*                    field_0x00  (evidence: 0x007AD9A0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t*                 node  (evidence: 0x007ADD50) // CONFLICT: multiple definitions at +0x0
     // +0x8   int32_t                  refcount  (evidence: 0x007AD9A0)
 };
 } // namespace lifted_layout

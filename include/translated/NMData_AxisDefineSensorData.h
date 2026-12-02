@@ -10,13 +10,30 @@
 // Recovered field layout for NMData::AxisDefineSensorData:
 namespace lifted_layout {
 struct NMData_AxisDefineSensorData_Fields {
+    // +0x0   uint32_t                 field_00  (evidence: 0x0062B760) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x0062CAE0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_04  (evidence: 0x0062B760) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0062C600) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_08  (evidence: 0x0062B760) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0062C600, 0x0062CAE0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0C  (evidence: 0x0062B760) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x0062C600, 0x0062CAE0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0062CAE0)
     // +0x14  char[0x1C]               field_0x14  (evidence: 0x0062BB20)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0062CAE0)
+    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x0062CAE0)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x0062CAE0)
+    // +0x3C  void*                    field_0x3C  (evidence: 0x0062C8D0)
+    // +0x40  NodeContainer            field_0x40  (evidence: 0x0062C8D0)
     // +0x154 char[0x1C]               field_0x154  (evidence: 0x0062BB20) // CONFLICT: multiple definitions at +0x154
     // +0x154 void*                    field_0x154  (evidence: 0x0060F420, 0x0062CC60) // CONFLICT: multiple definitions at +0x154
     // +0x170 void*                    field_0x170  (evidence: 0x0060C040, 0x0060E7B0)
     // +0x180 char[0x1C]               field_0x180  (evidence: 0x0062BB20) // CONFLICT: multiple definitions at +0x180
     // +0x180 void*                    field_0x180  (evidence: 0x0060F420) // CONFLICT: multiple definitions at +0x180
-    // +0x1DC uint32_t                 field_0x1dc  (evidence: 0x0062BB20, 0x0062C690)
-    // +0x1E0 uint32_t                 field_0x1e0  (evidence: 0x0062BB20, 0x0062C690)
+    // +0x1DC uint32_t                 field_0x1DC  (evidence: 0x0060FBE0) // CONFLICT: multiple definitions at +0x1DC
+    // +0x1DC uint32_t                 field_0x1dc  (evidence: 0x0062BB20, 0x0062C690) // CONFLICT: multiple definitions at +0x1DC
+    // +0x1E0 uint32_t                 field_0x1E0  (evidence: 0x0060FBE0) // CONFLICT: multiple definitions at +0x1E0
+    // +0x1E0 uint32_t                 field_0x1e0  (evidence: 0x0062BB20, 0x0062C690) // CONFLICT: multiple definitions at +0x1E0
+    // +0x1E4 uint32_t                 field_0x1E4  (evidence: 0x0060FBE0)
 };
 } // namespace lifted_layout

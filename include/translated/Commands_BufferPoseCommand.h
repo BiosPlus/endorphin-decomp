@@ -10,10 +10,20 @@
 // Recovered field layout for Commands::BufferPoseCommand:
 namespace lifted_layout {
 struct Commands_BufferPoseCommand_Fields {
-    // +0x0   void**                   vptr  (evidence: 0x0048DF90)
-    // +0x10  void*                    field_0x10  (evidence: 0x0048DF10, 0x0048DF50)
-    // +0x14  OwnedPointerRange        field_0x14  (evidence: 0x0048DF50, 0x0048F070)
+    // +0x0   void**                   vptr  (evidence: 0x0048DF90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x0048EFF0) // CONFLICT: multiple definitions at +0x0
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0048EFF0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    field_0x10  (evidence: 0x0048DF10, 0x0048DF50) // CONFLICT: multiple definitions at +0x10
+    // +0x14  OwnedPointerRange        field_0x14  (evidence: 0x0048DF50, 0x0048F070) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint8_t                  field_0x14  (evidence: 0x0048EFF0) // CONFLICT: multiple definitions at +0x14
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x0048EFF0)
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0048EFF0)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x0048EFF0)
     // +0x24  OwnedPointerRange        field_0x24  (evidence: 0x0048DF10, 0x0048DF50, 0x0048F070)
-    // +0x34  void*                    field_0x34  (evidence: 0x0048DF10, 0x0048DF50)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0048EFF0)
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0048EFF0)
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x0048EFF0)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x0048EFF0) // CONFLICT: multiple definitions at +0x34
+    // +0x34  void*                    field_0x34  (evidence: 0x0048DF10, 0x0048DF50) // CONFLICT: multiple definitions at +0x34
 };
 } // namespace lifted_layout

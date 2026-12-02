@@ -12,7 +12,7 @@ extern "C" void __fastcall fn_00699040(void* self) {
 }
 
 // [0x00692210] sub_00692210 (19 bytes)
-// @name sub_00692210
+// @name vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).
 extern "C" int __thiscall fn_00692210(void* self) {
     const int32_t begin = lift_field<int32_t>(self, 0xC);
@@ -25,7 +25,7 @@ extern "C" int __thiscall fn_00692210(void* self) {
 }
 
 // [0x00699930] sub_00699930 (19 bytes)
-// @name sub_00699930
+// @name vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).
 extern "C" int __thiscall fn_00699930(void* self) {
     const int32_t begin = lift_field<int32_t>(self, 0x1C);
@@ -51,8 +51,8 @@ extern DWORD fn_00692000(DWORD index) {
 
 // [0x00699180] sub_00699180 (17 bytes)
 namespace lift_00699180 {
-// @name Unknown::initCore
-// @class Unknown
+// @name ExprParser::ObjectContainer::initCore
+// @class ExprParser::ObjectContainer
 // @summary Initializes three 32-bit fields of the object in ecx: stores the constant 0x0098FAC4 at +0x00, clears +0x04 and +0x08.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -86,7 +86,7 @@ void __thiscall sub_00696DB0(void* self) {
 
 // [0x0069B680] sub_0069B680 (30 bytes)
 namespace lift_0069B680 {
-// @name shrinkEndByOneSlotIfNonEmpty
+// @name initDefaultVtable
 // @summary If the pointer at +0x4 is non-null and (end - begin) >> 3 is nonzero, subtract 8 from the pointer at +0x8.
 // @field <unknown> +0x04 uint32_t field_0x04
 // @field <unknown> +0x08 uint32_t field_0x08
@@ -111,7 +111,7 @@ void fn_0069B680(void* self) {
 
 // [0x00696D90]
 namespace lift_00696D90 {
-// @name sub_00696D90
+// @name initStructFields
 // @summary Initializes struct fields at offsets 0x00..0x10 and returns self.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04

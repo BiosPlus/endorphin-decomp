@@ -10,8 +10,16 @@
 // Recovered field layout for FileProject:
 namespace lifted_layout {
 struct FileProject_Fields {
-    // +0x48  void*                    field_0x48  (evidence: 0x00666880)
-    // +0x64  std::string              field_0x64  (evidence: 0x00669CD0)
-    // +0x84  void*                    field_0x84  (evidence: 0x00666DE0, 0x00666FC0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00668DF0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vftable  (evidence: 0x00668E30) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x00666A60) // CONFLICT: multiple definitions at +0x0
+    // +0x8   void*                    field_0x08  (evidence: 0x00668DF0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t[0x40]            field_0x8  (evidence: 0x00668E30) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00668DF0)
+    // +0x48  uint8_t[0x1c]            field_0x48  (evidence: 0x00668E30) // CONFLICT: multiple definitions at +0x48
+    // +0x48  void*                    field_0x48  (evidence: 0x00666880) // CONFLICT: multiple definitions at +0x48
+    // +0x64  std::string              field_0x64  (evidence: 0x00669CD0) // CONFLICT: multiple definitions at +0x64
+    // +0x64  uint8_t[0x1c]            field_0x64  (evidence: 0x00668E30) // CONFLICT: multiple definitions at +0x64
+    // +0x84  void*                    field_0x84  (evidence: 0x00666DE0, 0x00666FC0, 0x00668E30)
 };
 } // namespace lifted_layout

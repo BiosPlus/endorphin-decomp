@@ -3,13 +3,13 @@
 
 // [0x006D2C80] sub_006D2C80 (10 bytes)
 namespace lift_006D2C80 {
-// @name sub_006D2C80
+// @name initSubsystemAndForward
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_006D2C90(void);
 extern void ext_006D2CA0(void);
 
-// @name sub_007AE0F0
+// @name initSubsystemAndForward
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_006D2C80(void) {
     ext_006D2C90();
@@ -53,8 +53,8 @@ extern uint8_t __fastcall ext_006C9930(uint32_t value);
 // Listed in metadata but not invoked by the disassembly (address-only reference in body).
 extern void ext_0077FB70();
 
-// @name Unknown::testElementsFromIndex1_006DCBB0
-// @class Unknown
+// @name FbxExporter::testElementsFromIndex1_006DCBB0
+// @class FbxExporter
 // @summary Returns 1 if the element check 006C9930 passes for any element index in [1, count), stopping at the first pass; otherwise 0.
 // @field Unknown +0xB8 int32_t countGetter (read via ext_006DC550)
 // @field Unknown +0xC8 uint32_t elementsPtr (read via ext_006DC510)

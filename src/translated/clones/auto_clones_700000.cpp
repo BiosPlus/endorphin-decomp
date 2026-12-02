@@ -5,13 +5,13 @@
 
 // [0x00704BE0] sub_00704BE0 (10 bytes)
 namespace lift_00704BE0 {
-// @name sub_00704BE0
+// @name initWithDefaultsAndRegisterAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
 namespace lift_007AE0F0 {
 extern void ext_00704BF0(void);
 extern void ext_00704C10(void);
 
-// @name sub_007AE0F0
+// @name initWithDefaultsAndRegisterAtExit
 // @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00704BE0(void) {
     ext_00704BF0();
@@ -22,14 +22,13 @@ void fn_00704BE0(void) {
 
 // [0x00702F60] sub_00702F60 (35 bytes)
 namespace lift_00702F60 {
-// @name sub_00702F60
+// @name CallArgWithSubObjectAddr0x10
 // @summary Auto-lifted identical-shape clone of 0x0071B020 (Unknown::CallArgWithSubObjectAddr0x10).
 namespace lift_0071B020 {
 // Known callee 0x006D2390: ForwardArgToCalleeReturnThis (Forwards its single stack argument to sub_007873F0 with the same this pointer, then returns this.)
 extern void* ext_006B9D20(void* self, uint32_t arg1);
 
-// @name Unknown::CallArgWithSubObjectAddr0x10
-// @class Unknown
+// @name CallArgWithSubObjectAddr0x10
 // @summary Calls 0x006D2390 with arg as this and (self + 0x10) as its stack argument, then returns arg.
 // @field Unknown +0x10 BYTE field_0x10
 void* fn_00702F60(void* self, void* arg) {
@@ -214,7 +213,7 @@ void fn_0070F810(void* self) {
 
 // [0x0070C970] sub_0070C970 (74 bytes)
 namespace lift_0070C970 {
-// @name sub_0070C970
+// @name CopyHugeValueToGlobals
 // @summary Auto-lifted identical-shape clone of 0x007747F0 (CopyHugeValueToGlobals_007747F0).
 namespace lift_007747F0 {
 extern uint32_t mem_00925284;
@@ -227,7 +226,7 @@ extern uint32_t mem_00B5ED8C;
 extern uint32_t mem_00B5ED90;
 extern uint32_t mem_00B5ED94;
 
-// @name CopyHugeValueToGlobals_007747F0
+// @name CopyHugeValueToGlobals
 // @summary Copies the 8-byte value pointed to by the _HUGE pointer into four consecutive 8-byte globals (0xB605E0..0xB605FC).
 void fn_0070C970() {
     // mem_00925284 holds the address of the MSVCR _HUGE double.
@@ -248,7 +247,7 @@ void fn_0070C970() {
 
 // [0x0070F780] sub_0070F780 (57 bytes)
 namespace lift_0070F780 {
-// @name sub_0070F780
+// @name copyHugeConstantToGlobals
 // @summary Auto-lifted identical-shape clone of 0x0072D210 (copyHugeConstantToGlobals_0072D210).
 namespace lift_0072D210 {
 extern uint32_t mem_00925284;
@@ -275,7 +274,7 @@ extern uint32_t mem_00B602F4;
 extern uint32_t mem_00B602F8;
 extern uint32_t mem_00B602FC;
 
-// @name copyHugeConstantToGlobals_0072D210
+// @name copyHugeConstantToGlobals
 // @summary Reads the 8-byte value at the pointer stored in mem_00925284 (_HUGE) and copies it into three 8-byte globals at 0x00B602B0, 0x00B602B8 and 0x00B602C0.
 void __cdecl fn_0070F780(void)
 {
@@ -592,7 +591,6 @@ extern int mem_00B5EBA0;
 extern int mem_00B5EEB8;
 
 // @name ResetSubobjectsAndBase
-// @class Unknown
 // @summary Tears down two embedded subobjects (this+0x178, this+0xE8) via sub_00712580, then calls sub_00705450 on this.
 // @field Unknown +0x178 unknown field_0x178
 // @field Unknown +0xE8 unknown field_0xE8

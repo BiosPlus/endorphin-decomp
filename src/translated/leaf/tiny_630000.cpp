@@ -3,7 +3,8 @@
 extern "C" int mem_0097CC34;
 
 // [0x0063E970] sub_0063E970 (7 bytes)
-// @name sub_0063E970
+// @name AdvXMLParser::Exception::initVtable
+// @class AdvXMLParser::Exception
 // @summary Stores address of mem_0097CC34 into field at offset +0x0.
 extern "C" void __fastcall fn_0063E970(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0097CC34;
@@ -13,7 +14,8 @@ extern "C" void __fastcall fn_0063E970(void* self) {
 namespace lift_0063E960 {
 extern uint8_t mem_0097CC34[];
 
-// @name sub_0063E960_ctor
+// @name AdvXMLParser::Exception::initVtable
+// @class AdvXMLParser::Exception
 // @summary Initializes object vtable pointer at +0x00 to 0x0097CC34 and returns this.
 // @field Object +0x00 uint32_t vftable
 uint32_t __thiscall sub_0063E960(uint32_t this_ptr) {
@@ -26,7 +28,8 @@ uint32_t __thiscall sub_0063E960(uint32_t this_ptr) {
 namespace lift_0063FFE0 {
 extern uint32_t mem_0097CC34;
 
-// @name sub_0063FFE0
+// @name AdvXMLParser::Exception::initVtable
+// @class AdvXMLParser::Exception
 // @summary Sets vtable pointer at +0x0 to 0x0097CC34 and returns this.
 // @field Unknown +0x00 void* vtable
 void* __thiscall sub_0063FFE0(void* self, uint32_t /*unused*/) {
@@ -37,11 +40,10 @@ void* __thiscall sub_0063FFE0(void* self, uint32_t /*unused*/) {
 
 // [0x00630560] sub_00630560 (24 bytes)
 namespace lift_00630560 {
-// @name sub_00630560
+// @name GetSubobject14ViaVirtual28
 // @summary Auto-lifted identical-shape clone of 0x00602F00 (UnknownClass::GetSubobject14ViaVirtual28).
 namespace lift_00602F00 {
-// @name UnknownClass::GetSubobject14ViaVirtual28
-// @class UnknownClass
+// @name GetSubobject14ViaVirtual28
 // @summary Calls the vtable slot at +0x28 of the object pointed to by this+0x04, passing the address this+0x14 as its single argument (callee pops), then returns this+0x14; thiscall.
 // @field UnknownClass +0x04 void* field_0x04
 void* fn_00630560(void* self) {
@@ -58,11 +60,10 @@ void* fn_00630560(void* self) {
 
 // [0x006305C0] sub_006305C0 (24 bytes)
 namespace lift_006305C0 {
-// @name sub_006305C0
+// @name GetSubobject14ViaVirtual28
 // @summary Auto-lifted identical-shape clone of 0x00602F00 (UnknownClass::GetSubobject14ViaVirtual28).
 namespace lift_00602F00 {
-// @name UnknownClass::GetSubobject14ViaVirtual28
-// @class UnknownClass
+// @name GetSubobject14ViaVirtual28
 // @summary Calls the vtable slot at +0x28 of the object pointed to by this+0x04, passing the address this+0x14 as its single argument (callee pops), then returns this+0x14; thiscall.
 // @field UnknownClass +0x04 void* field_0x04
 void* fn_006305C0(void* self) {
@@ -79,11 +80,10 @@ void* fn_006305C0(void* self) {
 
 // [0x006305E0] sub_006305E0 (24 bytes)
 namespace lift_006305E0 {
-// @name sub_006305E0
+// @name GetSubobject14ViaVirtual28
 // @summary Auto-lifted identical-shape clone of 0x00602F00 (UnknownClass::GetSubobject14ViaVirtual28).
 namespace lift_00602F00 {
-// @name UnknownClass::GetSubobject14ViaVirtual28
-// @class UnknownClass
+// @name GetSubobject14ViaVirtual28
 // @summary Calls the vtable slot at +0x28 of the object pointed to by this+0x04, passing the address this+0x14 as its single argument (callee pops), then returns this+0x14; thiscall.
 // @field UnknownClass +0x04 void* field_0x04
 void* fn_006305E0(void* self) {
@@ -124,7 +124,7 @@ void* fn_00630580(void* self) {
 
 // [0x006305A0] sub_006305A0 (26 bytes)
 namespace lift_006305A0 {
-// @name fn_006305A0_ForwardSlot30AndReturnSub114
+// @name getOrInitSubobject114
 // @summary Calls virtual slot 0x30 on the object at self+0x04 with (self+0x114, 1); returns self+0x114.
 // @field Unknown +0x04 void* child
 // @field Unknown +0x114 void* sub114
@@ -157,7 +157,7 @@ extern int mem_00924FF4;
 extern void __fastcall ext_00924FF4(void* self);
 
 // @name ResetVtableAndDestroyStringAt4
-// @class Unknown
+// @class AdvXMLParser::XMLNode
 // @summary Stores the vtable VA 0x0097CB4C into the object, then tail-calls the std::string destructor on the embedded string at +0x04.
 // @field Unknown +0x00 uint32_t field_0x00 (vtable VA 0x0097CB4C written by this function)
 // @field Unknown +0x04 std::string field_0x04 (destroyed via ext_00924FF4)

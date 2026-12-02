@@ -10,10 +10,20 @@
 // Recovered field layout for NMData::EffectorWithModesData:
 namespace lifted_layout {
 struct NMData_EffectorWithModesData_Fields {
+    // +0x0   uint32_t                 vtable  (evidence: 0x00608350)
     // +0x4   std::string              field_0x04  (evidence: 0x0060C3D0)
     // +0x5C  int                      field_0x5C  (evidence: 0x0060BF80, 0x0060C490, 0x0060C9C0, 0x0060CF00, 0x0060DC00)
-    // +0x60  std::string              field_0x60  (evidence: 0x0060BF80, 0x0060C490, 0x0060C9C0, 0x0060CF00, 0x0060DC00)
+    // +0x60  std::string              field_0x60  (evidence: 0x0060BF80, 0x0060C490, 0x0060C4C0, 0x0060C9C0, 0x0060CF00, 0x0060DC00)
+    // +0x64  uint32_t                 field_0x64  (evidence: 0x00608350)
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x00608350)
+    // +0x6C  uint32_t                 field_0x6c  (evidence: 0x00608350)
+    // +0x70  uint32_t                 field_0x70  (evidence: 0x00608350)
+    // +0x74  uint32_t                 field_0x74  (evidence: 0x00608350)
+    // +0x78  uint8_t                  field_0x78[0x14]  (evidence: 0x00608350)
     // +0x7C  float                    field_0x7C  (evidence: 0x0060BF80, 0x0060C490, 0x0060C9C0, 0x0060CF00, 0x0060DC00)
     // +0x80  float                    field_0x80  (evidence: 0x0060BF80, 0x0060C490, 0x0060C9C0, 0x0060CF00, 0x0060DC00)
+    // +0x88  uint32_t                 field_0x88  (evidence: 0x00608350)
+    // +0x8C  uint8_t                  field_0x8c[0x18]  (evidence: 0x00608350)
+    // +0xAC  float                    field_0xac  (evidence: 0x00608350)
 };
 } // namespace lifted_layout

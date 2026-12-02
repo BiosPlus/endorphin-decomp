@@ -10,14 +10,25 @@
 // Recovered field layout for AddCharacterDialog:
 namespace lifted_layout {
 struct AddCharacterDialog_Fields {
+    // +0x0   uint32_t field_0x00 (vtable pointer, written to 0x92AE0C)  (evidence: 0x0040CE00) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x0040FDC0) // CONFLICT: multiple definitions at +0x0
     // +0x20  HWND                     field_0x20  (evidence: 0x004010C0, 0x004010D0, 0x00535610, 0x00545B80, 0x005FF1C0)
     // +0x24  void* field_0x24 (sub-object passed as this to vfunc_3)  (evidence: 0x0043B4D0)
     // +0x34  void* field_0x34 (sub-object passed as this to vfunc_3)  (evidence: 0x0043B4D0)
     // +0x44  void* field_0x44 (sub-object passed as this to vfunc_3)  (evidence: 0x0043B4D0)
-    // +0x54  void* field_0x54 (sub-object passed as this to vfunc_3)  (evidence: 0x0043B4D0)
-    // +0x64  void* field_0x64 (sub-object passed as this to vfunc_3)  (evidence: 0x0043B4D0)
+    // +0x54  uint32_t                 field_0x54  (evidence: 0x0040FDC0) // CONFLICT: multiple definitions at +0x54
+    // +0x54  void* field_0x54 (sub-object passed as this to vfunc_3)  (evidence: 0x0043B4D0) // CONFLICT: multiple definitions at +0x54
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x0040FDC0)
+    // +0x5C  uint32_t                 field_0x5C  (evidence: 0x0040FDC0)
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x0040FDC0)
+    // +0x64  uint32_t                 field_0x64  (evidence: 0x0040FDC0) // CONFLICT: multiple definitions at +0x64
+    // +0x64  void* field_0x64 (sub-object passed as this to vfunc_3)  (evidence: 0x0043B4D0) // CONFLICT: multiple definitions at +0x64
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x0040FDC0)
+    // +0x6C  uint32_t                 field_0x6C  (evidence: 0x0040FDC0)
     // +0x74  void* field_0x74 (sub-object passed as this to vfunc_3)  (evidence: 0x0043B4D0)
+    // +0x340 uint8_t field_0x340[0] (embedded subobject base; passed to 0x0040FDC0)  (evidence: 0x0040CE00) // CONFLICT: multiple definitions at +0x340
     // +0x340 uint8_t field_0x340[1] (embedded CWnd control passed as this to ext_006A5FDA)  (evidence: 0x0040D070) // CONFLICT: multiple definitions at +0x340
+    // +0x340 void*                    field_0x340  (evidence: 0x0040B710) // CONFLICT: multiple definitions at +0x340
     // +0x340 uint8_t field_0x340[4] (embedded control object; its vptr is read and vtable slot 0x148 is called with this=+0x340)  (evidence: 0x0040CF60) // CONFLICT: multiple definitions at +0x340
 };
 } // namespace lifted_layout

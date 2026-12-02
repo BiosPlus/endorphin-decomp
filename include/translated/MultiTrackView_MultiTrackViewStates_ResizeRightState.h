@@ -11,5 +11,9 @@
 namespace lifted_layout {
 struct MultiTrackView_MultiTrackViewStates_ResizeRightState_Fields {
     // +0x8   void*                    field_0x08  (evidence: 0x004441E0)
+    // +0x50  double                   field_0x50  (evidence: 0x004408B0)
+    // +0x58  double                   field_0x58  (evidence: 0x004408B0)
+    // +0x89  uint8_t                  field_0x89  (evidence: 0x004408B0)
+    // +0x8D  uint8_t                  field_0x8D  (evidence: 0x004408B0)
 };
 } // namespace lifted_layout

@@ -11,17 +11,25 @@ namespace lifted_layout {
 struct Channel_Fields {
     // +0x0   void*                    vtable  (evidence: 0x00519EC0)
     // +0x4   std::string              name  (evidence: 0x00519EC0)
+    // +0x10  uint8_t                  field_0x10  (evidence: 0x006E0990)
     // +0x18  uint8_t                  flags  (evidence: 0x006DF190)
     // +0x20  int32_t                  tableIndex  (evidence: 0x00519EC0)
-    // +0x38  void*                    scalar_subchannel  (evidence: 0x006DF190)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x006CCD20)
+    // +0x38  void*                    field_0x38  (evidence: 0x006E0990) // CONFLICT: multiple definitions at +0x38
+    // +0x38  void*                    scalar_subchannel  (evidence: 0x006DF190) // CONFLICT: multiple definitions at +0x38
     // +0x3C  Channel*                 time_remap_channel  (evidence: 0x006DF190)
     // +0x40  Channel*                 blend_channel  (evidence: 0x006DF190)
     // +0x54  int32_t                  mode  (evidence: 0x006DF190)
-    // +0x58  int32_t                  field_0x58  (evidence: 0x006DF190)
-    // +0x60  int32_t                  euler_order  (evidence: 0x006DF190)
-    // +0x68  uint32_t                 cache_state  (evidence: 0x006DF190)
-    // +0x70  double[4]                cached_values  (evidence: 0x006DF190)
-    // +0x90  uint32_t                 cached_time_lo  (evidence: 0x006DF190)
+    // +0x58  int32_t                  field_0x58  (evidence: 0x006DF190) // CONFLICT: multiple definitions at +0x58
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x006E0990) // CONFLICT: multiple definitions at +0x58
+    // +0x60  int32_t                  euler_order  (evidence: 0x006DF190) // CONFLICT: multiple definitions at +0x60
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x006E0990) // CONFLICT: multiple definitions at +0x60
+    // +0x68  uint32_t                 cache_state  (evidence: 0x006DF190) // CONFLICT: multiple definitions at +0x68
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x006E0990) // CONFLICT: multiple definitions at +0x68
+    // +0x70  double[4]                cached_values  (evidence: 0x006DF190) // CONFLICT: multiple definitions at +0x70
+    // +0x70  uint64_t                 field_0x70  (evidence: 0x006E0990) // CONFLICT: multiple definitions at +0x70
+    // +0x90  uint32_t                 cached_time_lo  (evidence: 0x006DF190) // CONFLICT: multiple definitions at +0x90
+    // +0x90  uint64_t                 field_0x90  (evidence: 0x006E0990) // CONFLICT: multiple definitions at +0x90
     // +0x94  uint32_t                 cached_time_hi  (evidence: 0x006DF190)
 };
 } // namespace lifted_layout

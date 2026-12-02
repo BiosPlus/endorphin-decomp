@@ -5115,8 +5115,8 @@ int fn_0059CBA0(void* self) {
 
 // [0x005FF1C0]
 namespace lift_005FF1C0 {
-// @name MetaBodySensor::vfunc_25
-// @class MetaBodySensor
+// @name ExportDialog::vfunc_0
+// @class ExportDialog
 // @summary Returns 1 if the sensor's stored value at +0x28 equals the single stack argument, else 0 (thiscall, ret 4).
 // @field MetaBodySensor +0x28 int32_t field_0x28
 
@@ -5212,8 +5212,8 @@ namespace lift_005331F0 {
 // @summary Auto-lifted identical-shape clone of 0x0042FAA0 (Unknown::toggleFlagF5).
 // @field OglRenderer +0x378 uint8_t field_0x378
 namespace lift_0042FAA0 {
-// @name Unknown::toggleFlagF5
-// @class Unknown
+// @name OglRenderer::vfunc_88
+// @class OglRenderer
 // @summary Logically negates the byte flag at this+0xF5 in place (sets it to 1 if it was 0, otherwise 0).
 // @field Unknown +0xF5 uint8_t field_0xF5
 void fn_005331F0(void* self) {
@@ -5230,8 +5230,8 @@ namespace lift_00536CC0 {
 // @summary Auto-lifted identical-shape clone of 0x0042FAA0 (Unknown::toggleFlagF5).
 // @field OglRenderer +0x288 uint8_t field_0x288
 namespace lift_0042FAA0 {
-// @name Unknown::toggleFlagF5
-// @class Unknown
+// @name OglRenderer::vfunc_90
+// @class OglRenderer
 // @summary Logically negates the byte flag at this+0xF5 in place (sets it to 1 if it was 0, otherwise 0).
 // @field Unknown +0xF5 uint8_t field_0xF5
 void fn_00536CC0(void* self) {
@@ -5248,8 +5248,8 @@ namespace lift_00536D70 {
 // @summary Auto-lifted identical-shape clone of 0x0042FAA0 (Unknown::toggleFlagF5).
 // @field OglRenderer +0x1DA uint8_t field_0x1DA
 namespace lift_0042FAA0 {
-// @name Unknown::toggleFlagF5
-// @class Unknown
+// @name OglRenderer::vfunc_7
+// @class OglRenderer
 // @summary Logically negates the byte flag at this+0xF5 in place (sets it to 1 if it was 0, otherwise 0).
 // @field Unknown +0xF5 uint8_t field_0xF5
 void fn_00536D70(void* self) {
@@ -5525,8 +5525,8 @@ int CharacterSelection_vfunc_19(int value) {
 
 // [0x00545B80] ResizeTool::vfunc_16 (18 bytes)
 namespace lift_00545B80 {
-// @name ResizeTool::vfunc_16
-// @class ResizeTool
+// @name ExportDialog::vfunc_0
+// @class ExportDialog
 // @summary Forwards a call to the object at self+0x88 via its vtable slot at +0x70, then returns 0.
 // @field ResizeTool +0x88 void* field_0x88
 uint32_t fn_00545B80(void* self, uint32_t arg0, uint32_t arg1) {
@@ -5600,8 +5600,8 @@ uint32_t __thiscall fn_00528C30(void* self, uint32_t arg0) {
 
 // [0x00535610] OglRenderer::vfunc_34 (19 bytes)
 namespace lift_00535610 {
-// @name OglRenderer::vfunc_34
-// @class OglRenderer
+// @name ExportDialog::vfunc_0
+// @class ExportDialog
 // @summary Stores a byte argument into byte +0xC4 of the object referenced by this->+0x38->+0x64.
 // @field OglRenderer +0x38 void* field_0x38
 // @field field_0x38 +0x64 void* field_0x64
@@ -5740,6 +5740,7 @@ uint32_t fn_00545660(void* self) {
 // [0x00401FD0] AnimatableTransform::vfunc_6_off_C (20 bytes)
 namespace lift_00401FD0 {
 // @name ZeroFloat4Out
+// @class AnimatableTransform
 // @summary Zeroes four consecutive floats (+0x0, +0x4, +0x8, +0xC) of the pointer argument; stdcall, ret 4.
 // @field Float4 +0x00 float field_0x00
 // @field Float4 +0x04 float field_0x04

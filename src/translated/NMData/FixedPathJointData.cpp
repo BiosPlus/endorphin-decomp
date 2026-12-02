@@ -221,7 +221,7 @@ namespace lift_00609730 {
 // through the vtable slot at +0x24, so it is recorded here as the known dispatch target and not called directly.
 extern void ext_00602F20();
 
-// @name ThunkForwardToEmbeddedVfunc24
+// @name NMData::FixedPathJointData::vfunc_44
 // @summary Thunk: loads the subobject at self+0x0C, calls its secondary vtable slot at +0x24 with this adjusted to subobject+4, and returns that result.
 // @field UnknownClass +0x0C void* field_0x0C
 // @field UnknownSubobject +0x04 void* field_0x04

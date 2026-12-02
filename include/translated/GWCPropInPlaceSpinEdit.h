@@ -10,8 +10,13 @@
 // Recovered field layout for GWCPropInPlaceSpinEdit:
 namespace lifted_layout {
 struct GWCPropInPlaceSpinEdit_Fields {
+    // +0x0   uint32_t                 vtable  (evidence: 0x006B6320)
     // +0x20  uint32_t                 m_hWnd  (evidence: 0x006B6720)
-    // +0xA8  uint8_t                  field_0xa8  (evidence: 0x006B6720)
+    // +0x54  uint8_t                  field_0x54  (evidence: 0x006B6320)
+    // +0xA8  uint8_t                  field_0xA8  (evidence: 0x006B6320) // CONFLICT: multiple definitions at +0xA8
+    // +0xA8  uint8_t                  field_0xa8  (evidence: 0x006B6720) // CONFLICT: multiple definitions at +0xA8
     // +0xC8  uint32_t                 field_0xc8  (evidence: 0x006B6720)
+    // +0x118 uint32_t                 vtable_sub118  (evidence: 0x006B6320)
+    // +0x120 uint32_t                 vtable_sub120  (evidence: 0x006B6320)
 };
 } // namespace lifted_layout

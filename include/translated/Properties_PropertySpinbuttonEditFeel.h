@@ -10,8 +10,27 @@
 // Recovered field layout for Properties::PropertySpinbuttonEditFeel:
 namespace lifted_layout {
 struct Properties_PropertySpinbuttonEditFeel_Fields {
+    // +0x0   uint32_t                 vtable  (evidence: 0x00448460)
     // +0x4   void*                    field_0x04  (evidence: 0x004482D0)
     // +0x8   DWORD                    field_0x08  (evidence: 0x004482D0)
     // +0xC   void*                    field_0x0C  (evidence: 0x004482D0)
+    // +0x54  uint32_t                 subobj_0x54_vtable  (evidence: 0x00448460)
+    // +0x58  void*                    subobj_0x58  (evidence: 0x00448460)
+    // +0x5C  void*                    field_0x5c  (evidence: 0x00448420) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint8_t                  subobj_0x5C  (evidence: 0x00448460) // CONFLICT: multiple definitions at +0x5C
+    // +0xC8  uint32_t                 field_0xC8  (evidence: 0x00448460) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  DWORD                    selectionBuffer  (evidence: 0x00448420) // CONFLICT: multiple definitions at +0xC8
+    // +0xCC  uint32_t                 field_0xCC  (evidence: 0x00448460) // CONFLICT: multiple definitions at +0xCC
+    // +0xCC  DWORD                    field_0xcc  (evidence: 0x00448420) // CONFLICT: multiple definitions at +0xCC
+    // +0xD0  uint32_t                 field_0xD0  (evidence: 0x00448460)
+    // +0xD4  uint32_t                 field_0xD4  (evidence: 0x00448460)
+    // +0xD8  uint32_t                 field_0xD8  (evidence: 0x00448460)
+    // +0xDC  uint32_t                 field_0xDC  (evidence: 0x00448460)
+    // +0xE0  uint8_t                  field_0xE0  (evidence: 0x00448460)
+    // +0xE4  uint32_t                 field_0xE4  (evidence: 0x00448460)
+    // +0xE8  uint32_t                 field_0xE8  (evidence: 0x00448460)
+    // +0xEC  uint32_t                 field_0xEC  (evidence: 0x00448460) // CONFLICT: multiple definitions at +0xEC
+    // +0xEC  DWORD                    field_0xec  (evidence: 0x00448420) // CONFLICT: multiple definitions at +0xEC
+    // +0xF0  uint8_t                  field_0xF0  (evidence: 0x00448460)
 };
 } // namespace lifted_layout

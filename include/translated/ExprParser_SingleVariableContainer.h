@@ -10,6 +10,12 @@
 // Recovered field layout for ExprParser::SingleVariableContainer:
 namespace lifted_layout {
 struct ExprParser_SingleVariableContainer_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x0069B5E0)
+    // +0x4   void*                    field_0x04  (evidence: 0x006722F0, 0x0069B5E0, 0x0069CBD0)
+    // +0x8   void*                    field_0x08  (evidence: 0x0069CBD0)
+    // +0x10  void*                    field_0x10  (evidence: 0x0069CBD0)
+    // +0x40  uint8_t[16]              field_0x40  (evidence: 0x0069CBD0)
+    // +0x60  uint8_t[16]              field_0x60  (evidence: 0x0069CBD0)
+    // +0x88  uint32_t                 field_0x88  (evidence: 0x0069CBD0)
+    // +0x8C  uint32_t                 field_0x8C  (evidence: 0x0069CBD0)
 };
 } // namespace lifted_layout

@@ -10,7 +10,9 @@
 // Recovered field layout for AdvXMLParser::Pi:
 namespace lifted_layout {
 struct AdvXMLParser_Pi_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x00640D60)
+    // +0x0   void**                   vtable  (evidence: 0x0063E6C0)
+    // +0x4   std::string              field_0x04  (evidence: 0x0063E6C0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00640D60) // CONFLICT: multiple definitions at +0x4
     // +0x8   void*                    field_0x08  (evidence: 0x00640D60)
     // +0x11  uint8_t                  field_0x11  (evidence: 0x00640D60)
     // +0x24  void*                    field_0x24  (evidence: 0x00640D60)

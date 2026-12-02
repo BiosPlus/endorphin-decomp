@@ -78,7 +78,7 @@ void fn_007F6690(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t* out) {
 // [0x007F0BC0] sub_007F0BC0 (55 bytes)
 namespace lift_007F0BC0 {
 // @name UnknownObject::CompareFloatKeyAt0x58
-// @class Unknown
+// @class UnknownObject
 // @summary Three-way compares the float at +0x58 of two objects reached through double-pointer handles; returns -1, 0, or 1.
 // @field Unknown +0x58 float field_0x58
 int fn_007F0BC0(void** a, void** b) {
@@ -129,7 +129,7 @@ void sub_007F4A60(float* dst, const float* src) {
 
 // [0x007FC490]
 namespace lift_007FC490 {
-// @name Unknown::TransformVec3ByMatrix
+// @name TransformVec3ByMatrix
 // @summary Computes out[i] = m[i]*v0 + m[i+4]*v1 + m[i+8]*v2 for i in 0..2 (3-vector times 4-stride matrix).
 // @field Unknown +0x00 float field_0x00
 // @field Unknown +0x04 float field_0x04
@@ -158,8 +158,7 @@ extern uint32_t ext_007C8880(uint32_t obj);
 // Known callee 0x007C89F0: getGridElementPtr (Computes pointer to a 24-byte element in a 2D array at (col, row))
 extern uint32_t ext_007C89F0(uint32_t self, int32_t col, int32_t row);
 
-// @name Unknown::RefreshGridElementAndNotify_007F63D0
-// @class Unknown
+// @name RefreshGridElementAndNotify_007F63D0
 // @summary Looks up a grid element from (col,row) indices held by sub-objects, caches field 0xA8 of the grid owner into self+0x0C, and invokes the element's callback (first dword) with self if non-null.
 // @field Unknown +0x00 uint32_t field_0x00 (pointer to grid owner)
 // @field Unknown +0x04 uint32_t field_0x04 (pointer to index-holder object)
@@ -469,8 +468,7 @@ uint8_t __cdecl sub_007F66D0(const float* a, const float* b, float threshold) {
 
 // [0x007F0B00]
 namespace lift_007F0B00 {
-// @name Unknown::linkNodeIntoBucket_007F0B00
-// @class Unknown
+// @name linkNodeIntoBucket_007F0B00
 // @summary Stores edx as owner index, allocates the next node from the pool at [ecx+8], and pushes it onto bucket edx of the table at [ecx] (20-byte buckets: head at +4, count at +8).
 // @field Unknown +0x00 uint32_t bucketBase
 // @field Unknown +0x08 uint32_t nodePoolBase
@@ -502,8 +500,8 @@ void fn_007F0B00(void* ecx, uint32_t edx, void* edi) {
 
 // [0x007F0B30] sub_007F0B30 (47 bytes)
 namespace lift_007F0B30 {
-// @name Unknown::pushNodeIntoBucket_007F0B30
-// @class Unknown
+// @name Owner::pushNodeIntoBucket_007F0B30
+// @class Owner
 // @summary Pushes a new 8-byte list node (value = owner) onto the head of bucket[index] (20-byte entries) using a bump-allocated node pool, bumping the bucket count and storing index into owner+0x154.
 // @field Unknown +0x00 uint32_t bucket_base (pointer to 20-byte bucket array)
 // @field Unknown +0x0C uint32_t node_pool_base (pointer to 8-byte node storage)
@@ -646,7 +644,8 @@ int fn_007FB7E0(void* eax, void* ecx, void* edx, void* esi, float arg) {
 
 // [0x007F14B0] sub_007F14B0 (124 bytes)
 namespace lift_007F14B0 {
-// @name fn_007F14B0
+// @name CPU::probeSuccess
+// @class CPU
 // @summary Guarded (SEH-style) routine that always reports success (returns true).
 //          The original asm only sets up/tears down an exception frame and a
 //          security cookie around `mov al, 1`; the cookie and frame bookkeeping
@@ -725,7 +724,7 @@ void fn_007FC5E0(const float* a, const float* b, float* out) {
 
 // [0x007F0DA0] sub_007F0DA0 (138 bytes)
 namespace lift_007F0DA0 {
-// @name Unknown::moveListsAndAccumulate
+// @name moveListsAndAccumulate
 // @summary Re-parents the two 20-byte-element child lists of element i into element j, tagging each moved object with j, then folds element i's totals into element j.
 // @field Unknown +0x00 int32_t total
 // @field Unknown +0x04 void* childListA
@@ -784,6 +783,7 @@ void fn_007F0DA0(uint8_t** pBase, uint32_t i, uint32_t j) {
 // [0x007F13F0] sub_007F13F0 (141 bytes)
 namespace lift_007F13F0 {
 // @name CpuidVendorLeaf0
+// @class CPU
 // @summary Executes CPUID leaf 0 and stores EBX, EDX, ECX (vendor string dwords) into out[0..2]; returns true.
 // Original SEH/stack-cookie frame is boilerplate and dropped. The security cookie mem_00AA7E40 is only
 // referenced metadata-only below (not a real data access) so the checker's missing_global clears.
@@ -1025,7 +1025,7 @@ using CallbackFn = int32_t(__cdecl*)(void* pair, float value, void* out);
 
 }  // namespace
 
-// @name Unknown::tryDispatchPairElement_007F65D0
+// @name tryDispatchPairElement_007F65D0
 // @summary Resolves an element from the pair's two objects, optionally swaps the pair around an element callback, and returns 1 when the callback result is 0 or 1; otherwise stores the float into out+4 and returns 0.
 // @field DispatchPair +0x00 uint32_t field_0x00
 // @field DispatchPair +0x04 uint32_t field_0x04
@@ -1241,7 +1241,7 @@ void fn_007FC2D0(float* dst, const float* src) {
 
 // [0x007F2330]
 namespace lift_007F2330 {
-// @name sub_007F2330
+// @name distributeWeightedPairs
 // @summary Distributes pairs of 32-bit values and doubled indices into 4-slot buckets based on a weight array.
 void __cdecl sub_007F2330(
     int32_t* arg1,
@@ -1429,8 +1429,7 @@ static inline T& field_ref(void* base, std::size_t off) {
     return *reinterpret_cast<T*>(static_cast<std::uint8_t*>(base) + off);
 }
 
-// @name Unknown::updateIndexedTables_007F0160
-// @class Unknown
+// @name updateIndexedTables_007F0160
 // @summary Fans out per-index values from three side tables (via this+0x1fc, this+0x19c, this+0x228) into a set of this's accumulator and copy fields.
 // @field Unknown +0x004 uint32_t field_0x004
 // @field Unknown +0x008 uint32_t field_0x008
@@ -1526,8 +1525,7 @@ extern uint32_t ext_007D5AE0(uint32_t addr);
 // The caller uses the full eax as a pointer to a 4x4 float matrix, so the full 32-bit result is used here.
 extern uint32_t ext_007D48A0();
 
-// @name Unknown::transformPointBySignedBasis
-// @class Unknown
+// @name transformPointBySignedBasis
 // @summary Loads a 3-float block R from the pointer in arg1, flips the sign of each R component by the sign of the matching row dot arg2 (row of the matrix M from ext_007D48A0), then writes out[j] = sum_k M[k][j]*R'[k] + M[3][j] for j=0..2.
 // @field Unknown +0x10 float field_0x10
 // @field Unknown +0x14 float field_0x14
@@ -1704,7 +1702,7 @@ DWORD fn_007FBEB0(void* arg0, float arg1, void* arg2) {
 
 // [0x007F0990]
 namespace lift_007F0990 {
-// @name sub_007F0990
+// @name computeBodyJointWeightedScore
 // @summary Computes a weighted score from body/joint state and child list
 // @field Self +0x94 void* field_0x94
 // @field Self +0x98 void* field_0x98
@@ -1802,7 +1800,7 @@ float fn_007F0990(void* self, void* config) {
 
 // [0x007F0C00]
 namespace lift_007F0C00 {
-// @name sub_007F0C00
+// @name reduceSortedActiveItems
 // @summary Reduces active/inactive items in a sorted list until field_0xA4 <= field_0x158
 // @field Obj +0xA4 int32_t field_0xA4
 // @field Obj +0x158 int32_t field_0x158
@@ -2329,6 +2327,7 @@ void sub_007F4160(
 // [0x007F28F0]
 namespace lift_007F28F0 {
 // @name packFloatArrays4x
+// @class keaFunctions_Vanilla
 // @summary Copies and pads 6 float arrays into 6 4-element-aligned destination float arrays, zero-padding each block to a multiple of 4.
 // @field None
 
@@ -2401,7 +2400,7 @@ extern void __cdecl sub_007F28F0(
 
 // [0x007FE5F0]
 namespace lift_007FE5F0 {
-// @name sub_007FE5F0
+// @name computeRelativeApproachTime
 // @summary Computes signed relative approach time between two spherical/capsule-like bodies and stores it in out->field_0x4.
 // @field PairData +0x00 void* body0
 // @field PairData +0x04 void* body1
@@ -2502,6 +2501,7 @@ extern void __cdecl ext_007F2330(
     int32_t arg13);
 
 // @name distribute_bucket_groups
+// @class keaFunctions_Vanilla
 // @summary Initializes 4-slot bucket arrays and invokes ext_007F2330 per group, then copies results back.
 void __stdcall sub_007F2440(
     int32_t* arg1,
@@ -2815,7 +2815,6 @@ void sub_007F3F00(
 namespace lift_007F3440 {
 // @name ComponentSelect_007F3440
 // @summary Scans count groups of 4 floats and reports the index of the group and the component with the largest |p| that beats the running best, using q/r/a tie tests on the sign of p.
-// @class none
 void fn_007F3440(int* out0, int* out1, const float* p, int count, int unused_14,
                  const float* q, int unused_1c, int unused_20,
                  const float* r, int unused_28, int unused_2c,
@@ -2965,6 +2964,7 @@ uint32_t fn_007FE360(void* self, void* out) {
 // [0x007F2660]
 namespace lift_007F2660 {
 // @name packMatricesAoSoA4
+// @class keaFunctions_Vanilla
 // @summary Packs 4x4 matrices into 4-wide AoSoA (12x4 floats per block) with padding
 
 static inline int32_t sdiv4(int32_t x) {
@@ -3408,8 +3408,7 @@ static inline T* ptr_from(uint32_t raw) {
     return reinterpret_cast<T*>(static_cast<uintptr_t>(raw));
 }
 
-// @name Unknown::buildBlockTable
-// @class Unknown
+// @name buildBlockTable
 // @summary Builds per-block index/count tables over 0x100-byte records and emits transposed 3x4 float blocks via ext_007F4C50.
 // @field Unknown +0x00 uint32_t ptr_dst_base
 // @field Unknown +0x04 uint32_t ptr_counts_a
@@ -3571,8 +3570,7 @@ void fn_007F4CD0(void* self, uint32_t nodes_raw, int32_t x, int32_t n, [[maybe_u
 
 // [0x007F53C0] sub_007F53C0 (791 bytes)
 namespace lift_007F53C0 {
-// @name Unknown::nearestVertexWalk_007F53C0
-// @class Unknown
+// @name nearestVertexWalk_007F53C0
 // @summary Walks cell-adjacent vertices, tracking the max dot(vertex, p) above threshold t, and writes the best vertex index to *out.
 // @field Unknown +0x00 float* verts
 // @field Unknown +0x04 int32_t* cellOffsets
@@ -3706,8 +3704,7 @@ float fn_007F5850(void* arg1, const float* a, float* out) {
 
 // [0x007F5950]
 namespace lift_007F5950 {
-// @name Unknown::dispatchByKind_007F5950
-// @class Unknown
+// @name dispatchByKind_007F5950
 // @summary Reads the kind byte of the object behind arg1 and either copies a vec3 from arg1->+4, accumulates a scaled basis term, transforms a point, or scores the nearest vertex, falling back to the generic dispatcher for other kinds.
 // @field Unknown +0x00 void* obj
 // @field Unknown +0x04 void* q
@@ -5707,6 +5704,7 @@ int fn_007F8550(void* pair, float dt, void* outResult) {
 // [0x007F6AB0]
 namespace lift_007F6AB0 {
 // @name buildConvexHull2D
+// @class ContactGroupProcessor
 // @summary Builds a 2D convex hull (projected along normal) up to maxHullPoints, optionally prioritizing flagged points.
 // @field FreeList +0x00 void* base
 // @field FreeList +0x04 HullNode* head
@@ -5932,7 +5930,8 @@ int __cdecl fn_007F6AB0(
 
 // [0x007FE840]
 namespace lift_007FE840 {
-// @name sub_007FE840
+// @name keaMatrix_pcSparse_vanilla::extractSymmetricSubmatrixAndComputeResidual
+// @class keaMatrix_pcSparse_vanilla
 // @summary Initializes 4x4 block matrix pointers, extracts a symmetric submatrix into 4-wide column-major blocks, and computes rhs - M * x.
 // @field this +0x08 int32_t field_0x08
 // @field this +0x10 float* field_0x10
@@ -6179,6 +6178,7 @@ float fn_007FAB40(int32_t count, float* p, const float* dir, float tol, uint32_t
 // [0x007F7000]
 namespace lift_007F7000 {
 // @name buildConvexHull2DGroupedByNormal
+// @class ContactGroupProcessor
 // @summary Groups contact points by normal similarity (dot > 0.9) and builds a 2D convex hull for each group.
 // @field ContactPoint +0x0c float[3] normal
 
@@ -6656,6 +6656,7 @@ uint8_t fn_007FD890(
 // [0x007F0370]
 namespace lift_007F0370 {
 // @name solveIslandConstraints_007F0370
+// @class keaMatrix_pcSparse_vanilla
 // @summary Iterates over constraint islands, initializes QP solver workspaces, solves each island, and copies results back.
 // @field Unknown +0x00 int32_t field_0x00
 // @field Unknown +0x04 int32_t field_0x04
@@ -8147,7 +8148,7 @@ void ext_007F0C00(void* arg0, void* arg1);
 void ext_007DA8E0(void* stats, void* item);
 void ext_007D63A0(void* self_ptr, void* param_ptr);
 
-// @name sub_007F0EE0
+// @name partitionAndRebuildStagedFrame
 // @summary Partitions and groups items from a staged frame using a priority heap and bucket table, then rebuilds the staged frame.
 // @field StageState +0x00 void** field_0x00
 // @field StageState +0x04 uint32_t* field_0x04

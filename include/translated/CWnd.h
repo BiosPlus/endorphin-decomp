@@ -10,6 +10,7 @@
 namespace lifted_layout {
 struct CWnd_Fields {
     // +0x20  HWND                     field_0x20  (evidence: 0x00407990, 0x006B4E70) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    field_0x20  (evidence: 0x00422B60) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    hWnd  (evidence: 0x004046E0) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     m_hWnd  (evidence: 0x006B5410) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 m_hWnd  (evidence: 0x00401080, 0x004030F0, 0x0040BE90, 0x00419A90, 0x004545A0, 0x006A93A0) // CONFLICT: multiple definitions at +0x20
@@ -17,6 +18,7 @@ struct CWnd_Fields {
     // +0x54  uint32_t                 field_0x54  (evidence: 0x004046E0)
     // +0x88  void*                    pTarget  (evidence: 0x0045B410)
     // +0x8C  void                     field_0x8c  (evidence: 0x0045B410)
+    // +0x8E  BYTE                     field_0x8E  (evidence: 0x00422B60)
     // +0xDC  uint32_t                 m_font  (evidence: 0x006A93A0)
     // +0xDE  BYTE                     field_0xde  (evidence: 0x006B5410)
     // +0x174 uint32_t                 m_pToolTip  (evidence: 0x006A93A0)

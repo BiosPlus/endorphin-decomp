@@ -19,12 +19,13 @@ struct Commands_SetTriggeredEventFrameRangeCommand_Fields {
     // +0x28  uint32_t                 field_0x28  (evidence: 0x0048F430)
     // +0x2C  void*                    field_0x2c  (evidence: 0x0048F430)
     // +0x30  void*                    field_0x30  (evidence: 0x0048ED30, 0x0048F430, 0x0048F920, 0x004B0130)
-    // +0x34  uint32_t                 field_0x34  (evidence: 0x0048ED30, 0x0048F430, 0x0048F920, 0x004B0130)
-    // +0x38  uint32_t                 field_0x38  (evidence: 0x0048F920, 0x004B0130)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x0047D970, 0x0048ED30, 0x0048F430, 0x0048F920, 0x004B0130)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x0047D970, 0x0048F920, 0x004B0130)
     // +0x3C  void*                    field_0x3c  (evidence: 0x0048F430)
     // +0x40  void*                    field_0x40  (evidence: 0x0048ED30, 0x0048F430, 0x0048F920, 0x004B0130)
     // +0x44  uint32_t                 field_0x44  (evidence: 0x0048ED30, 0x0048F430, 0x0048F920, 0x004B0130)
     // +0x48  uint32_t                 field_0x48  (evidence: 0x0048F920, 0x004B0130)
     // +0x4C  void*                    field_0x4c  (evidence: 0x0048F430)
+    // +0x164 uint32_t field_0x164 (on element object)  (evidence: 0x0047D970)
 };
 } // namespace lifted_layout

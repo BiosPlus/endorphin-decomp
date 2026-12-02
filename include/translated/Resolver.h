@@ -8,6 +8,18 @@
 // Recovered field layout for Resolver:
 namespace lifted_layout {
 struct Resolver_Fields {
+    // +0x0   void*                    field_0x00  (evidence: 0x006D3530) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    vtable  (evidence: 0x006D2D20) // CONFLICT: multiple definitions at +0x0
+    // +0x4   DynamicArray             array  (evidence: 0x006D3530) // CONFLICT: multiple definitions at +0x4
+    // +0x4   DWORD                    field_0x04  (evidence: 0x006E73B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  field_0x04[0x18]  (evidence: 0x006D2D20) // CONFLICT: multiple definitions at +0x4
+    // +0x8   BYTE                     field_0x08  (evidence: 0x006E73B0)
+    // +0x54  DWORD                    field_0x54  (evidence: 0x006E73B0)
+    // +0x1B4 uint32_t                 field_0x1B4  (evidence: 0x006D2D20)
+    // +0x1B8 uint32_t                 field_0x1B8  (evidence: 0x006D2D20)
+    // +0x1BC uint32_t                 field_0x1BC  (evidence: 0x006D2D20)
+    // +0x1C0 uint32_t                 field_0x1C0  (evidence: 0x006D2D20)
+    // +0x1C4 uint8_t                  field_0x1C4  (evidence: 0x006D2D20)
     // +0x46C uint8_t                  field_0x46c  (evidence: 0x0055E490)
 };
 } // namespace lifted_layout

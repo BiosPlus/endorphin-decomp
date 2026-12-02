@@ -10,7 +10,10 @@
 // Recovered field layout for MultiTrackView::MultiTrackViewStates::PanState:
 namespace lifted_layout {
 struct MultiTrackView_MultiTrackViewStates_PanState_Fields {
+    // +0x0   uint32_t                 vtable  (evidence: 0x00442B60)
     // +0x4   void*                    field_0x04  (evidence: 0x00442BA0, 0x004432D0, 0x00443300)
     // +0x8   void*                    field_0x08  (evidence: 0x00442CC0, 0x004432D0, 0x00443300)
+    // +0xE8  double                   field_0xE8  (evidence: 0x0043DDF0)
+    // +0xF0  double                   field_0xF0  (evidence: 0x0043DDF0)
 };
 } // namespace lifted_layout

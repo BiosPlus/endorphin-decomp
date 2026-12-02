@@ -18,7 +18,7 @@ extern "C" void __fastcall ext_0041C730(void* self);
 #include <cstdint>
 
 // [0x0043CB70] sub_0043CB70 (4 bytes)
-// @name sub_0043CB70
+// @name callVtableSlot0
 // @summary Virtual dispatch thunk: reads the object's vtable pointer and calls slot 0 with the same object.
 // @field UnknownObject +0x00 void** vtable
 void fn_0043CB70(void* self) {
@@ -46,7 +46,7 @@ extern "C" const char* fn_0043D360() {
 }
 
 // [0x00434FD0] sub_00434FD0 (11 bytes)
-// @name sub_00434FD0
+// @name forwardMember_0x14C
 // @summary Member forwarding thunk: loads subobject pointer at +0x14C and tail-calls sub_00426130.
 extern "C" void __fastcall fn_00434FD0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x14C);
@@ -54,7 +54,7 @@ extern "C" void __fastcall fn_00434FD0(void* self) {
 }
 
 // [0x00434FE0] sub_00434FE0 (11 bytes)
-// @name sub_00434FE0
+// @name forwardMember_0x14C
 // @summary Member forwarding thunk: loads subobject pointer at +0x14C and tail-calls sub_00425DC0.
 extern "C" void __fastcall fn_00434FE0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x14C);
@@ -62,7 +62,7 @@ extern "C" void __fastcall fn_00434FE0(void* self) {
 }
 
 // [0x00435360] sub_00435360 (30 bytes)
-// @name sub_00435360
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00433320 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00435360(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -74,7 +74,7 @@ extern "C" void* __fastcall fn_00435360(void* self, int edx_unused, unsigned int
 }
 
 // [0x0043CAA0] sub_0043CAA0 (8 bytes)
-// @name sub_0043CAA0
+// @name thisAdjustor_0x64_ForwardVirtual44descriptiveownerclassnotyetidentified
 // @summary This-adjustor thunk: adjusts `this` by +0x64 and tail-calls sub_0041C730.
 extern "C" void __fastcall fn_0043CAA0(void* self) {
     ext_0041C730(static_cast<char*>(self) + 0x64);
@@ -83,7 +83,6 @@ extern "C" void __fastcall fn_0043CAA0(void* self) {
 // [0x00430EE0] sub_00430EE0 (16 bytes)
 namespace lift_00430EE0 {
 // @name SubobjectReleaseSlot1
-// @class Unknown
 // @summary If the object pointed to by the slot at *self is non-null, invoke its virtual slot 1 with argument 1.
 // @field Unknown +0x00 void* field_0x00
 void fn_00430EE0(void* self) {
@@ -127,8 +126,7 @@ namespace lift_00433290 {
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
 extern void ext_0044E160(void* self, DWORD stackArg);
 
-// @name Unknown::forwardToChildAt154
-// @class Unknown
+// @name forwardToChildAt154
 // @summary Forwards the call to the child object at +0x154 via sub_0044E160; does nothing when the child is null.
 // @field Unknown +0x154 DWORD child
 void fn_00433290(void* self, DWORD stackArg) {
@@ -142,8 +140,7 @@ void fn_00433290(void* self, DWORD stackArg) {
 
 // [0x0043C9B0] sub_0043C9B0 (25 bytes)
 namespace lift_0043C9B0 {
-// @name Unknown::forwardVirtual150WithSubobject80
-// @class Unknown
+// @name forwardVirtual150WithSubobject80
 // @summary Forwards its argument to virtual slot 0x150 on self, passing self+0x80 as the second argument, and returns the result.
 // @field Unknown +0x00 void* vptr
 
@@ -161,8 +158,7 @@ uintptr_t fn_0043C9B0(void* self, void* arg) {
 
 // [0x00433990] sub_00433990 (27 bytes)
 namespace lift_00433990 {
-// @name Unknown::CallbackAtField168IfNot2
-// @class Unknown
+// @name CallbackAtField168IfNot2
 // @summary If mode != 2, calls the function pointer stored at offset 8 of the pointer held in this+0x168, with this = self+0x168.
 // @field Unknown +0x168 void* field_0x168
 void fn_00433990(void* self, int mode) {
@@ -194,14 +190,13 @@ void* fn_0043B3E0(void* self, const void* src) {
 
 // [0x0043CB50] sub_0043CB50 (28 bytes)
 namespace lift_0043CB50 {
-// @name sub_0043CB50
+// @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x00476B80 (sub_00476B80).
 namespace lift_00476B80 {
-// @name sub_00476B80
+// @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
 namespace lift_005AC820 {
-// @name Unknown::walkLinkUntilFlagSet_005AC820
-// @class Unknown
+// @name walkLinkUntilFlagSet
 // @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)

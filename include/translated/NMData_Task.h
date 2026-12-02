@@ -10,7 +10,8 @@
 // Recovered field layout for NMData::Task:
 namespace lifted_layout {
 struct NMData_Task_Fields {
-    // +0x0   void*                    field_0x00  (evidence: 0x0050C770, 0x0050D0D0)
+    // +0x0   DWORD                    field_0x00  (evidence: 0x00509540) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x0050C770, 0x0050D0D0) // CONFLICT: multiple definitions at +0x0
     // +0x4   void* field_0x04 (address taken only, not dereferenced)  (evidence: 0x0050AAB0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x0050C770, 0x0050D0D0) // CONFLICT: multiple definitions at +0x4
     // +0x14  int                      field_0x14  (evidence: 0x0046CE90, 0x0046E570, 0x00488E30, 0x004A2930, 0x004B1FF0, 0x004B21D0, 0x004B8920, 0x00508EB0, 0x00508EE0, 0x00516550, 0x0059F920, 0x005FCC10, 0x00639730, 0x0066F700, 0x0068DE60, 0x00695740) // CONFLICT: multiple definitions at +0x14

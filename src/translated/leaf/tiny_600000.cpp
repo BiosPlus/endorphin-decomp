@@ -88,7 +88,8 @@ void* fn_006036C0(void* self) {
 }
 
 // [0x00602EF0] sub_00602EF0 (11 bytes)
-// @name sub_00602EF0
+// @name EffectorBase::~EffectorBase
+// @class EffectorBase
 // @summary Destructor tail-call: restores vtable mem_0096F81C and tail-calls base destructor sub_0065F440.
 extern "C" void __fastcall fn_00602EF0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0096F81C;
@@ -96,7 +97,8 @@ extern "C" void __fastcall fn_00602EF0(void* self) {
 }
 
 // [0x0060BCC0] sub_0060BCC0 (11 bytes)
-// @name sub_0060BCC0
+// @name NMData::EffectorData::~EffectorData
+// @class NMData::EffectorData
 // @summary Destructor tail-call: restores vtable mem_0097215C and tail-calls base destructor sub_0060BA10.
 extern "C" void __fastcall fn_0060BCC0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0097215C;
@@ -105,8 +107,7 @@ extern "C" void __fastcall fn_0060BCC0(void* self) {
 
 // [0x00602F00] sub_00602F00 (21 bytes)
 namespace lift_00602F00 {
-// @name UnknownClass::GetSubobject14ViaVirtual28
-// @class UnknownClass
+// @name GetSubobject14ViaVirtual28
 // @summary Calls the vtable slot at +0x28 of the object pointed to by this+0x04, passing the address this+0x14 as its single argument (callee pops), then returns this+0x14; thiscall.
 // @field UnknownClass +0x04 void* field_0x04
 void* fn_00602F00(void* self) {
@@ -122,11 +123,10 @@ void* fn_00602F00(void* self) {
 
 // [0x00602F20] sub_00602F20 (21 bytes)
 namespace lift_00602F20 {
-// @name sub_00602F20
+// @name GetSubobject14ViaVirtual28
 // @summary Auto-lifted identical-shape clone of 0x00602F00 (UnknownClass::GetSubobject14ViaVirtual28).
 namespace lift_00602F00 {
-// @name UnknownClass::GetSubobject14ViaVirtual28
-// @class UnknownClass
+// @name GetSubobject14ViaVirtual28
 // @summary Calls the vtable slot at +0x28 of the object pointed to by this+0x04, passing the address this+0x14 as its single argument (callee pops), then returns this+0x14; thiscall.
 // @field UnknownClass +0x04 void* field_0x04
 void* fn_00602F20(void* self) {
@@ -144,7 +144,6 @@ void* fn_00602F20(void* self) {
 // [0x0060BCD0]
 namespace lift_0060BCD0 {
 // @name descriptiveName (unknown class; initializes a 0x11-byte record)
-// @class (unknown)
 // @summary Sets floats at +0x0 (1.0), +0x4 (1.0), +0x8 (mem_009518E0 = 10.0), +0xC (0.0) and byte at +0x10 (1); thiscall, this in ecx.
 // @field (unknown) +0x00 float field_0x00
 // @field (unknown) +0x04 float field_0x04

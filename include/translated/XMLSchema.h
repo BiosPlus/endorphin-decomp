@@ -10,10 +10,15 @@
 // Recovered field layout for XMLSchema:
 namespace lifted_layout {
 struct XMLSchema_Fields {
-    // +0x4   XmlPtrVec                field_0x04  (evidence: 0x0067A390)
-    // +0x14  XmlPtrVec                field_0x14  (evidence: 0x0067A390)
+    // +0x4   uint8_t*                 entriesBegin  (evidence: 0x00689A10) // CONFLICT: multiple definitions at +0x4
+    // +0x4   XmlPtrVec                field_0x04  (evidence: 0x0067A390) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint8_t*                 entriesEnd  (evidence: 0x00689A10)
+    // +0xC   uint8_t*                 entriesCap  (evidence: 0x00689A10)
+    // +0x14  BYTE                     field_0x14  (evidence: 0x0067A350, 0x0067A370) // CONFLICT: multiple definitions at +0x14
+    // +0x14  XmlPtrVec                field_0x14  (evidence: 0x0067A390) // CONFLICT: multiple definitions at +0x14
     // +0x24  XmlPtrVec                field_0x24  (evidence: 0x0067A390)
-    // +0x34  XmlPtrVec                field_0x34  (evidence: 0x0067A390)
+    // +0x34  XmlPtrVec                field_0x34  (evidence: 0x0067A390) // CONFLICT: multiple definitions at +0x34
+    // +0x34  void*                    field_0x34  (evidence: 0x0067A260) // CONFLICT: multiple definitions at +0x34
     // +0x44  XmlPtrVec                field_0x44  (evidence: 0x0067A390)
     // +0x54  XmlPtrVec                field_0x54  (evidence: 0x0067A390)
     // +0x64  XmlPtrVec                field_0x64  (evidence: 0x0067A390)

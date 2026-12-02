@@ -10,8 +10,29 @@
 // Recovered field layout for Acclaim2CharacterIO:
 namespace lifted_layout {
 struct Acclaim2CharacterIO_Fields {
-    // +0x0   void* vtable (no direct field access; self is only passed through to ext_00553720)  (evidence: 0x0056B770)
+    // +0x0   void* vtable (no direct field access; self is only passed through to ext_00553720)  (evidence: 0x0056B770) // CONFLICT: multiple definitions at +0x0
+    // +0x0   float*                   field_0x00  (evidence: 0x00567340) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint8_t*                 field_0x00  (evidence: 0x00567B90, 0x00567F40) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x00568460) // CONFLICT: multiple definitions at +0x0
+    // +0x4   void* field_0x04 (arg p; subobject whose vtable slot 0x2c is called)  (evidence: 0x0056BA90) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0056B2E0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint8_t                  field_0x8  (evidence: 0x0056D620)
+    // +0x14  void*                    field_0x14  (evidence: 0x0056B2E0)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x005679D0)
+    // +0x1C  uint32_t                 field_0x1C  (evidence: 0x005679D0)
+    // +0x20  float                    field_0x20  (evidence: 0x00554E50)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0056B900)
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x0056B900)
+    // +0x30  float field_0x30 (found item positions; x/y/z at +0x30/+0x34/+0x38)  (evidence: 0x0056BA90)
+    // +0x34  float field_0x34 (found item positions; y component)  (evidence: 0x0056BA90)
+    // +0x38  float field_0x38 (found item positions; z component)  (evidence: 0x0056BA90)
+    // +0x3C  std::string              field_0x3C  (evidence: 0x0056B2E0)
+    // +0x54  float field_0x54 (item; x of scale vector)  (evidence: 0x0056BA90)
+    // +0x58  std::string              field_0x58  (evidence: 0x0056B2E0) // CONFLICT: multiple definitions at +0x58
+    // +0x58  float field_0x58 (item; y of scale vector)  (evidence: 0x0056BA90) // CONFLICT: multiple definitions at +0x58
+    // +0x5C  float field_0x5c (item; z of scale vector)  (evidence: 0x0056BA90)
+    // +0x60  float field_0x60 (item; uniform scale factor)  (evidence: 0x0056BA90)
+    // +0x74  std::vector<std::string> field_0x74  (evidence: 0x0056B2E0)
     // +0x78  float                    field_0x78  (evidence: 0x0056BD50, 0x0056C9C0)
     // +0x7C  float                    field_0x7c  (evidence: 0x0056BD50, 0x0056C9C0)
     // +0x80  float                    field_0x80  (evidence: 0x0056BD50, 0x0056C9C0)
@@ -25,10 +46,18 @@ struct Acclaim2CharacterIO_Fields {
     // +0x194 uint32_t                 field_0x194  (evidence: 0x0056D620)
     // +0x198 uint32_t                 field_0x198  (evidence: 0x0056D620)
     // +0x19C uint32_t                 field_0x19c  (evidence: 0x0056D620)
+    // +0x1D4 void* field_0x1d4 (arg p; begin pointer of a vector of element pointers)  (evidence: 0x0056BA90)
+    // +0x1D8 void* field_0x1d8 (arg p; end pointer of the same vector)  (evidence: 0x0056BA90)
+    // +0x1E0 int32_t field_0x1e0 (item; mode selector, must equal 1 for modes 2/3)  (evidence: 0x0056BA90)
+    // +0x1E4 uint8_t field_0x1e4 (item; flag selecting mode 2)  (evidence: 0x0056BA90)
+    // +0x1E6 uint8_t field_0x1e6 (item; flag selecting mode 3)  (evidence: 0x0056BA90)
     // +0x27C uint8_t                  field_0x27c  (evidence: 0x0056BD50)
-    // +0x414 void*                    field_0x414  (evidence: 0x0056C9C0, 0x0056D620)
-    // +0x420 void*                    field_0x420  (evidence: 0x0056D620)
-    // +0x46C float                    field_0x46c  (evidence: 0x0056B8C0, 0x0056BD50, 0x0056C9C0, 0x0056D620)
+    // +0x414 uint32_t                 field_0x414  (evidence: 0x0056B930, 0x0056C1F0) // CONFLICT: multiple definitions at +0x414
+    // +0x414 void*                    field_0x414  (evidence: 0x0056C9C0, 0x0056D620) // CONFLICT: multiple definitions at +0x414
+    // +0x420 uint32_t                 field_0x420  (evidence: 0x0056B930, 0x0056C1F0) // CONFLICT: multiple definitions at +0x420
+    // +0x420 void*                    field_0x420  (evidence: 0x0056C5B0, 0x0056D620) // CONFLICT: multiple definitions at +0x420
+    // +0x46C float                    field_0x46c  (evidence: 0x0056B8C0, 0x0056BD50, 0x0056C9C0, 0x0056D620) // CONFLICT: multiple definitions at +0x46C
+    // +0x46C void* field_0x46c (self member; passed as this to findItemByName)  (evidence: 0x0056BA90) // CONFLICT: multiple definitions at +0x46C
     // +0x484 void**                   field_0x484  (evidence: 0x0056BD50, 0x0056C9C0)
     // +0x488 void**                   field_0x488  (evidence: 0x0056BD50, 0x0056C9C0)
     // +0x490 float                    field_0x490  (evidence: 0x0056BD50, 0x0056C9C0, 0x0056D620)

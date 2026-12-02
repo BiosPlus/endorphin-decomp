@@ -8,6 +8,7 @@
 // Recovered field layout for XmlAttribute:
 namespace lifted_layout {
 struct XmlAttribute_Fields {
+    // +0x0   DWORD                    vtable  (evidence: 0x0063F600)
     // +0x38  uint32_t                 field_0x38  (evidence: 0x00872200)
 };
 } // namespace lifted_layout

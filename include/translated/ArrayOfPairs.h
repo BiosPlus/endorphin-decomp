@@ -8,8 +8,10 @@
 // Recovered field layout for ArrayOfPairs:
 namespace lifted_layout {
 struct ArrayOfPairs_Fields {
-    // +0x4   uint8_t*                 _Myfirst  (evidence: 0x0062C160)
+    // +0x4   uint8_t*                 _Myfirst  (evidence: 0x0062C160) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0062C010) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint8_t*                 _Mylast  (evidence: 0x0062C160)
-    // +0xC   uint8_t*                 _Myend  (evidence: 0x0062C160)
+    // +0xC   uint8_t*                 _Myend  (evidence: 0x0062C160) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0C  (evidence: 0x0062C010) // CONFLICT: multiple definitions at +0xC
 };
 } // namespace lifted_layout

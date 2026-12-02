@@ -10,6 +10,14 @@
 // Recovered field layout for RuntimeEngine::TickFrameBufferForPlaybackTicker:
 namespace lifted_layout {
 struct RuntimeEngine_TickFrameBufferForPlaybackTicker_Fields {
-    // +0x4   void*                    delegate_0x4  (evidence: 0x0046FF80)
+    // +0x0   uint8_t                  field_0x00  (evidence: 0x00662140)
+    // +0x4   void*                    delegate_0x4  (evidence: 0x0046FF80) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00662140) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00662140)
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00662140)
+    // +0x38  uint8_t                  field_0x38  (evidence: 0x00662140)
+    // +0xCC  DWORD                    field_0xCC  (evidence: 0x0046FD40)
+    // +0xF8  DWORD                    field_0xF8  (evidence: 0x0046FD40)
+    // +0x295 BYTE                     field_0x295  (evidence: 0x0046FD40)
 };
 } // namespace lifted_layout

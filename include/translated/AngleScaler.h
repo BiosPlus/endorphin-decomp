@@ -9,5 +9,6 @@
 namespace lifted_layout {
 struct AngleScaler_Fields {
     // +0x28  int32_t                  unitMode  (evidence: 0x00553170)
+    // +0x5C  AngleScaler              field_0x5c  (evidence: 0x00570410)
 };
 } // namespace lifted_layout

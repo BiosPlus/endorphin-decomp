@@ -57,14 +57,14 @@ extern "C" const char* fn_00417300() {
 }
 
 // [0x00419700] sub_00419700 (6 bytes)
-// @name sub_00419700
+// @name getConstantPtr0092D020
 // @summary Returns the address of the read-only global mem_0092D020 (initialised to 0x006A5FCE); leaf getter with no side effects.
 extern "C" const DWORD* fn_00419700(void) {
     return &mem_0092D020;
 }
 
 // [0x0041B580] sub_0041B580 (6 bytes)
-// @name sub_0041B580
+// @name getStringConstantCj
 // @summary Returns the address of the read-only string constant ".cj" stored in .rdata (mem_0092D778).
 extern "C" const char* __cdecl fn_0041B580() {
     return reinterpret_cast<const char*>(&mem_0092D778);
@@ -78,7 +78,8 @@ extern "C" const char* __cdecl fn_0041BFA0() {
 }
 
 // [0x00410510] sub_00410510 (11 bytes)
-// @name sub_00410510
+// @name CMenu::~CMenu
+// @class CMenu
 // @summary Destructor tail-call: restores vtable mem_0092BD7C and tail-calls base destructor thunk_MFC80_ord_1955.
 extern "C" void __fastcall fn_00410510(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092BD7C;
@@ -86,7 +87,7 @@ extern "C" void __fastcall fn_00410510(void* self) {
 }
 
 // [0x00412C10] sub_00412C10 (9 bytes)
-// @name sub_00412C10
+// @name thisAdjustor_0x1C_mem_009244D4
 // @summary This-adjustor thunk: adjusts `this` by +0x1C and forwards through mem_009244D4.
 extern "C" void __fastcall fn_00412C10(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -95,14 +96,16 @@ extern "C" void __fastcall fn_00412C10(void* self) {
 }
 
 // [0x00413700] sub_00413700 (8 bytes)
-// @name sub_00413700
+// @name StringVector::thisAdjustor_0x20_assign_00406940
+// @class StringVector
 // @summary This-adjustor thunk: adjusts `this` by +0x20 and tail-calls sub_00406940.
 extern "C" void __fastcall fn_00413700(void* self) {
     ext_00406940(static_cast<char*>(self) + 0x20);
 }
 
 // [0x004153D0] sub_004153D0 (11 bytes)
-// @name sub_004153D0
+// @name EditBox::~EditBox
+// @class EditBox
 // @summary Destructor tail-call: restores vtable mem_0092C5AC and tail-calls base destructor thunk_MFC80_ord_620.
 extern "C" void __fastcall fn_004153D0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092C5AC;
@@ -110,7 +113,8 @@ extern "C" void __fastcall fn_004153D0(void* self) {
 }
 
 // [0x00415EF0] sub_00415EF0 (11 bytes)
-// @name sub_00415EF0
+// @name CEnTabCtrl::~CEnTabCtrl
+// @class CEnTabCtrl
 // @summary Destructor tail-call: restores vtable mem_0092C764 and tail-calls base destructor sub_00404650.
 extern "C" void __fastcall fn_00415EF0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092C764;
@@ -118,14 +122,15 @@ extern "C" void __fastcall fn_00415EF0(void* self) {
 }
 
 // [0x0041C790] sub_0041C790 (7 bytes)
-// @name sub_0041C790
+// @name GuiState::initVtable
+// @class GuiState
 // @summary Stores address of mem_0092DB1C into field at offset +0x0.
 extern "C" void __fastcall fn_0041C790(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0092DB1C;
 }
 
 // [0x00410520] sub_00410520 (19 bytes)
-// @name sub_00410520
+// @name vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).
 extern "C" int __thiscall fn_00410520(void* self) {
     const int32_t begin = lift_field<int32_t>(self, 0x18);
@@ -138,7 +143,7 @@ extern "C" int __thiscall fn_00410520(void* self) {
 }
 
 // [0x00412CC0] sub_00412CC0 (19 bytes)
-// @name sub_00412CC0
+// @name vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).
 extern "C" int __thiscall fn_00412CC0(void* self) {
     const int32_t begin = lift_field<int32_t>(self, 0x8);
@@ -151,7 +156,7 @@ extern "C" int __thiscall fn_00412CC0(void* self) {
 }
 
 // [0x0041CD60] sub_0041CD60 (19 bytes)
-// @name sub_0041CD60
+// @name vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).
 extern "C" int __thiscall fn_0041CD60(void* self) {
     const int32_t begin = lift_field<int32_t>(self, 0x4);
@@ -180,11 +185,10 @@ extern void fn_0041B3B0(void) {
 
 // [0x00417630] sub_00417630 (18 bytes)
 namespace lift_00417630 {
-// @name sub_00417630
+// @name getGlobalConstPtr
 // @summary Auto-lifted identical-shape clone of 0x00422CE0 (sub_00421AB0).
 namespace lift_00422CE0 {
-// @name SetFieldAndOffsetField78
-// @class Unknown
+// @name getGlobalConstPtr
 // @summary Stores the argument at this+0x74 and stores argument + 0x5C at this+0x78 (__thiscall, ret 4).
 // @field Unknown +0x74 DWORD field_0x74
 // @field Unknown +0x78 DWORD field_0x78
@@ -213,8 +217,8 @@ void fn_0041CEE0(void* self) {
 namespace lift_0041C750 {
 extern int mem_0092DB1C;
 
-// @name sub_0041C750
-// @class Unknown
+// @name GuiState::initVtable
+// @class GuiState
 // @summary Constructor-style init: stores vtable mem_0092DB1C at +0x0 and the single stack argument at +0x4.
 // @field Unknown +0x00 void* vptr
 // @field Unknown +0x04 uint32_t field_0x04
@@ -254,6 +258,7 @@ uint8_t fn_0041C710(void* self) {
 // [0x0041C6B0] sub_0041C6B0 (21 bytes)
 namespace lift_0041C6B0 {
 // @name Dispatch::ForwardSlot14IfChild
+// @class Dispatch
 // @summary If field +0x08 is non-null, tail-forward the call to its vtable slot 14 (+0x38) with the same args; otherwise return 0.
 // @field Unknown +0x08 void* field_0x08
 
@@ -278,7 +283,7 @@ uint32_t fn_0041C6B0(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
 
 // [0x0041C6D0] sub_0041C6D0 (21 bytes)
 namespace lift_0041C6D0 {
-// @name Unknown::ForwardVirtual44 (descriptive; owner class not yet identified)
+// @name ForwardVirtual44 (descriptive; owner class not yet identified)
 // @summary Forwards the call to the object at self+0x08 via its vtable slot at +0x44; returns 0 if that object is null.
 // @field Unknown +0x08 void* field_0x08
 uint32_t fn_0041C6D0(void* self) {
@@ -298,10 +303,10 @@ uint32_t fn_0041C6D0(void* self) {
 
 // [0x0041C6F0] sub_0041C6F0 (21 bytes)
 namespace lift_0041C6F0 {
-// @name sub_0041C6F0
+// @name ForwardVirtual44 (descriptive; owner class not yet identified)
 // @summary Auto-lifted identical-shape clone of 0x0041C6D0 (Unknown::ForwardVirtual44 (descriptive; owner class not yet identified)).
 namespace lift_0041C6D0 {
-// @name Unknown::ForwardVirtual44 (descriptive; owner class not yet identified)
+// @name ForwardVirtual44 (descriptive; owner class not yet identified)
 // @summary Forwards the call to the object at self+0x08 via its vtable slot at +0x44; returns 0 if that object is null.
 // @field Unknown +0x08 void* field_0x08
 uint32_t fn_0041C6F0(void* self) {
@@ -322,10 +327,10 @@ uint32_t fn_0041C6F0(void* self) {
 
 // [0x0041C730] sub_0041C730 (21 bytes)
 namespace lift_0041C730 {
-// @name sub_0041C730
+// @name ForwardVirtual44 (descriptive; owner class not yet identified)
 // @summary Auto-lifted identical-shape clone of 0x0041C6D0 (Unknown::ForwardVirtual44 (descriptive; owner class not yet identified)).
 namespace lift_0041C6D0 {
-// @name Unknown::ForwardVirtual44 (descriptive; owner class not yet identified)
+// @name ForwardVirtual44 (descriptive; owner class not yet identified)
 // @summary Forwards the call to the object at self+0x08 via its vtable slot at +0x44; returns 0 if that object is null.
 // @field Unknown +0x08 void* field_0x08
 uint32_t fn_0041C730(void* self) {
@@ -360,7 +365,7 @@ uint32_t fn_00414510(uint32_t lhs, uint32_t rhs) {
 
 // [0x004160A0]
 namespace lift_004160A0 {
-// @name sub_004160A0
+// @name setGlobalOrNull
 // @summary Stores its stack argument into global mem_00AC9CD8, or 0 if the argument is null.
 
 extern uint32_t mem_00AC9CD8;
@@ -376,8 +381,7 @@ void sub_004160A0(uint32_t arg0, uint32_t arg1) {
 
 // [0x00410370] sub_00410370 (27 bytes)
 namespace lift_00410370 {
-// @name Unknown::AnyFlag8C8D
-// @class Unknown
+// @name AnyFlag8C8D
 // @summary Returns 1 if the byte at +0x8C or the byte at +0x8D is nonzero, else 0.
 // @field Unknown +0x8C uint8_t field_0x8C
 // @field Unknown +0x8D uint8_t field_0x8D
@@ -398,8 +402,7 @@ namespace lift_00410310 {
 // IAT slot holding the address of USER32!RedrawWindow.
 extern int mem_00925668;
 
-// @name Unknown::setValueAndRedraw_00410310
-// @class Unknown
+// @name setValueAndRedraw_00410310
 // @summary Stores a DWORD argument at this+0x60 and force-redraws the window at this+0x20 (RedrawWindow flags 0x105).
 // @field Unknown +0x20 HWND field_0x20
 // @field Unknown +0x60 DWORD field_0x60
@@ -479,8 +482,7 @@ void fn_0041C380(void (*target)()) {
 
 // [0x0041FEA0]
 namespace lift_0041FEA0 {
-// @name Unknown::sendMessage0x100cFromField20PlusOne
-// @class Unknown
+// @name sendMessage0x100cFromField20PlusOne
 // @summary Sends message 0x100C (wParam=-1, lParam=2) to the window handle at this+0x20 via SendMessageA and returns the low 32 bits of the result plus one.
 // @field Unknown +0x20 HWND hwnd
 

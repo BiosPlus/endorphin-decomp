@@ -311,8 +311,8 @@ namespace lift_0053AE20 {
 // @summary Auto-lifted identical-shape clone of 0x0053ACF0 (SetMaskBitsToMatchFlag).
 // @field Primitives::Animation +0x1C uint32_t field_0x1C
 namespace lift_0053ACF0 {
-// @name SetMaskBitsToMatchFlag
-// @class Unknown
+// @name Primitives::Animation::vfunc_11
+// @class Primitives::Animation
 // @summary Tests whether all bits in mask are set in this+0x04; if that result differs from flag, toggles those mask bits in this+0x04.
 // @field Unknown +0x04 uint32_t field_0x04
 void fn_0053AE20(void* self, uint32_t mask, uint8_t flag) {

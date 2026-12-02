@@ -8,7 +8,11 @@
 // Recovered field layout for TwoPointerBuffers:
 namespace lifted_layout {
 struct TwoPointerBuffers_Fields {
-    // +0x0   int32_t                  firstArrayCount  (evidence: 0x0078D330)
-    // +0x18  int32_t                  secondArrayCount  (evidence: 0x0078D330)
+    // +0x0   uint32_t                 count_00  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   int32_t                  firstArrayCount  (evidence: 0x0078D330) // CONFLICT: multiple definitions at +0x0
+    // +0x10  void**                   data_10  (evidence: 0x0078D6B0)
+    // +0x18  uint32_t                 count_18  (evidence: 0x0078D6B0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  int32_t                  secondArrayCount  (evidence: 0x0078D330) // CONFLICT: multiple definitions at +0x18
+    // +0x28  void**                   data_28  (evidence: 0x0078D6B0)
 };
 } // namespace lifted_layout

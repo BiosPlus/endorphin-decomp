@@ -14,19 +14,24 @@ struct ButtonPanel_Fields {
     // +0x20  void*                    m_hWnd  (evidence: 0x00455F80, 0x004571B0, 0x004575A0)
     // +0x80  uint32_t                 m_dwStyle  (evidence: 0x00456CE0)
     // +0x88  void*                    m_pDockSite  (evidence: 0x00456740, 0x004571B0, 0x004575A0, 0x00457880, 0x00457F60)
-    // +0x8C  void*                    m_pDockBar  (evidence: 0x00456740, 0x004571B0, 0x00457F60)
+    // +0x8C  void*                    field_0x8c  (evidence: 0x00457BB0) // CONFLICT: multiple definitions at +0x8C
+    // +0x8C  void*                    field_8c  (evidence: 0x00456680, 0x004573A0) // CONFLICT: multiple definitions at +0x8C
+    // +0x8C  void*                    m_pDockBar  (evidence: 0x00456740, 0x004571B0, 0x00457F60) // CONFLICT: multiple definitions at +0x8C
     // +0x90  void*                    m_pDockContext  (evidence: 0x00455F80)
+    // +0x94  u8                       field_0x94  (evidence: 0x00456510)
     // +0x98  int32_t                  m_nHitTest  (evidence: 0x004571B0, 0x004575A0, 0x00457880)
-    // +0x9C  int32_t                  m_szHorz_cx  (evidence: 0x00455C30, 0x00456960, 0x004575A0, 0x00457880, 0x00457F60)
+    // +0x9C  int32_t                  field_0x9c  (evidence: 0x00457BB0) // CONFLICT: multiple definitions at +0x9C
+    // +0x9C  int32_t                  m_szHorz_cx  (evidence: 0x00455C30, 0x00456960, 0x004575A0, 0x00457880, 0x00457F60) // CONFLICT: multiple definitions at +0x9C
     // +0xA0  int32_t                  m_szHorz_cy  (evidence: 0x00455C30, 0x00456960, 0x004575A0, 0x00457880, 0x00457F60)
     // +0xA4  int32_t                  m_szVert_cx  (evidence: 0x00455C30, 0x00456960, 0x004575A0, 0x00457880, 0x00457F60)
-    // +0xA8  int32_t                  m_szVert_cy  (evidence: 0x00455C30, 0x00456960, 0x004575A0, 0x00457880, 0x00457F60)
+    // +0xA8  int32_t                  field_0xa8  (evidence: 0x00457BB0) // CONFLICT: multiple definitions at +0xA8
+    // +0xA8  int32_t                  m_szVert_cy  (evidence: 0x00455C30, 0x00456960, 0x004575A0, 0x00457880, 0x00457F60) // CONFLICT: multiple definitions at +0xA8
     // +0xAC  int32_t                  m_szFloat_cx  (evidence: 0x00455C30, 0x00455F80, 0x00456960)
     // +0xB0  int32_t                  m_szFloat_cy  (evidence: 0x00455C30, 0x00455F80, 0x00456960)
-    // +0xB4  int32_t                  field_0xb4  (evidence: 0x00456960, 0x004575A0, 0x00457880, 0x00457F60)
+    // +0xB4  int32_t                  field_0xb4  (evidence: 0x00456960, 0x004575A0, 0x00457880, 0x00457BB0, 0x00457F60)
     // +0xB8  int32_t                  field_0xb8  (evidence: 0x00456960, 0x004575A0, 0x00457F60)
     // +0xBC  int32_t                  field_0xbc  (evidence: 0x00456960, 0x004575A0, 0x00457F60)
-    // +0xC0  int32_t                  field_0xc0  (evidence: 0x00456960, 0x004575A0, 0x00457880, 0x00457F60)
+    // +0xC0  int32_t                  field_0xc0  (evidence: 0x00456960, 0x004575A0, 0x00457880, 0x00457BB0, 0x00457F60)
     // +0xC4  int32_t                  field_0xc4  (evidence: 0x00455F80, 0x00456960)
     // +0xC8  int32_t                  field_0xc8  (evidence: 0x00455F80, 0x00456960)
     // +0xCC  int32_t                  field_0xcc  (evidence: 0x004575A0, 0x00457880)
@@ -34,11 +39,13 @@ struct ButtonPanel_Fields {
     // +0xD4  int32_t                  field_0xd4  (evidence: 0x004571B0, 0x004575A0, 0x00457880)
     // +0xD8  int32_t                  field_0xd8  (evidence: 0x004571B0, 0x004575A0)
     // +0xDC  int32_t                  field_0xdc  (evidence: 0x004575A0)
+    // +0xE0  int32_t                  field_0xe0  (evidence: 0x00457BB0)
     // +0xE4  int32_t                  field_0xe4  (evidence: 0x00455F80, 0x00457F60)
     // +0xE8  int32_t                  field_0xe8  (evidence: 0x004571B0, 0x004575A0, 0x00457880)
     // +0xEC  int32_t                  field_0xec  (evidence: 0x00455F80, 0x00457880)
     // +0xF0  int32_t                  field_0xf0  (evidence: 0x00455F80, 0x00457880)
     // +0xF4  int32_t                  field_0xf4  (evidence: 0x00456740)
+    // +0xF8  i32                      field_0xF8  (evidence: 0x00456510)
     // +0xFC  void*                    m_brush  (evidence: 0x00456CE0)
     // +0x100 void*                    m_hBrush  (evidence: 0x00456CE0)
     // +0x104 uint32_t                 m_bgColor  (evidence: 0x00456CE0)

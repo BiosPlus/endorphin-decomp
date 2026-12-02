@@ -10,10 +10,61 @@
 // Recovered field layout for SymbolResolver:
 namespace lifted_layout {
 struct SymbolResolver_Fields {
-    // +0x0   void**                   vptr  (evidence: 0x0065F790, 0x0065F7C0)
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x00660C90, 0x00660D50, 0x006615A0)
+    // +0x0   std::string              field_0x00  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vptr  (evidence: 0x0065F790, 0x0065F7C0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x006609B0) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00660C90, 0x00660D50, 0x006615A0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uintptr_t                field_0x04  (evidence: 0x004AC060) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x4  (evidence: 0x006609B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              strMember  (evidence: 0x0041DDA0) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00660C90, 0x00660D50, 0x006615A0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uintptr_t                field_0x08  (evidence: 0x004AC060) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x00660D10) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 field_0x8  (evidence: 0x006609B0) // CONFLICT: multiple definitions at +0x8
     // +0x18  vfunc_6 (resolved via    vtable)  (evidence: 0x00593F90)
+    // +0x1C  DWORD                    field_0x1C  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  std::string_vector       field_0x1c  (evidence: 0x00660C10) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t[3]              field_0x1c  (evidence: 0x006604E0) // CONFLICT: multiple definitions at +0x1C
+    // +0x20  DWORD                    field_0x20  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint32_t                 vec_begin  (evidence: 0x006604E0) // CONFLICT: multiple definitions at +0x20
+    // +0x24  DWORD                    field_0x24  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x24
+    // +0x24  void*                    ptrMember  (evidence: 0x0041DDA0) // CONFLICT: multiple definitions at +0x24
+    // +0x24  uint32_t                 vec_end  (evidence: 0x006604E0) // CONFLICT: multiple definitions at +0x24
+    // +0x28  DWORD                    field_0x28  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x0041DDA0) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  DWORD                    field_0x2C  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint32_t                 field_0x2C  (evidence: 0x0041DDA0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  int32_t                  field_0x2c  (evidence: 0x006604E0) // CONFLICT: multiple definitions at +0x2C
+    // +0x30  DWORD                    field_0x30  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x00660770) // CONFLICT: multiple definitions at +0x30
+    // +0x34  DWORD                    field_0x34  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x00660770) // CONFLICT: multiple definitions at +0x34
+    // +0x38  DWORD                    field_0x38  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x38
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x00660770) // CONFLICT: multiple definitions at +0x38
+    // +0x3C  BYTE                     field_0x3C  (evidence: 0x00660B40)
+    // +0x40  DWORD                    field_0x40  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x40
+    // +0x40  uint32_t                 field_0x40  (evidence: 0x006604E0) // CONFLICT: multiple definitions at +0x40
+    // +0x40  uint8_t                  field_0x40  (evidence: 0x00660770) // CONFLICT: multiple definitions at +0x40
+    // +0x40  void*                    field_0x40  (evidence: 0x0065F610, 0x00660C10) // CONFLICT: multiple definitions at +0x40
+    // +0x44  DWORD                    field_0x44  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x44
+    // +0x44  int32_t                  field_0x44  (evidence: 0x00660C10) // CONFLICT: multiple definitions at +0x44
+    // +0x44  uint32_t                 field_0x44  (evidence: 0x006604E0) // CONFLICT: multiple definitions at +0x44
+    // +0x44  void*                    field_0x44  (evidence: 0x0065F610, 0x00660770) // CONFLICT: multiple definitions at +0x44
+    // +0x48  DWORD                    field_0x48  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x48
+    // +0x48  void*                    field_0x48  (evidence: 0x0065F610, 0x00660C10) // CONFLICT: multiple definitions at +0x48
+    // +0x4C  DWORD                    field_0x4C  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  int32_t                  field_0x4c  (evidence: 0x00660C10) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  uint32_t                 field_0x4c  (evidence: 0x00675B70) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  void*                    field_0x4c  (evidence: 0x0065F610) // CONFLICT: multiple definitions at +0x4C
+    // +0x50  DWORD                    field_0x50  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x50
+    // +0x50  uint32_t                 field_0x50  (evidence: 0x006604E0) // CONFLICT: multiple definitions at +0x50
+    // +0x54  DWORD                    field_0x54  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x54
+    // +0x54  void*                    field_0x54  (evidence: 0x00660770) // CONFLICT: multiple definitions at +0x54
+    // +0x58  DWORD                    field_0x58  (evidence: 0x00660B40) // CONFLICT: multiple definitions at +0x58
+    // +0x58  void*                    field_0x58  (evidence: 0x00660770) // CONFLICT: multiple definitions at +0x58
+    // +0x134 uint8_t*                 field_0x134  (evidence: 0x00688570)
+    // +0x138 uint8_t*                 field_0x138  (evidence: 0x00688570)
+    // +0x144 uint32_t                 entries_begin  (evidence: 0x006885F0)
+    // +0x148 uint32_t                 entries_end  (evidence: 0x006885F0)
 };
 } // namespace lifted_layout
