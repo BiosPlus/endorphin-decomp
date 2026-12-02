@@ -23,7 +23,8 @@ struct TimelineView_Fields {
     // +0xFC  int32_t                  maxEntryWidth  (evidence: 0x0043FA70)
     // +0x164 uint8_t                  showTooltip1  (evidence: 0x0043FA70)
     // +0x165 uint8_t                  showTooltip2  (evidence: 0x0043FA70)
-    // +0x166 uint8_t                  field_0x166  (evidence: 0x004405B0)
+    // +0x166 uint8_t                  field_0x166  (evidence: 0x004405B0) // CONFLICT: multiple definitions at +0x166
+    // +0x166 uint8_t                  suppressPaint  (evidence: 0x00440690) // CONFLICT: multiple definitions at +0x166
     // +0x174 int32_t                  tooltipPadding  (evidence: 0x0043FA70)
     // +0x194 uint8_t                  backbufferBitmap  (evidence: 0x0043FA70)
     // +0x1AC int32_t                  backbufferWidth  (evidence: 0x0043FA70)

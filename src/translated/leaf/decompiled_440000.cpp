@@ -8742,3 +8742,21 @@ void __fastcall fn_004405B0(void* self) {
     ext_006A5EBA(paintDC);
 }
 } // namespace lift_004405B0
+
+// [0x00440690] sub_00440690 (25 bytes)
+namespace lift_00440690 {
+// Known callee 0x0043DC90: sub_0043DC90 (If arg1 is negative, re-sums active entries into this+0xF8 and uses that sum; otherwise uses arg1. Passes the chosen value to sub_0043CC60 on the sub-object at this+0x18C.)
+extern void ext_0043DC90(void* self, int32_t arg1);
+// Known callee 0x004405B0: TimelineView::OnPaint (Handles WM_PAINT by constructing a CPaintDC, invoking TimelineView::onPaint if not suppressed, and destroying the DC.)
+extern void ext_004405B0(void* self);
+
+// @name TimelineView::clearSuppressFlagAndRepaint
+// @class TimelineView
+// @summary Clears the byte flag at this+0x166, calls ext_0043DC90(this, -1) to re-sum entries, then tail-calls ext_004405B0 (OnPaint) on this.
+// @field TimelineView +0x166 uint8_t suppressPaint
+void fn_00440690(void* self) {
+    lift_field<uint8_t>(self, 0x166) = 0;
+    ext_0043DC90(self, -1);
+    ext_004405B0(self);
+}
+} // namespace lift_00440690
