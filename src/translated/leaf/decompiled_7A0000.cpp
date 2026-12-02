@@ -6793,3 +6793,136 @@ void fn_007A9950(void* self) {
     lift_field<uint8_t>(self, 0x6) = static_cast<uint8_t>(mem_00998071 & 0xFF);
 }
 } // namespace lift_007A9950
+
+// [0x007A8C00]
+namespace lift_007A8C00 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B2D80(uint32_t node, uint32_t key, uint32_t* out);
+extern void ext_007A8B20(void** out_ptr);
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+extern void* ext_007B3CF0(uint32_t chunk);
+extern void ext_007B7110(uint32_t chunk);
+
+extern uint8_t mem_00B61219;
+extern const float mem_00998068;
+
+// @name parse3dsSceneSettings
+// @summary Parses 3DS EDIT3DS scene settings (version, scale, units, ambient light, O_CONSTS) into a 48-byte struct.
+void fn_007A8C00(uint32_t* root_ptr, void** out_ptr) {
+    if (root_ptr == nullptr || out_ptr == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t edit_node = 0;
+    ext_007B2D80(*root_ptr, 0x3D3D, &edit_node);
+    if (edit_node == 0) {
+        return;
+    }
+
+    ext_007A8B20(out_ptr);
+
+    uint32_t child_head = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(edit_node) + 0x14);
+    uint32_t chunk = 0;
+
+    ext_007B2DF0(child_head, 0x100, &chunk);
+    if (chunk != 0) {
+        ext_007B3CF0(chunk);
+        uint32_t* data = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(chunk) + 0x0C);
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x00) = data[0];
+        ext_007B7110(chunk);
+    }
+
+    ext_007B2DF0(child_head, 0x1400, &chunk);
+    if (chunk != 0) {
+        ext_007B3CF0(chunk);
+        uint32_t* data = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(chunk) + 0x0C);
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x08) = data[0];
+        ext_007B7110(chunk);
+    }
+
+    ext_007B2DF0(child_head, 0x1460, &chunk);
+    if (chunk != 0) {
+        ext_007B3CF0(chunk);
+        uint32_t* data = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(chunk) + 0x0C);
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x0C) = data[0];
+        ext_007B7110(chunk);
+    }
+
+    ext_007B2DF0(child_head, 0x1420, &chunk);
+    if (chunk != 0) {
+        ext_007B3CF0(chunk);
+        uint16_t* data = *reinterpret_cast<uint16_t**>(static_cast<uintptr_t>(chunk) + 0x0C);
+        *reinterpret_cast<uint16_t*>(static_cast<uint8_t*>(*out_ptr) + 0x10) = data[0];
+        ext_007B7110(chunk);
+    }
+
+    ext_007B2DF0(child_head, 0x1450, &chunk);
+    if (chunk != 0) {
+        ext_007B3CF0(chunk);
+        uint32_t* data = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(chunk) + 0x0C);
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x14) = data[0];
+        ext_007B7110(chunk);
+    }
+
+    ext_007B2DF0(child_head, 0x2100, &chunk);
+    if (chunk != 0) {
+        uint32_t sub = 0;
+        ext_007B2D80(chunk, 0x10, &sub);
+        if (sub != 0) {
+            ext_007B3CF0(sub);
+            uint32_t* data = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(sub) + 0x0C);
+            uint8_t* dst = static_cast<uint8_t*>(*out_ptr);
+            *reinterpret_cast<uint32_t*>(dst + 0x18) = data[0];
+            *reinterpret_cast<uint32_t*>(dst + 0x1C) = data[1];
+            *reinterpret_cast<uint32_t*>(dst + 0x20) = data[2];
+            ext_007B7110(sub);
+        } else {
+            ext_007B2D80(chunk, 0x11, &sub);
+            if (sub != 0) {
+                ext_007B3CF0(sub);
+                uint8_t* data = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(sub) + 0x0C);
+                uint8_t* dst = static_cast<uint8_t*>(*out_ptr);
+                *reinterpret_cast<float*>(dst + 0x18) = static_cast<float>(data[0]) * mem_00998068;
+                *reinterpret_cast<float*>(dst + 0x1C) = static_cast<float>(data[1]) * mem_00998068;
+                *reinterpret_cast<float*>(dst + 0x20) = static_cast<float>(data[2]) * mem_00998068;
+                ext_007B7110(sub);
+            }
+        }
+
+        ext_007B2D80(chunk, 0x13, &sub);
+        if (sub != 0) {
+            ext_007B3CF0(sub);
+            uint32_t* data = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(sub) + 0x0C);
+            uint8_t* dst = static_cast<uint8_t*>(*out_ptr);
+            *reinterpret_cast<uint32_t*>(dst + 0x18) = data[0];
+            *reinterpret_cast<uint32_t*>(dst + 0x1C) = data[1];
+            *reinterpret_cast<uint32_t*>(dst + 0x20) = data[2];
+            ext_007B7110(sub);
+        } else {
+            ext_007B2D80(chunk, 0x12, &sub);
+            if (sub != 0) {
+                ext_007B3CF0(sub);
+                uint8_t* data = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(sub) + 0x0C);
+                uint8_t* dst = static_cast<uint8_t*>(*out_ptr);
+                *reinterpret_cast<float*>(dst + 0x18) = static_cast<float>(data[0]) * mem_00998068;
+                *reinterpret_cast<float*>(dst + 0x1C) = static_cast<float>(data[1]) * mem_00998068;
+                *reinterpret_cast<float*>(dst + 0x20) = static_cast<float>(data[2]) * mem_00998068;
+                ext_007B7110(sub);
+            }
+        }
+    }
+
+    ext_007B2DF0(child_head, 0x1500, &chunk);
+    if (chunk != 0) {
+        uint32_t* data = static_cast<uint32_t*>(ext_007B3CF0(chunk));
+        uint8_t* dst = static_cast<uint8_t*>(*out_ptr);
+        *reinterpret_cast<uint32_t*>(dst + 0x24) = data[0];
+        *reinterpret_cast<uint32_t*>(dst + 0x28) = data[1];
+        *reinterpret_cast<uint32_t*>(dst + 0x2C) = data[2];
+        ext_007B7110(chunk);
+    }
+}
+} // namespace lift_007A8C00
