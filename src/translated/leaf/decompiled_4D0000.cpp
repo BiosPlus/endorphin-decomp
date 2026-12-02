@@ -5791,3 +5791,295 @@ void __thiscall fn_004DA740(void* self, uint32_t arg1, uint32_t arg2, int arg3) 
     ext_004D3DE0(self, static_cast<uint8_t>(arg2));
 }
 } // namespace lift_004DA740
+
+// [0x004DCE50]
+namespace lift_004DCE50 {
+// @name Unknown::buildNodeHierarchy_004DCE50
+// @class Unknown
+// @summary Recursively clones a node hierarchy, binds transforms and optional attachment nodes from two source trees, and registers created nodes.
+// @field Unknown +0x1fa uint8_t field_0x1fa
+// @field Unknown +0x1fc uint8_t field_0x1fc
+// @field Unknown +0x208 uint32_t field_0x208
+
+extern void __thiscall ext_005AA8D0(void* self, const void* src);
+extern void* __cdecl ext_00594000(void);
+extern void* __thiscall ext_00586140(void* self, void* arg);
+extern void* __cdecl ext_006A6E9E(void* ptr, uint32_t vfDelta, void* srcType, void* dstType, uint32_t isReference);
+extern void* __thiscall ext_005DF5C0(void* self, const void* key);
+extern void __thiscall ext_00587450(void* self, void* arg);
+extern void __thiscall ext_0067E820(float* self, const float* rhs);
+extern void* __thiscall ext_0040A8E0(void* self, void** arg);
+extern void __thiscall ext_005866C0(void* self, void* arg1, void* arg2);
+extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern uint32_t __thiscall ext_00528BB0(void* self, uint32_t arg0, uint32_t arg1);
+extern void __thiscall ext_0065C650(void* self);
+extern void* __cdecl ext_004CDF40(void* key, void* value, uint8_t flag);
+extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+extern void __thiscall ext_0041A920(void* self, void* valuePtr);
+extern void __thiscall ext_00586A50(void* self, uint32_t arg0, uint32_t arg1);
+extern void __thiscall ext_005E0F50(void* self, void* arg1);
+extern void __thiscall ext_0067E880(void* self);
+extern void __thiscall ext_005EB9E0(void* self, uint32_t a0, uint32_t a1);
+extern void __thiscall ext_005EBAC0(void* self, uint32_t arg);
+extern void* __cdecl ext_004D0DB0(void);
+extern void __cdecl ext_00496150(void* self, void* vec);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005ABD70(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+extern uint32_t mem_00B40640;
+extern uint32_t mem_00A30138;
+extern uint32_t mem_00A2E2BC;
+extern const char* mem_00A9F118;
+extern const char* mem_00A9F1E8;
+extern const char mem_009482D0[];
+extern uint32_t mem_00A3C15C;
+extern uint32_t mem_009498AC;
+extern uint32_t mem_00949864;
+extern uint32_t mem_00949824;
+extern uint32_t mem_009497D4;
+extern uint32_t mem_009497C0;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+static inline void* vcall0(void* obj, size_t off) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<void*(__thiscall*)(void*)>(vt[off / 4])(obj);
+}
+
+static inline void vcall1_void(void* obj, size_t off, void* a0) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[off / 4])(obj, a0);
+}
+
+static inline void* vcall1_ptr(void* obj, size_t off, uint32_t a0) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<void*(__thiscall*)(void*, uint32_t)>(vt[off / 4])(obj, a0);
+}
+
+void __thiscall fn_004DCE50(void* self, void* arg0, void* arg1, void* arg2, void* arg3, void* arg4, void* arg5) {
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    uint8_t* node0 = static_cast<uint8_t*>(arg0);
+    uint8_t* node1 = static_cast<uint8_t*>(arg1);
+
+    void* name1 = vcall0(node1, 0x24);
+    vcall1_void(node0, 0x5c, name1);
+    ext_005AA8D0(node0, node1 + 0x170);
+
+    void* node0_if4 = node0 + 0x04;
+    void** vt0_4 = *reinterpret_cast<void***>(node0_if4);
+    reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vt0_4[0x04 / 4])(node0_if4, 2);
+
+    void* srcMat = vcall1_ptr(node1 + 0x04, 0x08, mem_00B40640);
+    void* dstMat = vcall1_ptr(node0_if4, 0x0c, mem_00B40640);
+    std::memcpy(dstMat, srcMat, 64);
+
+    void* globalObj = ext_00594000();
+
+    if (arg4 != nullptr) {
+        void* found4 = ext_00586140(arg4, vcall0(node1, 0x24));
+        void* cast4 = ext_006A6E9E(found4, 0, &mem_00A2E2BC, &mem_00A30138, 0);
+        if (cast4 != nullptr) {
+            uint8_t* c4 = static_cast<uint8_t*>(cast4);
+            vcall1_void(c4 + 0x0c, 0x20, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint8_t>(selfBytes, 0x1fc))));
+
+            std::string keyStr(*reinterpret_cast<const std::string*>(c4 + 0x170));
+            void* treeVal = ext_005DF5C0(static_cast<uint8_t*>(globalObj) + 0x598, &keyStr);
+            if (treeVal != nullptr) {
+                uint8_t* tv = static_cast<uint8_t*>(treeVal);
+                vcall1_void(node0, 0x5c, vcall0(node1, 0x24));
+                ext_005AA8D0(node0, node1 + 0x170);
+                ext_00587450(node0, tv);
+
+                uint32_t field208 = lift_field<uint32_t>(selfBytes, 0x208);
+                void* m2 = vcall1_ptr(static_cast<uint8_t*>(arg2) + 0x08, 0x14, field208);
+
+                float matBuf[16];
+                void* c4Mat = vcall1_ptr(c4 + 0x04, 0x0c, mem_00B40640);
+                std::memcpy(matBuf, c4Mat, 64);
+
+                float tempMat[16];
+                void** tv_vt = *reinterpret_cast<void***>(tv + 0x04);
+                const float* tvMat = reinterpret_cast<const float*(__thiscall*)(void*, float*, uint32_t, uint32_t)>(
+                    tv_vt[0x10 / 4])(tv + 0x04, tempMat, 1, field208);
+
+                ext_0067E820(matBuf, tvMat);
+                ext_0067E820(matBuf, static_cast<const float*>(m2));
+
+                void** n0_vt = *reinterpret_cast<void***>(node0_if4);
+                reinterpret_cast<void(__thiscall*)(void*, uint32_t, float*, uint32_t)>(
+                    n0_vt[0x00 / 4])(node0_if4, 0, matBuf, field208);
+
+                if (lift_field<uint8_t>(selfBytes, 0x1fa) != 0) {
+                    void* lockObj = nullptr;
+                    void* csArg = static_cast<uint8_t*>(globalObj) + 0x258;
+                    ext_0040A8E0(&lockObj, &csArg);
+
+                    void* tv10 = lift_field<void*>(tv, 0x10);
+                    if (tv10 != nullptr) {
+                        void* tv10_10 = lift_field<void*>(tv10, 0x10);
+                        ext_005866C0(node0, csArg, tv10_10);
+                        vcall1_void(node0 + 0x0c, 0x20, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint8_t>(selfBytes, 0x1fc))));
+                        ext_00528BF0(node0 + 0x0c, 0x1000, 0, reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(globalObj) + 0x168));
+                        ext_00528BB0(node0 + 0x0c, 0x1000, 0);
+                    }
+                    ext_0065C650(&lockObj);
+                }
+
+                if (arg5 != nullptr) {
+                    void* found5 = ext_00586140(arg5, vcall0(node1, 0x24));
+                    void* cast5 = ext_006A6E9E(found5, 0, &mem_00A2E2BC, &mem_00A30138, 0);
+                    if (cast5 != nullptr) {
+                        uint8_t* c5 = static_cast<uint8_t*>(cast5);
+                        vcall1_void(c5 + 0x0c, 0x20, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint8_t>(selfBytes, 0x1fc))));
+
+                        uint32_t mode = lift_field<uint32_t>(c5, 0x154);
+                        std::string key5(*reinterpret_cast<const std::string*>(c5 + 0x170));
+                        ext_005DF5C0(static_cast<uint8_t*>(globalObj) + 0x598, &key5);
+
+                        std::string clsName1(mem_00A9F118);
+                        void* created1 = ext_004CDF40(&clsName1, nullptr, 1);
+                        uint8_t* cr1 = static_cast<uint8_t*>(created1);
+
+                        ext_00587920(node0, created1, 0);
+                        lift_field<void*>(cr1, 0x18c) = arg3;
+                        ext_0041A920(self, &created1);
+
+                        uint8_t* tv2 = static_cast<uint8_t*>(treeVal);
+                        if (tv2 != nullptr && lift_field<uint32_t>(tv2, 0x158) != 0) {
+                            if (mode != 0) {
+                                if (lift_field<uint8_t>(selfBytes, 0x1fa) != 0) {
+                                    ext_00586A50(tv2, 0x400, 0);
+                                }
+                                if (mode == 1 || mode == 3 || mode == 4 || mode == 5) {
+                                    std::string clsName2(mem_009482D0);
+                                    void* created2 = ext_004CDF40(&clsName2, nullptr, 1);
+                                    uint8_t* cr2 = static_cast<uint8_t*>(created2);
+
+                                    vcall1_void(created2, 0x5c, c5 + 0x170);
+                                    ext_00587920(node0, created2, 0);
+                                    ext_005E0F50(created2, node0);
+                                    lift_field<void*>(cr2, 0x18c) = arg3;
+
+                                    if (lift_field<uint8_t>(node1, 0x18c) != 0) {
+                                        void* c5m = vcall1_ptr(c5 + 0x04, 0x0c, mem_00B40640);
+                                        void* cr2m = vcall1_ptr(cr2 + 0x04, 0x0c, mem_00B40640);
+                                        std::memcpy(cr2m, c5m, 64);
+                                        void* cr2m2 = vcall1_ptr(cr2 + 0x04, 0x0c, mem_00B40640);
+                                        ext_0067E880(cr2m2);
+                                    } else {
+                                        uint8_t* cr2_180 = static_cast<uint8_t*>(lift_field<void*>(cr2, 0x180));
+                                        void* c5m = reinterpret_cast<void*(__thiscall*)(void*, uint32_t, uint32_t)>(
+                                            (*reinterpret_cast<void***>(c5 + 0x04))[0x0c / 4])(
+                                            c5 + 0x04, mem_00B40640, lift_field<uint32_t>(selfBytes, 0x208));
+                                        void** vt180 = *reinterpret_cast<void***>(cr2_180 + 0x04);
+                                        reinterpret_cast<void(__thiscall*)(void*, uint32_t, void*)>(vt180[0x00 / 4])(cr2_180 + 0x04, 2, c5m);
+                                    }
+
+                                    lift_field<void*>(cr2, 0x22c) = tv2;
+                                    lift_field<uint8_t>(cr2, 0x178) = 0;
+                                    uint32_t f208 = lift_field<uint32_t>(selfBytes, 0x208);
+                                    ext_005EB9E0(created2, 0, f208);
+                                    ext_005EBAC0(created2, f208);
+
+                                    void* cr2_234 = lift_field<void*>(cr2, 0x234);
+                                    void* propArg = (mode == 5 || mode == 4) ? static_cast<void*>(&mem_00A3C15C) : static_cast<void*>(c5 + 0x158);
+                                    void* d0db0 = ext_004D0DB0();
+                                    vcall1_void(cr2_234, 0xa8, d0db0);
+                                    vcall1_void(cr2_234, 0xa4, propArg);
+                                    vcall0(cr2_234, 0x00);
+
+                                    ext_0041A920(self, &created2);
+                                }
+
+                                if (mode == 2 || mode == 3 || mode == 4 || mode == 6) {
+                                    std::string clsName3(mem_00A9F1E8);
+                                    void* created3 = ext_004CDF40(&clsName3, nullptr, 1);
+                                    uint8_t* cr3 = static_cast<uint8_t*>(created3);
+
+                                    ext_00587920(node0, created3, 0);
+                                    ext_005E0F50(created3, node0);
+                                    lift_field<void*>(cr3, 0x18c) = arg3;
+
+                                    void* c5m = vcall1_ptr(c5 + 0x04, 0x0c, mem_00B40640);
+                                    void* cr3m = vcall1_ptr(cr3 + 0x04, 0x0c, mem_00B40640);
+                                    std::memcpy(cr3m, c5m, 64);
+                                    void* cr3m2 = vcall1_ptr(cr3 + 0x04, 0x0c, mem_00B40640);
+                                    ext_0067E880(cr3m2);
+
+                                    lift_field<void*>(cr3, 0x22c) = tv2;
+                                    lift_field<uint8_t>(cr3, 0x178) = 0;
+                                    uint32_t f208 = lift_field<uint32_t>(selfBytes, 0x208);
+                                    ext_005EB9E0(created3, 0, f208);
+                                    ext_005EBAC0(created3, f208);
+
+                                    void* cr3_234 = lift_field<void*>(cr3, 0x234);
+                                    void* propArg = (mode == 6 || mode == 4) ? static_cast<void*>(&mem_00A3C15C) : static_cast<void*>(c5 + 0x164);
+                                    void* d0db0 = ext_004D0DB0();
+                                    vcall1_void(cr3_234, 0xa8, propArg);
+                                    vcall1_void(cr3_234, 0xa4, d0db0);
+                                    vcall0(cr3_234, 0x00);
+
+                                    ext_0041A920(self, &created3);
+                                }
+                            }
+
+                            if (lift_field<uint8_t>(selfBytes, 0x1fa) != 0) {
+                                void* lockObj2 = nullptr;
+                                void* csArg2 = static_cast<uint8_t*>(globalObj) + 0x258;
+                                ext_0040A8E0(&lockObj2, &csArg2);
+                                if (lift_field<void*>(c5, 0x10) == nullptr && lift_field<void*>(tv2, 0x10) != nullptr) {
+                                    ext_00587450(c5, tv2);
+                                    void* tv2_10 = lift_field<void*>(tv2, 0x10);
+                                    void* tv2_10_10 = lift_field<void*>(tv2_10, 0x10);
+                                    ext_005866C0(c5, csArg2, tv2_10_10);
+                                    vcall1_void(cast4, 0x20, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint8_t>(selfBytes, 0x1fc))));
+                                    ext_00528BF0(cast4, 0x1000, 0, reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(globalObj) + 0x168));
+                                    ext_00528BB0(cast4, 0x1000, 0);
+                                }
+                                ext_0065C650(&lockObj2);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    struct Vec {
+        void* allocator;
+        void** begin;
+        void** end;
+        void** cap;
+    } children = { nullptr, nullptr, nullptr, nullptr };
+
+    ext_00496150(&children, node1 + 0x7c);
+
+    for (void** it = children.begin; it != children.end; ++it) {
+        void* raw = ext_006A5C62(0x194);
+        void* childNode = nullptr;
+        if (raw != nullptr) {
+            ext_005ABD70(raw);
+            uint32_t* vt = static_cast<uint32_t*>(raw);
+            vt[0] = mem_009498AC;
+            vt[1] = mem_00949864;
+            vt[2] = mem_00949824;
+            vt[3] = mem_009497D4;
+            vt[0x150 / 4] = mem_009497C0;
+            childNode = raw;
+        }
+        ext_00587920(node0, childNode, 1);
+        fn_004DCE50(self, childNode, *it, arg2, arg3, arg4, arg5);
+    }
+
+    if (children.begin != nullptr) {
+        ext_006A5C5C(children.begin);
+    }
+    (void)mem_00924FE0;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+}
+} // namespace lift_004DCE50
