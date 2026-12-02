@@ -7663,3 +7663,75 @@ float fn_007F5A40(void* s_, void* q_, void* p_, void* r_) {
     return static_cast<float>(x.st(0));
 }
 } // namespace lift_007F5A40
+
+// [0x007F6210]
+namespace lift_007F6210 {
+extern double ext_007F5A40(uint32_t, uint32_t, uint32_t, uint32_t);
+
+// @name ComputeBodyMassProperties_007F6210
+// @summary Computes mass, center-of-mass transform, and inertia tensor from spline volume integrals.
+void __cdecl sub_007F6210(uint32_t mesh, float* out_transform, float* out_inertia, float* out_mass) {
+    float P[3];
+    float Q[3];
+    float R[3];
+
+    float mass = (float)ext_007F5A40(
+        mesh + 0x10,
+        (uint32_t)(uintptr_t)P,
+        (uint32_t)(uintptr_t)Q,
+        (uint32_t)(uintptr_t)R
+    );
+    *out_mass = mass;
+
+    float inv_mass = 1.0f / mass;
+
+    out_transform[0] = 1.0f;
+    out_transform[1] = 0.0f;
+    out_transform[2] = 0.0f;
+    out_transform[3] = 0.0f;
+    out_transform[4] = 0.0f;
+    out_transform[6] = 0.0f;
+    out_transform[7] = 0.0f;
+    out_transform[8] = 0.0f;
+    out_transform[9] = 0.0f;
+    out_transform[11] = 0.0f;
+    out_transform[12] = 0.0f;
+    out_transform[13] = 0.0f;
+    out_transform[14] = 0.0f;
+    out_transform[5] = 1.0f;
+    out_transform[10] = 1.0f;
+    out_transform[15] = 1.0f;
+
+    float cx = P[0] * inv_mass;
+    float cy = P[1] * inv_mass;
+    float cz = P[2] * inv_mass;
+    out_transform[12] = cx;
+    out_transform[13] = cy;
+    out_transform[14] = cz;
+
+    float ixx = (Q[2] + Q[1]) * inv_mass;
+    float iyy = (Q[0] + Q[2]) * inv_mass;
+    float izz = (Q[1] + Q[0]) * inv_mass;
+
+    float neg_inv_mass = -inv_mass;
+    float ixy = neg_inv_mass * R[0];
+    float iyz = neg_inv_mass * R[1];
+    float ixz = neg_inv_mass * R[2];
+
+    out_inertia[0] = ixx - (cz * cz + cy * cy);
+    out_inertia[4] = iyy - (cz * cz + cx * cx);
+    out_inertia[8] = izz - (cy * cy + cx * cx);
+
+    float xy = ixy + cx * cy;
+    out_inertia[3] = xy;
+    out_inertia[1] = xy;
+
+    float yz = iyz + cz * cy;
+    out_inertia[7] = yz;
+    out_inertia[5] = yz;
+
+    float xz = ixz + cx * cz;
+    out_inertia[2] = xz;
+    out_inertia[6] = xz;
+}
+} // namespace lift_007F6210
