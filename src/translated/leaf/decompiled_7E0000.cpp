@@ -3304,3 +3304,102 @@ void fn_007E4B60(
     }
 }
 } // namespace lift_007E4B60
+
+// [0x007E98F0] sub_007E98F0 (1899 bytes)
+namespace lift_007E98F0 {
+// Known callee 0x007E8F00: Matrix4x4::setInverseRigid (Sets this to the inverse of a rigid transform (transposed 3x3 rotation, translation = -R^T * t).)
+extern void ext_007E8F00(float* self, const float* src);
+// Known callee 0x007E9320: clipCylinderSegmentPairToPool (Clips a ray against a Z-aligned cylinder and writes up to two hit points (origin + dir*t) into a bump-allocated vec3 pool.)
+extern void ext_007E9320(const float* origin, const float* dir, uint8_t** poolCursor,
+                             float radius, float halfHeight, float tEnd, float tStart, float scale);
+// Known callee 0x007E9460: clipRayToCylinderAndEmitSegment (Clips a ray (dir esi, origin edi) against a Z-aligned finite cylinder and emits the clipped endpoints to *outCursor if non-empty.)
+extern void ext_007E9460(const float* dir, const float* origin, float** outCursor,
+                             float radius, float halfHeight, float tMin, float tMax, float scale);
+extern int mem_0093F7B8;
+
+// @name emitCylinderFrameClipSegments
+// @summary Emits clipped cylinder segments for a frame transform P: an optional world-space pass (flagA) clips six ray segments along dirA/dirB and the frame's z-axis, and an optional local-space pass (flagB) clips in inverse(P) space and writes the results back through P into the output pool.
+// @field Matrix4x4 +0x00 float m00
+// @field Matrix4x4 +0x04 float m01
+// @field Matrix4x4 +0x08 float m02
+// @field Matrix4x4 +0x10 float m10
+// @field Matrix4x4 +0x14 float m11
+// @field Matrix4x4 +0x18 float m12
+// @field Matrix4x4 +0x20 float m20
+// @field Matrix4x4 +0x24 float m21
+// @field Matrix4x4 +0x28 float m22
+// @field Matrix4x4 +0x30 float m30
+// @field Matrix4x4 +0x34 float m31
+// @field Matrix4x4 +0x38 float m32
+void fn_007E98F0(float** cursor, const float* P, float radius, float halfHeight,
+                 const float* v4, const float* v5, uint8_t flagB,
+                 float s7, float s8, const float* dirA, const float* dirB,
+                 uint8_t flagA, float scale) {
+    const float negOne = *reinterpret_cast<const float*>(&mem_0093F7B8);
+    const float one = 1.0f;
+
+    // Inverse of the rigid frame P (row-major 4x4, translation in row 3).
+    float inv[16];
+    ext_007E8F00(inv, P);
+
+    const float* T = P + 12;  // translation row (m30, m31, m32)
+
+    if (flagA != 0) {
+        float D[3], E[3], Zs[3];
+        for (int i = 0; i < 3; ++i) {
+            D[i]  = dirA[i] * s7;
+            E[i]  = dirB[i] * s7;
+            Zs[i] = P[8 + i] * s8;  // frame z-axis scaled by s8
+        }
+
+        float a[3], b[3];
+        for (int i = 0; i < 3; ++i) { a[i] = T[i] + Zs[i]; b[i] = T[i] - Zs[i]; }
+        ext_007E9320(a, D, reinterpret_cast<uint8_t**>(cursor), radius, halfHeight, negOne, one, scale);
+        ext_007E9320(b, D, reinterpret_cast<uint8_t**>(cursor), radius, halfHeight, negOne, one, scale);
+
+        for (int i = 0; i < 3; ++i) { a[i] = T[i] + D[i]; b[i] = T[i] - D[i]; }
+        ext_007E9460(Zs, a, cursor, radius, halfHeight, negOne, one, scale);
+        ext_007E9460(Zs, b, cursor, radius, halfHeight, negOne, one, scale);
+
+        for (int i = 0; i < 3; ++i) { a[i] = T[i] + E[i]; b[i] = T[i] - E[i]; }
+        ext_007E9460(Zs, a, cursor, radius, halfHeight, negOne, one, scale);
+        ext_007E9460(Zs, b, cursor, radius, halfHeight, negOne, one, scale);
+    }
+
+    if (flagB != 0) {
+        // Local-space pass: clip in inverse(P) space into a 12-point stack buffer, then map back through P.
+        float buf[36];
+        float* localCursor = buf;
+
+        const float* M = inv;  // M[4*row + col]
+        float Lr[3], W[3], Zc[3];
+        for (int i = 0; i < 3; ++i) {
+            Lr[i] = (v4[0] * M[i] + v4[1] * M[4 + i] + v4[2] * M[8 + i]) * radius;
+            W[i]  = (v5[0] * M[i] + v5[1] * M[4 + i] + v5[2] * M[8 + i]) * radius;
+            Zc[i] = M[8 + i] * halfHeight;  // inverse z-axis scaled by halfHeight
+        }
+
+        float a[3], b[3];
+        for (int i = 0; i < 3; ++i) { a[i] = M[12 + i] + Zc[i]; b[i] = M[12 + i] - Zc[i]; }
+        ext_007E9320(a, Lr, reinterpret_cast<uint8_t**>(&localCursor), s7, s8, negOne, one, scale);
+        ext_007E9320(b, Lr, reinterpret_cast<uint8_t**>(&localCursor), s7, s8, negOne, one, scale);
+
+        for (int i = 0; i < 3; ++i) { a[i] = M[12 + i] + Lr[i]; b[i] = M[12 + i] - Lr[i]; }
+        ext_007E9460(Zc, a, reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
+        ext_007E9460(Zc, b, reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
+
+        for (int i = 0; i < 3; ++i) { a[i] = M[12 + i] + W[i]; b[i] = M[12 + i] - W[i]; }
+        ext_007E9460(Zc, a, reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
+        ext_007E9460(Zc, b, reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
+
+        // Map each local point back to world space through P and append to the output pool.
+        for (const float* src = buf; src != localCursor; src += 3) {
+            float* dst = *cursor;
+            *cursor = dst + 3;
+            dst[0] = src[0] * P[0] + src[1] * P[4] + src[2] * P[8] + P[12];
+            dst[1] = src[0] * P[1] + src[1] * P[5] + src[2] * P[9] + P[13];
+            dst[2] = src[0] * P[2] + src[1] * P[6] + src[2] * P[10] + P[14];
+        }
+    }
+}
+} // namespace lift_007E98F0
