@@ -8451,3 +8451,46 @@ cleanup:
     return result;
 }
 } // namespace lift_00858D40
+
+// [0x0085D570]
+namespace lift_0085D570 {
+// @name dispatchHaspService
+// @summary Initializes HASP version/DLL state on first call and dispatches HASP service requests by command type.
+// @field HaspRequest +0x06 uint16_t serviceType
+// @field HaspRequest +0x1A uint16_t status
+
+
+extern uint32_t mem_00AB9644;
+extern uint32_t mem_00AB9648;
+
+extern uint32_t ext_0082132A();
+extern uint32_t ext_0085D5F0();
+extern int32_t ext_00865C80(uint8_t* req);
+extern int32_t ext_00862010(uint8_t* req);
+
+int32_t sub_0085D570(uint8_t* req) {
+    if (mem_00AB9644 == 0) {
+        uint32_t ver = ext_0082132A();
+        mem_00AB9644 = 1;
+        if ((ver & 0x80000000u) == 0) {
+            if (ext_0085D5F0() != 0) {
+                lift_field<uint16_t>(req, 0x1A) = 8;
+                return 8;
+            }
+        } else if ((ver & 0x40000000u) == 0) {
+            mem_00AB9648 = 1;
+        }
+    }
+
+    uint16_t serviceType = lift_field<uint16_t>(req, 0x06);
+    if (serviceType == 0) {
+        return ext_00865C80(req);
+    }
+    if (serviceType == 4) {
+        return ext_00862010(req);
+    }
+
+    lift_field<uint16_t>(req, 0x1A) = 3;
+    return 3;
+}
+} // namespace lift_0085D570
