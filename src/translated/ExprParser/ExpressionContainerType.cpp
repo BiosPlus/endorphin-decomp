@@ -215,39 +215,6 @@ void* __thiscall fn_00670D10(void* self, void* arg1, void* arg2) {
 }
 } // namespace lift_00670D10
 
-// [0x0066C0B0]
-namespace lift_0066C0B0 {
-// @name ExprParser::ExpressionContainerType::vfunc_0
-// @class ExprParser::ExpressionContainerType
-// @summary Copies a value-pointer pair from arg1, resolving field_0x00 via field_0x04's vtable slot 0x70 when non-null.
-// @field ExprParser::ExpressionContainerType +0x04 void* field_0x04
-
-
-extern void ext_0041CF50();
-extern void ext_004ECB40();
-
-void* __thiscall fn_0066C0B0(void* self, void* sret, void* arg1) {
-    (void)self;
-    if (false) {
-        ext_0041CF50();
-        ext_004ECB40();
-    }
-    void* obj = lift_field<void*>(arg1, 0x04);
-    uint32_t val = 0;
-    if (obj != nullptr) {
-        using Vfn70 = uint32_t* (__thiscall*)(void*, void**, void*);
-        void** vtable = *reinterpret_cast<void***>(obj);
-        auto fn = reinterpret_cast<Vfn70>(vtable[0x70 / 4]);
-        void* tmp = arg1;
-        uint32_t* res = fn(obj, &tmp, arg1);
-        val = *res;
-    }
-    lift_field<uint32_t>(sret, 0x00) = val;
-    lift_field<void*>(sret, 0x04) = obj;
-    return sret;
-}
-} // namespace lift_0066C0B0
-
 // [0x006994A0] ExprParser::ExpressionContainerType::vfunc_18 (428 bytes)
 namespace lift_006994A0 {
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy; returns self.)
@@ -453,3 +420,29 @@ void __stdcall fn_00699260(void* a, void* b) {
     // Metadata-listed callees not invoked in the 0x00699260 disassembly (address-only, no runtime effect)
 }
 } // namespace lift_00699260
+
+// [0x0066C0B0]
+namespace lift_0066C0B0 {
+// @name ExprParser::ExpressionContainerType::vfunc_0
+// @class ExprParser::ExpressionContainerType
+// @summary Evaluates or converts a ValuePtr via its +0x04 sub-object's vfunc_28, or returns null ValuePtr if +0x04 is null.
+// @field ValuePtr +0x04 void* field_0x04
+uint32_t* __thiscall fn_0066C0B0(void* self, uint32_t* out, uint32_t* arg1) {
+    (void)self;
+    uint32_t field4 = arg1[1];
+    if (field4 != 0) {
+        void* ecx = reinterpret_cast<void*>(field4);
+        void** vtable = *reinterpret_cast<void***>(ecx);
+        using VFunc28 = uint32_t* (__thiscall*)(void*, uint32_t**, uint32_t*);
+        VFunc28 fn = reinterpret_cast<VFunc28>(vtable[0x70 / 4]);
+        uint32_t* tmp = arg1;
+        uint32_t* res = fn(ecx, &tmp, arg1);
+        out[0] = *res;
+        out[1] = arg1[1];
+    } else {
+        out[0] = 0;
+        out[1] = field4;
+    }
+    return out;
+}
+} // namespace lift_0066C0B0
