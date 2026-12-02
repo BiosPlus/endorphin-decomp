@@ -11676,3 +11676,109 @@ void __thiscall fn_006DCC00(void* self, void* arg0) {
     }
 }
 } // namespace lift_006DCC00
+
+// [0x006DE1C0]
+namespace lift_006DE1C0 {
+// @name Unknown::cloneNode_006DE1C0
+// @class Unknown
+// @summary Clones a node (either via copy-ctor or fresh construction), optionally clones/attaches its +0x38 subobject, and recursively clones children.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 int32_t field_0x58
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x9c uint32_t field_0x9c
+
+
+void* ext_006DDD50(void* src);
+void* ext_006A5C62(size_t size);
+uint32_t __fastcall ext_006DE3E0(void* self);
+int32_t __fastcall ext_006DE3D0(void* self);
+uint32_t __fastcall ext_006DE3B0(void* self);
+void* __thiscall ext_006DDF00(void* self, const char* arg1, const char* arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+void __thiscall ext_006E6260(void* self, uint32_t value);
+void __thiscall ext_006E62A0(void* self, uint32_t value);
+int32_t __fastcall ext_006DECD0(void* self);
+void __fastcall ext_006DECE0(void* self, int edx_unused, int32_t value);
+void* __fastcall ext_006CA140(void* self);
+void __fastcall ext_006CE720(void* self, void* edx_unused, void* src, uint32_t flag);
+void __thiscall ext_006DEF20(void* self, void* arg);
+
+void* __thiscall fn_006DE1C0(void* self, uint8_t arg1, uint8_t arg2, uint8_t arg3, int32_t arg4) {
+    void* cloned = nullptr;
+    int32_t mode = arg4;
+
+    if (arg1 != 0) {
+        cloned = ext_006DDD50(self);
+    } else {
+        if (mode == -1) {
+            mode = lift_field<int32_t>(self, 0x58);
+            arg4 = mode;
+        }
+
+        void* raw = ext_006A5C62(0xa0);
+        void* node = nullptr;
+        if (raw != nullptr) {
+            uint32_t f54 = lift_field<uint32_t>(self, 0x54);
+            uint32_t f3e0 = ext_006DE3E0(self);
+            int32_t f3d0 = ext_006DE3D0(self);
+            uint32_t f3b0 = ext_006DE3B0(self);
+            node = ext_006DDF00(
+                raw,
+                reinterpret_cast<const char*>(static_cast<uintptr_t>(f3b0)),
+                reinterpret_cast<const char*>(static_cast<intptr_t>(f3d0)),
+                f3e0,
+                f54,
+                static_cast<uint32_t>(mode));
+        }
+
+        lift_field<uint32_t>(node, 0x9c) = lift_field<uint32_t>(self, 0x9c);
+        uint8_t flag10 = lift_field<uint8_t>(self, 0x10);
+        cloned = node;
+        ext_006E6260(node, flag10);
+
+        uint32_t f60 = lift_field<uint32_t>(self, 0x60);
+        ext_006E62A0(node, f60);
+
+        if ((lift_field<uint8_t>(self, 0x18) & 0x2) != 0) {
+            lift_field<uint32_t>(node, 0x18) |= 0x2;
+        }
+
+        if (mode != 0) {
+            int32_t f44 = ext_006DECD0(self);
+            ext_006DECE0(node, 0, f44);
+        }
+    }
+
+    void* sub38 = lift_field<void*>(self, 0x38);
+    if (arg2 != 0 && sub38 != nullptr) {
+        void* raw = ext_006A5C62(0x98);
+        void* obj = (raw != nullptr) ? ext_006CA140(raw) : nullptr;
+        ext_006CE720(obj, nullptr, sub38, 1);
+        ext_006DEF20(cloned, obj);
+    } else if (arg3 != 0 && sub38 != nullptr) {
+        void* raw = ext_006A5C62(0x98);
+        void* obj = (raw != nullptr) ? ext_006CA140(raw) : nullptr;
+        ext_006DEF20(cloned, obj);
+    }
+
+    using get_count_fn = int32_t(__thiscall*)(void*);
+    using get_child_fn = void*(__thiscall*)(void*, int32_t);
+    using add_child_fn = void(__thiscall*)(void*, void*);
+
+    void** self_vtbl = *reinterpret_cast<void***>(self);
+    int32_t count = reinterpret_cast<get_count_fn>(self_vtbl[0x14 / sizeof(void*)])(self);
+    for (int32_t i = 0; i < count; ++i) {
+        self_vtbl = *reinterpret_cast<void***>(self);
+        void* child = reinterpret_cast<get_child_fn>(self_vtbl[0x18 / sizeof(void*)])(self, i);
+        void* cloned_child = fn_006DE1C0(child, arg1, arg2, arg3, arg4);
+        void** cloned_vtbl = *reinterpret_cast<void***>(cloned);
+        reinterpret_cast<add_child_fn>(cloned_vtbl[0x8 / sizeof(void*)])(cloned, cloned_child);
+        self_vtbl = *reinterpret_cast<void***>(self);
+        count = reinterpret_cast<get_count_fn>(self_vtbl[0x14 / sizeof(void*)])(self);
+    }
+
+    return cloned;
+}
+} // namespace lift_006DE1C0
