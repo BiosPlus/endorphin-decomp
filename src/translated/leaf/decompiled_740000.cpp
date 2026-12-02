@@ -6064,3 +6064,80 @@ bool __thiscall fn_0074B9B0(void* self, void* arg0, void* arg1) {
     return true;
 }
 } // namespace lift_0074B9B0
+
+// [0x007427A0]
+namespace lift_007427A0 {
+// @name resampleCurve_007427A0
+// @summary Resamples a curve from a source object into a destination object over the clamped int64 time range using a step from ext_00722020.
+
+
+    void* __thiscall ext_006DEEC0(void* self);
+    void* __cdecl ext_006CA0E0();
+    void __thiscall ext_006C9F60(void* self);
+    void* __thiscall ext_006D89C0(void* self);
+    void __thiscall ext_006CA2D0(void* self, void* src);
+    int32_t __thiscall ext_006CA6A0(void* self);
+    void __stdcall ext_006E5150(int64_t* p, int64_t* q);
+    int64_t* __cdecl ext_00722020(int64_t* out);
+    uint32_t __thiscall ext_006DF170(void* self, double* out, int64_t t, int32_t* idx);
+    void __thiscall ext_006DAE00(void* self, double scale);
+    void __thiscall ext_006C9AB0(void* self, int64_t t, float val, uint32_t a4, uint32_t a5,
+                                 float a6, float a7, uint32_t a8, float a9, float a10, float a11, float a12);
+    void __thiscall ext_006CABD0(void* self, int64_t t, void* entry, uint32_t flag);
+    void __thiscall ext_006CE720(void* self, void* src, uint32_t flag);
+    void __thiscall ext_006DEB50(void* self, void* newObj);
+
+void __stdcall fn_007427A0(void* a1, void* a2) {
+    if (ext_006DEEC0(a1) == nullptr) {
+        ext_006DEB50(a1, nullptr);
+        return;
+    }
+
+    void* dstObj = ext_006DEEC0(a1);
+    void* srcObj = ext_006DEEC0(a2);
+    void* tempObj = ext_006CA0E0();
+
+    uint8_t entry[40] = {};
+    ext_006C9F60(entry);
+
+    int32_t var_18 = 0;
+    int32_t var_14 = 0;
+    int64_t p = 0x7FFFFFFFFFFFFFFFLL;
+    int64_t q = static_cast<int64_t>(0x8000000000000001ULL);
+    int64_t t_scaled = 0;
+
+    void* triplet = ext_006D89C0(dstObj);
+    ext_006CA2D0(tempObj, triplet);
+
+    if (ext_006CA6A0(dstObj) > 1 && ext_006CA6A0(srcObj) > 1) {
+        ext_006E5150(&p, &q);
+
+        int64_t step_buf = 0;
+        int64_t step = *ext_00722020(&step_buf);
+
+        for (int64_t cur = p; cur < q; cur += step) {
+            double out_double_1 = 0.0;
+            ext_006DF170(a2, &out_double_1, cur, &var_14);
+            ext_006DAE00(&t_scaled, out_double_1);
+
+            double out_double_2 = 0.0;
+            ext_006DF170(a1, &out_double_2, t_scaled, &var_18);
+
+            constexpr float one_third = 1.0f / 3.0f;
+            ext_006C9AB0(entry, cur, static_cast<float>(out_double_2), 8, 0x100,
+                         0.0f, 0.0f, 0, one_third, one_third, 0.0f, 0.0f);
+            ext_006CABD0(tempObj, cur, entry, 0);
+        }
+
+        ext_006CE720(dstObj, tempObj, 1);
+    }
+
+    if (tempObj != nullptr) {
+        using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+        auto vtable = *reinterpret_cast<DeletingDtor**>(tempObj);
+        vtable[0](tempObj, 1);
+    }
+
+    ext_006DEB50(a1, nullptr);
+}
+} // namespace lift_007427A0
