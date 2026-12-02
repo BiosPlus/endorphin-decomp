@@ -9316,3 +9316,569 @@ uint32_t fn_00808320(uint8_t* ctx, uint32_t flags, uint32_t mode, uint32_t* outp
     return 0;
 }
 } // namespace lift_00808320
+
+// [0x0080DD00]
+namespace lift_0080DD00 {
+extern void* ext_00859740(void* dst, uint8_t value, uint32_t count);
+extern int32_t ext_0080EC60(uint32_t base, uint32_t cursor);
+extern int32_t ext_0080EBD0(int8_t ch);
+extern void* ext_0080EBB0(void* dst, const void* src, size_t n);
+extern void ext_0080EB80(uint8_t* dst, size_t size, const uint8_t* src);
+
+// @name TrioParseFormat
+// @summary Parses a format string into parameter descriptors and extracts arguments.
+extern int32_t fn_0080DD00(int32_t mode, uintptr_t fmt_arg, uintptr_t params_arg, uintptr_t va_arg_ptr, uintptr_t args_ptr) {
+    uint16_t counts[64];
+    int32_t indices[64];
+    ext_00859740(counts, 0, 0x80);
+
+    int32_t max_pos = -1;
+    int32_t auto_pos = 0;
+    int32_t cursor = 0;
+    int32_t param_count = 0;
+
+    const uint8_t* fmt = reinterpret_cast<const uint8_t*>(args_ptr);
+    const uint8_t* fmt2 = reinterpret_cast<const uint8_t*>(fmt_arg);
+    uint8_t* params = reinterpret_cast<uint8_t*>(params_arg);
+
+    if (fmt[0] != 0) {
+        while (true) {
+            uint8_t ch = fmt[cursor];
+            cursor++;
+            if (ch == '%') {
+                if (fmt[cursor] == '%') {
+                    cursor++;
+                } else {
+                    int32_t has_dollar = 0;
+                    uint32_t flags = 0;
+                    int32_t pos = ext_0080EC60(static_cast<uint32_t>(args_ptr), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&cursor)));
+                    if (pos != -1) {
+                        has_dollar = 1;
+                    } else {
+                        pos = auto_pos;
+                    }
+                    if (pos >= 0x40) {
+                        return static_cast<int32_t>(0xfffffffdU - (static_cast<uint32_t>(cursor) << 8));
+                    }
+                    if (pos > max_pos) {
+                        max_pos = pos;
+                    }
+
+                    int32_t width = 0;
+                    int32_t precision = -1;
+                    int32_t base = -1;
+                    int32_t varsize = -1;
+                    int32_t dot_state = 0;
+                    int32_t sticky = 0;
+                    uint32_t endptr = 0;
+
+                    while (ext_0080EBD0(static_cast<int8_t>(fmt[cursor])) != 0) {
+                        int8_t fch = static_cast<int8_t>(fmt[cursor]);
+                        cursor++;
+                        uint32_t idx = static_cast<uint32_t>(static_cast<int32_t>(fch) - 0x20);
+                        if (idx > 0x5a) {
+                            return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                        }
+                        switch (fch) {
+                            case ' ': flags |= 0x2; break;
+                            case '!': flags |= 0x1; sticky = 1; break;
+                            case '#': flags |= 0x10; break;
+                            case '&': {
+                                flags |= 0x20000000U;
+                                auto_pos++;
+                                if (has_dollar) {
+                                    varsize = auto_pos;
+                                } else {
+                                    varsize = pos;
+                                    pos++;
+                                }
+                                if (pos > max_pos) max_pos = pos;
+                                break;
+                            }
+                            case '\'': flags |= 0x1000000U; break;
+                            case '*': {
+                                if (mode != 1) {
+                                    flags |= 0x8000000U;
+                                    break;
+                                }
+                                // fallthrough to '@'
+                            }
+                            case '@': {
+                                if (fch == '@') mode = 1;
+                                flags |= 0x30000U;
+                                width = ext_0080EC60(static_cast<uint32_t>(args_ptr), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&cursor)));
+                                if (width == -1) {
+                                    auto_pos++;
+                                    if (has_dollar) {
+                                        width = auto_pos;
+                                    } else {
+                                        width = pos;
+                                        pos++;
+                                    }
+                                } else {
+                                    if (!has_dollar) pos = width + 1;
+                                    if (width > max_pos) max_pos = width;
+                                }
+                                if (pos > max_pos) max_pos = pos;
+                                break;
+                            }
+                            case '+': flags |= 0x4; break;
+                            case '-': flags = (flags & ~0x2000U) | 0x8; break;
+                            case '.': {
+                                if (dot_state == 0) {
+                                    uint8_t nch = fmt[cursor];
+                                    dot_state = 1;
+                                    if (nch == '.') break;
+                                    flags |= 0x40000U;
+                                    if (nch == '*' || nch == '@') {
+                                        cursor++;
+                                        flags |= 0x80000U;
+                                        precision = ext_0080EC60(static_cast<uint32_t>(args_ptr), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&cursor)));
+                                        if (precision == -1) {
+                                            auto_pos++;
+                                            if (has_dollar) {
+                                                precision = auto_pos;
+                                            } else {
+                                                precision = pos;
+                                                pos++;
+                                            }
+                                        } else {
+                                            if (!has_dollar) pos = precision + 1;
+                                            if (width > max_pos) max_pos = precision;
+                                        }
+                                        if (pos > max_pos) max_pos = pos;
+                                    } else {
+                                        precision = static_cast<int32_t>(reinterpret_cast<uintptr_t>(
+                                            ext_0080EBB0(&endptr, &fmt[cursor], 0xa)));
+                                        cursor = static_cast<int32_t>(endptr - static_cast<uint32_t>(args_ptr));
+                                    }
+                                } else if (dot_state == 1) {
+                                    uint8_t nch = fmt[cursor];
+                                    flags |= 0x100000U;
+                                    dot_state = 2;
+                                    if (nch == '*' || nch == '@') {
+                                        cursor++;
+                                        flags |= 0x200000U;
+                                        base = ext_0080EC60(static_cast<uint32_t>(args_ptr), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&cursor)));
+                                        if (base == -1) {
+                                            auto_pos++;
+                                            if (has_dollar) {
+                                                base = auto_pos;
+                                            } else {
+                                                base = pos;
+                                                pos++;
+                                            }
+                                        } else {
+                                            if (!has_dollar) pos = base + 1;
+                                            if (base > max_pos) max_pos = base;
+                                        }
+                                        if (pos > max_pos) max_pos = pos;
+                                    } else {
+                                        base = static_cast<int32_t>(reinterpret_cast<uintptr_t>(
+                                            ext_0080EBB0(&endptr, &fmt[cursor], 0xa)));
+                                        if (base > 0x24) {
+                                            return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                                        }
+                                        cursor = static_cast<int32_t>(endptr - static_cast<uint32_t>(args_ptr));
+                                    }
+                                } else {
+                                    return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                                }
+                                break;
+                            }
+                            case '0':
+                                if ((flags & 0x8) == 0) flags |= 0x2000U;
+                                // fallthrough
+                            case '1': case '2': case '3': case '4':
+                            case '5': case '6': case '7': case '8': case '9': {
+                                flags |= 0x10000U;
+                                width = static_cast<int32_t>(reinterpret_cast<uintptr_t>(
+                                    ext_0080EBB0(&endptr, &fmt[cursor - 1], 0xa)));
+                                cursor = static_cast<int32_t>(endptr - static_cast<uint32_t>(args_ptr));
+                                break;
+                            }
+                            case 'I': {
+                                if (flags & 0x40000000U) {
+                                    return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                                }
+                                if (flags & 0x22001fe0U) {
+                                    return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                                }
+                                uint8_t c0 = fmt[cursor];
+                                uint8_t c1 = fmt[cursor + 1];
+                                if (c0 == '6' && c1 == '4') {
+                                    cursor += 2;
+                                    varsize = 8;
+                                    flags |= 0x40000000U;
+                                } else if (c0 == '3' && c1 == '2') {
+                                    cursor += 2;
+                                    varsize = 4;
+                                    flags |= 0x40000000U;
+                                } else if (c0 == '1' && c1 == '6') {
+                                    cursor += 2;
+                                    varsize = 2;
+                                    flags |= 0x40000000U;
+                                } else if (c0 == '8') {
+                                    cursor += 1;
+                                    varsize = 1;
+                                    flags |= 0x40000000U;
+                                } else {
+                                    return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                                }
+                                break;
+                            }
+                            case 'L': flags |= 0x200U; break;
+                            case 'R': flags |= 0x1000U; break;
+                            case 'Z': break;
+                            case 'h':
+                                if (flags & 0x40) return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                                flags |= (flags & 0x20) ? 0x40 : 0x20;
+                                break;
+                            case 'j': flags |= 0x1100U; break;
+                            case 'l':
+                                if (flags & 0x100) return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                                flags |= (flags & 0x80) ? 0x100 : 0x80;
+                                break;
+                            case 'q': flags |= 0x100U; break;
+                            case 't': flags |= 0x880U; break;
+                            case 'w': flags |= 0x2000000U; break;
+                            case 'z': flags |= 0x480U; break;
+                            default:
+                                return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                        }
+                    }
+
+                    if (flags & 0x20000U) {
+                        counts[width]++;
+                        indices[width] = param_count;
+                        width = param_count;
+                        uint8_t* p = params + param_count * 0x168;
+                        *reinterpret_cast<uint32_t*>(p) = 7;
+                        *reinterpret_cast<uint32_t*>(p + 4) = 0;
+                        param_count++;
+                    }
+                    if (flags & 0x80000U) {
+                        counts[precision]++;
+                        indices[precision] = param_count;
+                        precision = param_count;
+                        uint8_t* p = params + param_count * 0x168;
+                        *reinterpret_cast<uint32_t*>(p) = 7;
+                        *reinterpret_cast<uint32_t*>(p + 4) = 0;
+                        param_count++;
+                    }
+                    if (flags & 0x200000U) {
+                        counts[base]++;
+                        indices[base] = param_count;
+                        base = param_count;
+                        uint8_t* p = params + param_count * 0x168;
+                        *reinterpret_cast<uint32_t*>(p) = 7;
+                        *reinterpret_cast<uint32_t*>(p + 4) = 0;
+                        param_count++;
+                    }
+                    if (flags & 0x20000000U) {
+                        counts[varsize]++;
+                        indices[varsize] = param_count;
+                        varsize = param_count;
+                        uint8_t* p = params + param_count * 0x168;
+                        *reinterpret_cast<uint32_t*>(p) = 7;
+                        *reinterpret_cast<uint32_t*>(p + 4) = 0;
+                        param_count++;
+                    }
+
+                    indices[pos] = param_count;
+                    int8_t spec = static_cast<int8_t>(fmt[cursor]);
+                    cursor++;
+                    if (static_cast<uint32_t>(static_cast<int32_t>(spec) - 0x3c) > 0x3c) {
+                        return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                    }
+
+                    uint8_t* cur_param = params + param_count * 0x168;
+                    switch (spec) {
+                        case '<': {
+                            int32_t in_user = 1;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 0xa;
+                            const uint8_t* start = fmt2 + cursor;
+                            const uint8_t* cur_s = start;
+                            cur_param[0x28] = 0;
+                            while (true) {
+                                uint8_t sc = fmt2[cursor];
+                                if (sc == 0) {
+                                    return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                                }
+                                cursor++;
+                                if (sc == '>') break;
+                                if (sc == ':') {
+                                    size_t len = static_cast<size_t>(cursor - static_cast<int32_t>(reinterpret_cast<uintptr_t>(cur_s)) + static_cast<int32_t>(fmt_arg));
+                                    in_user = 0;
+                                    if (len > 0x40) len = 0x40;
+                                    ext_0080EB80(cur_param + 0x28, len, cur_s);
+                                    cur_s = fmt + cursor;
+                                }
+                            }
+                            if (in_user) {
+                                param_count++;
+                                *reinterpret_cast<uint32_t*>(cur_param) = 7;
+                                *reinterpret_cast<uint32_t*>(cur_param + 0x18) = static_cast<uint32_t>(cursor);
+                                counts[pos]++;
+                                *reinterpret_cast<uint32_t*>(cur_param + 4) = 0x8000000U;
+                                pos++;
+                                if (pos > max_pos) max_pos = pos;
+                                indices[pos] = param_count;
+                                cur_param = params + param_count * 0x168;
+                                *reinterpret_cast<uint32_t*>(cur_param) = 0xa;
+                            }
+                            size_t len = static_cast<size_t>(cursor - static_cast<int32_t>(reinterpret_cast<uintptr_t>(cur_s)) + static_cast<int32_t>(fmt_arg));
+                            if (len > 0x100) len = 0x100;
+                            ext_0080EB80(cur_param + 0x68, len, cur_s);
+                            break;
+                        }
+                        case 'C':
+                            flags |= 0x2000000U;
+                            // fallthrough
+                        case 'c':
+                            if (flags & 0x80) flags |= 0x2000000U;
+                            else if (flags & 0x20) flags &= ~0x2000000U;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 3;
+                            break;
+                        case 'S':
+                            flags |= 0x2000000U;
+                            // fallthrough
+                        case 's':
+                            if (flags & 0x80) flags |= 0x2000000U;
+                            else if (flags & 0x20) flags &= ~0x2000000U;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 4;
+                            break;
+                        case '[':
+                            if (mode == 2) {
+                                *reinterpret_cast<uint32_t*>(cur_param) = 8;
+                                if (fmt[cursor] == '^') cursor++;
+                                if (fmt[cursor] == ']') cursor++;
+                                if (fmt[cursor] == '-') cursor++;
+                                int32_t depth = 1;
+                                while (fmt[cursor] != 0) {
+                                    if (fmt[cursor] == '[') depth++;
+                                    else if (fmt[cursor] == ']') {
+                                        depth--;
+                                        if (depth <= 0) {
+                                            cursor++;
+                                            break;
+                                        }
+                                    }
+                                    cursor++;
+                                }
+                            }
+                            break;
+                        case 'u':
+                            flags |= 0x4000U;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 1;
+                            break;
+                        case 'd':
+                            flags &= ~0x200000U;
+                            base = 0xa;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 1;
+                            break;
+                        case 'o':
+                            flags &= ~0x200000U;
+                            base = 8;
+                            flags |= 0x4000U;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 1;
+                            break;
+                        case 'B':
+                            flags |= 0x8000U;
+                            // fallthrough
+                        case 'b':
+                            flags &= ~0x200000U;
+                            base = 2;
+                            flags |= 0x2000U;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 1;
+                            break;
+                        case 'X':
+                            flags |= 0x8000U;
+                            // fallthrough
+                        case 'x':
+                            flags &= ~0x200000U;
+                            base = 0x10;
+                            flags |= 0x4000U;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 1;
+                            break;
+                        case 'i':
+                            *reinterpret_cast<uint32_t*>(cur_param) = 1;
+                            break;
+                        case 'E':
+                            flags |= 0x8000U;
+                            // fallthrough
+                        case 'e':
+                            flags |= 0x400000U;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 2;
+                            break;
+                        case 'G':
+                            flags |= 0x8000U;
+                            // fallthrough
+                        case 'g':
+                            flags |= 0x800000U;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 2;
+                            break;
+                        case 'F':
+                            flags |= 0x8000U;
+                            // fallthrough
+                        case 'f':
+                            *reinterpret_cast<uint32_t*>(cur_param) = 2;
+                            break;
+                        case 'A':
+                            flags |= 0x8000U;
+                            // fallthrough
+                        case 'a':
+                            base = 0x10;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 2;
+                            break;
+                        case 'p':
+                            flags |= 0x80U;
+                            *reinterpret_cast<uint32_t*>(cur_param) = 5;
+                            break;
+                        case 'n':
+                            *reinterpret_cast<uint32_t*>(cur_param) = 6;
+                            break;
+                        case 'm':
+                            *reinterpret_cast<uint32_t*>(cur_param) = 9;
+                            break;
+                        default:
+                            return static_cast<int32_t>(0xfffffffeU - (static_cast<uint32_t>(cursor) << 8));
+                    }
+
+                    counts[pos]++;
+                    if (sticky != 0 && (flags & 0x1) == 0) {
+                        for (int32_t j = param_count - 1; j >= 0; j--) {
+                            uint8_t* prev = params + j * 0x168;
+                            uint32_t ptype = *reinterpret_cast<uint32_t*>(prev);
+                            if (ptype != 7 && (*reinterpret_cast<uint32_t*>(prev + 4) & 0x1) != 0) {
+                                if (ptype == *reinterpret_cast<uint32_t*>(cur_param)) {
+                                    flags |= (*reinterpret_cast<uint32_t*>(prev + 4) & ~1U);
+                                    if (width == 0) width = *reinterpret_cast<int32_t*>(prev + 8);
+                                    if (precision == -1) precision = *reinterpret_cast<int32_t*>(prev + 0xc);
+                                    if (base == -1) base = *reinterpret_cast<int32_t*>(prev + 0x10);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    *reinterpret_cast<uint32_t*>(cur_param + 0x18) = static_cast<uint32_t>(cursor);
+                    *reinterpret_cast<uint32_t*>(cur_param + 4) = flags;
+                    *reinterpret_cast<int32_t*>(cur_param + 8) = width;
+                    *reinterpret_cast<int32_t*>(cur_param + 0xc) = precision;
+                    *reinterpret_cast<int32_t*>(cur_param + 0x10) = (base == -1) ? 0xa : base;
+                    *reinterpret_cast<int32_t*>(cur_param + 0x14) = varsize;
+                    param_count++;
+                    if (!has_dollar) auto_pos++;
+                }
+            }
+            if (fmt[cursor] == 0) break;
+        }
+    }
+
+    int32_t i = 0;
+    if (max_pos >= 0) {
+        uint32_t* va_ptr = reinterpret_cast<uint32_t*>(va_arg_ptr);
+        uintptr_t* args = reinterpret_cast<uintptr_t*>(args_ptr);
+        for (; i <= max_pos; i++) {
+            if (counts[i] != 1) {
+                if (counts[i] == 0) {
+                    return static_cast<int32_t>(0xfffffffbU - (static_cast<uint32_t>(i) << 8));
+                }
+                return static_cast<int32_t>(0xfffffffcU - (static_cast<uint32_t>(i) << 8));
+            }
+            uint8_t* p = params + indices[i] * 0x168;
+            uint32_t ptype = *reinterpret_cast<uint32_t*>(p);
+            if (ptype == 7 || (*reinterpret_cast<uint32_t*>(p + 4) & 0x8000000U) == 0) {
+                switch (ptype) {
+                    case 0: case 4: case 5: case 6: case 8: case 10:
+                        if (args == nullptr) {
+                            *reinterpret_cast<uint32_t*>(p + 0x20) = *reinterpret_cast<uint32_t*>(*va_ptr);
+                            *va_ptr += 4;
+                        } else {
+                            *reinterpret_cast<uint32_t*>(p + 0x20) = *reinterpret_cast<uint32_t*>(args[i]);
+                        }
+                        break;
+                    case 1: case 3:
+                        if (mode == 2) {
+                            if (args == nullptr) {
+                                *reinterpret_cast<uint32_t*>(p + 0x20) = *reinterpret_cast<uint32_t*>(*va_ptr);
+                                *va_ptr += 4;
+                            } else {
+                                *reinterpret_cast<uint32_t*>(p + 0x20) = *reinterpret_cast<uint32_t*>(args[i]);
+                            }
+                        } else {
+                            uint32_t f = *reinterpret_cast<uint32_t*>(p + 4);
+                            if (f & 0x60000000U) {
+                                int32_t sz = *reinterpret_cast<int32_t*>(p + 0x14);
+                                if (f & 0x20000000U) {
+                                    sz = *reinterpret_cast<int32_t*>(params + sz * 0x168 + 0x20);
+                                }
+                                f &= 0xffffe27fU;
+                                if (sz > 4) {
+                                    if (sz <= 8) f |= 0x100U;
+                                    else f |= 0x1000U;
+                                }
+                                *reinterpret_cast<uint32_t*>(p + 4) = f;
+                            }
+                            f = *reinterpret_cast<uint32_t*>(p + 4);
+                            if (f & 0x400U) {
+                                uint32_t v = (args == nullptr) ? (*reinterpret_cast<uint32_t*>(*va_ptr)) : (*reinterpret_cast<uint32_t*>(args[i]));
+                                if (args == nullptr) *va_ptr += 4;
+                                *reinterpret_cast<uint32_t*>(p + 0x20) = v;
+                                *reinterpret_cast<uint32_t*>(p + 0x24) = 0;
+                            } else if (f & 0x800U) {
+                                int32_t v = (args == nullptr) ? (*reinterpret_cast<int32_t*>(*va_ptr)) : (*reinterpret_cast<int32_t*>(args[i]));
+                                if (args == nullptr) *va_ptr += 4;
+                                *reinterpret_cast<int64_t*>(p + 0x20) = static_cast<int64_t>(v);
+                            } else if ((f & 0x1000U) || (f & 0x100U)) {
+                                if (args == nullptr) {
+                                    *reinterpret_cast<uint32_t*>(p + 0x20) = *reinterpret_cast<uint32_t*>(*va_ptr);
+                                    *reinterpret_cast<uint32_t*>(p + 0x24) = *reinterpret_cast<uint32_t*>(*va_ptr + 4);
+                                    *va_ptr += 8;
+                                } else {
+                                    uint32_t* ptr = reinterpret_cast<uint32_t*>(args[i]);
+                                    *reinterpret_cast<uint32_t*>(p + 0x20) = ptr[0];
+                                    *reinterpret_cast<uint32_t*>(p + 0x24) = ptr[1];
+                                }
+                            } else {
+                                int32_t v = 0;
+                                if (args == nullptr) {
+                                    v = *reinterpret_cast<int32_t*>(*va_ptr);
+                                    *va_ptr += 4;
+                                } else if (f & 0x80U) {
+                                    v = *reinterpret_cast<int32_t*>(args[i]);
+                                } else if (ptype == 3) {
+                                    v = static_cast<int32_t>(*reinterpret_cast<int8_t*>(args[i]));
+                                } else if (f & 0x20U) {
+                                    v = static_cast<int32_t>(*reinterpret_cast<int16_t*>(args[i]));
+                                } else {
+                                    v = *reinterpret_cast<int32_t*>(args[i]);
+                                }
+                                *reinterpret_cast<int64_t*>(p + 0x20) = static_cast<int64_t>(v);
+                            }
+                        }
+                        break;
+                    case 7:
+                        if ((*reinterpret_cast<uint32_t*>(p + 4) & 0x8000000U) != 0) {
+                            if (args == nullptr) {
+                                *reinterpret_cast<uint32_t*>(p + 0x20) = *reinterpret_cast<uint32_t*>(*va_ptr);
+                                *va_ptr += 4;
+                            } else {
+                                *reinterpret_cast<uint32_t*>(p + 0x20) = *reinterpret_cast<uint32_t*>(args[i]);
+                            }
+                        } else {
+                            int32_t v = (args == nullptr) ? (*reinterpret_cast<int32_t*>(*va_ptr)) : (*reinterpret_cast<int32_t*>(args[i]));
+                            if (args == nullptr) *va_ptr += 4;
+                            *reinterpret_cast<int64_t*>(p + 0x20) = static_cast<int64_t>(v);
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+    return i;
+}
+} // namespace lift_0080DD00
