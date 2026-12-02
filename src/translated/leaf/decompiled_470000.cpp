@@ -9887,3 +9887,165 @@ void fn_0047D720(void* self) {
     }
 }
 } // namespace lift_0047D720
+
+// [0x004754D0]
+namespace lift_004754D0 {
+void __thiscall ext_00661980(void* self);
+void __thiscall ext_0065C5F0(void* self);
+void* __fastcall ext_004BF680(void* self);
+void* __thiscall ext_00642430(void* self);
+void __thiscall ext_0067B3B0(void* self);
+void* __fastcall ext_0067B140(void* self);
+void* __thiscall ext_0046C560(void* self);
+void __thiscall ext_0067B390(void* self);
+void __thiscall ext_00474640(void* self);
+
+// @name Unknown::ctor_004754D0
+// @class Unknown
+// @summary Constructor installing vtables, initializing embedded subobjects at +0x04..+0x248, zeroing scalar and pointer fields, initializing float fields at +0xFC/+0x100/+0x104, and calling the post-init routine ext_00474640 on self; returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint32_t subobj_0x04_vtable
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x24 uint8_t field_0x24
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6C uint32_t field_0x6C
+// @field Unknown +0x70 uint32_t field_0x70
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x7C uint32_t field_0x7C
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x8C uint32_t field_0x8C
+// @field Unknown +0x90 uint32_t field_0x90
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0x9C uint32_t field_0x9C
+// @field Unknown +0xA0 uint32_t field_0xA0
+// @field Unknown +0xA4 uint32_t field_0xA4
+// @field Unknown +0xA8 uint32_t field_0xA8
+// @field Unknown +0xB0 uint32_t field_0xB0
+// @field Unknown +0xB4 uint32_t field_0xB4
+// @field Unknown +0xB8 uint32_t field_0xB8
+// @field Unknown +0xC0 uint32_t field_0xC0
+// @field Unknown +0xC4 uint32_t field_0xC4
+// @field Unknown +0xC8 uint32_t field_0xC8
+// @field Unknown +0xCC uint32_t field_0xCC
+// @field Unknown +0xD0 uint32_t field_0xD0
+// @field Unknown +0xD4 uint8_t field_0xD4
+// @field Unknown +0xFC float field_0xFC
+// @field Unknown +0x100 float field_0x100
+// @field Unknown +0x104 float field_0x104
+// @field Unknown +0x10C uint8_t field_0x10C
+// @field Unknown +0x128 uint32_t field_0x128
+// @field Unknown +0x140 uint32_t field_0x140
+// @field Unknown +0x154 uint8_t field_0x154
+// @field Unknown +0x160 uint32_t field_0x160
+// @field Unknown +0x170 uint8_t field_0x170
+// @field Unknown +0x180 uint8_t field_0x180
+// @field Unknown +0x1D0 uint8_t field_0x1D0
+// @field Unknown +0x1F8 uint8_t field_0x1F8
+// @field Unknown +0x220 uint8_t field_0x220
+// @field Unknown +0x248 uint8_t field_0x248
+// @field Unknown +0x270 uint32_t field_0x270
+// @field Unknown +0x274 uint32_t field_0x274
+// @field Unknown +0x278 uint32_t field_0x278
+// @field Unknown +0x27C uint32_t field_0x27C
+// @field Unknown +0x280 uint32_t field_0x280
+// @field Unknown +0x284 uint32_t field_0x284
+
+namespace {
+template <typename T>
+inline void store_at(void* base, uintptr_t off, T value) {
+    *reinterpret_cast<T*>(static_cast<uint8_t*>(base) + off) = value;
+}
+}  // namespace
+
+void* __thiscall fn_004754D0(void* self) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+
+    store_at<uint32_t>(esi, 0x00, 0x00928EFCu);
+    uint8_t* ebx = esi + 0x04;
+    ext_00661980(ebx);
+    store_at<uint32_t>(esi, 0x08, 0x00934BECu);
+    store_at<uint32_t>(esi, 0x0C, 0x0093B424u);
+    store_at<uint32_t>(esi, 0x00, 0x0093BDFCu);
+    store_at<uint32_t>(ebx, 0x00, 0x0093BDA4u);
+    store_at<uint32_t>(esi, 0x08, 0x0093BD98u);
+    store_at<uint32_t>(esi, 0x0C, 0x0093BD90u);
+    store_at<uint32_t>(esi, 0x10, 0u);
+    store_at<uint32_t>(esi, 0x14, 0u);
+    ext_0065C5F0(esi + 0x20);
+    ext_004BF680(esi + 0x24);
+    store_at<uint32_t>(esi, 0x34, 0u);
+    store_at<uint32_t>(esi, 0x44, 0u);
+    store_at<uint32_t>(esi, 0x48, 0u);
+    store_at<uint32_t>(esi, 0x4C, 0u);
+    store_at<uint32_t>(esi, 0x3C, 0x0093BE28u);
+    store_at<uint32_t>(esi, 0x54, 0u);
+    store_at<uint32_t>(esi, 0x58, 0u);
+    store_at<uint32_t>(esi, 0x5C, 0u);
+    store_at<uint32_t>(esi, 0x68, 0u);
+    store_at<uint32_t>(esi, 0x6C, 0u);
+    store_at<uint32_t>(esi, 0x70, 0u);
+    store_at<uint32_t>(esi, 0x60, 0x0093BE3Cu);
+    store_at<uint32_t>(esi, 0x78, 0u);
+    store_at<uint32_t>(esi, 0x7C, 0u);
+    store_at<uint32_t>(esi, 0x80, 0u);
+    store_at<uint32_t>(esi, 0x8C, 0u);
+    store_at<uint32_t>(esi, 0x90, 0u);
+    store_at<uint32_t>(esi, 0x94, 0u);
+    store_at<uint32_t>(esi, 0x84, 0x0093BE50u);
+    store_at<uint32_t>(esi, 0x9C, 0u);
+    store_at<uint32_t>(esi, 0xA0, 0u);
+    store_at<uint32_t>(esi, 0xA4, 0u);
+    store_at<uint32_t>(esi, 0xB0, 0u);
+    store_at<uint32_t>(esi, 0xB4, 0u);
+    store_at<uint32_t>(esi, 0xB8, 0u);
+    store_at<uint32_t>(esi, 0xA8, 0x0093BE64u);
+    store_at<uint32_t>(esi, 0xC0, 0u);
+    store_at<uint32_t>(esi, 0xC4, 0u);
+    store_at<uint32_t>(esi, 0xC8, 0u);
+    store_at<uint32_t>(esi, 0xCC, 0u);
+    store_at<uint32_t>(esi, 0xD0, 0u);
+    ext_00642430(esi + 0xD4);
+    store_at<float>(esi, 0x104, 0.0f);
+    store_at<float>(esi, 0x100, 0.0f);
+    store_at<float>(esi, 0xFC, 0.0f);
+    ext_0067B3B0(esi + 0x10C);
+    uint8_t* ebx2 = esi + 0x128;
+    ext_0067B140(ebx2);
+    store_at<uint32_t>(ebx2, 0x00, 0x0093B43Cu);
+    store_at<uint32_t>(ebx2, 0x18, 0u);
+    ext_0065C5F0(esi + 0x154);
+    uint8_t* ebx3 = esi + 0x160;
+    ext_0067B140(ebx3);
+    store_at<uint32_t>(ebx3, 0x00, 0x0093B42Cu);
+    ext_0065C5F0(esi + 0x170);
+    ext_0046C560(esi + 0x180);
+    ext_0067B390(esi + 0x1D0);
+    ext_0067B390(esi + 0x1F8);
+    ext_0067B390(esi + 0x220);
+    ext_0067B390(esi + 0x248);
+    store_at<uint32_t>(esi, 0x270, 0u);
+    store_at<uint32_t>(esi, 0x274, 0u);
+    store_at<uint32_t>(esi, 0x278, 0u);
+    store_at<uint32_t>(esi, 0x27C, 0u);
+    store_at<uint32_t>(esi, 0x280, 0u);
+    store_at<uint32_t>(esi, 0x284, 0u);
+    ext_00474640(esi);
+    return esi;
+}
+} // namespace lift_004754D0
