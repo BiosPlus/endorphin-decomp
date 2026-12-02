@@ -3101,3 +3101,133 @@ extern uint8_t __thiscall fn_00760490(void* self, void* obj) {
     return 1;
 }
 } // namespace lift_00760490
+
+// [0x00760CD0] sub_00760CD0 (1104 bytes)
+namespace lift_00760CD0 {
+extern void* ext_00714570(void* self);
+extern void ext_0070E390(void* self, void* arg);
+extern int32_t ext_006D7A90(void* self);
+extern void ext_007275F0(void* self, const char* name);
+extern void ext_007279A0(void* self, const char* str);
+extern void ext_007283B0(void* self);
+extern uint8_t ext_0075D520(void* self, void* arg0);
+extern void ext_00727C80(void* self, int32_t val);
+extern uint8_t ext_00761120(void* self, void* other, uint32_t index);
+extern uintptr_t ext_006DEEC0(void* self);
+extern void ext_00727FE0(void* self, double val);
+extern int32_t ext_006FD980(void* self, int32_t arg1);
+extern void ext_006D80A0(void* self);
+
+extern const char mem_00AA8E24[];
+extern const char mem_00AA9158[];
+extern const char mem_00AAE350[];
+extern const char mem_00AAE2C0[];
+extern const char mem_00AAE344[];
+extern const char mem_00AAE2AC[];
+extern const char mem_00AAE2B8[];
+extern const char mem_00AAE300[];
+extern const char mem_00AAE33C[];
+extern const char mem_00AAE334[];
+extern const char mem_00AAE2A4[];
+extern const char mem_00AADC04[];
+
+// @name serializeMeshAndTransform_00760CD0
+// @class Unknown
+// @summary Serializes mesh metadata, material/display properties, transformed vertices, and trailing flag of `other` to the stream at this+0xAC+4.
+// @field Unknown +0xAC void* field_0xac
+bool fn_00760CD0(void* self, void* other) {
+    alignas(8) unsigned char mat[0x80] = {};
+
+    auto ld = [&mat](std::size_t off) {
+        double d;
+        std::memcpy(&d, mat + off, sizeof d);
+        return d;
+    };
+
+    ext_00714570(mat);
+    ext_0070E390(other, mat);
+
+    if (ext_006D7A90(other) != 0) {
+        auto stream = [&]() -> void* {
+            return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        };
+
+        void* s = stream();
+        ext_007275F0(s, mem_00AA8E24);
+        ext_007279A0(s, mem_00AA9158);
+        ext_007283B0(s);
+
+        ext_0075D520(self, other);
+
+        s = stream();
+        ext_007275F0(s, mem_00AAE350);
+        ext_00727C80(s, 0x64);
+        ext_007283B0(s);
+
+        ext_007275F0(stream(), mem_00AAE2C0);
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1C8));
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1B8));
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1BC));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE344);
+        ext_00761120(self, other, lift_field<uint32_t>(other, 0x1A8));
+        ext_00761120(self, other, lift_field<uint32_t>(other, 0x1AC));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE2AC);
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1B0));
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1B4));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE2B8);
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1B8));
+        ext_00727C80(stream(), lift_field<int32_t>(other, 0x1BC));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE300);
+        ext_00727C80(stream(), lift_field<uint8_t>(other, 0x1C0));
+        ext_00727C80(stream(), lift_field<uint8_t>(other, 0x1C1));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE33C);
+        ext_00727C80(stream(), lift_field<uint8_t>(other, 0x1C2));
+        ext_00727C80(stream(), lift_field<uint8_t>(other, 0x1C3));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE334);
+        ext_00727C80(stream(), lift_field<uint8_t>(other, 0x1C4));
+        ext_00727C80(stream(), lift_field<uint8_t>(other, 0x1C5));
+        ext_007283B0(stream());
+
+        ext_007275F0(stream(), mem_00AAE2A4);
+        int32_t count = ext_006D7A90(other);
+        for (int32_t i = 0; i < count; ++i) {
+            uintptr_t base = ext_006DEEC0(other);
+            const uint8_t* v = reinterpret_cast<const uint8_t*>(base + static_cast<std::size_t>(i) * 0x20);
+            double vx, vy, vz;
+            std::memcpy(&vx, v + 0x00, sizeof vx);
+            std::memcpy(&vy, v + 0x08, sizeof vy);
+            std::memcpy(&vz, v + 0x10, sizeof vz);
+
+            double tx = ld(0x40) * vz + ld(0x20) * vy + ld(0x00) * vx + ld(0x60);
+            double ty = ld(0x48) * vz + ld(0x28) * vy + ld(0x08) * vx + ld(0x68);
+            double tz = ld(0x50) * vz + ld(0x30) * vy + ld(0x10) * vx + ld(0x70);
+
+            ext_00727FE0(stream(), tx);
+            ext_00727FE0(stream(), ty);
+            ext_00727FE0(stream(), tz);
+        }
+        ext_007283B0(stream());
+
+        int32_t trailing = ext_006FD980(other, 0);
+        s = stream();
+        ext_007275F0(s, mem_00AADC04);
+        ext_00727C80(s, trailing);
+        ext_007283B0(s);
+    }
+
+    ext_006D80A0(mat);
+    return true;
+}
+} // namespace lift_00760CD0
