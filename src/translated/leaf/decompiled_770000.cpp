@@ -8003,3 +8003,175 @@ extern uint8_t __thiscall fn_00774EE0(void* self, void* arg1, void* arg2, void* 
     return 1;
 }
 } // namespace lift_00774EE0
+
+// [0x0077A880] sub_0077A880 (1424 bytes)
+namespace lift_0077A880 {
+extern void ext_008BCCEB();
+extern void* ext_00714570(void* self);
+extern uint8_t ext_007180D0(void* self);
+extern uint8_t ext_007180F0(void* self);
+extern void* ext_006D3D70(void* self);
+extern void* ext_00729730(void* self, void* src, uint8_t transpose_grid, uint8_t remap_indices);
+extern bool ext_006D5090(void* self, uint32_t value);
+extern void ext_0070E390(void* self, void* arg);
+extern int32_t ext_006D7A90(void* self);
+extern void ext_007275F0(void* self, const char* name);
+extern void ext_007279A0(void* self, const char* str);
+extern void ext_007283B0(void* self);
+extern void ext_00727C80(void* self, int32_t val);
+extern uintptr_t ext_006DEEC0(void* self);
+extern void ext_00727FE0(void* self, double val);
+extern int32_t ext_00718030(void* self);
+extern int32_t ext_00718060(void* self);
+extern uint8_t ext_00778800(void* self, void* arg0);
+extern void ext_006D80A0(void* self);
+
+extern const char mem_00AA8E24[];
+extern const char mem_00AAC46C[];
+extern const char mem_00AAE328[];
+extern const char mem_00AAE2C0[];
+extern const char mem_00AAE31C[];
+extern const char mem_00AAE2AC[];
+extern const char mem_00AAE2B8[];
+extern const char mem_00AAE314[];
+extern const char mem_00AAE308[];
+extern const char mem_00AAE300[];
+extern const char mem_00AAE2F8[];
+extern const char mem_00AAE2A4[];
+extern const char mem_00AAE21C[];
+extern const char mem_00AAE1D4[];
+extern const char mem_00AAE190[];
+extern const char mem_00AAE14C[];
+
+// @name serializeNurbSurface_0077A880
+// @class Unknown
+// @summary Optionally clones/remaps `other`, transforms its control points, and serializes NURB surface attributes, multiplicities, and knot vectors to the stream at this+0xAC+4.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC void* field_0xac
+bool __thiscall fn_0077A880(void* self, void* other) {
+    (void)&ext_008BCCEB;
+    alignas(8) unsigned char mat[0x80] = {};
+
+    auto ld = [&mat](std::size_t off) {
+        double d;
+        std::memcpy(&d, mat + off, sizeof(d));
+        return d;
+    };
+
+    ext_00714570(mat);
+
+    void* target = other;
+    if (ext_007180D0(other) != 0 || ext_007180F0(other) != 0) {
+        void* mgr = lift_field<void*>(self, 0x04);
+        void* tmp = ext_006D3D70(mgr);
+        uint8_t b = ext_007180F0(other);
+        uint8_t a = ext_007180D0(other);
+        target = ext_00729730(tmp, other, a, b);
+        ext_006D5090(mgr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp)));
+    }
+
+    ext_0070E390(target, mat);
+
+    if (ext_006D7A90(target) != 0) {
+        void* stream = static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+
+        ext_007275F0(stream, mem_00AA8E24);
+        ext_007279A0(stream, mem_00AAC46C);
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, mem_00AAE328);
+        ext_00727C80(stream, 0x64);
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, mem_00AAE2C0);
+        ext_00727C80(stream, lift_field<int32_t>(target, 0x1D8));
+        ext_00727C80(stream, lift_field<int32_t>(target, 0x1B8));
+        ext_00727C80(stream, lift_field<int32_t>(target, 0x1BC));
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, mem_00AAE31C);
+        ext_00727C80(stream, lift_field<int32_t>(target, 0x1A8));
+        ext_00727C80(stream, lift_field<int32_t>(target, 0x1AC));
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, mem_00AAE2AC);
+        ext_00727C80(stream, lift_field<int32_t>(target, 0x1B0));
+        ext_00727C80(stream, lift_field<int32_t>(target, 0x1B4));
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, mem_00AAE2B8);
+        ext_00727C80(stream, lift_field<int32_t>(target, 0x1B8));
+        ext_00727C80(stream, lift_field<int32_t>(target, 0x1BC));
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, mem_00AAE314);
+        auto writeForm = [stream](int32_t form) {
+            const char* s = (form == 0) ? mem_00AAE308 : (form == 1) ? mem_00AAE300 : mem_00AAE2F8;
+            ext_007279A0(stream, s);
+        };
+        writeForm(lift_field<int32_t>(target, 0x1C0));
+        writeForm(lift_field<int32_t>(target, 0x1C4));
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, mem_00AAE2A4);
+        for (int32_t i = 0; i < ext_006D7A90(target); ++i) {
+            const char* pt = reinterpret_cast<const char*>(ext_006DEEC0(target)) + static_cast<std::size_t>(i) * 0x20;
+            double px, py, pz;
+            std::memcpy(&px, pt + 0x00, sizeof(px));
+            std::memcpy(&py, pt + 0x08, sizeof(py));
+            std::memcpy(&pz, pt + 0x10, sizeof(pz));
+
+            double tx = ld(0x40) * pz + ld(0x20) * py + ld(0x00) * px + ld(0x60);
+            double ty = ld(0x48) * pz + ld(0x08) * px + ld(0x28) * py + ld(0x68);
+            double tz = ld(0x50) * pz + ld(0x10) * px + ld(0x30) * py + ld(0x70);
+
+            ext_00727FE0(stream, tx);
+            ext_00727FE0(stream, ty);
+            ext_00727FE0(stream, tz);
+            ext_00727FE0(stream, 1.0);
+        }
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, mem_00AAE21C);
+        for (int32_t i = 0; i < lift_field<int32_t>(target, 0x1B0); ++i) {
+            int32_t* arr = lift_field<int32_t*>(target, 0x1D0);
+            ext_00727C80(stream, arr[i]);
+        }
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, mem_00AAE1D4);
+        for (int32_t i = 0; i < lift_field<int32_t>(target, 0x1B4); ++i) {
+            int32_t* arr = lift_field<int32_t*>(target, 0x1D4);
+            ext_00727C80(stream, arr[i]);
+        }
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, mem_00AAE190);
+        int32_t countU = ext_00718030(other);
+        for (int32_t i = 0; i < countU; ++i) {
+            double* arr = lift_field<double*>(target, 0x1C8);
+            ext_00727FE0(stream, arr[i]);
+        }
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, mem_00AAE14C);
+        int32_t countV = ext_00718060(other);
+        for (int32_t i = 0; i < countV; ++i) {
+            double* arr = lift_field<double*>(target, 0x1CC);
+            ext_00727FE0(stream, arr[i]);
+        }
+        ext_007283B0(stream);
+
+        ext_00778800(self, target);
+    }
+
+    if (ext_007180D0(other) != 0 || ext_007180F0(other) != 0) {
+        void* mgr = lift_field<void*>(self, 0x04);
+        void** vtbl = *reinterpret_cast<void***>(mgr);
+        reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl[0x78 / sizeof(void*)])(mgr, target);
+    }
+
+    ext_006D80A0(mat);
+    return true;
+}
+} // namespace lift_0077A880
