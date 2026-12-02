@@ -10184,3 +10184,108 @@ void* fn_004911B0(void* self, void* arg0) {
     return self;
 }
 } // namespace lift_004911B0
+
+// [0x00492210]
+namespace lift_00492210 {
+extern uint32_t mem_00925134;
+extern void ext_00491910(void* thisPtr, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern void ext_00491B60(void* self, uint32_t count);
+extern void* ext_004911B0(void* self, void* arg0);
+extern void ext_004920A0(void* self, uint32_t arg);
+extern void ext_0048B4C0(void* self);
+extern void ext_006A5C5C(uint32_t ptr);
+
+// @name Unknown::rebuildEntries_00492210
+// @class Unknown
+// @summary Clears the 124-byte element vector at +0x18, reserves capacity from the source vector at (+0x60)+0x08, and populates entries for active items.
+// @field Unknown +0x18 uint8_t[16] vec_0x18
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x44 uint32_t field_0x44
+// @field Unknown +0x48 uint8_t field_0x48
+// @field Unknown +0x50 double field_0x50
+// @field Unknown +0x60 uint32_t field_0x60
+void* fn_00492210(void* self) {
+    using NoInfoFn = void (*)();
+    auto invalid_param = [] {
+        reinterpret_cast<NoInfoFn>(static_cast<uintptr_t>(mem_00925134))();
+    };
+
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    uint8_t* vec = obj + 0x18;
+    const uint8_t* srcVec =
+        reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(lift_field<const uint32_t>(self, 0x60))) + 0x08;
+
+    lift_field<uint8_t>(self, 0x48) = 1;
+
+    uint32_t vecEnd = lift_field<uint32_t>(vec, 0x08);
+    if (lift_field<uint32_t>(vec, 0x04) > vecEnd) {
+        invalid_param();
+    }
+    uint32_t vecBegin = lift_field<uint32_t>(vec, 0x04);
+    if (vecBegin > lift_field<uint32_t>(vec, 0x08)) {
+        invalid_param();
+    }
+
+    uint32_t pair[2] = {0, 0};
+    ext_00491910(
+        vec,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)),
+        vecBegin,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)),
+        vecEnd,
+        0);
+
+    uint32_t srcBegin = lift_field<const uint32_t>(srcVec, 0x04);
+    uint32_t count = 0;
+    if (srcBegin != 0) {
+        count = static_cast<uint32_t>(
+            static_cast<int32_t>(lift_field<const uint32_t>(srcVec, 0x08) - srcBegin) >> 2);
+    }
+    ext_00491B60(vec, count);
+
+    uint32_t cur = lift_field<const uint32_t>(srcVec, 0x04);
+    if (cur > lift_field<const uint32_t>(srcVec, 0x08)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uint32_t end = lift_field<const uint32_t>(srcVec, 0x08);
+        if (lift_field<const uint32_t>(srcVec, 0x04) > end) {
+            invalid_param();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= lift_field<const uint32_t>(srcVec, 0x08)) {
+            invalid_param();
+        }
+
+        uint32_t elemPtr = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(cur));
+        if (lift_field<const uint8_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(elemPtr)), 0x03) == 0) {
+            if (cur >= lift_field<const uint32_t>(srcVec, 0x08)) {
+                invalid_param();
+            }
+            uint32_t elem = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(cur));
+            uint8_t tmp[0x7C];
+            void* entry = ext_004911B0(tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(elem)));
+            ext_004920A0(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry)));
+            ext_0048B4C0(tmp + 0x18);
+            uint32_t strPtr = lift_field<uint32_t>(tmp, 0x0C);
+            if (strPtr != 0) {
+                ext_006A5C5C(strPtr);
+            }
+        }
+
+        if (cur >= lift_field<const uint32_t>(srcVec, 0x08)) {
+            invalid_param();
+        }
+        cur += 4;
+    }
+
+    lift_field<double>(self, 0x50) = 1.0;
+    lift_field<uint32_t>(self, 0x44) = 0;
+    lift_field<uint32_t>(self, 0x40) = 0;
+    return self;
+}
+} // namespace lift_00492210
