@@ -10617,3 +10617,382 @@ bool __thiscall fn_00561CE0(void* self, void* objArg, float* outMatrix, const ch
     return true;
 }
 } // namespace lift_00561CE0
+
+// [0x00562580]
+namespace lift_00562580 {
+// @name Unknown::applyNodeTransformRecursive_00562580
+// @class Unknown
+// @summary Samples and applies position/rotation transforms for a named node and recursively processes its child nodes.
+// @field Unknown +0x5c uint8_t[1] unitScaler_0x5c
+// @field Unknown +0x70 uint8_t flag_0x70
+// @field Unknown +0xc8 uint8_t flag_0xc8
+// @field Unknown +0xcc uint32_t field_0xcc
+// @field Unknown +0x190 void* parentObj_0x190
+// @field Unknown +0x414 void* altLookupTable_0x414
+// @field Unknown +0x418 void* lookupTable_0x418
+// @field Unknown +0x420 uint32_t frameIndex_0x420
+// @field Unknown +0x474 uint32_t* timestampPtr_0x474
+
+    void* __thiscall ext_0055DD40(void* self, void* out, void* obj);
+    void* __thiscall ext_005A0F70(void* self, const void* key);
+    void* __thiscall ext_006DC480(void* self);
+    void* __thiscall ext_006C9360(void* self);
+    void __stdcall ext_0055E1A0(void* obj, int32_t val1, int32_t val2);
+    void __thiscall ext_005614E0(void* self, float* outAngles, void* arg1, void* arg2, uint32_t timeLo, uint32_t timeHi);
+    void __thiscall ext_0067E410(void* self, int32_t orderBits, const float* angles);
+    void* __thiscall ext_006C9370(void* self, uint32_t timeLo, uint32_t timeHi, int32_t flag);
+    void* __thiscall ext_006C9390(void* self, uint32_t timeLo, uint32_t timeHi, int32_t flag);
+    void* __thiscall ext_006C93B0(void* self, uint32_t timeLo, uint32_t timeHi, int32_t flag);
+    float __thiscall ext_006CD350(void* self);
+    void* __thiscall ext_006C3450(void* self, int32_t idx);
+    void* __thiscall ext_006C3470(void* self, int32_t idx);
+    void* __thiscall ext_006D23F0(void* self, uint32_t index);
+    float* __thiscall ext_00554EB0(void* self, float* out, float x, float y, float z);
+    void __thiscall ext_004803F0(void* self);
+    bool __thiscall ext_00561CE0(void* self, void* objArg, float* outMatrix, const char* stopName);
+    void __thiscall ext_0067E820(void* self, const void* rhs);
+    void __thiscall ext_0067E650(void* self, float a);
+    void __thiscall ext_0067E990(void* self, const void* rhs);
+    int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+    void* __thiscall ext_006C28D0(void* self, int32_t index);
+    void* __thiscall ext_0055DC60(void* self, void* out, void* obj);
+
+    extern uint32_t mem_00924FF0;
+    extern uint32_t mem_00924FF4;
+    extern float mem_00957754;
+
+static inline void* call_vfunc_0c(void* obj, uint32_t arg) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    using Fn = void* (__thiscall*)(void*, uint32_t);
+    return reinterpret_cast<Fn>(vtbl[0x0c / 4])(obj, arg);
+}
+
+static inline bool call_vfunc_70(void* obj) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    using Fn = bool (__thiscall*)(void*);
+    return reinterpret_cast<Fn>(vtbl[0x70 / 4])(obj);
+}
+
+static inline const char* msvc_string_c_str(void* str) {
+    using Fn = const char* (__thiscall*)(void*);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FF0))(str);
+}
+
+static inline void msvc_string_dtor(void* str) {
+    using Fn = void (__thiscall*)(void*);
+    reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00924FF4))(str);
+}
+
+void __thiscall fn_00562580(void* self, void* arg0, void* arg1, uint32_t arg2) {
+    (void)arg2;
+    uint8_t str1[0x1c];
+    ext_0055DD40(self, str1, arg0);
+
+    void* targetObj = ext_005A0F70(lift_field<void*>(self, 0x418), str1);
+    if (targetObj != nullptr) {
+        void* entry = ext_006DC480(arg1);
+        void* sub = ext_006C9360(entry);
+        lift_field<uint8_t>(sub, 0x08) = 1;
+        ext_0055E1A0(entry, 8, 2);
+
+        float rotAngles[3] = {0.0f, 0.0f, 0.0f};
+        uint32_t* timePtr = lift_field<uint32_t*>(self, 0x474);
+        ext_005614E0(self, rotAngles, arg1, entry, timePtr[0], timePtr[1]);
+
+        void* targetPlus4 = static_cast<uint8_t*>(targetObj) + 4;
+        uint32_t frameIdx = lift_field<uint32_t>(self, 0x420);
+        void* mat = call_vfunc_0c(targetPlus4, frameIdx);
+        ext_0067E410(mat, 0, rotAngles);
+
+        timePtr = lift_field<uint32_t*>(self, 0x474);
+        float posX = ext_006CD350(ext_006C9370(entry, timePtr[0], timePtr[1], 0));
+        timePtr = lift_field<uint32_t*>(self, 0x474);
+        float posY = ext_006CD350(ext_006C9390(entry, timePtr[0], timePtr[1], 0));
+        timePtr = lift_field<uint32_t*>(self, 0x474);
+        float posZ = ext_006CD350(ext_006C93B0(entry, timePtr[0], timePtr[1], 0));
+
+        void* table1 = ext_006C3450(arg1, 0);
+        posX += static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(table1, 0)));
+        posY += static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(table1, 1)));
+        posZ += static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(table1, 2)));
+
+        void* table2 = ext_006C3470(arg1, 0);
+        posX += static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(table2, 0)));
+        posY += static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(table2, 1)));
+        posZ += static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(table2, 2)));
+
+        float scaledPos[3];
+        float* sp = ext_00554EB0(static_cast<uint8_t*>(self) + 0x5c, scaledPos, posX, posY, posZ);
+        float* mat2 = static_cast<float*>(call_vfunc_0c(targetPlus4, lift_field<uint32_t>(self, 0x420)));
+        mat2[0x30 / 4] = sp[0];
+        mat2[0x34 / 4] = sp[1];
+        mat2[0x38 / 4] = sp[2];
+        mat2[0x3c / 4] = 1.0f;
+
+        if (lift_field<uint8_t>(self, 0xc8) != 0 && call_vfunc_70(arg0)) {
+            float tempMat[16];
+            ext_004803F0(tempMat);
+            ext_00561CE0(self, arg1, tempMat, nullptr);
+            void* mat3 = call_vfunc_0c(targetPlus4, lift_field<uint32_t>(self, 0x420));
+            ext_0067E820(mat3, tempMat);
+        }
+
+        if (lift_field<void*>(targetObj, 0x190) != nullptr && lift_field<void*>(arg0, 0x190) != nullptr) {
+            uint8_t str2[0x1c];
+            ext_0055DD40(self, str2, arg0);
+            if (ext_005A0F70(lift_field<void*>(self, 0x418), str2) == nullptr) {
+                float tempMat[16];
+                ext_004803F0(tempMat);
+                uint8_t str3[0x1c];
+                ext_0055DD40(self, str3, lift_field<void*>(targetObj, 0x190));
+                const char* stopName = msvc_string_c_str(str3);
+                ext_00561CE0(self, arg1, tempMat, stopName);
+                void* mat4 = call_vfunc_0c(targetPlus4, lift_field<uint32_t>(self, 0x420));
+                ext_0067E820(mat4, tempMat);
+                msvc_string_dtor(str3);
+            }
+            msvc_string_dtor(str2);
+        }
+
+        if (call_vfunc_70(targetObj)) {
+            if (lift_field<uint8_t>(self, 0x70) == 0) {
+                float tempMat[16];
+                ext_004803F0(tempMat);
+                ext_0067E650(tempMat, mem_00957754);
+                void* mat5 = call_vfunc_0c(targetPlus4, lift_field<uint32_t>(self, 0x420));
+                ext_0067E990(mat5, tempMat);
+            }
+            if (lift_field<uint32_t>(self, 0xcc) == 0) {
+                uint8_t* obj418 = lift_field<uint8_t*>(self, 0x418);
+                void* srcMat = call_vfunc_0c(obj418 + 8, lift_field<uint32_t>(self, 0x420));
+                void* mat6 = call_vfunc_0c(targetPlus4, lift_field<uint32_t>(self, 0x420));
+                ext_0067E990(mat6, srcMat);
+            }
+        }
+    }
+
+    int32_t childCount = ext_006C2860(arg1, 0);
+    for (int32_t i = 0; i < childCount; ++i) {
+        void* child = ext_006C28D0(arg1, i);
+        uint8_t str4[0x1c];
+        ext_0055DC60(self, str4, child);
+        void* nextTarget = ext_005A0F70(lift_field<void*>(self, 0x414), str4);
+        if (nextTarget != nullptr) {
+            fn_00562580(self, nextTarget, child, 0);
+        }
+        msvc_string_dtor(str4);
+    }
+
+    msvc_string_dtor(str1);
+}
+} // namespace lift_00562580
+
+// [0x00561F20]
+namespace lift_00561F20 {
+// @name Unknown::buildHierarchyNode_00561F20
+// @class Unknown
+// @summary Recursively builds and configures a hierarchy node and its children from a source object, sampling transforms and applying parent/unit-axis alignments.
+// @field Unknown +0x5c uint8_t[1] unitScaleContext
+// @field Unknown +0x70 uint8_t skipHalfPiRotation
+// @field Unknown +0xc8 uint8_t applyTransformChain
+// @field Unknown +0xcc int32_t skipParent418Multiply
+// @field Unknown +0x414 void* ownerContext
+// @field Unknown +0x418 void* parentTransformSource
+// @field Unknown +0x420 uint32_t transformSlotIndex
+// @field Unknown +0x474 uint32_t* timestampPair
+
+
+static inline void* ptr_at(void* base, size_t off) {
+    return static_cast<uint8_t*>(base) + off;
+}
+
+    int32_t __thiscall ext_006DC480(void* self);
+    void* __thiscall ext_0055DC60(void* self, void* out, void* obj);
+    void* __thiscall ext_005A35D0(void* self, void* child);
+    int64_t __thiscall ext_006DA370(void* self, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f);
+    void __stdcall ext_0055E1A0(void* obj, void* entry, int32_t val1, int32_t val2);
+    void* __thiscall ext_006C9370(void* self, uint32_t t0, uint32_t t1, int32_t z);
+    void* __thiscall ext_006C9390(void* self, uint32_t t0, uint32_t t1, int32_t z);
+    void* __thiscall ext_006C93B0(void* self, uint32_t t0, uint32_t t1, int32_t z);
+    float __thiscall ext_006CD350(void* self);
+    void* __fastcall ext_006C3500(void* self, int edx_unused, int32_t idx);
+    double* __thiscall ext_006D23F0(void* self, uint32_t index);
+    float* __thiscall ext_00553340(void* self, float* out, float x, float y, float z);
+    void* __fastcall ext_006C3590(void* self, int edx_unused, int32_t idx);
+    void __thiscall ext_005614E0(void* self, float* outEuler, void* arg2, void* entry, uint32_t t0, uint32_t t1);
+    float* __thiscall ext_00554EB0(void* self, float* out, float x, float y, float z);
+    void __thiscall ext_0067E410(void* self, int32_t order_bits, const float* angles);
+    void __thiscall ext_004803F0(void* self);
+    bool __thiscall ext_00561CE0(void* self, void* objArg, float* outMatrix, const char* stopName);
+    void __thiscall ext_0067E820(void* self, const void* rhs);
+    void __thiscall ext_0067E650(void* self, float a);
+    void __thiscall ext_0067E990(void* self, const void* rhs);
+    int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+    void* __thiscall ext_006C28D0(void* self, int32_t idx);
+    void* __thiscall ext_005551E0(void* self, uint32_t mode);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    void* __thiscall ext_005EEEF0(void* self);
+    void __thiscall ext_005EE9A0(void* self, void* child);
+    void* __thiscall ext_00556840(void* self, void* unusedArg, float* src, int mode);
+
+    extern uint32_t mem_00957754;
+    extern uint32_t mem_00924FEC;
+    extern uint32_t mem_00924FF4;
+
+bool __thiscall fn_00561F20(void* self, void* arg1, void* arg2) {
+    if (!arg1) {
+        return false;
+    }
+
+    void* entry = reinterpret_cast<void*>(ext_006DC480(arg2));
+
+    uint8_t name_str[32]{};
+    ext_0055DC60(self, name_str, arg2);
+
+    auto vtbl_arg1 = *reinterpret_cast<uintptr_t**>(arg1);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl_arg1[0x5c / 4])(arg1, name_str);
+
+    auto is_root_or_attached = [&]() -> bool {
+        auto v = *reinterpret_cast<uintptr_t**>(arg1);
+        return reinterpret_cast<bool(__thiscall*)(void*)>(v[0x70 / 4])(arg1);
+    };
+
+    if (!is_root_or_attached()) {
+        ext_005A35D0(lift_field<void*>(self, 0x414), arg1);
+    }
+
+    float euler[3] = { 0.0f, 0.0f, 0.0f };
+    ext_006DA370(lift_field<void*>(self, 0x474), 0, 0, 0, 0, 0, 0);
+    ext_0055E1A0(self, entry, 8, 8);
+
+    uint32_t* ts = lift_field<uint32_t*>(self, 0x474);
+    float pos[3];
+    pos[0] = ext_006CD350(ext_006C9370(entry, ts[0], ts[1], 0));
+    pos[1] = ext_006CD350(ext_006C9390(entry, ts[0], ts[1], 0));
+    pos[2] = ext_006CD350(ext_006C93B0(entry, ts[0], ts[1], 0));
+
+    float scratch_vec[3]{};
+    if (lift_field<int32_t>(self, 0x4b8) >= 6) {
+        void* s0 = ext_006C3500(arg2, 0, 0);
+        float d0 = static_cast<float>(*ext_006D23F0(s0, 0));
+        float d1 = static_cast<float>(*ext_006D23F0(s0, 1));
+        float d2 = static_cast<float>(*ext_006D23F0(s0, 2));
+        float* r0 = ext_00553340(ptr_at(self, 0x5c), scratch_vec, d0, d1, d2);
+        lift_field<float>(arg1, 0x210) = r0[0];
+        lift_field<float>(arg1, 0x214) = r0[1];
+        lift_field<float>(arg1, 0x218) = r0[2];
+
+        void* s1 = ext_006C3590(arg2, 0, 0);
+        float e0 = static_cast<float>(*ext_006D23F0(s1, 0));
+        float e1 = static_cast<float>(*ext_006D23F0(s1, 1));
+        float e2 = static_cast<float>(*ext_006D23F0(s1, 2));
+        float* r1 = ext_00553340(ptr_at(self, 0x5c), scratch_vec, e0, e1, e2);
+        lift_field<float>(arg1, 0x21c) = r1[0];
+        lift_field<float>(arg1, 0x220) = r1[1];
+        lift_field<float>(arg1, 0x224) = r1[2];
+    }
+
+    ts = lift_field<uint32_t*>(self, 0x474);
+    ext_005614E0(self, euler, arg2, entry, ts[0], ts[1]);
+
+    float* scaled_pos = ext_00554EB0(ptr_at(self, 0x5c), scratch_vec, pos[0], pos[1], pos[2]);
+    pos[0] = scaled_pos[0];
+    pos[1] = scaled_pos[1];
+    pos[2] = scaled_pos[2];
+
+    void* sub4 = ptr_at(arg1, 4);
+    auto get_sub4_vtbl = [&]() -> uintptr_t* {
+        return *reinterpret_cast<uintptr_t**>(sub4);
+    };
+
+    reinterpret_cast<void(__thiscall*)(void*, int32_t)>(get_sub4_vtbl()[0x04 / 4])(sub4, 2);
+
+    uint32_t slot_idx = lift_field<uint32_t>(self, 0x420);
+    float* mat = reinterpret_cast<float*(__thiscall*)(void*, uint32_t)>(get_sub4_vtbl()[0x0c / 4])(sub4, slot_idx);
+    mat[12] = pos[0];
+    mat[13] = pos[1];
+    mat[14] = pos[2];
+    mat[15] = 1.0f;
+
+    void* mat_euler = reinterpret_cast<void*(__thiscall*)(void*, uint32_t)>(get_sub4_vtbl()[0x0c / 4])(sub4, lift_field<uint32_t>(self, 0x420));
+    ext_0067E410(mat_euler, 0, euler);
+
+    float m1[16]{};
+    if (lift_field<uint8_t>(self, 0xc8) != 0 && is_root_or_attached()) {
+        ext_004803F0(m1);
+        ext_00561CE0(self, arg2, m1, nullptr);
+        void* m_dst = reinterpret_cast<void*(__thiscall*)(void*, uint32_t)>(get_sub4_vtbl()[0x0c / 4])(sub4, lift_field<uint32_t>(self, 0x420));
+        ext_0067E820(m_dst, m1);
+    }
+
+    float m2[16]{};
+    if (is_root_or_attached()) {
+        if (lift_field<uint8_t>(self, 0x70) == 0) {
+            ext_004803F0(m2);
+            float pi_half = *reinterpret_cast<const float*>(&mem_00957754);
+            ext_0067E650(m2, pi_half);
+            void* m_dst = reinterpret_cast<void*(__thiscall*)(void*, uint32_t)>(get_sub4_vtbl()[0x0c / 4])(sub4, lift_field<uint32_t>(self, 0x420));
+            ext_0067E990(m_dst, m2);
+        }
+        if (lift_field<int32_t>(self, 0xcc) == 0 && lift_field<void*>(self, 0x418) != nullptr) {
+            void* obj418 = lift_field<void*>(self, 0x418);
+            void* sub8 = ptr_at(obj418, 8);
+            auto sub8_vtbl = *reinterpret_cast<uintptr_t**>(sub8);
+            void* src_m = reinterpret_cast<void*(__thiscall*)(void*, uint32_t)>(sub8_vtbl[0x0c / 4])(sub8, lift_field<uint32_t>(self, 0x420));
+            void* m_dst = reinterpret_cast<void*(__thiscall*)(void*, uint32_t)>(get_sub4_vtbl()[0x0c / 4])(sub4, lift_field<uint32_t>(self, 0x420));
+            ext_0067E990(m_dst, src_m);
+        }
+    }
+
+    int32_t count = ext_006C2860(arg2, 0);
+    for (int32_t i = 0; i < count; ++i) {
+        void* child_src = ext_006C28D0(arg2, i);
+        int32_t child_count = ext_006C2860(child_src, 0);
+        void* child_node = nullptr;
+        if (child_count != 0) {
+            child_node = ext_005551E0(self, 1);
+        } else {
+            child_node = ext_006A5C62(0x2f8);
+            if (child_node) {
+                ext_005EEEF0(child_node);
+                lift_field<uint32_t>(child_node, 0x00) = 0x00958674;
+                lift_field<uint32_t>(child_node, 0x04) = 0x0095862c;
+                lift_field<uint32_t>(child_node, 0x08) = 0x009585ec;
+                lift_field<uint32_t>(child_node, 0x0c) = 0x0095859c;
+                lift_field<uint32_t>(child_node, 0x150) = 0x00958584;
+                lift_field<uint32_t>(child_node, 0x154) = 0x0095857c;
+            }
+            lift_field<uint8_t>(child_node, 0x148) = 0;
+        }
+
+        lift_field<void*>(child_node, 0x18c) = lift_field<void*>(self, 0x414);
+        ext_005EE9A0(arg1, child_node);
+
+        if (!fn_00561F20(self, child_node, child_src)) {
+            reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(name_str);
+            return false;
+        }
+
+        if (ext_006C2860(arg2, 0) > 0 &&
+            reinterpret_cast<bool(__thiscall*)(void*)>(mem_00924FEC)(ptr_at(arg1, 0x1b4))) {
+            void* child_sub4 = ptr_at(child_node, 4);
+            auto child_sub4_vtbl = *reinterpret_cast<uintptr_t**>(child_sub4);
+            void* child_m = reinterpret_cast<void*(__thiscall*)(void*, uint32_t)>(child_sub4_vtbl[0x0c / 4])(child_sub4, lift_field<uint32_t>(self, 0x420));
+            std::memcpy(m1, child_m, 16 * sizeof(float));
+
+            reinterpret_cast<void(__thiscall*)(void*, void*, int32_t, uint32_t)>(get_sub4_vtbl()[0x10 / 4])(
+                sub4, m2, 0, lift_field<uint32_t>(self, 0x420));
+            ext_0067E820(m1, m2);
+
+            float dir[3];
+            dir[0] = m1[12] - m2[12];
+            dir[1] = m1[13] - m2[13];
+            dir[2] = m1[14] - m2[14];
+            ext_00556840(self, arg1, dir, 1);
+        }
+    }
+
+    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(name_str);
+    return true;
+}
+} // namespace lift_00561F20
