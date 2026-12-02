@@ -6847,3 +6847,78 @@ void fn_007E97C0(void* pair, float dt, void* outResult) {
     }
 }
 } // namespace lift_007E97C0
+
+// [0x007ED6A0]
+namespace lift_007ED6A0 {
+uint32_t ext_007C7000(uint32_t body);
+uint32_t ext_007C6FA0(const void* body);
+float ext_007CB970(void* shape);
+float ext_007CAFC0(void* shape);
+uint32_t ext_007C6F70(uint32_t body);
+uint32_t ext_007CA8D0(uint32_t shape);
+int32_t ext_007F88F0(uint32_t extentsA,
+                     uint32_t transformA,
+                     uint32_t velA,
+                     const float* extentsB,
+                     uint32_t transformB,
+                     uint32_t velB,
+                     float dt,
+                     float* outTime,
+                     void* outExtra);
+
+extern const double mem_0092C510; // 2.0
+extern const double mem_0092A270; // 1.0
+
+// @name testSweptBoxCylinderIntersection
+// @summary Performs a swept OBB-vs-OBB intersection test for a body pair by approximating the second shape as an OBB and stores the contact time in the result struct.
+// @field CollisionPair +0x00 uint32_t bodyA
+// @field CollisionPair +0x04 uint32_t bodyB
+// @field SweptResult +0x00 void* pair
+// @field SweptResult +0x04 float contactTime
+void fn_007ED6A0(void* pair, float dt, void* outResult) {
+    lift_field<float>(outResult, 0x04) = dt;
+    lift_field<void*>(outResult, 0x00) = pair;
+
+    uint32_t bodyA = lift_field<uint32_t>(pair, 0x00);
+    uint32_t shapeA = ext_007C7000(bodyA);
+
+    uint32_t bodyB = lift_field<uint32_t>(pair, 0x04);
+    uint32_t shapeB = ext_007C7000(bodyB);
+
+    uint32_t velA = ext_007C6FA0(reinterpret_cast<const void*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(pair, 0x00))));
+    uint32_t velB = ext_007C6FA0(reinterpret_cast<const void*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(pair, 0x04))));
+
+    float radiusB = ext_007CB970(reinterpret_cast<void*>(static_cast<uintptr_t>(shapeB)));
+    float halfHeightB = ext_007CAFC0(reinterpret_cast<void*>(static_cast<uintptr_t>(shapeB)));
+
+    float sqrt2 = static_cast<float>(std::sqrt(mem_0092C510));
+    float scaledRadius = static_cast<float>(
+        (mem_0092C510 / (static_cast<double>(sqrt2) + mem_0092A270)) * static_cast<double>(radiusB));
+
+    uint32_t transformA = ext_007C6F70(lift_field<uint32_t>(pair, 0x00));
+    uint32_t transformB = ext_007C6F70(lift_field<uint32_t>(pair, 0x04));
+    uint32_t extentsA = ext_007CA8D0(shapeA);
+
+    float extentsB[3] = {scaledRadius, scaledRadius, halfHeightB};
+    float outTime = 0.0f;
+    float outExtra[3] = {0.0f, 0.0f, 0.0f};
+
+    int32_t hit = ext_007F88F0(extentsA,
+                               transformA,
+                               velA,
+                               extentsB,
+                               transformB,
+                               velB,
+                               dt,
+                               &outTime,
+                               outExtra);
+
+    if (hit != 0) {
+        lift_field<float>(outResult, 0x04) = outTime;
+    } else {
+        lift_field<float>(outResult, 0x04) = dt;
+    }
+}
+} // namespace lift_007ED6A0

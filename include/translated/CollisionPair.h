@@ -9,9 +9,11 @@
 namespace lifted_layout {
 struct CollisionPair_Fields {
     // +0x0   void*                    body0  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 bodyA  (evidence: 0x007ED6A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    bodyA  (evidence: 0x007E5D10, 0x007E7A20, 0x007E8530, 0x007FE040) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    objA  (evidence: 0x007E3DB0, 0x007F6420) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    body1  (evidence: 0x007FAF80) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 bodyB  (evidence: 0x007ED6A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    bodyB  (evidence: 0x007E5D10, 0x007E7A20, 0x007E8530, 0x007FE040) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    objB  (evidence: 0x007E3DB0, 0x007F6420) // CONFLICT: multiple definitions at +0x4
     // +0xC   void*                    field_0x0C  (evidence: 0x007F6420)
