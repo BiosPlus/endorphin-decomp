@@ -4,7 +4,7 @@
 // [0x00675D30] Properties::PropertyManager::vfunc_7 (37 bytes)
 namespace lift_00675D30 {
 // Known callee 0x006616C0: Unknown::ForwardToSubobject7 (Forwards a call to virtual slot 7 of the object stored at +0x00, passing the address of this+0x04 as the single argument.)
-extern void ext_006616C0(void* self);
+extern void ext_006616C0(void* self); // ForwardToSubobject7
 
 // @name Properties::PropertyManager::vfunc_7
 // @class Properties::PropertyManager
@@ -63,7 +63,7 @@ namespace lift_00676380 {
 // @field Properties::PropertyManager +0x40 uint32_t field_0x40
 
 
-extern void (__cdecl* mem_00925134)();
+extern void (__cdecl* mem_00925134)(); // "P{b"
 extern void* (__thiscall* ext_004EF2B0)(void* self, void* out);
 extern void* (__thiscall* ext_006616C0)(void* self);
 extern void (__thiscall* ext_00493D90)(void* self);
@@ -376,10 +376,10 @@ void __thiscall fn_00675680(void* self, void* arg0, void* arg1) {
 
 // [0x006776C0]
 namespace lift_006776C0 {
-extern void __thiscall ext_006720C0(void* self, uint32_t arg);
-extern void* __cdecl ext_00665870(void);
-extern void __thiscall ext_00666120(void* self);
-extern void __thiscall ext_00677460(void* self);
+extern void __thiscall ext_006720C0(void* self, uint32_t arg); // call_call_initStaticObjectTable
+extern void* __cdecl ext_00665870(void); // getGlobal_00B59420
+extern void __thiscall ext_00666120(void* self); // clearAndDestroyObject
+extern void __thiscall ext_00677460(void* self); // Properties::PropertyManager::rebuildDialogTree_00677460
 
 // @name Properties::PropertyManager::vfunc_5
 // @class Properties::PropertyManager
@@ -428,7 +428,7 @@ struct Pair_004ECB40 {
 void __thiscall ext_00677460(void* self);
 Pair_004ECB40* __thiscall ext_004ECB40(const void* self, Pair_004ECB40* out);
 void* __thiscall ext_0041CF50(void* self, void* other);
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 extern void* mem_00B599BC;
 
 void __thiscall fn_00677750(void* self, uint32_t eventId) {

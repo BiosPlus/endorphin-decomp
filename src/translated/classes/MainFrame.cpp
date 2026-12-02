@@ -1,13 +1,14 @@
 // Translated C++20 unit: src/translated/classes/MainFrame.cpp
 #include "lift_compat.h"
+#include "MainFrame.h"
 #include <cstdint>
 
 // [0x00435FA0]
 namespace lift_00435FA0 {
-extern void ext_00434E30(void);
-extern uint32_t ext_006A5EDE(void);
-extern void __thiscall ext_006A6328(uint32_t self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
-extern void __thiscall ext_006A5CF8(uint32_t self);
+extern void ext_00434E30(void); // callSub00437DC0WithOne
+extern uint32_t ext_006A5EDE(void); // thunk_MFC80_ord_1084
+extern void __thiscall ext_006A6328(uint32_t self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // thunk_MFC80_ord_6305
+extern void __thiscall ext_006A5CF8(uint32_t self); // thunk_MFC80_ord_1964
 
 extern uint32_t mem_0093A08C;
 extern uint32_t mem_0093A080;
@@ -34,15 +35,15 @@ void __thiscall fn_00435FA0(uint32_t self) {
 // [0x004330B0] MainFrame::vfunc_66 (284 bytes)
 namespace lift_004330B0 {
 // Known callee 0x00433080: handleEscapeKey (returns nonzero when the message is an Escape key press and it was handled).
-extern uint32_t ext_00433080(void* self, void* arg0);
+extern uint32_t ext_00433080(void* self, void* arg0); // handleEscapeKey
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (MFC CWnd::FromHandle-style lookup, HWND -> CWnd*).
-extern void* ext_006A5E00(uint32_t hwnd);
+extern void* ext_006A5E00(uint32_t hwnd); // thunk_MFC80_ord_2372
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast.
-extern void* ext_006A6E9E(void* pv, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void* ext_006A6E9E(void* pv, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x006A5DA0: thunk_MFC80_ord_5214 (thiscall, takes msg, returns BOOL-like).
-extern uint32_t ext_006A5DA0(void* self, void* msg);
+extern uint32_t ext_006A5DA0(void* self, void* msg); // thunk_MFC80_ord_5214
 // Known callee 0x006A6520: thunk_MFC80_ord_5205 (thiscall, takes msg, returns the forwarded result).
-extern uint32_t ext_006A6520(void* self, void* msg);
+extern uint32_t ext_006A6520(void* self, void* msg); // thunk_MFC80_ord_5205
 
 // Import slots (IAT) holding the Win32 entry points USER32!GetFocus and USER32!GetKeyState.
 extern uint32_t mem_00925654;
@@ -75,7 +76,7 @@ uint32_t fn_004330B0(void* self, void* msg) {
     void* const focusedWnd = ext_006A5E00(focus);
     void* const dynCast = ext_006A6E9E(focusedWnd, 0, rttiSrc, rttiTarget, 0);
     if (dynCast == nullptr) {
-        if (getFocus() != lift_field<uint32_t>(self, 0xFC)) {
+        if (getFocus() != lift_field<uint32_t>(self, lifted_layout::MainFrame_Fields::kOffset_HWND)) {
             return ext_006A6520(self, msg);
         }
     }
@@ -105,18 +106,18 @@ uint32_t fn_004330B0(void* self, void* msg) {
 
 // [0x004337A0]
 namespace lift_004337A0 {
-extern void ext_006A652C(void* self, void* arg);
-extern void ext_006A61A2(void* self);
-extern void ext_006A6190(void* self, uint32_t hdc);
-extern void ext_006A5FFE(void* self, uint32_t obj);
-extern uint32_t ext_006A6196(uint32_t dc, uint32_t obj);
-extern void* ext_006A611E(uint32_t size);
-extern void ext_006A6118(void* p);
-extern uint32_t ext_0042FFE0(void* self, void* a, uint32_t b, void* c);
-extern void ext_00529190(void* self, uint32_t hdc, uint32_t flags, uint32_t one);
-extern void ext_006A5FF2(void* self, uint32_t obj);
-extern void ext_006A619C(void* self);
-extern void ext_006A6526(void* self);
+extern void ext_006A652C(void* self, void* arg); // thunk_MFC80_ord_567
+extern void ext_006A61A2(void* self); // thunk_MFC80_ord_347
+extern void ext_006A6190(void* self, uint32_t hdc); // thunk_MFC80_ord_1279
+extern void ext_006A5FFE(void* self, uint32_t obj); // thunk_MFC80_ord_1280
+extern uint32_t ext_006A6196(uint32_t dc, uint32_t obj); // thunk_MFC80_ord_5637
+extern void* ext_006A611E(uint32_t size); // thunk_MFC80_ord_265
+extern void ext_006A6118(void* p); // thunk_MFC80_ord_266
+extern uint32_t ext_0042FFE0(void* self, void* a, uint32_t b, void* c); // MainFrame::captureDibFromBitmap_0042FFE0
+extern void ext_00529190(void* self, uint32_t hdc, uint32_t flags, uint32_t one); // writeDibToBmpFile
+extern void ext_006A5FF2(void* self, uint32_t obj); // thunk_MFC80_ord_1934
+extern void ext_006A619C(void* self); // thunk_MFC80_ord_602
+extern void ext_006A6526(void* self); // thunk_MFC80_ord_758
 
 extern uint32_t mem_009240AC; // GDI32!CreateCompatibleDC (import slot)
 extern uint32_t mem_00925690; // USER32!GetWindowRect (import slot)

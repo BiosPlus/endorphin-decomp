@@ -4,7 +4,7 @@
 // [0x005323C0] HasRelativeToBufferTMPtr::vfunc_12 (57 bytes)
 namespace lift_005323C0 {
 // Known callee 0x00661B50: sub_00661B50 (Dereferences an iterator-like wrapper to access a 64-byte element or invoke a virtual getter at index)
-extern uint32_t __thiscall ext_00661B50(void* this_ptr, uint32_t index);
+extern uint32_t __thiscall ext_00661B50(void* this_ptr, uint32_t index); // getElementOrVirtualAtIndex
 extern uint32_t mem_00AEE8A8;
 
 // @name HasRelativeToBufferTMPtr::vfunc_12
@@ -31,10 +31,10 @@ void fn_005323C0(void* self, void* other) {
 // [0x00532320] HasRelativeToBufferTMPtr::vfunc_13 (85 bytes)
 namespace lift_00532320 {
 // Known callee 0x00661B50: sub_00661B50 (Dereferences an iterator-like wrapper to access a 64-byte element or invoke a virtual getter at index)
-extern char* ext_00661B50(void* this_ptr, uint32_t index);
+extern char* ext_00661B50(void* this_ptr, uint32_t index); // getElementOrVirtualAtIndex
 extern uint32_t mem_00AEE8A8;
 // Import slot 0x009253D0 holding glTranslatef (called indirectly).
-extern void (*mem_009253D0)(float x, float y, float z);
+extern void (*mem_009253D0)(float x, float y, float z); // 9.04122e-39f
 
 // @name HasRelativeToBufferTMPtr::vfunc_13
 // @class HasRelativeToBufferTMPtr
@@ -67,9 +67,9 @@ namespace lift_00532620 {
 
 extern void* mem_00AEE8A8;
 
-extern uint32_t __thiscall ext_00661B50(void* this_ptr, uint32_t index);
-extern void* __thiscall ext_004875A0(void* this_ptr, void* out_buf, uint32_t arg2);
-extern void __thiscall ext_0067DAD0(void* this_ptr, void* out_mat);
+extern uint32_t __thiscall ext_00661B50(void* this_ptr, uint32_t index); // getElementOrVirtualAtIndex
+extern void* __thiscall ext_004875A0(void* this_ptr, void* out_buf, uint32_t arg2); // Matrix4x4::multiply
+extern void __thiscall ext_0067DAD0(void* this_ptr, void* out_mat); // extractMat3FromMat4
 
 void* __thiscall fn_00532620(void* this_ptr, void* out_mat) {
     float* mat = static_cast<float*>(out_mat);

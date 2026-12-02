@@ -3,35 +3,35 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" int mem_0092BD10;
-extern "C" int mem_0092C6E8;
+extern "C" int mem_0092BD10; // "$aj"
+extern "C" int mem_0092C6E8; // "$aj"
 extern "C" DWORD mem_0092D020;
-extern "C" int mem_0092D778;
-extern "C" int mem_0092DA8C;
-extern "C" int mem_0092BD7C;
-extern "C" void __fastcall ext_006A6166(void* self);
+extern "C" int mem_0092D778; // ".cj"
+extern "C" int mem_0092DA8C; // ",bj"
+extern "C" int mem_0092BD7C; // "Taj"
+extern "C" void __fastcall ext_006A6166(void* self); // thunk_MFC80_ord_1955
 
-extern "C" void __fastcall ext_006A6166(void* self);
+extern "C" void __fastcall ext_006A6166(void* self); // thunk_MFC80_ord_1955
 // @name GetStringConstant_00410350
 // @summary Returns the address of the read-only string constant "$aj".
 extern "C" const char* __cdecl fn_00410350() {
     return reinterpret_cast<const char*>(&mem_0092BD10);
 }
 extern "C" uintptr_t mem_009244D4;
-extern "C" void __fastcall ext_00406940(void* self);
+extern "C" void __fastcall ext_00406940(void* self); // StringVector::assign_00406940
 extern "C" int mem_0092C5AC;
-extern "C" void __fastcall ext_006A5F38(void* self);
+extern "C" void __fastcall ext_006A5F38(void* self); // thunk_MFC80_ord_620
 
-extern "C" void __fastcall ext_006A5F38(void* self);
+extern "C" void __fastcall ext_006A5F38(void* self); // thunk_MFC80_ord_620
 // @name getStringConstantKe
 // @summary Returns the address of the constant string "`KE" stored in .rdata (mem_0092C418).
 extern "C" const char* __cdecl fn_00414240() {
     return "`KE";
 }
 extern "C" int mem_0092C764;
-extern "C" void __fastcall ext_00404650(void* self);
+extern "C" void __fastcall ext_00404650(void* self); // CBaseTabCtrl::~CBaseTabCtrl
 
-extern "C" void __fastcall ext_00404650(void* self);
+extern "C" void __fastcall ext_00404650(void* self); // CBaseTabCtrl::~CBaseTabCtrl
 // @name getStringConstantAj
 // @summary Returns the address of the read-only string constant "$aj" stored in .rdata (mem_0092C6E8).
 extern "C" const char* __cdecl fn_00415580() {
@@ -173,7 +173,7 @@ namespace lift_0041B3B0 {
 
 
 extern uint32_t mem_00ACDB40;
-extern void ext_00430D40(void);
+extern void ext_00430D40(void); // thunk_thunk_MFC80_ord_4544
 
 extern void fn_0041B3B0(void) {
     (void)mem_00ACDB40;

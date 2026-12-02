@@ -99,10 +99,10 @@ void fn_00678570(void* self, void* arg0, void* arg1) {
 
 // [0x006786D0]
 namespace lift_006786D0 {
-extern void ext_006A6E9E(void);
+extern void ext_006A6E9E(void); // thunk_MSVCR80___RTDynamicCast
 void* ext_00664C60(void* out, const void* src);
 void __thiscall ext_00640270(void* self, void* name);
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00924FF4;
 
 // @name CharacterReloader::vfunc_12
@@ -167,12 +167,12 @@ namespace lift_006783A0 {
 // @field CharacterReloader +0x24 void* field_0x24
 // @field CharacterReloader +0x28 uint8_t field_0x28
 
-extern void* __thiscall ext_006405C0(void* self, const char* arg0);
-extern void __thiscall ext_006408C0(void* self, std::string* arg0, void* arg1);
-extern void __thiscall ext_006410D0(void* self, void* ctx);
-extern void __cdecl ext_00663DB0(const char* path);
-extern void __cdecl ext_00663470(const char* path, std::string* content);
-extern void __thiscall ext_0063F750(void* self);
+extern void* __thiscall ext_006405C0(void* self, const char* arg0); // ctor_006405C0
+extern void __thiscall ext_006408C0(void* self, std::string* arg0, void* arg1); // initRecord_ptrDefaultsWord0C
+extern void __thiscall ext_006410D0(void* self, void* ctx); // AdvXMLParser::Document::vfunc_5
+extern void __cdecl ext_00663DB0(const char* path); // ensureParentDirectories
+extern void __cdecl ext_00663470(const char* path, std::string* content); // compressAndEncryptString
+extern void __thiscall ext_0063F750(void* self); // destroyStringsThenBase_0063F750
 
 extern uint32_t mem_00924FE8;
 extern uint32_t mem_00924FF0;

@@ -6,7 +6,7 @@ namespace lift_0063E870 {
 // @name AdvXMLParser::CData::vfunc_3
 // @class AdvXMLParser::CData
 // @summary Auto-lifted identical-shape clone of 0x0063E180 (AdvXMLParser::Text::vfunc_3).
-extern uint32_t ext_004701E0(void* self, uint32_t arg);
+extern uint32_t ext_004701E0(void* self, uint32_t arg); // AnimatableTransform::vfunc_13_off_C
 
 // @field none (this function does not read or write any member of self)
 uint32_t fn_0063E870(void* self, uint32_t arg) {
@@ -45,9 +45,9 @@ namespace lift_00640DE0 {
 // @field AdvXMLParser::Comment +0x24 std::string m_text
 
 
-extern void __thiscall ext_00640CB0(void* ecx);
-extern void __thiscall ext_00640940(void* ecx);
-extern void __thiscall ext_00640930(void* ecx);
+extern void __thiscall ext_00640CB0(void* ecx); // IncrementAndFlushOnce
+extern void __thiscall ext_00640940(void* ecx); // AppendNewlineOnce
+extern void __thiscall ext_00640930(void* ecx); // decrementCounterAndSetFlag
 
 extern uint32_t mem_00924ED0;
 extern uint32_t mem_00924FD8;

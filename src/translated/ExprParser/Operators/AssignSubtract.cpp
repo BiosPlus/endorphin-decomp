@@ -7,13 +7,13 @@ namespace lift_006A0F10 {
 // @class ExprParser::Operators::AssignSubtract
 // @summary Auto-lifted identical-shape clone of 0x006A0E20 (ExprParser::Operators::AssignAdd::vfunc_3).
 // Known callee 0x0041CF00: Unknown::CopyFromSource_0041CF00 (thiscall; copies a (value, object) pair into self from src)
-extern void* ext_0041CF00(void* self, void* src);
+extern void* ext_0041CF00(void* self, void* src); // CopyFromSource_0041CF00
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (thiscall; self-assignment guarded copy, returns self)
-extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Unnamed callee 0x004ECB40 (247 bytes): thiscall, takes an out-pointer and returns a value
-extern void* ext_004ECB40(void* self, void* out);
+extern void* ext_004ECB40(void* self, void* out); // cloneAndQueryHandlePair
 // Known callee 0x00672040: sub_00672040 (auto-lifted clone of 0x0052EF20, CompoundRenderable::vfunc_7)
-extern void ext_00672040(void* self);
+extern void ext_00672040(void* self); // CompoundRenderable::vfunc_7
 
 // Calls virtual slot `offset` (byte offset into the vtable) on obj, passing obj as `this`.
 template <typename R, typename... A>

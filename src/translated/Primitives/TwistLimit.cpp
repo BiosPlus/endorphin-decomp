@@ -53,12 +53,12 @@ void fn_0053BF90(void* self) {
 // [0x0052FC70] Primitives::TwistLimit::vfunc_0 (96 bytes)
 namespace lift_0052FC70 {
 // Callee 0x00537EC0: destructor of the subobject at this+0x44 (thiscall, ecx = this+0x44).
-extern void ext_00537EC0(void* self);
+extern void ext_00537EC0(void* self); // call_thunk_GLU32_gluDeleteQuadric
 // Callee 0x0053A810: base-class destructor, SwingLimit part (thiscall, ecx = this).
-extern void ext_0053A810(void* self);
+extern void ext_0053A810(void* self); // dtor_0053A810
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764).
 // Called with `this` as its single cdecl argument when the delete flag is set.
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name Primitives::TwistLimit::scalar_deleting_dtor
 // @class Primitives::TwistLimit

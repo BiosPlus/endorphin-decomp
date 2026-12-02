@@ -4,7 +4,7 @@
 #include <string>
 
 namespace lift_0059CC60 {
-extern void ext_00480920(uint32_t arg);
+extern void ext_00480920(uint32_t arg); // getStaticMatrix4x4
 
 // @name IdentityNode::vfunc_2_off_4
 // @class IdentityNode
@@ -16,8 +16,8 @@ void fn_0059CC60(uint32_t arg) {
 
 // [0x00620EF0] IdentityNode::vfunc_17_off_C (99 bytes)
 namespace lift_00620EF0 {
-extern void* ext_006A5C62(size_t size);
-extern void* ext_00620EB0(void* self, void* owner);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern void* ext_00620EB0(void* self, void* owner); // IdentityNode::constructWithVtables
 
 // @name IdentityNode::vfunc_17_off_C
 // @class IdentityNode
@@ -199,10 +199,10 @@ void* fn_0059CBD0(void* self) {
 
 // [0x00587880] IdentityNode::vfunc_33 (125 bytes)
 namespace lift_00587880 {
-extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
-extern void ext_0050BE20(void* self);
-extern void ext_00586D00(void* self);
-extern void* mem_00925134;
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last); // eraseInt32Range
+extern void ext_0050BE20(void* self); // Vector_eraseTailChecked
+extern void ext_00586D00(void* self); // markSubtreeFlag
+extern void* mem_00925134; // "P{b"
 extern void* mem_00924EA8;
 
 // @name IdentityNode::vfunc_33
@@ -264,7 +264,7 @@ namespace lift_00586C70 {
 // @field IdentityNode +0x8C uint8_t field_0x8c
 
 extern uint32_t mem_00A9F838;
-extern const char mem_0095A9A4[];
+extern const char mem_0095A9A4[]; // "displayName"
 extern uint32_t mem_00A9F700;
 extern uint32_t mem_00A9F908;
 extern uint32_t mem_00A9FAD4;
@@ -302,11 +302,11 @@ extern int mem_00A9F908;
 extern int mem_00A9FAD4;
 extern int mem_00A9EDAC;
 
-extern uint32_t ext_0063EFE0(uint8_t* self, const char* name);
-extern void ext_004275E0(void* dst, void* obj);
-extern void ext_00427640(void* out, void* slot);
-extern uint32_t ext_0063F530(uint8_t* self, const char* name, uint32_t a, uint32_t b);
-extern void ext_00589D40(uint8_t* self, uint32_t arg);
+extern uint32_t ext_0063EFE0(uint8_t* self, const char* name); // findItemByName
+extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
+extern void ext_00427640(void* out, void* slot); // checkStringEqualsConst
+extern uint32_t ext_0063F530(uint8_t* self, const char* name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
+extern void ext_00589D40(uint8_t* self, uint32_t arg); // Node::addChildrenFromRange_00589D40
 
 static inline const char* rdata_str(int raw) {
     return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(raw)));

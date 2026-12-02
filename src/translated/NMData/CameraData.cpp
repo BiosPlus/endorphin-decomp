@@ -3,16 +3,16 @@
 #include <new>
 #include <string>
 
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_005DCDA0(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_005DCDA0(void* self, void* owner); // CameraData::CameraData
 // Callee 0x005CFD60: classifies the argument; called with the object as thiscall `this` (ecx) and the argument on the stack.
-extern "C" uint32_t __thiscall ext_005CFD60(void* self, uint32_t arg);
+extern "C" uint32_t __thiscall ext_005CFD60(void* self, uint32_t arg); // findNamedEntryIndex
 // Callee 0x0058A3C0: AnimatableTransform::vfunc_57, thiscall with one stack argument.
-extern "C" void* __thiscall ext_0058A3C0(void* self, uint32_t arg);
+extern "C" void* __thiscall ext_0058A3C0(void* self, uint32_t arg); // AnimatableTransform::vfunc_57
 
-extern "C" uint32_t __thiscall ext_005CFD60(void* self, uint32_t arg);
+extern "C" uint32_t __thiscall ext_005CFD60(void* self, uint32_t arg); // findNamedEntryIndex
 // Callee 0x0058A3C0: AnimatableTransform::vfunc_57, thiscall with one stack argument.
-extern "C" void* __thiscall ext_0058A3C0(void* self, uint32_t arg);
+extern "C" void* __thiscall ext_0058A3C0(void* self, uint32_t arg); // AnimatableTransform::vfunc_57
 // @summary Auto-lifted identical-shape clone of 0x004CFC30 (NMData::IncarnationEventData::vfunc_17_off_C).
 void* fn_005DCFB0(void* self) {
     void* mem = ext_006A5C62(0x2C8);
@@ -45,9 +45,9 @@ namespace lift_005CFC20 {
 // @field NMData::CameraData +0x1a8 uint8_t field_0x1a8
 // @field NMData::CameraData +0x1f0 uint8_t field_0x1f0
 
-extern void* __thiscall ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
-extern void __thiscall ext_00661650(void* self, void* arg1);
-extern void __cdecl ext_0046F7D0(void* arg1);
+extern void* __thiscall ext_0058F6B0(void* self, void* arg1, uint32_t arg2); // NMData::AxisDefineSensorData::vfunc_14
+extern void __thiscall ext_00661650(void* self, void* arg1); // call_DispatchSubcallByIndex
+extern void __cdecl ext_0046F7D0(void* arg1); // initAndReturnObject
 
 void* __thiscall fn_005CFC20(void* self, void* arg1, uint32_t arg2) {
     if (arg2 != 0x1b9) {
@@ -68,7 +68,7 @@ void* __thiscall fn_005CFC20(void* self, void* arg1, uint32_t arg2) {
 // [0x005D13B0] NMData::CameraData::vfunc_7_off_C (115 bytes)
 namespace lift_005D13B0 {
 // Known callee 0x005B11D0: sub_005B11D0 (Returns a pointer to the 32-bit element at the given index in an inline array at offset 0x10.)
-extern uint32_t* ext_005B11D0(uintptr_t self, uint32_t index);
+extern uint32_t* ext_005B11D0(uintptr_t self, uint32_t index); // getElementPtr
 // Global guard byte set to 1 while this function runs and cleared to 0 on exit.
 extern uint8_t mem_00B3F200;
 
@@ -102,14 +102,14 @@ void fn_005D13B0(void* self) {
 namespace lift_005DCB00 {
 // Known callee 0x005DC4D0: sub_005DC4D0 (Auto-lifted identical-shape clone of 0x005B4030 (storeValueWithStaticSingleton).)
 // Called cdecl (out, value); the result is consumed from eax.
-extern void* ext_005DC4D0(void* out, uint32_t value);
+extern void* ext_005DC4D0(void* out, uint32_t value); // NMData::CameraData::storeValueWithStaticSingleton
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy ... Returns self.)
 // thiscall: self in ecx, other on the stack.
-extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x005DC4F0: sub_005DC4F0 (Auto-lifted identical-shape clone of 0x005B4030 (storeValueWithStaticSingleton).)
-extern void* ext_005DC4F0(void* out, uint32_t value);
+extern void* ext_005DC4F0(void* out, uint32_t value); // NMData::CameraData::storeValueWithStaticSingleton
 // Known callee 0x0058F030: AnimatableTransform::vfunc_14_off_8 (thiscall, no args).
-extern void ext_0058F030(void* self);
+extern void ext_0058F030(void* self); // AnimatableTransform::vfunc_14_off_8
 
 // Calls vtable slot 0x78 (thiscall: this in ecx, one stack arg) on the object at `obj`.
 static void call_vslot_0x78(void* obj, void* arg) {
@@ -155,14 +155,14 @@ void fn_005DCB00(void* self) {
 namespace lift_005DD190 {
 // Callees (kept as ext_/mem_ references for differential testing against endorphin.exe).
 extern uintptr_t ext_00493E00(void* self);                        // thunk: vtable+0xB4 of first field
-extern void      ext_005DD090(void* self, uintptr_t arg);
+extern void      ext_005DD090(void* self, uintptr_t arg); // initCamera_005DD090
 extern void*     ext_00493E50(void* self, void* p, uintptr_t flags); // scalar deleting dtor thunk
 extern void*     ext_00493E40(void* self, void* p, uintptr_t q);     // vtable-pointer forwarder
 extern void      ext_00528B90(void* self, void* peer);              // setPeerWithBackLink
 extern DWORD     ext_00528BB0(void* self, DWORD a0, DWORD a1);      // forwardVirtual0x2CIfNonNull
 extern uintptr_t ext_00493E70(void* self, void* extra);             // vtable+0x198 forwarder
-extern void      ext_00548190(void* self, void* arg);
-extern uintptr_t ext_00480920(void* self, uintptr_t a, uintptr_t b);
+extern void      ext_00548190(void* self, void* arg); // setFieldA0
+extern uintptr_t ext_00480920(void* self, uintptr_t a, uintptr_t b); // getStaticMatrix4x4
 extern void      ext_005CFE10(void* self, uint32_t arg1);           // set_field_0x1f2
 extern int mem_00B40640;
 
@@ -254,11 +254,11 @@ void* __thiscall fn_005CFE70(void* self, void* out, const void* name) {
 // [0x005DDA40]
 namespace lift_005DDA40 {
 // Known callee 0x005CFC80: ReleaseHandleAt154IfSet (If the dword at this+0x158 is nonzero, passes the dword at this+0x154 to ext_00530730 and then clears this+0x154.)
-extern void ext_005CFC80(void* self);
+extern void ext_005CFC80(void* self); // ReleaseHandleAt154IfSet
 // Known callee 0x005DD020: sub_005DD020 (112B) (thiscall, one argument: pointer to a std::string.)
-extern void ext_005DD020(void* self, const void* str);
+extern void ext_005DD020(void* self, const void* str); // NMData::CameraData::uniqueKeyFromChildList_005DD020
 // Known callee 0x005DD090: sub_005DD090 (245B) (thiscall, one argument: DWORD taken from this+0x158.)
-extern void ext_005DD090(void* self, uint32_t handle);
+extern void ext_005DD090(void* self, uint32_t handle); // initCamera_005DD090
 
 // MSVCP80 std::basic_string<char> IAT slots (bound at load time).
 extern int mem_00924FE0; // basic_string copy constructor
@@ -330,16 +330,16 @@ namespace lift_005D0D30 {
 // @field NMData::CameraData +0x260 uint32_t field_0x260
 
 
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern void __thiscall ext_0058F650(void* self, void* node);
-extern float __thiscall ext_005B11E0(void* self, int32_t index);
-extern void* __stdcall ext_005CFCC0(uint32_t index);
-extern uint32_t __thiscall ext_005CFE50(void* self);
-extern void __thiscall ext_005D0980(void* self, void* node);
-extern void* __thiscall ext_00640110(void* self, uint32_t key);
-extern void* __thiscall ext_006404E0(void* self, uint32_t key);
-extern void __cdecl ext_00640A80(void* node, uint32_t flag);
-extern void __cdecl ext_00640BC0(void* node, float value);
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void __thiscall ext_0058F650(void* self, void* node); // NMData::CollisionModelDataBase::vfunc_22
+extern float __thiscall ext_005B11E0(void* self, int32_t index); // ReadFloatArrayElement
+extern void* __stdcall ext_005CFCC0(uint32_t index); // GetRecordByIndex
+extern uint32_t __thiscall ext_005CFE50(void* self); // ForwardToChildOrReadFlag
+extern void __thiscall ext_005D0980(void* self, void* node); // NMData::CameraData::serialize_005D0980
+extern void* __thiscall ext_00640110(void* self, uint32_t key); // findOrCreateChild_00640110
+extern void* __thiscall ext_006404E0(void* self, uint32_t key); // createChild_006404E0
+extern void __cdecl ext_00640A80(void* node, uint32_t flag); // ResetChildNameFromBool
+extern void __cdecl ext_00640BC0(void* node, float value); // setFloatValue
 
 extern uint32_t mem_00A9ED7C;
 extern uint32_t mem_00A9FA6C;

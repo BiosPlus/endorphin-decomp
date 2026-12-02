@@ -1,13 +1,14 @@
 // Translated C++20 unit: src/translated/classes/InitialVariableValues.cpp
 #include "lift_compat.h"
+#include "InitialVariableValues.h"
 #include <cstdint>
 #include <new>
 #include <string>
 
 // [0x00507450]
 namespace lift_00507450 {
-extern DWORD* ext_00505A10(DWORD* dst, DWORD value);
-extern void ext_00671F30(uint32_t* out);
+extern DWORD* ext_00505A10(DWORD* dst, DWORD value); // InitialVariableValues::StoreValueAndSingleton
+extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 // @name InitialVariableValues::GetPropertyValue
 // @class InitialVariableValues
@@ -25,7 +26,7 @@ uint32_t* __thiscall fn_00507450(void* self, uint32_t* out, uint32_t id) {
 // [0x005272C0] InitialVariableValues::vfunc_25 (76 bytes)
 namespace lift_005272C0 {
 // MSVCR80!_invalid_parameter_noinfo (IAT slot 0x925134)
-extern void mem_00925134(void);
+extern void mem_00925134(void); // "P{b"
 // MSVCP80 std::basic_string<char>::basic_string(const basic_string&) (IAT slot 0x924FE0), thiscall
 extern void* mem_00924FE0(void* self, const void* src);
 
@@ -58,9 +59,9 @@ void* fn_005272C0(void* self, void* out, void* a2, uint32_t index) {
 // [0x00527700] InitialVariableValues::vfunc_22 (49 bytes)
 namespace lift_00527700 {
 // Interpreter::vfunc_22 (thiscall, one stack arg, callee-cleans).
-extern void __thiscall ext_005058B0(void* self, void* a1);
+extern void __thiscall ext_005058B0(void* self, void* a1); // Interpreter::vfunc_22
 // Known callee 0x005275A0: PtrVector::applyToAll (cdecl, 5 stack args).
-extern void* ext_005275A0(void* vec, void* a2, void* a3, void* a4, void* a5);
+extern void* ext_005275A0(void* vec, void* a2, void* a3, void* a4, void* a5); // PtrVector::applyToAll
 extern uint32_t mem_00A9F3B0;
 extern uint32_t mem_00A9F3B4;
 
@@ -150,7 +151,7 @@ void* fn_00527740(void* self, void* a1, void* a2) {
 // [0x00527410] InitialVariableValues::vfunc_24 (209 bytes)
 namespace lift_00527410 {
 // Known callee 0x0066A820: Unknown::appendFormat (printf-style append into the owned char buffer at its current length; grows the buffer and retries when vsnprintf reports truncation.)
-extern void* ext_0066A820(void* self, const char* fmt, ...);
+extern void* ext_0066A820(void* self, const char* fmt, ...); // appendFormat
 
 // Data / import-slot globals.
 extern DWORD mem_00925134;  // MSVCR80!_invalid_parameter_noinfo import slot (bounds-check failure path)
@@ -219,9 +220,9 @@ void fn_00527410(void* self, void* out) {
 
 // [0x005282A0]
 namespace lift_005282A0 {
-extern void __fastcall ext_00507D10(void* self, int edx_unused, uint32_t name);
-extern void* __fastcall ext_0063F530(void* self, int edx_unused, uint32_t key, int a, int b);
-extern void __fastcall ext_00528150(void* self, int edx_unused, uint32_t name, void* out, uint32_t aux, int clear);
+extern void __fastcall ext_00507D10(void* self, int edx_unused, uint32_t name); // Interpreter::vfunc_21
+extern void* __fastcall ext_0063F530(void* self, int edx_unused, uint32_t key, int a, int b); // findNamedEntryValue_0063F530
+extern void __fastcall ext_00528150(void* self, int edx_unused, uint32_t name, void* out, uint32_t aux, int clear); // InitialVariableValues::cloneNamedEntriesInto_00528150
 extern uint32_t mem_00A9F3B4;
 extern uint32_t mem_00A9F3B0;
 
@@ -263,15 +264,15 @@ namespace lift_00527810 {
 // @field InitialVariableValues +0x44 void** field_0x44
 
 
-extern void* ext_00660A50();
-extern void __thiscall ext_00672080(void* self, float value);
-extern void* ext_00435D00(void* os, const char* str);
+extern void* ext_00660A50(); // getSymbolResolver
+extern void __thiscall ext_00672080(void* self, float value); // call_call_initStaticObjectTable
+extern void* ext_00435D00(void* os, const char* str); // ostreamInsertCString
 
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 extern void* mem_00B599BC;
 extern void* mem_00924E90;
 extern void* mem_00924FA0;
-extern const char mem_00953364[];
+extern const char mem_00953364[]; // "Error resolving initialVariableValue "
 extern void* (*mem_00924E94)(void*, void*);
 extern void* (__thiscall *mem_00924E98)(void*, void*);
 
@@ -312,13 +313,13 @@ void __thiscall fn_00527810(void* self) {
         reinterpret_cast<ResolveFn>(resolver_vt[0x14 / 4])(resolver, &resolved, name_ptr);
 
         if (resolved.ptr != nullptr && resolved.ptr != mem_00B599BC) {
-            uint8_t* data_begin = lift_field<uint8_t*>(self, 0x24);
-            uint8_t* data_end = lift_field<uint8_t*>(self, 0x28);
+            uint8_t* data_begin = lift_field<uint8_t*>(self, lifted_layout::InitialVariableValues_Fields::kOffset_taken);
+            uint8_t* data_end = lift_field<uint8_t*>(self, lifted_layout::InitialVariableValues_Fields::kOffset_slot);
             if (!data_begin || (static_cast<int32_t>(data_end - data_begin) / 52) == 0) {
                 mem_00925134();
             }
 
-            void* first_data = lift_field<void*>(self, 0x24);
+            void* first_data = lift_field<void*>(self, lifted_layout::InitialVariableValues_Fields::kOffset_taken);
             uint8_t* dbl_begin = lift_field<uint8_t*>(first_data, 0x8);
             uint8_t* dbl_end = lift_field<uint8_t*>(first_data, 0xc);
             int32_t dbl_count = static_cast<int32_t>(dbl_end - dbl_begin) >> 3;
@@ -374,13 +375,13 @@ void __thiscall fn_00527810(void* self) {
 
 // [0x005283C0]
 namespace lift_005283C0 {
-extern void* __thiscall ext_00514B20(void* self);
-extern void __thiscall ext_005241E0(void* self, uint32_t count);
-extern void __thiscall ext_004A2500(void* self, uint32_t count);
-extern void __thiscall ext_00514E00(void* self, uint32_t mode);
+extern void* __thiscall ext_00514B20(void* self); // ChromosomeHolder::ChromosomeHolder
+extern void __thiscall ext_005241E0(void* self, uint32_t count); // resize104ByteElement
+extern void __thiscall ext_004A2500(void* self, uint32_t count); // setFieldAt0x24
+extern void __thiscall ext_00514E00(void* self, uint32_t mode); // initRandomSamples_00514E00
 
-extern void (*mem_00925134)();
-extern const char mem_009533A4[];
+extern void (*mem_00925134)(); // "P{b"
+extern const char mem_009533A4[]; // "InitialVariableValues"
 extern void (__thiscall *mem_00924FE4)(void* self, const char* str);
 extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
 extern void (__thiscall *mem_00924FF4)(void* self);

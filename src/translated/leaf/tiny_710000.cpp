@@ -1,36 +1,36 @@
 // Translated C++20 unit: src/translated/leaf/tiny_710000.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_007100F0(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
-extern "C" void __fastcall ext_00711220(void* self);
+extern "C" void __fastcall ext_007100F0(void* self); // destroy_007100F0
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern "C" void __fastcall ext_00711220(void* self); // Node::~Node_00711220
 extern "C" int32_t mem_00B5F220;
 extern "C" int32_t mem_00B5F1F0;
 extern "C" int mem_00B5F1E8;
 extern "C" int32_t mem_00AAB8E4;
-extern "C" void __fastcall ext_00712580(void* self);
+extern "C" void __fastcall ext_00712580(void* self); // destructor
 extern "C" int mem_00995FE8;
 extern "C" int mem_00AAC03C;
 extern "C" void __fastcall ext_00714060(void* self);
 extern "C" int32_t mem_00B5FA80;
 extern "C" int32_t mem_00B5FA78;
 extern "C" int mem_00B5FA70;
-extern "C" void __fastcall ext_007152D0(void* self);
-extern "C" void __fastcall ext_00715450(void* self);
-extern "C" void __fastcall ext_00717D60(void* self);
+extern "C" void __fastcall ext_007152D0(void* self); // destroyEmbeddedSubobjects
+extern "C" void __fastcall ext_00715450(void* self); // call_storeGlobalPtr_0x0
+extern "C" void __fastcall ext_00717D60(void* self); // ObjectBase::destructor
 extern "C" int32_t mem_00B5FC88;
 extern "C" int32_t mem_00B5FC98;
 extern "C" int mem_00B5FC90;
-extern "C" void __fastcall ext_0071A1F0(void* self);
-extern "C" void __fastcall ext_0071A970(void* self);
+extern "C" void __fastcall ext_0071A1F0(void* self); // Node::~Node_0071A1F0
+extern "C" void __fastcall ext_0071A970(void* self); // destroyObjectAndNotifyMember
 extern "C" int32_t mem_00B5FE20;
 extern "C" int32_t mem_00B5FE30;
 extern "C" int mem_00B5FE28;
-extern "C" void __fastcall ext_0071DD00(void* self);
-extern "C" void __fastcall ext_0071DDF0(void* self);
-extern "C" void __fastcall ext_0071E510(void* self);
-extern "C" void __fastcall ext_0071F060(void* self);
-extern "C" void __fastcall ext_006D2250(void* self);
+extern "C" void __fastcall ext_0071DD00(void* self); // ResetSubobjectAndFinalize
+extern "C" void __fastcall ext_0071DDF0(void* self); // call_storeGlobalPtr_0x0
+extern "C" void __fastcall ext_0071E510(void* self); // FbxImporter::initSubobjectsAndDelegate_0071E510
+extern "C" void __fastcall ext_0071F060(void* self); // InitZeroAndDelegate
+extern "C" void __fastcall ext_006D2250(void* self); // ResetAndFreeBuffer156
 
 // [0x007100D0] sub_007100D0 (30 bytes)
 // @name scalarDeletingDestructor
@@ -2167,7 +2167,7 @@ namespace lift_0071F060 {
 // @summary Auto-lifted identical-shape clone of 0x006F8AC0 (Unknown::InitZeroAndDelegate).
 // @field Unknown +0x00 uint32_t field_0x00
 
-extern void* ext_006D2160(void* ecx);
+extern void* ext_006D2160(void* ecx); // thunk_ResetAndFreeBuffer156
 
 void* fn_0071F060(void* ecx) {
     *static_cast<uint32_t*>(ecx) = 10053548;

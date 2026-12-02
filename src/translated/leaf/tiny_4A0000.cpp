@@ -5,11 +5,11 @@
 #include <cstring>
 
 extern "C" int32_t mem_00A35B7C;
-extern "C" void __fastcall ext_004E81C0(void* self);
+extern "C" void __fastcall ext_004E81C0(void* self); // ChangePrimarySelectionCommand::thunk_clearAndReset_004E7EC0
 extern "C" int mem_00941484;
-extern "C" void __fastcall ext_0065C660(void* self);
+extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
-extern "C" void __fastcall ext_0065C660(void* self);
+extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 // @name VirtualSlot8Thunk
 // @class VTable
 // @summary Virtual dispatch thunk: loads the object's vtable and tail-calls slot 8 (offset +0x20) with the same this pointer.
@@ -22,10 +22,10 @@ void fn_004AA580(void* self) {
     SlotFn target = reinterpret_cast<SlotFn>(vtable[8]);
     target(self);
 }
-extern "C" void __fastcall ext_00668D80(void* self);
-extern "C" void __fastcall ext_00678110(void* self);
-extern "C" void __fastcall ext_00676C70(void* self);
-extern "C" void __fastcall ext_004E78B0(void* self);
+extern "C" void __fastcall ext_00668D80(void* self); // SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>>::vfunc_0
+extern "C" void __fastcall ext_00678110(void* self); // SubObject
+extern "C" void __fastcall ext_00676C70(void* self); // SubObject
+extern "C" void __fastcall ext_004E78B0(void* self); // ContainerOwner::applyToChildren
 
 // @summary Returns global int32 value from mem_00A35B7C.
 extern "C" int32_t __cdecl fn_004A2490(void) {

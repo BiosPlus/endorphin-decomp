@@ -3,8 +3,8 @@
 
 // [0x006B1910]
 namespace lift_006B1910 {
-extern void* ext_006A5C62(DWORD size);
-extern void* ext_006B4060(void* self, DWORD arg1, DWORD arg2);
+extern void* ext_006A5C62(DWORD size); // thunk_MFC80_ord_762
+extern void* ext_006B4060(void* self, DWORD arg1, DWORD arg2); // GWCDateTimePropertiesFactory::descriptiveName
 extern const DWORD mem_00991A08;
 extern const DWORD mem_00991A0C;
 

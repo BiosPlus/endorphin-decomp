@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/Acclaim2CharacterIO.cpp
 #include "lift_compat.h"
+#include "Acclaim2CharacterIO.h"
 #include <cstdint>
 #include <string>
 
@@ -8,9 +9,9 @@ namespace lift_0056B8C0 {
 // IAT slot 0x00924FC0: MSVCP80 std::operator==(const basic_string<char>&, const char*)
 extern bool (*mem_00924FC0)(const void* lhs, const char* rhs);
 // .rdata float constant 2.0f at 0x00955998
-extern const float mem_00955998;
+extern const float mem_00955998; // 2f
 // .rdata C string literal at 0x009590C0 (compared against the std::string at +0xAC)
-extern const char mem_009590C0[];
+extern const char mem_009590C0[]; // "all"
 
 // @name Acclaim2CharacterIO::vfunc_48
 // @class Acclaim2CharacterIO
@@ -19,7 +20,7 @@ extern const char mem_009590C0[];
 // @field Acclaim2CharacterIO +0x46C float field_0x46c
 int fn_0056B8C0(void* self) {
     const float threshold = mem_00955998;
-    const float value = lift_field<float>(self, 0x46C);
+    const float value = lift_field<float>(self, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_findItemByName);
     // NaN compares false here, matching the original jp (unordered) branch.
     if (!(threshold <= value)) {
         return 0;
@@ -32,9 +33,9 @@ int fn_0056B8C0(void* self) {
 // [0x0056B770] Acclaim2CharacterIO::vfunc_3 (131 bytes)
 namespace lift_0056B770 {
 // Known callee 0x00553720: NMFileIO::vfunc_3 (Forwards the single argument to sub_00552B00 on two embedded sub-objects (+0x5C and +0x16C) and returns it.)
-extern void* ext_00553720(void* self, void* arg);
-extern uint32_t ext_0063F530(void* self, uint32_t value, uint32_t flags, uint32_t flag2);
-extern void* ext_00640390(void* self, uint32_t value, uint32_t flags);
+extern void* ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
+extern uint32_t ext_0063F530(void* self, uint32_t value, uint32_t flags, uint32_t flag2); // findNamedEntryValue_0063F530
+extern void* ext_00640390(void* self, uint32_t value, uint32_t flags); // lookupOrCreateNamedEntry_00640390
 extern uint32_t mem_00A9ECE8;
 
 // @name Acclaim2CharacterIO::vfunc_3
@@ -72,8 +73,8 @@ void __fastcall ext_00421C00(void* self);
 
 extern void* (__thiscall* mem_00924FE4)(void* self, const char* str);
 extern void (__thiscall* mem_00924FF4)(void* self);
-extern void (__cdecl* mem_00925134)();
-extern float mem_00955998;
+extern void (__cdecl* mem_00925134)(); // "P{b"
+extern float mem_00955998; // 2f
 
 // @name Acclaim2CharacterIO::vfunc_14
 // @class Acclaim2CharacterIO
@@ -172,8 +173,8 @@ void __thiscall ext_00673C20(void* self);
 
 extern uintptr_t mem_00924FC0;
 extern uintptr_t mem_00924FDC;
-extern uintptr_t mem_00925134;
-extern float mem_00955998;
+extern uintptr_t mem_00925134; // "P{b"
+extern float mem_00955998; // 2f
 
 // @name Acclaim2CharacterIO::vfunc_13
 // @class Acclaim2CharacterIO
@@ -316,11 +317,11 @@ void __thiscall ext_00673C20(void* self);
 void* __cdecl ext_006A5C62(uint32_t size);
 
 extern uint32_t mem_00B37F40;
-extern float mem_00955998;
+extern float mem_00955998; // 2f
 extern void (__thiscall *mem_00924FE0)(void* self, const void* rhs);
 extern void* (__thiscall *mem_00924FDC)(void* self, const void* rhs);
 extern void (__thiscall *mem_00924FF4)(void* self);
-extern void (__cdecl *mem_00925134)();
+extern void (__cdecl *mem_00925134)(); // "P{b"
 
 struct AcclaimIter {
     void* container;

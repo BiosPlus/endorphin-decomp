@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/GWCPropInPlaceSpinEdit.cpp
 #include "lift_compat.h"
+#include "GWCPropInPlaceSpinEdit.h"
 
 // [0x006B6720]
 namespace lift_006B6720 {
@@ -10,10 +11,10 @@ namespace lift_006B6720 {
 // @field GWCPropInPlaceSpinEdit +0xa8 uint8_t field_0xa8
 // @field GWCPropInPlaceSpinEdit +0xc8 uint32_t field_0xc8
 
-extern void __thiscall ext_006A5DA0(void* self, void* pMsg);
-extern void __thiscall ext_006A663A(void* self, void* pWnd);
-extern void* __stdcall ext_006A5E00(void* hWnd);
-extern void __thiscall ext_006A60D0(void* self);
+extern void __thiscall ext_006A5DA0(void* self, void* pMsg); // thunk_MFC80_ord_5214
+extern void __thiscall ext_006A663A(void* self, void* pWnd); // thunk_MFC80_ord_4888
+extern void* __stdcall ext_006A5E00(void* hWnd); // thunk_MFC80_ord_2372
+extern void __thiscall ext_006A60D0(void* self); // thunk_MFC80_ord_5833
 extern uintptr_t mem_00925650;
 
 extern void __thiscall fn_006B6720(void* self, void* pMsg) {
@@ -39,7 +40,7 @@ extern void __thiscall fn_006B6720(void* self, void* pMsg) {
     if (wndHwnd == subHwnd) {
         using GetParentFn = void* (__stdcall*)(uint32_t);
         auto getParent = reinterpret_cast<GetParentFn>(mem_00925650);
-        void* parentHwnd = getParent(lift_field<uint32_t>(self, 0x20));
+        void* parentHwnd = getParent(lift_field<uint32_t>(self, lifted_layout::GWCPropInPlaceSpinEdit_Fields::kOffset_m_hWnd));
         target = ext_006A5E00(parentHwnd);
     }
     ext_006A60D0(target);

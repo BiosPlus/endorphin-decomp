@@ -3,13 +3,13 @@
 #include <cmath>
 
 // Helper calls made by the original code.
-extern "C" void* __thiscall ext_006955D0(void* self);
-extern "C" int32_t __thiscall ext_00508680(void* self, double x);
+extern "C" void* __thiscall ext_006955D0(void* self); // getStaticInstance00B5BDB8
+extern "C" int32_t __thiscall ext_00508680(void* self, double x); // mersenneNextUInt32
 // Double constants read from .rdata. Only the low dwords appear in the listing
 // (0x00000000 and 0x00100000); the high dwords are not captured here.
 // mem_0093BD38 is used as the 2^32 correction for unsigned conversion.
-extern "C" const double mem_0093BD38;
-extern "C" const double mem_0094FF78;
+extern "C" const double mem_0093BD38; // 4294967296
+extern "C" const double mem_0094FF78; // 2.328306437e-10
 
 // [0x006A1730] ExprParser::Operators::Random::vfunc_3 (150 bytes)
 // @name ExprParser::Operators::Random::vfunc_3

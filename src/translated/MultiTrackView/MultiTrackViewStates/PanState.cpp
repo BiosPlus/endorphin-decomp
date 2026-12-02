@@ -1,13 +1,13 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/PanState.cpp
 #include "lift_compat.h"
 
-extern "C" void ext_0041C880(void* target, int32_t flag);
+extern "C" void ext_0041C880(void* target, int32_t flag); // StateManager::setStateByIndex
 // Callee: receives the field at +0x08 as its implicit `this`, plus one stack argument (0).
-extern "C" void ext_0043C900(void* self, int arg);
+extern "C" void ext_0043C900(void* self, int arg); // SetCursorFromTable
 // Import-address slot holding the address of ReleaseCapture (USER32).
 extern "C" void* mem_009256E0;
 
-extern "C" void ext_0043C900(void* self, int arg);
+extern "C" void ext_0043C900(void* self, int arg); // SetCursorFromTable
 // Import-address slot holding the address of ReleaseCapture (USER32).
 extern "C" void* mem_009256E0;
 // @summary Forwards this->field_0x04 to ext_0041C880 with flag 0 and returns true.
@@ -22,12 +22,12 @@ bool fn_00442BA0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
 }
 // Callee 0x0043C900 (21B): receives the +0x08 member as implicit `this`, plus one stack argument (1).
 // IAT jump thunk to MFC80!ord_2372; takes one stack argument (the value returned by SetCapture).
-extern "C" void ext_006A5E00(void* arg);
+extern "C" void ext_006A5E00(void* arg); // thunk_MFC80_ord_2372
 // Import-address slot holding the address of USER32!SetCapture.
 extern "C" void* mem_009256D8;
 
 // IAT jump thunk to MFC80!ord_2372; takes one stack argument (the value returned by SetCapture).
-extern "C" void ext_006A5E00(void* arg);
+extern "C" void ext_006A5E00(void* arg); // thunk_MFC80_ord_2372
 // Import-address slot holding the address of USER32!SetCapture.
 extern "C" void* mem_009256D8;
 // @field MultiTrackView::MultiTrackViewStates::PanState +0x08 void* field_0x08
@@ -57,10 +57,10 @@ void fn_004432D0(void* self) {
 namespace lift_00443300 {
 // Known callee 0x0043CDD0: pixelToTime (Converts a horizontal pixel coordinate in the client area to a non-negative time/value using the view's range and left margin)
 // thiscall: self in ecx, one int32 stack argument; returns double in st0.
-extern double ext_0043CDD0(void* self, int32_t x);
+extern double ext_0043CDD0(void* self, int32_t x); // pixelToTime
 // Known callee 0x0043DDF0: Unknown::updateRangeAndDispatch (Adds a double argument to the two doubles at +0xE8/+0xF0 (committing them only if the first is >= -1 and the second is <= 100000, NaN rejected), then dispatches the pair as two floats to the subobject at +0x13C via ext_00466BA0.)
 // thiscall: self in ecx, one double stack argument.
-extern void ext_0043DDF0(void* self, double a);
+extern void ext_0043DDF0(void* self, double a); // MultiTrackView::MultiTrackViewStates::PanState::updateRangeAndDispatch
 // Import-address slot holding the address of USER32!InvalidateRect.
 extern void* mem_00925688;
 

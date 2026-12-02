@@ -4,9 +4,9 @@
 // [0x00454700] CSizingControlBarCF::vfunc_81 (108 bytes)
 namespace lift_00454700 {
 // Known callee 0x00454DB0: CSizingControlBarG::vfunc_81 (Polls cursor/left-button state on a virtual hit-test; when the click state changes, sends WM_NCPAINT (0x85) to the owner window.)
-extern void ext_00454DB0(void* self, int32_t arg1, int32_t arg2);
+extern void ext_00454DB0(void* self, int32_t arg1, int32_t arg2); // CSizingControlBarG::vfunc_81
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
-extern void* ext_006A5E00(void* wnd);
+extern void* ext_006A5E00(void* wnd); // thunk_MFC80_ord_2372
 extern int mem_00925654;
 extern int mem_009256BC;
 extern int mem_00925694;
@@ -51,13 +51,13 @@ void fn_00454700(void* self, int32_t arg1, int32_t arg2) {
 
 // [0x00454770]
 namespace lift_00454770 {
-extern int __fastcall ext_00455F40(void* self);
-extern void __thiscall ext_006A6172(void* self, const RECT* lpRect, uint32_t clr);
-extern int __thiscall ext_006A617E(void* self, int nPointSize, const char* lpszFaceName, void* pDC);
-extern int __thiscall ext_006A6010(void* self, int nBkMode);
-extern void __thiscall ext_006A5F4A(void* self, void* rString);
-extern void __thiscall ext_00454E80(void* self, void* pDC);
-extern void __thiscall ext_006A5FF2(void* self);
+extern int __fastcall ext_00455F40(void* self); // returnTrueIfNeitherCheckMatches_00455F40
+extern void __thiscall ext_006A6172(void* self, const RECT* lpRect, uint32_t clr); // thunk_MFC80_ord_2264
+extern int __thiscall ext_006A617E(void* self, int nPointSize, const char* lpszFaceName, void* pDC); // thunk_MFC80_ord_1728
+extern int __thiscall ext_006A6010(void* self, int nBkMode); // thunk_MFC80_ord_5731
+extern void __thiscall ext_006A5F4A(void* self, void* rString); // thunk_MFC80_ord_3761
+extern void __thiscall ext_00454E80(void* self, void* pDC); // DrawMarlettGlyphBox
+extern void __thiscall ext_006A5FF2(void* self); // thunk_MFC80_ord_1934
 
 extern uint32_t mem_00925678;
 extern uint32_t mem_009256B8;

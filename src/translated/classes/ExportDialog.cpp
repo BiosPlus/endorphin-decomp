@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ExportDialog.cpp
 #include "lift_compat.h"
+#include "ExportDialog.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -52,15 +53,15 @@ extern uint32_t mem_009242FC;
 extern uint32_t mem_00924300;
 extern uint32_t mem_00924494;
 extern uint32_t mem_0092449C;
-extern uint32_t mem_009245A8;
+extern uint32_t mem_009245A8; // "E\r"
 extern uint32_t mem_00924FDC;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
-extern uint32_t mem_009251E4;
-extern uint32_t mem_009251F0;
+extern uint32_t mem_009251E4; // "B|b"
+extern uint32_t mem_009251F0; // "b|b"
 extern uint32_t mem_00925694;
 extern uint8_t mem_00928B5D;
-extern uint8_t mem_0092CFC0;
+extern uint8_t mem_0092CFC0; // "The passwords entered don't match. Please re-enter passwords."
 extern uint8_t mem_00ACAF8C;
 
 using ThisCallVoid = void(__thiscall*)(void*);
@@ -87,34 +88,34 @@ void __thiscall fn_00418350(void* self) {
     auto send_msg = reinterpret_cast<SendMsgFn>(mem_00925694);
     auto cstr_dtor = reinterpret_cast<ThisCallVoid>(mem_009242F4);
 
-    uint8_t* settings = lift_field<uint8_t*>(self, 0x78);
+    uint8_t* settings = lift_field<uint8_t*>(self, lifted_layout::ExportDialog_Fields::kOffset_settings);
 
-    get_window_text(&lift_field<uint8_t>(self, 0x4C0), str);
+    get_window_text(&lift_field<uint8_t>(self, lifted_layout::ExportDialog_Fields::kOffset_textCtrlB), str);
     *reinterpret_cast<int32_t*>(settings + 0x00) = atoi_fn(cstr_cstr(str));
 
-    get_window_text(&lift_field<uint8_t>(self, 0x514), str);
+    get_window_text(&lift_field<uint8_t>(self, lifted_layout::ExportDialog_Fields::kOffset_textCtrlC), str);
     *reinterpret_cast<int32_t*>(settings + 0x04) = atoi_fn(cstr_cstr(str));
 
-    void* numeric_ctrl = lift_field<void*>(self, 0x8C);
+    void* numeric_ctrl = lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_numericCtrl);
     if (numeric_ctrl != nullptr) {
         get_window_text(numeric_ctrl, str);
         *reinterpret_cast<float*>(settings + 0x08) = static_cast<float>(atof_fn(cstr_cstr(str)));
     }
 
-    get_window_text(&lift_field<uint8_t>(self, 0x218), str);
+    get_window_text(&lift_field<uint8_t>(self, lifted_layout::ExportDialog_Fields::kOffset_floatCtrlA), str);
     *reinterpret_cast<float*>(settings + 0x10) = static_cast<float>(atof_fn(cstr_cstr(str)));
 
-    *reinterpret_cast<int32_t*>(settings + 0x28) = send_msg(lift_field<void*>(self, 0x13C), 0x147, 0, 0);
+    *reinterpret_cast<int32_t*>(settings + 0x28) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCombo1), 0x147, 0, 0);
     *reinterpret_cast<int32_t*>(settings + 0x2C) = send_msg(lift_field<void*>(self, 0xE8), 0x147, 0, 0);
-    *reinterpret_cast<int32_t*>(settings + 0x70) = send_msg(lift_field<void*>(self, 0x190), 0x147, 0, 0);
-    *reinterpret_cast<uint8_t*>(settings + 0x74) = send_msg(lift_field<void*>(self, 0x28C), 0xF0, 0, 0) != 0 ? 1 : 0;
+    *reinterpret_cast<int32_t*>(settings + 0x70) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCombo3), 0x147, 0, 0);
+    *reinterpret_cast<uint8_t*>(settings + 0x74) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCheck1), 0xF0, 0, 0) != 0 ? 1 : 0;
 
-    void* pred_obj = lift_field<void*>(self, 0x74);
+    void* pred_obj = lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_predObj);
     void** pred_vtable = *reinterpret_cast<void***>(pred_obj);
     if (reinterpret_cast<ThisCallPredCheck>(pred_vtable[0x60 / 4])(pred_obj) != 0) {
         uint8_t str2[4];
         reinterpret_cast<ThisCallCStrCtor>(mem_00924494)(str2, reinterpret_cast<const char*>(&mem_00ACAF8C));
-        int32_t idx = send_msg(lift_field<void*>(self, 0x1E4), 0x147, 0, 0);
+        int32_t idx = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCtrlK), 0x147, 0, 0);
         reinterpret_cast<ThisCallGetLBText>(ext_006A6238)(&lift_field<uint8_t>(self, 0x1C4), idx, str2);
         const char* rhs = cstr_cstr(&mem_00ACAF8C);
         int cmp = reinterpret_cast<ThisCallCompare>(mem_0092449C)(str2, rhs);
@@ -150,14 +151,14 @@ void __thiscall fn_00418350(void* self) {
         cstr_dtor(s1);
     }
 
-    *reinterpret_cast<uint8_t*>(settings + 0x4D) = send_msg(lift_field<void*>(self, 0x2E0), 0xF0, 0, 0) == 1 ? 1 : 0;
-    *reinterpret_cast<uint8_t*>(settings + 0x6D) = send_msg(lift_field<void*>(self, 0x334), 0xF0, 0, 0) == 1 ? 1 : 0;
+    *reinterpret_cast<uint8_t*>(settings + 0x4D) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCheck2), 0xF0, 0, 0) == 1 ? 1 : 0;
+    *reinterpret_cast<uint8_t*>(settings + 0x6D) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCheck3), 0xF0, 0, 0) == 1 ? 1 : 0;
 
-    if (send_msg(lift_field<void*>(self, 0x630), 0xF0, 0, 0) == 1) {
+    if (send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCheck4), 0xF0, 0, 0) == 1) {
         reinterpret_cast<ThisCallStdStrAssign>(mem_00924FDC)(settings + 0xBC, &lift_field<uint8_t>(self, 0xAC));
-        *reinterpret_cast<int32_t*>(settings + 0xB4) = send_msg(lift_field<void*>(self, 0x72C), 0x147, 0, 0);
+        *reinterpret_cast<int32_t*>(settings + 0xB4) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndMode), 0x147, 0, 0);
 
-        int32_t mode = send_msg(lift_field<void*>(self, 0x72C), 0x147, 0, 0);
+        int32_t mode = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndMode), 0x147, 0, 0);
         if (mode == 0) {
             *reinterpret_cast<int32_t*>(settings + 0xB0) = 2;
             *reinterpret_cast<int32_t*>(settings + 0xAC) = 12;
@@ -261,12 +262,12 @@ namespace lift_00418DE0 {
     extern uintptr_t mem_00924FE4;
     extern uintptr_t mem_00924FF0;
     extern uintptr_t mem_00924FF4;
-    extern uintptr_t mem_00925134;
+    extern uintptr_t mem_00925134; // "P{b"
     extern uintptr_t mem_0092565C;
     extern uintptr_t mem_00925694;
     extern uint32_t mem_00928B5D;
-    extern const char mem_0092D000[];
-    extern const char mem_0092D00C[];
+    extern const char mem_0092D000[]; // "Character"
+    extern const char mem_0092D00C[]; // "Character+Offset"
     extern uintptr_t mem_00A9ED98;
     extern uintptr_t mem_00A9F414;
     extern uint8_t mem_00ACAB8C;

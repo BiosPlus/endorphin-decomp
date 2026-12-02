@@ -4,21 +4,21 @@
 #include <cstring>
 #include <string>
 
-extern "C" const DWORD* ext_00480920();
+extern "C" const DWORD* ext_00480920(); // getStaticMatrix4x4
 // sub_00661650: thiscall with no stack args.
-extern "C" void ext_00661650(void* self);
+extern "C" void ext_00661650(void* self); // call_DispatchSubcallByIndex
 // AnimatableTransform::vfunc_13: thiscall with (arg1, arg2) on the stack.
-extern "C" void ext_006619B0(void* self, void* arg1, uint32_t arg2);
+extern "C" void ext_006619B0(void* self, void* arg1, uint32_t arg2); // AnimatableTransform::vfunc_13
 
-extern "C" void ext_00661650(void* self);
+extern "C" void ext_00661650(void* self); // call_DispatchSubcallByIndex
 // AnimatableTransform::vfunc_13: thiscall with (arg1, arg2) on the stack.
-extern "C" void ext_006619B0(void* self, void* arg1, uint32_t arg2);
+extern "C" void ext_006619B0(void* self, void* arg1, uint32_t arg2); // AnimatableTransform::vfunc_13
 // @summary Fetches a 64-byte (16 x DWORD) block via ext_00480920 and copies it into the caller-supplied destination buffer.
 void fn_0060F0B0(void* dst) {
     const DWORD* src = ext_00480920();
     std::memcpy(dst, src, 16 * sizeof(DWORD));
 }
-extern "C" void ext_0062CC10(void* arg, void* tm);
+extern "C" void ext_0062CC10(void* arg, void* tm); // NMData::AxisDefineSensorData::GetSingletonStringOrEmpty
 
 // [0x0058F6B0] NMData::AxisDefineSensorData::vfunc_14 (54 bytes)
 // @name NMData::AxisDefineSensorData::vfunc_14
@@ -47,8 +47,8 @@ void* __thiscall fn_0062CC60(void* self, void* arg) {
 
 // [0x0060E7B0] NMData::AxisDefineSensorData::vfunc_2 (47 bytes)
 namespace lift_0060E7B0 {
-extern void* __stdcall ext_006798D0(void* a0, void* a1, uint32_t a2, void* a3);
-extern void __thiscall ext_00679030(void* self);
+extern void* __stdcall ext_006798D0(void* a0, void* a1, uint32_t a2, void* a3); // getGlobalContainer
+extern void __thiscall ext_00679030(void* self); // lookupTypeHierarchyValue
 
 // @name NMData::AxisDefineSensorData::vfunc_2
 // @class NMData::AxisDefineSensorData
@@ -65,11 +65,11 @@ void* fn_0060E7B0(void* self, void* arg1, uint32_t arg2) {
 // [0x0062CB60] NMData::AxisDefineSensorData::vfunc_59 (65 bytes)
 namespace lift_0062CB60 {
 // Known callee 0x006107B0: NMData::MetaBodySensorData::vfunc_59 (thiscall; takes two stack args plus four trailing stack values).
-extern void* ext_006107B0(void* self, void* arg1, void* arg2, void* a3, void* a4, void* a5, void* a6);
+extern void* ext_006107B0(void* self, void* arg1, void* arg2, void* a3, void* a4, void* a5, void* a6); // NMData::MetaBodySensorData::vfunc_59
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* obj);
+extern void* ext_006A6E9E(void* obj); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x0062C8D0: sub_0062C8D0 (thiscall on the cast result, one stack arg: the original this).
-extern void ext_0062C8D0(void* target, void* self);
+extern void ext_0062C8D0(void* target, void* self); // NMData::AxisDefineSensorData::resolveAndAddNodes_0062C8D0
 extern int mem_00A988D8;
 extern int mem_00A92D20;
 
@@ -134,20 +134,20 @@ void __fastcall fn_0060F420(void* this_ptr, void* /*edx*/, void* /*arg1*/, void*
 // [0x0062C690]
 namespace lift_0062C690 {
 // Known callee 0x0060EA90: NMData::MetaBodySensorData::vfunc_21 (thiscall: self in ecx, one stack arg).
-extern void ext_0060EA90(void* self, void* arg);
+extern void ext_0060EA90(void* self, void* arg); // NMData::MetaBodySensorData::vfunc_21
 // Known callee 0x0063F530: lookup helper (self = arg in ecx, three u32 stack args), returns u32 result.
-extern uint32_t ext_0063F530(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0063F530(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // findNamedEntryValue_0063F530
 // Known callee 0x0063EFE0: sub_0063EFE0 (searches item vector at +0x3c by std::string name at +0x04; returns item or sentinel).
-extern uint32_t ext_0063EFE0(void* self, const char* name);
+extern uint32_t ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x00427A60: advanceIteratorUntilMatch (checked iterator {container, container, cur/end}).
-extern void ext_00427A60(void* iter);
+extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
 // Known callee 0x00688E20: EraseStringPairRange (erases [first, last) from self's range, writes (a2, first) to out).
-extern void ext_00688E20(void* self, void* out, uint32_t a2, uint32_t first, uint32_t a4, uint32_t last);
+extern void ext_00688E20(void* self, void* out, uint32_t a2, uint32_t first, uint32_t a4, uint32_t last); // EraseStringPairRange
 // Known callee 0x00689FF0: appends one 0x38-byte string-pair record to self's range.
-extern void ext_00689FF0(void* self, void* pair);
+extern void ext_00689FF0(void* self, void* pair); // Vector_56B::push_back
 
 extern uint32_t mem_00A9F170;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00A9F9D0;
 extern uint32_t mem_00A9F9CC;
 extern uint32_t mem_00924FE0;

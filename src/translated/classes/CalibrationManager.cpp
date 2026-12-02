@@ -10,7 +10,7 @@ namespace lift_0065F8E0 {
 
 extern uint32_t mem_00B59014;
 extern uint8_t mem_00B58FF8;
-extern const char mem_00987724[];
+extern const char mem_00987724[]; // "unnamed"
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00921410;
 

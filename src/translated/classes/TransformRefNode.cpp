@@ -5,8 +5,8 @@
 
 // [0x006264A0] TransformRefNode::vfunc_17_off_C (99 bytes)
 namespace lift_006264A0 {
-extern void* ext_006A5C62(size_t size);
-extern void* ext_00626450(void* self, void* owner);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern void* ext_00626450(void* self, void* owner); // TransformRefNode::call_Node
 
 // @name TransformRefNode::vfunc_17_off_C
 // @class TransformRefNode

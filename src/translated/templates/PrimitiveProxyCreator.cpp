@@ -12,10 +12,10 @@ namespace lift_004B4C30 {
 // @field ValuePtr +0x04 void* type
 
 
-extern void* ext_00403560(void* self, const void* src);
-extern void* ext_0049CFF0();
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void* ext_0049CFF0(); // ensureStaticObjectInitialized_0049CFF0
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 
 extern const uint32_t mem_00924FE4;
 
@@ -34,7 +34,7 @@ void* __thiscall fn_004B4C30(void* /*self*/, ValuePtrResult* out, void* obj) {
         0
     );
     if (!cast) {
-        std::string msg(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        std::string msg("Could not bind ValuePtr to this object");
         uint8_t ex[32]{};
         ext_00403560(ex, &msg);
         ext_006A6DD2(ex, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
@@ -55,10 +55,10 @@ namespace lift_00500150 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_0049CFF0(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_0049CFF0(void); // ensureStaticObjectInitialized_0049CFF0
 
 extern uint32_t mem_00924FE4;
 
@@ -76,7 +76,7 @@ void* fn_00500150(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -99,10 +99,10 @@ namespace lift_005001F0 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_0049CFF0(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_0049CFF0(void); // ensureStaticObjectInitialized_0049CFF0
 
 extern uint32_t mem_00924FE4;
 
@@ -120,7 +120,7 @@ void* fn_005001F0(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -143,10 +143,10 @@ namespace lift_00500850 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -164,7 +164,7 @@ void* fn_00500850(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -187,10 +187,10 @@ namespace lift_005008F0 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_0049DA40(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_0049DA40(void); // initStaticObjectOnce_0049DA40
 
 extern uint32_t mem_00924FE4;
 
@@ -208,7 +208,7 @@ void* fn_005008F0(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -231,10 +231,10 @@ namespace lift_00500990 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_0049DA40(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_0049DA40(void); // initStaticObjectOnce_0049DA40
 
 extern uint32_t mem_00924FE4;
 
@@ -252,7 +252,7 @@ void* fn_00500990(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -275,10 +275,10 @@ namespace lift_00500A30 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_0049DA40(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_0049DA40(void); // initStaticObjectOnce_0049DA40
 
 extern uint32_t mem_00924FE4;
 
@@ -296,7 +296,7 @@ void* fn_00500A30(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -319,10 +319,10 @@ namespace lift_00500AD0 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_0049DA40(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_0049DA40(void); // initStaticObjectOnce_0049DA40
 
 extern uint32_t mem_00924FE4;
 
@@ -340,7 +340,7 @@ void* fn_00500AD0(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -363,10 +363,10 @@ namespace lift_0050B0C0 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_00498F90(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_00498F90(void); // initStaticObjectOnce_00498F90
 
 extern uint32_t mem_00924FE4;
 
@@ -384,7 +384,7 @@ void* fn_0050B0C0(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -407,10 +407,10 @@ namespace lift_0050B160 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -428,7 +428,7 @@ void* fn_0050B160(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -451,10 +451,10 @@ namespace lift_0050B200 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -472,7 +472,7 @@ void* fn_0050B200(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -495,10 +495,10 @@ namespace lift_0050B2A0 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_00498F90(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_00498F90(void); // initStaticObjectOnce_00498F90
 
 extern uint32_t mem_00924FE4;
 
@@ -516,7 +516,7 @@ void* fn_0050B2A0(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -539,10 +539,10 @@ namespace lift_0050B340 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -560,7 +560,7 @@ void* fn_0050B340(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -583,10 +583,10 @@ namespace lift_0050EA20 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_0049DA40(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_0049DA40(void); // initStaticObjectOnce_0049DA40
 
 extern uint32_t mem_00924FE4;
 
@@ -604,7 +604,7 @@ void* fn_0050EA20(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -627,10 +627,10 @@ namespace lift_0050EAC0 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -648,7 +648,7 @@ void* fn_0050EAC0(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -671,10 +671,10 @@ namespace lift_0050EB60 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_00498F90(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_00498F90(void); // initStaticObjectOnce_00498F90
 
 extern uint32_t mem_00924FE4;
 
@@ -692,7 +692,7 @@ void* fn_0050EB60(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -715,10 +715,10 @@ namespace lift_0050EC00 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -736,7 +736,7 @@ void* fn_0050EC00(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -759,10 +759,10 @@ namespace lift_0050ECA0 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_0049DA40(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_0049DA40(void); // initStaticObjectOnce_0049DA40
 
 extern uint32_t mem_00924FE4;
 
@@ -780,7 +780,7 @@ void* fn_0050ECA0(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -803,10 +803,10 @@ namespace lift_00514320 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -824,7 +824,7 @@ void* fn_00514320(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -847,10 +847,10 @@ namespace lift_005143C0 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -868,7 +868,7 @@ void* fn_005143C0(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -891,10 +891,10 @@ namespace lift_00514460 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -912,7 +912,7 @@ void* fn_00514460(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -935,10 +935,10 @@ namespace lift_00514500 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -956,7 +956,7 @@ void* fn_00514500(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -979,10 +979,10 @@ namespace lift_005145A0 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -1000,7 +1000,7 @@ void* fn_005145A0(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -1023,10 +1023,10 @@ namespace lift_00514640 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -1044,7 +1044,7 @@ void* fn_00514640(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -1067,10 +1067,10 @@ namespace lift_005146E0 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -1088,7 +1088,7 @@ void* fn_005146E0(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -1111,10 +1111,10 @@ namespace lift_00514780 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_004BA270(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 extern uint32_t mem_00924FE4;
 
@@ -1132,7 +1132,7 @@ void* fn_00514780(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
@@ -1155,10 +1155,10 @@ namespace lift_00524F80 {
 // @field ExprParser::PrimitiveProxyCreator<NMData::EvolveParams, bool, 29> +0x04 void* field_0x04
 
 
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_00498F90(void);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
+extern void* ext_00498F90(void); // initStaticObjectOnce_00498F90
 
 extern uint32_t mem_00924FE4;
 
@@ -1176,7 +1176,7 @@ void* fn_00524F80(void* self, void* out_pair, void* src_obj) {
         alignas(8) uint8_t exc_buf[64]{};
         using StringCtorFn = void* (*)(void*, const char*);
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
-        str_ctor(str_buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009432ACu)));
+        str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }

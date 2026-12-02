@@ -6,9 +6,9 @@
 // @summary Initialises the base sub-object via ext_00627450(self), then calls ext_0067DAD0 on the self+0x60 member with self+0x30 as its argument, and returns self+0x30.
 // @field Sensors::SensorAbsoluteTM +0x30 char[0x30] field_0x30 (sub-object; address passed as argument and returned)
 // @field Sensors::SensorAbsoluteTM +0x60 char[] field_0x60 (sub-object; used as `this` for ext_0067DAD0)
-extern "C" void ext_00627450(void* self);
-extern "C" void ext_0067DAD0(void* self, void* arg);
-extern void __thiscall ext_00627450(void* self);
+extern "C" void ext_00627450(void* self); // copyMatrixFromTarget_0x60
+extern "C" void ext_0067DAD0(void* self, void* arg); // extractMat3FromMat4
+extern void __thiscall ext_00627450(void* self); // copyMatrixFromTarget_0x60
 
 // [0x006274B0] Sensors::SensorAbsoluteTM::vfunc_15 (26 bytes)
 void* __thiscall fn_006274B0(void* self) {

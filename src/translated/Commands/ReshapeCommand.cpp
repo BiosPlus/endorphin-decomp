@@ -5,14 +5,14 @@
 
 // [0x00480250] Commands::ReshapeCommand::vfunc_3 (34 bytes)
 namespace lift_00480250 {
-extern const std::string mem_0092AB0C;
+extern const std::string mem_0092AB0C; // "Move"
 
 // @name Commands::ReshapeCommand::vfunc_3
 // @class Commands::ReshapeCommand
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field Commands::ReshapeCommand +0x0 void** vptr
 // Static std::string object at VA 0x00B44944 (copy source).
-extern const std::string mem_0092AB0C;
+extern const std::string mem_0092AB0C; // "Move"
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
@@ -27,7 +27,7 @@ void* __thiscall fn_00480250(void* self, void* out) {
 // [0x00486020] Commands::ReshapeCommand::vfunc_2 (21 bytes)
 namespace lift_00486020 {
 // Helper sub_00484CA0: __fastcall (ecx=self, edx=second arg), three stack args, callee pops 12 (ret 0xC).
-extern void __fastcall ext_00484CA0(void* self, void* edx_arg, void* a, void* b, void* c);
+extern void __fastcall ext_00484CA0(void* self, void* edx_arg, void* a, void* b, void* c); // Collector::applyTransforms_00484CA0
 
 // @name Commands::ReshapeCommand::vfunc_2
 // @class Commands::ReshapeCommand
@@ -53,7 +53,7 @@ namespace lift_00486000 {
 // @field Commands::ReshapeCommand +0x80 void* field_0x80
 // @field Commands::ReshapeCommand +0xA0 void* field_0xA0
 // Helper sub_00484CA0: __fastcall (ecx=self, edx=second arg), three stack args, callee pops 12 (ret 0xC).
-extern void __fastcall ext_00484CA0(void* self, void* edx_arg, void* a, void* b, void* c);
+extern void __fastcall ext_00484CA0(void* self, void* edx_arg, void* a, void* b, void* c); // Collector::applyTransforms_00484CA0
 
 // @field Commands::ReshapeCommand +0x50 void* field_0x50
 // @field Commands::ReshapeCommand +0x70 void* field_0x70

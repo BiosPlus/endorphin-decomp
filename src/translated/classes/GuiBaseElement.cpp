@@ -1,9 +1,10 @@
 // Translated C++20 unit: src/translated/classes/GuiBaseElement.cpp
 #include "lift_compat.h"
+#include "GuiBaseElement.h"
 
 // [0x004EBA00] GuiBaseElement::vfunc_14 (82 bytes)
 namespace lift_004EBA00 {
-extern double mem_0094B868;
+extern double mem_0094B868; // 0.007000000216
 
 // @name GuiBaseElement::vfunc_14
 // @class GuiBaseElement
@@ -20,7 +21,7 @@ void fn_004EBA00(void* self, const float* pt) {
     rect[2] = static_cast<float>(x + c);
     rect[3] = static_cast<float>(y + c);
 
-    void** vtbl = lift_field<void**>(self, 0);
+    void** vtbl = lift_field<void**>(self, lifted_layout::GuiBaseElement_Fields::kOffset_this);
     using VFn = void (*)(void* self, const float* rect);
     VFn fn = reinterpret_cast<VFn>(vtbl[0x34 / sizeof(void*)]);
     fn(self, rect);
@@ -29,8 +30,8 @@ void fn_004EBA00(void* self, const float* pt) {
 
 // [0x004EBA60]
 namespace lift_004EBA60 {
-extern void* __thiscall ext_00596660(void* this_ptr, void* out_iter, uint32_t first_container, uint32_t first_ptr, uint32_t last_container, uint32_t last_ptr);
-extern uint32_t mem_00925134;
+extern void* __thiscall ext_00596660(void* this_ptr, void* out_iter, uint32_t first_container, uint32_t first_ptr, uint32_t last_container, uint32_t last_ptr); // eraseInt32Range
+extern uint32_t mem_00925134; // "P{b"
 
 // @name GuiBaseElement::vfunc_15
 // @class GuiBaseElement
@@ -61,7 +62,7 @@ bool __stdcall sub_004EBA60(void* self, uint32_t unused_arg) {
 
 // [0x0049E550] GuiBaseElement::vfunc_21 (33 bytes)
 namespace lift_0049E550 {
-extern void ext_004990C0(void* self);
+extern void ext_004990C0(void* self); // Rect::intersects
 
 // @name GuiBaseElement::vfunc_21
 // @class GuiBaseElement

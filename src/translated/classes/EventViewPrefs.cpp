@@ -3,10 +3,10 @@
 
 // [0x00417230]
 namespace lift_00417230 {
-extern void ext_006A6226();
-extern void ext_00416E00(void* self);
-extern void* ext_00404F00(void* out_str, int32_t value);
-extern void ext_006A5F50(void* self, const char* text);
+extern void ext_006A6226(); // thunk_MFC80_ord_4867
+extern void ext_00416E00(void* self); // syncDialogControls
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
+extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 
 extern int mem_00924FF0;
 extern int mem_00924FF4;

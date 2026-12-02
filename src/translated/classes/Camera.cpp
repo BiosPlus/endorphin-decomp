@@ -5,10 +5,10 @@
 
 // [0x00548390] Camera::vfunc_1 (335 bytes)
 namespace lift_00548390 {
-extern uint32_t ext_0063EFE0(void* self, uint32_t name);
-extern void ext_004275E0(void* dst, uint32_t obj);
-extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
-extern void ext_00517FC0(void* out_val, uint32_t* slot);
+extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
+extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
+extern void ext_00517FC0(void* out_val, uint32_t* slot); // parseDoubleFromObject
 
 extern uint32_t mem_00A9F838;
 extern uint32_t mem_00A9F698;
@@ -71,15 +71,15 @@ void fn_00548390(void* self, void* obj) {
 // [0x00548A20] Camera::vfunc_2 (129 bytes)
 namespace lift_00548A20 {
 // Known callee 0x00640110: thiscall lookup on props by key, returns a pointer.
-extern void* __thiscall ext_00640110(void* self, const char* key);
+extern void* __thiscall ext_00640110(void* self, const char* key); // findOrCreateChild_00640110
 // Known callee 0x00427550: ResetChildAndAssignName (thiscall; self is the address of a slot holding the child pointer).
-extern void __thiscall ext_00427550(void* self, const char* name);
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 // Known callee 0x005481C0: GetFloatFromChildOrDouble (thiscall, no stack args, returns double in st0).
-extern double __thiscall ext_005481C0(void* self);
+extern double __thiscall ext_005481C0(void* self); // GetFloatFromChildOrDouble
 // Known callee 0x005481A0: thiscall, no stack args, returns double in st0.
-extern double __thiscall ext_005481A0(void* self);
+extern double __thiscall ext_005481A0(void* self); // getDoubleValueOrFallback
 // Known callee 0x00640AD0: cdecl (void* obj, double value).
-extern void __cdecl ext_00640AD0(void* obj, double value);
+extern void __cdecl ext_00640AD0(void* obj, double value); // setDoubleValue
 
 // Rodata / data references.
 extern const uint32_t mem_00A9F838;  // .data holding a const char* (0x00958FC8)
@@ -125,15 +125,15 @@ void* fn_00548A20(void* self, void* props) {
 
 // [0x005490E0] Camera::vfunc_17 (200 bytes)
 namespace lift_005490E0 {
-extern float* __thiscall ext_0053B470(void* self, float* out_vec, float scale);
+extern float* __thiscall ext_0053B470(void* self, float* out_vec, float scale); // scaleVec4
 // Known callee 0x00547820: Vec3::cross (out = self x rhs, w = 0; returns out)
-extern float* __thiscall ext_00547820(void* self, float* out_vec, const float* rhs);
+extern float* __thiscall ext_00547820(void* self, float* out_vec, const float* rhs); // Vec3::cross
 // Known callee 0x00540D60: Vec3::normalize (in place if length != 0; returns self)
-extern float* __thiscall ext_00540D60(void* self);
+extern float* __thiscall ext_00540D60(void* self); // Vec3::normalize
 // Known callee 0x006936A0: rotate self about axis by angle (thunk to rotateVec3ByAxisAngle_0067BA20)
-extern void __thiscall ext_006936A0(void* self, const float* axis, float angle);
+extern void __thiscall ext_006936A0(void* self, const float* axis, float angle); // rotateVec3ByAxisAngleThunk_006936A0
 // Known callee 0x0047FFA0: Vector4Subtract, out[i] = a[i] - b[i]; caller consumes returned pointer
-extern float* __thiscall ext_0047FFA0(const void* self, float* out_vec, const float* in_vec);
+extern float* __thiscall ext_0047FFA0(const void* self, float* out_vec, const float* in_vec); // Vector4Subtract_0047FFA0
 
 // @name Camera::vfunc_17
 // @class Camera
@@ -212,13 +212,13 @@ namespace lift_00549600 {
 // @field Camera +0xE8 float[4] field_0xE8
 
 extern uint32_t mem_00B40640;
-extern float mem_0093F7B8;
+extern float mem_0093F7B8; // -1f
 
-extern float* __thiscall ext_0053B470(const void* self, float* out, float scale);
-extern void ext_0047FFA0(const float* a, float* out, const float* b);
-extern float* __fastcall ext_00540D60(float* self);
-extern float* __thiscall ext_00547820(const float* self, float* out, const float* rhs);
-extern void ext_006A7250(void);
+extern float* __thiscall ext_0053B470(const void* self, float* out, float scale); // scaleVec4
+extern void ext_0047FFA0(const float* a, float* out, const float* b); // Vector4Subtract_0047FFA0
+extern float* __fastcall ext_00540D60(float* self); // Vec3::normalize
+extern float* __thiscall ext_00547820(const float* self, float* out, const float* rhs); // Vec3::cross
+extern void ext_006A7250(void); // thunk_MSVCR80__CIsqrt
 
 bool __thiscall fn_00549600(void* self, uint32_t arg1, uint32_t arg2, const float* arg3, float* arg4, float arg5) {
     auto* base = static_cast<uint8_t*>(self);
@@ -286,8 +286,8 @@ namespace lift_00549370 {
 // @summary Transforms a 4D vector by the view matrix, projects/transforms a second point via vfunc_20, and subtracts the two 4D vectors.
 // @field Camera +0x00 uint32_t* vtable
 
-extern void __thiscall ext_00549280(void* self, float* vec);
-extern float* __thiscall ext_0047FFA0(void* self, float* out, const float* b);
+extern void __thiscall ext_00549280(void* self, float* vec); // Camera::transformVec4ByViewMatrix
+extern float* __thiscall ext_0047FFA0(void* self, float* out, const float* b); // Vector4Subtract_0047FFA0
 
 void __thiscall fn_00549370(void* self, void* arg1, const float* arg2, float* out) {
     float vec1[4];
@@ -320,8 +320,8 @@ namespace lift_00549310 {
 // @field Camera +0x00 uint32_t* vtable
 
 
-extern void __thiscall ext_00549280(void* self, float* vec);
-extern void __thiscall ext_005491F0(void* self, float* vec);
+extern void __thiscall ext_00549280(void* self, float* vec); // Camera::transformVec4ByViewMatrix
+extern void __thiscall ext_005491F0(void* self, float* vec); // Camera::transformVec4ByInverseViewMatrix
 
 void __thiscall fn_00549310(void* self, void* arg1, const float* arg2, float* out) {
     float vec[4];
@@ -343,9 +343,9 @@ void __thiscall fn_00549310(void* self, void* arg1, const float* arg2, float* ou
 
 // [0x005497B0]
 namespace lift_005497B0 {
-extern void __thiscall ext_00549280(void* self, float* vec);
-extern float* __thiscall ext_00547080(const float* a, float* out, const float* b);
-extern void __thiscall ext_005491F0(void* self, float* vec);
+extern void __thiscall ext_00549280(void* self, float* vec); // Camera::transformVec4ByViewMatrix
+extern float* __thiscall ext_00547080(const float* a, float* out, const float* b); // Vector4Add_00547080
+extern void __thiscall ext_005491F0(void* self, float* vec); // Camera::transformVec4ByInverseViewMatrix
 
 // @name Camera::vfunc_12
 // @class Camera
@@ -452,8 +452,8 @@ bool __thiscall fn_005493F0(void* self, void* arg1, const float* planePoint, con
 
 // [0x00547EB0]
 namespace lift_00547EB0 {
-extern bool __thiscall ext_00546570(const void* self, const void* other);
-extern float __thiscall ext_0067C550(const void* self);
+extern bool __thiscall ext_00546570(const void* self, const void* other); // Vec4::operator!=
+extern float __thiscall ext_0067C550(const void* self); // Vec3::angleXZ
 
 // @name Camera::vfunc_18
 // @class Camera

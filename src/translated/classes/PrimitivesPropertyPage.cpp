@@ -3,10 +3,10 @@
 
 // [0x00447AD0]
 namespace lift_00447AD0 {
-extern void ext_006A6226();
-extern void* ext_00404F00(void* out_str, int32_t value);
-extern void ext_006A5F50(void* self, const char* text);
-extern void* ext_00664840(void* out_str, float value);
+extern void ext_006A6226(); // thunk_MFC80_ord_4867
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
+extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
+extern void* ext_00664840(void* out_str, float value); // formatFloatTrimmedString
 
 extern int mem_00924FF0;  // IAT slot: MSVCP80 std::string::c_str
 extern int mem_00924FF4;  // IAT slot: MSVCP80 std::string dtor

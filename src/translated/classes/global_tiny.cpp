@@ -30,14 +30,14 @@ extern "C" int mem_00933C98;
 extern "C" int mem_00933CB4;
 extern "C" int mem_00934B98;
 extern "C" int mem_00935578;
-extern "C" int mem_009364A0;
+extern "C" int mem_009364A0; // "`PE"
 extern "C" int mem_00936504;
 extern "C" int mem_009366E0;
 extern "C" int mem_0093675C;
-extern "C" void __fastcall ext_00558920(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_00558920(void* self); // ~Unknown_00558920
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name ExportDialog::vfunc_0
 // @class ExportDialog
 // @summary Returns the address of the global data slot mem_0092CE00 (leaf accessor; self is unused).
@@ -45,306 +45,306 @@ void* fn_00417330(void* self) {
     (void)self;
     return reinterpret_cast<void*>(&mem_0092CE00);
 }
-extern "C" void __fastcall ext_00417CD0(void* self);
-extern "C" void __fastcall ext_00419840(void* self);
-extern "C" void __fastcall ext_00474FD0(void* self);
-extern "C" void __fastcall ext_00474C40(void* self);
-extern "C" void __fastcall ext_005149F0(void* self);
-extern "C" void __fastcall ext_0056B710(void* self);
-extern "C" void __fastcall ext_0056D840(void* self);
-extern "C" void __fastcall ext_00570230(void* self);
-extern "C" void __fastcall ext_005702F0(void* self);
-extern "C" void __fastcall ext_00571DD0(void* self);
-extern "C" void __fastcall ext_00573180(void* self);
-extern "C" void __fastcall ext_00582AE0(void* self);
-extern "C" void __fastcall ext_00584490(void* self);
-extern "C" void __fastcall ext_0055F750(void* self);
-extern "C" void __fastcall ext_005B1870(void* self);
-extern "C" void __fastcall ext_004012F0(void* self);
+extern "C" void __fastcall ext_00417CD0(void* self); // ExportDialog::~Unknown
+extern "C" void __fastcall ext_00419840(void* self); // Destructor_00419840
+extern "C" void __fastcall ext_00474FD0(void* self); // RuntimeEngine::vfunc_0
+extern "C" void __fastcall ext_00474C40(void* self); // RuntimeEngine::destructorBody_00474C40
+extern "C" void __fastcall ext_005149F0(void* self); // destroyMemberAndFreeBuffer
+extern "C" void __fastcall ext_0056B710(void* self); // Acclaim2CharacterIO::ctor
+extern "C" void __fastcall ext_0056D840(void* self); // NMCIO::resetVtablesAndTailDestruct
+extern "C" void __fastcall ext_00570230(void* self); // BVHIO::~Unknown_00570230
+extern "C" void __fastcall ext_005702F0(void* self); // CDLCharacterIO::~Unknown_005702F0
+extern "C" void __fastcall ext_00571DD0(void* self); // CSMMotionIO::resetVtablesAndTailDestruct
+extern "C" void __fastcall ext_00573180(void* self); // OBJIO::resetVtablesAndTailDestruct
+extern "C" void __fastcall ext_00582AE0(void* self); // Acclaim2MotionIO::~Unknown_00582AE0
+extern "C" void __fastcall ext_00584490(void* self); // AcclaimIO::~Unknown_00584490
+extern "C" void __fastcall ext_0055F750(void* self); // FBXIO::~Unknown_0055F750
+extern "C" void __fastcall ext_005B1870(void* self); // Geometry::~Geometry
+extern "C" void __fastcall ext_004012F0(void* self); // AdvRenderOptions::destructor_004012F0
 extern "C" uintptr_t mem_00924FF0;
-extern "C" void __fastcall ext_00401BB0(void* self);
+extern "C" void __fastcall ext_00401BB0(void* self); // DIBException::~DIBException
 extern "C" uintptr_t mem_00924FDC;
-extern "C" void __fastcall ext_0058A6D0(void* self);
-extern "C" void __fastcall ext_00402180(void* self);
-extern "C" void __fastcall ext_00403350(void* self);
-extern "C" void __fastcall ext_00404650(void* self);
-extern "C" void __fastcall ext_00406640(void* self);
-extern "C" void __fastcall ext_00408470(void* self);
-extern "C" void __fastcall ext_004093D0(void* self);
-extern "C" void __fastcall ext_0040C1D0(void* self);
-extern "C" void __fastcall ext_0040CE60(void* self);
-extern "C" void __fastcall ext_0040D1F0(void* self);
-extern "C" void __fastcall ext_0040D500(void* self);
-extern "C" void __fastcall ext_0040D5B0(void* self);
-extern "C" void __fastcall ext_0040D9E0(void* self);
-extern "C" void __fastcall ext_0040EF90(void* self);
-extern "C" void __fastcall ext_0040FD00(void* self);
-extern "C" void __fastcall ext_00410230(void* self);
-extern "C" void __fastcall ext_00413F90(void* self);
-extern "C" void __fastcall ext_004153D0(void* self);
-extern "C" void __fastcall ext_004155E0(void* self);
-extern "C" void __fastcall ext_00415EF0(void* self);
-extern "C" void __fastcall ext_00416710(void* self);
-extern "C" void __fastcall ext_00416B90(void* self);
-extern "C" void __fastcall ext_00419E30(void* self);
-extern "C" void __fastcall ext_0041B480(void* self);
-extern "C" void __fastcall ext_0041B860(void* self);
-extern "C" void __fastcall ext_0041BE00(void* self);
-extern "C" void __fastcall ext_0041C790(void* self);
-extern "C" void __fastcall ext_0041C8E0(void* self);
-extern "C" void __fastcall ext_0066AC80(void* self);
-extern "C" void __fastcall ext_0041FC70(void* self);
-extern "C" void __fastcall ext_00421C10(void* self);
-extern "C" void __fastcall ext_004225D0(void* self);
-extern "C" void __fastcall ext_00423260(void* self);
-extern "C" void __fastcall ext_0042E950(void* self);
-extern "C" void __fastcall ext_0042EC80(void* self);
-extern "C" void __fastcall ext_0042F3C0(void* self);
-extern "C" void __fastcall ext_00678DE0(void* self);
-extern "C" void __fastcall ext_00437B10(void* self);
-extern "C" void __fastcall ext_006A60D0(void* self);
-extern "C" void __fastcall ext_00446710(void* self);
-extern "C" void __fastcall ext_004468D0(void* self);
-extern "C" void __fastcall ext_00447590(void* self);
-extern "C" void __fastcall ext_00447DD0(void* self);
-extern "C" void __fastcall ext_00447F20(void* self);
-extern "C" void __fastcall ext_004493C0(void* self);
-extern "C" void __fastcall ext_00449B40(void* self);
-extern "C" void __fastcall ext_00449D00(void* self);
-extern "C" void __fastcall ext_0044A000(void* self);
-extern "C" void __fastcall ext_006A5F6E(void* self);
-extern "C" void __fastcall ext_0044B080(void* self);
-extern "C" void __fastcall ext_0044D560(void* self);
-extern "C" void __fastcall ext_0044FB70(void* self);
-extern "C" void __fastcall ext_00451B20(void* self);
-extern "C" void __fastcall ext_00453E00(void* self);
-extern "C" void __fastcall ext_00453F30(void* self);
-extern "C" void __fastcall ext_00453F40(void* self);
-extern "C" void __fastcall ext_00453FE0(void* self);
-extern "C" void __fastcall ext_00453FC0(void* self);
-extern "C" void __fastcall ext_00454BA0(void* self);
-extern "C" void __fastcall ext_00455280(void* self);
-extern "C" void __fastcall ext_00455680(void* self);
+extern "C" void __fastcall ext_0058A6D0(void* self); // AnimatableTransform::dispatchChannels
+extern "C" void __fastcall ext_00402180(void* self); // AVIIO::~Unknown_00402180
+extern "C" void __fastcall ext_00403350(void* self); // VideoExporter::call_~Unknown
+extern "C" void __fastcall ext_00404650(void* self); // CBaseTabCtrl::~CBaseTabCtrl
+extern "C" void __fastcall ext_00406640(void* self); // Class_00406640::~Class_00406640
+extern "C" void __fastcall ext_00408470(void* self); // BottomPanel::~BottomPanel
+extern "C" void __fastcall ext_004093D0(void* self); // ClassName::~ClassName
+extern "C" void __fastcall ext_0040C1D0(void* self); // CharacterDialog::~CharacterDialog
+extern "C" void __fastcall ext_0040CE60(void* self); // Object::destructor
+extern "C" void __fastcall ext_0040D1F0(void* self); // NewCharacterDialog::~NewCharacterDialog
+extern "C" void __fastcall ext_0040D500(void* self); // OpenCharacterDialog::~OpenCharacterDialog
+extern "C" void __fastcall ext_0040D5B0(void* self); // destroyControlContainer
+extern "C" void __fastcall ext_0040D9E0(void* self); // OpenReferenceCharacterDialog::~OpenReferenceCharacterDialog
+extern "C" void __fastcall ext_0040EF90(void* self); // CColorButton::~CColorButton
+extern "C" void __fastcall ext_0040FD00(void* self); // CColorCheck::~CColorCheck
+extern "C" void __fastcall ext_00410230(void* self); // destroyMfcObject
+extern "C" void __fastcall ext_00413F90(void* self); // ConsoleWnd::destructWithMemberCleanup_00413F90
+extern "C" void __fastcall ext_004153D0(void* self); // EditBox::~EditBox
+extern "C" void __fastcall ext_004155E0(void* self); // CEditLog::shutdown
+extern "C" void __fastcall ext_00415EF0(void* self); // CEnTabCtrl::~CEnTabCtrl
+extern "C" void __fastcall ext_00416710(void* self); // destroyFourControlDialog
+extern "C" void __fastcall ext_00416B90(void* self); // destroyMfcMemberSubobjects
+extern "C" void __fastcall ext_00419E30(void* self); // CSomething::~CSomething
+extern "C" void __fastcall ext_0041B480(void* self); // GettingStartedDialog::DestroyMembersAndBase
+extern "C" void __fastcall ext_0041B860(void* self); // BackBufferDC::~BackBufferDC
+extern "C" void __fastcall ext_0041BE00(void* self); // GridPropertyPage::~GridPropertyPage
+extern "C" void __fastcall ext_0041C790(void* self); // GuiState::initVtable
+extern "C" void __fastcall ext_0041C8E0(void* self); // GuiControllerMFC::DestroyItemList
+extern "C" void __fastcall ext_0066AC80(void* self); // ClassFactoryBase::initVtable
+extern "C" void __fastcall ext_0041FC70(void* self); // HotkeyDialog::~Unknown
+extern "C" void __fastcall ext_00421C10(void* self); // HotkeyEditDialog::HotkeyEditDialog
+extern "C" void __fastcall ext_004225D0(void* self); // CImageButton::~CImageButton
+extern "C" void __fastcall ext_00423260(void* self); // ImportDialog::~Unknown_00423260
+extern "C" void __fastcall ext_0042E950(void* self); // KeyMappingManager::releaseResources
+extern "C" void __fastcall ext_0042EC80(void* self); // ResourceHolder::destroyObjectAndFreeField
+extern "C" void __fastcall ext_0042F3C0(void* self); // LoadPoseDialog::~LoadPoseDialog
+extern "C" void __fastcall ext_00678DE0(void* self); // call_thunk_MFC80_ord_764
+extern "C" void __fastcall ext_00437B10(void* self); // Class_00437B10::~Class_00437B10
+extern "C" void __fastcall ext_006A60D0(void* self); // thunk_MFC80_ord_5833
+extern "C" void __fastcall ext_00446710(void* self); // TreeSync::refreshTreeEntries
+extern "C" void __fastcall ext_004468D0(void* self); // SomeObject::~SomeObject
+extern "C" void __fastcall ext_00447590(void* self); // PrimitivesPropertyPage::dtor_00447590
+extern "C" void __fastcall ext_00447DD0(void* self); // ProcessorWarningDialog::~ProcessorWarningDialog
+extern "C" void __fastcall ext_00447F20(void* self); // ctor (owner class not yet identified)
+extern "C" void __fastcall ext_004493C0(void* self); // InitChildObjects
+extern "C" void __fastcall ext_00449B40(void* self); // ConstructorInitStringsAndMfcMembers
+extern "C" void __fastcall ext_00449D00(void* self); // ReloadCharacterDialog::resetVptrAndReleaseSubobjects
+extern "C" void __fastcall ext_0044A000(void* self); // RenderOptionsPropertyPage::~RenderOptionsPropertyPage
+extern "C" void __fastcall ext_006A5F6E(void* self); // thunk_MFC80_ord_605
+extern "C" void __fastcall ext_0044B080(void* self); // Destructor_0044B080
+extern "C" void __fastcall ext_0044D560(void* self); // RigEditor::~Unknown
+extern "C" void __fastcall ext_0044FB70(void* self); // RigEditorAddRenameDialog::initSubobjectsAndDestroyMembers
+extern "C" void __fastcall ext_00451B20(void* self); // SceneNotesFrame::~SceneNotesFrame
+extern "C" void __fastcall ext_00453E00(void* self); // TabDialog::updateTitleAndHierarchy
+extern "C" void __fastcall ext_00453F30(void* self); // RigEditorFrame::vfunc_1_off_144
+extern "C" void __fastcall ext_00453F40(void* self); // RigEditorFrame::vfunc_0_off_144
+extern "C" void __fastcall ext_00453FE0(void* self); // TabDialog::clearSelectionAndRefresh
+extern "C" void __fastcall ext_00453FC0(void* self); // updateActiveItemAndRefresh
+extern "C" void __fastcall ext_00454BA0(void* self); // CSizingControlBarG::~CSizingControlBarG
+extern "C" void __fastcall ext_00455280(void* self); // SceneNotesFrame::ReleaseSubobjectAndChainDestructor
+extern "C" void __fastcall ext_00455680(void* self); // SceneNotesEditor::initMembersAndDestroyStringAt13C_00455680
 extern "C" int mem_00936D1C;
-extern "C" void __fastcall ext_00455EB0(void* self);
-extern "C" void __fastcall ext_00458200(void* self);
-extern "C" int mem_009372D4;
+extern "C" void __fastcall ext_00455EB0(void* self); // destroyObjectWithTwoVtables
+extern "C" void __fastcall ext_00458200(void* self); // CSizingControlBarGEx::~CSizingControlBarGEx
+extern "C" int mem_009372D4; // "`PE"
 extern "C" int mem_00937368;
-extern "C" void __fastcall ext_00458A00(void* self);
-extern "C" void __fastcall ext_00458FE0(void* self);
+extern "C" void __fastcall ext_00458A00(void* self); // SpinButtonView::teardownOwnedChild
+extern "C" void __fastcall ext_00458FE0(void* self); // CSubclassWnd::SetVtableAndSendIfWindow
 extern "C" int mem_00937A1C;
-extern "C" void __fastcall ext_0045AD80(void* self);
+extern "C" void __fastcall ext_0045AD80(void* self); // ToolsPropertyPage::initSubobjectsAndVtable_0045AD80
 extern "C" int mem_00937D00;
-extern "C" void __fastcall ext_0045B6B0(void* self);
-extern "C" void __fastcall ext_00460490(void* self);
+extern "C" void __fastcall ext_0045B6B0(void* self); // TransformNodeViewCtrl::~TransformNodeViewCtrl
+extern "C" void __fastcall ext_00460490(void* self); // CompositeObject::ctor_00460490
 extern "C" int mem_00938428;
-extern "C" void __fastcall ext_00460B70(void* self);
+extern "C" void __fastcall ext_00460B70(void* self); // UndoHistoryDialog::construct_00460B70
 extern "C" int mem_00938708;
-extern "C" void __fastcall ext_004615B0(void* self);
+extern "C" void __fastcall ext_004615B0(void* self); // UpdateAvailableDialog::~UpdateAvailableDialog
 extern "C" int mem_0093898C;
-extern "C" void __fastcall ext_00461E20(void* self);
-extern "C" void __fastcall ext_00462440(void* self);
-extern "C" void __fastcall ext_00462DF0(void* self);
-extern "C" void __fastcall ext_00462F60(void* self);
+extern "C" void __fastcall ext_00461E20(void* self); // CSomething::CSomething (ctor-style init of embedded sub-objects)
+extern "C" void __fastcall ext_00462440(void* self); // VersionControlDialog::~VersionControlDialog
+extern "C" void __fastcall ext_00462DF0(void* self); // destroyWithField08
+extern "C" void __fastcall ext_00462F60(void* self); // VersionControlSettingsDialog::~VersionControlSettingsDialog
 extern "C" int mem_009390E4;
-extern "C" void __fastcall ext_00463B70(void* self);
-extern "C" void __fastcall ext_006A6892(void* self);
-extern "C" void __fastcall ext_006A6910(void* self);
-extern "C" void __fastcall ext_00464630(void* self);
-extern "C" void __fastcall ext_00464CC0(void* self);
+extern "C" void __fastcall ext_00463B70(void* self); // VideoGeneratorDialog::~Unknown (sub_00463B70)
+extern "C" void __fastcall ext_006A6892(void* self); // thunk_MFC80_ord_593
+extern "C" void __fastcall ext_006A6910(void* self); // thunk_MFC80_ord_735
+extern "C" void __fastcall ext_00464630(void* self); // VMCActionApp::call_thunk_MFC80_ord_757
+extern "C" void __fastcall ext_00464CC0(void* self); // CAboutDlg::~CAboutDlg
 extern "C" int mem_00939B64;
-extern "C" void __fastcall ext_00465D00(void* self);
-extern "C" void __fastcall ext_004675D0(void* self);
+extern "C" void __fastcall ext_00465D00(void* self); // CWndDerived::~CWndDerived
+extern "C" void __fastcall ext_004675D0(void* self); // VMCActionDocManager::~VMCActionDocManager
 extern "C" int mem_00939D94;
-extern "C" void __fastcall ext_00467F40(void* self);
-extern "C" void __fastcall ext_00468660(void* self);
-extern "C" void __fastcall ext_0046A020(void* self);
-extern "C" void __fastcall ext_0046AC80(void* self);
-extern "C" void __fastcall ext_0046C5E0(void* self);
-extern "C" void __fastcall ext_004A5A50(void* self);
-extern "C" void __fastcall ext_004A9550(void* self);
-extern "C" void __fastcall ext_004A6180(void* self);
-extern "C" void __fastcall ext_004A6BC0(void* self);
-extern "C" void __fastcall ext_004A81A0(void* self);
-extern "C" void __fastcall ext_004A8430(void* self);
-extern "C" void __fastcall ext_004A7C20(void* self);
-extern "C" void __fastcall ext_004A7240(void* self);
-extern "C" void __fastcall ext_004A89E0(void* self);
-extern "C" void __fastcall ext_004A6D20(void* self);
-extern "C" void __fastcall ext_004A8BA0(void* self);
-extern "C" void __fastcall ext_004A5AF0(void* self);
-extern "C" void __fastcall ext_004A5E20(void* self);
-extern "C" void __fastcall ext_004822E0(void* self);
-extern "C" void __fastcall ext_00491FC0(void* self);
-extern "C" void __fastcall ext_00495AB0(void* self);
-extern "C" void __fastcall ext_004EB9D0(void* self);
-extern "C" void __fastcall ext_004A96A0(void* self);
-extern "C" void __fastcall ext_004AFE50(void* self);
-extern "C" void __fastcall ext_004B0840(void* self);
-extern "C" void __fastcall ext_004C1720(void* self);
-extern "C" void __fastcall ext_004ED6B0(void* self);
-extern "C" void __fastcall ext_00692BA0(void* self);
-extern "C" void __fastcall ext_004C2300(void* self);
-extern "C" void __fastcall ext_004C70F0(void* self);
-extern "C" void __fastcall ext_004EDC10(void* self);
-extern "C" void __fastcall ext_00502110(void* self);
-extern "C" void __fastcall ext_00501DC0(void* self);
-extern "C" void __fastcall ext_00503CD0(void* self);
-extern "C" void __fastcall ext_00517DE0(void* self);
-extern "C" void __fastcall ext_00506090(void* self);
-extern "C" void __fastcall ext_00528040(void* self);
-extern "C" void __fastcall ext_00523160(void* self);
-extern "C" void __fastcall ext_00507F80(void* self);
-extern "C" void __fastcall ext_00507EB0(void* self);
-extern "C" void __fastcall ext_0050F990(void* self);
-extern "C" void __fastcall ext_00519170(void* self);
-extern "C" void __fastcall ext_00517B40(void* self);
-extern "C" void __fastcall ext_005179E0(void* self);
-extern "C" void __fastcall ext_005180D0(void* self);
-extern "C" void __fastcall ext_00521450(void* self);
-extern "C" void __fastcall ext_00521360(void* self);
-extern "C" void __fastcall ext_00528AE0(void* self);
-extern "C" void __fastcall ext_0052ED40(void* self);
-extern "C" void __fastcall ext_00531BB0(void* self);
-extern "C" void __fastcall ext_00532770(void* self);
-extern "C" void __fastcall ext_0054C640(void* self);
-extern "C" void __fastcall ext_0052EB20(void* self);
-extern "C" void __fastcall ext_0052AA80(void* self);
-extern "C" void __fastcall ext_0054E360(void* self);
-extern "C" void __fastcall ext_00530640(void* self);
-extern "C" void __fastcall ext_00530650(void* self);
-extern "C" void __fastcall ext_00541220(void* self);
-extern "C" void __fastcall ext_005371D0(void* self);
-extern "C" void __fastcall ext_00536AB0(void* self);
-extern "C" void __fastcall ext_00537AB0(void* self);
-extern "C" void __fastcall ext_0050BE20(void* self);
-extern "C" void __fastcall ext_00532B40(void* self);
-extern "C" void __fastcall ext_00532B90(void* self);
-extern "C" void __fastcall ext_00540130(void* self);
-extern "C" void __fastcall ext_00536A30(void* self);
-extern "C" void __fastcall ext_00543320(void* self);
-extern "C" void __fastcall ext_00544130(void* self);
-extern "C" void __fastcall ext_00544920(void* self);
-extern "C" void __fastcall ext_00544F30(void* self);
-extern "C" void __fastcall ext_00545540(void* self);
-extern "C" void __fastcall ext_005457B0(void* self);
-extern "C" void __fastcall ext_005528A0(void* self);
-extern "C" void __fastcall ext_00545A70(void* self);
-extern "C" void __fastcall ext_005450C0(void* self);
-extern "C" void __fastcall ext_00544BE0(void* self);
-extern "C" void __fastcall ext_0054C5E0(void* self);
-extern "C" void __fastcall ext_0054C760(void* self);
-extern "C" void __fastcall ext_0054C890(void* self);
-extern "C" void __fastcall ext_0054ECB0(void* self);
-extern "C" void __fastcall ext_00536540(void* self);
-extern "C" void __fastcall ext_0054FCB0(void* self);
-extern "C" void __fastcall ext_005478F0(void* self);
-extern "C" void __fastcall ext_00552850(void* self);
-extern "C" void __fastcall ext_005797D0(void* self);
-extern "C" void __fastcall ext_00579890(void* self);
-extern "C" void __fastcall ext_0057AD10(void* self);
-extern "C" void __fastcall ext_0055D6E0(void* self);
-extern "C" void __fastcall ext_00563630(void* self);
-extern "C" void __fastcall ext_00574CF0(void* self);
-extern "C" void __fastcall ext_00587900(void* self);
-extern "C" void __fastcall ext_005877B0(void* self);
-extern "C" void __fastcall ext_0058F2D0(void* self);
-extern "C" void __fastcall ext_00401D20(void* self);
-extern "C" void __fastcall ext_005938F0(void* self);
-extern "C" void __fastcall ext_00401A70(void* self);
-extern "C" void __fastcall ext_0059CFD0(void* self);
-extern "C" void __fastcall ext_0059AFC0(void* self);
-extern "C" void __fastcall ext_0059CC80(void* self);
-extern "C" void __fastcall ext_005A9EE0(void* self);
-extern "C" void __fastcall ext_005A9FB0(void* self);
+extern "C" void __fastcall ext_00467F40(void* self); // VMCActionSaveDialog::~VMCActionSaveDialog
+extern "C" void __fastcall ext_00468660(void* self); // AVIIO::vfunc_23
+extern "C" void __fastcall ext_0046A020(void* self); // VMCSEngine::resetMembers_0046A020
+extern "C" void __fastcall ext_0046AC80(void* self); // SomeObject::~SomeObject
+extern "C" void __fastcall ext_0046C5E0(void* self); // Obj::scalarDeletingDestructor
+extern "C" void __fastcall ext_004A5A50(void* self); // checkRangeNonEmptyAndUnflagged
+extern "C" void __fastcall ext_004A9550(void* self); // ToolEngine::updateAndProcessEntries_004A9550
+extern "C" void __fastcall ext_004A6180(void* self); // processEntryRangeAndReset_004A6180
+extern "C" void __fastcall ext_004A6BC0(void* self); // ToolEngine::dispatchFilteredRange_004A6BC0
+extern "C" void __fastcall ext_004A81A0(void* self); // ToolEngine::collectRendererItemsAndDispatch_004A81A0
+extern "C" void __fastcall ext_004A8430(void* self); // ToolEngine::rebuildSelectionState_004A8430
+extern "C" void __fastcall ext_004A7C20(void* self); // ToolEngine::teardownPointerRanges_004A7C20
+extern "C" void __fastcall ext_004A7240(void* self); // ToolEngine::updateFilteredElements
+extern "C" void __fastcall ext_004A89E0(void* self); // ToolEngine::rebuildDynamicCastObjects_004A89E0
+extern "C" void __fastcall ext_004A6D20(void* self); // clearOwnedObjectsAt224
+extern "C" void __fastcall ext_004A8BA0(void* self); // ToolEngine::applyConstraintOffsetAndStep
+extern "C" void __fastcall ext_004A5AF0(void* self); // ToolEngine::rebuildSubobjects_004A5AF0
+extern "C" void __fastcall ext_004A5E20(void* self); // ToolEngine::releaseAndRebuildSubobjects_004A5E20
+extern "C" void __fastcall ext_004822E0(void* self); // ToolEngine::destroy_004822E0
+extern "C" void __fastcall ext_00491FC0(void* self); // scalarDeletingDestructor
+extern "C" void __fastcall ext_00495AB0(void* self); // destroyVectorOwner
+extern "C" void __fastcall ext_004EB9D0(void* self); // GuiBaseElement::initVtable
+extern "C" void __fastcall ext_004A96A0(void* self); // VersionControlManager::~VersionControlManager
+extern "C" void __fastcall ext_004AFE50(void* self); // Command::releaseBuffersAndInitVtable
+extern "C" void __fastcall ext_004B0840(void* self); // ViewManager::~ViewManager
+extern "C" void __fastcall ext_004C1720(void* self); // CharacterSelection::vfunc_0
+extern "C" void __fastcall ext_004ED6B0(void* self); // destroyStringVectorAndBase
+extern "C" void __fastcall ext_00692BA0(void* self); // ValuePtrArrayObject::~ValuePtrArrayObject
+extern "C" void __fastcall ext_004C2300(void* self); // ValuePtrArrayObject::vfunc_0
+extern "C" void __fastcall ext_004C70F0(void* self); // DIBExceptionDerived::~DIBExceptionDerived
+extern "C" void __fastcall ext_004EDC10(void* self); // MetaBodyJointSelection::vfunc_0
+extern "C" void __fastcall ext_00502110(void* self); // EvolveEngine::vfunc_0
+extern "C" void __fastcall ext_00501DC0(void* self); // EvolveEngine::destroyAndRelease
+extern "C" void __fastcall ext_00503CD0(void* self); // Evaluator::call_thunk_MFC80_ord_764
+extern "C" void __fastcall ext_00517DE0(void* self); // PhysicalEvaluator::~PhysicalEvaluator
+extern "C" void __fastcall ext_00506090(void* self); // Interpreter::Destructor_00506090
+extern "C" void __fastcall ext_00528040(void* self); // InitialVariableValues::Destructor_00528040
+extern "C" void __fastcall ext_00523160(void* self); // ThreeLayerNet::resetAndTeardown_00523160
+extern "C" void __fastcall ext_00507F80(void* self); // EvolvedIndividual::vfunc_0
+extern "C" void __fastcall ext_00507EB0(void* self); // RangeOwner::stampVtables
+extern "C" void __fastcall ext_0050F990(void* self); // SelectionMethod::initVtable
+extern "C" void __fastcall ext_00519170(void* self); // SelectionMethodSteadyStateGrid::ResetAndRelease
+extern "C" void __fastcall ext_00517B40(void* self); // Individual::vfunc_0
+extern "C" void __fastcall ext_005179E0(void* self); // RangeOwner::destroyOwnedRange
+extern "C" void __fastcall ext_005180D0(void* self); // SelectionMethodEgalitarianElitist::clearRangeAndReset
+extern "C" void __fastcall ext_00521450(void* self); // PoseLoader::vfunc_0
+extern "C" void __fastcall ext_00521360(void* self); // PoseLoader::~Unknown_00521360
+extern "C" void __fastcall ext_00528AE0(void* self); // RenderObjectOwner::clearOwnedChild_00528AE0
+extern "C" void __fastcall ext_0052ED40(void* self); // destroyGlobalTreeMap
+extern "C" void __fastcall ext_00531BB0(void* self); // Input::resetAndReleaseMembers_00531BB0
+extern "C" void __fastcall ext_00532770(void* self); // resetVtableDestroyStringNotifyDialog_00532770
+extern "C" void __fastcall ext_0054C640(void* self); // Container::removePointer
+extern "C" void __fastcall ext_0052EB20(void* self); // TreeContainer::collectActiveNames
+extern "C" void __fastcall ext_0052AA80(void* self); // OglRenderer::appendFlaggedChildren_0052AA80
+extern "C" void __fastcall ext_0054E360(void* self); // initSubobjectsAndResetVptr
+extern "C" void __fastcall ext_00530640(void* self); // getGlobal_00A44B84
+extern "C" void __fastcall ext_00530650(void* self); // setGlobalU32FromArg
+extern "C" void __fastcall ext_00541220(void* self); // ViewportManager::setSplitViewAndRelayout
+extern "C" void __fastcall ext_005371D0(void* self); // OglRenderer::vfunc_0
+extern "C" void __fastcall ext_00536AB0(void* self); // OglRenderer::~OglRenderer
+extern "C" void __fastcall ext_00537AB0(void* self); // CompoundRenderable::destroyRangeOwnerAndBase
+extern "C" void __fastcall ext_0050BE20(void* self); // Vector_eraseTailChecked
+extern "C" void __fastcall ext_00532B40(void* self); // dtor_00532B40
+extern "C" void __fastcall ext_00532B90(void* self); // Renderer::initVtable
+extern "C" void __fastcall ext_00540130(void* self); // CameraTool::dtor_00540130
+extern "C" void __fastcall ext_00536A30(void* self); // destroy_00536A30
+extern "C" void __fastcall ext_00543320(void* self); // Tool::initVtable
+extern "C" void __fastcall ext_00544130(void* self); // ForceApplicationTool::dtor_00544130
+extern "C" void __fastcall ext_00544920(void* self); // ReshapeTool::ctor_00544920
+extern "C" void __fastcall ext_00544F30(void* self); // dtor_00544F30
+extern "C" void __fastcall ext_00545540(void* self); // PoseTool::ResetAndInitSubobjects_00545540
+extern "C" void __fastcall ext_005457B0(void* self); // JointTool::~JointTool
+extern "C" void __fastcall ext_005528A0(void* self); // SubObject::resetScaleAndIndex
+extern "C" void __fastcall ext_00545A70(void* self); // ResizeTool::DestroyMemberThenBase_00545A70
+extern "C" void __fastcall ext_005450C0(void* self); // RotateTool::~RotateTool
+extern "C" void __fastcall ext_00544BE0(void* self); // ResetSubobjectAndFinalize_00544BE0
+extern "C" void __fastcall ext_0054C5E0(void* self); // DerivedRangeOwner::destroyOwnedRangeAndBase
+extern "C" void __fastcall ext_0054C760(void* self); // std::basic_string<char>::~basic_string thunk (vtable-install + tail-dispatch to dtor)
+extern "C" void __fastcall ext_0054C890(void* self); // call_initVtable
+extern "C" void __fastcall ext_0054ECB0(void* self); // releaseAndReset
+extern "C" void __fastcall ext_00536540(void* self); // Destroy_00536540
+extern "C" void __fastcall ext_0054FCB0(void* self); // destroyMembers
+extern "C" void __fastcall ext_005478F0(void* self); // std::basic_string<char>::~basic_string (vtable-install + tail-dispatch to dtor)
+extern "C" void __fastcall ext_00552850(void* self); // HandleGraphic::initVtable
+extern "C" void __fastcall ext_005797D0(void* self); // ~Unknown_005797D0
+extern "C" void __fastcall ext_00579890(void* self); // VSKIO::resetVtablesAndTailDestruct
+extern "C" void __fastcall ext_0057AD10(void* self); // VIO::~Unknown_0057AD10
+extern "C" void __fastcall ext_0055D6E0(void* self); // NMCamIO::~Unknown_0055D6E0
+extern "C" void __fastcall ext_00563630(void* self); // XSIIO::~Unknown_00563630
+extern "C" void __fastcall ext_00574CF0(void* self); // VSTParser::~VSTParser
+extern "C" void __fastcall ext_00587900(void* self); // IdentityNode::vfunc_0
+extern "C" void __fastcall ext_005877B0(void* self); // initState_005877B0
+extern "C" void __fastcall ext_0058F2D0(void* self); // AnimatableTransform::vfunc_0
+extern "C" void __fastcall ext_00401D20(void* self); // Object::~Object_scalar
+extern "C" void __fastcall ext_005938F0(void* self); // Transform::vfunc_0
+extern "C" void __fastcall ext_00401A70(void* self); // Object::~Object
+extern "C" void __fastcall ext_0059CFD0(void* self); // World::vfunc_0
+extern "C" void __fastcall ext_0059AFC0(void* self); // World::vfunc_21
+extern "C" void __fastcall ext_0059CC80(void* self); // World::destroy_0059CC80
+extern "C" void __fastcall ext_005A9EE0(void* self); // ClassVt95EE74::~ClassVt95EE74
+extern "C" void __fastcall ext_005A9FB0(void* self); // ClassVt95EE74::~ClassVt95EE74
 extern "C" int mem_00B53B30;
-extern "C" void __fastcall ext_00665810(void* self);
-extern "C" void __fastcall ext_005E00D0(void* self);
-extern "C" void __fastcall ext_005E01F0(void* self);
-extern "C" void __fastcall ext_005F5410(void* self);
-extern "C" void __fastcall ext_005FB220(void* self);
-extern "C" void __fastcall ext_005F52A0(void* self);
-extern "C" void __fastcall ext_005F5A80(void* self);
-extern "C" void __fastcall ext_005F9A70(void* self);
+extern "C" void __fastcall ext_00665810(void* self); // Command::initVtable
+extern "C" void __fastcall ext_005E00D0(void* self); // InitVtableAndSubobject
+extern "C" void __fastcall ext_005E01F0(void* self); // destroyTreeContainer
+extern "C" void __fastcall ext_005F5410(void* self); // CopyThisFloatTripletToGlobals
+extern "C" void __fastcall ext_005FB220(void* self); // HelperGraphic::vfunc_0
+extern "C" void __fastcall ext_005F52A0(void* self); // HelperGraphic::vfunc_22
+extern "C" void __fastcall ext_005F5A80(void* self); // HelperGraphic::vfunc_21
+extern "C" void __fastcall ext_005F9A70(void* self); // HelperGraphic::destructor_005F9A70
 extern "C" int mem_00B470A0;
 extern "C" int mem_00A92C90;
-extern "C" void __fastcall ext_00602EF0(void* self);
-extern "C" void __fastcall ext_006080D0(void* self);
-extern "C" void __fastcall ext_00624B70(void* self);
-extern "C" void __fastcall ext_005FF040(void* self);
-extern "C" void __fastcall ext_0062CCF0(void* self);
-extern "C" void __fastcall ext_006449C0(void* self);
-extern "C" void __fastcall ext_00648B40(void* self);
-extern "C" void __fastcall ext_00648850(void* self);
-extern "C" void __fastcall ext_00642530(void* self);
-extern "C" void __fastcall ext_00645F90(void* self);
-extern "C" void __fastcall ext_00646050(void* self);
-extern "C" void __fastcall ext_00646130(void* self);
-extern "C" void __fastcall ext_00646190(void* self);
-extern "C" void __fastcall ext_00646FA0(void* self);
-extern "C" void __fastcall ext_00646550(void* self);
-extern "C" void __fastcall ext_006465D0(void* self);
-extern "C" void __fastcall ext_0065C230(void* self);
-extern "C" void __fastcall ext_0065C260(void* self);
-extern "C" void __fastcall ext_0065C280(void* self);
-extern "C" void __fastcall ext_0065C2C0(void* self);
-extern "C" void __fastcall ext_0065BB60(void* self);
-extern "C" void __fastcall ext_006601E0(void* self);
-extern "C" void __fastcall ext_00665E40(void* self);
-extern "C" void __fastcall ext_00668E30(void* self);
-extern "C" void __fastcall ext_00678280(void* self);
-extern "C" void __fastcall ext_00678880(void* self);
-extern "C" void __fastcall ext_0067B450(void* self);
-extern "C" void __fastcall ext_00494940(void* self);
-extern "C" void __fastcall ext_004B6120(void* self);
-extern "C" void __fastcall ext_006895E0(void* self);
-extern "C" void __fastcall ext_0068BD40(void* self);
-extern "C" void __fastcall ext_0068BB60(void* self);
-extern "C" void __fastcall ext_006AB200(void* self);
+extern "C" void __fastcall ext_00602EF0(void* self); // EffectorBase::~EffectorBase
+extern "C" void __fastcall ext_006080D0(void* self); // EffectorWithModes::releaseOwnedBuffers
+extern "C" void __fastcall ext_00624B70(void* self); // Character::destroy_00624B70
+extern "C" void __fastcall ext_005FF040(void* self); // destroyObjectAndFreeField
+extern "C" void __fastcall ext_0062CCF0(void* self); // ResourceHolder::destroyObjectAndFreeField
+extern "C" void __fastcall ext_006449C0(void* self); // MainPhysicsAdapter::vfunc_0
+extern "C" void __fastcall ext_00648B40(void* self); // MainPhysicsAdapter::applyNamedEntriesToSubObjects
+extern "C" void __fastcall ext_00648850(void* self); // setGlobalU32FromArg
+extern "C" void __fastcall ext_00642530(void* self); // teardownOwnedMembers_00642530
+extern "C" void __fastcall ext_00645F90(void* self); // scalarDeletingDestructor
+extern "C" void __fastcall ext_00646050(void* self); // scalarDeletingDestructor
+extern "C" void __fastcall ext_00646130(void* self); // scalarDeletingDestructor
+extern "C" void __fastcall ext_00646190(void* self); // scalarDeletingDestructor
+extern "C" void __fastcall ext_00646FA0(void* self); // scalarDeletingDestructor
+extern "C" void __fastcall ext_00646550(void* self); // scalarDeletingDestructor
+extern "C" void __fastcall ext_006465D0(void* self); // scalarDeletingDestructor
+extern "C" void __fastcall ext_0065C230(void* self); // hasSubObject8CFlag
+extern "C" void __fastcall ext_0065C260(void* self); // cleanupSubObject8C
+extern "C" void __fastcall ext_0065C280(void* self); // removeFromTreesIfFlagged
+extern "C" void __fastcall ext_0065C2C0(void* self); // RelationshipRPROJoint::releaseField8C
+extern "C" void __fastcall ext_0065BB60(void* self); // Space::~Space
+extern "C" void __fastcall ext_006601E0(void* self); // destroyAndPopGlobalEntry
+extern "C" void __fastcall ext_00665E40(void* self); // NodeListOwner::releaseContents
+extern "C" void __fastcall ext_00668E30(void* self); // FileProject::dtor_00668E30
+extern "C" void __fastcall ext_00678280(void* self); // call_initVtable
+extern "C" void __fastcall ext_00678880(void* self); // SystemInfo::~SystemInfo
+extern "C" void __fastcall ext_0067B450(void* self); // TimerHandle::~TimerHandle
+extern "C" void __fastcall ext_00494940(void* self); // XMLDocumentLoader::ReleaseOptionalSubobjectAndReset
+extern "C" void __fastcall ext_004B6120(void* self); // SymbolContainer::~SymbolContainer
+extern "C" void __fastcall ext_006895E0(void* self); // Class_006895E0::~Class_006895E0
+extern "C" void __fastcall ext_0068BD40(void* self); // Randomizer::vfunc_0
+extern "C" void __fastcall ext_0068BB60(void* self); // Randomizer::~Randomizer
+extern "C" void __fastcall ext_006AB200(void* self); // GWCPropertiesCtrl::Destructor
 extern "C" int mem_0099101C;
-extern "C" void __fastcall ext_006AD3C0(void* self);
-extern "C" void __fastcall ext_006AEB40(void* self);
+extern "C" void __fastcall ext_006AD3C0(void* self); // DestructSub6AD3C0
+extern "C" void __fastcall ext_006AEB40(void* self); // ReleaseEntriesAndReset
 extern "C" int mem_00991104;
 extern "C" uintptr_t mem_00924FD4;
-extern "C" void __fastcall ext_006AF490(void* self);
-extern "C" void __fastcall ext_006B0050(void* self);
-extern "C" void __fastcall ext_006B02C0(void* self);
-extern "C" void __fastcall ext_006B06A0(void* self);
-extern "C" void __fastcall ext_006B0C60(void* self);
-extern "C" void __fastcall ext_006B0CD0(void* self);
-extern "C" void __fastcall ext_006B16C0(void* self);
-extern "C" void __fastcall ext_006B19C0(void* self);
-extern "C" void __fastcall ext_006B1AC0(void* self);
-extern "C" void __fastcall ext_006B1C20(void* self);
-extern "C" void __fastcall ext_006B1E80(void* self);
-extern "C" void __fastcall ext_006B20C0(void* self);
-extern "C" void __fastcall ext_006B2270(void* self);
-extern "C" void __fastcall ext_006B2420(void* self);
-extern "C" void __fastcall ext_006B25B0(void* self);
-extern "C" void __fastcall ext_006B2930(void* self);
+extern "C" void __fastcall ext_006AF490(void* self); // GWCCategoryItem::~GWCCategoryItem
+extern "C" void __fastcall ext_006B0050(void* self); // GWCPropertyLook::initVtable
+extern "C" void __fastcall ext_006B02C0(void* self); // GWCDynCategoryItem::~GWCDynCategoryItem
+extern "C" void __fastcall ext_006B06A0(void* self); // ~Unknown_006B06A0
+extern "C" void __fastcall ext_006B0C60(void* self); // ReleaseOwnedChildVirtual
+extern "C" void __fastcall ext_006B0CD0(void* self); // destroyMfcControl
+extern "C" void __fastcall ext_006B16C0(void* self); // GWCToolTipCtrl::~GWCToolTipCtrl
+extern "C" void __fastcall ext_006B19C0(void* self); // GWCPropertiesFactory::initVtable
+extern "C" void __fastcall ext_006B1AC0(void* self); // GWCPropertyCheckboxFeel::~GWCPropertyCheckboxFeel
+extern "C" void __fastcall ext_006B1C20(void* self); // GWCPropertyHotKeyFeel::~GWCPropertyHotKeyFeel
+extern "C" void __fastcall ext_006B1E80(void* self); // GWCPropertyDateTimeFeel::~GWCPropertyDateTimeFeel
+extern "C" void __fastcall ext_006B20C0(void* self); // GWCPropertyFontFeel::~GWCPropertyFontFeel
+extern "C" void __fastcall ext_006B2270(void* self); // GWCPropertyButtonFeel::~GWCPropertyButtonFeel
+extern "C" void __fastcall ext_006B2420(void* self); // GWCPropertySpinEditFeel::~GWCPropertySpinEditFeel
+extern "C" void __fastcall ext_006B25B0(void* self); // GWCPropertyEditFeel::~GWCPropertyEditFeel
+extern "C" void __fastcall ext_006B2930(void* self); // GWCPropertyListFeel::~GWCPropertyListFeel
 extern "C" int mem_00991858;
-extern "C" void __fastcall ext_006B2BC0(void* self);
+extern "C" void __fastcall ext_006B2BC0(void* self); // DestructSub6B2BC0
 extern "C" int mem_00991950;
-extern "C" void __fastcall ext_006B3350(void* self);
-extern "C" void __fastcall ext_006B3AB0(void* self);
-extern "C" void __fastcall ext_006B3CB0(void* self);
-extern "C" void __fastcall ext_006B4080(void* self);
-extern "C" void __fastcall ext_006B4420(void* self);
-extern "C" void __fastcall ext_006B4860(void* self);
-extern "C" void __fastcall ext_006B4C50(void* self);
-extern "C" void __fastcall ext_006B4E20(void* self);
-extern "C" void __fastcall ext_006B5090(void* self);
-extern "C" void __fastcall ext_006B6090(void* self);
-extern "C" void __fastcall ext_006B6320(void* self);
-extern "C" void __fastcall ext_006B6A30(void* self);
+extern "C" void __fastcall ext_006B3350(void* self); // GWCSubCategoryItem::~GWCSubCategoryItem
+extern "C" void __fastcall ext_006B3AB0(void* self); // GWCRGBPropertyValue::~GWCRGBPropertyValue
+extern "C" void __fastcall ext_006B3CB0(void* self); // GWCHotKeyPropertyValue::~GWCHotKeyPropertyValue
+extern "C" void __fastcall ext_006B4080(void* self); // GWCDateTimePropertyValue::~GWCDateTimePropertyValue
+extern "C" void __fastcall ext_006B4420(void* self); // GWCFontPropertyValue::~GWCFontPropertyValue
+extern "C" void __fastcall ext_006B4860(void* self); // GWCPropInPlaceCheckBox::~GWCPropInPlaceCheckBox
+extern "C" void __fastcall ext_006B4C50(void* self); // GWCPropInPlaceHotKey::~GWCPropInPlaceHotKey
+extern "C" void __fastcall ext_006B4E20(void* self); // GWCPropInPlaceDateTime::~GWCPropInPlaceDateTime
+extern "C" void __fastcall ext_006B5090(void* self); // destroyMfcDialogMembers
+extern "C" void __fastcall ext_006B6090(void* self); // GWCPropInPlaceFontButton::resetVtablesAndTailDestruct
+extern "C" void __fastcall ext_006B6320(void* self); // GWCPropInPlaceSpinEdit::Unknown (constructor, unidentified class)
+extern "C" void __fastcall ext_006B6A30(void* self); // GWCPropInPlaceList::Init_006B6A30
 extern "C" int mem_00992904;
-extern "C" void __fastcall ext_006B7C30(void* self);
-extern "C" void __fastcall ext_006B8210(void* self);
-extern "C" void __fastcall ext_006B85F0(void* self);
-extern "C" void __fastcall ext_006B86E0(void* self);
-extern "C" int mem_009931A4;
-extern "C" void __fastcall ext_006B95D0(void* self);
-extern "C" void __fastcall ext_007DD020(void* self);
+extern "C" void __fastcall ext_006B7C30(void* self); // NMCMultilineEditDlg::destructor_006B7C30
+extern "C" void __fastcall ext_006B8210(void* self); // GWCListBox::~GWCListBox
+extern "C" void __fastcall ext_006B85F0(void* self); // NMCAutoCompleteList::~NMCAutoCompleteList
+extern "C" void __fastcall ext_006B86E0(void* self); // destroyWindowAndStrings_006B86E0
+extern "C" int mem_009931A4; // "$aj"
+extern "C" void __fastcall ext_006B95D0(void* self); // CFontStyleListBox::~CFontStyleListBox
+extern "C" void __fastcall ext_007DD020(void* self); // CxSmallSort::destructorBody
 
 // [0x00419720] ExportUnavailableDialog::vfunc_0 (6 bytes)
 // @name ExportUnavailableDialog::vfunc_0
@@ -4401,7 +4401,7 @@ void fn_0053A710(void* self, uint32_t a0, uint32_t a1) {
 
 // [0x0044D0C0] RigEditorFrame::vfunc_106 (22 bytes)
 namespace lift_0044D0C0 {
-extern void ext_006A60D0();
+extern void ext_006A60D0(); // thunk_MFC80_ord_5833
 
 // @name RigEditorFrame::vfunc_106
 // @class RigEditorFrame
@@ -4577,7 +4577,7 @@ void __thiscall AnimatableTransform_vfunc_39(void* self) {
 
 // [0x005321A0]
 namespace lift_005321A0 {
-extern void (__stdcall *mem_009253C8)(const float* m);
+extern void (__stdcall *mem_009253C8)(const float* m); // 9.041197e-39f
 
 // @name HasConstantTMPtr::glMultMatrix
 // @class HasConstantTMPtr
@@ -4924,7 +4924,7 @@ uint32_t fn_004020E0(void* self, uint32_t arg) {
 namespace lift_004067D0 {
 // Known callee 0x006A5F92: thunk_MFC80_ord_1551 (IAT jump thunk forwarding to MFC80!ord_1551.)
 // The original is a tail jump, so the single stack argument is passed through unchanged.
-extern void ext_006A5F92(uint32_t value);
+extern void ext_006A5F92(uint32_t value); // thunk_MFC80_ord_1551
 
 // @name AddCharacterDialog::vfunc_79
 // @class AddCharacterDialog
@@ -5743,7 +5743,7 @@ uint8_t fn_00536E20(void* self) {
 
 // [0x00659630] RelationshipRPROJoint::vfunc_38 (21 bytes)
 namespace lift_00659630 {
-extern float mem_0097E3E4;
+extern float mem_0097E3E4; // 3.14f
 
 // @name RelationshipRPROJoint::vfunc_38
 // @class RelationshipRPROJoint
@@ -5820,7 +5820,7 @@ int fn_0041B6A0(void* self, int x, int y) {
 
 // [0x00537A00] CompoundRenderable::vfunc_3 (23 bytes)
 namespace lift_00537A00 {
-extern void ext_0054C6E0(void* self, void* arg);
+extern void ext_0054C6E0(void* self, void* arg); // call_push_back
 
 // @name CompoundRenderable::vfunc_3
 // @class CompoundRenderable
@@ -5841,7 +5841,7 @@ namespace lift_00532E60 {
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
 // @field OglRenderer +0x2D4 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced field_0x2D4
-extern void ext_0054C6E0(void* self, void* arg);
+extern void ext_0054C6E0(void* self, void* arg); // call_push_back
 
 // @field CompoundRenderable +0x18 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)
 void fn_00532E60(void* self, void* arg) {
@@ -5944,7 +5944,7 @@ void fn_00402110(void* self) {
 // [0x00532220] HasRelativeTMPtr::vfunc_11 (25 bytes)
 namespace lift_00532220 {
 // glMultMatrixf (OPENGL32), pointer stored at mem_009253C8.
-extern void (*mem_009253C8)(const GLfloat* m);
+extern void (*mem_009253C8)(const GLfloat* m); // ".sb"
 
 // @name HasRelativeTMPtr::vfunc_11
 // @class HasRelativeTMPtr
@@ -5961,8 +5961,8 @@ void fn_00532220(void* self) {
 
 // [0x00659610] RelationshipRPROJoint::vfunc_39 (25 bytes)
 namespace lift_00659610 {
-extern float mem_0097E3E0;
-extern float mem_0093F7B8;
+extern float mem_0097E3E0; // -3.14f
+extern float mem_0093F7B8; // -1f
 
 // @name RelationshipRPROJoint::vfunc_39
 // @class RelationshipRPROJoint
@@ -6700,7 +6700,7 @@ int32_t Acclaim2MotionIO_vfunc_57(void* self) {
 
 // [0x005356F0] OglRenderer::vfunc_115 (9 bytes)
 namespace lift_005356F0 {
-extern void ext_00534F30(void* self);
+extern void ext_00534F30(void* self); // ViewportWindow::renderFrame
 
 // @name OglRenderer::vfunc_115
 // @class OglRenderer
@@ -6720,7 +6720,7 @@ namespace lift_00491270 {
 // @field GraphEngine +0x60 void* field_0x60 (accessed as +0x58 from +0x8 subobject)
 
 
-extern void __thiscall ext_00491030(void* self);
+extern void __thiscall ext_00491030(void* self); // sweepRangeTrackers_00491030
 
 void __thiscall fn_00491270(void* self) {
     uint8_t* obj = lift_field<uint8_t*>(self, 0x58);

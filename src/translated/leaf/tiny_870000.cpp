@@ -64,7 +64,7 @@ void fn_00871860(void* self) {
 
 // [0x008703B0] sub_008703B0 (20 bytes)
 namespace lift_008703B0 {
-extern int mem_0094F63C;
+extern int mem_0094F63C; // "`sa"
 
 // @name NMData::VariableDataOwner::ctorResetFields_008703B0
 // @class NMData::VariableDataOwner
@@ -112,8 +112,8 @@ void* __thiscall sub_00870E10(void* self) {
 // [0x008703A0] sub_008703A0 (14 bytes)
 namespace lift_008703A0 {
 // Known callee 0x006246B0: OwnedPointerRange::clearAndFreeChecked (Validates the range bounds, deletes every element via deleteRangeChecked, frees the begin block, and resets the range to empty.)
-extern void ext_006246B0(void* self);
-extern int mem_0094F63C;
+extern void ext_006246B0(void* self); // OwnedPointerRange::clearAndFreeChecked
+extern int mem_0094F63C; // "`sa"
 
 // @name OwnedPointerRange::clearAndFreeCheckedThunk
 // @class OwnedPointerRange

@@ -9,8 +9,8 @@ namespace lift_006B1840 {
 // @field GWCHotKeyPropertiesFactory +0x0 void** vtable
 
 
-extern void* ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_006B3C90(void* self, uint32_t arg1, uint32_t arg2);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_006B3C90(void* self, uint32_t arg1, uint32_t arg2); // GWCHotKeyPropertiesFactory::descriptiveName
 extern uint32_t mem_009919E4;
 
 extern void* __thiscall fn_006B1840(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {

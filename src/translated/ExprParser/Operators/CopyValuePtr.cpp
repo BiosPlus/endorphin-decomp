@@ -4,9 +4,9 @@
 // [0x006A07B0] ExprParser::Operators::CopyValuePtr::vfunc_3 (28 bytes)
 namespace lift_006A07B0 {
 // Known callee 0x00672040: sub_00672040 (Auto-lifted identical-shape clone of 0x0052EF20 (CompoundRenderable::vfunc_7).)
-extern void ext_00672040(void* self);
+extern void ext_00672040(void* self); // CompoundRenderable::vfunc_7
 // Known callee 0x006721D0: sub_006721D0 (Auto-lifted identical-shape clone of 0x006722B0 (sub_0067AEE8).)
-extern int ext_006721D0(void* self, int arg);
+extern int ext_006721D0(void* self, int arg); // popReturnToEdiAndRet4
 
 // @name ExprParser::Operators::CopyValuePtr::vfunc_3
 // @class ExprParser::Operators::CopyValuePtr

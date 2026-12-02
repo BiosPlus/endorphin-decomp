@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/AVIIO.cpp
 #include "lift_compat.h"
+#include "AVIIO.h"
 #include <cmath>
 #include <cstdint>
 #include <exception>
@@ -25,10 +26,10 @@ std::string fn_00401C30(const void* /*self*/) {
 
 // [0x00402300] AVIIO::vfunc_20 (117 bytes)
 namespace lift_00402300 {
-extern float   ext_00661A30(void* self);
+extern float   ext_00661A30(void* self); // GetFieldF138ViaF8
 extern int32_t ext_006A6DE0(double value);
-extern void    ext_00553080(void* self, int32_t value);
-extern void    ext_00403420(void* self, int32_t value);
+extern void    ext_00553080(void* self, int32_t value); // clampIndexRange
+extern void    ext_00403420(void* self, int32_t value); // drawAviFrame
 extern int     mem_0092520C;
 extern int     mem_009575A8;
 extern int     mem_00993828;
@@ -49,7 +50,7 @@ void fn_00402300(void* self, int32_t arg1) {
     (void)&mem_009575A8;
     (void)&mem_00993828;
 
-    const float  a     = lift_field<float>(self, 0x64);
+    const float  a     = lift_field<float>(self, lifted_layout::AVIIO_Fields::kOffset_fps);
     void* const  p420   = lift_field<void*>(self, 0x420);
     const int32_t b68   = lift_field<int32_t>(self, 0x68);
 
@@ -59,21 +60,21 @@ void fn_00402300(void* self, int32_t arg1) {
 
     edi -= b68;
 
-    void* const p470 = lift_field<void*>(self, 0x470);
+    void* const p470 = lift_field<void*>(self, lifted_layout::AVIIO_Fields::kOffset_avi_player);
     const int32_t c4 = lift_field<int32_t>(p470, 0xC4);
 
     void* sub = static_cast<uint8_t*>(self) + 0x5C;
     ext_00553080(sub, c4);
 
     const int32_t lo = lift_field<int32_t>(self, 0x5C);
-    const int32_t hi = lift_field<int32_t>(self, 0x60);
+    const int32_t hi = lift_field<int32_t>(self, lifted_layout::AVIIO_Fields::kOffset_frame_count);
     if (edi < lo) {
         edi = lo;
     } else if (edi > hi) {
         edi = hi;
     }
 
-    void* const p470b = lift_field<void*>(self, 0x470);
+    void* const p470b = lift_field<void*>(self, lifted_layout::AVIIO_Fields::kOffset_avi_player);
     ext_00403420(p470b, edi);
 }
 } // namespace lift_00402300
@@ -90,9 +91,9 @@ void __thiscall fn_0047B170(void* self, const float* value);
 #define ext_0056B670 fn_0056B670
 #define ext_0047B170 fn_0047B170
 
-extern double mem_00993828;
+extern double mem_00993828; // 0.5
 extern uint32_t mem_0092520C;
-extern double mem_009575A8;
+extern double mem_009575A8; // 1e-06
 
 // @name AVIIO::vfunc_33
 // @class AVIIO
@@ -218,23 +219,23 @@ namespace lift_00402220 {
 // @field AVIIO +0x470 void* avi_player
 
 
-extern void __thiscall ext_004041F0(void* self, const void* filename);
-extern void ext_004034B0(void* self);
-extern void ext_006A5E60(void);
-extern void* __thiscall ext_00401D80(void* self, const void* other);
-extern void ext_006A6DD2(void);
+extern void __thiscall ext_004041F0(void* self, const void* filename); // AviPlayer::open
+extern void ext_004034B0(void* self); // CleanupAviAndGdiHandles
+extern void ext_006A5E60(void); // thunk_MFC80_ord_1123
+extern void* __thiscall ext_00401D80(void* self, const void* other); // std::logic_error_subclass::copy_ctor
+extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
 
 extern const uint32_t mem_00924FE4;
 extern const uint32_t mem_00924FF0;
 extern const uint32_t mem_00924FF4;
-extern const double mem_00928E78;
+extern const double mem_00928E78; // 1000
 
 extern void __thiscall fn_00402220(void* self, const void* filename) {
     (void)mem_00924FE4;
     (void)mem_00924FF0;
     (void)mem_00924FF4;
 
-    void* avi_player = lift_field<void*>(self, 0x470);
+    void* avi_player = lift_field<void*>(self, lifted_layout::AVIIO_Fields::kOffset_avi_player);
     try {
         const std::string& src = *reinterpret_cast<const std::string*>(filename);
         std::string local_path(src.c_str());
@@ -251,19 +252,19 @@ extern void __thiscall fn_00402220(void* self, const void* filename) {
     }
 
     lift_field<int32_t>(self, 0x5C) = 1;
-    lift_field<int32_t>(self, 0x60) = lift_field<int32_t>(avi_player, 0xC4);
+    lift_field<int32_t>(self, lifted_layout::AVIIO_Fields::kOffset_frame_count) = lift_field<int32_t>(avi_player, 0xC4);
     lift_field<int32_t>(self, 0x68) = 0;
 
     int32_t duration_ms = lift_field<int32_t>(avi_player, 0xC0);
-    lift_field<float>(self, 0x64) = static_cast<float>(mem_00928E78 / static_cast<double>(duration_ms));
+    lift_field<float>(self, lifted_layout::AVIIO_Fields::kOffset_fps) = static_cast<float>(mem_00928E78 / static_cast<double>(duration_ms));
 }
 } // namespace lift_00402220
 
 // [0x0065C6D0] AVIIO::vfunc_9 (146 bytes)
 namespace lift_0065C6D0 {
-extern void ext_00663DB0(const char* filename);
-extern void ext_00663470(const char* filename, const void* data);
-extern void ext_00663110(const char* filename, const void* data);
+extern void ext_00663DB0(const char* filename); // ensureParentDirectories
+extern void ext_00663470(const char* filename, const void* data); // compressAndEncryptString
+extern void ext_00663110(const char* filename, const void* data); // writeStringToFile
 
 extern uint32_t mem_00924FE8; // MSVCP80!basic_string::basic_string()
 extern uint32_t mem_00924FF4; // MSVCP80!basic_string::~basic_string()
@@ -281,7 +282,7 @@ extern void __fastcall fn_0065C6D0(void* self, void* edx, const char* filename, 
     using StringCtorFn = void(__fastcall*)(void* self, void* edx);
     (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(str_buf, nullptr);
 
-    void* const vtable = lift_field<void*>(self, 0x00);
+    void* const vtable = lift_field<void*>(self, lifted_layout::AVIIO_Fields::kOffset_vtable);
     using VFunc4Fn = void(__fastcall*)(void* self, void* edx, void* out_str, uint32_t arg);
     const VFunc4Fn vfunc4 = *reinterpret_cast<VFunc4Fn*>(static_cast<uint8_t*>(vtable) + 0x10);
     vfunc4(self, nullptr, str_buf, 1);
@@ -310,20 +311,20 @@ extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924EAC;
 extern uint32_t mem_00924FF4;
 
-extern void __fastcall ext_00870E10(void* self);
-extern void __fastcall ext_00870E30(void* self);
-extern void* __fastcall ext_008726F0(void* self, uint32_t edx, const char* data, uint32_t len);
-extern uint32_t __fastcall ext_0063EFE0(void* self, uint32_t edx, const char* name);
-extern void __cdecl ext_0053F5F0(int32_t* out_val, uint32_t* entry_ptr);
-extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
-extern void __fastcall ext_0065C770(void* self, uint32_t edx, void* node, int32_t code, void* msg);
-extern void __cdecl ext_006A6DD2(void* exc, void* throw_info);
-extern uint32_t __fastcall ext_0063F530(void* self, uint32_t edx, const char* name, uint32_t a, uint32_t b);
-extern void* __fastcall ext_006A0670(void* self, uint32_t edx);
-extern void __fastcall ext_00698390(void* self, uint32_t edx, const char* text);
-extern uint8_t __fastcall ext_0065CCA0(void* self, uint32_t edx);
-extern uint8_t __fastcall ext_00698240(void* self, uint32_t edx, void* str);
-extern void __fastcall ext_005577A0(void* self, uint32_t edx);
+extern void __fastcall ext_00870E10(void* self); // AdvXMLParser::Parser::initVtable
+extern void __fastcall ext_00870E30(void* self); // AdvXMLParser::Parser::initVtable
+extern void* __fastcall ext_008726F0(void* self, uint32_t edx, const char* data, uint32_t len); // call_parseXmlDocument
+extern uint32_t __fastcall ext_0063EFE0(void* self, uint32_t edx, const char* name); // findItemByName
+extern void __cdecl ext_0053F5F0(int32_t* out_val, uint32_t* entry_ptr); // parseIntFromStringProp
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value); // formatIntToString
+extern void __fastcall ext_0065C770(void* self, uint32_t edx, void* node, int32_t code, void* msg); // constructStringException
+extern void __cdecl ext_006A6DD2(void* exc, void* throw_info); // thunk_MSVCR80__CxxThrowException
+extern uint32_t __fastcall ext_0063F530(void* self, uint32_t edx, const char* name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
+extern void* __fastcall ext_006A0670(void* self, uint32_t edx); // zeroFields4_8_C
+extern void __fastcall ext_00698390(void* self, uint32_t edx, const char* text); // AVIIO::loadStringPairs_00698390
+extern uint8_t __fastcall ext_0065CCA0(void* self, uint32_t edx); // isVectorNotEmpty
+extern uint8_t __fastcall ext_00698240(void* self, uint32_t edx, void* str); // AVIIO::countReplacementsInStrings
+extern void __fastcall ext_005577A0(void* self, uint32_t edx); // StringPairRange::ClearAndReset
 
 using cstr_fn = const char* (__fastcall*)(void*, uint32_t);
 using size_fn = uint32_t (__fastcall*)(void*, uint32_t);
@@ -476,27 +477,27 @@ extern int mem_00924FF4;
 extern int mem_00924FCC;
 extern int mem_00924ECC;
 
-extern void* ext_006632B0(const char* path, void* out_str);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* obj, const void* throw_info);
-extern void ext_006A3BB0(void* a, void* b, const void* c);
-extern void* ext_00697EE0();
-extern void* ext_00698060(void* self, void* a, void* b);
-extern uint8_t ext_0065C670(void* s);
-extern uint8_t ext_006644E0(const char* path);
-extern void ext_006633B0(const char* path, void* out_str);
-extern void ext_00679C40(const void* msg);
-extern void ext_006978C0(void* self, const void* source, const void* filename);
-extern void* ext_00697A90(void* self, const void* parse_error, const void* filename, const void* source);
+extern void* ext_006632B0(const char* path, void* out_str); // readFileToString
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* obj, const void* throw_info); // thunk_MSVCR80__CxxThrowException
+extern void ext_006A3BB0(void* a, void* b, const void* c); // decryptLicenseString
+extern void* ext_00697EE0(); // initStaticObjectOnce
+extern void* ext_00698060(void* self, void* a, void* b); // ZlibInflateWrapper::inflateString
+extern uint8_t ext_0065C670(void* s); // matchesGlobalPrefix
+extern uint8_t ext_006644E0(const char* path); // readFileMatchesGlobalString
+extern void ext_006633B0(const char* path, void* out_str); // readAndDecryptCompressedLicenseFile
+extern void ext_00679C40(const void* msg); // logWriteString
+extern void ext_006978C0(void* self, const void* source, const void* filename); // formatParseError
+extern void* ext_00697A90(void* self, const void* parse_error, const void* filename, const void* source); // XMLParseException::XMLParseException
 
 extern const uint8_t mem_00A9FB8C[];
-extern const char mem_00984A9C[];
-extern const char mem_00984A30[];
-extern const char mem_00984A20[];
-extern const char mem_009849D0[];
+extern const char mem_00984A9C[]; // "file too short"
+extern const char mem_00984A30[]; // "This file cannot be opened. It may have been created in the e..."
+extern const char mem_00984A20[]; // "The file "
+extern const char mem_009849D0[]; // " cannot be opened. It may have been created in a different en..."
 extern const char mem_00B590E8[];
 extern const char mem_009D47A4[];
-extern const char mem_0093A50C[];
+extern const char mem_0093A50C[]; // "Failed to load "
 extern const char mem_00A14D3C[];
 
 // @name AVIIO::vfunc_8

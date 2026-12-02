@@ -4,9 +4,9 @@
 // [0x006B28A0] GWCPropertyEditFeel::vfunc_6 (86 bytes)
 namespace lift_006B28A0 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (allocator; takes byte size, returns block or null).
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x006B0CA0: sub_006B0CA0 (thiscall initializer for the new object; its eax result is returned).
-extern void* ext_006B0CA0(void* self);
+extern void* ext_006B0CA0(void* self); // call_thunk_MFC80_ord_572
 
 // @name GWCPropertyEditFeel::vfunc_6
 // @class GWCPropertyEditFeel
@@ -23,15 +23,15 @@ void* fn_006B28A0(void* self) {
 
 // [0x006B25E0] GWCPropertyEditFeel::vfunc_5 (696 bytes)
 namespace lift_006B25E0 {
-extern void ext_006A6184(void* self, DWORD style, const RECT* rect, void* parent, DWORD id);
-extern void* ext_006A7BF0(void* self);
-extern void* ext_006A6004(HDC hdc);
-extern void ext_006A5E5A(void* self, int32_t x, int32_t y, int32_t w, int32_t h, int32_t repaint);
-extern void ext_006B0DE0(void* self, DWORD arg);
-extern void ext_006A5F4A(void* self, void* cstr);
-extern void* ext_006B4440(DWORD arg);
-extern void ext_006A5F50(void* self, const char* text);
-extern DWORD ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
+extern void ext_006A6184(void* self, DWORD style, const RECT* rect, void* parent, DWORD id); // thunk_MFC80_ord_1554
+extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
+extern void* ext_006A6004(HDC hdc); // thunk_MFC80_ord_2367
+extern void ext_006A5E5A(void* self, int32_t x, int32_t y, int32_t w, int32_t h, int32_t repaint); // thunk_MFC80_ord_4125
+extern void ext_006B0DE0(void* self, DWORD arg); // SomeClass::sub_006B0DE0
+extern void ext_006A5F4A(void* self, void* cstr); // thunk_MFC80_ord_3761
+extern void* ext_006B4440(DWORD arg); // getIntField44
+extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
+extern DWORD ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // GWCPropertyFeel::vfunc_5
 
 extern DWORD mem_00B5D20C;
 extern void* mem_00925694; // USER32!SendMessageA

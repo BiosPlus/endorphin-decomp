@@ -5,13 +5,13 @@
 // [0x00443520] MultiTrackView::MultiTrackViewStates::DragSelectState::vfunc_18 (174 bytes)
 namespace lift_00443520 {
 // Callee 0x006A6010: thunk_MFC80_ord_5731 (IAT jump thunk; ecx = first arg, one stack arg).
-extern void ext_006A6010(void* self, int a0);
+extern void ext_006A6010(void* self, int a0); // thunk_MFC80_ord_5731
 // Callee 0x0066A330: Unknown::SetFloat4 (thiscall; four float stack args copied to self+0x00..+0x0C; returns self in eax).
-extern void* ext_0066A330(void* self, float a0, float a1, float a2, float a3);
+extern void* ext_0066A330(void* self, float a0, float a1, float a2, float a3); // SetFloat4
 // Callee 0x00419EF0: thiscall, five stack args (first pushed last).
-extern void ext_00419EF0(void* self, void* a0, void* a1, void* a2, int a3, int a4);
+extern void ext_00419EF0(void* self, void* a0, void* a1, void* a2, int a3, int a4); // call_call_drawStyledRect
 // Callee 0x00493D90: AddCharacterDialog::vfunc_3 (1 byte body).
-extern void ext_00493D90(void* self);
+extern void ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 // SEH scope table referenced by the frame setup (not needed by the portable lift).
 extern int mem_0087BA58;
 
@@ -54,28 +54,28 @@ bool fn_00443520(void* self, void* arg) {
 // [0x00443750] MultiTrackView::MultiTrackViewStates::DragSelectState::vfunc_4 (528 bytes)
 namespace lift_00443750 {
 // Callee 0x0041C880: StateManager::setStateByIndex (Switches the active object at +0x8 to the element at index in the vector at +0x4.)
-extern uint8_t ext_0041C880(void* self, uint32_t index);
+extern uint8_t ext_0041C880(void* self, uint32_t index); // StateManager::setStateByIndex
 // Callee 0x0043C9B0: Unknown::forwardVirtual150WithSubobject80 (forwards arg to virtual slot 0x150 on self, passing self+0x80.)
-extern uintptr_t ext_0043C9B0(void* self, uintptr_t arg);
+extern uintptr_t ext_0043C9B0(void* self, uintptr_t arg); // forwardVirtual150WithSubobject80
 // Callee 0x0043CDD0: pixelToTime (converts a client-area pixel x to a time/value).
-extern double ext_0043CDD0(void* self, int32_t x);
+extern double ext_0043CDD0(void* self, int32_t x); // pixelToTime
 // Callee 0x0043D620: returns an object pointer (or null) for the sub-object at self; out-param arg.
-extern void* ext_0043D620(void* self, int32_t* out);
+extern void* ext_0043D620(void* self, int32_t* out); // findItemAtPoint
 // Callee 0x0043DD60: Unknown::clampAndDispatchFloatPair (clamps and stores two doubles).
-extern void ext_0043DD60(void* self, double arg1, double arg2);
+extern void ext_0043DD60(void* self, double arg1, double arg2); // clampAndDispatchFloatPair
 // Callee 0x0043F2E0: fills the selection list from four ints and a list out-pointer.
-extern void ext_0043F2E0(void* self, int32_t a0, int32_t a1, int32_t a2, int32_t a3, void* list);
+extern void ext_0043F2E0(void* self, int32_t a0, int32_t a1, int32_t a2, int32_t a3, void* list); // MultiTrackView::MultiTrackViewStates::DragSelectState::collectOverlapping_0043F2E0
 // Callee 0x0043F490: per-element dispatch for a selected object.
-extern void ext_0043F490(void* self, void* elem);
+extern void ext_0043F490(void* self, void* elem); // toggleDragSelectObject
 // Callee 0x0043F4C0: finalizes the selection list.
-extern void ext_0043F4C0(void* self, void* list);
+extern void ext_0043F4C0(void* self, void* list); // MultiTrackView::MultiTrackViewStates::DragSelectState::replaceAllObjects
 // Callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk, one stack arg).
-extern void ext_006A5C5C(void* a0);
+extern void ext_006A5C5C(void* a0); // thunk_MFC80_ord_764
 // Callee 0x006A60D0: thunk_MFC80_ord_5833 (IAT jump thunk, ecx = this).
-extern void ext_006A60D0(void* self);
+extern void ext_006A60D0(void* self); // thunk_MFC80_ord_5833
 // Data/IAT slots referenced by the original frame and call sites.
 extern int mem_0087BA98;
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 extern void* mem_00925688;
 
 // Local selection list built by ext_0043F2E0 (begin/end/cap live at +0x04/+0x08/+0x0C of the frame slot).

@@ -4,9 +4,9 @@
 // [0x004EC900] FluidObjectSelection::vfunc_0_off_18 (165 bytes)
 namespace lift_004EC900 {
 // Known callee 0x00494000: setDwordTriple (Stores three stack arguments into the first three DWORD slots of the object at ECX and returns that object (callee pops 12 bytes; original is thiscall-style, lifted as a plain function taking self first).)
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
 // Known callee 0x004940E0: Unknown::ToggleMaskIfTestMismatch (Tests whether any bit in mask is set in the dword at [this]; if that boolean differs from the byte flag argument, calls sub_00494060 to XOR mask into the dword.)
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
+extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
 
 // @name FluidObjectSelection::vfunc_0_off_18
 // @class FluidObjectSelection

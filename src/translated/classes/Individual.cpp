@@ -1,10 +1,11 @@
 // Translated C++20 unit: src/translated/classes/Individual.cpp
 #include "lift_compat.h"
+#include "Individual.h"
 
 // [0x00517140]
 namespace lift_00517140 {
-extern void* __thiscall ext_006404E0(void* self, const char* name);
-extern void (__cdecl* mem_00925134)();
+extern void* __thiscall ext_006404E0(void* self, const char* name); // createChild_006404E0
+extern void (__cdecl* mem_00925134)(); // "P{b"
 extern const char* mem_00A9EFF4;
 
 // @name Individual::vfunc_3
@@ -13,16 +14,16 @@ extern const char* mem_00A9EFF4;
 // @field Individual +0x14 uint32_t* begin_0x14
 // @field Individual +0x18 uint32_t* end_0x18
 void* __thiscall fn_00517140(void* self, void* arg0) {
-    uint32_t* begin = lift_field<uint32_t*>(self, 0x14);
-    uint32_t* end = lift_field<uint32_t*>(self, 0x18);
+    uint32_t* begin = lift_field<uint32_t*>(self, lifted_layout::Individual_Fields::kOffset_begin_0x14);
+    uint32_t* end = lift_field<uint32_t*>(self, lifted_layout::Individual_Fields::kOffset_end_0x18);
     if (begin > end) {
         mem_00925134();
     }
 
     uint32_t* it = begin;
     while (true) {
-        uint32_t* cur_end = lift_field<uint32_t*>(self, 0x18);
-        if (lift_field<uint32_t*>(self, 0x14) > cur_end) {
+        uint32_t* cur_end = lift_field<uint32_t*>(self, lifted_layout::Individual_Fields::kOffset_end_0x18);
+        if (lift_field<uint32_t*>(self, lifted_layout::Individual_Fields::kOffset_begin_0x14) > cur_end) {
             mem_00925134();
         }
         if (it == cur_end) {
@@ -39,7 +40,7 @@ void* __thiscall fn_00517140(void* self, void* arg0) {
         auto fn = reinterpret_cast<vfunc_t>(vtable[0x58 / sizeof(void*)]);
         fn(item, child);
 
-        if (it >= lift_field<uint32_t*>(self, 0x18)) {
+        if (it >= lift_field<uint32_t*>(self, lifted_layout::Individual_Fields::kOffset_end_0x18)) {
             mem_00925134();
         }
         ++it;
@@ -52,11 +53,11 @@ void* __thiscall fn_00517140(void* self, void* arg0) {
 // [0x00517C80] Individual::vfunc_1 (120 bytes)
 namespace lift_00517C80 {
 // Known callee 0x00517B60: appendMappedVectorElements_00517B60 (Walks the vector at arg0+0x24 with a checked iterator pair, maps each element through ext_00506E20, and appends the result to self's vector (fast push when capacity allows, otherwise via ext_0059A140).)
-extern void ext_00517B60(void* arg0, void* self);
+extern void ext_00517B60(void* arg0, void* self); // appendMappedVectorElements_00517B60
 
 // Import slot holding _invalid_parameter_noinfo (MSVCR80); only reached on an
 // out-of-range path that the loop guard already excludes.
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name Individual::vfunc_1
 // @class Individual

@@ -1,7 +1,7 @@
 // Translated C++20 unit: src/translated/RuntimeEngine/SimulationAndRendererTicker.cpp
 #include "lift_compat.h"
 
-extern "C" void __thiscall ext_00472C90(void* self);
+extern "C" void __thiscall ext_00472C90(void* self); // tickAndUpdate_00472C90
 
 // [0x00473C40] RuntimeEngine::SimulationAndRendererTicker::vfunc_0 (11 bytes)
 // @name RuntimeEngine::SimulationAndRendererTicker::vfunc_0

@@ -4,7 +4,7 @@
 // Known callee 0x0053A610: Primitives::Plane::vfunc_25
 // (If global mem_00AEE8A8 is set, stores ext_00661A80(global, self+0x14 or null) into +0x30;
 //  then sets +0x08 = arg3, +0x20 = 0, and +0x04 = 1.)
-extern "C" void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern "C" void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
 
 // [0x0053E170] Primitives::CameraFrustum::vfunc_25 (78 bytes)
 // @name CameraFrustum::vfunc_25
@@ -24,7 +24,7 @@ void fn_0053E170(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
 
 // [0x0053C250] Primitives::CameraFrustum::vfunc_28 (621 bytes)
 namespace lift_0053C250 {
-extern float* ext_005B11D0(void* self, int index);
+extern float* ext_005B11D0(void* self, int index); // getElementPtr
 
 extern double mem_00A44978;                       // 1e-5 fallback for a non-positive ratio
 extern const double mem_00955AD8;                 // 12.7 scale factor

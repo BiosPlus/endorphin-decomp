@@ -4,9 +4,9 @@
 // [0x0065F450] sub_0065F450 (42 bytes)
 namespace lift_0065F450 {
 // Known callee 0x006798D0: sub_006798D0 (One-time guarded init of the global container at 0x00B59E94 (guard bit 0 of mem_00B59EB8); returns the container address.)
-extern void* __stdcall ext_006798D0(void* a0, void* a1, uint32_t a2, void* a3);
+extern void* __stdcall ext_006798D0(void* a0, void* a1, uint32_t a2, void* a3); // getGlobalContainer
 // Known callee 0x00679030: sub_00679030 (133B)
-extern void __thiscall ext_00679030(void* self);
+extern void __thiscall ext_00679030(void* self); // lookupTypeHierarchyValue
 
 // @name Character::vfunc_2
 // @class Character
@@ -32,7 +32,7 @@ struct MsvcStringStorage {
     uint8_t data[0x1c];
 };
 
-extern void* ext_005DF5C0(void* self, MsvcStringStorage key);
+extern void* ext_005DF5C0(void* self, MsvcStringStorage key); // TreeMap::findValue
 extern void (*mem_00924FE0)(void* dst, const void* src);
 extern uint8_t (*mem_00924FC0)(const void* lhs, const char* rhs);
 extern const char* mem_00B4B18C;

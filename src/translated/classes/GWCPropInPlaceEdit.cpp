@@ -1,11 +1,12 @@
 // Translated C++20 unit: src/translated/classes/GWCPropInPlaceEdit.cpp
 #include "lift_compat.h"
+#include "GWCPropInPlaceEdit.h"
 
 // [0x006B0D30]
 namespace lift_006B0D30 {
-extern int __thiscall ext_006A5DA0(void* self, void* pMsg);
-extern void* __stdcall ext_006A5E00(void* hWnd);
-extern void* __thiscall ext_006A60D0(void* self);
+extern int __thiscall ext_006A5DA0(void* self, void* pMsg); // thunk_MFC80_ord_5214
+extern void* __stdcall ext_006A5E00(void* hWnd); // thunk_MFC80_ord_2372
+extern void* __thiscall ext_006A60D0(void* self); // thunk_MFC80_ord_5833
 
 extern uintptr_t mem_009255A0;
 extern uintptr_t mem_00925650;
@@ -27,7 +28,7 @@ extern int __thiscall fn_006B0D30(void* self, void* pMsg) {
             {
                 auto peekMessage = reinterpret_cast<PeekMessageAFn>(mem_009255A0);
                 peekMessage(pMsg, nullptr, 0, 0, 1);
-                void* hWnd = lift_field<void*>(self, 0x20);
+                void* hWnd = lift_field<void*>(self, lifted_layout::GWCPropInPlaceEdit_Fields::kOffset_hostWnd);
                 auto getParent = reinterpret_cast<GetParentFn>(mem_00925650);
                 void* hParent = getParent(hWnd);
                 void* pParent = ext_006A5E00(hParent);
@@ -38,7 +39,7 @@ extern int __thiscall fn_006B0D30(void* self, void* pMsg) {
             case 0x26: // VK_UP
             case 0x28: // VK_DOWN
             {
-                void* hWnd = lift_field<void*>(self, 0x20);
+                void* hWnd = lift_field<void*>(self, lifted_layout::GWCPropInPlaceEdit_Fields::kOffset_hostWnd);
                 auto getParent = reinterpret_cast<GetParentFn>(mem_00925650);
                 void* hParent = getParent(hWnd);
                 void* pParent = ext_006A5E00(hParent);

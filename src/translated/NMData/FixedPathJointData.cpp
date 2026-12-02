@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/FixedPathJointData.cpp
 #include "lift_compat.h"
+#include "NMData_FixedPathJointData.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -10,22 +11,22 @@
 #include <string>
 
 // C string literal at VA 0x0096B92C.
-extern "C" const char mem_0096B92C[];
+extern "C" const char mem_0096B92C[]; // "FixedJoint"
 // Known callee 0x0058F6B0: NMData::AxisDefineSensorData::vfunc_14 (self, arg1, arg2); returns arg1 in the default path.
-extern "C" void* ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
+extern "C" void* ext_0058F6B0(void* self, void* arg1, uint32_t arg2); // NMData::AxisDefineSensorData::vfunc_14
 // Known callee 0x00661650: sub_00661650 (35B, thiscall-style: this = arg1, one stack argument).
-extern "C" void ext_00661650(void* self, uint32_t value);
+extern "C" void ext_00661650(void* self, uint32_t value); // call_DispatchSubcallByIndex
 
-extern "C" void* ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
+extern "C" void* ext_0058F6B0(void* self, void* arg1, uint32_t arg2); // NMData::AxisDefineSensorData::vfunc_14
 // Known callee 0x00661650: sub_00661650 (35B, thiscall-style: this = arg1, one stack argument).
-extern "C" void ext_00661650(void* self, uint32_t value);
+extern "C" void ext_00661650(void* self, uint32_t value); // call_DispatchSubcallByIndex
 // @summary Constructs a std::string from the literal at 0x0096B92C in the caller's sret buffer and returns that buffer.
 void* __thiscall fn_005EFF60(void* self, void* out) {
     (void)self;
     new (out) std::string(mem_0096B92C);
     return out;
 }
-extern "C" void __thiscall ext_005EBC10(void* self, const float* value);
+extern "C" void __thiscall ext_005EBC10(void* self, const float* value); // NMData::FixedPathJointData::propagateAndApplyChildTransforms
 extern "C" int mem_00924FE4;
 
 extern "C" int mem_00924FE4;
@@ -49,11 +50,11 @@ using SlotSetFn = void (*)(void* self, std::uint32_t arg);
 void __fastcall NMData_FixedPathJointData_vfunc_0_off_154(void* ecx, std::uint32_t arg) {
     auto* self = static_cast<std::uint8_t*>(ecx);
 
-    if (lift_field<std::int32_t>(self, 0x140) != 0) {
+    if (lift_field<std::int32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_function) != 0) {
         return;
     }
 
-    void* obj = lift_field<void*>(self, 0xE0);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_called);
     if (obj == nullptr) {
         return;
     }
@@ -69,9 +70,9 @@ void __fastcall NMData_FixedPathJointData_vfunc_0_off_154(void* ecx, std::uint32
     auto forwardFn = reinterpret_cast<SlotSetFn>(objVptr[0xAC / sizeof(void*)]);
     forwardFn(obj, result);
 }
-extern "C" void ext_0058F670(void* self, void* arg);
+extern "C" void ext_0058F670(void* self, void* arg); // HelperGraphic::vfunc_15_off_4
 
-extern "C" void ext_0058F670(void* self, void* arg);
+extern "C" void ext_0058F670(void* self, void* arg); // HelperGraphic::vfunc_15_off_4
 // @name NMData::FixedPathJointData::vfunc_14
 // @class NMData::FixedPathJointData
 // @summary Dispatches on the request code: for codes 0x40/0x137 (and 0x158 via the second slot) forwards arg1 to sub_00661650 with a non-zero stored value, otherwise defers to AxisDefineSensorData::vfunc_14; always returns arg1.
@@ -123,9 +124,9 @@ void fn_005E1060(void* self, void* arg) {
 // [0x005E4850] NMData::FixedPathJointData::vfunc_68 (140 bytes)
 namespace lift_005E4850 {
 // Known callee 0x005E12F0: Unknown::forwardToChildSlot7 (If the child pointer at +0x234 is non-null, tail-calls its vtable slot at byte offset 0x1C with the child as this; otherwise returns.)
-extern void ext_005E12F0(void* self);
+extern void ext_005E12F0(void* self); // forwardToChildSlot7
 // Known callee 0x006622D0 (24B): takes ecx = arg2 and one stack argument (this+0x154).
-extern void ext_006622D0(void* ecx, void* stack0);
+extern void ext_006622D0(void* ecx, void* stack0); // Vector::call_eraseValue
 
 // @name NMData::FixedPathJointData::vfunc_68
 // @class NMData::FixedPathJointData
@@ -189,9 +190,9 @@ set0:
 
 // [0x005EE360]
 namespace lift_005EE360 {
-extern void ext_005EC8D0(DWORD* dst, DWORD value);
-extern void ext_005EC8F0(DWORD* out, DWORD value);
-extern uint32_t __stdcall ext_005DF1F0(uint32_t self, uint32_t arg2);
+extern void ext_005EC8D0(DWORD* dst, DWORD value); // storeValueAndStaticObject
+extern void ext_005EC8F0(DWORD* out, DWORD value); // storeValueAndStaticObject
+extern uint32_t __stdcall ext_005DF1F0(uint32_t self, uint32_t arg2); // AnimatableTransform::vfunc_15
 
 // @name NMData::FixedPathJointData::vfunc_15
 // @class NMData::FixedPathJointData
@@ -217,7 +218,7 @@ namespace lift_005EFF60 {
 // @summary Constructs the std::string result (sret) from the rdata literal at 0x0096B92C and returns the sret pointer; `this` is unused.
 
 // Rdata string literal referenced by the function.
-extern const char mem_0096B92C[];
+extern const char mem_0096B92C[]; // "FixedJoint"
 
 std::string* NMData_FixedPathJointData_vfunc_59(std::string* out) {
     // MSVCP80 import slot (0x00924FE4) holding std::basic_string<char> ctor thunk; the
@@ -238,11 +239,11 @@ namespace lift_005E0E70 {
 // @field NMData::FixedPathJointData +0xE0 void* field_0xe0
 void fn_005E0E70(void* self, uintptr_t arg) {
     // Disabled when field_0x140 is non-zero.
-    if (lift_field<int32_t>(self, 0x140) != 0) {
+    if (lift_field<int32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_function) != 0) {
         return;
     }
 
-    void* child = lift_field<void*>(self, 0xE0);
+    void* child = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_called);
     if (child == nullptr) {
         return;
     }
@@ -266,14 +267,14 @@ void fn_005E0E70(void* self, uintptr_t arg) {
 // [0x005EEDB0] NMData::FixedPathJointData::vfunc_67 (118 bytes)
 namespace lift_005EEDB0 {
 // IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo (called indirectly; returns and execution continues).
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // Known callee 0x0048EF80: std_vector_8_erase_range (MSVC thiscall, erases [first, last) of 8-byte elements,
 // returns the updated iterator through a hidden return pointer).
 extern void* ext_0048EF80(void* self, void* ret_iter, void* first_proxy, uint32_t first_ptr,
                               void* last_proxy, uint32_t last_ptr);
 // Known callee 0x005EEB90: per-index hook (thiscall, takes the index as its single argument).
-extern void ext_005EEB90(void* self, int32_t index);
+extern void ext_005EEB90(void* self, int32_t index); // NMData::FixedPathJointData::call_Container_EmplaceOrGrow
 // Known callee 0x005851B0: AnimatableTransform::vfunc_14_off_C. Listed as a callee of this function, but no
 // direct call to it appears in the bytes; it is probably the vtable dispatch target at slot +0xF0 (not verified).
 
@@ -285,8 +286,8 @@ extern void ext_005EEB90(void* self, int32_t index);
 // @field NMData::FixedPathJointData +0x168 void* field_0x168 (address taken; vector container base for erase)
 // @field NMData::FixedPathJointData +0x170 uint32_t field_0x170 (erase range end)
 void fn_005EEDB0(void* self) {
-    const uint32_t first = lift_field<uint32_t>(self, 0x16C);
-    const uint32_t last = lift_field<uint32_t>(self, 0x170);
+    const uint32_t first = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_begin);
+    const uint32_t last = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_end);
 
     // Original: if first > last (unsigned), call the CRT invalid-parameter handler via IAT 0x925134, then continue.
     if (first > last) {
@@ -294,7 +295,7 @@ void fn_005EEDB0(void* self) {
     }
 
     // Erase [first, last) from the container embedded at this+0x168.
-    void* vec = &lift_field<uint8_t>(self, 0x168);
+    void* vec = &lift_field<uint8_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_erase);
     uint32_t ret_iter[2] = {0, 0};
     ext_0048EF80(vec, ret_iter, vec, first, vec, last);
 
@@ -304,7 +305,7 @@ void fn_005EEDB0(void* self) {
     // The count is re-fetched through the vtable on every iteration, as in the original.
     using CountFn = int32_t (__thiscall*)(void*);
     auto count = [self]() -> int32_t {
-        void* vtbl = lift_field<void*>(self, 0x0);
+        void* vtbl = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vtable);
         void* fn = lift_field<void*>(vtbl, 0xF0);
         return reinterpret_cast<CountFn>(fn)(self);
     };
@@ -318,9 +319,9 @@ void fn_005EEDB0(void* self) {
 // [0x005ECB10] NMData::FixedPathJointData::vfunc_9_off_C (136 bytes)
 namespace lift_005ECB10 {
 // Known callee 0x00528C30: AnimatableTransform::vfunc_9_off_C (If the sub-object at +0x4 is non-null, forwards the call (same stack argument) to its vtable slot 8; otherwise returns 0.)
-extern std::uint32_t ext_00528C30(void* self, std::uint32_t arg0);
+extern std::uint32_t ext_00528C30(void* self, std::uint32_t arg0); // AnimatableTransform::vfunc_9_off_C
 // MSVCR80 _invalid_parameter_noinfo IAT slot; only used by MSVC bounds checks, not a real data access.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::FixedPathJointData::vfunc_9_off_C
 // @class NMData::FixedPathJointData
@@ -357,7 +358,7 @@ void fn_005ECB10(void* self, std::uint32_t arg0) {
 // [0x005EB890] NMData::FixedPathJointData::vfunc_10_off_C (139 bytes)
 namespace lift_005EB890 {
 // MSVC iterator bounds-check trap (_invalid_parameter_noinfo IAT slot); not modelled.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::FixedPathJointData::vfunc_10_off_C
 // @class NMData::FixedPathJointData
@@ -370,8 +371,8 @@ void fn_005EB890(void* self, uint32_t arg1, uint8_t arg2) {
     using VFn1 = void(__thiscall*)(void*, uint32_t);
     using VFn2 = void(__thiscall*)(void*, uint32_t, uint32_t);
 
-    void** begin = lift_field<void**>(self, 0x74);
-    void** end = lift_field<void**>(self, 0x78);
+    void** begin = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_array);
+    void** end = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_array_0x78);
 
     for (void** p = begin; p != end; ++p) {
         void* child = *p;
@@ -394,8 +395,8 @@ void fn_005EB890(void* self, uint32_t arg1, uint8_t arg2) {
 
 // [0x005E1CD0] NMData::FixedPathJointData::vfunc_54 (128 bytes)
 namespace lift_005E1CD0 {
-extern void ext_005B5780(void* self, uint32_t arg);
-extern void ext_005E0380(void* self, void* arg);
+extern void ext_005B5780(void* self, uint32_t arg); // ctor_005B5780
+extern void ext_005E0380(void* self, void* arg); // applyStringsIfSubEnabled_005E0380
 extern void ext_006A6C87(void* fn);
 extern int mem_00B45D1C;
 extern uint8_t mem_00B45D14;
@@ -424,14 +425,14 @@ void* fn_005E1CD0(void* self) {
 // [0x005ECE20] NMData::FixedPathJointData::vfunc_35 (274 bytes)
 namespace lift_005ECE20 {
 // Known callee 0x005ECDC0: Unknown::MarkVectorElementsFlag4
-extern void __thiscall ext_005ECDC0(void* self);
+extern void __thiscall ext_005ECDC0(void* self); // NMData::FixedPathJointData::MarkVectorElementsFlag4
 // Known callee 0x00584AE0: descriptiveName_00584AE0
-extern int __thiscall ext_00584AE0(void* self);
+extern int __thiscall ext_00584AE0(void* self); // descriptiveName_00584AE0
 // Known callee 0x005E0EB0: computeClampedScaledLength
-extern float __thiscall ext_005E0EB0(void* self, const float* vec);
+extern float __thiscall ext_005E0EB0(void* self, const float* vec); // computeClampedScaledLength
 extern int mem_00B40640;
 // MSVCR80!_invalid_parameter_noinfo import slot (debug iterator checks; metadata only)
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::FixedPathJointData::vfunc_35
 // @class NMData::FixedPathJointData
@@ -444,8 +445,8 @@ void __thiscall fn_005ECE20(void* self) {
     ext_005ECDC0(self);
     (void)&mem_00925134;
 
-    void** begin = lift_field<void**>(self, 0x1D4);
-    void** end = lift_field<void**>(self, 0x1D8);
+    void** begin = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_container);
+    void** end = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_container_0x1D8);
     uint32_t counter = 0;
 
     for (void** it = begin; it != end; ++it) {
@@ -467,7 +468,7 @@ void __thiscall fn_005ECE20(void* self) {
         tmp[1] = vec[1];
         tmp[2] = ext_005E0EB0(self, vec);
 
-        void** elems = lift_field<void**>(self, 0x204);
+        void** elems = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector_0x204);
         void* elem = elems[counter];
         if (elem != nullptr) {
             void** vt = *reinterpret_cast<void***>(elem);
@@ -482,7 +483,7 @@ void __thiscall fn_005ECE20(void* self) {
 
 // [0x005EB920] NMData::FixedPathJointData::vfunc_63 (184 bytes)
 namespace lift_005EB920 {
-extern void ext_005C2BE0(int32_t a1, int32_t a2);
+extern void ext_005C2BE0(int32_t a1, int32_t a2); // NMData::FixedPathJointData::setPhasedState_5C2BE0
 extern int mem_00925134; // MSVC _invalid_parameter_noinfo IAT slot (debug iterator checks; metadata only)
 
 // @name NMData::FixedPathJointData::vfunc_63
@@ -509,8 +510,8 @@ void fn_005EB920(void* self, int32_t a1, int32_t a2) {
     int slot = (lift_field<int32_t>(self, 0x194) >= a1) ? 68 : 69;
     reinterpret_cast<VFn>(vt[slot])(self, a1, a2);
 
-    void** it = lift_field<void**>(self, 0x1D4);
-    while (it != lift_field<void**>(self, 0x1D8)) {
+    void** it = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_container);
+    while (it != lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_container_0x1D8)) {
         void* child = *it;
         void** cvt = *reinterpret_cast<void***>(child);
         reinterpret_cast<VFn>(cvt[63])(child, a1, a2);
@@ -527,7 +528,7 @@ namespace lift_005ECCF0 {
 
 
 extern const uint32_t mem_00924FE4;
-extern uint32_t __thiscall ext_005EBC10(void* self, float* value);
+extern uint32_t __thiscall ext_005EBC10(void* self, float* value); // NMData::FixedPathJointData::propagateAndApplyChildTransforms
 
 uint32_t __thiscall fn_005ECCF0(void* self, const float* value_ptr) {
     (void)mem_00924FE4;
@@ -539,7 +540,7 @@ uint32_t __thiscall fn_005ECCF0(void* self, const float* value_ptr) {
 
 // [0x005E4C80] NMData::FixedPathJointData::vfunc_3 (261 bytes)
 namespace lift_005E4C80 {
-extern void* ext_00435D00(void* stream);
+extern void* ext_00435D00(void* stream); // ostreamInsertCString
 extern void* mem_00B41854;
 extern void* mem_00924E4C;  // MSVCP80 ostringstream ctor (import thunk)
 extern void* mem_00924E54;  // MSVCP80 ostringstream::str
@@ -557,7 +558,7 @@ std::string fn_005E4C80(void* self) {
     std::ostream& os = ss;
 
     // Child object at this->field_0x18c + 4; call its vslot 3 with a temporary string.
-    uint8_t* sub = lift_field<uint8_t*>(self, 0x18C) + 4;
+    uint8_t* sub = lift_field<uint8_t*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_this_0x180) + 4;
     void** sub_vt = *reinterpret_cast<void***>(sub);
     std::string tmp;
     using Slot3Fn = const std::string* (*)(void*, std::string*);
@@ -590,14 +591,14 @@ std::string fn_005E4C80(void* self) {
 // [0x005EDFD0] NMData::FixedPathJointData::vfunc_33 (317 bytes)
 namespace lift_005EDFD0 {
 // Known callee 0x0048EF80: std_vector_8_erase_range. Erases [first, last) of 8-byte elements, returns updated iterator via ret_iter.
-extern uint32_t __thiscall ext_0048EF80(void* self, void* ret_iter, void* first_proxy, uint32_t first_ptr, void* last_proxy, uint32_t last_ptr);
+extern uint32_t __thiscall ext_0048EF80(void* self, void* ret_iter, void* first_proxy, uint32_t first_ptr, void* last_proxy, uint32_t last_ptr); // std_vector_8_erase_range
 // Known callee 0x00596660: eraseInt32Range. Erases [first, last) from a 4-byte-element vector, writes a 2-pointer result to out.
-extern void __thiscall ext_00596660(void* self, void* out, void* a2, uint32_t first, void* a4, uint32_t last);
+extern void __thiscall ext_00596660(void* self, void* out, void* a2, uint32_t first, void* a4, uint32_t last); // eraseInt32Range
 // AnimatableTransform::vfunc_33: thiscall, tail-called with self in ecx; its return value is returned unchanged.
-extern uint32_t __thiscall ext_0058A1A0(void* self);
+extern uint32_t __thiscall ext_0058A1A0(void* self); // AnimatableTransform::vfunc_33
 
 // MSVCR80!_invalid_parameter_noinfo IAT slot.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 // MSVCP80 basic_string::clear IAT slot.
 extern int mem_00924EA8;
 
@@ -650,11 +651,11 @@ inline void string_clear(void* s) {
 // @field NMData::FixedPathJointData +0x298 uint32_t field_0x298
 uint32_t __thiscall fn_005EDFD0(void* self) {
     // Range erase #1: vector at +0x168, range [+0x16C, +0x170).
-    uint32_t end1 = lift_field<uint32_t>(self, 0x170);
-    if (lift_field<uint32_t>(self, 0x16C) > end1) {
+    uint32_t end1 = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_end);
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_begin) > end1) {
         invalid_parameter_noinfo();
     }
-    uint32_t begin1 = lift_field<uint32_t>(self, 0x16C);
+    uint32_t begin1 = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_begin);
     void* vec1 = at(self, 0x168);
     uint32_t ret1[2] = {0, 0};
     ext_0048EF80(vec1, ret1, vec1, begin1, vec1, end1);
@@ -663,11 +664,11 @@ uint32_t __thiscall fn_005EDFD0(void* self) {
     string_clear(at(self, 0x1B4));
 
     // Range erase #2: vector at +0x1D0, range [+0x1D4, +0x1D8).
-    uint32_t end2 = lift_field<uint32_t>(self, 0x1D8);
-    if (lift_field<uint32_t>(self, 0x1D4) > end2) {
+    uint32_t end2 = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_container_0x1D8);
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_container) > end2) {
         invalid_parameter_noinfo();
     }
-    uint32_t begin2 = lift_field<uint32_t>(self, 0x1D4);
+    uint32_t begin2 = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_container);
     void* vec2 = at(self, 0x1D0);
     void* ret2[2] = {nullptr, nullptr};
     ext_00596660(vec2, ret2, vec2, begin2, vec2, end2);
@@ -681,11 +682,11 @@ uint32_t __thiscall fn_005EDFD0(void* self) {
     lift_field<uint8_t>(self, 0x179) = 0;
 
     // Range erase #3: vector at +0x200, range [+0x204, +0x208).
-    uint32_t end3 = lift_field<uint32_t>(self, 0x208);
-    if (lift_field<uint32_t>(self, 0x204) > end3) {
+    uint32_t end3 = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector_0x208);
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector_0x204) > end3) {
         invalid_parameter_noinfo();
     }
-    uint32_t begin3 = lift_field<uint32_t>(self, 0x204);
+    uint32_t begin3 = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector_0x204);
     void* vec3 = at(self, 0x200);
     void* ret3[2] = {nullptr, nullptr};
     ext_00596660(vec3, ret3, vec3, begin3, vec3, end3);
@@ -706,9 +707,9 @@ uint32_t __thiscall fn_005EDFD0(void* self) {
 // [0x005EBF70] NMData::FixedPathJointData::vfunc_22 (36 bytes)
 namespace lift_005EBF70 {
 // Known callee 0x006404E0 (sub_006404E0, 224B): thiscall with self = arg1 and one stack argument; returns a pointer.
-extern void* __thiscall ext_006404E0(void* self, void* value);
+extern void* __thiscall ext_006404E0(void* self, void* value); // createChild_006404E0
 // Known callee 0x005EB5A0: NMData::RelationshipData::vfunc_22 (752B). Thiscall with one stack argument (callee-cleaned).
-extern void __thiscall ext_005EB5A0(void* self, void* arg);
+extern void __thiscall ext_005EB5A0(void* self, void* arg); // NMData::RelationshipData::vfunc_22
 // Known callee 0x0048EF80: std_vector_8_erase_range. Listed as a callee but has no direct call in the bytes; metadata-only reference.
 extern void* __thiscall ext_0048EF80(void* self, void* ret_iter, void* first_proxy, uint32_t first_ptr,
                                          void* last_proxy, uint32_t last_ptr);
@@ -716,7 +717,7 @@ extern void* __thiscall ext_0048EF80(void* self, void* ret_iter, void* first_pro
 // Global dword at 0x00A9EF14 (holds 0x00986F54). Its value is passed through as a stack argument, not dereferenced.
 extern void* mem_00A9EF14;
 // IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo. Metadata-only reference; not a real access.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::FixedPathJointData::vfunc_22
 // @class NMData::FixedPathJointData
@@ -734,9 +735,9 @@ void* __thiscall fn_005EBF70(void* self, void* arg1) {
 
 // [0x005E4710]
 namespace lift_005E4710 {
-extern void __thiscall ext_005E12D0(void* self);
-extern uint8_t __thiscall ext_005E1310(void* self);
-extern void __thiscall ext_00662400(void* self, void* arg);
+extern void __thiscall ext_005E12D0(void* self); // forwardToChild
+extern uint8_t __thiscall ext_005E1310(void* self); // DelegateToSubobjectVfunc49
+extern void __thiscall ext_00662400(void* self, void* arg); // SubObject4C::forwardValue
 
 // @name FixedPathJointData::vfunc_69
 // @class NMData::FixedPathJointData
@@ -781,15 +782,15 @@ void __thiscall fn_005E4710(void* self, uint32_t target_state, void* arg2) {
     case 4: {
         ext_005E12D0(self);
         void* iface = static_cast<uint8_t*>(self) + 0x4;
-        void* vtbl = lift_field<void*>(self, 0x4);
+        void* vtbl = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_this_0x04);
         using Vfunc7 = uint8_t(__thiscall*)(void*);
         auto fn7 = *reinterpret_cast<Vfunc7*>(static_cast<uint8_t*>(vtbl) + 0x1C);
         bool skip_register = false;
         if (fn7(iface) != 0) {
-            void* obj190 = lift_field<void*>(self, 0x190);
+            void* obj190 = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_this_0x184);
             if (obj190 != nullptr) {
                 uint8_t res = ext_005E1310(obj190);
-                obj190 = lift_field<void*>(self, 0x190);
+                obj190 = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_this_0x184);
                 void* sub234 = lift_field<void*>(self, 0x234);
                 if (res != 0) {
                     void* inner234 = lift_field<void*>(obj190, 0x234);
@@ -801,7 +802,7 @@ void __thiscall fn_005E4710(void* self, uint32_t target_state, void* arg2) {
                         obj190 ? (static_cast<uint8_t*>(obj190) + 0x150) : nullptr;
                 }
             } else {
-                void* obj18c = lift_field<void*>(self, 0x18C);
+                void* obj18c = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_this_0x180);
                 if (obj18c != nullptr) {
                     void* sub234 = lift_field<void*>(self, 0x234);
                     lift_field<void*>(sub234, 0x5C) = static_cast<uint8_t*>(obj18c) + 0x154;
@@ -827,9 +828,9 @@ void __thiscall fn_005E4710(void* self, uint32_t target_state, void* arg2) {
 // [0x005ECF40] NMData::FixedPathJointData::vfunc_14_off_C (233 bytes)
 namespace lift_005ECF40 {
 // Known callee 0x005851B0: AnimatableTransform::vfunc_14_off_C (Checks if field_0x5c is nonzero and if arg2 contains the bit flag for vfunc_0x2C().)
-extern uint8_t ext_005851B0(void* self, uint32_t arg1, uint32_t arg2);
+extern uint8_t ext_005851B0(void* self, uint32_t arg1, uint32_t arg2); // AnimatableTransform::vfunc_14_off_C
 extern char mem_0093A444[];
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // Virtual dispatch helper: calls vtable slot `slot` of `obj` (thiscall semantics on MSVC).
 template <typename R, typename... Args>
@@ -852,8 +853,8 @@ uint8_t fn_005ECF40(void* self, uint32_t arg1, uint32_t arg2) {
     // Base-class call: result is the function's return value.
     const uint8_t result = ext_005851B0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0093A444)), arg2);
 
-    void** first = lift_field<void**>(self, 0x1F8);
-    void** last  = lift_field<void**>(self, 0x1FC);
+    void** first = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector);
+    void** last  = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector_0x1FC);
     if (first == last) {
         return result;
     }
@@ -878,8 +879,8 @@ uint8_t fn_005ECF40(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x005E0430] NMData::FixedPathJointData::vfunc_2_off_C (309 bytes)
 namespace lift_005E0430 {
-extern void ext_0067DDB0(void* self);
-extern void ext_00586D00(void* self);
+extern void ext_0067DDB0(void* self); // Matrix::setFromIdentity3x3
+extern void ext_00586D00(void* self); // markSubtreeFlag
 extern uint32_t mem_00B40640;
 
 // Fetch virtual slot `index` of obj's vtable as a callable function pointer.
@@ -939,7 +940,7 @@ void fn_005E0430(void* self, const float* delta) {
         lift_field<float>(r, 0x38) += d[2];
     }
 
-    void* obj = lift_field<void*>(self, 0x184);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_called_0x184);
     if (obj != nullptr) {
         lift_vslot<void (*)(void*)>(obj, 35)(obj);
     }
@@ -950,32 +951,32 @@ void fn_005E0430(void* self, const float* delta) {
 namespace lift_005EE760 {
 // Callees (MSVC __thiscall / stack-argument conventions preserved by the differential harness).
 
-extern void* ext_00493E50(void* self, ...);
+extern void* ext_00493E50(void* self, ...); // scalarDeletingDestructor493E50
 // [0x00493E40] stack args: (root or arr, X-or-B, this+0x0C or 0, ...); self = param.
-extern void* ext_00493E40(void* self, ...);
+extern void* ext_00493E40(void* self, ...); // forwardVtableSlot194
 // [0x00528B90] Unknown::setPeerWithBackLink(self = this+0x0C, peer)
-extern void ext_00528B90(void* self, void* peer);
+extern void ext_00528B90(void* self, void* peer); // setPeerWithBackLink
 // [0x00584AE0] descriptiveName_00584AE0(self) -> int (non-zero when global flag set and obj+0x8C clear)
-extern int ext_00584AE0(void* self);
+extern int ext_00584AE0(void* self); // descriptiveName_00584AE0
 // [0x00596660] eraseInt32Range(self, out, a2, first, a4, last)
-extern void ext_00596660(void* self, void** out, void* a2, uint32_t first, void* a4, uint32_t last);
+extern void ext_00596660(void* self, void** out, void* a2, uint32_t first, void* a4, uint32_t last); // eraseInt32Range
 // [0x005B11D0] UnknownClass::getElementPtr(self, index) -> uint32_t* into inline array at +0x10
-extern uint32_t* ext_005B11D0(void* self, uint32_t index);
+extern uint32_t* ext_005B11D0(void* self, uint32_t index); // getElementPtr
 // [0x005E0380] sub_005E0380(self, arr) (176B, non-virtual)
-extern void ext_005E0380(void* self, void* arr);
+extern void ext_005E0380(void* self, void* arr); // applyStringsIfSubEnabled_005E0380
 // [0x005E0EB0] computeClampedScaledLength(self, const float* vec) -> float
-extern float ext_005E0EB0(void* self, const float* vec);
+extern float ext_005E0EB0(void* self, const float* vec); // computeClampedScaledLength
 // [0x00480920] sub_00480920(a, b) -> void* (138B)
-extern void* ext_00480920(void* a, uint32_t b);
+extern void* ext_00480920(void* a, uint32_t b); // getStaticMatrix4x4
 // [0x00493E70] forwardVtable198_viaFirstField(self, a) -> void*
-extern void* ext_00493E70(void* self, void* a);
+extern void* ext_00493E70(void* self, void* a); // forwardVtable198_viaFirstField
 // [0x0041A920] container insert: self = this+0x200, arg = pointer to {first, second} pair
-extern void ext_0041A920(void* self, void* pair);
+extern void ext_0041A920(void* self, void* pair); // push_back_0041A920
 // Global object pointer read from .data at 0x00B40640.
 extern void* mem_00B40640;
 // IAT slot for MSVCR80!_invalid_parameter_noinfo, reached only from the iterator-debug
 // bounds asserts (which are no-ops on the success path). Referenced for metadata only.
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 using ThisFnRet = void* (__thiscall*)(void*);
 using ThisFnRet1 = void* (__thiscall*)(void*, void*);
@@ -1025,14 +1026,14 @@ void* fn_005EE760(void* self, void* param) {
     ext_00528B90(selfb + 0x0C, a);
 
     // Erase the full [begin, end) range of the 0x200 container.
-    uint32_t first = lift_field<uint32_t>(self, 0x204);
-    uint32_t last = lift_field<uint32_t>(self, 0x208);
+    uint32_t first = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector_0x204);
+    uint32_t last = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector_0x208);
     void* erased[2] = {nullptr, nullptr};
     ext_00596660(selfb + 0x200, erased, selfb + 0x200, first, selfb + 0x200, last);
 
     // Iterate the object-pointer container at 0x1D0 (begin 0x1D4, end 0x1D8).
-    void** it = lift_field<void**>(self, 0x1D4);
-    while (it != lift_field<void**>(self, 0x1D8)) {
+    void** it = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_container);
+    while (it != lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_container_0x1D8)) {
         void* obj = *it;
         if (ext_00584AE0(obj) == 0) {
             uint8_t* objb = static_cast<uint8_t*>(obj);
@@ -1074,11 +1075,11 @@ namespace lift_005E4900 {
 
 
 // Known callee 0x0058AF80: sub_0058AF80 (110B, thiscall with one stack argument).
-extern void ext_0058AF80(void* self, std::uint32_t arg);
+extern void ext_0058AF80(void* self, std::uint32_t arg); // buildTransformMatrix
 // Known callee 0x0067E820: sub_0067E820 (96B, thiscall with one stack argument; this = first arg).
-extern void ext_0067E820(void* self, std::uint32_t value);
+extern void ext_0067E820(void* self, std::uint32_t value); // Matrix4x4::multiplyOrthonormalized
 // Known callee 0x005E1090: sub_005E1090 (570B, thiscall with one stack argument).
-extern void ext_005E1090(void* self, std::uint32_t arg);
+extern void ext_005E1090(void* self, std::uint32_t arg); // BlendTransformNode::evaluate
 
 // @name NMData::FixedPathJointData::vfunc_0_off_150
 // @class NMData::FixedPathJointData
@@ -1155,8 +1156,8 @@ uint32_t __thiscall fn_005EE290(void* self, uint32_t arg) {
 
 // [0x005ECD10]
 namespace lift_005ECD10 {
-extern void __thiscall ext_005EBCF0(void* self, const float* val);
-extern void __thiscall ext_005E4990(void* self, const float* val);
+extern void __thiscall ext_005EBCF0(void* self, const float* val); // NMData::FixedPathJointData::propagateToChildrenWithScale
+extern void __thiscall ext_005E4990(void* self, const float* val); // NMData::FixedPathJointData::scaledDeltaThenUpdate_005E4990
 extern uint8_t mem_00B40640[];
 
 // @name NMData::FixedPathJointData::vfunc_37
@@ -1229,15 +1230,15 @@ struct MsvcString28 {
     uint8_t bytes[28];
 };
 
-extern void (__thiscall* const mem_00925134)();
+extern void (__thiscall* const mem_00925134)(); // "P{b"
 extern void (__thiscall* const mem_00924FE0)(void* dst, const void* src);
 
-extern void __thiscall ext_00481BD0(void* self, uint32_t value);
-extern uint8_t __thiscall ext_00480280(void* self);
-extern void __thiscall ext_005ECBA0(void* self, void* obj);
-extern void __thiscall ext_005A3FE0(void* self, void* str);
-extern uint32_t __thiscall ext_005DF5C0(void* self, MsvcString28 str);
-extern void __thiscall ext_005BFDE0(void* self, MsvcString28 str);
+extern void __thiscall ext_00481BD0(void* self, uint32_t value); // ZeroMatchingDwordRange
+extern uint8_t __thiscall ext_00480280(void* self); // IsEmptyDwordRange_00480280
+extern void __thiscall ext_005ECBA0(void* self, void* obj); // detachNodeFromRange_005ECBA0
+extern void __thiscall ext_005A3FE0(void* self, void* str); // NMData::FixedPathJointData::eraseMatchingAndForwardCopies
+extern uint32_t __thiscall ext_005DF5C0(void* self, MsvcString28 str); // TreeMap::findValue
+extern void __thiscall ext_005BFDE0(void* self, MsvcString28 str); // TreeMap::eraseAndDeleteByKey
 
 uint8_t __thiscall fn_005EE110(void* self, uint32_t arg0, void* arg1) {
     auto* base = static_cast<uint8_t*>(self);
@@ -1315,13 +1316,13 @@ namespace lift_005EEE30 {
 // @field NMData::FixedPathJointData +0x22C void* field_0x22c (+0x220 from +0xC)
 
 
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
-extern void __thiscall ext_005EE9A0(void* self, void* node);
-extern void __cdecl ext_005BE710(void* a1, void* a2);
-extern void __thiscall ext_005A35D0(void* self, void* node);
-extern void __thiscall ext_00587470(void* self, void* child);
-extern void __thiscall ext_00587920(void* self, void* a1, int a2);
+extern void __thiscall ext_005EE9A0(void* self, void* node); // addChildNode_005EE9A0
+extern void __cdecl ext_005BE710(void* a1, void* a2); // makeUniqueRtrimmedKey
+extern void __thiscall ext_005A35D0(void* self, void* node); // Owner::attachChild
+extern void __thiscall ext_00587470(void* self, void* child); // detachNodeAndResetDepth_00587470
+extern void __thiscall ext_00587920(void* self, void* a1, int a2); // Node::addChild
 
 bool __thiscall fn_005EEE30(void* self, void* arg0) {
     uint8_t* esi = static_cast<uint8_t*>(self);

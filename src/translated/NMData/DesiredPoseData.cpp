@@ -14,7 +14,7 @@ namespace lift_006239D0 {
 // @field NMData::DesiredPoseData +0x50 uint8_t field_0x50
 
 extern uint32_t mem_00A9F838;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00A9EE6C;
 extern uint32_t mem_00924FC0;
 extern uint32_t mem_00924FE8;
@@ -145,17 +145,17 @@ namespace lift_00623150 {
 
 
 
-extern void* __thiscall ext_006404E0(void* self, uint32_t tag);
-extern void* __thiscall ext_00640110(void* self, uint32_t tag);
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern void* __thiscall ext_00640390(void* self, uint32_t tag, uint32_t zero, void* val);
-extern void ext_0067F0F0(void* arg);
-extern void __thiscall ext_00667030(void* self);
+extern void* __thiscall ext_006404E0(void* self, uint32_t tag); // createChild_006404E0
+extern void* __thiscall ext_00640110(void* self, uint32_t tag); // findOrCreateChild_00640110
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void* __thiscall ext_00640390(void* self, uint32_t tag, uint32_t zero, void* val); // lookupOrCreateNamedEntry_00640390
+extern void ext_0067F0F0(void* arg); // setNamedVec4Children
+extern void __thiscall ext_00667030(void* self); // advanceCursorSkipFlagged
 
 extern uint32_t mem_00A9EE28;
 extern uint32_t mem_00A9F838;
 extern const char* (__thiscall *mem_00924FF0)(const void* str);
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 extern uint32_t mem_00A9EE6C;
 extern uint32_t mem_00A9EE34;
 extern uint32_t mem_00A9EEE8;

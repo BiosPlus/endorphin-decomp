@@ -1,11 +1,11 @@
 // Translated C++20 unit: src/translated/Chromosome/auto_tiny.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_00505830(void* self);
-extern "C" void __fastcall ext_00504B80(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_00505830(void* self); // Chromosome::Descriptor::vfunc_0
+extern "C" void __fastcall ext_00504B80(void* self); // Chromosome::Descriptor::~Descriptor
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name Chromosome::Descriptor::vfunc_0_off_4
 // @class Chromosome::Descriptor
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls Chromosome::Descriptor::vfunc_0.

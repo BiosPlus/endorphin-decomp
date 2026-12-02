@@ -46,11 +46,11 @@ namespace lift_00585A80 {
 // @field ObjectNode +0x90 void* field_0x90
 
 
-extern void __thiscall ext_0067E820(void* self, const void* mat);
-extern uint32_t ext_00480920();
-extern void __thiscall ext_0067E990(void* self, const void* mat);
-extern uint32_t __stdcall ext_00593D40(const uint32_t* p, uint32_t a2, uint32_t a3, uint32_t a4);
-extern void __thiscall ext_0067EB90(void* self, uint32_t a, uint32_t b);
+extern void __thiscall ext_0067E820(void* self, const void* mat); // Matrix4x4::multiplyOrthonormalized
+extern uint32_t ext_00480920(); // getStaticMatrix4x4
+extern void __thiscall ext_0067E990(void* self, const void* mat); // multiplyByInverse
+extern uint32_t __stdcall ext_00593D40(const uint32_t* p, uint32_t a2, uint32_t a3, uint32_t a4); // SelectByKeyWithRecursion_00593D40
+extern void __thiscall ext_0067EB90(void* self, uint32_t a, uint32_t b); // Vec3::assignMulMat3Then
 
 static inline void* call_vfunc_0x8(void* self, uint32_t arg) {
     using Fn = void* (__thiscall*)(void*, uint32_t);

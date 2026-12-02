@@ -1,14 +1,15 @@
 // Translated C++20 unit: src/translated/SeverEventTypes/Enable.cpp
 #include "lift_compat.h"
+#include "SeverEventTypes_Enable.h"
 
 // [0x004C7BB0]
 namespace lift_004C7BB0 {
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t ext_00594000(void);
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x00528BF0: forwardVirtual0x30IfNonNull (If this->field_0x04 is non-null, tail-calls its vtable slot 12 (+0x30) with the same stack arguments; otherwise returns popping 0xC bytes.)
-extern void ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern void ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // forwardVirtual0x30IfNonNull
 
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name SeverEventTypes::Enable::vfunc_0
 // @class SeverEventTypes::Enable
@@ -20,8 +21,8 @@ void fn_004C7BB0(void* self) {
     // original's range guards are dropped (they only fire on corrupted state).
     (void)&mem_00925134;
 
-    DWORD cur = lift_field<DWORD>(self, 0x08);
-    while (cur != lift_field<DWORD>(self, 0x0C)) {
+    DWORD cur = lift_field<DWORD>(self, lifted_layout::SeverEventTypes_Enable_Fields::kOffset_rangeBegin);
+    while (cur != lift_field<DWORD>(self, lifted_layout::SeverEventTypes_Enable_Fields::kOffset_rangeEnd)) {
         // ebx/edi: base = ext_00594000(); base + 0x168 is passed as the third argument.
         uint32_t base = static_cast<uint32_t>(ext_00594000());
 

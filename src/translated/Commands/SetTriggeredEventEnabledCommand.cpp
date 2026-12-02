@@ -4,10 +4,10 @@
 
 // [0x0048EB50]
 namespace lift_0048EB50 {
-extern int32_t __cdecl ext_00468180(void);
-extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
-extern int32_t __cdecl ext_00594000(void);
-extern void (__cdecl *mem_00925134)(void);
+extern int32_t __cdecl ext_00468180(void); // getGlobal_00AD7CD8
+extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // forwardVirtual0x30IfNonNull
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void (__cdecl *mem_00925134)(void); // "P{b"
 
 // @name Commands::SetTriggeredEventEnabledCommand::vfunc_2
 // @class Commands::SetTriggeredEventEnabledCommand
@@ -91,17 +91,17 @@ namespace lift_0048F240 {
 // @field Commands::SetTriggeredEventEnabledCommand +0x28 void* field_0x28
 
 // Known callee 0x0048EF80: std_vector_8_erase_range (erases [first, last) of 8-byte elements; returns updated iterator via ret buffer)
-extern uint32_t ext_0048EF80(void* self, uint32_t retIter, uint32_t firstProxy, uint32_t firstPtr, uint32_t lastProxy, uint32_t lastPtr);
+extern uint32_t ext_0048EF80(void* self, uint32_t retIter, uint32_t firstProxy, uint32_t firstPtr, uint32_t lastProxy, uint32_t lastPtr); // std_vector_8_erase_range
 // Known callee 0x0047D900: Unknown::insertElementFlags_0047D900
-extern void ext_0047D900(void* self, void* target);
+extern void ext_0047D900(void* self, void* target); // Commands::SetTriggeredEventEnabledCommand::insertElementFlags_0047D900
 // Known callee 0x00594000: sub_00594000 (returns global int32 from mem_00B40D08)
-extern int32_t ext_00594000(void);
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x00528BF0: forwardVirtual0x30IfNonNull
-extern void ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern void ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // forwardVirtual0x30IfNonNull
 // Known callee 0x00468180: sub_00468180 (returns global int32 from mem_00AD7CD8)
-extern int32_t ext_00468180(void);
+extern int32_t ext_00468180(void); // getGlobal_00AD7CD8
 // MSVCR80!_invalid_parameter_noinfo IAT slot at 0x00925134
-extern uintptr_t mem_00925134;
+extern uintptr_t mem_00925134; // "P{b"
 
 static inline uint32_t as_u32(const void* p) {
     return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
@@ -167,7 +167,7 @@ uint32_t fn_0048F240(void* self) {
 
 // [0x0048E860] Commands::SetTriggeredEventEnabledCommand::vfunc_3 (182 bytes)
 namespace lift_0048E860 {
-extern void* ext_00435D00(void* os, const char* text);
+extern void* ext_00435D00(void* os, const char* text); // ostreamInsertCString
 // MSVCP80 import slots used by the original (ostringstream ctor/str()/dtor, and ostream::operator<<(bool)).
 // Replaced here by std::ostringstream; the slot addresses are kept as references for differential mapping.
 extern int mem_00924E4C;

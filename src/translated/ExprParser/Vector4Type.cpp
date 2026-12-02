@@ -1,8 +1,9 @@
 // Translated C++20 unit: src/translated/ExprParser/Vector4Type.cpp
 #include "lift_compat.h"
+#include "ExprParser_Vector4Type.h"
 
-extern "C" void ext_00672150(void* self, const char* src, int flag);
-extern "C" void ext_0053B470();
+extern "C" void ext_00672150(void* self, const char* src, int flag); // call_initStaticObjectTable
+extern "C" void ext_0053B470(); // scaleVec4
 
 // [0x0066B860] ExprParser::Vector4Type::vfunc_43 (57 bytes)
 // @name ExprParser::Vector4Type::vfunc_43
@@ -38,7 +39,7 @@ void fn_0066B860(void* dstHolder, void* srcHolder) {
 // @field ExprParser::Vector4Type +0x04 void* field_0x04 (source operand; its vtable slot 6 returns float* to 4 floats)
 void fn_0066B8A0(void* dst, void* self) {
     // self->field_0x04 is the inner operand; its vtable slot 6 (offset 0x18) is called with self as the argument.
-    void* inner = lift_field<void*>(self, 0x04);
+    void* inner = lift_field<void*>(self, lifted_layout::ExprParser_Vector4Type_Fields::kOffset_floats);
     using GetVec4Fn = float* (*)(void* obj, void* arg);
     void** vtbl = *reinterpret_cast<void***>(inner);
     GetVec4Fn getVec4 = reinterpret_cast<GetVec4Fn>(vtbl[6]);
@@ -124,8 +125,8 @@ void fn_0066B8E0(void* ecx_unused, void* arg1, void* ctx) {
 
 // [0x0066D190] ExprParser::Vector4Type::vfunc_50 (49 bytes)
 namespace lift_0066D190 {
-extern void ext_004D02B0(void* self, float* dst, const float* src, const char* name);
-extern const char mem_0098B18C[];
+extern void ext_004D02B0(void* self, float* dst, const float* src, const char* name); // ExprParser::Vector4Type::checkVec4AgainstLimitWithContext
+extern const char mem_0098B18C[]; // "Vector4Value"
 
 // @name ExprParser::Vector4Type::vfunc_50
 // @class ExprParser::Vector4Type
@@ -163,7 +164,7 @@ namespace lift_0066B990 {
 // @field ExprParser::Vector4Type +0x00 float* data
 
 // sub_00547820: thiscall (ecx = dst float*), stack args: &temp, source value; returns const float* to 4 floats.
-extern float* ext_00547820(float* self, float* temp, const float* value);
+extern float* ext_00547820(float* self, float* temp, const float* value); // Vec3::cross
 
 // Stdcall: arg1 = this (Vector4Type*), arg2 = source operand; ret 8.
 // Source operand field +0x04 is the inner object whose vtable slot 6 (+0x18) yields a const float*.
@@ -174,7 +175,7 @@ void __stdcall ExprParser_Vector4Type_vfunc_46(void* self, void* src) {
     using Slot6Fn = const float* (*)(void* self, void* arg);
     const float* value = reinterpret_cast<Slot6Fn>(vtbl[6])(inner, src);
 
-    float* dst = lift_field<float*>(self, 0x00);
+    float* dst = lift_field<float*>(self, lifted_layout::ExprParser_Vector4Type_Fields::kOffset_Vector4);
     float temp[4];
     const float* result = ext_00547820(dst, temp, value);
 
@@ -186,12 +187,12 @@ void __stdcall ExprParser_Vector4Type_vfunc_46(void* self, void* src) {
 
 // [0x006710B0] ExprParser::Vector4Type::vfunc_0 (35 bytes)
 namespace lift_006710B0 {
-extern void __thiscall ext_00672150(void* self, int32_t value);
+extern void __thiscall ext_00672150(void* self, int32_t value); // call_initStaticObjectTable
 
 // @name ExprParser::Vector4Type::vfunc_0
 // @class ExprParser::Vector4Type
 // @summary Auto-lifted identical-shape clone of 0x0066AE10 (ExprParser::IntType::vfunc_0).
-extern void ext_00672150(void* self, int32_t value, int32_t zero);
+extern void ext_00672150(void* self, int32_t value, int32_t zero); // call_initStaticObjectTable
 
 void* fn_006710B0(void* self, const int32_t* src) {
     const int32_t value = *src;

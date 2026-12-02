@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/PoseTool.cpp
 #include "lift_compat.h"
+#include "PoseTool.h"
 #include <cstdint>
 
 // [0x00545120] PoseTool::vfunc_23 (29 bytes)
@@ -209,7 +210,7 @@ int fn_00545320(void* self, uint32_t arg0, uint32_t arg1) {
 // [0x005451E0] PoseTool::vfunc_32 (22 bytes)
 namespace lift_005451E0 {
 // Known callee 0x00543470: CameraTool::vfunc_32 (Fetches a 64-byte block via two virtual calls, copies it into this+0x04, then duplicates it into this+0x44.)
-extern void ext_00543470(void* self);
+extern void ext_00543470(void* self); // CameraTool::vfunc_32
 
 // @name PoseTool::vfunc_32
 // @class PoseTool
@@ -253,16 +254,16 @@ void fn_005454D0(void* self, uint32_t arg) {
     }
 
     // Tear down the current slot-A object (vtable slot 0x60 / 4 = 24).
-    vcall0(lift_field<void*>(self, 0xA0), 0x60 / 4);
+    vcall0(lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_obj), 0x60 / 4);
 
     if (arg == 1) {
         // Slot A -> embedded object at +0x16C; state = 1.
-        lift_field<void*>(self, 0xA0) = static_cast<uint8_t*>(self) + 0x16C;
+        lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_obj) = static_cast<uint8_t*>(self) + 0x16C;
         lift_field<uint32_t>(self, 0x9C) = arg;
         vcall1(lift_field<void*>(self, 0x88), 0x0C / 4, arg);
     } else {
         // Slot A -> embedded object at +0xA4; state = 0.
-        lift_field<void*>(self, 0xA0) = static_cast<uint8_t*>(self) + 0xA4;
+        lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_obj) = static_cast<uint8_t*>(self) + 0xA4;
         lift_field<uint32_t>(self, 0x9C) = 0;
         vcall1(lift_field<void*>(self, 0x88), 0x0C / 4, 0);
     }
@@ -299,7 +300,7 @@ void fn_005451B0(void* self) {
 // [0x00545290] PoseTool::vfunc_17 (141 bytes)
 namespace lift_00545290 {
 // Known callee 0x00543550: forwardVtableSlot17AndClearFlags (Forwards two stack args to virtual slot 17 (vtable+0x44) on self, then clears the byte flags at self+0x90 and self+0x93.)
-extern void ext_00543550(void* self, uint32_t arg0, uint32_t arg1);
+extern void ext_00543550(void* self, uint32_t arg0, uint32_t arg1); // forwardVtableSlot17AndClearFlags
 
 // Call virtual slot at byte offset `slotOff` of `obj` (vtable read from obj+0), passing obj as this.
 static inline uint32_t call_vslot(void* obj, ptrdiff_t slotOff) {
@@ -345,8 +346,8 @@ uint32_t fn_00545290(void* self, uint32_t arg0, uint32_t arg1) {
 
 // [0x00545470]
 namespace lift_00545470 {
-extern void* ext_005371F0(void);
-extern void ext_0053F740(void* self, void* arg);
+extern void* ext_005371F0(void); // InitOnceGuarded_005371F0
+extern void ext_0053F740(void* self, void* arg); // drawStippledQuadOrtho_0053F740
 
 // @name PoseTool::vfunc_31
 // @class PoseTool
@@ -356,7 +357,7 @@ extern void ext_0053F740(void* self, void* arg);
 void fn_00545470(void* self, uint32_t arg1, uint32_t arg2) {
     typedef void (*VSlot31Fn)(void* self, uint32_t a, uint32_t b);
 
-    void* obj = lift_field<void*>(self, 0xA0);
+    void* obj = lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_obj);
     void** vtbl = *reinterpret_cast<void***>(obj);
     reinterpret_cast<VSlot31Fn>(vtbl[31])(obj, arg1, arg2);
 

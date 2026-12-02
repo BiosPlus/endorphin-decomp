@@ -18,9 +18,9 @@ namespace lift_005136C0 {
 // @name Properties::SequenceType<DoubleArray, Properties::GetTerminalParent, DeRefValue>::DwordPairInitFromCall
 // @summary Auto-lifted identical-shape clone of 0x00500310 (DwordPairInitFromCall_00500310).
 // Callee 0x004FFD60: sub_004FFD60 (35B). Called with ECX passed through as `this`, two stack args, DWORD result in EAX.
-extern DWORD ext_00511E40(void* self, DWORD a, DWORD b);
+extern DWORD ext_00511E40(void* self, DWORD a, DWORD b); // getStaticObject_00AEBDF4
 // Known callee 0x0055DA20: initDwordPair (Stores two stack-passed DWORDs into the object at ECX and returns that object pointer (callee pops 8 bytes).)
-extern void* ext_0055DA20(void* self, DWORD a, DWORD b);
+extern void* ext_0055DA20(void* self, DWORD a, DWORD b); // initDwordPair
 
 void* fn_005136C0(void* self, void* pair, DWORD b) {
     const DWORD value = ext_00511E40(self, b, 0);
@@ -31,7 +31,7 @@ void* fn_005136C0(void* self, void* pair, DWORD b) {
 
 namespace lift_005142F0 {
 // Known callee 0x005136C0: sub_005136C0 (Auto-lifted identical-shape clone of 0x00500310 (DwordPairInitFromCall_00500310).)
-extern void* ext_005136C0(void* self, void* pair, DWORD b);
+extern void* ext_005136C0(void* self, void* pair, DWORD b); // Properties::SequenceType<DoubleArray, Properties::GetTerminalParent, DeRefValue>::DwordPairInitFromCall
 
 // @name WrapPairInit_005142F0
 // @summary Forwards (self, pair) to ext_005136C0 with a zero DWORD and returns self.
@@ -48,7 +48,7 @@ namespace lift_0051E7D0 {
 // @name WrapPairInit_005142F0
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
 
-extern DWORD* ext_00500430(const DWORD* first, const DWORD* last, DWORD* out);
+extern DWORD* ext_00500430(const DWORD* first, const DWORD* last, DWORD* out); // copyElementRangeWithCleanup
 
 DWORD* __thiscall fn_0051E7D0(void* self, const DWORD* first, const DWORD* last, DWORD* out) {
     (void)self;
@@ -77,7 +77,7 @@ uint32_t __cdecl sub_00519D10(const void* str) {
 
 // [0x0051AF30] sub_0051AF30 (54 bytes)
 namespace lift_0051AF30 {
-extern void ext_0051AA60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t self, uint32_t a3Copy, uint32_t flagArg);
+extern void ext_0051AA60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t self, uint32_t a3Copy, uint32_t flagArg); // fillFloat5Array
 
 // @name ComputeStride20Address
 // @class Vector20
@@ -99,7 +99,7 @@ uint32_t fn_0051AF30(uint32_t self, uint32_t a1, uint32_t a2, uint32_t a3) {
 // [0x0051AEF0] sub_0051AEF0 (57 bytes)
 namespace lift_0051AEF0 {
 // Known callee 0x0051AD40: sub_0051AD40 (thiscall taking one float argument; signature inferred from the call site, 127 bytes).
-extern void ext_0051AD40(void* self, float value);
+extern void ext_0051AD40(void* self, float value); // evaluateAndCacheVec4
 
 // Global data referenced by this function.
 // mem_00AECC08: pointer to a fallback object used when self->+0x24 is null.
@@ -186,7 +186,7 @@ namespace lift_0051AE90 {
 // @name ExprParser::ReadMethodType<NMData::RealChannel, float, &public: float __thiscall NMData::RealChannel::getValue(void) const, 0>::GetFloatFromSubobjectAndForward
 // @summary Auto-lifted identical-shape clone of 0x0051AEF0 (GetFloatFromSubobjectAndForward_0051AEF0).
 // Known callee 0x0051AD40: sub_0051AD40 (thiscall taking one float argument; signature inferred from the call site, 127 bytes).
-extern void ext_0051AC30(void* self, float value);
+extern void ext_0051AC30(void* self, float value); // FloatKeyTrack::seekAndDispatch
 
 // Global data referenced by this function.
 // mem_00AECC08: pointer to a fallback object used when self->+0x24 is null.
@@ -281,9 +281,9 @@ void fn_00519E10(float* begin, float* end, const float* src) {
 // [0x00519170] sub_00519170 (71 bytes)
 namespace lift_00519170 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Known callee 0x0050F990: sub_0050F990 (Stores address of mem_00950A74 into field at offset +0x0.)
-extern void __fastcall ext_0050F990(void* self);
+extern void __fastcall ext_0050F990(void* self); // SelectionMethod::initVtable
 
 // Vtable for the class, placed at 0x00950A9C.
 extern const unsigned char mem_00950A9C[];
@@ -361,7 +361,7 @@ void fn_0051A000(void* self, float param) {
 // [0x0051C5A0] sub_0051C5A0 (71 bytes)
 namespace lift_0051C5A0 {
 // Known callee 0x00519C80: sub_005136C0 (Auto-lifted identical-shape clone of 0x00500310 (DwordPairInitFromCall_00500310).)
-extern void ext_00519C80();
+extern void ext_00519C80(); // NMData::AnimationEventData::ctorFromCString_00519C80
 
 // @name InitBaseThenZeroTail_0051C5A0
 // @class NMData::AnimationEventData
@@ -392,7 +392,7 @@ void* fn_0051C5A0(void* self) {
 // [0x00510830] sub_00510830 (73 bytes)
 namespace lift_00510830 {
 // Known callee 0x004C72D0: CopyRangeBackward_004C72D0 (Copies [first,last) of 0x20-byte elements backward so they end at d_last; returns the new begin of the destination range (d_last - count), or d_last when the range is empty.)
-extern uint8_t* __cdecl ext_004C72D0(uint8_t* first, uint8_t* last, uint8_t* d_last);
+extern uint8_t* __cdecl ext_004C72D0(uint8_t* first, uint8_t* last, uint8_t* d_last); // CopyRangeBackward_004C72D0
 
 // @name CopyRangeBackwardAndComputeDestBegin
 // @class Vector32
@@ -414,7 +414,7 @@ void* fn_00510830(uint8_t* first, uint8_t* last, uint8_t* d_last) {
 namespace lift_0051E560 {
 // @name StateMachine::State::DestroyElementsAndReset
 // @summary Auto-lifted identical-shape clone of 0x00505DC0 (Unknown::DestroyElementsAndReset_00505DC0).
-extern void ext_006A5C5C(void* ptr);
+extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 // @class StateMachine::State
 // @field Unknown +0x04 void* m_begin
@@ -441,7 +441,7 @@ void fn_0051E560(void* self) {
 namespace lift_00510880 {
 // @name SortHeapRange
 // @summary Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).
-extern void ext_0050FD30(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred);
+extern void ext_0050FD30(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred); // heapAdjust
 
 void fn_00510880(uint32_t* first, uint32_t* last, uint32_t pred) {
     ptrdiff_t n = last - first;
@@ -459,7 +459,7 @@ void fn_00510880(uint32_t* first, uint32_t* last, uint32_t pred) {
 namespace lift_005108D0 {
 // @name SortHeapRange
 // @summary Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).
-extern void ext_0050FE00(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred);
+extern void ext_0050FE00(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred); // adjustHeapByDoubleKey
 
 void fn_005108D0(uint32_t* first, uint32_t* last, uint32_t pred) {
     ptrdiff_t n = last - first;
@@ -477,7 +477,7 @@ void fn_005108D0(uint32_t* first, uint32_t* last, uint32_t pred) {
 namespace lift_00519060 {
 // @name SortHeapRange
 // @summary Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).
-extern void ext_00518A00(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred);
+extern void ext_00518A00(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred); // adjustIndexHeap
 
 void fn_00519060(uint32_t* first, uint32_t* last, uint32_t pred) {
     ptrdiff_t n = last - first;
@@ -495,7 +495,7 @@ void fn_00519060(uint32_t* first, uint32_t* last, uint32_t pred) {
 namespace lift_005190B0 {
 // @name SortHeapRange
 // @summary Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).
-extern void ext_00518A80(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred);
+extern void ext_00518A80(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred); // siftDownIndexArray
 
 void fn_005190B0(uint32_t* first, uint32_t* last, uint32_t pred) {
     ptrdiff_t n = last - first;
@@ -512,8 +512,8 @@ void fn_005190B0(uint32_t* first, uint32_t* last, uint32_t pred) {
 // [0x00518030] sub_00518030 (74 bytes)
 namespace lift_00518030 {
 // Known callee 0x0050F970: InitZeroedStateWithVTable (Sets the vtable pointer to 0x00950A74 and zeroes the double, dword, and byte state fields.)
-extern void ext_0050F970(void* self);
-extern const double mem_0092C508;
+extern void ext_0050F970(void* self); // InitZeroedStateWithVTable
+extern const double mem_0092C508; // 0.1000000015
 
 // @name Unknown (vtable 0x0095219C)::DwordPairInitFromCall
 // @class Unknown (vtable 0x0095219C)
@@ -542,7 +542,7 @@ namespace lift_0051AE60 {
 // @name Vector20::RelocateRangeBackwardWrapper
 // @summary Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
-extern uint32_t ext_0051A6D0(uint32_t begin, uint32_t end, uint32_t value);
+extern uint32_t ext_0051A6D0(uint32_t begin, uint32_t end, uint32_t value); // CopyRangeBackward5f_0051A6D0
 
 // @class Vector20
 uint32_t fn_0051AE60(uint32_t begin, uint32_t end, uint32_t value) {
@@ -553,8 +553,8 @@ uint32_t fn_0051AE60(uint32_t begin, uint32_t end, uint32_t value) {
 // [0x00518080] sub_00518080 (76 bytes)
 namespace lift_00518080 {
 // Known callee 0x0050F970: InitZeroedStateWithVTable (Sets the vtable pointer to 0x00950A74 and zeroes the double, dword, and byte state fields.)
-extern void ext_0050F970(void* self);
-extern double mem_0092C508;
+extern void ext_0050F970(void* self); // InitZeroedStateWithVTable
+extern double mem_0092C508; // 0.1000000015
 
 // @name InitStateWithDefaults_00518080
 // @summary Initializes the object via the base initializer, sets its vtable to 0x009520C4, stores 0.1 at +0x30 and zeroes the three dwords at +0x3C..+0x44; returns self.
@@ -580,7 +580,7 @@ void* fn_00518080(void* self) {
 // [0x00515B20] sub_00515B20 (79 bytes)
 namespace lift_00515B20 {
 // Known callee 0x0050E360: ArrayView::elementPtr (returns pointer to element `index` of a pointer-range array)
-extern void* ext_0050E360(void* self, uint32_t index);
+extern void* ext_0050E360(void* self, uint32_t index); // elementPtrChecked_0050E360
 
 // @name SelectIndexedValue_00515B20
 // @summary Reads the array element at this+0x0C (wrapped to 0 when out of range) from the array held via this->field_0x04->field_0xA0, stores it in this+0x10, and returns true; returns false when the chain is null/unavailable.
@@ -763,7 +763,7 @@ namespace lift_00511A80 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -799,7 +799,7 @@ namespace lift_00511AE0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -835,7 +835,7 @@ namespace lift_00511B40 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -871,7 +871,7 @@ namespace lift_00511BA0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -907,7 +907,7 @@ namespace lift_00511C00 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -943,7 +943,7 @@ namespace lift_00511C60 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -979,7 +979,7 @@ namespace lift_00511CC0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -1015,7 +1015,7 @@ namespace lift_00511D20 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -1051,7 +1051,7 @@ namespace lift_00511D80 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -1087,7 +1087,7 @@ namespace lift_00511DE0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -1123,7 +1123,7 @@ namespace lift_0051A9A0 {
 // @name NMData::RealChannel::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -1160,7 +1160,7 @@ namespace lift_0051AA00 {
 // @name NMData::QuatChannel::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -1194,7 +1194,7 @@ void* fn_0051AA00() {
 
 // [0x0051A6D0]
 namespace lift_0051A6D0 {
-extern void* ext_00519E50(void* first, void* last, void* destEnd);
+extern void* ext_00519E50(void* first, void* last, void* destEnd); // CopyRangeBackward5f_00519E50
 
 // @name CopyRangeBackward5f_0051A6D0
 // @summary Copies a range of 20-byte (5-float) elements backward into a destination ending at destEnd and returns the destination begin.
@@ -1210,9 +1210,9 @@ namespace lift_00658CF0 {
 // @name ResetVtablesAndRelease
 // @summary Auto-lifted identical-shape clone of 0x00649840 (Unknown::ResetVtablesAndRelease).
 // Known callee 0x00648F90: RelationshipRPROMagnet::vfunc_50 (Releases and clears field_0x94 if non-null after invoking vtable+0x1c)
-extern void __thiscall ext_00658BC0(void* self);
+extern void __thiscall ext_00658BC0(void* self); // RelationshipHinge::vfunc_50
 // Known callee 0x00645EB0: Unknown::ResetHandleAndForwardSubobject (Writes three rdata pointers into the object, releases the handle at +0x10 if non-null, zeroes +0x10..+0x18, then tail-calls fn_0065F440 on the subobject at +0x8.)
-extern void __fastcall ext_00645EB0(void* self);
+extern void __fastcall ext_00645EB0(void* self); // InitStringPairAndResetTail
 
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -1234,9 +1234,9 @@ namespace lift_0065A200 {
 // @name ResetVtablesAndRelease
 // @summary Auto-lifted identical-shape clone of 0x00649840 (Unknown::ResetVtablesAndRelease).
 // Known callee 0x00648F90: RelationshipRPROMagnet::vfunc_50 (Releases and clears field_0x94 if non-null after invoking vtable+0x1c)
-extern void __thiscall ext_0065A160(void* self);
+extern void __thiscall ext_0065A160(void* self); // MagnetJoint::vfunc_50
 // Known callee 0x00645EB0: Unknown::ResetHandleAndForwardSubobject (Writes three rdata pointers into the object, releases the handle at +0x10 if non-null, zeroes +0x10..+0x18, then tail-calls fn_0065F440 on the subobject at +0x8.)
-extern void __fastcall ext_00645EB0(void* self);
+extern void __fastcall ext_00645EB0(void* self); // InitStringPairAndResetTail
 
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
@@ -1256,9 +1256,9 @@ void fn_0065A200(void* self) {
 // [0x005184F0] sub_005184F0 (95 bytes)
 namespace lift_005184F0 {
 // Known callee 0x006955D0: sub_006955D0 (returns an object pointer used as `this` for ext_005111E0).
-extern void* ext_006955D0();
+extern void* ext_006955D0(); // getStaticInstance00B5BDB8
 // Known callee 0x005111E0: sub_005111E0 (thiscall-style: this in ecx, one stack pointer arg; returns int).
-extern int ext_005111E0(void* self, int* bound);
+extern int ext_005111E0(void* self, int* bound); // nextBoundedMersenneInt
 
 // @name FillUniqueRandomIndices
 // @class SelectionMethodSteadyStateGrid
@@ -1292,7 +1292,7 @@ void fn_005184F0(int* out, int n, int m) {
 // [0x0051CCC0] sub_0051CCC0 (103 bytes)
 namespace lift_0051CCC0 {
 // Known callee 0x00519C80: sub_005136C0 (Auto-lifted identical-shape clone of 0x00500310 (DwordPairInitFromCall_00500310).)
-extern void ext_00519C80(void* self);
+extern void ext_00519C80(void* self); // NMData::AnimationEventData::ctorFromCString_00519C80
 extern uint32_t mem_00952174;
 
 // @name NMData::AnimationEventData::InitDefaultsFloatMax
@@ -1342,9 +1342,9 @@ void* fn_0051CCC0(void* self) {
 // [0x00517510] sub_00517510 (26 bytes)
 namespace lift_00517510 {
 // Known callee 0x005170D0: Unknown::CallSlot3OnEachEntry (Walks the pointer array bounded by this+0x18 (begin) and this+0x1C (end) and calls vtable slot 3 (+0x0C) on each object with the argument.)
-extern void ext_005170D0(void* self, void* arg);
+extern void ext_005170D0(void* self, void* arg); // CallSlot3OnEachEntry
 // Known callee 0x00678D70: BaseEventDispatcher (direct call; call site comment says vfunc_1, callee clone is named vfunc_3). Called with a single int argument of 1.
-extern void ext_00678D70(void* self, int32_t flag);
+extern void ext_00678D70(void* self, int32_t flag); // BaseEventDispatcher::vfunc_1
 
 // @name CallSlot3OnEachEntryThenDispatch
 // @summary Forwards its argument to CallSlot3OnEachEntry (0x005170D0) on this, then calls 0x00678D70 on this with flag 1.
@@ -1357,7 +1357,7 @@ void fn_00517510(void* self, void* arg) {
 // [0x0051C730] sub_0051C730 (110 bytes)
 namespace lift_0051C730 {
 // Known callee 0x00519CB0: Channel base constructor (takes a std::string; writes the Channel vtable 0x0095219C and the name at +0x04).
-extern void ext_00519CB0(void* self, const void* name);
+extern void ext_00519CB0(void* self, const void* name); // QuatChannel::ctor_00519CB0
 // .rdata float constant 0x7F7FFFFF (FLT_MAX).
 extern int mem_00952174;
 
@@ -1495,7 +1495,7 @@ void __thiscall fn_00517310(void* self) {
 
 // [0x00517360] sub_00517360 (76 bytes)
 namespace lift_00517360 {
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name ForEachInvokeVtable6C
 // @class VMCSModes::DefaultImplementation
@@ -1574,7 +1574,7 @@ void fn_00517230(void* self, void* arg) {
 
 // [0x005170D0] sub_005170D0 (104 bytes)
 namespace lift_005170D0 {
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name CallSlot3OnEachEntry
 // @class NMData::SceneData
@@ -1603,7 +1603,7 @@ void fn_005170D0(void* self, void* arg) {
 // [0x005172A0] sub_005172A0 (104 bytes)
 namespace lift_005172A0 {
 // Import slot for _invalid_parameter_noinfo (iterator-debug guards); metadata only.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name invokeVirtual24OnRange
 // @summary Iterates the 4-byte element range [+0x14, +0x18) of self; for each element pointer, calls its vtable slot 24 (offset 0x60) with arg. Iterator-debug guards from the original are omitted.
@@ -1625,7 +1625,7 @@ void fn_005172A0(void* self, void* arg) {
 // [0x00517AD0] sub_00517AD0 (112 bytes)
 namespace lift_00517AD0 {
 // Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
-extern void ext_00661980(void* self);
+extern void ext_00661980(void* self); // setVtable_0093BFB4
 
 // @name ctorWithSubobjectAt0C
 // @summary Initializes the object: sets flag byte at +0x04, runs the base initializer ext_00661980 on the embedded subobject at +0x0C, installs the vtables at +0x00/+0x08/+0x0C, zeroes dwords +0x14/+0x18/+0x1C, and returns this. SEH frame setup/teardown omitted.
@@ -1661,10 +1661,10 @@ void* fn_00517AD0(void* self) {
 namespace lift_00517FC0 {
 // @name parseDoubleFromObject
 // @summary Converts an object's string representation to double via atof and stores it at outVal
-extern void* __thiscall ext_004275C0(void* self, void* outStr);
+extern void* __thiscall ext_004275C0(void* self, void* outStr); // getDefaultConstantPtr
 extern const char* (__thiscall* mem_00924FF0)(const void* str);
 extern void (__thiscall* mem_00924FF4)(void* str);
-extern double (__cdecl* mem_009251F0)(const char* s);
+extern double (__cdecl* mem_009251F0)(const char* s); // 8.226539712e-307
 
 extern void fn_00517FC0(void* /*unused*/, double* outVal) {
     uint8_t tmp[0x1c];
@@ -1693,9 +1693,9 @@ namespace lift_00519100 {
 // @field void +0x6C uint32_t field_0x6C
 
 
-extern void ext_0050F970(void* self);
-extern const double mem_009520D8;
-extern const double mem_00993828;
+extern void ext_0050F970(void* self); // InitZeroedStateWithVTable
+extern const double mem_009520D8; // 0.05
+extern const double mem_00993828; // 0.5
 
 void* fn_00519100(void* self) {
     ext_0050F970(self);
@@ -1724,9 +1724,9 @@ void* fn_00519100(void* self) {
 // [0x005180D0] sub_005180D0 (82 bytes)
 namespace lift_005180D0 {
 // Known callee 0x0050F990: sub_0050F990 (Stores address of mem_00950A74 into field at offset +0x0.)
-extern void ext_0050F990(void* self);
+extern void ext_0050F990(void* self); // SelectionMethod::initVtable
 // Known callee 0x006246B0: OwnedPointerRange::clearAndFreeChecked (Validates the range bounds, deletes every element via deleteRangeChecked, frees the begin block, and resets the range to empty.)
-extern void ext_006246B0(void* self);
+extern void ext_006246B0(void* self); // OwnedPointerRange::clearAndFreeChecked
 
 // @name SelectionMethodEgalitarianElitist::clearRangeAndReset
 // @class SelectionMethodEgalitarianElitist
@@ -1748,11 +1748,11 @@ void fn_005180D0(void* self) {
 // [0x005179E0] sub_005179E0 (114 bytes)
 namespace lift_005179E0 {
 // Known callee 0x006246B0: OwnedPointerRange::clearAndFreeChecked (Validates the range bounds, deletes every element via deleteRangeChecked, frees the begin block, and resets the range to empty.)
-extern void ext_006246B0(void* self);
+extern void ext_006246B0(void* self); // OwnedPointerRange::clearAndFreeChecked
 // Known callee 0x0065F440: sub_0065F440 (Stores address of mem_0093BF24 into field at offset +0x0.)
-extern void ext_0065F440(void* self);
+extern void ext_0065F440(void* self); // SymbolSource::initVtable
 // Known callee 0x0065C660: sub_0065C660 (Stores address of mem_00928E8C into field at offset +0x0.)
-extern void ext_0065C660(void* self);
+extern void ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
 // @name RangeOwner::destroyOwnedRange
 // @class RangeOwner
@@ -1774,7 +1774,7 @@ void fn_005179E0(void* self) {
 
 // [0x0051E4B0] sub_0051E4B0 (122 bytes)
 namespace lift_0051E4B0 {
-extern uint32_t ext_0051E040(uint32_t lo, uint32_t hi, const char* tag);
+extern uint32_t ext_0051E040(uint32_t lo, uint32_t hi, const char* tag); // findIfRecord0x168
 extern void (*mem_00925134)(void);   // IAT slot: _invalid_parameter_noinfo
 extern const char mem_0049AA30[];    // rdata tag string passed to ext_0051E040
 
@@ -1820,7 +1820,7 @@ namespace lift_005149F0 {
 // @field Self +0x14 void field_0x14
 
 
-extern uint8_t mem_0094F5DC[];
+extern uint8_t mem_0094F5DC[]; // "`aP"
 void __fastcall ext_00504B80(void* self);
 void __fastcall ext_0065F440(void* self);
 void ext_006A5C5C(void* ptr);
@@ -1845,7 +1845,7 @@ extern void __fastcall fn_005149F0(void* self) {
 // [0x00518550] sub_00518550 (125 bytes)
 namespace lift_00518550 {
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (no arguments, returns to caller).
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name compareIndexedElementsGreater
 // @summary Bounds-checks two indices (arg1, arg2) against the vector-like container reached through self->field_0x00, then returns 1 if the double at +0x20 of element[arg2] is greater than that of element[arg1] (NaN or unordered yields 0).
@@ -1890,7 +1890,7 @@ int __thiscall fn_00518550(void* self, uint32_t idxA, uint32_t idxB) {
 // [0x005185D0] sub_005185D0 (125 bytes)
 namespace lift_005185D0 {
 // IAT slot holding MSVCR80!_invalid_parameter_noinfo (called when index is out of range).
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name compareChildValuesLess
 // @summary Returns whether the double at +0x20 of child[ix2] is less than that of child[ix1] (false on NaN).
@@ -1948,7 +1948,7 @@ void __cdecl fn_005187E0(uint32_t* base, int32_t hole, int32_t top, uint32_t val
 // [0x00518700] sub_00518700 (100 bytes)
 namespace lift_00518700 {
 // Known callee 0x00518550: compareIndexedElementsGreater (Bounds-checks two indices (arg1, arg2) against the vector-like container reached through self->field_0x00, then returns 1 if the double at +0x20 of element[arg2] is greater than that of element[arg1] (NaN or unordered yields 0).)
-extern int ext_00518550(void* self, uint32_t idxA, uint32_t idxB);
+extern int ext_00518550(void* self, uint32_t idxA, uint32_t idxB); // compareIndexedElementsGreater
 
 // @name sortThreeIndicesByValue
 // @summary Three-element compare-swap network (1,2),(2,3),(1,2) over the DWORDs at arg1..arg3, ordering them by the double at +0x20 of the element each index selects in the container reached through self.
@@ -1973,7 +1973,7 @@ void fn_00518700(void* self, uint32_t* arg1, uint32_t* arg2, uint32_t* arg3) {
 namespace lift_00518840 {
 // Known callee 0x005185D0: Unknown::compareChildValuesLess (Returns whether the double at +0x20 of child[ix2] is less than that of child[ix1] (false on NaN).)
 // Asm calls it with ecx = address of the 5th stack argument, and two stack args (base[i], val).
-extern uint8_t ext_005185D0(void* ctx, uint32_t a, uint32_t b);
+extern uint8_t ext_005185D0(void* ctx, uint32_t a, uint32_t b); // compareChildValuesLess
 
 // @name siftUpIndexArray
 // @summary Sift-up insertion into a 32-bit index array (heap-style parent=(i-1)/2), stopping at lo; stores val into the resulting slot.
@@ -1999,7 +1999,7 @@ void fn_00518840(uint32_t* base, int32_t hi, int32_t lo, uint32_t val, void* ctx
 namespace lift_00518770 {
 // Known callee 0x005185D0: Unknown::compareChildValuesLess (Returns whether the double at +0x20 of child[ix2] is less than that of child[ix1] (false on NaN).)
 // Original ABI: self in ecx, two stack args (ix1 pushed last, so it is the first parameter), callee-cleaned.
-extern int ext_005185D0(void* self, uint32_t ix1, uint32_t ix2);
+extern int ext_005185D0(void* self, uint32_t ix1, uint32_t ix2); // compareChildValuesLess
 
 // @name sortThreeChildIndices
 // @summary Three-comparator network that orders the uint32 values behind p, q, r (swap when compare says so) using compareChildValuesLess.
@@ -2031,9 +2031,9 @@ void fn_00518770(uint32_t* p, uint32_t* q, uint32_t* r, void* inner) {
 // [0x00518A80] heap sift-down over a 32-bit index array (115 bytes)
 namespace lift_00518A80 {
 // Known callee 0x005185D0: Unknown::compareChildValuesLess (Returns whether the double at +0x20 of child[ix2] is less than that of child[ix1]; false on NaN.)
-extern uint8_t ext_005185D0(void* inner, uint32_t ix1, uint32_t ix2);
+extern uint8_t ext_005185D0(void* inner, uint32_t ix1, uint32_t ix2); // compareChildValuesLess
 // Known callee 0x00518840: siftUpIndexArray (Sift-up insertion into a 32-bit index array, stopping at lo; stores val into the resulting slot.)
-extern void ext_00518840(uint32_t* base, int32_t hi, int32_t lo, uint32_t val, void* ctx);
+extern void ext_00518840(uint32_t* base, int32_t hi, int32_t lo, uint32_t val, void* ctx); // siftUpIndexArray
 
 // @name siftDownIndexArray
 // @summary Sift-down of index at slot i in a heap-style (children 2i+1, 2i+2) uint32 array up to hi, then sift-up to i via siftUpIndexArray.
@@ -2065,9 +2065,9 @@ void fn_00518A80(uint32_t* base, int32_t i, int32_t hi, uint32_t val, void* ctx)
 // [0x00518A00] sub_00518A00 (115 bytes)
 namespace lift_00518A00 {
 // Known callee 0x005187E0: heapSiftUpIndices (Sift-up of value into a max-style index heap: moves parents down while the comparator accepts, then stores value at the final hole.)
-extern void ext_005187E0(uint32_t* base, int32_t hole, int32_t top, uint32_t value, void* ctx);
+extern void ext_005187E0(uint32_t* base, int32_t hole, int32_t top, uint32_t value, void* ctx); // heapSiftUpIndices
 // Known callee 0x00518550: compareIndexedElementsGreater (Bounds-checks two indices (arg1, arg2) against the vector-like container reached through self->field_0x00, then returns 1 if the double at +0x20 of element[arg2] is greater than that of element[arg1] (NaN or unordered yields 0).)
-extern int __thiscall ext_00518550(void* self, uint32_t idxA, uint32_t idxB);
+extern int __thiscall ext_00518550(void* self, uint32_t idxA, uint32_t idxB); // compareIndexedElementsGreater
 
 // @name adjustIndexHeap
 // @summary Floyd-style heap adjust over a uint32 index array: walks the larger child down from the hole to a leaf (ties go to the right child), then sifts value back up via heapSiftUpIndices.
@@ -2099,13 +2099,13 @@ void __cdecl fn_00518A00(uint32_t* base, int32_t hole, int32_t len, uint32_t val
 // [0x0065DAD0] sub_0065DAD0 (135 bytes)
 namespace lift_0065DAD0 {
 // Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
-extern void ext_00405FB0();
+extern void ext_00405FB0(); // throwErrorFromLiteral
 // Known callee 0x0041A100: allocateArrayOrThrow (Allocates memory via MFC80!ord_762 or throws std::bad_alloc on overflow.)
-extern void* ext_0041A100(uint32_t count);
+extern void* ext_0041A100(uint32_t count); // allocateArrayOrThrow
 // IAT slots referenced by the original asm: CRT _invalid_parameter_noinfo (0x925134) and memmove_s (0x9251EC).
 // Replaced below by an abort guard and std::memmove; referenced here as metadata only.
-extern int mem_00925134;
-extern int mem_009251EC;
+extern int mem_00925134; // "P{b"
+extern int mem_009251EC; // "V|b"
 
 // @name assignCopyOfRange
 // @summary Replaces self's byte range with a fresh heap copy of the [begin,end) bytes of src (arg0), returning self.
@@ -2208,7 +2208,7 @@ void* __thiscall fn_00516EF0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, 
 // [0x00515A80] sub_00515A80 (156 bytes)
 namespace lift_00515A80 {
 // Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
-extern void* ext_00404F00(void* out_str, int32_t value);
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 extern void* (__thiscall* mem_00924FE4)(void* self, const char* str);   // std::string::basic_string(const char*)
 extern void* (*mem_00924FD0)(void* ret, const void* lhs, const void* rhs); // std::operator+(string, string), hidden return
 extern void (__thiscall* mem_00924FF4)(void* self);                     // std::string::~basic_string
@@ -2232,9 +2232,9 @@ void* __stdcall fn_00515A80(void* out, int32_t value) {
 
 // [0x0065EBD0] sub_0065EBD0 (144 bytes)
 namespace lift_0065EBD0 {
-extern void* ext_006A5C62(DWORD size);
-extern void ext_0065DC10(DWORD arg);
-extern void ext_006A5C5C(void* p);
+extern void* ext_006A5C62(DWORD size); // thunk_MFC80_ord_762
+extern void ext_0065DC10(DWORD arg); // UnknownClass
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name allocPairAndDispatch_0065EBD0
 // @summary Allocates a 0x6c-byte block, stores two DWORDs into its head, and calls sub_0065DC10 with the third argument; frees the block and rethrows if that call throws.
@@ -2262,9 +2262,9 @@ void* fn_0065EBD0(DWORD a, DWORD b, DWORD c) {
 // [0x00650800] sub_00650800 (191 bytes)
 namespace lift_00650800 {
 // Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged (mov eax, [esp+4]; ret).)
-extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 // Unlifted callee 0x007C93E0: cdecl, five stack args (value, 1, &slot0C, &slot18, value); caller cleans up.
-extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1, uint32_t arg4);
+extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1, uint32_t arg4); // transformBodyAnchorPair
 // Unlifted callee 0x00694880: cdecl, fourteen stack args; caller cleans up.
 extern void ext_00694880(void* sub, void* self, float p, float q, float r, float g, float b, float d,
                              float e, float c, float a, float p2, float q2, float r2);
@@ -2308,7 +2308,7 @@ void* __thiscall fn_00650800(void* self) {
 // [0x0051A780] sub_0051A780 (259 bytes)
 namespace lift_0051A780 {
 // CRT _invalid_parameter_noinfo IAT slot (metadata reference only).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name seekFloatKeyFloor_0051A780
 // @summary Advances the cursor iterator (arg2) to the last float in sorted range (arg1) that is <= (x + y), resetting to range begin when the key is below the current cursor.
@@ -2351,9 +2351,9 @@ namespace lift_0065ADF0 {
 // @field FloatPairHolder +0x00 void* result
 
 extern void* mem_00B55748;
-extern void* ext_007CB890(void* self, float a2, float a3);
-extern float ext_005B11E0(void* self, int32_t index);
-extern void* ext_007C7100(void* obj);
+extern void* ext_007CB890(void* self, float a2, float a3); // AllocAndInitFloats
+extern float ext_005B11E0(void* self, int32_t index); // ReadFloatArrayElement
+extern void* ext_007C7100(void* obj); // allocateAndInitListNode
 
 void __thiscall fn_0065ADF0(void* self, void* arr)
 {
@@ -2370,10 +2370,10 @@ void __thiscall fn_0065ADF0(void* self, void* arr)
 // [0x00518CC0] sub_00518CC0 (174 bytes)
 namespace lift_00518CC0 {
 // Known callee 0x00518550: compareIndexedElementsGreater (Bounds-checks two indices (arg1, arg2) against the vector-like container reached through self->field_0x00, then returns 1 if the double at +0x20 of element[arg2] is greater than that of element[arg1] (NaN or unordered yields 0).)
-extern int ext_00518550(void* self, uint32_t idxA, uint32_t idxB);
+extern int ext_00518550(void* self, uint32_t idxA, uint32_t idxB); // compareIndexedElementsGreater
 
 // Unlifted callee 0x00609850 (151B); called with (ptrA, ptrB, ptrC, 0, 0).
-extern void ext_00609850(uint32_t* a, uint32_t* b, uint32_t* c, uint32_t d, uint32_t e);
+extern void ext_00609850(uint32_t* a, uint32_t* b, uint32_t* c, uint32_t d, uint32_t e); // std::rotate_int32
 
 // @name insertionSortIndexRange
 // @summary Insertion-sorts a uint32 index range [first,last) using compareIndexedElementsGreater on the container passed as the third argument; out-of-order runs are handed to ext_00609850.
@@ -2430,9 +2430,9 @@ namespace lift_00518F30 {
 // @name SortedRangeInsert
 // @summary Auto-lifted identical-shape clone of 0x004E7D40 (SortedRangeInsert_004E7D40).
 // Known callee 0x004E7390: compareObjectsByTypeOrName (Compares two polymorphic objects by dynamic-casted fields (+0x98, +0x9C) or falls back to comparing their vtable+0x24 string pointers.)
-extern bool __stdcall ext_005185D0(void* lhs, void* rhs);
+extern bool __stdcall ext_005185D0(void* lhs, void* rhs); // compareChildValuesLess
 // Callee 0x00609850 (151B, unlifted): element-shift/rotate helper over 4-byte slots.
-extern void ext_00609850(void* first, void* mid, void* last, uint32_t a, uint32_t b);
+extern void ext_00609850(void* first, void* mid, void* last, uint32_t a, uint32_t b); // std::rotate_int32
 
 static inline void* slot_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
@@ -2481,9 +2481,9 @@ namespace lift_006508C0 {
 // @name ExprParser::ReadMethodType<SkeletalJoint, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall SkeletalJoint::getSecondaryConstraintOrientationTSA(void) const, 0}, 1>::applyDerivedProducts
 // @summary Auto-lifted identical-shape clone of 0x00650800 (Unknown::applyDerivedProducts_00650800).
 // Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged (mov eax, [esp+4]; ret).)
-extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 // Unlifted callee 0x007C93E0: cdecl, five stack args (value, 1, &slot0C, &slot18, value); caller cleans up.
-extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1, uint32_t arg4);
+extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1, uint32_t arg4); // transformBodyAnchorPair
 // Unlifted callee 0x00694880: cdecl, fourteen stack args; caller cleans up.
 extern void ext_00694880(void* sub, void* self, float p, float q, float r, float g, float b, float d,
                              float e, float c, float a, float p2, float q2, float r2);
@@ -2530,9 +2530,9 @@ namespace lift_0065AE40 {
 // @field FloatPairHolder +0x00 void* result
 
 extern void* mem_00B55748;
-extern void* ext_007CC1C0(void* self, float a2, float a3);
-extern float ext_005B11E0(void* self, int32_t index);
-extern void* ext_007C7100(void* obj);
+extern void* ext_007CC1C0(void* self, float a2, float a3); // InitFloatsIfSubobjectReady
+extern float ext_005B11E0(void* self, int32_t index); // ReadFloatArrayElement
+extern void* ext_007C7100(void* obj); // allocateAndInitListNode
 
 void __thiscall fn_0065AE40(void* self, void* arr)
 {
@@ -2551,9 +2551,9 @@ namespace lift_00656FF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_006542C0();
+extern void* ext_006542C0(); // getSingletonAtB55EEC
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2588,9 +2588,9 @@ namespace lift_00657070 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654320();
+extern void* ext_00654320(); // getSingletonAtB55EF4
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2625,9 +2625,9 @@ namespace lift_006570F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654380();
+extern void* ext_00654380(); // getSingletonAtB55EFC
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2662,9 +2662,9 @@ namespace lift_00657170 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_006543E0();
+extern void* ext_006543E0(); // getSingletonAtB55F04
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2699,9 +2699,9 @@ namespace lift_006571F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654440();
+extern void* ext_00654440(); // getSingletonAtB55F0C
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2736,9 +2736,9 @@ namespace lift_00657270 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_006544A0();
+extern void* ext_006544A0(); // getSingletonAtB55F14
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2773,9 +2773,9 @@ namespace lift_006572F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654500();
+extern void* ext_00654500(); // getSingletonAtB55F1C
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2810,9 +2810,9 @@ namespace lift_00657370 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654560();
+extern void* ext_00654560(); // getSingletonAtB55F24
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2847,9 +2847,9 @@ namespace lift_006573F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_006545C0();
+extern void* ext_006545C0(); // getSingletonAtB55F2C
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2884,9 +2884,9 @@ namespace lift_00657470 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654620();
+extern void* ext_00654620(); // getSingletonAtB55F34
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2921,9 +2921,9 @@ namespace lift_006574F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654680();
+extern void* ext_00654680(); // getSingletonAtB55F3C
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2958,9 +2958,9 @@ namespace lift_00657570 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_006546E0();
+extern void* ext_006546E0(); // getStaticObject01
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -2995,9 +2995,9 @@ namespace lift_006575F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654740();
+extern void* ext_00654740(); // getStaticObject02
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3032,9 +3032,9 @@ namespace lift_00657670 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_006547A0();
+extern void* ext_006547A0(); // getStaticObject03
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3069,9 +3069,9 @@ namespace lift_006576F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654800();
+extern void* ext_00654800(); // getStaticObject04
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3106,9 +3106,9 @@ namespace lift_00657770 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654860();
+extern void* ext_00654860(); // getStaticObject05
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3143,9 +3143,9 @@ namespace lift_006577F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_006548C0();
+extern void* ext_006548C0(); // getStaticObject06
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3180,9 +3180,9 @@ namespace lift_00657870 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654920();
+extern void* ext_00654920(); // getStaticObject07
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3217,9 +3217,9 @@ namespace lift_006578F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654980();
+extern void* ext_00654980(); // getStaticObject08
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3254,9 +3254,9 @@ namespace lift_00657970 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_006549E0();
+extern void* ext_006549E0(); // getStaticObject09
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3291,9 +3291,9 @@ namespace lift_006579F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654A40();
+extern void* ext_00654A40(); // getStaticObject10
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3328,9 +3328,9 @@ namespace lift_00657A70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654AA0();
+extern void* ext_00654AA0(); // getStaticObject11
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3365,9 +3365,9 @@ namespace lift_00657AF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654B00();
+extern void* ext_00654B00(); // getStaticObject12
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3402,9 +3402,9 @@ namespace lift_00657B70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654B60();
+extern void* ext_00654B60(); // getStaticObject13
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3439,9 +3439,9 @@ namespace lift_00657BF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654BC0();
+extern void* ext_00654BC0(); // getStaticObject14
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3476,9 +3476,9 @@ namespace lift_00657C70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654C20();
+extern void* ext_00654C20(); // getStaticObject15
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3513,9 +3513,9 @@ namespace lift_00657CF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654C80();
+extern void* ext_00654C80(); // getStaticObject16
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3550,9 +3550,9 @@ namespace lift_00657D70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654CE0();
+extern void* ext_00654CE0(); // getStaticObject17
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3587,9 +3587,9 @@ namespace lift_00657DF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654D40();
+extern void* ext_00654D40(); // getStaticObject18
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3624,9 +3624,9 @@ namespace lift_00657E70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654DA0();
+extern void* ext_00654DA0(); // getStaticObject19
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3661,9 +3661,9 @@ namespace lift_00657EF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654E00();
+extern void* ext_00654E00(); // getStaticObject20
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3698,9 +3698,9 @@ namespace lift_00657F70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654E60();
+extern void* ext_00654E60(); // getStaticObject21
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3735,9 +3735,9 @@ namespace lift_00657FF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654EC0();
+extern void* ext_00654EC0(); // getStaticObject22
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3772,9 +3772,9 @@ namespace lift_00658070 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654F20();
+extern void* ext_00654F20(); // getStaticObject23
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3809,9 +3809,9 @@ namespace lift_006580F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654F80();
+extern void* ext_00654F80(); // getStaticObject24
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3846,9 +3846,9 @@ namespace lift_00658170 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00654FE0();
+extern void* ext_00654FE0(); // getStaticObject25
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3883,9 +3883,9 @@ namespace lift_006581F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00655040();
+extern void* ext_00655040(); // getStaticObject26
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3920,9 +3920,9 @@ namespace lift_00658270 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_006550A0();
+extern void* ext_006550A0(); // getStaticObject27
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3957,9 +3957,9 @@ namespace lift_006582F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00655100();
+extern void* ext_00655100(); // getStaticObject28
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -3994,9 +3994,9 @@ namespace lift_00658370 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00655160();
+extern void* ext_00655160(); // getStaticObject29
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -4031,9 +4031,9 @@ namespace lift_006583F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_006551C0();
+extern void* ext_006551C0(); // getStaticObject30
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -4068,9 +4068,9 @@ namespace lift_00658470 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00655220();
+extern void* ext_00655220(); // getStaticObject
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -4105,9 +4105,9 @@ namespace lift_006584F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
-extern void* ext_00655280();
+extern void* ext_00655280(); // initStaticInstance
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
+extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
@@ -4142,11 +4142,11 @@ namespace lift_00658570 {
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x0050E140 (Unknown::lookupStringKeyedValue_0050E140).
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up import call)
-extern void* ext_00474F00(void* self, void* str, uint32_t key);
+extern void* ext_00474F00(void* self, void* str, uint32_t key); // StringMapTree::subscript
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
-extern uint32_t ext_00476360(void* self, void* str);
+extern uint32_t ext_00476360(void* self, void* str); // Tree::findOrInsertKey
 // Known callee 0x00662610: sub_00662610 (cdecl helper that fills a std::string from a C string literal)
-extern void ext_00662610(void* str, const char* text);
+extern void ext_00662610(void* str, const char* text); // TypeInfo::nameThenStripSuffix
 // Import slot holding the MSVCP80 thiscall target invoked on the object returned by ext_00474F00 (no stack args)
 extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
@@ -4185,7 +4185,7 @@ namespace lift_0051F670 {
 // @name RecordVector192::destroyStringPairRange
 // @summary Auto-lifted identical-shape clone of 0x00559C50 (destroyStringPairRange).
 // Known callee 0x00558B90: destroyStringAndRecordVector (Destroys a vector of 0x3C-byte string-pair records and the owning std::string.)
-extern void ext_0051EC40(void* self);
+extern void ext_0051EC40(void* self); // Owner::destroy
 
 // @class RecordVector192
 void __stdcall fn_0051F670(void* first, void* last) {
@@ -4203,7 +4203,7 @@ void __stdcall fn_0051F670(void* first, void* last) {
 
 // [0x0051AC30]
 namespace lift_0051AC30 {
-extern void __cdecl ext_0051A780(void* range, void* iter, float x, float y);
+extern void __cdecl ext_0051A780(void* range, void* iter, float x, float y); // seekFloatKeyFloor_0051A780
 extern const uint32_t mem_0094CE80; // .rdata 0x358637BD (float epsilon)
 
 // @name FloatKeyTrack::seekAndDispatch
@@ -4249,9 +4249,9 @@ struct TreeIter_0065B550 {
     void* node;
 };
 
-extern TreeIter_0065B550* __thiscall ext_0046A810(void* self, TreeIter_0065B550* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
-extern void ext_006A5C5C(void* ptr);
-extern void __thiscall ext_00672D10(void* self);
+extern TreeIter_0065B550* __thiscall ext_0046A810(void* self, TreeIter_0065B550* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode); // _Tree::eraseRange
+extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern void __thiscall ext_00672D10(void* self); // StdVectorStringTidy
 
 void __thiscall fn_0065B550(void* self) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -4280,7 +4280,7 @@ void __thiscall fn_0065B550(void* self) {
 
 // [0x00518650]
 namespace lift_00518650 {
-extern void ext_005184D0(void* self, int32_t* value);
+extern void ext_005184D0(void* self, int32_t* value); // WrapSignedValueByField4
 
 // @name Grid::GetWrappedNeighborIndex
 // @class Grid
@@ -4315,9 +4315,9 @@ namespace lift_0051F6A0 {
 // @name destroyRecordVectorAndReset
 // @summary Auto-lifted identical-shape clone of 0x00559C80 (destroyRecordVectorAndReset).
 // Known callee 0x00558B90: destroyStringAndRecordVector (Destroys a vector of 0x3C-byte string-pair records and the owning std::string.)
-extern void ext_0051EC40(void* self);
+extern void ext_0051EC40(void* self); // Owner::destroy
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(uint32_t arg);
+extern void ext_006A5C5C(uint32_t arg); // thunk_MFC80_ord_764
 
 // @class ElementVector
 // @field self +0x04 uint32_t begin
@@ -4347,16 +4347,16 @@ void fn_0051F6A0(void* self) {
 // [0x0065BE20] sub_0065BE20 (176 bytes)
 namespace lift_0065BE20 {
 // Known callee 0x007C76A0: sub_007C76A0 (Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).)
-extern void ext_007C76A0(void* self, float value);
+extern void ext_007C76A0(void* self, float value); // setField58
 // Known callee 0x007C76B0: fn_007C76B0_storeFloatToTwoFields (Stores a float argument into two float fields (+0x268 and +0x208) of the object pointed to by self.)
-extern void ext_007C76B0(void* self, float value);
+extern void ext_007C76B0(void* self, float value); // setDualFloatFields
 // Known callee 0x007C76D0: sub_007C76D0 (Auto-lifted identical-shape clone of 0x007D5BB0 (setField20_007D5BB0).)
-extern void ext_007C76D0(void* self, DWORD value);
+extern void ext_007C76D0(void* self, DWORD value); // setField20
 // Callee 0x007C76E0: sub_007C76E0 (35B), called with 4 stack args (ptr, float, float, float).
-extern void ext_007C76E0(void* self, float a, float b, float c);
+extern void ext_007C76E0(void* self, float a, float b, float c); // setVec3At1DC
 // Known callee 0x007C8490: Unknown::setField44IfBit0Clear (Sets the 32-bit field at +0x44 if bit 0 of +0x9C is clear.)
 // Called with 5 stack args (DWORD, DWORD, float, float, DWORD); returns DWORD in eax.
-extern DWORD ext_007C8490(DWORD a, DWORD b, float c, float d, DWORD e);
+extern DWORD ext_007C8490(DWORD a, DWORD b, float c, float d, DWORD e); // setField44IfBit0Clear
 extern int mem_0093F7B8;
 
 // @name VMCSModes::DefaultImplementation::refreshAndDispatchSetters_0065BE20
@@ -4414,7 +4414,7 @@ void fn_0065BE20(void* self, DWORD arg) {
 // [0x005127D0] sub_005127D0 (199 bytes)
 namespace lift_005127D0 {
 // Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
-extern void ext_00661980(void* self);
+extern void ext_00661980(void* self); // setVtable_0093BFB4
 // IAT slot for MSVCP80 basic_string default constructor (thiscall).
 extern void* mem_00924FE8;
 // .rdata float constants (raw u32 bit patterns).
@@ -4487,9 +4487,9 @@ void fn_005127D0(void* self) {
 
 // [0x00517530]
 namespace lift_00517530 {
-extern int32_t __cdecl ext_00665870(void);
-extern void __fastcall ext_00666120(int32_t self);
-extern uint32_t mem_00925134;
+extern int32_t __cdecl ext_00665870(void); // getGlobal_00B59420
+extern void __fastcall ext_00666120(int32_t self); // clearAndDestroyObject
+extern uint32_t mem_00925134; // "P{b"
 
 // @name Container::replaceChild
 // @class Container
@@ -4525,7 +4525,7 @@ extern void __stdcall fn_00517530(void *self, uint32_t **oldChild, uint32_t *new
 
 // [0x0051EC40]
 namespace lift_0051EC40 {
-extern void ext_0048B4C0(void* self);
+extern void ext_0048B4C0(void* self); // ContainerBase::releaseBuffers
 
 // @name Owner::destroy
 // @class Owner
@@ -4545,9 +4545,9 @@ void fn_0051EC40(void* self) {
 
 // [0x00514B20]
 namespace lift_00514B20 {
-extern void ext_00661980(void* self);
-extern void ext_005127D0(void* self);
-extern const char mem_0094F5DC[];
+extern void ext_00661980(void* self); // setVtable_0093BFB4
+extern void ext_005127D0(void* self); // Chromosome::Descriptor::Descriptor
+extern const char mem_0094F5DC[]; // "`aP"
 
 // @name ChromosomeHolder::ChromosomeHolder
 // @class ChromosomeHolder
@@ -4572,18 +4572,18 @@ extern void* sub_00514B20(void* self)
 
 // [0x00511330] sub_00511330 (219 bytes)
 namespace lift_00511330 {
-extern double ext_005112F0(double value);
+extern double ext_005112F0(double value); // evaluateRangeB
 // Known callee 0x00664840: formatFloatTrimmedString (Formats a float with the format at mem_0097CD20 into a 50-byte buffer, strips trailing '0' chars after the decimal point (keeping at least one digit), and placement-constructs a std::string at the caller's sret slot, returning it.)
-extern std::string* ext_00664840(std::string* out, float value);
+extern std::string* ext_00664840(std::string* out, float value); // formatFloatTrimmedString
 // Separator literal appended between the two formatted values (IAT/rdata at 0x009357B8).
-extern int mem_009357B8;
+extern int mem_009357B8; // " - "
 // MSVCP80 operator+= / dtor IAT slots (replaced by std::string::append / std::destroy_at).
 extern int mem_00924ED0;
 extern int mem_00924FD8;
 extern int mem_00924FF4;
 // .rdata: 0.0 double constant (negative-scale fadd) and string constant.
 extern int mem_0093BD38;
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name formatScaledFloatPair
 // @summary Scales two float fields by an int field via ext_005112F0, formats both results with formatFloatTrimmedString, and joins them with a literal separator into the output string.
@@ -4629,13 +4629,13 @@ namespace lift_0065D9F0 {
 // @field Vector_0065D9F0 +0x08 std::uint8_t* end
 // @field Vector_0065D9F0 +0x0C std::uint8_t* capacity_end
 
-extern std::uint8_t* ext_0065D140(void* self, std::uint32_t count, std::uint32_t unused);
-extern void ext_00405FB0(void* self);
+extern std::uint8_t* ext_0065D140(void* self, std::uint32_t count, std::uint32_t unused); // alignedAlloc64ByteBlocks
+extern void ext_00405FB0(void* self); // throwErrorFromLiteral
 extern std::uint8_t* ext_00480DD0(std::uint8_t* src, void* unused_arg1, std::uint8_t* dst,
                                       void* self, std::uint32_t a5, std::uint32_t a6);
-extern void ext_004E3110(void* self);
-extern void ext_006A6DD2(void);
-extern void* mem_00925134;
+extern void ext_004E3110(void* self); // freeAndResetBuffer
+extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
+extern void* mem_00925134; // "P{b"
 
 extern void* fn_0065D9F0(void* src_arg, void* self);
 
@@ -4718,8 +4718,8 @@ namespace lift_0065E6C0 {
 // @field Self +0x28 void* field_0x28
 
 
-extern void (*mem_00925134)();
-extern void ext_004909E0(void* self, uint32_t n, float value);
+extern void (*mem_00925134)(); // "P{b"
+extern void ext_004909E0(void* self, uint32_t n, float value); // vectorResize_004909E0
 
 void fn_0065E6C0(void* self, void* iter) {
     uint32_t iter_container = lift_field<uint32_t>(iter, 0x8);
@@ -4798,9 +4798,9 @@ void ext_0041A920(void* self, uint32_t valuePtr);
 void ext_0065C650(void* self);
 void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
 uint32_t ext_007C6FF0(void* self);
-extern void* (*mem_009252E4)(size_t size, size_t alignment);
-extern void* mem_00925134;
-extern void* mem_009251EC;
+extern void* (*mem_009252E4)(size_t size, size_t alignment); // "V~b"
+extern void* mem_00925134; // "P{b"
+extern void* mem_009251EC; // "V|b"
 
 // @name Matrix4x4Pool::alloc
 // @class Matrix4x4Pool
@@ -4853,7 +4853,7 @@ void* fn_0065F310(void* self, uint8_t init, const void* src) {
 // [0x0065F420] sub_0065F420 (31 bytes)
 namespace lift_0065F420 {
 // Known callee 0x0065F310: Matrix4x4Pool::alloc (Allocates a 16-byte-aligned 64-byte 4x4 float matrix from a thread-safe free list, optionally initializing it from a source matrix or to identity.)
-extern void* ext_0065F310(void* self, uint8_t init, const void* src);
+extern void* ext_0065F310(void* self, uint8_t init, const void* src); // Matrix4x4Pool::alloc
 extern uintptr_t mem_00B58FF4;
 
 // @name Matrix4x4Holder::allocFromSource
@@ -4882,11 +4882,11 @@ namespace lift_0065DC10 {
 // @field UnknownClass +0x44 uint8_t field_0x44[16]
 // @field UnknownClass +0x54 uint8_t field_0x54[16]
 
-extern void* ext_0065D9F0(void* self, const void* src);
-extern void* ext_00572590(void* self, const void* src);
-extern void* ext_004A6970(void* self, const void* src);
-extern void* ext_0065DAD0(void* self, const void* src);
-extern void* ext_00490AA0(void* self, const void* src);
+extern void* ext_0065D9F0(void* self, const void* src); // Vector_0065D9F0::assignFromRange
+extern void* ext_00572590(void* self, const void* src); // Vec3Vector::Vec3Vector
+extern void* ext_004A6970(void* self, const void* src); // PtrVector::PtrVector
+extern void* ext_0065DAD0(void* self, const void* src); // assignCopyOfRange
+extern void* ext_00490AA0(void* self, const void* src); // ValuePtrArrayObject::copyEntryRange_00490AA0
 
 void* fn_0065DC10(void* self, const void* src) {
     lift_field<uint32_t>(self, 0x00) = lift_field<const uint32_t>(src, 0x00);
@@ -4941,8 +4941,8 @@ void fn_0065B070(void* dst, const void* src) {
 // [0x0065AE90] sub_0065AE90 (35 bytes)
 namespace lift_0065AE90 {
 extern void* mem_00B55748;
-extern void* ext_007CC5D0(void* arg);
-extern void* ext_007C7100(void* data);
+extern void* ext_007CC5D0(void* arg); // callAllocAndInit_007CC5D0
+extern void* ext_007C7100(void* data); // allocateAndInitListNode
 
 // @name initListNodeFromGlobal_0065AE90
 // @summary Reads a sub-object from global mem_00B55748, passes it through ext_007CC5D0 and ext_007C7100, and stores the resulting node at self+0x00.
@@ -4967,9 +4967,9 @@ namespace lift_0065AD50 {
 
 
 extern void* mem_00B55748;
-extern float __thiscall ext_005B11E0(void* self, int32_t index);
-extern void* __cdecl ext_007CA750(void* obj, float val);
-extern void* __cdecl ext_007C7100(void* data);
+extern float __thiscall ext_005B11E0(void* self, int32_t index); // ReadFloatArrayElement
+extern void* __cdecl ext_007CA750(void* obj, float val); // allocAndInitAligned20
+extern void* __cdecl ext_007C7100(void* data); // allocateAndInitListNode
 
 void __thiscall fn_0065AD50(void* self, void* arr)
 {
@@ -4991,9 +4991,9 @@ namespace lift_0065AD90 {
 
 
 extern void* mem_00B55748;
-extern float __thiscall ext_005B11E0(void* self, int32_t index);
-extern void* ext_007CAF70(void* self, float f0, float f1, float f2);
-extern void* ext_007C7100(void* obj);
+extern float __thiscall ext_005B11E0(void* self, int32_t index); // ReadFloatArrayElement
+extern void* ext_007CAF70(void* self, float f0, float f1, float f2); // setField44IfBit0Clear
+extern void* ext_007C7100(void* obj); // allocateAndInitListNode
 
 void __thiscall fn_0065AD90(void* self, void* arr)
 {
@@ -5021,9 +5021,9 @@ namespace lift_0065E260 {
 // @field Unknown +0x78 uint32_t field_0x78
 
 
-extern void ext_0041A920(void* self, uint32_t valuePtr);
-extern void ext_004909E0(void* self, uint32_t n, void* value);
-extern void (*mem_00925134)();
+extern void ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
+extern void ext_004909E0(void* self, uint32_t n, void* value); // vectorResize_004909E0
+extern void (*mem_00925134)(); // "P{b"
 
 uint32_t __thiscall fn_0065E260(void* self, uint32_t arg0) {
     uint8_t* edi = (uint8_t*)self;
@@ -5114,10 +5114,10 @@ namespace lift_0065B140 {
 // @field +0x34 const uint32_t* field_0x34
 
 
-extern uint32_t ext_007CCEC0(const uint32_t* self, uint32_t a, uint32_t b);
-extern void ext_007CCB00(uint32_t elem, uint32_t value);
+extern uint32_t ext_007CCEC0(const uint32_t* self, uint32_t a, uint32_t b); // triangularElementAddr_007CCEC0
+extern void ext_007CCB00(uint32_t elem, uint32_t value); // mapIndexToValue
 
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 void __thiscall sub_0065B140(void* self) {
     using InvalidParamFn = void (__cdecl*)();
@@ -5202,10 +5202,10 @@ namespace lift_0065B250 {
 // @field Unknown +0x34 const uint32_t* field_0x34
 
 
-extern uint32_t __cdecl ext_007CCEC0(const uint32_t* self, uint32_t a, uint32_t b);
-extern void __cdecl ext_007CCB00(uint32_t elem, uint32_t flag);
+extern uint32_t __cdecl ext_007CCEC0(const uint32_t* self, uint32_t a, uint32_t b); // triangularElementAddr_007CCEC0
+extern void __cdecl ext_007CCB00(uint32_t elem, uint32_t flag); // mapIndexToValue
 
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 void __thiscall sub_0065B250(void* self) {
     using InvalidParamFn = void (__cdecl*)();
@@ -5285,7 +5285,7 @@ void __thiscall sub_0065B250(void* self) {
 // [0x0051A890] sub_0051A890 (259 bytes)
 namespace lift_0051A890 {
 // CRT _invalid_parameter_noinfo IAT slot (metadata reference only).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name seekFloatKeyFloorStride20_0051A890
 // @summary Advances the cursor iterator (arg2) to the last 20-byte-strided float key in sorted range (arg1) that is <= (x + y), resetting to range begin when the key is below the current cursor.
@@ -5323,17 +5323,17 @@ void __cdecl fn_0051A890(void* range, void* iter, float x, float y) {
 // [0x0051A2D0] sub_0051A2D0 (265 bytes)
 namespace lift_0051A2D0 {
 // Not lifted: sub_004868F0 (100B). cdecl, three double arguments, bool result in al.
-extern uint8_t ext_004868F0(double x, double y, double z);
+extern uint8_t ext_004868F0(double x, double y, double z); // isFiniteAndApproxEqual
 // Known callee 0x004766A0: formatIntWithLiteralAffixes
-extern void* __cdecl ext_004766A0(void* dest, int32_t value);
+extern void* __cdecl ext_004766A0(void* dest, int32_t value); // formatIntWithLiteralAffixes
 // Known callee 0x00476630: constructStdStringFromCStr
-extern void* __cdecl ext_00476630(void* out, const char* s);
+extern void* __cdecl ext_00476630(void* out, const char* s); // constructStdStringFromCStr
 // Known callee 0x00486880: formatDoubleToString
-extern void* __cdecl ext_00486880(void* out_str, double val);
+extern void* __cdecl ext_00486880(void* out_str, double val); // formatDoubleToString
 // Known callee 0x004765B0: sub_004765B0_ctor
-extern void* ext_004765B0(void* self, const void* arg1, const void* arg2, const void* arg3);
+extern void* ext_004765B0(void* self, const void* arg1, const void* arg2, const void* arg3); // NMData::AnimationEventData::AnimationEventDataFromStrings
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+extern void ext_006A6DD2(void* exception, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // IAT slot for MSVCP80 std::operator+(const std::string&, const std::string&) (cdecl, sret).
 extern int mem_00924FD0;
 
@@ -5376,8 +5376,8 @@ void fn_0051A2D0(void* self, float a, float b, const char* msg, int32_t index) {
 
 // [0x0065D5B0]
 namespace lift_0065D5B0 {
-extern void* mem_00925134;
-extern void __thiscall ext_0065D130(void* self);
+extern void* mem_00925134; // "P{b"
+extern void __thiscall ext_0065D130(void* self); // thunk_0065D110
 
 // @name SeekListIteratorAndMaybeNotify
 // @summary Advances or rewinds an embedded checked list iterator to match a target int32 key and optionally notifies
@@ -5462,17 +5462,17 @@ void __thiscall fn_0065D5B0(void* self, int32_t targetKey, uint8_t notifyFlag) {
 // [0x00658D50] sub_00658D50 (302 bytes)
 namespace lift_00658D50 {
 // Known callee 0x007C6780: getFlag1C4Bit0 (Returns bit 0 of the dword at +0x1C4 of the object; cdecl, one stack argument.)
-extern int ext_007C6780(void* self);
+extern int ext_007C6780(void* self); // getFlag1C4Bit0
 // Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged.)
-extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 // Known callee 0x007C9300: sub_007C9300_getIndexedField94 (Returns the 32-bit entry at index idx of the 4-byte array stored at +0x94 in the object.)
 uint32_t sub_007C9300_getIndexedField94(const void* self, uint32_t idx);
 // Known callee 0x007C9480: sub_007C9480_virtualSlot0xA8Thunk (Forwards the call to the function pointer stored at self+0xa8, passing self unchanged; returns the callee's result.)
-extern uint32_t ext_007C9480(void* self);
+extern uint32_t ext_007C9480(void* self); // invokeCallbackA8
 // Known callee 0x007C9500: sub_007C9500 (78B, not lifted yet). Called with (obj, 3 floats); callee-cleans its 16 bytes of arguments.
-extern void ext_007C9500(void* obj, float a, float b, float c);
+extern void ext_007C9500(void* obj, float a, float b, float c); // forwardVectorBothSelections
 // Known callee 0x007C9720: sub_007C9720 (126B, not lifted yet). Called with (obj, 6 floats) and caller-cleaned (add esp, 0x1c).
-extern void ext_007C9720(void* obj, float a, float b, float c, float d, float e, float f);
+extern void ext_007C9720(void* obj, float a, float b, float c, float d, float e, float f); // buildOrthonormalBasisPair
 
 static inline void* asPtr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
@@ -5528,7 +5528,7 @@ void fn_00658D50(void* self) {
 // [0x0065FD10] sub_0065FD10 (313 bytes)
 namespace lift_0065FD10 {
 // Callee 0x004C72D0: CopyRangeBackward_004C72D0 (copies [first,last) of 0x20-byte elements so they end at d_last)
-extern uint8_t* ext_004C72D0(uint8_t* first, uint8_t* last, uint8_t* d_last);
+extern uint8_t* ext_004C72D0(uint8_t* first, uint8_t* last, uint8_t* d_last); // CopyRangeBackward_004C72D0
 
 // MSVCP80 IAT slots (indirect calls through the slot's stored function pointer)
 extern void* mem_00924EF4; // operator<(const basic_string&, const basic_string&)  cdecl
@@ -5600,10 +5600,10 @@ void fn_0065FD10(void* first_, void* last_) {
 
 // [0x006501E0]
 namespace lift_006501E0 {
-extern uint32_t ext_007D8700(uint32_t arg0);
-extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1);
-extern float* __thiscall ext_0067B7F0(void* self);
-extern void __thiscall ext_00554490(void* self, const float* src);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
+extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1); // transformBodyAnchorPair
+extern float* __thiscall ext_0067B7F0(void* self); // normalizeVec3ReturnSelf
+extern void __thiscall ext_00554490(void* self, const float* src); // Matrix3x3::multiplyAssignTransposed
 
 // @name SkeletalJoint::vfunc_006501E0
 // @class SkeletalJoint
@@ -5677,7 +5677,7 @@ float __thiscall ext_005B11E0(void* self, int32_t index);
 void __cdecl ext_007C6330(void* body, float mass);
 void __cdecl ext_007CA1E0(float mass, float dimX, float dimY, float dimZ, void* out);
 void __cdecl ext_007C6490(void* body, const float* mat);
-extern const double mem_00928E78;
+extern const double mem_00928E78; // 1000
 
 // @name SetCylinderBodyMassAndInertia
 // @class PhysicsBodyWrapper
@@ -5743,11 +5743,11 @@ void __thiscall fn_0065ABE0(void* self, void* shape, float density) {
 
 // [0x0065B3C0]
 namespace lift_0065B3C0 {
-extern void (*mem_00925134)();
-extern int (*mem_009251EC)(void*, size_t, const void*, size_t);
-extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
-extern uint32_t __cdecl ext_007C6FF0(void* self);
-extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void (*mem_00925134)(); // "P{b"
+extern int (*mem_009251EC)(void*, size_t, const void*, size_t); // "V|b"
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last); // eraseInt32Range
+extern uint32_t __cdecl ext_007C6FF0(void* self); // loadDwordAtOffset7CFromArg
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
 
 // @name clearAndRebuildActiveNodes
 // @summary Clears active-node flag (+0x46) and neighbor list (+0x48) for all nodes in +0x18..+0x20, erases the vector, then rebuilds active nodes and neighbor lists from +0x34.
@@ -5851,8 +5851,8 @@ void __thiscall sub_0065B3C0(void* self) {
 
 // [0x0065FFE0]
 namespace lift_0065FFE0 {
-extern void ext_0065FC80(void*, void*, void*);
-extern void ext_0065F850(void*, void*);
+extern void ext_0065FC80(void*, void*, void*); // sortStringEntries
+extern void ext_0065F850(void*, void*); // swapStringEntries
 extern uint32_t mem_00924EF4;
 
 // @name std::_Unguarded_partition<std::string*>
@@ -5962,12 +5962,12 @@ void* __cdecl sub_0065FFE0(void* out_pair, void* first, void* last) {
 
 // [0x0065C3F0]
 namespace lift_0065C3F0 {
-extern void __thiscall ext_0067E990(void* self, uint32_t arg0);
-extern void __cdecl ext_007C9AA0(void* self, float x, float y, float z, int32_t flag);
-extern void __thiscall ext_0067DAD0(void* self, float* out_mat3);
-extern void __thiscall ext_00694330(void* self, const float* src);
-extern void __thiscall ext_006944D0(void* self, void* src);
-extern void __cdecl ext_007C9AE0(void* self, float x, float y, float z, float w, uint32_t flag);
+extern void __thiscall ext_0067E990(void* self, uint32_t arg0); // multiplyByInverse
+extern void __cdecl ext_007C9AA0(void* self, float x, float y, float z, int32_t flag); // SetVec3ByFlag
+extern void __thiscall ext_0067DAD0(void* self, float* out_mat3); // extractMat3FromMat4
+extern void __thiscall ext_00694330(void* self, const float* src); // Quaternion::fromMatrix3x3
+extern void __thiscall ext_006944D0(void* self, void* src); // Quaternion::fromMatrix
+extern void __cdecl ext_007C9AE0(void* self, float x, float y, float z, float w, uint32_t flag); // setVector4ByFlag
 
 // @name RelationshipRPROJoint::updateTargetTransform
 // @class RelationshipRPROJoint
@@ -6065,10 +6065,10 @@ struct Pair_0065F940 {
     void* obj;
 };
 
-extern void* __thiscall ext_0041CF00(void* self, void* src);
-extern Pair_0065F940* __thiscall ext_004ECB40(const void* self, Pair_0065F940* out);
-extern void* __thiscall ext_0041CF50(void* self, void* other);
-extern void* __cdecl ext_006A6E9E(void* ptr, uint32_t vfDelta, void* srcType, void* targetType, uint32_t isReference);
+extern void* __thiscall ext_0041CF00(void* self, void* src); // CopyFromSource_0041CF00
+extern Pair_0065F940* __thiscall ext_004ECB40(const void* self, Pair_0065F940* out); // cloneAndQueryHandlePair
+extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
+extern void* __cdecl ext_006A6E9E(void* ptr, uint32_t vfDelta, void* srcType, void* targetType, uint32_t isReference); // thunk_MSVCR80___RTDynamicCast
 
 extern uint32_t mem_008B2698;
 extern uint32_t mem_00A9FB04;
@@ -6147,9 +6147,9 @@ void* __thiscall fn_0065F940(void* self, void* arg1, void* arg2) {
 
 // [0x0065C590]
 namespace lift_0065C590 {
-extern uint32_t ext_007D8700(uint32_t arg0);
-extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg0);
-extern void __thiscall ext_0065C3F0(void* self, const float* src_mat);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
+extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg0); // invokeCallbackA8
+extern void __thiscall ext_0065C3F0(void* self, const float* src_mat); // RelationshipRPROJoint::updateTargetTransform
 
 // @name RelationshipRPROJoint::setMatrixAndUpdateTransform
 // @class RelationshipRPROJoint
@@ -6166,10 +6166,10 @@ void __thiscall fn_0065C590(void* self, uint32_t arg0, uint32_t arg1, const floa
 
 // [0x0065C2C0]
 namespace lift_0065C2C0 {
-extern void* ext_007D8700(void*);
-extern uint32_t ext_007C9260(void*);
-extern void ext_007C9860(void*);
-extern void ext_007C9930(void*);
+extern void* ext_007D8700(void*); // identityUint32
+extern uint32_t ext_007C9260(void*); // getField9CBit0
+extern void ext_007C9860(void*); // removeFromTrees
+extern void ext_007C9930(void*); // CallHelperThenDispatchAt15C
 
 // @name RelationshipRPROJoint::releaseField8C
 // @class RelationshipRPROJoint
@@ -6203,9 +6203,9 @@ namespace lift_0065E440 {
 // @field Unknown +0x78 uint32_t field_0x78
 
 
-extern void ext_0041A920(void* self, uint32_t valuePtr);
-extern void ext_004B69A0(void* self, uint32_t n, uint32_t value);
-extern void (*mem_00925134)();
+extern void ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
+extern void ext_004B69A0(void* self, uint32_t n, uint32_t value); // VectorU32::resize
+extern void (*mem_00925134)(); // "P{b"
 
 uint32_t __thiscall fn_0065E440(void* self, uint32_t arg0) {
     uint8_t* edi = (uint8_t*)self;
@@ -6293,8 +6293,8 @@ namespace lift_0065E8A0 {
 // @field Self +0x38 void* field_0x38
 
 
-extern void (*mem_00925134)();
-extern void ext_004B69A0(void* self, uint32_t n, uint32_t value);
+extern void (*mem_00925134)(); // "P{b"
+extern void ext_004B69A0(void* self, uint32_t n, uint32_t value); // VectorU32::resize
 
 void fn_0065E8A0(void* self, void* iter) {
     uint32_t iter_container = lift_field<uint32_t>(iter, 0x8);
@@ -6383,9 +6383,9 @@ namespace lift_0065E350 {
 // @field Unknown +0x78 uint32_t field_0x78
 
 
-extern void ext_0041A920(void* self, uint32_t valuePtr);
-extern void ext_00536600(void* self, uint32_t n, uint8_t value);
-extern void (*mem_00925134)();
+extern void ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
+extern void ext_00536600(void* self, uint32_t n, uint8_t value); // VectorU8::resize
+extern void (*mem_00925134)(); // "P{b"
 
 uint32_t __thiscall fn_0065E350(void* self, uint32_t arg0) {
     uint8_t* edi = (uint8_t*)self;
@@ -6467,8 +6467,8 @@ namespace lift_0065E7B0 {
 // @field Self +0x48 void* field_0x48
 
 
-extern void (*mem_00925134)();
-extern void ext_00536600(void* self, uint32_t n, uint8_t value);
+extern void (*mem_00925134)(); // "P{b"
+extern void ext_00536600(void* self, uint32_t n, uint8_t value); // VectorU8::resize
 
 void fn_0065E7B0(void* self, void* iter) {
     uint32_t iter_container = lift_field<uint32_t>(iter, 0x8);
@@ -6610,8 +6610,8 @@ extern uint32_t mem_00924E90;
 extern uint32_t mem_00924FA0;
 extern uint32_t mem_00924E94;
 extern uint32_t mem_00924E98;
-extern const char mem_00937F24[];
-extern const char mem_00984898[];
+extern const char mem_00937F24[]; // "'"
+extern const char mem_00984898[]; // "Warning: could not find Material '"
 
 uint32_t __thiscall sub_0065B360(void* self, void* key) {
     void* found = ext_00505D50(static_cast<uint8_t*>(self) + 0x8, key);
@@ -6637,8 +6637,8 @@ namespace lift_0065AEC0 {
 // @field unknown +0x0 void* field_0x0
 
 extern void* mem_00B55748;
-extern uint32_t ext_0065B360(void* self, void* key);
-extern void ext_007C70C0(void* self, uint32_t value);
+extern uint32_t ext_0065B360(void* self, void* key); // lookupOrLogError
+extern void ext_007C70C0(void* self, uint32_t value); // call_setField20
 
 void fn_0065AEC0(void* self, void* key) {
     void* manager = lift_field<void*>(mem_00B55748, 0x30);
@@ -6663,9 +6663,9 @@ struct Pair_0065F610 {
     void* obj;
 };
 
-extern void* __thiscall ext_00678E40(void* self, void* arg1, const void* arg2);
-extern void* __thiscall ext_0041CF50(void* self, void* other);
-extern void* __cdecl ext_00671AA0(void* arg1, void* arg2);
+extern void* __thiscall ext_00678E40(void* self, void* arg1, const void* arg2); // TypeRegistry::lookupHierarchyValue
+extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
+extern void* __cdecl ext_00671AA0(void* arg1, void* arg2); // findOrInsertSubComponent
 
 extern void* mem_00B599BC;
 
@@ -6723,16 +6723,16 @@ void __thiscall fn_0065F610(void* self, void* arg1, const void* arg2, void* arg3
 
 // [0x0065ECB0]
 namespace lift_0065ECB0 {
-extern void* ext_00596660(void* self, void* out, void* a2, uint32_t first, void* a4, uint32_t last);
-extern void ext_004E5180(void* self);
-extern void ext_00661AE0(void* self);
-extern void* ext_0065DCB0(void* self);
-extern void* ext_0065EBD0(void* self, uint32_t a, uint32_t b, void* c);
-extern void ext_0065D460(void* self, uint32_t count);
-extern void ext_004E3480(void* self);
-extern void ext_0065D130(void* self);
+extern void* ext_00596660(void* self, void* out, void* a2, uint32_t first, void* a4, uint32_t last); // eraseInt32Range
+extern void ext_004E5180(void* self); // VMCSModes::DefaultImplementation::StdListClear
+extern void ext_00661AE0(void* self); // resetSubObjectsAndEnable
+extern void* ext_0065DCB0(void* self); // initZeroedVectors
+extern void* ext_0065EBD0(void* self, uint32_t a, uint32_t b, void* c); // allocPairAndDispatch_0065EBD0
+extern void ext_0065D460(void* self, uint32_t count); // checkCapacityOrThrow
+extern void ext_004E3480(void* self); // CleanupVectors_004E3480
+extern void ext_0065D130(void* self); // thunk_0065D110
 
-extern void* const mem_00925134;
+extern void* const mem_00925134; // "P{b"
 
 // @name resetContainersAndCursor
 // @summary Clears six 4-byte-element vectors and a list at +0x60, resets sub-objects at +0x6c/+0xcc and state flags, inserts a temporary element into the +0x60 list, updates +0x74/+0x78 cursor, and calls ext_0065D130.
@@ -6802,10 +6802,10 @@ void fn_0065ECB0(void* self) {
 
 // [0x0065F100] (232 bytes)
 namespace lift_0065F100 {
-extern uint32_t ext_0065D440(void* self);
-extern void* __thiscall ext_00662310(void* self, void* arg1, void* arg2);
-extern void ext_0065ECB0(void* self);
-extern void ext_0065D130(void);
+extern uint32_t ext_0065D440(void* self); // allocSentinelNode6C
+extern void* __thiscall ext_00662310(void* self, void* arg1, void* arg2); // ListIterator::ListIterator
+extern void ext_0065ECB0(void* self); // resetContainersAndCursor
+extern void ext_0065D130(void); // thunk_0065D110
 
 // @name Unknown
 // @summary Constructs an Unknown object by zeroing six vector triples, initializing a list at +0x60 and two ListIterators at +0x6c and +0xcc, calling sub_0065ECB0 and sub_0065D130, and setting +0x138 to 1.0f and +0x12c to 1.
@@ -6944,10 +6944,10 @@ namespace lift_0065A9B0 {
 
 
 extern uint8_t* mem_00B55748;
-extern uint8_t* ext_007C6C30(uint32_t extra_size);
-extern int32_t ext_007C5F50(uint8_t* body);
-extern void ext_007C71D0(uint32_t extra_size, uint8_t* body);
-extern void ext_007C6610(void* self, void* key);
+extern uint8_t* ext_007C6C30(uint32_t extra_size); // allocateAndInitRigidBody
+extern int32_t ext_007C5F50(uint8_t* body); // call_call_SearchPairTree
+extern void ext_007C71D0(uint32_t extra_size, uint8_t* body); // call_insert
+extern void ext_007C6610(void* self, void* key); // updateTreeNodes
 
 void __thiscall fn_0065A9B0(uint8_t** out_body) {
     uint8_t* world = lift_field<uint8_t*>(mem_00B55748, 0x28);
@@ -6972,15 +6972,15 @@ namespace lift_0065D790 {
 // @field Vector64 +0x08 uint8_t* _Mylast
 // @field Vector64 +0x0C uint8_t* _Myend
 
-extern void __thiscall ext_00405FB0(void* self);
-extern void* __thiscall ext_0065D140(void* self, uint32_t count, uint32_t hint);
-extern uint8_t* __cdecl ext_00480DD0(const uint8_t* first, const uint8_t* last, uint8_t* dst, void* self, uint8_t* buf, uint32_t unused);
-extern uint8_t* __stdcall ext_00481DE0(uint8_t* dst, uint32_t count, const void* src);
-extern void (__cdecl* mem_0092524C)(void* ptr);
-extern void __stdcall ext_006A6DD2(void* object, const void* info);
-extern uint8_t* __thiscall ext_0065D760(void* self, const uint8_t* first, const uint8_t* last, uint8_t* dst);
-extern void __cdecl ext_00480C70(uint8_t* dst, uint8_t* end, const void* src);
-extern uint8_t* __cdecl ext_00481700(uint8_t* first, uint8_t* last, uint8_t* d_last);
+extern void __thiscall ext_00405FB0(void* self); // throwErrorFromLiteral
+extern void* __thiscall ext_0065D140(void* self, uint32_t count, uint32_t hint); // alignedAlloc64ByteBlocks
+extern uint8_t* __cdecl ext_00480DD0(const uint8_t* first, const uint8_t* last, uint8_t* dst, void* self, uint8_t* buf, uint32_t unused); // copyBlocks64_00480DD0
+extern uint8_t* __stdcall ext_00481DE0(uint8_t* dst, uint32_t count, const void* src); // fillStructArrayAndGetEnd
+extern void (__cdecl* mem_0092524C)(void* ptr); // "Z}b"
+extern void __stdcall ext_006A6DD2(void* object, const void* info); // thunk_MSVCR80__CxxThrowException
+extern uint8_t* __thiscall ext_0065D760(void* self, const uint8_t* first, const uint8_t* last, uint8_t* dst); // forwardThreeArgsWithZero
+extern void __cdecl ext_00480C70(uint8_t* dst, uint8_t* end, const void* src); // copyBlock64Repeat
+extern uint8_t* __cdecl ext_00481700(uint8_t* first, uint8_t* last, uint8_t* d_last); // CopyBackwardBlocks64
 
 void __thiscall fn_0065D790(void* self, void* /*iter_cont*/, uint8_t* where_ptr, uint32_t count, const void* val_ptr) {
     struct Block64 {
@@ -7057,8 +7057,8 @@ void __thiscall fn_0065D790(void* self, void* /*iter_cont*/, uint8_t* where_ptr,
 
 // [0x0065DB60] sub_0065DB60 (176 bytes)
 namespace lift_0065DB60 {
-extern void ext_0065D790(void* self, void* iter_cont, uint8_t* where_ptr, uint32_t count, const void* val_ptr);
-extern void ext_0065D710(void* self, void* out_iter, void* first_cont, uint8_t* first_ptr, void* last_cont, uint8_t* last_ptr);
+extern void ext_0065D790(void* self, void* iter_cont, uint8_t* where_ptr, uint32_t count, const void* val_ptr); // Vector64::_Insert_n_aligned
+extern void ext_0065D710(void* self, void* out_iter, void* first_cont, uint8_t* first_ptr, void* last_cont, uint8_t* last_ptr); // erase64ByteVectorRange
 extern uint32_t mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
 
 struct Vec64Val {
@@ -7115,7 +7115,7 @@ struct Vec64Val {
     float m[16];
 };
 
-extern void ext_0065DB60(void* self, uint32_t n, Vec64Val val);
+extern void ext_0065DB60(void* self, uint32_t n, Vec64Val val); // Vector64::resize
 
 // @name Vector64::resizeIdentity
 // @class Vector64
@@ -7141,9 +7141,9 @@ namespace lift_0065E010 {
 // @field ObjectIterator +0x08 void* container
 // @field ObjectIterator +0x0c uint32_t holder
 
-extern uint8_t ext_00661B10(void* self);
-extern void ext_0065DD10(void* self, uint32_t n);
-extern void (*mem_00925134)();
+extern uint8_t ext_00661B10(void* self); // isIteratorAtBegin
+extern void ext_0065DD10(void* self, uint32_t n); // Vector64::resizeIdentity
+extern void (*mem_00925134)(); // "P{b"
 
 static inline void* addr_ptr(uint32_t a) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
@@ -7235,9 +7235,9 @@ struct Vec64Val {
 };
 
 // Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element.)
-extern void ext_0041A920(void* self, void* valuePtr);
+extern void ext_0041A920(void* self, void* valuePtr); // push_back_0041A920
 // Known callee 0x0065DB60: Vector64::resize (resizes a 64-byte-element vector to n, filling with val.)
-extern void ext_0065DB60(void* self, uint32_t n, Vec64Val val);
+extern void ext_0065DB60(void* self, uint32_t n, Vec64Val val); // Vector64::resize
 extern int mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
 
 // @name appendIndexAndIdentity_0065DD60
@@ -7306,51 +7306,51 @@ uint32_t fn_0065DD60(void* self, uint32_t arg) {
 
 // [0x00658600]
 namespace lift_00658600 {
-extern void* ext_006798D0();
-extern uint32_t* ext_00658570(void* self, uint32_t* out, uint32_t key);
-extern void ext_00656FF0(void* self, const char* msg);
-extern void ext_00657070(void* self, const char* msg);
-extern void ext_006570F0(void* self, const char* msg);
-extern void ext_00657170(void* self, const char* msg);
-extern void ext_006571F0(void* self, const char* msg);
-extern void ext_00657270(void* self, const char* msg);
-extern void ext_006572F0(void* self, const char* msg);
-extern void ext_00657370(void* self, const char* msg);
-extern void ext_006573F0(void* self, const char* msg);
-extern void ext_00657470(void* self, const char* msg);
-extern void ext_006574F0(void* self, const char* msg);
-extern void ext_00657570(void* self, const char* msg);
-extern void ext_006575F0(void* self, const char* msg);
-extern void ext_00657670(void* self, const char* msg);
-extern void ext_006576F0(void* self, const char* msg);
-extern void ext_00657770(void* self, const char* msg);
-extern void ext_006577F0(void* self, const char* msg);
-extern void ext_00657870(void* self, const char* msg);
-extern void ext_006578F0(void* self, const char* msg);
-extern void ext_00657970(void* self, const char* msg);
-extern void ext_006579F0(void* self, const char* msg);
-extern void ext_00657A70(void* self, const char* msg);
-extern void ext_00657AF0(void* self, const char* msg);
-extern void ext_00657B70(void* self, const char* msg);
-extern void ext_00657BF0(void* self, const char* msg);
-extern void ext_00657C70(void* self, const char* msg);
-extern void ext_00657CF0(void* self, const char* msg);
-extern void ext_00657D70(void* self, const char* msg);
-extern void ext_00657DF0(void* self, const char* msg);
-extern void ext_00657E70(void* self, const char* msg);
-extern void ext_00657EF0(void* self, const char* msg);
-extern void ext_00657F70(void* self, const char* msg);
-extern void ext_00657FF0(void* self, const char* msg);
-extern void ext_00658070(void* self, const char* msg);
-extern void ext_006580F0(void* self, const char* msg);
-extern void ext_00658170(void* self, const char* msg);
-extern void ext_006581F0(void* self, const char* msg);
-extern void ext_00658270(void* self, const char* msg);
-extern void ext_006582F0(void* self, const char* msg);
-extern void ext_00658370(void* self, const char* msg);
-extern void ext_006583F0(void* self, const char* msg);
-extern void ext_00658470(void* self, const char* msg);
-extern void ext_006584F0(void* self, const char* msg);
+extern void* ext_006798D0(); // getGlobalContainer
+extern uint32_t* ext_00658570(void* self, uint32_t* out, uint32_t key); // lookupStringKeyedValue
+extern void ext_00656FF0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657070(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006570F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657170(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006571F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657270(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006572F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657370(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006573F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657470(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006574F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657570(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006575F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657670(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006576F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657770(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006577F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657870(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006578F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657970(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006579F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657A70(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657AF0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657B70(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657BF0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657C70(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657CF0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657D70(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657DF0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657E70(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657EF0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657F70(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00657FF0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00658070(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006580F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00658170(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006581F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00658270(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006582F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00658370(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006583F0(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_00658470(void* self, const char* msg); // addUniqueStringToSortedVector
+extern void ext_006584F0(void* self, const char* msg); // addUniqueStringToSortedVector
 
 extern uint32_t mem_00A9F1F8;
 
@@ -7418,32 +7418,32 @@ void fn_00658600()
 // [0x0065AF50] sub_0065AF50 (173 bytes)
 namespace lift_0065AF50 {
 // Known callee 0x007CC770: fn_007CC770 (Updates the target link at +0x28, detaching from any previous target and attaching to the new target or clearing matching fields.)
-extern void ext_007CC770(void* self, void* target);
+extern void ext_007CC770(void* self, void* target); // setTargetLink
 // Known callee 0x00647F00: sub_00647F00 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
-extern uint32_t ext_00647F00(void* self);
+extern uint32_t ext_00647F00(void* self); // GetIndirectField_0x5c_0x00
 // Known callee 0x007C8BC0: ItemPairHolder::releaseAndReset (Releases this holder's item pairs; on success clears the pair-set link and item id and returns 1, else 0.)
-extern uint32_t ext_007C8BC0(void* self);
+extern uint32_t ext_007C8BC0(void* self); // ItemPairHolder::releaseAndReset
 // Known callee 0x007C70E0: getWordAt24 (Returns the 16-bit value stored at offset +0x24 of the object passed as the single stack argument.)
-extern WORD ext_007C70E0(const void* obj);
+extern WORD ext_007C70E0(const void* obj); // getWordAt24
 // Known callee 0x007C6FF0: loadDwordAtOffset7CFromArg (Returns the DWORD stored at offset +0x7C of the object pointed to by the first stack argument.)
-extern DWORD ext_007C6FF0(void* self);
+extern DWORD ext_007C6FF0(void* self); // loadDwordAtOffset7CFromArg
 // Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.)
-extern DWORD ext_007C7000(DWORD self);
+extern DWORD ext_007C7000(DWORD self); // call_loadDwordFromPtrArg
 // Known callee 0x007C7100: allocateAndInitListNode (Allocates a list node with extra payload size from ext_007CC9F0 and initializes it via ext_007C6DE0.)
-extern void* ext_007C7100(void* data);
+extern void* ext_007C7100(void* data); // allocateAndInitListNode
 // Known callee 0x007C70D0: getField0x64Thunk (Adds 0x44 to the passed pointer and tail-calls getField0x20, returning the uint32 at offset 0x64 of the original pointer.)
-extern uint32_t ext_007C70D0(uint32_t arg0);
+extern uint32_t ext_007C70D0(uint32_t arg0); // getField0x64Thunk
 // Known callee 0x007C70C0: sub_007C70C0_setField20Thunk (Adjusts this by +0x44 and tail-forwards the call to setField20_007D5BB0, which stores value at +0x20 of that subobject.)
-extern void ext_007C70C0(void* self, DWORD value);
+extern void ext_007C70C0(void* self, DWORD value); // call_setField20
 // Known callee 0x007C7130: ItemPairHolder::destroyAndUnlinkThenNotify (Calls destroyAndUnlink on self, then invokes the indirect callback in mem_00AB28C8 with (self->+0x00 + 0x4C, self).)
-extern void ext_007C7130(void* self);
+extern void ext_007C7130(void* self); // ItemPairHolder::destroyAndUnlinkThenNotify
 // Known callee 0x007C70F0: Unknown::setWordField24 (Stores a 16-bit value into the object at offset +0x24.)
-extern void ext_007C70F0(void* self, uint16_t value);
+extern void ext_007C70F0(void* self, uint16_t value); // setWordField24
 // Known callee 0x007C6FE0: setField7C_007C6FE0 (Stores the second stack argument into the object's field at +0x7C (self = first stack argument).)
-extern void ext_007C6FE0(void* self, uint32_t value);
+extern void ext_007C6FE0(void* self, uint32_t value); // setField7C_007C6FE0
 // Known callee 0x007C7010: SetValueAndUpdateFlag (Stores two values at +0x34/+0x38 and, depending on a flag bit at +0x40 and the arguments, forwards a value to a sub-object at +0x44 and updates the flag bit.)
-extern void ext_007C7010(void* self, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
-extern void ext_0065AEF0(void* self);
+extern void ext_007C7010(void* self, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5); // SetValueAndUpdateFlag
+extern void ext_0065AEF0(void* self); // addBroadphaseItem
 
 // Helpers: the original code treats 32-bit DWORDs as pointers.
 static inline void* P(uint32_t v) { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); }
@@ -7504,9 +7504,9 @@ struct Vec3Val {
     float x, y, z;
 };
 
-extern void ext_0041A920(void* self, uint32_t valuePtr);
-extern void ext_0053E570(void* self, uint32_t n, Vec3Val val);
-extern void (*mem_00925134)(void);
+extern void ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
+extern void ext_0053E570(void* self, uint32_t n, Vec3Val val); // VectorVec3::resize
+extern void (*mem_00925134)(void); // "P{b"
 
 uint32_t fn_0065DEE0(void* self, uint32_t item) {
     uint8_t* obj = (uint8_t*)self;
@@ -7585,8 +7585,8 @@ struct Vec3Val {
     float z;
 };
 
-extern void ext_0053E570(void* self, uint32_t n, Vec3Val val);
-extern void (*mem_00925134)();
+extern void ext_0053E570(void* self, uint32_t n, Vec3Val val); // VectorVec3::resize
+extern void (*mem_00925134)(); // "P{b"
 
 static inline void* addr_ptr(uint32_t a) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
@@ -7662,10 +7662,10 @@ struct PairSlot {
     uint32_t value;
 };
 
-extern void ext_0041A920(void* self, uint32_t valuePtr);
-extern void* ext_0041CF00(void* self, void* src);
-extern void ext_004ED7D0(void* self, uint32_t count, Vec8Val val);
-extern void (*mem_00925134)();
+extern void ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
+extern void* ext_0041CF00(void* self, void* src); // CopyFromSource_0041CF00
+extern void ext_004ED7D0(void* self, uint32_t count, Vec8Val val); // Vector8::resize
+extern void (*mem_00925134)(); // "P{b"
 extern uint32_t mem_00B599BC;
 
 typedef uint32_t (__thiscall* VFn0)(void*);
@@ -7776,10 +7776,10 @@ struct PairSlot {
     uint32_t value;
 };
 
-extern void ext_004ED7D0(void* self, uint32_t count, Vec8Val val);
-extern PairSlot* ext_004ECB40(const void* self, PairSlot* out);
-extern void* ext_0041CF50(void* self, void* other);
-extern void (*mem_00925134)();
+extern void ext_004ED7D0(void* self, uint32_t count, Vec8Val val); // Vector8::resize
+extern PairSlot* ext_004ECB40(const void* self, PairSlot* out); // cloneAndQueryHandlePair
+extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
+extern void (*mem_00925134)(); // "P{b"
 extern uint32_t mem_00B599BC;
 
 typedef uint32_t (__thiscall* VFn0)(void*);
@@ -7911,11 +7911,11 @@ void __thiscall fn_0065E990(void* self, void* arg) {
 // [0x00659530] sub_00659530 (124 bytes)
 namespace lift_00659530 {
 // Known callee 0x00645E20: ConstructDefaultStateObject (Initializes vtable pointers, zeroes integer state, and sets float fields to 1.0f/0.0f defaults (thiscall, no args).)
-extern void ext_00645E20(void* self);
+extern void ext_00645E20(void* self); // ConstructDefaultStateObject
 // Known callee 0x0064CF50: Vector24::resize (Resizes a vector of 24-byte elements to n; thiscall, one uint32 arg.)
-extern void ext_0064CF50(void* self, uint32_t n);
+extern void ext_0064CF50(void* self, uint32_t n); // Vector24::resize
 // Known callee 0x00645A00: ZeroDoubleTripleRange (Zeroes the three doubles (+0x00, +0x08, +0x10) of every 24-byte entry in the range [begin, end) held at this+0x10/this+0x14.)
-extern void ext_00645A00(void* self);
+extern void ext_00645A00(void* self); // ZeroDoubleTripleRange
 
 // @name initDefaults_00659530
 // @summary Constructs default state, stores three vtable pointers at +0x00/+0x04/+0x08, resizes the 24-byte-element vector at +0x0C to 1, zeroes its entries, clears +0x68/+0x6C, and returns this.
@@ -7952,11 +7952,11 @@ struct Val24 {
 };
 
 // Known callee 0x00645E20: ConstructDefaultStateObject (Initializes vtable pointers, zeroes integer state, and sets float fields to 1.0f/0.0f defaults (thiscall, no args).)
-extern void ext_00645E20(void* self);
+extern void ext_00645E20(void* self); // ConstructDefaultStateObject
 // Known callee 0x0064CF50: Vector24::resize (Resizes a vector of 24-byte elements to n: grows via ext_0064CC90 (insert n-size copies of val at end) when n > size, erases [begin+n*24, end) via ext_0064CC10 when n < size, no-op when n == size or empty.)
-extern void ext_0064CF50(void* vec, uint32_t n, Val24 val);
+extern void ext_0064CF50(void* vec, uint32_t n, Val24 val); // Vector24::resize
 // Known callee 0x00645A00: ZeroDoubleTripleRange (Zeroes the three doubles (+0x00, +0x08, +0x10) of every 24-byte entry in the range [begin, end) held at this+0x10/this+0x14.)
-extern void ext_00645A00(void* self);
+extern void ext_00645A00(void* self); // ZeroDoubleTripleRange
 
 // @name initStateAndZeroRange_00659E40
 // @summary Runs the default-state constructor, stores three vtable pointers, resizes the 24-byte vector at +0x0C to 0 with a zeroed element, zeroes the double-triple range at this+0x10/0x14, and returns this.
@@ -7985,11 +7985,11 @@ void* fn_00659E40(void* self) {
 // [0x0065A820] sub_0065A820 (130 bytes)
 namespace lift_0065A820 {
 // Known callee 0x00645E20: ConstructDefaultStateObject (Initializes vtable pointers, zeroes integer state, and sets float fields to 1.0f/0.0f defaults (thiscall, no args).)
-extern void ext_00645E20(void* self);
+extern void ext_00645E20(void* self); // ConstructDefaultStateObject
 // Known callee 0x0064CF50: Vector24::resize (Resizes a vector of 24-byte elements to n: grows via ext_0064CC90 (insert n-size copies of val at end) when n > size, erases [begin+n*24, end) via ext_0064CC10 when n < size, no-op when n == size or empty.)
-extern void ext_0064CF50(void* self, uint32_t n);
+extern void ext_0064CF50(void* self, uint32_t n); // Vector24::resize
 // Known callee 0x00645A00: ZeroDoubleTripleRange (Zeroes the three doubles (+0x00, +0x08, +0x10) of every 24-byte entry in the range [begin, end) held at this+0x10/this+0x14.)
-extern void ext_00645A00(void* self);
+extern void ext_00645A00(void* self); // ZeroDoubleTripleRange
 
 // @name ConstructAndResetState_0065A820
 // @summary Runs the default-state constructor, writes the three vtable pointers and zeroes four state words, resizes the 24-byte vector at +0x0C to 6 zeroed entries, then zeroes the doubles of every vector entry.
@@ -8024,12 +8024,12 @@ void fn_0065A820(void* self) {
 
 // [0x0065EC70]
 namespace lift_0065EC70 {
-extern void ext_0065E010(void* self, void* iter);
-extern void ext_0065E150(void* self, void* iter);
-extern void ext_0065E6C0(void* self, void* iter);
-extern void ext_0065E7B0(void* self, void* iter);
-extern void ext_0065E8A0(void* self, void* iter);
-extern void ext_0065E990(void* self, void* iter);
+extern void ext_0065E010(void* self, void* iter); // ObjectVector::ApplyOrResetMatrices
+extern void ext_0065E150(void* self, void* iter); // ObjectVector::ResetPositions
+extern void ext_0065E6C0(void* self, void* iter); // call_vectorResize
+extern void ext_0065E7B0(void* self, void* iter); // call_resize
+extern void ext_0065E8A0(void* self, void* iter); // call_resize
+extern void ext_0065E990(void* self, void* iter); // syncNodeVectorFromList_0065E990
 
 // @name forwardIteratorToSubsystems_0065EC70
 // @summary Passes its single iterator argument to six sibling sync/apply routines in sequence, all with this as self.
@@ -8051,11 +8051,11 @@ struct Elem24 {
 };
 
 // Known callee 0x00645E20: ConstructDefaultStateObject (Initializes vtable pointers, zeroes integer state, and sets float fields to 1.0f/0.0f defaults (thiscall, no args).)
-extern void ext_00645E20(void* self);
+extern void ext_00645E20(void* self); // ConstructDefaultStateObject
 // Known callee 0x0064CF50: Vector24::resize (Resizes a vector of 24-byte elements to n: grows via ext_0064CC90 (insert n-size copies of val at end) when n > size, erases [begin+n*24, end) via ext_0064CC10 when n < size, no-op when n == size or empty.)
-extern void ext_0064CF50(void* self, uint32_t n, Elem24 val);
+extern void ext_0064CF50(void* self, uint32_t n, Elem24 val); // Vector24::resize
 // Known callee 0x00645A00: ZeroDoubleTripleRange (Zeroes the three doubles (+0x00, +0x08, +0x10) of every 24-byte entry in the range [begin, end) held at this+0x10/this+0x14.)
-extern void ext_00645A00(void* self);
+extern void ext_00645A00(void* self); // ZeroDoubleTripleRange
 
 // @name initStateAndVectors_00656F10
 // @summary Runs the default-state constructor, writes vtable pointers and zeroes state fields, resizes the 24-byte vector at this+0x0c to 3 zeroed entries, and clears the float block at +0x98..+0xac before zeroing the range.
@@ -8120,10 +8120,10 @@ struct Val24 {
     uint8_t bytes[24];
 };
 
-extern void ext_00645E20(void* self);
-extern void ext_0065C360(void* member);
-extern void ext_0064CF50(void* vec, uint32_t n, Val24 val);
-extern void ext_00645A00(void* self);
+extern void ext_00645E20(void* self); // ConstructDefaultStateObject
+extern void ext_0065C360(void* member); // resetTransformState
+extern void ext_0064CF50(void* vec, uint32_t n, Val24 val); // Vector24::resize
+extern void ext_00645A00(void* self); // ZeroDoubleTripleRange
 
 // @name initStateAndResize6_00659D20
 // @summary Runs the default-state constructor, stores three vtable pointers, initializes member at +0x68, resizes the 24-byte vector at +0x0C to 6 with a zeroed element, zeroes the double-triple range, clears byte +0x64, and returns this.
@@ -8161,13 +8161,13 @@ namespace lift_0065EEB0 {
 // @field Unknown +0x64 void* field_0x64
 
 
-extern void* __thiscall ext_0065DCB0(void* self);
-extern void* __thiscall ext_0065EBD0(void* self, void* a, void* b, void* c);
-extern void __thiscall ext_0065D460(void* self, uint32_t count);
-extern void __thiscall ext_004E3480(void* self);
-extern void __thiscall ext_0065EC70(void* self, void* iter);
+extern void* __thiscall ext_0065DCB0(void* self); // initZeroedVectors
+extern void* __thiscall ext_0065EBD0(void* self, void* a, void* b, void* c); // allocPairAndDispatch_0065EBD0
+extern void __thiscall ext_0065D460(void* self, uint32_t count); // checkCapacityOrThrow
+extern void __thiscall ext_004E3480(void* self); // CleanupVectors_004E3480
+extern void __thiscall ext_0065EC70(void* self, void* iter); // forwardIteratorToSubsystems_0065EC70
 
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 void __thiscall fn_0065EEB0(void* self, void* iter) {
     char* base = static_cast<char*>(self);
@@ -8267,9 +8267,9 @@ namespace lift_0065B6A0 {
     void* ext_0066AD10(void* out_str, uint8_t flag);
     void ext_006A6C87(const void* arg);
     void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
-    extern void ext_006A6DD2(void* obj, const void* throw_info);
+    extern void ext_006A6DD2(void* obj, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 
-    extern void (*mem_00925134)();
+    extern void (*mem_00925134)(); // "P{b"
     extern void (*mem_00924FE4)();
     extern void (*mem_00924FF4)();
     extern uint32_t mem_009433B0;
@@ -8428,7 +8428,7 @@ void __cdecl ext_007C8A70(void* a, uint32_t value);
 void __thiscall ext_0046A510(void* self, void* node);
 void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
 void __thiscall ext_0065B6A0(void* self, void* src);
-extern void (__cdecl *mem_00925134)(void);
+extern void (__cdecl *mem_00925134)(void); // "P{b"
 
 // @name VMCSModes::DefaultImplementation::rebuildIndexFromRange_0065BA80
 // @class VMCSModes::DefaultImplementation
@@ -8489,8 +8489,8 @@ namespace lift_0065B5E0 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x34 void* field_0x34
 
-extern void __cdecl ext_007CCE40(void* self, void* arg2, void* arg3);
-extern void __thiscall ext_0065B3C0(void* self);
+extern void __cdecl ext_007CCE40(void* self, void* arg2, void* arg3); // processCollisionBuckets_007CCE40
+extern void __thiscall ext_0065B3C0(void* self); // clearAndRebuildActiveNodes
 
 // Reads self->+0x00 (p) and self->+0x04 (q); arg3 = *(p+0x40), arg2 = *(q+0x18),
 // arg1 = self->+0x34; then tail-calls ext_0065B3C0 with self.
@@ -8507,7 +8507,7 @@ extern void __thiscall sub_0065B5E0(void* self) {
 
 // [0x005103B0]
 namespace lift_005103B0 {
-extern void ext_00609850(uint32_t* first, uint32_t* mid, uint32_t* last, uint32_t a4, uint32_t a5);
+extern void ext_00609850(uint32_t* first, uint32_t* mid, uint32_t* last, uint32_t a4, uint32_t a5); // std::rotate_int32
 
 // @name insertionSortByDoubleDesc
 // @summary Insertion sort of pointer range by double at offset +0x20 in descending order
@@ -8556,7 +8556,7 @@ void sub_005103B0(uint32_t* first, uint32_t* last) {
 
 // [0x005107A0]
 namespace lift_005107A0 {
-extern void ext_00609850(uint32_t* first, uint32_t* mid, uint32_t* last, uint32_t a4, uint32_t a5);
+extern void ext_00609850(uint32_t* first, uint32_t* mid, uint32_t* last, uint32_t a4, uint32_t a5); // std::rotate_int32
 
 // @name insertionSortByDoubleAsc
 // @summary Insertion sort of pointer range by double at offset +0x20 in ascending order
@@ -8611,9 +8611,9 @@ namespace lift_00511410 {
 // @field unknown +0x34 float field_0x34
 
 
-extern float ext_005112B0(double value);
-extern std::string* ext_00664840(std::string* out, float value);
-extern const char mem_009357B8[];
+extern float ext_005112B0(double value); // evaluateRangeA
+extern std::string* ext_00664840(std::string* out, float value); // formatFloatTrimmedString
+extern const char mem_009357B8[]; // " - "
 
 // IAT slots (replaced by standard C++ std::string operations)
 extern int mem_00924ED0;

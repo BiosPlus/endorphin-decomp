@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ReshapeTool.cpp
 #include "lift_compat.h"
+#include "ReshapeTool.h"
 #include <cstdint>
 
 // [0x00544A10] ReshapeTool::vfunc_16 (37 bytes)
@@ -65,7 +66,7 @@ uint32_t ReshapeTool_vfunc_17(void* self) {
 // [0x00544AE0] ReshapeTool::vfunc_32 (29 bytes)
 namespace lift_00544AE0 {
 // Known callee 0x00543470: CameraTool::vfunc_32 (Fetches a 64-byte block via two virtual calls, copies it into this+0x04, then duplicates it into this+0x44.)
-extern void ext_00543470(void* self);
+extern void ext_00543470(void* self); // CameraTool::vfunc_32
 
 // @name ReshapeTool::vfunc_32
 // @class ReshapeTool
@@ -76,8 +77,8 @@ void fn_00544AE0(void* self) {
 
     ext_00543470(self);
 
-    void* subobject = lift_field<void*>(self, 0x9C);
+    void* subobject = lift_field<void*>(self, lifted_layout::ReshapeTool_Fields::kOffset_ext_00544F30);
     ThisCallFn target = lift_field<ThisCallFn>(subobject, 0x80);
-    target(&lift_field<void*>(self, 0x9C));
+    target(&lift_field<void*>(self, lifted_layout::ReshapeTool_Fields::kOffset_ext_00544F30));
 }
 } // namespace lift_00544AE0

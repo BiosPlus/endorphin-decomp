@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Primitives/Sensor.cpp
 #include "lift_compat.h"
+#include "Primitives_Sensor.h"
 
 // External callee: Primitives::Plane::vfunc_25 (0x0053A610).
 // Takes `self` in ECX plus three stack arguments; callee cleans up.
@@ -38,13 +39,13 @@ void ext_0053AD10(void* self);
 void fn_0053C8D0(void* self) {
     ext_0053AD10(self);
 
-    void* owned = lift_field<void*>(self, 0x3C);
+    void* owned = lift_field<void*>(self, lifted_layout::Primitives_Sensor_Fields::kOffset_ownedObject);
     if (owned != nullptr) {
         // Slot 0 of the owned object's vtable is the deleting destructor; arg 1 = free memory.
         void** vtbl = *reinterpret_cast<void***>(owned);
         reinterpret_cast<void (*)(void*, int)>(vtbl[0])(owned, 1);
     }
-    lift_field<void*>(self, 0x3C) = nullptr;
+    lift_field<void*>(self, lifted_layout::Primitives_Sensor_Fields::kOffset_ownedObject) = nullptr;
 }
 
 // [0x0053B7A0]
@@ -61,11 +62,11 @@ struct AnimCallArg {
 };
 
 // sub_005B11D0: thiscall on sub-object, one stack arg (1); returns float*.
-extern float* ext_005B11D0(void* self, int32_t arg);
+extern float* ext_005B11D0(void* self, int32_t arg); // getElementPtr
 // sub_006A6DE0: returns nonzero on success; receiver assumed to be the sub-object.
 extern uint32_t ext_006A6DE0(void* self);
 // Primitives::Animation::vfunc_23: thiscall, receives a pointer to the tagged record.
-extern void ext_0053ADD0(void* self, const AnimCallArg* arg);
+extern void ext_0053ADD0(void* self, const AnimCallArg* arg); // Primitives::Animation::vfunc_23
 
 void Primitives_Sensor_vfunc_23(void* self, uint32_t arg1, uint32_t arg2) {
     (void)arg1;  // first stack argument is not read by this routine
@@ -87,11 +88,11 @@ void Primitives_Sensor_vfunc_23(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x0053D870] Primitives::Sensor::vfunc_28 (232 bytes)
 namespace lift_0053D870 {
-extern void __thiscall ext_0053D3C0(void* self);
+extern void __thiscall ext_0053D3C0(void* self); // Primitives::Sensor::rebuildChildBySelector_0053D3C0
 // Known callee 0x005B11D0: UnknownClass::getElementPtr (Returns a pointer to the 32-bit element at the given index in an inline array at offset 0x10.)
-extern uint32_t* __thiscall ext_005B11D0(uintptr_t self, uint32_t index);
+extern uint32_t* __thiscall ext_005B11D0(uintptr_t self, uint32_t index); // getElementPtr
 extern uint32_t ext_006A6DE0();
-extern int mem_00925414;
+extern int mem_00925414; // ":tb"
 extern int mem_00925404;
 extern int mem_009254CC;
 extern int mem_00955A30;
@@ -139,7 +140,7 @@ float __thiscall fn_0053D870(void* self, uint32_t arg) {
         glRotatef(angle, x, y, z);
     }
 
-    void* obj3c = lift_field<void*>(self, 0x3c);
+    void* obj3c = lift_field<void*>(self, lifted_layout::Primitives_Sensor_Fields::kOffset_ownedObject);
     if (obj3c != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj3c);
         auto child = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtbl[0x58 / sizeof(void*)]);

@@ -103,7 +103,7 @@ extern int mem_009242F4; // MFC80!ord_578   CString::~CString()
 extern int mem_009244EC; // MFC80!ord_3997  CString::Left(int) const -> CString (hidden return ptr)
 extern int mem_00924518; // MFC80!ord_911   CString::operator=(LPCSTR)
 // Read-only string literal used as the replacement text when the line was truncated.
-extern const char mem_0092F680[];
+extern const char mem_0092F680[]; // "..."
 
 // @name NMCSingleLineLook::vfunc_1
 // @class NMCSingleLineLook

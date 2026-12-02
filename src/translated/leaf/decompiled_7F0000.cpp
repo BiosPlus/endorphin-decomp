@@ -55,9 +55,9 @@ DWORD fn_007F1480(void) {
 // [0x007F6690] sub_007F6690 (54 bytes)
 namespace lift_007F6690 {
 // Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (adds +0x44 to arg and tail-forwards to derefDword, returning the dword read there.)
-extern uint32_t ext_007C7000(uint32_t self);
+extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
 // Known callee 0x007CCA00: getIndexedField_007CCA00 (reads a 32-bit value from a 40-byte-strided table by index.)
-extern uint32_t ext_007CCA00(uint32_t arg0);
+extern uint32_t ext_007CCA00(uint32_t arg0); // UnknownObj::LookupEntryDword
 
 // @name CallLookupResultWithOutParam
 // @summary Stores arg0 through out-pointer arg3, looks up a handler from arg0, and if found calls it with (arg0, arg1, arg2, out); otherwise returns 0.
@@ -153,9 +153,9 @@ void Unknown_TransformVec3ByMatrix(const float* m, const float* v, float* out) {
 // [0x007F63D0] sub_007F63D0 (73 bytes)
 namespace lift_007F63D0 {
 // Known callee 0x007C8880: get_field_0xa8 (Reads and returns the 32-bit field at offset 0xA8 from the given object pointer.)
-extern uint32_t ext_007C8880(uint32_t obj);
+extern uint32_t ext_007C8880(uint32_t obj); // readDwordAt0x0C
 // Known callee 0x007C89F0: getGridElementPtr (Computes pointer to a 24-byte element in a 2D array at (col, row))
-extern uint32_t ext_007C89F0(uint32_t self, int32_t col, int32_t row);
+extern uint32_t ext_007C89F0(uint32_t self, int32_t col, int32_t row); // GetElement24Ptr
 
 // @name RefreshGridElementAndNotify_007F63D0
 // @summary Looks up a grid element from (col,row) indices held by sub-objects, caches field 0xA8 of the grid owner into self+0x0C, and invokes the element's callback (first dword) with self if non-null.
@@ -282,7 +282,7 @@ namespace lift_007F7FA0 {
 // @summary Returns the Euclidean length of (a - b) for two 3-float vectors (ecx = a, eax = b).
 
 // IAT thunk to MSVCR80!_CIsqrt: square root of a single float.
-extern float ext_006A7250(float value);
+extern float ext_006A7250(float value); // thunk_MSVCR80__CIsqrt
 
 float Vec3DifferenceLength(const float* a, const float* b) {
     float d[3];
@@ -451,7 +451,7 @@ void __cdecl sub_007F9DB0(int32_t count, float* dst, const float* src) {
 
 // [0x007F66D0]
 namespace lift_007F66D0 {
-extern const double mem_009453D8;
+extern const double mem_009453D8; // 9.999999747e-05
 
 // @name vec3DistanceSqLessThanScaledEps
 // @summary Checks if squared distance between two 3D vectors is less than threshold^2 * 1e-4.
@@ -589,9 +589,9 @@ void __cdecl sub_007F9E30(int32_t count, float* dst, const float* src) {
 // [0x007FA1B0]
 namespace lift_007FA1B0 {
 // Known callee 0x007F9E30: vec_add_f32 (dst[i] += src[i] for i in [0, count))
-extern void ext_007F9E30(int32_t count, float* dst, const float* src);
+extern void ext_007F9E30(int32_t count, float* dst, const float* src); // vec_add_f32
 // Known callee 0x007F9F30: scaleFloatArray (dst[i] = src[i] * scale for i in [0, count))
-extern void ext_007F9F30(int32_t count, float* dst, const float* src, float scale);
+extern void ext_007F9F30(int32_t count, float* dst, const float* src, float scale); // scaleFloatArray
 extern int32_t mem_00B61F9C;   // element count
 extern float mem_00B61F8C[];   // source vector scaled by x
 extern float mem_00B61F7C[];   // source vector added after scaling
@@ -825,12 +825,12 @@ namespace lift_007F1530 {
 
 
 extern void ext_006A745E(uint32_t cookie);
-extern uint8_t ext_007F13F0(void* out);
-extern uint32_t ext_007F1480();
-extern bool ext_007F14B0();
+extern uint8_t ext_007F13F0(void* out); // CpuidVendorLeaf0
+extern uint32_t ext_007F1480(); // CPU::hasSSE
+extern bool ext_007F14B0(); // CPU::probeSuccess
 extern int (*mem_009252A0)(const char*, const char*, size_t);
-extern const char mem_0098C490[];
-extern const char mem_0098C4A0[];
+extern const char mem_0098C490[]; // "GenuineIntel"
+extern const char mem_0098C4A0[]; // "AuthenticAMD"
 extern uint32_t mem_00AA7E40;
 extern uint8_t mem_00B61F78;
 
@@ -884,11 +884,11 @@ float fn_007FA050(int32_t n, const float* a, const float* b) {
 // [0x007FA200] sub_007FA200 (96 bytes)
 namespace lift_007FA200 {
 // Known callee 0x007FA050: dotProductFloat_007FA050 (Returns the single-precision dot product of two float arrays of length n (sum of a[i]*b[i], accumulated in order; 0 when n <= 0).)
-extern float ext_007FA050(int32_t n, const float* a, const float* b);
+extern float ext_007FA050(int32_t n, const float* a, const float* b); // dotProductFloat_007FA050
 // Known callee 0x007F9F30: scaleFloatArray (Writes dst[i] = src[i] * scale for i in [0, count) (cdecl; count<=0 writes nothing).)
-extern void ext_007F9F30(int32_t count, float* dst, const float* src, float scale);
+extern void ext_007F9F30(int32_t count, float* dst, const float* src, float scale); // scaleFloatArray
 // Known callee 0x007F9E30: vec_add_f32 (Add src float array into dst float array element-wise)
-extern void ext_007F9E30(int32_t count, float* dst, const float* src);
+extern void ext_007F9E30(int32_t count, float* dst, const float* src); // vec_add_f32
 
 extern int32_t mem_00B61F9C;   // element count
 extern float mem_00B61F8C[];   // scale source vector
@@ -919,11 +919,11 @@ float fn_007FA200(float x) {
 // [0x007F0E30] sub_007F0E30 (172 bytes)
 namespace lift_007F0E30 {
 // Known callee 0x007D8710: sub_007D8710 (Auto-lifted identical-shape clone of 0x007C58E0 (ReturnSelfIfFieldB0IsNine).)
-extern void* ext_007D8710(void* self);
+extern void* ext_007D8710(void* self); // ReturnSelfIfFieldB0IsNine
 // Known callee 0x007F0B30: Unknown::pushNodeIntoBucket_007F0B30 (Pushes a new 8-byte list node (value = owner) onto the head of bucket[index] (20-byte entries) using a bump-allocated node pool, bumping the bucket count and storing index into owner+0x154.)
-extern void ext_007F0B30(void* self, uint32_t index, void* owner);
+extern void ext_007F0B30(void* self, uint32_t index, void* owner); // Owner::pushNodeIntoBucket_007F0B30
 // Known callee 0x008039C0: Heap_push (Appends a value to a 1-based binary heap and sifts it up with a comparator; returns 0 when full.)
-extern int ext_008039C0(void* heap, void* value);
+extern int ext_008039C0(void* heap, void* value); // Heap_push
 
 // @name Owner::addEntryToBucketAndHeap
 // @class Owner
@@ -998,9 +998,9 @@ float sub_007FA0F0(int count, const float* data) {
 // [0x007F65D0] sub_007F65D0 (186 bytes)
 namespace lift_007F65D0 {
 // Known callee 0x007C6F20: descriptiveName: ReadBytePointeeAt44 (Loads the pointer at this+0x44 and returns the byte it points to, zero-extended.)
-extern uint8_t ext_007C6F20(void* self);
+extern uint8_t ext_007C6F20(void* self); // descriptiveName: ReadBytePointeeAt44
 // Known callee 0x007C89F0: GetElement24Ptr (Returns a pointer to element (self->field_0x00 * b + a) in the 24-byte-stride array at self->field_0x28.)
-extern void* ext_007C89F0(void* self, int32_t a, int32_t b);
+extern void* ext_007C89F0(void* self, int32_t a, int32_t b); // GetElement24Ptr
 
 namespace {
 
@@ -1120,7 +1120,7 @@ namespace lift_007F0830 {
 #endif
 
 // Known callee 0x007F0720: IsIntelCpuWithFeatureBit28 (Returns CPUID leaf 1 EDX bit 28 when the CPU vendor is GenuineIntel and the family/extended-family test passes; otherwise 0.)
-extern int ext_007F0720();
+extern int ext_007F0720(); // IsIntelCpuWithFeatureBit28
 
 // @name IntelInitialApicIdFromCpuid
 // @summary If IsIntelCpuWithFeatureBit28() is nonzero, returns the initial APIC ID (CPUID leaf 1 EBX bits 31..24); otherwise returns 0xFF.
@@ -1141,7 +1141,7 @@ int fn_007F0830() {
 // [0x007F0800] sub_007F0800 (40 bytes)
 namespace lift_007F0800 {
 // Known callee 0x007F0720: IsIntelCpuWithFeatureBit28 (Returns CPUID leaf 1 EDX bit 28 when the CPU vendor is GenuineIntel and the family/extended-family test passes; otherwise 0.)
-extern int ext_007F0720(void);
+extern int ext_007F0720(void); // IsIntelCpuWithFeatureBit28
 
 // @name GetCpuLogicalCountByteOrOne
 // @summary Returns 1 when IsIntelCpuWithFeatureBit28 reports false; otherwise returns bits 16..23 of CPUID leaf 1 EBX (logical processor count byte).
@@ -1165,8 +1165,8 @@ namespace lift_007FB860 {
 // @name clipRayToSlabAndEmitSegment
 // @summary Clips a 3D ray (origin ebx, direction edi) against a slab at offset +0x08 with half-extent arg, and emits the two clipped segment endpoints to *outCursor if non-empty.
 
-extern int ext_007FB7E0(void* eax, void* ecx, void* edx, void* esi, float arg);
-extern float mem_0093F7B8;
+extern int ext_007FB7E0(void* eax, void* ecx, void* edx, void* esi, float arg); // clampAndCompareFloatPair
+extern float mem_0093F7B8; // -1f
 
 void fn_007FB860(void* edi, void* ebx, float** outCursor, float arg) {
     float tMin = mem_0093F7B8;
@@ -1328,11 +1328,11 @@ void __cdecl sub_007F2330(
 // [0x007F0860] sub_007F0860 (301 bytes)
 namespace lift_007F0860 {
 // Known callee 0x007F0720: IsIntelCpuWithFeatureBit28 (Returns CPUID leaf 1 EDX bit 28 when the CPU vendor is GenuineIntel and the family/extended-family test passes; otherwise 0.)
-extern int ext_007F0720(void);
+extern int ext_007F0720(void); // IsIntelCpuWithFeatureBit28
 // Known callee 0x007F0800: GetCpuLogicalCountByteOrOne (Returns 1 when IsIntelCpuWithFeatureBit28 reports false; otherwise returns bits 16..23 of CPUID leaf 1 EBX (logical processor count byte).)
-extern uint8_t ext_007F0800(void);
+extern uint8_t ext_007F0800(void); // GetCpuLogicalCountByteOrOne
 // Known callee 0x007F0830: IntelInitialApicIdFromCpuid (If IsIntelCpuWithFeatureBit28() is nonzero, returns the initial APIC ID (CPUID leaf 1 EBX bits 31..24); otherwise returns 0xFF.)
-extern int ext_007F0830(void);
+extern int ext_007F0830(void); // IntelInitialApicIdFromCpuid
 
 // KERNEL32 IAT slots (called through the slot value, as the original `call dword ptr [slot]` does).
 extern void* mem_00924284;  // KERNEL32!GetSystemInfo
@@ -1519,10 +1519,10 @@ void fn_007F0160(void* self, int32_t index) {
 // [0x007F5710] sub_007F5710 (313 bytes)
 namespace lift_007F5710 {
 // Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
-extern uint32_t ext_007D5AE0(uint32_t addr);
+extern uint32_t ext_007D5AE0(uint32_t addr); // loadDwordFromPtrArg
 // Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
 // The caller uses the full eax as a pointer to a 4x4 float matrix, so the full 32-bit result is used here.
-extern uint32_t ext_007D48A0();
+extern uint32_t ext_007D48A0(); // ReturnZeroWord
 
 // @name transformPointBySignedBasis
 // @summary Loads a 3-float block R from the pointer in arg1, flips the sign of each R component by the sign of the matching row dot arg2 (row of the matrix M from ext_007D48A0), then writes out[j] = sum_k M[k][j]*R'[k] + M[3][j] for j=0..2.
@@ -1619,24 +1619,24 @@ void fn_007F48F0(uint32_t base, uint32_t rows, uint32_t weights, uint32_t index)
 namespace lift_007FBEB0 {
 // Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk
 // Returns *(DWORD*)(self + 0x44).
-extern DWORD ext_007C7000(DWORD self);
+extern DWORD ext_007C7000(DWORD self); // call_loadDwordFromPtrArg
 // Known callee 0x007C6F70: GetField_0x44Thunk
 // Returns *(DWORD*)(arg0 + 0x48).
-extern DWORD ext_007C6F70(DWORD arg0);
+extern DWORD ext_007C6F70(DWORD arg0); // GetField_0x44Thunk
 // Known callee 0x007C6FA0: get_field_0x10
 // Returns *(DWORD*)(ptr + 0x10).
-extern DWORD ext_007C6FA0(const void* ptr);
+extern DWORD ext_007C6FA0(const void* ptr); // get_field_0x10
 // Known callee 0x007CC4E0: 3-arg helper (a, b, tmp) writing a float[3] to tmp.
-extern void ext_007CC4E0(DWORD a, DWORD b, float* tmp);
+extern void ext_007CC4E0(DWORD a, DWORD b, float* tmp); // getVec3OrDefaultZ
 // Known callee 0x007C6F60: offsetBy0x44. Returns arg0 + 0x44.
-extern DWORD ext_007C6F60(DWORD arg0);
+extern DWORD ext_007C6F60(DWORD arg0); // offsetBy0x44
 // Known callee 0x007CAB80: sub_007CAB80. Transforms float[3] arg1 in place using the object at arg0.
-extern void* ext_007CAB80(void* arg0, float* arg1);
+extern void* ext_007CAB80(void* arg0, float* arg1); // transformSignedHalfExtents
 // Known callee 0x007CC510: dotWithOffsetDifference. Caller pushes three args (a, b, v).
-extern float ext_007CC510(DWORD a, DWORD b, float* v);
+extern float ext_007CC510(DWORD a, DWORD b, float* v); // dotWithOffsetDifference
 // Constants from .rdata: mem_0099DEC8 = 0.0001, mem_00993830 = -1.0
-extern const double mem_0099DEC8;
-extern const double mem_00993830;
+extern const double mem_0099DEC8; // 0.0001
+extern const double mem_00993830; // -1
 
 namespace {
 
@@ -1724,12 +1724,12 @@ namespace lift_007F0990 {
 // @field Node +0x5c void* field_0x5c
 
 
-extern void* ext_007D8710(void* self);
-extern void ext_007D84A0(void* node, void* part_a, void* part_b, float* out_vec);
+extern void* ext_007D8710(void* self); // ReturnSelfIfFieldB0IsNine
+extern void ext_007D84A0(void* node, void* part_a, void* part_b, float* out_vec); // computeRelativeAnchorOffset
 
 extern const uint32_t mem_0099D148;
 extern const uint32_t mem_0093C1A8;
-extern const double mem_0092A278;
+extern const double mem_0092A278; // 0
 
 static float u32_as_f32(uint32_t bits) {
     float f;
@@ -1810,8 +1810,8 @@ namespace lift_007F0C00 {
 // @field Params +0x1C float field_0x1C
 
 
-extern void* ext_007D8710(void* self);
-extern uint32_t ext_007D8850(void* self, void* item);
+extern void* ext_007D8710(void* self); // ReturnSelfIfFieldB0IsNine
+extern uint32_t ext_007D8850(void* self, void* item); // forwardUint32
 extern void ext_006A6EC0();
 extern void ext_006A745E();
 extern uint32_t mem_00AA7E40;
@@ -1905,8 +1905,8 @@ namespace lift_007F4AB0 {
 // @name blendAndAccumulateBlocks
 // @summary Zeroes output blocks, blends 4-row blocks into them, copies source vec3 pairs, and accumulates selected blocks.
 
-extern void ext_007F48F0(uint32_t base, uint32_t rows, uint32_t weights, uint32_t index);
-extern void ext_007F4A60(float* dst, const float* src);
+extern void ext_007F48F0(uint32_t base, uint32_t rows, uint32_t weights, uint32_t index); // Block32::blendFourRowsInPlace
+extern void ext_007F4A60(float* dst, const float* src); // addVec3Pair
 
 void sub_007F4AB0(
     uint32_t a1,
@@ -2104,7 +2104,7 @@ namespace lift_007F7A30 {
 // @name findRootHybrid
 // @summary Hybrid Newton-Raphson and regula falsi/secant root finder for a polynomial
 
-extern double mem_0099EDE0;
+extern double mem_0099EDE0; // 1.199999957e-07
 
 float sub_007F7A30(float x1, float x2, float f1, float f2, int degree, const float* poly, const float* deriv) {
     float x = (x1 * f2 - x2 * f1) / (f2 - f1);
@@ -2165,7 +2165,7 @@ float ext_007CB970(uint32_t self);
 void ext_007CC4E0(uint32_t a, uint32_t b, float* out_vec);
 float ext_007CC510(uint32_t a, uint32_t b, uint32_t v);
 void ext_006A7250(void);
-extern const double mem_00993868;
+extern const double mem_00993868; // 0.001
 
 // @name computePairProjectionDistance
 // @summary Computes a projected distance metric between two objects and writes the result to out[1] if above threshold.
@@ -2409,15 +2409,15 @@ namespace lift_007FE5F0 {
 // @field BodyPos +0x34 float y
 // @field BodyPos +0x38 float z
 
-extern uint32_t ext_007C6FA0(const void* ptr);
-extern uint32_t ext_007C6F70(uint32_t arg0);
-extern uint32_t ext_007C7000(uint32_t self);
-extern float ext_007CB970(void* self);
-extern double ext_006A7250(double x);
+extern uint32_t ext_007C6FA0(const void* ptr); // get_field_0x10
+extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
+extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
+extern float ext_007CB970(void* self); // readFloatAt10
+extern double ext_006A7250(double x); // thunk_MSVCR80__CIsqrt
 
-extern const double mem_00993868;
+extern const double mem_00993868; // 0.001
 extern const uint32_t mem_00993838;
-extern const double mem_00993830;
+extern const double mem_00993830; // -1
 
 int32_t sub_007FE5F0(void* arg0, float arg1, void* arg2) {
     lift_field<float>(arg2, 0x4) = arg1;
@@ -2852,15 +2852,15 @@ void fn_007F3440(int* out0, int* out1, const float* p, int count, int unused_14,
 // [0x007FE360] sub_007FE360 (650 bytes)
 namespace lift_007FE360 {
 // Known callee 0x007C6F70: GetField_0x44Thunk (Tail-calls getField_0x04 with arg0 + 0x44, returning the 32-bit value at object offset +0x48.)
-extern uint32_t ext_007C6F70(uint32_t arg0);
+extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
 // Known callee 0x007C6F30: readFloatAt1C (Returns the float stored at offset +0x1C of the object pointed to by the single argument.)
-extern float ext_007C6F30(void* self);
+extern float ext_007C6F30(void* self); // readFloatAt1C
 // Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.)
-extern uint32_t ext_007C7000(uint32_t self);
+extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
 // Known callee 0x007CB970: readFloatAt10 (Returns the float stored at offset 0x10 of the object passed as the first argument.)
-extern float ext_007CB970(void* self);
+extern float ext_007CB970(void* self); // readFloatAt10
 // Known callee 0x007EC6E0: reciprocalOrZero_007EC6E0 (Returns 1/x for x with |x| > FLT_MIN (0x00800000), otherwise 0.0f (also for NaN).)
-extern float ext_007EC6E0(float x);
+extern float ext_007EC6E0(float x); // reciprocalOrZero_007EC6E0
 // rdata 0x0099EC8C: u32 0x00800000 (FLT_MIN threshold)
 extern int mem_0099EC8C;
 
@@ -3081,10 +3081,10 @@ void __cdecl sub_007F2660(
 
 // [0x007F83B0]
 namespace lift_007F83B0 {
-extern void ext_007FC4E0(const float* src, float* dst);
-extern uint32_t ext_007DB720(void* self);
-extern void ext_007D5490(float* dst, float min_val, float dt, const float* linear_vel, const float* angular_vel, const float* src);
-extern float mem_0094CE80;
+extern void ext_007FC4E0(const float* src, float* dst); // copy16Floats
+extern uint32_t ext_007DB720(void* self); // readDwordAt0x0C
+extern void ext_007D5490(float* dst, float min_val, float dt, const float* linear_vel, const float* angular_vel, const float* src); // integrateTransformStep
+extern float mem_0094CE80; // 1e-06f
 
 // @name integrateTransformTrajectory
 // @summary Integrates a sequence of 4x4 transform matrices over count steps using linear/angular velocities and a pivot offset.
@@ -3393,7 +3393,7 @@ void fn_007FA260(float* pa, float* pb, float* pc, float* pd, float* pe, float* p
 // [0x007F4CD0] sub_007F4CD0 (781 bytes)
 namespace lift_007F4CD0 {
 // Known callee 0x007F4C50: copyTransposed2x3x4 (Copies two 3x4 blocks of floats from a strided source buffer into a contiguous destination buffer.)
-extern void ext_007F4C50(uintptr_t dst_addr, uintptr_t src_base, uint32_t index);
+extern void ext_007F4C50(uintptr_t dst_addr, uintptr_t src_base, uint32_t index); // copyTransposed2x3x4
 
 // Raw 32-bit pointer slot in a 32-bit struct, reinterpreted as T*.
 template <typename T>
@@ -3637,11 +3637,11 @@ float fn_007F53C0(void* self, const float* p, int32_t cur0, float t, int32_t* ou
 // [0x007F5850] sub_007F5850 (250 bytes)
 namespace lift_007F5850 {
 // Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
-extern uint32_t ext_007D5AE0(void* p);
+extern uint32_t ext_007D5AE0(void* p); // loadDwordFromPtrArg
 // Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
-extern uint32_t ext_007D48A0(void* p);
+extern uint32_t ext_007D48A0(void* p); // ReturnZeroWord
 // Known callee 0x007F53C0: Unknown::nearestVertexWalk_007F53C0 (Walks cell-adjacent vertices, tracking the max dot(vertex, p) above threshold t, and writes the best vertex index to *out.)
-extern float ext_007F53C0(void* self, const float* p, int32_t cur0, float t, int32_t* out);
+extern float ext_007F53C0(void* self, const float* p, int32_t cur0, float t, int32_t* out); // nearestVertexWalk_007F53C0
 // .rdata u32 0x7F7FFFFF, consumed as a float threshold.
 extern uint32_t mem_0099D148;
 
@@ -3766,7 +3766,7 @@ namespace lift_007F7BF0 {
 // @summary Finds all real roots of a polynomial in [xMin, xMax] using recursive derivative root bracketing and hybrid Newton-Raphson/secant refinement.
 
 
-extern float ext_007F7A30(float x1, float x2, float f1, float f2, int degree, const float* poly, const float* deriv);
+extern float ext_007F7A30(float x1, float x2, float f1, float f2, int degree, const float* poly, const float* deriv); // findRootHybrid
 extern uint32_t mem_0092F678;
 extern uint32_t mem_0092A278;
 
@@ -3843,7 +3843,7 @@ extern int sub_007F7BF0(float* roots, float xMin, float xMax, int degree, float*
 
 // [0x007FC700]
 namespace lift_007FC700 {
-extern double mem_00958CC8;
+extern double mem_00958CC8; // 9.999999975e-07
 void ext_007FC670(const float* a, const float* b, float* dst);
 void ext_007FC5E0(const float* a, const float* b, float* out);
 
@@ -4094,8 +4094,8 @@ namespace lift_007FCF50 {
 extern int ext_007FC700(const float* dir, const float* halfExtents, const float* center,
                             float* outMin, float* outMax, float eps);
 // Helpers 0x007FC230 / 0x007FC1D0: ecx = float* block, one stack arg = const float* constant; return a 4-bit lane mask.
-extern int ext_007FC230(float* block, const float* k);
-extern int ext_007FC1D0(float* block, const float* k);
+extern int ext_007FC230(float* block, const float* k); // vec4GreaterThanMask
+extern int ext_007FC1D0(float* block, const float* k); // vec4LessThanMask
 extern int mem_00AB2CBC;
 extern int mem_00AB2CC0;
 extern int mem_00AB2CC4;
@@ -4182,7 +4182,7 @@ int fn_007FCF50(void* self, const float* dir, float** outCursor, const float* ce
 // [0x007FB180] sub_007FB180 (992 bytes)
 namespace lift_007FB180 {
 // Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
-extern void ext_006A7250();
+extern void ext_006A7250(); // thunk_MSVCR80__CIsqrt
 extern int mem_0092A278;
 extern int mem_0099D148;
 extern int mem_0092C180;
@@ -4581,9 +4581,9 @@ int fn_007FD130(const float* self, const float* dir, float** outCursor, const fl
 // [0x007FD4D0] sub_007FD4D0 (960 bytes)
 namespace lift_007FD4D0 {
 // Known callee 0x007FCF50: RaySlab::intersect4AndEmit_007FCF50 (Runs the 4-lane slab test on this->4 vec3 records, then for each lane passing tMin/tMax appends record + t*dir to the output cursor.)
-extern int ext_007FCF50(void* self, const float* dir, float** outCursor, const float* center, float eps);
+extern int ext_007FCF50(void* self, const float* dir, float** outCursor, const float* center, float eps); // RaySlab::intersect4AndEmit_007FCF50
 // Known callee 0x007FD130: RaySlab::intersect4AndEmitPairs_007FD130 (Runs the 4-lane slab test on the four vec3 records at this, then for each passing lane appends the entry and exit points (record + tMin*dir, record + tMax*dir) to the output cursor.)
-extern int ext_007FD130(const float* self, const float* dir, float** outCursor, const float* center, float eps);
+extern int ext_007FD130(const float* self, const float* dir, float** outCursor, const float* center, float eps); // RaySlab::intersect4AndEmitPairs_007FD130
 
 // @name RaySlab::buildAndEmitSlabPairs_007FD4D0
 // @class RaySlab
@@ -5213,8 +5213,8 @@ extern __cdecl INT fn_007F7240(
 
 // [0x007FB960]
 namespace lift_007FB960 {
-extern void ext_007ECCD0(void* edi, void* ebx, float** outCursor, float arg);
-extern void ext_007FB860(void* edi, void* ebx, float** outCursor, float arg);
+extern void ext_007ECCD0(void* edi, void* ebx, float** outCursor, float arg); // clipRayToUnitParamRangeAndEmit
+extern void ext_007FB860(void* edi, void* ebx, float** outCursor, float arg); // clipRayToSlabAndEmitSegment
 extern uint32_t mem_0099EC8C;
 
 // @name clipOrientedBoxEdgesAndEmit
@@ -5298,8 +5298,8 @@ namespace lift_007FBDB0 {
 // @field Matrix4x4 +0x38 float m32
 
 
-extern double mem_009453D8;
-extern void ext_007FB960(const float* halfExtents, const float* matrix, float** outCursor);
+extern double mem_009453D8; // 9.999999747e-05
+extern void ext_007FB960(const float* halfExtents, const float* matrix, float** outCursor); // clipOrientedBoxEdgesAndEmit
 
 bool fn_007FBDB0(const float* matrix, const float* halfExtents, float* outMinZ, float** outCursor, uint16_t* outFlags, float maxZ) {
     float ax = std::fabs(matrix[2]);
@@ -5339,7 +5339,7 @@ namespace lift_007F82D0 {
 uintptr_t ext_007C7000(uintptr_t self);
 float ext_007F7FA0(const float* a, const float* b);
 float ext_007D4D40(float* out, const float* P, const float* A, const float* B, const float* C);
-extern const double mem_00993828;
+extern const double mem_00993828; // 0.5
 
 int fn_007F82D0(void* ctx, float radius, const float* start, const float* end) {
     void* info = reinterpret_cast<void*>(ext_007C7000(lift_field<uintptr_t>(ctx, 0x04)));
@@ -5458,15 +5458,15 @@ void sub_007F2F80(
 
 // [0x007FC020]
 namespace lift_007FC020 {
-extern uint32_t ext_007C6F70(uint32_t arg0);
-extern uint32_t ext_007C7000(uint32_t arg0);
-extern float ext_007C6F30(void* self);
-extern uint32_t ext_007CA8D0(uint32_t arg0);
-extern void __thiscall ext_007E48D0(float* self, const float* a, const float* b);
-extern bool ext_007FBDB0(const float* matrix, const float* halfExtents, float* outMinZ, float** outCursor, uint16_t* outFlags, float maxZ);
-extern void __thiscall ext_007CA7C0(void* self, const float* in, float* out);
+extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
+extern uint32_t ext_007C7000(uint32_t arg0); // call_loadDwordFromPtrArg
+extern float ext_007C6F30(void* self); // readFloatAt1C
+extern uint32_t ext_007CA8D0(uint32_t arg0); // add_0x10
+extern void __thiscall ext_007E48D0(float* self, const float* a, const float* b); // Matrix4x4::setRelativeRigid
+extern bool ext_007FBDB0(const float* matrix, const float* halfExtents, float* outMinZ, float** outCursor, uint16_t* outFlags, float maxZ); // testOrientedBoxSlabAndEmit
+extern void __thiscall ext_007CA7C0(void* self, const float* in, float* out); // Matrix4x4::transformPoint
 
-extern const double mem_0092A280;
+extern const double mem_0092A280; // 0.009999999776
 
 // @name clipAndEmitBoxContacts
 // @summary Computes relative transform between two bodies, clips oriented box against Z slab, and emits contact points.
@@ -5548,19 +5548,19 @@ namespace lift_007F8550 {
 // @field MeshCtx +0x38 void* itemsBuffer
 
 
-extern void* ext_007C7000(void* self);
-extern float* ext_007DB720(void* self);
-extern float* ext_007C6F70(void* self);
-extern void ext_007C6F40(void* self, float* outPos, float* outRadius);
-extern float* ext_007C6FA0(void* self);
-extern float* ext_007C6FC0(void* self);
+extern void* ext_007C7000(void* self); // call_loadDwordFromPtrArg
+extern float* ext_007DB720(void* self); // readDwordAt0x0C
+extern float* ext_007C6F70(void* self); // GetField_0x44Thunk
+extern void ext_007C6F40(void* self, float* outPos, float* outRadius); // call_transformPointByMatrix
+extern float* ext_007C6FA0(void* self); // get_field_0x10
+extern float* ext_007C6FC0(void* self); // readDwordAt0x14
 extern int32_t ext_006A6DE0(double val);
 extern void* ext_006A6EC0(size_t size);
 extern void ext_006A745E(uint32_t cookie);
-extern int ext_007F82D0(void* ctx, float radius, const float* start, const float* end);
-extern float ext_007E46B0(float* vec);
-extern void ext_007D58E0(int level, void* logger, const char* msg);
-extern void ext_007F83B0(float* dst_transforms, void* node, int count, float dt);
+extern int ext_007F82D0(void* ctx, float radius, const float* start, const float* end); // QuerySphereSweptTriangles
+extern float ext_007E46B0(float* vec); // Vec3::normalize
+extern void ext_007D58E0(int level, void* logger, const char* msg); // logFormattedLevel1
+extern void ext_007F83B0(float* dst_transforms, void* node, int count, float dt); // integrateTransformTrajectory
 extern int32_t ext_007F7FF0(
     const float* const* verts,
     float* out_t,
@@ -6181,8 +6181,8 @@ namespace lift_007F7000 {
 // @summary Groups contact points by normal similarity (dot > 0.9) and builds a 2D convex hull for each group.
 // @field ContactPoint +0x0c float[3] normal
 
-extern int32_t ext_007F6AB0(const float* normal, const void* inPoints, int32_t numPoints, void* outPoints, int32_t maxOutPoints, int32_t arg5, float arg6);
-extern void ext_006A6E8C(void);
+extern int32_t ext_007F6AB0(const float* normal, const void* inPoints, int32_t numPoints, void* outPoints, int32_t maxOutPoints, int32_t arg5, float arg6); // buildConvexHull2D
+extern void ext_006A6E8C(void); // thunk_MSVCR80_memset
 extern void ext_006A6EC0(void);
 extern void ext_006A745E(void);
 extern uint32_t mem_00AA7E40;
@@ -6338,7 +6338,7 @@ void __fastcall ext_007DEC00(int32_t ecx_unused, void* self);
 void ext_006A6EC0();
 void ext_006A745E();
 
-extern const char mem_0099EBF4[];
+extern const char mem_0099EBF4[]; // "No test registered between %s and %s"
 extern const uint32_t mem_00AA7E40;
 
 // @name DispatchCollisionTest
@@ -6447,8 +6447,8 @@ namespace lift_007FD890 {
 // @field ObbTransform +0x00 float[12] rotation_rows
 // @field ObbTransform +0x30 float[3] position
 
-extern void ext_007FC540(const void* src, void* dst);
-extern double ext_006A7250(double x);
+extern void ext_007FC540(const void* src, void* dst); // absMatrix3x3
+extern double ext_006A7250(double x); // thunk_MSVCR80__CIsqrt
 
 extern const uint32_t mem_0093C1A8; // 0xFF7FFFFF (-FLT_MAX)
 extern const uint32_t mem_0094CE80; // 0x358637BD (1e-6f)
@@ -6837,21 +6837,21 @@ void sub_007F0370(void* arg0, void* arg1) {
 
 // [0x007FE040]
 namespace lift_007FE040 {
-extern uint32_t ext_007C6F70(uint32_t arg0);
-extern float __cdecl ext_007C6F30(void* self);
-extern uint32_t ext_007C7000(uint32_t self);
-extern uint32_t ext_007CA8D0(uint32_t arg0);
-extern void __thiscall ext_007E5230(void* self);
-extern void __thiscall ext_007E48D0(void* self, const void* a, const void* b);
-extern uint8_t __cdecl ext_007FD890(float* outDepth, float* outNormal, float* outDist, uint16_t* outFeature, float eps, uint32_t boxA, uint32_t boxB, const void* relMat);
-extern void __cdecl ext_00401000(void* base, int32_t stride, int32_t count, void (*callback)(void*));
-extern void __cdecl ext_007FDF50(float** outCursor, const void* dir, uint32_t a3, uint32_t a4, float eps);
-extern void ext_007FC490(const void* m, const float* v, float* out);
-extern float ext_007FC2B0(const float* a, const float* b);
-extern void ext_007FC440(const float* pt, const void* m, float* out);
-extern void ext_007FC290(const float* src, float* dst);
+extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
+extern float __cdecl ext_007C6F30(void* self); // readFloatAt1C
+extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
+extern uint32_t ext_007CA8D0(uint32_t arg0); // add_0x10
+extern void __thiscall ext_007E5230(void* self); // returnSelf
+extern void __thiscall ext_007E48D0(void* self, const void* a, const void* b); // Matrix4x4::setRelativeRigid
+extern uint8_t __cdecl ext_007FD890(float* outDepth, float* outNormal, float* outDist, uint16_t* outFeature, float eps, uint32_t boxA, uint32_t boxB, const void* relMat); // satObbBoxTest
+extern void __cdecl ext_00401000(void* base, int32_t stride, int32_t count, void (*callback)(void*)); // IterateStridedCallback
+extern void __cdecl ext_007FDF50(float** outCursor, const void* dir, uint32_t a3, uint32_t a4, float eps); // buildTransformedSlabPairs_007FDF50
+extern void ext_007FC490(const void* m, const float* v, float* out); // TransformVec3ByMatrix
+extern float ext_007FC2B0(const float* a, const float* b); // Vec3Dot
+extern void ext_007FC440(const float* pt, const void* m, float* out); // transformPoint3ByMatrix
+extern void ext_007FC290(const float* src, float* dst); // copyVec3Float
 
-extern const double mem_0092A280;
+extern const double mem_0092A280; // 0.009999999776
 
 // @name BoxBoxCollide
 // @summary Performs SAT box-box collision detection and generates contact points.
@@ -6933,7 +6933,7 @@ uint32_t __cdecl sub_007FE040(uint32_t* pair, uint8_t* result) {
 
 // [0x007F5A40] sub_007F5A40 (1985 bytes)
 namespace lift_007F5A40 {
-extern uint32_t ext_00803AE0(const void* v);
+extern uint32_t ext_00803AE0(const void* v); // maxAbsComponentIndex3
 extern int mem_00993840;
 extern int mem_00993828;
 extern int mem_0093F7B0;
@@ -7666,7 +7666,7 @@ float fn_007F5A40(void* s_, void* q_, void* p_, void* r_) {
 
 // [0x007F6210]
 namespace lift_007F6210 {
-extern double ext_007F5A40(uint32_t, uint32_t, uint32_t, uint32_t);
+extern double ext_007F5A40(uint32_t, uint32_t, uint32_t, uint32_t); // SplineWeightAccumulate_007F5A40
 
 // @name ComputeBodyMassProperties_007F6210
 // @summary Computes mass, center-of-mass transform, and inertia tensor from spline volume integrals.
@@ -7961,8 +7961,8 @@ int ext_007F88F0(uint32_t boxAExtents, uint32_t boxATransform, uint32_t boxAVelo
                  const float* boxBExtents, uint32_t boxBTransform, uint32_t boxBVelocity,
                  float dt, float* outT, float* outNormal);
 
-extern double mem_0092C510;
-extern double mem_0092A270;
+extern double mem_0092C510; // 2
+extern double mem_0092A270; // 1
 
 void sub_007FB560(const void* pair, float dt, void* outResult) {
     lift_field<float>(outResult, 0x04) = dt;
@@ -8001,7 +8001,7 @@ void sub_007FB560(const void* pair, float dt, void* outResult) {
 // [0x007FCAB0]
 namespace lift_007FCAB0 {
 extern float mem_00AB2CB8;
-extern double mem_00958CC8;
+extern double mem_00958CC8; // 9.999999975e-07
 
 const float* __cdecl ext_007C6FA0(const void* body);
 const float* __cdecl ext_007C6FC0(const void* body);

@@ -1,9 +1,10 @@
 // Translated C++20 unit: src/translated/classes/SelectionBuffer.cpp
 #include "lift_compat.h"
+#include "SelectionBuffer.h"
 
 // [0x004E87F0] SelectionBuffer::vfunc_12 (24 bytes)
 namespace lift_004E87F0 {
-extern DWORD ext_004E8570(DWORD arg, DWORD result);
+extern DWORD ext_004E8570(DWORD arg, DWORD result); // copyObjectNamesToStringVector
 
 // @name SelectionBuffer::vfunc_12
 // @class SelectionBuffer
@@ -11,7 +12,7 @@ extern DWORD ext_004E8570(DWORD arg, DWORD result);
 // @field SelectionBuffer +0x00 void* vtable
 DWORD __thiscall fn_004E87F0(void* self, DWORD arg) {
     // mov eax,[ecx] ; vtable = self->vtable
-    void** vtable = lift_field<void**>(self, 0x00);
+    void** vtable = lift_field<void**>(self, lifted_layout::SelectionBuffer_Fields::kOffset_vtable);
     // mov edx,[eax+0xc] ; call edx  (thiscall, ecx == self)
     using VirtFn = DWORD(__thiscall*)(void*);
     DWORD value = reinterpret_cast<VirtFn>(vtable[3])(self);
@@ -23,7 +24,7 @@ DWORD __thiscall fn_004E87F0(void* self, DWORD arg) {
 
 // [0x004E8810]
 namespace lift_004E8810 {
-extern int32_t ext_004E8570(void* a1, int32_t value);
+extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @name SelectionBuffer::vfunc_13
 // @class SelectionBuffer
@@ -43,7 +44,7 @@ namespace lift_004E8830 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E8570(void* a1, int32_t value);
+extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E8830(void* self, void* a1) {
@@ -60,7 +61,7 @@ namespace lift_004E8850 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E84A0(void* a1, int32_t value);
+extern int32_t ext_004E84A0(void* a1, int32_t value); // StringRangeCopyAppend
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E8850(void* self, void* a1) {
@@ -77,7 +78,7 @@ namespace lift_004E8870 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E8570(void* a1, int32_t value);
+extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E8870(void* self, void* a1) {
@@ -94,7 +95,7 @@ namespace lift_004E8890 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E8570(void* a1, int32_t value);
+extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E8890(void* self, void* a1) {
@@ -111,7 +112,7 @@ namespace lift_004E88B0 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E8570(void* a1, int32_t value);
+extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E88B0(void* self, void* a1) {
@@ -128,7 +129,7 @@ namespace lift_004E88D0 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E8570(void* a1, int32_t value);
+extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E88D0(void* self, void* a1) {
@@ -174,7 +175,7 @@ void fn_004E8710(void* self, uint32_t item, uint32_t a2, uint32_t a3) {
 // [0x004E8790] SelectionBuffer::vfunc_4 (50 bytes)
 namespace lift_004E8790 {
 // Known callee 0x004E8380: Unknown::eraseAndRequeueOrphans (Erases [begin,end) from vec, then re-appends to vec every element of the returned range whose +0x94 parent chain has no member in that range.)
-extern void ext_004E8380(void* vec, uint32_t value);
+extern void ext_004E8380(void* vec, uint32_t value); // SelectionBuffer::eraseAndRequeueOrphans
 
 // @name SelectionBuffer::vfunc_4
 // @class SelectionBuffer
@@ -184,10 +185,10 @@ extern void ext_004E8380(void* vec, uint32_t value);
 // @field SelectionBuffer +0xe8 uint8_t dirtyFlag
 void* __thiscall fn_004E8790(void* self) {
     // cmp byte ptr [esi+0xe8], 0 ; je skip
-    if (lift_field<uint8_t>(self, 0xe8) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::SelectionBuffer_Fields::kOffset_dirtyFlag) != 0) {
         // mov eax,[esi]; mov edx,[eax+0xc]; call edx  (thiscall, ecx == self) -> vtable slot 3
         using VirtFn = uint32_t(__thiscall*)(void*);
-        void** vtable = lift_field<void**>(self, 0x00);
+        void** vtable = lift_field<void**>(self, lifted_layout::SelectionBuffer_Fields::kOffset_vtable);
         uint32_t value = reinterpret_cast<VirtFn>(vtable[3])(self);
         // push eax; lea eax,[esi+0xd8]; push eax; call sub_004E8380; add esp,8
         ext_004E8380(static_cast<char*>(self) + 0xd8, value);
@@ -201,10 +202,10 @@ void* __thiscall fn_004E8790(void* self) {
 
 // [0x004E9910] SelectionBuffer::vfunc_28 (135 bytes)
 namespace lift_004E9910 {
-extern void* ext_00660A50();
-extern void __fastcall ext_004E89E0(void* self, int edx_unused, void* arg1, void* arg2, int arg3);
-extern void __fastcall ext_004E91E0(void* self, int edx_unused, void* buf, int zero1, int a2, int a3, int a3b, int a4, int zero2);
-extern void ext_006A5C5C(void* p);
+extern void* ext_00660A50(); // getSymbolResolver
+extern void __fastcall ext_004E89E0(void* self, int edx_unused, void* arg1, void* arg2, int arg3); // SelectionBuffer::castRangeInsert
+extern void __fastcall ext_004E91E0(void* self, int edx_unused, void* buf, int zero1, int a2, int a3, int a3b, int a4, int zero2); // SelectionBuffer::updateSelection_004E91E0
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name SelectionBuffer::vfunc_28
 // @class SelectionBuffer

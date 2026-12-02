@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CSubclassWnd.cpp
 #include "lift_compat.h"
+#include "CSubclassWnd.h"
 
 // [0x00458F00] CSubclassWnd::vfunc_1 (216 bytes)
 namespace lift_00458F00 {
@@ -21,7 +22,7 @@ int __thiscall fn_00458F00(void* self, uint32_t a1, void* a2, uint32_t a3, uint3
 
     const uint32_t selfVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
     uint32_t& prevProc = lift_field<uint32_t>(self, 0x14);
-    uint32_t& hwnd = lift_field<uint32_t>(self, 0x1c);
+    uint32_t& hwnd = lift_field<uint32_t>(self, lifted_layout::CSubclassWnd_Fields::kOffset_hwnd);
 
     if (a1 != static_cast<uint32_t>(mem_00AD3E2C)) {
         return 0;

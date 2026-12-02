@@ -3,15 +3,15 @@
 #include <sstream>
 #include <string>
 
-extern "C" void ext_005EB5A0(void* self);
-extern "C" void __thiscall ext_005F2970(void* self, uint32_t arg);
+extern "C" void ext_005EB5A0(void* self); // NMData::RelationshipData::vfunc_22
+extern "C" void __thiscall ext_005F2970(void* self, uint32_t arg); // NMData::NullRelationshipData::vfunc_21
 extern "C" bool __thiscall ext_0062908A(void* self);
 extern "C" void* __thiscall ext_00629266(void* self, const char* s);
-extern "C" const char mem_0093E1E4[];
+extern "C" const char mem_0093E1E4[]; // "root"
 
 extern "C" bool __thiscall ext_0062908A(void* self);
 extern "C" void* __thiscall ext_00629266(void* self, const char* s);
-extern "C" const char mem_0093E1E4[];
+extern "C" const char mem_0093E1E4[]; // "root"
 // @summary Forwards to the base NMData::RelationshipData::vfunc_22 for this object and returns this.
 // (no fields accessed: the function only passes `self` through)
 void* fn_005EBEA0(void* self) {
@@ -21,11 +21,11 @@ void* fn_005EBEA0(void* self) {
 
 namespace lift_005EEBC0 {
 // Known callee 0x00412690: Container_EmplaceOrGrow_00412690 (Appends an 8-byte element when capacity allows; otherwise grows.)
-extern void __thiscall ext_00412690(void* self, const void* elem);
+extern void __thiscall ext_00412690(void* self, const void* elem); // Container_EmplaceOrGrow_00412690
 // Known callee 0x0048EF80: std_vector_8_erase_range (Erases a range [first, last) of 8-byte elements from a vector.)
-extern void __thiscall ext_0048EF80(void* self, void* out_iter, void* container1, uint32_t begin_it, void* container2, uint32_t end_it);
+extern void __thiscall ext_0048EF80(void* self, void* out_iter, void* container1, uint32_t begin_it, void* container2, uint32_t end_it); // std_vector_8_erase_range
 // Boilerplate MSVCR80 _invalid_parameter_noinfo pointer (debug begin<=end asserts, dropped); metadata-only reference.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::RootRelationshipData::vfunc_67
 // @class NMData::RootRelationshipData
@@ -66,10 +66,10 @@ namespace lift_005F2F50 {
 // @summary Calls base NullRelationshipData::vfunc_21 and defaults field_0x14 to "root" if empty
 // @field NMData::RootRelationshipData +0x14 void* field_0x14
 
-extern void __thiscall ext_005F2970(void* self, void* arg1);
+extern void __thiscall ext_005F2970(void* self, void* arg1); // NMData::NullRelationshipData::vfunc_21
 extern bool (__thiscall* mem_00924FEC)(void* self);
 extern void* (__thiscall* mem_00924FD4)(void* self, const char* str);
-extern const char mem_0093E1E4[];
+extern const char mem_0093E1E4[]; // "root"
 
 void __thiscall fn_005F2F50(void* self, void* arg1) {
     ext_005F2970(self, arg1);
@@ -83,7 +83,7 @@ void __thiscall fn_005F2F50(void* self, void* arg1) {
 // [0x005E4AC0] NMData::RootRelationshipData::vfunc_3 (231 bytes)
 namespace lift_005E4AC0 {
 // Known callee 0x00435D00: sub_00435D00 (482B)
-extern int ext_00435D00(int value);
+extern int ext_00435D00(int value); // ostreamInsertCString
 // Imported std::basic_ostream operator<< slot (MSVCP80) and related IAT slots
 // are replaced by std::ostringstream below; their raw addresses are kept for differential testing.
 extern int mem_00924E4C;
@@ -138,8 +138,8 @@ namespace lift_005EE250 {
 // @field NMData::RootRelationshipData +0x180 void* field_0x180
 
 
-extern void __thiscall ext_00481BD0(void* self, uint32_t value);
-extern uint8_t __thiscall ext_005EE110(void* self, uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_00481BD0(void* self, uint32_t value); // ZeroMatchingDwordRange
+extern uint8_t __thiscall ext_005EE110(void* self, uint32_t arg1, uint32_t arg2); // NMData::FixedPathJointData::vfunc_12_off_C
 
 uint8_t __thiscall fn_005EE250(void* self, uint32_t arg1, uint32_t arg2) {
     void* obj = lift_field<void*>(self, 0x180);
@@ -161,13 +161,13 @@ uint8_t __thiscall fn_005EE250(void* self, uint32_t arg1, uint32_t arg2) {
 // [0x005E18B0] NMData::RootRelationshipData::vfunc_54 (183 bytes)
 namespace lift_005E18B0 {
 // Callees (direct calls; thiscall ecx=self is passed as the first argument).
-extern void ext_005B5780(void* self, int arg);
-extern void* ext_005B5AF0();
-extern void ext_005E0380(void* self, void* arg);
+extern void ext_005B5780(void* self, int arg); // ctor_005B5780
+extern void* ext_005B5AF0(); // getStaticObject_00B435C8
+extern void ext_005E0380(void* self, void* arg); // applyStringsIfSubEnabled_005E0380
 extern void ext_006A6C87(uint32_t arg);
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // RTDynamicCast(obj, vfDelta, srcTypeInfo, dstTypeInfo, isReference)
-extern void* ext_006A6E9E(void* obj, int vfDelta, uint32_t srcType, uint32_t dstType, int isReference);
+extern void* ext_006A6E9E(void* obj, int vfDelta, uint32_t srcType, uint32_t dstType, int isReference); // thunk_MSVCR80___RTDynamicCast
 
 // Globals: one-time init flag (bit 0), the static object at 0x00B45C30, and a cached byte.
 extern uint32_t mem_00B45C7C;

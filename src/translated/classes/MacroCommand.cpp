@@ -21,7 +21,7 @@ void* fn_00665840(void* self, void* arg1) {
 // [0x00665A50] MacroCommand::vfunc_1 (64 bytes)
 namespace lift_00665A50 {
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (debug iterator-validity hook).
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 // @name MacroCommand::vfunc_1
 // @class MacroCommand
@@ -56,7 +56,7 @@ void fn_00665A50(void* self) {
 
 // [0x00665B10] MacroCommand::vfunc_4 (104 bytes)
 namespace lift_00665B10 {
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // Iterates the command list at +0x3C..+0x40 and invokes virtual slot 1 on each
 // element, passing the value stored at +0x0C. The MSVC iterator-debug range checks
@@ -88,7 +88,7 @@ void fn_00665B10(void* self) {
 
 // [0x00665A90] MacroCommand::vfunc_2 (124 bytes)
 namespace lift_00665A90 {
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 // @name MacroCommand::vfunc_2
 // @class MacroCommand

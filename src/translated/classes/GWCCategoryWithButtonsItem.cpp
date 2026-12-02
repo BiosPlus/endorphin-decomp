@@ -1,14 +1,15 @@
 // Translated C++20 unit: src/translated/classes/GWCCategoryWithButtonsItem.cpp
 #include "lift_compat.h"
+#include "GWCCategoryWithButtonsItem.h"
 
 // [0x006B3980] GWCCategoryWithButtonsItem::vfunc_13 (271 bytes)
 namespace lift_006B3980 {
-extern uint32_t ext_006A7C00(void* self);
-extern void* ext_006A5E00(void* hwnd);
-extern uint32_t ext_006A7D70(void* self);
-extern uint32_t ext_006A7D50(void* self);
-extern void ext_006A6010(void* self, uint32_t mode);
-extern void* ext_006AD010(void* self, void* out_str);
+extern uint32_t ext_006A7C00(void* self); // getIntField54
+extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
+extern uint32_t ext_006A7D70(void* self); // getDwordAt190
+extern uint32_t ext_006A7D50(void* self); // getDwordAt194
+extern void ext_006A6010(void* self, uint32_t mode); // thunk_MFC80_ord_5731
+extern void* ext_006AD010(void* self, void* out_str); // getDeviceContext
 
 extern void* (*mem_00925654)(void);
 extern int32_t (*mem_009256BC)(void* hwnd_parent, void* hwnd_child);
@@ -84,7 +85,7 @@ namespace lift_006B0B60 {
 // @field GWCCategoryWithButtonsItem +0xac uint32_t field_0xac
 
 
-extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2);
+extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2); // measureTextPairIntoRects
 
 extern uint32_t mem_00925628;
 extern uint32_t mem_00925694;
@@ -142,9 +143,9 @@ namespace lift_006B0AB0 {
 // @field GWCCategoryWithButtonsItem +0x94 uint32_t field_0x94
 
 
-extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2);
-extern void __cdecl ext_006A5EDE(void);
-extern uint32_t __stdcall ext_006A63D6(uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2); // measureTextPairIntoRects
+extern void __cdecl ext_006A5EDE(void); // thunk_MFC80_ord_1084
+extern uint32_t __stdcall ext_006A63D6(uint32_t arg1, uint32_t arg2); // thunk_MFC80_ord_1063
 
 extern uint32_t mem_00925628;
 extern uint32_t mem_0092571C;
@@ -318,21 +319,21 @@ void __thiscall fn_006B08E0(void* self, void* dc, uint32_t arg2) {
 
 // [0x006B3750]
 namespace lift_006B3750 {
-extern uint8_t ext_006AF840(void* self);
-extern uint32_t ext_006AD150(void* self);
-extern int32_t ext_00626440(void* self);
-extern uintptr_t ext_006A7C00(void* self);
-extern void* ext_006A5E00(void* hwnd);
-extern int32_t ext_004545A0(void* self, void* child);
-extern uint32_t ext_006A7D70(void* self);
-extern uint32_t ext_006A7D50(void* self);
-extern void ext_006A61AE(void* brush, uint32_t color);
-extern void ext_006A6148(void* pen, int32_t style, int32_t width, uint32_t color);
-extern void* ext_006A610C(void* dc, void* pen);
-extern void* ext_006A6106(void* dc, void* out_pt, int32_t x, int32_t y);
-extern int32_t ext_006A6100(void* dc, int32_t x, int32_t y);
-extern uint8_t ext_006AEC90(void* self);
-extern void ext_006A5FF2(void* gdi_obj);
+extern uint8_t ext_006AF840(void* self); // AnyElementMatches
+extern uint32_t ext_006AD150(void* self); // ChainLengthViaField1C
+extern int32_t ext_00626440(void* self); // TransformRefNode::vfunc_6_off_4
+extern uintptr_t ext_006A7C00(void* self); // getIntField54
+extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
+extern int32_t ext_004545A0(void* self, void* child); // CWnd::IsChild
+extern uint32_t ext_006A7D70(void* self); // getDwordAt190
+extern uint32_t ext_006A7D50(void* self); // getDwordAt194
+extern void ext_006A61AE(void* brush, uint32_t color); // thunk_MFC80_ord_326
+extern void ext_006A6148(void* pen, int32_t style, int32_t width, uint32_t color); // thunk_MFC80_ord_502
+extern void* ext_006A610C(void* dc, void* pen); // thunk_MFC80_ord_5641
+extern void* ext_006A6106(void* dc, void* out_pt, int32_t x, int32_t y); // thunk_MFC80_ord_4123
+extern int32_t ext_006A6100(void* dc, int32_t x, int32_t y); // thunk_MFC80_ord_4001
+extern uint8_t ext_006AEC90(void* self); // NullRelationship::vfunc_49
+extern void ext_006A5FF2(void* gdi_obj); // thunk_MFC80_ord_1934
 
 extern int32_t (*mem_0092564C)(int32_t* rect, int32_t dx, int32_t dy);
 extern void* (*mem_00925654)(void);
@@ -423,29 +424,29 @@ void fn_006B3750(void* self, void* dc, const int32_t* rect_ptr) {
 
 // [0x006B3380]
 namespace lift_006B3380 {
-extern int32_t ext_00626440(void* self);
-extern uint8_t ext_006A7C50(void* self);
-extern uint8_t ext_006A7C60(void* self);
-extern uint32_t ext_006A7BA0(void* self);
-extern void ext_006B1510(uint32_t rgb, double* h, double* s, double* l);
-extern uint32_t ext_006A7D30(void* self);
-extern int32_t ext_006B13F0(double h, double s, double l);
-extern void ext_006A6172(void* dc, const int32_t* rect, uint32_t color);
-extern uintptr_t ext_006A7C00(void* self);
-extern void* ext_006A5E00(void* hwnd);
-extern uint32_t ext_006A7D10(void* self);
-extern int32_t ext_006A7C40(void* self);
-extern uint8_t ext_006A7BE0(void* self);
-extern void ext_006A6148(void* pen, int32_t style, int32_t width, uint32_t color);
-extern void* ext_006A610C(void* dc, void* gdi_obj);
-extern void* ext_006A6106(void* dc, void* out_pt, int32_t x, int32_t y);
-extern int32_t ext_006A6100(void* dc, int32_t x, int32_t y);
-extern void ext_006A5FF2(void* gdi_obj);
-extern int32_t ext_006AF310(void* self, int32_t a, int32_t b, int32_t c, int32_t d);
-extern void* ext_006A7BF0(void* self);
-extern void ext_006A5FFE(void* cfont, void* hfont);
+extern int32_t ext_00626440(void* self); // TransformRefNode::vfunc_6_off_4
+extern uint8_t ext_006A7C50(void* self); // getByteAt179
+extern uint8_t ext_006A7C60(void* self); // getByteAt180
+extern uint32_t ext_006A7BA0(void* self); // getDwordAt184
+extern void ext_006B1510(uint32_t rgb, double* h, double* s, double* l); // rgbToHsl
+extern uint32_t ext_006A7D30(void* self); // getDwordAt18C
+extern int32_t ext_006B13F0(double h, double s, double l); // HslToPackedRgb
+extern void ext_006A6172(void* dc, const int32_t* rect, uint32_t color); // thunk_MFC80_ord_2264
+extern uintptr_t ext_006A7C00(void* self); // getIntField54
+extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
+extern uint32_t ext_006A7D10(void* self); // getDwordAt188
+extern int32_t ext_006A7C40(void* self); // getDwordAtEC
+extern uint8_t ext_006A7BE0(void* self); // getByteAtF5
+extern void ext_006A6148(void* pen, int32_t style, int32_t width, uint32_t color); // thunk_MFC80_ord_502
+extern void* ext_006A610C(void* dc, void* gdi_obj); // thunk_MFC80_ord_5641
+extern void* ext_006A6106(void* dc, void* out_pt, int32_t x, int32_t y); // thunk_MFC80_ord_4123
+extern int32_t ext_006A6100(void* dc, int32_t x, int32_t y); // thunk_MFC80_ord_4001
+extern void ext_006A5FF2(void* gdi_obj); // thunk_MFC80_ord_1934
+extern int32_t ext_006AF310(void* self, int32_t a, int32_t b, int32_t c, int32_t d); // chainRectExtent
+extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
+extern void ext_006A5FFE(void* cfont, void* hfont); // thunk_MFC80_ord_1280
 
-extern double mem_00993828;
+extern double mem_00993828; // 0.5
 extern void* (*mem_00925654)(void);
 extern int32_t (*mem_009256BC)(void* hwnd_parent, void* hwnd);
 extern uint8_t (*mem_00924FC8)(const void* str, const char* cstr);
@@ -529,7 +530,7 @@ void fn_006B3380(void* self, void* dc, int32_t rect_left, int32_t rect_top, int3
 
     local_rect[2] -= 1;
     auto vfunc_13 = reinterpret_cast<void (*)(void*, void*, int32_t*)>(
-        lift_field<void**>(self, 0x0)[0x34 / 4]);
+        lift_field<void**>(self, lifted_layout::GWCCategoryWithButtonsItem_Fields::kOffset_vtable)[0x34 / 4]);
     vfunc_13(self, dc, local_rect);
 
     if (mem_00924FC8(reinterpret_cast<const char*>(self) + 0x6c, "") != 0 &&
@@ -539,7 +540,7 @@ void fn_006B3380(void* self, void* dc, int32_t rect_left, int32_t rect_top, int3
         int32_t width = ext_006A7C40(lift_field<void*>(self, 0x14));
         val_rect[0] = val_rect[0] + width + pad + 1;
         auto vfunc_15 = reinterpret_cast<void (*)(void*, void*, int32_t*)>(
-            lift_field<void**>(self, 0x0)[0x3c / 4]);
+            lift_field<void**>(self, lifted_layout::GWCCategoryWithButtonsItem_Fields::kOffset_vtable)[0x3c / 4]);
         vfunc_15(self, dc, val_rect);
     }
 
@@ -549,7 +550,7 @@ void fn_006B3380(void* self, void* dc, int32_t rect_left, int32_t rect_top, int3
 
     int32_t orig_rect[4] = {rect_left, rect_top, rect_right, rect_bottom};
     auto vfunc_14 = reinterpret_cast<void (*)(void*, void*, int32_t*)>(
-        lift_field<void**>(self, 0x0)[0x38 / 4]);
+        lift_field<void**>(self, lifted_layout::GWCCategoryWithButtonsItem_Fields::kOffset_vtable)[0x38 / 4]);
     vfunc_14(self, dc, orig_rect);
 
     ext_006A5FF2(bold_font);

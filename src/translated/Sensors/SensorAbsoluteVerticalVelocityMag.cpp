@@ -2,7 +2,7 @@
 #include "lift_compat.h"
 
 // sub_00627280: base-class update routine invoked on `this` before the read.
-extern "C" void ext_00627280(void* self);
+extern "C" void ext_00627280(void* self); // forwardToNestedObject30
 
 // [0x006272B0] Sensors::SensorAbsoluteVerticalVelocityMag::vfunc_17 (27 bytes)
 // @name SensorAbsoluteVerticalVelocityMag::vfunc_17

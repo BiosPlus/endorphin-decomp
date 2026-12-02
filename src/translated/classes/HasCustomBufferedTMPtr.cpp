@@ -4,9 +4,9 @@
 // [0x00532510] HasCustomBufferedTMPtr::vfunc_11 (20 bytes)
 namespace lift_00532510 {
 // Known callee 0x00661B50: sub_00661B50 (Dereferences an iterator-like wrapper to access a 64-byte element or invoke a virtual getter at index)
-extern uint32_t ext_00661B50(void* this_ptr, uint32_t index);
+extern uint32_t ext_00661B50(void* this_ptr, uint32_t index); // getElementOrVirtualAtIndex
 // Imported GL function pointer slot (OPENGL32!glMultMatrixf), read through the IAT at 0x009253C8
-extern uintptr_t mem_009253C8;
+extern uintptr_t mem_009253C8; // ".sb"
 
 // @name HasCustomBufferedTMPtr::vfunc_11
 // @class HasCustomBufferedTMPtr
@@ -25,7 +25,7 @@ void fn_00532510(void* self) {
 // [0x00532560] HasCustomBufferedTMPtr::vfunc_10 (33 bytes)
 namespace lift_00532560 {
 // Known callee 0x00661B50: sub_00661B50 (Dereferences an iterator-like wrapper to access a 64-byte element or invoke a virtual getter at index)
-extern uint32_t ext_00661B50(void* this_ptr, uint32_t index);
+extern uint32_t ext_00661B50(void* this_ptr, uint32_t index); // getElementOrVirtualAtIndex
 
 // @name HasCustomBufferedTMPtr::vfunc_10
 // @class HasCustomBufferedTMPtr
@@ -48,7 +48,7 @@ uint32_t fn_00532560(void* self, void* arg) {
 // [0x005324E0] HasCustomBufferedTMPtr::vfunc_2 (34 bytes)
 namespace lift_005324E0 {
 // Known callee 0x00661B50: sub_00661B50 (Dereferences an iterator-like wrapper to access a 64-byte element or invoke a virtual getter at index)
-extern uint32_t ext_00661B50(void* self, uint32_t index);
+extern uint32_t ext_00661B50(void* self, uint32_t index); // getElementOrVirtualAtIndex
 
 // @name HasCustomBufferedTMPtr::vfunc_2
 // @class HasCustomBufferedTMPtr
@@ -74,8 +74,8 @@ void fn_005324E0(void* self, void* dest) {
 // [0x00532530] HasCustomBufferedTMPtr::vfunc_13 (44 bytes)
 namespace lift_00532530 {
 // Known callee 0x00661B50: sub_00661B50 (Dereferences an iterator-like wrapper to access a 64-byte element or invoke a virtual getter at index)
-extern void* ext_00661B50(void* this_ptr, uint32_t index);
-extern int mem_009253D0;
+extern void* ext_00661B50(void* this_ptr, uint32_t index); // getElementOrVirtualAtIndex
+extern int mem_009253D0; // ">sb"
 
 // @name HasCustomBufferedTMPtr::vfunc_13
 // @class HasCustomBufferedTMPtr
@@ -103,9 +103,9 @@ void fn_00532530(void* self) {
 // [0x00532720] HasCustomBufferedTMPtr::vfunc_3 (69 bytes)
 namespace lift_00532720 {
 // Known callee 0x00661B50: sub_00661B50 (Dereferences an iterator-like wrapper to access a 64-byte element or invoke a virtual getter at index)
-extern uint32_t ext_00661B50(void* this_ptr, uint32_t index);
+extern uint32_t ext_00661B50(void* this_ptr, uint32_t index); // getElementOrVirtualAtIndex
 // Known callee 0x0067DAD0: sub_0067DAD0
-extern void ext_0067DAD0(void* this_ptr);
+extern void ext_0067DAD0(void* this_ptr); // extractMat3FromMat4
 
 // @name HasCustomBufferedTMPtr::vfunc_3
 // @class HasCustomBufferedTMPtr
@@ -141,9 +141,9 @@ void* fn_00532720(void* self, void* out) {
 // [0x00532700] HasCustomBufferedTMPtr::vfunc_1 (31 bytes)
 namespace lift_00532700 {
 // Known callee 0x00661B50: sub_00661B50 (Dereferences an iterator-like wrapper to access a 64-byte element or invoke a virtual getter at index)
-extern void* ext_00661B50(void* this_ptr, uint32_t index, uint32_t arg);
+extern void* ext_00661B50(void* this_ptr, uint32_t index, uint32_t arg); // getElementOrVirtualAtIndex
 // Known callee 0x004F9950: Unknown::copyVec3WithZeroW_004F9950 (Copies three floats from self+0x30..0x38 to out[0..2] and sets out[3] = 0.0f (Vec3 -> Vec4 with w = 0).)
-extern void ext_004F9950(void* self);
+extern void ext_004F9950(void* self); // copyVec3WithZeroW_004F9950
 
 // @name HasCustomBufferedTMPtr::vfunc_1
 // @class HasCustomBufferedTMPtr
@@ -164,7 +164,7 @@ uint32_t __thiscall fn_00532700(void* self, uint32_t arg) {
 // [0x00532590] HasCustomBufferedTMPtr::vfunc_12 (30 bytes)
 namespace lift_00532590 {
 // Known callee 0x00661B50: sub_00661B50 (Dereferences an iterator-like wrapper to access a 64-byte element or invoke a virtual getter at index)
-extern uint32_t ext_00661B50(void* self, uint32_t index);
+extern uint32_t ext_00661B50(void* self, uint32_t index); // getElementOrVirtualAtIndex
 
 // @name HasCustomBufferedTMPtr::vfunc_12
 // @class HasCustomBufferedTMPtr

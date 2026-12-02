@@ -3,8 +3,8 @@
 #include <cmath>
 #include <cstdint>
 
-extern "C" float ext_005B11E0(void* self, int32_t arg);
-extern "C" double mem_0095FFC0;
+extern "C" float ext_005B11E0(void* self, int32_t arg); // ReadFloatArrayElement
+extern "C" double mem_0095FFC0; // 4.188790321
 
 // [0x005B1990] Geometry::SphereType::vfunc_3 (42 bytes)
 // @name Geometry::SphereType::vfunc_3
@@ -24,8 +24,8 @@ float fn_005B1990(void* self) {
 // @summary Dispatches to SphereType helper when tag == 0x2f7 or fallback otherwise, returning arg1
 
 
-extern "C" void __cdecl ext_005B3FF0(uint32_t, uint32_t);
-extern "C" void __cdecl ext_00671F30(uint32_t);
+extern "C" void __cdecl ext_005B3FF0(uint32_t, uint32_t); // storeValueAndSingleton
+extern "C" void __cdecl ext_00671F30(uint32_t); // initOutputBufferWithGlobal
 
 uint32_t __thiscall fn_005B4150(void* /*this*/, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     if (arg2 == 0x2f7) {
@@ -41,10 +41,10 @@ uint32_t __thiscall fn_005B4150(void* /*this*/, uint32_t arg1, uint32_t arg2, ui
 // @class Geometry::SphereType
 // @summary Computes distance from a point to a sphere surface/center via transformed local coordinates
 
-extern void __thiscall ext_00540D60(void* self);
-extern float __thiscall ext_005B11E0(void* self, uint32_t arg0);
-extern float* __thiscall ext_0053B470(void* self, float* out_vec, float scale);
-extern void __thiscall ext_0047FFA0(const void* self, float* out_vec, const float* in_vec);
+extern void __thiscall ext_00540D60(void* self); // Vec3::normalize
+extern float __thiscall ext_005B11E0(void* self, uint32_t arg0); // ReadFloatArrayElement
+extern float* __thiscall ext_0053B470(void* self, float* out_vec, float scale); // scaleVec4
+extern void __thiscall ext_0047FFA0(const void* self, float* out_vec, const float* in_vec); // Vector4Subtract_0047FFA0
 
 float __stdcall fn_005B1370(float* out_vec, void* sphere, const float* point) {
     out_vec[0] = point[0];
@@ -72,7 +72,7 @@ float __stdcall fn_005B1370(float* out_vec, void* sphere, const float* point) {
 
 // [0x005B1700]
 namespace lift_005B1700 {
-extern float __thiscall ext_005B11E0(void* self, uint32_t arg0);
+extern float __thiscall ext_005B11E0(void* self, uint32_t arg0); // ReadFloatArrayElement
 extern double mem_009576E8; // pi (stored as double)
 
 // @name Geometry::SphereType::vfunc_5
@@ -93,9 +93,9 @@ namespace lift_005B4CD0 {
 // Known callee 0x00539AA0: Float3Vector::erase (Erases a range [first, last) of 12-byte float3 elements from the vector and returns the updated checked iterator.)
 // Known callee 0x00539FB0: sub_00539FB0 (159B) - Float3Vector push of one float3 (called with this=points, arg=&p[0]).
 // Known callee 0x005B11E0: ReadFloatArrayElement (Returns float element `index` from the float array at this+0x10 (thiscall, ret 4).)
-extern float ext_005B11E0(void* self, int32_t index);
-extern void* ext_00539AA0(void* self, void* out_iter, void* first_container, float* first_ptr, void* last_container, float* last_ptr);
-extern void ext_00539FB0(void* self, const float* value);
+extern float ext_005B11E0(void* self, int32_t index); // ReadFloatArrayElement
+extern void* ext_00539AA0(void* self, void* out_iter, void* first_container, float* first_ptr, void* last_container, float* last_ptr); // Float3Vector::erase
+extern void ext_00539FB0(void* self, const float* value); // VectorVec3::push_back
 extern void* mem_00925134;   // _invalid_parameter_noinfo function pointer
 extern double mem_00955090;  // 2*pi (double)
 

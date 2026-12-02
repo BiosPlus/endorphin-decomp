@@ -6,9 +6,9 @@
 #include <stdexcept>
 #include <string>
 
-extern "C" void* ext_00640390(void* object, const char* key, uint32_t flags);
-extern "C" void ext_00553720(void* self, void* arg);
-extern "C" const char mem_0092FE0C[];
+extern "C" void* ext_00640390(void* object, const char* key, uint32_t flags); // lookupOrCreateNamedEntry_00640390
+extern "C" void ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
+extern "C" const char mem_0092FE0C[]; // "CDL"
 
 // @summary Auto-lifted identical-shape clone of 0x005731A0 (OBJIO::vfunc_3).
 void* fn_00570350(void* self, void* arg) {

@@ -16,7 +16,7 @@ void fn_00870E86(void* self) {
 
 // [0x008727FB]
 namespace lift_008727FB {
-extern uint8_t* ext_006A5EDE(void);
+extern uint8_t* ext_006A5EDE(void); // thunk_MFC80_ord_1084
 extern int (*mem_009251B4)(int);
 
 // @name initAppLocaleAndFlags
@@ -80,7 +80,7 @@ namespace lift_00870F40 {
 // @field StreamReader +0x14 uint32_t field_0x14
 
 
-extern uint8_t __thiscall ext_00870E90(void* self);
+extern uint8_t __thiscall ext_00870E90(void* self); // readNextChar
 
 bool __thiscall sub_00870F40(void* self, const char* str) {
     auto* base = static_cast<uint8_t*>(self);
@@ -105,9 +105,9 @@ bool __thiscall sub_00870F40(void* self, const char* str) {
 // [0x00870E40] sub_00870E40 (70 bytes)
 namespace lift_00870E40 {
 // Known callee 0x0063E960: sub_0063E960_ctor (initializes vtable at +0x00 to 0x0097CC34 and returns this).
-extern void* ext_0063E960(void* this_ptr);
+extern void* ext_0063E960(void* this_ptr); // AdvXMLParser::Exception::initVtable
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to MSVCR80!_CxxThrowException; never returns).
-extern void ext_006A6DD2(void* exception_object, uint32_t throw_info);
+extern void ext_006A6DD2(void* exception_object, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 // @name throwFieldException
 // @summary Builds a 0x14-byte exception object from this-fields +0x10/+0x08/+0x04/+0x14 and a stack argument, then throws it.
@@ -183,9 +183,9 @@ void fn_00870EF0(void* self) {
 // [0x008710B0] sub_008710B0 (61 bytes)
 namespace lift_008710B0 {
 // Returns the character under the backward cursor (in AL) and advances it.
-extern uint8_t ext_00870E90();
+extern uint8_t ext_00870E90(); // readNextChar
 // Known callee 0x00870EF0: TextCursor::StepBackOneLine_00870EF0 (Steps a backward text cursor to the start of the previous line (LF or CRLF terminated), tracking a line counter; resets to buffer start and line state when the start is reached.)
-extern void ext_00870EF0();
+extern void ext_00870EF0(); // TextCursor::StepBackOneLine_00870EF0
 
 static inline bool is_text_whitespace(uint8_t c) {
     return c == 0x20 || c == 0x09 || c == 0x0D || c == 0x0A;  // space, tab, CR, LF
@@ -212,9 +212,9 @@ uint8_t fn_008710B0(void* self) {
 // [0x00871090] sub_00871090 (26 bytes)
 namespace lift_00871090 {
 // Known callee 0x00870E90: reads/advances one character from the text cursor (returns it in al).
-extern uint8_t __thiscall ext_00870E90(void* self);
+extern uint8_t __thiscall ext_00870E90(void* self); // readNextChar
 // Known callee 0x00870EF0: TextCursor::StepBackOneLine_00870EF0 (Steps a backward text cursor to the start of the previous line (LF or CRLF terminated), tracking a line counter; resets to buffer start and line state when the start is reached.)
-extern void __thiscall ext_00870EF0(void* self);
+extern void __thiscall ext_00870EF0(void* self); // TextCursor::StepBackOneLine_00870EF0
 
 // @name TextCursor::ReadCharOrStepBack_00871090
 // @class TextCursor
@@ -232,9 +232,9 @@ bool __thiscall fn_00871090(void* self, uint8_t expected) {
 // [0x00870F90] sub_00870F90 (74 bytes)
 namespace lift_00870F90 {
 // Known callee 0x00870E90: sub_00870E90 (advances the text cursor; returns the next byte in AL)
-extern uint8_t ext_00870E90();
+extern uint8_t ext_00870E90(); // readNextChar
 // Known callee 0x00870EF0: TextCursor::StepBackOneLine_00870EF0 (Steps a backward text cursor to the start of the previous line (LF or CRLF terminated), tracking a line counter; resets to buffer start and line state when the start is reached.)
-extern void ext_00870EF0();
+extern void ext_00870EF0(); // TextCursor::StepBackOneLine_00870EF0
 
 // @name TextCursor::ReadDecimalUInt_00870F90
 // @summary Reads ASCII decimal digits from the text cursor into the uint32 at out_addr; returns 1 after stepping back one line at the first non-digit, or 0 (no write) if the first byte is not a digit.
@@ -293,13 +293,13 @@ bool fn_008710F0(void* self) {
 // [0x008718C0] sub_008718C0 (76 bytes)
 namespace lift_008718C0 {
 // Known callee 0x00870E40: sub_00870E40 (Builds a 0x14-byte exception object from this-fields +0x10/+0x08/+0x04/+0x14 and a stack argument, then throws it.)
-extern void ext_00870E40(void* self, uint32_t arg1);
+extern void ext_00870E40(void* self, uint32_t arg1); // throwFieldException
 // Known callee 0x00870F40: StreamReader::matchString (Matches a null-terminated string against the stream, restoring state on mismatch.)
-extern bool ext_00870F40(void* self, const char* str);
+extern bool ext_00870F40(void* self, const char* str); // StreamReader::matchString
 // Known callee 0x008710F0: TextCursor::ConsumeEqualsOrRewind_008710F0 (Skips blank lines backward, then consumes '=' if present (skipping blanks again) or restores the saved cursor fields and returns false.)
-extern bool ext_008710F0(void* self);
+extern bool ext_008710F0(void* self); // TextCursor::ConsumeEqualsOrRewind_008710F0
 // Known callee 0x008710B0: TextCursor::SkipBlankLinesBack_008710B0 (Reads backward past whitespace; if the first character read is non-whitespace, steps back one line and returns 0, otherwise skips the remaining whitespace, steps back one line and returns 1.)
-extern bool ext_008710B0(void* self);
+extern bool ext_008710B0(void* self); // TextCursor::SkipBlankLinesBack_008710B0
 
 namespace {
 template <typename T>
@@ -347,8 +347,8 @@ namespace lift_008703F0 {
 // @field NMData::MetaBodyData +0x84 uint32_t* field_0x84
 
 
-extern uint32_t mem_00925134;
-extern void __thiscall ext_0040ECB0(void* self, uint32_t arg);
+extern uint32_t mem_00925134; // "P{b"
+extern void __thiscall ext_0040ECB0(void* self, uint32_t arg); // PushBackString_0040ECB0
 
 void __thiscall fn_008703F0(void* self, void* arg1) {
     uint8_t* esi = static_cast<uint8_t*>(self) + 0x4;
@@ -388,16 +388,16 @@ void __thiscall fn_008703F0(void* self, void* arg1) {
 // [0x008719F0] sub_008719F0 (121 bytes)
 namespace lift_008719F0 {
 // Known callee 0x008718C0: TextCursor::MatchStringThenEquals_008718C0 (Skips blank lines backward, matches str, then consumes '=' (throws on failure); restores cursor fields if str does not match.)
-extern bool ext_008718C0(void* self, const char* str);
+extern bool ext_008718C0(void* self, const char* str); // TextCursor::MatchStringThenEquals_008718C0
 // Callee 0x00870E90: sub_00870E90 (81B) - returns next char in al (thiscall, self in ecx)
-extern uint8_t ext_00870E90(void* self);
+extern uint8_t ext_00870E90(void* self); // readNextChar
 // Known callee 0x00870E40: sub_00870E40 (Builds a 0x14-byte exception object from this-fields +0x10/+0x08/+0x04/+0x14 and a stack argument, then throws it.)
-extern void ext_00870E40(void* self, uint32_t arg1);
+extern void ext_00870E40(void* self, uint32_t arg1); // throwFieldException
 // Known callee 0x00870F40: StreamReader::matchString (Matches a null-terminated string against the stream, restoring state on mismatch.)
-extern bool ext_00870F40(void* self, const char* str);
-extern int mem_0099F178;
-extern int mem_0099F174;
-extern int mem_0099F170;
+extern bool ext_00870F40(void* self, const char* str); // StreamReader::matchString
+extern int mem_0099F178; // "standalone"
+extern int mem_0099F174; // "yes"
+extern int mem_0099F170; // "no"
 
 // @name parseStandaloneDeclaration
 // @class TextCursor
@@ -431,11 +431,11 @@ namespace lift_008712A0 {
 // {self, self->+0x08, self->+0x10, self->+0x14}. The callees read/step through it,
 // and sub_0063E050 receives the same block as its `this`.
 // Known callee 0x00870E90: sub_00870E90 (reads/advances the text cursor; returns the byte in AL)
-extern uint8_t ext_00870E90(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint8_t ext_00870E90(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3); // readNextChar
 // Known callee 0x00870EF0: TextCursor::StepBackOneLine_00870EF0 (steps the backward cursor to the start of the previous line)
-extern void ext_00870EF0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_00870EF0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3); // TextCursor::StepBackOneLine_00870EF0
 // Known callee 0x0063E050: sub_0063E050 (extracts a substring from a buffer range and assigns it to the destination std::string)
-extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len);
+extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len); // assignTrimmedSubstring
 
 static inline bool is_ascii_letter(uint8_t c) {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
@@ -483,19 +483,19 @@ uint8_t fn_008712A0(void* self, void* dst_str) {
 // [0x00871980] sub_00871980 (101 bytes)
 namespace lift_00871980 {
 // Known callee 0x00870E40: sub_00870E40 (Builds a 0x14-byte exception object from this-fields +0x10/+0x08/+0x04/+0x14 and a stack argument, then throws it.)
-extern void ext_00870E40(void* self, uint32_t arg1);
+extern void ext_00870E40(void* self, uint32_t arg1); // throwFieldException
 // Known callee 0x00870E90: sub_00870E90 (advances the text cursor; returns the next byte in AL)
-extern uint8_t ext_00870E90(void* self);
+extern uint8_t ext_00870E90(void* self); // readNextChar
 // Known callee 0x008712A0: TextCursor::ReadIdentifierBack_008712A0 (Reads a backward identifier token (letter first, then letters/digits/'_'/'.'/'-'); on the terminator steps the cursor back one line and extracts the token into dst. Returns 0 (after stepping back) if the first character is not a letter.)
-extern bool ext_008712A0(void* self, void* cursor, uint32_t dst_addr);
+extern bool ext_008712A0(void* self, void* cursor, uint32_t dst_addr); // TextCursor::ReadIdentifierBack_008712A0
 // Known callee 0x008718C0: TextCursor::MatchStringThenEquals_008718C0 (Skips blank lines backward, matches str, then consumes '=' (throws on failure); restores cursor fields if str does not match.)
-extern bool ext_008718C0(void* self, const char* str);
+extern bool ext_008718C0(void* self, const char* str); // TextCursor::MatchStringThenEquals_008718C0
 
 // @name TextCursor::ReadQuotedIdentifierField_00871980
 // @class TextCursor
 // @summary Matches the keyword at 0x0099F164 (with '='), requires a quote character, reads a backward identifier into dst_addr, and requires the same quote character to close it; throws on malformed input.
 bool fn_00871980(void* self, void* cursor, uint32_t dst_addr) {
-    const char* keyword = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0099F164u));
+    const char* keyword = "encoding";
     if (!ext_008718C0(cursor, keyword)) {
         return false;
     }
@@ -519,7 +519,7 @@ bool fn_00871980(void* self, void* cursor, uint32_t dst_addr) {
 // [0x00871450] sub_00871450 (142 bytes)
 namespace lift_00871450 {
 // Known callee 0x00870E40: sub_00870E40 (Builds a 0x14-byte exception object from this-fields +0x10/+0x08/+0x04/+0x14 and a stack argument, then throws it.)
-extern void ext_00870E40(void* self, uint32_t arg1);
+extern void ext_00870E40(void* self, uint32_t arg1); // throwFieldException
 // Callee 0x00871130: called with ecx=self and one stack argument; returns bool in al.
 extern uint8_t fn_00871130(void* self, void* arg);
 
@@ -563,8 +563,8 @@ static auto& mem_00925118 = *reinterpret_cast<int(__thiscall**)(void*, size_t, s
 static auto& mem_00924FF4 = *reinterpret_cast<void(__thiscall**)(void*)>(0x00924FF4);
 
 // String literals in .rdata (9 and 8 chars)
-extern const char mem_0099F154[];
-extern const char mem_0099F148[];
+extern const char mem_0099F154[]; // "xml:space"
+extern const char mem_0099F148[]; // "preserve"
 
 // @name TextCursor::checkNameAndSetFlag4C
 // @class TextCursor
@@ -598,8 +598,8 @@ void fn_008716C0(void* self, void* arg) {
 
 // [0x008709B0] sub_008709B0 (148 bytes)
 namespace lift_008709B0 {
-extern void __thiscall ext_0058F200(void* self);
-extern void __thiscall ext_00870650(void* self, uint32_t arg);
+extern void __thiscall ext_0058F200(void* self); // AnimatableTransform::AnimatableTransform
+extern void __thiscall ext_00870650(void* self, uint32_t arg); // NMData::Marker::vfunc_21
 extern uint32_t mem_00924FE8;
 
 // @name NMData::Marker::Marker
@@ -633,8 +633,8 @@ void* __thiscall fn_008709B0(void* self, uint32_t arg) {
 namespace lift_00870AD0 {
 // @name NMData::Marker::Marker
 // @summary Auto-lifted identical-shape clone of 0x008709B0 (NMData::Marker::Marker).
-extern void __thiscall ext_0058F200(void* self);
-extern void __thiscall ext_008707F0(void* self, uint32_t arg);
+extern void __thiscall ext_0058F200(void* self); // AnimatableTransform::AnimatableTransform
+extern void __thiscall ext_008707F0(void* self, uint32_t arg); // Node::assignFromOther_008707F0
 extern uint32_t mem_00924FE8;
 
 // @class NMData::Marker
@@ -665,7 +665,7 @@ void* __thiscall fn_00870AD0(void* self, uint32_t arg) {
 // [0x00870A50] sub_00870A50 (117 bytes)
 namespace lift_00870A50 {
 // Known callee 0x00401D20: Object::~Object_scalar (Destroys the 7-element array (8-byte elements) at +0xF4, then runs the base Object destructor.)
-extern void __thiscall ext_00401D20(void* self);
+extern void __thiscall ext_00401D20(void* self); // Object::~Object_scalar
 // MSVCP80 std::basic_string<char> destructor, reached through its IAT slot.
 extern uint32_t mem_00924FF4;
 
@@ -738,11 +738,11 @@ uint8_t fn_00870FE0(uint32_t* out) {
 // [0x008711F0] sub_008711F0 (171 bytes)
 namespace lift_008711F0 {
 // Known callee 0x0063E050: sub_0063E050 (Extracts a substring from a buffer range (minus trailing length) and assigns it to the destination std::string)
-extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len);
+extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len); // assignTrimmedSubstring
 // Reads/advances one character from the text cursor (returns it in AL).
-extern uint8_t ext_00870E90(void* self);
+extern uint8_t ext_00870E90(void* self); // readNextChar
 // Known callee 0x00870EF0: TextCursor::StepBackOneLine_00870EF0 (Steps a backward text cursor to the start of the previous line (LF or CRLF terminated), tracking a line counter; resets to buffer start and line state when the start is reached.)
-extern void ext_00870EF0(void* self);
+extern void ext_00870EF0(void* self); // TextCursor::StepBackOneLine_00870EF0
 
 static inline bool is_identifier_char(uint8_t c) {
     // [a-z], [A-Z], [0-9], '_', '.', ':', '-'
@@ -784,15 +784,15 @@ bool __thiscall fn_008711F0(void* self, void* dst) {
 // [0x00871910] sub_00871910 (101 bytes)
 namespace lift_00871910 {
 // Callee 0x008718C0: TextCursor::MatchStringThenEquals_008718C0 (thiscall, self in ecx, one str arg)
-extern bool ext_008718C0(void* self, const char* str);
+extern bool ext_008718C0(void* self, const char* str); // TextCursor::MatchStringThenEquals_008718C0
 // Callee 0x00870E90: sub_00870E90 (thiscall, self in ecx) - returns next char in al
-extern uint8_t ext_00870E90(void* self);
+extern uint8_t ext_00870E90(void* self); // readNextChar
 // Callee 0x00870E40: sub_00870E40 (thiscall, self in ecx, one stack arg) - builds and throws an exception object
-extern void ext_00870E40(void* self, uint32_t arg1);
+extern void ext_00870E40(void* self, uint32_t arg1); // throwFieldException
 // Callee 0x008711F0: TextCursor::ReadIdentifierToString_008711F0 (thiscall, self in ecx, two stack args)
-extern bool ext_008711F0(void* self, void* arg1, uint32_t arg2);
+extern bool ext_008711F0(void* self, void* arg1, uint32_t arg2); // TextCursor::ReadIdentifierToString_008711F0
 // String literal at 0x00984BC4 used as the keyword to match.
-extern char mem_00984BC4;
+extern char mem_00984BC4; // "version"
 
 // @name TextCursor::ReadQuotedIdentifierAfterKeyword_00871910
 // @class TextCursor
@@ -821,17 +821,17 @@ bool fn_00871910(void* self, void* arg1, uint32_t arg2) {
 // [0x00871BD0] sub_00871BD0 (113 bytes)
 namespace lift_00871BD0 {
 // Known callee 0x00871910: TextCursor::ReadQuotedIdentifierAfterKeyword_00871910 (thiscall: self=ECX, arg1, arg2 on stack)
-extern bool __thiscall ext_00871910(void* self, void* arg1, void* arg2);
+extern bool __thiscall ext_00871910(void* self, void* arg1, void* arg2); // TextCursor::ReadQuotedIdentifierAfterKeyword_00871910
 // Known callee 0x00871980: TextCursor::ReadQuotedIdentifierField_00871980 (thiscall: self=ECX, cursor, dst_addr on stack)
-extern bool __thiscall ext_00871980(void* self, void* cursor, void* dst_addr);
+extern bool __thiscall ext_00871980(void* self, void* cursor, void* dst_addr); // TextCursor::ReadQuotedIdentifierField_00871980
 // Known callee 0x008719F0: parseStandaloneDeclaration (thiscall: self=ECX, cursor, out on stack; writes 1/0 to *out)
-extern bool __thiscall ext_008719F0(void* self, void* cursor, void* out);
+extern bool __thiscall ext_008719F0(void* self, void* cursor, void* out); // parseStandaloneDeclaration
 // Known callee 0x00870F40: StreamReader::matchString (thiscall: stream=ECX, str on stack)
-extern bool __thiscall ext_00870F40(void* self, const char* str);
+extern bool __thiscall ext_00870F40(void* self, const char* str); // StreamReader::matchString
 // Known callee 0x00870E40: sub_00870E40 (thiscall: self=ECX, code on stack; builds and throws an exception)
-extern void __thiscall ext_00870E40(void* self, uint32_t code);
+extern void __thiscall ext_00870E40(void* self, uint32_t code); // throwFieldException
 // Known callee 0x008710B0: TextCursor::SkipBlankLinesBack_008710B0 (thiscall: cursor=ECX, no stack args)
-extern bool __thiscall ext_008710B0(void* self);
+extern bool __thiscall ext_008710B0(void* self); // TextCursor::SkipBlankLinesBack_008710B0
 
 // @name TextCursor::readXmlDeclarationBackward_00871BD0
 // @class TextCursor
@@ -840,8 +840,8 @@ extern bool __thiscall ext_008710B0(void* self);
 // @field TextCursor +0x58 uint8_t field_0x58
 // @field TextCursor +0x74 uint8_t standalone
 bool fn_00871BD0(void* self, void* cursor) {
-    const char* kw_open = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00984B00u));
-    const char* kw_close = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097CD34u));
+    const char* kw_open = "<?xml";
+    const char* kw_close = "?>";
 
     if (!ext_00870F40(cursor, kw_open)) {
         return false;
@@ -868,9 +868,9 @@ bool fn_00871BD0(void* self, void* cursor) {
 
 // [0x00871130]
 namespace lift_00871130 {
-extern uint8_t __thiscall ext_00870E90(void* self);
-extern void __thiscall ext_00870EF0(void* self);
-extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len);
+extern uint8_t __thiscall ext_00870E90(void* self); // readNextChar
+extern void __thiscall ext_00870EF0(void* self); // TextCursor::StepBackOneLine_00870EF0
+extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len); // assignTrimmedSubstring
 
 // @name TextCursor::ReadName
 // @class TextCursor
@@ -933,22 +933,22 @@ extern int64_t __stdcall fn_00872830(int64_t dividend, int64_t divisor) {
 // [0x008715E0] sub_008715E0 (220 bytes)
 namespace lift_008715E0 {
 // Known callee 0x00870E40: sub_00870E40 (Builds a 0x14-byte exception object from this-fields +0x10/+0x08/+0x04/+0x14 and a stack argument, then throws it.)
-extern void __thiscall ext_00870E40(void* self, DWORD code);
+extern void __thiscall ext_00870E40(void* self, DWORD code); // throwFieldException
 // Known callee 0x00870F40: StreamReader::matchString (Matches a null-terminated string against the stream, restoring state on mismatch.)
-extern BOOL __thiscall ext_00870F40(void* self, const char* str);
+extern BOOL __thiscall ext_00870F40(void* self, const char* str); // StreamReader::matchString
 // Known callee 0x00871090: TextCursor::ReadCharOrStepBack_00871090 (Reads one character; returns true if it equals the expected byte, otherwise steps the cursor back one line and returns false.)
-extern BOOL __thiscall ext_00871090(void* self, BYTE expected);
+extern BOOL __thiscall ext_00871090(void* self, BYTE expected); // TextCursor::ReadCharOrStepBack_00871090
 // Known callee 0x008710B0: TextCursor::SkipBlankLinesBack_008710B0 (Reads backward past whitespace, steps back one line; return value is ignored by the caller.)
-extern void __thiscall ext_008710B0(void* self);
+extern void __thiscall ext_008710B0(void* self); // TextCursor::SkipBlankLinesBack_008710B0
 // Known callee 0x00871130: TextCursor::ReadName (Scans an XML-style name token forward from the cursor and assigns it to dst; returns false if the first char is not a valid name start.)
-extern BOOL __thiscall ext_00871130(void* self, void* dst);
+extern BOOL __thiscall ext_00871130(void* self, void* dst); // TextCursor::ReadName
 
 // MSVCP80 imports, called through their IAT slots.
 extern int mem_00924FE8; // std::basic_string<char> default ctor
 extern int mem_00924FB0; // operator!=(const basic_string&, const basic_string&)
 extern int mem_00924FF4; // std::basic_string<char> dtor
 // Read-only literal at 0x0097CD50 is the expected prefix for matchString.
-extern const char mem_0097CD50[];
+extern const char mem_0097CD50[]; // "</"
 
 namespace {
 
@@ -1014,15 +1014,15 @@ namespace lift_00871760 {
 // @summary Parses an XML numeric character reference (decimal or hex) from a StreamReader and allocates a token/node object for it.
 
 
-extern bool __thiscall ext_00870F40(void* self, const char* str);
-extern uint8_t ext_00870E90(void);
-extern uint8_t ext_00870FE0(uint32_t* out);
-extern void ext_00870E40(void* self, uint32_t arg1);
-extern void ext_00870EF0(void);
-extern uint8_t ext_00870F90(uint32_t* out);
-extern bool __thiscall ext_00871090(void* self, uint8_t expected);
-extern void* ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_0063E290(void* self, uint32_t arg1, uint32_t arg2);
+extern bool __thiscall ext_00870F40(void* self, const char* str); // StreamReader::matchString
+extern uint8_t ext_00870E90(void); // readNextChar
+extern uint8_t ext_00870FE0(uint32_t* out); // ReadHexUInt32
+extern void ext_00870E40(void* self, uint32_t arg1); // throwFieldException
+extern void ext_00870EF0(void); // TextCursor::StepBackOneLine_00870EF0
+extern uint8_t ext_00870F90(uint32_t* out); // TextCursor::ReadDecimalUInt_00870F90
+extern bool __thiscall ext_00871090(void* self, uint8_t expected); // TextCursor::ReadCharOrStepBack_00871090
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_0063E290(void* self, uint32_t arg1, uint32_t arg2); // descriptiveName_0063E290
 
 void* fn_00871760(void* reader, uint32_t arg2) {
     if (!ext_00870F40(reader, "&#")) {
@@ -1068,12 +1068,12 @@ namespace lift_008714E0 {
 // @field StreamReader +0x10 uint32_t field_0x10
 // @field StreamReader +0x14 uint32_t field_0x14
 
-extern bool __thiscall ext_00870F40(void* self, const char* str);
-extern uint8_t __thiscall ext_00870E90(void* self);
-extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len);
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_0063E7F0(void* self, uint32_t arg0, const void* name);
-extern void __thiscall ext_00870E40(void* self, uint32_t arg1);
+extern bool __thiscall ext_00870F40(void* self, const char* str); // StreamReader::matchString
+extern uint8_t __thiscall ext_00870E90(void* self); // readNextChar
+extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len); // assignTrimmedSubstring
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_0063E7F0(void* self, uint32_t arg0, const void* name); // Derived::Derived(uint32_t, const std::string&)
+extern void __thiscall ext_00870E40(void* self, uint32_t arg1); // throwFieldException
 
 extern uint32_t mem_00924FE8;
 extern uint32_t mem_00924FF4;
@@ -1134,13 +1134,13 @@ namespace lift_00871330 {
 // @field StreamReader +0x10 uint32_t field_0x10
 // @field StreamReader +0x14 uint32_t field_0x14
 
-extern bool __thiscall ext_00870F40(void* self, const char* str);
-extern uint8_t __thiscall ext_00870E90(void* self);
-extern bool __thiscall ext_00871090(void* self, uint8_t expected);
-extern void __thiscall ext_00870E40(void* self, uint32_t arg1);
-extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len);
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_0063E460(void* self, uint32_t arg0, const void* name);
+extern bool __thiscall ext_00870F40(void* self, const char* str); // StreamReader::matchString
+extern uint8_t __thiscall ext_00870E90(void* self); // readNextChar
+extern bool __thiscall ext_00871090(void* self, uint8_t expected); // TextCursor::ReadCharOrStepBack_00871090
+extern void __thiscall ext_00870E40(void* self, uint32_t arg1); // throwFieldException
+extern void __thiscall ext_0063E050(void* self, void* dst_str, uint32_t tail_len); // assignTrimmedSubstring
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_0063E460(void* self, uint32_t arg0, const void* name); // Unknown(uint32_t, const std::string&) (derived ctor)
 
 extern uint32_t mem_00924FE8; // IAT slot: MSVCP80 basic_string ctor
 extern uint32_t mem_00924FF4; // IAT slot: MSVCP80 basic_string dtor
@@ -1201,12 +1201,12 @@ namespace lift_00871D20 {
 // @class TextCursor
 // @summary Matches '&', reads a name into a temporary string, expects ';', builds a node from the name, and returns it; throws via ext_00870E40 on malformed input.
 
-extern bool __thiscall ext_00871090(void* self, uint8_t expected);
-extern bool __thiscall ext_00871130(void* self, void* dst_str);
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_00640040(void* self, void* arg1, void* arg2);
-extern bool __thiscall ext_0063FEE0(void* self);
-extern void __thiscall ext_00870E40(void* self, uint32_t arg1);
+extern bool __thiscall ext_00871090(void* self, uint8_t expected); // TextCursor::ReadCharOrStepBack_00871090
+extern bool __thiscall ext_00871130(void* self, void* dst_str); // TextCursor::ReadName
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_00640040(void* self, void* arg1, void* arg2); // descriptiveName_00640040
+extern bool __thiscall ext_0063FEE0(void* self); // lookupEntityFlag
+extern void __thiscall ext_00870E40(void* self, uint32_t arg1); // throwFieldException
 
 extern uint32_t mem_00924FE8; // IAT slot: MSVCP80 basic_string ctor
 extern uint32_t mem_00924FF4; // IAT slot: MSVCP80 basic_string dtor
@@ -1244,13 +1244,13 @@ extern void* __cdecl fn_00871D20(void* self) {
 // [0x00871E20] sub_00871E20 (121 bytes)
 namespace lift_00871E20 {
 // Known callee 0x00871090: TextCursor::ReadCharOrStepBack_00871090 (Reads one character; returns true if it equals the expected byte, otherwise steps the cursor back one line and returns false.)
-extern bool ext_00871090(void* self, uint8_t expected);
+extern bool ext_00871090(void* self, uint8_t expected); // TextCursor::ReadCharOrStepBack_00871090
 // Known callee 0x00870EF0: TextCursor::StepBackOneLine_00870EF0 (Steps a backward text cursor to the start of the previous line (LF or CRLF terminated), tracking a line counter; resets to buffer start and line state when the start is reached.)
-extern void ext_00870EF0();
+extern void ext_00870EF0(); // TextCursor::StepBackOneLine_00870EF0
 // Known callee 0x00871760: ParseXmlCharRef (Parses an XML numeric character reference (decimal or hex) from a StreamReader and allocates a token/node object for it.)
-extern void* ext_00871760(void* reader, uint32_t arg2);
+extern void* ext_00871760(void* reader, uint32_t arg2); // ParseXmlCharRef
 // Known callee 0x00871D20: TextCursor::readEntityRef_00871D20 (Matches '&', reads a name into a temporary string, expects ';', builds a node from the name, and returns it; throws via ext_00870E40 on malformed input.)
-extern void* ext_00871D20(void* self, uint32_t arg2);
+extern void* ext_00871D20(void* self, uint32_t arg2); // TextCursor::readEntityRef_00871D20
 
 // @name TextCursor::readCharRefOrEntity_00871E20
 // @class TextCursor
@@ -1293,21 +1293,21 @@ void fn_00871EA0(void* self, uint32_t arg1) {
 // [0x00871A70] sub_00871A70 (341 bytes)
 namespace lift_00871A70 {
 // Known callee 0x00870F40: StreamReader::matchString (Matches a null-terminated string against the stream, restoring state on mismatch.)
-extern bool ext_00870F40(void* self, const char* str);
+extern bool ext_00870F40(void* self, const char* str); // StreamReader::matchString
 // Known callee 0x00871450: Unknown::checkXmlTagAndThrow (cdecl; returns 0 on failure, 1 on success)
-extern uint8_t ext_00871450(void* self, void* obj);
+extern uint8_t ext_00871450(void* self, void* obj); // checkXmlTagAndThrow
 // Known callee 0x00870E40: sub_00870E40 (Builds a 0x14-byte exception object and throws it.)
-extern void ext_00870E40(void* self, uint32_t arg1);
+extern void ext_00870E40(void* self, uint32_t arg1); // throwFieldException
 // Known callee 0x008710B0: skips blank lines backward; return value unused by this function.
-extern uint8_t ext_008710B0(void* self);
+extern uint8_t ext_008710B0(void* self); // TextCursor::SkipBlankLinesBack_008710B0
 // Known callee 0x00870E90: reads one character from the stream.
-extern uint8_t ext_00870E90(void* self);
+extern uint8_t ext_00870E90(void* self); // readNextChar
 // Known callee 0x0063E050: sub_0063E050 (Extracts a substring from a buffer range (minus trailing length) into the destination std::string)
-extern void ext_0063E050(void* self, void* dst_str, uint32_t tail_len);
+extern void ext_0063E050(void* self, void* dst_str, uint32_t tail_len); // assignTrimmedSubstring
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; cdecl allocator)
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x0063E610: Unknown::Unknown(uint32_t, const std::string&, const std::string&)
-extern void* ext_0063E610(void* self, uint32_t arg0, const void* arg1, const void* arg2);
+extern void* ext_0063E610(void* self, uint32_t arg0, const void* arg1, const void* arg2); // Unknown(uint32_t, const std::string&, const std::string&)
 
 // .rdata string literals
 extern const char mem_0097CD38[];   // "<?"
@@ -1382,10 +1382,10 @@ void* fn_00871A70(void* self, uint32_t arg1) {
 
 // [0x00871C50]
 namespace lift_00871C50 {
-extern void* __cdecl ext_00871330(void* self, uint32_t arg1);
-extern void* __cdecl ext_00871A70(void* self, uint32_t arg1);
-extern void __thiscall ext_00640240(void* self, void* node);
-extern bool __thiscall ext_008710B0(void* self);
+extern void* __cdecl ext_00871330(void* self, uint32_t arg1); // StreamReader::parseMarkupBlock_00871330
+extern void* __cdecl ext_00871A70(void* self, uint32_t arg1); // StreamReader::readProcessingInstruction
+extern void __thiscall ext_00640240(void* self, void* node); // appendItemAndCheckFlag
+extern bool __thiscall ext_008710B0(void* self); // TextCursor::SkipBlankLinesBack_008710B0
 
 // @name StreamReader::parseBlockNode_00871C50
 // @class StreamReader
@@ -1412,7 +1412,7 @@ bool __thiscall fn_00871C50(void* self, uint32_t arg1) {
 // [0x00871D00] sub_00871D00 (25 bytes)
 namespace lift_00871D00 {
 // Known callee 0x00871C50: StreamReader::parseBlockNode_00871C50 (Tries a markup block, then a processing instruction; a found node is handed to ext_00640240, otherwise skips blank lines backward in the cursor.)
-extern bool __thiscall ext_00871C50(void* self, uint32_t arg1);
+extern bool __thiscall ext_00871C50(void* self, uint32_t arg1); // StreamReader::parseBlockNode_00871C50
 
 // @name StreamReader::skipNodesUntilFalse_00871D00
 // @class StreamReader
@@ -1426,9 +1426,9 @@ void fn_00871D00(void* self, uint32_t arg1) {
 // [0x00871E00] sub_00871E00 (27 bytes)
 namespace lift_00871E00 {
 // Known callee 0x00871BD0: TextCursor::readXmlDeclarationBackward_00871BD0 (thiscall: self in ECX, one stack argument)
-extern void __thiscall ext_00871BD0(void* self, void* cursor);
+extern void __thiscall ext_00871BD0(void* self, void* cursor); // TextCursor::readXmlDeclarationBackward_00871BD0
 // Known callee 0x00871D00: StreamReader::skipNodesUntilFalse_00871D00 (thiscall: self in ECX, one stack argument)
-extern void __thiscall ext_00871D00(void* self, uint32_t arg1);
+extern void __thiscall ext_00871D00(void* self, uint32_t arg1); // StreamReader::skipNodesUntilFalse_00871D00
 
 // @name StreamReader::readXmlDeclarationThenSkipNodes_00871E00
 // @class StreamReader
@@ -1451,8 +1451,8 @@ namespace lift_008707F0 {
 // @field Node +0xe8 uint32_t field_0xe8
 // @field Node +0xec uint32_t field_0xec
 
-extern void* __thiscall ext_005881D0(void* self, const void* src);
-extern void* __thiscall ext_0065F280(void* self, const void* other);
+extern void* __thiscall ext_005881D0(void* self, const void* src); // Node::assignFrom
+extern void* __thiscall ext_0065F280(void* self, const void* other); // CriticalSectionLock::adjustThisAndCall
 extern uintptr_t mem_00924FDC;
 
 void* __thiscall fn_008707F0(void* self, const void* other) {
@@ -1565,12 +1565,12 @@ namespace lift_00872200 {
 // @field TextCursor +0x1C uint32_t field_0x1C
 // @field XmlAttribute +0x38 uint32_t field_0x38
 
-extern bool __thiscall ext_00871130(void* self, void* dst_str);
-extern bool __thiscall ext_008710F0(void* self);
-extern void __thiscall ext_00870E40(void* self, uint32_t arg1);
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_0063F600(void* self, void* arg1, void* arg2);
-extern uint8_t __thiscall ext_00871F00(void* self, void* cursor);
+extern bool __thiscall ext_00871130(void* self, void* dst_str); // TextCursor::ReadName
+extern bool __thiscall ext_008710F0(void* self); // TextCursor::ConsumeEqualsOrRewind_008710F0
+extern void __thiscall ext_00870E40(void* self, uint32_t arg1); // throwFieldException
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_0063F600(void* self, void* arg1, void* arg2); // XmlAttribute::descriptiveName
+extern uint8_t __thiscall ext_00871F00(void* self, void* cursor); // XmlNode::parseQuotedAttributeValue_00871F00
 
 extern uint32_t mem_00924FE8;
 extern uint32_t mem_00924FF4;
@@ -1629,16 +1629,16 @@ namespace lift_008722F0 {
 
 
 extern void ext_008C2144(void);
-extern bool __thiscall ext_00871090(void* self, uint8_t expected);
-extern bool __thiscall ext_00871130(void* self, void* dst_str);
-extern void __thiscall ext_00870E40(void* self, uint32_t arg1);
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_0063F960(void* self, uint32_t arg0, const void* name);
-extern bool __thiscall ext_008710B0(void* self);
-extern void* __cdecl ext_00872200(void* cursor, void* parent);
-extern void __thiscall ext_008716C0(void* self, void* arg);
-extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
-extern uint8_t __thiscall ext_00870E90(void* self);
+extern bool __thiscall ext_00871090(void* self, uint8_t expected); // TextCursor::ReadCharOrStepBack_00871090
+extern bool __thiscall ext_00871130(void* self, void* dst_str); // TextCursor::ReadName
+extern void __thiscall ext_00870E40(void* self, uint32_t arg1); // throwFieldException
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_0063F960(void* self, uint32_t arg0, const void* name); // TextCursor::derivedCtorWrap_0063F960
+extern bool __thiscall ext_008710B0(void* self); // TextCursor::SkipBlankLinesBack_008710B0
+extern void* __cdecl ext_00872200(void* cursor, void* parent); // XmlAttribute::parseAttribute_00872200
+extern void __thiscall ext_008716C0(void* self, void* arg); // TextCursor::checkNameAndSetFlag4C
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
+extern uint8_t __thiscall ext_00870E90(void* self); // readNextChar
 
 extern uint32_t mem_00924FE8;
 extern uint32_t mem_00924FF4;
@@ -1721,9 +1721,9 @@ namespace lift_00870350 {
 // @field Unknown +0x04 void* field_0x04
 
 
-extern uint32_t __thiscall ext_0049E2F0(void* self, uint32_t target_str);
-extern uint32_t* __thiscall ext_00685900(void* this_ptr, uint32_t* out, uint32_t arg1, uint32_t arg2);
-extern void __cdecl ext_00671F30(uint32_t* out);
+extern uint32_t __thiscall ext_0049E2F0(void* self, uint32_t target_str); // findByName
+extern uint32_t* __thiscall ext_00685900(void* this_ptr, uint32_t* out, uint32_t arg1, uint32_t arg2); // resolveRefCountedPair
+extern void __cdecl ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 uint32_t* __thiscall sub_00870350(void* this_ptr, uint32_t* out, uint32_t target_str) {
     uint32_t found = ext_0049E2F0(reinterpret_cast<uint8_t*>(this_ptr) + 4, target_str);
@@ -1743,17 +1743,17 @@ namespace lift_00870040 {
 
 extern uint32_t mem_00AC4AF0[];
 
-extern int __cdecl ext_00857440(void* a1, uint32_t a2, uint32_t a3);
-extern void __cdecl ext_00869E50(uint32_t* out, uint32_t count, const uint8_t* src, int32_t len);
-extern uint32_t __cdecl ext_00869F90(uint32_t* dst, const uint32_t* src1, const uint32_t* src2, uint32_t count);
-extern void __cdecl ext_00869F30(uint32_t* dst, uint32_t count);
-extern uint32_t __cdecl ext_0086AF80(uint32_t* dst, const uint32_t* a, const uint32_t* b, uint32_t count);
-extern void __cdecl ext_0086A800(uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len);
-extern int32_t __cdecl ext_0086AEB0(const uint32_t* a, const uint32_t* b, uint32_t count);
-extern void __cdecl ext_0086AF30(uint32_t* dst, const uint32_t* src, uint32_t count);
-extern uint32_t __cdecl ext_0086AF00(const uint32_t* data, uint32_t count);
-extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
-extern void __cdecl ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n);
+extern int __cdecl ext_00857440(void* a1, uint32_t a2, uint32_t a3); // dispatchViaGlobalSlot18
+extern void __cdecl ext_00869E50(uint32_t* out, uint32_t count, const uint8_t* src, int32_t len); // PackBytesDescendingToDwords
+extern uint32_t __cdecl ext_00869F90(uint32_t* dst, const uint32_t* src1, const uint32_t* src2, uint32_t count); // subtractWithBorrow
+extern void __cdecl ext_00869F30(uint32_t* dst, uint32_t count); // ZeroDwordRange
+extern uint32_t __cdecl ext_0086AF80(uint32_t* dst, const uint32_t* a, const uint32_t* b, uint32_t count); // AddDwordArrayWithCarry
+extern void __cdecl ext_0086A800(uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len); // big_uint_mod
+extern int32_t __cdecl ext_0086AEB0(const uint32_t* a, const uint32_t* b, uint32_t count); // CompareDwordArraysReverse
+extern void __cdecl ext_0086AF30(uint32_t* dst, const uint32_t* src, uint32_t count); // copyDwords
+extern uint32_t __cdecl ext_0086AF00(const uint32_t* data, uint32_t count); // AllDwordsZero
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count); // fillBytes
+extern void __cdecl ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n); // big_uint_powmod
 
 int __cdecl fn_00870040(
     uint32_t* out,
@@ -1861,8 +1861,8 @@ namespace lift_00872490 {
 // @summary Parses an XML element by reading its opening tag and, if not self-closing, its body.
 
 extern void __cdecl ext_0088D648();
-extern void* __cdecl ext_008722F0(void* cursor, uint8_t* out_self_closing, uint32_t parent);
-extern void __thiscall ext_00872070(void* self, void* cursor);
+extern void* __cdecl ext_008722F0(void* cursor, uint8_t* out_self_closing, uint32_t parent); // TextCursor::readOpenTag_008722F0
+extern void __thiscall ext_00872070(void* self, void* cursor); // XmlNode::parseContent
 
 void* __cdecl fn_00872490(void* cursor, uint32_t parent) {
     (void)&ext_0088D648;
@@ -1886,13 +1886,13 @@ namespace lift_00872650 {
 // @field XmlNode +0x38 uint32_t node_id
 
 
-extern void* ext_006A5C62(size_t size);
-extern uintptr_t ext_0063F6B0(void* self);
-extern void ext_00871E00(void* self, void* reader);
-extern void ext_008725F0(void* self, void* reader);
-extern void ext_00871D00(void* self, void* reader);
-extern bool ext_00870E90(void* reader);
-extern void ext_00870E40(void* reader, uint32_t err_code);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern uintptr_t ext_0063F6B0(void* self); // AdvXMLParser::Document::ctor_0063F6B0
+extern void ext_00871E00(void* self, void* reader); // StreamReader::readXmlDeclarationThenSkipNodes_00871E00
+extern void ext_008725F0(void* self, void* reader); // parseOrThrow_008725F0
+extern void ext_00871D00(void* self, void* reader); // StreamReader::skipNodesUntilFalse_00871D00
+extern bool ext_00870E90(void* reader); // readNextChar
+extern void ext_00870E40(void* reader, uint32_t err_code); // throwFieldException
 
 uintptr_t fn_00872650(void* reader) {
     void* raw = ext_006A5C62(0x7c);
@@ -1924,13 +1924,13 @@ namespace lift_00872510 {
 // @class XmlNode
 // @summary Parses a closing tag (returning true) or a child markup/comment/PI/element node (attaching it and returning false), or throws 0xE on failure.
 
-extern uint8_t __thiscall ext_008715E0(void* self, void* cursor);
-extern void* __cdecl ext_00871330(void* cursor, void* parent);
-extern void __thiscall ext_00640240(void* self, void* child);
-extern void* __cdecl ext_008714E0(void* cursor, void* parent);
-extern void* __cdecl ext_00871A70(void* cursor, void* parent);
-extern void* __cdecl ext_00872490(void* cursor, void* parent);
-extern void __thiscall ext_00870E40(void* cursor, uint32_t code);
+extern uint8_t __thiscall ext_008715E0(void* self, void* cursor); // TextCursor::ParseClosingTag_008715E0
+extern void* __cdecl ext_00871330(void* cursor, void* parent); // StreamReader::parseMarkupBlock_00871330
+extern void __thiscall ext_00640240(void* self, void* child); // appendItemAndCheckFlag
+extern void* __cdecl ext_008714E0(void* cursor, void* parent); // StreamReader::parseComment
+extern void* __cdecl ext_00871A70(void* cursor, void* parent); // StreamReader::readProcessingInstruction
+extern void* __cdecl ext_00872490(void* cursor, void* parent); // parseElement
+extern void __thiscall ext_00870E40(void* cursor, uint32_t code); // throwFieldException
 
 bool __thiscall fn_00872510(void* self, void* cursor) {
     if (ext_008715E0(self, cursor)) {

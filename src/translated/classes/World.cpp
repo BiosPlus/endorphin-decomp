@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/World.cpp
 #include "lift_compat.h"
+#include "World.h"
 #include <cstdint>
 #include <new>
 #include <string>
@@ -10,7 +11,7 @@ namespace lift_0059C7E0 {
 // @class World
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
 
-extern void ext_0059C770(void* arg);
+extern void ext_0059C770(void* arg); // setStage_0059C770
 
 void fn_0059C7E0() {
     ext_0059C770(reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
@@ -20,7 +21,7 @@ void fn_0059C7E0() {
 // [0x00594650] World::vfunc_1 (111 bytes)
 namespace lift_00594650 {
 // Callee 0x00586140: sub_00586140 (thiscall: self in ECX, one stack argument).
-extern void* ext_00586140(void* self, void* arg);
+extern void* ext_00586140(void* self, void* arg); // call_thunk_MSVCR80___RTDynamicCast
 // Metadata-only references (not called by these bytes; address taken only, no runtime effect).
 // Global string literal pointer loaded from 0x00A9EFF8 (value is 0x00986C98).
 extern void* mem_00A9EFF8;
@@ -69,9 +70,9 @@ void* fn_00594650(void* self, void* arg) {
 
 // [0x0059AA30] World::vfunc_6
 namespace lift_0059AA30 {
-extern void __thiscall ext_0040ECB0(void* self, const void* value);
-extern void __thiscall ext_00479C80(void* self, void* first, void* last, void* dest, void* p4, void* p5, void* p6);
-extern void (*mem_00925134)();
+extern void __thiscall ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
+extern void __thiscall ext_00479C80(void* self, void* first, void* last, void* dest, void* p4, void* p5, void* p6); // StringVector::insertRange
+extern void (*mem_00925134)(); // "P{b"
 extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
 extern void (__thiscall* mem_00924FF4)(void* self);
 extern const char* mem_00A9EFF8;
@@ -111,17 +112,17 @@ namespace lift_0059AAF0 {
 // @field World +0x280 void* field_0x280
 
 // Known callee 0x0065F550: AnimatableTransform::vfunc_7 (thiscall, one stack arg).
-extern void ext_0065F550(void* self, void* dst);
+extern void ext_0065F550(void* self, void* dst); // AnimatableTransform::vfunc_7
 // Known callee 0x0059A2D0: identical-shape clone of StringVector::insertRange (ecx + 7 stack args).
 extern void ext_0059A2D0(void* self, void* a1, uint32_t a2, void* a3, uint32_t a4,
                          void* a5, void* a6, void* a7);
 // MSVCR80!_invalid_parameter_noinfo (IAT slot)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 void fn_0059AAF0(void* self, void* arg) {
     ext_0065F550(self, arg);
 
-    void* ebp = lift_field<void*>(self, 0x280);        // this->+0x280
+    void* ebp = lift_field<void*>(self, lifted_layout::World_Fields::kOffset_list_0x280_sentinel);        // this->+0x280
     void* edi = static_cast<char*>(self) + 0x27c;      // this + 0x27c (address only)
     uint32_t a = lift_field<uint32_t>(arg, 0x04);      // arg->+0x04
     uint32_t b = lift_field<uint32_t>(arg, 0x08);      // arg->+0x08
@@ -137,9 +138,9 @@ void fn_0059AAF0(void* self, void* arg) {
 
 // [0x0059AFC0] World::vfunc_21 (165 bytes)
 namespace lift_0059AFC0 {
-extern uint32_t ext_0063F530(void* self, uint32_t value, uint32_t flags, uint32_t flag2);
-extern void ext_0059AB50(void* self, uint32_t status);
-extern uint32_t ext_0059AE40(void* self, uint32_t status, uint32_t param);
+extern uint32_t ext_0063F530(void* self, uint32_t value, uint32_t flags, uint32_t flag2); // findNamedEntryValue_0063F530
+extern void ext_0059AB50(void* self, uint32_t status); // collectMatchingChildren_0059AB50
+extern uint32_t ext_0059AE40(void* self, uint32_t status, uint32_t param); // World::resetAndCollectNamedRecords_0059AE40
 
 extern uint32_t mem_00A9F26C;
 extern uint32_t mem_00AA2390;

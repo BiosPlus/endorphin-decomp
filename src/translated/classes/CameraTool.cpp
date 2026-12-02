@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CameraTool.cpp
 #include "lift_compat.h"
+#include "CameraTool.h"
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
@@ -83,7 +84,7 @@ void __thiscall CameraTool_vfunc_33(CameraTool* self) {
 
 // [0x00543D70]
 namespace lift_00543D70 {
-extern void ext_00543C00(void* self);
+extern void ext_00543C00(void* self); // CameraTool::updateVec4FromChild_00543C00
 extern uint32_t mem_00925424; // glIsEnabled
 extern uint32_t mem_00925438; // glDisable
 extern uint32_t mem_00925414; // glPushMatrix
@@ -135,10 +136,10 @@ extern void __attribute__((thiscall)) fn_00543D70(uint8_t* self, int msg, int ar
 
 // [0x00543C60] CameraTool::vfunc_2 (269 bytes)
 namespace lift_00543C60 {
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a, uint32_t b);
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
-extern void ext_0046C0A0(float* out, const uint32_t* slot);
-extern void ext_00427640(uint8_t* out, const uint32_t* slot);
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
+extern void ext_0046C0A0(float* out, const uint32_t* slot); // parseFloatFromString
+extern void ext_00427640(uint8_t* out, const uint32_t* slot); // checkStringEqualsConst
 
 extern const uint32_t mem_00A9F0E0;
 extern const uint32_t mem_00A9FAF0;
@@ -216,7 +217,7 @@ namespace lift_00543930 {
     void __thiscall ext_00541940(void* self, float scale);
     void __thiscall ext_005419F0(void* self, float arg1, float arg2);
     void __thiscall ext_005417E0(void* self, float scale);
-    extern double mem_00956228;
+    extern double mem_00956228; // -0.1000000015
 
 uint32_t __thiscall fn_00543930(void* self, const int32_t* prevPos, const int32_t* currPos, uint32_t flags) {
     bool doOrbit = false;
@@ -268,16 +269,16 @@ uint32_t __thiscall fn_00543930(void* self, const int32_t* prevPos, const int32_
     int32_t dy = currPos[1] - prevPos[1];
 
     if (doOrbit) {
-        void* target = lift_field<void*>(self, 0x84);
+        void* target = lift_field<void*>(self, lifted_layout::CameraTool_Fields::kOffset_child_0x04);
         float scale = lift_field<float>(self, 0xb4);
         ext_00541890(target, static_cast<float>(dx) * scale);
         ext_00541940(target, static_cast<float>(dy) * scale);
     } else if (doPan) {
-        void* target = lift_field<void*>(self, 0x84);
+        void* target = lift_field<void*>(self, lifted_layout::CameraTool_Fields::kOffset_child_0x04);
         float scale = lift_field<float>(self, 0xb8);
         ext_005419F0(target, static_cast<float>(dx) * scale, static_cast<float>(dy) * scale);
     } else if (doZoom) {
-        void* target = lift_field<void*>(self, 0x84);
+        void* target = lift_field<void*>(self, lifted_layout::CameraTool_Fields::kOffset_child_0x04);
         float scale = lift_field<float>(self, 0xbc);
         int32_t abs_dy = std::abs(dy);
         int32_t abs_dx = std::abs(dx);

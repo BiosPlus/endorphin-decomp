@@ -4,13 +4,13 @@
 // [0x006A0D80] ExprParser::Operators::ResolveSymbol::vfunc_3 (158 bytes)
 namespace lift_006A0D80 {
 // Known callee 0x0067F960: GlobalArrayGetLastElement (Returns the last DWORD of the global range [mem_00B5A120, mem_00B5A124); returns 0 when the range is empty or unset, and calls the CRT invalid-parameter handler on out-of-range access.)
-extern uint32_t ext_0067F960();
+extern uint32_t ext_0067F960(); // GlobalArrayGetLastElement
 // Callee 0x00660A50: sub_00660A50 (returns the lookup object pointer in eax; its first DWORD is a vtable pointer).
-extern void* ext_00660A50();
+extern void* ext_00660A50(); // getSymbolResolver
 // Known callee 0x0041CEB0: UnknownClass::forwardToSubobjectSlot4 (Calls vtable slot 4 of the subobject at +0x04 with (arg1, self, 0, 0), then returns arg1.)
-extern uint32_t ext_0041CEB0(void* self, uint32_t arg1);
+extern uint32_t ext_0041CEB0(void* self, uint32_t arg1); // forwardToSubobjectSlot4
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // IAT slot for the std::string destructor (MSVCP80 ??1basic_string). Holds the resolved function address at runtime.
 extern void* mem_00924FF4;
 

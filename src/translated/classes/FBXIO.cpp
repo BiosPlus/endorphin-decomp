@@ -1,11 +1,12 @@
 // Translated C++20 unit: src/translated/classes/FBXIO.cpp
 #include "lift_compat.h"
+#include "FBXIO.h"
 
-extern "C" int ext_00640390(int self_arg, int a1, int a2);
-extern "C" void ext_00553720(void* self, int a1);
+extern "C" int ext_00640390(int self_arg, int a1, int a2); // lookupOrCreateNamedEntry_00640390
+extern "C" void ext_00553720(void* self, int a1); // NMFileIO::vfunc_3
 extern "C" int mem_00A9EED4;
-extern "C" void __thiscall ext_0047B170(void* self, const float* value);
-extern "C" int32_t __thiscall ext_0041CD60(void* self);
+extern "C" void __thiscall ext_0047B170(void* self, const float* value); // FloatVector::push_back_float
+extern "C" int32_t __thiscall ext_0041CD60(void* self); // vfunc_9
 extern "C" const float mem_00944238; // 120.0f
 extern "C" const float mem_0094423C; // 60.0f
 extern "C" const float mem_009563EC; // 50.0f
@@ -15,31 +16,31 @@ extern "C" const float mem_00958948; // 25.0f
 extern "C" const float mem_00958944; // 24.0f
 extern "C" const float mem_00993838; // 0.0f
 
-extern "C" void __thiscall ext_00406940(void* self, void* vec);
-extern "C" void __thiscall ext_0040ECB0(void* vec, void* str);
-extern "C" void __thiscall ext_0055F3D0(void* self, void* subobj, int32_t arg);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
-extern "C" int32_t __fastcall ext_006BC370(void* self);
-extern "C" void* __fastcall ext_006D3DF0(void* self);
-extern "C" int32_t __fastcall ext_006D5C30(void* self);
-extern "C" const char* __fastcall ext_006D5C40(void* self);
-extern "C" uint8_t __thiscall ext_006D5FD0(void* self, void* arg0, int32_t arg1);
-extern "C" void __thiscall ext_006D6AD0(void* self, const char* str);
-extern "C" void __thiscall ext_006D6B10(void* self, void* arg0, void* arg1, void* arg2);
+extern "C" void __thiscall ext_00406940(void* self, void* vec); // StringVector::assign_00406940
+extern "C" void __thiscall ext_0040ECB0(void* vec, void* str); // PushBackString_0040ECB0
+extern "C" void __thiscall ext_0055F3D0(void* self, void* subobj, int32_t arg); // buildNodeHierarchyFromVirtualCode
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern "C" int32_t __fastcall ext_006BC370(void* self); // forwardMember_0x4
+extern "C" void* __fastcall ext_006D3DF0(void* self); // FBXIO::virtGetAndAppend_006D3DF0
+extern "C" int32_t __fastcall ext_006D5C30(void* self); // thisAdjustor_0x4
+extern "C" const char* __fastcall ext_006D5C40(void* self); // thisAdjustor_0x4
+extern "C" uint8_t __thiscall ext_006D5FD0(void* self, void* arg0, int32_t arg1); // FBXIO::ensureFcKindAndDispatch_006D5FD0
+extern "C" void __thiscall ext_006D6AD0(void* self, const char* str); // FBXIO::ForwardSubObjectAt0x168
+extern "C" void __thiscall ext_006D6B10(void* self, void* arg0, void* arg1, void* arg2); // FBXIO::getFormatVersion
 
-extern "C" void* __cdecl ext_00663B30(void* dst_str, const char* src);
-extern "C" void __thiscall ext_00662120(void* self);
-extern "C" void __thiscall ext_0055E490(void* self, void* out0, void* out1, const char* path);
-extern "C" void __thiscall ext_0055F2C0(void* self, const void* path_str);
-extern "C" void __thiscall ext_006D2130(void* self, int32_t arg0, int32_t arg1);
-extern "C" void __thiscall ext_006BC970(void* self, void* out_vec);
-extern "C" int32_t __fastcall ext_006E7460(void* self);
-extern "C" void __thiscall ext_006BC800(void* self, int32_t arg0);
-extern "C" uint8_t __thiscall ext_00562A80(void* self);
-extern "C" void __thiscall ext_0055E180(void* self, void* arg);
-extern "C" void __thiscall ext_00403560(void* self, const void* msg_str);
-extern "C" void __stdcall ext_006A6DD2(void* exception_obj, const void* throw_info);
-extern "C" void __thiscall ext_006D2160(void* self);
+extern "C" void* __cdecl ext_00663B30(void* dst_str, const char* src); // getFileStem
+extern "C" void __thiscall ext_00662120(void* self); // ConfigureAndDispatchFromSource
+extern "C" void __thiscall ext_0055E490(void* self, void* out0, void* out1, const char* path); // Resolver::acquireObjectAndResult
+extern "C" void __thiscall ext_0055F2C0(void* self, const void* path_str); // FBXIO::checkStringAgainstTable_0055F2C0
+extern "C" void __thiscall ext_006D2130(void* self, int32_t arg0, int32_t arg1); // InitClampedMin1
+extern "C" void __thiscall ext_006BC970(void* self, void* out_vec); // collectUniqueEntries_006BC970
+extern "C" int32_t __fastcall ext_006E7460(void* self); // getField_0x0
+extern "C" void __thiscall ext_006BC800(void* self, int32_t arg0); // assignIfAllChildrenPass_006BC800
+extern "C" uint8_t __thiscall ext_00562A80(void* self); // FBXIO::rebuildAndSyncSubtree_00562A80
+extern "C" void __thiscall ext_0055E180(void* self, void* arg); // ForwardVirtualSlot0WithOne
+extern "C" void __thiscall ext_00403560(void* self, const void* msg_str); // StringExceptionWithMember::ctor
+extern "C" void __stdcall ext_006A6DD2(void* exception_obj, const void* throw_info); // thunk_MSVCR80__CxxThrowException
+extern "C" void __thiscall ext_006D2160(void* self); // thunk_ResetAndFreeBuffer156
 
 extern "C" void* mem_00924FE4;
 extern "C" void* mem_00924FF4;
@@ -208,16 +209,16 @@ void __thiscall fn_00562F80(void* self, const void* filename_str) {
 
     const auto* filename = static_cast<const MsvcString*>(filename_str);
 
-    if (void* status_cb = lift_field<void*>(self, 0x424); status_cb != nullptr) {
+    if (void* status_cb = lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_progressCallback); status_cb != nullptr) {
         MsvcString status_msg{};
-        str_ctor_cstr(&status_msg, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009589D4u)));
+        str_ctor_cstr(&status_msg, "Importing FBX file...");
         void** vtable = *reinterpret_cast<void***>(status_cb);
         reinterpret_cast<VFuncStrPtrFn>(vtable[3])(status_cb, &status_msg);
         str_dtor(&status_msg);
     }
 
     {
-        void* obj_414_sub = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x414)) + 4;
+        void* obj_414_sub = reinterpret_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_characterObj)) + 4;
         void** vtable = *reinterpret_cast<void***>(obj_414_sub);
         reinterpret_cast<VFuncVoidFn>(vtable[0x84 / 4])(obj_414_sub);
     }
@@ -237,23 +238,23 @@ void __thiscall fn_00562F80(void* self, const void* filename_str) {
     str_dtor(&tmp_str);
 
     {
-        void* obj_414_sub = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x414)) + 4;
+        void* obj_414_sub = reinterpret_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_characterObj)) + 4;
         void** vtable = *reinterpret_cast<void***>(obj_414_sub);
         reinterpret_cast<VFuncStrPtrFn>(vtable[0x5C / 4])(obj_414_sub, &str_b392cc);
     }
 
     {
-        void* obj_414_sub = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x414)) + 4;
+        void* obj_414_sub = reinterpret_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_characterObj)) + 4;
         void** vtable = *reinterpret_cast<void***>(obj_414_sub);
         reinterpret_cast<VFuncStrPtrFn>(vtable[0x60 / 4])(obj_414_sub, &combined_str);
     }
 
     mem_00B37F40 += 1;
 
-    ext_00662120(lift_field<void*>(self, 0x420));
+    ext_00662120(lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_timelineCursor));
 
-    void** field_46c_ptr = &lift_field<void*>(self, 0x46C);
-    void** field_470_ptr = &lift_field<void*>(self, 0x470);
+    void** field_46c_ptr = &lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_build);
+    void** field_470_ptr = &lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_statusTarget);
     ext_0055E490(self, field_46c_ptr, field_470_ptr, str_c_str(filename));
     ext_0055F2C0(self, filename);
 
@@ -270,7 +271,7 @@ void __thiscall fn_00562F80(void* self, const void* filename_str) {
         ext_0055E180(self, field_46c_ptr);
 
         MsvcString err_msg{};
-        str_ctor_cstr(&err_msg, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009589B8u)));
+        str_ctor_cstr(&err_msg, "Error parsing FBX Skeleton.");
 
         LocalException exc{};
         ext_00403560(&exc, &err_msg);
@@ -287,8 +288,8 @@ void __thiscall fn_00562F80(void* self, const void* filename_str) {
 
 // [0x0055DE50] FBXIO::vfunc_3 (38 bytes)
 namespace lift_0055DE50 {
-extern void* ext_00553720(void* self, void* arg);
-extern void* ext_00640390(void* self, uint32_t value, uint32_t flags);
+extern void* ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
+extern void* ext_00640390(void* self, uint32_t value, uint32_t flags); // lookupOrCreateNamedEntry_00640390
 extern uint32_t mem_00A9EED4;
 
 // @name FBXIO::vfunc_3
@@ -322,7 +323,7 @@ void __thiscall fn_00562A30(void* self, void* arg0) {
     if (!ext_0055F4E0(self)) {
         return;
     }
-    if (lift_field<uint8_t>(self, 0x214) == 0 ||
+    if (lift_field<uint8_t>(self, lifted_layout::FBXIO_Fields::kOffset_hasFilePath) == 0 ||
         !ext_006629B0(reinterpret_cast<uint8_t*>(self) + 0x1F8)) {
         ext_005605A0(self);
     }
@@ -338,9 +339,9 @@ namespace lift_005607E0 {
 // @summary Populate a float vector with standard frame rates and return the index of the first rate greater than this->field_0x174, or size - 1.
 // @field FBXIO +0x174 float field_0x174
 
-extern int __thiscall ext_0041CD60(void* self);
-extern void __thiscall ext_0047B170(void* self, const float* val);
-extern void (*mem_00925134)(void);
+extern int __thiscall ext_0041CD60(void* self); // vfunc_9
+extern void __thiscall ext_0047B170(void* self, const float* val); // FloatVector::push_back_float
+extern void (*mem_00925134)(void); // "P{b"
 extern uint32_t mem_00924FD0;
 extern uint32_t mem_00924FE0;
 extern uint32_t mem_00924FE4;
@@ -367,7 +368,7 @@ extern int __thiscall fn_005607E0(void* self, void* outRates, float unusedArg) {
         ext_0047B170(outRates, &rate);
     }
 
-    float target = lift_field<float>(self, 0x174);
+    float target = lift_field<float>(self, lifted_layout::FBXIO_Fields::kOffset_field_0x174_0x18);
     int count = ext_0041CD60(outRates);
     for (int i = 0; i < count; ++i) {
         float* begin = lift_field<float*>(outRates, 0x04);
@@ -408,15 +409,15 @@ namespace lift_00562C50 {
 // @field FBXIO +0x4C0 uint8_t[12] field_0x4c0
 
     extern void* mem_00924FF0;
-    extern double mem_00928E78;
+    extern double mem_00928E78; // 1000
     extern void* mem_00924E90;
     extern void* mem_00924FA0;
-    extern char mem_00958968[];
+    extern char mem_00958968[]; // "Error: Time Range has not been loaded properly. Defaulting to..."
     extern void* mem_00924E98;
-    extern double mem_00993828;
-    extern double mem_0092C528;
-    extern double mem_00993868;
-    extern void* mem_00925134;
+    extern double mem_00993828; // 0.5
+    extern double mem_0092C528; // 0.001000000047
+    extern double mem_00993868; // 0.001
+    extern void* mem_00925134; // "P{b"
     extern char mem_00928B5D[];
     extern void* mem_00924FD4;
 
@@ -497,11 +498,11 @@ extern void __fastcall fn_00562C50(void* self, void* /*edx*/, void* arg0) {
         frameCount = ext_006A6DE0(static_cast<double>(t0)) + 1;
     }
 
-    void* p420 = lift_field<void*>(self, 0x420);
+    void* p420 = lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_timelineCursor);
     ext_00662120(p420);
     ext_00661F70(p420, 1);
 
-    void* p424 = lift_field<void*>(self, 0x424);
+    void* p424 = lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_progressCallback);
     if (p424 != nullptr) {
         using VFunc2 = void (__thiscall*)(void*, int32_t, int32_t);
         auto vf2 = reinterpret_cast<VFunc2>((*reinterpret_cast<void***>(p424))[0x08 / 4]);
@@ -514,14 +515,14 @@ extern void __fastcall fn_00562C50(void* self, void* /*edx*/, void* arg0) {
     if (maxFrameIdx >= 0) {
         uint8_t* list4C0 = static_cast<uint8_t*>(self) + 0x4C0;
         do {
-            void* cur424 = lift_field<void*>(self, 0x424);
+            void* cur424 = lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_progressCallback);
             if (cur424 != nullptr) {
                 using VFunc1 = void (__thiscall*)(void*, int32_t);
                 auto vf1 = reinterpret_cast<VFunc1>((*reinterpret_cast<void***>(cur424))[0x04 / 4]);
                 vf1(cur424, frameIdx);
             }
 
-            ext_006DAE00(lift_field<void*>(self, 0x474), static_cast<double>(timeMs) * mem_00993868);
+            ext_006DAE00(lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_timestampPair), static_cast<double>(timeMs) * mem_00993868);
 
             auto invalid_param = reinterpret_cast<void (__cdecl*)()>(mem_00925134);
             uint32_t it = *reinterpret_cast<uint32_t*>(list4C0 + 0x04);
@@ -548,7 +549,7 @@ extern void __fastcall fn_00562C50(void* self, void* /*edx*/, void* arg0) {
             }
 
             if (frameIdx < maxFrameIdx) {
-                ext_006620E0(lift_field<void*>(self, 0x420));
+                ext_006620E0(lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_timelineCursor));
             }
             frameIdx += 1;
             timeMs += stepMs;
@@ -558,7 +559,7 @@ extern void __fastcall fn_00562C50(void* self, void* /*edx*/, void* arg0) {
     auto str_assign = reinterpret_cast<void* (__thiscall*)(void*, const char*)>(mem_00924FD4);
     str_assign(static_cast<uint8_t*>(self) + 0x40, mem_00928B5D);
     ext_0055E180(self, static_cast<void**>(p46c));
-    ext_00661A10(lift_field<void*>(self, 0x420), local_18);
+    ext_00661A10(lift_field<void*>(self, lifted_layout::FBXIO_Fields::kOffset_timelineCursor), local_18);
     ext_006D2160(vecObj);
 }
 } // namespace lift_00562C50

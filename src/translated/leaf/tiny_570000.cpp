@@ -3,8 +3,8 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" int mem_0095993C;
-extern "C" void __fastcall ext_0065C660(void* self);
+extern "C" int mem_0095993C; // "`\\W"
+extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
 // @name VSTParser::~VSTParser
 // @summary Destructor tail-call: restores vtable mem_0095993C and tail-calls base destructor sub_0065C660.
@@ -15,11 +15,11 @@ extern "C" void __fastcall fn_00574CF0(void* self) {
 
 // [0x005760E0] sub_005760E0 (18 bytes)
 namespace lift_005760E0 {
-extern int mem_0095993C;
+extern int mem_0095993C; // "`\\W"
 
 // @name VSTParser::initVtable
 // @summary Auto-lifted identical-shape clone of 0x0041C750 (sub_0041C750).
-extern int mem_0095993C;
+extern int mem_0095993C; // "`\\W"
 
 // @class VSTParser
 // @field Unknown +0x00 void* vptr
@@ -91,7 +91,7 @@ namespace lift_00571DD0 {
 // @name CSMMotionIO::resetVtablesAndTailDestruct
 // @summary Auto-lifted identical-shape clone of 0x006B6090 (Unknown::resetVtablesAndTailDestruct).
 // Known callee 0x006B5090: sub_006B5090_dtor (Destructor that resets vtables, deletes member at +0xd4, destroys member at +0x68, destroys member at +0x5c via MFC80_ord_1934, and calls base destructor MFC80_ord_760.)
-extern void ext_00558920(void* self);
+extern void ext_00558920(void* self); // ~Unknown_00558920
 extern int mem_00957BBC;
 extern int mem_00957BB0;
 
@@ -110,7 +110,7 @@ namespace lift_00573180 {
 // @name OBJIO::resetVtablesAndTailDestruct
 // @summary Auto-lifted identical-shape clone of 0x006B6090 (Unknown::resetVtablesAndTailDestruct).
 // Known callee 0x006B5090: sub_006B5090_dtor (Destructor that resets vtables, deletes member at +0xd4, destroys member at +0x68, destroys member at +0x5c via MFC80_ord_1934, and calls base destructor MFC80_ord_760.)
-extern void ext_00558920(void* self);
+extern void ext_00558920(void* self); // ~Unknown_00558920
 extern int mem_00957CB4;
 extern int mem_00957CA8;
 
@@ -129,7 +129,7 @@ namespace lift_00579890 {
 // @name VSKIO::resetVtablesAndTailDestruct
 // @summary Auto-lifted identical-shape clone of 0x006B6090 (Unknown::resetVtablesAndTailDestruct).
 // Known callee 0x006B5090: sub_006B5090_dtor (Destructor that resets vtables, deletes member at +0xd4, destroys member at +0x68, destroys member at +0x5c via MFC80_ord_1934, and calls base destructor MFC80_ord_760.)
-extern void ext_005797D0(void* self);
+extern void ext_005797D0(void* self); // ~Unknown_005797D0
 extern int mem_00957EA4;
 extern int mem_00957E98;
 

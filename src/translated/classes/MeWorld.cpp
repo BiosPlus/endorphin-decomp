@@ -17,12 +17,12 @@ namespace lift_0065BFC0 {
 // @field MeWorld +0x30 float field_0x30
 
 
-extern uint32_t __thiscall ext_0063EFE0(uint32_t self, uint32_t name);
-extern void ext_0046C0A0(float* out_val, uint32_t* in_prop);
-extern void ext_0053F5F0(int* out_val, uint32_t* in_prop);
-extern uint32_t __thiscall ext_0063F530(uint32_t self, uint32_t name, uint32_t arg2, uint32_t count);
-extern uint32_t __thiscall ext_0045DFB0(uint32_t self, uint32_t name);
-extern void __thiscall ext_0067B930(void* self, uint32_t container);
+extern uint32_t __thiscall ext_0063EFE0(uint32_t self, uint32_t name); // findItemByName
+extern void ext_0046C0A0(float* out_val, uint32_t* in_prop); // parseFloatFromString
+extern void ext_0053F5F0(int* out_val, uint32_t* in_prop); // parseIntFromStringProp
+extern uint32_t __thiscall ext_0063F530(uint32_t self, uint32_t name, uint32_t arg2, uint32_t count); // findNamedEntryValue_0063F530
+extern uint32_t __thiscall ext_0045DFB0(uint32_t self, uint32_t name); // resolveNormalizedEntryValue
+extern void __thiscall ext_0067B930(void* self, uint32_t container); // loadThreeNamedFloats
 
 extern uint32_t mem_00A9FA28;
 extern uint32_t mem_00A9F980;
@@ -30,9 +30,9 @@ extern uint32_t mem_00A9FA80;
 extern uint32_t mem_00A9FA84;
 extern uint32_t mem_00A9F7D8;
 extern uint32_t mem_00A9F7E4;
-extern float mem_0093F7B8;
+extern float mem_0093F7B8; // -1f
 extern uint32_t mem_00A9EF7C;
-extern float mem_00944240;
+extern float mem_00944240; // -9.8f
 extern uint32_t mem_00A9F3B8;
 
 static inline bool is_sentinel(uint32_t v) {

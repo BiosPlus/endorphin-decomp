@@ -4,8 +4,8 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" void __fastcall ext_004A66D0(void* self);
-extern "C" void __fastcall ext_004A6710(void* self);
+extern "C" void __fastcall ext_004A66D0(void* self); // setAndCastTarget
+extern "C" void __fastcall ext_004A6710(void* self); // dispatchAction
 
 // @name forwardMember_0x3B4
 // @summary Member forwarding thunk: loads subobject pointer at +0x3B4 and tail-calls sub_004A66D0.
@@ -90,7 +90,7 @@ void Unknown::setField60IfChanged(uint32_t value) {
 namespace lift_0048ABF0 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_0048A810(void* self);
+extern void ext_0048A810(void* self); // NMData::DesiredPoseEventData::resetEntries
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0048ABF0(void* self) {

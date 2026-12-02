@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/GWCPropInPlaceList.cpp
 #include "lift_compat.h"
+#include "GWCPropInPlaceList.h"
 
 // [0x006B70B0]
 namespace lift_006B70B0 {
@@ -42,10 +43,10 @@ int32_t __thiscall fn_006B70B0(void* self, void* pMsg) {
         uint32_t wParam = lift_field<uint32_t>(pMsg, 0x8);
         if (wParam == 0x1B || wParam == 0xD) {
             ext_006B6CF0(self, wParam == 0xD ? 1 : 0);
-            void* parent = reinterpret_cast<GetParentFn>(mem_00925650)(lift_field<void*>(self, 0x20));
+            void* parent = reinterpret_cast<GetParentFn>(mem_00925650)(lift_field<void*>(self, lifted_layout::GWCPropInPlaceList_Fields::kOffset_m_hWnd));
             void* parent_wnd = ext_006A5E00(parent);
             ext_006A60D0(parent_wnd);
-            reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, lift_field<void*>(self, 0x20), 0, 0, 1);
+            reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, lift_field<void*>(self, lifted_layout::GWCPropInPlaceList_Fields::kOffset_m_hWnd), 0, 0, 1);
             return 1;
         }
         if (lift_field<uint8_t>(self, 0x60) != 0) {

@@ -4,19 +4,19 @@
 // [0x006B2960] GWCPropertyListFeel::vfunc_5 (324 bytes)
 namespace lift_006B2960 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk to MFC80!ord_762; cdecl, byte size arg, returns block or null).
-extern void* ext_006A5C62(DWORD size);
+extern void* ext_006A5C62(DWORD size); // thunk_MFC80_ord_762
 // Known callee 0x006B69B0: ConstructWithFlags_006B69B0 (thiscall; two byte flags; returns this).
-extern void* ext_006B69B0(void* self, BYTE a, BYTE b);
+extern void* ext_006B69B0(void* self, BYTE a, BYTE b); // ConstructWithFlags_006B69B0
 // Known callee 0x006A7BF0: sub_006A7BF0 (thiscall on the sub-object at +0x0C; returns a pointer or null).
-extern void* ext_006A7BF0(void* self);
+extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
 // Known callee 0x006B6980: sub_006B6980 (this-adjustor thunk; one stack arg, callee-cleaned).
-extern void ext_006B6980(void* self, DWORD arg);
+extern void ext_006B6980(void* self, DWORD arg); // thisAdjustor_0x58_thunk_MFC80_ord_1280
 // Known callee 0x006B6F70: Unknown::refreshRowsAndSelection_006B6F70 (one stack arg, callee-cleaned).
-extern void ext_006B6F70(void* self, DWORD arg);
+extern void ext_006B6F70(void* self, DWORD arg); // GWCPropertyListFeel::refreshRowsAndSelection_006B6F70
 // Known callee 0x006A5E5A: thunk_MFC80_ord_4125 (IAT jump thunk to MFC80!ord_4125; 5 stack args, callee-cleaned).
-extern void ext_006A5E5A(DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
+extern void ext_006A5E5A(DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // thunk_MFC80_ord_4125
 // Known callee 0x006B0C10: GWCPropertyFeel::vfunc_5 (thiscall; 5 stack args, callee-cleaned).
-extern void ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
+extern void ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // GWCPropertyFeel::vfunc_5
 
 // IAT slot for USER32!SendMessageA (called via pointer in the asm).
 extern void* mem_00925694;

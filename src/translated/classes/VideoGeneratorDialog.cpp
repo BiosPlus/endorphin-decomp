@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/VideoGeneratorDialog.cpp
 #include "lift_compat.h"
+#include "VideoGeneratorDialog.h"
 
 // [0x004636E0]
 namespace lift_004636E0 {
@@ -24,17 +25,17 @@ uint32_t __thiscall fn_004636E0(uint8_t* self, uint16_t minVal, uint16_t maxVal)
 // [0x00463F90] VideoGeneratorDialog::vfunc_84 (637 bytes)
 namespace lift_00463F90 {
 // Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
-extern void* ext_00404F00(void* out_str, int32_t value);
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 // Known callee 0x0041A920: sub_0041A920 (thiscall: ecx = container, arg = pointer to a 32-bit value to append)
-extern void ext_0041A920(void* container, const void* value);
+extern void ext_0041A920(void* container, const void* value); // push_back_0041A920
 // Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.) Returns app-like pointer; +0x8 = instance handle.
-extern void* ext_006A5EDE();
+extern void* ext_006A5EDE(); // thunk_MFC80_ord_1084
 // Known callee 0x006A5FC8: thunk_MFC80_ord_4580 (IAT jump thunk forwarding to MFC80!ord_4580.)
-extern void ext_006A5FC8();
+extern void ext_006A5FC8(); // thunk_MFC80_ord_4580
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk; thiscall with ecx = object, one const char* arg.)
-extern void ext_006A5F50(void* obj, const char* text);
+extern void ext_006A5F50(void* obj, const char* text); // thunk_MFC80_ord_6067
 // Known callee 0x006A640C: thunk_MFC80_ord_3875 (IAT jump thunk; thiscall with ecx = object, four stack args.)
-extern void ext_006A640C(void* obj, int32_t a, int32_t b, int32_t c, int32_t d);
+extern void ext_006A640C(void* obj, int32_t a, int32_t b, int32_t c, int32_t d); // thunk_MFC80_ord_3875
 // Known callee 0x006A6DE0: sub_006A6DE0 (171B; stack int flag, double on FPU stack, returns int in eax.)
 extern int32_t ext_006A6DE0(int32_t flag, double value);
 
@@ -45,7 +46,7 @@ extern void* mem_00925694;
 // USER32!GetClientRect IAT slot
 extern void* mem_0092566C;
 // .rdata double constant (0.45)
-extern double mem_00939330;
+extern double mem_00939330; // 0.4499999881
 // .data dword values passed to ord_3875
 extern uint32_t mem_00A9EEE8;
 extern uint32_t mem_00A9F188;
@@ -96,10 +97,10 @@ int fn_00463F90(void* self) {
         inst, reinterpret_cast<LPCSTR>(static_cast<uintptr_t>(0xFD)));
 
     // WM_SETICON: ICON_BIG (1) then ICON_SMALL (0).
-    HWND hwnd = lift_field<HWND>(self, 0x20);
+    HWND hwnd = lift_field<HWND>(self, lifted_layout::VideoGeneratorDialog_Fields::kOffset_m_hWnd);
     (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(
         hwnd, 0x80, 1, reinterpret_cast<LPARAM>(big_icon));
-    hwnd = lift_field<HWND>(self, 0x20);
+    hwnd = lift_field<HWND>(self, lifted_layout::VideoGeneratorDialog_Fields::kOffset_m_hWnd);
     (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(
         hwnd, 0x80, 0, reinterpret_cast<LPARAM>(small_icon));
 

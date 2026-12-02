@@ -4,21 +4,21 @@
 // [0x006A2670] ExprParser::Operators::FunctionNPtr::vfunc_2 (718 bytes)
 namespace lift_006A2670 {
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // Known callee 0x004ECA40: Vector8::operator[] (Bounds-checked element access for an 8-byte-stride vector). __thiscall(self, index).
-extern uint32_t ext_004ECA40(void* self, uint32_t index);
+extern uint32_t ext_004ECA40(void* self, uint32_t index); // Vector8::operator[]
 // Known callee 0x0041CF00: Unknown::CopyFromSource_0041CF00 (Copies a (value, object) pair into self.)
-extern void* ext_0041CF00(void* self, void* src);
+extern void* ext_0041CF00(void* self, void* src); // CopyFromSource_0041CF00
 // sub_004ECB40 (247B, not lifted yet). __thiscall(self, out); result is handed on as the "other" operand of ext_0041CF50.
-extern void* ext_004ECB40(void* self, void* out);
+extern void* ext_004ECB40(void* self, void* out); // cloneAndQueryHandlePair
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy; returns self.)
-extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x00401CC0: FwdChildVfunc_78 (releases the sub-object at +0x04 through its vslot 0x78.)
-extern void ext_00401CC0(void* self);
+extern void ext_00401CC0(void* self); // FwdChildVfunc_78
 // Known callee 0x0048A120: ForEachEntryDispatchVirtual_0048A120 (Walks 8-byte entries [begin, end); dispatches vslot 0x78 on each entry's +4 object.)
-extern void ext_0048A120(uint8_t* begin, uint8_t* end);
+extern void ext_0048A120(uint8_t* begin, uint8_t* end); // ForEachEntryDispatchVirtual_0048A120
 // _invalid_parameter_noinfo IAT slot (only referenced for the abort path).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // Virtual dispatch through the vtable pointer at obj+0. slot_off is the byte offset of the slot (0x30 = vfunc 12).
 template <typename R, typename... A>

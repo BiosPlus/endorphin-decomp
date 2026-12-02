@@ -5,10 +5,10 @@
 namespace lift_00806940 {
 extern uint32_t __cdecl ext_00807150(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
                                          uint32_t a5, uint32_t a6, uint32_t a7);
-extern void __cdecl ext_0080A800(const char* fmt, ...);
+extern void __cdecl ext_0080A800(const char* fmt, ...); // logFormattedToTlsBuffer
 extern uint32_t __cdecl ext_00809A50(uint32_t a1, uint32_t a2, uint32_t* out1, uint32_t a4,
                                          uint32_t* out2, uint32_t a6);
-extern uint32_t __cdecl ext_00806AB0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern uint32_t __cdecl ext_00806AB0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // BitStreamCtx::readBytes
 extern const char mem_00AB4014[];
 extern const char mem_00AB4040[];
 extern const char mem_00AB4080[];

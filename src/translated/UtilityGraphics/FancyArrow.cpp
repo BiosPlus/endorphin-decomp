@@ -3,8 +3,8 @@
 
 // [0x00538D40] UtilityGraphics::FancyArrow::vfunc_22 (255 bytes)
 namespace lift_00538D40 {
-extern void ext_0063E02A(void* quad, GLdouble base, GLdouble top, GLdouble height, GLint slices, GLint stacks);
-extern void ext_0063E024(void* quad, GLdouble inner, GLdouble outer, GLint slices, GLint loops);
+extern void ext_0063E02A(void* quad, GLdouble base, GLdouble top, GLdouble height, GLint slices, GLint stacks); // thunk_GLU32_gluCylinder
+extern void ext_0063E024(void* quad, GLdouble inner, GLdouble outer, GLint slices, GLint loops); // thunk_GLU32_gluDisk
 
 extern void (*mem_00925414)(void);                      // OPENGL32!glPushMatrix
 extern void (*mem_009253D0)(GLfloat, GLfloat, GLfloat); // OPENGL32!glTranslatef

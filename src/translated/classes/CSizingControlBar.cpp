@@ -4,7 +4,7 @@
 // [0x00456370] CSizingControlBar::vfunc_102 (275 bytes)
 namespace lift_00456370 {
 // Known callee 0x006A63B2: thunk_MFC80_ord_5733 (IAT jump thunk forwarding to MFC80!ord_5733.)
-extern void ext_006A63B2(void* self, int32_t a, int32_t b, int32_t c, int32_t d);
+extern void ext_006A63B2(void* self, int32_t a, int32_t b, int32_t c, int32_t d); // thunk_MFC80_ord_5733
 extern int mem_00925670;
 
 // @name CSizingControlBar::vfunc_102

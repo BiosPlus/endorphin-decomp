@@ -11,18 +11,18 @@ namespace lift_006AD600 {
 // @field GWCPropertyItem +0x40 uint8_t field_0x40
 // @field GWCPropertyItem +0x44 void* field_0x44
 
-extern void* ext_006ACE40(void* self, void* out, void* in);
-extern void ext_006AD440(void* self, uint32_t* out1, uint32_t* out2, uint32_t* out3);
-extern void ext_006A6172(void* ecx, void* rect, uint32_t color);
-extern void ext_006AD4D0(void* self, void* a1, void* a2, void* a3);
-extern void ext_006AD580(void* self, void* arg1, void* arg2, void* arg3);
-extern uint32_t ext_006A7BF0(void* ecx);
-extern void* ext_006ACFD0(void* self);
-extern int ext_006AF310(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-extern void ext_006A6010(void* ecx, int arg);
-extern void* ext_006AD010(void* self, void* arg1);
-extern void* ext_006ACF10(void* self, void* out, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
-extern void ext_006AD890(void* self, void* a1, void* a2, uint32_t a3, uint32_t a4);
+extern void* ext_006ACE40(void* self, void* out, void* in); // copyRecordRebased
+extern void ext_006AD440(void* self, uint32_t* out1, uint32_t* out2, uint32_t* out3); // GWCPropertyItem::getFocusColors
+extern void ext_006A6172(void* ecx, void* rect, uint32_t color); // thunk_MFC80_ord_2264
+extern void ext_006AD4D0(void* self, void* a1, void* a2, void* a3); // CGdiObject::ApplyMfcStringSequence_006AD4D0
+extern void ext_006AD580(void* self, void* arg1, void* arg2, void* arg3); // GWCPropertyItem::DrawFrameControlInsetButton_006AD580
+extern uint32_t ext_006A7BF0(void* ecx); // getSubobjectAtDC
+extern void* ext_006ACFD0(void* self); // getField0x1COrZero
+extern int ext_006AF310(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d); // chainRectExtent
+extern void ext_006A6010(void* ecx, int arg); // thunk_MFC80_ord_5731
+extern void* ext_006AD010(void* self, void* arg1); // getDeviceContext
+extern void* ext_006ACF10(void* self, void* out, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5); // TransformRefNode::fillAdjustedRecord
+extern void ext_006AD890(void* self, void* a1, void* a2, uint32_t a3, uint32_t a4); // ForwardToChildOrSelf
 
 // IAT slots (MFC80!ord_2902, MFC80!ord_876, MFC80!ord_578)
 extern int mem_0092431C;

@@ -8,10 +8,10 @@ namespace lift_004499B0 {
 // @summary Auto-lifted identical-shape clone of 0x0040FDA0 (CColorCheck::vfunc_22).
 // Known callee 0x006A5EA2: thunk_MFC80_ord_4115 (IAT jump thunk forwarding to MFC80!ord_4115.)
 // Called thiscall-style with `this` in ecx and three stack arguments (0x1f, 0x0b, 0x20).
-extern void ext_006A5E60(void* self, int32_t arg0, int32_t arg1, int32_t arg2);
+extern void ext_006A5E60(void* self, int32_t arg0, int32_t arg1, int32_t arg2); // thunk_MFC80_ord_1123
 // Known callee 0x006A5CE0: thunk_MFC80_ord_5200 (IAT jump thunk forwarding to MFC80!ord_5200.)
 // Tail-called with `this` in ecx and no stack arguments.
-extern void ext_006A5FB6(void* self);
+extern void ext_006A5FB6(void* self); // thunk_MFC80_ord_4212
 
 void fn_004499B0(void* self) {
     ext_006A5E60(self, 0x93380C, 0x0, 0x0);
@@ -44,13 +44,13 @@ void* fn_00449A00(void* self) {
 // [0x004498A0] RegistrationDialog::vfunc_86 (257 bytes)
 namespace lift_004498A0 {
 // Known callee 0x00665010: StringBeginEndDispatch (Takes begin() and end() iterators of the std::string at self, packs them into a pair, calls 0x00664D40 with the string twice, and returns self.)
-extern void* ext_00665010(void* self);
+extern void* ext_00665010(void* self); // StringBeginEndDispatch
 // Known callee 0x006A5E60: thunk_MFC80_ord_1123 (IAT jump thunk forwarding to MFC80!ord_1123.)
-extern void ext_006A5E60(void* arg0, int32_t arg1, int32_t arg2);
+extern void ext_006A5E60(void* arg0, int32_t arg1, int32_t arg2); // thunk_MFC80_ord_1123
 // Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
-extern void ext_006A5F4A(void* self, void* arg0);
+extern void ext_006A5F4A(void* self, void* arg0); // thunk_MFC80_ord_3761
 // Known callee 0x006A5FB0: thunk_MFC80_ord_4735 (IAT jump thunk forwarding to MFC80!ord_4735.)
-extern void ext_006A5FB0(void* self);
+extern void ext_006A5FB0(void* self); // thunk_MFC80_ord_4735
 // Listed in CALLEES but never called by the bytes; declared for address-take only.
 // Listed in CALLEES but never called by the bytes; declared for address-take only.
 

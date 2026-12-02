@@ -39,7 +39,7 @@ namespace lift_006870A0 {
 // @summary Copies the incoming string argument into a temporary and forwards it, with this+0x28 as the receiver, to ext_005DF5C0.
 // @field SymbolContainer +0x28 void* field_0x28
 
-extern void ext_005DF5C0(void* self28, void* tmp);
+extern void ext_005DF5C0(void* self28, void* tmp); // TreeMap::findValue
 // MSVCP80 basic_string copy-constructor IAT slot: (this, src)
 extern void (*mem_00924FE0)(void* self, const void* src);
 

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MarkerTrack.cpp
 #include "lift_compat.h"
+#include "MultiTrackView_MarkerTrack.h"
 
 // [0x0043BD40]
 namespace lift_0043BD40 {
@@ -17,7 +18,7 @@ void __thiscall ext_0043B4D0(void* self);
 void __thiscall ext_0043F2C0(void* self, void* arg);
 int32_t __thiscall ext_00441020(void* self);
 void __cdecl mem_00925134();
-extern const double mem_0092BD70;
+extern const double mem_0092BD70; // 1e-11
 
 namespace {
 
@@ -45,10 +46,10 @@ void __thiscall fn_0043BD40(void* self, void* arg0, const uint32_t* arg1) {
     ctx.x = arg1[0];
     ctx.y = arg1[1];
     ctx.w = arg1[2];
-    ctx.h = lift_field<uint32_t>(self, 0x28) - 2;
+    ctx.h = lift_field<uint32_t>(self, lifted_layout::MultiTrackView_MarkerTrack_Fields::kOffset_height) - 2;
 
     void* vec = reinterpret_cast<uint8_t*>(self) + 0x14;
-    uintptr_t it = lift_field<uintptr_t>(self, 0x18);
+    uintptr_t it = lift_field<uintptr_t>(self, lifted_layout::MultiTrackView_MarkerTrack_Fields::kOffset_markers_begin);
     uintptr_t end_it = lift_field<uintptr_t>(vec, 0x8);
 
     if (it > end_it) {
@@ -64,7 +65,7 @@ void __thiscall fn_0043BD40(void* self, void* arg0, const uint32_t* arg1) {
         }
 
         void* marker = *reinterpret_cast<void**>(it);
-        void* view = lift_field<void*>(self, 0x24);
+        void* view = lift_field<void*>(self, lifted_layout::MultiTrackView_MarkerTrack_Fields::kOffset_view);
 
         double view_start = lift_field<double>(view, 0xe8);
         double marker_end = lift_field<double>(marker, 0x58);
@@ -73,7 +74,7 @@ void __thiscall fn_0043BD40(void* self, void* arg0, const uint32_t* arg1) {
 
         if (!(view_start > marker_end) && !(view_end < marker_start)) {
             int32_t val = ext_00441020(marker);
-            view = lift_field<void*>(self, 0x24);
+            view = lift_field<void*>(self, lifted_layout::MultiTrackView_MarkerTrack_Fields::kOffset_view);
             double d = (static_cast<double>(val) - lift_field<double>(view, 0x110))
                      * lift_field<double>(view, 0x120)
                      + lift_field<double>(view, 0x118)

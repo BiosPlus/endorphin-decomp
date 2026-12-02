@@ -1,14 +1,14 @@
 // Translated C++20 unit: src/translated/RuntimeEngine/auto_tiny.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_00661E80(void* self);
-extern "C" void __fastcall ext_0046FD40(void* self);
-extern "C" void __fastcall ext_00472E30(void* self);
-extern "C" void __fastcall ext_00472EB0(void* self);
-extern "C" void __fastcall ext_0067B1F0(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_00661E80(void* self); // advanceCursorAndDispatch
+extern "C" void __fastcall ext_0046FD40(void* self); // RuntimeEngine::TickFrameBufferForPlaybackTicker::forwardChildAndStepCursor_0046FD40
+extern "C" void __fastcall ext_00472E30(void* self); // Object::tickAndReleaseAtCount_00472E30
+extern "C" void __fastcall ext_00472EB0(void* self); // RuntimeEngine::PlaybackTicker::tick
+extern "C" void __fastcall ext_0067B1F0(void* self); // closeHandlesAndCleanup
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name RuntimeEngine::AdvanceVisibleFrameTicker::vfunc_0
 // @class RuntimeEngine::AdvanceVisibleFrameTicker
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_00661E80.

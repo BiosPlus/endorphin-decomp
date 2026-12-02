@@ -2,8 +2,8 @@
 #include "lift_compat.h"
 #include <string>
 
-extern "C" void __thiscall ext_00525E80(void* self, void* pushedSelf);
-extern "C" void __thiscall ext_00526E40(void* self, void* pushedSelf);
+extern "C" void __thiscall ext_00525E80(void* self, void* pushedSelf); // NMData::NetworkConnectorData::forwardPairsToEntries_00525E80
+extern "C" void __thiscall ext_00526E40(void* self, void* pushedSelf); // NMData::NetworkConnectorData::syncEntryVectors_00526E40
 
 // [0x005261E0] NMData::NetworkConnectorData::vfunc_27 (10 bytes)
 // @name NMData::NetworkConnectorData::vfunc_27
@@ -18,7 +18,7 @@ extern "C" void __thiscall fn_005261E0(void* self) {
 
 // [0x005270D0] NMData::NetworkConnectorData::vfunc_26 (10 bytes)
 namespace lift_005270D0 {
-extern void __thiscall ext_00526E40(void* self, void* pushedSelf);
+extern void __thiscall ext_00526E40(void* self, void* pushedSelf); // NMData::NetworkConnectorData::syncEntryVectors_00526E40
 
 // @name NMData::NetworkConnectorData::vfunc_26
 // @class NMData::NetworkConnectorData
@@ -48,10 +48,10 @@ extern uint32_t mem_00A9EFE8;
 extern uint32_t mem_00A9F154;
 extern uint32_t mem_00A9F168;
 
-extern void* __thiscall ext_00640110(void* self, uint32_t a1);
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern void __thiscall ext_00870300(void* self, void* a1, uint32_t a2, uint32_t a3);
-extern int __thiscall ext_005058B0(void* self, void* a1);
+extern void* __thiscall ext_00640110(void* self, uint32_t a1); // findOrCreateChild_00640110
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void __thiscall ext_00870300(void* self, void* a1, uint32_t a2, uint32_t a3); // NMData::NetworkConnectorData::call_dispatchToChildren
+extern int __thiscall ext_005058B0(void* self, void* a1); // Interpreter::vfunc_22
 
 int __thiscall fn_005246E0(void* self, void* arg0) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -67,15 +67,15 @@ int __thiscall fn_005246E0(void* self, void* arg0) {
 // [0x00524CE0] NMData::NetworkConnectorData::vfunc_13 (184 bytes)
 namespace lift_00524CE0 {
 // Known callee 0x00870320: initPairWithMemberLookup (thiscall, one stack arg; initializes outPair and returns it)
-extern DWORD* ext_00870320(void* self, DWORD* outPair);
+extern DWORD* ext_00870320(void* self, DWORD* outPair); // initPairWithMemberLookup
 // Known callee 0x005049F0: sub_005049F0 (thiscall; returns al, nonzero means fallback)
-extern uint8_t ext_005049F0(void* self);
+extern uint8_t ext_005049F0(void* self); // isVectorEmpty
 // Known callee 0x005049B0: Unknown::GetElementPtr (thiscall, idx on stack; returns begin + idx*104)
-extern void* ext_005049B0(void* self, uint32_t idx);
+extern void* ext_005049B0(void* self, uint32_t idx); // GetElementPtr
 // Known callee 0x00661650: sub_00661650 (thiscall, one stack arg)
-extern void ext_00661650(void* self, void* elem);
+extern void ext_00661650(void* self, void* elem); // call_DispatchSubcallByIndex
 // Known callee 0x0046F7D0: initAndReturnObject (cdecl, one stack arg)
-extern void* ext_0046F7D0(void* obj);
+extern void* ext_0046F7D0(void* obj); // initAndReturnObject
 // Compared-against string-literal pointers (globals hold const char* values)
 extern int mem_00A9EFE8;
 extern int mem_00A9F168;
@@ -133,11 +133,11 @@ namespace lift_00524C10 {
 // __thiscall (self in ecx, stack args callee-cleaned); ext_004275E0 is __cdecl.
 extern void ext_00507D10(void* self, void* obj);                              // Interpreter::vfunc_21(obj)
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t ext_0063EFE0(void* self, uint32_t name);
+extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void ext_004275E0(void* dst, uint32_t obj);
-extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
-extern void ext_008703D0(void* self, uint32_t a, uint32_t b);
+extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
+extern void ext_008703D0(void* self, uint32_t a, uint32_t b); // NMData::NetworkConnectorData::call_cloneNamedEntriesInto
 extern int mem_00A9F838;
 extern int mem_00A9EFE8;
 extern int mem_00A9EFE0;

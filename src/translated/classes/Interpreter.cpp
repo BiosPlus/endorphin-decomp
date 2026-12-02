@@ -33,9 +33,9 @@ extern uint32_t mem_00924FC0;
 extern uint32_t mem_00AEBB88;
 extern uint32_t mem_00AEBB84;
 
-extern uint32_t ext_005054E0();
-extern uint32_t __thiscall ext_0055DA20(uint32_t self, uint32_t a, uint32_t b);
-extern void ext_0046F7D0(uint32_t out_ptr);
+extern uint32_t ext_005054E0(); // getStaticObject_00AEBB74
+extern uint32_t __thiscall ext_0055DA20(uint32_t self, uint32_t a, uint32_t b); // initDwordPair
+extern void ext_0046F7D0(uint32_t out_ptr); // initAndReturnObject
 
 // @name Interpreter::vfunc_13
 // @class Interpreter
@@ -61,10 +61,10 @@ uint32_t __thiscall fn_00505900(uint32_t self, uint32_t out_ptr, uint32_t name_s
 // [0x00507D10] Interpreter::vfunc_21 (86 bytes)
 namespace lift_00507D10 {
 // Known callee 0x0063F530: Unknown::findNamedEntryValue_0063F530 (Run the named-entry finder count+1 times on a shared cursor (advancing 4 bytes between hits) and return the 32-bit value at the final cursor; returns mem_00A9B148 when any lookup fails.)
-extern uint32_t ext_0063F530(uint32_t ecx_arg, uint32_t stack0, uint32_t stack1, uint32_t stack2);
+extern uint32_t ext_0063F530(uint32_t ecx_arg, uint32_t stack0, uint32_t stack1, uint32_t stack2); // findNamedEntryValue_0063F530
 // Known callee 0x00507B50: appendRecordsMatchingNameFromRange_00507B50 (Re-seats vec's record range via ext_005067A0, then walks owner's cursor range and push-backs a 0x68-byte converted copy of each record whose name equals name (every record when name is NULL).)
 // Asm args (cdecl, 3 stack args): (result, self+0x20, name).
-extern void ext_00507B50(uint32_t result, void* range, uint32_t name);
+extern void ext_00507B50(uint32_t result, void* range, uint32_t name); // appendRecordsMatchingNameFromRange_00507B50
 extern uint32_t mem_00A9EDC4;
 extern uint32_t mem_00A9EDB4;
 
@@ -91,8 +91,8 @@ void fn_00507D10(void* self, uint32_t name) {
 
 // [0x00504B00]
 namespace lift_00504B00 {
-extern int mem_00925134;
-extern void __thiscall ext_00514E00(void* self, uint32_t mode);
+extern int mem_00925134; // "P{b"
+extern void __thiscall ext_00514E00(void* self, uint32_t mode); // initRandomSamples_00514E00
 
 // @name Interpreter::initRandomSamples
 // @class Interpreter

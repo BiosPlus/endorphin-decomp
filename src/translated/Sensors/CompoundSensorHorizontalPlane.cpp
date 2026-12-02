@@ -1,7 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/CompoundSensorHorizontalPlane.cpp
 #include "lift_compat.h"
 
-extern "C" const float* __thiscall ext_005B6930(void* self);
+extern "C" const float* __thiscall ext_005B6930(void* self); // getConstraintVec3OrFallback
 extern "C" void (*mem_00925134)();   // CRT _invalid_parameter_noinfo (IAT slot)
 // @name Sensors::CompoundSensorHorizontalPlane::vfunc_27
 // @class Sensors::CompoundSensorHorizontalPlane

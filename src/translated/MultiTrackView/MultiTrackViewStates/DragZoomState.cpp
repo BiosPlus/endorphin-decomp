@@ -31,16 +31,16 @@ BOOL fn_00443440(void* self) {
 // [0x00443460] MultiTrackView::MultiTrackViewStates::DragZoomState::vfunc_7 (158 bytes)
 namespace lift_00443460 {
 // Known callee 0x0043CDD0: pixelToTime (thiscall, self + int x -> double)
-extern double ext_0043CDD0(void* self, INT x);
+extern double ext_0043CDD0(void* self, INT x); // pixelToTime
 // Known callee 0x0043DD60: Unknown::clampAndDispatchFloatPair (thiscall, self + double arg1 + double arg2)
-extern void ext_0043DD60(void* self, double arg1, double arg2);
+extern void ext_0043DD60(void* self, double arg1, double arg2); // clampAndDispatchFloatPair
 // Known callee 0x0041C880: StateManager::setStateByIndex (thiscall, self + index)
-extern UCHAR ext_0041C880(void* self, UINT index);
+extern UCHAR ext_0041C880(void* self, UINT index); // StateManager::setStateByIndex
 
 // USER32!InvalidateRect, imported through IAT slot mem_00925688.
 extern void* mem_00925688;
 // Read-only double constant 1.0 in .rdata.
-extern const double mem_0092A270;
+extern const double mem_0092A270; // 1
 
 // @name MultiTrackView::MultiTrackViewStates::DragZoomState::vfunc_7
 // @class MultiTrackView::MultiTrackViewStates::DragZoomState

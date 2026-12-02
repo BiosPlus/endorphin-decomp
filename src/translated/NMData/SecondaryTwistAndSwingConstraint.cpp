@@ -1,17 +1,18 @@
 // Translated C++20 unit: src/translated/NMData/SecondaryTwistAndSwingConstraint.cpp
 #include "lift_compat.h"
+#include "NMData_SecondaryTwistAndSwingConstraint.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
 #include <string>
 
-extern "C" void ext_00661650(void* self);
-extern "C" void ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_0061D750(void* self, void* owner);
+extern "C" void ext_00661650(void* self); // call_DispatchSubcallByIndex
+extern "C" void ext_0058F6B0(void* self, void* arg1, uint32_t arg2); // NMData::AxisDefineSensorData::vfunc_14
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_0061D750(void* self, void* owner); // NMData::SecondaryTwistAndSwingConstraint::call_call_AnimatableTransform
 
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_0061D750(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_0061D750(void* self, void* owner); // NMData::SecondaryTwistAndSwingConstraint::call_call_AnimatableTransform
 // @summary Auto-lifted identical-shape clone of 0x0058F6B0 (NMData::AxisDefineSensorData::vfunc_14).
 void* fn_00611830(void* self, void* arg1, uint32_t arg2) {
     if (arg2 == 0x159) {
@@ -24,10 +25,10 @@ void* fn_00611830(void* self, void* arg1, uint32_t arg2) {
 
 // [0x0061F990] sub_0061F990 (102 bytes)
 namespace lift_0061F990 {
-extern uint32_t ext_005DF1F0(void* self, DWORD arg2);
-extern void* ext_0061EFD0(void* dst, DWORD value);
-extern void* ext_0061EFF0(void* dst, DWORD value);
-extern void* ext_0061F010(void* dst, DWORD value);
+extern uint32_t ext_005DF1F0(void* self, DWORD arg2); // AnimatableTransform::vfunc_15
+extern void* ext_0061EFD0(void* dst, DWORD value); // NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
+extern void* ext_0061EFF0(void* dst, DWORD value); // NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
+extern void* ext_0061F010(void* dst, DWORD value); // NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
 
 // @name NMData::SecondaryTwistAndSwingConstraint::vfunc_15
 // @class NMData::SecondaryTwistAndSwingConstraint
@@ -53,8 +54,8 @@ void* fn_0061F990(void* self, DWORD arg2) {
 
 // [0x0061EAB0] NMData::SecondaryTwistAndSwingConstraint::vfunc_17_off_C (99 bytes)
 namespace lift_0061EAB0 {
-extern void* ext_006A5C62(size_t size);
-extern void* ext_0061D750(void* self, void* owner);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern void* ext_0061D750(void* self, void* owner); // NMData::SecondaryTwistAndSwingConstraint::call_call_AnimatableTransform
 
 // @name NMData::SecondaryTwistAndSwingConstraint::vfunc_17_off_C
 // @class NMData::SecondaryTwistAndSwingConstraint
@@ -72,17 +73,17 @@ void* fn_0061EAB0(void* self) {
 // [0x0061D4A0] NMData::SecondaryTwistAndSwingConstraint::vfunc_34 (683 bytes)
 namespace lift_0061D4A0 {
 // Local-object constructors/destructors and assignment helpers.
-extern void __thiscall ext_005B5780(void* self, int32_t n);
-extern void __thiscall ext_005B18E0(void* self, const std::string& src);
-extern void __thiscall ext_005B1870(void* self);
+extern void __thiscall ext_005B5780(void* self, int32_t n); // ctor_005B5780
+extern void __thiscall ext_005B18E0(void* self, const std::string& src); // AssignStringAndSetFlag
+extern void __thiscall ext_005B1870(void* self); // Geometry::~Geometry
 // Known callee 0x00493E40: forwardVtableSlot194 (variadic: forwards 1-4 stack arguments; see call sites).
-extern void* ext_00493E40(void* self, ...);
+extern void* ext_00493E40(void* self, ...); // forwardVtableSlot194
 // Known callee 0x00493E70: forwardVtable198_viaFirstField (one stack argument).
-extern void* ext_00493E70(void* self, void* arg);
+extern void* ext_00493E70(void* self, void* arg); // forwardVtable198_viaFirstField
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (ecx = self, one stack argument)
-extern void __thiscall ext_00528B90(void* self, void* peer);
+extern void __thiscall ext_00528B90(void* self, void* peer); // setPeerWithBackLink
 // Known callee 0x005AC360: Matrix44::Matrix44_fromVec4s (ecx = this, four row pointers)
-extern void* __thiscall ext_005AC360(void* self, const float* row0, const float* row1, const float* row2, const float* row3);
+extern void* __thiscall ext_005AC360(void* self, const float* row0, const float* row1, const float* row2, const float* row3); // Matrix44::Matrix44_fromVec4s
 // One-time static initializer hook (cdecl, one argument).
 extern void ext_006A6C87(void* fn);
 extern int mem_00B40640;
@@ -113,7 +114,7 @@ void* fn_0061D4A0(void* self, void* owner) {
 
     void* const mem = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00B40640)));
 
-    void* const A = lift_field<void*>(self, 0x160);
+    void* const A = lift_field<void*>(self, lifted_layout::NMData_SecondaryTwistAndSwingConstraint_Fields::kOffset_called);
     void** const vtA = *reinterpret_cast<void***>(A);
 
     // X0 = A->vfunc(0x128)() + 8
@@ -126,7 +127,7 @@ void* fn_0061D4A0(void* self, void* owner) {
     ext_005B5780(objA, 17);
 
     {
-        std::string text(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009349FCu)));
+        std::string text("jointOffset");
         ext_005B18E0(objB, text);
     }
 

@@ -1,8 +1,8 @@
 // Translated C++20 unit: src/translated/leaf/tiny_7B0000.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_007B22B0(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_007B22B0(void* self); // TempFileDeleterList::~TempFileDeleterList
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 // [0x007B2290] sub_007B2290 (30 bytes)
 // @name TempFileDeleterList::scalarDeletingDestructor

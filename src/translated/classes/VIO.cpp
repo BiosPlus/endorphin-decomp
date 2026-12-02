@@ -1,13 +1,14 @@
 // Translated C++20 unit: src/translated/classes/VIO.cpp
 #include "lift_compat.h"
+#include "VIO.h"
 #include <cstdint>
 #include <fstream>
 #include <string>
 
 namespace lift_00574D00 {
-extern void* ext_00640390(void* object, const char* key, uint32_t flags);
-extern void ext_00553720(void* self, void* arg);
-extern const char mem_0092F190[];
+extern void* ext_00640390(void* object, const char* key, uint32_t flags); // lookupOrCreateNamedEntry_00640390
+extern void ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
+extern const char mem_0092F190[]; // "V"
 
 // @name VIO::vfunc_3
 // @class VIO
@@ -31,11 +32,11 @@ extern uint32_t mem_009250CC; // ifstream dtor
 extern uint32_t mem_009250C8; // ifstream close
 extern uint32_t mem_00925134; // _invalid_parameter_noinfo
 
-extern int32_t ext_00662F80(void* caption, void* text);
-extern bool ext_00575C80(void* self, void* stream);
-extern bool ext_0057A320(void* self, void* stream);
-extern void ext_005749F0(void* self, void* obj, void* arg);
-extern void* ext_00576100(void* self, void* arg1, void* arg2);
+extern int32_t ext_00662F80(void* caption, void* text); // showMessageBoxFromStrings
+extern bool ext_00575C80(void* self, void* stream); // checkVHashHeader
+extern bool ext_0057A320(void* self, void* stream); // VIO::readHeaderAndSkipSections_0057A320
+extern void ext_005749F0(void* self, void* obj, void* arg); // dispatchIfTypeMatches
+extern void* ext_00576100(void* self, void* arg1, void* arg2); // CreateAndInitTransformNode_00576100
 
 // @name VIO::vfunc_14
 // @class VIO
@@ -109,37 +110,37 @@ int __thiscall VIO_vfunc_14(void* self, void* path) {
 // [0x0057B680] VIO::vfunc_11 (1174 bytes)
 namespace lift_0057B680 {
 // Known callee 0x00662F80: showMessageBoxFromStrings (arg0 = caption, arg1 = text)
-extern int32_t ext_00662F80(void* caption, void* text);
+extern int32_t ext_00662F80(void* caption, void* text); // showMessageBoxFromStrings
 // Known callee 0x00661AE0 (thiscall on sub-object A, no stack args)
-extern void ext_00661AE0(void* self);
+extern void ext_00661AE0(void* self); // resetSubObjectsAndEnable
 // Known callee 0x00662120: ConfigureAndDispatchFromSource (thiscall on sub-object A)
-extern void ext_00662120(void* self);
+extern void ext_00662120(void* self); // ConfigureAndDispatchFromSource
 // Known callee 0x0057AE30: Unknown::resetState (thiscall on VIO)
-extern void ext_0057AE30(void* self);
+extern void ext_0057AE30(void* self); // VIO::resetState
 // Known callee 0x00575C80: checkVHashHeader (thiscall on VIO, stream arg)
-extern uint8_t ext_00575C80(void* self, void* stream);
+extern uint8_t ext_00575C80(void* self, void* stream); // checkVHashHeader
 // Known callee 0x0057A320 (thiscall on VIO, stream arg, returns bool)
-extern uint8_t ext_0057A320(void* self, void* stream);
+extern uint8_t ext_0057A320(void* self, void* stream); // VIO::readHeaderAndSkipSections_0057A320
 // Known callee 0x0057B5E0 (thiscall on VIO, stream arg, returns bool)
-extern uint8_t ext_0057B5E0(void* self, void* stream);
+extern uint8_t ext_0057B5E0(void* self, void* stream); // VIO::seekAndReadCountedRecords_0057B5E0
 // Known callee 0x00577480 (thiscall on range object, returns pointer to first int32)
-extern int32_t* ext_00577480(void* self);
+extern int32_t* ext_00577480(void* self); // checkedGetBeginPtr
 // Known callee 0x005774B0: Vector20::back (thiscall on range object, returns pointer to last int32)
-extern int32_t* ext_005774B0(void* self);
+extern int32_t* ext_005774B0(void* self); // Vector20::back
 // Known callee 0x00489320: Cursor::initFromSelf (self = cursor storage, out = result struct)
-extern void* ext_00489320(void* self, void* out);
+extern void* ext_00489320(void* self, void* out); // Cursor::initFromSelf
 // Known callee 0x00492A50: UnknownClass::checkIndexAgainstCount (returns pointer to selected string)
-extern void* ext_00492A50(void* self);
+extern void* ext_00492A50(void* self); // checkIndexAgainstCount
 // Known callee 0x00661F70: SeekListIteratorAndNotify (thiscall on sub-object A, int32 key)
-extern void ext_00661F70(void* self, int32_t targetKey);
+extern void ext_00661F70(void* self, int32_t targetKey); // SeekListIteratorAndNotify
 // Known callee 0x00575DF0: ElemArray20::GetAt (thiscall on range object, index, ctx string)
-extern void* ext_00575DF0(void* self, int32_t index, void* ctx);
+extern void* ext_00575DF0(void* self, int32_t index, void* ctx); // ElemArray20::GetAt
 // Known callee 0x00576530 (thiscall on VIO, element pointer arg)
-extern void ext_00576530(void* self, void* elem);
+extern void ext_00576530(void* self, void* elem); // VIO::applyEntryTransforms_00576530
 // Known callee 0x006620E0: InitRangeAndMarkActive (thiscall on sub-object A)
-extern void ext_006620E0(void* self);
+extern void ext_006620E0(void* self); // InitRangeAndMarkActive_006620E0
 // Known callee 0x00661A10 (thiscall on sub-object A, float arg)
-extern void ext_00661A10(void* self, float value);
+extern void ext_00661A10(void* self, float value); // call_SetFieldAt0x138PositiveOrNaNelseOne
 
 // MSVCP80 IAT slots used by the original asm for std::string / std::ifstream
 // operations. Lifted here via the std:: library instead; the slots are only
@@ -184,16 +185,16 @@ void fn_0057B680(void* self, const std::string* path) {
     (void)&mem_00924FF4; (void)&mem_009250C0; (void)&mem_009250C4;
     (void)&mem_009250C8; (void)&mem_009250CC;
 
-    if (lift_field<int32_t>(self, 0x418) == 0) {
+    if (lift_field<int32_t>(self, lifted_layout::VIO_Fields::kOffset_namedObjectTable) == 0) {
         std::string caption(rdata_str(0x0094E108));
         std::string text(rdata_str(0x0094E11C));
         ext_00662F80(&caption, &text);
         return;
     }
 
-    void* subA = lift_field<void*>(self, 0x420);
+    void* subA = lift_field<void*>(self, lifted_layout::VIO_Fields::kOffset_subObjectA);
     ext_00661AE0(subA);
-    ext_00662120(lift_field<void*>(self, 0x420));
+    ext_00662120(lift_field<void*>(self, lifted_layout::VIO_Fields::kOffset_subObjectA));
     ext_0057AE30(self);
 
     std::ifstream file(path->c_str(), std::ios::in | std::ios::binary);
@@ -227,7 +228,7 @@ void fn_0057B680(void* self, const std::string* path) {
     int32_t last = *ext_005774B0(range);
     int32_t n = last - first + 1;
 
-    void* progress = lift_field<void*>(self, 0x424);
+    void* progress = lift_field<void*>(self, lifted_layout::VIO_Fields::kOffset_progressObject);
     if (progress != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(progress);
         reinterpret_cast<ProgressSlot2>(vtbl[2])(progress, 0, n * 2);
@@ -239,7 +240,7 @@ void fn_0057B680(void* self, const std::string* path) {
     }
 
     std::string tmp;
-    tmp = lift_field<std::string>(self, 0xAC);
+    tmp = lift_field<std::string>(self, lifted_layout::VIO_Fields::kOffset_currentName);
     if (tmp == *path) {
         uint32_t out = 0;
         void* cursor = ext_00489320(static_cast<uint8_t*>(self) + 0x48C, &out);
@@ -247,10 +248,10 @@ void fn_0057B680(void* self, const std::string* path) {
         tmp = *static_cast<std::string*>(found);
     }
 
-    ext_00661F70(lift_field<void*>(self, 0x420), 1);
+    ext_00661F70(lift_field<void*>(self, lifted_layout::VIO_Fields::kOffset_subObjectA), 1);
 
     for (int32_t i = 0; i < n; ++i) {
-        void* prog = lift_field<void*>(self, 0x424);
+        void* prog = lift_field<void*>(self, lifted_layout::VIO_Fields::kOffset_progressObject);
         if (prog != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(prog);
             reinterpret_cast<ProgressSlot1>(vtbl[1])(prog, i + n);
@@ -258,11 +259,11 @@ void fn_0057B680(void* self, const std::string* path) {
         void* elem = ext_00575DF0(range, i, &tmp);
         ext_00576530(self, static_cast<uint8_t*>(elem) + 4);
         if (i < n - 1) {
-            ext_006620E0(lift_field<void*>(self, 0x420));
+            ext_006620E0(lift_field<void*>(self, lifted_layout::VIO_Fields::kOffset_subObjectA));
         }
     }
 
-    ext_00661A10(lift_field<void*>(self, 0x420), lift_field<float>(self, 0x6B0));
+    ext_00661A10(lift_field<void*>(self, lifted_layout::VIO_Fields::kOffset_subObjectA), lift_field<float>(self, lifted_layout::VIO_Fields::kOffset_scale));
 }
 } // namespace lift_0057B680
 
@@ -298,7 +299,7 @@ uint8_t __thiscall ext_00661E80(void* subobj);
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00925008;
 extern uint32_t mem_00924FE0;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_009250E0;
 extern uint32_t mem_00925004;
 
@@ -327,8 +328,8 @@ void __thiscall fn_0057A040(void* self, const std::string& filename) {
     ext_00574F40(self, &ofs);
     ext_00574F10(self, &ofs);
 
-    void* iter = lift_field<void*>(self, 0x420);
-    ext_00661F70(iter, lift_field<int32_t>(self, 0x16C) + 1);
+    void* iter = lift_field<void*>(self, lifted_layout::VIO_Fields::kOffset_subObjectA);
+    ext_00661F70(iter, lift_field<int32_t>(self, lifted_layout::VIO_Fields::kOffset_unitConverter) + 1);
 
     int32_t index = 1;
     for (;;) {
@@ -336,7 +337,7 @@ void __thiscall fn_0057A040(void* self, const std::string& filename) {
         ext_00577390(self, &ofs, 1, region, index);
         index += 1;
 
-        iter = lift_field<void*>(self, 0x420);
+        iter = lift_field<void*>(self, lifted_layout::VIO_Fields::kOffset_subObjectA);
         if (lift_field<void*>(iter, 0x8) == nullptr) {
             (void)mem_00925134; // _invalid_parameter_noinfo
         }

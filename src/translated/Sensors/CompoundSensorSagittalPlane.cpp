@@ -1,10 +1,11 @@
 // Translated C++20 unit: src/translated/Sensors/CompoundSensorSagittalPlane.cpp
 #include "lift_compat.h"
+#include "Sensors_CompoundSensorSagittalPlane.h"
 
 // IAT slot holding the MSVCR80 invalid-parameter handler (called on failed assertions).
-extern "C" void (*mem_00925134)();
+extern "C" void (*mem_00925134)(); // "P{b"
 // Callee 0x005B6930: returns a pointer to a 3-float vector for the object passed as self.
-extern "C" float* ext_005B6930(void* self);
+extern "C" float* ext_005B6930(void* self); // getConstraintVec3OrFallback
 // Calls vtable slot +0x38 (index 14 on 32-bit) of obj, which returns a float[3] pointer.
 static float* call_vec3_slot_38(void* obj) {
     void** vtable = *reinterpret_cast<void***>(obj);
@@ -30,8 +31,8 @@ static float* call_vec3_slot_38(void* obj) {
 // @field Sensors::CompoundSensorSagittalPlane +0x88 float cachedB_y
 // @field Sensors::CompoundSensorSagittalPlane +0x8c float cachedB_z
 void fn_0062F100(void* self) {
-    void** children = lift_field<void**>(self, 0x2c);
-    void** childrenEnd = lift_field<void**>(self, 0x30);
+    void** children = lift_field<void**>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_childBegin);
+    void** childrenEnd = lift_field<void**>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_childEnd);
     if (children == nullptr || childrenEnd - children == 0) {
         mem_00925134();
     }
@@ -50,12 +51,12 @@ void fn_0062F100(void* self) {
     const float B1 = pB[1];
     const float B2 = pB[2];
 
-    lift_field<float>(self, 0x78) = A0;
-    lift_field<float>(self, 0x7c) = A1;
-    lift_field<float>(self, 0x80) = A2;
-    lift_field<float>(self, 0x84) = B0;
-    lift_field<float>(self, 0x88) = B1;
-    lift_field<float>(self, 0x8c) = B2;
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_cachedA_x) = A0;
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_cachedA_y) = A1;
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_cachedA_z) = A2;
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_cachedB_x) = B0;
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_cachedB_y) = B1;
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_cachedB_z) = B2;
 
     // C = A x B
     const float C0 = A1 * B2 - A2 * B1;

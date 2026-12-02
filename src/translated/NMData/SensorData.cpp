@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/SensorData.cpp
 #include "lift_compat.h"
+#include "NMData_SensorData.h"
 
 // [0x0060E540]
 namespace lift_0060E540 {
@@ -59,16 +60,16 @@ extern uint32_t mem_00924FEC;
 extern uint32_t mem_00A9F838;
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00A9FA6C;
-extern float mem_0093F7B8;
+extern float mem_0093F7B8; // -1f
 extern uint32_t mem_00A9F164;
 extern uint32_t mem_00A9F058;
 extern uint32_t mem_00A9F380;
 
-extern void* __thiscall ext_00640110(void* self, uint32_t arg0);
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg0);
-extern void* __thiscall ext_00640390(void* self, uint32_t arg0, uint32_t arg1);
-extern void __cdecl ext_00640BC0(void* node, float value);
+extern void* __thiscall ext_00640110(void* self, uint32_t arg0); // findOrCreateChild_00640110
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void* __thiscall ext_006404E0(void* self, uint32_t arg0); // createChild_006404E0
+extern void* __thiscall ext_00640390(void* self, uint32_t arg0, uint32_t arg1); // lookupOrCreateNamedEntry_00640390
+extern void __cdecl ext_00640BC0(void* node, float value); // setFloatValue
 
 void* __thiscall fn_0060E590(void* self, void* target) {
     using StringEmptyFn = bool (__thiscall*)(void*);
@@ -106,13 +107,13 @@ void* __thiscall fn_0060E590(void* self, void* target) {
 // [0x0060E890] NMData::SensorData::vfunc_21 (365 bytes)
 namespace lift_0060E890 {
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void ext_004275E0(void* dst, uint32_t obj);
+extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
 // Known callee 0x0063F530: sub_0063F530 (197B), __thiscall with three stack arguments, callee-cleaned.
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
 // Known callee 0x0046C0A0: parseFloatFromString (Calls ext_004275C0 to get a std::string, converts it with atof, and stores the float result.)
-extern void ext_0046C0A0(void* obj, float* out_val);
+extern void ext_0046C0A0(void* obj, float* out_val); // parseFloatFromString
 
 extern uint32_t mem_00A9F838;
 extern uint32_t mem_00A9FA6C;
@@ -160,7 +161,7 @@ void fn_0060E890(void* self, uint32_t arg) {
     (void)&mem_00924FF0;
 
     // Virtual call at vtable+0xF8 on self; return value is unused in the original.
-    void* vtbl = lift_field<void*>(self, 0);
+    void* vtbl = lift_field<void*>(self, lifted_layout::NMData_SensorData_Fields::kOffset_vptr_base0);
     using VirtualFn = void(__thiscall*)(void*);
     reinterpret_cast<VirtualFn>(lift_field<void*>(vtbl, 0xF8))(self);
 

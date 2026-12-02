@@ -3,8 +3,8 @@
 
 // [0x006B11B0]
 namespace lift_006B11B0 {
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_006ADBF0(void* self, uint32_t arg1, uint32_t arg2);
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_006ADBF0(void* self, uint32_t arg1, uint32_t arg2); // initTreeContainerObject
 extern uint32_t mem_0099109C;
 
 // @name GWCPropertiesFactory::vfunc_1

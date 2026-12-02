@@ -1,17 +1,17 @@
 // Translated C++20 unit: src/translated/leaf/tiny_4B0000.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_004AFF30(void* self);
+extern "C" void __fastcall ext_004AFF30(void* self); // Vector::assignFrom_004AFF30
 extern "C" int mem_0094200C;
-extern "C" void __fastcall ext_0065C660(void* self);
+extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
-extern "C" void __fastcall ext_0065C660(void* self);
+extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 // @name Vector::thisAdjustor_0x200_assignFrom_004AFF30
 // @summary This-adjustor thunk: adjusts `this` by +0x200 and tail-calls sub_004AFF30.
 extern "C" void __fastcall fn_004B01B0(void* self) {
     ext_004AFF30(static_cast<char*>(self) + 0x200);
 }
-extern "C" void __fastcall ext_004BBC20(void* self);
+extern "C" void __fastcall ext_004BBC20(void* self); // findValueAtIterator
 
 // [0x004B0840] sub_004B0840 (11 bytes)
 // @name ViewManager::~ViewManager

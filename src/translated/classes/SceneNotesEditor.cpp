@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/SceneNotesEditor.cpp
 #include "lift_compat.h"
+#include "SceneNotesEditor.h"
 
 // [0x00455B90] SceneNotesEditor::vfunc_90 (29 bytes)
 namespace lift_00455B90 {
@@ -7,9 +8,9 @@ namespace lift_00455B90 {
 // @class SceneNotesEditor
 // @summary Auto-lifted identical-shape clone of 0x00451390 (RigEditor::vfunc_90).
 // Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
-extern void ext_006A5EA8();
+extern void ext_006A5EA8(); // thunk_MFC80_ord_1903
 // Callee 0x00451140 (sub_00451140): thiscall, ecx = this, two stack args (arg2, arg3).
-extern void ext_00455970(void* self, uint32_t arg2, uint32_t arg3);
+extern void ext_00455970(void* self, uint32_t arg2, uint32_t arg3); // SceneNotesEditor::layoutAndInvalidateChildWindows
 
 void fn_00455B90(void* self, uint32_t /*arg1*/, uint32_t arg2, uint32_t arg3) {
     ext_006A5EA8();
@@ -20,12 +21,12 @@ void fn_00455B90(void* self, uint32_t /*arg1*/, uint32_t arg2, uint32_t arg3) {
 // [0x004558B0] SceneNotesEditor::vfunc_89 (185 bytes)
 namespace lift_004558B0 {
 // Known callee 0x006A6010: thunk_MFC80_ord_5731 (IAT jump thunk forwarding to MFC80!ord_5731.)
-extern void ext_006A6010(void* self, uint32_t arg);
+extern void ext_006A6010(void* self, uint32_t arg); // thunk_MFC80_ord_5731
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 extern uint32_t mem_0093A0CC;
-extern uint32_t mem_0093A0C8;
-extern uint32_t mem_0093A0C4;
+extern uint32_t mem_0093A0C8; // "MOV"
+extern uint32_t mem_0093A0C4; // "bfu"
 // RTTI TypeDescriptor addresses (used by address only).
 extern char mem_00A2E4D8;
 extern char mem_00A2E034;
@@ -70,9 +71,9 @@ uint32_t fn_004558B0(void* self, uint32_t /*arg1*/, void* arg2, uint32_t /*arg3*
 // [0x00455AB0] SceneNotesEditor::vfunc_84 (26 bytes)
 namespace lift_00455AB0 {
 // Known callee 0x00455720: Unknown::applyDefaultCharFormat (Builds a local CHARFORMATA (face, height 0x78, color 0xFFFFFF, mask SIZE|COLOR|FACE), applies it to the sub-object at +0xC8 and to +0x74 via MFC thunk, then sends EM_* messages to the window at +0x94 via SendMessageA.)
-extern void ext_00455720();
+extern void ext_00455720(); // SceneNotesEditor::applyDefaultCharFormat
 // Known callee 0x006A5FC8: thunk_MFC80_ord_4580 (IAT jump thunk forwarding to MFC80!ord_4580.)
-extern void ext_006A5FC8();
+extern void ext_006A5FC8(); // thunk_MFC80_ord_4580
 
 // @name SceneNotesEditor::vfunc_84
 // @class SceneNotesEditor
@@ -82,6 +83,6 @@ void fn_00455AB0(void* self) {
     // Original asm: thunk call with ecx=this, then applyDefaultCharFormat(this), then flag set.
     ext_006A5FC8();
     ext_00455720();
-    lift_field<uint8_t>(self, 0x159) = 0x01;
+    lift_field<uint8_t>(self, lifted_layout::SceneNotesEditor_Fields::kOffset_enabledFlag) = 0x01;
 }
 } // namespace lift_00455AB0

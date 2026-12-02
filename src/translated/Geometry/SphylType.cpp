@@ -2,12 +2,12 @@
 #include "lift_compat.h"
 #include <cmath>
 
-extern "C" uint32_t __thiscall ext_006484A0(uint32_t self, uint32_t arg);
-extern "C" float __thiscall ext_005B11E0(void* self, int index);
-extern "C" const double mem_009576E8;
+extern "C" uint32_t __thiscall ext_006484A0(uint32_t self, uint32_t arg); // forwardMember_0x5C
+extern "C" float __thiscall ext_005B11E0(void* self, int index); // ReadFloatArrayElement
+extern "C" const double mem_009576E8; // 3.141592741
 
-extern "C" float __thiscall ext_005B11E0(void* self, int index);
-extern "C" const double mem_009576E8;
+extern "C" float __thiscall ext_005B11E0(void* self, int index); // ReadFloatArrayElement
+extern "C" const double mem_009576E8; // 3.141592741
 // @class Geometry::SphylType
 // @summary Auto-lifted identical-shape clone of 0x0066B0B0 (ExprParser::RealType::vfunc_8).
 uint32_t __stdcall fn_005B1070(uint32_t first, uint32_t second) {
@@ -43,8 +43,8 @@ namespace lift_005B1A30 {
 
 
 double __thiscall ext_005B11E0(void* self, int index);
-extern double mem_0095FFC8;
-extern double mem_009576E8;
+extern double mem_0095FFC8; // 1.333333373
+extern double mem_009576E8; // 3.141592741
 
 float __stdcall fn_005B1A30(void* arg0) {
     float r = static_cast<float>(ext_005B11E0(arg0, 0));
@@ -57,11 +57,11 @@ float __stdcall fn_005B1A30(void* arg0) {
 
 // [0x005B4E40] Geometry::SphylType::vfunc_16 (806 bytes)
 namespace lift_005B4E40 {
-extern float ext_005B11E0(int32_t index);
-extern void ext_00539AA0(void* self, float* out, void* a, uint32_t lo, void* b, int32_t hi);
-extern void ext_00539FB0(void* self, const float* vertex);
+extern float ext_005B11E0(int32_t index); // ReadFloatArrayElement
+extern void ext_00539AA0(void* self, float* out, void* a, uint32_t lo, void* b, int32_t hi); // Float3Vector::erase
+extern void ext_00539FB0(void* self, const float* vertex); // VectorVec3::push_back
 // MSVCR80!_invalid_parameter_noinfo (loaded through IAT slot mem_00925134)
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name Geometry::SphylType::vfunc_16
 // @class Geometry::SphylType
@@ -129,12 +129,12 @@ void fn_005B4E40(void* arg1, void* self, int32_t ringCount, int32_t segCount) {
 
 // [0x005B1540] Geometry::SphylType::vfunc_4 (305 bytes)
 namespace lift_005B1540 {
-extern float __thiscall ext_005B11E0(void* self, int index);
-extern float* __thiscall ext_0047FFA0(void* self, float* arg0, float* arg1);
-extern void __thiscall ext_00540D60(float* self);
-extern float* __thiscall ext_0053B470(float* self, float value, float* scratch);
-extern float* __thiscall ext_00547080(float* self, float* in, float* scratch);
-extern const double mem_00993828;
+extern float __thiscall ext_005B11E0(void* self, int index); // ReadFloatArrayElement
+extern float* __thiscall ext_0047FFA0(void* self, float* arg0, float* arg1); // Vector4Subtract_0047FFA0
+extern void __thiscall ext_00540D60(float* self); // Vec3::normalize
+extern float* __thiscall ext_0053B470(float* self, float value, float* scratch); // scaleVec4
+extern float* __thiscall ext_00547080(float* self, float* in, float* scratch); // Vector4Add_00547080
+extern const double mem_00993828; // 0.5
 
 // @name Geometry::SphylType::vfunc_4
 // @class Geometry::SphylType

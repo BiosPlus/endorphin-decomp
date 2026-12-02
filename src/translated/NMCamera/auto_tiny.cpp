@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/NMCamera/auto_tiny.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_00551A20(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_00551A20(void* self); // NMCamera::Orthogonal::call_~basic_stringvtableinstalltaildispatchtodtor
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name NMCamera::Perspective::vfunc_3
 // @class NMCamera::Perspective
 // @summary Stores the double argument (passed on the stack) into the Perspective object at +0xF8.
@@ -16,10 +16,10 @@ void fn_005521D0(void* self, double value) {
 }
 // Tail-calls ext_005D05B0 (sub_005D05B0) with the value loaded from +0xA0 when non-zero;
 // otherwise returns the double stored at +0xF8.
-extern "C" double ext_005D05B0(void* self, uint32_t ctx);
+extern "C" double ext_005D05B0(void* self, uint32_t ctx); // NMCamera::Perspective::wrapVirtualFloatCall_005D05B0
 
 // otherwise returns the double stored at +0xF8.
-extern "C" double ext_005D05B0(void* self, uint32_t ctx);
+extern "C" double ext_005D05B0(void* self, uint32_t ctx); // NMCamera::Perspective::wrapVirtualFloatCall_005D05B0
 // @class NMCamera::Orthogonal
 // @summary MSVC scalar deleting destructor: calls sub_00551A20 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00551D80(void* self, int edx_unused, unsigned int flags) {

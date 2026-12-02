@@ -1,9 +1,10 @@
 // Translated C++20 unit: src/translated/classes/SnapTranslateTool.cpp
 #include "lift_compat.h"
+#include "SnapTranslateTool.h"
 
 // [0x00544CE0]
 namespace lift_00544CE0 {
-extern uint32_t ext_00543530(void* self, uint32_t arg1, uint32_t arg2);
+extern uint32_t ext_00543530(void* self, uint32_t arg1, uint32_t arg2); // VTableDispatch::ClearFlagsAndTailCallSlot16
 
 // @name SnapTranslateTool::vfunc_16
 // @class SnapTranslateTool
@@ -100,7 +101,7 @@ namespace lift_00544D80 {
 void fn_00544D80(void* self) {
     // push esi / mov esi, ecx      ; esi = this (ecx is the thiscall receiver)
     // mov eax, [esi]               ; eax = this->vptr
-    void** vptr = lift_field<void**>(self, 0x00);
+    void** vptr = lift_field<void**>(self, lifted_layout::SnapTranslateTool_Fields::kOffset_vptr);
 
     // mov edx, [eax + 0x80] / call edx   ; this->vptr[0x80 / 4]() with ecx = this
     using VFn = void(__fastcall*)(void* self);
@@ -125,9 +126,9 @@ void fn_00544D80(void* self) {
 // [0x00544EC0] SnapTranslateTool::vfunc_15 (97 bytes)
 namespace lift_00544EC0 {
 // Known callee 0x00544E20: ConditionalChildRefreshAndNotify (Gated child refresh: when flag bit0 set and +0x144 == 6, forces child flags, calls child vfunc +0x44 and thunk 0x53F690, then optionally calls self vfunc +0x68; returns byte at +0x260.)
-extern BYTE ext_00544E20(void* self, DWORD a1, DWORD a2);
+extern BYTE ext_00544E20(void* self, DWORD a1, DWORD a2); // ConditionalChildRefreshAndNotify
 // Known callee 0x005434F0: CUnknown::LatchFlagsAndDispatch (Latches 0x93..0x95 to 1 when the matching 0x90..0x92 flag bytes are set, then tail-calls virtual slot 15 on this.)
-extern DWORD ext_005434F0(void* self, DWORD a1, DWORD a2, DWORD a3);
+extern DWORD ext_005434F0(void* self, DWORD a1, DWORD a2, DWORD a3); // CUnknown::LatchFlagsAndDispatch
 
 // @name SnapTranslateTool::vfunc_15
 // @class SnapTranslateTool
@@ -157,8 +158,8 @@ DWORD fn_00544EC0(void* self, DWORD a1, DWORD a2, DWORD a3) {
 
 // [0x00544DA0]
 namespace lift_00544DA0 {
-extern void* ext_005371F0(void);
-extern void ext_0053F740(void* self, void* arg);
+extern void* ext_005371F0(void); // InitOnceGuarded_005371F0
+extern void ext_0053F740(void* self, void* arg); // drawStippledQuadOrtho_0053F740
 
 // @name SnapTranslateTool::vfunc_31
 // @class SnapTranslateTool

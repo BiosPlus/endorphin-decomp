@@ -3,10 +3,10 @@
 
 // Callee: sub_00640390 (332B). Original ABI: ecx = first argument, two stack
 // arguments pushed in order (global value, then 0); returns a value in eax.
-extern "C" uint32_t ext_00640390(uint32_t ecx_arg, uint32_t stack_arg0, uint32_t stack_arg1);
+extern "C" uint32_t ext_00640390(uint32_t ecx_arg, uint32_t stack_arg0, uint32_t stack_arg1); // lookupOrCreateNamedEntry_00640390
 // Callee: NMData::CollisionModelDataBase::vfunc_22 (29B). Original ABI: ecx = this,
 // one stack argument; return value unused by the caller.
-extern "C" void ext_0058F650(void* this_ptr, uint32_t value);
+extern "C" void ext_0058F650(void* this_ptr, uint32_t value); // NMData::CollisionModelDataBase::vfunc_22
 // Global dword at 0x00A9F37C (.data), holds 0x00986150.
 extern "C" uint32_t mem_00A9F37C;
 

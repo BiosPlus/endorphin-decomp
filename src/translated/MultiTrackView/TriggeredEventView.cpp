@@ -1,17 +1,18 @@
 // Translated C++20 unit: src/translated/MultiTrackView/TriggeredEventView.cpp
 #include "lift_compat.h"
+#include "MultiTrackView_TriggeredEventView.h"
 #include <cstdint>
 #include <new>
 #include <string>
 
 // Callee sub_0043DCF0 (99B): single stack arg (-1), no caller cleanup, returns a pointer in eax.
-extern "C" void* ext_0043DCF0(int32_t arg);
+extern "C" void* ext_0043DCF0(int32_t arg); // TreeFindValue
 
 // Callees use MSVC thiscall (ecx = member object, one stack argument).
 // Portable form: the object is passed explicitly as the first parameter.
-extern "C" void ext_00460540(void* self, void* arg);
+extern "C" void ext_00460540(void* self, void* arg); // CWnd::moveBottomLeftTo
 // Known callee 0x006A5E72: thunk_MFC80_ord_6090 (IAT jump thunk forwarding to MFC80!ord_6090.)
-extern "C" void ext_006A5E72(void* self, uint32_t arg);
+extern "C" void ext_006A5E72(void* self, uint32_t arg); // thunk_MFC80_ord_6090
 
 // @field MultiTrackView::TriggeredEventView +0x00 (unused) self is not dereferenced
 void fn_0045D8B0(void* self, void* ret_slot) {
@@ -28,17 +29,17 @@ void fn_0045D8B0(void* self, void* ret_slot) {
 // @summary Forwards the argument to the member object at +0x2D0 via ext_00460540, then calls ext_006A5E72 on that member with 5.
 // @field MultiTrackView::TriggeredEventView +0x2D0 void* field_0x2D0
 void fn_0045E470(void* self, void* arg) {
-    void* member = lift_field<void*>(self, 0x2D0);
+    void* member = lift_field<void*>(self, lifted_layout::MultiTrackView_TriggeredEventView_Fields::kOffset_owned_ptr_2D0);
     ext_00460540(member, arg);
-    member = lift_field<void*>(self, 0x2D0);
+    member = lift_field<void*>(self, lifted_layout::MultiTrackView_TriggeredEventView_Fields::kOffset_owned_ptr_2D0);
     ext_006A5E72(member, 5u);
 }
 
 // [0x0043CAB0] MultiTrackView::TriggeredEventView::vfunc_69 (66 bytes)
 namespace lift_0043CAB0 {
-extern void ext_0041C710();
+extern void ext_0041C710(); // descriptiveName_0041C710 (delegateToChildVirtual19)
 // Known callee 0x006A5DB2: thunk_MFC80_ord_5073 (IAT jump thunk forwarding to MFC80!ord_5073.)
-extern void ext_006A5DB2();
+extern void ext_006A5DB2(); // thunk_MFC80_ord_5073
 
 // @name MultiTrackView::TriggeredEventView::vfunc_69
 // @class MultiTrackView::TriggeredEventView
@@ -62,11 +63,11 @@ uint32_t fn_0043CAB0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t
 // [0x0045DAC0] MultiTrackView::TriggeredEventView::vfunc_85 (51 bytes)
 namespace lift_0045DAC0 {
 // Global-value lookup: returns the int32 stored in mem_00AD7CD8.
-extern int32_t ext_00468180(void);
+extern int32_t ext_00468180(void); // getGlobal_00AD7CD8
 // Nested-field lookup: returns a 32-bit object pointer (this+0x18 -> +0xC chain).
-extern uint32_t ext_00468660(uint32_t this_ptr);
+extern uint32_t ext_00468660(uint32_t this_ptr); // AVIIO::vfunc_23
 // Forwarding call: thiscall on the object from ext_00468180(), one int32 stack arg.
-extern void ext_004686A0(void* this_ptr, int32_t value);
+extern void ext_004686A0(void* this_ptr, int32_t value); // forwardClampedAllocation_004686A0
 
 // @name MultiTrackView::TriggeredEventView::vfunc_85
 // @class MultiTrackView::TriggeredEventView
@@ -180,7 +181,7 @@ void fn_0045DEB0(void* self) {
     // InvalidateRect(self->[+0x20], NULL, TRUE)
     using InvalidateRectFn = int32_t (*)(void*, const void*, int32_t);
     auto invalidate = reinterpret_cast<InvalidateRectFn>(mem_00925688);
-    invalidate(as_ptr(lift_field<uint32_t>(self, 0x20)), nullptr, 1);
+    invalidate(as_ptr(lift_field<uint32_t>(self, lifted_layout::MultiTrackView_TriggeredEventView_Fields::kOffset_hwnd)), nullptr, 1);
 }
 } // namespace lift_0045DEB0
 
@@ -192,17 +193,17 @@ namespace lift_0043C6D0 {
 // @field MultiTrackView::TriggeredEventView +0x64 uint8_t field_0x64
 
 
-extern void* ext_006A5C62(uint32_t size);
-extern void __thiscall ext_0041C9A0(void* self, uint32_t index, void* item);
-extern void* __thiscall ext_00442990(void* self, void* arg1, void* arg2);
-extern void* __thiscall ext_00442B60(void* self, void* arg1, void* arg2);
-extern void* __thiscall ext_00442B80(void* self, void* arg1, void* arg2);
-extern void* __thiscall ext_00442BB0(void* self, void* arg1, void* arg2);
-extern void* __thiscall ext_00442BD0(void* self, void* arg1, void* arg2);
-extern void* __thiscall ext_00442C40(void* self, void* arg1, void* arg2);
-extern void* __thiscall ext_00443960(void* self, void* arg1, void* arg2);
-extern void* __thiscall ext_004436B0(void* self, void* arg1, void* arg2);
-extern void* __thiscall ext_00443700(void* self, void* arg1, void* arg2);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void __thiscall ext_0041C9A0(void* self, uint32_t index, void* item); // setSlotIfEmpty
+extern void* __thiscall ext_00442990(void* self, void* arg1, void* arg2); // MultiTrackView::TriggeredEventView::call_InitWithTag
+extern void* __thiscall ext_00442B60(void* self, void* arg1, void* arg2); // MultiTrackView::MultiTrackViewStates::PanState::InitWithTagAndSetVtable
+extern void* __thiscall ext_00442B80(void* self, void* arg1, void* arg2); // MultiTrackView::MultiTrackViewStates::ZoomState::InitWithTagAndVtable
+extern void* __thiscall ext_00442BB0(void* self, void* arg1, void* arg2); // MultiTrackView::MultiTrackViewStates::DragZoomState::InitWithTagAndVtable
+extern void* __thiscall ext_00442BD0(void* self, void* arg1, void* arg2); // MultiTrackView::MultiTrackViewStates::SelectOrMoveState::InitWithVtable
+extern void* __thiscall ext_00442C40(void* self, void* arg1, void* arg2); // MultiTrackView::MultiTrackViewStates::DragSelectState::InitWithTagAndVtable
+extern void* __thiscall ext_00443960(void* self, void* arg1, void* arg2); // InitDerivedWithTag
+extern void* __thiscall ext_004436B0(void* self, void* arg1, void* arg2); // MultiTrackView::MultiTrackViewStates::ResizeLeftState::InitP3DTagged
+extern void* __thiscall ext_00443700(void* self, void* arg1, void* arg2); // MultiTrackView::TriggeredEventView::vfunc_37
 
 void __thiscall fn_0043C6D0(void* self) {
     void* container = reinterpret_cast<uint8_t*>(self) + 0x64;
@@ -238,17 +239,17 @@ namespace lift_0045F0A0 {
 // Callees (differentially tested against endorphin.exe; do not inline).
 // MSVC thiscall: ecx = object, remaining args on the stack. Portable form passes `this` first.
 // sub_0045E920: this-adjustor thunk (+0x258) tail-calling sub_0045E700; returns an object pointer.
-extern void* ext_0045E920(void* self, void* arg);
+extern void* ext_0045E920(void* self, void* arg); // thisAdjustor_0x258_FindOrDefault
 // sub_0045E9D0: 132-byte helper taking one stack arg.
-extern void ext_0045E9D0(void* self, void* arg);
+extern void ext_0045E9D0(void* self, void* arg); // BiMap::eraseByKey
 // eraseInt32Range: erases [first,last) from the int32 buffer at self; writes 2-pointer result to out.
-extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last); // eraseInt32Range
 // GetPointerChainDword10: returns the DWORD at +0x10 of the pointer at self+0x44, or 0 if null.
-extern uint32_t ext_004407B0(void* self);
+extern uint32_t ext_004407B0(void* self); // GetPointerChainDword10
 // sub_00440730: 49-byte helper taking only this.
-extern void ext_00440730(void* self);
+extern void ext_00440730(void* self); // detachAndDestroy
 // MSVCR80!__RTDynamicCast via IAT thunk: (in, vfDelta, srcType, targetType, isReference).
-extern void* ext_006A6E9E(uintptr_t in, int32_t vf_delta, const void* src_type, const void* target_type, int32_t is_reference);
+extern void* ext_006A6E9E(uintptr_t in, int32_t vf_delta, const void* src_type, const void* target_type, int32_t is_reference); // thunk_MSVCR80___RTDynamicCast
 
 // Data
 extern uint32_t mem_00925134;  // IAT slot: MSVCR80!_invalid_parameter_noinfo
@@ -356,7 +357,7 @@ inline void append_int(void* std_str, int32_t val) {
 } // namespace
 
 uint32_t __thiscall fn_0045FB00(void* self, void* arg1, void* arg2) {
-    void* edi = ext_0045E690(&lift_field<uint8_t>(self, 0x258), arg1);
+    void* edi = ext_0045E690(&lift_field<uint8_t>(self, lifted_layout::MultiTrackView_TriggeredEventView_Fields::kOffset_dual_tree_258_12), arg1);
     uint8_t str[32];
 
     if (edi == nullptr) {
@@ -426,13 +427,13 @@ uint32_t __thiscall fn_0045FB00(void* self, void* arg1, void* arg2) {
 // [0x0045DFF0] MultiTrackView::TriggeredEventView::vfunc_1_off_254 (899 bytes)
 namespace lift_0045DFF0 {
 // Known callee 0x0063F530: sub_0063F530 (thiscall: self=arg, stack=(name, 0, 1); returns item or not-found sentinel).
-extern uint32_t ext_0063F530(void* self, uint32_t name, int32_t zero, int32_t one);
+extern uint32_t ext_0063F530(void* self, uint32_t name, int32_t zero, int32_t one); // findNamedEntryValue_0063F530
 // Known callee 0x0063EFE0: sub_0063EFE0 (thiscall: self=target, stack=(name); searches item vector for matching name, returns item or sentinel).
-extern uint32_t ext_0063EFE0(uint32_t self, uint32_t name);
+extern uint32_t ext_0063EFE0(uint32_t self, uint32_t name); // findItemByName
 // Known callee 0x00427640: checkStringEqualsConst (cdecl: (field ptr, slot ptr); stores boolean result into the slot/out).
-extern void ext_00427640(void* a, void* b);
+extern void ext_00427640(void* a, void* b); // checkStringEqualsConst
 // Known callee 0x0053F5F0: parseIntFromStringProp (cdecl: (out ptr, slot ptr); stores atoi'd int at out).
-extern void ext_0053F5F0(void* a, void* b);
+extern void ext_0053F5F0(void* a, void* b); // parseIntFromStringProp
 extern uint32_t mem_00A9F604;
 extern uint32_t mem_00A9FAE0;
 
@@ -523,12 +524,12 @@ void fn_0045DFF0(void* self, void* arg) {
 
 // [0x0045ECA0] MultiTrackView::TriggeredEventView::vfunc_3_off_248 (272 bytes)
 namespace lift_0045ECA0 {
-extern int32_t ext_00594000(void);
-extern uint32_t ext_00599F10(uint32_t value);
-extern void* ext_0043DCF0(void* self, uint32_t key);
-extern void ext_0043F8B0(void* self, void* node);
-extern void ext_0045EA60(void* self, uint32_t item);
-extern int mem_00925134;
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
+extern uint32_t ext_00599F10(uint32_t value); // NMData::BackGroundData::call_checkBoundedIndexOrThrow
+extern void* ext_0043DCF0(void* self, uint32_t key); // TreeFindValue
+extern void ext_0043F8B0(void* self, void* node); // removeEntry_0043F8B0
+extern void ext_0045EA60(void* self, uint32_t item); // BiMap::eraseByKey
+extern int mem_00925134; // "P{b"
 extern int mem_00925688;
 
 // @name MultiTrackView::TriggeredEventView::vfunc_3_off_248
@@ -593,9 +594,9 @@ namespace lift_0045F6F0 {
 // Callees (differentially tested against endorphin.exe; do not inline).
 // MSVC thiscall: ecx = object, one stack argument, callee cleans up (ret 4).
 // Portable form passes `this` explicitly as the first parameter.
-extern void ext_0045F610(void* self, void* arg);
-extern void ext_0045E570(void* self, void* arg);
-extern void ext_0043DC90(void* self, int32_t arg);
+extern void ext_0045F610(void* self, void* arg); // MultiTrackView::TriggeredEventView::castAndCollectObjects_0045F610
+extern void ext_0045E570(void* self, void* arg); // MultiTrackView::TriggeredEventView::clearRangeFlagsAndMarkCastNodes
+extern void ext_0043DC90(void* self, int32_t arg); // Object::updateEntryCount
 
 // IAT slots (USER32 imports)
 extern uintptr_t mem_00925688; // USER32!InvalidateRect
@@ -629,14 +630,14 @@ namespace lift_0045F740 {
 // @class MultiTrackView::TriggeredEventView
 // @summary Looks up an event entry by key and dispatches it via sub_00468F50 or sub_00469000 based on flags.
 
-extern void* __cdecl ext_0043D620(void* arg1);
-extern void* __cdecl ext_00468180(void);
-extern void __thiscall ext_00468F50(void* self, void* arg1);
-extern void __thiscall ext_00469000(void* self, void* arg1, int32_t arg2);
-extern void* __cdecl ext_00594000(void);
-extern uint8_t* __thiscall ext_00597630(void* self, int32_t key);
-extern void __thiscall ext_005A6300(void* self, void* arg1);
-extern void __cdecl ext_006A5C5C(void* ptr);
+extern void* __cdecl ext_0043D620(void* arg1); // findItemAtPoint
+extern void* __cdecl ext_00468180(void); // getGlobal_00AD7CD8
+extern void __thiscall ext_00468F50(void* self, void* arg1); // MultiTrackView::TriggeredEventView::forwardFieldsToSub004AF4D0
+extern void __thiscall ext_00469000(void* self, void* arg1, int32_t arg2); // forwardSelectionPair_00469000
+extern void* __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern uint8_t* __thiscall ext_00597630(void* self, int32_t key); // findValueByKey
+extern void __thiscall ext_005A6300(void* self, void* arg1); // Vector::insertUnique
+extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 extern void __thiscall fn_0045F740(void* self, void* arg1, uint32_t flags)
 {
@@ -688,18 +689,18 @@ struct PtrVec {
     void** cap;
 };
 
-extern void __thiscall ext_00419F50(TreeIter* iter);
-extern void* __thiscall ext_0045E930(void* self, void* item);
-extern void __thiscall ext_00468F70(void* obj, void* item);
-extern void __thiscall ext_005A6300(PtrVec* vec, void** item);
-extern uint32_t __thiscall ext_004407B0(void* self);
-extern void* __cdecl ext_006A6E9E(uint32_t ptr, int32_t vf_delta, uint32_t src_type, uint32_t dst_type, int32_t is_ref);
-extern void* __cdecl ext_00468180(void);
-extern void __thiscall ext_00468F50(void* obj, void* item);
-extern void __thiscall ext_00469000(void* obj, PtrVec* vec, int32_t flag);
-extern void* __thiscall ext_00468660(void* obj);
-extern void __cdecl ext_006A5C5C(void* ptr);
-extern void (__cdecl* mem_00925134)(void);
+extern void __thiscall ext_00419F50(TreeIter* iter); // TreeIterator::increment
+extern void* __thiscall ext_0045E930(void* self, void* item); // MultiTrackView::TriggeredEventView::thisAdjustor_0x258_LookupOrDefault
+extern void __thiscall ext_00468F70(void* obj, void* item); // forwardFieldsToSub004AF4D0
+extern void __thiscall ext_005A6300(PtrVec* vec, void** item); // Vector::insertUnique
+extern uint32_t __thiscall ext_004407B0(void* self); // GetPointerChainDword10
+extern void* __cdecl ext_006A6E9E(uint32_t ptr, int32_t vf_delta, uint32_t src_type, uint32_t dst_type, int32_t is_ref); // thunk_MSVCR80___RTDynamicCast
+extern void* __cdecl ext_00468180(void); // getGlobal_00AD7CD8
+extern void __thiscall ext_00468F50(void* obj, void* item); // MultiTrackView::TriggeredEventView::forwardFieldsToSub004AF4D0
+extern void __thiscall ext_00469000(void* obj, PtrVec* vec, int32_t flag); // forwardSelectionPair_00469000
+extern void* __thiscall ext_00468660(void* obj); // AVIIO::vfunc_23
+extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern void (__cdecl* mem_00925134)(void); // "P{b"
 
 void __thiscall fn_0045F7F0(void* self, uint32_t flags, void* items_vec) {
     PtrVec vec1{};

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ToolGraphics/RotateHandleGraphic.cpp
 #include "lift_compat.h"
+#include "ToolGraphics_RotateHandleGraphic.h"
 
 // [0x0054A3D0]
 namespace lift_0054A3D0 {
@@ -17,16 +18,16 @@ namespace lift_0054A3D0 {
 
 extern uint32_t mem_00AF6108;
 extern void (__stdcall *mem_0092546C)(uint32_t mask);
-extern void (__stdcall *mem_00925520)(float width);
-extern void (__stdcall *mem_00925414)(void);
-extern void (__stdcall *mem_009253CC)(uint32_t name);
-extern void (__stdcall *mem_009254B8)(uint32_t pname, float* params);
-extern void (__stdcall *mem_009254B4)(const float* m);
+extern void (__stdcall *mem_00925520)(float width); // 9.041113e-39f
+extern void (__stdcall *mem_00925414)(void); // ":tb"
+extern void (__stdcall *mem_009253CC)(uint32_t name); // " sb"
+extern void (__stdcall *mem_009254B8)(uint32_t pname, float* params); // 9.042405e-39f
+extern void (__stdcall *mem_009254B4)(const float* m); // 9.042383e-39f
 extern void (__stdcall *mem_00925404)(void);
 extern void (__stdcall *mem_00925524)(void);
-extern void (__stdcall *mem_009254D0)(float r, float g, float b, float a);
+extern void (__stdcall *mem_009254D0)(float r, float g, float b, float a); // 9.042554e-39f
 extern void (__stdcall *mem_0092550C)(uint32_t mode);
-extern void (__stdcall *mem_009254CC)(float angle, float x, float y, float z);
+extern void (__stdcall *mem_009254CC)(float angle, float x, float y, float z); // 9.042537e-39f
 extern void (__stdcall *mem_0092552C)(void);
 
 void __stdcall ext_0063E024(void* quad, double inner, double outer, int32_t slices, int32_t loops);
@@ -64,7 +65,7 @@ void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
         mem_009253CC(4u);
         mem_00925414();
         reset_modelview_rotation();
-        ext_0063E024(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x1C))),
+        ext_0063E024(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_quadricFill))),
                      0.0, static_cast<double>(lift_field<float>(self, 0x14)), 8, 1);
         mem_00925404();
         mem_00925524();
@@ -72,7 +73,7 @@ void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
     } else {
         mem_009254D0(1.0f, 1.0f, 1.0f, kAlpha);
         double sphereRadius = static_cast<double>(lift_field<float>(self, 0x14)) * 0.9;
-        void* quadFill = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x1C)));
+        void* quadFill = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_quadricFill)));
         if (lift_field<uint32_t>(self, 0x10) == 4u && flag != 0u) {
             ext_0063E036(quadFill, sphereRadius, 20, 16);
         } else {
@@ -87,7 +88,7 @@ void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
         }
     }
 
-    void* quadLine = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x18)));
+    void* quadLine = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_quadricLine)));
     double radius = static_cast<double>(lift_field<float>(self, 0x14));
 
     mem_00925414();

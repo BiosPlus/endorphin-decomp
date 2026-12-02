@@ -1,15 +1,15 @@
 // Translated C++20 unit: src/translated/templates/auto_tiny.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_0065C660(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
-extern "C" void __fastcall ext_004B5030(void* self);
-extern "C" void __fastcall ext_004B6760(void* self);
-extern "C" void __fastcall ext_004BA170(void* self);
-extern "C" void __fastcall ext_004CDE30(void* self);
-extern "C" void __fastcall ext_004FDEF0(void* self);
-extern "C" void __fastcall ext_00624640(void* self);
-extern "C" void __fastcall ext_0087273C(void* self);
+extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern "C" void __fastcall ext_004B5030(void* self); // PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>::AddElementCommand::~AddElementCommand
+extern "C" void __fastcall ext_004B6760(void* self); // ModeManager<VMCSMode>::destructorBody
+extern "C" void __fastcall ext_004BA170(void* self); // PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::AddElementCommand::~AddElementCommand
+extern "C" void __fastcall ext_004CDE30(void* self); // ClassFactory<CompoundSensor>::~ClassFactory
+extern "C" void __fastcall ext_004FDEF0(void* self); // destroyTwoStringMembers
+extern "C" void __fastcall ext_00624640(void* self); // TreeMap::lookupValue
+extern "C" void __fastcall ext_0087273C(void* self); // thunk_MFC80_ord_663
 
 // [0x00401CE0] DirtyOrClean<LoadableFromXMLBase>::vfunc_0 (30 bytes)
 // @name DirtyOrClean<LoadableFromXMLBase>::vfunc_0

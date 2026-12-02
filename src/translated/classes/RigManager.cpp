@@ -4,13 +4,13 @@
 // [0x004966A0]
 namespace lift_004966A0 {
 // Known callee 0x0046F7D0: initAndReturnObject (cdecl, one stack arg, return ignored).
-extern void ext_0046F7D0(DWORD arg);
+extern void ext_0046F7D0(DWORD arg); // initAndReturnObject
 // Known callee 0x00496220: Unknown::rebuildFromChildRange_00496220 (thiscall, ECX = self).
-extern void ext_00496220(void* self);
+extern void ext_00496220(void* self); // RigManager::rebuildFromChildRange_00496220
 // Known callee 0x004952F0: sub_004952F0 (35B), one stack arg (callee pops), returns in EAX.
-extern DWORD ext_004952F0(DWORD arg);
+extern DWORD ext_004952F0(DWORD arg); // getStaticObject_00ADC4E4
 // Known callee 0x0055DA20: initDwordPair (ECX = object, two stack DWORDs, callee pops 8).
-extern void* ext_0055DA20(void* self, DWORD a, DWORD b);
+extern void* ext_0055DA20(void* self, DWORD a, DWORD b); // initDwordPair
 
 // @name RigManager::vfunc_14
 // @class RigManager

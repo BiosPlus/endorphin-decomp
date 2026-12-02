@@ -3,8 +3,8 @@
 
 // [0x0053D1E0] Primitives::RadiusLimit::vfunc_23 (57 bytes)
 namespace lift_0053D1E0 {
-extern void ext_0053A5E0(void* self, void* arg);
-extern void ext_0053AD70(void* self);
+extern void ext_0053A5E0(void* self, void* arg); // forwardArgToChildAndStoreResult
+extern void ext_0053AD70(void* self); // updateThresholdFlag
 
 // @name Primitives::RadiusLimit::vfunc_23
 // @class Primitives::RadiusLimit

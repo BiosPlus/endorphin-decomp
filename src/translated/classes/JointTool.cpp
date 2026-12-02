@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/JointTool.cpp
 #include "lift_compat.h"
+#include "JointTool.h"
 
 // [0x005470F0]
 namespace lift_005470F0 {
@@ -31,7 +32,7 @@ void JointTool_vfunc_23(void* self) {
 // [0x00545850] JointTool::vfunc_31 (134 bytes)
 namespace lift_00545850 {
 // Known callee 0x005434C0: sub_005434C0 (Returns 1 if this->field_0x88 is null; otherwise tail-dispatches vtable slot 8 (+0x20) on the object at field_0x88 and returns its result.)
-extern uint8_t ext_005434C0(void* self);
+extern uint8_t ext_005434C0(void* self); // checkOrDispatchSlot8
 
 // OpenGL32 import slots (IAT entries holding function pointers).
 extern void* mem_00925414;   // glPushMatrix
@@ -51,7 +52,7 @@ extern void* mem_00925404;   // glPopMatrix
 // @field JointTool +0x9C void* field_0x9c
 void fn_00545850(void* self) {
     // Dispatch vtable slot 0x80 on self (no arguments, result ignored).
-    void* vt = lift_field<void*>(self, 0);
+    void* vt = lift_field<void*>(self, lifted_layout::JointTool_Fields::kOffset_vtable);
     auto slot80 = reinterpret_cast<void(__thiscall*)(void*)>(lift_field<void*>(vt, 0x80));
     slot80(self);
 
@@ -66,9 +67,9 @@ void fn_00545850(void* self) {
     reinterpret_cast<void(__stdcall*)(float, float, float, float)>(mem_009254D0)(
         1.0f, 1.0f, 1.0f, alpha);                                         // glColor4f(1,1,1,0.5)
     reinterpret_cast<void(__stdcall*)(float, float, float)>(mem_009253D0)(
-        lift_field<float>(self, 0x34),
-        lift_field<float>(self, 0x38),
-        lift_field<float>(self, 0x3C));                                   // glTranslatef(x,y,z)
+        lift_field<float>(self, lifted_layout::JointTool_Fields::kOffset_translateX),
+        lift_field<float>(self, lifted_layout::JointTool_Fields::kOffset_translateY),
+        lift_field<float>(self, lifted_layout::JointTool_Fields::kOffset_translateZ));                                   // glTranslatef(x,y,z)
 
     // Embedded sub-object at +0x9C: its vtable slot 0x58, this = &sub, arg = 1.
     void* sub = static_cast<uint8_t*>(self) + 0x9C;

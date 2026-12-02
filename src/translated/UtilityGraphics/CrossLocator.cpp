@@ -3,10 +3,10 @@
 
 // [0x00538780]
 namespace lift_00538780 {
-extern double mem_00993828;
+extern double mem_00993828; // 0.5
 extern void (__stdcall *mem_00925490)(uint32_t mode);
-extern void (__stdcall *mem_009254A4)(float red, float green, float blue);
-extern void (__stdcall *mem_0092548C)(float x, float y, float z);
+extern void (__stdcall *mem_009254A4)(float red, float green, float blue); // 9.04231e-39f
+extern void (__stdcall *mem_0092548C)(float x, float y, float z); // 9.042192e-39f
 extern void (__stdcall *mem_00925488)();
 
 // @name UtilityGraphics::CrossLocator::vfunc_22

@@ -4,40 +4,40 @@
 extern "C" int32_t mem_00B61230;
 extern "C" int32_t mem_00B61228;
 extern "C" int mem_00B61220;
-extern "C" void __fastcall ext_007AA880(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_007AA880(void* self); // ConstructWithCallbackTable
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name getGlobal_00B61230
 // @summary Returns global int32 value from mem_00B61230.
 extern "C" int32_t __cdecl fn_007AA830(void) {
     return mem_00B61230;
 }
-extern "C" void __fastcall ext_007AB370(void* self);
+extern "C" void __fastcall ext_007AB370(void* self); // destructor
 extern "C" int mem_00998398;
-extern "C" void __fastcall ext_00785430(void* self);
+extern "C" void __fastcall ext_00785430(void* self); // InitZeroAndDelegate
 
-extern "C" void __fastcall ext_00785430(void* self);
+extern "C" void __fastcall ext_00785430(void* self); // InitZeroAndDelegate
 // @name getGlobal_00B61228
 // @summary Returns global int32 value from mem_00B61228.
 extern "C" int32_t __cdecl fn_007AA840(void) {
     return mem_00B61228;
 }
-extern "C" void __fastcall ext_007ABC10(void* self);
+extern "C" void __fastcall ext_007ABC10(void* self); // storeGlobalPtr_0x0
 extern "C" int mem_009983BC;
-extern "C" void __fastcall ext_007ABCA0(void* self);
+extern "C" void __fastcall ext_007ABCA0(void* self); // Export3DS::~Export3DS
 extern "C" int32_t mem_00B61248;
 extern "C" int32_t mem_00B61240;
 extern "C" int mem_00B61238;
-extern "C" void __fastcall ext_007AC030(void* self);
+extern "C" void __fastcall ext_007AC030(void* self); // destructor
 extern "C" int mem_009983DC;
 extern "C" int32_t mem_00B61260;
 extern "C" int32_t mem_00B61258;
 extern "C" int mem_00B61250;
-extern "C" void __fastcall ext_007AC2B0(void* self);
-extern "C" void __fastcall ext_007AE1F0(void* self);
+extern "C" void __fastcall ext_007AC2B0(void* self); // destructor
+extern "C" void __fastcall ext_007AE1F0(void* self); // destructor
 extern "C" int mem_00998A0C;
-extern "C" void __fastcall ext_007AEBE0(void* self);
+extern "C" void __fastcall ext_007AEBE0(void* self); // ~Unknown
 
 // [0x007AA850] sub_007AA850 (6 bytes)
 // @name getGlobalPtr_00B61220
@@ -247,7 +247,7 @@ extern void fn_007AE0A0(void) {
 // [0x007AE0E0]
 namespace lift_007AE0E0 {
 extern uint8_t mem_00B61708[];
-extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
 
 // @name tailCallWithGlobal_007AE0E0
 // @summary Sets this pointer to global 0x00B61708 and tail-calls sub_006B9D70.
@@ -259,7 +259,7 @@ extern void fn_007AE0E0(void) {
 // [0x007AE120]
 namespace lift_007AE120 {
 extern void* mem_00B61758;
-extern void ext_006B9D70(void);
+extern void ext_006B9D70(void); // FbxImporter::thunk_detachAndRelease
 
 // @name tailCallWithGlobal_007AE120
 // @summary Sets ECX to global mem_00B61758 and tail-calls sub_006B9D70
@@ -427,7 +427,7 @@ uint32_t sub_007AEEE0(const void* self) {
 // [0x007AE130] sub_007AE130 (16 bytes)
 namespace lift_007AE130 {
 // Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
-extern int32_t ext_006E7460(void* self);
+extern int32_t ext_006E7460(void* self); // getField_0x0
 extern int mem_00B61758;
 
 // @name SubobjectGetter_B61758

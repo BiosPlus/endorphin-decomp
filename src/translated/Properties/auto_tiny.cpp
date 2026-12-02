@@ -2,13 +2,13 @@
 #include "lift_compat.h"
 #include <cstdint>
 
-extern "C" void __fastcall ext_0041CAB0(void* self);
-extern "C" void __fastcall ext_0041CB00(void* self);
-extern "C" void __fastcall ext_0041CB80(void* self);
-extern "C" void __fastcall ext_0041CCA0(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_0041CAB0(void* self); // Properties::PropertiesControl::setFlagAndDispatch
+extern "C" void __fastcall ext_0041CB00(void* self); // Properties::PropertiesControl::DispatchDerefPair
+extern "C" void __fastcall ext_0041CB80(void* self); // DispatchSubobjectDynamicCast
+extern "C" void __fastcall ext_0041CCA0(void* self); // ReleaseSubobjectAndChainDestructor
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name Properties::PropertiesControl::vfunc_86
 // @class Properties::PropertiesControl
 // @summary Member forwarding thunk: loads subobject pointer at +0x1A0 and tail-calls sub_0041CAB0.
@@ -17,13 +17,13 @@ extern "C" void __fastcall fn_0041CFB0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x1A0);
     ext_0041CAB0(delegate_obj);
 }
-extern "C" void __fastcall ext_0041DAD0(void* self);
-extern "C" void __fastcall ext_0041DB60(void* self);
-extern "C" void __fastcall ext_004482A0(void* self);
-extern "C" void __fastcall ext_00448540(void* self);
-extern "C" void __fastcall ext_00462380(void* self);
-extern "C" void __fastcall ext_004AEF60(void* self);
-extern "C" void __fastcall ext_004F1210(void* self);
+extern "C" void __fastcall ext_0041DAD0(void* self); // Properties::PropertiesControl::setItemPropertyById
+extern "C" void __fastcall ext_0041DB60(void* self); // resolveAndSelectItem
+extern "C" void __fastcall ext_004482A0(void* self); // Properties::PropertySpinbuttonEditFeel::~PropertySpinbuttonEditFeel
+extern "C" void __fastcall ext_00448540(void* self); // ConstructSubobjects_00448540
+extern "C" void __fastcall ext_00462380(void* self); // Properties::ValidatingValue::~ValidatingValue
+extern "C" void __fastcall ext_004AEF60(void* self); // releaseMembers_004AEF60
+extern "C" void __fastcall ext_004F1210(void* self); // scalarDeletingDestructor
 
 // [0x0041CFC0] Properties::PropertiesControl::vfunc_87 (11 bytes)
 // @name Properties::PropertiesControl::vfunc_87

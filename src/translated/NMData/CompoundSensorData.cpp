@@ -2,7 +2,7 @@
 #include "lift_compat.h"
 #include <string>
 
-extern "C" void ext_00610730(void* a1, void* subobject);
+extern "C" void ext_00610730(void* a1, void* subobject); // NMData::CompoundSensorData::GetSingletonStringOrEmpty
 
 // [0x006108F0] NMData::CompoundSensorData::vfunc_8 (37 bytes)
 // @name NMData::CompoundSensorData::vfunc_8
@@ -17,9 +17,9 @@ void* fn_006108F0(void* self, void* a1) {
 
 // [0x0060F640]
 namespace lift_0060F640 {
-extern void __thiscall ext_0060E540(uint8_t* self);
-extern uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
-extern uint32_t mem_00925134;
+extern void __thiscall ext_0060E540(uint8_t* self); // NMData::SensorData::vfunc_62
+extern uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5); // copyStringRangeTruncate
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00924EA8;
 
 // @name NMData::CompoundSensorData::vfunc_62
@@ -59,17 +59,17 @@ extern void __thiscall fn_0060F640(uint8_t* self) {
 // [0x0060F6A0] NMData::CompoundSensorData::vfunc_21 (382 bytes)
 namespace lift_0060F6A0 {
 // Known callee 0x0060E890: NMData::SensorData::vfunc_21 (thiscall, one argument)
-extern void ext_0060E890(void* self, uint32_t arg);
+extern void ext_0060E890(void* self, uint32_t arg); // NMData::SensorData::vfunc_21
 // Known callee 0x0063F530: thiscall lookup helper (three arguments, returns item or sentinel)
-extern uint32_t ext_0063F530(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0063F530(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // findNamedEntryValue_0063F530
 // Known callee 0x0063EFE0: thiscall vector search by C-string name (returns item or sentinel)
-extern uint32_t ext_0063EFE0(void* self, uint32_t name);
+extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x004275E0: cdecl assignVirtualString(dst, obj)
-extern void ext_004275E0(void* dst, uint32_t obj);
+extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
 // Known callee 0x00427A60: thiscall advanceIteratorUntilMatch(iter)
-extern void ext_00427A60(void* iter);
+extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
 // Known callee 0x0040ECB0: thiscall push_back of one std::string (this, value)
-extern void ext_0040ECB0(void* self, uint32_t value);
+extern void ext_0040ECB0(void* self, uint32_t value); // PushBackString_0040ECB0
 // Imports / data slots (values hold the target addresses)
 extern int mem_00A9EFE8;   // default key passed to ext_0063F530
 extern int mem_00A9F7F4;   // name passed to ext_0063EFE0
@@ -211,15 +211,15 @@ void fn_0060F6A0(void* self, uint32_t arg) {
 // [0x0060EEB0] NMData::CompoundSensorData::vfunc_22 (304 bytes)
 namespace lift_0060EEB0 {
 // Known callees
-extern void* ext_006404E0(void* self, uint32_t arg);
-extern void ext_0060E590(void* self, void* arg);
-extern void* ext_00640110(void* self, uint32_t arg);
+extern void* ext_006404E0(void* self, uint32_t arg); // createChild_006404E0
+extern void ext_0060E590(void* self, void* arg); // NMData::SensorData::vfunc_22
+extern void* ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void ext_00427550(void* self, const char* name);
+extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 // Known callee 0x0063F8D0: clearOwnedObjects (Deletes all non-null objects in the vector at +0x24 and clears it.)
-extern void ext_0063F8D0(void* self);
+extern void ext_0063F8D0(void* self); // clearOwnedObjects
 // Known callee 0x00640270: Unknown::assignOrCreateChild (If this+0x34 holds a child, assigns name into child+0x24; otherwise allocates a 0x40-byte Unknown and attaches it.)
-extern void ext_00640270(void* self, void* name);
+extern void ext_00640270(void* self, void* name); // assignOrCreateChild
 
 extern uint32_t mem_00A9EDD8;
 extern uint32_t mem_00A9EFE8;
@@ -229,7 +229,7 @@ extern uint32_t mem_00A9F268;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FF4;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 
 // @name NMData::CompoundSensorData::vfunc_22
 // @class NMData::CompoundSensorData
@@ -270,9 +270,9 @@ void fn_0060EEB0(void* self, void* arg) {
 // [0x00610920]
 namespace lift_00610920 {
 // Callees (thiscall/cdecl in the original; plain C++ prototypes here).
-extern void* ext_005DF5C0(void* self);
-extern void* ext_00610630(void* p, int zero, int one);
-extern void ext_0041A920(void* self, void* pair);
+extern void* ext_005DF5C0(void* self); // TreeMap::findValue
+extern void* ext_00610630(void* p, int zero, int one); // NMData::CompoundSensorData::findAndInvokeFactory
+extern void ext_0041A920(void* self, void* pair); // push_back_0041A920
 
 // MSVCP80 std::string IAT slots (function pointers loaded from the import table).
 extern bool (*mem_00924FEC)(void* self);                  // basic_string::empty

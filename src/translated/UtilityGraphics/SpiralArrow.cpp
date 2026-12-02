@@ -1,16 +1,17 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/SpiralArrow.cpp
 #include "lift_compat.h"
+#include "UtilityGraphics_SpiralArrow.h"
 
 // [0x00539940]
 namespace lift_00539940 {
-extern void ext_0063E02A(void);
+extern void ext_0063E02A(void); // thunk_GLU32_gluCylinder
 
-extern void* mem_00925414;
-extern void* mem_00925134;
-extern void* mem_009253D0;
-extern double mem_00954FA0;
+extern void* mem_00925414; // ":tb"
+extern void* mem_00925134; // "P{b"
+extern void* mem_009253D0; // ">sb"
+extern double mem_00954FA0; // 57.29577951
 extern void* mem_009254CC;
-extern double mem_009552D0;
+extern double mem_009552D0; // 0.400000006
 extern void* mem_00925404;
 extern void* mem_009254C8;
 extern void* mem_009254C4;
@@ -44,45 +45,45 @@ void __thiscall fn_00539940(void* self) {
 
     glPushMatrix();
 
-    float* begin = lift_field<float*>(self, 0x38);
-    float* end = lift_field<float*>(self, 0x3C);
+    float* begin = lift_field<float*>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_vertices_begin);
+    float* end = lift_field<float*>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_vertices_end);
     uint32_t count = begin ? static_cast<uint32_t>(end - begin) : 0;
 
     auto check_index = [&](uint32_t idx) {
-        float* cur_begin = lift_field<float*>(self, 0x38);
-        if (!cur_begin || idx >= static_cast<uint32_t>(lift_field<float*>(self, 0x3C) - cur_begin)) {
+        float* cur_begin = lift_field<float*>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_vertices_begin);
+        if (!cur_begin || idx >= static_cast<uint32_t>(lift_field<float*>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_vertices_end) - cur_begin)) {
             invalid_param();
         }
     };
 
     uint32_t idx_z = count - 4;
     check_index(idx_z);
-    float* ptr_z = &lift_field<float*>(self, 0x38)[idx_z];
+    float* ptr_z = &lift_field<float*>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_vertices_begin)[idx_z];
 
     uint32_t idx_y = count - 5;
     check_index(idx_y);
-    float* ptr_y = &lift_field<float*>(self, 0x38)[idx_y];
+    float* ptr_y = &lift_field<float*>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_vertices_begin)[idx_y];
 
     uint32_t idx_x = count - 6;
     check_index(idx_x);
-    float* ptr_x = &lift_field<float*>(self, 0x38)[idx_x];
+    float* ptr_x = &lift_field<float*>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_vertices_begin)[idx_x];
 
     glTranslatef(*ptr_x, *ptr_y, *ptr_z);
 
-    float angle_deg = static_cast<float>(static_cast<double>(lift_field<float>(self, 0x24)) * mem_00954FA0);
+    float angle_deg = static_cast<float>(static_cast<double>(lift_field<float>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_angle_rad)) * mem_00954FA0);
     glRotatef(
         angle_deg,
-        lift_field<float>(self, 0x28),
-        lift_field<float>(self, 0x2C),
-        lift_field<float>(self, 0x30)
+        lift_field<float>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_axis_x),
+        lift_field<float>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_axis_y),
+        lift_field<float>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_axis_z)
     );
 
     glPushMatrix();
     gluCylinder(
-        lift_field<void*>(self, 0x14),
-        static_cast<double>(lift_field<float>(self, 0x20)) * mem_009552D0,
+        lift_field<void*>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_glu_quadric),
+        static_cast<double>(lift_field<float>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_arrow_radius)) * mem_009552D0,
         0.0,
-        static_cast<double>(lift_field<float>(self, 0x1C)),
+        static_cast<double>(lift_field<float>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_arrow_height)),
         8,
         1
     );
@@ -90,15 +91,15 @@ void __thiscall fn_00539940(void* self) {
     glPopMatrix();
 
     glEnableClientState(0x8074);
-    float* v_begin = lift_field<float*>(self, 0x38);
-    if (v_begin > lift_field<float*>(self, 0x3C)) {
+    float* v_begin = lift_field<float*>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_vertices_begin);
+    if (v_begin > lift_field<float*>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_vertices_end)) {
         invalid_param();
     }
-    if (v_begin >= lift_field<float*>(self, 0x3C)) {
+    if (v_begin >= lift_field<float*>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_vertices_end)) {
         invalid_param();
     }
     glVertexPointer(3, 0x1406, 0, v_begin);
-    glDrawArrays(3, 0, lift_field<int32_t>(self, 0x18));
+    glDrawArrays(3, 0, lift_field<int32_t>(self, lifted_layout::UtilityGraphics_SpiralArrow_Fields::kOffset_vertex_count));
     glDisableClientState(0x8074);
 }
 } // namespace lift_00539940

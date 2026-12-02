@@ -16,15 +16,15 @@ namespace lift_00670330 {
 // @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0067C550(void* self);
+extern float ext_0067C550(void* self); // Vec3::angleXZ
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value);
+extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info);
+extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -68,15 +68,15 @@ namespace lift_006703E0 {
 // @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0067C550(void* self);
+extern float ext_0067C550(void* self); // Vec3::angleXZ
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value);
+extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info);
+extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -120,15 +120,15 @@ namespace lift_00670490 {
 // @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0067C550(void* self);
+extern float ext_0067C550(void* self); // Vec3::angleXZ
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value);
+extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info);
+extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -172,15 +172,15 @@ namespace lift_00670540 {
 // @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0067C550(void* self);
+extern float ext_0067C550(void* self); // Vec3::angleXZ
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value);
+extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info);
+extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 

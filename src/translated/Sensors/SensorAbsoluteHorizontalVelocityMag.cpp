@@ -4,7 +4,7 @@
 
 // [0x00627300] Sensors::SensorAbsoluteHorizontalVelocityMag::vfunc_17 (68 bytes)
 namespace lift_00627300 {
-extern void ext_00627280(void* self);
+extern void ext_00627280(void* self); // forwardToNestedObject30
 
 // @name Sensors::SensorAbsoluteHorizontalVelocityMag::vfunc_17
 // @class Sensors::SensorAbsoluteHorizontalVelocityMag

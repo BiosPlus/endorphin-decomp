@@ -10,8 +10,8 @@
 #include <new>
 #include <string>
 
-extern "C" void __fastcall ext_007AD590(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_007AD590(void* self); // SetVtableMaybeDestroy_009989F0
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 // @summary MSVC scalar deleting destructor: calls sub_007AD590 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007AD5C0(void* self, int edx_unused, unsigned int flags) {
@@ -75,7 +75,7 @@ void Unknown_SetByteSlot138(uint8_t* self, int32_t index, uint8_t value) {
 // [0x007AF7E0] sub_007AF7E0 (23 bytes)
 namespace lift_007AF7E0 {
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 
 // @name DispatchFirstDwordWithTag
 // @summary Loads the first dword of the struct pointed to by arg1 and forwards it with constant tag 0x00AB11D8 to the optional dispatch hook; always returns 0.
@@ -149,7 +149,7 @@ void sub_007AEFD0(uint8_t* p) {
 
 // [0x007AB720] sub_007AB720 (32 bytes)
 namespace lift_007AB720 {
-extern void ext_007857F0(void* self);
+extern void ext_007857F0(void* self); // resetBoundsAt10
 
 // @name ResetDoubleAndClearFlag_78
 // @summary Sets the double at +0x78 to 1.0, clears the byte flag at +0x84, then tail-jumps to ext_007857F0 with the same this pointer.
@@ -194,7 +194,7 @@ bool __thiscall sub_007AEC30(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x007A5EF0]
 namespace lift_007A5EF0 {
-extern uint32_t mem_009251D8;
+extern uint32_t mem_009251D8; // "&|b"
 
 // @name safeFreeAndNull
 // @summary Frees the buffer pointed to by *p (if non-null) via CRT free and nulls *p; no-op if p is null.
@@ -271,9 +271,9 @@ namespace lift_007ABD00 {
 // @field Buffer +0x00 uint32_t count
 // @field Buffer +0x10 void** items
 
-extern void ext_00772040(void* self);
-extern void ext_006A5C5C(void* item);
-extern void ext_006D2250(void* self);
+extern void ext_00772040(void* self); // FbxImporter::thunk_thunk_detachAndRelease
+extern void ext_006A5C5C(void* item); // thunk_MFC80_ord_764
+extern void ext_006D2250(void* self); // ResetAndFreeBuffer156
 
 void fn_007ABD00(void* ecx) {
     uint8_t* buf = reinterpret_cast<uint8_t*>(ecx) + 0x04;
@@ -392,7 +392,7 @@ uint32_t fn_007AF200(const void* self) {
 // [0x007AAB30] sub_007AAB30 (64 bytes)
 namespace lift_007AAB30 {
 // MSVCR80!free, called through its import-address-table slot.
-extern void(__cdecl* mem_009251D8)(void* ptr);
+extern void(__cdecl* mem_009251D8)(void* ptr); // "&|b"
 
 // @name ReleaseDoubleIndirectBuffer
 // @summary Frees the buffer referenced by **self, then frees *self and nulls both slots.
@@ -505,7 +505,7 @@ BOOLEAN __stdcall fn_007AC210(DWORD value) {
 namespace lift_007AEF80 {
 // Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
 // Called thiscall-style: ecx = object pointer, one stack argument (0 or -1).
-extern void ext_006B9D70(void* thisPtr, int32_t arg);
+extern void ext_006B9D70(void* thisPtr, int32_t arg); // FbxImporter::thunk_detachAndRelease
 
 // @name ScopedGuardPair_007AEF80
 // @summary Runs two guarded calls on stack-local scope objects (state 0, then -1) and returns FALSE; the SEH frame setup and teardown from the original is omitted.
@@ -532,7 +532,7 @@ void fn_007AEF80(void* self) {
 // [0x007AC510] sub_007AC510 (75 bytes)
 namespace lift_007AC510 {
 // Callee 0x007AA910: GetIndexedFieldF0 (returns the 32-bit slot at self+0xF0 + 4*index, or 0 if index is outside [1, 17]).
-extern uint32_t ext_007AA910(const void* self, int32_t index);
+extern uint32_t ext_007AA910(const void* self, int32_t index); // GetIndexedFieldF0
 
 // @name StateFromIndexedF0Slot6_007AC510
 // @class ObjLoader
@@ -629,10 +629,10 @@ uint8_t* fn_007AF8F0(uint16_t key) {
 // [0x007AF750] sub_007AF750 (79 bytes)
 namespace lift_007AF750 {
 // Known callee 0x007AF8F0: ext_007AF8F0 (Looks up a 16-bit key in the node list first, then the static table; returns the match or null.)
-extern uint8_t* ext_007AF8F0(uint16_t key);
+extern uint8_t* ext_007AF8F0(uint16_t key); // FindRecordByKey16
 // Known callee 0x0079B140: ext_0079B140 (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
 // The original pushes four dwords (a1, a2, a3, and the caller's arg3) before calling, so the fourth is passed through.
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // DispatchThreeArgsToOptionalHook
 
 // @name DispatchRecordByKey16
 // @summary Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.
@@ -660,7 +660,7 @@ int32_t fn_007AF750(void* self, uint32_t arg2, uint32_t arg3) {
 namespace lift_007AF730 {
 // Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
 // The call site pushes only two arguments (self, key constant); the third is not set here.
-extern int32_t ext_007AF750(void* self, uint32_t key);
+extern int32_t ext_007AF750(void* self, uint32_t key); // DispatchRecordByKey16
 
 // @name ForwardDispatchRecordByKey16Const
 // @summary Forwards its first argument and the constant key 0x00AB10C4 to DispatchRecordByKey16 and returns that result.
@@ -673,7 +673,7 @@ int32_t fn_007AF730(void* self) {
 namespace lift_007AF7A0 {
 // Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
 // The original caller pushes only two arguments (self, 0x00AAFCCC); the callee's third slot is not written here.
-extern int32_t ext_007AF750(void* self, uint32_t arg2);
+extern int32_t ext_007AF750(void* self, uint32_t arg2); // DispatchRecordByKey16
 
 // @name Unknown (optional)::DispatchRecordByKey16Wrapper
 // @class Unknown (optional)
@@ -690,7 +690,7 @@ namespace lift_007AF640 {
 // @summary Auto-lifted identical-shape clone of 0x007AF730 (ForwardDispatchRecordByKey16Const).
 // Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
 // The call site pushes only two arguments (self, key constant); the third is not set here.
-extern int32_t ext_007AF660(void* self, uint32_t key);
+extern int32_t ext_007AF660(void* self, uint32_t key); // ProcessKeyedRecordByName
 
 int32_t fn_007AF640(void* self) {
     return ext_007AF660(self, 0x00AB10C4u);
@@ -703,7 +703,7 @@ namespace lift_007AF6F0 {
 // @summary Auto-lifted identical-shape clone of 0x007AF730 (ForwardDispatchRecordByKey16Const).
 // Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
 // The call site pushes only two arguments (self, key constant); the third is not set here.
-extern int32_t ext_007AF660(void* self, uint32_t key);
+extern int32_t ext_007AF660(void* self, uint32_t key); // ProcessKeyedRecordByName
 
 int32_t fn_007AF6F0(void* self) {
     return ext_007AF660(self, 0xAAFCCCu);
@@ -758,8 +758,8 @@ void fn_007AEE50(void* self, int32_t mode, int32_t value) {
 namespace lift_007ABE70 {
 // @name AllocAndInitUnknown
 // @summary Auto-lifted identical-shape clone of 0x00706DD0 (AllocAndInitUnknown_00706DD0).
-extern void* ext_006A5C62(size_t size);
-extern void* ext_007ABC20(void* self);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern void* ext_007ABC20(void* self); // constructBaseWithMember
 
 extern void* fn_007ABE70(void) {
     void* obj = ext_006A5C62(0x1C);
@@ -781,8 +781,8 @@ namespace lift_007ABC20 {
 
 
 extern uint32_t mem_009983CC;
-extern void* ext_007ABBE0(void* self);
-extern uint32_t ext_006D2130(uint32_t self, int32_t arg1, uint32_t arg2);
+extern void* ext_007ABBE0(void* self); // initVtable009983BC
+extern uint32_t ext_006D2130(uint32_t self, int32_t arg1, uint32_t arg2); // InitClampedMin1
 
 void* __thiscall sub_007ABC20(void* self) {
     uint8_t* p = static_cast<uint8_t*>(self);
@@ -840,7 +840,7 @@ namespace lift_007AED60 {
 // @name MemoryReader::readUInt32
 // @class MemoryReader
 // @summary Reads a 32-bit unsigned integer from an in-memory buffer into dst
-extern uint32_t __thiscall ext_007AEC70(void* self, void* dst, uint32_t size, uint8_t failIfShort);
+extern uint32_t __thiscall ext_007AEC70(void* self, void* dst, uint32_t size, uint8_t failIfShort); // MemoryReader::readBytes
 
 uint32_t __thiscall sub_007AED60(void* self, uint32_t* dst, uint8_t swapEndian) {
     if (!ext_007AEC70(self, dst, 4, 1)) {
@@ -858,7 +858,7 @@ namespace lift_007AEDA0 {
 // @summary Reads a 16-bit unsigned integer from the memory reader into dst and returns it, or 0 on failure.
 
 
-extern uint32_t __thiscall ext_007AEC70(void* self, void* dst, uint32_t size, uint8_t failIfShort);
+extern uint32_t __thiscall ext_007AEC70(void* self, void* dst, uint32_t size, uint8_t failIfShort); // MemoryReader::readBytes
 
 uint16_t __thiscall sub_007AEDA0(void* self, uint16_t* dst, uint8_t swapEndian) {
     (void)swapEndian;
@@ -875,7 +875,7 @@ namespace lift_007AECD0 {
 // @class MemoryReader
 // @summary Reads up to size bytes from an in-memory buffer into dst without failing on short read
 
-extern uint32_t ext_007AEC70(void* self, void* dst, uint32_t size, uint8_t failIfShort);
+extern uint32_t ext_007AEC70(void* self, void* dst, uint32_t size, uint8_t failIfShort); // MemoryReader::readBytes
 
 uint32_t sub_007AECD0(void* self, void* dst, uint32_t size) {
     return ext_007AEC70(self, dst, size, 0);
@@ -936,7 +936,7 @@ namespace lift_007A1940 {
 // @field Struct +0x40 void* field_0x40
 // @field Struct +0x44 void* field_0x44
 
-extern void (*mem_009251D8)(void*);
+extern void (*mem_009251D8)(void*); // "&|b"
 
 void sub_007A1940(uint32_t* pPtr) {
     uint8_t* obj = reinterpret_cast<uint8_t*>(*pPtr);
@@ -969,9 +969,9 @@ namespace lift_007ABCA0 {
 
 extern uint8_t mem_009983CC[];
 
-extern void __fastcall ext_007ABD00(void* self);
-extern void __fastcall ext_006D2160(void* self);
-extern void __fastcall ext_007ABC10(void* self);
+extern void __fastcall ext_007ABD00(void* self); // ReleaseBufferItems
+extern void __fastcall ext_006D2160(void* self); // thunk_ResetAndFreeBuffer156
+extern void __fastcall ext_007ABC10(void* self); // storeGlobalPtr_0x0
 
 extern void __fastcall fn_007ABCA0(void* self) {
     uint8_t* obj = static_cast<uint8_t*>(self);
@@ -996,22 +996,22 @@ extern uint32_t mem_00B61C14;
 
 uint32_t __cdecl sub_007AF580(uint32_t self, uint32_t key1, uint32_t key2) {
     uint32_t cached = mem_00B61C14;
-    if (cached != 0 && *(uint32_t*)cached == key1) {
-        if (key2 == 0 || *(uint32_t*)(cached + 0x8) == key2) {
+    if (cached != 0 && *(uint32_t*)(uintptr_t)cached == key1) {
+        if (key2 == 0 || *(uint32_t*)((uintptr_t)cached + 0x8) == key2) {
             return cached;
         }
     }
 
-    int32_t count = *(int32_t*)(self + 0x218);
+    int32_t count = *(int32_t*)((uintptr_t)self + 0x218);
     if (count <= 0) {
         return 0;
     }
 
-    uint32_t* items = *(uint32_t**)(self + 0x214);
+    uint32_t* items = *(uint32_t**)((uintptr_t)self + 0x214);
     for (int32_t i = 0; i < count; ++i) {
         uint32_t item = items[i];
-        if (*(uint32_t*)item == key1) {
-            if (key2 == 0 || *(uint32_t*)(item + 0x8) == key2) {
+        if (*(uint32_t*)(uintptr_t)item == key1) {
+            if (key2 == 0 || *(uint32_t*)((uintptr_t)item + 0x8) == key2) {
                 mem_00B61C14 = item;
                 return item;
             }
@@ -1028,7 +1028,7 @@ namespace lift_007AE3C0 {
 // @summary Collects int32_t values from elements of a container via vtable calls and forwards the array to self's vtable+0x14 method.
 
 
-extern int32_t __fastcall ext_006DEEC0(void* self);
+extern int32_t __fastcall ext_006DEEC0(void* self); // getField_0x38
 
 extern void __fastcall fn_007AE3C0(void* self, void* /*edx*/, void* container, int32_t /*unused*/) {
     int32_t buf[20];
@@ -1060,7 +1060,7 @@ namespace lift_007AEBA0 {
 // @field Unknown_007AEBA0 +0x60 uint32_t field_0x60
 
 
-extern void* __fastcall ext_007831E0(void* ecx);
+extern void* __fastcall ext_007831E0(void* ecx); // AssetExporter::Unknown_007831E0
 
 extern void* __fastcall fn_007AEBA0(void* ecx) {
     uint8_t* self = static_cast<uint8_t*>(ecx);
@@ -1080,8 +1080,8 @@ namespace lift_007AF5E0 {
 // @name LookupEntryByKeyWithFallback
 // @summary Looks up a cached entry by (a1, a2) with key2 = 0; if not found, dispatches a fallback hook with a2 and returns the (null) result.
 
-extern uint32_t ext_007AF580(uint32_t self, uint32_t key1, uint32_t key2);
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_007AF580(uint32_t self, uint32_t key1, uint32_t key2); // findCachedEntryByKeys
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 
 uint32_t fn_007AF5E0(uint32_t a1, uint32_t a2) {
     uint32_t result = ext_007AF580(a1, a2, 0);
@@ -1097,7 +1097,7 @@ namespace lift_007AEF70 {
 // Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
 // The original passes its argument block pointer in ECX (lea ecx, [esp+4]),
 // so the external is declared __fastcall with that pointer as its single argument.
-extern void __fastcall ext_006B9D70(void* args_ptr);
+extern void __fastcall ext_006B9D70(void* args_ptr); // FbxImporter::thunk_detachAndRelease
 
 // @name ForwardArgPtrToThunk_007AEF70
 // @summary Passes a pointer to its stack argument block to sub_006B9D70 and returns 0 in AL (original is __stdcall-style, ret 0x54 cleans 84 bytes; the stack cleanup is ABI-only and not expressed here).
@@ -1128,7 +1128,7 @@ extern void __cdecl ReleaseAndNullPtr_007AC670(void** slot) {
 namespace lift_007AD590 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 // Original asm pushes `this` as its single stack argument and cleans up with add esp, 4.
-extern void ext_006A5C5C(void* self);
+extern void ext_006A5C5C(void* self); // thunk_MFC80_ord_764
 
 // @name SetVtableMaybeDestroy_009989F0
 // @summary Stores vtable 0x009989F0 into *this; if the low bit of the stack flag is set, calls ext_006A5C5C(this). Returns this (thiscall, ret 4).
@@ -1150,7 +1150,7 @@ namespace lift_007AE020 {
 // @field Unknown +0x04 uint8_t* field_0x04
 
 
-extern void(__cdecl* mem_009251D8)(void*);
+extern void(__cdecl* mem_009251D8)(void*); // "&|b"
 
 void __fastcall sub_007AE020(void* self) {
     auto** items = lift_field<void**>(self, 0x00);
@@ -1261,9 +1261,9 @@ int32_t fn_007AF500(void* self) {
 // [0x007AEBE0] sub_007AEBE0 (79 bytes)
 namespace lift_007AEBE0 {
 // Known callee 0x007AEC60: sub_007AEC60 (Zeroes three dword fields (+0x58, +0x5c, +0x60) of the object passed in ECX.)
-extern void ext_007AEC60(void* self);
+extern void ext_007AEC60(void* self); // clearFields58To60
 // Known callee 0x00783270: FileStreamRefOwner::~FileStreamRefOwner (Destructor body: sets vtable, closes the FileStream ref at +0x00, releases the handle at +0x04, then tears down the sub-object at +0x0C.)
-extern void ext_00783270(void* self);
+extern void ext_00783270(void* self); // FileStreamRefOwner::~FileStreamRefOwner
 
 // @name ~Unknown
 // @summary Destructor wrapper: installs vtable 0x998a30, runs sub_007AEC60 reset, then chains to FileStreamRefOwner::~FileStreamRefOwner on the same object.
@@ -1328,9 +1328,9 @@ uint32_t fn_007AF180(void* self) {
 // [0x007AF660] sub_007AF660 (134 bytes)
 namespace lift_007AF660 {
 // Known callee 0x007AF8F0: FindRecordByKey16 (looks up a 16-bit key in the node list, then the static table).
-extern uint8_t* ext_007AF8F0(uint16_t key);
+extern uint8_t* ext_007AF8F0(uint16_t key); // FindRecordByKey16
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (calls global hook mem_00AAFC2C if non-null).
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 // IAT slot for strncmp (MSVCR80.dll) at 0x009252A0.
 extern int mem_009252A0;
 
@@ -1366,9 +1366,9 @@ int32_t fn_007AF660(void* obj, uint32_t arg2) {
 // [0x007AA990] sub_007AA990 (112 bytes)
 namespace lift_007AA990 {
 // Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (If the argument's type tag check passes, copies its getter values into this object's allocator; otherwise calls sub_006B9920 on this. Returns this.)
-extern void* ext_006B9E60(void* self, void* arg);
+extern void* ext_006B9E60(void* self, void* arg); // conditionalAllocAndCopy_006B9E60
 // Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
-extern void ext_006B9D70(void* self);
+extern void ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
 
 // @name Scene3dsImporter::copyArgToIndexedSlot_007AA990
 // @class Scene3dsImporter
@@ -1390,11 +1390,11 @@ void fn_007AA990(void* self, int32_t idx, Arg76 arg) {
 // [0x007AAA20] sub_007AAA20 (112 bytes)
 namespace lift_007AAA20 {
 // Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
-extern void* ext_006B9D80(void* ecx, const char* s);
+extern void* ext_006B9D80(void* ecx, const char* s); // initAssignCString_006B9D80
 // Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (If the argument's type tag check passes, copies its getter values into this object's allocator; otherwise calls sub_006B9920 on this. Returns this.)
-extern void* ext_006B9E60(void* self, void* arg);
+extern void* ext_006B9E60(void* self, void* arg); // conditionalAllocAndCopy_006B9E60
 // Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
-extern void ext_006B9D70(void* self);
+extern void ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
 
 // @name Scene3dsImporter::conditionalAssignCStringTemp_007AAA20
 // @class Scene3dsImporter
@@ -1427,9 +1427,9 @@ void fn_007AAA20(void* self, const char* s) {
 // [0x007AE200] sub_007AE200 (119 bytes)
 namespace lift_007AE200 {
 // Known callee 0x006DEEC0: sub_006DEEC0 (Getter returning int32_t field at offset +0x38.)
-extern int32_t ext_006DEEC0(void* self);
+extern int32_t ext_006DEEC0(void* self); // getField_0x38
 // Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410 (Passes the first stack argument as the index to assignStringByIndex (006E7440) on self, then forwards the second stack argument to the subobject call (006E7430) on self and returns its result.)
-extern void* ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern void* ext_006E7410(void* self, uint32_t arg1, uint32_t arg2); // assignStringByIndexAndForward_006E7410
 
 namespace {
 using VFnCount = int32_t (*)(void* self);
@@ -1515,8 +1515,8 @@ void* fn_007AB2F0(void* self) {
 
 // [0x007AF420]
 namespace lift_007AF420 {
-extern void* __cdecl ext_0079AF60(void* src, uint32_t size);
-extern uint32_t __cdecl ext_0079AF40(uint32_t size);
+extern void* __cdecl ext_0079AF60(void* src, uint32_t size); // ResizeGlobalCopy
+extern uint32_t __cdecl ext_0079AF40(uint32_t size); // AllocGlobalMemory
 extern uintptr_t mem_00925298;
 
 // @name AppendAndSortPtrArray
@@ -1561,9 +1561,9 @@ void __cdecl fn_007AF420(void* obj, uintptr_t base, int32_t count) {
 // [0x007AF3E0] sub_007AF3E0 (64 bytes)
 namespace lift_007AF3E0 {
 // Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
-extern uint32_t ext_0079AF50(uint32_t hMem);
+extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
 // Known callee 0x007AF420: AppendAndSortPtrArray (Appends pointers to 0x14-byte elements into a GlobalAlloc pointer array and sorts it if previously non-empty.)
-extern void ext_007AF420(void* obj, uintptr_t base, int32_t count);
+extern void ext_007AF420(void* obj, uintptr_t base, int32_t count); // AppendAndSortPtrArray
 
 // @name ResetHandleAndAppendPtrArray
 // @summary Frees the global handle at +0x214 if set (clearing +0x218), then appends/sorts the pointer array at 0x998c98 with 0x5C entries via AppendAndSortPtrArray.
@@ -1614,7 +1614,7 @@ uint32_t __cdecl sub_007AA5A0(uint32_t idx) {
 // [0x007AA510] sub_007AA510 (144 bytes)
 namespace lift_007AA510 {
 // Known callee 0x007AA5A0: sub_007AA5A0 (Lookup table mapping index 0..22 to a constant address)
-extern uint32_t ext_007AA5A0(uint32_t idx);
+extern uint32_t ext_007AA5A0(uint32_t idx); // lookupConstantAddress
 extern int mem_00998118;
 extern int mem_00B61218;
 extern int mem_00B61210;
@@ -1669,7 +1669,7 @@ void fn_007AA510(uint32_t idx) {
 // [0x007A95C0] sub_007A95C0 (48 bytes)
 namespace lift_007A95C0 {
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern uint8_t mem_00998070;
 extern uint8_t mem_00B61219;
 
@@ -1690,7 +1690,7 @@ void fn_007A95C0(void* p) {
 // [0x007A9920] sub_007A9920 (48 bytes)
 namespace lift_007A9920 {
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern uint8_t mem_00998070;
 extern uint8_t mem_00B61219;
 
@@ -1715,9 +1715,9 @@ namespace lift_007A8BC0 {
 // @name ReleaseCachedSlot
 // @summary If slot is null, caches index 2 via ext_007AA510 (when flag mem_00B61219 is set, falls through); otherwise frees the pointer stored in *slot and nulls it.
 
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern uint8_t mem_00B61219;
-extern uint8_t mem_009251D8;
+extern uint8_t mem_009251D8; // "&|b"
 
 void fn_007A8BC0(uint32_t* slot) {
     (void)&mem_009251D8;
@@ -1738,7 +1738,7 @@ void fn_007A8BC0(uint32_t* slot) {
 // [0x007A9230] sub_007A9230 (128 bytes)
 namespace lift_007A9230 {
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // IAT slot for MSVCR80!malloc (cdecl).
 extern void* (*mem_00925208)(size_t n);
 // Byte-sized global flag at 0x00B61219.
@@ -1782,10 +1782,10 @@ void fn_007A9230(void** slot) {
 // [0x007AC610] sub_007AC610 (96 bytes)
 namespace lift_007AC610 {
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // Unlifted callees 0x007AC5D0 / 0x007AC5F0 (cdecl, one stack argument each).
-extern void ext_007AC5D0(uint32_t p);
-extern void ext_007AC5F0(uint32_t p);
+extern void ext_007AC5D0(uint32_t p); // initHeaderWith30
+extern void ext_007AC5F0(uint32_t p); // initPacketWithGlobalByte
 // Globals: mem_00B61219 = byte flag; mem_00925208 = IAT slot holding malloc's address.
 extern uint8_t mem_00B61219;
 extern uint32_t mem_00925208;
@@ -1822,9 +1822,9 @@ void fn_007AC610(uint32_t* cell) {
 // [0x007A74E0] sub_007A74E0 (80 bytes)
 namespace lift_007A74E0 {
 // Known callee 0x007B2D80: sub_007B2D80 (Searches the key tree rooted at root for key and stores the matching node address (0 if not found) into *out; with out==NULL it first reports idx 2 via ext_007AA510 and only proceeds if mem_00B61219 is set.)
-extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
 // Known callee 0x007B2DF0: ListFindFirstByKey (Walks a singly linked list from head and stores the first node whose dword key matches, or 0 if none.)
-extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out); // ListFindFirstByKey
 
 // Absolute-address base used with lift_field (game VAs are used as offsets from nullptr).
 static void* const kNoBase = nullptr;
@@ -1851,7 +1851,7 @@ uint32_t fn_007A74E0(uint32_t root) {
 // [0x007A5F20]
 namespace lift_007A5F20 {
 extern uint32_t ext_007B9360(uint32_t self);
-extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
 
 // @name countMatchingEntries
 // @class ListOwner
@@ -1861,22 +1861,22 @@ uint32_t sub_007A5F20(uint32_t self)
 {
     uint32_t count = 0;
     ext_007B9360(self);
-    uint32_t list = *(uint32_t*)(self + 0x8);
+    uint32_t list = *(uint32_t*)((uintptr_t)self + 0x8);
     if (list == 0) {
         return 0;
     }
     uint32_t i = 0;
-    if (*(uint32_t*)list != 0) {
+    if (*(uint32_t*)(uintptr_t)list != 0) {
         do {
-            uint32_t arr = *(uint32_t*)(list + 4);
+            uint32_t arr = *(uint32_t*)((uintptr_t)list + 4);
             uint32_t out;
-            ext_007B2D80(*(uint32_t*)(arr + 8 * i + 4), 0x4700, &out);
+            ext_007B2D80(*(uint32_t*)((uintptr_t)arr + 8 * i + 4), 0x4700, &out);
             if (out != 0) {
                 count++;
             }
-            list = *(uint32_t*)(self + 0x8);
+            list = *(uint32_t*)((uintptr_t)self + 0x8);
             i++;
-        } while (i < *(uint32_t*)list);
+        } while (i < *(uint32_t*)(uintptr_t)list);
     }
     return count;
 }
@@ -1888,7 +1888,7 @@ namespace lift_007A19A0 {
 // @summary Auto-lifted identical-shape clone of 0x007AF640 (sub_007AF640).
 // Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
 // The call site pushes only two arguments (self, key constant); the third is not set here.
-extern int32_t ext_007B2A10(void* self, uint32_t key);
+extern int32_t ext_007B2A10(void* self, uint32_t key); // Count3dsNodesByType
 
 int32_t fn_007A19A0(void* self) {
     return ext_007B2A10(self, 0xB005u);
@@ -1901,7 +1901,7 @@ namespace lift_007A2560 {
 // @summary Auto-lifted identical-shape clone of 0x007AF640 (sub_007AF640).
 // Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
 // The call site pushes only two arguments (self, key constant); the third is not set here.
-extern int32_t ext_007B2A10(void* self, uint32_t key);
+extern int32_t ext_007B2A10(void* self, uint32_t key); // Count3dsNodesByType
 
 int32_t fn_007A2560(void* self) {
     return ext_007B2A10(self, 0xB002u);
@@ -1925,7 +1925,7 @@ namespace lift_007A8B20 {
 // @field Struct48 +0x2c uint32_t field_0x2c
 
 
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern uint8_t mem_00B61219;
 extern void* (*mem_00925208)(size_t);
 
@@ -2042,7 +2042,7 @@ namespace lift_007AAA90 {
 // @field ContextStruct +0x38 uint32_t field_0x38
 
 
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern uint8_t mem_00B61219;
 extern void* (*mem_00925208)(uint32_t size);
 
@@ -2253,13 +2253,13 @@ void fn_007AF800(void* self) {
 // [0x007AA880] sub_007AA880 (111 bytes)
 namespace lift_007AA880 {
 // Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
-extern void __fastcall ext_006B9D70(void* self);
+extern void __fastcall ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
 // Table initializer: (base, elemSize, count, ctor) — stdcall, callee pops args (no caller cleanup in asm).
 extern void __stdcall ext_006A6D5C(void* base, uint32_t elemSize, uint32_t count, uint32_t ctor);
 // Known callee 0x0079BA90: sub_0079BA90 (Destructor tail-call: restores vtable mem_00997530 and tail-calls base destructor sub_00705450.)
-extern void __fastcall ext_0079BA90(void* self);
+extern void __fastcall ext_0079BA90(void* self); // destructor
 // CALLEES metadata lists these but the 111B body never calls them; address-only refs below (no runtime effect).
-extern int mem_009251D8;
+extern int mem_009251D8; // "&|b"
 
 // @name ConstructWithCallbackTable
 // @summary Constructor body: sets vtable, initializes sub-object at +0x788 and a 0x12-entry table of 0x4C-byte records at +0x1DC, then runs base cleanup on self.
@@ -2319,12 +2319,12 @@ namespace lift_007AB380 {
 // @summary Visits self with the flag at +0x84 cleared, and if the flag was set and src reports more than one element, builds a temporary helper and forwards src's ids through it.
 // @field Unknown +0x84 uint8_t field_0x84
 
-extern uint8_t __fastcall ext_007856F0(void* self, void* edx, void* src, uint8_t recurse);
-extern void* __thiscall ext_007AE190(void* self);
-extern void __thiscall ext_00785450(void* self, void* arg);
-extern void __thiscall ext_00785480(void* self, void* arg);
-extern void __fastcall ext_007AE3C0(void* self, void* edx, void* container, int32_t unused);
-extern void __fastcall ext_007AE1F0(void* self);
+extern uint8_t __fastcall ext_007856F0(void* self, void* edx, void* src, uint8_t recurse); // Visitor::visitChildren
+extern void* __thiscall ext_007AE190(void* self); // EulerCurveFilter::initDefaults_007AE190
+extern void __thiscall ext_00785450(void* self, void* arg); // setPairAt10
+extern void __thiscall ext_00785480(void* self, void* arg); // setPairAt18
+extern void __fastcall ext_007AE3C0(void* self, void* edx, void* container, int32_t unused); // collectAndForwardIds
+extern void __fastcall ext_007AE1F0(void* self); // destructor
 
 extern uint8_t __thiscall fn_007AB380(void* self, void* src, uint8_t recurse) {
     uint8_t saved = lift_field<uint8_t>(self, 0x84);
@@ -2354,7 +2354,7 @@ extern uint8_t __thiscall fn_007AB380(void* self, void* src, uint8_t recurse) {
 
 // [0x007A24A0] sub_007A24A0 (192 bytes)
 namespace lift_007A24A0 {
-extern void (*mem_009251D8)(void*);
+extern void (*mem_009251D8)(void*); // "&|b"
 
 // @name freeOwnedBuffers
 // @summary Frees the heap buffers owned by a struct, then the struct itself, and nulls the owning pointer.
@@ -2382,7 +2382,7 @@ void fn_007A24A0(void* self) {
 
 // [0x007AD100]
 namespace lift_007AD100 {
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern uint8_t mem_00B61219;
 extern uint32_t mem_009251D8; // import slot: free
 extern uint32_t mem_0092522C; // import slot: calloc
@@ -2432,13 +2432,13 @@ void __cdecl sub_007AF0C0(unsigned char* buf, unsigned int count)
 // [0x007AA710] sub_007AA710 (222 bytes)
 namespace lift_007AA710 {
 // Known callee 0x0079B9C0: ctor_0079B9C0 (Constructor: calls base ctor, installs vtable 0x997530, then runs init routine)
-extern void* __fastcall ext_0079B9C0(void* self);
+extern void* __fastcall ext_0079B9C0(void* self); // ctor_0079B9C0
 // Callee 0x006A6C99 (77B, unnamed): initializes an array of 0x12 elements of 0x4c bytes using ctor/dtor pointers.
 extern void __stdcall ext_006A6C99(void* base, uint32_t elemSize, uint32_t count, void* ctorFn, void* dtorFn);
 // Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
-extern void* __fastcall ext_006B9D10(void* self);
+extern void* __fastcall ext_006B9D10(void* self); // InitAndReturnSelf
 // Known callee 0x006B9EC0: Unknown::assignCString_006B9EC0 (Assigns a C string: a null pointer resets via sub_006B9920, otherwise forwards strlen(s) and s to allocAndCopy; always returns this.)
-extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s); // assignCString_006B9EC0
 
 // @name Scene3dsImporter::Unknown_007AA710
 // @class Scene3dsImporter
@@ -2491,8 +2491,8 @@ void* __fastcall fn_007AA710(void* self) {
 namespace lift_007AC2B0 {
 // @name destructor
 // @summary Auto-lifted identical-shape clone of 0x00717D60 (ObjectBase::destructor).
-extern void __fastcall ext_007AA880(void* self);
-extern void __fastcall ext_007AC300(void* self);
+extern void __fastcall ext_007AA880(void* self); // ConstructWithCallbackTable
+extern void __fastcall ext_007AC300(void* self); // initSlots_007AC300
 extern int mem_0099850C;
 
 void fn_007AC2B0(void* self) {
@@ -2504,9 +2504,9 @@ void fn_007AC2B0(void* self) {
 
 // [0x007AE7D0]
 namespace lift_007AE7D0 {
-extern void* __thiscall ext_006E73B0(void* self, DWORD arg1, DWORD arg2);
+extern void* __thiscall ext_006E73B0(void* self, DWORD arg1, DWORD arg2); // Resolver::initWithArgs_006E73B0
 extern int __cdecl ext_006A6C87(void (__cdecl* fn)());
-extern void __fastcall ext_007641C0(void* self);
+extern void __fastcall ext_007641C0(void* self); // FbxImporter::thisAdjustor_0x8_thunk_detachAndRelease
 
 extern DWORD mem_00AB0BE0;
 extern BYTE mem_00B61BB8[];
@@ -2529,7 +2529,7 @@ extern void __cdecl fn_007AE7D0() {
 
 // [0x007AD6B0]
 namespace lift_007AD6B0 {
-extern void __thiscall ext_0078D130(void* self, void* fallbackAllocator, void* ptr);
+extern void __thiscall ext_0078D130(void* self, void* fallbackAllocator, void* ptr); // PoolAllocator::deallocate
 extern uint32_t mem_00B6167C;
 
 // @name PoolAllocator::deallocateWrapper
@@ -2553,11 +2553,11 @@ namespace lift_007A65C0 {
 // @field Unknown +0x3C void* field_0x3C
 
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B3250(void* self);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B3250(void* self); // FreePointerArray
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
-extern void* mem_009251D8;
+extern void* mem_009251D8; // "&|b"
 
 void fn_007A65C0(void** pObj) {
     if (*pObj == nullptr) {
@@ -2603,8 +2603,8 @@ void fn_007A65C0(void** pObj) {
 
 // [0x007AD660]
 namespace lift_007AD660 {
-extern void* __cdecl ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize);
-extern void __thiscall ext_007AD6B0(void* self, void* ptr);
+extern void* __cdecl ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize); // createPoolAllocator_0078CD30
+extern void __thiscall ext_007AD6B0(void* self, void* ptr); // PoolAllocator::deallocateWrapper
 extern void* mem_00B61680;
 
 // @name releaseIfUnused
@@ -2630,7 +2630,7 @@ void __thiscall fn_007AD660(void* self) {
 
 // [0x007A0C40]
 namespace lift_007A0C40 {
-extern void (*mem_009251D8)(void*);
+extern void (*mem_009251D8)(void*); // "&|b"
 
 // @name freeStructFieldsAndNullify_007A0C40
 // @summary Frees non-null pointer fields at several offsets of a struct, frees the struct itself, and nullifies the pointer.
@@ -2691,7 +2691,7 @@ namespace lift_007A64E0 {
 
 void ext_007AA510(uint32_t idx);
 void ext_007B3250(void* self);
-extern void ext_007B3190(void* pp, uint32_t cap);
+extern void ext_007B3190(void* pp, uint32_t cap); // PtrArray::init
 
 extern uint8_t mem_00B61219;
 extern uintptr_t mem_00925208;
@@ -2743,9 +2743,9 @@ void fn_007A64E0(void** pObj) {
 
 // [0x007ADEC0]
 namespace lift_007ADEC0 {
-extern void __thiscall ext_007AD660(void* self);
-extern void* __cdecl ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize);
-extern void __thiscall ext_007AD6B0(void* self, void* ptr);
+extern void __thiscall ext_007AD660(void* self); // releaseIfUnused
+extern void* __cdecl ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize); // createPoolAllocator_0078CD30
+extern void __thiscall ext_007AD6B0(void* self, void* ptr); // PoolAllocator::deallocateWrapper
 extern void* mem_00B61680;
 
 // @name releaseNodeIfUnused
@@ -2799,14 +2799,14 @@ struct Arg76 {
     uint8_t data[76];
 };
 
-extern void __thiscall ext_0079BAA0(void* self);
-extern void __thiscall ext_007AA8F0(void* self, int32_t index, int32_t value);
-extern void __thiscall ext_007AA930(void* self, int32_t index, uint8_t value);
-extern void __thiscall ext_007AA950(void* self, int32_t index, uint32_t value);
-extern void __thiscall ext_007AA970(void* self, int32_t index, uint32_t value);
-extern void* __thiscall ext_006B9D80(void* self, const char* s);
-extern void __thiscall ext_007AA990(void* self, int32_t idx, Arg76 arg);
-extern void __thiscall ext_007AAA00(void* self, int32_t index, uint32_t value);
+extern void __thiscall ext_0079BAA0(void* self); // initCallbacks_0079BAA0
+extern void __thiscall ext_007AA8F0(void* self, int32_t index, int32_t value); // Scene3dsImporter::SetIndexedDwordSlot194
+extern void __thiscall ext_007AA930(void* self, int32_t index, uint8_t value); // Scene3dsImporter::SetByteSlot138
+extern void __thiscall ext_007AA950(void* self, int32_t index, uint32_t value); // Scene3dsImporter::SetIndexedDwordIfInRange_14C
+extern void __thiscall ext_007AA970(void* self, int32_t index, uint32_t value); // Scene3dsImporter::SetIndexedDwordSlot194
+extern void* __thiscall ext_006B9D80(void* self, const char* s); // initAssignCString_006B9D80
+extern void __thiscall ext_007AA990(void* self, int32_t idx, Arg76 arg); // Scene3dsImporter::copyArgToIndexedSlot_007AA990
+extern void __thiscall ext_007AAA00(void* self, int32_t index, uint32_t value); // Scene3dsImporter::SetIndexedDwordSlot734
 
 extern const char mem_00AB0004[];
 extern const char mem_00AB0874[];
@@ -2845,7 +2845,7 @@ extern void __thiscall fn_007AC040(void* self) {
 
 // [0x007AF3A0]
 namespace lift_007AF3A0 {
-extern uint32_t ext_0079B850(void* a1);
+extern uint32_t ext_0079B850(void* a1); // flushStreamBuffer
 
 // @name flushStream
 // @summary Flushes the stream if writable, invoking a pre-flush callback if pending before flushing the stream buffer.
@@ -2873,13 +2873,13 @@ extern uint32_t fn_007AF3A0(void* a1) {
 // [0x007AE280] sub_007AE280 (283 bytes)
 namespace lift_007AE280 {
 // Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
-extern int32_t __thiscall ext_006CA6A0(void* self);
+extern int32_t __thiscall ext_006CA6A0(void* self); // getField_0x24
 // Known callee 0x006CA6B0: CopyTenDwordsFromResolved (Resolve a source block via ext_006CA060(arg2), then copy 10 dwords (40 bytes) into arg1 (stdcall, ret 8).)
-extern void* __thiscall ext_006CA6B0(void* self, void* dst, int32_t index);
+extern void* __thiscall ext_006CA6B0(void* self, void* dst, int32_t index); // CopyTenDwordsFromResolved
 // Known callee 0x006C9F00: Unknown::GetField0x08Pair (Copies the two DWORDs at this+0x08 and this+0x0C into the caller-supplied out buffer and returns it (thiscall, hidden out pointer, ret 4).)
-extern DWORD* __thiscall ext_006C9F00(void* self, DWORD* out);
+extern DWORD* __thiscall ext_006C9F00(void* self, DWORD* out); // GetField0x08Pair
 // Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410 (Passes the first stack argument as the index to assignStringByIndex (006E7440) on self, then forwards the second stack argument to the subobject call (006E7430) on self and returns its result.)
-extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2); // assignStringByIndexAndForward_006E7410
 
 // @name EulerCurveFilter::validateBlockKeysAgainstFirst
 // @class EulerCurveFilter
@@ -2989,7 +2989,7 @@ extern uint8_t __thiscall fn_007ABD40(void* self, void* arg1) {
 // [0x007AD540] sub_007AD540 (80 bytes)
 namespace lift_007AD540 {
 // Known callee 0x0078CF70: PoolAllocator::AllocAligned (Critical-section-guarded aligned allocation: pops a block from a per-bucket free list, otherwise takes memory from a backing allocator (vtable slot 1); writes a size/pad header before the returned pointer.)
-extern void* ext_0078CF70(void* self, void* allocator, uint32_t size);
+extern void* ext_0078CF70(void* self, void* allocator, uint32_t size); // PoolAllocator::AllocAligned
 // Vtable address of the stack-local backing-allocator object passed to AllocAligned.
 extern int mem_009989E0;
 
@@ -3008,7 +3008,7 @@ void* fn_007AD540(void* self, uint32_t size) {
 // [0x007ADD00] sub_007ADD00 (80 bytes)
 namespace lift_007ADD00 {
 // Known callee 0x0078D0C0: PoolAllocator::reallocate (Allocates a new aligned block of newSize bytes, copies min(newSize, old block's header size) bytes from oldPtr, then returns oldPtr to the pool; a null oldPtr just allocates.)
-extern void* ext_0078D0C0(void* self, void* allocator, void* oldPtr, uint32_t newSize);
+extern void* ext_0078D0C0(void* self, void* allocator, void* oldPtr, uint32_t newSize); // PoolAllocator::reallocate
 // Vtable address of the stack-local backing-allocator object passed to reallocate.
 extern int mem_009989E0;
 
@@ -3027,11 +3027,11 @@ void* fn_007ADD00(void* self, void* oldPtr, uint32_t newSize) {
 // [0x007AD5E0] sub_007AD5E0 (128 bytes)
 namespace lift_007AD5E0 {
 // Known callee 0x0078CD30: createPoolAllocator_0078CD30 (Allocates and initializes a 0x28-byte pool allocator and registers it in the global DynamicArray at 0x00B60DBC.)
-extern void* ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize);
+extern void* ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize); // createPoolAllocator_0078CD30
 // Known callee 0x007AD540: PoolAllocator::AllocAlignedWithStackBacking (Allocates an aligned block from the PoolAllocator in ecx, using a stack-local backing-allocator object whose vtable is mem_009989E0; returns AllocAligned's result.)
-extern void* ext_007AD540(void* self, uint32_t size);
+extern void* ext_007AD540(void* self, uint32_t size); // PoolAllocator::AllocAlignedWithStackBacking
 // Known callee 0x007AD660: releaseIfUnused (Releases a pool-allocated pointer held at +0x00 if its reference count at +0x08 is zero.)
-extern void ext_007AD660(void* self);
+extern void ext_007AD660(void* self); // releaseIfUnused
 // Global pool allocator pointer at 0x00B61680.
 extern void* mem_00B61680;
 
@@ -3073,11 +3073,11 @@ void fn_007AD5E0(void* self) {
 // [0x007ADDF0] sub_007ADDF0 (208 bytes)
 namespace lift_007ADDF0 {
 // Known callee 0x0078CD30: createPoolAllocator_0078CD30 (Allocates and initializes a 0x28-byte pool allocator and registers it in the global DynamicArray at 0x00B60DBC.)
-extern void* ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize);
+extern void* ext_0078CD30(uint32_t blockSize, uint32_t align, uint32_t flags, uint32_t maxSize); // createPoolAllocator_0078CD30
 // Known callee 0x007AD540: PoolAllocator::AllocAlignedWithStackBacking (pool in ecx; returns AllocAligned's result.)
-extern void* ext_007AD540(void* self, uint32_t size);
+extern void* ext_007AD540(void* self, uint32_t size); // PoolAllocator::AllocAlignedWithStackBacking
 // Known callee 0x007ADEC0: releaseNodeIfUnused (decrements child refcounts, releases unused children, deallocates node if refcount at +0x08 is zero.)
-extern void ext_007ADEC0(void* self);
+extern void ext_007ADEC0(void* self); // releaseNodeIfUnused
 // Global pool allocator pointer at 0x00B61680.
 extern void* mem_00B61680;
 
@@ -3131,11 +3131,11 @@ void fn_007ADDF0(void* self) {
 // [0x007AD3F0] sub_007AD3F0 (336 bytes)
 namespace lift_007AD3F0 {
 // Known callee 0x0078CD30: createPoolAllocator_0078CD30 (cdecl, 4 args; returns the new pool allocator)
-extern void* ext_0078CD30(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
+extern void* ext_0078CD30(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3); // createPoolAllocator_0078CD30
 // Known callee 0x007AD540: PoolAllocator::AllocAlignedWithStackBacking (thiscall-style: self in ecx, size on stack)
-extern void* ext_007AD540(void* self, uint32_t size);
+extern void* ext_007AD540(void* self, uint32_t size); // PoolAllocator::AllocAlignedWithStackBacking
 // Known callee 0x007AD660: releaseIfUnused (thiscall: self in ecx)
-extern void ext_007AD660(void* self);
+extern void ext_007AD660(void* self); // releaseIfUnused
 // Global pool allocator pointer at 0x00B61680
 extern void* mem_00B61680;
 
@@ -3209,9 +3209,9 @@ void fn_007AD3F0(void* self, void* range, uint32_t fill) {
 // [0x007ADD50] sub_007ADD50 (159 bytes)
 namespace lift_007ADD50 {
 // Known callee 0x007ADDF0: Unknown::copyOnWriteSlot_007ADDF0 (Copy-on-write slot replacement: if the node held in the slot at self has refcount > 1, copies it into a new pool block of 4*count+0xc bytes, addrefs its children, drops the old node's refcount (releasing it at zero), then stores the new node in the slot with refcount 1 and clears its +0x00 field.)
-extern void ext_007ADDF0(void* self);
+extern void ext_007ADDF0(void* self); // copyOnWriteSlot_007ADDF0
 // Known callee 0x007AD660: releaseIfUnused (Releases a pool-allocated pointer held at +0x00 if its reference count at +0x08 is zero.)
-extern void ext_007AD660(void* self);
+extern void ext_007AD660(void* self); // releaseIfUnused
 // MSVCR80!memmove IAT slot
 extern uint32_t mem_0092528C;
 
@@ -3278,13 +3278,13 @@ void fn_007ADD50(void* self, void* target) {
 // [0x007ADBF0] sub_007ADBF0 (272 bytes)
 namespace lift_007ADBF0 {
 // Known callee 0x007ADDF0: Unknown::copyOnWriteSlot_007ADDF0 (Copy-on-write slot replacement: if the node held in the slot at self has refcount > 1, copies it into a new pool block of 4*count+0xc bytes, addrefs its children, drops the old node's refcount (releasing it at zero), then stores the new node in the slot with refcount 1 and clears its +0x00 field.)
-extern void ext_007ADDF0(void* self);
+extern void ext_007ADDF0(void* self); // copyOnWriteSlot_007ADDF0
 // Known callee 0x0078CD30: createPoolAllocator_0078CD30 (Allocates and initializes a 0x28-byte pool allocator and registers it in the global DynamicArray at 0x00B60DBC.)
-extern void* ext_0078CD30(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+extern void* ext_0078CD30(uint32_t a, uint32_t b, uint32_t c, uint32_t d); // createPoolAllocator_0078CD30
 // Known callee 0x007ADD00: PoolAllocator::reallocateWithStackBacking (Reallocates a block via PoolAllocator in ecx, using a stack-local backing-allocator object whose vtable is mem_009989E0; returns reallocate's result.)
-extern void* ext_007ADD00(void* pool, void* oldPtr, uint32_t newSize);
+extern void* ext_007ADD00(void* pool, void* oldPtr, uint32_t newSize); // PoolAllocator::reallocateWithStackBacking
 // Known callee 0x007AD3F0: RangeBufferHandle::rebindToRange (Rebinds the handle to a fresh fill-initialised buffer covering {start,count} from the range arg, copying overlapping dwords from the old buffer and releasing it when unreferenced.)
-extern void ext_007AD3F0(void* self, const void* range, uint32_t fill);
+extern void ext_007AD3F0(void* self, const void* range, uint32_t fill); // RangeBufferHandle::rebindToRange
 extern void* mem_00B61680;
 extern void* mem_0092528C;
 
@@ -3363,9 +3363,9 @@ void* fn_007ADBF0(void* self, const int32_t* range, uint32_t fill) {
 // [0x007A6660] sub_007A6660 (352 bytes)
 namespace lift_007A6660 {
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170; idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // Known callee 0x007A64E0: initLightState (Allocates (if null) and initializes a 0x40-byte state struct with default color/intensity/range values and a pointer array.)
-extern void ext_007A64E0(void** pObj);
+extern void ext_007A64E0(void** pObj); // initLightState
 
 // Globals referenced by the original asm.
 extern uint8_t mem_00B61219;  // gate byte checked after ext_007AA510 calls
@@ -3455,7 +3455,7 @@ void fn_007A6660(void** pObj) {
 // [0x007AC960] sub_007AC960 (352 bytes)
 namespace lift_007AC960 {
 extern int mem_00998870;
-extern void* mem_009251D8;
+extern void* mem_009251D8; // "&|b"
 extern int mem_00998872;
 extern int mem_00998874;
 extern int mem_00998876;
@@ -3526,7 +3526,7 @@ void fn_007AC960(void* self, uint32_t mask) {
 // [0x007ACAC0] sub_007ACAC0 (143 bytes)
 namespace lift_007ACAC0 {
 // Known callee 0x007AC960: Unknown::releaseOptionalSlots_007AC960 (Frees and nulls each pointer slot whose flag bit (low 16 bits) is set in mask; the 0x0008 flag also frees an array of 0x18-byte records and its base.)
-extern void ext_007AC960(void* self, uint32_t mask);
+extern void ext_007AC960(void* self, uint32_t mask); // releaseOptionalSlots_007AC960
 extern int mem_00998870;
 extern int mem_00998872;
 extern int mem_00998874;
@@ -3534,7 +3534,7 @@ extern int mem_00998876;
 extern int mem_00998878;
 extern int mem_0099887A;
 extern int mem_0099887C;
-extern int mem_009251D8;
+extern int mem_009251D8; // "&|b"
 
 // @name releaseAllOptionalSlots_007ACAC0
 // @summary Releases every optional slot of the object at *self by calling releaseOptionalSlots with each of the seven flag masks 0x0001..0x0040, then frees the pointer held in *self and nulls it.
@@ -4022,10 +4022,10 @@ namespace lift_007A1670 {
 // @field MeshData +0x40 void* buf2_28b
 // @field MeshData +0x44 void* buf2_12b
 
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern void* (*mem_00925208)(size_t);
-extern void (*mem_009251D8)(void*);
-extern void* (*mem_0092522C)(size_t, size_t);
+extern void (*mem_009251D8)(void*); // "&|b"
+extern void* (*mem_0092522C)(size_t, size_t); // "\n}b"
 extern uint8_t mem_00B61219;
 extern uint32_t mem_00997ABC;
 extern uint32_t mem_00997B00[7];
@@ -4175,7 +4175,7 @@ namespace lift_007ACB50 {
 void ext_007AA510(uint32_t idx);
 void ext_007AC960(void* self, uint32_t mask);
 
-extern void* (*mem_0092522C)(size_t, size_t);
+extern void* (*mem_0092522C)(size_t, size_t); // "\n}b"
 extern void* (*mem_00925290)(void*, size_t);
 extern uint8_t mem_00B61219;
 extern uint32_t mem_009989B8;
@@ -4379,9 +4379,9 @@ void fn_007ACB50(void* self, uint32_t mask) {
 
 // [0x007A7320] sub_007A7320 (112 bytes)
 namespace lift_007A7320 {
-extern void ext_007B2C20(void** slot);
-extern void ext_007B2E50(void* list, void* node);
-extern void* ext_007B3380(void* node);
+extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
+extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
+extern void* ext_007B3380(void* node); // alloc3dsChunkData
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -4416,8 +4416,8 @@ namespace lift_007AF360 {
 // @field TIFF +0x0C uint8_t field_0x0C
 
 
-extern uint32_t ext_007AF3A0(void* tif);
-extern uint32_t ext_007B9660(void* tif);
+extern uint32_t ext_007AF3A0(void* tif); // flushStream
+extern uint32_t ext_007B9660(void* tif); // TIFFWriteDirectory
 
 extern uint32_t fn_007AF360(void* tif) {
     if (lift_field<uint32_t>(tif, 0x08) == 0) {
@@ -4437,8 +4437,8 @@ extern uint32_t fn_007AF360(void* tif) {
 
 // [0x007AD1C0]
 namespace lift_007AD1C0 {
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007ACB50(void* self, uint32_t mask);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007ACB50(void* self, uint32_t mask); // allocOrResizeOptionalSlots_007ACB50
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -4636,14 +4636,14 @@ namespace lift_007A3A00 {
 // @field TextureMap +0x70 float rgbTintB[3]
 
 
-extern void ext_007AA510(uint32_t idx);
-extern void* ext_007B3CB0(void** slot, uint32_t value);
-extern void ext_007B2E50(void* list, void* node);
-extern char* ext_007B2480(const char* src);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void* ext_007B3CB0(void** slot, uint32_t value); // alloc3dsChunkIntoSlot
+extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
+extern char* ext_007B2480(const char* src); // StrDup
 
 extern uint8_t mem_00B61219;
-extern float mem_00943350;
-extern double mem_00993828;
+extern float mem_00943350; // 100f
+extern double mem_00993828; // 0.5
 extern uint32_t mem_00997CE0;
 extern uint32_t mem_00997CE2;
 extern uint32_t mem_00997CE6;
@@ -4653,8 +4653,8 @@ extern uint32_t mem_00997CEC;
 extern uint32_t mem_00997CEE;
 extern uint32_t mem_00997CF0;
 extern uint32_t mem_00997CF2;
-extern float mem_00993838;
-extern float mem_00997CFC;
+extern float mem_00993838; // 0f
+extern float mem_00997CFC; // 255f
 
 static void writeRgbChunk(void* list, uint32_t chunkId, const uint8_t* src, int32_t offset) {
     void* node = nullptr;
@@ -4780,11 +4780,11 @@ namespace lift_007A92B0 {
 // @field Unknown +0x10 void* field_0x10
 
 
-extern void ext_007B2CD0(void** chunkPtr);
-extern void ext_007B3120(void* self);
+extern void ext_007B2CD0(void** chunkPtr); // free3dsChunkTree
+extern void ext_007B3120(void* self); // FreeOwnedEntryArray
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
-extern void* mem_009251D8;
+extern void* mem_009251D8; // "&|b"
 
 void fn_007A92B0(void** pObj) {
     if (pObj == nullptr || *pObj == nullptr) {
@@ -4817,16 +4817,16 @@ namespace lift_007A9CE0 {
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
-extern void __cdecl ext_0079EA90(uint32_t a1);
-extern void __cdecl ext_007B82E0(const void* chunk);
-extern int32_t __cdecl ext_0079EEC0(void);
-extern void __cdecl ext_007B2C20(void** slot);
-extern void __cdecl ext_007AA510(uint32_t idx);
-extern uint8_t __cdecl ext_0079EB70(void);
-extern void __cdecl ext_007B7D10(uint32_t* outWord, int32_t* outDword);
-extern void __cdecl ext_007B2E20(void* self, void* value);
-extern void __cdecl ext_007B2CD0(void** chunkPtr);
-extern void __cdecl ext_0079EED0(int32_t offset);
+extern void __cdecl ext_0079EA90(uint32_t a1); // dispatchEntryByByteIndex
+extern void __cdecl ext_007B82E0(const void* chunk); // skip3dsChunkData
+extern int32_t __cdecl ext_0079EEC0(void); // getStreamPosition
+extern void __cdecl ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
+extern void __cdecl ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern uint8_t __cdecl ext_0079EB70(void); // getByteViaGlobalPtr0x0C
+extern void __cdecl ext_007B7D10(uint32_t* outWord, int32_t* outDword); // readStreamWordAndDword
+extern void __cdecl ext_007B2E20(void* self, void* value); // appendToList
+extern void __cdecl ext_007B2CD0(void** chunkPtr); // free3dsChunkTree
+extern void __cdecl ext_0079EED0(int32_t offset); // FileSeekToOffset
 
 static inline bool shouldAbort() {
     if (mem_00B61218) {
@@ -4923,10 +4923,10 @@ namespace lift_007A1DC0 {
 // @field MeshBufferSet +0xA4 uint32_t field_0xA4
 
 
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern void* (*mem_00925208)(size_t);
-extern void (*mem_009251D8)(void*);
-extern void* (*mem_0092522C)(size_t, size_t);
+extern void (*mem_009251D8)(void*); // "&|b"
+extern void* (*mem_0092522C)(size_t, size_t); // "\n}b"
 extern uint8_t mem_00B61219;
 extern uint32_t mem_00997B90;
 extern uint32_t mem_00997B94;
@@ -5139,15 +5139,15 @@ void fn_007A1DC0(uint8_t** outObj, uint32_t count1, uint32_t count2, uint32_t co
 // [0x007AC840] sub_007AC840 (144 bytes)
 namespace lift_007AC840 {
 // Known callee 0x007B2B10: Unknown::findOrAllocByKey_007B2B10 (Looks up the node with key 0xB000 in the list headed at self+0x14; if none is found, allocates and inserts a new node with that value; the result is stored through out.)
-extern void ext_007B2B10(void* self, uint32_t* out);
+extern void ext_007B2B10(void* self, uint32_t* out); // findOrAllocByKey_007B2B10
 // Known callee 0x007B2EF0: SortedList::findOrStoreByKey (Looks up the first node with the given key in the list head; if found, frees it and overwrites its key, otherwise stores a new node via the out slot and inserts it into the sorted list when the gate globals allow.)
-extern void ext_007B2EF0(void* list, uint32_t key, uint32_t* out);
+extern void ext_007B2EF0(void* list, uint32_t key, uint32_t* out); // SortedList::findOrStoreByKey
 // Known callee 0x007B3380: alloc3dsChunkData (Allocates data buffer for a 3DS chunk based on its chunk ID and size)
-extern void* ext_007B3380(uint32_t size);
+extern void* ext_007B3380(uint32_t size); // alloc3dsChunkData
 // Known callee 0x007B2DF0: ListFindFirstByKey (Walks a singly linked list from head and stores the first node whose dword key matches, or 0 if none.)
-extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out); // ListFindFirstByKey
 // Known callee 0x007B2D20: clear3dsChunk (Recursively frees a 3DS chunk's child/payload data and resets its header fields.)
-extern void ext_007B2D20(void* chunk);
+extern void ext_007B2D20(void* chunk); // clear3dsChunk
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
@@ -5189,15 +5189,15 @@ namespace lift_007A9E90 {
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
-extern void __cdecl ext_0079EA90(uint32_t a1);
-extern void __cdecl ext_007B82E0(const void* chunk);
-extern int32_t __cdecl ext_0079EEC0(void);
-extern void __cdecl ext_007B2C20(void** slot);
-extern void __cdecl ext_007AA510(uint32_t idx);
-extern uint8_t __cdecl ext_0079EB70(void);
-extern void __cdecl ext_007B7D10(uint32_t* outWord, int32_t* outDword);
-extern void __cdecl ext_007B2E20(void* self, void* value);
-extern void __cdecl ext_007A9CE0(void* chunk);
+extern void __cdecl ext_0079EA90(uint32_t a1); // dispatchEntryByByteIndex
+extern void __cdecl ext_007B82E0(const void* chunk); // skip3dsChunkData
+extern int32_t __cdecl ext_0079EEC0(void); // getStreamPosition
+extern void __cdecl ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
+extern void __cdecl ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern uint8_t __cdecl ext_0079EB70(void); // getByteViaGlobalPtr0x0C
+extern void __cdecl ext_007B7D10(uint32_t* outWord, int32_t* outDword); // readStreamWordAndDword
+extern void __cdecl ext_007B2E20(void* self, void* value); // appendToList
+extern void __cdecl ext_007A9CE0(void* chunk); // parse3dsSubChunks
 
 static inline bool shouldAbort() {
     if (mem_00B61218) {
@@ -5258,19 +5258,19 @@ extern void __cdecl fn_007A9E90(void* chunk) {
 // [0x007A8FA0] sub_007A8FA0 (656 bytes)
 namespace lift_007A8FA0 {
 // Known callee 0x007AA510: fn_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // Known callee 0x007B2D80: search_tree (Searches the key tree rooted at root for key and stores the matching node address (0 if not found) into *out; with out==NULL it first reports idx 2 via ext_007AA510 and only proceeds if mem_00B61219 is set.)
-extern void ext_007B2D80(void* node, uint32_t key, void** out);
+extern void ext_007B2D80(void* node, uint32_t key, void** out); // searchKeyTree
 // Known callee 0x007B2CA0: StoreDwordThroughSlotGated (Ensures slot is allocated via AllocBlock1C_CacheOnNull, then writes value as a DWORD through *slot when gate bytes allow it.)
-extern void ext_007B2CA0(void** slot, uint32_t value);
+extern void ext_007B2CA0(void** slot, uint32_t value); // StoreDwordThroughSlotGated
 // Known callee 0x007B2E50: SortedList::insertNode (Inserts node into the sorted singly linked list whose head pointer is at list+0x14, ordering by ext_007B7490(*node) and linking via node+0x10; if list or node is null, first calls ext_007AA510(2) and returns unless mem_00B61219 is set.)
-extern void ext_007B2E50(void* list, void* node);
+extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
 // Known callee 0x007B2EF0: SortedList::findOrStoreByKey (Looks up the first node with the given key in the list head; if found, frees it and overwrites its key, otherwise stores a new node via the out slot and inserts it into the sorted list when the gate globals allow.)
-extern void ext_007B2EF0(void* list, uint32_t key, void** out);
+extern void ext_007B2EF0(void* list, uint32_t key, void** out); // SortedList::findOrStoreByKey
 // Known callee 0x007B3380: alloc3dsChunkData (Allocates data buffer for a 3DS chunk based on its chunk ID and size)
-extern void* ext_007B3380(uint32_t size);
+extern void* ext_007B3380(uint32_t size); // alloc3dsChunkData
 // Known callee 0x007B3CB0: alloc3dsChunkIntoSlot (Ensures a 0x1C-byte chunk slot is allocated via ext_007B2C20, stores value at its first dword, and allocates chunk data via ext_007B3380 unless gated by globals.)
-extern void* ext_007B3CB0(void** slot, uint32_t value);
+extern void* ext_007B3CB0(void** slot, uint32_t value); // alloc3dsChunkIntoSlot
 extern uint8_t mem_00B61219;
 
 // Reports a diagnostic index, then returns whether the gate byte allows the
@@ -5375,17 +5375,17 @@ void fn_007A8FA0(void* arg1, void* arg2) {
 
 // [0x007AAF80]
 namespace lift_007AAF80 {
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B2D80(void* node, uint32_t key, void** out);
-extern void ext_007B2CA0(void** slot, uint32_t value);
-extern void ext_007B2E50(void* list, void* node);
-extern void ext_007B2EF0(void* list, uint32_t key, void** out);
-extern void* ext_007B3380(uint32_t size);
-extern char* ext_007B2480(const char* src);
-extern void* ext_007B3CB0(void** slot, uint32_t value);
-extern void ext_007B2E20(void* self, void* value);
-extern void ext_007B2D20(void* chunk);
-extern void ext_007B2C20(void** slot);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B2D80(void* node, uint32_t key, void** out); // searchKeyTree
+extern void ext_007B2CA0(void** slot, uint32_t value); // StoreDwordThroughSlotGated
+extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
+extern void ext_007B2EF0(void* list, uint32_t key, void** out); // SortedList::findOrStoreByKey
+extern void* ext_007B3380(uint32_t size); // alloc3dsChunkData
+extern char* ext_007B2480(const char* src); // StrDup
+extern void* ext_007B3CB0(void** slot, uint32_t value); // alloc3dsChunkIntoSlot
+extern void ext_007B2E20(void* self, void* value); // appendToList
+extern void ext_007B2D20(void* chunk); // clear3dsChunk
+extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
 extern uint8_t mem_00B61219;
 extern uint8_t mem_00B5D2C0;
 
@@ -5564,10 +5564,10 @@ namespace lift_007A0470 {
 // @field MeshBufferSet +0xA0 uint16_t field_0xA0
 // @field MeshBufferSet +0xA2 uint16_t field_0xA2
 
-extern void ext_007AA510(uint32_t idx);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern void* (*mem_00925208)(size_t);
-extern void (*mem_009251D8)(void*);
-extern void* (*mem_0092522C)(size_t, size_t);
+extern void (*mem_009251D8)(void*); // "&|b"
+extern void* (*mem_0092522C)(size_t, size_t); // "\n}b"
 extern uint8_t mem_00B61219;
 extern uint16_t mem_009979FC;
 extern uint32_t mem_00997A40[7];
@@ -6216,11 +6216,11 @@ uint32_t __cdecl fn_007AF940(void* ctx) {
 // [0x007A4B70] sub_007A4B70 (112 bytes)
 namespace lift_007A4B70 {
 // Known callee 0x007B2D80: sub_007B2D80 (Searches the key tree rooted at root for key and stores the matching node address (0 if not found) into *out; with out==NULL it first reports idx 2 via ext_007AA510 and only proceeds if mem_00B61219 is set.)
-extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
 // Known callee 0x007B3CF0: read3dsChunkData (Reads and parses the payload of a 3DS chunk from the active stream into a newly allocated buffer based on its chunk tag.)
-extern void* ext_007B3CF0(void* chunk);
-extern float mem_0093F8F0;
-extern float mem_00993838;
+extern void* ext_007B3CF0(void* chunk); // read3dsChunkData
+extern float mem_0093F8F0; // 0.01f
+extern float mem_00993838; // 0f
 
 // @name getScaledTreeValue_007A4B70
 // @summary Looks up key 0x30 in the tree at root; if found, returns its int16 value scaled by 0.01, otherwise looks up key 0x31 and returns the float stored at that node (or 0.0f if neither exists).
@@ -6248,13 +6248,13 @@ float fn_007A4B70(uint32_t a1, uint32_t a2) {
 
 // [0x007A95F0]
 namespace lift_007A95F0 {
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B3120(void* self);
-extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
-extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
-extern void ext_007B3060(uint32_t** out, uint32_t count);
-extern void* ext_007B3CF0(uint32_t chunk);
-extern char* ext_007B2480(const char* src);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B3120(void* self); // FreeOwnedEntryArray
+extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out); // ListFindFirstByKey
+extern void ext_007B3060(uint32_t** out, uint32_t count); // allocArray8
+extern void* ext_007B3CF0(uint32_t chunk); // read3dsChunkData
+extern char* ext_007B2480(const char* src); // StrDup
 
 extern uint8_t mem_00B61219;
 extern uint32_t mem_00998071;
@@ -6440,13 +6440,13 @@ namespace lift_007AC690 {
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
-extern void ext_007B2B10(void* self, void* out);
-extern void ext_007B2D80(void* root, uint32_t key, void* out);
-extern void ext_007B2C20(void** slot);
-extern void* ext_007B3380(void* chunk);
-extern char* ext_007B2480(const char* src);
-extern void ext_007B2E50(void* list, void* node);
-extern void* ext_007B3CF0(void* chunk);
+extern void ext_007B2B10(void* self, void* out); // findOrAllocByKey_007B2B10
+extern void ext_007B2D80(void* root, uint32_t key, void* out); // searchKeyTree
+extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
+extern void* ext_007B3380(void* chunk); // alloc3dsChunkData
+extern char* ext_007B2480(const char* src); // StrDup
+extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
+extern void* ext_007B3CF0(void* chunk); // read3dsChunkData
 
 void fn_007AC690(uint32_t* arg0) {
     void* node_b000 = nullptr;
@@ -6524,7 +6524,7 @@ namespace lift_007A62F0 {
 
     extern uint8_t mem_00B61219;
     extern uint8_t mem_00B61218;
-    extern float mem_00997DA8;
+    extern float mem_00997DA8; // 2400f
     extern uint32_t mem_00997D00;
 
 void fn_007A62F0(void* chunk, void** outCamera) {
@@ -6728,15 +6728,15 @@ void fn_007A9950(void* self) {
 
 // [0x007A8C00]
 namespace lift_007A8C00 {
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B2D80(uint32_t node, uint32_t key, uint32_t* out);
-extern void ext_007A8B20(void** out_ptr);
-extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
-extern void* ext_007B3CF0(uint32_t chunk);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B2D80(uint32_t node, uint32_t key, uint32_t* out); // searchKeyTree
+extern void ext_007A8B20(void** out_ptr); // initDefaultStruct48
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out); // ListFindFirstByKey
+extern void* ext_007B3CF0(uint32_t chunk); // read3dsChunkData
 extern void ext_007B7110(uint32_t chunk);
 
 extern uint8_t mem_00B61219;
-extern const float mem_00998068;
+extern const float mem_00998068; // 0.00390625f
 
 // @name parse3dsSceneSettings
 // @summary Parses 3DS EDIT3DS scene settings (version, scale, units, ambient light, O_CONSTS) into a 48-byte struct.
@@ -6861,9 +6861,9 @@ void fn_007A8C00(uint32_t* root_ptr, void** out_ptr) {
 
 // [0x007AC8D0]
 namespace lift_007AC8D0 {
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007AC690(uint32_t* arg0, uint8_t* arg1);
-extern void ext_007AC840(uint32_t* p, uint8_t* rec);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007AC690(uint32_t* arg0, uint8_t* arg1); // set3dsChunkB00AB009
+extern void ext_007AC840(uint32_t* p, uint8_t* rec); // refreshChunkByKeyB008_007AC840
 extern uint8_t mem_00B61219;
 extern uint8_t mem_00B61218;
 
@@ -6907,8 +6907,8 @@ void fn_007AC8D0(uint32_t* p, uint8_t* rec) {
 
 // [0x007A7390]
 namespace lift_007A7390 {
-extern void ext_007A9360(uint32_t self);
-extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern void ext_007A9360(uint32_t self); // Scene3ds::LoadObjects
+extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
@@ -6923,22 +6923,22 @@ uint32_t sub_007A7390(uint32_t self)
     if (mem_00B61218 != 0 && mem_00B61219 == 0) {
         return 0;
     }
-    uint32_t list = *(uint32_t*)(self + 0x8);
+    uint32_t list = *(uint32_t*)((uintptr_t)self + 0x8);
     if (list == 0) {
         return 0;
     }
     uint32_t i = 0;
-    if (*(uint32_t*)list != 0) {
+    if (*(uint32_t*)(uintptr_t)list != 0) {
         do {
-            uint32_t arr = *(uint32_t*)(list + 4);
+            uint32_t arr = *(uint32_t*)((uintptr_t)list + 4);
             uint32_t out;
-            ext_007B2D80(*(uint32_t*)(arr + 8 * i + 4), 0x4100, &out);
+            ext_007B2D80(*(uint32_t*)((uintptr_t)arr + 8 * i + 4), 0x4100, &out);
             if (out != 0) {
                 count++;
             }
-            list = *(uint32_t*)(self + 0x8);
+            list = *(uint32_t*)((uintptr_t)self + 0x8);
             i++;
-        } while (i < *(uint32_t*)list);
+        } while (i < *(uint32_t*)(uintptr_t)list);
     }
     return count;
 }
@@ -6947,7 +6947,7 @@ uint32_t sub_007A7390(uint32_t self)
 // [0x007A3530]
 namespace lift_007A3530 {
 extern uint8_t mem_00B61219;
-extern float mem_0093F8F0;
+extern float mem_0093F8F0; // 0.01f
 extern uint32_t mem_00997CE0;
 extern uint32_t mem_00997CE2;
 extern uint32_t mem_00997CE6;
@@ -6957,7 +6957,7 @@ extern uint32_t mem_00997CEC;
 extern uint32_t mem_00997CEE;
 extern uint32_t mem_00997CF0;
 extern uint32_t mem_00997CF2;
-extern float mem_00997CF8;
+extern float mem_00997CF8; // 0.003921569f
 void ext_007AA510(uint32_t idx);
 void ext_007B2F70(void* src, void** dst_slot);
 void* ext_007B3CF0(void* chunk);
@@ -7101,9 +7101,9 @@ void fn_007A3530(void* chunk, void* outp) {
 // [0x007A67C0]
 namespace lift_007A67C0 {
 extern uint8_t mem_00B61219;
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A9360(uint32_t self);
-extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A9360(uint32_t self); // Scene3ds::LoadObjects
+extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
 
 // @name Scene3ds::countObjectsWithoutSubchunk4610
 // @class Scene3ds
@@ -7119,16 +7119,16 @@ uint32_t fn_007A67C0(uint32_t self)
         }
     }
     ext_007A9360(self);
-    uint32_t list = *(uint32_t*)(self + 0x8);
+    uint32_t list = *(uint32_t*)((uintptr_t)self + 0x8);
     if (list == 0) {
         return 0;
     }
     uint32_t i = 0;
-    if (*(uint32_t*)list != 0) {
+    if (*(uint32_t*)(uintptr_t)list != 0) {
         do {
-            uint32_t arr = *(uint32_t*)(list + 4);
+            uint32_t arr = *(uint32_t*)((uintptr_t)list + 4);
             uint32_t out1;
-            ext_007B2D80(*(uint32_t*)(arr + 8 * i + 4), 0x4600, &out1);
+            ext_007B2D80(*(uint32_t*)((uintptr_t)arr + 8 * i + 4), 0x4600, &out1);
             if (out1 != 0) {
                 uint32_t out2;
                 ext_007B2D80(out1, 0x4610, &out2);
@@ -7136,9 +7136,9 @@ uint32_t fn_007A67C0(uint32_t self)
                     count++;
                 }
             }
-            list = *(uint32_t*)(self + 0x8);
+            list = *(uint32_t*)((uintptr_t)self + 0x8);
             i++;
-        } while (i < *(uint32_t*)list);
+        } while (i < *(uint32_t*)(uintptr_t)list);
     }
     return count;
 }
@@ -7146,8 +7146,8 @@ uint32_t fn_007A67C0(uint32_t self)
 
 // [0x007A94F0]
 namespace lift_007A94F0 {
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A9360(void* self);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A9360(void* self); // Scene3ds::LoadObjects
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -7192,8 +7192,8 @@ void sub_007A94F0(void* self, const char* name, uint32_t* out) {
 
 // [0x007A9880]
 namespace lift_007A9880 {
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A95F0(void* self);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A95F0(void* self); // Parse3dsMaterials
 extern uint8_t mem_00B61219;
 extern uint8_t mem_00B61218;
 
@@ -7283,10 +7283,10 @@ void* fn_007A9C80(void* self, uint32_t index, uint32_t type) {
 namespace lift_007A5F80 {
 extern uint8_t mem_00B61219;
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A9360(void* self);
-extern void ext_007B2D80(void* root, uint32_t key, void** out);
-extern void ext_007A62F0(void* chunk, void** outCamera);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A9360(void* self); // Scene3ds::LoadObjects
+extern void ext_007B2D80(void* root, uint32_t key, void** out); // searchKeyTree
+extern void ext_007A62F0(void* chunk, void** outCamera); // parse3dsCameraChunk
 
 // @name Scene3ds::GetCamera
 // @class Scene3ds
@@ -7331,7 +7331,7 @@ void fn_007A5F80(void* self, uint32_t index, void** outCamera) {
 
 // [0x007A9BE0]
 namespace lift_007A9BE0 {
-extern void ext_007A9950(void* self);
+extern void ext_007A9950(void* self); // Build3dsObjectTable
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -7471,8 +7471,8 @@ extern void __cdecl fn_007AA030(void* chunk, uint32_t streamIdx) {
 
 // [0x007A9760]
 namespace lift_007A9760 {
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A95F0(void* self);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A95F0(void* self); // Parse3dsMaterials
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -7539,8 +7539,8 @@ namespace lift_007A34F0 {
 // @field Database3ds +0x0C void* materialsArray
 
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A95F0(void* self);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A95F0(void* self); // Parse3dsMaterials
 extern uint8_t mem_00B61219;
 
 uint32_t fn_007A34F0(void* db) {
@@ -7565,16 +7565,16 @@ uint32_t fn_007A34F0(void* db) {
 namespace lift_007A1C80 {
 extern uint8_t mem_00B61219;
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A9BD0(void* a1);
-extern void ext_007B2B10(void* self, void* out);
-extern uint32_t ext_007B29C0(void* arg1, void* arg2, uint32_t arg3, void* arg4);
-extern void* ext_007B2570(uint32_t value, void* list);
-extern void ext_007B2530(void* list);
-extern void ext_007B24C0(const void* name, uint16_t field4, uint16_t field6, const void* childName, void* list);
-extern void ext_007B25C0(uint32_t count, uint32_t flag, const void* recordsA, const void* recordsB, void* list);
-extern void ext_007B2690(uint32_t count, uint32_t flag, const void* recordsA, const void* recordsB, void* list);
-extern void ext_007B2E50(void* list, void* node);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A9BD0(void* a1); // SetField06FromGlobal
+extern void ext_007B2B10(void* self, void* out); // findOrAllocByKey_007B2B10
+extern uint32_t ext_007B29C0(void* arg1, void* arg2, uint32_t arg3, void* arg4); // Scene3ds::FindOrCreateNode
+extern void* ext_007B2570(uint32_t value, void* list); // AllocNodeAndInsert_007B2570
+extern void ext_007B2530(void* list); // insert3dsNodeB030
+extern void ext_007B24C0(const void* name, uint16_t field4, uint16_t field6, const void* childName, void* list); // insert3dsNodeB010
+extern void ext_007B25C0(uint32_t count, uint32_t flag, const void* recordsA, const void* recordsB, void* list); // AllocRecordTable_007B25C0
+extern void ext_007B2690(uint32_t count, uint32_t flag, const void* recordsA, const void* recordsB, void* list); // AllocRecordTable
+extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
 
 // @name Scene3ds::addKeyframerObject
 // @class Scene3ds
@@ -7672,11 +7672,11 @@ namespace lift_007A1A60 {
 
 extern uint8_t mem_00B61219;
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B2D80(void* root, uint32_t key, void** out);
-extern void ext_007B3CF0(void* node);
-extern void ext_007A1670(void** pObjPtr, uint32_t count1, uint32_t count2);
-extern uint32_t ext_007B2B60(void* root, void* out_va);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B2D80(void* root, uint32_t key, void** out); // searchKeyTree
+extern void ext_007B3CF0(void* node); // read3dsChunkData
+extern void ext_007A1670(void** pObjPtr, uint32_t count1, uint32_t count2); // initMeshBuffers
+extern uint32_t ext_007B2B60(void* root, void* out_va); // lookupTreeStringIntoBuffer
 extern void ext_007B7110(void* node);
 
 void fn_007A1A60(void* root, void** outMeshPtr) {
@@ -7763,12 +7763,12 @@ void fn_007A1A60(void* root, void** outMeshPtr) {
 
 // [0x007AAB70]
 namespace lift_007AAB70 {
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B2D80(uint32_t node, uint32_t key, uint32_t* out);
-extern void ext_007AAA90(void** ctx_ptr);
-extern void* ext_007B3CF0(uint32_t chunk);
-extern char* ext_007B2480(const char* src);
-extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B2D80(uint32_t node, uint32_t key, uint32_t* out); // searchKeyTree
+extern void ext_007AAA90(void** ctx_ptr); // initContextStruct
+extern void* ext_007B3CF0(uint32_t chunk); // read3dsChunkData
+extern char* ext_007B2480(const char* src); // StrDup
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out); // ListFindFirstByKey
 
 extern uint8_t mem_00B61219;
 extern const char mem_00B5D2C0[];
@@ -8121,21 +8121,21 @@ namespace lift_007A6A50 {
 // @field SpotState +0x40 uint8_t hasProjector
 // @field SpotState +0x44 void* projectorName
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B2DF0(void* head, uint32_t key, void** out);
-extern void ext_007B2F70(void* src, void** dst_slot);
-extern void ext_007B2D80(void* root, uint32_t key, void** out);
-extern void ext_007A64E0(void** pObj);
-extern void ext_007A6660(void** pObj);
-extern void* ext_007B3CF0(void* chunk);
-extern void ext_007B3190(void** pp, uint32_t cap);
-extern void ext_007B32C0(void** pvec, const char* str);
-extern void ext_007B2CD0(void** chunkPtr);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B2DF0(void* head, uint32_t key, void** out); // ListFindFirstByKey
+extern void ext_007B2F70(void* src, void** dst_slot); // CloneChunkTree
+extern void ext_007B2D80(void* root, uint32_t key, void** out); // searchKeyTree
+extern void ext_007A64E0(void** pObj); // initLightState
+extern void ext_007A6660(void** pObj); // rebuildLightState_007A6660
+extern void* ext_007B3CF0(void* chunk); // read3dsChunkData
+extern void ext_007B3190(void** pp, uint32_t cap); // PtrArray::init
+extern void ext_007B32C0(void** pvec, const char* str); // StrVecPtr::push_back_strdup
+extern void ext_007B2CD0(void** chunkPtr); // free3dsChunkTree
 
 extern uint8_t mem_00B61219;
-extern float mem_00997CF8;
+extern float mem_00997CF8; // 0.003921569f
 extern uint32_t mem_00997DB0;
-extern void (*mem_009251D8)(void*);
+extern void (*mem_009251D8)(void*); // "&|b"
 
 extern void fn_007A6A50(void* srcChunk, void** pOutLight) {
     if (!pOutLight) {
@@ -8335,7 +8335,7 @@ namespace lift_007A6010 {
     extern uint32_t mem_00997D90;
     extern uint32_t mem_00997D88;
     extern uint32_t mem_00997D9C;
-    extern float mem_00997DA8;
+    extern float mem_00997DA8; // 2400f
 
 void fn_007A6010(void** self, const uint8_t* cam) {
     void* obj_chunk = nullptr;
@@ -8689,11 +8689,11 @@ namespace lift_007A19E0 {
 
 extern uint8_t mem_00B61219;
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A19C0(void* db, void* outNameList);
-extern void ext_007B27D0(void* db, const char* name, uint32_t tag, void** outNode);
-extern void ext_007A1A60(void* root, void** outMeshPtr);
-extern void ext_007B3250(void* self);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A19C0(void* db, void* outNameList); // call_Collect3dsNodeNamesByType
+extern void ext_007B27D0(void* db, const char* name, uint32_t tag, void** outNode); // find3dsKeyframerNodeByName
+extern void ext_007A1A60(void* root, void** outMeshPtr); // buildMeshFrom3dsNodes
+extern void ext_007B3250(void* self); // FreePointerArray
 
 void fn_007A19E0(void* db, uint32_t index, void** outMeshPtr) {
     void* nameList = nullptr;
@@ -8721,19 +8721,19 @@ void fn_007A19E0(void* db, uint32_t index, void** outMeshPtr) {
 
 // [0x007A6F00] sub_007A6F00 (1056 bytes)
 namespace lift_007A6F00 {
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B2D80(void* node, uint32_t key, void** out);
-extern void ext_007B2C20(void** slot);
-extern void ext_007B2E50(void* list, void* node);
-extern void ext_007A94F0(void* self, const char* name, void** out);
-extern void ext_007B2F70(void* src, void** dst_slot);
-extern void ext_007B2D20(void* chunk);
-extern void ext_007B2CA0(void** slot, uint32_t value);
-extern void* ext_007B3380(void* chunk);
-extern char* ext_007B2480(const char* src);
-extern void ext_007A95C0(void* p);
-extern void* ext_007B2570(uint32_t value, void* list);
-extern void ext_007A7320(void* list, uint32_t key, void* valuePtr);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B2D80(void* node, uint32_t key, void** out); // searchKeyTree
+extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
+extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
+extern void ext_007A94F0(void* self, const char* name, void** out); // Scene3ds::FindObjectByName
+extern void ext_007B2F70(void* src, void** dst_slot); // CloneChunkTree
+extern void ext_007B2D20(void* chunk); // clear3dsChunk
+extern void ext_007B2CA0(void** slot, uint32_t value); // StoreDwordThroughSlotGated
+extern void* ext_007B3380(void* chunk); // alloc3dsChunkData
+extern char* ext_007B2480(const char* src); // StrDup
+extern void ext_007A95C0(void* p); // ConditionalStoreFlagByte
+extern void* ext_007B2570(uint32_t value, void* list); // AllocNodeAndInsert_007B2570
+extern void ext_007A7320(void* list, uint32_t key, void* valuePtr); // insertNodeAndCopyValue_007A7320
 
 extern uint8_t mem_00B61219;
 extern uint8_t mem_00B61218;
@@ -8910,10 +8910,10 @@ void fn_007A6F00(void* arg1, void* arg2) {
 namespace lift_007A6850 {
 extern uint8_t mem_00B61219;
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A9360(void* self);
-extern void ext_007B2D80(void* node, uint32_t key, void** out);
-extern void ext_007A6A50(void* srcChunk, void** pOutLight);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A9360(void* self); // Scene3ds::LoadObjects
+extern void ext_007B2D80(void* node, uint32_t key, void** out); // searchKeyTree
+extern void ext_007A6A50(void* srcChunk, void** pOutLight); // parse3dsLightChunk
 
 // @name Scene3ds::getDirectLightByIndex
 // @class Scene3ds
@@ -8984,10 +8984,10 @@ void __cdecl fn_007A6850(void* self, uint32_t index, void** pOutLight) {
 namespace lift_007A6950 {
 extern uint8_t mem_00B61219;
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A9360(void* self);
-extern void ext_007B2D80(void* node, uint32_t key, void** out);
-extern void ext_007A6A50(void* srcChunk, void** pOutLight);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A9360(void* self); // Scene3ds::LoadObjects
+extern void ext_007B2D80(void* node, uint32_t key, void** out); // searchKeyTree
+extern void ext_007A6A50(void* srcChunk, void** pOutLight); // parse3dsLightChunk
 
 // @name Scene3ds::getSpotLightByIndex
 // @class Scene3ds
@@ -9059,13 +9059,13 @@ namespace lift_007AA190 {
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B2C20(void** slot);
-extern void ext_0079EBB0(void* arg1);
-extern void ext_0079EED0(int32_t offset);
-extern void ext_007B7D10(uint32_t* outWord, int32_t* outDword);
-extern void ext_007A9E90(void* chunk);
-extern void ext_007B8AE0(void* rootPtr);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
+extern void ext_0079EBB0(void* arg1); // registerGlobalState
+extern void ext_0079EED0(int32_t offset); // FileSeekToOffset
+extern void ext_007B7D10(uint32_t* outWord, int32_t* outDword); // readStreamWordAndDword
+extern void ext_007A9E90(void* chunk); // parse3dsChildChunks
+extern void ext_007B8AE0(void* rootPtr); // process3dsKeyframerAndNames
 
 // @name Scene3ds::loadFromStream
 // @class Scene3ds
@@ -9150,12 +9150,12 @@ void __cdecl fn_007AA190(void* arg1, void* arg2) {
 
 // [0x007AA410]
 namespace lift_007AA410 {
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B9620(void* slot, uint32_t mode);
-extern void ext_007B8B20(void* rootPtr);
-extern void ext_0079EBB0(void* arg0);
-extern void ext_0079EED0(int32_t offset);
-extern void ext_007AA030(void* chunk, uint32_t freeFlag);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B9620(void* slot, uint32_t mode); // Chunk3DS::initChunksForMode
+extern void ext_007B8B20(void* rootPtr); // process3dsKeyframeHierarchy
+extern void ext_0079EBB0(void* arg0); // registerGlobalState
+extern void ext_0079EED0(int32_t offset); // FileSeekToOffset
+extern void ext_007AA030(void* chunk, uint32_t freeFlag); // write3dsChunkTree
 extern uint8_t mem_00B61219;
 extern uint8_t mem_00B61218;
 
@@ -9247,12 +9247,12 @@ namespace lift_007A0DF0 {
 
 extern uint8_t mem_00B61219;
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B2D80(void* root, uint32_t key, void** out);
-extern void ext_007B3CF0(void* node);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B2D80(void* root, uint32_t key, void** out); // searchKeyTree
+extern void ext_007B3CF0(void* node); // read3dsChunkData
 extern void ext_007A0470(void** pObjPtr, uint32_t count1, uint32_t count2,
                          uint32_t count3, uint32_t count4, uint32_t count5, uint32_t count6);
-extern uint32_t ext_007B2B60(void* root, void* out_va);
+extern uint32_t ext_007B2B60(void* root, void* out_va); // lookupTreeStringIntoBuffer
 extern void ext_007B7110(void* node);
 
 static void copyMeshArrays(uint8_t* mesh, uint8_t* data, uint32_t count,
@@ -9379,8 +9379,8 @@ namespace lift_007A6E8C {
 
 
 extern uint8_t mem_00B61219[];
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A6F00(uint32_t scene, uint32_t light);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A6F00(uint32_t scene, uint32_t light); // Scene3ds::WriteLightChunk
 
 void fn_007A6E8C(uint32_t scene, uint32_t light) {
     if (scene == 0 || light == 0) {
@@ -9605,12 +9605,12 @@ namespace lift_007A2620 {
 // @summary Parses a 3DS keyframer node chunk (0xB002) into a 0xA8-byte keyframe object structure.
 
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007B2F70(void* src, void** dst_slot);
-extern void ext_007B2D80(void* root, uint32_t key, void** out);
-extern void* ext_007B3CF0(void* node);
-extern uint32_t ext_007B2B60(void* root, void* out_buf);
-extern void ext_007B2CD0(void** chunkPtr);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007B2F70(void* src, void** dst_slot); // CloneChunkTree
+extern void ext_007B2D80(void* root, uint32_t key, void** out); // searchKeyTree
+extern void* ext_007B3CF0(void* node); // read3dsChunkData
+extern uint32_t ext_007B2B60(void* root, void* out_buf); // lookupTreeStringIntoBuffer
+extern void ext_007B2CD0(void** chunkPtr); // free3dsChunkTree
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -9618,7 +9618,7 @@ extern uint32_t mem_00997B90;
 extern uint32_t mem_00997B94;
 extern uint32_t mem_00997B98;
 extern void* (*mem_00925208)(size_t);
-extern void (*mem_009251D8)(void*);
+extern void (*mem_009251D8)(void*); // "&|b"
 
 static void copy_track_header(uint8_t* dst_base, uint32_t offset_ptr, uint32_t offset_hdr,
                               void* hdr_ptr, void* data_ptr, bool has_second_u32) {
@@ -9897,7 +9897,7 @@ extern uint8_t mem_00B61219;
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00997E70;
 extern uint8_t mem_00997E71;
-extern void* (*mem_0092522C)(size_t, size_t);
+extern void* (*mem_0092522C)(size_t, size_t); // "\n}b"
 
 void fn_007A7530(void* src_chunk, void** out_obj) {
     if (!src_chunk || !out_obj) {
@@ -10121,20 +10121,20 @@ namespace lift_007A3E40 {
 // @field Material3ds +0x830 uint8_t[0x84] map_0x830
 
 
-extern void ext_007AA510(uint32_t idx);
-extern uint16_t ext_007A3210(void** outObj);
-extern void ext_007B2F70(void* src, void** dst_slot);
-extern void* ext_007B3CF0(void* chunk);
-extern void ext_007B2D80(void* root, uint32_t key, void** out);
-extern float ext_007A4B70(void* root, uint32_t a2);
-extern void ext_007A3530(void* chunk, void* dstMap);
-extern void ext_007B2CD0(void** chunkPtr);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern uint16_t ext_007A3210(void** outObj); // initMainStruct_007A3210
+extern void ext_007B2F70(void* src, void** dst_slot); // CloneChunkTree
+extern void* ext_007B3CF0(void* chunk); // read3dsChunkData
+extern void ext_007B2D80(void* root, uint32_t key, void** out); // searchKeyTree
+extern float ext_007A4B70(void* root, uint32_t a2); // getScaledTreeValue_007A4B70
+extern void ext_007A3530(void* chunk, void* dstMap); // parse3dsTextureMap
+extern void ext_007B2CD0(void** chunkPtr); // free3dsChunkTree
 
 extern uint8_t mem_00B61219;
-extern float mem_00997CF8;
+extern float mem_00997CF8; // 0.003921569f
 extern uint32_t mem_00997C30;
 extern uint32_t mem_00997CD6;
-extern float mem_0093F8F0;
+extern float mem_0093F8F0; // 0.01f
 extern uint32_t mem_00997CF4;
 extern uint32_t mem_00997CF6;
 
@@ -10418,11 +10418,11 @@ namespace lift_007A0D40 {
 
 extern uint8_t mem_00B61219;
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A0D20(void* db, void* outNameList);
-extern void ext_007B27D0(void* db, const char* name, uint32_t tag, void** outNode);
-extern void ext_007A0DF0(void* nodeB007, void* nodeB006, void** outMeshBufferSet);
-extern void ext_007B3250(void* self);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A0D20(void* db, void* outNameList); // call_Collect3dsNodeNamesByType
+extern void ext_007B27D0(void* db, const char* name, uint32_t tag, void** outNode); // find3dsKeyframerNodeByName
+extern void ext_007A0DF0(void* nodeB007, void* nodeB006, void** outMeshBufferSet); // buildMeshBufferSetFrom3dsNodes
+extern void ext_007B3250(void* self); // FreePointerArray
 
 void fn_007A0D40(void* db, uint32_t index, void** outMeshBufferSet) {
     void* nameList = nullptr;
@@ -11193,9 +11193,9 @@ void __cdecl fn_007A4C40(void* scene, const void* mat) {
 
 // [0x007A2580]
 namespace lift_007A2580 {
-extern void ext_007AA510(uint32_t idx);
-extern void* ext_007A9C80(void* self, uint32_t index, uint32_t type);
-extern void ext_007A2620(void* node, void* dst);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void* ext_007A9C80(void* self, uint32_t index, uint32_t type); // Find3dsObjectByType
+extern void ext_007A2620(void* node, void* dst); // parse3dsKeyframerNode
 extern uint8_t mem_00B61219;
 extern uint8_t mem_00B61218;
 
@@ -11240,9 +11240,9 @@ void fn_007A2580(uint32_t* p, uint32_t index, void* dst) {
 
 // [0x007A4BE0]
 namespace lift_007A4BE0 {
-extern void ext_007AA510(uint32_t idx);
-extern void* ext_007A9880(uint32_t* p, uint32_t index);
-extern void ext_007A3E40(void* chunk, void* dst);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void* ext_007A9880(uint32_t* p, uint32_t index); // get3dsMaterialChunkByIndex_007A9880
+extern void ext_007A3E40(void* chunk, void* dst); // parse3dsMaterialChunk
 extern uint8_t mem_00B61219;
 extern uint8_t mem_00B61218;
 
@@ -11272,10 +11272,10 @@ void fn_007A4BE0(uint32_t* p, uint32_t index, void* dst) {
 namespace lift_007A7400 {
 extern uint8_t mem_00B61219;
 
-extern void ext_007AA510(uint32_t idx);
-extern void ext_007A9360(void* self);
-extern void ext_007B2D80(void* node, uint32_t key, void** out);
-extern void ext_007A7530(void* srcChunk, void** pOutMesh);
+extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
+extern void ext_007A9360(void* self); // Scene3ds::LoadObjects
+extern void ext_007B2D80(void* node, uint32_t key, void** out); // searchKeyTree
+extern void ext_007A7530(void* srcChunk, void** pOutMesh); // parse3dsMeshObject
 
 // @name Scene3ds::getMeshByIndex
 // @class Scene3ds
@@ -11344,12 +11344,12 @@ namespace lift_007ABB30 {
 // @class CurveFitter
 // @summary Finds the maximum squared error between evaluated curve values and target values over an index range [start, end), recording the index of the maximum.
 
-extern const double mem_0092A278;
+extern const double mem_0092A278; // 0
 
-extern void* __fastcall ext_006CA020(void* self, int n);
-extern uint32_t* __fastcall ext_006C9F00(void* self, uint32_t* out);
-extern float __fastcall ext_006C9E80(void* self);
-extern double __fastcall ext_006CD350(void* self, uint32_t a, uint32_t b, int* out_flag);
+extern void* __fastcall ext_006CA020(void* self, int n); // getEntryPtr
+extern uint32_t* __fastcall ext_006C9F00(void* self, uint32_t* out); // GetField0x08Pair
+extern float __fastcall ext_006C9E80(void* self); // getField_0x0
+extern double __fastcall ext_006CD350(void* self, uint32_t a, uint32_t b, int* out_flag); // KeyframeTrack::EvaluateWithExtrapolation
 
 extern double __stdcall fn_007ABB30(void* a1, void* a2, int start, int end, int* out_idx) {
     if (start >= end) {
@@ -11388,26 +11388,26 @@ namespace lift_007AE420 {
 // @summary Resamples an array of curve objects across their shared timestamp range using cloned copies.
 // @field Unknown +0x20 void* field_0x20
 
-extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
-extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
-extern void ext_006D2160(void* self);
-extern int32_t __fastcall ext_006CA6A0(void* self);
-extern void __thiscall ext_006CA500(void* self, int32_t n);
-extern void* __fastcall ext_006CE800(void* self, void* edx, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
-extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
-extern void* __fastcall ext_00785440(void* self);
-extern void* __fastcall ext_006DBE10(void* self, uint32_t edx, void* arg);
-extern void* __fastcall ext_00785470(void* self);
-extern double __fastcall ext_006CAEF0(void* self, uint32_t edx, int64_t target, int32_t* outIndex);
-extern void* __thiscall ext_006CA020(void* self, int32_t n);
-extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
-extern int32_t __thiscall ext_006CAA90(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
-extern float __thiscall ext_006CD350(void* self, uint32_t a0, uint32_t a1, int32_t* outIndex);
-extern void __fastcall ext_00789BA0(void* self, int32_t edx_unused, int32_t value);
-extern void __fastcall ext_006DBDF0(void* self, uint32_t edx, void* dst);
-extern uint32_t __thiscall ext_006CA520(void* self);
-extern void __thiscall ext_006D2250(void* self);
-extern double (*mem_0092520C)(double);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2); // InitClampedMin1
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2); // assignStringByIndexAndForward_006E7410
+extern void ext_006D2160(void* self); // thunk_ResetAndFreeBuffer156
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
+extern void __thiscall ext_006CA500(void* self, int32_t n); // disableAndReserveElems_006CA500
+extern void* __fastcall ext_006CE800(void* self, void* edx, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4); // cloneState_006CE800
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem); // DynamicArray::InsertAt
+extern void* __fastcall ext_00785440(void* self); // getSubobject_0x10
+extern void* __fastcall ext_006DBE10(void* self, uint32_t edx, void* arg); // KeyframeTrack::subInt64IntoArg_006DBE10
+extern void* __fastcall ext_00785470(void* self); // getSubobject_0x18
+extern double __fastcall ext_006CAEF0(void* self, uint32_t edx, int64_t target, int32_t* outIndex); // FindTimestampIndex
+extern void* __thiscall ext_006CA020(void* self, int32_t n); // getEntryPtr
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out); // GetField0x08Pair
+extern int32_t __thiscall ext_006CAA90(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // EulerCurveFilter::FindOrInsertTimestamp_006CAA90
+extern float __thiscall ext_006CD350(void* self, uint32_t a0, uint32_t a1, int32_t* outIndex); // KeyframeTrack::EvaluateWithExtrapolation
+extern void __fastcall ext_00789BA0(void* self, int32_t edx_unused, int32_t value); // setField_0x0
+extern void __fastcall ext_006DBDF0(void* self, uint32_t edx, void* dst); // KeyframeTrack::AddInt64ToOutParam
+extern uint32_t __thiscall ext_006CA520(void* self); // KeyframeTrack::resetCountersAndEnable
+extern void __thiscall ext_006D2250(void* self); // ResetAndFreeBuffer156
+extern double (*mem_0092520C)(double); // 8.227082943e-307
 
 extern uint8_t __thiscall fn_007AE420(void* self, void** items, int32_t count) {
     struct TempArray {
@@ -11608,26 +11608,26 @@ namespace lift_007AE830 {
 // @class KeyframeTrack
 // @summary Splices track b over track a by timestamp range into dst, trimming/splitting boundary Bezier segments.
 
-extern int32_t __fastcall ext_006CA6A0(void* self);
-extern void* __thiscall ext_006CA020(void* self, int32_t n);
-extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
-extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex);
-extern void __fastcall ext_006CA2F0(void* self);
-extern void __thiscall ext_006CA500(void* self, int32_t n);
-extern void __thiscall ext_006C9BF0(void* self, void* src);
-extern uint32_t __thiscall ext_006C9C30(void* self);
-extern uint32_t __thiscall ext_006C9CD0(void* self);
-extern double __thiscall ext_006CDDB0(void* self, int64_t ts, int32_t flag);
-extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
-extern double __thiscall ext_006CDB40(void* self, int64_t ts, int32_t flag);
-extern void __thiscall ext_006C9C40(void* self, uint32_t arg);
-extern void __thiscall ext_006C9D00(void* self, uint32_t arg);
-extern float __thiscall ext_006C9DC0(void* self, int32_t idx);
-extern uint32_t __thiscall ext_006CA540(void* self, uint32_t value);
-extern void __thiscall ext_006CE720(void* self, void* src, uint32_t flag);
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
+extern void* __thiscall ext_006CA020(void* self, int32_t n); // getEntryPtr
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out); // GetField0x08Pair
+extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex); // FindTimestampIndex
+extern void __fastcall ext_006CA2F0(void* self); // KeyframeTrack::clear
+extern void __thiscall ext_006CA500(void* self, int32_t n); // disableAndReserveElems_006CA500
+extern void __thiscall ext_006C9BF0(void* self, void* src); // copyFieldsSkip1
+extern uint32_t __thiscall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t __thiscall ext_006C9CD0(void* self); // GetFlagsMask0F00
+extern double __thiscall ext_006CDDB0(void* self, int64_t ts, int32_t flag); // KeyframeTrack::EvaluateDerivative
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
+extern double __thiscall ext_006CDB40(void* self, int64_t ts, int32_t flag); // KeyframeTrack::EvaluateDerivative
+extern void __thiscall ext_006C9C40(void* self, uint32_t arg); // KeyframeTrack::applyModeBits10
+extern void __thiscall ext_006C9D00(void* self, uint32_t arg); // KeyframeTrack::SetBits0F00
+extern float __thiscall ext_006C9DC0(void* self, int32_t idx); // GetScaledOrRawValue
+extern uint32_t __thiscall ext_006CA540(void* self, uint32_t value); // setValueAndEnable
+extern void __thiscall ext_006CE720(void* self, void* src, uint32_t flag); // KeyframeTrack::copyStateFrom_006CE720
 
-extern double (__cdecl *mem_0092520C)(double);
-extern double (__cdecl *mem_009251DC)(double);
+extern double (__cdecl *mem_0092520C)(double); // 8.227082943e-307
+extern double (__cdecl *mem_009251DC)(double); // 8.226186612e-307
 
 extern void __cdecl fn_007AE830(void* a, void* b, void* dst) {
     int32_t countA = ext_006CA6A0(a);
@@ -11715,15 +11715,15 @@ extern void __cdecl fn_007AE830(void* a, void* b, void* dst) {
 
 // [0x007AB760]
 namespace lift_007AB760 {
-extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex);
-extern void* __thiscall ext_006CA020(void* self, int32_t n);
-extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
-extern int32_t __thiscall ext_006CADF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
-extern double __thiscall ext_006CB190(void* self, int32_t idx);
-extern double __thiscall ext_006CBF00(void* self, int32_t idx);
-extern float __thiscall ext_006C9E80(void* self);
-extern void __thiscall ext_006C9AB0(void* self, uint32_t a1, uint32_t a2, float a3, uint32_t a4, uint32_t a5, float a6, float a7, uint32_t a8, float a9, float a10, uint32_t a11, uint32_t a12);
-extern uint8_t __thiscall ext_007AB920(void* self, void* srcTrack, void* dstTrack, int32_t start, int32_t end);
+extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex); // FindTimestampIndex
+extern void* __thiscall ext_006CA020(void* self, int32_t n); // getEntryPtr
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out); // GetField0x08Pair
+extern int32_t __thiscall ext_006CADF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // CurveFitter::initAndInsert_006CADF0
+extern double __thiscall ext_006CB190(void* self, int32_t idx); // KeyframeTrack::ComputeIncomingTangent
+extern double __thiscall ext_006CBF00(void* self, int32_t idx); // KeyframeTrack::ComputeTangent
+extern float __thiscall ext_006C9E80(void* self); // getField_0x0
+extern void __thiscall ext_006C9AB0(void* self, uint32_t a1, uint32_t a2, float a3, uint32_t a4, uint32_t a5, float a6, float a7, uint32_t a8, float a9, float a10, uint32_t a11, uint32_t a12); // initParams
+extern uint8_t __thiscall ext_007AB920(void* self, void* srcTrack, void* dstTrack, int32_t start, int32_t end); // CurveFitter::subdivideAndFit
 
 // @name CurveFitter::fitRange
 // @class CurveFitter
@@ -11760,25 +11760,25 @@ extern uint8_t __thiscall fn_007AB760(void* self, void* srcTrack, void* dstTrack
 
 // [0x007AB450]
 namespace lift_007AB450 {
-extern uint8_t __thiscall ext_007857A0(void* self, const uint32_t* values, int32_t count);
-extern void* __thiscall ext_007AE190(void* self);
-extern void __thiscall ext_00785450(void* self, const void* arg);
-extern void __thiscall ext_00785480(void* self, const void* arg);
-extern uint8_t __thiscall ext_007AE420(void* self, const uint32_t* items, int32_t count);
-extern void __fastcall ext_007AE1F0(void* self);
+extern uint8_t __thiscall ext_007857A0(void* self, const uint32_t* values, int32_t count); // callVirtualSlot4OverArray
+extern void* __thiscall ext_007AE190(void* self); // EulerCurveFilter::initDefaults_007AE190
+extern void __thiscall ext_00785450(void* self, const void* arg); // setPairAt10
+extern void __thiscall ext_00785480(void* self, const void* arg); // setPairAt18
+extern uint8_t __thiscall ext_007AE420(void* self, const uint32_t* items, int32_t count); // EulerCurveFilter::ResampleCurves_007AE420
+extern void __fastcall ext_007AE1F0(void* self); // destructor
 
-extern int32_t __fastcall ext_006CA6A0(void* self);
-extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
-extern void* __thiscall ext_006CA020(void* self, int32_t n);
-extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
-extern double __fastcall ext_006DADE0(void* self);
-extern void* __fastcall ext_006CA140(void* self);
-extern void __fastcall ext_006CE720(void* self, void* edx, void* src, uint32_t flag);
-extern uint8_t __thiscall ext_007AB760(void* self, void* arg1, void* arg2, int64_t min_ts, int64_t max_ts);
-extern void __cdecl ext_007AE830(void* a, void* b, void* dst);
-extern void __thiscall ext_006CA250(void* self);
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2); // assignStringByIndexAndForward_006E7410
+extern void* __thiscall ext_006CA020(void* self, int32_t n); // getEntryPtr
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out); // GetField0x08Pair
+extern double __fastcall ext_006DADE0(void* self); // DivideQwordByConstant
+extern void* __fastcall ext_006CA140(void* self); // ctor_006CA140
+extern void __fastcall ext_006CE720(void* self, void* edx, void* src, uint32_t flag); // KeyframeTrack::copyStateFrom_006CE720
+extern uint8_t __thiscall ext_007AB760(void* self, void* arg1, void* arg2, int64_t min_ts, int64_t max_ts); // CurveFitter::fitRange
+extern void __cdecl ext_007AE830(void* a, void* b, void* dst); // KeyframeTrack::spliceRange
+extern void __thiscall ext_006CA250(void* self); // destroy_006CA250
 
-extern double mem_0092A278;
+extern double mem_0092A278; // 0
 
 // @name resampleCurvesWithTempFlag
 // @summary Temporarily clears flag at +0x84, calls ext_007857A0, and if the flag was set and count > 1, resamples curves using a temporary object.

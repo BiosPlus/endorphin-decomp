@@ -5,8 +5,8 @@
 
 // AnimatableTransform::vfunc_9 (0x004F97F0), reached by tail call. Takes its
 // `this` pointer in ecx (__fastcall); this thunk supplies the adjusted pointer.
-extern "C" void __fastcall ext_004F97F0(void* self);
-extern "C" void ext_004C6850(void* self);
+extern "C" void __fastcall ext_004F97F0(void* self); // AnimatableTransform::vfunc_9
+extern "C" void ext_004C6850(void* self); // NMData::ForceEventData::vfunc_0
 extern "C" int mem_00924FDC;
 
 // @name NMData::State::vfunc_9_off_10
@@ -16,136 +16,136 @@ void fn_00499B40(void* self) {
     void* primary_this = reinterpret_cast<uint8_t*>(self) - 0x8;
     ext_004F97F0(primary_this);
 }
-extern "C" void __fastcall ext_0058AF80(void* self);
-extern "C" void __fastcall ext_004773D0(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_0058AF80(void* self); // buildTransformMatrix
+extern "C" void __fastcall ext_004773D0(void* self); // NMData::MaterialPair::call_initVtable
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name NMData::ForceEventData::vfunc_1_off_C
 // @class NMData::ForceEventData
 // @summary This-adjustor thunk: rebases this by -0xC (to the primary base subobject) and tail-forwards to vfunc_0.
 void fn_004C65B0(void* self) {
     ext_004C6850(static_cast<char*>(self) - 0xC);
 }
-extern "C" void __fastcall ext_0047DBC0(void* self);
-extern "C" void __fastcall ext_005B0D90(void* self);
-extern "C" void __fastcall ext_0048DE70(void* self);
-extern "C" void __fastcall ext_004869D0(void* self);
-extern "C" void __fastcall ext_00487B00(void* self);
-extern "C" void __fastcall ext_0048DC60(void* self);
-extern "C" void __fastcall ext_00499CC0(void* self);
-extern "C" void __fastcall ext_00499BA0(void* self);
-extern "C" void __fastcall ext_00682FD0(void* self);
-extern "C" void __fastcall ext_0049BE50(void* self);
-extern "C" void __fastcall ext_004A0130(void* self);
-extern "C" void __fastcall ext_0049ABC0(void* self);
-extern "C" void __fastcall ext_0049F8D0(void* self);
-extern "C" void __fastcall ext_004AC730(void* self);
-extern "C" void __fastcall ext_004AB9D0(void* self);
-extern "C" void __fastcall ext_004AC0D0(void* self);
-extern "C" void __fastcall ext_004AD080(void* self);
-extern "C" void __fastcall ext_004B5610(void* self);
-extern "C" void __fastcall ext_004BC430(void* self);
-extern "C" void __fastcall ext_00501C50(void* self);
-extern "C" void __fastcall ext_004BED60(void* self);
-extern "C" void __fastcall ext_004C24A0(void* self);
-extern "C" void __fastcall ext_004C1DE0(void* self);
-extern "C" void __fastcall ext_004C2330(void* self);
-extern "C" void __fastcall ext_004C24C0(void* self);
-extern "C" void __fastcall ext_004C4E00(void* self);
-extern "C" void __fastcall ext_004C6990(void* self);
-extern "C" void __fastcall ext_004C71C0(void* self);
-extern "C" void __fastcall ext_004C81F0(void* self);
-extern "C" void __fastcall ext_004C80A0(void* self);
-extern "C" void __fastcall ext_004C8210(void* self);
-extern "C" void __fastcall ext_004CD3A0(void* self);
-extern "C" void __fastcall ext_004CA6A0(void* self);
-extern "C" void __fastcall ext_004CCF10(void* self);
-extern "C" void __fastcall ext_004CD4A0(void* self);
-extern "C" void __fastcall ext_004CE740(void* self);
-extern "C" void __fastcall ext_004CFE00(void* self);
-extern "C" void __fastcall ext_004CE5F0(void* self);
-extern "C" void __fastcall ext_004CFB90(void* self);
-extern "C" void __fastcall ext_004D3350(void* self);
-extern "C" void __fastcall ext_004D0BB0(void* self);
-extern "C" void __fastcall ext_004D0E10(void* self);
-extern "C" void __fastcall ext_004D3290(void* self);
-extern "C" void __fastcall ext_004D95A0(void* self);
-extern "C" void __fastcall ext_00495250(void* self);
-extern "C" void __fastcall ext_004DB920(void* self);
-extern "C" void __fastcall ext_004D4310(void* self);
-extern "C" void __fastcall ext_004DADE0(void* self);
-extern "C" void __fastcall ext_004DBE80(void* self);
-extern "C" void __fastcall ext_004E7350(void* self);
-extern "C" void __fastcall ext_004DDF00(void* self);
-extern "C" void __fastcall ext_004E4ED0(void* self);
-extern "C" void __fastcall ext_004E6E90(void* self);
-extern "C" void __fastcall ext_004EC640(void* self);
-extern "C" void __fastcall ext_004EC580(void* self);
-extern "C" void __fastcall ext_005052F0(void* self);
-extern "C" void __fastcall ext_00526BE0(void* self);
-extern "C" void __fastcall ext_005086E0(void* self);
-extern "C" void __fastcall ext_00508790(void* self);
-extern "C" void __fastcall ext_0050D290(void* self);
-extern "C" void __fastcall ext_004BEB50(void* self);
-extern "C" void __fastcall ext_004BE680(void* self);
-extern "C" void __fastcall ext_00515820(void* self);
-extern "C" void __fastcall ext_00519CE0(void* self);
-extern "C" void __fastcall ext_00526960(void* self);
-extern "C" void __fastcall ext_0055E2B0(void* self);
-extern "C" void __fastcall ext_005EF450(void* self);
-extern "C" void __fastcall ext_00585250(void* self);
-extern "C" void __fastcall ext_005F09E0(void* self);
-extern "C" void __fastcall ext_006200A0(void* self);
-extern "C" void __fastcall ext_00587D50(void* self);
-extern "C" void __fastcall ext_00870A50(void* self);
-extern "C" void __fastcall ext_00587FA0(void* self);
-extern "C" void __fastcall ext_005A7B10(void* self);
-extern "C" void __fastcall ext_005A7120(void* self);
-extern "C" void __fastcall ext_005A7280(void* self);
-extern "C" void __fastcall ext_005A9D30(void* self);
-extern "C" void __fastcall ext_005A2FB0(void* self);
-extern "C" void __fastcall ext_005A9960(void* self);
-extern "C" void __fastcall ext_005A9970(void* self);
-extern "C" void __fastcall ext_005C1D30(void* self);
-extern "C" void __fastcall ext_005C1250(void* self);
-extern "C" void __fastcall ext_005CC1E0(void* self);
-extern "C" void __fastcall ext_005CC370(void* self);
-extern "C" void __fastcall ext_005CC5A0(void* self);
-extern "C" void __fastcall ext_005C83D0(void* self);
-extern "C" void __fastcall ext_005C8650(void* self);
-extern "C" void __fastcall ext_005C88B0(void* self);
-extern "C" void __fastcall ext_005CF2B0(void* self);
-extern "C" void __fastcall ext_005DCD80(void* self);
-extern "C" void __fastcall ext_005DC6C0(void* self);
-extern "C" void __fastcall ext_005DCA20(void* self);
-extern "C" void __fastcall ext_005F18B0(void* self);
-extern "C" void __fastcall ext_005F18D0(void* self);
-extern "C" void __fastcall ext_005F18F0(void* self);
-extern "C" void __fastcall ext_005F1910(void* self);
-extern "C" void __fastcall ext_005EFAF0(void* self);
-extern "C" void __fastcall ext_005EFFB0(void* self);
-extern "C" void __fastcall ext_005F05E0(void* self);
-extern "C" void __fastcall ext_005F0F60(void* self);
-extern "C" void __fastcall ext_006096D0(void* self);
-extern "C" void __fastcall ext_0060B2B0(void* self);
-extern "C" void __fastcall ext_0060BA10(void* self);
-extern "C" void __fastcall ext_0060BCC0(void* self);
-extern "C" void __fastcall ext_0060C4C0(void* self);
-extern "C" void __fastcall ext_0060EE90(void* self);
-extern "C" void __fastcall ext_0060EB90(void* self);
-extern "C" void __fastcall ext_0060F170(void* self);
-extern "C" void __fastcall ext_0060ED60(void* self);
-extern "C" void __fastcall ext_0060F970(void* self);
-extern "C" void __fastcall ext_0060F5E0(void* self);
-extern "C" void __fastcall ext_0060FE90(void* self);
-extern "C" void __fastcall ext_0060FBE0(void* self);
-extern "C" void __fastcall ext_00610D10(void* self);
-extern "C" void __fastcall ext_0061E910(void* self);
-extern "C" void __fastcall ext_0061ECB0(void* self);
-extern "C" void __fastcall ext_0061D380(void* self);
-extern "C" void __fastcall ext_0061D990(void* self);
-extern "C" void __fastcall ext_006268F0(void* self);
+extern "C" void __fastcall ext_0047DBC0(void* self); // NMData::SceneData::destroy_0047DBC0
+extern "C" void __fastcall ext_005B0D90(void* self); // reset_005B0D90
+extern "C" void __fastcall ext_0048DE70(void* self); // NMData::DesiredPoseEventData::vfunc_0
+extern "C" void __fastcall ext_004869D0(void* self); // NMData::DesiredPoseEventData::saveToXML
+extern "C" void __fastcall ext_00487B00(void* self); // NMData::DesiredPoseEventData::vfunc_21
+extern "C" void __fastcall ext_0048DC60(void* self); // NMData::DesiredPoseEventData::destroyAndResetMembers
+extern "C" void __fastcall ext_00499CC0(void* self); // NMData::Transition::vfunc_0
+extern "C" void __fastcall ext_00499BA0(void* self); // Unknown_00499BA0
+extern "C" void __fastcall ext_00682FD0(void* self); // DestroyObject
+extern "C" void __fastcall ext_0049BE50(void* self); // NMData::ValuePtrData::vfunc_0
+extern "C" void __fastcall ext_004A0130(void* self); // NMData::State::vfunc_0
+extern "C" void __fastcall ext_0049ABC0(void* self); // getByteAt09OfPtr12C
+extern "C" void __fastcall ext_0049F8D0(void* self); // Unknown_0049F8D0
+extern "C" void __fastcall ext_004AC730(void* self); // NMData::BehaviourData::vfunc_0
+extern "C" void __fastcall ext_004AB9D0(void* self); // NMData::BehaviourData::vfunc_22
+extern "C" void __fastcall ext_004AC0D0(void* self); // NMData::BehaviourData::~BehaviourData
+extern "C" void __fastcall ext_004AD080(void* self); // NMData::BehaviourData::vfunc_21
+extern "C" void __fastcall ext_004B5610(void* self); // InitVectorOwner
+extern "C" void __fastcall ext_004BC430(void* self); // EngineData::destructorBody
+extern "C" void __fastcall ext_00501C50(void* self); // NMData::EvolveEngineData::~EvolveEngineData
+extern "C" void __fastcall ext_004BED60(void* self); // NMData::EvolveEngineData::vfunc_0
+extern "C" void __fastcall ext_004C24A0(void* self); // NMData::TriggeredEventData::vfunc_0
+extern "C" void __fastcall ext_004C1DE0(void* self); // NMData::TriggeredEventData::saveToXML
+extern "C" void __fastcall ext_004C2330(void* self); // destroyStringVectorObject
+extern "C" void __fastcall ext_004C24C0(void* self); // NMData::TriggeredEventData::vfunc_21
+extern "C" void __fastcall ext_004C4E00(void* self); // NMData::ForceEventData::vfunc_22
+extern "C" void __fastcall ext_004C6990(void* self); // NMData::ForceEventData::vfunc_21
+extern "C" void __fastcall ext_004C71C0(void* self); // NMData::SeverEventData::vfunc_22
+extern "C" void __fastcall ext_004C81F0(void* self); // NMData::SeverEventData::vfunc_0
+extern "C" void __fastcall ext_004C80A0(void* self); // NMData::SeverEventData::~SeverEventData
+extern "C" void __fastcall ext_004C8210(void* self); // NMData::SeverEventData::vfunc_21
+extern "C" void __fastcall ext_004CD3A0(void* self); // NMData::MetaBodyConstraintData::vfunc_0
+extern "C" void __fastcall ext_004CA6A0(void* self); // NMData::MetaBodyConstraintData::vfunc_22
+extern "C" void __fastcall ext_004CCF10(void* self); // NMData::Object::destructorBody
+extern "C" void __fastcall ext_004CD4A0(void* self); // NMData::MetaBodyConstraintData::vfunc_21
+extern "C" void __fastcall ext_004CE740(void* self); // NMData::IncarnationEventData::vfunc_22
+extern "C" void __fastcall ext_004CFE00(void* self); // NMData::IncarnationEventData::vfunc_0
+extern "C" void __fastcall ext_004CE5F0(void* self); // NMData::IncarnationEventData::vfunc_21
+extern "C" void __fastcall ext_004CFB90(void* self); // NMData::Object::destructorBody
+extern "C" void __fastcall ext_004D3350(void* self); // NMData::TransitionEventData::vfunc_0
+extern "C" void __fastcall ext_004D0BB0(void* self); // NMData::TransitionEventData::vfunc_22
+extern "C" void __fastcall ext_004D0E10(void* self); // NMData::TransitionEventData::vfunc_21
+extern "C" void __fastcall ext_004D3290(void* self); // NMData::TransitionEventData::destroy_004D3290
+extern "C" void __fastcall ext_004D95A0(void* self); // NMData::RigNode::vfunc_0
+extern "C" void __fastcall ext_00495250(void* self); // NMData::RigNode::destructStringAndBase_00495250
+extern "C" void __fastcall ext_004DB920(void* self); // NMData::RigEventData::vfunc_0
+extern "C" void __fastcall ext_004D4310(void* self); // NMData::RigEventData::vfunc_22
+extern "C" void __fastcall ext_004DADE0(void* self); // NMData::RigEventData::destructorBody_004DADE0
+extern "C" void __fastcall ext_004DBE80(void* self); // NMData::RigEventData::vfunc_21
+extern "C" void __fastcall ext_004E7350(void* self); // NMData::AnimationEventData::vfunc_0
+extern "C" void __fastcall ext_004DDF00(void* self); // NMData::AnimationEventData::vfunc_22
+extern "C" void __fastcall ext_004E4ED0(void* self); // NMData::AnimationEventData::vfunc_21
+extern "C" void __fastcall ext_004E6E90(void* self); // NMData::AnimationEventData::~AnimationEventData
+extern "C" void __fastcall ext_004EC640(void* self); // NMData::TopLevelState::vfunc_0
+extern "C" void __fastcall ext_004EC580(void* self); // destroyStringMapObject
+extern "C" void __fastcall ext_005052F0(void* self); // NMData::VariableValue::destroyStringField0CAndReinit
+extern "C" void __fastcall ext_00526BE0(void* self); // initAndTeardownSubobjects_00526BE0
+extern "C" void __fastcall ext_005086E0(void* self); // ClassName::~ClassName
+extern "C" void __fastcall ext_00508790(void* self); // ClassName::~ClassName
+extern "C" void __fastcall ext_0050D290(void* self); // NMData::TaskManager::vfunc_0
+extern "C" void __fastcall ext_004BEB50(void* self); // resetRangesAndMarkers
+extern "C" void __fastcall ext_004BE680(void* self); // NMData::PopulationData::call_initVtable
+extern "C" void __fastcall ext_00515820(void* self); // NMData::EvolverRuntimeOptions::~EvolverRuntimeOptions
+extern "C" void __fastcall ext_00519CE0(void* self); // SetVptrAndTailDtor_00519CE0
+extern "C" void __fastcall ext_00526960(void* self); // NMData::NetworkConnectorData::clearStringVectorRangePair
+extern "C" void __fastcall ext_0055E2B0(void* self); // NMData::NullRelationshipData::vfunc_0
+extern "C" void __fastcall ext_005EF450(void* self); // Object::destroyAndRelease
+extern "C" void __fastcall ext_00585250(void* self); // NMData::RPROJointData::vfunc_0
+extern "C" void __fastcall ext_005F09E0(void* self); // <ClassName> (unknown; `self` is the implicit ECX this pointer)::InitVtableAndForwardInit
+extern "C" void __fastcall ext_006200A0(void* self); // NMData::GraphicData::destructWithEmbeddedGeometry_006200A0
+extern "C" void __fastcall ext_00587D50(void* self); // NMData::GraphicData::vfunc_0
+extern "C" void __fastcall ext_00870A50(void* self); // NMData::Marker::dtorResetVtblsAndString_00870A50
+extern "C" void __fastcall ext_00587FA0(void* self); // NMData::Marker::vfunc_0
+extern "C" void __fastcall ext_005A7B10(void* self); // NMData::DesiredPoseData::vfunc_0
+extern "C" void __fastcall ext_005A7120(void* self); // SomeClass::~SomeClass
+extern "C" void __fastcall ext_005A7280(void* self); // NMData::CalibrationData::~CalibrationData
+extern "C" void __fastcall ext_005A9D30(void* self); // NMData::BackGroundData::vfunc_0
+extern "C" void __fastcall ext_005A2FB0(void* self); // NMData::BackGroundData::vfunc_3
+extern "C" void __fastcall ext_005A9960(void* self); // NMData::BackGroundData::vfunc_6
+extern "C" void __fastcall ext_005A9970(void* self); // destroy_005A9970
+extern "C" void __fastcall ext_005C1D30(void* self); // NMData::MetaBodyData::vfunc_0
+extern "C" void __fastcall ext_005C1250(void* self); // ObjectDerived::~ObjectDerived_scalar
+extern "C" void __fastcall ext_005CC1E0(void* self); // NMData::CollisionModelDataBase::vfunc_0
+extern "C" void __fastcall ext_005CC370(void* self); // NMData::CollisionModelData::vfunc_0
+extern "C" void __fastcall ext_005CC5A0(void* self); // NMData::FluidObjectData::vfunc_0
+extern "C" void __fastcall ext_005C83D0(void* self); // NMData::CollisionModelDataBase::~Unknown_scalar
+extern "C" void __fastcall ext_005C8650(void* self); // NMData::CollisionModelData::call_~Unknown_scalar
+extern "C" void __fastcall ext_005C88B0(void* self); // NMData::FluidObjectData::call_~Unknown_scalar
+extern "C" void __fastcall ext_005CF2B0(void* self); // UnknownHolder::~UnknownHolder
+extern "C" void __fastcall ext_005DCD80(void* self); // NMData::CameraData::vfunc_0
+extern "C" void __fastcall ext_005DC6C0(void* self); // ReleaseOwnedObjectAndReset
+extern "C" void __fastcall ext_005DCA20(void* self); // NMData::CameraData::destroy_005DCA20
+extern "C" void __fastcall ext_005F18B0(void* self); // NMData::HingeData::vfunc_0
+extern "C" void __fastcall ext_005F18D0(void* self); // NMData::FixedPathJointData::vfunc_0
+extern "C" void __fastcall ext_005F18F0(void* self); // NMData::SkeletalJointData::vfunc_0
+extern "C" void __fastcall ext_005F1910(void* self); // NMData::MagnetJointData::vfunc_0
+extern "C" void __fastcall ext_005EFAF0(void* self); // NMData::HingeData::call_destroyAndRelease
+extern "C" void __fastcall ext_005EFFB0(void* self); // InitVtableAndForwardInit
+extern "C" void __fastcall ext_005F05E0(void* self); // NMData::SkeletalJointData::initVtables_005F05E0
+extern "C" void __fastcall ext_005F0F60(void* self); // NMData::MagnetJointData::call_destroyAndRelease
+extern "C" void __fastcall ext_006096D0(void* self); // NMData::DisabledCollisionPair::call_initVtable
+extern "C" void __fastcall ext_0060B2B0(void* self); // NMData::DisabledCollisionPairList::initOwnedMembers
+extern "C" void __fastcall ext_0060BA10(void* self); // ~UnknownClass
+extern "C" void __fastcall ext_0060BCC0(void* self); // NMData::EffectorData::~EffectorData
+extern "C" void __fastcall ext_0060C4C0(void* self); // NMData::EffectorWithModesData::destroyStringAt60AndBase
+extern "C" void __fastcall ext_0060EE90(void* self); // NMData::SensorData::vfunc_0
+extern "C" void __fastcall ext_0060EB90(void* self); // NMData::SensorData::ctor_0060EB90
+extern "C" void __fastcall ext_0060F170(void* self); // NMData::MetaBodySensorData::vfunc_0
+extern "C" void __fastcall ext_0060ED60(void* self); // NMData::MetaBodySensorData::dtor_0060ED60
+extern "C" void __fastcall ext_0060F970(void* self); // NMData::CompoundSensorData::vfunc_0
+extern "C" void __fastcall ext_0060F5E0(void* self); // NMData::CompoundSensorData::dtor_0060F5E0
+extern "C" void __fastcall ext_0060FE90(void* self); // NMData::AxisDefineSensorData::vfunc_0
+extern "C" void __fastcall ext_0060FBE0(void* self); // NMData::AxisDefineSensorData::destroyRangeAndReset_0060FBE0
+extern "C" void __fastcall ext_00610D10(void* self); // NMData::TwistAndSwingLimit::DestructSubobjectsAndBase
+extern "C" void __fastcall ext_0061E910(void* self); // NMData::HingeConstraint::vfunc_0
+extern "C" void __fastcall ext_0061ECB0(void* self); // NMData::PrimaryTwistAndSwingConstraint::vfunc_0
+extern "C" void __fastcall ext_0061D380(void* self); // NMData::HingeConstraint::dtorCleanup_0061D380
+extern "C" void __fastcall ext_0061D990(void* self); // NMData::PrimaryTwistAndSwingConstraint::DestructTwoSubobjectsAndBase
+extern "C" void __fastcall ext_006268F0(void* self); // NMData::EffectorSkeletalData::~EffectorSkeletalData
 // Table of 32-bit entries in the image data section (contents not recovered here).
 extern DWORD mem_0095F750[];
 
@@ -160,7 +160,7 @@ extern "C" void __fastcall fn_006744A0(void* self) {
     ForwardFn target = reinterpret_cast<ForwardFn>(static_cast<uintptr_t>(mem_00924FDC));
     target(adjusted);
 }
-extern "C" const char mem_0093BF14[];
+extern "C" const char mem_0093BF14[]; // "<Scene/>"
 // Global lookup table in .data; indexed by the 32-bit id stored at +0x08 of the object pointed to by +0x150.
 // @name NMData::IncarnationEventData::vfunc_88
 // @class NMData::IncarnationEventData

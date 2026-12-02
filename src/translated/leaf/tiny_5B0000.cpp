@@ -49,7 +49,7 @@ bool sub_005B64D0(const unsigned char* self) {
 
 // [0x005B72E0] sub_005B72E0 (16 bytes)
 namespace lift_005B72E0 {
-extern void ext_005CE9B0(void* self);
+extern void ext_005CE9B0(void* self); // forwardMember_0xAC
 
 // @name ForwardToSubobject158
 // @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
@@ -84,7 +84,7 @@ namespace lift_005B6780 {
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
-extern void ext_005CE8F0(void* self, DWORD stackArg);
+extern void ext_005CE8F0(void* self, DWORD stackArg); // forwardToChildAt154
 
 // @field Unknown +0x154 DWORD child
 void fn_005B6780(void* self, DWORD stackArg) {
@@ -102,7 +102,7 @@ namespace lift_005B7240 {
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
-extern void ext_005CE960(void* self, DWORD stackArg);
+extern void ext_005CE960(void* self, DWORD stackArg); // forwardMember_0xAC
 
 // @field Unknown +0x154 DWORD child
 void fn_005B7240(void* self, DWORD stackArg) {
@@ -120,7 +120,7 @@ namespace lift_005B7280 {
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
-extern void ext_005CE980(void* self, DWORD stackArg);
+extern void ext_005CE980(void* self, DWORD stackArg); // forwardMember_0xAC
 
 // @field Unknown +0x154 DWORD child
 void fn_005B7280(void* self, DWORD stackArg) {
@@ -138,7 +138,7 @@ namespace lift_005B72C0 {
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
-extern void ext_005CE9A0(void* self, DWORD stackArg);
+extern void ext_005CE9A0(void* self, DWORD stackArg); // forwardMember_0xAC
 
 // @field Unknown +0x154 DWORD child
 void fn_005B72C0(void* self, DWORD stackArg) {
@@ -153,7 +153,7 @@ void fn_005B72C0(void* self, DWORD stackArg) {
 // [0x005B7260] sub_005B7260 (18 bytes)
 namespace lift_005B7260 {
 // Known callee 0x005CE970: sub_005CE970 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CE0.)
-extern void ext_005CE970(void* self);
+extern void ext_005CE970(void* self); // forwardMember_0xAC
 
 // @name forwardIfChild
 // @summary Forwards the call to ext_005CE970 when the pointer at +0x158 is non-null; otherwise returns, popping 8 bytes of stack arguments.
@@ -171,7 +171,7 @@ extern void fn_005B7260(void* self, DWORD stackArg0, DWORD stackArg1) {
 
 // [0x005B67A0]
 namespace lift_005B67A0 {
-extern int ext_00647FD0(void* self);
+extern int ext_00647FD0(void* self); // resetVec3FieldsToZero
 
 // @name ForwardToSubobjectAc
 // @summary Reads the pointer at this+0x158; if non-null, tail-forwards to ext_00647FD0 with the pointer's +0xAC field as `this`, otherwise returns 0.
@@ -207,7 +207,7 @@ DWORD fn_005B2130(void* self, DWORD arg) {
 // [0x005B6FE0] sub_005B6FE0 (24 bytes)
 namespace lift_005B6FE0 {
 // Known callee 0x006481E0: sub_006481E0 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
-extern uint32_t ext_006481E0(void* self);
+extern uint32_t ext_006481E0(void* self); // GetIndirectField_0x5c_0x00
 
 // @name ForwardToSubobjectField0x158
 // @summary If self+0x158 holds a sub-object pointer, tail-forwards to fn_006481E0 on that sub-object (passing its +0xAC pointer); otherwise yields zero.
@@ -230,7 +230,7 @@ uint32_t fn_005B6FE0(void* self) {
 namespace lift_005B6FC0 {
 // Known callee 0x006481C0: sub_006481C0 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
 // Takes its receiver in ECX (the object pointer loaded from +0xAC).
-extern uint32_t ext_006481C0(void* self);
+extern uint32_t ext_006481C0(void* self); // GetIndirectField_0x5c_0x00
 
 // @name ForwardToSubobjectField0x158
 // @summary If self+0x158 is non-null, forwards to ext_006481C0 with the object at (self+0x158)+0xAC as receiver; otherwise returns 0 (0.0f bit pattern).
@@ -283,7 +283,7 @@ namespace lift_005B72A0 {
 // @name forwardIfChild
 // @summary Auto-lifted identical-shape clone of 0x005C3070 (sub_005C3070).
 // Known callee 0x005CE970: sub_005CE970 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CE0.)
-extern void ext_005CE990(void* self);
+extern void ext_005CE990(void* self); // forwardMember_0xAC
 
 // @field Unknown +0x158 void* field_0x158
 extern void fn_005B72A0(void* self, DWORD stackArg0, DWORD stackArg1) {
@@ -310,7 +310,7 @@ float fn_005B11E0(void* self, int32_t index) {
 
 // [0x005B6980] sub_005B6980 (24 bytes)
 namespace lift_005B6980 {
-extern uint32_t ext_00647F80(void* self, uint32_t arg);
+extern uint32_t ext_00647F80(void* self, uint32_t arg); // forwardSetVec3At140
 
 // @name forwardToField158Subobject
 // @summary If this+0x158 is non-null, tail-forwards (same stack arg) to ext_00647F80 with this = (this+0x158)->field_0xac; otherwise returns 0.

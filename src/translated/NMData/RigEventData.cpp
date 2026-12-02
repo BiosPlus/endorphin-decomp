@@ -1,17 +1,18 @@
 // Translated C++20 unit: src/translated/NMData/RigEventData.cpp
 #include "lift_compat.h"
+#include "NMData_RigEventData.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
 #include <string>
 
-extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
+extern "C" void* __thiscall ext_006404E0(void* self, void* arg); // createChild_006404E0
 extern "C" void* mem_00A9F218;
-extern "C" void ext_00661650(void* self);
-extern "C" void ext_004C2070(void* self, void* arg1, uint32_t arg2);
+extern "C" void ext_00661650(void* self); // call_DispatchSubcallByIndex
+extern "C" void ext_004C2070(void* self, void* arg1, uint32_t arg2); // NMData::SeverEventData::vfunc_14
 
-extern "C" void ext_00661650(void* self);
-extern "C" void ext_004C2070(void* self, void* arg1, uint32_t arg2);
+extern "C" void ext_00661650(void* self); // call_DispatchSubcallByIndex
+extern "C" void ext_004C2070(void* self, void* arg1, uint32_t arg2); // NMData::SeverEventData::vfunc_14
 // @class NMData::RigEventData
 // @summary Auto-lifted identical-shape clone of 0x004DDED0 (NMData::AnimationEventData::vfunc_59).
 // @field NMData::RigEventData +0x0 void** vptr
@@ -22,11 +23,11 @@ extern "C" void __thiscall fn_004D3D00(void* self, void* a) {
     void** vt = *reinterpret_cast<void***>(self);
     reinterpret_cast<VFn>(vt[22])(self, r);
 }
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_004DC710(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_004DC710(void* self, void* owner); // CharacterImportData::CharacterImportData
 
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_004DC710(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_004DC710(void* self, void* owner); // CharacterImportData::CharacterImportData
 // @class NMData::RigEventData
 // @summary Auto-lifted identical-shape clone of 0x0058F6B0 (NMData::AxisDefineSensorData::vfunc_14).
 void* fn_004D3C20(void* self, void* arg1, uint32_t arg2) {
@@ -60,8 +61,8 @@ namespace lift_004D3C60 {
 
 
 extern uint32_t mem_00924FC0;
-extern void __thiscall ext_00661650(void* self, const void* src);
-extern void __cdecl ext_0046F7D0(void* out_result);
+extern void __thiscall ext_00661650(void* self, const void* src); // call_DispatchSubcallByIndex
+extern void __cdecl ext_0046F7D0(void* out_result); // initAndReturnObject
 
 void* __thiscall fn_004D3C60(void* self, void* out_result, const void* name) {
     using StdStringEqCStrFn = uint8_t(__cdecl*)(const void*, const char*);
@@ -84,7 +85,7 @@ namespace lift_004D4730 {
 // @summary Checks whether the string returned by sub_004D40E0 differs from the global string at 0x00A34650.
 
 
-extern void* __thiscall ext_004D40E0(void* self, void* out_str);
+extern void* __thiscall ext_004D40E0(void* self, void* out_str); // IndexedStringElementOrFallback
 
 extern uint32_t mem_00A34650;
 extern uint32_t mem_00924FC8;
@@ -110,9 +111,9 @@ uint8_t __thiscall fn_004D4730(void* self) {
 // [0x004D3D50] NMData::RigEventData::vfunc_0_off_154 (121 bytes)
 namespace lift_004D3D50 {
 // Known callee 0x00494000: sub_00494000 (setDwordTriple: stores three args into the first three DWORDs of the object and returns it.)
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
 // Known callee 0x004940E0: sub_004940E0 (Unknown::ToggleMaskIfTestMismatch: XORs mask into the dword at [this] when the bit test differs from flag.)
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
+extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
 
 // @name NMData::RigEventData::vfunc_0_off_154
 // @class NMData::RigEventData
@@ -143,11 +144,11 @@ void fn_004D3D50(void* self, uint32_t* a1, uint32_t* a2, uint32_t* a3, uint32_t*
 
 // [0x004DC450] NMData::RigEventData::vfunc_34 (151 bytes)
 namespace lift_004DC450 {
-extern void ext_004DC370(void* self);
+extern void ext_004DC370(void* self); // Owner::refreshSelectionMatches
 // Known callee 0x00493E40: forwardVtableSlot194 (Dereferences a pointer-to-pointer held in self, then tail-jumps to the)
-extern void* ext_00493E40(void* self, void* arg);
+extern void* ext_00493E40(void* self, void* arg); // forwardVtableSlot194
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (Stores the argument at this+0x04; if it is non-null, writes this into argument+0x08.)
-extern void ext_00528B90(void* self, void* peer);
+extern void ext_00528B90(void* self, void* peer); // setPeerWithBackLink
 extern int mem_00B40640;
 
 // @name NMData::RigEventData::vfunc_34
@@ -189,8 +190,8 @@ void* fn_004DC450(void* self, void* arg0) {
 // [0x004DCD80]
 namespace lift_004DCD80 {
 extern uint8_t mem_00AE6004[];
-extern void ext_0040ECB0(void* self, const void* value);
-extern void ext_004DCC80(void* self, const void* value);
+extern void ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
+extern void ext_004DCC80(void* self, const void* value); // assignFirstRecordAndRefreshEntries_004DCC80
 
 // @name NMData::RigEventData::vfunc_83
 // @class NMData::RigEventData
@@ -205,8 +206,8 @@ void fn_004DCD80(void* self) {
 
 // [0x004DB020] NMData::RigEventData::vfunc_84 (74 bytes)
 namespace lift_004DB020 {
-extern void ext_004DA060();
-extern void ext_004DA740(uint8_t b192, uint8_t b193, int32_t arg);
+extern void ext_004DA060(); // NMData::RigEventData::flushPendingChildren_004DA060
+extern void ext_004DA740(uint8_t b192, uint8_t b193, int32_t arg); // NMData::RigEventData::updateSimulation_004DA740
 
 // @name NMData::RigEventData::vfunc_84
 // @class NMData::RigEventData
@@ -218,7 +219,7 @@ extern void ext_004DA740(uint8_t b192, uint8_t b193, int32_t arg);
 // @field NMData::RigEventData +0x192 uint8_t field_0x192
 // @field NMData::RigEventData +0x193 uint8_t field_0x193
 void fn_004DB020(void* self, int32_t arg) {
-    if (lift_field<uint32_t>(self, 0x18C) == 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_ownedObject) == 0) {
         return;
     }
     if (lift_field<uint8_t>(self, 0x17C) == 0) {
@@ -237,14 +238,14 @@ void fn_004DB020(void* self, int32_t arg) {
 // [0x004DC600] NMData::RigEventData::vfunc_0_off_180 (89 bytes)
 namespace lift_004DC600 {
 extern int mem_00925134;  // CRT _invalid_parameter_noinfo import slot
-extern void __thiscall ext_004D3E40(void* self);
-extern void __thiscall ext_004DB070(void* self, uint32_t arg);
+extern void __thiscall ext_004D3E40(void* self); // syncTwoRecordStrings_004D3E40
+extern void __thiscall ext_004DB070(void* self, uint32_t arg); // rebuildFromNamedObject_004DB070
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
 // Asm pushes one stack argument (the begin pointer value), cdecl.
-extern int32_t __cdecl ext_00594000(uint32_t arg);
+extern int32_t __cdecl ext_00594000(uint32_t arg); // getGlobal_00B40D08
 // Known callee 0x00594620: sub_00594620 (Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A4A0.)
 // Asm passes its argument in ecx (__fastcall) and returns a pointer in eax.
-extern uint32_t __fastcall ext_00594620(uint32_t self);
+extern uint32_t __fastcall ext_00594620(uint32_t self); // forwardMember_0x26C
 
 // @name NMData::RigEventData::vfunc_0_off_180
 // @class NMData::RigEventData
@@ -278,20 +279,20 @@ void fn_004DC600(void* self) {
 // [0x004DAF20] NMData::RigEventData::vfunc_87 (243 bytes)
 namespace lift_004DAF20 {
 // Thiscall helpers: first argument is the implicit `this` (ECX).
-extern void ext_004DA090(void* self);
-extern void ext_004DA2B0(void* self);
+extern void ext_004DA090(void* self); // NMData::RigEventData::flushAndResetFloats_004DA090
+extern void ext_004DA2B0(void* self); // NMData::RigEventData::destructorBody_004DA2B0
 // Known callee 0x00528B60: sub_00528B60 (36B) — invoked on element subobject (elem + 0xC).
-extern void ext_00528B60(void* self);
+extern void ext_00528B60(void* self); // releaseChildObject
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t ext_00594000();
+extern int32_t ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
-extern void ext_0065C640(void* self);
+extern void ext_0065C640(void* self); // CriticalSectionLock::enter
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
-extern void ext_0065C650(void* self);
+extern void ext_0065C650(void* self); // CriticalSectionLock::leave
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (cdecl; IAT jump thunk forwarding to MFC80!ord_764, used as delete(ptr).)
-extern void ext_006A5C5C(void* ptr);
+extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (debug iterator guards; never taken in valid use, so omitted).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::RigEventData::vfunc_87
 // @class NMData::RigEventData
@@ -303,17 +304,17 @@ void fn_004DAF20(void* self) {
     (void)&mem_00925134;  // metadata-only reference (debug-iterator guard IAT slot)
 
     // Step 1: if a pending object exists, run its method, destroy it and clear the slot.
-    if (lift_field<void*>(self, 0x18C) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_ownedObject) == nullptr) {
         return;
     }
-    ext_004DA090(lift_field<void*>(self, 0x18C));
+    ext_004DA090(lift_field<void*>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_ownedObject));
 
-    void* pending = lift_field<void*>(self, 0x18C);
+    void* pending = lift_field<void*>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_ownedObject);
     if (pending != nullptr) {
         ext_004DA2B0(pending);
         ext_006A5C5C(pending);
     }
-    lift_field<void*>(self, 0x18C) = nullptr;
+    lift_field<void*>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_ownedObject) = nullptr;
 
     // Step 2: obtain the lock object via a virtual call on the global manager's subobject.
     // Slot 0x1D8 is vtable index 0x76.
@@ -341,16 +342,16 @@ void fn_004DAF20(void* self) {
 // [0x004DC4F0] NMData::RigEventData::vfunc_1_off_154 (261 bytes)
 namespace lift_004DC4F0 {
 // Known callee 0x004DA180: sub_004DA180 (thiscall on a std::vector/string-like object, one int arg).
-extern void ext_004DA180(void* self, int32_t n);
+extern void ext_004DA180(void* self, int32_t n); // resizeStringVector
 // Known callee 0x004C28C0: sub_004C28C0 (thiscall on the base object, one pointer arg).
-extern void ext_004C28C0(void* self, void* arg);
+extern void ext_004C28C0(void* self, void* arg); // assignStringVectorAndNotify
 // Known callee 0x004DB070: sub_004DB070 (thiscall on the base object, one DWORD arg).
-extern void ext_004DB070(void* self, uint32_t arg);
+extern void ext_004DB070(void* self, uint32_t arg); // rebuildFromNamedObject_004DB070
 // Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
-extern void ext_004026E0(void* self);
+extern void ext_004026E0(void* self); // std_vector_string_Tidy
 // IAT slots: mem_00924FE4 = std::string::string(const char*), mem_00925134 = _invalid_parameter_noinfo.
 extern int mem_00924FE4;
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // Entered through the HasDependentSelection base (+0x154): recovers the RigEventData
 // pointer as self - 0x154, then walks arg's element list and forwards its first entry
@@ -409,12 +410,12 @@ void fn_004DC4F0(void* self, void* arg) {
 
 // [0x004DDD30] NMData::RigEventData::vfunc_88 (194 bytes)
 namespace lift_004DDD30 {
-extern void* ext_00660A50(void* a, void* b, uint32_t c);
-extern void __thiscall ext_004DA820(void* self);
-extern void __thiscall ext_004DDA90(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+extern void* ext_00660A50(void* a, void* b, uint32_t c); // getSymbolResolver
+extern void __thiscall ext_004DA820(void* self); // NMData::RigEventData::castRangeInsert_004DA820
+extern void __thiscall ext_004DDA90(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d); // NMData::RigEventData::replaceOwnedAndClone_004DDA90
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p);
-extern void* mem_00925134;
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
+extern void* mem_00925134; // "P{b"
 extern uint32_t mem_00B40640;
 
 // @name NMData::RigEventData::vfunc_88
@@ -456,7 +457,7 @@ extern void* mem_00A3464C;
     extern void* mem_00A34650;
     extern void* mem_00924FE4;
     extern void* mem_00924FF4;
-    extern void* mem_00925134;
+    extern void* mem_00925134; // "P{b"
 
     void __thiscall ext_004EE590(void* this_ptr, uint32_t arg1);
     void __thiscall ext_004DBBE0(void* this_ptr, void* arg1);
@@ -529,16 +530,16 @@ extern void* mem_00924FF0;
 extern void* mem_00924FF4;
 extern void* mem_00B40640;
 
-extern void ext_004D3E40(void* self);
-extern std::string* ext_004D4060(void* self, std::string* out);
-extern std::string* ext_004D40E0(void* self, std::string* out);
-extern std::string* ext_004D3A10(void* self, std::string* out);
-extern void* ext_00640110(void* self, void* key);
-extern void ext_00427550(void* self, const char* name);
-extern void ext_00640A80(void* node, uint8_t flag);
-extern void ext_00640BC0(void* node, float value);
-extern void ext_00640A50(void* node, int32_t value);
-extern void ext_004C1DE0(void* self, void* out);
+extern void ext_004D3E40(void* self); // syncTwoRecordStrings_004D3E40
+extern std::string* ext_004D4060(void* self, std::string* out); // Owner::getElementOrDefault
+extern std::string* ext_004D40E0(void* self, std::string* out); // IndexedStringElementOrFallback
+extern std::string* ext_004D3A10(void* self, std::string* out); // Object::getKindName
+extern void* ext_00640110(void* self, void* key); // findOrCreateChild_00640110
+extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void ext_00640A80(void* node, uint8_t flag); // ResetChildNameFromBool
+extern void ext_00640BC0(void* node, float value); // setFloatValue
+extern void ext_00640A50(void* node, int32_t value); // FormatAndAssignChildName
+extern void ext_004C1DE0(void* self, void* out); // NMData::TriggeredEventData::saveToXML
 
 void* fn_004D4310(void* self, void* out) {
     (void)mem_00924FF0;
@@ -639,9 +640,9 @@ extern const char* mem_00A34648;
 extern void* mem_00AE29D0;
 extern int32_t mem_009849B4;
 extern const char* mem_00A9FA74;
-extern const char mem_00948520[];
+extern const char mem_00948520[]; // "tweakName"
 extern const char* mem_00A9F720;
-extern const char mem_00948514[];
+extern const char mem_00948514[]; // "visibility"
 extern const char* mem_00A9F71C;
 extern const char* mem_00A9F734;
 extern const char* mem_00A9F924;
@@ -658,7 +659,7 @@ extern void* mem_00924FE0;
 extern void* mem_00924FE4;
 extern void* mem_00924FE8;
 extern void* mem_00924FF4;
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 static bool is_sentinel(uint32_t val) {
     return val == 0x00B53A34 || val == 0x00B53B30 || val == 0x00B53AB0 ||
@@ -759,17 +760,17 @@ void __thiscall fn_004DBE80(uint8_t* self, void* arg) {
 
     ext_00587920(self, self + 0x19C, 0);
 
-    void** vtable_04 = lift_field<void**>(self, 0x04);
+    void** vtable_04 = lift_field<void**>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_itemsBegin);
     using GetArgFn = void*(__thiscall*)(void*, void*);
     void* a1 = reinterpret_cast<GetArgFn>(vtable_04[3])(self + 0x04, mem_00B40640);
     void* a2 = reinterpret_cast<GetArgFn>(vtable_04[3])(self + 0x04, mem_00B40640);
     ext_00586300(self + 0x19C, 2, a2, a1);
 
-    void** vtable_180 = lift_field<void**>(self, 0x180);
+    void** vtable_180 = lift_field<void**>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_SelectionVariable_Listener_vptr);
     using NotifyFn = void(__thiscall*)(void*);
     reinterpret_cast<NotifyFn>(vtable_180[0])(self + 0x180);
 
-    lift_field<uint8_t>(self, 0x438) = 0;
+    lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_flag) = 0;
     lift_field<uint8_t>(self, 0x188) = 1;
 }
 } // namespace lift_004DBE80
@@ -777,17 +778,17 @@ void __thiscall fn_004DBE80(uint8_t* self, void* arg) {
 // [0x004DA5D0] NMData::RigEventData::vfunc_58 (360 bytes)
 namespace lift_004DA5D0 {
 // Known callee 0x00406510: Unknown::copyStringRangeTruncate
-extern uint32_t __thiscall ext_00406510(void* self, void* sret, void* a2, uint32_t a3, void* a4, uint32_t a5);
+extern uint32_t __thiscall ext_00406510(void* self, void* sret, void* a2, uint32_t a3, void* a4, uint32_t a5); // copyStringRangeTruncate
 // Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0
-extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern void __thiscall ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 // Known callee 0x004D3E40: sub_004D3E40
-extern void __thiscall ext_004D3E40(void* self);
+extern void __thiscall ext_004D3E40(void* self); // syncTwoRecordStrings_004D3E40
 // Known callee 0x00594000: sub_00594000
-extern int32_t __cdecl ext_00594000();
+extern int32_t __cdecl ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x00594640: sub_00594640
-extern void* __thiscall ext_00594640(void* self, uint32_t key);
+extern void* __thiscall ext_00594640(void* self, uint32_t key); // forwardMember_0x26C
 // Known callee 0x00673C20: sub_00673C20
-extern void __thiscall ext_00673C20(void* self);
+extern void __thiscall ext_00673C20(void* self); // advanceCursorSkipFlagged
 
 // Trailing declarations placed before the next [0xVA] marker in src/NMData/RigEventData.cpp:
 

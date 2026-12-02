@@ -1,8 +1,9 @@
 // Translated C++20 unit: src/translated/ExprParser/Vector3Type.cpp
 #include "lift_compat.h"
+#include "ExprParser_Vector3Type.h"
 
-extern "C" void ext_0066C030(void* self, void* arg);
-extern "C" void ext_00672110(void* self, void* arg);
+extern "C" void ext_0066C030(void* self, void* arg); // pushNodeThreadSafe
+extern "C" void ext_00672110(void* self, void* arg); // call_initStaticObjectTable
 
 void fn_0066D0C0(void* self, void** slot) {
     ext_0066C030(static_cast<char*>(self) + 0x08, *slot);
@@ -27,13 +28,13 @@ void* fn_0066B530(void* self, void* a1, void* a2) {
     ext_00672110(a2, r);
     return a2;
 }
-extern "C" uint32_t __thiscall ext_00699000(uint32_t self, uint32_t arg);
+extern "C" uint32_t __thiscall ext_00699000(uint32_t self, uint32_t arg); // VectorU8::pushBackVec3
 // Helper (sub_006715C0, 208 bytes): thiscall with two stack arguments, callee pops 8.
-extern "C" uint32_t __thiscall ext_006715C0(void* self, uint32_t arg1, uint32_t arg2);
+extern "C" uint32_t __thiscall ext_006715C0(void* self, uint32_t arg1, uint32_t arg2); // ExprParser::Vector3Type::acquireVec3FromPool
 // Known callee 0x00698B50: sub_00698B50 (49B), thiscall taking this=arg2 and two stack args.
-extern "C" void ext_00698B50(void* self, void* p0, void* p1);
+extern "C" void ext_00698B50(void* self, void* p0, void* p1); // ByteVector::readVector3
 
-extern "C" void ext_00698B50(void* self, void* p0, void* p1);
+extern "C" void ext_00698B50(void* self, void* p0, void* p1); // ByteVector::readVector3
 // @name ExprParser::Vector3Type::vfunc_43
 // @class ExprParser::Vector3Type
 // @summary Adds the vector from arg2->+0x04->vfunc_5(arg2) component-wise into the float[3] at *a1.
@@ -49,8 +50,8 @@ void fn_0066B680(void* self, void** a1, void* a2) {
         dst[i] += src[i];
     }
 }
-extern "C" void __stdcall ext_006719A0(void* self);
-extern "C" void ext_0067B5F0(void* self);
+extern "C" void __stdcall ext_006719A0(void* self); // ExprParser::Vector3Type::lazyAcquireVec3IntoSlot
+extern "C" void ext_0067B5F0(void* self); // Vec3::toString
 
 // [0x0066B6B0] ExprParser::Vector3Type::vfunc_44 (48 bytes)
 // @name ExprParser::Vector3Type::vfunc_44
@@ -125,7 +126,7 @@ extern uint8_t mem_00B5967C; // function-local static vector object
 extern uint8_t mem_009217B0; // destructor registration argument
 
 // Static object constructor (this, arg). Matches the signature already declared in the merged file.
-extern "C" void ext_00672110(void* self, void* arg);
+extern "C" void ext_00672110(void* self, void* arg); // call_initStaticObjectTable
 // Registers a destructor for a static object (__cdecl, one argument).
 extern "C" void __cdecl ext_006A6C87(void* dtorArg);
 
@@ -249,7 +250,7 @@ void fn_0066B5A0(void* self, void* arg1, void* arg2, void* arg3) {
 // @field ExprParser::Vector3Type +0x00 float* data (first dword of the destination object is a float* buffer; conflicts with base vtable slot at +0x0)
 void fn_00671A00(void* self, const float* src) {
     ext_006719A0(self);
-    float* data = lift_field<float*>(self, 0x00);
+    float* data = lift_field<float*>(self, lifted_layout::ExprParser_Vector3Type_Fields::kOffset_vtable);
     data[0] = src[0];
     data[1] = src[1];
     data[2] = src[2];
@@ -274,9 +275,9 @@ void* fn_0066B5F0(void* self, void* arg1, void* arg2) {
 // [0x0066D0E0] ExprParser::Vector3Type::vfunc_50 (49 bytes)
 namespace lift_0066D0E0 {
 // Callee sub_004B70B0 (164B): thiscall, this = stack slot of arg3, three stack args.
-extern void ext_004B70B0(void* self, void* p0, void* p1, void* p2);
+extern void ext_004B70B0(void* self, void* p0, void* p1, void* p2); // ExprParser::Vector3Type::forwardToHelper_004B70B0
 // Constant data pointer pushed as the last argument (0x0098B17C).
-extern uint8_t mem_0098B17C[];
+extern uint8_t mem_0098B17C[]; // "Vector3Value"
 
 // @name ExprParser::Vector3Type::vfunc_50
 // @class ExprParser::Vector3Type

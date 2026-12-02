@@ -488,7 +488,7 @@ void fn_007C76A0(void* self, float value) {
 namespace lift_007C2E70 {
 // @name CRT_free_thunk
 // @summary Cdecl wrapper that forwards its single pointer argument to the CRT free() via an indirect IAT call.
-extern void(__cdecl* mem_009251D8)(void*);
+extern void(__cdecl* mem_009251D8)(void*); // "&|b"
 
 extern void __cdecl fn_007C2E70(void* ptr) {
     mem_009251D8(ptr);
@@ -558,7 +558,7 @@ void SetField24FromArgMinusField14(void* self, float value) {
 
 // [0x007C6F50] sub_007C6F50 (16 bytes)
 namespace lift_007C6F50 {
-extern void __cdecl ext_007D5B60(void* self);
+extern void __cdecl ext_007D5B60(void* self); // getTwoVec3IfValid
 
 // @name adjustPtr44AndForward
 // @summary Adds 0x44 to the first argument and tail-calls ext_007D5B60 with the adjusted pointer (thunk).
@@ -585,7 +585,7 @@ uint32_t sub_007C6F70(uint32_t arg0) {
 namespace lift_007C6F40 {
 // @name call_transformPointByMatrix
 // @summary Auto-lifted identical-shape clone of 0x007C6F50 (sub_007C6F50_adjustThisAndTailCall).
-extern void __cdecl ext_007D5A40(void* self);
+extern void __cdecl ext_007D5A40(void* self); // transformPointByMatrix_007D5A40
 
 void fn_007C6F40(void* self) {
     ext_007D5A40(static_cast<unsigned char*>(self) + 0x44);
@@ -607,7 +607,7 @@ void fn_007C70C0(void* self, DWORD value) {
 // [0x007C7000]
 namespace lift_007C7000 {
 // Known callee 0x007D5AE0: derefDword (Dereference a 32-bit pointer and return its uint32_t value.)
-extern DWORD ext_007D5AE0(DWORD ptr);
+extern DWORD ext_007D5AE0(DWORD ptr); // loadDwordFromPtrArg
 
 // @name call_loadDwordFromPtrArg
 // @summary Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.
@@ -622,7 +622,7 @@ DWORD fn_007C7000(DWORD self) {
 namespace lift_007C70D0 {
 // @name getField0x64Thunk
 // @summary Adds 0x44 to the passed pointer and tail-calls getField0x20, returning the uint32 at offset 0x64 of the original pointer.
-extern uint32_t ext_007D5BC0(uint32_t arg0);
+extern uint32_t ext_007D5BC0(uint32_t arg0); // readDwordAt0x0C
 
 extern uint32_t sub_007C70D0(uint32_t arg0) {
     // Original: mov eax,[esp+4]; add eax,0x44; mov [esp+4],eax; jmp getField0x20
@@ -976,7 +976,7 @@ void fn_007CD510(void* self) {
 // [0x007C8BB0] sub_007C8BB0 (16 bytes)
 namespace lift_007C8BB0 {
 // Known callee 0x007DCC20: fillValuesFromBucketCursor_007DCC20 (Walks a bucketed node map from a cursor, copying node values into an output buffer until it is full or the map is exhausted; returns true if the buffer filled up.)
-extern bool ext_007DCC20(void* map, void* cur, void* out);
+extern bool ext_007DCC20(void* map, void* cur, void* out); // fillValuesFromBucketCursor_007DCC20
 
 // @name forwardBucketMapFromOwner_007C8BB0
 // @summary Forwards the bucket map stored at +0x2C of the owner to fillValuesFromBucketCursor with the caller's cursor and output buffer; tail-calls it.
@@ -1207,7 +1207,7 @@ uint8_t fn_007C6F20(void* self) {
 
 // [0x007C8D80] sub_007C8D80 (17 bytes)
 namespace lift_007C8D80 {
-extern void* (__cdecl* mem_0092522C)(size_t num, size_t size);
+extern void* (__cdecl* mem_0092522C)(size_t num, size_t size); // "\n}b"
 
 // @name AllocZeroed
 // @summary Returns a zero-initialised block of n bytes via calloc(1, n); caller pops the argument.

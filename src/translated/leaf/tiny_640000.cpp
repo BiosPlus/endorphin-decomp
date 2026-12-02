@@ -3,19 +3,19 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" void __fastcall ext_00648910(void* self);
-extern "C" void __fastcall ext_00648920(void* self);
-extern "C" void __fastcall ext_00648940(void* self);
-extern "C" void __fastcall ext_006488F0(void* self);
-extern "C" void __fastcall ext_00648960(void* self);
-extern "C" void __fastcall ext_00648980(void* self);
-extern "C" void __fastcall ext_006489A0(void* self);
-extern "C" void __fastcall ext_006489D0(void* self);
-extern "C" void __fastcall ext_006489E0(void* self);
-extern "C" void __fastcall ext_00658CF0(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_00648910(void* self); // AVIIO::vfunc_23
+extern "C" void __fastcall ext_00648920(void* self); // AVIIO::vfunc_23
+extern "C" void __fastcall ext_00648940(void* self); // forwardToSubobjectsVfunc14
+extern "C" void __fastcall ext_006488F0(void* self); // get_field_0x28_float_0x08
+extern "C" void __fastcall ext_00648960(void* self); // dispatchSubobjects_00648960
+extern "C" void __fastcall ext_00648980(void* self); // resetSubObjectVec3
+extern "C" void __fastcall ext_006489A0(void* self); // forwardIntAndVec3FromMember28
+extern "C" void __fastcall ext_006489D0(void* self); // forwardMember_0x30
+extern "C" void __fastcall ext_006489E0(void* self); // forwardMember_0x30
+extern "C" void __fastcall ext_00658CF0(void* self); // ResetVtablesAndRelease
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name VirtualSlot23Thunk
 // @class VTable
 // @summary Virtual dispatch thunk: loads the object's vtable and tail-calls slot 23 (offset +0x5C) with the same this pointer; the callee's result is passed through.
@@ -28,28 +28,28 @@ void* fn_0064F8E0(void* self) {
     SlotFn target = reinterpret_cast<SlotFn>(vtable[0x5C / sizeof(void*)]);
     return target(self);
 }
-extern "C" void __fastcall ext_00659650(void* self);
-extern "C" void __fastcall ext_00649840(void* self);
-extern "C" void __fastcall ext_00659E10(void* self);
-extern "C" void __fastcall ext_0064F950(void* self);
-extern "C" void __fastcall ext_0065A200(void* self);
-extern "C" void __fastcall ext_00645EB0(void* self);
-extern "C" void __fastcall ext_0065A8E0(void* self);
-extern "C" void __fastcall ext_0065A980(void* self);
-extern "C" void __fastcall ext_0065A910(void* self);
-extern "C" void __fastcall ext_0065AF20(void* self);
-extern "C" void __fastcall ext_0065AEF0(void* self);
-extern "C" void __fastcall ext_0065B000(void* self);
-extern "C" void __fastcall ext_0065ADF0(void* self);
-extern "C" void __fastcall ext_0065AE40(void* self);
-extern "C" void __fastcall ext_00402040(void* self);
-extern "C" void __fastcall ext_0065AD90(void* self);
-extern "C" void __fastcall ext_0065AD50(void* self);
-extern "C" void __fastcall ext_0065AE90(void* self);
-extern "C" void __fastcall ext_0065AF30(void* self);
-extern "C" void __fastcall ext_0065AEC0(void* self);
-extern "C" void __fastcall ext_0065B140(void* self);
-extern "C" void __fastcall ext_0065B250(void* self);
+extern "C" void __fastcall ext_00659650(void* self); // RelationshipRPROJoint::~RelationshipRPROJoint
+extern "C" void __fastcall ext_00649840(void* self); // ResetVtablesAndRelease
+extern "C" void __fastcall ext_00659E10(void* self); // RelationshipFixedPathJoint::~RelationshipFixedPathJoint
+extern "C" void __fastcall ext_0064F950(void* self); // ResetVtablesAndRelease
+extern "C" void __fastcall ext_0065A200(void* self); // ResetVtablesAndRelease
+extern "C" void __fastcall ext_00645EB0(void* self); // InitStringPairAndResetTail
+extern "C" void __fastcall ext_0065A8E0(void* self); // resetAndInvokeCallback
+extern "C" void __fastcall ext_0065A980(void* self); // invokeWithFirstFieldAndArg
+extern "C" void __fastcall ext_0065A910(void* self); // initBodyInertiaAndComputeMassRatio
+extern "C" void __fastcall ext_0065AF20(void* self); // dispatchFirstField
+extern "C" void __fastcall ext_0065AEF0(void* self); // addBroadphaseItem
+extern "C" void __fastcall ext_0065B000(void* self); // releaseAndResetHandle
+extern "C" void __fastcall ext_0065ADF0(void* self); // FloatPairHolder::InitFromFloatArray
+extern "C" void __fastcall ext_0065AE40(void* self); // FloatPairHolder::InitFromFloatArray
+extern "C" void __fastcall ext_00402040(void* self); // AVIIO::vfunc_1
+extern "C" void __fastcall ext_0065AD90(void* self); // FloatTripleHolder::InitFromFloatArray
+extern "C" void __fastcall ext_0065AD50(void* self); // FloatHolder::InitFromFloatArray
+extern "C" void __fastcall ext_0065AE90(void* self); // initListNodeFromGlobal_0065AE90
+extern "C" void __fastcall ext_0065AF30(void* self); // attachTargetHandle
+extern "C" void __fastcall ext_0065AEC0(void* self); // setField20FromLookup
+extern "C" void __fastcall ext_0065B140(void* self); // resetTriangularPairTable
+extern "C" void __fastcall ext_0065B250(void* self); // updateTriangularPairTable
 
 // [0x0064F900] sub_0064F900 (5 bytes)
 // @name VirtualSlot21Thunk
@@ -575,7 +575,7 @@ namespace lift_00642650 {
 
 
 extern uint32_t mem_00B55748;
-extern void ext_00648930(void);
+extern void ext_00648930(void); // GetFieldF138ViaF8
 
 extern void fn_00642650(void) {
     (void)mem_00B55748;

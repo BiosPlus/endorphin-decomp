@@ -2,11 +2,11 @@
 #include "lift_compat.h"
 
 // sub_00640390: thiscall(ecx=object, key, flags) -> resolved pointer (eax)
-extern "C" void* ext_00640390(void* object, const char* key, uint32_t flags);
+extern "C" void* ext_00640390(void* object, const char* key, uint32_t flags); // lookupOrCreateNamedEntry_00640390
 // NMFileIO::vfunc_3: thiscall(ecx=this, arg) (stdcall-style, callee cleans stack)
-extern "C" void ext_00553720(void* self, void* arg);
+extern "C" void ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
 // String constant pushed at 0x92FE24
-extern "C" const char mem_0092FE24[];
+extern "C" const char mem_0092FE24[]; // "OBJ"
 
 // [0x005731A0] OBJIO::vfunc_3 (37 bytes)
 // @name OBJIO::vfunc_3
@@ -27,19 +27,19 @@ void* fn_005731A0(void* self, void* arg) {
 // @field OBJIO +0x3d0 uint32_t field_0x3d0
 // @field OBJIO +0x420 uint32_t field_0x420
 
-extern "C" uint32_t ext_00403560(uint32_t, uint32_t);
-extern "C" uint32_t ext_00435D00(uint32_t, uint32_t);
-extern "C" float ext_00554D40(uint32_t, float);
-extern "C" void ext_00573550(uint32_t, uint32_t, uint32_t);
-extern "C" uint8_t ext_00573EB0(uint32_t, uint32_t, uint32_t);
-extern "C" void ext_00587920(uint32_t, uint32_t, uint32_t);
-extern "C" uint32_t ext_005B11D0(uint32_t, uint32_t);
-extern "C" void ext_005B18E0(uint32_t, uint32_t);
-extern "C" void ext_005B5A70(uint32_t, uint32_t);
-extern "C" uint32_t ext_006201B0(uint32_t);
-extern "C" void ext_0067E650(uint32_t);
-extern "C" uint32_t ext_006A5C62(uint32_t);
-extern "C" void ext_006A6DD2(uint32_t, uint32_t);
+extern "C" uint32_t ext_00403560(uint32_t, uint32_t); // StringExceptionWithMember::ctor
+extern "C" uint32_t ext_00435D00(uint32_t, uint32_t); // ostreamInsertCString
+extern "C" float ext_00554D40(uint32_t, float); // UnitScaleDivideByField
+extern "C" void ext_00573550(uint32_t, uint32_t, uint32_t); // OBJIO::splitAndDispatchKey_00573550
+extern "C" uint8_t ext_00573EB0(uint32_t, uint32_t, uint32_t); // ObjLoader::parseObjStream
+extern "C" void ext_00587920(uint32_t, uint32_t, uint32_t); // Node::addChild
+extern "C" uint32_t ext_005B11D0(uint32_t, uint32_t); // getElementPtr
+extern "C" void ext_005B18E0(uint32_t, uint32_t); // AssignStringAndSetFlag
+extern "C" void ext_005B5A70(uint32_t, uint32_t); // setKindByName_005B5A70
+extern "C" uint32_t ext_006201B0(uint32_t); // ctor_006201B0
+extern "C" void ext_0067E650(uint32_t); // initTransformFromFloat
+extern "C" uint32_t ext_006A5C62(uint32_t); // thunk_MFC80_ord_762
+extern "C" void ext_006A6DD2(uint32_t, uint32_t); // thunk_MSVCR80__CxxThrowException
 
 extern uint32_t mem_00924E90;
 extern uint32_t mem_00924E98;
@@ -53,7 +53,7 @@ extern uint32_t mem_009250C4;
 extern uint32_t mem_009250C8;
 extern uint32_t mem_009250CC;
 extern uint32_t mem_009250DC;
-extern float mem_00957768;
+extern float mem_00957768; // -1.570796f
 
 extern "C" void fn_005746E0(uint32_t this_ptr, uint32_t arg0) {
     uint8_t ifs_buf[0x100];
@@ -110,7 +110,7 @@ extern "C" void fn_005746E0(uint32_t this_ptr, uint32_t arg0) {
     uint8_t str_buf[0x20];
     uint32_t str_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_buf));
 
-    reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(str_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009598E4)));
+    reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(str_ptr, "Mesh");
     ext_005B5A70(sub, str_ptr);
     reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 
@@ -118,7 +118,7 @@ extern "C" void fn_005746E0(uint32_t this_ptr, uint32_t arg0) {
     *reinterpret_cast<float*>(static_cast<uintptr_t>(ext_005B11D0(sub, 1))) = scale;
     *reinterpret_cast<float*>(static_cast<uintptr_t>(ext_005B11D0(sub, 0))) = scale;
 
-    reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(str_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00934B0C)));
+    reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(str_ptr, "meshImport");
     ext_005B18E0(sub, str_ptr);
     reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 

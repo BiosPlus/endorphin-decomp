@@ -9,12 +9,12 @@ namespace lift_0063EAD0 {
 // @field AdvXMLParser::InvalidRefException +0x4 std::string member
 
 
-extern void __fastcall ext_0063E970(void* self);
-extern void ext_006A5C5C(void);
+extern void __fastcall ext_0063E970(void* self); // AdvXMLParser::Exception::initVtable
+extern void ext_006A5C5C(void); // thunk_MFC80_ord_764
 extern uint32_t mem_00924FF4;
 
 extern void* __thiscall fn_0063EAD0(void* self, uint32_t flags) {
-    ((void (__thiscall*)(void*))mem_00924FF4)(reinterpret_cast<char*>(self) + 4);
+    reinterpret_cast<void (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(reinterpret_cast<char*>(self) + 4);
     ext_0063E970(self);
     if (flags & 1) {
         reinterpret_cast<void (__cdecl*)(void*)>(ext_006A5C5C)(self);

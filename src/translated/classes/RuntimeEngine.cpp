@@ -2,7 +2,7 @@
 #include "lift_compat.h"
 
 // Known callee 0x0046F930: sub_0046F930 (65B). Signature not recovered; passed the adjusted this.
-extern "C" void ext_0046F930(void* self);
+extern "C" void ext_0046F930(void* self); // RequestStop
 
 // [0x0046FA30] RuntimeEngine::vfunc_0_off_C (11 bytes)
 // @name RuntimeEngine::vfunc_0_off_C
@@ -19,8 +19,8 @@ namespace lift_004757A0 {
 // Known callees (signatures recovered from call sites):
 //   0x005A6300: thiscall, ecx = obj+4 subobject, one stack arg (pointer to a void* slot).
 //   0x0046F930: thiscall, ecx = adjusted this (RuntimeEngine).
-extern void ext_005A6300(void* self, void** slot);
-extern void ext_0046F930(void* self);
+extern void ext_005A6300(void* self, void** slot); // Vector::insertUnique
+extern void ext_0046F930(void* self); // RequestStop
 
 // @name RuntimeEngine::vfunc_0_off_8
 // @class RuntimeEngine
@@ -218,8 +218,8 @@ void fn_00473E70(void* self, void* obj) {
 
 // [0x0046F9E0] RuntimeEngine::vfunc_14_off_4 (70 bytes)
 namespace lift_0046F9E0 {
-extern void* ext_0046F7D0(void* obj);
-extern void ext_00661650(void* self, void* arg);
+extern void* ext_0046F7D0(void* obj); // initAndReturnObject
+extern void ext_00661650(void* self, void* arg); // call_DispatchSubcallByIndex
 
 // @name RuntimeEngine::vfunc_14_off_4
 // @class RuntimeEngine

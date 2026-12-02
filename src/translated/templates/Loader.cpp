@@ -4,8 +4,8 @@
 
 // [0x004947E0] Loader<NMData::RigRoot>::vfunc_0 (36 bytes)
 namespace lift_004947E0 {
-extern void ext_0065C660(void* self);
-extern void ext_006A5C5C(void* p);
+extern void ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 extern char mem_0093EB28[];
 
 // @name Loader<NMData::RigRoot>::vfunc_0
@@ -30,8 +30,8 @@ void* __thiscall fn_004947E0(void* self, uint8_t flags) {
 
 // [0x0055D680] Loader<NMData::CameraData>::vfunc_0 (36 bytes)
 namespace lift_0055D680 {
-extern void ext_0065C660(void* self);
-extern void ext_006A5C5C(void* p);
+extern void ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 extern char mem_0095841C[];
 
 // @name Loader<NMData::CameraData>::vfunc_0
@@ -64,7 +64,7 @@ namespace lift_00494C70 {
 // @field Loader<NMData::CameraData> +0x08 void* field_0x08
 // @field Loader<NMData::CameraData> +0x0C void* field_0x0C
 
-extern unsigned int ext_0063F530(void* p, int a, int b);
+extern unsigned int ext_0063F530(void* p, int a, int b); // findNamedEntryValue_0063F530
 
 static unsigned int normalize_0x00494C70(unsigned int v) {
     if (v == 0xB53A34u || v == 0xB53B30u || v == 0xB53AB0u ||

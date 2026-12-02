@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ToolGraphics/ForceApplicatorHandleGraphic.cpp
 #include "lift_compat.h"
+#include "ToolGraphics_ForceApplicatorHandleGraphic.h"
 
 // [0x0054A160]
 namespace lift_0054A160 {
@@ -22,9 +23,9 @@ extern void* mem_00956D48;
 extern void* mem_00925490;
 extern void* mem_0092548C;
 extern void* mem_00925488;
-extern void* mem_009253CC;
-extern void* mem_00925414;
-extern void* mem_009253D0;
+extern void* mem_009253CC; // " sb"
+extern void* mem_00925414; // ":tb"
+extern void* mem_009253D0; // ">sb"
 extern void* mem_009254CC;
 extern void* mem_00955A30;
 extern void* mem_00993828;
@@ -33,7 +34,7 @@ extern void* mem_00925404;
 extern void* mem_0092552C;
 extern void* mem_00925524;
 
-extern void __stdcall ext_0063E02A(void* quad, double base, double top, double height, int32_t slices, int32_t stacks);
+extern void __stdcall ext_0063E02A(void* quad, double base, double top, double height, int32_t slices, int32_t stacks); // thunk_GLU32_gluCylinder
 
 using glPushAttrib_t = void (__stdcall*)(uint32_t mask);
 using glLineWidth_t = void (__stdcall*)(float width);
@@ -90,10 +91,10 @@ void __thiscall fn_0054A160(void* self, uint32_t /*arg1*/, uint32_t /*arg2*/) {
     glRotatef_fn(*reinterpret_cast<float*>(mem_00955A30), 0.0f, 1.0f, 0.0f);
 
     double radius = static_cast<double>(scale) * (*reinterpret_cast<double*>(mem_00993828));
-    ext_0063E02A(lift_field<void*>(self, 0x18), radius, 0.0, static_cast<double>(scale), 8, 1);
+    ext_0063E02A(lift_field<void*>(self, lifted_layout::ToolGraphics_ForceApplicatorHandleGraphic_Fields::kOffset_gluQuadric), radius, 0.0, static_cast<double>(scale), 8, 1);
 
     glRotatef_fn(*reinterpret_cast<float*>(mem_00955D10), 1.0f, 0.0f, 0.0f);
-    ext_0063E02A(lift_field<void*>(self, 0x18), radius, 0.0, static_cast<double>(scale), 8, 1);
+    ext_0063E02A(lift_field<void*>(self, lifted_layout::ToolGraphics_ForceApplicatorHandleGraphic_Fields::kOffset_gluQuadric), radius, 0.0, static_cast<double>(scale), 8, 1);
 
     (*reinterpret_cast<glPopMatrix_t*>(mem_00925404))();
     (*reinterpret_cast<glPopAttrib_t*>(mem_0092552C))();

@@ -2,7 +2,7 @@
 #include "lift_compat.h"
 
 // sub_00538550: thiscall taking (float, DWORD, DWORD) on the stack.
-extern "C" void ext_00538550(void* self, float value, uint32_t a, uint32_t b);
+extern "C" void ext_00538550(void* self, float value, uint32_t a, uint32_t b); // SetFloatAndFlagBytes
 
 // [0x0052F6F0] Primitives::Marker::vfunc_13 (25 bytes)
 // @name Primitives::Marker::vfunc_13
@@ -18,12 +18,12 @@ void fn_0052F6F0(void* self, const float* value) {
 // [0x0052FF70] Primitives::Marker::vfunc_0 (96 bytes)
 namespace lift_0052FF70 {
 // Member sub-object destructor at this+0x3C (thiscall, this passed as first arg).
-extern void ext_00532B40(void* self);
+extern void ext_00532B40(void* self); // dtor_00532B40
 // Base-class destructor body for Primitives::Marker (thiscall).
-extern void ext_0053A810(void* self);
+extern void ext_0053A810(void* self); // dtor_0053A810
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 // Used as operator delete(void*) in the scalar deleting destructor path.
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name Primitives::Marker::vfunc_0
 // @class Primitives::Marker

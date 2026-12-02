@@ -12,7 +12,7 @@
 namespace lift_00560270 {
 // @name Vector::InsertAndGetIterator
 // @summary Auto-lifted identical-shape clone of 0x00475710 (Vector::InsertAndGetIterator_00475710).
-extern void ext_0055F850(void* self, void* a2, uint8_t* a3, uint32_t one, uint32_t a4);
+extern void ext_0055F850(void* self, void* a2, uint8_t* a3, uint32_t one, uint32_t a4); // Vector16::_Insert_n
 extern int mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
 
 // @class Vector

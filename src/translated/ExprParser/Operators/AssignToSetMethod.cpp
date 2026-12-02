@@ -3,10 +3,10 @@
 
 // [0x006A1FB0]
 namespace lift_006A1FB0 {
-extern void ext_0048A120(uint8_t* begin, uint8_t* end);
-extern void __thiscall ext_006720C0(void* self, uint32_t arg);
-extern void ext_006A6DD2(void);
-extern void (*mem_00925134)(void);
+extern void ext_0048A120(uint8_t* begin, uint8_t* end); // ForEachEntryDispatchVirtual_0048A120
+extern void __thiscall ext_006720C0(void* self, uint32_t arg); // call_call_initStaticObjectTable
+extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name ExprParser::Operators::AssignToSetMethod::vfunc_2
 // @class ExprParser::Operators::AssignToSetMethod

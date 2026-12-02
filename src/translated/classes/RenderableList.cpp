@@ -11,7 +11,7 @@ namespace lift_0054C160 {
 // @field RenderableList +0x1C uint32_t* field_0x1C
 
 
-extern void (__cdecl* const mem_00925134)();
+extern void (__cdecl* const mem_00925134)(); // "P{b"
 extern uintptr_t mem_00AEED24;
 
 void __thiscall fn_0054C160(void* self, uint32_t arg1) {

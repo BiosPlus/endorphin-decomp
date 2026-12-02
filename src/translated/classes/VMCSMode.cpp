@@ -5,7 +5,7 @@
 // [0x004F2830] VMCSMode::vfunc_141 (31 bytes)
 namespace lift_004F2830 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* arg);
+extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 
 // @name VMCSMode::vfunc_141
 // @class VMCSMode

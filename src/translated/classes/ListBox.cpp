@@ -1,17 +1,18 @@
 // Translated C++20 unit: src/translated/classes/ListBox.cpp
 #include "lift_compat.h"
+#include "ListBox.h"
 #include <cstdint>
 
 // [0x0042ED30] ListBox::vfunc_81 (275 bytes)
 namespace lift_0042ED30 {
 // Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367.)
-extern void* ext_006A6004(HDC hdc);
+extern void* ext_006A6004(HDC hdc); // thunk_MFC80_ord_2367
 // Known callee 0x0042ECC0: sub_0042ECC0_contains (Checks whether a 32-bit value is present in the vector at +0x54)
-extern bool ext_0042ECC0(void* self, uint32_t value);
+extern bool ext_0042ECC0(void* self, uint32_t value); // ListBox::containsValue
 // Known callee 0x006A617E: thunk_MFC80_ord_1728 (IAT jump thunk forwarding to MFC80!ord_1728.)
-extern void ext_006A617E(void* self, uint32_t a, uint32_t b);
+extern void ext_006A617E(void* self, uint32_t a, uint32_t b); // thunk_MFC80_ord_1728
 // Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
-extern void ext_006A5FF2(void* self);
+extern void ext_006A5FF2(void* self); // thunk_MFC80_ord_1934
 extern uint32_t mem_00925658; // USER32!GetDC (import slot)
 extern uint32_t mem_0093A0C0; // rdata dword, selected-state value A
 extern uint32_t mem_0093A0B0; // rdata dword, shared value
@@ -157,7 +158,7 @@ void __thiscall fn_0042F0B0(void* self, DrawItemStruct* lpDrawItemStruct) {
 
     using SendMessageFn = int32_t(__stdcall*)(uint32_t, uint32_t, uintptr_t, uintptr_t);
     auto sendMessage = reinterpret_cast<SendMessageFn>(mem_00925694);
-    uint32_t hwnd = lift_field<uint32_t>(self, 0x20);
+    uint32_t hwnd = lift_field<uint32_t>(self, lifted_layout::ListBox_Fields::kOffset_hwnd);
     if (sendMessage(hwnd, 0x18B, 0, 0) == 0) {
         return;
     }

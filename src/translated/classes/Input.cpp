@@ -1,11 +1,12 @@
 // Translated C++20 unit: src/translated/classes/Input.cpp
 #include "lift_compat.h"
+#include "Input.h"
 #include <cstdlib>
 
 // [0x00530400]
 namespace lift_00530400 {
-extern void __thiscall ext_0065C640(void* self);
-extern void __thiscall ext_0065C650(void* self);
+extern void __thiscall ext_0065C640(void* self); // CriticalSectionLock::enter
+extern void __thiscall ext_0065C650(void* self); // CriticalSectionLock::leave
 
 // @name Input::vfunc_0_off_4
 // @class Input
@@ -14,7 +15,7 @@ extern void __thiscall ext_0065C650(void* self);
 // @field Input +0x6c uint32_t field_0x6c
 // @field Input +0x70 uint32_t field_0x70
 void __thiscall fn_00530400(void* self, void* arg0) {
-    void* obj = lift_field<void*>(self, 0x0c);
+    void* obj = lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_vptr_c);
     using VfnGetLock = void* (__thiscall*)(void*);
     void* lock = lift_field<VfnGetLock>(lift_field<void*>(obj, 0), 0x1d8)(obj);
 
@@ -27,7 +28,7 @@ void __thiscall fn_00530400(void* self, void* arg0) {
 
     using VfnGetU8 = uint8_t (__thiscall*)(void*);
     uint8_t flag = lift_field<VfnGetU8>(lift_field<void*>(arg0, 0), 0x210)(arg0);
-    void* obj2 = lift_field<void*>(self, 0x0c);
+    void* obj2 = lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_vptr_c);
     lift_field<uint8_t>(obj2, 0x9c + 0x13c) = flag;
 
     ext_0065C650(lock);
@@ -37,14 +38,14 @@ void __thiscall fn_00530400(void* self, void* arg0) {
 // [0x005307A0] Input::vfunc_3 (122 bytes)
 namespace lift_005307A0 {
 // Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
-extern void* __thiscall ext_006404E0(void* self, const char* name);
+extern void* __thiscall ext_006404E0(void* self, const char* name); // createChild_006404E0
 
 // .data globals holding name pointers passed to createChild.
 extern const char* mem_00A9F25C;
 extern const char* mem_00A9ED80;
 extern const char* mem_00A9EF34;
 // MSVCR80 import slot holding the address of _invalid_parameter_noinfo.
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 // Calls vtable slot 3 (+0x0C) on obj with one stack argument (thiscall).
 inline void call_vfunc3(void* obj, void* arg) {
@@ -91,7 +92,7 @@ void* fn_005307A0(void* self, void* arg) {
 
 // [0x005304B0]
 namespace lift_005304B0 {
-extern uint32_t __thiscall ext_005442D0(void* self);
+extern uint32_t __thiscall ext_005442D0(void* self); // updateClampedScaleFromVectorLength
 
 // @name Input::vfunc_1_off_8
 // @class Input
@@ -103,7 +104,7 @@ void __thiscall fn_005304B0(void* self) {
     void* obj64 = lift_field<void*>(self, 0x64);
     if (obj64 != nullptr && lift_field<uint32_t>(self, 0x30) == 7) {
         ext_005442D0(obj64);
-        void* obj08 = lift_field<void*>(self, 0x08);
+        void* obj08 = lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_vptr_8);
         void** vtable = *reinterpret_cast<void***>(obj08);
         using vfunc_t = void(__thiscall*)(void*);
         reinterpret_cast<vfunc_t>(vtable[0x154 / 4])(obj08);
@@ -121,13 +122,13 @@ namespace lift_005315F0 {
 // @field Input +0x64 void* field_0x64
 // @field Input +0x68 void* field_0x68
 
-extern void __thiscall ext_00427A60(void* self);
-extern uint32_t __thiscall ext_0063F530(void* self, void* arg0, uint32_t arg1, uint32_t arg2);
-extern void __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3);
-extern void __thiscall ext_00493D90(void* self);
-extern void __thiscall ext_00543220(void* self, uint32_t index, uint32_t flag);
+extern void __thiscall ext_00427A60(void* self); // advanceIteratorUntilMatch
+extern uint32_t __thiscall ext_0063F530(void* self, void* arg0, uint32_t arg1, uint32_t arg2); // findNamedEntryValue_0063F530
+extern void __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3); // SetFloat4
+extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
+extern void __thiscall ext_00543220(void* self, uint32_t index, uint32_t flag); // Container::setCurrentIndex
 
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 extern void* mem_00A9F25C;
 extern void* mem_00924FC0;
 extern float mem_00AF140C;
@@ -244,9 +245,9 @@ namespace lift_005314D0 {
 // @field Input +0x94 uint8_t field_0x94
 
 
-extern void* __thiscall ext_00543210(void* self, void* arg0);
-extern void __thiscall ext_005311E0(void* self);
-extern void (*mem_00925134)();
+extern void* __thiscall ext_00543210(void* self, void* arg0); // PoseTool::vfunc_28
+extern void __thiscall ext_005311E0(void* self); // Input::updateStateTransition
+extern void (*mem_00925134)(); // "P{b"
 
 void __thiscall fn_005314D0(void* self, void* selection) {
     uint8_t* s = reinterpret_cast<uint8_t*>(self);

@@ -10,12 +10,12 @@ namespace lift_0053B4F0 {
 // @field Primitives::Cuboid +0x3C float[3] field_0x3C
 
 
-extern void __thiscall ext_0053B4B0(void* self);
+extern void __thiscall ext_0053B4B0(void* self); // Primitives::Cuboid::ScaleInlineArrayByTable
 
 extern uint32_t mem_00925488;
 extern uint32_t mem_00925490;
 extern uint32_t mem_00925498;
-extern uint32_t mem_0092549C;
+extern uint32_t mem_0092549C; // "*vb"
 extern uint32_t mem_009254D4;
 
 extern uint8_t mem_009555C8[];

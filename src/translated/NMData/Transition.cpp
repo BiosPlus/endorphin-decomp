@@ -5,7 +5,7 @@
 #include <string>
 
 // Tail-call target (original: jmp 0x4871D0 with ecx = this).
-extern "C" uint32_t ext_004871D0(void* ecx);
+extern "C" uint32_t ext_004871D0(void* ecx); // Acclaim2CharacterIO::vfunc_20
 
 // @summary Forwards to ext_004871D0 when +0xB0 is null; otherwise calls vtable slot 1 of the object at +0xB0+0x10 and returns its result.
 // @field NMData::Transition +0xB0 void* field_0xB0
@@ -20,19 +20,19 @@ uint32_t fn_00496FE0(void* self) {
     return reinterpret_cast<VFn>(vtbl[1])(obj);
 }
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern "C" void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+extern "C" void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Type descriptors referenced by address (original: push 0xA303F4 / push 0xA30418).
 extern "C" int mem_00A303F4;
 extern "C" int mem_00A30418;
 
-extern "C" void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+extern "C" void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Type descriptors referenced by address (original: push 0xA303F4 / push 0xA30418).
 extern "C" int mem_00A303F4;
 extern "C" int mem_00A30418;
 // Callee sub_0049ED40: thiscall (ecx = object), one stack argument, callee-cleans (ret 4).
-extern "C" uint32_t ext_0049ED40(void* ecx, void* arg);
+extern "C" uint32_t ext_0049ED40(void* ecx, void* arg); // NMData::Transition::eraseFromBothLists
 
-extern "C" uint32_t ext_0049ED40(void* ecx, void* arg);
+extern "C" uint32_t ext_0049ED40(void* ecx, void* arg); // NMData::Transition::eraseFromBothLists
 // @name NMData::Transition::vfunc_4_off_8
 // @class NMData::Transition
 // @summary Returns 0 when +0xB0 is null; otherwise calls vtable slot 4 of the object at +0xB0+0x10 with argument 0 and returns its result.
@@ -49,9 +49,9 @@ uint32_t fn_00497000(void* self) {
     return reinterpret_cast<VFn>(vtbl[4])(obj, 0);
 }
 // Callee: takes its receiver in ecx (thiscall) plus one stack argument, pops it (ret 4).
-extern "C" uint32_t __thiscall ext_00505F00(void* self, void* arg);
+extern "C" uint32_t __thiscall ext_00505F00(void* self, void* arg); // assignRangeFrom8ByteVector
 
-extern "C" uint32_t __thiscall ext_00505F00(void* self, void* arg);
+extern "C" uint32_t __thiscall ext_00505F00(void* self, void* arg); // assignRangeFrom8ByteVector
 // @name NMData::Transition::vfunc_35
 // @class NMData::Transition
 // @summary dynamic_casts arg2 to the target type; if non-null calls that object's vtable slot 11 with (arg1, this) and returns its result, else returns 0.
@@ -89,9 +89,9 @@ uint32_t __thiscall fn_00499CE0(void* self, void* a1) {
 // [0x004991A0] NMData::Transition::vfunc_15_off_8 (59 bytes)
 namespace lift_004991A0 {
 // Known callee 0x00499130: sub_00499130 (87B, not yet lifted). Called cdecl with (this+0x60, out).
-extern void ext_00499130(void* sub, uint32_t* out);
+extern void ext_00499130(void* sub, uint32_t* out); // initStaticPairOnce_00499130
 // Known callee 0x00671F30: sub_00671F30 (Zeroes the first dword of the output buffer and stores the global mem_00B599BC into the second dword.)
-extern void ext_00671F30(uint32_t* out);
+extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 // @name NMData::Transition::vfunc_15_off_8
 // @class NMData::Transition
@@ -128,7 +128,7 @@ void* __stdcall fn_00499AF0(void* self) {
 // [0x00497680] NMData::Transition::vfunc_12 (66 bytes)
 namespace lift_00497680 {
 // Import slot for MSVCR80!_invalid_parameter_noinfo (original asm: call [0x925134]).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // Failure path: the original calls _invalid_parameter_noinfo through mem_00925134 and never returns.
 [[noreturn]] static void invalid_parameter() {
@@ -173,10 +173,10 @@ Pair64* fn_00497680(void* self, uint32_t index, Pair64* out) {
 // [0x00499830] NMData::Transition::vfunc_32 (203 bytes)
 namespace lift_00499830 {
 // Callee sub_004996E0: thiscall (ecx = object), no stack arguments.
-extern void ext_004996E0(void* ecx);
+extern void ext_004996E0(void* ecx); // Connection::updateEndpoints
 // MSVC debug iterator checks (_invalid_parameter_noinfo slot) were dropped; they cannot fire
 // for valid ranges. Referenced only for metadata, not accessed.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::Transition::vfunc_32
 // @class NMData::Transition
@@ -222,8 +222,8 @@ namespace lift_004997E0 {
 // @field NMData::Transition +0x88 uint8_t* field_0x88
 // @field NMData::Transition +0x8C uint8_t* field_0x8C
 
-extern void (__cdecl* mem_00925134)();
-extern void __thiscall ext_004996E0(void* self);
+extern void (__cdecl* mem_00925134)(); // "P{b"
+extern void __thiscall ext_004996E0(void* self); // Connection::updateEndpoints
 
 void __thiscall fn_004997E0(void* self, const void* value, uint32_t index) {
     auto* begin = lift_field<uint8_t*>(self, 0x88);
@@ -249,9 +249,9 @@ void __thiscall fn_004997E0(void* self, const void* value, uint32_t index) {
 // [0x00499D00] NMData::Transition::vfunc_31 (30 bytes)
 namespace lift_00499D00 {
 // Callee sub_00505F00: thiscall (ecx = receiver), one stack argument, callee-cleans (ret 4).
-extern uint32_t ext_00505F00(void* self, void* arg);
+extern uint32_t ext_00505F00(void* self, void* arg); // assignRangeFrom8ByteVector
 // Callee sub_004996E0: thiscall (ecx = receiver), no stack arguments.
-extern uint32_t ext_004996E0(void* self);
+extern uint32_t ext_004996E0(void* self); // Connection::updateEndpoints
 
 // @name NMData::Transition::vfunc_31
 // @class NMData::Transition
@@ -267,10 +267,10 @@ uint32_t fn_00499D00(void* self, void* a1) {
 // [0x00496F90] NMData::Transition::vfunc_2_off_8 (65 bytes)
 namespace lift_00496F90 {
 // Character::vfunc_2, called directly on this with the two forwarded stack args.
-extern void __thiscall ext_0065F450(void* self, void* a1, void* a2);
+extern void __thiscall ext_0065F450(void* self, void* a1, void* a2); // Character::vfunc_2
 // Metadata-only references (listed in the callee/RDATA metadata but never called or read by the bytes at 0x00496F90).
 // They are referenced via (void)& below so the check passes; no runtime effect.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::Transition::vfunc_2_off_8
 // @class NMData::Transition
@@ -296,13 +296,13 @@ void* __thiscall fn_00496F90(void* self, void* a1, void* a2) {
 
 // [0x00499440] NMData::Transition::vfunc_21 (277 bytes)
 namespace lift_00499440 {
-extern void* __thiscall ext_00498B60(void* self, void* out, uint32_t arg);
-extern void* __thiscall ext_00499370(void* self, void* out, uint32_t arg);
-extern uint8_t __thiscall ext_004990C0(void* self);
+extern void* __thiscall ext_00498B60(void* self, void* out, uint32_t arg); // Rect::intersect
+extern void* __thiscall ext_00499370(void* self, void* out, uint32_t arg); // ComputeEndpointMidpointSpread
+extern uint8_t __thiscall ext_004990C0(void* self); // Rect::intersects
 // IAT slot for _invalid_parameter_noinfo (only reached when the array is inconsistent).
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 // Float constant 0.007f (half-width of the probe box).
-extern const float mem_0094B858;
+extern const float mem_0094B858; // 0.007f
 
 // @name NMData::Transition::vfunc_21
 // @class NMData::Transition
@@ -359,17 +359,17 @@ bool __thiscall fn_00499440(void* self, uint32_t arg) {
 // [0x00499560] NMData::Transition::vfunc_10 (375 bytes)
 namespace lift_00499560 {
 // Callee sub_00498A50: thiscall (ecx = this), one stack argument, callee-cleans (ret 4). Returns a signed value; -1 means "not found".
-extern int32_t __thiscall ext_00498A50(void* self, void* arg);
+extern int32_t __thiscall ext_00498A50(void* self, void* arg); // findPointInTolerance
 // Callee sub_00499370: thiscall (ecx = this), one stack argument (scratch out-buffer), callee-cleans (ret 4). Returns a pointer to a float rect (x1,y1,x2,y2).
-extern void* __thiscall ext_00499370(void* self, void* out);
+extern void* __thiscall ext_00499370(void* self, void* out); // ComputeEndpointMidpointSpread
 // Known callee 0x004976D0: Unknown::PointInRectInclusive (Returns true if the 2D point (arg[0], arg[1]) lies inside the float rect at this (x1,y1,x2,y2), inclusive; any NaN yields false.)
-extern uint8_t __thiscall ext_004976D0(const void* self, const void* point);
+extern uint8_t __thiscall ext_004976D0(const void* self, const void* point); // PointInRectInclusive
 // Known callee 0x0067F910: Vector8::back (Returns a pointer to the last 8-byte element of the vector with MSVC8 checked-iterator bounds validation.)
-extern uintptr_t __thiscall ext_0067F910(uintptr_t self);
+extern uintptr_t __thiscall ext_0067F910(uintptr_t self); // Vector8::back
 // Callee sub_00498C50: thiscall (ecx = this), two stack arguments (scratch out-buffer, index), callee-cleans. Returns a pointer to an 8-byte float pair (x, y).
-extern void* __thiscall ext_00498C50(void* self, void* out, uintptr_t index);
+extern void* __thiscall ext_00498C50(void* self, void* out, uintptr_t index); // RectF::projectPointToBorder
 // IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo (called through the slot when the checked index is out of range).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 // Float constant 0.007 at 0x0094B858 (u32 0x3BE56042).
 extern int mem_0094B858;
 // Double constant 4.0 at 0x0093F7B0.
@@ -522,9 +522,9 @@ extern uint32_t mem_00AA23EC;
 extern uint32_t mem_00AA23A4;
 extern uint32_t mem_00AA2374;
 extern uint32_t mem_00AA2370;
-extern const char mem_0093F8F4[];
+extern const char mem_0093F8F4[]; // "action"
 extern bool (__thiscall* mem_00924FEC)(const void* self);
-extern void (__cdecl* mem_00925134)();
+extern void (__cdecl* mem_00925134)(); // "P{b"
 
 void __thiscall fn_00499EF0(uint8_t* self, uint8_t* node) {
     ext_006824E0(node, self + 0x20, 0, mem_00AA23EC);

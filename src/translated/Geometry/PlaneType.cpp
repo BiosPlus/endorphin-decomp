@@ -2,13 +2,13 @@
 #include "lift_compat.h"
 #include <cstdint>
 
-extern "C" uint32_t __thiscall ext_006484E0(uint32_t self, uint32_t arg);
+extern "C" uint32_t __thiscall ext_006484E0(uint32_t self, uint32_t arg); // forwardMember_0x5C
 
 // [0x005B4270] Geometry::PlaneType::vfunc_18 (90 bytes)
 namespace lift_005B4270 {
-extern void ext_00671F30(void* self);
-extern void ext_005B3FF0(void* self, uint32_t arg);
-extern void ext_005B4010(void* self, uint32_t arg);
+extern void ext_00671F30(void* self); // initOutputBufferWithGlobal
+extern void ext_005B3FF0(void* self, uint32_t arg); // storeValueAndSingleton
+extern void ext_005B4010(void* self, uint32_t arg); // storeValueAndSingleton_005B4010
 
 // @name Geometry::PlaneType::vfunc_18
 // @class Geometry::PlaneType
@@ -27,7 +27,7 @@ void* fn_005B4270(void* self, uint32_t msgId, uint32_t arg) {
 
 // [0x005B1090] Geometry::PlaneType::vfunc_2 (17 bytes)
 namespace lift_005B1090 {
-extern uint32_t __thiscall ext_006484E0(uint32_t self, uint32_t arg);
+extern uint32_t __thiscall ext_006484E0(uint32_t self, uint32_t arg); // forwardMember_0x5C
 
 // @name Geometry::PlaneType::vfunc_2
 // @class Geometry::PlaneType

@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" int mem_0099E074;
+extern "C" int mem_0099E074; // "1.3.1 (build 631)"
 
 // [0x007DAD40] sub_007DAD40 (4 bytes)
 // @name ReturnZeroWord

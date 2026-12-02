@@ -9,9 +9,9 @@ namespace lift_006120D0 {
 // @field NMData::HingeLimit +0x20 uint8_t[1] field_0x20
 
 
-extern void __thiscall ext_005B1870(void* self);
-extern void __fastcall ext_0065F440(void* self);
-extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_005B1870(void* self); // Geometry::~Geometry
+extern void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
+extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 extern void* __thiscall fn_006120D0(void* self, uint32_t flags) {
     ext_005B1870(static_cast<uint8_t*>(self) + 0x20);
@@ -26,23 +26,23 @@ extern void* __thiscall fn_006120D0(void* self, uint32_t flags) {
 // [0x0061F130] NMData::HingeLimit::vfunc_15 (232 bytes)
 namespace lift_0061F130 {
 // Known callee 0x0061ED50: sub_0061ED50 (ConstructOnce-shaped: DWORD* dst, DWORD value)
-extern DWORD* ext_0061ED50(DWORD* dst, DWORD value);
+extern DWORD* ext_0061ED50(DWORD* dst, DWORD value); // NMData::HingeLimit::StoreValueAndSingleton
 // Known callee 0x0061ED70: sub_0061ED70
-extern DWORD* ext_0061ED70(DWORD* dst, DWORD value);
+extern DWORD* ext_0061ED70(DWORD* dst, DWORD value); // NMData::HingeLimit::StoreValueAndSingleton
 // Known callee 0x0061ED90: sub_0061ED90
-extern DWORD* ext_0061ED90(DWORD* dst, DWORD value);
+extern DWORD* ext_0061ED90(DWORD* dst, DWORD value); // NMData::HingeLimit::StoreValueAndSingleton
 // Known callee 0x0061EDB0: sub_0061EDB0
-extern DWORD* ext_0061EDB0(DWORD* dst, DWORD value);
+extern DWORD* ext_0061EDB0(DWORD* dst, DWORD value); // NMData::HingeLimit::StoreValueAndSingleton
 // Known callee 0x0061EDD0: sub_0061EDD0
-extern DWORD* ext_0061EDD0(DWORD* dst, DWORD value);
+extern DWORD* ext_0061EDD0(DWORD* dst, DWORD value); // NMData::HingeLimit::StoreValueAndSingleton
 // Known callee 0x0061EDF0: sub_0061EDF0
-extern DWORD* ext_0061EDF0(DWORD* dst, DWORD value);
+extern DWORD* ext_0061EDF0(DWORD* dst, DWORD value); // NMData::HingeLimit::StoreValueAndSingleton
 // Known callee 0x0061EE10: sub_0061EE10
-extern DWORD* ext_0061EE10(DWORD* dst, DWORD value);
+extern DWORD* ext_0061EE10(DWORD* dst, DWORD value); // NMData::HingeLimit::StoreValueAndSingleton
 // Known callee 0x0061EE30: sub_0061EE30
-extern DWORD* ext_0061EE30(DWORD* dst, DWORD value);
+extern DWORD* ext_0061EE30(DWORD* dst, DWORD value); // NMData::HingeLimit::StoreValueAndSingleton
 // Known callee 0x00671F30: sub_00671F30 (zeroes out[0], stores mem_00B599BC into out[1])
-extern void ext_00671F30(DWORD* out);
+extern void ext_00671F30(DWORD* out); // initOutputBufferWithGlobal
 
 // @name NMData::HingeLimit::vfunc_15
 // @class NMData::HingeLimit

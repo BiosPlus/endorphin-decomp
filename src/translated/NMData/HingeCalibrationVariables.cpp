@@ -4,7 +4,7 @@
 #include <string>
 
 // .rdata string literal at 0x009770F4 (contents not recovered).
-extern "C" const char mem_009770F4[];
+extern "C" const char mem_009770F4[]; // "HingeCalibrationVariables"
 
 // [0x006228E0]
 namespace lift_006228E0 {
@@ -16,8 +16,8 @@ namespace lift_006228E0 {
 // @field NMData::HingeCalibrationVariables +0x0C float field_0x0C
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_00622750(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_00622750(void* self); // InitTaggedZeroFloatTriple
 
 void* __thiscall fn_006228E0(uint8_t* self) {
     void* obj = ext_006A5C62(0x10);
@@ -48,7 +48,7 @@ namespace lift_00622940 {
 // @field NMData::HingeCalibrationVariables +0x0C float field_0x0C
 
 
-extern void __thiscall ext_00487A30(void* ctx, float val, float expected);
+extern void __thiscall ext_00487A30(void* ctx, float val, float expected); // checkRangeOrThrow
 
 void __thiscall fn_00622940(void* self, void* serializer, uint32_t arg1, uint32_t arg2) {
     (void)arg1;
@@ -74,7 +74,7 @@ void __thiscall fn_00622940(void* self, void* serializer, uint32_t arg1, uint32_
 // [0x006227B0] NMData::HingeCalibrationVariables::vfunc_28 (34 bytes)
 namespace lift_006227B0 {
 // String literal whose address (0x009770F4) is pushed as the const char* argument.
-extern const char mem_009770F4[];
+extern const char mem_009770F4[]; // "HingeCalibrationVariables"
 // Import slot for the std::string constructor (MSVCP80); the portable version below replaces the indirect call.
 extern int mem_00924FE4;
 
@@ -91,9 +91,9 @@ void fn_006227B0(std::string* out, void* unused) {
 // [0x006227E0] NMData::HingeCalibrationVariables::vfunc_25 (247 bytes)
 namespace lift_006227E0 {
 // Known callee 0x0063F530: sub_0063F530 (197B). Thiscall-style: ecx = obj, three stack args (value, 0, 1).
-extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
 // Known callee 0x0046C0A0: fn_0046C0A0 (parseFloatFromString). Stack args: (uint32 unused, float* out_val).
-extern void ext_0046C0A0(uint32_t unused, float* out_val);
+extern void ext_0046C0A0(uint32_t unused, float* out_val); // parseFloatFromString
 
 extern uint32_t mem_00A9ED5C;
 extern uint32_t mem_00A9EF5C;
@@ -145,9 +145,9 @@ void fn_006227E0(void* self, void* obj) {
 namespace lift_00622210 {
 // Callees: thiscall-style (this passed as first arg; ext_006404E0 takes one stack arg,
 // ext_00640390 takes two stack args and cleans them up), ext_00640BC0 is cdecl.
-extern uint32_t ext_006404E0(uint32_t self, uint32_t a);
-extern uint32_t ext_00640390(uint32_t self, uint32_t a, uint32_t b);
-extern void ext_00640BC0(uint32_t a, float b);
+extern uint32_t ext_006404E0(uint32_t self, uint32_t a); // createChild_006404E0
+extern uint32_t ext_00640390(uint32_t self, uint32_t a, uint32_t b); // lookupOrCreateNamedEntry_00640390
+extern void ext_00640BC0(uint32_t a, float b); // setFloatValue
 
 extern uint32_t mem_00A9EE6C;
 extern uint32_t mem_00A9ED5C;

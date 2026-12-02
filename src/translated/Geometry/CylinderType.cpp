@@ -4,8 +4,8 @@
 #include <cmath>
 #include <cstdint>
 
-extern "C" float __thiscall ext_005B11E0(void* this_, int index);
-extern "C" void __thiscall ext_0047FFA0(const float* this_, float* out_diff, const float* other);
+extern "C" float __thiscall ext_005B11E0(void* this_, int index); // ReadFloatArrayElement
+extern "C" void __thiscall ext_0047FFA0(const float* this_, float* out_diff, const float* other); // Vector4Subtract_0047FFA0
 
 // [0x005B1740]
 // @name Geometry::CylinderType::vfunc_5
@@ -16,8 +16,8 @@ extern "C" void __thiscall ext_0047FFA0(const float* this_, float* out_diff, con
 // @field Vec3 +0x08 float z
 
 
-extern float __thiscall ext_005B11E0(void* self, int index);
-extern double mem_009576E8;
+extern float __thiscall ext_005B11E0(void* self, int index); // ReadFloatArrayElement
+extern double mem_009576E8; // 3.141592741
 
 float __thiscall fn_005B1740(void* self, void* geom, const float* dir) {
     (void)self;
@@ -78,8 +78,8 @@ extern "C" float __stdcall fn_005B1420(float* out_pt, void* cyl, const float* in
 
 // [0x005B19F0] Geometry::CylinderType::vfunc_3 (49 bytes)
 namespace lift_005B19F0 {
-extern float __stdcall ext_005B11E0(int32_t index);
-extern const double mem_009576E8;
+extern float __stdcall ext_005B11E0(int32_t index); // ReadFloatArrayElement
+extern const double mem_009576E8; // 3.141592741
 
 // @name Geometry::CylinderType::getVolume
 // @class Geometry::CylinderType
@@ -99,7 +99,7 @@ float __stdcall fn_005B19F0(int32_t unused) {
 
 // [0x005B1050] Geometry::CylinderType::vfunc_2 (17 bytes)
 namespace lift_005B1050 {
-extern uint32_t __thiscall ext_00648490(uint32_t self, uint32_t arg);
+extern uint32_t __thiscall ext_00648490(uint32_t self, uint32_t arg); // forwardMember_0x5C
 
 // @name Geometry::CylinderType::vfunc_2
 // @class Geometry::CylinderType
@@ -117,7 +117,7 @@ uint32_t __stdcall fn_005B1050(uint32_t first, uint32_t second) {
 // [0x005B1170] Geometry::CylinderType::vfunc_1 (12 bytes)
 namespace lift_005B1170 {
 // Known callee 0x00647C50: sub_00647C50 (Auto-lifted identical-shape clone of 0x00647BF0 (Unknown::ForwardFloat68ToSubobjectA4).)
-extern void ext_00647C50(void* self);
+extern void ext_00647C50(void* self); // Geometry::CylinderType::ForwardFloat68ToSubobjectA4
 
 // @name Geometry::CylinderType::vfunc_1
 // @class Geometry::CylinderType
@@ -141,9 +141,9 @@ struct CheckedFloat3Iter {
     float* ptr;
 };
 
-extern float __thiscall ext_005B11E0(void* self, int index);
-extern CheckedFloat3Iter* __thiscall ext_00539AA0(void* self, CheckedFloat3Iter* out_iter, void* first_container, float* first_ptr, void* last_container, float* last_ptr);
-extern void __thiscall ext_00539FB0(void* self, const float* value);
+extern float __thiscall ext_005B11E0(void* self, int index); // ReadFloatArrayElement
+extern CheckedFloat3Iter* __thiscall ext_00539AA0(void* self, CheckedFloat3Iter* out_iter, void* first_container, float* first_ptr, void* last_container, float* last_ptr); // Float3Vector::erase
+extern void __thiscall ext_00539FB0(void* self, const float* value); // VectorVec3::push_back
 extern void* mem_00925134;   // _invalid_parameter_noinfo function pointer
 extern double mem_00955090;  // 2*pi (double)
 

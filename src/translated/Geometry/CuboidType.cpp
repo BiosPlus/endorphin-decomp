@@ -2,26 +2,26 @@
 #include "lift_compat.h"
 #include <cmath>
 
-extern "C" void ext_00647C30(void* self);
-extern "C" uint32_t __thiscall ext_006484C0(uint32_t self, uint32_t arg);
+extern "C" void ext_00647C30(void* self); // Geometry::CuboidType::ForwardFloat68ToSubobjectA4
+extern "C" uint32_t __thiscall ext_006484C0(uint32_t self, uint32_t arg); // forwardMember_0x5C
 // @name Geometry::CuboidType::vfunc_16
 // @class Geometry::CuboidType
 // @summary Generates the 8 scaled cuboid corner vertices and appends them to a vector.
 // @field std::vector<Vec3> +0x04 void* begin
 // @field std::vector<Vec3> +0x08 void* end
-extern "C" uint32_t mem_00925134;
-extern "C" void* __thiscall ext_00539AA0(void* self, uint32_t* out, void* b1, void* it1, void* b2, void* it2);
-extern "C" float __thiscall ext_005B11E0(void* self, int32_t index);
-extern "C" void __thiscall ext_00539FB0(void* self, const float* vec3);
+extern "C" uint32_t mem_00925134; // "P{b"
+extern "C" void* __thiscall ext_00539AA0(void* self, uint32_t* out, void* b1, void* it1, void* b2, void* it2); // Float3Vector::erase
+extern "C" float __thiscall ext_005B11E0(void* self, int32_t index); // ReadFloatArrayElement
+extern "C" void __thiscall ext_00539FB0(void* self, const float* vec3); // VectorVec3::push_back
 
 // @class Geometry::CuboidType
 // @summary Generates the 8 scaled cuboid corner vertices and appends them to a vector.
 // @field std::vector<Vec3> +0x04 void* begin
 // @field std::vector<Vec3> +0x08 void* end
-extern "C" uint32_t mem_00925134;
-extern "C" void* __thiscall ext_00539AA0(void* self, uint32_t* out, void* b1, void* it1, void* b2, void* it2);
-extern "C" float __thiscall ext_005B11E0(void* self, int32_t index);
-extern "C" void __thiscall ext_00539FB0(void* self, const float* vec3);
+extern "C" uint32_t mem_00925134; // "P{b"
+extern "C" void* __thiscall ext_00539AA0(void* self, uint32_t* out, void* b1, void* it1, void* b2, void* it2); // Float3Vector::erase
+extern "C" float __thiscall ext_005B11E0(void* self, int32_t index); // ReadFloatArrayElement
+extern "C" void __thiscall ext_00539FB0(void* self, const float* vec3); // VectorVec3::push_back
 
 // @name Geometry::CuboidType::vfunc_2
 // @class Geometry::CuboidType
@@ -34,14 +34,14 @@ uint32_t __stdcall fn_005B1030(uint32_t first, uint32_t second) {
     // ret 8             -> callee-cleans-two-arguments (stdcall)
     return ext_006484C0(first, second);
 }
-extern "C" float __thiscall ext_005B11E0(void* self, int32_t axis);
+extern "C" float __thiscall ext_005B11E0(void* self, int32_t axis); // ReadFloatArrayElement
 
 // [0x005B1680]
 // @name Geometry::CuboidType::vfunc_5
 // @class Geometry::CuboidType
 // @summary Computes a weighted sum of cuboid face areas projected onto a 3D vector
 
-extern "C" float __thiscall ext_005B11E0(void* self, int32_t axis);
+extern "C" float __thiscall ext_005B11E0(void* self, int32_t axis); // ReadFloatArrayElement
 
 extern "C" float __stdcall fn_005B1680(void* cuboid, const float* vec) {
     float a = ext_005B11E0(cuboid, 2);
@@ -109,10 +109,10 @@ float fn_005B19C0(void* self) {
 // [0x005B4190] Geometry::CuboidType::vfunc_18 (116 bytes)
 namespace lift_005B4190 {
 // Callees (cdecl: self pushed last, i.e. (self, value) order).
-extern void ext_005B3FF0(void* self, uint32_t value);
-extern void ext_005B4010(void* self, uint32_t value);
-extern void ext_005B4030(void* self, uint32_t value);
-extern void ext_00671F30(void* self);
+extern void ext_005B3FF0(void* self, uint32_t value); // storeValueAndSingleton
+extern void ext_005B4010(void* self, uint32_t value); // storeValueAndSingleton_005B4010
+extern void ext_005B4030(void* self, uint32_t value); // storeValueWithStaticSingleton
+extern void ext_00671F30(void* self); // initOutputBufferWithGlobal
 
 // @name Geometry::CuboidType::vfunc_18
 // @class Geometry::CuboidType
@@ -140,7 +140,7 @@ void* __stdcall fn_005B4190(void* self, uint32_t key, uint32_t value) {
 // [0x005B1160] Geometry::CuboidType::vfunc_1 (12 bytes)
 namespace lift_005B1160 {
 // Known callee 0x00647C30: sub_00647C30 (Auto-lifted identical-shape clone of 0x00647BF0 (Unknown::ForwardFloat68ToSubobjectA4).)
-extern void ext_00647C30(void* self);
+extern void ext_00647C30(void* self); // Geometry::CuboidType::ForwardFloat68ToSubobjectA4
 
 // @name Geometry::CuboidType::vfunc_1
 // @class Geometry::CuboidType
@@ -156,13 +156,13 @@ void fn_005B1160(void* self) {
 // [0x005B12B0] Geometry::CuboidType::vfunc_4 (184 bytes)
 namespace lift_005B12B0 {
 // Known callee 0x0047FFA0: Vector4Subtract_0047FFA0 (out[i] = a[i] - b[i], i in 0..3; a is passed in ecx).
-extern void ext_0047FFA0(const float* a, float* out, const float* b);
+extern void ext_0047FFA0(const float* a, float* out, const float* b); // Vector4Subtract_0047FFA0
 // Known callee 0x005B11E0: ReadFloatArrayElement (float element `index` from the float array at self+0x10; thiscall, ret 4).
-extern float ext_005B11E0(void* self, int32_t index);
+extern float ext_005B11E0(void* self, int32_t index); // ReadFloatArrayElement
 // rdata constant 0x00993828: double 0.5
-extern const double mem_00993828;
+extern const double mem_00993828; // 0.5
 // Listed in metadata but not referenced by the disassembly (see (void)& below).
-extern const char mem_00925134[];
+extern const char mem_00925134[]; // "P{b"
 
 // @name Geometry::CuboidType::vfunc_4
 // @class Geometry::CuboidType

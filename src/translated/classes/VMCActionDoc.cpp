@@ -1,11 +1,12 @@
 // Translated C++20 unit: src/translated/classes/VMCActionDoc.cpp
 #include "lift_compat.h"
+#include "VMCActionDoc.h"
 
 // [0x004673A0]
 namespace lift_004673A0 {
-extern bool ext_004663A0(void* self);
-extern void ext_006A6AA2(void);
-extern void ext_00467380(void* self);
+extern bool ext_004663A0(void* self); // VMCActionDoc::checkReadyOrReport_004663A0
+extern void ext_006A6AA2(void); // thunk_MFC80_ord_2016
+extern void ext_00467380(void* self); // callSub00437DC0WithOne
 
 // @name VMCActionDoc::vfunc_41
 // @class VMCActionDoc
@@ -30,7 +31,7 @@ bool fn_004673A0(void* self) {
 
     ext_00467380(self);
 
-    void** vtbl = lift_field<void**>(self, 0x00);
+    void** vtbl = lift_field<void**>(self, lifted_layout::VMCActionDoc_Fields::kOffset_vtbl);
     using SlotFn = void (*)(void*, int32_t);
     SlotFn slot = reinterpret_cast<SlotFn>(lift_field<void*>(vtbl, 0x64));
     slot(self, 0);
@@ -41,13 +42,13 @@ bool fn_004673A0(void* self) {
 // [0x004666E0] VMCActionDoc::vfunc_32 (177 bytes)
 namespace lift_004666E0 {
 // Known callee 0x004665D0: UnknownClass::initSaveProgressDialog (Resets the subobject at +0xD8, displays a temporary "Save Progress" dialog, registers its +0x74 subobject in the global context, and cleans up the local dialog.)
-extern void* __thiscall ext_004665D0(void* self);
+extern void* __thiscall ext_004665D0(void* self); // VMCActionDoc::initSaveProgressDialog
 // Known callee 0x00465F70 (52B): sub_00465F70 (self, std::string* arg)
-extern void* __thiscall ext_00465F70(void* self, void* str);
+extern void* __thiscall ext_00465F70(void* self, void* str); // dispatchMainFrameActionWithDocPath
 // Known callee 0x00466360: UnknownClass::ResetSubobjectAndRelease (Clears a counter in a sub-object reached via global context +0x26C, then invokes virtual slot 1 (deleting-style, arg 1) on the owned object at +0xD8 and nulls it.)
-extern void* __thiscall ext_00466360(void* self);
+extern void* __thiscall ext_00466360(void* self); // VMCActionDoc::ResetSubobjectAndRelease
 // Known callee 0x00466050: fn_00466050 (sub_00466050) (Writes the std::string at +0x0C of the argument to std::cout followed by endl, then passes "<literal>" + that string's c_str() to thunk_MFC80_ord_1123 and destroys the temporary.)
-extern void* __thiscall ext_00466050(void* self, void* arg);
+extern void* __thiscall ext_00466050(void* self, void* arg); // VMCActionDoc::call_thunk_MFC80_ord_1123
 
 // MSVCP80 imports (called through IAT slots)
 extern void* mem_00924FE4; // std::string::string(const char*)  (__thiscall)
@@ -75,7 +76,7 @@ BOOL __thiscall fn_004666E0(void* self, const char* name) {
 
         ext_00466360(self);
 
-        void** vtbl = lift_field<void**>(self, 0x00);
+        void** vtbl = lift_field<void**>(self, lifted_layout::VMCActionDoc_Fields::kOffset_vtbl);
         auto vfn = reinterpret_cast<VirtualFn>(lift_field<void*>(vtbl, 0x64));
         vfn(self, 0);
         return TRUE;
@@ -96,8 +97,8 @@ namespace lift_00466D00 {
 // @class VMCActionDoc
 // @summary Calls MFC80!ord_4739 on (this, arg); if non-zero, forwards to sub_00466A30 and returns its result, otherwise returns 0.
 
-extern uint32_t __thiscall ext_006A6A9C(void* self, uint32_t arg);
-extern uint32_t __thiscall ext_00466A30(void* self, uint32_t arg);
+extern uint32_t __thiscall ext_006A6A9C(void* self, uint32_t arg); // thunk_MFC80_ord_4739
+extern uint32_t __thiscall ext_00466A30(void* self, uint32_t arg); // loadDocumentWithProgress
 
 uint32_t __thiscall fn_00466D00(void* self, uint32_t arg) {
     if (ext_006A6A9C(self, arg) == 0) {

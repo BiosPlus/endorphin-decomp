@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/SubComponentType.cpp
 #include "lift_compat.h"
+#include "ExprParser_SubComponentType.h"
 
 // Virtual slots used by this function (indices into the object's vtable):
 //   vt[0]  : returns an object pointer via eax; writes the out-slot as a hidden return.
@@ -143,8 +144,8 @@ static inline void* vtable_slot(void* obj, size_t index) {
 // The original's MSVC SEH frame (fs:[0] prologue/epilogue) only scaffolds the
 // body; the body has no handlers or destructible locals, so it is omitted.
 void fn_0066BFA0(void* self, uint32_t arg1, uint32_t arg2) {
-    void* sub    = lift_field<void*>(self, 0x04);
-    void* member = lift_field<void*>(self, 0x08);
+    void* sub    = lift_field<void*>(self, lifted_layout::ExprParser_SubComponentType_Fields::kOffset_identified);
+    void* member = lift_field<void*>(self, lifted_layout::ExprParser_SubComponentType_Fields::kOffset_last);
 
     // Two-slot out-pair shared by every call (out[0], out[1]).
     void* out[2] = {nullptr, nullptr};
@@ -186,13 +187,13 @@ uint32_t fn_0066BF10(void* self, uint32_t first, uint32_t arg) {
     void* out[2] = {nullptr, nullptr};
 
     // sub = self->+0x04; sub->vt[0](out, arg).
-    void* sub = lift_field<void*>(self, 0x04);
+    void* sub = lift_field<void*>(self, lifted_layout::ExprParser_SubComponentType_Fields::kOffset_identified);
     void** subVt = *static_cast<void***>(sub);
     auto subGet = reinterpret_cast<SubGetFn>(subVt[0]);
     subGet(sub, out, arg);
 
     // member = self->+0x08; member->vt[0](first, out).
-    void* member = lift_field<void*>(self, 0x08);
+    void* member = lift_field<void*>(self, lifted_layout::ExprParser_SubComponentType_Fields::kOffset_last);
     void** memberVt = *static_cast<void***>(member);
     auto memberGet = reinterpret_cast<MemberGetFn>(memberVt[0]);
     memberGet(member, first, out);
@@ -215,7 +216,7 @@ namespace lift_0066BE90 {
 // @summary Calls virtual slot 0 on this to obtain an object and out-pointer, forwards the object to ext_0041CEB0 with arg1, then releases the out-pointer via its virtual slot 30 if non-null; returns arg1.
 // @field ExprParser::SubComponentType +0x00 void* vptr
 
-extern uint32_t ext_0041CEB0(void* self, uint32_t arg1);
+extern uint32_t ext_0041CEB0(void* self, uint32_t arg1); // forwardToSubobjectSlot4
 
 namespace {
 
@@ -271,10 +272,10 @@ struct SubComponentPair {
 void __thiscall fn_00671B60(void* self, void* out) {
     SubComponentPair pair;
     pair.f0 = nullptr;
-    pair.f4 = lift_field<void*>(self, 0x04);
+    pair.f4 = lift_field<void*>(self, lifted_layout::ExprParser_SubComponentType_Fields::kOffset_identified);
     ext_00672060(&pair);
 
-    uint32_t res = ext_00671AA0(pair.f4, lift_field<void*>(self, 0x08));
+    uint32_t res = ext_00671AA0(pair.f4, lift_field<void*>(self, lifted_layout::ExprParser_SubComponentType_Fields::kOffset_last));
     lift_field<uint32_t>(out, 0x04) = res;
 
     if (pair.f4 != nullptr) {

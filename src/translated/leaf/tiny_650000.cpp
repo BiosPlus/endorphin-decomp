@@ -3,11 +3,11 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" void __fastcall ext_0065F2A0(void* self);
+extern "C" void __fastcall ext_0065F2A0(void* self); // dispatchFirstFieldToGlobal
 extern "C" int mem_009848CC;
-extern "C" void __fastcall ext_0065C660(void* self);
+extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
-extern "C" void __fastcall ext_0065C660(void* self);
+extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 // @name thisAdjustor_0x4
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_0065F2A0.
 extern "C" void __fastcall fn_0065ACB0(void* self) {
@@ -15,9 +15,9 @@ extern "C" void __fastcall fn_0065ACB0(void* self) {
 }
 extern "C" int mem_00928E8C;
 extern "C" int mem_009849C8;
-extern "C" void __fastcall ext_00401BB0(void* self);
+extern "C" void __fastcall ext_00401BB0(void* self); // DIBException::~DIBException
 
-extern "C" void __fastcall ext_00401BB0(void* self);
+extern "C" void __fastcall ext_00401BB0(void* self); // DIBException::~DIBException
 // @name Space::~Space
 // @summary Destructor tail-call: restores vtable mem_009848CC and tail-calls base destructor sub_0065C660.
 extern "C" void __fastcall fn_0065BB60(void* self) {

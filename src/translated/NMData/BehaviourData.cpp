@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/BehaviourData.cpp
 #include "lift_compat.h"
+#include "NMData_BehaviourData.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
@@ -7,12 +8,12 @@
 
 extern "C" void* mem_00A9F240;
 extern "C" void* mem_00AE29D0;
-extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_004AC750(void* self, void* owner);
-extern "C" void __thiscall ext_0047D300(void* self, uint32_t arg);
-extern "C" void __thiscall ext_004C1AF0(void* self, uint32_t arg);
-extern "C" void ext_004C1B20(void* self, const int32_t* range);
+extern "C" void* __thiscall ext_006404E0(void* self, void* arg); // createChild_006404E0
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_004AC750(void* self, void* owner); // NMData::BehaviourData::copyConstructFromOther_004AC750
+extern "C" void __thiscall ext_0047D300(void* self, uint32_t arg); // updateOverlappingObjects
+extern "C" void __thiscall ext_004C1AF0(void* self, uint32_t arg); // NMData::ForceEventData::vfunc_69
+extern "C" void ext_004C1B20(void* self, const int32_t* range); // NMData::ForceEventData::vfunc_73
 
 // @class NMData::BehaviourData
 // @summary Auto-lifted identical-shape clone of 0x004DDED0 (NMData::AnimationEventData::vfunc_59).
@@ -47,21 +48,21 @@ extern "C" void __thiscall fn_00486C20(void* self, uint8_t v) {
     ext_0047D300(mem_00AE29D0, f);
 }
 // Known callee 0x004C1B20: NMData::ForceEventData::vfunc_73 (thiscall: self in ecx, range pointer on stack).
-extern "C" void __thiscall ext_004C1B20(void* self, const int32_t* range);
+extern "C" void __thiscall ext_004C1B20(void* self, const int32_t* range); // NMData::ForceEventData::vfunc_73
 // Tail-jump target 0x0047D300 (sub_0047D300): receives ecx = mem_00AE29D0 and one stack arg = field_0x168.
-extern "C" void __thiscall ext_0047D300(void* self, uint32_t value);
+extern "C" void __thiscall ext_0047D300(void* self, uint32_t value); // updateOverlappingObjects
 // Global object pointer loaded into ecx before the tail jump.
 
-extern "C" void __thiscall ext_004C1B20(void* self, const int32_t* range);
+extern "C" void __thiscall ext_004C1B20(void* self, const int32_t* range); // NMData::ForceEventData::vfunc_73
 // Tail-jump target 0x0047D300 (sub_0047D300): receives ecx = mem_00AE29D0 and one stack arg = field_0x168.
-extern "C" void __thiscall ext_0047D300(void* self, uint32_t value);
+extern "C" void __thiscall ext_0047D300(void* self, uint32_t value); // updateOverlappingObjects
 // Global object pointer loaded into ecx before the tail jump.
 // @field NMData::BehaviourData +0x168 uint32_t field_0x168
 
 
 extern "C" void* mem_00AE29D0;
-extern "C" void __thiscall ext_004C1AF0(void* self, uint32_t arg);
-extern "C" void __thiscall ext_0047D300(void* self, uint32_t arg);
+extern "C" void __thiscall ext_004C1AF0(void* self, uint32_t arg); // NMData::ForceEventData::vfunc_69
+extern "C" void __thiscall ext_0047D300(void* self, uint32_t arg); // updateOverlappingObjects
 
 void __thiscall fn_004A9C60(void* self, uint32_t arg) {
     ext_004C1AF0(self, arg);
@@ -122,9 +123,9 @@ extern void __fastcall fn_004A9A70(void* self, void* /*edx*/, void* arg0) {
 // [0x004A9BA0] NMData::BehaviourData::vfunc_14 (97 bytes)
 namespace lift_004A9BA0 {
 // Known callee 0x004C2070: NMData::SeverEventData::vfunc_14 (Dispatches property/event query on SeverEventData; handles 0x8c/0x117 via sub_004C1BF0 and sub_0055DA20, otherwise delegates to vfunc_14 base.)
-extern void* __thiscall ext_004C2070(void* self, void* arg1, uint32_t arg2);
+extern void* __thiscall ext_004C2070(void* self, void* arg1, uint32_t arg2); // NMData::SeverEventData::vfunc_14
 // Known callee 0x00661650 (35 bytes, signature unrecovered): called thiscall with ecx = arg1 and one pointer argument.
-extern void __thiscall ext_00661650(void* self, void* arg);
+extern void __thiscall ext_00661650(void* self, void* arg); // call_DispatchSubcallByIndex
 
 // @name NMData::BehaviourData::vfunc_14
 // @class NMData::BehaviourData
@@ -134,7 +135,7 @@ extern void __thiscall ext_00661650(void* self, void* arg);
 void* __thiscall fn_004A9BA0(void* self, void* arg1, uint32_t arg2) {
     if (arg2 == 0x1B3) {
         // child = this->field_0x180; sub = child + 0x10; call sub->vtbl[14](arg1, 0x1B3)
-        uint8_t* child = lift_field<uint8_t*>(self, 0x180);
+        uint8_t* child = lift_field<uint8_t*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr);
         uint8_t* sub = child + 0x10;
         void** vtbl = *reinterpret_cast<void***>(sub);
         using VFn = void* (__thiscall*)(void* self_, void* a1, uint32_t a2);
@@ -153,8 +154,8 @@ void* __thiscall fn_004A9BA0(void* self, void* arg1, uint32_t arg2) {
 
 // [0x004C8440]
 namespace lift_004C8440 {
-extern void __thiscall ext_004026E0(void* self);
-extern void __thiscall ext_004C28C0(void* self, void* arg);
+extern void __thiscall ext_004026E0(void* self); // std_vector_string_Tidy
+extern void __thiscall ext_004C28C0(void* self, void* arg); // assignStringVectorAndNotify
 
 // @name NMData::BehaviourData::vfunc_1_off_154
 // @class NMData::BehaviourData
@@ -184,9 +185,9 @@ void __thiscall fn_004C8440(void* self, void* arg0) {
 // [0x004A9AC0]
 namespace lift_004A9AC0 {
 // Known callee 0x00494000: setDwordTriple. Stores three arguments into the first three DWORDs of the object and returns it.
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
 // Known callee 0x004940E0: Unknown::ToggleMaskIfTestMismatch. XORs mask into the dword at [self] when (any mask bit set) != flag.
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
+extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
 
 // @name NMData::BehaviourData::vfunc_0_off_154
 // @class NMData::BehaviourData
@@ -214,8 +215,8 @@ void fn_004A9AC0(uint32_t* out1, uint32_t* out2, uint32_t* out3, uint32_t* out4)
 
 // [0x004ABF60]
 namespace lift_004ABF60 {
-extern void (*mem_00925134)();
-extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void (*mem_00925134)(); // "P{b"
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last); // eraseInt32Range
 
 // @name NMData::BehaviourData::vfunc_87
 // @class NMData::BehaviourData
@@ -268,11 +269,11 @@ void fn_004ABF60(void* self) {
 // [0x004ABE70] NMData::BehaviourData::vfunc_8_off_C (145 bytes)
 namespace lift_004ABE70 {
 // Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject (Loads the object pointer stored at *ecx; if non-null, calls its vtable slot at +0x154 with the object as this and returns that result (tail call).)
-extern void* ext_00493EE0(void* ecx);
+extern void* ext_00493EE0(void* ecx); // dispatchVirtualSlot154OfPointedObject
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t ext_00594000(void);
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
 // Import slot for MSVCR80!_invalid_parameter_noinfo (debug iterator checks); metadata-only reference.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::BehaviourData::vfunc_8_off_C
 // @class NMData::BehaviourData
@@ -312,13 +313,13 @@ void __thiscall fn_004ABE70(void* self, uint8_t al) {
 // [0x004AA020] NMData::BehaviourData::vfunc_34 (148 bytes)
 namespace lift_004AA020 {
 // Known callee 0x00493E40: forwardVtableSlot194 (tail-jumps to a vtable slot, forwarding one stack argument)
-extern uintptr_t ext_00493E40(void* self, uintptr_t arg);
+extern uintptr_t ext_00493E40(void* self, uintptr_t arg); // forwardVtableSlot194
 // Known callee 0x00493E70: forwardVtable198_viaFirstField (dispatches to the first-field object's vtable slot +0x198)
-extern uintptr_t ext_00493E70(void* self);
+extern uintptr_t ext_00493E70(void* self); // forwardVtable198_viaFirstField
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (stores peer at this+0x04; if non-null, writes this into peer+0x08)
-extern void ext_00528B90(void* self, void* peer);
+extern void ext_00528B90(void* self, void* peer); // setPeerWithBackLink
 // Callee 0x005B5AF0 (sub_005B5AF0, 92B): one stack argument, returns a value
-extern uintptr_t ext_005B5AF0(uintptr_t arg);
+extern uintptr_t ext_005B5AF0(uintptr_t arg); // getStaticObject_00B435C8
 extern int mem_00B40640;
 
 // Virtual slot 3 of the embedded interface subobject at this+0x04.
@@ -336,7 +337,7 @@ uintptr_t fn_004AA020(void* self, void* obj) {
     void* ptrA = self ? static_cast<void*>(base + 0x0C) : nullptr;
 
     // Interface subobject at this+0x04: load its vptr and call slot 3 with this = &this->field_0x04.
-    void** vptr = lift_field<void**>(self, 0x04);
+    void** vptr = lift_field<void**>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_vtable_0x04);
     auto slot3 = reinterpret_cast<InterfaceSlot3Fn>(vptr[3]);
     uintptr_t g = static_cast<uint32_t>(mem_00B40640);
     uintptr_t r1 = slot3(base + 0x04, g, reinterpret_cast<uintptr_t>(ptrA), 0);
@@ -361,10 +362,10 @@ namespace lift_004ABDF0 {
 // @summary Dispatches on a 32-bit key to populate an output pair via BehaviourData-specific or base DesiredPoseEventData helpers, returning the output pointer.
 
 
-extern DWORD* ext_004ABAA0(DWORD* dst, DWORD value);
-extern DWORD* ext_004ABAC0(DWORD* dst, DWORD value);
-extern DWORD* __thiscall ext_004C3410(void* self, DWORD* out, DWORD key);
-extern void ext_00671F30(uint32_t* out);
+extern DWORD* ext_004ABAA0(DWORD* dst, DWORD value); // NMData::BehaviourData::StoreValueAndSingleton
+extern DWORD* ext_004ABAC0(DWORD* dst, DWORD value); // NMData::BehaviourData::StoreValueAndSingleton
+extern DWORD* __thiscall ext_004C3410(void* self, DWORD* out, DWORD key); // NMData::DesiredPoseEventData::vfunc_15
+extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 extern uint32_t mem_00A9F240;
 
 DWORD* __thiscall fn_004ABDF0(void* self, DWORD* out, DWORD key) {
@@ -405,23 +406,23 @@ namespace lift_004ACCD0 {
 // @field NMData::BehaviourData +0x30C std::string field_0x30c
 // @field NMData::BehaviourData +0x364 uint8_t field_0x364
 
-extern void ext_004EE620(void* self);
-extern uint32_t ext_004AD950(void* self, const void* name);
-extern uint32_t ext_004AD960(void* self, const void* name);
-extern uint32_t ext_004A9CE0(void* self);
-extern void* ext_004A9E00(void* self, void* out, uint32_t value);
-extern void ext_004AC8B0(void* self, void* elem);
-extern void ext_004ABA70(void* out, uint32_t owner, uint32_t first, uint32_t unused, uint32_t last, const void* value);
-extern uint32_t* ext_00410D10(void* self, uint32_t* out);
-extern uint32_t* ext_00489320(void* self, uint32_t* out);
-extern uint32_t ext_00401AC0(void* self);
-extern void* ext_0041CCC0(void* self, uint32_t index);
-extern int32_t ext_0041CD60(void* self);
-extern uint32_t ext_0040D9F0(void* self, const void* arg);
-extern uint8_t ext_0049AD40(const void* self, const void* other);
-extern uint32_t* ext_0050E360(void* self, uint32_t index);
-extern uint32_t ext_00593F20(void* self);
-extern int32_t ext_00594000(void);
+extern void ext_004EE620(void* self); // NMData::BehaviourData::call_refreshItems
+extern uint32_t ext_004AD950(void* self, const void* name); // SearchableMap<NM::thunk_Vector4
+extern uint32_t ext_004AD960(void* self, const void* name); // SearchableMap<NM::thisAdjustor_0x10_Vector4
+extern uint32_t ext_004A9CE0(void* self); // GetEntryCount
+extern void* ext_004A9E00(void* self, void* out, uint32_t value); // resolveDisplayName
+extern void ext_004AC8B0(void* self, void* elem); // NMData::BehaviourData::registerImportedEntry_004AC8B0
+extern void ext_004ABA70(void* out, uint32_t owner, uint32_t first, uint32_t unused, uint32_t last, const void* value); // FindStringInRangeToPair
+extern uint32_t* ext_00410D10(void* self, uint32_t* out); // Range::get
+extern uint32_t* ext_00489320(void* self, uint32_t* out); // Cursor::initFromSelf
+extern uint32_t ext_00401AC0(void* self); // getVectorSize28
+extern void* ext_0041CCC0(void* self, uint32_t index); // Vector28::at
+extern int32_t ext_0041CD60(void* self); // vfunc_9
+extern uint32_t ext_0040D9F0(void* self, const void* arg); // checkedIterDiff28
+extern uint8_t ext_0049AD40(const void* self, const void* other); // CompareSecondDword_0049AD40
+extern uint32_t* ext_0050E360(void* self, uint32_t index); // elementPtrChecked_0050E360
+extern uint32_t ext_00593F20(void* self); // getSubobject298
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
 extern int mem_008848F2;
 extern int mem_00924ECC;
 extern int mem_00924FB0;
@@ -429,7 +430,7 @@ extern int mem_00924FC4;
 extern int mem_00924FDC;
 extern int mem_00924FEC;
 extern int mem_00924FF4;
-extern int mem_00941EC0;
+extern int mem_00941EC0; // "_legacy"
 extern int mem_00ADF358;
 extern int mem_00ADF5C4;
 extern int mem_00B58DFC;
@@ -519,7 +520,7 @@ void fn_004ACCD0(void* self, uint32_t arg) {
             uint32_t base = static_cast<uint32_t>(ext_00594000());
             uint32_t* el = ext_0050E360(static_cast<uint8_t*>(as_ptr(base)) + 0x298,
                                         static_cast<uint32_t>(p304));
-            lift_field<void*>(self, 0x180) = as_ptr(*el);
+            lift_field<void*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr) = as_ptr(*el);
             uint32_t r = ext_004A9CE0(self);
             std::string tmp;
             void* ps = ext_004A9E00(self, &tmp, r);
@@ -527,7 +528,7 @@ void fn_004ACCD0(void* self, uint32_t arg) {
             return;
         }
         lift_field<int32_t>(self, 0x304) = 0;
-        lift_field<void*>(self, 0x180) = static_cast<uint8_t*>(self) + 0x188;
+        lift_field<void*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr) = static_cast<uint8_t*>(self) + 0x188;
     }
 
     // Branch C: range record at +0x2F4.
@@ -590,14 +591,14 @@ extern uint32_t mem_00A9F17C;
 extern uint32_t mem_00A9F480;
 extern void* mem_00924FF0;
 extern uint32_t mem_00A9F6D4;
-extern const char* mem_00941C04;
+extern const char* mem_00941C04; // "TargetSelection"
 
-extern void ext_005006E0(void* a1, void* a2, uint32_t a3, uint32_t a4, uint32_t a5);
-extern void* ext_00640110(void* self, uint32_t a1);
-extern void ext_00427550(void* self, const char* name);
-extern void ext_00640A50(void* node, int32_t val);
-extern void* ext_00640390(void* self, const char* name, uint32_t a2);
-extern void ext_004C1DE0(void* self, void* a1);
+extern void ext_005006E0(void* a1, void* a2, uint32_t a3, uint32_t a4, uint32_t a5); // dispatchToChildren_005006E0
+extern void* ext_00640110(void* self, uint32_t a1); // findOrCreateChild_00640110
+extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void ext_00640A50(void* node, int32_t val); // FormatAndAssignChildName
+extern void* ext_00640390(void* self, const char* name, uint32_t a2); // lookupOrCreateNamedEntry_00640390
+extern void ext_004C1DE0(void* self, void* a1); // NMData::TriggeredEventData::saveToXML
 
 void __thiscall fn_004AB9D0(void* self, void* xmlNode) {
     uint8_t* obj = static_cast<uint8_t*>(self);
@@ -654,7 +655,7 @@ void* __cdecl ext_00660A50(void);
 void* __thiscall ext_00660D10(void* self, void* arg);
 void __thiscall ext_00660D40(void* self);
 
-extern uintptr_t mem_00925134;
+extern uintptr_t mem_00925134; // "P{b"
 extern uintptr_t mem_00A8F2B8;
 extern uintptr_t mem_00924FE4;
 extern uintptr_t mem_00924FF4;
@@ -817,7 +818,7 @@ void __thiscall ext_00685AE0(void* self, const std::string* str);
 void __thiscall ext_00682E00(void* self, const std::string* str);
 void __thiscall ext_004EC300(void* self, std::string* str);
 
-extern const char mem_00941C04[];
+extern const char mem_00941C04[]; // "TargetSelection"
 extern uint8_t mem_00B53A34[];
 extern uint8_t mem_00B53B30[];
 extern uint8_t mem_00B53AB0[];
@@ -879,7 +880,7 @@ void __thiscall fn_004AD080(void* self, void* node) {
     uint32_t check_val = normalize_sentinel(
         ext_0063F530(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F17C)), 0, 1));
     if (!is_sentinel(check_val)) {
-        uint8_t* vec = lift_field<uint8_t*>(self, 0x180) + 0x11C;
+        uint8_t* vec = lift_field<uint8_t*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr) + 0x11C;
         uint32_t val2 = normalize_sentinel(
             ext_0063F530(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F17C)), 0, 1));
         ext_0049FE40(val2, vec, mem_00A9F3B0, 1);
@@ -910,11 +911,11 @@ void __thiscall fn_004AD080(void* self, void* node) {
         reinterpret_cast<str_dtor_t>(mem_00924FF4)(name_str);
     }
 
-    void** vtbl = lift_field<void**>(self, 0x0);
+    void** vtbl = lift_field<void**>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_vptr);
     using vfunc148_t = void(__thiscall*)(void*, void*);
     reinterpret_cast<vfunc148_t>(vtbl[0x148 / 4])(self, lift_field<void*>(self, 0x168));
 
-    ext_004EC300(lift_field<void*>(self, 0x180), &lift_field<std::string>(self, 0x328));
+    ext_004EC300(lift_field<void*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr), &lift_field<std::string>(self, 0x328));
 }
 } // namespace lift_004AD080
 
@@ -956,13 +957,13 @@ void* __cdecl ext_006A6E9E(void* src, int32_t vfdelta, void* src_type, void* dst
 void* __thiscall ext_005F9B90(void* self, void* arg);
 uint8_t __thiscall ext_00584C00(void* self);
 
-extern const char mem_00941EC8[];
+extern const char mem_00941EC8[]; // "HelperGraphic"
 extern void* mem_00A2E2F8;
 extern void* mem_00A36F20;
 extern uint8_t (__cdecl* mem_00924FC0)(void* str, const char* cstr);
 extern void (__thiscall* mem_00924FF4)(void* str);
-extern void (__cdecl* mem_00925134)(void);
-extern int32_t (__cdecl* mem_009251EC)(void* dst, size_t dst_size, const void* src, size_t count);
+extern void (__cdecl* mem_00925134)(void); // "P{b"
+extern int32_t (__cdecl* mem_009251EC)(void* dst, size_t dst_size, const void* src, size_t count); // "V|b"
 void __cdecl ext_00888C4D(void);
 
 void __thiscall fn_004AD340(void* self) {

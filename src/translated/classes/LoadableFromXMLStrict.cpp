@@ -23,22 +23,22 @@ extern int mem_00924FCC;
 extern int mem_00924ECC;
 extern int mem_00924ED0;
 
-extern void* ext_006632B0(const char* path, void* out_str);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* obj, const void* throw_info);
-extern void ext_006A3BB0(void* a, void* b, const void* c);
-extern void* ext_00697EE0();
-extern void* ext_00698060(void* self, void* a, void* b);
-extern void ext_00679C40(const void* msg);
-extern void ext_006978C0(void* self, const void* source, const void* filename);
-extern void* ext_00697A90(void* self, const void* parse_error, const void* filename, const void* source);
-extern void ext_00550F60(void* self, const void* src);
+extern void* ext_006632B0(const char* path, void* out_str); // readFileToString
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* obj, const void* throw_info); // thunk_MSVCR80__CxxThrowException
+extern void ext_006A3BB0(void* a, void* b, const void* c); // decryptLicenseString
+extern void* ext_00697EE0(); // initStaticObjectOnce
+extern void* ext_00698060(void* self, void* a, void* b); // ZlibInflateWrapper::inflateString
+extern void ext_00679C40(const void* msg); // logWriteString
+extern void ext_006978C0(void* self, const void* source, const void* filename); // formatParseError
+extern void* ext_00697A90(void* self, const void* parse_error, const void* filename, const void* source); // XMLParseException::XMLParseException
+extern void ext_00550F60(void* self, const void* src); // LoadableFromXMLStrict::call_ctor
 
 extern const uint8_t mem_00A9FB8C[];
-extern const char mem_00984A9C[];
-extern const char mem_0098C734[];
-extern const char mem_00984A20[];
-extern const char mem_0098C668[];
+extern const char mem_00984A9C[]; // "file too short"
+extern const char mem_0098C734[]; // "unknown file type"
+extern const char mem_00984A20[]; // "The file "
+extern const char mem_0098C668[]; // "endorphin is shutting down. Please ensure that you have a val..."
 extern const char mem_00B590E8[];
 extern const char mem_009D47A4[];
 

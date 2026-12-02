@@ -50,9 +50,9 @@ namespace lift_0041C3A0 {
 
 
 extern void (__thiscall* ext_006A6226)(void*);
-extern void* ext_00664840(void* out_str, float value);
+extern void* ext_00664840(void* out_str, float value); // formatFloatTrimmedString
 extern void (__thiscall* ext_006A5F50)(void*, const char* text);
-extern void* ext_00404F00(void* out_str, int32_t value);
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 extern const char* (__thiscall* mem_00924FF0)(void*);
 extern void (__thiscall* mem_00924FF4)(void*);
 
@@ -104,13 +104,13 @@ namespace lift_0041BFB0 {
 // @field GridPropertyPage +0x188 uint8_t field_0x188
 
 
-extern void ext_006A5F4A(void);
-extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
-extern void ext_006A5F50(void);
+extern void ext_006A5F4A(void); // thunk_MFC80_ord_3761
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value); // formatIntToString
+extern void ext_006A5F50(void); // thunk_MFC80_ord_6067
 
 extern uint32_t mem_009242FC;
 extern uint32_t mem_00924300;
-extern uint32_t mem_009251E4;
+extern uint32_t mem_009251E4; // "B|b"
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FF4;
 extern uint32_t mem_009242F4;
@@ -167,13 +167,13 @@ namespace lift_0041C190 {
 // @field GridPropertyPage +0x188 uint8_t field_0x188
 
 
-extern void ext_006A5F4A(void);
-extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
-extern void ext_006A5F50(void);
+extern void ext_006A5F4A(void); // thunk_MFC80_ord_3761
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value); // formatIntToString
+extern void ext_006A5F50(void); // thunk_MFC80_ord_6067
 
 extern uint32_t mem_009242FC;
 extern uint32_t mem_00924300;
-extern uint32_t mem_009251E4;
+extern uint32_t mem_009251E4; // "B|b"
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FF4;
 extern uint32_t mem_009242F4;

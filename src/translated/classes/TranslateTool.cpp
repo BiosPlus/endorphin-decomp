@@ -4,7 +4,7 @@
 // [0x00547110] TranslateTool::vfunc_31 (142 bytes)
 namespace lift_00547110 {
 // Early-out predicate (returns nonzero to skip the body).
-extern uint8_t ext_005434C0(void* self);
+extern uint8_t ext_005434C0(void* self); // checkOrDispatchSlot8
 
 // OpenGL imports (IAT slots).
 extern void (*mem_00925414)();              // glPushMatrix
@@ -199,9 +199,9 @@ uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, ui
 
 // [0x005472E0]
 namespace lift_005472E0 {
-extern void __thiscall ext_00552860(void* self, int32_t index);
-extern float* __thiscall ext_0047FFA0(const float* a, float* out, const float* b);
-extern void* __thiscall ext_0043B3E0(void* self, const void* src);
+extern void __thiscall ext_00552860(void* self, int32_t index); // SetIndexInRange
+extern float* __thiscall ext_0047FFA0(const float* a, float* out, const float* b); // Vector4Subtract_0047FFA0
+extern void* __thiscall ext_0043B3E0(void* self, const void* src); // CopyFloat4Assign
 
 // @name TranslateTool::vfunc_28
 // @class TranslateTool

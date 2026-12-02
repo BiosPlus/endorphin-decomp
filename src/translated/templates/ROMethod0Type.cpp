@@ -2,7 +2,7 @@
 #include "lift_compat.h"
 
 // Known callee 0x006720C0 (18B): invoked on self with a single zero argument.
-extern "C" void ext_006720C0(void* self, uint32_t flag);
+extern "C" void ext_006720C0(void* self, uint32_t flag); // call_call_initStaticObjectTable
 
 // [0x00486F00] ExprParser::ROMethod0Type<NM::Vector3, &public: void __thiscall NM::Vector3::normalize2(void)>::vfunc_0 (30 bytes)
 // @name ExprParser::ROMethod0Type::vfunc_0 (NM::Vector3::normalize2)

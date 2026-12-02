@@ -10,11 +10,11 @@ namespace lift_004435D0 {
 // @field MultiTrackView::MultiTrackViewStates::SelectOrMoveState +0x08 void* delegate_0x8
 
 
-extern void ext_0043CD80(void* self);
-extern void __stdcall ext_0043F490(void* arg);
-extern void __stdcall ext_0043F460(void* arg);
-extern uintptr_t ext_0043C9B0(void* self, void* arg);
-extern void ext_0041C880(void* self, int arg);
+extern void ext_0043CD80(void* self); // KillOwnerTimer
+extern void __stdcall ext_0043F490(void* arg); // toggleDragSelectObject
+extern void __stdcall ext_0043F460(void* arg); // MultiTrackView::MultiTrackViewStates::DragSelectState::selectSingleObject
+extern uintptr_t ext_0043C9B0(void* self, void* arg); // forwardVirtual150WithSubobject80
+extern void ext_0041C880(void* self, int arg); // StateManager::setStateByIndex
 
 using InvalidateRect_t = int(__stdcall*)(void* hWnd, const void* lpRect, int bErase);
 extern uintptr_t mem_00925688;
@@ -50,7 +50,7 @@ uint8_t fn_004435D0(void* self, uintptr_t arg0, uintptr_t /*arg1*/, uintptr_t /*
 
 // [0x00442BF0]
 namespace lift_00442BF0 {
-extern void __thiscall ext_0043CD60(void* self, uint32_t nIDEvent);
+extern void __thiscall ext_0043CD60(void* self, uint32_t nIDEvent); // Window::StartRedrawTimer
 
 // @name MultiTrackView::MultiTrackViewStates::SelectOrMoveState::vfunc_1
 // @class MultiTrackView::MultiTrackViewStates::SelectOrMoveState
@@ -65,8 +65,8 @@ void __thiscall fn_00442BF0(void* self) {
 
 // [0x00442C10]
 namespace lift_00442C10 {
-extern uint32_t __thiscall ext_0043CEF0(void* self);
-extern uint8_t __thiscall ext_0041C880(void* self, uint32_t index);
+extern uint32_t __thiscall ext_0043CEF0(void* self); // MultiTrackView::MultiTrackViewStates::SelectOrMoveState::isCursorOverThis
+extern uint8_t __thiscall ext_0041C880(void* self, uint32_t index); // StateManager::setStateByIndex
 extern uint32_t mem_00925688;
 
 // @name MultiTrackView::MultiTrackViewStates::SelectOrMoveState::vfunc_20

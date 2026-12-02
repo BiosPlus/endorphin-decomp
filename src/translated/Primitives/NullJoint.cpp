@@ -3,9 +3,9 @@
 
 // [0x0053DD90]
 namespace lift_0053DD90 {
-extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
-extern float ext_005B11E0(void* self, uint32_t arg1);
-extern void ext_00538550(void* self, float value, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
+extern float ext_005B11E0(void* self, uint32_t arg1); // ReadFloatArrayElement
+extern void ext_00538550(void* self, float value, uint32_t arg2, uint32_t arg3, uint32_t arg4); // SetFloatAndFlagBytes
 extern uint32_t mem_00993838;
 
 namespace {

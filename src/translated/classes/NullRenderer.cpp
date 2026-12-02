@@ -3,7 +3,7 @@
 
 // [0x0053F570] NullRenderer::vfunc_118 (90 bytes)
 namespace lift_0053F570 {
-extern void ext_0065C5F0(void* thisptr);
+extern void ext_0065C5F0(void* thisptr); // initCriticalSection
 extern void ext_006A6C87(const void* arg);
 extern int mem_00AF0BA0;
 extern int mem_00AF0B9C;
@@ -25,11 +25,11 @@ void* fn_0053F570(void* self) {
 // [0x0052EE20] NullRenderer::vfunc_102 (139 bytes)
 namespace lift_0052EE20 {
 // Known callee 0x00537A30: Unknown::ctor_00537A30 (Constructor: runs base init, writes vtable, clears +0x14, constructs embedded subobject at +0x18, and stores self at +0x10.)
-extern void __thiscall ext_00537A30(void* self);
+extern void __thiscall ext_00537A30(void* self); // NullRenderer::ctor_00537A30
 // Known callee 0x00537B10: Unknown::ctor_00537B10 (Base-initializes self, stores vtable and owner link, constructs embedded subobject at +0x18, and registers self as back-reference on the owner.)
-extern void* __thiscall ext_00537B10(void* self, void* owner);
+extern void* __thiscall ext_00537B10(void* self, void* owner); // NullRenderer::ctor_00537B10
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 — allocator, called cdecl with size in bytes.)
-extern void* __cdecl ext_006A5C62(size_t size);
+extern void* __cdecl ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 
 // @name NullRenderer::createInstance
 // @class NullRenderer

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CFontStyleListBox.cpp
 #include "lift_compat.h"
+#include "CFontStyleListBox.h"
 
 // [0x006B9670]
 namespace lift_006B9670 {
@@ -37,22 +38,22 @@ void __thiscall fn_006B9670(void* self, void* lpDrawItemStruct) {
         return;
     }
 
-    uint32_t itemData = ((uint32_t(__stdcall*)(void*, uint32_t, int32_t, uint32_t))mem_00925694)(
-        lift_field<void*>(self, 0x20), 0x199, itemID, 0);
+    uint32_t itemData = reinterpret_cast<uint32_t(__stdcall*)(void*, uint32_t, int32_t, uint32_t)>(static_cast<uintptr_t>(mem_00925694))(
+        lift_field<void*>(self, lifted_layout::CFontStyleListBox_Fields::kOffset_m_hWnd), 0x199, itemID, 0);
 
     void* hDC = lift_field<void*>(lpDrawItemStruct, 0x18);
     void* dc = ext_006A6004(hDC);
 
-    ((int32_t(__stdcall*)(void*, void*, int32_t, void*))mem_00924080)(
+    reinterpret_cast<int32_t(__stdcall*)(void*, void*, int32_t, void*)>(static_cast<uintptr_t>(mem_00924080))(
         lift_field<void*>(lpDrawItemStruct, 0x18), &mem_0092F1B4, 1, static_cast<uint8_t*>(self) + 0x54);
 
     uint32_t rc[4];
-    ((int32_t(__stdcall*)(void*, void*))mem_00925670)(rc, static_cast<uint8_t*>(lpDrawItemStruct) + 0x1c);
+    reinterpret_cast<int32_t(__stdcall*)(void*, void*)>(static_cast<uintptr_t>(mem_00925670))(rc, static_cast<uint8_t*>(lpDrawItemStruct) + 0x1c);
 
     ext_006A6010(dc, 1);
 
     typedef uint32_t(__stdcall* GetSysColorFn)(int32_t);
-    GetSysColorFn getSysColor = (GetSysColorFn)mem_00925680;
+    GetSysColorFn getSysColor = reinterpret_cast<GetSysColorFn>(static_cast<uintptr_t>(mem_00925680));
     void** dcVtbl = *(void***)dc;
 
     if ((lift_field<uint8_t>(lpDrawItemStruct, 0x10) & 1) != 0) {
@@ -68,23 +69,23 @@ void __thiscall fn_006B9670(void* self, void* lpDrawItemStruct) {
     }
 
     uint32_t str[1];
-    ((void(__thiscall*)(void*))mem_009242FC)(str);
+    reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_009242FC))(str);
 
     uint32_t font[2] = {(uint32_t)(uintptr_t)&mem_0092A5D4, 0};
     ext_006A60E8(self, itemID, str);
 
     if (itemData == 0) {
-        void* p1 = ((void*(__thiscall*)(void*, void*, uint32_t))mem_0092431C)(str, rc, 0x24);
-        void* p2 = ((void*(__thiscall*)(void*, void*))mem_00924300)(str, p1);
+        void* p1 = reinterpret_cast<void*(__thiscall*)(void*, void*, uint32_t)>(static_cast<uintptr_t>(mem_0092431C))(str, rc, 0x24);
+        void* p2 = reinterpret_cast<void*(__thiscall*)(void*, void*)>(static_cast<uintptr_t>(mem_00924300))(str, p1);
         ((void(__thiscall*)(void*, void*))(*(void***)dc)[0x70 / 4])(dc, p2);
     } else {
-        void* hFont = ((void*(__stdcall*)(void*, uint32_t, uint32_t, uint32_t))mem_00925694)(
-            lift_field<void*>(self, 0x20), 0x31, 0, 0);
+        void* hFont = reinterpret_cast<void*(__stdcall*)(void*, uint32_t, uint32_t, uint32_t)>(static_cast<uintptr_t>(mem_00925694))(
+            lift_field<void*>(self, lifted_layout::CFontStyleListBox_Fields::kOffset_m_hWnd), 0x31, 0, 0);
         void* cfont = ext_006A5C68(hFont);
         void* hGdiObj = lift_field<void*>(cfont, 0x4);
 
         typedef int32_t(__stdcall* GetObjectAFn)(void*, int32_t, void*);
-        GetObjectAFn getObjectA = (GetObjectAFn)mem_00924094;
+        GetObjectAFn getObjectA = reinterpret_cast<GetObjectAFn>(static_cast<uintptr_t>(mem_00924094));
         uint8_t lf[0x3c];
         getObjectA(hGdiObj, 0x3c, lf);
 
@@ -95,11 +96,11 @@ void __thiscall fn_006B9670(void* self, void* lpDrawItemStruct) {
         }
 
         typedef int32_t(__stdcall* SetViewportOrgExFn)(void*, uint32_t, uint32_t, void*);
-        SetViewportOrgExFn setViewportOrgEx = (SetViewportOrgExFn)mem_0092409C;
+        SetViewportOrgExFn setViewportOrgEx = reinterpret_cast<SetViewportOrgExFn>(static_cast<uintptr_t>(mem_0092409C));
         uint32_t pt[2];
         setViewportOrgEx(lift_field<void*>(dc, 0x4), 0, 0, pt);
 
-        void* newFont = ((void*(__stdcall*)(void*))mem_009240D4)(lf);
+        void* newFont = reinterpret_cast<void*(__stdcall*)(void*)>(static_cast<uintptr_t>(mem_009240D4))(lf);
         ext_006A5FFE(font, newFont);
         setViewportOrgEx(lift_field<void*>(dc, 0x4), pt[0], pt[1], nullptr);
 
@@ -107,14 +108,14 @@ void __thiscall fn_006B9670(void* self, void* lpDrawItemStruct) {
         getObjectA((void*)(uintptr_t)font[1], 0x3c, lf2);
 
         void* oldFont = ((void*(__thiscall*)(void*, void*))(*(void***)dc)[0x30 / 4])(dc, font);
-        void* p1 = ((void*(__thiscall*)(void*, void*, uint32_t))mem_0092431C)(str, rc, 0x24);
-        void* p2 = ((void*(__thiscall*)(void*, void*))mem_00924300)(str, p1);
+        void* p1 = reinterpret_cast<void*(__thiscall*)(void*, void*, uint32_t)>(static_cast<uintptr_t>(mem_0092431C))(str, rc, 0x24);
+        void* p2 = reinterpret_cast<void*(__thiscall*)(void*, void*)>(static_cast<uintptr_t>(mem_00924300))(str, p1);
         ((void(__thiscall*)(void*, void*))(*(void***)dc)[0x70 / 4])(dc, p2);
         ((void(__thiscall*)(void*, void*))(*(void***)dc)[0x30 / 4])(dc, oldFont);
     }
 
     font[0] = (uint32_t)(uintptr_t)&mem_0092A23C;
     ext_006A5FF2(font);
-    ((void(__thiscall*)(void*))mem_009242F4)(str);
+    reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_009242F4))(str);
 }
 } // namespace lift_006B9670

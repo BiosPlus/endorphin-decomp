@@ -6,13 +6,13 @@
 // [0x0060C490] NMData::EffectorWithModesData::vfunc_19 (48 bytes)
 namespace lift_0060C490 {
 // Known callee 0x0060BDF0: NMData::EffectorData::vfunc_19 (Runs the base-class vfunc_19, clears the dword at +0x44, then tail-calls the sub-object initializer at this+0x48.)
-extern void ext_0060BDF0(void* self);
+extern void ext_0060BDF0(void* self); // NMData::EffectorData::vfunc_19
 // IAT slot for MSVCP80 std::string::operator=(const char*); the portable std::string assignment below replaces the indirect call.
 extern void* mem_00924FD4;
 // .rdata string literal pushed as the std::string assignment source (0x009719C4).
-extern const char mem_009719C4[];
+extern const char mem_009719C4[]; // "Flat"
 // .rdata float constant 10.0f (u32 0x41200000).
-extern const float mem_009518E0;
+extern const float mem_009518E0; // 10f
 
 // @name NMData::EffectorWithModesData::vfunc_19
 // @class NMData::EffectorWithModesData
@@ -33,16 +33,16 @@ void fn_0060C490(void* self) {
 
 // [0x0060C3D0] NMData::EffectorWithModesData::vfunc_20 (157 bytes)
 namespace lift_0060C3D0 {
-extern const char mem_00972290[];
-extern const char mem_0093BF0C[];
+extern const char mem_00972290[]; // "EffectorWithModesData("
+extern const char mem_0093BF0C[]; // ")"
 
 // @name NMData::EffectorWithModesData::vfunc_20
 // @class NMData::EffectorWithModesData
 // @summary Auto-lifted identical-shape clone of 0x00626850 (NMData::EffectorSkeletalData::vfunc_20).
 // @field NMData::EffectorWithModesData +0x4 std::string field_0x04
 // .rdata string literals (contents not recovered).
-extern const char mem_00972290[];
-extern const char mem_0093BF0C[];
+extern const char mem_00972290[]; // "EffectorWithModesData("
+extern const char mem_0093BF0C[]; // ")"
 // IAT slots for the MSVCP80 string ctor/operator+/dtor the original called through.
 // Replaced by std::string operations; referenced only as metadata for the differential check.
 extern int mem_00924FD0;
@@ -68,15 +68,15 @@ std::string* fn_0060C3D0(void* self, std::string* ret, void* unused) {
 // [0x0060DC00] NMData::EffectorWithModesData::vfunc_15 (184 bytes)
 namespace lift_0060DC00 {
 // Known callee 0x00608350: Unknown::ctor_00608350 (runs base ctor, sets vtable, builds members; returns this).
-extern void* ext_00608350(void* self);
+extern void* ext_00608350(void* self); // NMData::EffectorWithModesData::ctor_00608350
 // Known callee 0x0060CDE0: NMData::EffectorData::vfunc_15 (fills and returns a 0x60-byte object stored at this+0x40).
-extern void* ext_0060CDE0(void* self, void* arg1, uint32_t arg2, void* arg3);
+extern void* ext_0060CDE0(void* self, void* arg1, uint32_t arg2, void* arg3); // NMData::EffectorData::vfunc_15
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new).
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Unlifted callees (thiscall-style: ecx = self, remaining args on the stack).
-extern void ext_0063D5D0(void* self, int32_t value);
-extern void ext_0063D460(void* self, void* str);
-extern void ext_0063D480(void* self, float value);
+extern void ext_0063D5D0(void* self, int32_t value); // EnvelopeBuffer::resize
+extern void ext_0063D460(void* self, void* str); // NMData::EffectorWithModesData::call_fillShape
+extern void ext_0063D480(void* self, float value); // NMData::EffectorWithModesData::call_fillShape
 
 // @name NMData::EffectorWithModesData::vfunc_15
 // @class NMData::EffectorWithModesData
@@ -107,15 +107,15 @@ void* fn_0060DC00(void* self, void* arg1, uint32_t arg2, uint32_t /*arg3: stack 
 // [0x0060C9C0] NMData::EffectorWithModesData::vfunc_13 (328 bytes)
 namespace lift_0060C9C0 {
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void ext_004275E0(void* dst, void* obj);
+extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x0046C0A0: parseFloatFromString (Calls ext_004275C0 to get a std::string, converts it with atof, and stores the float result.)
-extern void ext_0046C0A0(void* dst, uint32_t* key);
+extern void ext_0046C0A0(void* dst, uint32_t* key); // parseFloatFromString
 // Known callee 0x0053F5F0: parseIntFromStringProp (Calls ext_004275C0 to get a string, converts it with atoi, and stores the integer at *out.)
-extern void ext_0053F5F0(void* dst, uint32_t* key);
+extern void ext_0053F5F0(void* dst, uint32_t* key); // parseIntFromStringProp
 // Known callee 0x0060C640: NMData::EffectorData::vfunc_13 (Initializes base data from arg1, then reads float/int/bool attributes (names from mem_ globals) into this+0x44..+0x58.)
-extern void ext_0060C640(void* self, void* arg1);
+extern void ext_0060C640(void* self, void* arg1); // NMData::EffectorData::vfunc_13
 // Callee 0x0063F530 (thiscall-style, callee cleans 3 stack args; returns a status/value compared against sentinels).
-extern uint32_t ext_0063F530(void* self, uint32_t key, int zero, int one);
+extern uint32_t ext_0063F530(void* self, uint32_t key, int zero, int one); // findNamedEntryValue_0063F530
 extern uint32_t mem_00A9F0BC;
 extern uint32_t mem_00A9F408;
 extern uint32_t mem_00A9F40C;
@@ -164,19 +164,19 @@ void fn_0060C9C0(void* self, void* arg1) {
 // [0x0060CF00] NMData::EffectorWithModesData::vfunc_22 (184 bytes)
 namespace lift_0060CF00 {
 // __thiscall helpers: self = ecx, remaining args pushed (callee pops).
-extern void ext_0060C820(void* self, void* a1, void* a2, void* a3);
-extern void ext_0060C070(void* self, void* p0, void* p1, const char* name);
+extern void ext_0060C820(void* self, void* a1, void* a2, void* a3); // NMData::EffectorLinearData::validateEqual
+extern void ext_0060C070(void* self, void* p0, void* p1, const char* name); // assertIntsEqualOrThrow
 // Known callee 0x00486CB0: ThrowIfFirstGreater (If arg1 > arg2 (std::string comparison), builds a temporary std::string from arg3 and throws an exception object constructed from (arg1, arg2, temp). Otherwise returns without effect.)
-extern void ext_00486CB0(void* self, const void* arg1, const void* arg2, const char* arg3);
-extern void ext_00487A30(void* self, float p0, float p1, const char* name);
+extern void ext_00486CB0(void* self, const void* arg1, const void* arg2, const char* arg3); // ThrowIfFirstGreater
+extern void ext_00487A30(void* self, float p0, float p1, const char* name); // checkRangeOrThrow
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (cdecl, 5 args).
-extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, void* srcType, void* targetType, int isReference);
+extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, void* srcType, void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 extern int mem_00A94EF0;
 extern int mem_00A93790;
-extern int mem_00972380;
-extern int mem_009723BC;
-extern int mem_009723A0;
-extern int mem_00972390;
+extern int mem_00972380; // "m_memorySpan"
+extern int mem_009723BC; // "m_windowFunctionName"
+extern int mem_009723A0; // "m_maxAccumulatedParameter"
+extern int mem_00972390; // "m_windowGain"
 
 // @name NMData::EffectorWithModesData::vfunc_22
 // @class NMData::EffectorWithModesData

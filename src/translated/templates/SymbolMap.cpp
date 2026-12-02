@@ -12,7 +12,7 @@ namespace lift_005A62B0 {
 extern void ext_00479C80(void* self, void* a1, uint32_t a2, void* a3, uint32_t a4,
                          void* a5, void* a6, void* a7);
 // MSVCR80!_invalid_parameter_noinfo (IAT slot)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 void fn_005A62B0(void* self, void* arg) {
     void* esi = lift_field<void*>(self, 0x04);         // this->+0x04
@@ -37,9 +37,9 @@ namespace lift_005A2720 {
 // @field SymbolMap +0x04 void* m_map
 
 
-extern void* ext_005DF5C0(void* self, const void* key);
+extern void* ext_005DF5C0(void* self, const void* key); // TreeMap::findValue
 extern uint32_t mem_00924FE0;
-extern const char mem_00925134[];
+extern const char mem_00925134[]; // "P{b"
 
 void* fn_005A2720(void* self, const void* key) {
     (void)mem_00924FE0;

@@ -2,34 +2,34 @@
 #include "lift_compat.h"
 #include <cstdint>
 
-extern "C" void __fastcall ext_006F24E0(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
-extern "C" void __fastcall ext_006F7280(void* self);
-extern "C" void __fastcall ext_006B9D70(void* self);
+extern "C" void __fastcall ext_006F24E0(void* self); // Node::~Node_006F24E0
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern "C" void __fastcall ext_006F7280(void* self); // destroy_006F7280
+extern "C" void __fastcall ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
 extern "C" int32_t mem_00B5E240;
 extern "C" int32_t mem_00B5E250;
 extern "C" int mem_00B5E248;
-extern "C" void __fastcall ext_006F96B0(void* self);
-extern "C" void __fastcall ext_006F9830(void* self);
-extern "C" void __fastcall ext_006F9AA0(void* self);
+extern "C" void __fastcall ext_006F96B0(void* self); // destroyMemberSubobjectsAndBase
+extern "C" void __fastcall ext_006F9830(void* self); // destructor_006F9830
+extern "C" void __fastcall ext_006F9AA0(void* self); // destroyNodeWithMember
 extern "C" int32_t mem_00B5E400;
 extern "C" int32_t mem_00B5E3F8;
 extern "C" int mem_00B5E3F0;
-extern "C" void __fastcall ext_006FA230(void* self);
+extern "C" void __fastcall ext_006FA230(void* self); // Node::destroy_006FA230
 extern "C" int32_t mem_00B608B0;
 extern "C" int32_t mem_00B608D0;
 extern "C" int mem_00B608C8;
 extern "C" int32_t mem_00AAB8E8;
-extern "C" void __fastcall ext_006FC670(void* self);
+extern "C" void __fastcall ext_006FC670(void* self); // destructor
 extern "C" int mem_00995104;
 extern "C" int32_t mem_00B608B4;
 extern "C" int32_t mem_00B608C0;
 extern "C" int mem_00B608B8;
-extern "C" void __fastcall ext_006FC820(void* self);
+extern "C" void __fastcall ext_006FC820(void* self); // destructor
 extern "C" int mem_00995180;
-extern "C" void __fastcall ext_006FC830(void* self);
+extern "C" void __fastcall ext_006FC830(void* self); // ObjectBase::releaseSlotChildren_006FC830
 
-extern "C" void __fastcall ext_006FC830(void* self);
+extern "C" void __fastcall ext_006FC830(void* self); // ObjectBase::releaseSlotChildren_006FC830
 // @name Node::scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_006F24E0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006F24C0(void* self, int edx_unused, unsigned int flags) {
@@ -2605,7 +2605,7 @@ namespace lift_006F8AC0 {
 // @summary Zeroes the first dword of this and tail-calls fn_006B9960 on this + 4.
 // @field Unknown +0x00 uint32_t field_0x00
 
-extern void* ext_006B9960(void* ecx);
+extern void* ext_006B9960(void* ecx); // FbxImporter::InitAndReturnSelf
 
 void* fn_006F8AC0(void* ecx) {
     *static_cast<uint32_t*>(ecx) = 0;

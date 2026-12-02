@@ -7,41 +7,41 @@ extern "C" int mem_00935E44;
 extern "C" int mem_00935E98;
 extern "C" int mem_00936C08;
 extern "C" int mem_0093652C;
-extern "C" void __fastcall ext_00455EB0(void* self);
+extern "C" void __fastcall ext_00455EB0(void* self); // destroyObjectWithTwoVtables
 
-extern "C" void __fastcall ext_00455EB0(void* self);
+extern "C" void __fastcall ext_00455EB0(void* self); // destroyObjectWithTwoVtables
 // @name thunk_MFC80_ord_3641
 // @summary Returns the address of the read-only constant mem_00935E44 (initialised to 0x006A5FCE).
 extern "C" const int* fn_004543E0() {
     return &mem_00935E44;
 }
-extern "C" int mem_00936CA0;
+extern "C" int mem_00936CA0; // "`KE"
 extern "C" int mem_00936F50;
 extern "C" int mem_0093712C;
-extern "C" void __fastcall ext_00454BA0(void* self);
+extern "C" void __fastcall ext_00454BA0(void* self); // CSizingControlBarG::~CSizingControlBarG
 
-extern "C" void __fastcall ext_00454BA0(void* self);
+extern "C" void __fastcall ext_00454BA0(void* self); // CSizingControlBarG::~CSizingControlBarG
 // @name GetConstantAddress_00935E98
 // @summary Returns the address of the constant global mem_00935E98 (0x00935E98) in eax.
 extern "C" void* fn_00454510() {
     return &mem_00935E98;
 }
 extern "C" int mem_00937394;
-extern "C" void __fastcall ext_004584B0(void* self);
-extern "C" int mem_009375C8;
+extern "C" void __fastcall ext_004584B0(void* self); // PoseTool::vfunc_28
+extern "C" int mem_009375C8; // "$aj"
 extern "C" int mem_00937924;
-extern "C" void __fastcall ext_0043BBD0(void* self);
+extern "C" void __fastcall ext_0043BBD0(void* self); // MultiTrackView::MarkerTrack::~MarkerTrack
 
-extern "C" void __fastcall ext_0043BBD0(void* self);
+extern "C" void __fastcall ext_0043BBD0(void* self); // MultiTrackView::MarkerTrack::~MarkerTrack
 // @name thunk_MFC80_ord_3641
 // @summary Returns the address of the read-only constant mem_00936C08 (initialised to 0x006A5FCE).
 extern "C" const int* fn_00455BD0() {
     return &mem_00936C08;
 }
 extern "C" int mem_00937934;
-extern "C" void __fastcall ext_004406C0(void* self);
+extern "C" void __fastcall ext_004406C0(void* self); // call_vfunc_3
 
-extern "C" void __fastcall ext_004406C0(void* self);
+extern "C" void __fastcall ext_004406C0(void* self); // call_vfunc_3
 // @name CSizingControlBarG::~CSizingControlBarG
 // @summary Destructor tail-call: restores vtable mem_0093652C and tail-calls base destructor sub_00455EB0.
 extern "C" void __fastcall fn_00454BA0(void* self) {
@@ -49,11 +49,11 @@ extern "C" void __fastcall fn_00454BA0(void* self) {
     ext_00455EB0(self);
 }
 extern "C" int mem_0093794C;
-extern "C" int mem_00937BEC;
+extern "C" int mem_00937BEC; // ",bj"
 extern "C" int mem_00937D4C;
-extern "C" void __fastcall ext_006A681A(void* self);
+extern "C" void __fastcall ext_006A681A(void* self); // thunk_MFC80_ord_754
 
-extern "C" void __fastcall ext_006A681A(void* self);
+extern "C" void __fastcall ext_006A681A(void* self); // thunk_MFC80_ord_754
 // @name vcallSlot_0x164
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x164.
 extern "C" void __fastcall fn_00455450(void* self) {
@@ -62,10 +62,10 @@ extern "C" void __fastcall fn_00455450(void* self) {
     VFunc target = lift_field<VFunc>(vtable, 0x164);
     target(self);
 }
-extern "C" int mem_00937E88;
+extern "C" int mem_00937E88; // "8hj"
 extern "C" int mem_00937FC8;
-extern "C" void __fastcall ext_0045E700(void* self);
-extern "C" void __fastcall ext_0045E690(void* self);
+extern "C" void __fastcall ext_0045E700(void* self); // FindOrDefault
+extern "C" void __fastcall ext_0045E690(void* self); // MultiTrackView::TriggeredEventView::LookupOrDefault
 
 // [0x00455BE0] sub_00455BE0 (6 bytes)
 // @name getGlobalPtr_00936CA0
@@ -187,7 +187,7 @@ extern "C" void __fastcall fn_0045E930(void* self) {
 
 // [0x00455BB0] sub_00455BB0 (22 bytes)
 namespace lift_00455BB0 {
-extern void ext_00455B50();
+extern void ext_00455B50(); // refreshAndSetOwnerFlagString
 
 // @name vfunc_106
 // @summary Auto-lifted identical-shape clone of 0x004554C0 (MultiTrackView::Frame::vfunc_106).
@@ -242,7 +242,7 @@ BOOL fn_004586C0(void* self, UINT_PTR timerId) {
 // [0x00458FE0] sub_00458FE0 (18 bytes)
 namespace lift_00458FE0 {
 // Known callee 0x00458E10: SendMessageToFieldWindow (Sends the global message id to the window handle stored in self+0x1c, passing self as lParam and 0 as wParam; returns the LRESULT.)
-extern int32_t __fastcall ext_00458E10(void* self);
+extern int32_t __fastcall ext_00458E10(void* self); // sendMessageToWindow
 extern int mem_0093785C;
 
 // @name CSubclassWnd::SetVtableAndSendIfWindow

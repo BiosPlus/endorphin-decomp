@@ -12,7 +12,7 @@ namespace lift_0047B120 {
 extern void ext_00479C80(void* self, void* a1, uint32_t a2, void* a3, uint32_t a4,
                          void* a5, void* a6, void* a7);
 // MSVCR80!_invalid_parameter_noinfo (IAT slot)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 void fn_0047B120(void* self, void* arg) {
     void* inner = lift_field<void*>(self, 0x04);            // this->+0x04 (ecx)

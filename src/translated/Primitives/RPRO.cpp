@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Primitives/RPRO.cpp
 #include "lift_compat.h"
+#include "Primitives_RPRO.h"
 
 extern "C" void ext_glPushAttrib(GLbitfield mask);
 extern "C" void ext_glLineWidth(GLfloat width);
@@ -62,8 +63,8 @@ namespace lift_0053C0C0 {
 // Callees (declared with the argument list they receive; thiscall receiver passed explicitly):
 //   ext_00538550: sub_00538550 (24B), called on this+0xEC and this+0x108 with (float, int32, int32)
 //   ext_00538D10: sub_00538D10 (41B), called on this+0xC4 with (float, float, float, int32)
-extern void ext_00538550(void* self, float v, int32_t a, int32_t b);
-extern void ext_00538D10(void* self, float v, float b, float a, int32_t c);
+extern void ext_00538550(void* self, float v, int32_t a, int32_t b); // SetFloatAndFlagBytes
+extern void ext_00538D10(void* self, float v, float b, float a, int32_t c); // SetFloatsFields18_1C_20_And24
 
 // Constants: mem_0092A280 = 0.01 (double multiplier), mem_0093F790 = 0.02 (double multiplier)
 static constexpr double kScale01 = 0.009999999776482582;
@@ -95,14 +96,14 @@ void fn_0053C0C0(void* self, const float* arg) {
 
 // [0x0053DFD0]
 namespace lift_0053DFD0 {
-extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
-extern float ext_005B11E0(void* self, uint32_t arg1);
-extern void ext_00538550(void* self, float arg1, uint32_t arg2, uint32_t arg3);
-extern void ext_00538D10(void* self, float arg1, float arg2, float arg3, uint32_t arg4);
+extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
+extern float ext_005B11E0(void* self, uint32_t arg1); // ReadFloatArrayElement
+extern void ext_00538550(void* self, float arg1, uint32_t arg2, uint32_t arg3); // SetFloatAndFlagBytes
+extern void ext_00538D10(void* self, float arg1, float arg2, float arg3, uint32_t arg4); // SetFloatsFields18_1C_20_And24
 
-extern float mem_00993838;
-extern double mem_0092A280;
-extern double mem_0093F790;
+extern float mem_00993838; // 0f
+extern double mem_0092A280; // 0.009999999776
+extern double mem_0093F790; // 0.01999999955
 
 // @name Primitives::RPRO::vfunc_25
 // @class Primitives::RPRO
@@ -184,10 +185,10 @@ void fn_0053C1A0(void* self) {
         &lift_field<GLfloat>(self, 0x44));                              // glMultMatrixf(self+0x44)
 
     // Call vtable slot 0x58 of sub_object (thiscall: this = &self->sub_object, arg = 1).
-    void* sub_object = lift_field<void*>(self, 0x108);
+    void* sub_object = lift_field<void*>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_sub_object);
     void* vtbl       = lift_field<void*>(sub_object, 0);
     auto  slot       = lift_field<PFN_SubDraw>(vtbl, 0x58);
-    slot(&lift_field<void*>(self, 0x108), 1);
+    slot(&lift_field<void*>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_sub_object), 1);
 
     reinterpret_cast<PFN_NoArg>(mem_00925404)();                       // glPopMatrix
     reinterpret_cast<PFN_NoArg>(mem_0092552C)();                       // glPopAttrib

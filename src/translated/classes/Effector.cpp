@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/Effector.cpp
 #include "lift_compat.h"
+#include "Effector.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -200,7 +201,7 @@ namespace lift_006032F0 {
 // @field Effector +0x54 float field_0x54
 
 
-extern uint32_t __thiscall ext_005DFAD0(void* self, uint32_t key, const void* name);
+extern uint32_t __thiscall ext_005DFAD0(void* self, uint32_t key, const void* name); // NestedTreeMap::lowerBoundValue
 
 void __thiscall fn_006032F0(void* self, uint32_t key) {
     uint32_t lookupKey = lift_field<uint32_t>(self, 0x08);
@@ -215,18 +216,18 @@ void __thiscall fn_006032F0(void* self, uint32_t key) {
 
     using FloatGetter = float(__thiscall*)(void*);
     lift_field<float>(self, 0x54) = reinterpret_cast<FloatGetter>(vtable[2])(obj);
-    lift_field<float>(self, 0x4C) = reinterpret_cast<FloatGetter>(vtable[0])(obj);
-    lift_field<float>(self, 0x50) = reinterpret_cast<FloatGetter>(vtable[1])(obj);
+    lift_field<float>(self, lifted_layout::Effector_Fields::kOffset_gradient) = reinterpret_cast<FloatGetter>(vtable[0])(obj);
+    lift_field<float>(self, lifted_layout::Effector_Fields::kOffset_gradientCap) = reinterpret_cast<FloatGetter>(vtable[1])(obj);
 }
 } // namespace lift_006032F0
 
 // [0x00603830]
 namespace lift_00603830 {
-extern void __thiscall ext_0067DAD0(void* self, float* mat);
-extern void __thiscall ext_00694B60(void* self, int index, float* outVec);
+extern void __thiscall ext_0067DAD0(void* self, float* mat); // extractMat3FromMat4
+extern void __thiscall ext_00694B60(void* self, int index, float* outVec); // EulerAnglesFromHMatrixReordered
 
-extern const double mem_0092C528;
-extern const double mem_0092A270;
+extern const double mem_0092C528; // 0.001000000047
+extern const double mem_0092A270; // 1
 
 // @name Effector::vfunc_31
 // @class Effector

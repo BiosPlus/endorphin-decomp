@@ -3,8 +3,8 @@
 
 // [0x004EC7A0]
 namespace lift_004EC7A0 {
-extern void* ext_00494000(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
+extern void* ext_00494000(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // setDwordTriple
+extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
 
 // @name MetaBodyAndCollisionSelection::getSelectionTriples
 // @class MetaBodyAndCollisionSelection

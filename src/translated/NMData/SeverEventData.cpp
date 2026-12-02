@@ -1,17 +1,18 @@
 // Translated C++20 unit: src/translated/NMData/SeverEventData.cpp
 #include "lift_compat.h"
+#include "NMData_SeverEventData.h"
 #include <cstddef>
 #include <cstdint>
 #include <new>
 #include <string>
 
-extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
+extern "C" void* __thiscall ext_006404E0(void* self, void* arg); // createChild_006404E0
 extern "C" void* mem_00A9F274;
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_004C7FA0(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_004C7FA0(void* self, void* owner); // NMData::AnimationEventDataDerived::AnimationEventDataDerived
 
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_004C7FA0(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_004C7FA0(void* self, void* owner); // NMData::AnimationEventDataDerived::AnimationEventDataDerived
 // @class NMData::SeverEventData
 // @summary Auto-lifted identical-shape clone of 0x004DDED0 (NMData::AnimationEventData::vfunc_59).
 // @field NMData::SeverEventData +0x0 void** vptr
@@ -22,10 +23,10 @@ extern "C" void __thiscall fn_004C7190(void* self, void* a) {
     void** vt = *reinterpret_cast<void***>(self);
     reinterpret_cast<VFn>(vt[22])(self, r);
 }
-extern "C" void ext_00437AD0(void* self);
-extern "C" void ext_004C7F50(void* self, uint32_t arg1);
+extern "C" void ext_00437AD0(void* self); // BaseEventDispatcher::vfunc_3
+extern "C" void ext_004C7F50(void* self, uint32_t arg1); // resetAndAssignNodePtr
 
-extern "C" void ext_004C7F50(void* self, uint32_t arg1);
+extern "C" void ext_004C7F50(void* self, uint32_t arg1); // resetAndAssignNodePtr
 // @name NMData::SeverEventData::vfunc_84
 // @class NMData::SeverEventData
 // @summary Stdcall (ret 4, ECX = this): if the sever target at +0x19C is set, the enabled flag at +0x17C is true, and the argument matches the key at +0x15C, calls virtual slot 0 on the target.
@@ -80,9 +81,9 @@ namespace lift_004C2070 {
 // @summary Dispatches property/event query on SeverEventData; handles 0x8c/0x117 via sub_004C1BF0 and sub_0055DA20, otherwise delegates to vfunc_14 base.
 // @field NMData::SeverEventData +0x16c uint8_t field_0x16c
 
-extern void* __stdcall ext_004C1BF0(void* ptr);
-extern void __thiscall ext_0055DA20(void* self, void* arg1);
-extern void* __thiscall ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
+extern void* __stdcall ext_004C1BF0(void* ptr); // getStaticObject_00AE304C
+extern void __thiscall ext_0055DA20(void* self, void* arg1); // initDwordPair
+extern void* __thiscall ext_0058F6B0(void* self, void* arg1, uint32_t arg2); // NMData::AxisDefineSensorData::vfunc_14
 
 extern void* __thiscall fn_004C2070(void* self, void* arg1, uint32_t arg2) {
     if (arg2 == 0x8c || arg2 == 0x117) {
@@ -103,9 +104,9 @@ namespace lift_004CA1C0 {
 // @field NMData::SeverEventData +0x19C void* field_0x19c
 
 
-extern uintptr_t __cdecl ext_004CA1A0(void* self);
-extern void __thiscall ext_004C9560(uintptr_t obj, void* self);
-extern void __cdecl ext_006A5C5C(uintptr_t ptr);
+extern uintptr_t __cdecl ext_004CA1A0(void* self); // call_findAndInvokeFactory
+extern void __thiscall ext_004C9560(uintptr_t obj, void* self); // NMData::SeverEventData::rebuildFromResolverRange_004C9560
+extern void __cdecl ext_006A5C5C(uintptr_t ptr); // thunk_MFC80_ord_764
 
 extern void __thiscall fn_004CA1C0(void* self) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -132,11 +133,11 @@ extern void __thiscall fn_004CA1C0(void* self) {
 // [0x004C71C0] NMData::SeverEventData::vfunc_22 (60 bytes)
 namespace lift_004C71C0 {
 // Known callee 0x004C1DE0: NMData::TriggeredEventData::vfunc_22 (432B)
-extern void ext_004C1DE0(void* self, void* arg);
+extern void ext_004C1DE0(void* self, void* arg); // NMData::TriggeredEventData::saveToXML
 // Known callee 0x00640110: sub_00640110 (296B)
-extern void* ext_00640110(void* self, void* arg);
+extern void* ext_00640110(void* self, void* arg); // findOrCreateChild_00640110
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void ext_00427550(void* self, const char* name);
+extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 extern uint32_t mem_00A9F96C;
 extern void* mem_00924FF0;
 
@@ -161,17 +162,17 @@ void* fn_004C71C0(void* self, void* arg) {
 // [0x004C8340] NMData::SeverEventData::vfunc_90 (251 bytes)
 namespace lift_004C8340 {
 // Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
-extern void __thiscall ext_004026E0(void* this_ptr);
+extern void __thiscall ext_004026E0(void* this_ptr); // std_vector_string_Tidy
 // Known callee 0x004C2760 (unnamed, 42B): thiscall, one pointer argument.
-extern void __thiscall ext_004C2760(void* self, void* arg);
+extern void __thiscall ext_004C2760(void* self, void* arg); // appendStringAndNotify
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t __cdecl ext_00594000(void);
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x00599EA0: Unknown::getGrandparentVectorOrField0x38C (fastcall, returns DWORD field_0x22C of first grandparent vector element.)
-extern uint32_t __fastcall ext_00599EA0(uint32_t self_value);
+extern uint32_t __fastcall ext_00599EA0(uint32_t self_value); // NMData::SeverEventData::getGrandparentVectorOrField0x38C
 // MSVCP80 std::string destructor, reached through its IAT slot (indirect thiscall).
 extern int mem_00924FF4;
 // MSVCR80 _invalid_parameter_noinfo, reached through its IAT slot (cdecl, no args).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 // Callees/globals listed in metadata but not referenced by the 251-byte body.
 // Address-only references (no call, no read) per project convention.
 extern int mem_00924FF0;
@@ -201,7 +202,7 @@ void __thiscall fn_004C8340(void* self) {
     // Slot 79 (vtable +0x13C) returns a vector by hidden pointer; the value is discarded.
     MsvcVectorStorage tmp{};
     using VecRetFn = void*(__thiscall*)(void* self, void* out);
-    void** vt = lift_field<void**>(self, 0x00);
+    void** vt = lift_field<void**>(self, lifted_layout::NMData_SeverEventData_Fields::kOffset_vptr);
     reinterpret_cast<VecRetFn>(vt[79])(self, &tmp);
     ext_004026E0(&tmp);
 
@@ -269,17 +270,17 @@ namespace lift_004C8210 {
 // @field NMData::SeverEventData +0x180 std::string field_0x180
 
 // Base-class vfunc_21 (NMData::TriggeredEventData::vfunc_21): __thiscall, one stack arg, callee-cleans.
-extern void __thiscall ext_004C24C0(void* self, void* arg);
+extern void __thiscall ext_004C24C0(void* self, void* arg); // NMData::TriggeredEventData::vfunc_21
 // Known callee 0x004275E0: assignVirtualString — cdecl(dst, obj).
-extern void ext_004275E0(void* dst, void* obj);
+extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x0053F5F0: parseIntFromStringProp — cdecl(out, key_source).
-extern void ext_0053F5F0(void* out, void* key_source);
+extern void ext_0053F5F0(void* out, void* key_source); // parseIntFromStringProp
 // Known callee 0x0063EFE0: sub_0063EFE0 — __thiscall(self, name) -> lookup result.
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x0063F530: sub_0063F530 — __thiscall(self, key, a, b), callee-cleans.
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t key, uint32_t a, uint32_t b);
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t key, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
 // Known callee 0x0049F540: sub_0049F540 — cdecl(result, dst, key, zero).
-extern void ext_0049F540(uint32_t result, void* dst, uint32_t key, uint32_t zero);
+extern void ext_0049F540(uint32_t result, void* dst, uint32_t key, uint32_t zero); // collectMatchingRecordStrings_0049F540
 
 // Rodata/global addresses (values are VAs of string keys or sentinels).
 extern uint32_t mem_00AE29D0; // global object pointer; +0x538 is a level counter

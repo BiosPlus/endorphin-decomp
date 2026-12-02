@@ -8,9 +8,9 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_004280C0(void* self, const void* key);
+extern TreeMapLookupResult ext_004280C0(void* self, const void* key); // TreeMap::findInsertPoint
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @name SearchableMap<KeyMapping, GetNameFromAttribute<KeyMapping>>::vfunc_0
 // @class SearchableMap<KeyMapping, GetNameFromAttribute<KeyMapping>>
@@ -59,9 +59,9 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_0048BBA0(void* self, const void* key);
+extern TreeMapLookupResult ext_0048BBA0(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x04 void* field_0x04
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x08 void* field_0x08
@@ -107,9 +107,9 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_004A7440(void* self, const void* key);
+extern TreeMapLookupResult ext_004A7440(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x04 void* field_0x04
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x08 void* field_0x08
@@ -155,9 +155,9 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_004EC380(void* self, const void* key);
+extern TreeMapLookupResult ext_004EC380(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x04 void* field_0x04
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x08 void* field_0x08
@@ -203,9 +203,9 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_0052EBA0(void* self, const void* key);
+extern TreeMapLookupResult ext_0052EBA0(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x04 void* field_0x04
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x08 void* field_0x08
@@ -251,9 +251,9 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_005A07A0(void* self, const void* key);
+extern TreeMapLookupResult ext_005A07A0(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x04 void* field_0x04
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x08 void* field_0x08
@@ -299,9 +299,9 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_0059B170(void* self, const void* key);
+extern TreeMapLookupResult ext_0059B170(void* self, const void* key); // StdMapString::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x04 void* field_0x04
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x08 void* field_0x08
@@ -347,9 +347,9 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_0059B2E0(void* self, const void* key);
+extern TreeMapLookupResult ext_0059B2E0(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x04 void* field_0x04
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x08 void* field_0x08
@@ -395,9 +395,9 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_00667EA0(void* self, const void* key);
+extern TreeMapLookupResult ext_00667EA0(void* self, const void* key); // StdMapString::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x04 void* field_0x04
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x08 void* field_0x08
@@ -443,9 +443,9 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_00668D10(void* self, const void* key);
+extern TreeMapLookupResult ext_00668D10(void* self, const void* key); // Tree::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x04 void* field_0x04
 // @field SearchableMap<KeyMapping,GetNameFromAttribute<KeyMapping>> +0x08 void* field_0x08

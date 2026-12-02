@@ -3,21 +3,21 @@
 #include <cstdint>
 
 extern "C" void __fastcall ext_005B2110(void* self);
-extern "C" void __fastcall ext_005B2130(void* self);
-extern "C" void __fastcall ext_00647F70(void* self);
-extern "C" void __fastcall ext_00647CB0(void* self);
-extern "C" void __fastcall ext_00647CE0(void* self);
-extern "C" void __fastcall ext_00647D30(void* self);
-extern "C" void __fastcall ext_00647D60(void* self);
-extern "C" void __fastcall ext_00647DB0(void* self);
-extern "C" void __fastcall ext_00647DE0(void* self);
-extern "C" void __fastcall ext_00647E20(void* self);
-extern "C" void __fastcall ext_00647E40(void* self);
-extern "C" void __fastcall ext_00647E60(void* self);
-extern "C" void __fastcall ext_00647E80(void* self);
-extern "C" void __fastcall ext_00647EA0(void* self);
-extern "C" void __fastcall ext_00647EC0(void* self);
-extern "C" void __fastcall ext_00647EE0(void* self);
+extern "C" void __fastcall ext_005B2130(void* self); // ForwardArgToSubobjectVfunc5
+extern "C" void __fastcall ext_00647F70(void* self); // forwardMember_0xA4
+extern "C" void __fastcall ext_00647CB0(void* self); // forwardAddVec3At10
+extern "C" void __fastcall ext_00647CE0(void* self); // ForwardVectorPair
+extern "C" void __fastcall ext_00647D30(void* self); // dispatchVec3FromMember
+extern "C" void __fastcall ext_00647D60(void* self); // ForwardVectorPair
+extern "C" void __fastcall ext_00647DB0(void* self); // forwardAddVec3At20
+extern "C" void __fastcall ext_00647DE0(void* self); // updateInnerHandlePair
+extern "C" void __fastcall ext_00647E20(void* self); // forwardIntToDerefFieldA4A
+extern "C" void __fastcall ext_00647E40(void* self); // forwardIntToDerefFieldA4B
+extern "C" void __fastcall ext_00647E60(void* self); // forwardIntToDerefFieldA4C
+extern "C" void __fastcall ext_00647E80(void* self); // forwardFieldA4
+extern "C" void __fastcall ext_00647EA0(void* self); // call_CopyVec3FromOffset30
+extern "C" void __fastcall ext_00647EC0(void* self); // call_CopyVec3FromOffset40
+extern "C" void __fastcall ext_00647EE0(void* self); // Transform3x4::call_offsetCrossAffine
 
 // [0x005C3640] sub_005C3640 (5 bytes)
 // @name VirtualSlot27Thunk
@@ -184,7 +184,7 @@ void sub_005CF910() {
 namespace lift_005C3170 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_005B72E0(void* self);
+extern void ext_005B72E0(void* self); // ForwardToSubobject158
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_005C3170(void* self) {
@@ -199,7 +199,7 @@ void fn_005C3170(void* self) {
 namespace lift_005CE910 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_00648120(void* self);
+extern void ext_00648120(void* self); // enableTargetIfUnset
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_005CE910(void* self) {
@@ -214,7 +214,7 @@ void fn_005CE910(void* self) {
 namespace lift_005CE920 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_00648150(void* self);
+extern void ext_00648150(void* self); // disableTargetIfSet
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_005CE920(void* self) {
@@ -231,7 +231,7 @@ namespace lift_005C30F0 {
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
-extern void ext_005B72C0(void* self, DWORD stackArg);
+extern void ext_005B72C0(void* self, DWORD stackArg); // forwardToChildAt154
 
 // @field Unknown +0x154 DWORD child
 void fn_005C30F0(void* self, DWORD stackArg) {
@@ -249,7 +249,7 @@ namespace lift_005CE8F0 {
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
-extern void ext_006483A0(void* self, DWORD stackArg);
+extern void ext_006483A0(void* self, DWORD stackArg); // addVec3AndForward_006483A0
 
 // @field Unknown +0x154 DWORD child
 void fn_005CE8F0(void* self, DWORD stackArg) {
@@ -266,7 +266,7 @@ namespace lift_005C3070 {
 // @name forwardIfChild
 // @summary Auto-lifted identical-shape clone of 0x005B7260 (Unknown::forwardIfChild).
 // Known callee 0x005CE970: sub_005CE970 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CE0.)
-extern void ext_005B7260(void* self);
+extern void ext_005B7260(void* self); // forwardIfChild
 
 // @field Unknown +0x158 void* field_0x158
 extern void fn_005C3070(void* self, DWORD stackArg0, DWORD stackArg1) {
@@ -285,7 +285,7 @@ namespace lift_005C30D0 {
 // @name forwardIfChild
 // @summary Auto-lifted identical-shape clone of 0x005B7260 (Unknown::forwardIfChild).
 // Known callee 0x005CE970: sub_005CE970 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CE0.)
-extern void ext_005B72A0(void* self);
+extern void ext_005B72A0(void* self); // forwardIfChild
 
 // @field Unknown +0x158 void* field_0x158
 extern void fn_005C30D0(void* self, DWORD stackArg0, DWORD stackArg1) {
@@ -446,7 +446,7 @@ uint32_t fn_005CFE50(void* self) {
 // [0x005C2FF0] sub_005C2FF0 (18 bytes)
 namespace lift_005C2FF0 {
 // Known callee 0x005B68F0: Unknown::ComputeScaledSubObjectValue (takes the sub-object in ecx, returns float).
-extern float ext_005B68F0(void* self);
+extern float ext_005B68F0(void* self); // ExprParser::ReadMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getMass(void) const, 0}, 0>::ComputeScaledSubObjectValue
 
 // @name GetScaledSubObjectValue
 // @summary Returns ComputeScaledSubObjectValue of the pointer at self+0x164, or 0.0f if that pointer is null.

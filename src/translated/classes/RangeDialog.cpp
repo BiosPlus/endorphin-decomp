@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/RangeDialog.cpp
 #include "lift_compat.h"
+#include "RangeDialog.h"
 #include <cstdint>
 
 // [0x00449630]
@@ -94,11 +95,11 @@ void __thiscall fn_00449720(void* self, int32_t control_id) {
 // [0x00449460]
 namespace lift_00449460 {
 // Thunks into MFC80 / helpers (direct calls).
-extern void ext_006A5FC8();
-extern void* ext_006A5EDE();
-extern void* ext_00404F00(void* out_str, int32_t value);
-extern void ext_006A5F50(void* self, const char* text);
-extern void ext_006A5E4E(void* self, void* arg1, int a2, int a3, int a4, int a5, int a6);
+extern void ext_006A5FC8(); // thunk_MFC80_ord_4580
+extern void* ext_006A5EDE(); // thunk_MFC80_ord_1084
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
+extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
+extern void ext_006A5E4E(void* self, void* arg1, int a2, int a3, int a4, int a5, int a6); // thunk_MFC80_ord_6065
 
 // IAT slots.
 extern int mem_0092565C;  // IAT slot: USER32!LoadIconA
@@ -140,8 +141,8 @@ int fn_00449460(void* self) {
     constexpr unsigned kWmSetIcon = 0x0080;
     constexpr uintptr_t kIconBig = 1;
     constexpr uintptr_t kIconSmall = 0;
-    sendMessage(lift_field<void*>(self, 0x20), kWmSetIcon, kIconBig, reinterpret_cast<intptr_t>(bigIcon));
-    sendMessage(lift_field<void*>(self, 0x20), kWmSetIcon, kIconSmall, reinterpret_cast<intptr_t>(smallIcon));
+    sendMessage(lift_field<void*>(self, lifted_layout::RangeDialog_Fields::kOffset_hwnd), kWmSetIcon, kIconBig, reinterpret_cast<intptr_t>(bigIcon));
+    sendMessage(lift_field<void*>(self, lifted_layout::RangeDialog_Fields::kOffset_hwnd), kWmSetIcon, kIconSmall, reinterpret_cast<intptr_t>(smallIcon));
 
     // Edit A (+0x78): text = formatted int at +0x128.
     {

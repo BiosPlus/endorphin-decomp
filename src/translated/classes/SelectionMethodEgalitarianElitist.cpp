@@ -1,18 +1,19 @@
 // Translated C++20 unit: src/translated/classes/SelectionMethodEgalitarianElitist.cpp
 #include "lift_compat.h"
+#include "SelectionMethodEgalitarianElitist.h"
 
 // [0x00518150] SelectionMethodEgalitarianElitist::vfunc_2 (563 bytes)
 namespace lift_00518150 {
 // Known callees (thiscall; ECX = this, remaining args on the stack).
-extern void __thiscall ext_00510BD0(void* self);
+extern void __thiscall ext_00510BD0(void* self); // SelectionMethodEgalitarianElitist::summarizeAndSortEntries_00510BD0
 // Known callee 0x005084E0: copyChannelDataFrom (Copies RecordVector104 elements (at +0x20 of each pointer in +0x14..+0x18) and scalar fields (+0x20 double, +0x28 uint8_t) from src into *this.)
-extern void __thiscall ext_005084E0(void* self, const void* src);
+extern void __thiscall ext_005084E0(void* self, const void* src); // copyChannelDataFrom
 // Known callee 0x00508570: Unknown::copyAndPerturbChildren (Copies RecordVector104 from each child of arg0 and perturbs each 0x68-byte record, then resets fields +0x20 and +0x28.)
-extern void __thiscall ext_00508570(void* self, void* arg0, double scale);
+extern void __thiscall ext_00508570(void* self, void* arg0, double scale); // SelectionMethodEgalitarianElitist::copyAndPerturbChildren
 // Known callee 0x0050E350: stores into owner's data (see liftwork notes for this callee).
-extern void __thiscall ext_0050E350(void* self, void* arg0);
+extern void __thiscall ext_0050E350(void* self, void* arg0); // initVtable00950A74
 // MSVCR80!_invalid_parameter_noinfo import slot (used by MSVC _SCL_SECURE bounds checks).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // Vector layout used throughout: 32-bit header with begin at +0x4, end at +0x8, cap_end at +0xC; elements are 4-byte pointers.
 static inline void* as_ptr(uintptr_t addr) {
@@ -47,14 +48,14 @@ static inline uint32_t vec_at(uintptr_t vec, uint32_t i) {
 // @field SelectionMethodEgalitarianElitist +0x40 void** childEnd
 // @field SelectionMethodEgalitarianElitist +0x44 void** childCapEnd
 extern void __thiscall fn_00518150(void* self, double scale) {
-    const uintptr_t owner = lift_field<uint32_t>(self, 0x0C);
+    const uintptr_t owner = lift_field<uint32_t>(self, lifted_layout::SelectionMethodEgalitarianElitist_Fields::kOffset_end);
     const uintptr_t srcVec = owner + 0x1C;                              // owner's list header (begin at owner+0x20)
     const uintptr_t dstVec = reinterpret_cast<uintptr_t>(self) + 0x38;  // this->child list header (begin at +0x3C)
 
     ext_00510BD0(self);
 
     const uint32_t n1 = vec_size(srcVec);
-    const double product = static_cast<double>(n1) * lift_field<double>(self, 0x30);
+    const double product = static_cast<double>(n1) * lift_field<double>(self, lifted_layout::SelectionMethodEgalitarianElitist_Fields::kOffset_scaleFactor);
     uint32_t k = static_cast<uint32_t>(static_cast<int64_t>(product));  // truncating conversion, low 32 bits
     if (k == 0) {
         k = 1;

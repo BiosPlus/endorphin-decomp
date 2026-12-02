@@ -41,8 +41,8 @@ namespace lift_006B7CA0 {
 // @field NMCMultilineEditDlg +0x7c int lineCount
 // @field NMCMultilineEditDlg +0x88 void* field_0x88
 
-extern void ext_006A5FC8(void);
-extern void ext_006A5F50(void);
+extern void ext_006A5FC8(void); // thunk_MFC80_ord_4580
+extern void ext_006A5F50(void); // thunk_MFC80_ord_6067
 extern uint32_t mem_0092431C;
 extern uint32_t mem_00924CA0;
 extern uint32_t mem_00924CD8;

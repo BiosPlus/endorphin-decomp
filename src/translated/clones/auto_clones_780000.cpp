@@ -11,8 +11,8 @@ namespace lift_00784820 {
 // @summary Calls sub_00784830 and tail-calls sub_00784840.
 
 
-extern void ext_00784830();
-extern void ext_00784840();
+extern void ext_00784830(); // noopVoid
+extern void ext_00784840(); // registerAtExit
 
 void sub_00784820() {
     ext_00784830();
@@ -24,8 +24,8 @@ void sub_00784820() {
 namespace lift_00780260 {
 // @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00780270(void);
-extern void ext_00780280(void);
+extern void ext_00780270(void); // initAssignCString
+extern void ext_00780280(void); // registerAtExit
 
 void fn_00780260(void) {
     ext_00780270();
@@ -194,7 +194,7 @@ namespace lift_00787520 {
 // @name SetNegHugeGlobals
 // @summary Auto-lifted identical-shape clone of 0x006FFEE0 (SetNegHugeGlobals_006FFEE0).
 // mem_00925284 holds the address of MSVCR80 _HUGE (a double, +inf); loaded indirectly.
-extern const double* mem_00925284;
+extern const double* mem_00925284; // 8.37776162e-307
 extern double mem_00B60B58;
 extern double mem_00B60B60;
 extern double mem_00B60B68;
@@ -212,7 +212,7 @@ namespace lift_0078D2C0 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x0044C9A0 (sub_0044C9A0).
 
-extern void ext_0078D720(void* arg);
+extern void ext_0078D720(void* arg); // initSelfRefAt14
 
 void fn_0078D2C0() {
     ext_0078D720(reinterpret_cast<void*>(static_cast<uintptr_t>(16)));
@@ -411,7 +411,7 @@ namespace lift_00780270 {
 // @name initAssignCString
 // @summary Auto-lifted identical-shape clone of 0x0072B820 (initAssignCString_0072B820).
 // Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
-extern void* ext_00780030(void* ecx, const char* s);
+extern void* ext_00780030(void* ecx, const char* s); // AllocAndInitArray
 extern int mem_000000B1;
 extern int mem_00B608A0;
 

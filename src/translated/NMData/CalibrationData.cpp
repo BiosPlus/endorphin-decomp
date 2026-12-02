@@ -2,7 +2,7 @@
 #include "lift_compat.h"
 
 // Known callee 0x006720E0: sub_006720E0 (43B) - string construct/assign from (src, flag).
-extern "C" void ext_006720E0(void* self, void* src, int flag);
+extern "C" void ext_006720E0(void* self, void* src, int flag); // call_initStaticObjectTable
 
 // [0x005A7260] NMData::CalibrationData::vfunc_2 (32 bytes)
 // Original (ret 8): calls 0x006720E0 with ecx = target and (self+4, 0), then returns target.

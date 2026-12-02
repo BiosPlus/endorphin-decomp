@@ -1,12 +1,13 @@
 // Translated C++20 unit: src/translated/Interpolator/Linear.cpp
 #include "lift_compat.h"
+#include "Interpolator_Linear.h"
 
 // [0x00528640] Interpolator::Linear::vfunc_3 (232 bytes)
 namespace lift_00528640 {
 // CRT invalid-parameter handler (MSVCR80!_invalid_parameter_noinfo); never returns.
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 // 1e-06 .rdata constant, added to the key time before the early-out comparison.
-extern const double mem_009533E0;
+extern const double mem_009533E0; // 1e-06
 
 // @name Interpolator::Linear::vfunc_3
 // @class Interpolator::Linear
@@ -35,8 +36,8 @@ __stdcall float fn_00528640(void* self, void* other, uint32_t key, float t) {
         return v0;
     }
 
-    const uint32_t keys_begin = lift_field<uint32_t>(self, 0x04);
-    const uint32_t keys_end = lift_field<uint32_t>(self, 0x08);
+    const uint32_t keys_begin = lift_field<uint32_t>(self, lifted_layout::Interpolator_Linear_Fields::kOffset_keys_begin);
+    const uint32_t keys_end = lift_field<uint32_t>(self, lifted_layout::Interpolator_Linear_Fields::kOffset_keys_end);
     if (keys_begin > keys_end) {
         mem_00925134();
     }
@@ -67,12 +68,12 @@ __stdcall float fn_00528640(void* self, void* other, uint32_t key, float t) {
 // [0x00528730] Interpolator::Linear::vfunc_2 (234 bytes)
 namespace lift_00528730 {
 // Callee: 396-byte helper that blends the two key values into `self` (thiscall, callee-cleans 3 stack args).
-extern void __thiscall ext_00693DB0(void* self, uint32_t value0, uint32_t value1, float factor);
+extern void __thiscall ext_00693DB0(void* self, uint32_t value0, uint32_t value1, float factor); // Quaternion::slerp
 
 // CRT invalid-parameter handler (MSVCR80!_invalid_parameter_noinfo); never returns.
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 // 1e-06 .rdata constant, added to the key time before the early-out comparison.
-extern const double mem_009533E0;
+extern const double mem_009533E0; // 1e-06
 
 // @name Interpolator::Linear::vfunc_2
 // @class Interpolator::Linear
@@ -140,13 +141,13 @@ namespace lift_00528820 {
 // @summary Linearly interpolates between two keyframe transforms or returns the single keyframe if at the end.
 // @field Interpolator::Linear +0x14 uint8_t[16] field_0x14
 
-extern void __thiscall ext_0051CE40(void* self, uint32_t a1, void* a2, uint32_t a3);
-extern void __thiscall ext_00694330(void* self, void* a1);
-extern void __thiscall ext_00694A70(void* self, uint32_t a1, uint32_t a2);
-extern void __thiscall ext_00694B60(void* self, uint32_t a1, void* a2);
-extern void __thiscall ext_00695070(void* self, void* a1);
-extern void ext_006A5C5C(void* ptr);
-extern uint32_t mem_00925134;
+extern void __thiscall ext_0051CE40(void* self, uint32_t a1, void* a2, uint32_t a3); // Vector::insertSortedKeyOrThrow_0051CE40
+extern void __thiscall ext_00694330(void* self, void* a1); // Quaternion::fromMatrix3x3
+extern void __thiscall ext_00694A70(void* self, uint32_t a1, uint32_t a2); // buildEulerMatrix_00694A70
+extern void __thiscall ext_00694B60(void* self, uint32_t a1, void* a2); // EulerAnglesFromHMatrixReordered
+extern void __thiscall ext_00695070(void* self, void* a1); // Mat3::fromQuaternion
+extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern uint32_t mem_00925134; // "P{b"
 
 extern uint32_t __thiscall fn_00528820(
     void* self,

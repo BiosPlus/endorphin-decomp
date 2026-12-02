@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/BottomPanel.cpp
 #include "lift_compat.h"
+#include "BottomPanel.h"
 #include <cmath>
 #include <cstdint>
 
@@ -10,7 +11,7 @@ namespace lift_004086A0 {
 // @field BottomPanel +0x00 void* vptr
 uint32_t fn_004086A0(void* self, uint32_t unk_arg, uint16_t arg16) {
     // Read the vtable pointer stored at the start of the object.
-    void* vtable = lift_field<void*>(self, 0x00);
+    void* vtable = lift_field<void*>(self, lifted_layout::BottomPanel_Fields::kOffset_vptr);
     // Slot at +0x174 is vtable entry index 93 (0x174 / sizeof(void*) on 32-bit).
     auto target = reinterpret_cast<uint32_t (*)(void*, uint32_t, uint32_t)>(
         reinterpret_cast<void* const*>(vtable)[0x174 / sizeof(void*)]);
@@ -61,9 +62,9 @@ void __thiscall fn_00407750(void* self, uint32_t arg1, uint32_t arg2) {
 // [0x00407990] BottomPanel::vfunc_66 (143 bytes)
 namespace lift_00407990 {
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
-extern void* ext_006A5E00(void* hwnd);
+extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
 // Known callee 0x006A600A: thunk_MFC80_ord_5202 (IAT jump thunk forwarding to MFC80!ord_5202.)
-extern intptr_t ext_006A600A(void* self, void* msg);
+extern intptr_t ext_006A600A(void* self, void* msg); // thunk_MFC80_ord_5202
 extern int mem_00925694;
 extern int mem_00925654;
 extern int mem_00925650;
@@ -117,10 +118,10 @@ intptr_t fn_00407990(void* self, void* msg) {
 
 // [0x00407A20] BottomPanel::vfunc_0_off_A8 (392 bytes)
 namespace lift_00407A20 {
-extern void* __cdecl ext_00465B30(void);
-extern void* __thiscall ext_00468660(void* self);
-extern void* __cdecl ext_00465B40(void);
-extern void __thiscall ext_006A5F50(void* self, const char* text);
+extern void* __cdecl ext_00465B30(void); // get_global_field_0x58
+extern void* __thiscall ext_00468660(void* self); // AVIIO::vfunc_23
+extern void* __cdecl ext_00465B40(void); // getAVIIOField0x54
+extern void __thiscall ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 
 extern int mem_009242FC;  // IAT slot: MFC80!ord_310 (CStringT ctor)
 extern int mem_00924410;  // IAT slot: MFC80!ord_2322 (CStringT::Format)
@@ -153,10 +154,10 @@ using VfuncOutIntFn = void(__thiscall*)(void* self, int32_t* out);
 // @field BottomPanel +0x1EC uint8_t ctrl3
 // @field BottomPanel +0x20C void* hwnd3
 void __thiscall fn_00407A20(void* self) {
-    if (lift_field<uint8_t>(self, 0xC) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::BottomPanel_Fields::kOffset_dirtyFlag) == 0) {
         return;
     }
-    lift_field<uint8_t>(self, 0xC) = 0;
+    lift_field<uint8_t>(self, lifted_layout::BottomPanel_Fields::kOffset_dirtyFlag) = 0;
 
     auto cstrCtor = reinterpret_cast<CStringCtorFn>(static_cast<uintptr_t>(mem_009242FC));
     auto cstrFormatInt = reinterpret_cast<CStringFormatIntFn>(static_cast<uintptr_t>(mem_00924410));
@@ -175,7 +176,7 @@ void __thiscall fn_00407A20(void* self) {
 
     cstrFormatInt(strBuf, lit_929f48, val0);
     ext_006A5F50(static_cast<uint8_t*>(self) + 0xF0, cstrGetStr(strBuf));
-    updateWindow(lift_field<void*>(self, 0x110));
+    updateWindow(lift_field<void*>(self, lifted_layout::BottomPanel_Fields::kOffset_hwnd0));
 
     int32_t tmp = 0;
     void* obj1 = ext_00465B40();
@@ -183,21 +184,21 @@ void __thiscall fn_00407A20(void* self) {
     reinterpret_cast<VfuncOutIntFn>(obj1Vtbl[0x6C / sizeof(void*)])(obj1, &tmp);
     cstrFormatInt(strBuf, lit_929f48, tmp);
     ext_006A5F50(static_cast<uint8_t*>(self) + 0x144, cstrGetStr(strBuf));
-    updateWindow(lift_field<void*>(self, 0x164));
+    updateWindow(lift_field<void*>(self, lifted_layout::BottomPanel_Fields::kOffset_hwnd1));
 
     void* obj2 = ext_00465B40();
     void** obj2Vtbl = lift_field<void**>(obj2, 0x0);
     reinterpret_cast<VfuncOutIntFn>(obj2Vtbl[0x74 / sizeof(void*)])(obj2, &tmp);
     cstrFormatInt(strBuf, lit_929f48, tmp);
     ext_006A5F50(static_cast<uint8_t*>(self) + 0x198, cstrGetStr(strBuf));
-    updateWindow(lift_field<void*>(self, 0x1B8));
+    updateWindow(lift_field<void*>(self, lifted_layout::BottomPanel_Fields::kOffset_hwnd2));
 
     void* obj3 = ext_00465B30();
     void* inner = lift_field<void*>(obj3, 0x14);
     double invVal = 1.0 / static_cast<double>(lift_field<float>(inner, 0x28C));
     cstrFormatDbl(strBuf, lit_92a268, invVal);
     ext_006A5F50(static_cast<uint8_t*>(self) + 0x1EC, cstrGetStr(strBuf));
-    updateWindow(lift_field<void*>(self, 0x20C));
+    updateWindow(lift_field<void*>(self, lifted_layout::BottomPanel_Fields::kOffset_hwnd3));
 
     cstrDtor(strBuf);
 }
@@ -232,9 +233,9 @@ extern uint32_t mem_0092431C;
 extern uint32_t mem_00924300;
 extern uint32_t mem_00924080;
 extern uint32_t mem_00925690;
-extern const char mem_00925134[];
+extern const char mem_00925134[]; // "P{b"
 extern uint32_t mem_009242F4;
-extern uint32_t mem_0092A288;
+extern uint32_t mem_0092A288; // "Frame: %d"
 
 struct LiftRect {
     int32_t left;
@@ -318,19 +319,19 @@ extern void __thiscall fn_004082E0(void* self, int32_t frame) {
 // [0x00407DB0] BottomPanel::vfunc_0_off_AC (289 bytes)
 namespace lift_00407DB0 {
 // Known callee 0x00465B30: get_global_field_0x58 (returns the object pointer used as `this` by the callers below)
-extern void* ext_00465B30(void);
+extern void* ext_00465B30(void); // get_global_field_0x58
 // Known callee 0x00468660: sub_00468660 (returns an object pointer; its vtable slot +0x9c is queried)
-extern void* ext_00468660(void* self);
+extern void* ext_00468660(void* self); // AVIIO::vfunc_23
 // Known callee 0x004686A0: Unknown::forwardClampedAllocation_004686A0
-extern void ext_004686A0(void* self, int32_t arg0);
+extern void ext_004686A0(void* self, int32_t arg0); // forwardClampedAllocation_004686A0
 // Known callee 0x00469530: Unknown::dispatchToChildAtIndex
-extern void ext_00469530(void* self, uint32_t index, int32_t arg);
+extern void ext_00469530(void* self, uint32_t index, int32_t arg); // dispatchToChildAtIndex
 // Known callee 0x00465B40: sub_00465B40 (returns an object pointer)
-extern void* ext_00465B40(void);
+extern void* ext_00465B40(void); // getAVIIOField0x54
 // Known callee 0x0046FA50: called with `this` and one float argument
-extern void ext_0046FA50(void* self, float value);
+extern void ext_0046FA50(void* self, float value); // setNonZeroScaleAndUpdate
 // .rdata double constant 0.01 at 0x0092A280
-extern const double mem_0092A280;
+extern const double mem_0092A280; // 0.009999999776
 
 // Virtual-slot helpers. Byte offsets from the asm (e.g. +0x6c) are converted to slot indices.
 static inline void** lift_vtbl(void* obj) {
@@ -405,19 +406,19 @@ void fn_00407DB0(void* self, int32_t arg) {
 // [0x00407EF0]
 namespace lift_00407EF0 {
 // Known callee 0x00465B30: get_global_field_0x58 (returns the object pointer used as `this` by the callers below)
-extern void* ext_00465B30(void);
+extern void* ext_00465B30(void); // get_global_field_0x58
 // Known callee 0x00468660: sub_00468660 (returns an object pointer; its vtable slot +0x9c is queried)
-extern void* ext_00468660(void* self);
+extern void* ext_00468660(void* self); // AVIIO::vfunc_23
 // Known callee 0x004686A0: Unknown::forwardClampedAllocation_004686A0
-extern void ext_004686A0(void* self, int32_t arg0);
+extern void ext_004686A0(void* self, int32_t arg0); // forwardClampedAllocation_004686A0
 // Known callee 0x00469530: Unknown::dispatchToChildAtIndex
-extern void ext_00469530(void* self, uint32_t index, int32_t arg);
+extern void ext_00469530(void* self, uint32_t index, int32_t arg); // dispatchToChildAtIndex
 // Known callee 0x00465B40: sub_00465B40 (returns an object pointer)
-extern void* ext_00465B40(void);
+extern void* ext_00465B40(void); // getAVIIOField0x54
 // Known callee 0x0046FA50: called with `this` and one float argument
-extern void ext_0046FA50(void* self, float value);
+extern void ext_0046FA50(void* self, float value); // setNonZeroScaleAndUpdate
 // .rdata double constant 0.01 at 0x0092A280
-extern const double mem_0092A280;
+extern const double mem_0092A280; // 0.009999999776
 
 // Virtual-slot helpers. Byte offsets from the asm (e.g. +0x6c) are converted to slot indices.
 static inline void** lift_vtbl(void* obj) {
@@ -493,8 +494,8 @@ void fn_00407EF0(void* self, int32_t arg) {
 
 // [0x00407D60]
 namespace lift_00407D60 {
-extern void __thiscall ext_00407BB0(void* self);
-extern int32_t __thiscall ext_006A5D94(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_00407BB0(void* self); // SimulationSettingsDialog::ApplySettings
+extern int32_t __thiscall ext_006A5D94(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2); // thunk_MFC80_ord_4722
 
 // @name BottomPanel::vfunc_61
 // @class BottomPanel

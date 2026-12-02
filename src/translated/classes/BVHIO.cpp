@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/BVHIO.cpp
 #include "lift_compat.h"
+#include "BVHIO.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -15,8 +16,8 @@
 
 
 extern uint32_t mem_00A9ED4C;
-extern uint32_t __thiscall ext_00640390(void* self, uint32_t a1, uint32_t a2);
-extern uint32_t __thiscall ext_00553720(void* self, uint32_t a1);
+extern uint32_t __thiscall ext_00640390(void* self, uint32_t a1, uint32_t a2); // lookupOrCreateNamedEntry_00640390
+extern uint32_t __thiscall ext_00553720(void* self, uint32_t a1); // NMFileIO::vfunc_3
 
 void* __thiscall fn_0056DA30(void* self, void* arg0) {
     uint32_t val = ext_00640390(arg0, mem_00A9ED4C, 0);
@@ -26,10 +27,10 @@ void* __thiscall fn_0056DA30(void* self, void* arg0) {
 
 namespace lift_0056E630 {
 // Callee prototypes (thiscall on MSVC; plain member-style on other compilers).
-extern int32_t __thiscall ext_0055D0F0(void* self);
-extern void __thiscall ext_0056E1C0(void* self, void* elem, std::istream& in, int32_t t);
-extern void __thiscall ext_00661A10(void* self, float value);
-extern void __thiscall ext_005576F0(void* self);
+extern int32_t __thiscall ext_0055D0F0(void* self); // cloneRootTransformMap
+extern void __thiscall ext_0056E1C0(void* self, void* elem, std::istream& in, int32_t t); // readTransformHierarchyFromStream
+extern void __thiscall ext_00661A10(void* self, float value); // call_SetFieldAt0x138PositiveOrNaNelseOne
+extern void __thiscall ext_005576F0(void* self); // forwardKeyedFieldsTo_005576F0
 
 namespace {
 
@@ -166,7 +167,7 @@ extern uint32_t mem_00925008;
 extern uint32_t mem_00925010;
 extern uint32_t mem_009250DC;
 extern uint32_t mem_009250E0;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 
 void __thiscall fn_0056EAC0(void* self, const std::string* filename) {
     (void)mem_00924E5C;
@@ -195,11 +196,11 @@ void __thiscall fn_0056EAC0(void* self, const std::string* filename) {
         return;
     }
 
-    void* timeline = lift_field<void*>(self, 0x420);
+    void* timeline = lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_timeline);
     ext_00662120(timeline);
     ext_00661F70(timeline, 1);
 
-    void* progressCallback = lift_field<void*>(self, 0x424);
+    void* progressCallback = lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_progressCallback);
     if (progressCallback != nullptr) {
         std::string status("Exporting BVH skeleton...");
         void** vtable = *reinterpret_cast<void***>(progressCallback);
@@ -209,7 +210,7 @@ void __thiscall fn_0056EAC0(void* self, const std::string* filename) {
 
     ext_00435D00(ofs, "HIERARCHY") << std::endl;
 
-    void* skeletonNode = static_cast<uint8_t*>(lift_field<void*>(self, 0x414)) + 0x160;
+    void* skeletonNode = static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_skeletonData)) + 0x160;
     ext_00435D00(ofs, "ROOT ");
     ext_0056DE10(self, skeletonNode, &ofs, std::string());
 
@@ -220,15 +221,15 @@ void __thiscall fn_0056EAC0(void* self, const std::string* filename) {
 
     ext_00435D00(ofs, "MOTION") << std::endl;
 
-    int32_t startFrame = lift_field<int32_t>(self, 0x16C);
-    int32_t endFrame = lift_field<int32_t>(self, 0x170);
+    int32_t startFrame = lift_field<int32_t>(self, lifted_layout::BVHIO_Fields::kOffset_startFrame);
+    int32_t endFrame = lift_field<int32_t>(self, lifted_layout::BVHIO_Fields::kOffset_endFrame);
     int32_t frameCount = endFrame - startFrame + 1;
     ext_00435D00(ofs, "Frames:\t") << frameCount << std::endl;
 
-    float frameTime = ext_00661A40(lift_field<void*>(self, 0x420));
+    float frameTime = ext_00661A40(lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_timeline));
     ext_00435D00(ofs, "Frame Time: ") << frameTime << std::endl;
 
-    progressCallback = lift_field<void*>(self, 0x424);
+    progressCallback = lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_progressCallback);
     if (progressCallback != nullptr) {
         void** vtable = *reinterpret_cast<void***>(progressCallback);
         auto setRange = reinterpret_cast<void(__thiscall*)(void*, int32_t, int32_t)>(vtable[2]);
@@ -239,12 +240,12 @@ void __thiscall fn_0056EAC0(void* self, const std::string* filename) {
         setStatus(progressCallback, &status);
     }
 
-    ext_00661F70(lift_field<void*>(self, 0x420), lift_field<int32_t>(self, 0x16C) + 1);
+    ext_00661F70(lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_timeline), lift_field<int32_t>(self, lifted_layout::BVHIO_Fields::kOffset_startFrame) + 1);
 
     while (true) {
-        progressCallback = lift_field<void*>(self, 0x424);
+        progressCallback = lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_progressCallback);
         if (progressCallback != nullptr) {
-            void* tl = lift_field<void*>(self, 0x420);
+            void* tl = lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_timeline);
             void* cursor = lift_field<void*>(tl, 0x0C);
             int32_t currentFrame = lift_field<int32_t>(cursor, 0x08);
             void** vtable = *reinterpret_cast<void***>(progressCallback);
@@ -255,10 +256,10 @@ void __thiscall fn_0056EAC0(void* self, const std::string* filename) {
         ext_0056E8F0(self, skeletonNode, &ofs);
         ofs << std::endl;
 
-        void* tl = lift_field<void*>(self, 0x420);
+        void* tl = lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_timeline);
         void* cursor = lift_field<void*>(tl, 0x0C);
         int32_t currentFrame = lift_field<int32_t>(cursor, 0x08);
-        if (currentFrame >= lift_field<int32_t>(self, 0x170) + 1) {
+        if (currentFrame >= lift_field<int32_t>(self, lifted_layout::BVHIO_Fields::kOffset_endFrame) + 1) {
             break;
         }
         if (!ext_00661E80(tl)) {
@@ -278,13 +279,13 @@ namespace lift_0056E310 {
 // @field BVHIO +0x27C uint32_t field_0x27C
 
 
-extern void* ext_0058F200(void* self);
-extern void* ext_006A5C62(uint32_t size);
-extern void ext_00587920(void* self, void* node, uint32_t flag);
-extern void ext_0056DCA0(void* self, void* node, void* stream);
-extern void* ext_006A6E9E(void* ptr, int32_t vfDelta, uint32_t srcType, uint32_t targetType, int32_t isReference);
-extern void ext_005557A0(void* self, void* castedNode, void* obj27c);
-extern void ext_00401D20(void* self);
+extern void* ext_0058F200(void* self); // AnimatableTransform::AnimatableTransform
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void ext_00587920(void* self, void* node, uint32_t flag); // Node::addChild
+extern void ext_0056DCA0(void* self, void* node, void* stream); // ParseNodeHierarchy_0056DCA0
+extern void* ext_006A6E9E(void* ptr, int32_t vfDelta, uint32_t srcType, uint32_t targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void ext_005557A0(void* self, void* castedNode, void* obj27c); // buildAnimatableTransformHierarchy
+extern void ext_00401D20(void* self); // Object::~Object_scalar
 
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_009250C4;
@@ -293,7 +294,7 @@ extern uint32_t mem_009250EC;
 extern uint32_t mem_009250DC;
 extern uint32_t mem_00924FC8;
 extern uint32_t mem_00924FC0;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00924FF4;
 extern uint32_t mem_009250CC;
 
@@ -418,7 +419,7 @@ extern uint32_t mem_009250C4;
 extern uint32_t mem_009250C8;
 extern uint32_t mem_009250CC;
 extern uint32_t mem_009250DC;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 
 void __thiscall ext_0055D600(void* self);
 void* __cdecl ext_00663B30(void* out_str, const char* path);
@@ -438,7 +439,7 @@ void __thiscall fn_0056FD30(void* self, const std::string* filename) {
     uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
     ext_0055D600(self_bytes + 0x42C);
 
-    uint8_t* skeleton_data = lift_field<uint8_t*>(self, 0x414);
+    uint8_t* skeleton_data = lift_field<uint8_t*>(self, lifted_layout::BVHIO_Fields::kOffset_skeletonData);
     if (skeleton_data) {
         void* iface = skeleton_data + 4;
         uint32_t* vtbl = *reinterpret_cast<uint32_t**>(iface);
@@ -501,7 +502,7 @@ void __thiscall fn_0056FD30(void* self, const std::string* filename) {
         uint8_t** end;
     } vec{0, nullptr, nullptr, nullptr};
 
-    ext_005EED30(lift_field<uint8_t*>(self, 0x414) + 0x160, &vec);
+    ext_005EED30(lift_field<uint8_t*>(self, lifted_layout::BVHIO_Fields::kOffset_skeletonData) + 0x160, &vec);
 
     for (uint8_t** it = vec.first; it != vec.last; ++it) {
         uint8_t* node = *it;
@@ -513,8 +514,8 @@ void __thiscall fn_0056FD30(void* self, const std::string* filename) {
     }
 
     file.close();
-    ext_0055D2C0(self_bytes + 0x42C, lift_field<void*>(self, 0x414));
-    ext_005A3610(lift_field<void*>(self, 0x414));
+    ext_0055D2C0(self_bytes + 0x42C, lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_skeletonData));
+    ext_005A3610(lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_skeletonData));
 
     if (vec.first) {
         ext_006A5C5C(vec.first);

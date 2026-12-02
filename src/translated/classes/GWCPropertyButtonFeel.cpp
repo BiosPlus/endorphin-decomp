@@ -3,15 +3,15 @@
 
 // [0x006B22A0] GWCPropertyButtonFeel::vfunc_5 (352 bytes)
 namespace lift_006B22A0 {
-extern void* ext_006A5C62(DWORD size);
-extern void* ext_006B4FF0(void* self, BYTE a, BYTE b, BYTE c);
-extern void* ext_006A7BF0(void* self);
-extern void ext_006A5FFE(void* self, DWORD arg);
-extern void ext_006A5F50(void* self, DWORD arg);
-extern void ext_006A5E5A(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
-extern void ext_006B5AE0(void* self, void* arg);
-extern void ext_006B6030(void* self, DWORD value, void* arg);
-extern void ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, void* a5);
+extern void* ext_006A5C62(DWORD size); // thunk_MFC80_ord_762
+extern void* ext_006B4FF0(void* self, BYTE a, BYTE b, BYTE c); // initObjectWithSubobjectAndFlags
+extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
+extern void ext_006A5FFE(void* self, DWORD arg); // thunk_MFC80_ord_1280
+extern void ext_006A5F50(void* self, DWORD arg); // thunk_MFC80_ord_6067
+extern void ext_006A5E5A(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // thunk_MFC80_ord_4125
+extern void ext_006B5AE0(void* self, void* arg); // SomeClass::PaintSelectionTextLine
+extern void ext_006B6030(void* self, DWORD value, void* arg); // GWCPropertyButtonFeel::setValueAndForward
+extern void ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, void* a5); // GWCPropertyFeel::vfunc_5
 
 extern void* mem_00925694;
 extern DWORD mem_00B5D20C;

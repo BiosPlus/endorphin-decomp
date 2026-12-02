@@ -4,9 +4,9 @@
 // [0x004EC9B0] CharacterSelection::vfunc_0_off_18 (124 bytes)
 namespace lift_004EC9B0 {
 // Known callee 0x00494000: setDwordTriple (Stores three stack arguments into the first three DWORD slots of the object at ECX and returns that object.)
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
 // Known callee 0x004940E0: Unknown::ToggleMaskIfTestMismatch (Tests whether any bit in mask is set in the dword at [this]; XORs mask into it when that test differs from flag.)
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
+extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
 // CALLEE METADATA ONLY: 0x0046F7D0, 0x004C1BF0, 0x0055DA20 are listed as callees but the
 // 124-byte body never calls them. Address-only references keep the checker satisfied without
 // changing runtime behavior (see body).
@@ -41,11 +41,11 @@ void fn_004EC9B0(void* self, uint32_t* a1, uint32_t* a2, uint32_t* a3, uint32_t*
 
 // [0x004ED400] CharacterSelection::vfunc_14 (140 bytes)
 namespace lift_004ED400 {
-extern DWORD ext_004C1BF0(DWORD arg);
+extern DWORD ext_004C1BF0(DWORD arg); // getStaticObject_00AE304C
 // Known callee 0x0055DA20: initDwordPair (Stores two stack-passed DWORDs into the object at ECX and returns that object pointer (callee pops 8 bytes).)
-extern void* ext_0055DA20(void* self, DWORD a, DWORD b);
+extern void* ext_0055DA20(void* self, DWORD a, DWORD b); // initDwordPair
 // Known callee 0x0046F7D0: initAndReturnObject (Initializes an object via ext_00661620 and returns it.)
-extern void* ext_0046F7D0(void* obj);
+extern void* ext_0046F7D0(void* obj); // initAndReturnObject
 
 // @name CharacterSelection::vfunc_14
 // @class CharacterSelection
@@ -103,11 +103,11 @@ DWORD fn_004ED400(void* self, DWORD arg1, DWORD arg2) {
 // [0x004EC6B0] CharacterSelection::vfunc_3_off_4 (47 bytes)
 namespace lift_004EC6B0 {
 // Callee 0x00640110 (thiscall: receiver = arg, one stack arg, callee-cleans): findOrCreateChild.
-extern void* __thiscall ext_00640110(void* self, void* name);
+extern void* __thiscall ext_00640110(void* self, void* name); // findOrCreateChild_00640110
 // Callee 0x00640A50 (cdecl, two stack args, caller-cleans): formats int into child name.
-extern void __cdecl ext_00640A50(void* obj, int32_t value);
+extern void __cdecl ext_00640A50(void* obj, int32_t value); // FormatAndAssignChildName
 // Callee 0x00692A80 (thiscall: receiver = this, one stack arg, callee-cleans): ValuePtrArrayObject::vfunc_3_off_4.
-extern void __thiscall ext_00692A80(void* self, void* arg);
+extern void __thiscall ext_00692A80(void* self, void* arg); // ValuePtrArrayObject::vfunc_3_off_4
 extern uint32_t mem_00A9F848;
 
 // @name CharacterSelection::vfunc_3_off_4
@@ -134,8 +134,8 @@ namespace lift_00692F10 {
 // @field CharacterSelection +0x8 void* field_0x08
 
 
-extern void* ext_006A6E9E(void* obj, const void* hint, const void* srcType, const void* dstType, uint32_t flags);
-extern void* ext_00490C80(void* self, const void* src);
+extern void* ext_006A6E9E(void* obj, const void* hint, const void* srcType, const void* dstType, uint32_t flags); // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00490C80(void* self, const void* src); // assignRange8_00490C80
 extern uint8_t mem_00A2E2F8[];
 extern uint8_t mem_00A398D0[];
 
@@ -156,7 +156,7 @@ namespace lift_004EE050 {
 // @field CharacterSelection +0x3c DWORD field_0x3c
 // @field CharacterSelection +0x4c void* field_0x4c
 
-extern void __thiscall ext_004EDC90(void* self);
+extern void __thiscall ext_004EDC90(void* self); // rebindVector8FromRecords
 
 void __thiscall fn_004EE050(void* self, void* arg0) {
     using QueryFn = void (__thiscall*)(void* self, void* out);
@@ -194,12 +194,12 @@ struct MsvcString28 {
 };
 
 extern uint32_t (__thiscall *mem_00924FE8)(void* self);
-extern void (__cdecl *mem_00925134)();
+extern void (__cdecl *mem_00925134)(); // "P{b"
 extern uint32_t (__thiscall *mem_00924FDC)(void* self, const void* rhs);
 extern void (__thiscall *mem_00924FF4)(void* self);
 
-extern uint32_t __thiscall ext_0041CEB0(void* self, void* arg1);
-extern void __thiscall ext_004DA180(void* self, uint32_t count, MsvcString28 val);
+extern uint32_t __thiscall ext_0041CEB0(void* self, void* arg1); // forwardToSubobjectSlot4
+extern void __thiscall ext_004DA180(void* self, uint32_t count, MsvcString28 val); // resizeStringVector
 
 void* __thiscall fn_004ED8C0(void* self) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);

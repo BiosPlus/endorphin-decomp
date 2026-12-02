@@ -4,7 +4,7 @@
 // [0x00546760] RotateTool::vfunc_29 (31 bytes)
 namespace lift_00546760 {
 // Known callee 0x005528A0: SubObject::resetScaleAndIndex (Sets the float at +0x0C to 1.0f and the int32 at +0x10 to -1 on the object passed in ecx.)
-extern void __fastcall ext_005528A0(void* self);
+extern void __fastcall ext_005528A0(void* self); // SubObject::resetScaleAndIndex
 
 // @name RotateTool::vfunc_29
 // @class RotateTool
@@ -21,7 +21,7 @@ void fn_00546760(void* self) {
 // [0x00546780] RotateTool::vfunc_28 (92 bytes)
 namespace lift_00546780 {
 // Known callee 0x00552860: UnknownClass::SetIndexInRange (Accepts an index if it lies within [vfunc_2(), vfunc_3()]; stores 0.3f and the index on success, else stores -1 as the index.)
-extern void ext_00552860(void* self);
+extern void ext_00552860(void* self); // SetIndexInRange
 
 // @name RotateTool::vfunc_28
 // @class RotateTool
@@ -124,9 +124,9 @@ namespace lift_00546870 {
 // @field RotateTool +0xE4 uint8_t field_0xE4
 // @field RotateTool +0xE6 uint8_t field_0xE6
 
-extern void ext_00543470(void* self);
-extern float* ext_004F9950(void* self, float* out);
-extern bool ext_00546570(const float* self, const float* other);
+extern void ext_00543470(void* self); // CameraTool::vfunc_32
+extern float* ext_004F9950(void* self, float* out); // copyVec3WithZeroW_004F9950
+extern bool ext_00546570(const float* self, const float* other); // Vec4::operator!=
 
 template <typename T>
 static T& fld(void* base, std::size_t off) {
@@ -199,7 +199,7 @@ void RotateTool_vfunc_32(void* self) {
 // [0x00546610] RotateTool::vfunc_31 (335 bytes)
 namespace lift_00546610 {
 // Known callee 0x005434C0: sub_005434C0 (returns 1 if this->field_0x88 is null; otherwise tail-dispatches vtable slot 8 (+0x20) on the object at field_0x88 and returns its result.)
-extern uint8_t ext_005434C0(void* self);
+extern uint8_t ext_005434C0(void* self); // checkOrDispatchSlot8
 
 // OpenGL32 IAT slots (called through the slot pointer).
 extern void* mem_00925424;  // glIsEnabled
@@ -345,15 +345,15 @@ namespace lift_00546990 {
 // @field RotateTool +0xE4 uint8_t field_0xE4
 
 
-extern void __thiscall ext_006943B0(void* self, float* dest, const float* src);
-extern void __thiscall ext_00694480(void* self, const float* mat);
-extern void __thiscall ext_005465D0(void* self, const float* src);
-extern float* __thiscall ext_0047FFA0(const float* a, float* out, const float* b);
-extern float* __thiscall ext_00540D60(float* self);
-extern void __thiscall ext_006936C0(const float* dirA, float* outAxis, float* outAngle, const float* dirB);
-extern void __thiscall ext_0067E020(void* self, const float* axis, const float* pivot, float angle);
+extern void __thiscall ext_006943B0(void* self, float* dest, const float* src); // Vec4::transformByMatrixCopy
+extern void __thiscall ext_00694480(void* self, const float* mat); // Vec4::transformByInverseMatrix
+extern void __thiscall ext_005465D0(void* self, const float* src); // Vec4::transformByMatrixInPlace
+extern float* __thiscall ext_0047FFA0(const float* a, float* out, const float* b); // Vector4Subtract_0047FFA0
+extern float* __thiscall ext_00540D60(float* self); // Vec3::normalize
+extern void __thiscall ext_006936C0(const float* dirA, float* outAxis, float* outAngle, const float* dirB); // Vector3::thunk_angleAxisTo
+extern void __thiscall ext_0067E020(void* self, const float* axis, const float* pivot, float angle); // TransformMatrix::rotateAroundPivotAxisAngle
 
-extern float mem_00956054;
+extern float mem_00956054; // 0.07f
 
 uint8_t __thiscall fn_00546990(void* self, const int32_t* prevPos, const int32_t* currPos, uint32_t flags) {
     if ((flags & 1) == 0) {

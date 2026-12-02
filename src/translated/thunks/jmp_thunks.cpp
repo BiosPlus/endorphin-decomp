@@ -1,210 +1,210 @@
 // Translated C++20 unit: src/translated/thunks/jmp_thunks.cpp
 #include "lift_compat.h"
 
-extern "C" void ext_00419700(void);
-extern "C" void ext_0043D360(void);
-extern "C" void ext_00440680(void);
-extern "C" void ext_0045E4B0(void);
-extern "C" void ext_00461650(void);
-extern "C" void ext_004C28C0(void);
-extern "C" void ext_00498A50(void);
-extern "C" void ext_004C2760(void);
-extern "C" void ext_004DC370(void);
-extern "C" void ext_004DCB90(void);
-extern "C" void ext_004DE160(void);
-extern "C" void ext_004DE440(void);
-extern "C" void ext_00548390(void);
-extern "C" void ext_00558D70(void);
-extern "C" void ext_00585170(void);
-extern "C" void ext_0058F630(void);
-extern "C" void ext_005AAB90(void);
-extern "C" void ext_0052F7D0(void);
-extern "C" void ext_0052EFC0(void);
-extern "C" void ext_0052F610(void);
-extern "C" void ext_0052F770(void);
-extern "C" void ext_0052F020(void);
-extern "C" void ext_0052F080(void);
-extern "C" void ext_0052F0E0(void);
-extern "C" void ext_005301F0(void);
-extern "C" void ext_0052FEB0(void);
-extern "C" void ext_0052FFD0(void);
-extern "C" void ext_0052F830(void);
-extern "C" void ext_00530070(void);
-extern "C" void ext_005300D0(void);
-extern "C" void ext_0052F210(void);
-extern "C" void ext_00530130(void);
-extern "C" void ext_0052F280(void);
-extern "C" void ext_00530190(void);
-extern "C" void ext_0052F2E0(void);
-extern "C" void ext_0052FCD0(void);
-extern "C" void ext_0052F160(void);
-extern "C" void ext_0052FDF0(void);
-extern "C" void ext_0052FD90(void);
-extern "C" void ext_0052F480(void);
-extern "C" void ext_0052F4E0(void);
-extern "C" void ext_00611200(void);
-extern "C" void ext_00480920(void);
-extern "C" void ext_005F2970(void);
-extern "C" void ext_006293D0(void);
-extern "C" void ext_00584B60(void);
-extern "C" void ext_00629460(void);
-extern "C" void ext_00629720(void);
-extern "C" void ext_00401740(void);
-extern "C" void ext_00401840(void);
-extern "C" void ext_00586140(void);
-extern "C" void ext_00584A80(void);
-extern "C" void ext_00401D20(void);
-extern "C" void ext_004026E0(void);
-extern "C" void ext_00404C40(void);
+extern "C" void ext_00419700(void); // getConstantPtr0092D020
+extern "C" void ext_0043D360(void); // GetConstantString_0043D360
+extern "C" void ext_00440680(void); // GetStringLiteral_00440680
+extern "C" void ext_0045E4B0(void); // getGlobalPtr_00937FC8
+extern "C" void ext_00461650(void); // getGlobalPtr_00938918
+extern "C" void ext_004C28C0(void); // assignStringVectorAndNotify
+extern "C" void ext_00498A50(void); // findPointInTolerance
+extern "C" void ext_004C2760(void); // appendStringAndNotify
+extern "C" void ext_004DC370(void); // Owner::refreshSelectionMatches
+extern "C" void ext_004DCB90(void); // NMData::RigEventData::refreshSelectionFromString_004DCB90
+extern "C" void ext_004DE160(void); // computeField15cMinus9a0Plus1
+extern "C" void ext_004DE440(void); // ComputeRangeCountWithBias
+extern "C" void ext_00548390(void); // Camera::vfunc_1
+extern "C" void ext_00558D70(void); // NMFileIO::vfunc_1
+extern "C" void ext_00585170(void); // AnimatableTransform::vfunc_34
+extern "C" void ext_0058F630(void); // NMData::CollisionModelDataBase::vfunc_21
+extern "C" void ext_005AAB90(void); // NMData::RigNode::vfunc_21
+extern "C" void ext_0052F7D0(void); // DoubleVector::AllocAndConstruct
+extern "C" void ext_0052EFC0(void); // Geometry::SphereType::AllocAndConstruct
+extern "C" void ext_0052F610(void); // createAnimationDerived_0052F610
+extern "C" void ext_0052F770(void); // Geometry::PlaneType::createAnimationDerived_0052F770
+extern "C" void ext_0052F020(void); // Geometry::CylinderType::AllocAndConstruct
+extern "C" void ext_0052F080(void); // Geometry::SphylType::AllocAndConstruct
+extern "C" void ext_0052F0E0(void); // Geometry::FrustumType::AllocAndConstruct
+extern "C" void ext_005301F0(void); // Geometry::MarkerType::allocAndInitAnimation
+extern "C" void ext_0052FEB0(void); // Geometry::CameraFrustumType::createAnimationDerived
+extern "C" void ext_0052FFD0(void); // Geometry::SensorType::newAnimationDerived_0052FFD0
+extern "C" void ext_0052F830(void); // Geometry::RootType::AllocAndConstruct
+extern "C" void ext_00530070(void); // Geometry::HingeType::AllocAndConstruct
+extern "C" void ext_005300D0(void); // Geometry::NullRelationshipType::AllocAndConstruct
+extern "C" void ext_0052F210(void); // Geometry::SkeletalJointType::AllocAndConstruct
+extern "C" void ext_00530130(void); // Geometry::RPROType::AllocAndConstruct
+extern "C" void ext_0052F280(void); // allocAndInitAnimationDerived_0052F280
+extern "C" void ext_00530190(void); // Geometry::TwistLimitType::AllocAndConstruct
+extern "C" void ext_0052F2E0(void); // Geometry::RadiusLimitType::AllocAndConstruct
+extern "C" void ext_0052FCD0(void); // Geometry::HingeLimitType::AllocAndConstruct
+extern "C" void ext_0052F160(void); // Geometry::FileType::AllocAndConstruct
+extern "C" void ext_0052FDF0(void); // Geometry::ArrowType::AllocAndConstruct
+extern "C" void ext_0052FD90(void); // Geometry::NullType::allocAndInitAnimation_0052FD90
+extern "C" void ext_0052F480(void); // Geometry::BoneType::AllocAndConstruct
+extern "C" void ext_0052F4E0(void); // Geometry::AnimationType::AllocAndConstruct
+extern "C" void ext_00611200(void); // scaleVec3IntoSlotsAndDispatch
+extern "C" void ext_00480920(void); // getStaticMatrix4x4
+extern "C" void ext_005F2970(void); // NMData::NullRelationshipData::vfunc_21
+extern "C" void ext_006293D0(void); // updateEulerAngles_006293D0
+extern "C" void ext_00584B60(void); // AnimatableTransform::appendPath
+extern "C" void ext_00629460(void); // ObjectEulerAnglesFromChildMatrix
+extern "C" void ext_00629720(void); // Sensors::SensorCollisionPosition::refreshChainVec3
+extern "C" void ext_00401740(void); // Dialog::onApplyAndClose_00401740
+extern "C" void ext_00401840(void); // getStringConst928A98
+extern "C" void ext_00586140(void); // call_thunk_MSVCR80___RTDynamicCast
+extern "C" void ext_00584A80(void); // ObjectNode::vfunc_13_off_4
+extern "C" void ext_00401D20(void); // Object::~Object_scalar
+extern "C" void ext_004026E0(void); // std_vector_string_Tidy
+extern "C" void ext_00404C40(void); // GetConstant_006A5ED2
 extern "C" uintptr_t mem_009242F4;
-extern "C" void ext_004076E0(void);
-extern "C" void ext_006A5FD4(void);
-extern "C" void ext_006A5EA8(void);
-extern "C" void ext_00409060(void);
-extern "C" void ext_00409630(void);
-extern "C" void ext_0040A940(void);
-extern "C" void ext_0040CDF0(void);
-extern "C" void ext_0040D4D0(void);
-extern "C" void ext_0040D9B0(void);
-extern "C" void ext_0040F5C0(void);
-extern "C" void ext_006A613C(void);
-extern "C" void ext_0040FED0(void);
-extern "C" void ext_00410350(void);
-extern "C" void ext_00414240(void);
-extern "C" void ext_00415300(void);
-extern "C" void ext_006A61C0(void);
-extern "C" void ext_00415580(void);
-extern "C" void ext_00458E10(void);
-extern "C" void ext_00416B60(void);
-extern "C" void ext_00417300(void);
-extern "C" void ext_006A5ED8(void);
-extern "C" void ext_0041B580(void);
-extern "C" void ext_0041BFA0(void);
-extern "C" void ext_00421AB0(void);
-extern "C" void ext_00422C60(void);
-extern "C" void ext_00424A10(void);
-extern "C" void ext_00425D80(void);
-extern "C" void ext_00428A60(void);
-extern "C" void ext_006A6466(void);
-extern "C" void ext_006A64A8(void);
-extern "C" void ext_006A64D8(void);
-extern "C" void ext_0042FE90(void);
-extern "C" void ext_006A64E4(void);
-extern "C" void ext_00434E30(void);
-extern "C" void ext_004369D0(void);
-extern "C" void ext_00437200(void);
-extern "C" void ext_0043AAF0(void);
-extern "C" void ext_0043D710(void);
-extern "C" void ext_0043E640(void);
+extern "C" void ext_004076E0(void); // getRdataConst92A0E0
+extern "C" void ext_006A5FD4(void); // thunk_MFC80_ord_3442
+extern "C" void ext_006A5EA8(void); // thunk_MFC80_ord_1903
+extern "C" void ext_00409060(void); // GetConstant_00409060
+extern "C" void ext_00409630(void); // GetConstant_00409630
+extern "C" void ext_0040A940(void); // CharacterDialog::vfunc_91
+extern "C" void ext_0040CDF0(void); // NewCharacterDialog::vfunc_92
+extern "C" void ext_0040D4D0(void); // getRdataConst92B0F4
+extern "C" void ext_0040D9B0(void); // GetConstant_0040D9B0
+extern "C" void ext_0040F5C0(void); // getStringConstAj92B968
+extern "C" void ext_006A613C(void); // thunk_MFC80_ord_3423
+extern "C" void ext_0040FED0(void); // getStringConstAj92BB20
+extern "C" void ext_00410350(void); // GetStringConstant_00410350
+extern "C" void ext_00414240(void); // getStringConstantKe
+extern "C" void ext_00415300(void); // MappedFile::cleanupResources
+extern "C" void ext_006A61C0(void); // thunk_MFC80_ord_3454
+extern "C" void ext_00415580(void); // getStringConstantAj
+extern "C" void ext_00458E10(void); // sendMessageToWindow
+extern "C" void ext_00416B60(void); // GetStringConstant_00416B60
+extern "C" void ext_00417300(void); // GetStringConstant_00417300
+extern "C" void ext_006A5ED8(void); // thunk_MFC80_ord_3441
+extern "C" void ext_0041B580(void); // getStringConstantCj
+extern "C" void ext_0041BFA0(void); // GetStringConstant_0041BFA0
+extern "C" void ext_00421AB0(void); // getConstantPtr0092E4B8
+extern "C" void ext_00422C60(void); // getStringConstantAj2
+extern "C" void ext_00424A10(void); // populateComboFromRendererItems
+extern "C" void ext_00425D80(void); // getConstantPtr0092ECB8
+extern "C" void ext_00428A60(void); // Vector_Tidy_0x24
+extern "C" void ext_006A6466(void); // thunk_MFC80_ord_3488
+extern "C" void ext_006A64A8(void); // thunk_MFC80_ord_3466
+extern "C" void ext_006A64D8(void); // thunk_MFC80_ord_4927
+extern "C" void ext_0042FE90(void); // MultiTrackView::CompositeEventTrack::thunkGetterVirtualSlot54
+extern "C" void ext_006A64E4(void); // thunk_MFC80_ord_4544
+extern "C" void ext_00434E30(void); // callSub00437DC0WithOne
+extern "C" void ext_004369D0(void); // destroyLinkedList
+extern "C" void ext_00437200(void); // initRecoveryState
+extern "C" void ext_0043AAF0(void); // GetConstant_0043AAF0
+extern "C" void ext_0043D710(void); // MultiTrackView::View::ReleasePointerArrayAndReset
+extern "C" void ext_0043E640(void); // call_thunk_MFC80_ord_764
 extern "C" uintptr_t mem_009256E0;
-extern "C" void ext_004473D0(void);
-extern "C" void ext_00447DA0(void);
-extern "C" void ext_00447F90(void);
-extern "C" void ext_00448F20(void);
-extern "C" void ext_00449FB0(void);
-extern "C" void ext_006A61CC(void);
-extern "C" void ext_006A5DFA(void);
-extern "C" void ext_006A6646(void);
-extern "C" void ext_0044AF30(void);
-extern "C" void ext_006A6682(void);
-extern "C" void ext_006A5CF8(void);
-extern "C" void ext_006A6730(void);
-extern "C" void ext_0044CB80(void);
-extern "C" void ext_0044D0B0(void);
-extern "C" void ext_004543E0(void);
-extern "C" void ext_00454510(void);
-extern "C" void ext_00454B90(void);
-extern "C" void ext_00454B60(void);
-extern "C" void ext_00455C20(void);
-extern "C" void ext_00455060(void);
-extern "C" void ext_00455B50(void);
-extern "C" void ext_00455BD0(void);
-extern "C" void ext_00455BE0(void);
-extern "C" void ext_006A6772(void);
-extern "C" void ext_00457F50(void);
-extern "C" void ext_00458430(void);
-extern "C" void ext_006A67F0(void);
-extern "C" void ext_004589E0(void);
-extern "C" void ext_0045B670(void);
-extern "C" void ext_006A6814(void);
-extern "C" void ext_0045C2C0(void);
-extern "C" void ext_004605E0(void);
-extern "C" void ext_004614A0(void);
-extern "C" void ext_006A623E(void);
-extern "C" void ext_006A6844(void);
-extern "C" void ext_004622D0(void);
-extern "C" void ext_00462820(void);
-extern "C" void ext_00464370(void);
-extern "C" void ext_004645A0(void);
-extern "C" void ext_006A6892(void);
-extern "C" void ext_006A69AC(void);
-extern "C" void ext_00464DC0(void);
-extern "C" void ext_00465450(void);
-extern "C" void ext_006A6A06(void);
-extern "C" void ext_006A6A12(void);
-extern "C" void ext_004658B0(void);
-extern "C" void ext_00466970(void);
-extern "C" void ext_006A6B0E(void);
-extern "C" void ext_00467F50(void);
-extern "C" void ext_006246B0(void);
-extern "C" void ext_0067B1F0(void);
-extern "C" void ext_005A6650(void);
-extern "C" void ext_004825C0(void);
-extern "C" void ext_0065C660(void);
-extern "C" void ext_004A6A10(void);
-extern "C" void ext_00584C00(void);
-extern "C" void ext_00668D80(void);
-extern "C" void ext_004AEFF0(void);
-extern "C" void ext_004BBC90(void);
-extern "C" void ext_004CA0C0(void);
-extern "C" void ext_004ED6B0(void);
-extern "C" void ext_00495250(void);
-extern "C" void ext_004E7EC0(void);
-extern "C" void ext_004E9630(void);
-extern "C" void ext_004E96C0(void);
-extern "C" void ext_004ED9D0(void);
+extern "C" void ext_004473D0(void); // GetStringLiteral_004473D0
+extern "C" void ext_00447DA0(void); // GetStringLiteral_00447DA0
+extern "C" void ext_00447F90(void); // GetConstantAddress_00447F90
+extern "C" void ext_00448F20(void); // GetStringLiteral_00448F20
+extern "C" void ext_00449FB0(void); // GetConstantAddress_00449FB0
+extern "C" void ext_006A61CC(void); // thunk_MFC80_ord_3552
+extern "C" void ext_006A5DFA(void); // thunk_MFC80_ord_587
+extern "C" void ext_006A6646(void); // thunk_MFC80_ord_3429
+extern "C" void ext_0044AF30(void); // GetStringLiteral_0044AF30
+extern "C" void ext_006A6682(void); // thunk_MFC80_ord_3591
+extern "C" void ext_006A5CF8(void); // thunk_MFC80_ord_1964
+extern "C" void ext_006A6730(void); // thunk_MFC80_ord_1361
+extern "C" void ext_0044CB80(void); // getStringConstant6gj
+extern "C" void ext_0044D0B0(void); // getStringConstantKe2
+extern "C" void ext_004543E0(void); // getConstantPtr00935E44
+extern "C" void ext_00454510(void); // GetConstantAddress_00935E98
+extern "C" void ext_00454B90(void); // ButtonPanel::vfunc_0
+extern "C" void ext_00454B60(void); // ConsoleWnd::vfunc_107
+extern "C" void ext_00455C20(void); // CSizingControlBar::vfunc_0
+extern "C" void ext_00455060(void); // CSizingControlBarCF::vfunc_107
+extern "C" void ext_00455B50(void); // refreshAndSetOwnerFlagString
+extern "C" void ext_00455BD0(void); // getConstantPtr00936C08
+extern "C" void ext_00455BE0(void); // getGlobalPtr_00936CA0
+extern "C" void ext_006A6772(void); // thunk_MFC80_ord_3432
+extern "C" void ext_00457F50(void); // getGlobalPtr_00936F50
+extern "C" void ext_00458430(void); // ButtonPanel::vfunc_106
+extern "C" void ext_006A67F0(void); // thunk_MFC80_ord_3574
+extern "C" void ext_004589E0(void); // getGlobalPtr_009375C8
+extern "C" void ext_0045B670(void); // getGlobalPtr_00937BEC
+extern "C" void ext_006A6814(void); // thunk_MFC80_ord_3587
+extern "C" void ext_0045C2C0(void); // getGlobalPtr_00937E88
+extern "C" void ext_004605E0(void); // getGlobalPtr_00938378
+extern "C" void ext_004614A0(void); // getGlobalPtr_00938684
+extern "C" void ext_006A623E(void); // thunk_MFC80_ord_3440
+extern "C" void ext_006A6844(void); // thunk_MFC80_ord_1198
+extern "C" void ext_004622D0(void); // getGlobalPtr_00938B58
+extern "C" void ext_00462820(void); // getGlobalPtr_00938D48
+extern "C" void ext_00464370(void); // exportCollectedFramesToAvi
+extern "C" void ext_004645A0(void); // getGlobalPtr_00939338
+extern "C" void ext_006A6892(void); // thunk_MFC80_ord_593
+extern "C" void ext_006A69AC(void); // thunk_MFC80_ord_4189
+extern "C" void ext_00464DC0(void); // getGlobalPtr_00939948
+extern "C" void ext_00465450(void); // getGlobalPtr_009399F0
+extern "C" void ext_006A6A06(void); // thunk_MFC80_ord_3450
+extern "C" void ext_006A6A12(void); // thunk_MFC80_ord_1922
+extern "C" void ext_004658B0(void); // getGlobalPtr_00939BA8
+extern "C" void ext_00466970(void); // VMCActionDoc::runAppFromSelf_00466970
+extern "C" void ext_006A6B0E(void); // thunk_MFC80_ord_3459
+extern "C" void ext_00467F50(void); // getGlobalPtr_00939F5C
+extern "C" void ext_006246B0(void); // OwnedPointerRange::clearAndFreeChecked
+extern "C" void ext_0067B1F0(void); // closeHandlesAndCleanup
+extern "C" void ext_005A6650(void); // ReleaseOwnedNode
+extern "C" void ext_004825C0(void); // ToolEngine::teardownAndRelease_004825C0
+extern "C" void ext_0065C660(void); // LoadableFromXMLBase::initVtable
+extern "C" void ext_004A6A10(void); // OwnedPointerRange::destroyAndReset
+extern "C" void ext_00584C00(void); // getByteField68
+extern "C" void ext_00668D80(void); // SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>>::vfunc_0
+extern "C" void ext_004AEFF0(void); // CArray-like::RemoveAll (element vfunc_3 over range, then free storage)
+extern "C" void ext_004BBC90(void); // StringPtrVector::ClearAndFree
+extern "C" void ext_004CA0C0(void); // registerDefaultEntries_004CA0C0
+extern "C" void ext_004ED6B0(void); // destroyStringVectorAndBase
+extern "C" void ext_00495250(void); // NMData::RigNode::destructStringAndBase_00495250
+extern "C" void ext_004E7EC0(void); // clearSubobjectVectorAndResetFlags
+extern "C" void ext_004E9630(void); // SelectionBuffer::buildAndFree
+extern "C" void ext_004E96C0(void); // SelectionBuffer::buildAndFree
+extern "C" void ext_004ED9D0(void); // eraseMatchingRefsAndRebuildStrings_004ED9D0
 extern "C" uintptr_t mem_00924FF4;
-extern "C" void ext_0050B960(void);
-extern "C" void ext_0051E560(void);
-extern "C" void ext_0051F6A0(void);
-extern "C" void ext_005261E0(void);
-extern "C" void ext_005379C0(void);
-extern "C" void ext_005379A0(void);
-extern "C" void ext_00537250(void);
-extern "C" void ext_00532B40(void);
-extern "C" void ext_0053A810(void);
-extern "C" void ext_0054C6E0(void);
-extern "C" void ext_0054C640(void);
-extern "C" void ext_00505D00(void);
-extern "C" void ext_00543350(void);
-extern "C" uintptr_t mem_00925414;
-extern "C" uintptr_t mem_009253C8;
-extern "C" uintptr_t mem_009254B4;
-extern "C" uintptr_t mem_009253D4;
+extern "C" void ext_0050B960(void); // DestroyElementsAndReset_0050B960
+extern "C" void ext_0051E560(void); // StateMachine::State::DestroyElementsAndReset
+extern "C" void ext_0051F6A0(void); // destroyRecordVectorAndReset
+extern "C" void ext_005261E0(void); // NMData::NetworkConnectorData::vfunc_27
+extern "C" void ext_005379C0(void); // ViewportWindow::getSingletonAndRender
+extern "C" void ext_005379A0(void); // ensureRendererWindowAndRender
+extern "C" void ext_00537250(void); // GetInitOnceObjectAndKickWorker
+extern "C" void ext_00532B40(void); // dtor_00532B40
+extern "C" void ext_0053A810(void); // dtor_0053A810
+extern "C" void ext_0054C6E0(void); // call_push_back
+extern "C" void ext_0054C640(void); // Container::removePointer
+extern "C" void ext_00505D00(void); // Interpreter::DestroyElementsAndFreeStorage_00505D00
+extern "C" void ext_00543350(void); // InitialVariableValues::ResetDefaults
+extern "C" uintptr_t mem_00925414; // ":tb"
+extern "C" uintptr_t mem_009253C8; // ".sb"
+extern "C" uintptr_t mem_009254B4; // "|vb"
+extern "C" uintptr_t mem_009253D4; // "Nsb"
 extern "C" uintptr_t mem_00925404;
-extern "C" void ext_00559C80(void);
-extern "C" void ext_00402DD0(void);
-extern "C" void ext_006D2160(void);
-extern "C" void ext_005B5AF0(void);
-extern "C" void ext_005F09E0(void);
-extern "C" void ext_0058CFE0(void);
-extern "C" void ext_0058D010(void);
-extern "C" void ext_0058D040(void);
-extern "C" void ext_0058AB30(void);
-extern "C" void ext_0058AB60(void);
-extern "C" void ext_0058AB90(void);
-extern "C" void ext_005877B0(void);
-extern "C" void ext_005EF450(void);
-extern "C" void ext_00665810(void);
-extern "C" void ext_0065F440(void);
-extern "C" void ext_005FF040(void);
-extern "C" void ext_00602EF0(void);
-extern "C" uintptr_t mem_00924120;
-extern "C" uintptr_t mem_00924124;
-extern "C" uintptr_t mem_00924128;
-extern "C" uintptr_t mem_0092412C;
-extern "C" uintptr_t mem_00924130;
-extern "C" uintptr_t mem_0092410C;
+extern "C" void ext_00559C80(void); // destroyRecordVectorAndReset
+extern "C" void ext_00402DD0(void); // ReleaseOwnedNode
+extern "C" void ext_006D2160(void); // thunk_ResetAndFreeBuffer156
+extern "C" void ext_005B5AF0(void); // getStaticObject_00B435C8
+extern "C" void ext_005F09E0(void); // <ClassName> (unknown; `self` is the implicit ECX this pointer)::InitVtableAndForwardInit
+extern "C" void ext_0058CFE0(void); // ForwardFloat00ToSubobject2E0
+extern "C" void ext_0058D010(void); // ForwardFloatToSubobject2E0
+extern "C" void ext_0058D040(void); // ForwardFloatToSubobject2E0
+extern "C" void ext_0058AB30(void); // QueryFloatViaMemberCallback
+extern "C" void ext_0058AB60(void); // ReadFloatViaVirtualSlot4
+extern "C" void ext_0058AB90(void); // ForwardCallbackReturnFloat38
+extern "C" void ext_005877B0(void); // initState_005877B0
+extern "C" void ext_005EF450(void); // Object::destroyAndRelease
+extern "C" void ext_00665810(void); // Command::initVtable
+extern "C" void ext_0065F440(void); // SymbolSource::initVtable
+extern "C" void ext_005FF040(void); // destroyObjectAndFreeField
+extern "C" void ext_00602EF0(void); // EffectorBase::~EffectorBase
+extern "C" uintptr_t mem_00924120; // "$xb"
+extern "C" uintptr_t mem_00924124; // "6xb"
+extern "C" uintptr_t mem_00924128; // "Fxb"
+extern "C" uintptr_t mem_0092412C; // "Vxb"
+extern "C" uintptr_t mem_00924130; // "jxb"
+extern "C" uintptr_t mem_0092410C; // "~xb"
 extern "C" uintptr_t mem_00924134;
 extern "C" uintptr_t mem_00924138;
 extern "C" uintptr_t mem_0092413C;
@@ -214,32 +214,32 @@ extern "C" uintptr_t mem_0092411C;
 extern "C" uintptr_t mem_00924118;
 extern "C" uintptr_t mem_00924114;
 extern "C" uintptr_t mem_00924110;
-extern "C" void ext_0063E1A0(void);
-extern "C" void ext_0063E0F0(void);
-extern "C" void ext_0063E310(void);
-extern "C" void ext_0063E500(void);
-extern "C" void ext_0063E6C0(void);
-extern "C" void ext_0063E890(void);
-extern "C" void ext_006400A0(void);
-extern "C" void ext_00640740(void);
-extern "C" void ext_006407C0(void);
-extern "C" void ext_0065A8E0(void);
-extern "C" void ext_0065D110(void);
+extern "C" void ext_0063E1A0(void); // AdvXMLParser::Text::allocateAndInit_0063E1A0
+extern "C" void ext_0063E0F0(void); // ResetVtableAndDestroyStringAt4
+extern "C" void ext_0063E310(void); // allocateAndConstructFromFlag
+extern "C" void ext_0063E500(void); // AdvXMLParser::Comment::createChild
+extern "C" void ext_0063E6C0(void); // CreateUnknownFromSelf
+extern "C" void ext_0063E890(void); // AdvXMLParser::CData::createDerived
+extern "C" void ext_006400A0(void); // AdvXMLParser::EntityRef::allocAndInitFromEntityKey_006400A0
+extern "C" void ext_00640740(void); // AdvXMLParser::Attribute::createAndRegister
+extern "C" void ext_006407C0(void); // AdvXMLParser::Element::createAndRegister_006407C0
+extern "C" void ext_0065A8E0(void); // resetAndInvokeCallback
+extern "C" void ext_0065D110(void); // applyMember6CToCC
 extern "C" uintptr_t mem_009252CC;
-extern "C" void ext_00663110(void);
-extern "C" void ext_006633B0(void);
-extern "C" void ext_00671C70(void);
-extern "C" void ext_00672D10(void);
-extern "C" void ext_00673750(void);
-extern "C" void ext_004BBC20(void);
-extern "C" void ext_00675430(void);
-extern "C" void ext_00679930(void);
-extern "C" void ext_00401BB0(void);
+extern "C" void ext_00663110(void); // writeStringToFile
+extern "C" void ext_006633B0(void); // readAndDecryptCompressedLicenseFile
+extern "C" void ext_00671C70(void); // registerNamedStringsOnContainer_00671C70
+extern "C" void ext_00672D10(void); // StdVectorStringTidy
+extern "C" void ext_00673750(void); // ExprParser::DeclarationsParser::destroyRecordVectorAndReset
+extern "C" void ext_004BBC20(void); // findValueAtIterator
+extern "C" void ext_00675430(void); // DestroyOwnedRangeAndFree
+extern "C" void ext_00679930(void); // initDualTreeContainerOnce
+extern "C" void ext_00401BB0(void); // DIBException::~DIBException
 extern "C" uintptr_t mem_00924244;
-extern "C" void ext_00688B50(void);
-extern "C" void ext_0067C170(void);
-extern "C" uintptr_t mem_00924014;
-extern "C" uintptr_t mem_00924018;
+extern "C" void ext_00688B50(void); // VectorOfStringRecords::ReleaseAndReset
+extern "C" void ext_0067C170(void); // Vector3::angleAxisTo
+extern "C" uintptr_t mem_00924014; // "`yb"
+extern "C" uintptr_t mem_00924018; // "nyb"
 extern "C" uintptr_t mem_00924010;
 extern "C" uintptr_t mem_0092401C;
 extern "C" uintptr_t mem_00924020;
@@ -250,32 +250,32 @@ extern "C" uintptr_t mem_009253B0;
 extern "C" uintptr_t mem_00924028;
 extern "C" uintptr_t mem_0092402C;
 extern "C" uintptr_t mem_00924030;
-extern "C" uintptr_t mem_00924034;
-extern "C" uintptr_t mem_00924038;
-extern "C" uintptr_t mem_0092403C;
-extern "C" uintptr_t mem_00924040;
+extern "C" uintptr_t mem_00924034; // "8zb"
+extern "C" uintptr_t mem_00924038; // "Jzb"
+extern "C" uintptr_t mem_0092403C; // "bzb"
+extern "C" uintptr_t mem_00924040; // "xzb"
 extern "C" uintptr_t mem_00924044;
 extern "C" uintptr_t mem_00924048;
 extern "C" uintptr_t mem_0092404C;
 extern "C" uintptr_t mem_00924050;
 extern "C" uintptr_t mem_00924054;
 extern "C" uintptr_t mem_00924058;
-extern "C" void ext_006632B0(void);
+extern "C" void ext_006632B0(void); // readFileToString
 extern "C" uintptr_t mem_00924E24;
 extern "C" uintptr_t mem_00924E20;
-extern "C" uintptr_t mem_00924E1C;
+extern "C" uintptr_t mem_00924E1C; // "@\t"
 extern "C" uintptr_t mem_00924E18;
 extern "C" uintptr_t mem_00924E14;
 extern "C" uintptr_t mem_00924E10;
 extern "C" uintptr_t mem_00924E0C;
 extern "C" uintptr_t mem_00924E08;
-extern "C" uintptr_t mem_00924E04;
+extern "C" uintptr_t mem_00924E04; // "T\n"
 extern "C" uintptr_t mem_00924E00;
 extern "C" uintptr_t mem_00924DFC;
 extern "C" uintptr_t mem_00924DF8;
 extern "C" uintptr_t mem_00924DF4;
 extern "C" uintptr_t mem_00924DF0;
-extern "C" uintptr_t mem_00924DEC;
+extern "C" uintptr_t mem_00924DEC; // "V\n"
 extern "C" uintptr_t mem_00924DE8;
 extern "C" uintptr_t mem_00924DE4;
 extern "C" uintptr_t mem_00924DE0;
@@ -298,13 +298,13 @@ extern "C" uintptr_t mem_00924DA0;
 extern "C" uintptr_t mem_00924D9C;
 extern "C" uintptr_t mem_00924D98;
 extern "C" uintptr_t mem_00924D94;
-extern "C" uintptr_t mem_00924D90;
-extern "C" uintptr_t mem_00924D8C;
-extern "C" uintptr_t mem_00924D88;
-extern "C" uintptr_t mem_00924D84;
-extern "C" uintptr_t mem_00924D80;
-extern "C" uintptr_t mem_00924D7C;
-extern "C" uintptr_t mem_00924D78;
+extern "C" uintptr_t mem_00924D90; // "e\t"
+extern "C" uintptr_t mem_00924D8C; // "S\t"
+extern "C" uintptr_t mem_00924D88; // "Q\t"
+extern "C" uintptr_t mem_00924D84; // "h\t"
+extern "C" uintptr_t mem_00924D80; // "m\t"
+extern "C" uintptr_t mem_00924D7C; // "Z\t"
+extern "C" uintptr_t mem_00924D78; // "j\t"
 extern "C" uintptr_t mem_00924D74;
 extern "C" uintptr_t mem_00924D70;
 extern "C" uintptr_t mem_00924D6C;
@@ -314,7 +314,7 @@ extern "C" uintptr_t mem_00924D60;
 extern "C" uintptr_t mem_00924D5C;
 extern "C" uintptr_t mem_00924D58;
 extern "C" uintptr_t mem_00924D54;
-extern "C" uintptr_t mem_00924D50;
+extern "C" uintptr_t mem_00924D50; // "K\r"
 extern "C" uintptr_t mem_00924D4C;
 extern "C" uintptr_t mem_00924D48;
 extern "C" uintptr_t mem_00924D44;
@@ -331,7 +331,7 @@ extern "C" uintptr_t mem_00924D1C;
 extern "C" uintptr_t mem_00924D18;
 extern "C" uintptr_t mem_00924D14;
 extern "C" uintptr_t mem_00924D10;
-extern "C" uintptr_t mem_00924D0C;
+extern "C" uintptr_t mem_00924D0C; // "D\t"
 extern "C" uintptr_t mem_00924D08;
 extern "C" uintptr_t mem_00924D04;
 extern "C" uintptr_t mem_00924D00;
@@ -348,7 +348,7 @@ extern "C" uintptr_t mem_00924C40;
 extern "C" uintptr_t mem_00924C3C;
 extern "C" uintptr_t mem_00924C38;
 extern "C" uintptr_t mem_00924C34;
-extern "C" uintptr_t mem_00924C30;
+extern "C" uintptr_t mem_00924C30; // "|\t"
 extern "C" uintptr_t mem_00924C2C;
 extern "C" uintptr_t mem_00924C00;
 extern "C" uintptr_t mem_009246C8;
@@ -363,11 +363,11 @@ extern "C" uintptr_t mem_00924320;
 extern "C" uintptr_t mem_00924324;
 extern "C" uintptr_t mem_00924328;
 extern "C" uintptr_t mem_0092432C;
-extern "C" uintptr_t mem_00924330;
+extern "C" uintptr_t mem_00924330; // "^\n"
 extern "C" uintptr_t mem_00924334;
 extern "C" uintptr_t mem_00924338;
 extern "C" uintptr_t mem_0092433C;
-extern "C" uintptr_t mem_00924340;
+extern "C" uintptr_t mem_00924340; // "q\r"
 extern "C" uintptr_t mem_00924344;
 extern "C" uintptr_t mem_00924348;
 extern "C" uintptr_t mem_0092434C;
@@ -409,7 +409,7 @@ extern "C" uintptr_t mem_009243D8;
 extern "C" uintptr_t mem_009243DC;
 extern "C" uintptr_t mem_009243E0;
 extern "C" uintptr_t mem_009243E4;
-extern "C" uintptr_t mem_009243E8;
+extern "C" uintptr_t mem_009243E8; // "r\r"
 extern "C" uintptr_t mem_009243EC;
 extern "C" uintptr_t mem_009243F0;
 extern "C" uintptr_t mem_009243F4;
@@ -417,7 +417,7 @@ extern "C" uintptr_t mem_009243F8;
 extern "C" uintptr_t mem_009243FC;
 extern "C" uintptr_t mem_00924400;
 extern "C" uintptr_t mem_00924404;
-extern "C" uintptr_t mem_00924408;
+extern "C" uintptr_t mem_00924408; // "?\t"
 extern "C" uintptr_t mem_0092440C;
 extern "C" uintptr_t mem_00924414;
 extern "C" uintptr_t mem_00924418;
@@ -455,7 +455,7 @@ extern "C" uintptr_t mem_00924498;
 extern "C" uintptr_t mem_009244A0;
 extern "C" uintptr_t mem_009244A4;
 extern "C" uintptr_t mem_009244A8;
-extern "C" uintptr_t mem_009244AC;
+extern "C" uintptr_t mem_009244AC; // "N\r"
 extern "C" uintptr_t mem_009244B0;
 extern "C" uintptr_t mem_009244B4;
 extern "C" uintptr_t mem_009244B8;
@@ -469,7 +469,7 @@ extern "C" uintptr_t mem_009244D8;
 extern "C" uintptr_t mem_009244DC;
 extern "C" uintptr_t mem_009244E0;
 extern "C" uintptr_t mem_009244E4;
-extern "C" uintptr_t mem_009244F4;
+extern "C" uintptr_t mem_009244F4; // "_\r"
 extern "C" uintptr_t mem_009244F8;
 extern "C" uintptr_t mem_009244FC;
 extern "C" uintptr_t mem_00924500;
@@ -491,7 +491,7 @@ extern "C" uintptr_t mem_00924540;
 extern "C" uintptr_t mem_00924544;
 extern "C" uintptr_t mem_00924548;
 extern "C" uintptr_t mem_0092454C;
-extern "C" uintptr_t mem_00924550;
+extern "C" uintptr_t mem_00924550; // "~\r"
 extern "C" uintptr_t mem_0092455C;
 extern "C" uintptr_t mem_00924560;
 extern "C" uintptr_t mem_00924564;
@@ -512,7 +512,7 @@ extern "C" uintptr_t mem_0092459C;
 extern "C" uintptr_t mem_009245A0;
 extern "C" uintptr_t mem_009245A4;
 extern "C" uintptr_t mem_009245AC;
-extern "C" uintptr_t mem_009245B0;
+extern "C" uintptr_t mem_009245B0; // "p\r"
 extern "C" uintptr_t mem_009245B4;
 extern "C" uintptr_t mem_009245B8;
 extern "C" uintptr_t mem_009245BC;
@@ -533,7 +533,7 @@ extern "C" uintptr_t mem_009245F4;
 extern "C" uintptr_t mem_009245F8;
 extern "C" uintptr_t mem_009245FC;
 extern "C" uintptr_t mem_00924600;
-extern "C" uintptr_t mem_00924604;
+extern "C" uintptr_t mem_00924604; // "x\n"
 extern "C" uintptr_t mem_00924608;
 extern "C" uintptr_t mem_0092460C;
 extern "C" uintptr_t mem_00924610;
@@ -543,12 +543,12 @@ extern "C" uintptr_t mem_0092461C;
 extern "C" uintptr_t mem_00924620;
 extern "C" uintptr_t mem_00924624;
 extern "C" uintptr_t mem_00924628;
-extern "C" uintptr_t mem_0092462C;
+extern "C" uintptr_t mem_0092462C; // "N\n"
 extern "C" uintptr_t mem_00924630;
 extern "C" uintptr_t mem_00924634;
 extern "C" uintptr_t mem_00924638;
 extern "C" uintptr_t mem_0092463C;
-extern "C" uintptr_t mem_00924640;
+extern "C" uintptr_t mem_00924640; // "\t\r"
 extern "C" uintptr_t mem_00924644;
 extern "C" uintptr_t mem_00924650;
 extern "C" uintptr_t mem_00924654;
@@ -587,7 +587,7 @@ extern "C" uintptr_t mem_009246D4;
 extern "C" uintptr_t mem_009246D8;
 extern "C" uintptr_t mem_009246DC;
 extern "C" uintptr_t mem_009246E0;
-extern "C" uintptr_t mem_009246E4;
+extern "C" uintptr_t mem_009246E4; // "B\t"
 extern "C" uintptr_t mem_009246E8;
 extern "C" uintptr_t mem_009246EC;
 extern "C" uintptr_t mem_009246F0;
@@ -597,7 +597,7 @@ extern "C" uintptr_t mem_009246FC;
 extern "C" uintptr_t mem_00924700;
 extern "C" uintptr_t mem_00924704;
 extern "C" uintptr_t mem_00924708;
-extern "C" uintptr_t mem_0092470C;
+extern "C" uintptr_t mem_0092470C; // "I\r"
 extern "C" uintptr_t mem_00924710;
 extern "C" uintptr_t mem_00924714;
 extern "C" uintptr_t mem_00924718;
@@ -624,7 +624,7 @@ extern "C" uintptr_t mem_00924768;
 extern "C" uintptr_t mem_0092476C;
 extern "C" uintptr_t mem_00924770;
 extern "C" uintptr_t mem_00924774;
-extern "C" uintptr_t mem_00924778;
+extern "C" uintptr_t mem_00924778; // "C\t"
 extern "C" uintptr_t mem_0092477C;
 extern "C" uintptr_t mem_00924790;
 extern "C" uintptr_t mem_00924794;
@@ -650,8 +650,8 @@ extern "C" uintptr_t mem_009247E4;
 extern "C" uintptr_t mem_009247E8;
 extern "C" uintptr_t mem_009247EC;
 extern "C" uintptr_t mem_009247F0;
-extern "C" uintptr_t mem_009247F4;
-extern "C" uintptr_t mem_009247F8;
+extern "C" uintptr_t mem_009247F4; // "x\t"
+extern "C" uintptr_t mem_009247F8; // "y\t"
 extern "C" uintptr_t mem_009247FC;
 extern "C" uintptr_t mem_00924800;
 extern "C" uintptr_t mem_00924804;
@@ -661,7 +661,7 @@ extern "C" uintptr_t mem_00924810;
 extern "C" uintptr_t mem_00924814;
 extern "C" uintptr_t mem_00924818;
 extern "C" uintptr_t mem_0092481C;
-extern "C" uintptr_t mem_00924820;
+extern "C" uintptr_t mem_00924820; // "7\n"
 extern "C" uintptr_t mem_00924824;
 extern "C" uintptr_t mem_00924828;
 extern "C" uintptr_t mem_0092482C;
@@ -684,7 +684,7 @@ extern "C" uintptr_t mem_00924870;
 extern "C" uintptr_t mem_00924874;
 extern "C" uintptr_t mem_00924878;
 extern "C" uintptr_t mem_0092487C;
-extern "C" uintptr_t mem_00924880;
+extern "C" uintptr_t mem_00924880; // "e\r"
 extern "C" uintptr_t mem_00924884;
 extern "C" uintptr_t mem_00924888;
 extern "C" uintptr_t mem_0092488C;
@@ -729,12 +729,12 @@ extern "C" uintptr_t mem_00924924;
 extern "C" uintptr_t mem_00924928;
 extern "C" uintptr_t mem_00924934;
 extern "C" uintptr_t mem_00924938;
-extern "C" uintptr_t mem_0092493C;
+extern "C" uintptr_t mem_0092493C; // "!\r"
 extern "C" uintptr_t mem_00924940;
 extern "C" uintptr_t mem_00924944;
 extern "C" uintptr_t mem_00924948;
 extern "C" uintptr_t mem_0092494C;
-extern "C" uintptr_t mem_00924950;
+extern "C" uintptr_t mem_00924950; // "h\r"
 extern "C" uintptr_t mem_00924954;
 extern "C" uintptr_t mem_00924958;
 extern "C" uintptr_t mem_0092495C;
@@ -794,7 +794,7 @@ extern "C" uintptr_t mem_00924A30;
 extern "C" uintptr_t mem_00924A34;
 extern "C" uintptr_t mem_00924A38;
 extern "C" uintptr_t mem_00924A3C;
-extern "C" uintptr_t mem_00924A40;
+extern "C" uintptr_t mem_00924A40; // "p\n"
 extern "C" uintptr_t mem_00924A44;
 extern "C" uintptr_t mem_00924A48;
 extern "C" uintptr_t mem_00924A4C;
@@ -844,7 +844,7 @@ extern "C" uintptr_t mem_00924AF8;
 extern "C" uintptr_t mem_00924AFC;
 extern "C" uintptr_t mem_00924B00;
 extern "C" uintptr_t mem_00924B04;
-extern "C" uintptr_t mem_00924B08;
+extern "C" uintptr_t mem_00924B08; // "z\r"
 extern "C" uintptr_t mem_00924B0C;
 extern "C" uintptr_t mem_00924B10;
 extern "C" uintptr_t mem_00924B14;
@@ -865,8 +865,8 @@ extern "C" uintptr_t mem_00924B4C;
 extern "C" uintptr_t mem_00924B50;
 extern "C" uintptr_t mem_00924B54;
 extern "C" uintptr_t mem_00924B58;
-extern "C" uintptr_t mem_00924B5C;
-extern "C" uintptr_t mem_00924B60;
+extern "C" uintptr_t mem_00924B5C; // "=\n"
+extern "C" uintptr_t mem_00924B60; // "6\n"
 extern "C" uintptr_t mem_00924B64;
 extern "C" uintptr_t mem_00924B68;
 extern "C" uintptr_t mem_00924B6C;
@@ -898,41 +898,41 @@ extern "C" uintptr_t mem_00924BE4;
 extern "C" uintptr_t mem_00924BE8;
 extern "C" uintptr_t mem_00924BEC;
 extern "C" uintptr_t mem_00924BF0;
-extern "C" uintptr_t mem_00924BF4;
-extern "C" uintptr_t mem_00924BF8;
-extern "C" uintptr_t mem_00924BFC;
-extern "C" uintptr_t mem_00924E30;
-extern "C" uintptr_t mem_00924C04;
-extern "C" uintptr_t mem_00924C08;
-extern "C" uintptr_t mem_00924C0C;
-extern "C" uintptr_t mem_00924C10;
+extern "C" uintptr_t mem_00924BF4; // "a\n"
+extern "C" uintptr_t mem_00924BF8; // "c\t"
+extern "C" uintptr_t mem_00924BFC; // "o\t"
+extern "C" uintptr_t mem_00924E30; // "X\t"
+extern "C" uintptr_t mem_00924C04; // "\\\t"
+extern "C" uintptr_t mem_00924C08; // "^\t"
+extern "C" uintptr_t mem_00924C0C; // "`\t"
+extern "C" uintptr_t mem_00924C10; // "V\t"
 extern "C" uintptr_t mem_00924C14;
 extern "C" uintptr_t mem_00924C18;
 extern "C" uintptr_t mem_00924C1C;
 extern "C" uintptr_t mem_00924C20;
 extern "C" uintptr_t mem_00924C24;
-extern "C" uintptr_t mem_0092513C;
-extern "C" uintptr_t mem_00925138;
+extern "C" uintptr_t mem_0092513C; // ".{b"
+extern "C" uintptr_t mem_00925138; // "D{b"
 extern "C" uintptr_t mem_009251BC;
 extern "C" uintptr_t mem_009251C8;
 extern "C" uintptr_t mem_009251CC;
 extern "C" uintptr_t mem_009251D4;
-extern "C" uintptr_t mem_009251DC;
-extern "C" uintptr_t mem_009251E8;
-extern "C" uintptr_t mem_009251F4;
+extern "C" uintptr_t mem_009251DC; // ".|b"
+extern "C" uintptr_t mem_009251E8; // "J|b"
+extern "C" uintptr_t mem_009251F4; // "j|b"
 extern "C" uintptr_t mem_009251FC;
 extern "C" uintptr_t mem_00925200;
 extern "C" uintptr_t mem_00925204;
 extern "C" uintptr_t mem_00925210;
 extern "C" uintptr_t mem_00925214;
 extern "C" uintptr_t mem_00925228;
-extern "C" uintptr_t mem_0092523C;
-extern "C" uintptr_t mem_00925244;
-extern "C" uintptr_t mem_00925250;
-extern "C" uintptr_t mem_00925254;
+extern "C" uintptr_t mem_0092523C; // ".}b"
+extern "C" uintptr_t mem_00925244; // "F}b"
+extern "C" uintptr_t mem_00925250; // "j}b"
+extern "C" uintptr_t mem_00925254; // "t}b"
 extern "C" uintptr_t mem_009252B0;
 extern "C" uintptr_t mem_009252D4;
-extern "C" uintptr_t mem_009252D8;
+extern "C" uintptr_t mem_009252D8; // " ~b"
 extern "C" uintptr_t mem_00925318;
 extern "C" uintptr_t mem_00925324;
 extern "C" uintptr_t mem_00925328;
@@ -971,27 +971,27 @@ extern "C" uintptr_t mem_00924F28;
 extern "C" uintptr_t mem_00924F24;
 extern "C" uintptr_t mem_00924F20;
 extern "C" uintptr_t mem_00924F1C;
-extern "C" void ext_006A6784(void);
-extern "C" void ext_0087273C(void);
-extern "C" void ext_006ACDB0(void);
-extern "C" void ext_00872796(void);
-extern "C" void ext_006ACDE0(void);
-extern "C" void ext_006B1190(void);
-extern "C" void ext_006B1810(void);
-extern "C" void ext_006AEC60(void);
-extern "C" void ext_006B4C00(void);
-extern "C" void ext_006B4E00(void);
-extern "C" void ext_006B4F80(void);
-extern "C" void ext_006B6050(void);
-extern "C" void ext_006A5F6E(void);
-extern "C" void ext_006B6960(void);
-extern "C" void ext_006B7B70(void);
-extern "C" void ext_006B7D90(void);
-extern "C" void ext_006B81C0(void);
-extern "C" void ext_006B8450(void);
-extern "C" void ext_006B8CC0(void);
-extern "C" void ext_006B95B0(void);
-extern "C" void ext_006B95E0(void);
+extern "C" void ext_006A6784(void); // thunk_MFC80_ord_722
+extern "C" void ext_0087273C(void); // thunk_MFC80_ord_663
+extern "C" void ext_006ACDB0(void); // getGlobalPtr_00990D38
+extern "C" void ext_00872796(void); // thunk_MFC80_ord_3514
+extern "C" void ext_006ACDE0(void); // GWCPropertyItem::vfunc_0
+extern "C" void ext_006B1190(void); // getGlobalPtr_009914A0
+extern "C" void ext_006B1810(void); // getGlobalPtr_009916A8
+extern "C" void ext_006AEC60(void); // GWCCategoryItem::vfunc_0
+extern "C" void ext_006B4C00(void); // getGlobalPtr_00991BA8
+extern "C" void ext_006B4E00(void); // getGlobalPtr_00991DA0
+extern "C" void ext_006B4F80(void); // getGlobalPtr_00991F94
+extern "C" void ext_006B6050(void); // getGlobalPtr_0099216C
+extern "C" void ext_006A5F6E(void); // thunk_MFC80_ord_605
+extern "C" void ext_006B6960(void); // getGlobalPtr_00992540
+extern "C" void ext_006B7B70(void); // getGlobalPtr_00992780
+extern "C" void ext_006B7D90(void); // CObjectBase::UpdateSubobjects
+extern "C" void ext_006B81C0(void); // getGlobalPtr_00992A88
+extern "C" void ext_006B8450(void); // getGlobalPtr_00992C4C
+extern "C" void ext_006B8CC0(void); // getGlobalPtr_00992F5C
+extern "C" void ext_006B95B0(void); // getGlobalPtr_00992FC8
+extern "C" void ext_006B95E0(void); // NMCAutoCompleteEdit::vfunc_80
 extern "C" uintptr_t mem_0092578C;
 extern "C" uintptr_t mem_00925784;
 extern "C" uintptr_t mem_00925780;
@@ -1048,13 +1048,13 @@ extern "C" uintptr_t mem_009257A0;
 extern "C" uintptr_t mem_0092579C;
 extern "C" uintptr_t mem_00925798;
 extern "C" uintptr_t mem_00925208;
-extern "C" uintptr_t mem_009251D8;
+extern "C" uintptr_t mem_009251D8; // "&|b"
 extern "C" uintptr_t mem_00925290;
-extern "C" void ext_007C9F60(void);
-extern "C" void ext_007CC930(void);
-extern "C" void ext_007D8680(void);
+extern "C" void ext_007C9F60(void); // transformVec3ThroughMatrixPair_007C9F60
+extern "C" void ext_007CC930(void); // unlinkListNode
+extern "C" void ext_007D8680(void); // allocAndInitStateBlock
 extern "C" uintptr_t mem_009242A0;
-extern "C" void ext_0063E970(void);
+extern "C" void ext_0063E970(void); // AdvXMLParser::Exception::initVtable
 extern "C" uintptr_t mem_00924C5C;
 extern "C" uintptr_t mem_00924C60;
 extern "C" uintptr_t mem_00924C64;

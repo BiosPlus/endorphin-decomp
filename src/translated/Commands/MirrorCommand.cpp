@@ -1,18 +1,19 @@
 // Translated C++20 unit: src/translated/Commands/MirrorCommand.cpp
 #include "lift_compat.h"
+#include "Commands_MirrorCommand.h"
 #include <new>
 #include <string>
 
 // [0x005AC640] Commands::MirrorCommand::vfunc_3 (34 bytes)
 namespace lift_005AC640 {
-extern const std::string mem_0095F4D8;
+extern const std::string mem_0095F4D8; // "Mirror"
 
 // @name Commands::MirrorCommand::vfunc_3
 // @class Commands::MirrorCommand
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field Commands::MirrorCommand +0x0 void** vptr
 // Static std::string object at VA 0x00B44944 (copy source).
-extern const std::string mem_0095F4D8;
+extern const std::string mem_0095F4D8; // "Mirror"
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
@@ -43,7 +44,7 @@ inline void* vslot(void* obj, ptrdiff_t byteOffset) {
 
 void fn_005AC560(void* self) {
     // Forward (value at +0x10, address of +0x18) to target's vfunc at +0xA0.
-    void* target = lift_field<void*>(self, 0x14);
+    void* target = lift_field<void*>(self, lifted_layout::Commands_MirrorCommand_Fields::kOffset_target);
     using FwdFn = void (*)(void* thisPtr, uint32_t value, void* outPtr);
     reinterpret_cast<FwdFn>(vslot(target, 0xA0))(
         target,
@@ -51,19 +52,19 @@ void fn_005AC560(void* self) {
         &lift_field<uint32_t>(self, 0x18));
 
     // Call target's vfunc at +0x8C with no arguments.
-    target = lift_field<void*>(self, 0x14);
+    target = lift_field<void*>(self, lifted_layout::Commands_MirrorCommand_Fields::kOffset_target);
     using NoArgFn = void (*)(void* thisPtr);
     reinterpret_cast<NoArgFn>(vslot(target, 0x8C))(target);
 
     // Child at target+0x94: if null, return; else call its vfunc at +0x8C.
-    void* child = lift_field<void*>(lift_field<void*>(self, 0x14), 0x94);
+    void* child = lift_field<void*>(lift_field<void*>(self, lifted_layout::Commands_MirrorCommand_Fields::kOffset_target), 0x94);
     if (child == nullptr) {
         return;
     }
     reinterpret_cast<NoArgFn>(vslot(child, 0x8C))(child);
 
     // Grandchild at child+0x94: if null, return; else tail-call its vfunc at +0x8C.
-    void* grandchild = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, 0x14), 0x94), 0x94);
+    void* grandchild = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, lifted_layout::Commands_MirrorCommand_Fields::kOffset_target), 0x94), 0x94);
     if (grandchild == nullptr) {
         return;
     }
@@ -100,7 +101,7 @@ inline void* vslot(void* obj, ptrdiff_t off) {
 } // namespace
 
 void fn_005AC5C0(void* self) {
-    void* target = lift_field<void*>(self, 0x14);
+    void* target = lift_field<void*>(self, lifted_layout::Commands_MirrorCommand_Fields::kOffset_target);
 
     // Embedded subobject at target+0x04 (its address is the `this` for these calls).
     void* sub = static_cast<uint8_t*>(target) + 0x04;

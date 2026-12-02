@@ -6,7 +6,7 @@ namespace lift_0063E6A0 {
 // @name AdvXMLParser::Pi::vfunc_3
 // @class AdvXMLParser::Pi
 // @summary Auto-lifted identical-shape clone of 0x0063E180 (AdvXMLParser::Text::vfunc_3).
-extern uint32_t ext_004701E0(void* self, uint32_t arg);
+extern uint32_t ext_004701E0(void* self, uint32_t arg); // AnimatableTransform::vfunc_13_off_C
 
 // @field none (this function does not read or write any member of self)
 uint32_t fn_0063E6A0(void* self, uint32_t arg) {
@@ -22,11 +22,11 @@ uint32_t fn_0063E6A0(void* self, uint32_t arg) {
 // [0x00640D60] sub_00640D60 (123 bytes)
 namespace lift_00640D60 {
 // Known callee 0x00640CB0: Unknown::IncrementAndFlushOnce (__thiscall, ecx = node).
-extern void ext_00640CB0(void* self);
+extern void ext_00640CB0(void* self); // IncrementAndFlushOnce
 // Known callee 0x00640940: Unknown::AppendNewlineOnce (__thiscall, ecx = node).
-extern void ext_00640940(void* self);
+extern void ext_00640940(void* self); // AppendNewlineOnce
 // Known callee 0x00640930: decrements counter at +0x0C, sets flag at +0x10 (__thiscall, ecx = node).
-extern void ext_00640930(void* self);
+extern void ext_00640930(void* self); // decrementCounterAndSetFlag
 // IAT slot for MSVCP80 basic_string<char>::operator+=(const char*); holds the runtime address.
 extern uint32_t mem_00924ED0;
 // IAT slot for MSVCP80 basic_string<char>::operator+=(const std::string&); holds the runtime address.

@@ -8,7 +8,7 @@ namespace lift_006A1630 {
 // @summary Delegates evaluation to field_0x04->vfunc(0xC4), passes result to sub_0041CF50, and cleans up the temporary object.
 // @field ExprParser::Operators::Function2 +0x04 void* field_0x04
 
-extern uint32_t __thiscall ext_0041CF50(uintptr_t self, uintptr_t arg);
+extern uint32_t __thiscall ext_0041CF50(uintptr_t self, uintptr_t arg); // assignFromOther_0041CF50
 
 extern uint32_t __stdcall fn_006A1630(uintptr_t arg1, uintptr_t arg2, uintptr_t arg3) {
     uintptr_t temp[2] = {0, 0};

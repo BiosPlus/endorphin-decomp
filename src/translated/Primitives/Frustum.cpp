@@ -2,7 +2,7 @@
 #include "lift_compat.h"
 
 // Known callee 0x0053A610: Primitives::Plane::vfunc_25 (If global mem_00AEE8A8 is set, stores ext_00661A80(global, self+0x14 or null) into +0x30; then sets +0x08 = arg3, +0x20 = 0, and +0x04 = 1.)
-extern "C" void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern "C" void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
 
 // [0x0053DB00] Primitives::Frustum::vfunc_25 (62 bytes)
 // @name Primitives::Frustum::vfunc_25
@@ -27,7 +27,7 @@ void fn_0053DB00(void* self, uint32_t arg1, void* arg2, uint32_t arg3) {
 
 // [0x0053BC40] Primitives::Frustum::vfunc_28 (82 bytes)
 namespace lift_0053BC40 {
-extern float* __thiscall ext_005B11D0(void* self, uint32_t index);
+extern float* __thiscall ext_005B11D0(void* self, uint32_t index); // getElementPtr
 // Known callee 0x0063E02A: thunk_GLU32_gluCylinder (IAT jump thunk forwarding to GLU32!gluCylinder.)
 extern void __stdcall ext_0063E02A(void* quadric, double baseRadius, double topRadius,
                                        double height, uint32_t slices, uint32_t stacks);

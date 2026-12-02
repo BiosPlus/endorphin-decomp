@@ -2,12 +2,12 @@
 #include "lift_compat.h"
 #include <cstdint>
 
-extern "C" void __fastcall ext_005DFEB0(void* self);
-extern "C" void __fastcall ext_005E0130(void* self);
-extern "C" int mem_00977734;
-extern "C" void __fastcall ext_0060BA10(void* self);
+extern "C" void __fastcall ext_005DFEB0(void* self); // forwardStringToSubobject_005DFEB0
+extern "C" void __fastcall ext_005E0130(void* self); // forwardStringToSubobject
+extern "C" int mem_00977734; // "`nb"
+extern "C" void __fastcall ext_0060BA10(void* self); // ~UnknownClass
 
-extern "C" void __fastcall ext_0060BA10(void* self);
+extern "C" void __fastcall ext_0060BA10(void* self); // ~UnknownClass
 // @name VirtualDispatchThunk_Slot17
 // @class Object (unidentified; receiver is passed in ecx)
 // @summary Virtual dispatch thunk: loads the vtable pointer from the receiver and returns the code address stored at vtable byte offset 0x44 (slot 17 on x86). The original tail-jumps to that address; this lift returns it so the caller can perform the call.
@@ -51,7 +51,7 @@ extern "C" void __fastcall fn_006268F0(void* self) {
 
 // [0x00622750] sub_00622750 (20 bytes)
 namespace lift_00622750 {
-extern const char mem_0097707C[];
+extern const char mem_0097707C[]; // "p'b"
 
 // @name InitTaggedZeroFloatTriple
 // @class NMData::HingeCalibrationVariables

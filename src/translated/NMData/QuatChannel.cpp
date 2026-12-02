@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/QuatChannel.cpp
 #include "lift_compat.h"
+#include "NMData_QuatChannel.h"
 #include <cstdint>
 #include <string>
 
@@ -42,7 +43,7 @@ void* __thiscall fn_0051CDE0(const void* self) {
 // [0x0051ADC0] NMData::QuatChannel::vfunc_7 (82 bytes)
 namespace lift_0051ADC0 {
 // CRT _invalid_parameter_noinfo function pointer slot (MSVCR80), at 0x00925134.
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name NMData::QuatChannel::vfunc_7
 // @class NMData::QuatChannel
@@ -50,12 +51,12 @@ extern void (*mem_00925134)(void);
 // @field NMData::QuatChannel +0x30 uint32_t field_0x30
 // @field NMData::QuatChannel +0x34 uint32_t field_0x34
 float fn_0051ADC0(void* self) {
-    const uint32_t begin = lift_field<uint32_t>(self, 0x30);
+    const uint32_t begin = lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyBegin);
     if (begin == 0) {
         return 0.0f;
     }
 
-    const uint32_t end = lift_field<uint32_t>(self, 0x34);
+    const uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyEnd);
     // Element size is 20 bytes; signed quotient matches the original sign-corrected division.
     const int32_t count = static_cast<int32_t>(end - begin) / 20;
     if (count == 0) {
@@ -80,11 +81,11 @@ float fn_0051ADC0(void* self) {
 
 // [0x0051A130] NMData::QuatChannel::vfunc_12 (220 bytes)
 namespace lift_0051A130 {
-extern void* ext_00660A50();
+extern void* ext_00660A50(); // getSymbolResolver
 // Known callee 0x006721D0: sub_006721D0 (Auto-lifted identical-shape clone of 0x006722B0 (sub_0067AEE8).)
-extern void ext_006721D0(void* self, void* arg);
+extern void ext_006721D0(void* self, void* arg); // popReturnToEdiAndRet4
 extern int mem_00B599BC;
-extern const char mem_009521E4[];
+extern const char mem_009521E4[]; // "quat"
 // MSVCP80 basic_string ctor/dtor IAT slots: replaced by std::string below (metadata only).
 extern int mem_00924FE4;
 extern int mem_00924FF4;
@@ -130,10 +131,10 @@ void fn_0051A130(void* self, void* arg1) {
 namespace lift_0051C300 {
 // Known callee 0x00489080: CopyFloat5Range (Copies a range of 20-byte (5 x float) records from [first, last) to out; returns the output end pointer.)
 // The original pushes extra stack words for this call; the cdecl callee only reads the first three.
-extern void* ext_00489080(const void* first, const void* last, void* out);
+extern void* ext_00489080(const void* first, const void* last, void* out); // CopyFloat5Range
 // Metadata lists 0x0047B170 as a callee, but the bytes never call it (see liftwork-callee-metadata-mismatch).
 // MSVCR80!_invalid_parameter_noinfo slot used by the original's debug iterator-range checks (boilerplate, omitted).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // Original: thiscall, ret 8 (two float args: lo, hi).
 // Erases every 20-byte key record whose leading float lies in [lo, hi] from the array
@@ -174,7 +175,7 @@ void fn_0051C300(void* self, float lo, float hi) {
 // [0x0051C3E0] NMData::QuatChannel::vfunc_10 (89 bytes)
 namespace lift_0051C3E0 {
 // Known callee 0x0047B170: sub_0047B170 (107B) - called with ecx = first argument and one stack arg (the current key offset).
-extern void ext_0047B170(void* arg, uint32_t key);
+extern void ext_0047B170(void* arg, uint32_t key); // FloatVector::push_back_float
 // Metadata-only callees: listed in CALLEES but never called from the bytes at 0x0051C3E0. Address-taken only; no runtime effect.
 extern void* mem_00925134;   // _invalid_parameter_noinfo function pointer (IAT slot)
 
@@ -190,26 +191,26 @@ void fn_0051C3E0(void* self, void* arg) {
         reinterpret_cast<void (*)()>(mem_00925134)();
     };
 
-    uint32_t cur = lift_field<uint32_t>(self, 0x30);
-    if (cur > lift_field<uint32_t>(self, 0x34)) {
+    uint32_t cur = lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyBegin);
+    if (cur > lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyEnd)) {
         invalid_parameter();
     }
 
     for (;;) {
-        const uint32_t end = lift_field<uint32_t>(self, 0x34);
-        if (lift_field<uint32_t>(self, 0x30) > end) {
+        const uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyEnd);
+        if (lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyBegin) > end) {
             invalid_parameter();
         }
         if (cur == end) {
             break;
         }
-        if (cur >= lift_field<uint32_t>(self, 0x34)) {
+        if (cur >= lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyEnd)) {
             invalid_parameter();
         }
 
         ext_0047B170(arg, cur);
 
-        if (cur >= lift_field<uint32_t>(self, 0x34)) {
+        if (cur >= lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyEnd)) {
             invalid_parameter();
         }
         cur += 0x14;
@@ -243,11 +244,11 @@ namespace lift_0051D360 {
     extern uint32_t mem_00924FE8;
     extern uint32_t mem_00924FE4;
     extern uint32_t mem_00924FF0;
-    extern uint32_t mem_00925134;
-    extern uint32_t mem_009251F0;
+    extern uint32_t mem_00925134; // "P{b"
+    extern uint32_t mem_009251F0; // "b|b"
     extern uint32_t mem_00A9FA00;
     extern uint32_t mem_00A9F508;
-    extern float mem_00952174;
+    extern float mem_00952174; // 3.402823e+38f
 
 namespace {
 struct MsvcString {
@@ -393,10 +394,10 @@ void __thiscall fn_0051D360(void* self, void* owner, float arg2) {
 
 // [0x0051AC80]
 namespace lift_0051AC80 {
-extern void* __thiscall ext_006404E0(void* self, uint32_t tag);
-extern void* __thiscall ext_00519FA0(void* self, void* out);
-extern void __cdecl ext_0067EF60(void* node, float value, uint32_t a, uint32_t b);
-extern void __cdecl ext_0067F0F0(void* node, const void* quat);
+extern void* __thiscall ext_006404E0(void* self, uint32_t tag); // createChild_006404E0
+extern void* __thiscall ext_00519FA0(void* self, void* out); // NMData::Channel::vfunc_2
+extern void __cdecl ext_0067EF60(void* node, float value, uint32_t a, uint32_t b); // setNamedFloatChildren_0067EF60
+extern void __cdecl ext_0067F0F0(void* node, const void* quat); // setNamedVec4Children
 
 // Additional callees tracked in metadata for 0x0051AC80
 
@@ -408,8 +409,8 @@ extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FE8;
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FF4;
-extern uint32_t mem_00925134;
-extern uint32_t mem_009251F0;
+extern uint32_t mem_00925134; // "P{b"
+extern uint32_t mem_009251F0; // "b|b"
 extern uint32_t mem_00952174;
 
 // @name NMData::QuatChannel::vfunc_2
@@ -429,8 +430,8 @@ void* __thiscall fn_0051AC80(void* self, void* out) {
     void* node = ext_006404E0(out, mem_00A9F1D8);
     ext_00519FA0(self, node);
 
-    uint8_t* key = lift_field<uint8_t*>(self, 0x30);
-    uint8_t* keyEnd = lift_field<uint8_t*>(self, 0x34);
+    uint8_t* key = lift_field<uint8_t*>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyBegin);
+    uint8_t* keyEnd = lift_field<uint8_t*>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyEnd);
 
     while (key != keyEnd) {
         void* keyNode = ext_006404E0(node, mem_00A9F010);
@@ -446,7 +447,7 @@ void* __thiscall fn_0051AC80(void* self, void* out) {
 
 // [0x0051C7C0]
 namespace lift_0051C7C0 {
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @name NMData::QuatChannel::vfunc_16
 // @class NMData::QuatChannel
@@ -457,8 +458,8 @@ extern void (*mem_00925134)();
 // @field NMData::QuatChannel +0x5C void* field_0x5C
 // @field NMData::QuatChannel +0x60 uint32_t field_0x60
 void __thiscall fn_0051C7C0(void* self) {
-    uint32_t keyBegin = lift_field<uint32_t>(self, 0x30);
-    uint32_t keyEnd = lift_field<uint32_t>(self, 0x34);
+    uint32_t keyBegin = lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyBegin);
+    uint32_t keyEnd = lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyEnd);
     void* container = reinterpret_cast<uint8_t*>(self) + 0x2C;
 
     if (keyBegin > keyEnd) {

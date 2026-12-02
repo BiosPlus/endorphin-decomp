@@ -4,8 +4,8 @@
 #include <new>
 #include <string>
 
-extern "C" const char mem_0097214C[];
-extern "C" const char mem_0093BF0C[];
+extern "C" const char mem_0097214C[]; // "Effector("
+extern "C" const char mem_0093BF0C[]; // ")"
 
 // [0x0060C040] NMData::EffectorBaseData::vfunc_2 (44 bytes)
 namespace lift_0060C040 {
@@ -13,8 +13,8 @@ namespace lift_0060C040 {
 // @class NMData::EffectorBaseData
 // @summary Auto-lifted identical-shape clone of 0x0060E7B0 (NMData::AxisDefineSensorData::vfunc_2).
 // @field NMData::EffectorBaseData +0x40 void* field_0x40
-extern void* __stdcall ext_006798D0(void* a0, void* a1, uint32_t a2, void* a3);
-extern void __thiscall ext_00679030(void* self);
+extern void* __stdcall ext_006798D0(void* a0, void* a1, uint32_t a2, void* a3); // getGlobalContainer
+extern void __thiscall ext_00679030(void* self); // lookupTypeHierarchyValue
 
 // @field NMData::AxisDefineSensorData +0x170 void* field_0x170
 void* fn_0060C040(void* self, void* arg1, uint32_t arg2) {
@@ -57,13 +57,13 @@ void fn_0060BB50(void* self) {
 
 // [0x0060BA80]
 namespace lift_0060BA80 {
-extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name);
-extern void __cdecl ext_004275E0(void* dst, void* obj);
+extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name); // findItemByName
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
 
 extern const char* mem_00A9F838;
 extern const char* mem_00A9F748;
-extern const char mem_0093F7BC[];
-extern const char mem_009722A8[];
+extern const char mem_0093F7BC[]; // "m_name"
+extern const char mem_009722A8[]; // "m_jointName"
 
 // @name NMData::EffectorBaseData::vfunc_13
 // @class NMData::EffectorBaseData
@@ -96,7 +96,7 @@ extern const uint32_t mem_00924FD0;
 extern const uint32_t mem_00924FE4;
 extern const uint32_t mem_00924FF4;
 
-extern void __thiscall ext_00486CB0(void* ctx, const void* arg1, const void* arg2, const char* arg3);
+extern void __thiscall ext_00486CB0(void* ctx, const void* arg1, const void* arg2, const char* arg3); // ThrowIfFirstGreater
 
 // @name NMData::EffectorBaseData::vfunc_21
 // @class NMData::EffectorBaseData
@@ -124,16 +124,16 @@ void __thiscall fn_0060C530(void* this_ptr, void* arg1, uint32_t arg2, uint32_t 
 
 // [0x0060BC20] NMData::EffectorBaseData::vfunc_20 (157 bytes)
 namespace lift_0060BC20 {
-extern const char mem_0097214C[];
-extern const char mem_0093BF0C[];
+extern const char mem_0097214C[]; // "Effector("
+extern const char mem_0093BF0C[]; // ")"
 
 // @name NMData::EffectorBaseData::vfunc_20
 // @class NMData::EffectorBaseData
 // @summary Auto-lifted identical-shape clone of 0x0060C2C0 (NMData::EffectorWithMemoryData::vfunc_20).
 // @field NMData::EffectorBaseData +0x4 std::string field_0x04
 // .rdata string literals (0x00972218 prefix, 0x0093BF0C suffix).
-extern const char mem_0097214C[];
-extern const char mem_0093BF0C[];
+extern const char mem_0097214C[]; // "Effector("
+extern const char mem_0093BF0C[]; // ")"
 // MSVCP80 IAT slots (std::string ctor / concat / dtor). Replaced by portable std::string ops below.
 extern void* mem_00924ECC;
 extern void* mem_00924FD0;

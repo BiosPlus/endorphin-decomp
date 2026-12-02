@@ -1,17 +1,17 @@
 // Translated C++20 unit: src/translated/leaf/tiny_760000.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_006B9D70(void* self);
-extern "C" void __fastcall ext_007642D0(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
+extern "C" void __fastcall ext_007642D0(void* self); // dtor_007642D0
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name FbxImporter::thisAdjustor_0x8_thunk_detachAndRelease
 // @summary This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006B9D70.
 extern "C" void __fastcall fn_007641C0(void* self) {
     ext_006B9D70(static_cast<char*>(self) + 0x8);
 }
-extern "C" void __fastcall ext_00766730(void* self);
+extern "C" void __fastcall ext_00766730(void* self); // destroy_00766730
 
 // [0x007642B0] sub_007642B0 (30 bytes)
 // @name scalarDeletingDestructor
@@ -39,7 +39,7 @@ extern "C" void* __fastcall fn_00766710(void* self, int edx_unused, unsigned int
 
 // [0x007641C0] sub_007641C0 (16 bytes)
 namespace lift_007641C0 {
-extern void __fastcall ext_006B9D70(void* self);
+extern void __fastcall ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
 
 // @name FbxImporter::thisAdjustor_0x8_thunk_detachAndRelease
 // @class FbxImporter

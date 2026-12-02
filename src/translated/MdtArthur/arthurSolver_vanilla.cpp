@@ -1,8 +1,8 @@
 // Translated C++20 unit: src/translated/MdtArthur/arthurSolver_vanilla.cpp
 #include "lift_compat.h"
 
-extern "C" void __cdecl ext_007F3440(int32_t* out_block_idx, int32_t* out_elem_idx, float* w_data, uint32_t w_f4, uint32_t w_f8, float* x_data, uint32_t x_f4, uint32_t x_f8, float* lo_data, uint32_t lo_f4, uint32_t lo_f8, float* hi_data, uint32_t hi_f4, uint32_t hi_f8, float eps);
-extern "C" void __cdecl ext_007F2F80(float* w_data, uint32_t w_f4, uint32_t w_f8, const uint32_t* matrix_31dwords, uint32_t aux0, uint32_t aux1, uint32_t aux2, uint32_t aux3, float delta, int32_t idx);
+extern "C" void __cdecl ext_007F3440(int32_t* out_block_idx, int32_t* out_elem_idx, float* w_data, uint32_t w_f4, uint32_t w_f8, float* x_data, uint32_t x_f4, uint32_t x_f8, float* lo_data, uint32_t lo_f4, uint32_t lo_f8, float* hi_data, uint32_t hi_f4, uint32_t hi_f8, float eps); // ComponentSelect_007F3440
+extern "C" void __cdecl ext_007F2F80(float* w_data, uint32_t w_f4, uint32_t w_f8, const uint32_t* matrix_31dwords, uint32_t aux0, uint32_t aux1, uint32_t aux2, uint32_t aux3, float delta, int32_t idx); // accumulate_bone_matrices_007F2F80
 
 // [0x007F3740]
 // @name MdtArthur::arthurSolver_vanilla::vfunc_1

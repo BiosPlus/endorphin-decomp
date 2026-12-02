@@ -12,15 +12,15 @@ namespace lift_00539510 {
 
 
     extern uint32_t mem_009254B8;
-    extern uint32_t mem_00925414;
-    extern uint32_t mem_009254B4;
-    extern uint32_t mem_009254B0;
+    extern uint32_t mem_00925414; // ":tb"
+    extern uint32_t mem_009254B4; // "|vb"
+    extern uint32_t mem_009254B0; // "pvb"
     extern uint32_t mem_00925404;
 
-    extern double mem_00955258;
-    extern double mem_00955250;
-    extern double mem_009939D8;
-    extern double mem_00955248;
+    extern double mem_00955258; // 0.008
+    extern double mem_00955250; // 0.015
+    extern double mem_009939D8; // 0.01
+    extern double mem_00955248; // 0.02
 
     void __stdcall ext_0063E012(uint32_t quadric, uint32_t drawStyle);
     void __stdcall ext_0063E024(uint32_t quadric, double innerRadius, double outerRadius, int32_t slices, int32_t loops);

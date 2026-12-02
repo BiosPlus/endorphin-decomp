@@ -1,18 +1,19 @@
 // Translated C++20 unit: src/translated/NMData/EffectorGroupData.cpp
 #include "lift_compat.h"
+#include "NMData_EffectorGroupData.h"
 #include <new>
 #include <string>
 
 // [0x0060D3A0] NMData::EffectorGroupData::vfunc_22 (53 bytes)
 namespace lift_0060D3A0 {
 // Base-class copy helper at 0x0060C530 (NMData::EffectorBaseData::vfunc_21).
-extern void ext_0060C530(void* self, void* src);
+extern void ext_0060C530(void* self, void* src); // NMData::EffectorBaseData::vfunc_21
 // String-property copy helper at 0x004C1B50 (127 bytes). Original ABI is thiscall
 // with a stack-allocated receiver and three stack args; modelled as
 // (destination, source value, property key), matching the EffectorBaseData helper.
-extern void ext_004C1B50(void* dst, const void* value, const char* key);
+extern void ext_004C1B50(void* dst, const void* value, const char* key); // compareStringVectorsOrThrow
 // Property-key string literal "m_childEffectorNames" in .rdata.
-extern int mem_009723D4;
+extern int mem_009723D4; // "m_childEffectorNames"
 
 // @name NMData::EffectorGroupData::vfunc_22
 // @class NMData::EffectorGroupData
@@ -38,11 +39,11 @@ void fn_0060D3A0(void* self, void* src, void* arg2, void* arg3) {
 // [0x0060DB20] NMData::EffectorGroupData::vfunc_0 (96 bytes)
 namespace lift_0060DB20 {
 // sub_004026E0 (StringArray::ReleaseElements): thiscall, this = sub-object at +0x44, no stack args.
-extern void __thiscall ext_004026E0(void* self);
+extern void __thiscall ext_004026E0(void* self); // std_vector_string_Tidy
 // sub_0060BA10 (ConstructStringsThenCallBase): thiscall, this = self, no stack args.
-extern void __thiscall ext_0060BA10(void* self);
+extern void __thiscall ext_0060BA10(void* self); // ~UnknownClass
 // thunk_MFC80_ord_764: cdecl, one stack arg (the object pointer). Used as the delete path.
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name NMData::EffectorGroupData::vfunc_0
 // @class NMData::EffectorGroupData
@@ -79,11 +80,11 @@ std::string fn_0060D4D0(const void* /*self*/) {
 // [0x0060D5A0] NMData::EffectorGroupData::vfunc_19 (67 bytes)
 namespace lift_0060D5A0 {
 // Known callee 0x0060BB50: NMData::EffectorBaseData::vfunc_19 (Clears two std::string members (at +0x04 and +0x20) of the object.)
-extern void __thiscall ext_0060BB50(void* self);
+extern void __thiscall ext_0060BB50(void* self); // NMData::EffectorBaseData::vfunc_19
 // Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
-extern uint32_t __thiscall ext_00406510(void* self, void* a1, void* a2, uint32_t a3, void* a4, uint32_t a5);
+extern uint32_t __thiscall ext_00406510(void* self, void* a1, void* a2, uint32_t a3, void* a4, uint32_t a5); // copyStringRangeTruncate
 // RDATA slot 0x00925134: pointer to the CRT invalid-parameter handler (MSVCR80 _invalid_parameter_noinfo).
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 
 // @name NMData::EffectorGroupData::vfunc_19
 // @class NMData::EffectorGroupData
@@ -96,7 +97,7 @@ void fn_0060D5A0(void* self) {
     const uint32_t tail = lift_field<uint32_t>(self, 0x4C);
     auto invalid_param = reinterpret_cast<void (*)()>(mem_00925134);
 
-    void* range = &lift_field<uint8_t>(self, 0x44);
+    void* range = &lift_field<uint8_t>(self, lifted_layout::NMData_EffectorGroupData_Fields::kOffset_field_0x44_0x1c);
     if (lift_field<uint32_t>(range, 0x4) > tail) {
         invalid_param();
     }
@@ -118,8 +119,8 @@ namespace lift_0060D500 {
 // @summary Returns (literal_A + this->field_0x04 + literal_B) as a std::string.
 // @field NMData::EffectorGroupData +0x04 std::string field_0x04
 
-extern const char mem_00972450[];
-extern const char mem_0093BF0C[];
+extern const char mem_00972450[]; // "EffectorGroupData("
+extern const char mem_0093BF0C[]; // ")"
 // MSVCP80 IAT slots used by the original (basic_string ctor / operator+ / dtor).
 extern void* mem_00924ECC;
 extern void* mem_00924FD0;
@@ -145,13 +146,13 @@ std::string NMData_EffectorGroupData_vfunc_20(const void* self) {
 // [0x0060DA60] NMData::EffectorGroupData::vfunc_12 (179 bytes)
 namespace lift_0060DA60 {
 // Known callee 0x0040ECB0: push_back of one 28-byte std::string onto a vector-like container at this+0x44.
-extern void ext_0040ECB0(void* self, const void* value);
+extern void ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 // Known callee 0x0060B910: constructor (stamps base vtable, default-constructs std::string members, returns this).
-extern void* ext_0060B910(void* self);
+extern void* ext_0060B910(void* self); // NMData::EffectorGroupData::ctorWithTwoStrings
 // Known callee 0x006A5C62: IAT thunk to MFC80!ord_762 (operator new, cdecl, size on stack).
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Pointer slot to MSVCR80!_invalid_parameter_noinfo (debug iterator checks; metadata-only here).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::EffectorGroupData::vfunc_12
 // @class NMData::EffectorGroupData
@@ -203,14 +204,14 @@ namespace lift_0060D5F0 {
 // @field NMData::EffectorGroupData +0x44 uint8_t[12] field_0x44
 
 
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
-extern void __cdecl ext_004275E0(void* dst, uint32_t obj);
-extern void __thiscall ext_00427A60(void* self);
-extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
+extern void __cdecl ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
+extern void __thiscall ext_00427A60(void* self); // advanceIteratorUntilMatch
+extern void __thiscall ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 
 extern uint32_t mem_00A9F838;
 extern uint32_t mem_00A9EE64;
-extern void (__cdecl *mem_00925134)();
+extern void (__cdecl *mem_00925134)(); // "P{b"
 extern uint8_t (__cdecl *mem_00924FC0)(const void* str, uint32_t cstr);
 extern void (__thiscall *mem_00924FF4)(void* str);
 
@@ -293,11 +294,11 @@ void __thiscall fn_0060D5F0(void* self, void* src) {
 
 // [0x0060D280] NMData::EffectorGroupData::vfunc_14 (281 bytes)
 namespace lift_0060D280 {
-extern void ext_00427550(void* self, const char* name);
-extern void ext_0063F8D0(void* self);
-extern void* ext_00640110(void* self, uint32_t value);
-extern void ext_00640270(void* self, void* name);
-extern void* ext_006404E0(void* self, uint32_t value);
+extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void ext_0063F8D0(void* self); // clearOwnedObjects
+extern void* ext_00640110(void* self, uint32_t value); // findOrCreateChild_00640110
+extern void ext_00640270(void* self, void* name); // assignOrCreateChild
+extern void* ext_006404E0(void* self, uint32_t value); // createChild_006404E0
 extern uint32_t mem_00A9EE64;
 extern uint32_t mem_00A9EE68;
 extern uint32_t mem_00A9F838;
@@ -348,19 +349,19 @@ void fn_0060D280(void* self, void* arg) {
 // [0x0060D780] NMData::EffectorGroupData::vfunc_15 (390 bytes)
 namespace lift_0060D780 {
 // operator new thunk (thunk_MFC80_ord_762): cdecl, one stack arg (size), returns storage.
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // sub_00602EC0 (ctor): thiscall, this = new'd object; initializes vtable and zeroes fields.
-extern void ext_00602EC0(void* self);
+extern void ext_00602EC0(void* self); // NMData::EffectorGroupData::EffectorGroupData
 // sub_00596660 (eraseInt32Range): erases [first,last) from the int32 vector at obj+0x2c, writes 2-pointer result to out.
-extern void ext_00596660(void* self, void** out, void* a2, void* first, void* a4, void* last);
+extern void ext_00596660(void* self, void** out, void* a2, void* first, void* a4, void* last); // eraseInt32Range
 // sub_0059A140: vector<int32_t> insert-at-position slow path (grows storage); result written to out.
-extern void ext_0059A140(void* self, void** out, void* vec, void* pos, const int32_t* value);
+extern void ext_0059A140(void* self, void** out, void* vec, void* pos, const int32_t* value); // vectorRangeInsertHelper
 // sub_005DF5C0: thiscall lookup on a1+0x55c; returns object whose +0x40 is an int32 payload.
-extern void* ext_005DF5C0(void* self);
+extern void* ext_005DF5C0(void* self); // TreeMap::findValue
 // MSVCP80 std::string copy-constructor IAT slot (dead temporary, see loop body).
 extern int mem_00924FE0;
 // MSVCRT _invalid_parameter_noinfo IAT slot (bounds asserts in the original; omitted).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::EffectorGroupData::vfunc_15
 // @class NMData::EffectorGroupData

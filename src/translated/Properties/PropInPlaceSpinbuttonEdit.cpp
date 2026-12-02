@@ -10,7 +10,7 @@ namespace lift_00448920 {
 // @field Properties::PropInPlaceSpinbuttonEdit +0x7c uint32_t field_0x7c
 
 
-extern void __thiscall ext_006A5DA0(void* self, uint32_t* arg1);
+extern void __thiscall ext_006A5DA0(void* self, uint32_t* arg1); // thunk_MFC80_ord_5214
 
 void __thiscall fn_00448920(void* self, uint32_t* arg1) {
     if (arg1[1] == 0x100) {
@@ -77,14 +77,14 @@ void __thiscall fn_00448B70(void* self, uint32_t /*arg0*/) {
 
 // [0x00448F30]
 namespace lift_00448F30 {
-extern int32_t __cdecl ext_00665870(void);
-extern void __fastcall ext_00665880(void* self);
-extern uint32_t __fastcall ext_006AD180(void* self);
-extern void __fastcall ext_00448DD0(void* self, int arg);
-extern void __fastcall ext_00448C90(void* self, int arg);
-extern void* __fastcall ext_0041CF50(void* self, void* other);
-extern uint32_t __fastcall ext_006B4440(void* self);
-extern uint32_t __fastcall ext_006AD940(void* self);
+extern int32_t __cdecl ext_00665870(void); // getGlobal_00B59420
+extern void __fastcall ext_00665880(void* self); // SetFlagIfClear
+extern uint32_t __fastcall ext_006AD180(void* self); // getDerefField0x4
+extern void __fastcall ext_00448DD0(void* self, int arg); // Properties::PropInPlaceSpinbuttonEdit::formatAngleValue_00448DD0
+extern void __fastcall ext_00448C90(void* self, int arg); // Properties::PropInPlaceSpinbuttonEdit::formatAngleAndSetControl_00448C90
+extern void* __fastcall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
+extern uint32_t __fastcall ext_006B4440(void* self); // getIntField44
+extern uint32_t __fastcall ext_006AD940(void* self); // getIntField2C
 extern uint32_t mem_00B5D200;
 extern uint32_t mem_00925694;
 
@@ -127,14 +127,14 @@ extern void __stdcall fn_00448F30(uint8_t* self, int arg)
 
 // [0x00448FE0]
 namespace lift_00448FE0 {
-extern int32_t __cdecl ext_00665870(void);
-extern void __fastcall ext_00665880(void* self);
-extern uint32_t __fastcall ext_006AD180(void* self);
-extern void __fastcall ext_00448DD0(void* self, int arg);
-extern void __fastcall ext_00448C90(void* self, int arg);
-extern void* __fastcall ext_0041CF50(void* self, void* other);
-extern uint32_t __fastcall ext_006B4440(void* self);
-extern uint32_t __fastcall ext_006AD940(void* self);
+extern int32_t __cdecl ext_00665870(void); // getGlobal_00B59420
+extern void __fastcall ext_00665880(void* self); // SetFlagIfClear
+extern uint32_t __fastcall ext_006AD180(void* self); // getDerefField0x4
+extern void __fastcall ext_00448DD0(void* self, int arg); // Properties::PropInPlaceSpinbuttonEdit::formatAngleValue_00448DD0
+extern void __fastcall ext_00448C90(void* self, int arg); // Properties::PropInPlaceSpinbuttonEdit::formatAngleAndSetControl_00448C90
+extern void* __fastcall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
+extern uint32_t __fastcall ext_006B4440(void* self); // getIntField44
+extern uint32_t __fastcall ext_006AD940(void* self); // getIntField2C
 extern uint32_t mem_00B5D200;
 extern uint32_t mem_00925694;
 

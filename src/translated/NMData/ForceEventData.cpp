@@ -1,16 +1,17 @@
 // Translated C++20 unit: src/translated/NMData/ForceEventData.cpp
 #include "lift_compat.h"
+#include "NMData_ForceEventData.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <new>
 #include <string>
 
-extern "C" void __thiscall ext_004C64D0(void* self, uint32_t arg);
-extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
+extern "C" void __thiscall ext_004C64D0(void* self, uint32_t arg); // resetAndAssignPtr
+extern "C" void* __thiscall ext_006404E0(void* self, void* arg); // createChild_006404E0
 extern "C" void* mem_00A9EF28;
 
-extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
+extern "C" void* __thiscall ext_006404E0(void* self, void* arg); // createChild_006404E0
 extern "C" void* mem_00A9EF28;
 // @class NMData::ForceEventData
 // @summary Reads the dword at this+0x184; if non-zero, calls ext_004C64D0 on the subobject at this+0x184 with a single zero argument.
@@ -21,11 +22,11 @@ void fn_004C66F0(void* self) {
         ext_004C64D0(sub, 0);
     }
 }
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_004C6520(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_004C6520(void* self, void* owner); // CopyCtor_004C6520
 
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_004C6520(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_004C6520(void* self, void* owner); // CopyCtor_004C6520
 // @class NMData::ForceEventData
 // @summary Auto-lifted identical-shape clone of 0x004DDED0 (NMData::AnimationEventData::vfunc_59).
 // @field NMData::ForceEventData +0x0 void** vptr
@@ -43,7 +44,7 @@ extern "C" void __thiscall fn_004C4DD0(void* self, void* a) {
 // @summary Invokes virtual slot 15 (vtable +0x3C) on self with (arg, 0x266, 0), then returns arg.
 // @field NMData::ForceEventData +0x00 void** vtable
 void* fn_004C4E40(void* self, void* arg) {
-    void** vtbl = lift_field<void**>(self, 0x00);
+    void** vtbl = lift_field<void**>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_vptr);
     using Slot15 = void (*)(void* self, void* arg, uint32_t id, uint32_t flags);
     Slot15 slot = reinterpret_cast<Slot15>(vtbl[15]);
     slot(self, arg, 0x266u, 0u);
@@ -96,7 +97,7 @@ namespace lift_004C5350 {
 
 
 extern uint32_t mem_00B40640;
-extern float __thiscall ext_004C50C0(void* self);
+extern float __thiscall ext_004C50C0(void* self); // computeIdentityMatrixFirstRowNorm
 
 void* __thiscall fn_004C5350(void* self, float* out_vec) {
     uint8_t* ti = static_cast<uint8_t*>(self) - 8;
@@ -121,7 +122,7 @@ namespace lift_004C4FA0 {
 // @field NMData::ForceEventData +0x4 void** TransformInterface_vptr
 
 extern uint32_t mem_00B40640;
-extern void __thiscall ext_00586D00(void* self);
+extern void __thiscall ext_00586D00(void* self); // markSubtreeFlag
 
 void __thiscall fn_004C4FA0(void* self, const float* delta) {
     uint8_t* base = static_cast<uint8_t*>(self) - 0xC;
@@ -146,13 +147,13 @@ void __thiscall fn_004C4FA0(void* self, const float* delta) {
 // [0x004C60D0] NMData::ForceEventData::vfunc_14 (91 bytes)
 namespace lift_004C60D0 {
 // Known callee 0x004C2070: NMData::SeverEventData::vfunc_14 (thiscall, 2 stack args, callee-cleaned)
-extern void* ext_004C2070(void* self, void* arg1, uint32_t arg2);
+extern void* ext_004C2070(void* self, void* arg1, uint32_t arg2); // NMData::SeverEventData::vfunc_14
 // Callee 0x004C5FE0: signature not recovered; assumed uint32_t(uint32_t), callee-cleaned
-extern uint32_t ext_004C5FE0(uint32_t arg);
+extern uint32_t ext_004C5FE0(uint32_t arg); // getStaticObject_00AE3708
 // Known callee 0x0055DA20: initDwordPair (stores two stack DWORDs into ECX object, returns it)
-extern void* ext_0055DA20(void* self, uint32_t a, uint32_t b);
+extern void* ext_0055DA20(void* self, uint32_t a, uint32_t b); // initDwordPair
 // Known callee 0x007D8700: identity on its first stack argument
-extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 extern uint32_t mem_00B40640;
 
 // @name NMData::ForceEventData::vfunc_14
@@ -188,8 +189,8 @@ namespace lift_004C4EA0 {
 // @class NMData::ForceEventData
 // @summary Fills out-record a1 and a2 with a 3-dword triple (8,0,0) from setDwordTriple, applies mask toggles to each (a1: 0x1000 and 0x2000, a2: 0x1000), and writes 6 to the dwords at a3 and a4.
 
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
+extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
 
 void fn_004C4EA0(void* self, uint32_t* a1, uint32_t* a2, uint32_t* a3, uint32_t* a4) {
     (void)self; // ECX is overwritten before any use; no this-relative fields are accessed.
@@ -219,11 +220,11 @@ void fn_004C4EA0(void* self, uint32_t* a1, uint32_t* a2, uint32_t* a3, uint32_t*
 // [0x004C63A0] NMData::ForceEventData::vfunc_15 (80 bytes)
 namespace lift_004C63A0 {
 // Known callee 0x004C3410: NMData::DesiredPoseEventData::vfunc_15 (__thiscall: self in ecx, out and key on the stack).
-extern DWORD* __thiscall ext_004C3410(void* self, DWORD* out, DWORD key);
+extern DWORD* __thiscall ext_004C3410(void* self, DWORD* out, DWORD key); // NMData::DesiredPoseEventData::vfunc_15
 // Known callee 0x004C6360: storeValueAndStaticObjectPtr (__cdecl: dst, value).
-extern void __cdecl ext_004C6360(DWORD* dst, DWORD value);
+extern void __cdecl ext_004C6360(DWORD* dst, DWORD value); // storeValueAndStaticObjectPtr
 // Known callee 0x004C6380: storeValueAndStaticObjectPtr_004C6380 (__cdecl: dst, value).
-extern void __cdecl ext_004C6380(DWORD* dst, DWORD value);
+extern void __cdecl ext_004C6380(DWORD* dst, DWORD value); // storeValueAndStaticObjectPtr_004C6380
 
 // @name NMData::ForceEventData::vfunc_15
 // @class NMData::ForceEventData
@@ -245,9 +246,9 @@ DWORD* __thiscall fn_004C63A0(void* self, DWORD* out, DWORD key) {
 // [0x004C51E0] NMData::ForceEventData::vfunc_54 (204 bytes)
 namespace lift_004C51E0 {
 // Known callee 0x005B18E0: AssignStringAndSetFlag (copy-assigns the std::string argument into this+0x28 and sets the byte flag at this+0x04 to 1). thiscall, callee-cleans.
-extern void ext_005B18E0(void* self, const void* src);
+extern void ext_005B18E0(void* self, const void* src); // AssignStringAndSetFlag
 // Callee 0x005B5810 (thiscall, callee-cleans): (int n, float* v) on the global object.
-extern void ext_005B5810(void* self, int n, float* v);
+extern void ext_005B5810(void* self, int n, float* v); // ctorFromVector_005B5810
 // Callee 0x006A6C87 (cdecl): registers the destructor entry at mem_009189D0 for atexit-style teardown.
 extern void ext_006A6C87(const void* dtor_entry);
 
@@ -301,17 +302,17 @@ void* __attribute__((thiscall)) fn_004C51E0(void* self) {
 // [0x004C6E60] NMData::ForceEventData::vfunc_88 (230 bytes)
 namespace lift_004C6E60 {
 // Known callee 0x00528BB0: descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull) (If this->field_0x04 is non-null, tail-dispatch virtual slot 0x2C/4 on it with the same args; otherwise return 0 (callee pops 8 bytes).)
-extern uint32_t __thiscall ext_00528BB0(void* self, uint32_t arg0, uint32_t arg1);
+extern uint32_t __thiscall ext_00528BB0(void* self, uint32_t arg0, uint32_t arg1); // descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull)
 // Known callee 0x00528BF0: forwardVirtual0x30IfNonNull (If this->field_0x04 is non-null, tail-calls its vtable slot 12 (+0x30) with the same stack arguments; otherwise returns popping 0xC bytes.)
-extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // forwardVirtual0x30IfNonNull
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t __cdecl ext_00594000(void);
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; cdecl allocator, returns block pointer.)
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; cdecl free.)
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Known callee 0x004C6E30: sub_004C6E30 (44B) (thiscall; receives the new block as ecx and the owner as its single stack argument.)
-extern void __thiscall ext_004C6E30(void* self, void* owner);
+extern void __thiscall ext_004C6E30(void* self, void* owner); // NMData::ForceEventData::submitAndCopyFloat_004C6E30
 extern int mem_00B40640;
 
 // @name NMData::ForceEventData::ResetOwnedBlock0x18
@@ -335,7 +336,7 @@ void fn_004C6E60(void* self) {
     if (block != nullptr) {
         // Virtual slot 3 (+0x0C) on the TransformInterface subobject at +0x04,
         // passing the global mem_00B40640 as its single argument.
-        void** tiVptr = lift_field<void**>(self, 0x04);
+        void** tiVptr = lift_field<void**>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_TransformInterface_vptr);
         using Slot3 = uint32_t (*)(void* self, int arg);
         const uint32_t r = reinterpret_cast<Slot3>(tiVptr[3])(base + 0x04, mem_00B40640);
 
@@ -375,15 +376,15 @@ namespace lift_004C65C0 {
 // @field <unknown target @+0x168> +0x38C void* field_0x38c
 
 // Known callee 0x004026E0: std_vector_string_Tidy (destroys strings, frees buffer, nulls pointers)
-extern void __thiscall ext_004026E0(void* vec);
+extern void __thiscall ext_004026E0(void* vec); // std_vector_string_Tidy
 // Known callee 0x00594000: sub_00594000 (cdecl, returns global int32 from mem_00B40D08)
-extern int32_t __cdecl ext_00594000(void);
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x00599E70: Unknown::getGrandparentField0x38C (thiscall, returns DWORD)
-extern uint32_t __thiscall ext_00599E70(void* self);
+extern uint32_t __thiscall ext_00599E70(void* self); // getGrandparentField0x38C
 // Known callee 0x005DF5C0: sub_005DF5C0 (thiscall, returns pointer)
-extern void* __thiscall ext_005DF5C0(void* self);
+extern void* __thiscall ext_005DF5C0(void* self); // TreeMap::findValue
 // Known callee 0x004C2760: sub_004C2760 (thiscall, one stack arg)
-extern void __thiscall ext_004C2760(void* self, void* arg);
+extern void __thiscall ext_004C2760(void* self, void* arg); // appendStringAndNotify
 // Global DWORD passed as argument to this->TransformInterface::vfunc_3
 extern uint32_t mem_00B40640;
 // CRT import slots (MSVCP80 std::string ctor/dtor thunks); address-only, no runtime effect here.
@@ -450,8 +451,8 @@ void __thiscall fn_004C65C0(void* self) {
 
 // [0x004C4E00]
 namespace lift_004C4E00 {
-extern void* __thiscall ext_004C1DE0(void* self, void* arg);
-extern void* __cdecl ext_0067EF60(void* arg, float value, uint32_t b, uint32_t a);
+extern void* __thiscall ext_004C1DE0(void* self, void* arg); // NMData::TriggeredEventData::saveToXML
+extern void* __cdecl ext_0067EF60(void* arg, float value, uint32_t b, uint32_t a); // setNamedFloatChildren_0067EF60
 extern uint32_t mem_00A9F8E4;
 extern uint32_t mem_00A9F4D8;
 
@@ -471,8 +472,8 @@ extern void* __thiscall fn_004C4E00(void* self, void* arg) {
 
 // [0x004C4F30] NMData::ForceEventData::vfunc_3_off_C (99 bytes)
 namespace lift_004C4F30 {
-extern void ext_0067E020(void* out, uint32_t a1, uint32_t a2, float a3);
-extern void ext_00586D00(void* self);
+extern void ext_0067E020(void* out, uint32_t a1, uint32_t a2, float a3); // TransformMatrix::rotateAroundPivotAxisAngle
+extern void ext_00586D00(void* self); // markSubtreeFlag
 extern int mem_00B40640;
 
 // @name NMData::ForceEventData::vfunc_3_off_C
@@ -516,8 +517,8 @@ void fn_004C4F30(void* self, uint32_t a1, uint32_t a2, float a3) {
 
 // [0x004C5390] NMData::ForceEventData::vfunc_5_off_C (72 bytes)
 namespace lift_004C5390 {
-extern void ext_00480430(void* self);
-extern void ext_004C5010(void* self);
+extern void ext_00480430(void* self); // initIdentity3x3IntoPadded
+extern void ext_004C5010(void* self); // NMData::ForceEventData::scaleIdentity3x3IntoPadded_004C5010
 extern int mem_00B40640;
 
 // @name NMData::ForceEventData::vfunc_5_off_C
@@ -549,17 +550,17 @@ void fn_004C5390(void* self, const float* arg) {
 // [0x004C6D70] NMData::ForceEventData::vfunc_34 (184 bytes)
 namespace lift_004C6D70 {
 // Known callee 0x00466910: Unknown::copyAndReset (Copy-assigns the embedded object at +0x04 into the object pointed to by +0x00, sets that object's flag byte to 1, then destroys the embedded object at +0x04.)
-extern void __thiscall ext_00466910(void* self);
+extern void __thiscall ext_00466910(void* self); // copyAndReset
 // Known callee 0x00466F00: sub_00466F00 (109B)
-extern void __thiscall ext_00466F00(void* self, void* src);
+extern void __thiscall ext_00466F00(void* self, void* src); // copyConstructWithSubobjects_00466F00
 // Known callee 0x00493E40: forwardVtableSlot194 (Dereferences a pointer-to-pointer held in self, then tail-jumps to the)
-extern void* __thiscall ext_00493E40(void* self, void* value);
+extern void* __thiscall ext_00493E40(void* self, void* value); // forwardVtableSlot194
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (Stores the argument at this+0x04; if it is non-null, writes this into argument+0x08.)
-extern void __thiscall ext_00528B90(void* self, void* peer);
+extern void __thiscall ext_00528B90(void* self, void* peer); // setPeerWithBackLink
 // Known callee 0x00661F70: sub_00661F70 (262B)
-extern void __thiscall ext_00661F70(void* self, uint32_t count);
+extern void __thiscall ext_00661F70(void* self, uint32_t count); // SeekListIteratorAndNotify
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern void* __cdecl ext_00594000(void);
+extern void* __cdecl ext_00594000(void); // getGlobal_00B40D08
 extern void* mem_00B40640;
 
 // @name NMData::ForceEventData::vfunc_34
@@ -582,14 +583,14 @@ void* fn_004C6D70(void* self, void* arg1) {
 
     // Query through the function pointer stored at (*(self+4)) + 0x0c.
     using QueryFn = void* (*)(void* self_slot, void* mem, void* field_c, uint32_t flag);
-    void* ti = lift_field<void*>(self, 0x04);
+    void* ti = lift_field<void*>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_TransformInterface_vptr);
     auto query = reinterpret_cast<QueryFn>(lift_field<void*>(ti, 0x0c));
     void* q = query(static_cast<uint8_t*>(self) + 0x04, mem_00B40640,
                     static_cast<uint8_t*>(self) + 0x0c, 0);
 
     // Virtual slot 0xd8 on self's vtable, passing q.
     using VirtFn = void* (*)(void* self_obj, void* arg);
-    void* vt = lift_field<void*>(self, 0x00);
+    void* vt = lift_field<void*>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_vptr);
     auto vfn = reinterpret_cast<VirtFn>(lift_field<void*>(vt, 0xd8));
     void* v = vfn(self, q);
 
@@ -604,12 +605,12 @@ void* fn_004C6D70(void* self, void* arg1) {
 
 // [0x004C52B0] NMData::ForceEventData::vfunc_4_off_C (159 bytes)
 namespace lift_004C52B0 {
-extern void __thiscall ext_00587020(void* self, float* vec);
+extern void __thiscall ext_00587020(void* self, float* vec); // TransformOwner::updateMatrixAndSync
 // Known callee 0x00480430: initIdentity3x3IntoPadded (thiscall, self = result of the vtable call).
-extern void __thiscall ext_00480430(void* self);
-extern void __thiscall ext_004C5010(void* self);
+extern void __thiscall ext_00480430(void* self); // initIdentity3x3IntoPadded
+extern void __thiscall ext_004C5010(void* self); // NMData::ForceEventData::scaleIdentity3x3IntoPadded_004C5010
 // Known callee 0x004C50C0: computeIdentityMatrixFirstRowNorm (no arguments, returns float).
-extern float ext_004C50C0();
+extern float ext_004C50C0(); // computeIdentityMatrixFirstRowNorm
 extern float mem_00A3A108;   // float 50.0f
 extern int32_t mem_00B40640; // global passed as vfunc argument
 
@@ -657,10 +658,10 @@ namespace lift_004C63F0 {
 // @field NMData::ForceEventData +0x188 uint8_t field_0x188
 
 
-extern int32_t __cdecl ext_00594000(void);
-extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
-extern uint32_t __thiscall ext_00528BB0(void* self, uint32_t a0, uint32_t a1);
-extern void __thiscall ext_004C6250(void* self);
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // forwardVirtual0x30IfNonNull
+extern uint32_t __thiscall ext_00528BB0(void* self, uint32_t a0, uint32_t a1); // descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull)
+extern void __thiscall ext_004C6250(void* self); // NMData::ForceEventData::computeAndApplyWeightedDirections
 
 extern void __thiscall fn_004C63F0(void* self, int32_t frame) {
     if (frame == lift_field<int32_t>(self, 0x15C) &&
@@ -781,14 +782,14 @@ namespace lift_004C6990 {
 // @field NMData::ForceEventData +0x16C uint8_t field_0x16c
 // @field NMData::ForceEventData +0x180 float field_0x180
 
-extern void __thiscall ext_004C24C0(void* self, void* node);
-extern float __cdecl ext_0067EE80(void* node, uint32_t param1, uint32_t param2);
-extern uint32_t __thiscall ext_0063F530(void* node, uint32_t key, uint32_t arg1, uint32_t arg2);
-extern void __cdecl ext_0067EFD0(void* out_vec, uint32_t val);
-extern void __thiscall ext_004C5120(void* self, void* vec);
-extern uint32_t __thiscall ext_0063EFE0(void* node, uint32_t key);
-extern void __cdecl ext_0053F5F0(int32_t* out, uint32_t* prop);
-extern void __cdecl ext_0049F540(uint32_t val, void* out_field, uint32_t key, uint32_t arg3);
+extern void __thiscall ext_004C24C0(void* self, void* node); // NMData::TriggeredEventData::vfunc_21
+extern float __cdecl ext_0067EE80(void* node, uint32_t param1, uint32_t param2); // lookupFloatByName_0067EE80
+extern uint32_t __thiscall ext_0063F530(void* node, uint32_t key, uint32_t arg1, uint32_t arg2); // findNamedEntryValue_0063F530
+extern void __cdecl ext_0067EFD0(void* out_vec, uint32_t val); // lookupVec3ByKey
+extern void __thiscall ext_004C5120(void* self, void* vec); // NMData::ForceEventData::setAxisAngleFromVector3
+extern uint32_t __thiscall ext_0063EFE0(void* node, uint32_t key); // findItemByName
+extern void __cdecl ext_0053F5F0(int32_t* out, uint32_t* prop); // parseIntFromStringProp
+extern void __cdecl ext_0049F540(uint32_t val, void* out_field, uint32_t key, uint32_t arg3); // collectMatchingRecordStrings_0049F540
 
 extern uint32_t mem_00A9F8E4;
 extern uint32_t mem_00A9F4D8;

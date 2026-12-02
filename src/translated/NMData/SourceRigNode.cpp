@@ -43,7 +43,7 @@ void* fn_005ABF30(void* self) {
 // [0x005AAAB0] NMData::SourceRigNode::vfunc_59 (94 bytes)
 namespace lift_005AAAB0 {
 // Known callee 0x005B18E0: AssignStringAndSetFlag (copy-assigns the std::string argument into this+0x28 and sets the byte flag at this+0x04 to 1).
-extern void __thiscall ext_005B18E0(void* self, const std::string& src);
+extern void __thiscall ext_005B18E0(void* self, const std::string& src); // AssignStringAndSetFlag
 // Import slot 0x00924FE4 holds MSVCP80 std::basic_string<char>::basic_string(const char*); read via its address below.
 extern int mem_00924FE4;
 // Import slot 0x00924FF4 holds MSVCP80 std::basic_string<char>::~basic_string(); read via its address below.
@@ -61,7 +61,7 @@ void __stdcall fn_005AAAB0(void* self) {
 
     // Original: std::string tmp("<literal @ 0x00934904>") via import slot 0x924FE4.
     const auto str_ctor = *reinterpret_cast<StrCtorFn*>(static_cast<uintptr_t>(0x00924FE4));
-    str_ctor(tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00934904)));
+    str_ctor(tmp, "rigNodeSource");
 
     // Original: ext_005B18E0(self /*ecx*/, &tmp /*pushed*/).
     ext_005B18E0(self, *reinterpret_cast<const std::string*>(tmp));

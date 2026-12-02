@@ -8,7 +8,7 @@ namespace lift_004BAF90 {
 // @summary Auto-lifted identical-shape clone of 0x004B4D90 (PointainerVectorType::vfunc_3).
 void* __stdcall ext_004BA920(void* out_pair, DWORD elem);
     void __thiscall ext_00493D90(void* self);
-    extern void (__cdecl* mem_00925134)();
+    extern void (__cdecl* mem_00925134)(); // "P{b"
 
 // @field VectorContainer +0x04 uint32_t* begin
 // @field VectorContainer +0x08 uint32_t* end
@@ -59,7 +59,7 @@ namespace lift_00500C50 {
 // @summary Auto-lifted identical-shape clone of 0x004B4D90 (PointainerVectorType::vfunc_3).
 void* __stdcall ext_005007C0(void* out_pair, DWORD elem);
     void __thiscall ext_00493D90(void* self);
-    extern void (__cdecl* mem_00925134)();
+    extern void (__cdecl* mem_00925134)(); // "P{b"
 
 // @field VectorContainer +0x04 uint32_t* begin
 // @field VectorContainer +0x08 uint32_t* end
@@ -106,13 +106,13 @@ void __stdcall fn_00500C50(void* arg1, void* arg2) {
 // [0x004BB060] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_10 (126 bytes)
 namespace lift_004BB060 {
 // Known callee 0x004BA440: AllocAndInitDynCast_004BA440 (Allocates a 0x28-byte object; if allocation succeeds, initializes it via ext_004BA0D0 with (self, a1, a2, a3), then passes the result and the global value from ext_00665870 to ext_00666670 and returns its result.)
-extern uint32_t ext_004BA440(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_004BA440(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // AllocAndInitDynCast_004BA440
 // Known callee 0x006616B0: sub_006616B0 (Auto-lifted identical-shape clone of 0x00493E00 (forwardVtable0B4_viaFirstField).)
-extern intptr_t ext_006616B0(void* self);
+extern intptr_t ext_006616B0(void* self); // forwardVtable0B4_viaFirstField
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, const void* srcType, const void* targetType, int isReference);
+extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 // CRT _invalid_parameter_noinfo function pointer (only reached on the bad-range path).
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 
 static inline void* as_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
@@ -169,13 +169,13 @@ namespace lift_004BB0E0 {
 // @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>
 // @summary Auto-lifted identical-shape clone of 0x004BB060 (Properties::SetType::vfunc_10).
 // Known callee 0x004BA440: AllocAndInitDynCast_004BA440 (Allocates a 0x28-byte object; if allocation succeeds, initializes it via ext_004BA0D0 with (self, a1, a2, a3), then passes the result and the global value from ext_00665870 to ext_00666670 and returns its result.)
-extern uint32_t ext_004B77E0(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_004B77E0(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // CtorDynamicCastPair_Wrapper
 // Known callee 0x006616B0: sub_006616B0 (Auto-lifted identical-shape clone of 0x00493E00 (forwardVtable0B4_viaFirstField).)
-extern intptr_t ext_006616B0(void* self);
+extern intptr_t ext_006616B0(void* self); // forwardVtable0B4_viaFirstField
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, const void* srcType, const void* targetType, int isReference);
+extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 // CRT _invalid_parameter_noinfo function pointer (only reached on the bad-range path).
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 
 static inline void* as_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
@@ -229,13 +229,13 @@ namespace lift_00500D20 {
 // @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>
 // @summary Auto-lifted identical-shape clone of 0x004BB060 (Properties::SetType::vfunc_10).
 // Known callee 0x004BA440: AllocAndInitDynCast_004BA440 (Allocates a 0x28-byte object; if allocation succeeds, initializes it via ext_004BA0D0 with (self, a1, a2, a3), then passes the result and the global value from ext_00665870 to ext_00666670 and returns its result.)
-extern uint32_t ext_004FDF80(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_004FDF80(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::createAndRegister
 // Known callee 0x006616B0: sub_006616B0 (Auto-lifted identical-shape clone of 0x00493E00 (forwardVtable0B4_viaFirstField).)
-extern intptr_t ext_006616B0(void* self);
+extern intptr_t ext_006616B0(void* self); // forwardVtable0B4_viaFirstField
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, const void* srcType, const void* targetType, int isReference);
+extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 // CRT _invalid_parameter_noinfo function pointer (only reached on the bad-range path).
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 
 static inline void* as_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
@@ -336,8 +336,8 @@ void* __stdcall fn_00500030(void* arg1, uint32_t arg2, void* arg3, uint32_t arg4
 
 // [0x004BBD10]
 namespace lift_004BBD10 {
-extern unsigned int* ext_004BB160(void* self, void* out, unsigned int key);
-extern void (*mem_00925134)();
+extern unsigned int* ext_004BB160(void* self, void* out, unsigned int key); // lowerBoundRangeOrEnd_004BB160
+extern void (*mem_00925134)(); // "P{b"
 
 // @name Properties::SetType::vfunc_12
 // @class Properties::SetType
@@ -364,8 +364,8 @@ namespace lift_004BBD60 {
 // @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>
 // @summary Auto-lifted identical-shape clone of 0x004BBD10 (Properties::SetType::vfunc_12).
 // @field Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource> +0x0 void* container
-extern unsigned int* ext_004BB230(void* self, void* out, unsigned int key);
-extern void (*mem_00925134)();
+extern unsigned int* ext_004BB230(void* self, void* out, unsigned int key); // ObjectRange::findByVirtualKey
+extern void (*mem_00925134)(); // "P{b"
 
 // @field Properties::SetType +0x00 void* container
 // @field Container +0x04 unsigned int field_0x04
@@ -386,19 +386,19 @@ int fn_004BBD60(void** arg1, unsigned int key) {
 // [0x004BC140] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>::vfunc_9 (255 bytes)
 namespace lift_004BC140 {
 // Known callee 0x00494FF0: initWithOneAndArg (stdcall, arg1/arg2; calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
-extern void* ext_00494FF0(void* arg1, void* arg2);
+extern void* ext_00494FF0(void* arg1, void* arg2); // initWithOneAndArg
 // Known callee 0x004B7210: constructor-style thiscall taking the new object, returns it.
-extern void* ext_004B7210(void* self);
+extern void* ext_004B7210(void* self); // Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>::initThreeStringFields_004B7210
 // Known callee 0x004BB410: sub_004BB410 (stdcall self/key; auto-lifted clone of 0x004BB300 (Unknown::makeUniqueKeyWithIndexSuffix).)
-extern void ext_004BB410(void* self, void* key);
+extern void ext_004BB410(void* self, void* key); // makeUniqueKeyWithIndexSuffix
 // Known callee 0x004BBE30: sub_004BBE30 (thiscall self + 4 stack args; auto-lifted clone of 0x0049EE60 (ConstructAndRegister_0049EE60).)
-extern void* ext_004BBE30(void* self, void* a1, void* a2, void* a3, void* a4);
+extern void* ext_004BBE30(void* self, void* a1, void* a2, void* a3, void* a4); // Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>::ConstructAndRegister
 // Known callee 0x00688670: Unknown::FindFirstKind13Element (thiscall; returns first element whose object has kind 0x13, or nullptr.)
-extern void* ext_00688670(void* self);
+extern void* ext_00688670(void* self); // FindFirstKind13Element
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl operator new forwarder; called with size 0x74.)
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (cdecl RTTI dynamic cast forwarder.)
-extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType, const void* targetType, int isReference);
+extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 
 // MSVCP80 (VS2005) basic_string IAT slots.
 extern int mem_00924FE0;  // basic_string copy constructor
@@ -471,19 +471,19 @@ namespace lift_005014D0 {
 // @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>
 // @summary Auto-lifted identical-shape clone of 0x004BC140 (Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>::vfunc_9).
 // Known callee 0x00494FF0: initWithOneAndArg (stdcall, arg1/arg2; calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
-extern void* ext_005007C0(void* arg1, void* arg2);
+extern void* ext_005007C0(void* arg1, void* arg2); // DwordPairInitWrapper_005007C0
 // Known callee 0x004B7210: constructor-style thiscall taking the new object, returns it.
-extern void* ext_00683620(void* self);
+extern void* ext_00683620(void* self); // NMData::ValuePtrData::ctor_00683620
 // Known callee 0x004BB410: sub_004BB410 (stdcall self/key; auto-lifted clone of 0x004BB300 (Unknown::makeUniqueKeyWithIndexSuffix).)
-extern void ext_004BB410(void* self, void* key);
+extern void ext_004BB410(void* self, void* key); // makeUniqueKeyWithIndexSuffix
 // Known callee 0x004BBE30: sub_004BBE30 (thiscall self + 4 stack args; auto-lifted clone of 0x0049EE60 (ConstructAndRegister_0049EE60).)
-extern void* ext_00501220(void* self, void* a1, void* a2, void* a3, void* a4);
+extern void* ext_00501220(void* self, void* a1, void* a2, void* a3, void* a4); // Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::createAndRegisterWithResult
 // Known callee 0x00688670: Unknown::FindFirstKind13Element (thiscall; returns first element whose object has kind 0x13, or nullptr.)
-extern void* ext_00688670(void* self);
+extern void* ext_00688670(void* self); // FindFirstKind13Element
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl operator new forwarder; called with size 0x74.)
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (cdecl RTTI dynamic cast forwarder.)
-extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType, const void* targetType, int isReference);
+extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 
 // MSVCP80 (VS2005) basic_string IAT slots.
 extern int mem_00924FE0;  // basic_string copy constructor
@@ -549,13 +549,13 @@ void* fn_005014D0(void* self, void* a1, void* a2, void* a3, void* a4, void* a5, 
 
 // [0x004BC040] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_9 (254 bytes)
 namespace lift_004BC040 {
-extern void* __thiscall ext_00688670(void* self);
-extern void __stdcall ext_004BB300(void* self, void* key);
-extern void* __cdecl ext_006A5C62(size_t size);
-extern void* __thiscall ext_004B6CC0(void* self);
-extern void* __cdecl ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType, const void* targetType, int isReference);
-extern int32_t __thiscall ext_004BBDB0(void* self, void* a1, void* a2, void* a3, void* a4);
-extern void* __stdcall ext_004BA920(void* arg1, int32_t arg2);
+extern void* __thiscall ext_00688670(void* self); // FindFirstKind13Element
+extern void __stdcall ext_004BB300(void* self, void* key); // Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::makeUniqueKeyWithIndexSuffix
+extern void* __cdecl ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_004B6CC0(void* self); // ExprParser::ctor_zeroed_floats (descriptive; class not confirmed)
+extern void* __cdecl ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
+extern int32_t __thiscall ext_004BBDB0(void* self, void* a1, void* a2, void* a3, void* a4); // AllocAndConstruct_004BBDB0
+extern void* __stdcall ext_004BA920(void* arg1, int32_t arg2); // initDwordPairFromLookup_passthrough
 
 extern int mem_00924FE0;  // MSVCP80 basic_string copy constructor
 extern int mem_00924FDC;  // MSVCP80 basic_string::operator=(const basic_string&)

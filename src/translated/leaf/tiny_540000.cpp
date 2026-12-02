@@ -3,10 +3,10 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" void __fastcall ext_00548AB0(void* self);
-extern "C" int mem_009560E4;
-extern "C" void __fastcall ext_00541AB0(void* self);
-extern "C" void __fastcall ext_005DC420(void* self);
+extern "C" void __fastcall ext_00548AB0(void* self); // renderTexturedOverlayQuad
+extern "C" int mem_009560E4; // "@ @"
+extern "C" void __fastcall ext_00541AB0(void* self); // processTreeOrIndexedElement
+extern "C" void __fastcall ext_005DC420(void* self); // forwardMember_0x44
 extern "C" int mem_00956F94;
 
 // [0x00548FBB] sub_00548FBB (5 bytes)
@@ -163,8 +163,8 @@ int fn_0054E340(const void* self) {
 
 // [0x00548200] sub_00548200 (22 bytes)
 namespace lift_00548200 {
-extern float __fastcall ext_005D0710(uint32_t arg);
-extern float mem_00956CB0;
+extern float __fastcall ext_005D0710(uint32_t arg); // call_ReadFloatArrayElement
+extern float mem_00956CB0; // 1.333333f
 
 // @name SubObject::GetScaleOrForward
 // @class SubObject
@@ -395,7 +395,7 @@ void fn_0054C760(void* self) {
 
 // [0x005480F0]
 namespace lift_005480F0 {
-extern void ext_005CFF60(void* self);
+extern void ext_005CFF60(void* self); // Unknown_ComputeTransformedVec4_005CFF60
 
 // @name Unknown_GetOrComputeVec4_005480F0
 // @summary Tail-calls ext_005CFF60 on the child object at +0xA0 if non-null, otherwise returns pointer to +0x80.

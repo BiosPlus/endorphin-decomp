@@ -6,7 +6,7 @@
 #include <string>
 
 extern "C" const char* mem_00A9EF9C;
-extern "C" void __thiscall ext_005E29F0(void* self, void* a, void* b);
+extern "C" void __thiscall ext_005E29F0(void* self, void* a, void* b); // NMData::FixedPathJointData::vfunc_14
 
 // @name NMData::HingeData::vfunc_14
 // @class NMData::HingeData
@@ -58,9 +58,9 @@ std::uint8_t __fastcall NMData_HingeData_vfunc_55(void* ecx, std::uint32_t arg) 
 // [0x005EE3B0]
 namespace lift_005EE3B0 {
 // Known callee 0x005EE360: NMData::FixedPathJointData::vfunc_15
-extern uint32_t ext_005EE360(void* self, uint32_t code);
+extern uint32_t ext_005EE360(void* self, uint32_t code); // NMData::FixedPathJointData::vfunc_15
 // Known callee 0x005EC910: fillPairWithStaticObject
-extern void ext_005EC910(void* self, uint32_t value);
+extern void ext_005EC910(void* self, uint32_t value); // fillPairWithStaticObject
 
 // @name NMData::HingeData::vfunc_15
 // @class NMData::HingeData
@@ -97,8 +97,8 @@ std::string fn_005EF8A0(const void* /*self*/) {
 
 // [0x005E1C50] NMData::HingeData::vfunc_54 (128 bytes)
 namespace lift_005E1C50 {
-extern void __thiscall ext_005B5780(void* self, uint32_t arg);
-extern void __thiscall ext_005E0380(void* self, void* arg);
+extern void __thiscall ext_005B5780(void* self, uint32_t arg); // ctor_005B5780
+extern void __thiscall ext_005E0380(void* self, void* arg); // applyStringsIfSubEnabled_005E0380
 extern int __cdecl ext_006A6C87(void* fn);
 extern uint32_t mem_00B45CCC;
 extern uint8_t mem_00B45CC4;
@@ -130,10 +130,10 @@ void* __thiscall fn_005E1C50(void* self) {
 
 // [0x005E1970] NMData::HingeData::vfunc_61 (223 bytes)
 namespace lift_005E1970 {
-extern uint32_t __thiscall ext_004875A0(void* self);
-extern void __thiscall ext_0067DAD0(void* self, void* arg);
-extern void __thiscall ext_0067E990(void* self, uint32_t arg);
-extern void __thiscall ext_00694B60(void* self, int32_t zero, void* out);
+extern uint32_t __thiscall ext_004875A0(void* self); // Matrix4x4::multiply
+extern void __thiscall ext_0067DAD0(void* self, void* arg); // extractMat3FromMat4
+extern void __thiscall ext_0067E990(void* self, uint32_t arg); // multiplyByInverse
+extern void __thiscall ext_00694B60(void* self, int32_t zero, void* out); // EulerAnglesFromHMatrixReordered
 extern int mem_00B40640;
 extern int mem_0093A444;
 // Metadata-only references: listed as callees/data for this function but not called or
@@ -203,15 +203,15 @@ extern float __thiscall fn_005E1970(void* self, int32_t index) {
 // [0x005ED550] NMData::HingeData::vfunc_14_off_C (123 bytes)
 namespace lift_005ED550 {
 // Known callee 0x005ECF40: NMData::FixedPathJointData::vfunc_14_off_C (thiscall: ecx = self, two stack args: a pointer to mem_0093A444 and the flags DWORD).
-extern uint8_t ext_005ECF40(void* self, void* tag, uint32_t flags);
+extern uint8_t ext_005ECF40(void* self, void* tag, uint32_t flags); // NMData::FixedPathJointData::vfunc_14_off_C
 // Known callee 0x00528BD0: sub_00528BD0 (thiscall: ecx = self, one stack arg 0x20000; returns a byte in AL).
-extern uint32_t ext_00528BD0(void* self, uint32_t arg0);
+extern uint32_t ext_00528BD0(void* self, uint32_t arg0); // ForwardVirtual44 (descriptive; owner class not yet identified)
 // Known callee 0x00584C00: sub_00584C00 (thiscall: ecx = the object at self+0x174; returns a byte in AL).
-extern uint8_t ext_00584C00(void* self);
+extern uint8_t ext_00584C00(void* self); // getByteField68
 // Known callee 0x00528BB0: descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull; thiscall, two stack args, callee pops 8).
-extern uint32_t ext_00528BB0(void* self, uint32_t arg0, uint32_t arg1);
+extern uint32_t ext_00528BB0(void* self, uint32_t arg0, uint32_t arg1); // descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull)
 // Known callee 0x00528C70: setFlagOnPointedObject (thiscall: ecx = self).
-extern void ext_00528C70(void* self);
+extern void ext_00528C70(void* self); // setFlagOnPointedObject
 
 extern int mem_0093A444; // .rdata u32 0x005E0AD0; its address is passed as the tag argument to ext_005ECF40
 extern int mem_00B40640; // (global) listed in metadata; not referenced by the bytes
@@ -257,11 +257,11 @@ uint8_t fn_005ED550(void* self, uint32_t unusedArg0, uint32_t flags) {
 
 // [0x005EBEC0] NMData::HingeData::vfunc_22 (170 bytes)
 namespace lift_005EBEC0 {
-extern void* __thiscall ext_006404E0(void* self, void* arg);
-extern void __thiscall ext_005EB5A0(void* self, void* arg);
-extern void* __thiscall ext_00640110(void* self, void* arg);
+extern void* __thiscall ext_006404E0(void* self, void* arg); // createChild_006404E0
+extern void __thiscall ext_005EB5A0(void* self, void* arg); // NMData::RelationshipData::vfunc_22
+extern void* __thiscall ext_00640110(void* self, void* arg); // findOrCreateChild_00640110
 // Known callee 0x00640A80: ResetChildNameFromBool (Resets the child object's name to "true" or "false" depending on the boolean argument.)
-extern void ext_00640A80(void* value, uint8_t flag);
+extern void ext_00640A80(void* value, uint8_t flag); // ResetChildNameFromBool
 extern void* mem_00A9EF9C;
 extern void* mem_00A9F724;
 
@@ -303,13 +303,13 @@ void* __thiscall fn_005EBEC0(void* self, void* arg) {
 // [0x005F2F80] NMData::HingeData::vfunc_21 (326 bytes)
 namespace lift_005F2F80 {
 // NMData::NullRelationshipData::vfunc_21 (direct base-class call; thiscall(self, arg1)).
-extern void ext_005F2970(void* self, void* arg1);
+extern void ext_005F2970(void* self, void* arg1); // NMData::NullRelationshipData::vfunc_21
 // sub_005E0C10: thiscall(ident, eps) -> bool; used as "is ident within eps" test.
-extern uint8_t ext_005E0C10(void* self, float eps);
+extern uint8_t ext_005E0C10(void* self, float eps); // Mat3::isOrthonormal
 // sub_0067DAD0: thiscall(this=ret-of-TI-slot3, float[9] ident).
-extern void ext_0067DAD0(void* self, float* m);
+extern void ext_0067DAD0(void* self, float* m); // extractMat3FromMat4
 // sub_0067DE10: thiscall(this=ret-of-TI-slot3).
-extern void ext_0067DE10(void* self);
+extern void ext_0067DE10(void* self); // Matrix::setFromIdentity3x3
 
 extern const double mem_00A8F2C0;   // .data double 1e-5
 extern const double mem_00996B98;   // .rdata double 10.0
@@ -386,7 +386,7 @@ void fn_005F2F80(void* self, void* arg1) {
 
 // [0x005EECA0]
 namespace lift_005EECA0 {
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00924ECC;
 extern uint32_t mem_00924FDC;
 extern uint32_t mem_00924FE0;
@@ -395,8 +395,8 @@ extern uint32_t mem_00924FF4;
 extern uint32_t mem_00A8F2B4;
 extern uint32_t mem_00A8F2B8;
 extern uint32_t mem_00A9EE64;
-extern uint32_t __thiscall ext_0048EF80(void* self, uint32_t ret_iter, uint32_t first_proxy, uint32_t first_ptr, uint32_t last_proxy, uint32_t last_ptr);
-extern void __thiscall ext_00412690(void* self, uint32_t arg1);
+extern uint32_t __thiscall ext_0048EF80(void* self, uint32_t ret_iter, uint32_t first_proxy, uint32_t first_ptr, uint32_t last_proxy, uint32_t last_ptr); // std_vector_8_erase_range
+extern void __thiscall ext_00412690(void* self, uint32_t arg1); // Container_EmplaceOrGrow_00412690
 
 struct HingeAxisEntry {
     uint32_t index;
@@ -455,12 +455,12 @@ struct MsvcString {
     uint8_t data[0x1C];
 };
 
-extern void* ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_0060C570(void* self);
-extern int32_t __thiscall ext_005DF5C0(void* self, MsvcString name);
-extern void __thiscall ext_005A7320(void* self, const MsvcString* name, uint32_t flag);
-extern void __thiscall ext_005A2F70(void* self, const MsvcString* name, uint32_t a, uint32_t b);
-extern void __thiscall ext_005A3500(void* self, void* item);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_0060C570(void* self); // constructWithRecord
+extern int32_t __thiscall ext_005DF5C0(void* self, MsvcString name); // TreeMap::findValue
+extern void __thiscall ext_005A7320(void* self, const MsvcString* name, uint32_t flag); // insertNamedEntry
+extern void __thiscall ext_005A2F70(void* self, const MsvcString* name, uint32_t a, uint32_t b); // Endorphin::forwardNamedEntry
+extern void __thiscall ext_005A3500(void* self, void* item); // forwardVirtualStringToMember
 
 extern uint32_t mem_00924FDC;
 extern uint32_t mem_00A9EE64;
@@ -551,12 +551,12 @@ namespace lift_005EFB30 {
 // @field NMData::HingeData +0xEC uint32_t field_0xec
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_005EF6D0(void* self);
-extern void __thiscall ext_00505F00(void* self, void* src);
-extern void __thiscall ext_005881D0(void* self, void* src);
-extern void __thiscall ext_0065F280(void* self, void* src);
-extern void __thiscall ext_0065F440(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_005EF6D0(void* self); // ctor_005EF6D0
+extern void __thiscall ext_00505F00(void* self, void* src); // assignRangeFrom8ByteVector
+extern void __thiscall ext_005881D0(void* self, void* src); // Node::assignFrom
+extern void __thiscall ext_0065F280(void* self, void* src); // CriticalSectionLock::adjustThisAndCall
+extern void __thiscall ext_0065F440(void* self); // SymbolSource::initVtable
 
 extern void* __thiscall fn_005EFB30(void* self) {
     uint8_t* edi = static_cast<uint8_t*>(self);
@@ -637,7 +637,7 @@ namespace lift_005EFD20 {
 
 
 extern void* mem_00B40640;
-extern const float mem_0093F7B8;
+extern const float mem_0093F7B8; // -1f
 
 void __thiscall ext_0067E6C0(void* self, void* arg);
 float* __thiscall ext_0053B470(void* self, void* out_vec, float scale);

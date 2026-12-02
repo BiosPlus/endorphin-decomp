@@ -5,15 +5,15 @@
 #include <cstring>
 
 extern "C" int32_t mem_00B40D08;
-extern "C" void __fastcall ext_00642650(void* self);
-extern "C" void __fastcall ext_00642620(void* self);
-extern "C" void __fastcall ext_006425C0(void* self);
-extern "C" void __fastcall ext_0047A4A0(void* self);
-extern "C" void __fastcall ext_0047A4E0(void* self);
-extern "C" void __fastcall ext_0047A580(void* self);
-extern "C" void __fastcall ext_004969D0(void* self);
-extern "C" void __fastcall ext_00496D00(void* self);
-extern "C" void __fastcall ext_006750B0(void* self);
+extern "C" void __fastcall ext_00642650(void* self); // callGlobalThunk00430D40
+extern "C" void __fastcall ext_00642620(void* self); // forwardMember_0xC
+extern "C" void __fastcall ext_006425C0(void* self); // forwardMember_0xC
+extern "C" void __fastcall ext_0047A4A0(void* self); // Object::getByName
+extern "C" void __fastcall ext_0047A4E0(void* self); // findByName_0047A4E0
+extern "C" void __fastcall ext_0047A580(void* self); // Object::getByNameOrThrow
+extern "C" void __fastcall ext_004969D0(void* self); // loadAndCopyTransformsLoop_004969D0
+extern "C" void __fastcall ext_00496D00(void* self); // findMatchAndRebuild_00496D00
+extern "C" void __fastcall ext_006750B0(void* self); // Object::forEachConditionalInitDispatch
 
 // @name getGlobal_00B40D08
 // @summary Returns global int32 value from mem_00B40D08.
@@ -157,7 +157,7 @@ namespace lift_005946C0 {
 // @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
-extern int __thiscall ext_004C49C0(void* self);
+extern int __thiscall ext_004C49C0(void* self); // TreeMap::getFloatValue
 
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_005946C0(void* self) {

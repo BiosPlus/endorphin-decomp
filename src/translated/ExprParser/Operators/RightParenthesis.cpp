@@ -4,9 +4,9 @@
 // [0x006A1EA0] ExprParser::Operators::RightParenthesis::vfunc_2 (271 bytes)
 namespace lift_006A1EA0 {
 // Known callee 0x00480280: returns true when the range object at this has no elements (begin == null or (end - begin) >> 2 == 0).
-extern BOOLEAN __thiscall ext_00480280(void* self);
+extern BOOLEAN __thiscall ext_00480280(void* self); // IsEmptyDwordRange_00480280
 // .rdata/.data pointer 0x00925134 holds the MSVC invalid-parameter handler; only referenced by the debug iterator checks, which are dropped.
-extern char mem_00925134[];
+extern char mem_00925134[]; // "P{b"
 
 // Virtual slot signatures used on the element objects. __thiscall is a no-op on non-MSVC builds.
 using ElemVfn0 = uint32_t (__thiscall*)(void* self);

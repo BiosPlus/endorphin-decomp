@@ -5,14 +5,14 @@
 
 // [0x0048DF90] Commands::BufferPoseCommand::vfunc_3 (34 bytes)
 namespace lift_0048DF90 {
-extern const std::string mem_0093E540;
+extern const std::string mem_0093E540; // "Edit Pose"
 
 // @name Commands::BufferPoseCommand::vfunc_3
 // @class Commands::BufferPoseCommand
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field Commands::BufferPoseCommand +0x0 void** vptr
 // Static std::string object at VA 0x00B44944 (copy source).
-extern const std::string mem_0093E540;
+extern const std::string mem_0093E540; // "Edit Pose"
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
@@ -26,9 +26,9 @@ void* __thiscall fn_0048DF90(void* self, void* out) {
 
 // [0x0048DF10]
 namespace lift_0048DF10 {
-extern int32_t __cdecl ext_00594000(void);
-extern void __fastcall ext_005975A0(void* ecx, void* edx, void* arg);
-extern void __fastcall ext_0059B5A0(void* ecx, void* edx);
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void __fastcall ext_005975A0(void* ecx, void* edx, void* arg); // Commands::BufferPoseCommand::forEachRangeChildApply
+extern void __fastcall ext_0059B5A0(void* ecx, void* edx); // mergeRangeEntries_0059B5A0
 
 // @name Commands::BufferPoseCommand::vfunc_1
 // @class Commands::BufferPoseCommand
@@ -61,9 +61,9 @@ namespace lift_0048DF50 {
 // @field Commands::BufferPoseCommand +0x10 void* field_0x10
 // @field Commands::BufferPoseCommand +0x14 OwnedPointerRange field_0x14
 // @field Commands::BufferPoseCommand +0x34 void* field_0x34
-extern int32_t __cdecl ext_00594000(void);
-extern void __fastcall ext_005975A0(void* ecx, void* edx, void* arg);
-extern void __fastcall ext_0059B5A0(void* ecx, void* edx);
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void __fastcall ext_005975A0(void* ecx, void* edx, void* arg); // Commands::BufferPoseCommand::forEachRangeChildApply
+extern void __fastcall ext_0059B5A0(void* ecx, void* edx); // mergeRangeEntries_0059B5A0
 
 // @field Commands::BufferPoseCommand +0x10 void* field_0x10
 // @field Commands::BufferPoseCommand +0x24 OwnedPointerRange field_0x24

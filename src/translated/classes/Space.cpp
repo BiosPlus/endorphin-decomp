@@ -4,11 +4,11 @@
 // [0x0065BC70] Space::vfunc_1 (210 bytes)
 namespace lift_0065BC70 {
 // Known callee 0x0063EFE0: sub_0063EFE0 (thiscall: self in ecx, one stack arg; searches item vector at +0x3c by std::string at +0x04, returns item or sentinel)
-extern uint32_t ext_0063EFE0(void* self, uint32_t name);
+extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x0053F5F0: parseIntFromStringProp (cdecl; caller passes out ptr and a second stack arg)
-extern void ext_0053F5F0(int* out, void* item);
+extern void ext_0053F5F0(int* out, void* item); // parseIntFromStringProp
 // Known callee 0x0046C0A0: parseFloatFromString (cdecl; caller passes two stack args)
-extern void ext_0046C0A0(void* arg0, void* item);
+extern void ext_0046C0A0(void* arg0, void* item); // parseFloatFromString
 extern int mem_00A9F7DC;
 extern int mem_00A9F7E0;
 extern int mem_00A9FA80;

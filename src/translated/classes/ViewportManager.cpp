@@ -42,43 +42,43 @@ namespace lift_00541F30 {
 // @field ViewportManager +0x13e uint8_t field_0x13e
 
 // Known callee 0x0063F530: named-entry finder (node, name, a, b) -> entry pointer or sentinel
-extern void* __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b);
+extern void* __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
 // Known callee 0x0063EFE0: vector lookup by name (self, name) -> item pointer or sentinel
-extern void* __thiscall ext_0063EFE0(void* self, const char* name);
+extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x0053F5F0: parseIntFromStringProp (out)
-extern void __cdecl ext_0053F5F0(int* out);
+extern void __cdecl ext_0053F5F0(int* out); // parseIntFromStringProp
 // Known callee 0x00541220: ViewportManager::setSplitViewAndRelayout
-extern void __thiscall ext_00541220(void* self, DWORD arg1);
+extern void __thiscall ext_00541220(void* self, DWORD arg1); // ViewportManager::setSplitViewAndRelayout
 // Known callee 0x00427640: checkStringEqualsConst
-extern void __cdecl ext_00427640(void* arg0, void* obj, uint8_t* out);
+extern void __cdecl ext_00427640(void* arg0, void* obj, uint8_t* out); // checkStringEqualsConst
 // Known callee 0x004D0260: sub_004D0260 (self, container)
-extern void ext_004D0260(void* self, void* container);
+extern void ext_004D0260(void* self, void* container); // ViewportManager::parseTwoNamedInts
 // Known callee 0x00427A60: advanceIteratorUntilMatch
-extern void __thiscall ext_00427A60(void* self);
+extern void __thiscall ext_00427A60(void* self); // advanceIteratorUntilMatch
 // Known callee 0x005DF5C0: TreeMap::findValue
-extern void* __thiscall ext_005DF5C0(void* self, const char* key);
+extern void* __thiscall ext_005DF5C0(void* self, const char* key); // TreeMap::findValue
 // Known callee 0x00548790: sub_00548790 (self, arg)
-extern void __thiscall ext_00548790(void* self, uint32_t arg);
+extern void __thiscall ext_00548790(void* self, uint32_t arg); // ViewportManager::loadNamedFloatBlocks_00548790
 // Known callee 0x004275E0: assignVirtualString (dst, obj)
-extern void __cdecl ext_004275E0(void* dst, void* obj);
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x00665010: StringBeginEndDispatch (self)
-extern void* __thiscall ext_00665010(void* self);
+extern void* __thiscall ext_00665010(void* self); // StringBeginEndDispatch
 // Known callee 0x006A5C62: thunk_MFC80_ord_762
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x00552170: sub_00552170
-extern void __thiscall ext_00552170(void* self, void* a, void* b, void* c);
+extern void __thiscall ext_00552170(void* self, void* a, void* b, void* c); // ViewportManager::ViewportManager
 // Known callee 0x004276D0: sub_004276D0
-extern uint32_t __thiscall ext_004276D0(void* self, void* a, void* b);
+extern uint32_t __thiscall ext_004276D0(void* self, void* a, void* b); // derefCheckedIterator
 // Known callee 0x005519A0: sub_005519A0
-extern void __thiscall ext_005519A0(void* self, uint32_t arg);
+extern void __thiscall ext_005519A0(void* self, uint32_t arg); // ViewportManager::InitWithStringF8AndLoadBlocks
 // Known callee 0x005319E0: sub_005319E0 (self, out, str)
-extern void* __thiscall ext_005319E0(void* self, void* out, void* arg_str);
+extern void* __thiscall ext_005319E0(void* self, void* out, void* arg_str); // validateStateAndDelegate
 // Known callee 0x004275C0: sub_00421AB0 -> const char* of global mem_0092E4B8
-extern int* __cdecl ext_004275C0();
+extern int* __cdecl ext_004275C0(); // getDefaultConstantPtr
 // Known callee 0x00541580: sub_00541580 (self, arg0)
-extern void* __thiscall ext_00541580(void* self, const void* arg0);
+extern void* __thiscall ext_00541580(void* self, const void* arg0); // ViewportManager::ResolveOrThrowMissing
 // Known callee 0x00540E10: setValueAndNotifyExtent (self, value)
-extern void __thiscall ext_00540E10(void* self, int32_t value);
+extern void __thiscall ext_00540E10(void* self, int32_t value); // ViewportManager::setValueAndNotifyExtent
 
 // Data constants / IAT slots
 extern const char* mem_00A9ED84;
@@ -109,7 +109,7 @@ extern void* mem_00924FE8;   // basic_string default ctor
 extern void* mem_00924FF0;   // c_str
 extern void* mem_00924FF4;   // basic_string dtor
 extern void* mem_00924FC4;   // operator==(string, string)
-extern void* mem_0092F10C;
+extern void* mem_0092F10C; // "true"
 extern void* mem_00925134;   // _invalid_parameter_noinfo
 extern void* mem_009251E4;   // atoi
 

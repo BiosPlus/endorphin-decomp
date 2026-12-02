@@ -4,9 +4,9 @@
 #include <string>
 
 namespace lift_0040B780 {
-extern void ext_0040A940(void* self);
-extern void ext_0040F230(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
-extern uint32_t mem_0093A0C8;
+extern void ext_0040A940(void* self); // CharacterDialog::vfunc_91
+extern void ext_0040F230(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3); // setRectAndInvalidate
+extern uint32_t mem_0093A0C8; // "MOV"
 extern uint32_t mem_0093A0D0;
 extern uint32_t mem_0093A0CC;
 
@@ -29,13 +29,13 @@ void fn_0040B780(void* self) {
 // [0x0040E040] NewCharacterDialog::vfunc_84 (61 bytes)
 namespace lift_0040E040 {
 // Known callee 0x0040DA50: CharacterDialog::vfunc_84 (Runs the dialog's MFC thunk, notify/clear helper, and two virtual hooks (slots 89 and 91), then returns 0.)
-extern int __fastcall ext_0040DA50(void* self);
+extern int __fastcall ext_0040DA50(void* self); // CharacterDialog::vfunc_84
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
-extern void __thiscall ext_006A5F50(void* self, const char* arg);
+extern void __thiscall ext_006A5F50(void* self, const char* arg); // thunk_MFC80_ord_6067
 // Known callee 0x0040B7B0: NewCharacterDialog::configureSubobjects (Calls vtable slot +0x144 on two embedded subobjects, then applies four helper calls with rdata constants to each subobject.)
-extern void __fastcall ext_0040B7B0(void* self);
+extern void __fastcall ext_0040B7B0(void* self); // NewCharacterDialog::configureSubobjects
 // Known callee 0x0040AE10: sub_0040AE10 (This-adjustor thunk: adjusts `this` by +0x84 and tail-calls thunk_MFC80_ord_5833.)
-extern void __fastcall ext_0040AE10(void* self);
+extern void __fastcall ext_0040AE10(void* self); // thisAdjustor_0x84_thunk_MFC80_ord_5833
 // IAT slot 0x00924FF0: MSVCP80 std::string::c_str (thiscall, this in ecx).
 extern uintptr_t mem_00924FF0;
 // Global std::string object at 0x00AC88F4 (passed as `this` to c_str).
@@ -65,9 +65,9 @@ int fn_0040E040(void* self) {
 
 // [0x0040E800]
 namespace lift_0040E800 {
-extern void __thiscall ext_0040DAB0(void* self);
-extern void __thiscall ext_0040E780(uintptr_t self);
-extern void __thiscall ext_0040E7C0(uintptr_t self);
+extern void __thiscall ext_0040DAB0(void* self); // ListBox::addDefaultItems
+extern void __thiscall ext_0040E780(uintptr_t self); // ListBox::addDefaultItems
+extern void __thiscall ext_0040E7C0(uintptr_t self); // ListBox::addDefaultItems
 
 // @name NewCharacterDialog::vfunc_89
 // @class NewCharacterDialog
@@ -94,14 +94,14 @@ namespace lift_0040D290 {
 // @field NewCharacterDialog +0x428 void* field_0x428
 // @field NewCharacterDialog +0x49C uint8_t field_0x49C
 
-extern void ext_0040CAA0(void* self);
-extern bool ext_0040B860(void* self);
-extern void ext_006A5FDA(void* self, int enable);
-extern void* ext_0040C6F0(void* self, void* out);
-extern uint8_t ext_0040B010(void* self, const void* arg0, int arg1);
-extern bool ext_0040B880(void* self);
-extern uint8_t ext_0040C380(void* self);
-extern int ext_006629B0(void* self);
+extern void ext_0040CAA0(void* self); // CharacterDialog::vfunc_90
+extern bool ext_0040B860(void* self); // callChildSlot148NonZero
+extern void ext_006A5FDA(void* self, int enable); // thunk_MFC80_ord_2164
+extern void* ext_0040C6F0(void* self, void* out); // getSelectedListBoxText_0040C6F0
+extern uint8_t ext_0040B010(void* self, const void* arg0, int arg1); // checkAssetFileExists
+extern bool ext_0040B880(void* self); // callChildSlot148NonZero
+extern uint8_t ext_0040C380(void* self); // ListBoxSelectionCheck_0040C380
+extern int ext_006629B0(void* self); // fileExistsFromString
 
 extern uintptr_t mem_00925694; // USER32!SendMessageA
 extern uintptr_t mem_00AC85AC; // global std::string
@@ -192,11 +192,11 @@ namespace lift_0040E5C0 {
 // @field NewCharacterDialog +0x340 void* field_0x340
 
 
-extern void __thiscall ext_0040E2F0(void* self);
-extern uint8_t __thiscall ext_0040B860(void* self);
-extern uint8_t __thiscall ext_0040B010(void* self, const void* arg0, int arg1);
-extern uint8_t __thiscall ext_0040B880(void* self);
-extern void* ext_006639E0(void* out_str, const char* path);
+extern void __thiscall ext_0040E2F0(void* self); // CharacterDialog::vfunc_86
+extern uint8_t __thiscall ext_0040B860(void* self); // callChildSlot148NonZero
+extern uint8_t __thiscall ext_0040B010(void* self, const void* arg0, int arg1); // checkAssetFileExists
+extern uint8_t __thiscall ext_0040B880(void* self); // callChildSlot148NonZero
+extern void* ext_006639E0(void* out_str, const char* path); // getFileName
 
 extern uint32_t mem_00924FD4;
 extern uint32_t mem_00924FDC;
@@ -213,7 +213,7 @@ void __thiscall fn_0040E5C0(void* self) {
         void* field_2b4 = base + 0x2B4;
         if (ext_0040B010(self, field_2b4, 1) != 0 &&
             ext_0040B010(self, field_2b4, 0) == 0) {
-            const char* default_str = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D));
+            const char* default_str = "";
             auto assign_cstr = reinterpret_cast<AssignCStrFn>(static_cast<uintptr_t>(mem_00924FD4));
             assign_cstr(base + 0x2D0, default_str);
             assign_cstr(base + 0x2EC, default_str);

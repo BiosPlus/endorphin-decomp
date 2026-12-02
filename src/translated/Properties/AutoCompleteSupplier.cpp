@@ -3,7 +3,7 @@
 
 // [0x0041CC30]
 namespace lift_0041CC30 {
-extern uint32_t ext_00660280(void);
+extern uint32_t ext_00660280(void); // VectorBack
 extern uint32_t mem_00924FE4;
 
 // @name Properties::AutoCompleteSupplier::vfunc_2
@@ -28,7 +28,7 @@ uint32_t __thiscall fn_0041CC30(uint32_t self, uint32_t out_str) {
 
 // [0x0041CBF0]
 namespace lift_0041CBF0 {
-extern uint32_t ext_00660280();
+extern uint32_t ext_00660280(); // VectorBack
 extern uint32_t mem_00924FE4;
 extern uint8_t mem_00928B5D;
 
@@ -53,20 +53,20 @@ uint32_t __thiscall fn_0041CBF0(uint32_t /*this_ptr*/, uint32_t out_str) {
 // [0x0041E210]
 namespace lift_0041E210 {
 // Known callee 0x00660280: VectorBack (Returns the last element of the global vector at mem_00B59080..mem_00B59084, or 0 if empty; validates iterator range first.)
-extern void* ext_00660280(void);
+extern void* ext_00660280(void); // VectorBack
 // Known callee 0x00673830: sub_00673830 (115B, thiscall, 3 stack args)
-extern void ext_00673830(void* self, void* a, uint32_t b, uint32_t c);
+extern void ext_00673830(void* self, void* a, uint32_t b, uint32_t c); // Properties::AutoCompleteSupplier::AutoCompleteSupplier
 // Known callee 0x0041DA50: getFirstVectorElementOrZero (stdcall, 2 stack args)
-extern uintptr_t ext_0041DA50(uint32_t zero, void* out);
+extern uintptr_t ext_0041DA50(uint32_t zero, void* out); // getFirstVectorElementOrZero
 // Known callee 0x00660870: StringVector::erase (thiscall, 5 stack args; returns the updated checked iterator)
 extern void* ext_00660870(void* self, void* out_iter, void* first_container, uint8_t* first_ptr,
                               void* last_container, uint8_t* last_ptr);
 // Known callee 0x0041E0D0: std::vector<32-byte element>::push_back_slow_or_fill (thiscall, 1 stack arg)
-extern void ext_0041E0D0(void* self, const uint8_t* item);
+extern void ext_0041E0D0(void* self, const uint8_t* item); // std::vector<32-byte element>::push_back_slow_or_fill
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; frees a buffer)
-extern void ext_006A5C5C(void* ptr);
+extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // Known callee 0x006737B0: ExprParser::DeclarationsParser::~DeclarationsParser (base body) (thiscall dtor body)
-extern void ext_006737B0(void* self);
+extern void ext_006737B0(void* self); // ExprParser::DeclarationsParser::~DeclarationsParser (base body)
 
 // MSVCP80 / MSVCR80 import slots (IAT entries; the slot value is the function pointer).
 extern void* mem_00924FE4;  // std::basic_string<char>::basic_string(const char*)

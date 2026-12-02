@@ -1,12 +1,13 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertiesCtrl.cpp
 #include "lift_compat.h"
+#include "GWCPropertiesCtrl.h"
 
 // [0x006A7A60] GWCPropertiesCtrl::vfunc_22 (37 bytes)
 namespace lift_006A7A60 {
 // Known callee 0x006A5CE0: thunk_MFC80_ord_5200 (IAT jump thunk forwarding to MFC80!ord_5200.)
-extern void ext_006A5CE0(void* self);
+extern void ext_006A5CE0(void* self); // thunk_MFC80_ord_5200
 // Known callee 0x006A5EA2: thunk_MFC80_ord_4115 (IAT jump thunk forwarding to MFC80!ord_4115.)
-extern void ext_006A5EA2(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void ext_006A5EA2(void* self, uint32_t a, uint32_t b, uint32_t c); // thunk_MFC80_ord_4115
 
 // @name GWCPropertiesCtrl::vfunc_22
 // @class GWCPropertiesCtrl
@@ -16,7 +17,7 @@ void fn_006A7A60(void* self) {
     ext_006A5CE0(self);
     ext_006A5EA2(self, 0u, 0x02000000u, 0u);
 
-    void* vtbl = lift_field<void*>(self, 0x00);
+    void* vtbl = lift_field<void*>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_vptr);
     auto target = reinterpret_cast<void(__thiscall*)(void*)>(
         lift_field<void*>(vtbl, 0x174));
     target(self);
@@ -91,8 +92,8 @@ namespace lift_006AC160 {
 // @field GWCPropertiesCtrl +0x54 uint32_t field_0x54
 // @field GWCPropertiesCtrl +0x100 int32_t field_0x100
 
-extern void __thiscall ext_006A8980(void* self);
-extern void __thiscall ext_006AA920(void* self, uint32_t* pArg1);
+extern void __thiscall ext_006A8980(void* self); // releaseMember100
+extern void __thiscall ext_006AA920(void* self, uint32_t* pArg1); // updateNodeClientRect
 
 using InvalidateRect_t = int32_t(__stdcall*)(void* hWnd, const void* lpRect, int32_t bErase);
 extern InvalidateRect_t mem_00925688;
@@ -112,7 +113,7 @@ void __thiscall fn_006AC160(void* self, uint32_t arg1, uint8_t arg2) {
         }
     }
 
-    void* hWnd = lift_field<void*>(self, 0x20);
+    void* hWnd = lift_field<void*>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_m_hWnd);
     mem_00925688(hWnd, nullptr, 1);
 }
 } // namespace lift_006AC160
@@ -120,16 +121,16 @@ void __thiscall fn_006AC160(void* self, uint32_t arg1, uint8_t arg2) {
 // [0x006AC020] GWCPropertiesCtrl::vfunc_66 (305 bytes)
 namespace lift_006AC020 {
 // Known callee 0x006AD120: get_field_0x20 (Returns the 32-bit field at offset 0x20, or 0 if self is null.)
-extern uint32_t ext_006AD120(uint32_t self);
+extern uint32_t ext_006AD120(uint32_t self); // get_field_0x20
 // Known callee 0x006AD110: sub_006AD110_getField24 (Returns the 32-bit value at offset +0x24 if the pointer is non-null, otherwise 0.)
-extern uint32_t ext_006AD110(uint32_t self);
+extern uint32_t ext_006AD110(uint32_t self); // getField24OrZero
 // Known callee 0x006ABF70: RectOwner::setOwnerAndRefresh (Swaps the owner object at +0x54 (releasing the old one via sub_006ACF90 and re-acquiring the new one), refreshes its client-rect bookkeeping, then invalidates the window at +0x20 if present.)
-extern void ext_006ABF70(void* self, uint32_t arg);
+extern void ext_006ABF70(void* self, uint32_t arg); // RectOwner::setOwnerAndRefresh
 // Known callee 0x006A60D0: thunk_MFC80_ord_5833 (IAT jump thunk forwarding to MFC80!ord_5833.)
-extern void ext_006A60D0(uint32_t self);
-extern uint8_t ext_006AD0D0(uint32_t self);
+extern void ext_006A60D0(uint32_t self); // thunk_MFC80_ord_5833
+extern uint8_t ext_006AD0D0(uint32_t self); // getByteField41
 // Known callee 0x006A5DA0: thunk_MFC80_ord_5214 (IAT jump thunk forwarding to MFC80!ord_5214.)
-extern int32_t ext_006A5DA0(void* self, void* arg);
+extern int32_t ext_006A5DA0(void* self, void* arg); // thunk_MFC80_ord_5214
 extern int mem_00925694;
 extern int mem_009256E4;
 extern int mem_00B5D1F4;
@@ -207,13 +208,13 @@ int fn_006AC020(void* self, void* msg) {
 
 // [0x006AACE0]
 namespace lift_006AACE0 {
-extern uint8_t __thiscall ext_006AD090(void* self);
-extern uint32_t __thiscall ext_006ACFB0(void* self);
-extern void* __thiscall ext_006A89B0(void* self, uint32_t targetId);
-extern void __thiscall ext_006A6790(void* self, int32_t nNewSize, int32_t nGrowBy);
-extern void __thiscall ext_006A8980(void* self);
-extern void __thiscall ext_006AA2E0(void* self);
-extern void ext_006A60EE(void);
+extern uint8_t __thiscall ext_006AD090(void* self); // ReadF8ObjectByte12C
+extern uint32_t __thiscall ext_006ACFB0(void* self); // getIntField10
+extern void* __thiscall ext_006A89B0(void* self, uint32_t targetId); // findItemByIdInArray
+extern void __thiscall ext_006A6790(void* self, int32_t nNewSize, int32_t nGrowBy); // thunk_MFC80_ord_6005
+extern void __thiscall ext_006A8980(void* self); // releaseMember100
+extern void __thiscall ext_006AA2E0(void* self); // TreeListView::updateScrollBarAndSelection
+extern void ext_006A60EE(void); // thunk_MFC80_ord_1185
 
 extern int (__stdcall *mem_0092557C)(void* hWnd, int nBar, int nPos, int bRedraw);
 extern int (__stdcall *mem_00925688)(void* hWnd, const void* lpRect, int bErase);
@@ -300,7 +301,7 @@ void __thiscall fn_006AACE0(void* self) {
         ext_006AA2E0(self);
     }
 
-    mem_00925688(lift_field<void*>(self, 0x20), nullptr, 1);
+    mem_00925688(lift_field<void*>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_m_hWnd), nullptr, 1);
 
     using VFunc82 = void (__thiscall *)(void*);
     void** self_vtbl = *static_cast<void***>(self);
@@ -310,27 +311,27 @@ void __thiscall fn_006AACE0(void* self) {
 
 // [0x006AAE10]
 namespace lift_006AAE10 {
-extern void* __cdecl ext_006AEC60(void);
-extern int __thiscall ext_006A63BE(void* self, void* runtimeClass);
-extern void* __cdecl ext_006B2AB0(void);
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_006B2AF0(void* self, const void* src);
-extern void* __thiscall ext_006AD2E0(void* self, void* src);
-extern void __thiscall ext_006A6796(void* self, int32_t index, void* elem);
-extern void* __thiscall ext_006AD100(void* self);
-extern void* __thiscall ext_006AD010(void* self, void* outStr);
-extern void __thiscall ext_00872784(void* self, int32_t index, int32_t count);
-extern void __thiscall ext_006A67E4(void* self, int32_t index, void* elem, int32_t count);
-extern uint8_t __thiscall ext_006AD090(void* self);
-extern void* __thiscall ext_006ACFD0(void* self);
-extern void* __thiscall ext_006AD190(void* self);
-extern void __cdecl ext_006A60EE(void);
-extern void __thiscall ext_006AD0E0(void* self, int32_t value);
-extern void __thiscall ext_006AD0F0(void* self, uint32_t value);
-extern void __thiscall ext_006AD070(void* self, uint32_t value);
-extern void __thiscall ext_006AD080(void* self, int32_t value);
-extern void __thiscall ext_006A8980(void* self);
-extern void __thiscall ext_006AA2E0(void* self);
+extern void* __cdecl ext_006AEC60(void); // GWCCategoryItem::vfunc_0
+extern int __thiscall ext_006A63BE(void* self, void* runtimeClass); // thunk_MFC80_ord_3952
+extern void* __cdecl ext_006B2AB0(void); // GWCHotLinkItem::vfunc_0
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_006B2AF0(void* self, const void* src); // CopyCtor_006B2AF0
+extern void* __thiscall ext_006AD2E0(void* self, void* src); // copyConstructWithRefs
+extern void __thiscall ext_006A6796(void* self, int32_t index, void* elem); // thunk_MFC80_ord_5714
+extern void* __thiscall ext_006AD100(void* self); // getIntField28
+extern void* __thiscall ext_006AD010(void* self, void* outStr); // getDeviceContext
+extern void __thiscall ext_00872784(void* self, int32_t index, int32_t count); // thunk_MFC80_ord_5444
+extern void __thiscall ext_006A67E4(void* self, int32_t index, void* elem, int32_t count); // thunk_MFC80_ord_3863
+extern uint8_t __thiscall ext_006AD090(void* self); // ReadF8ObjectByte12C
+extern void* __thiscall ext_006ACFD0(void* self); // getField0x1COrZero
+extern void* __thiscall ext_006AD190(void* self); // SymbolContainer::vfunc_11
+extern void __cdecl ext_006A60EE(void); // thunk_MFC80_ord_1185
+extern void __thiscall ext_006AD0E0(void* self, int32_t value); // setField28IfNonNull
+extern void __thiscall ext_006AD0F0(void* self, uint32_t value); // setField2C
+extern void __thiscall ext_006AD070(void* self, uint32_t value); // setDwordField20IfNonNull
+extern void __thiscall ext_006AD080(void* self, int32_t value); // setField24IfNonNull
+extern void __thiscall ext_006A8980(void* self); // releaseMember100
+extern void __thiscall ext_006AA2E0(void* self); // TreeListView::updateScrollBarAndSelection
 
 extern uint32_t mem_00924300;
 extern uint32_t mem_00924C90;

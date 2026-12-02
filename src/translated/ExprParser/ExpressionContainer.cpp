@@ -13,7 +13,7 @@ namespace lift_0069A1F0 {
 uint32_t* __thiscall ext_0057CCE0(void* self, uint32_t key);
 void* __cdecl ext_006721F0(void* out, void* elem);
 void __cdecl ext_00671F30(void* out);
-extern void (__cdecl* mem_00925134)();
+extern void (__cdecl* mem_00925134)(); // "P{b"
 
 void* __thiscall fn_0069A1F0(void* self, void* out, uint32_t key) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -54,13 +54,13 @@ extern int mem_00A2E2F8;
 extern int mem_00AA3D80;
 
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference);
+extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x0069A590: sub_0069A590 (366B)
-extern void __thiscall ext_0069A590(void* self, void* other);
+extern void __thiscall ext_0069A590(void* self, void* other); // RecordVector44::assignFrom
 // Known callee 0x00490C80: sub_00490C80 (317B)
-extern void __thiscall ext_00490C80(void* self, void* other);
+extern void __thiscall ext_00490C80(void* self, void* other); // assignRange8_00490C80
 // Known callee 0x00491150: sub_00491150 (82B)
-extern void __thiscall ext_00491150(void* self, void* other);
+extern void __thiscall ext_00491150(void* self, void* other); // ExprParser::ExpressionContainer::assignFields_00491150
 
 // Lifted from ExprParser::ExpressionContainer::vfunc_10 (0x0069B070), 0x78 bytes, __thiscall with one stack arg.
 void __thiscall fn_0069B070(void* self, void* arg) {
@@ -260,11 +260,11 @@ extern uint32_t mem_00AA23DC;
 extern uint32_t mem_00AA2404;
 extern uint32_t mem_00AA23D0;
 extern const char* (__thiscall* mem_00924FF0)(void* self);
-extern void (__cdecl* mem_00925134)();
+extern void (__cdecl* mem_00925134)(); // "P{b"
 extern int mem_00924FDC;
 extern int mem_00924FF4;
 extern int mem_00924FC0;
-extern int mem_009251E4;
+extern int mem_009251E4; // "B|b"
 extern int mem_00AA2400;
 extern int mem_00924FE8;
 extern int mem_00B599BC;

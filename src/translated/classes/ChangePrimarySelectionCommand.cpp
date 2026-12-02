@@ -15,9 +15,9 @@ namespace lift_004B0130 {
 // @field ChangePrimarySelectionCommand +0x3C uint32_t field_0x3C
 // @field ChangePrimarySelectionCommand +0x40 uint32_t field_0x40
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
-extern void ext_00665810(void* self);
+extern void ext_00665810(void* self); // Command::initVtable
 
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x30 void* field_0x30
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x34 uint32_t field_0x34
@@ -53,14 +53,14 @@ void* fn_004B0130(void* self, uint8_t flags) {
 
 // [0x004B00E0] ChangePrimarySelectionCommand::vfunc_3 (34 bytes)
 namespace lift_004B00E0 {
-extern const std::string mem_0092AB40;
+extern const std::string mem_0092AB40; // "Select"
 
 // @name ChangePrimarySelectionCommand::vfunc_3
 // @class ChangePrimarySelectionCommand
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field ChangePrimarySelectionCommand +0x0 void** vptr
 // Static std::string object at VA 0x00B44944 (copy source).
-extern const std::string mem_0092AB40;
+extern const std::string mem_0092AB40; // "Select"
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 

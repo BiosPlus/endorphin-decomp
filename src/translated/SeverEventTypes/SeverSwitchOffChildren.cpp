@@ -3,14 +3,14 @@
 
 // [0x004C7CD0] SeverEventTypes::SeverSwitchOffChildren::vfunc_0 (575 bytes)
 namespace lift_004C7CD0 {
-extern void __thiscall ext_005E12F0(void* self);
-extern int32_t ext_00594000(void);
-extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
-extern void __thiscall ext_005EED30(void* self, void* out);
-extern void __cdecl ext_006A5C5C(void* p);
+extern void __thiscall ext_005E12F0(void* self); // forwardToChildSlot7
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
+extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // forwardVirtual0x30IfNonNull
+extern void __thiscall ext_005EED30(void* self, void* out); // collectPostOrder_005EED30
+extern void __cdecl ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // IAT slot for MSVCR80!_invalid_parameter_noinfo; only reached on failed bounds asserts.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 struct SeverSwitchOffChildrenBuf {
     uint32_t hdr;

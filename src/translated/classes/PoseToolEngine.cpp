@@ -4,9 +4,9 @@
 // [0x004A6280]
 namespace lift_004A6280 {
 // Known callee 0x00472350: Object::ReleaseAndStopTimer (thiscall, ECX=self, no stack args).
-extern void ext_00472350(void* self);
+extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
 // Known callee 0x004A6180: Unknown::processEntryRangeAndReset_004A6180 (thiscall, ECX=self, no stack args).
-extern void ext_004A6180(void* self);
+extern void ext_004A6180(void* self); // processEntryRangeAndReset_004A6180
 extern int mem_00AD89B4;
 
 // Load the function pointer stored in the vtable of `obj` at byte offset `off`.

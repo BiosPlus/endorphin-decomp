@@ -21,7 +21,7 @@ uint32_t __thiscall fn_005321E0(void* self, void* other) {
 // [0x0053A6C0] HasConstantTMPtr::vfunc_3
 namespace lift_0053A6C0 {
 // Known callee 0x0067DAD0: sub_0067DAD0 (59B), called with ecx=this->field_0x04, arg=out matrix.
-extern void ext_0067DAD0(void* obj, float* out);
+extern void ext_0067DAD0(void* obj, float* out); // extractMat3FromMat4
 
 // @name HasConstantTMPtr::vfunc_3
 // @class HasConstantTMPtr
@@ -58,7 +58,7 @@ float* fn_0053A6A0(void* self, float* out) {
 
 // [0x005321B0]
 namespace lift_005321B0 {
-extern void (__stdcall *mem_009253D0)(float, float, float);
+extern void (__stdcall *mem_009253D0)(float, float, float); // 9.04122e-39f
 
 // @name HasConstantTMPtr::vfunc_13
 // @class HasConstantTMPtr

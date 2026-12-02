@@ -2,7 +2,7 @@
 #include "lift_compat.h"
 
 // External callee (OglRenderer::vfunc_118): returns pointer to a float[3] scale vector.
-extern "C" const float* ext_005B11F0(const void* self);
+extern "C" const float* ext_005B11F0(const void* self); // OglRenderer::vfunc_118
 // GL entry points, reached through their import-address-table slots.
 extern "C" void (*mem_00925418)(GLenum);                     // glEnable
 extern "C" void (*mem_00925414)(void);                       // glPushMatrix

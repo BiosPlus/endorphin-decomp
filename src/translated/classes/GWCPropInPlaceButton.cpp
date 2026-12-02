@@ -1,12 +1,13 @@
 // Translated C++20 unit: src/translated/classes/GWCPropInPlaceButton.cpp
 #include "lift_compat.h"
+#include "GWCPropInPlaceButton.h"
 
 // [0x006B5D60] GWCPropInPlaceButton::vfunc_66 (311 bytes)
 namespace lift_006B5D60 {
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk; HWND -> CWnd* lookup, FromHandle-style)
-extern void* ext_006A5E00(void* hwnd);
+extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
 // Known callee 0x006A5DA0: thunk_MFC80_ord_5214 (IAT jump thunk; MSG* -> BOOL base-class message handler)
-extern int ext_006A5DA0(void* msg);
+extern int ext_006A5DA0(void* msg); // thunk_MFC80_ord_5214
 extern uintptr_t mem_009255A0; // USER32!PeekMessageA
 extern uintptr_t mem_00925650; // USER32!GetParent
 
@@ -65,7 +66,7 @@ static int key_down_with_dd(void* self, void* msg) {
     }
 
     // Virtual call at vtable+0x13c with self as the only argument.
-    void* vtable = lift_field<void*>(self, 0);
+    void* vtable = lift_field<void*>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_vtable);
     auto vslot = lift_field<void (*)(void*)>(vtable, 0x13c);
     vslot(self);
 
@@ -130,13 +131,13 @@ int fn_006B5D60(void* self, void* msg) {
 
 // [0x006B5EA0] GWCPropInPlaceButton::vfunc_0_off_54 (387 bytes)
 namespace lift_006B5EA0 {
-extern void ext_006AD0C0(void* self, int flag);
-extern void* ext_006B4FA0(void* self, void* arg1);
-extern void* ext_006AD1C0(void* self);
-extern void* ext_006B4440(void* self);
-extern void* ext_006A5E00(void* hwnd);
-extern uintptr_t ext_006AD940(void* self);
-extern void ext_006A60D0(void* self);
+extern void ext_006AD0C0(void* self, int flag); // setByteFieldAt0x41
+extern void* ext_006B4FA0(void* self, void* arg1); // GWCPropInPlaceButton::getDeviceContext
+extern void* ext_006AD1C0(void* self); // SelectionBuffer::vfunc_21
+extern void* ext_006B4440(void* self); // getIntField44
+extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
+extern uintptr_t ext_006AD940(void* self); // getIntField2C
+extern void ext_006A60D0(void* self); // thunk_MFC80_ord_5833
 
 extern uint8_t mem_00B5D250;
 extern uint32_t mem_00B5D200;

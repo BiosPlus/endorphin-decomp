@@ -11,19 +11,19 @@ extern "C" int mem_00B5F050;
 extern "C" int32_t mem_00B5D448;
 extern "C" int32_t mem_00B5D458;
 extern "C" int mem_00B5D450;
-extern "C" void __fastcall ext_006C1670(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_006C1670(void* self); // Node::~Node_006C1670
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name getGlobal_00B5F1F8
 // @summary Returns global int32 value from mem_00B5F1F8.
 extern "C" int32_t __cdecl fn_006C03C0(void) {
     return mem_00B5F1F8;
 }
-extern "C" void __fastcall ext_006C1DD0(void* self);
-extern "C" void __fastcall ext_006D80A0(void* self);
-extern "C" void ext_006E7460(void);
-extern "C" void __fastcall ext_006CA250(void* self);
+extern "C" void __fastcall ext_006C1DD0(void* self); // dtor_006C1DD0
+extern "C" void __fastcall ext_006D80A0(void* self); // noop
+extern "C" void ext_006E7460(void); // getField_0x0
+extern "C" void __fastcall ext_006CA250(void* self); // destroy_006CA250
 
 // [0x006C03D0] sub_006C03D0 (6 bytes)
 // @name getGlobal_00B5F208
@@ -1508,7 +1508,7 @@ namespace lift_006CA0C0 {
 // Global running total (VA 0x00B5D768), advanced by each allocation size.
 extern int32_t mem_00B5D768;
 // Import slot for MSVCR80!calloc (VA 0x0092522C).
-extern void* (*mem_0092522C)(size_t count, size_t size);
+extern void* (*mem_0092522C)(size_t count, size_t size); // "\n}b"
 
 // @name AllocZeroedAndAdvanceTotal
 // @summary Adds n to the global running total at mem_00B5D768, then returns calloc(n, 1).

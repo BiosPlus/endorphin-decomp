@@ -3,16 +3,16 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" void __fastcall ext_0045E4A0(void* self);
-extern "C" void __fastcall ext_0045DD20(void* self);
-extern "C" int mem_00938378;
+extern "C" void __fastcall ext_0045E4A0(void* self); // CBase::forwardToMfcOrd6090
+extern "C" void __fastcall ext_0045DD20(void* self); // FormatToSub254
+extern "C" int mem_00938378; // "~^j"
 extern "C" int mem_00938684;
 extern "C" int mem_00938918;
 extern "C" int mem_00938B58;
 extern "C" int mem_00938B9C;
-extern "C" void __fastcall ext_006AEB40(void* self);
+extern "C" void __fastcall ext_006AEB40(void* self); // ReleaseEntriesAndReset
 
-extern "C" void __fastcall ext_006AEB40(void* self);
+extern "C" void __fastcall ext_006AEB40(void* self); // ReleaseEntriesAndReset
 // @name VirtualSlot1Thunk
 // @summary Virtual dispatch thunk: loads the object's vtable and tail-calls slot 1 (offset +0x4) with the same this pointer.
 // @field VTable +0x04 void* slot1
@@ -24,19 +24,19 @@ void fn_0046A470(void* self) {
     SlotFn target = reinterpret_cast<SlotFn>(vtable[1]);
     target(self);
 }
-extern "C" void __fastcall ext_00462B10(void* self);
+extern "C" void __fastcall ext_00462B10(void* self); // runWithScopedDialog
 extern "C" int mem_00938D48;
 extern "C" int mem_00939338;
-extern "C" int mem_00939948;
+extern "C" int mem_00939948; // ".cj"
 extern "C" int mem_009399F0;
 extern "C" int mem_00939BA8;
 extern "C" int32_t mem_00AD6C80;
-extern "C" void __fastcall ext_00468B50(void* self);
-extern "C" void __fastcall ext_00468B30(void* self);
+extern "C" void __fastcall ext_00468B50(void* self); // AVIIO::vfunc_tailDispatch_00468B50
+extern "C" void __fastcall ext_00468B30(void* self); // dispatchStringsAndResetAviIo
 extern "C" int mem_00939D3C;
-extern "C" void __fastcall ext_006A6AF6(void* self);
+extern "C" void __fastcall ext_006A6AF6(void* self); // thunk_MFC80_ord_612
 
-extern "C" void __fastcall ext_006A6AF6(void* self);
+extern "C" void __fastcall ext_006A6AF6(void* self); // thunk_MFC80_ord_612
 // @name VirtualSlot2Thunk
 // @summary Virtual dispatch thunk: loads the object's vtable and tail-calls slot 2 (offset +0x8) with the same this pointer.
 // @field VTable +0x08 void* slot2
@@ -49,26 +49,26 @@ void fn_0046A480(void* self) {
     target(self);
 }
 extern "C" int mem_00939DDC;
-extern "C" void __fastcall ext_006A5F56(void* self);
+extern "C" void __fastcall ext_006A5F56(void* self); // thunk_MFC80_ord_630
 
-extern "C" void __fastcall ext_006A5F56(void* self);
+extern "C" void __fastcall ext_006A5F56(void* self); // thunk_MFC80_ord_630
 // @name forwardMember_0xB4
 // @summary Member forwarding thunk: loads subobject pointer at +0xB4 and tail-calls sub_0045E4A0.
 extern "C" void __fastcall fn_00460470(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xB4);
     ext_0045E4A0(delegate_obj);
 }
-extern "C" int mem_00939F5C;
-extern "C" void __fastcall ext_0065C650(void* self);
+extern "C" int mem_00939F5C; // ">kj"
+extern "C" void __fastcall ext_0065C650(void* self); // CriticalSectionLock::leave
 extern "C" int32_t mem_00AD7CD8;
-extern "C" void __fastcall ext_004AEC70(void* self);
-extern "C" void __fastcall ext_004AEC80(void* self);
-extern "C" void __fastcall ext_004AEC90(void* self);
+extern "C" void __fastcall ext_004AEC70(void* self); // forwardMember_0x8
+extern "C" void __fastcall ext_004AEC80(void* self); // forwardMember_0x8
+extern "C" void __fastcall ext_004AEC90(void* self); // getOffset08Plus30
 extern "C" uintptr_t mem_00924FDC;
-extern "C" void __fastcall ext_0046C120(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_0046C120(void* self); // Obj::~Obj (destructor; class inferred from the 0x0046C560 constructor, which installs the same vtables)
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name forwardMember_0xB4
 // @summary Member forwarding thunk: loads subobject pointer at +0xB4 and tail-calls sub_0045DD20.
 extern "C" void __fastcall fn_00460480(void* self) {
@@ -312,7 +312,7 @@ namespace lift_00465B00 {
 
 
 extern uint32_t mem_00ACDB40;
-extern void ext_00434A00(void);
+extern void ext_00434A00(void); // SubObjectStateDispatch
 
 extern void fn_00465B00(void) {
     (void)mem_00ACDB40;
@@ -327,7 +327,7 @@ namespace lift_00465B10 {
 
 
 extern uint32_t mem_00ACDB40;
-extern void ext_00434930(void);
+extern void ext_00434930(void); // updateNodeMatcherAndSubobject
 
 extern void fn_00465B10(void) {
     (void)mem_00ACDB40;
@@ -560,7 +560,7 @@ void fn_0046FE30(void* self, uint8_t value) {
 // [0x00468710] sub_00468710 (17 bytes)
 namespace lift_00468710 {
 // Known callee 0x0046FE10: sub_0046FE10 (Auto-lifted identical-shape clone of 0x00535610 (ExportDialog::vfunc_0).)
-extern void ext_0046FE10(void* self, uint8_t value);
+extern void ext_0046FE10(void* self, uint8_t value); // OglRenderer::vfunc_0
 
 // @name descriptiveName_00468710 (forwardToChildIfEnabled)
 // @summary If the byte flag at +0x10 is set, forward the call and value to the object pointer stored at +0x14; otherwise return.
@@ -578,7 +578,7 @@ void fn_00468710(void* self, uint8_t value) {
 // [0x00468730] sub_00468730 (17 bytes)
 namespace lift_00468730 {
 // Known callee 0x0046FE30: sub_0046FE30 (Auto-lifted identical-shape clone of 0x00535610 (ExportDialog::vfunc_0).)
-extern void __thiscall ext_0046FE30(void* self, uint8_t value);
+extern void __thiscall ext_0046FE30(void* self, uint8_t value); // OglRenderer::vfunc_0
 
 // @name VirtualSlot1Thunk
 // @summary If the flag byte at +0x10 is set, forward (value) to the object at +0x14; otherwise do nothing.
@@ -598,7 +598,7 @@ void __thiscall fn_00468730(void* self, uint8_t value) {
 // [0x00465EF0] sub_00465EF0 (24 bytes)
 namespace lift_00465EF0 {
 // Known callee 0x00433290: Unknown::forwardToChildAt154 (Forwards the call to the child object at +0x154 via sub_0044E160; does nothing when the child is null.)
-extern void ext_00433290(void* self, DWORD stackArg);
+extern void ext_00433290(void* self, DWORD stackArg); // forwardToChildAt154
 // Global holding a pointer to the object whose +0x20 flag gates the forward.
 extern void* mem_00ACDB40;
 
@@ -747,7 +747,7 @@ void fn_00469C90(uint32_t* dst, uint32_t* end, const uint32_t* src) {
 // [0x00465ED0] sub_00465ED0 (31 bytes)
 namespace lift_00465ED0 {
 // Known callee 0x00433FF0: sub_00433FF0 (Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).)
-extern void ext_00433FF0(void* self);
+extern void ext_00433FF0(void* self); // CBase::forwardToMfcOrd6090
 extern uint32_t mem_00ACDB40;  // global object pointer (dword)
 extern uint8_t mem_00AD6C6C;   // global enable flag (byte)
 
@@ -789,7 +789,7 @@ void fn_0046FF50(void* self, uint32_t value) {
 // [0x00465E80] sub_00465E80 (22 bytes)
 namespace lift_00465E80 {
 // Known callee 0x00435B30: sub_00435B30 (Auto-lifted identical-shape clone of 0x00642600 (forwardEraseTailRange).)
-extern void ext_00435B30(void* self);
+extern void ext_00435B30(void* self); // forwardEraseTailRange
 // Global pointer at 0x00ACDB40; dereferenced when non-null.
 extern void* mem_00ACDB40;
 
@@ -894,7 +894,7 @@ void fn_0046FE90(void* self) {
 // [0x004694E0] sub_004694E0 (22 bytes)
 namespace lift_004694E0 {
 // Known callee 0x004B08A0: hasBitFlag (Checks whether the bit flag corresponding to the given index is set in the object's flags field at +0x10.)
-extern bool ext_004B08A0(void* self, uint32_t index);
+extern bool ext_004B08A0(void* self, uint32_t index); // hasBitFlag
 
 // @name hasBitFlagIfEnabled
 // @summary Returns false if the byte at +0x10 is zero or the child pointer at +0x1C is null; otherwise forwards the bit-flag query for index to the child via hasBitFlag.
@@ -934,7 +934,7 @@ std::intptr_t sendMessage0x1009FromField2E4(std::uint8_t* self) {
 // [0x00469180] sub_00469180 (23 bytes)
 namespace lift_00469180 {
 // Tail-forwards to 0x004B0820 (sub_004B0820) with a re-based self pointer.
-extern void ext_004B0820(void* self, DWORD arg);
+extern void ext_004B0820(void* self, DWORD arg); // SubObject
 
 // @name forwardToSubobject_00469180
 // @summary If byte at +0x10 is set, forward arg to 0x004B0820 using (this->+0x14->+0x34 + 8) as self; otherwise return.
@@ -957,7 +957,7 @@ namespace lift_004691A0 {
 // @name forwardToSubobject
 // @summary Auto-lifted identical-shape clone of 0x00469180 (Unknown::forwardToSubobject_00469180).
 // Tail-forwards to 0x004B0820 (sub_004B0820) with a re-based self pointer.
-extern void ext_004B01C0(void* self, DWORD arg);
+extern void ext_004B01C0(void* self, DWORD arg); // SubObject
 
 // @field Unknown +0x10 uint8_t field_0x10
 // @field Unknown +0x14 void* field_0x14
@@ -975,7 +975,7 @@ void fn_004691A0(void* self, DWORD arg) {
 
 // [0x00465940]
 namespace lift_00465940 {
-extern void __thiscall ext_00434190(void* self);
+extern void __thiscall ext_00434190(void* self); // MainFrame::updateLayoutForMode
 extern void* mem_00ACDB40;
 
 // @name refreshMainFrameLayout

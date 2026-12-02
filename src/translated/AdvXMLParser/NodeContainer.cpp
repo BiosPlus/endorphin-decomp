@@ -3,7 +3,7 @@
 
 // [0x00640EE0] AdvXMLParser::NodeContainer::vfunc_5 (104 bytes)
 namespace lift_00640EE0 {
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name AdvXMLParser::NodeContainer::vfunc_5
 // @class AdvXMLParser::NodeContainer

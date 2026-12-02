@@ -1,10 +1,11 @@
 // Translated C++20 unit: src/translated/NMData/RigNode.cpp
 #include "lift_compat.h"
+#include "NMData_RigNode.h"
 #include <new>
 #include <string>
 
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_005ABA70(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_005ABA70(void* self, void* owner); // AnimatableTransformDerived::AnimatableTransformDerived
 
 // [0x005ABB70] NMData::RigNode::vfunc_17_off_C (99 bytes)
 // @name NMData::RigNode::vfunc_17_off_C
@@ -22,11 +23,11 @@ void* fn_005ABB70(void* self) {
 // [0x005AA900] NMData::RigNode::vfunc_14 (210 bytes)
 namespace lift_005AA900 {
 // Known callee 0x0058F6B0: NMData::AxisDefineSensorData::vfunc_14 (Returns arg1; if arg2 == 0x199 calls sub_00661650 on arg1, otherwise calls AnimatableTransform::vfunc_13 on self with (arg1, arg2).)
-extern void* __thiscall ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
+extern void* __thiscall ext_0058F6B0(void* self, void* arg1, uint32_t arg2); // NMData::AxisDefineSensorData::vfunc_14
 // sub_00661680 (38B): thiscall on obj with (count, pointer) args.
-extern void __thiscall ext_00661680(void* self, uint32_t count, void* p);
+extern void __thiscall ext_00661680(void* self, uint32_t count, void* p); // call_DispatchSubcallByIndex
 // Known callee 0x0046F7D0: initAndReturnObject (Initializes an object via ext_00661620 and returns it.)
-extern void* ext_0046F7D0(void* obj);
+extern void* ext_0046F7D0(void* obj); // initAndReturnObject
 
 // @name NMData::RigNode::vfunc_14
 // @class NMData::RigNode
@@ -73,10 +74,10 @@ void* fn_005AA900(void* self, void* arg1, uint32_t arg2) {
 // [0x005ABC10] NMData::RigNode::vfunc_34 (200 bytes)
 namespace lift_005ABC10 {
 // Known callee 0x00493E40: forwardVtableSlot194 (Dereferences a pointer-to-pointer held in self, then tail-jumps to the)
-extern void ext_00493E40();
+extern void ext_00493E40(); // forwardVtableSlot194
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (Stores the argument at this+0x04; if it is non-null, writes this into argument+0x08.)
-extern void ext_00528B90();
-extern void ext_005B5780();
+extern void ext_00528B90(); // setPeerWithBackLink
+extern void ext_005B5780(); // ctor_005B5780
 extern void ext_006A6C87();
 extern int mem_00B42264;
 extern int mem_00B40640;
@@ -106,7 +107,7 @@ void* fn_005ABC10(void* self, void* frame_slot_0x24) {
     }
 
     // mov eax,[esi] ; mov edx,[eax+0xec] ; push 0xb42218 ; call edx   (vtable slot 59)
-    void** vtbl = lift_field<void**>(self, 0x00);
+    void** vtbl = lift_field<void**>(self, lifted_layout::NMData_RigNode_Fields::kOffset_vtable);
     using VSlot59 = void (*)(void* self, void* arg);
     reinterpret_cast<VSlot59>(lift_field<void*>(vtbl, 0xec))(self, &mem_00B42218);
 
@@ -146,19 +147,19 @@ void* fn_005ABC10(void* self, void* frame_slot_0x24) {
 // [0x005AAB90] NMData::RigNode::vfunc_21 (384 bytes)
 namespace lift_005AAB90 {
 // Known callee 0x004275E0: assignVirtualString (cdecl; copies the string returned by obj's vtable[2] into dst)
-extern void __cdecl ext_004275E0(void* dst, void* obj);
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x00427640: checkStringEqualsConst (cdecl; two stack args, obj at +0x18c and out-bool pointer)
-extern void __cdecl ext_00427640(void* obj, uint8_t* out);
+extern void __cdecl ext_00427640(void* obj, uint8_t* out); // checkStringEqualsConst
 // Callee 0x0058F630: NMData::CollisionModelDataBase::vfunc_21 (thiscall on the original this, one stack arg; result unused)
-extern void __thiscall ext_0058F630(void* self, void* arg);
+extern void __thiscall ext_0058F630(void* self, void* arg); // NMData::CollisionModelDataBase::vfunc_21
 // Known callee 0x005AAA00: FindStringInTable (thiscall on this; key pointer; returns table index or 0)
-extern int32_t __thiscall ext_005AAA00(void* self, const void* key);
+extern int32_t __thiscall ext_005AAA00(void* self, const void* key); // FindStringInTable
 // Known callee 0x0063EFE0: sub_0063EFE0 (thiscall on container; C-string name; returns item pointer or sentinel)
-extern void* __thiscall ext_0063EFE0(void* self, const char* name);
+extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x0063F530: sub_0063F530 (thiscall on container; key, 0, 1; returns a sentinel-or-value code)
-extern uint32_t __thiscall ext_0063F530(void* self, uintptr_t key, int a, int b);
+extern uint32_t __thiscall ext_0063F530(void* self, uintptr_t key, int a, int b); // findNamedEntryValue_0063F530
 // Known callee 0x0067EFD0: sub_0067EFD0 (cdecl; out slot and key; returns pointer to a float triple)
-extern const float* __cdecl ext_0067EFD0(void* out, uintptr_t key);
+extern const float* __cdecl ext_0067EFD0(void* out, uintptr_t key); // lookupVec3ByKey
 // MSVC std::string destructor, reached through the import slot at 0x00924FF4
 extern int mem_00924FF4;
 // Data cells holding C-string / key pointers
@@ -212,7 +213,7 @@ void __thiscall fn_005AAB90(void* self, void* arg) {
     ext_004275E0(base + 0x170, itemC);
 
     // Item D: its address is stored in a slot that the string check writes a bool into.
-    void* itemD = ext_0063EFE0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095EF48u)));
+    void* itemD = ext_0063EFE0(arg, "ignoreRigNodePostion");
     uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(itemD));
     ext_00427640(base + 0x18C, reinterpret_cast<uint8_t*>(&slot));
 
@@ -264,7 +265,7 @@ extern void* mem_00A9F6BC;
 extern void* mem_00A9F7F4;
 
 void* fn_005AA6C0(void* self, void* arg0) {
-    void** vtable = lift_field<void**>(self, 0x00);
+    void** vtable = lift_field<void**>(self, lifted_layout::NMData_RigNode_Fields::kOffset_vtable);
     auto vfunc_28 = reinterpret_cast<uint8_t (*)(void*)>(vtable[0x70 / 4]);
     void* edi = nullptr;
 

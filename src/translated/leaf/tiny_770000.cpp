@@ -2,12 +2,12 @@
 #include "lift_compat.h"
 #include <cstdint>
 
-extern "C" void __fastcall ext_00771C10(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
-extern "C" void ext_006B9D70(void);
-extern "C" void __fastcall ext_007720F0(void* self);
-extern "C" void __fastcall ext_00774B30(void* self);
-extern "C" void __fastcall ext_0077FA20(void* self);
+extern "C" void __fastcall ext_00771C10(void* self); // Export3DS::~Unknown_00771C10
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern "C" void ext_006B9D70(void); // FbxImporter::thunk_detachAndRelease
+extern "C" void __fastcall ext_007720F0(void* self); // resetAndDestroy_007720F0
+extern "C" void __fastcall ext_00774B30(void* self); // FbxExporter::~FbxExporter
+extern "C" void __fastcall ext_0077FA20(void* self); // storeGlobalPtr_0x0
 extern "C" int mem_00996D48;
 
 // [0x00771BF0] sub_00771BF0 (30 bytes)
@@ -131,9 +131,9 @@ namespace lift_0077F9E0 {
 extern uint8_t mem_00996D48[];
 
 uint32_t __thiscall sub_0077F9E0(uint32_t self, uint32_t arg1) {
-    *(uint32_t*)(self + 0x04) = 0;
-    *(uint32_t*)(self + 0x08) = arg1;
-    *(uint32_t*)(self + 0x00) = (uint32_t)(uintptr_t)mem_00996D48;
+    *(uint32_t*)((uintptr_t)self + 0x04) = 0;
+    *(uint32_t*)((uintptr_t)self + 0x08) = arg1;
+    *(uint32_t*)((uintptr_t)self + 0x00) = (uint32_t)(uintptr_t)mem_00996D48;
     return self;
 }
 } // namespace lift_0077F9E0

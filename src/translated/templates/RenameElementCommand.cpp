@@ -117,9 +117,9 @@ void __thiscall fn_00502170(void* self) {
 // [0x004BC900] PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand::vfunc_1 (55 bytes)
 namespace lift_004BC900 {
 // Known callee 0x004BBEB0: std::vector<std::string*>::find_and_erase_null (Finds an element in a vector of std::string*, nulls it out, erases it, and returns its index.)
-extern int32_t __thiscall ext_004BBEB0(void* self, uint32_t* elem_ptr);
+extern int32_t __thiscall ext_004BBEB0(void* self, uint32_t* elem_ptr); // std::vector<std::string*>::find_and_erase_null
 // Callee 0x004BC4B0 (253 bytes, not yet lifted): thiscall taking (string*, 0).
-extern void __thiscall ext_004BC4B0(void* self, void* arg, int32_t flag);
+extern void __thiscall ext_004BC4B0(void* self, void* arg, int32_t flag); // Container::findOrInsertString
 // IAT slot for MSVCP80 std::basic_string<char>::operator=(const basic_string&).
 extern void* (__thiscall* mem_00924FDC)(void* self, const void* rhs);
 
@@ -154,9 +154,9 @@ namespace lift_004BC940 {
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x14 void* target_string
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x18 void* field_0x18
 // Known callee 0x004BBEB0: std::vector<std::string*>::find_and_erase_null (Finds an element in a vector of std::string*, nulls it out, erases it, and returns its index.)
-extern int32_t __thiscall ext_004BBEB0(void* self, uint32_t* elem_ptr);
+extern int32_t __thiscall ext_004BBEB0(void* self, uint32_t* elem_ptr); // std::vector<std::string*>::find_and_erase_null
 // Callee 0x004BC4B0 (253 bytes, not yet lifted): thiscall taking (string*, 0).
-extern void __thiscall ext_004BC4B0(void* self, void* arg, int32_t flag);
+extern void __thiscall ext_004BC4B0(void* self, void* arg, int32_t flag); // Container::findOrInsertString
 // IAT slot for MSVCP80 std::basic_string<char>::operator=(const basic_string&).
 extern void* (__thiscall* mem_00924FDC)(void* self, const void* rhs);
 
@@ -182,7 +182,7 @@ void fn_004BC940(void* self) {
 // [0x004BA4C0] PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand::vfunc_3 (191 bytes)
 namespace lift_004BA4C0 {
 // Helper that formats two name fields of the command into a temporary string.
-extern void* ext_00435D00(void* out, const void* fmtA, void* fieldA, const void* fmtB, void* fieldB);
+extern void* ext_00435D00(void* out, const void* fmtA, void* fieldA, const void* fmtB, void* fieldB); // ostreamInsertCString
 // MSVCP80 import slots (IAT entries); the values are read at runtime, never called directly.
 extern int mem_00924E4C;  // basic_ostringstream ctor
 extern int mem_00924E94;  // operator<<(ostream&, const string&)

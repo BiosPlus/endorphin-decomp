@@ -1,17 +1,18 @@
 // Translated C++20 unit: src/translated/Primitives/Cylinder.cpp
 #include "lift_compat.h"
+#include "Primitives_Cylinder.h"
 #include <string>
 
 // [0x0053BA60] Primitives::Cylinder::vfunc_28 (308 bytes)
 namespace lift_0053BA60 {
 // Known callee 0x005B11D0: sub_005B11D0 (thiscall on the object at +0x20, one stack arg; returns float* into that object)
-extern float* ext_005B11D0(void* obj, int flag);
+extern float* ext_005B11D0(void* obj, int flag); // getElementPtr
 // Known callee 0x0063E01E: thunk_GLU32_gluQuadricOrientation (IAT jump thunk forwarding to GLU32!gluQuadricOrientation.)
-extern void ext_0063E01E(void* quad, GLenum orientation);
+extern void ext_0063E01E(void* quad, GLenum orientation); // thunk_GLU32_gluQuadricOrientation
 // Known callee 0x0063E024: thunk_GLU32_gluDisk (IAT jump thunk forwarding to GLU32!gluDisk.)
-extern void ext_0063E024(void* quad, GLdouble inner, GLdouble outer, GLint slices, GLint loops);
+extern void ext_0063E024(void* quad, GLdouble inner, GLdouble outer, GLint slices, GLint loops); // thunk_GLU32_gluDisk
 // Known callee 0x0063E02A: thunk_GLU32_gluCylinder (IAT jump thunk forwarding to GLU32!gluCylinder.)
-extern void ext_0063E02A(void* quad, GLdouble base, GLdouble top, GLdouble height, GLint slices, GLint stacks);
+extern void ext_0063E02A(void* quad, GLdouble base, GLdouble top, GLdouble height, GLint slices, GLint stacks); // thunk_GLU32_gluCylinder
 
 // IAT slots (OPENGL32 imports) and rdata constant used by this function.
 extern void (*mem_00925414)(void);                        // OPENGL32!glPushMatrix
@@ -32,7 +33,7 @@ void fn_0053BA60(void* self, uint32_t stack_arg) {
 
     void* const part = lift_field<void*>(self, 0x20);
     const uint8_t caps = lift_field<uint8_t>(self, 0x44);
-    void* const quad = lift_field<void*>(self, 0x48);
+    void* const quad = lift_field<void*>(self, lifted_layout::Primitives_Cylinder_Fields::kOffset_quadric);
     const GLint slices = static_cast<GLint>(lift_field<uint32_t>(self, 0x3c));
     const GLint stacks = static_cast<GLint>(lift_field<uint32_t>(self, 0x40));
 

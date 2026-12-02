@@ -42,7 +42,7 @@ namespace lift_00545AC0 {
 // @field ResizeTool +0x9C void* field_0x9C
 // @field ResizeTool +0xA4 float field_0xA4
 // Early-out predicate (returns nonzero to skip the body).
-extern uint8_t ext_005434C0(void* self);
+extern uint8_t ext_005434C0(void* self); // checkOrDispatchSlot8
 
 // OpenGL imports (IAT slots).
 extern void (*mem_00925414)();              // glPushMatrix
@@ -122,12 +122,12 @@ namespace lift_00545CC0 {
 // @field ResizeTool +0xCC float field_0xCC
 
 
-extern void __thiscall ext_00552860(void* self, int32_t index);
-extern void __thiscall ext_00694480(void* self, const float* mat);
+extern void __thiscall ext_00552860(void* self, int32_t index); // SetIndexInRange
+extern void __thiscall ext_00694480(void* self, const float* mat); // Vec4::transformByInverseMatrix
 
-extern double mem_00956A88;
-extern double mem_0092A270;
-extern float mem_00956A84;
+extern double mem_00956A88; // 0.7070000172
+extern double mem_0092A270; // 1
+extern float mem_00956A84; // 0.707f
 extern uint32_t mem_0092A278;
 
 static float compute_fallback_scale(void* view_ctx, const int32_t* local_pos, const float* plane, float* vec4_out) {
@@ -251,16 +251,16 @@ namespace lift_00546060 {
 // @field ResizeTool +0xCC float field_0xCC
 
 
-extern void __thiscall ext_00694480(void* self, const float* mat);
-extern void __thiscall ext_00545C40(void* self, float* out, int32_t index, float value);
-extern float __thiscall ext_00486850(const void* thisPtr, const void* other);
-extern void __thiscall ext_00545BE0(void* self, float* out, int32_t index, float value);
-extern void __thiscall ext_00549A10(void* self, const float* src);
+extern void __thiscall ext_00694480(void* self, const float* mat); // Vec4::transformByInverseMatrix
+extern void __thiscall ext_00545C40(void* self, float* out, int32_t index, float value); // ResizeTool::fillFloat4FromQuery
+extern float __thiscall ext_00486850(const void* thisPtr, const void* other); // Vec4::dot
+extern void __thiscall ext_00545BE0(void* self, float* out, int32_t index, float value); // ResizeTool::getAxisColor
+extern void __thiscall ext_00549A10(void* self, const float* src); // CopyFloat3FromPtrTo18_1C_20
 
-extern double mem_00956A88;
-extern double mem_0092A270;
-extern float mem_00956A84;
-extern double mem_009569F0;
+extern double mem_00956A88; // 0.7070000172
+extern double mem_0092A270; // 1
+extern float mem_00956A84; // 0.707f
+extern double mem_009569F0; // 1e-06
 extern uint32_t mem_0094CE80;
 
 int32_t __thiscall fn_00546060(void* self, void* arg1, int32_t* arg2, uint32_t arg3) {

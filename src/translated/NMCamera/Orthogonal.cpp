@@ -2,9 +2,9 @@
 #include "lift_compat.h"
 #include <string>
 
-extern "C" unsigned char __fastcall ext_00546520(void* self, void* edx_unused, void* arg);
-extern "C" unsigned char __fastcall ext_00551960(void* self, void* edx_unused, void* arg);
-extern "C" void ext_005480D0(uint32_t arg);
+extern "C" unsigned char __fastcall ext_00546520(void* self, void* edx_unused, void* arg); // equalsVec4
+extern "C" unsigned char __fastcall ext_00551960(void* self, void* edx_unused, void* arg); // vec3Equals
+extern "C" void ext_005480D0(uint32_t arg); // GetFloatViaIndirectOrInline
 
 // [0x00551AF0] NMCamera::Orthogonal::vfunc_8 (88 bytes)
 // @name NMCamera::Orthogonal::vfunc_8
@@ -60,9 +60,9 @@ void fn_00551A10(uint32_t arg) {
 
 // [0x00551CB0]
 namespace lift_00551CB0 {
-extern double ext_005480D0(void* self);
+extern double ext_005480D0(void* self); // GetFloatViaIndirectOrInline
 extern int32_t ext_006A6DE0(double val);
-extern double mem_00993828;
+extern double mem_00993828; // 0.5
 
 // @name NMCamera::Orthogonal::vfunc_19
 // @class NMCamera::Orthogonal
@@ -90,8 +90,8 @@ void __thiscall fn_00551CB0(void* self, const float* in_coords, int32_t* out_coo
 // [0x00551A80]
 namespace lift_00551A80 {
 double __thiscall ext_005480D0(void* self);
-extern double mem_00993828;
-extern void (__stdcall *mem_00925410)(double left, double right, double bottom, double top, double zNear, double zFar);
+extern double mem_00993828; // 0.5
+extern void (__stdcall *mem_00925410)(double left, double right, double bottom, double top, double zNear, double zFar); // 8.212307062e-307
 
 // @name NMCamera::Orthogonal::vfunc_4
 // @class NMCamera::Orthogonal
@@ -113,7 +113,7 @@ void __thiscall fn_00551A80(void* self) {
 // [0x00551C30] NMCamera::Orthogonal::vfunc_20 (125 bytes)
 namespace lift_00551C30 {
 // Known callee 0x005480D0: GetFloatViaIndirectOrInline (Returns float at this+0x1F4 of the object pointed to by this+0xA0 if non-null, else float at this+0x70.)
-extern float ext_005480D0(void* self);
+extern float ext_005480D0(void* self); // GetFloatViaIndirectOrInline
 extern const double mem_0092A270; // .rdata double 1.0
 extern const double mem_00993828; // .rdata double 0.5
 
@@ -150,7 +150,7 @@ void fn_00551C30(void* self, const int32_t* xy, const float* p, float* out) {
 // [0x00551B50] NMCamera::Orthogonal::vfunc_7 (182 bytes)
 namespace lift_00551B50 {
 // Known callee 0x00547AB0: Camera::vfunc_7 (If Camera+0xA0 is non-null, tail-dispatch vtable slot 9 on that object; otherwise return &Camera+0x08.)
-extern void* __thiscall ext_00547AB0(void* self);
+extern void* __thiscall ext_00547AB0(void* self); // Camera::vfunc_7
 
 // MSVCP80 import slots (IAT entries read through by pointer).
 extern uint32_t mem_00924FCC;
@@ -208,15 +208,15 @@ extern void* __thiscall fn_00551B50(void* self) {
 // [0x00551DE0] NMCamera::Orthogonal::vfunc_17 (323 bytes)
 namespace lift_00551DE0 {
 // Known callee 0x0047FFA0: Vector4Subtract_0047FFA0 (out[i] = a[i] - b[i], i in 0..3; returns out).
-extern float* ext_0047FFA0(const float* self, float* out, const float* b);
+extern float* ext_0047FFA0(const float* self, float* out, const float* b); // Vector4Subtract_0047FFA0
 // Known callee 0x00540D60: Vec3::normalize (normalizes in place if length is non-zero; returns this).
-extern float* ext_00540D60(float* self);
+extern float* ext_00540D60(float* self); // Vec3::normalize
 // Known callee 0x00547820: Vec3::cross (out = self x rhs, w = 0; returns out).
-extern float* ext_00547820(const float* self, float* out, const float* rhs);
+extern float* ext_00547820(const float* self, float* out, const float* rhs); // Vec3::cross
 // Known callee 0x006936A0: unnamed 21-byte helper, called as (self, v, s).
-extern void ext_006936A0(void* self, const float* v, float s);
+extern void ext_006936A0(void* self, const float* v, float s); // rotateVec3ByAxisAngleThunk_006936A0
 // Constant 0x00993838 (float 0.0f), compared against the vector length.
-extern float mem_00993838;
+extern float mem_00993838; // 0f
 
 // @name NMCamera::Orthogonal::vfunc_17
 // @class NMCamera::Orthogonal
@@ -287,9 +287,9 @@ namespace lift_00551DA0 {
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
 // Known callee 0x00548A20: Camera::vfunc_2
 // Callee 0x00640110: sub_00640110 (296B), thiscall(self, u32) -> u32
-extern uint32_t ext_00640110(void* self, uint32_t arg);
-extern void ext_00427550(void* self, const char* name);
-extern void ext_00548A20(void* self, void* arg);
+extern uint32_t ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
+extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void ext_00548A20(void* self, void* arg); // Camera::vfunc_2
 extern int mem_00A9FA6C;
 extern int mem_00924FF0;
 

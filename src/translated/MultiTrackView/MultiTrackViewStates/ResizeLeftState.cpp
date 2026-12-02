@@ -2,9 +2,9 @@
 #include "lift_compat.h"
 
 // Known callee 0x0043C900: sub_0043C900 (21B). Takes owner in ECX plus one stack argument.
-extern "C" void ext_0043C900(void* self, int arg);
+extern "C" void ext_0043C900(void* self, int arg); // SetCursorFromTable
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372).
-extern "C" void ext_006A5E00(int value);
+extern "C" void ext_006A5E00(int value); // thunk_MFC80_ord_2372
 // IAT slots: USER32!GetCursorPos, USER32!SetCapture.
 extern "C" int mem_00925718;
 extern "C" int mem_009256D8;
@@ -41,13 +41,13 @@ void fn_004436D0(void* self) {
 // [0x00444090] MultiTrackView::MultiTrackViewStates::ResizeLeftState::vfunc_4 (134 bytes)
 namespace lift_00444090 {
 // Callee 0x0041A920: sub_0041A920 (106B). thiscall: ecx = object scratch, one stack argument.
-extern void ext_0041A920(void* self, void* arg);
+extern void ext_0041A920(void* self, void* arg); // push_back_0041A920
 // Known callee 0x0041C880: StateManager::setStateByIndex (Switches the active object at +0x8 to the element at index in the vector at +0x4, calling vtable+0x8 on the old and vtable+0x4 on the new.)
-extern void ext_0041C880(void* self, uint32_t index);
+extern void ext_0041C880(void* self, uint32_t index); // StateManager::setStateByIndex
 // Callee 0x0043F520: sub_0043F520 (643B). thiscall on owner with (scratch pointer, 0).
-extern void ext_0043F520(void* self, void* out, uint32_t zero);
+extern void ext_0043F520(void* self, void* out, uint32_t zero); // collectAndDispatchDequeNodes_0043F520
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(uint32_t value);
+extern void ext_006A5C5C(uint32_t value); // thunk_MFC80_ord_764
 
 // @name MultiTrackView::MultiTrackViewStates::ResizeLeftState::vfunc_4
 // @class MultiTrackView::MultiTrackViewStates::ResizeLeftState
@@ -87,18 +87,18 @@ bool fn_00444090(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
 namespace lift_00444120 {
 // Known callee 0x0043CDD0: pixelToTime. __thiscall(this=owner, int32 x) -> double.
 // Caller pushes one stack argument; callee pops it.
-extern double ext_0043CDD0(void* self, int32_t x);
+extern double ext_0043CDD0(void* self, int32_t x); // pixelToTime
 // Known callee 0x00440870: sub_00440870. __thiscall(this=view, double t). Callee pops 8 bytes.
-extern void ext_00440870(void* self, double t);
+extern void ext_00440870(void* self, double t); // clampAndSetDouble
 // Known callee 0x00441020: GetStringLiteral_00440680 (returns the address of the read-only string "$aj").
 // __thiscall(this=view) -> const char*.
-extern const char* ext_00441020(void* self);
+extern const char* ext_00441020(void* self); // GetStringLiteral_00440680
 // Known callee 0x0041A920: sub_0041A920. __thiscall(this=local object, const void* src). Callee pops 4 bytes.
-extern void ext_0041A920(void* self, const void* src);
+extern void ext_0041A920(void* self, const void* src); // push_back_0041A920
 // Known callee 0x0043F520: sub_0043F520. __thiscall(this=owner, void* obj, int32_t flag). Callee pops 8 bytes.
-extern void ext_0043F520(void* self, void* obj, int32_t flag);
+extern void ext_0043F520(void* self, void* obj, int32_t flag); // collectAndDispatchDequeNodes_0043F520
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764). cdecl, one arg.
-extern void ext_006A5C5C(uintptr_t arg0);
+extern void ext_006A5C5C(uintptr_t arg0); // thunk_MFC80_ord_764
 // IAT slot for USER32!InvalidateRect.
 extern int mem_00925688;
 

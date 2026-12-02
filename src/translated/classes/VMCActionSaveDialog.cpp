@@ -3,22 +3,22 @@
 
 // [0x00468040] VMCActionSaveDialog::vfunc_90 (303 bytes)
 namespace lift_00468040 {
-extern void* ext_006A6B4A(void* self, int32_t id);
-extern void* ext_004481F0(void* self, uint32_t parent);
-extern void ext_006A5F92(void* self, uint32_t id, uint32_t parent);
-extern void ext_006A5F50(void* self, const char* text);
-extern void ext_00447FA0(void* self, void* text);
-extern void ext_006A6454(void* self, int32_t arg);
-extern void ext_006A5E72(void* self, int32_t cmd_show);
-extern void* ext_00594000();
-extern void ext_00598B10(void* self, void* progress);
-extern void ext_00447F20(void* self);
-extern void ext_006A6B44(void* self);
+extern void* ext_006A6B4A(void* self, int32_t id); // thunk_MFC80_ord_2657
+extern void* ext_004481F0(void* self, uint32_t parent); // UnknownDialog_ctor_004481F0
+extern void ext_006A5F92(void* self, uint32_t id, uint32_t parent); // thunk_MFC80_ord_1551
+extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
+extern void ext_00447FA0(void* self, void* text); // ProgressDialog::vfunc_3_off_74
+extern void ext_006A6454(void* self, int32_t arg); // thunk_MFC80_ord_1395
+extern void ext_006A5E72(void* self, int32_t cmd_show); // thunk_MFC80_ord_6090
+extern void* ext_00594000(); // getGlobal_00B40D08
+extern void ext_00598B10(void* self, void* progress); // KeyCreator::prepareAndCreateKeys_00598B10
+extern void ext_00447F20(void* self); // ctor (owner class not yet identified)
+extern void ext_006A6B44(void* self); // thunk_MFC80_ord_4465
 
 extern uint32_t mem_00925694;
 extern uint32_t mem_00ACDB40;
-extern const char mem_00939CF4[];
-extern const char mem_00939F64[];
+extern const char mem_00939CF4[]; // "Save Progress"
+extern const char mem_00939F64[]; // "Initialising animation export..."
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
 extern uint32_t mem_009255E4;

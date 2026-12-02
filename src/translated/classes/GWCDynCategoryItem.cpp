@@ -12,11 +12,11 @@ namespace lift_006B02F0 {
 // @field GWCDynCategoryItem +0x94 uint32_t field_0x94
 // @field GWCDynCategoryItem +0xb0 void* field_0xb0
 
-extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2);
-extern void* __thiscall ext_006A7C00(void* self);
-extern void* __thiscall ext_006ACFD0(void* self);
-extern void __cdecl ext_006A5EDE(void);
-extern uint32_t __stdcall ext_006A63D6(uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2); // measureTextPairIntoRects
+extern void* __thiscall ext_006A7C00(void* self); // getIntField54
+extern void* __thiscall ext_006ACFD0(void* self); // getField0x1COrZero
+extern void __cdecl ext_006A5EDE(void); // thunk_MFC80_ord_1084
+extern uint32_t __stdcall ext_006A63D6(uint32_t arg1, uint32_t arg2); // thunk_MFC80_ord_1063
 
 extern uint32_t mem_00925628;
 extern uint32_t mem_0092571C;
@@ -88,8 +88,8 @@ namespace lift_006B03D0 {
 // @field GWCDynCategoryItem +0xb0 void* field_0xb0
 
 
-extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2);
-extern void __thiscall ext_006AEC70(void* self, uint8_t expanded);
+extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2); // measureTextPairIntoRects
+extern void __thiscall ext_006AEC70(void* self, uint8_t expanded); // TreeListItem::setExpanded
 
 extern uint32_t mem_00925628;
 extern uint32_t mem_00925694;

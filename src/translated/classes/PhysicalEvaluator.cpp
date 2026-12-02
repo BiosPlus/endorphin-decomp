@@ -4,9 +4,9 @@
 // [0x00517DF0] PhysicalEvaluator::vfunc_1 (26 bytes)
 namespace lift_00517DF0 {
 // Known callee 0x0046F7F0: sub_0046F7F0 (Returns global int32 value from mem_00AD89B8.)
-extern int32_t ext_0046F7F0(void);
+extern int32_t ext_0046F7F0(void); // getGlobal_00AD89B8
 // Known callee 0x00472350: Object::ReleaseAndStopTimer (thiscall on self)
-extern void __thiscall ext_00472350(void* self);
+extern void __thiscall ext_00472350(void* self); // Object::ReleaseAndStopTimer
 
 // @name PhysicalEvaluator::vfunc_1
 // @class PhysicalEvaluator
@@ -42,7 +42,7 @@ namespace lift_00517E10 {
     void* __cdecl ext_00435D00(void* os, const char* str);
     uint8_t __thiscall ext_00503A20(void* self);
 
-    extern float mem_0093E990;
+    extern float mem_0093E990; // 1000f
     extern uint8_t mem_00AEB918;
     extern void* mem_00924FA0;
     extern void* mem_00924E5C;

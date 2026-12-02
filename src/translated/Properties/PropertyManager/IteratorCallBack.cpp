@@ -3,9 +3,9 @@
 
 // [0x00677870] Properties::PropertyManager::IteratorCallBack::vfunc_0 (134 bytes)
 namespace lift_00677870 {
-extern void* ext_006764D0(void* self, void* arg0_lo, void* arg0_hi, void* arg1_lo, void* arg1_hi, void* target);
-extern void ext_00676EC0(void* self, void* found, void* arg0_lo, void* arg0_hi, void* field_0xc, void* field_0x10_ptr);
-extern void ext_00493D90(void* self);
+extern void* ext_006764D0(void* self, void* arg0_lo, void* arg0_hi, void* arg1_lo, void* arg1_hi, void* target); // Properties::PropertyManager::IteratorCallBack::resolveObjectById
+extern void ext_00676EC0(void* self, void* found, void* arg0_lo, void* arg0_hi, void* field_0xc, void* field_0x10_ptr); // Properties::PropertyManager::IteratorCallBack::buildDialogTree_00676EC0
+extern void ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 
 // @name Properties::PropertyManager::IteratorCallBack::vfunc_0
 // @class Properties::PropertyManager::IteratorCallBack

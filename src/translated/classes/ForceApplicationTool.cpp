@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ForceApplicationTool.cpp
 #include "lift_compat.h"
+#include "ForceApplicationTool.h"
 
 // [0x00544070]
 namespace lift_00544070 {
@@ -25,7 +26,7 @@ void __thiscall fn_00544070(void* self) {
 namespace lift_005441C0 {
 // Known callee 0x00552860: UnknownClass::SetIndexInRange (accepts index within [vfunc_2(), vfunc_3()],
 // stores 0.3f and the index on success, else stores -1 as the index).
-extern void ext_00552860(void* self, int32_t index);
+extern void ext_00552860(void* self, int32_t index); // SetIndexInRange
 
 // @name ForceApplicationTool::vfunc_28
 // @class ForceApplicationTool
@@ -74,12 +75,12 @@ uint32_t fn_00544040(void* self) {
 // [0x00544490] ForceApplicationTool::vfunc_31 (172 bytes)
 namespace lift_00544490 {
 // Known callee 0x00480430: initIdentity3x3IntoPadded (Builds a local 3x3 float identity matrix on the stack, runs sub_0067DAD0 and sub_0067B7F0 over it (once on the whole block and once per row), then copies it into the padded matrix at this via copyPacked3x3ToPaddedMatrix.)
-extern void ext_00480430(void* self);
+extern void ext_00480430(void* self); // initIdentity3x3IntoPadded
 // Known callee 0x005434C0: sub_005434C0 (Returns 1 if this->field_0x88 is null; otherwise tail-dispatches vtable slot 8 (+0x20) on the object at field_0x88 and returns its result.)
-extern uint8_t ext_005434C0(void* self);
+extern uint8_t ext_005434C0(void* self); // checkOrDispatchSlot8
 // Win32/OpenGL IAT slots (OPENGL32!glPushMatrix, glMultMatrixf, glPopMatrix).
-extern void* mem_00925414;
-extern void* mem_009253C8;
+extern void* mem_00925414; // ":tb"
+extern void* mem_009253C8; // ".sb"
 extern void* mem_00925404;
 
 using GlNoArgFn = void (*)();
@@ -132,7 +133,7 @@ void fn_00544490(void* self, uint32_t arg1, uint32_t arg2) {
 
     // Virtual call on the embedded object at +0xB0 (this = self+0xB0, vtable slot +0x10).
     void* sub_b0 = static_cast<char*>(self) + 0xB0;
-    auto fnB0 = reinterpret_cast<VMethodSlot4>(static_cast<void**>(lift_field<void*>(self, 0xB0))[4]);
+    auto fnB0 = reinterpret_cast<VMethodSlot4>(static_cast<void**>(lift_field<void*>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xB0_0))[4]);
     fnB0(sub_b0, arg1, arg2);
 
     (*reinterpret_cast<GlNoArgFn*>(&mem_00925404))();  // glPopMatrix
@@ -254,7 +255,7 @@ void* __thiscall fn_00543E40(void* self, void* xmlNode) {
     uint32_t mode = lift_field<uint32_t>(self, 0x9C);
     if (mode == 1) {
         void* child = ext_00640110(xmlNode, mem_00A9FA6C);
-        const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00956258u));
+        const char* name = "Impulse";
         ext_00427550(&child, name);
     } else if (mode == 0) {
         void* child = ext_00640110(xmlNode, mem_00A9FA6C);
@@ -280,11 +281,11 @@ namespace lift_00543F00 {
 // @field ForceApplicationTool +0xC4 float field_0xC4
 
 // Known callee 0x0063EFE0: sub_0063EFE0 (__thiscall lookup of an item by name under the container argument)
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x0046C0A0: parseFloatFromString (reads the string of the item in *slot, atof's it into *out)
-extern void ext_0046C0A0(float* out, const uint32_t* slot);
+extern void ext_0046C0A0(float* out, const uint32_t* slot); // parseFloatFromString
 // Known callee 0x004275E0: assignVirtualString (assigns vtable[2] string of obj into dst)
-extern void ext_004275E0(void* dst, uint32_t obj);
+extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
 
 // .data pointers holding C-string name keys used by the lookups
 extern const uint32_t mem_00A9F7C8;
@@ -298,8 +299,8 @@ extern const uint32_t mem_00924FC0;
 extern const uint32_t mem_00924FF4;
 
 // .rdata float 0.1f (0x0093F8EC) and the same value as a double (0x0092C508)
-extern const float mem_0093F8EC;
-extern const double mem_0092C508;
+extern const float mem_0093F8EC; // 0.1f
+extern const double mem_0092C508; // 0.1000000015
 
 using str_ctor_fn = void(__thiscall*)(void* self);
 using str_eq_fn = bool(__cdecl*)(const void* lhs, const char* rhs);
@@ -321,7 +322,7 @@ void fn_00543F00(void* self, uint32_t arg1) {
     reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE8))(str_buf);
     uint32_t item_c = ext_0063EFE0(a1, mem_00A9FA6C);
     ext_004275E0(str_buf, item_c);
-    const char* literal = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00956258));
+    const char* literal = "Impulse";
     bool equal = reinterpret_cast<str_eq_fn>(static_cast<uintptr_t>(mem_00924FC0))(str_buf, literal);
     lift_field<uint32_t>(self, 0x9C) = equal ? 1u : 0u;
 
@@ -350,7 +351,7 @@ namespace lift_005440A0 {
 // @field ForceApplicationTool +0x88 void* field_0x88
 
 
-extern void __thiscall ext_0067E020(void* self, const float* pivot, const float* axis, float angle);
+extern void __thiscall ext_0067E020(void* self, const float* pivot, const float* axis, float angle); // TransformMatrix::rotateAroundPivotAxisAngle
 
 void __thiscall fn_005440A0(void* self, const float* pivot, const float* axis, float angle) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -368,8 +369,8 @@ void __thiscall fn_005440A0(void* self, const float* pivot, const float* axis, f
 
 // [0x00544540]
 namespace lift_00544540 {
-extern const float mem_0093F8F0;
-extern const double mem_0092C508;
+extern const float mem_0093F8F0; // 0.01f
+extern const double mem_0092C508; // 0.1000000015
 
 void ext_0047FFA0(const float* a, float* out, const float* b);
 float __thiscall ext_00486850(const void* thisPtr, const void* other);
@@ -407,7 +408,7 @@ uint32_t __thiscall fn_00544540(void* self, const int32_t* arg0, const int32_t* 
     float outHit[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     float outUnused[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     float vecA[4] = {
-        lift_field<float>(self, 0x04),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x04_0),
         lift_field<float>(self, 0x08),
         lift_field<float>(self, 0x0C),
         lift_field<float>(self, 0x10),
@@ -443,7 +444,7 @@ uint32_t __thiscall fn_00544540(void* self, const int32_t* arg0, const int32_t* 
     }
 
     float vecA2[4] = {
-        lift_field<float>(self, 0x04),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x04_0),
         lift_field<float>(self, 0x08),
         lift_field<float>(self, 0x0C),
         lift_field<float>(self, 0x10),
@@ -462,7 +463,7 @@ uint32_t __thiscall fn_00544540(void* self, const int32_t* arg0, const int32_t* 
     vfn1(target1, pt1, vecB2, vecA2, outUnused, 0.0f);
 
     float vecA3[4] = {
-        lift_field<float>(self, 0x04),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x04_0),
         lift_field<float>(self, 0x08),
         lift_field<float>(self, 0x0C),
         lift_field<float>(self, 0x10),

@@ -6,11 +6,11 @@ extern "C" uint32_t mem_00AE5598;  // init flag; bit 0 = "defaults initialised"
 extern "C" float    mem_00AE558C;  // default component 0
 extern "C" float    mem_00AE5590;  // default component 1
 extern "C" float    mem_00AE5594;  // default component 2
-extern "C" void* ext_00640390(void* self, uint32_t a, uint32_t b, void* c);
-extern "C" void ext_0067F040(void* p);
+extern "C" void* ext_00640390(void* self, uint32_t a, uint32_t b, void* c); // lookupOrCreateNamedEntry_00640390
+extern "C" void ext_0067F040(void* p); // setNamedVec3Children
 extern "C" uint32_t mem_00A9EDEC;
 
-extern "C" void ext_0067F040(void* p);
+extern "C" void ext_0067F040(void* p); // setNamedVec3Children
 extern "C" uint32_t mem_00A9EDEC;
 // @class NMData::Constraint
 // @summary Writes a constant 3-float vector (0,0,0 on first use) to the caller-supplied return buffer.
@@ -29,8 +29,8 @@ void fn_0061D250(float* out) {
 // Callee signatures are inferred from the call sites (unverified):
 //   ext_00640390: thiscall-style; `this` is the stack argument, then 3 pushed args.
 //   ext_0067F040: one pointer argument.
-extern "C" void* ext_00640390(void* self, uint32_t a, uint32_t b, void* c);
-extern "C" void ext_0067F040(void* p);
+extern "C" void* ext_00640390(void* self, uint32_t a, uint32_t b, void* c); // lookupOrCreateNamedEntry_00640390
+extern "C" void ext_0067F040(void* p); // setNamedVec3Children
 extern "C" uint32_t mem_00A9EDEC;
 
 // [0x00611270] NMData::Constraint::vfunc_22 (42 bytes)
@@ -76,7 +76,7 @@ extern uint32_t mem_00B48DC0;
 extern uint8_t mem_00B48D00;
 extern uint8_t mem_0091EB40;
 
-extern void __thiscall ext_00612270(void* self, uint32_t* arg);
+extern void __thiscall ext_00612270(void* self, uint32_t* arg); // NMData::Constraint::ctor_00612270
 extern int __cdecl ext_006A6C87(void* fn);
 
 void* __thiscall fn_006127A0(void* self) {
@@ -100,7 +100,7 @@ namespace lift_00612810 {
 
 extern uint32_t mem_00B48E88;
 
-extern void __thiscall ext_00612270(void* self, uint32_t* arg);
+extern void __thiscall ext_00612270(void* self, uint32_t* arg); // NMData::Constraint::ctor_00612270
 extern void __cdecl ext_006A6C87(void* func);
 
 void* __thiscall fn_00612810(void* self) {
@@ -126,7 +126,7 @@ extern uint32_t mem_00B48CF8;
 extern uint8_t mem_00B48C38;
 extern uint8_t mem_0091EB30;
 
-extern void __thiscall ext_00612270(void* self, uint32_t* arg);
+extern void __thiscall ext_00612270(void* self, uint32_t* arg); // NMData::Constraint::ctor_00612270
 extern void __cdecl ext_006A6C87(void* atexit_fn);
 
 void* __thiscall fn_00612730(void* self) {
@@ -152,7 +152,7 @@ extern uint32_t mem_00B48F50;
 extern uint8_t mem_00B48E90;
 extern uint8_t mem_0091EB60;
 
-extern void __thiscall ext_00612270(void* self, uint32_t* arg);
+extern void __thiscall ext_00612270(void* self, uint32_t* arg); // NMData::Constraint::ctor_00612270
 extern int ext_006A6C87(void* func);
 
 void* __thiscall fn_00612880(void* self) {
@@ -169,8 +169,8 @@ void* __thiscall fn_00612880(void* self) {
 
 // [0x00612650] NMData::Constraint::vfunc_21 (219 bytes)
 namespace lift_00612650 {
-extern uint32_t ext_0063F530(void* self, uint32_t value, uint32_t zero, uint32_t one);
-extern float*   ext_0067EFD0(void* outVec, uint32_t key);
+extern uint32_t ext_0063F530(void* self, uint32_t value, uint32_t zero, uint32_t one); // findNamedEntryValue_0063F530
+extern float*   ext_0067EFD0(void* outVec, uint32_t key); // lookupVec3ByKey
 extern uint32_t mem_00A9EDEC;
 
 // Five sentinel values the lookup may return; a match means "no update".

@@ -4,19 +4,19 @@
 
 extern "C" int mem_00991168;
 extern "C" int mem_009911A4;
-extern "C" void __fastcall ext_006B06A0(void* self);
+extern "C" void __fastcall ext_006B06A0(void* self); // ~Unknown_006B06A0
 
-extern "C" void __fastcall ext_006B06A0(void* self);
+extern "C" void __fastcall ext_006B06A0(void* self); // ~Unknown_006B06A0
 // @name GWCPropertyLook::initVtable
 // @summary Stores address of mem_00991168 into field at offset +0x0.
 extern "C" void __fastcall fn_006B0050(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00991168;
 }
-extern "C" int mem_009914A0;
+extern "C" int mem_009914A0; // "$aj"
 extern "C" int mem_00991564;
-extern "C" void __fastcall ext_006A601C(void* self);
+extern "C" void __fastcall ext_006A601C(void* self); // thunk_MFC80_ord_753
 
-extern "C" void __fastcall ext_006A601C(void* self);
+extern "C" void __fastcall ext_006A601C(void* self); // thunk_MFC80_ord_753
 // @name GWCDynCategoryItem::~GWCDynCategoryItem
 // @summary Destructor tail-call: restores vtable mem_009911A4 and tail-calls base destructor sub_006B06A0.
 extern "C" void __fastcall fn_006B02C0(void* self) {
@@ -24,11 +24,11 @@ extern "C" void __fastcall fn_006B02C0(void* self) {
     ext_006B06A0(self);
 }
 extern "C" int mem_009916A8;
-extern "C" int mem_0099090C;
+extern "C" int mem_0099090C; // " zj"
 extern "C" int mem_00991768;
-extern "C" void __fastcall ext_006B0C60(void* self);
+extern "C" void __fastcall ext_006B0C60(void* self); // ReleaseOwnedChildVirtual
 
-extern "C" void __fastcall ext_006B0C60(void* self);
+extern "C" void __fastcall ext_006B0C60(void* self); // ReleaseOwnedChildVirtual
 // @name getGlobalPtr_009914A0
 // @summary Returns address of global mem_009914A0.
 extern "C" void* __cdecl fn_006B1190(void) {
@@ -42,60 +42,60 @@ extern "C" int mem_009917F4;
 extern "C" int mem_00991810;
 extern "C" int mem_00991830;
 extern "C" int mem_00991974;
-extern "C" void __fastcall ext_006AF490(void* self);
+extern "C" void __fastcall ext_006AF490(void* self); // GWCCategoryItem::~GWCCategoryItem
 
-extern "C" void __fastcall ext_006AF490(void* self);
+extern "C" void __fastcall ext_006AF490(void* self); // GWCCategoryItem::~GWCCategoryItem
 // @name GWCToolTipCtrl::~GWCToolTipCtrl
 // @summary Destructor tail-call: restores vtable mem_00991564 and tail-calls base destructor thunk_MFC80_ord_753.
 extern "C" void __fastcall fn_006B16C0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00991564;
     ext_006A601C(self);
 }
-extern "C" int mem_009919BC;
-extern "C" void __fastcall ext_006AEB40(void* self);
+extern "C" int mem_009919BC; // " <k"
+extern "C" void __fastcall ext_006AEB40(void* self); // ReleaseEntriesAndReset
 
-extern "C" void __fastcall ext_006AEB40(void* self);
+extern "C" void __fastcall ext_006AEB40(void* self); // ReleaseEntriesAndReset
 // @name getGlobalPtr_009916A8
 // @summary Returns address of global mem_009916A8.
 extern "C" void* __cdecl fn_006B1810(void) {
     return &mem_009916A8;
 }
-extern "C" int mem_009919EC;
-extern "C" int mem_00991A14;
-extern "C" int mem_00991A38;
+extern "C" int mem_009919EC; // " =k"
+extern "C" int mem_00991A14; // " Ak"
+extern "C" int mem_00991A38; // "`Dk"
 extern "C" int mem_00991A6C;
-extern "C" void __fastcall ext_006A6310(void* self);
+extern "C" void __fastcall ext_006A6310(void* self); // thunk_MFC80_ord_760
 
-extern "C" void __fastcall ext_006A6310(void* self);
+extern "C" void __fastcall ext_006A6310(void* self); // thunk_MFC80_ord_760
 // @name GWCPropertiesFactory::initVtable
 // @summary Stores address of mem_0099090C into field at offset +0x0.
 extern "C" void __fastcall fn_006B19C0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0099090C;
 }
-extern "C" int mem_00991BA8;
-extern "C" int mem_00991DA0;
+extern "C" int mem_00991BA8; // "$aj"
+extern "C" int mem_00991DA0; // "$aj"
 extern "C" int mem_00991E54;
-extern "C" void __fastcall ext_008727C0(void* self);
+extern "C" void __fastcall ext_008727C0(void* self); // thunk_MFC80_ord_599
 
-extern "C" void __fastcall ext_008727C0(void* self);
+extern "C" void __fastcall ext_008727C0(void* self); // thunk_MFC80_ord_599
 // @name GWCPropertyCheckboxFeel::~GWCPropertyCheckboxFeel
 // @summary Destructor tail-call: restores vtable mem_00991768 and tail-calls base destructor sub_006B0C60.
 extern "C" void __fastcall fn_006B1AC0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00991768;
     ext_006B0C60(self);
 }
-extern "C" int mem_00991F94;
-extern "C" int mem_0099216C;
-extern "C" void __fastcall ext_006A5FFE(void* self);
-extern "C" int mem_00992540;
-extern "C" int mem_00992780;
-extern "C" void __fastcall ext_006B84A0(void* self);
+extern "C" int mem_00991F94; // "$aj"
+extern "C" int mem_0099216C; // "$aj"
+extern "C" void __fastcall ext_006A5FFE(void* self); // thunk_MFC80_ord_1280
+extern "C" int mem_00992540; // "$aj"
+extern "C" int mem_00992780; // "$aj"
+extern "C" void __fastcall ext_006B84A0(void* self); // setTargetAndCacheProps
 extern "C" int mem_00992A88;
-extern "C" int mem_00992C4C;
-extern "C" int mem_00992CBC;
-extern "C" void __fastcall ext_006B95D0(void* self);
+extern "C" int mem_00992C4C; // "$aj"
+extern "C" int mem_00992CBC; // "ldj"
+extern "C" void __fastcall ext_006B95D0(void* self); // CFontStyleListBox::~CFontStyleListBox
 
-extern "C" void __fastcall ext_006B95D0(void* self);
+extern "C" void __fastcall ext_006B95D0(void* self); // CFontStyleListBox::~CFontStyleListBox
 // @name GWCPropertyHotKeyFeel::~GWCPropertyHotKeyFeel
 // @summary Destructor tail-call: restores vtable mem_00991784 and tail-calls base destructor sub_006B0C60.
 extern "C" void __fastcall fn_006B1C20(void* self) {
@@ -103,33 +103,33 @@ extern "C" void __fastcall fn_006B1C20(void* self) {
     ext_006B0C60(self);
 }
 extern "C" int mem_00992F5C;
-extern "C" int mem_00992FC8;
-extern "C" int mem_0099304C;
-extern "C" void __fastcall ext_006A64A2(void* self);
+extern "C" int mem_00992FC8; // "$aj"
+extern "C" int mem_0099304C; // "ldj"
+extern "C" void __fastcall ext_006A64A2(void* self); // thunk_MFC80_ord_657
 
-extern "C" void __fastcall ext_006A64A2(void* self);
+extern "C" void __fastcall ext_006A64A2(void* self); // thunk_MFC80_ord_657
 // @name GWCPropertyDateTimeFeel::~GWCPropertyDateTimeFeel
 // @summary Destructor tail-call: restores vtable mem_009917A0 and tail-calls base destructor sub_006B0C60.
 extern "C" void __fastcall fn_006B1E80(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009917A0;
     ext_006B0C60(self);
 }
-extern "C" void ext_006B9970(void);
-extern "C" void __fastcall ext_006BAC20(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void ext_006B9970(void); // FbxImporter::detachAndRelease
+extern "C" void __fastcall ext_006BAC20(void* self); // Object::~Object
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name GWCPropertyFontFeel::~GWCPropertyFontFeel
 // @summary Destructor tail-call: restores vtable mem_009917BC and tail-calls base destructor sub_006B0C60.
 extern "C" void __fastcall fn_006B20C0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009917BC;
     ext_006B0C60(self);
 }
-extern "C" void __fastcall ext_006E6340(void* self);
-extern "C" void __fastcall ext_006C9330(void* self);
-extern "C" void __fastcall ext_006BB540(void* self);
-extern "C" void __fastcall ext_006E7460(void* self);
-extern "C" void __fastcall ext_006E9420(void* self);
+extern "C" void __fastcall ext_006E6340(void* self); // thisAdjustor_0x4C
+extern "C" void __fastcall ext_006C9330(void* self); // thunk_006E7460
+extern "C" void __fastcall ext_006BB540(void* self); // DestructPtrArray
+extern "C" void __fastcall ext_006E7460(void* self); // getField_0x0
+extern "C" void __fastcall ext_006E9420(void* self); // getField_0x64
 
 // [0x006B2270] sub_006B2270 (11 bytes)
 // @name GWCPropertyButtonFeel::~GWCPropertyButtonFeel
@@ -778,7 +778,7 @@ void __thiscall sub_006B7DC0(uint8_t* self, uint32_t packed) {
 
 // [0x006BC960] sub_006BC960 (16 bytes)
 namespace lift_006BC960 {
-extern void __fastcall ext_006E7460(void* self);
+extern void __fastcall ext_006E7460(void* self); // getField_0x0
 
 // @name thisAdjustor_0x78
 // @summary This-adjustor thunk: adjusts `this` by +0x78 and tail-calls sub_006E7460.
@@ -815,7 +815,7 @@ uint32_t sub_006B4FD0() {
 namespace lift_006B8170 {
 // Known callee 0x006B7D90: CObjectBase::UpdateSubobjects (Calls the thunk on the embedded subobject at +0x88 (passing +0x74 as the argument), then invokes vtable slot 0 of the object at +0x1A4 if it is set.)
 // Takes `self` in ECX in the original; the tail jump preserves it, so it is passed explicitly here.
-extern void ext_006B7D90(void* self);
+extern void ext_006B7D90(void* self); // CObjectBase::UpdateSubobjects
 
 // @name CObjectBase::UpdateSubobjectsIfReady
 // @class CObjectBase
@@ -856,7 +856,7 @@ uint32_t fn_006B67E0(void* self, uint32_t wParam, uint32_t lParam) {
 // [0x006B6090] sub_006B6090 (18 bytes)
 namespace lift_006B6090 {
 // Known callee 0x006B5090: sub_006B5090_dtor (Destructor that resets vtables, deletes member at +0xd4, destroys member at +0x68, destroys member at +0x5c via MFC80_ord_1934, and calls base destructor MFC80_ord_760.)
-extern void ext_006B5090(void* self);
+extern void ext_006B5090(void* self); // destroyMfcDialogMembers
 extern int mem_009922BC;
 extern int mem_009922B4;
 

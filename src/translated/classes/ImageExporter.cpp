@@ -3,14 +3,14 @@
 
 // [0x0046F6C0] ImageExporter::vfunc_15_off_4 (247 bytes)
 namespace lift_0046F6C0 {
-extern void ext_0046F5E0(DWORD* dst, DWORD value);
-extern void ext_0046F600(DWORD* out, DWORD value);
-extern void ext_0046F620(DWORD* dst, DWORD value);
-extern void ext_0046F640(DWORD* out, DWORD value);
-extern void ext_0046F660(DWORD* out, DWORD value);
-extern void ext_0046F680(DWORD* dst, DWORD value);
-extern void ext_0046F6A0(DWORD* dst, DWORD value);
-extern void ext_00671F30(DWORD* out);
+extern void ext_0046F5E0(DWORD* dst, DWORD value); // storePairWithLazyGlobal
+extern void ext_0046F600(DWORD* out, DWORD value); // storeValueAndStaticObjectAddr
+extern void ext_0046F620(DWORD* dst, DWORD value); // storePairWithGlobalObject_0046F620
+extern void ext_0046F640(DWORD* out, DWORD value); // fillStaticPair_0046F640
+extern void ext_0046F660(DWORD* out, DWORD value); // fillStaticPair_0046F660
+extern void ext_0046F680(DWORD* dst, DWORD value); // ImageExporter::StoreValueAndSingleton
+extern void ext_0046F6A0(DWORD* dst, DWORD value); // StoreValueAndSingleton
+extern void ext_00671F30(DWORD* out); // initOutputBufferWithGlobal
 
 // @name ImageExporter::vfunc_15_off_4
 // @class ImageExporter
@@ -71,7 +71,7 @@ extern uint32_t mem_00924FF0; // MSVCP80 std::string::c_str()
 extern uint32_t mem_00924FF4; // MSVCP80 std::string::~basic_string()
 extern uint32_t mem_00929650; // .rdata string constant
 
-extern void* __cdecl ext_00662650(void* out_str, const void* arg1, const void* arg2, int32_t arg3, int32_t arg4);
+extern void* __cdecl ext_00662650(void* out_str, const void* arg1, const void* arg2, int32_t arg3, int32_t arg4); // formatIndexedFilename
 
 uint8_t __thiscall fn_0046C190(void* this_ptr) {
     if (lift_field<uint8_t>(this_ptr, 0x08) == 0) {
@@ -92,14 +92,14 @@ uint8_t __thiscall fn_0046C190(void* this_ptr) {
         uint8_t suffix_str[28];
         uint8_t out_str[28];
 
-        ((str_ctor_t)mem_00924FE4)(suffix_str, reinterpret_cast<const char*>(&mem_00929650));
+        reinterpret_cast<str_ctor_t>(static_cast<uintptr_t>(mem_00924FE4))(suffix_str, reinterpret_cast<const char*>(&mem_00929650));
         ext_00662650(out_str, static_cast<const uint8_t*>(this_ptr) + 0x28, suffix_str, frame, 4);
-        ((str_dtor_t)mem_00924FF4)(suffix_str);
+        reinterpret_cast<str_dtor_t>(static_cast<uintptr_t>(mem_00924FF4))(suffix_str);
 
         if (lift_field<uint8_t>(this_ptr, 0x24) != 0) {
             void* obj = lift_field<void*>(this_ptr, 0x20);
             uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(obj);
-            const char* path = ((str_cstr_t)mem_00924FF0)(out_str);
+            const char* path = reinterpret_cast<str_cstr_t>(static_cast<uintptr_t>(mem_00924FF0))(out_str);
             using export_fn_t = void(__thiscall*)(void*, int32_t, int32_t, const char*);
             auto export_fn = reinterpret_cast<export_fn_t>(vtable[0x1AC / sizeof(uintptr_t)]);
             export_fn(obj, lift_field<int32_t>(this_ptr, 0x18), lift_field<int32_t>(this_ptr, 0x14), path);
@@ -107,14 +107,14 @@ uint8_t __thiscall fn_0046C190(void* this_ptr) {
             void* obj = lift_field<void*>(this_ptr, 0x44);
             if (obj != nullptr) {
                 uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(obj);
-                const char* path = ((str_cstr_t)mem_00924FF0)(out_str);
+                const char* path = reinterpret_cast<str_cstr_t>(static_cast<uintptr_t>(mem_00924FF0))(out_str);
                 using alt_fn_t = void(__thiscall*)(void*, const char*);
                 auto alt_fn = reinterpret_cast<alt_fn_t>(vtable[0]);
                 alt_fn(obj, path);
             }
         }
 
-        ((str_dtor_t)mem_00924FF4)(out_str);
+        reinterpret_cast<str_dtor_t>(static_cast<uintptr_t>(mem_00924FF4))(out_str);
     }
 
     lift_field<int32_t>(this_ptr, 0x48) += 1;

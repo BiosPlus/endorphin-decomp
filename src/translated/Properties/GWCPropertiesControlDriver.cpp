@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Properties/GWCPropertiesControlDriver.cpp
 #include "lift_compat.h"
+#include "Properties_GWCPropertiesControlDriver.h"
 
 // [0x0041DED0] Properties::GWCPropertiesControlDriver::vfunc_5 (60 bytes)
 namespace lift_0041DED0 {
@@ -8,7 +9,7 @@ namespace lift_0041DED0 {
 // @summary Auto-lifted identical-shape clone of 0x0051BF10 (NMData::RealChannel::clear).
 // @field Properties::GWCPropertiesControlDriver +0x30 uint32_t begin
 // @field Properties::GWCPropertiesControlDriver +0x34 uint32_t end
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 void __thiscall ext_0048EF80(void* self, void* out_iter, void* container1, uint32_t begin_it, void* container2, uint32_t end_it);
 
 // @field NMData::RealChannel +0x30 uint32_t begin
@@ -36,7 +37,7 @@ void __thiscall fn_0041DED0(uint8_t* self) {
 // [0x0041CA70] Properties::GWCPropertiesControlDriver::vfunc_8 (21 bytes)
 namespace lift_0041CA70 {
 // Known callee 0x006AD180: getDerefField0x4 (Reads a pointer at offset 0x4 and returns the dereferenced 32-bit value.)
-extern uint32_t ext_006AD180(void* self);
+extern uint32_t ext_006AD180(void* self); // getDerefField0x4
 
 // @name Properties::GWCPropertiesControlDriver::vfunc_8
 // @class Properties::GWCPropertiesControlDriver
@@ -52,12 +53,12 @@ uint32_t fn_0041CA70(void* self) {
 
 // [0x0041E400]
 namespace lift_0041E400 {
-extern uint32_t* ext_00598FF0(void* self, const uint32_t* val);
-extern int ext_006A63BE(void* self, void* arg);
-extern void* ext_006AEC60(void);
-extern uint8_t ext_006AEC90(void* self);
-extern bool ext_0041E160(void* self, const uint32_t* a, const uint32_t* b, uint8_t flag);
-extern void (*mem_00925134)(void);
+extern uint32_t* ext_00598FF0(void* self, const uint32_t* val); // Properties::GWCPropertiesControlDriver::advanceIteratorInRange_00598FF0
+extern int ext_006A63BE(void* self, void* arg); // thunk_MFC80_ord_3952
+extern void* ext_006AEC60(void); // GWCCategoryItem::vfunc_0
+extern uint8_t ext_006AEC90(void* self); // NullRelationship::vfunc_49
+extern bool ext_0041E160(void* self, const uint32_t* a, const uint32_t* b, uint8_t flag); // SortedVector::insertUniqueOrThrow
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name Properties::GWCPropertiesControlDriver::vfunc_4
 // @class Properties::GWCPropertiesControlDriver
@@ -92,11 +93,11 @@ void fn_0041E400(void* self, void* list, uint32_t key) {
 
 // [0x0041D610]
 namespace lift_0041D610 {
-extern void* __thiscall ext_006B4440(void* self);
-extern void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference);
-extern void* __thiscall ext_0041CEB0(void* self, void* outStr);
-extern void* __thiscall ext_006AD180(void* self);
-extern uint32_t __thiscall ext_006AD970(void* self);
+extern void* __thiscall ext_006B4440(void* self); // getIntField44
+extern void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void* __thiscall ext_0041CEB0(void* self, void* outStr); // forwardToSubobjectSlot4
+extern void* __thiscall ext_006AD180(void* self); // getDerefField0x4
+extern uint32_t __thiscall ext_006AD970(void* self); // getIntField04
 
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FF4;
@@ -165,10 +166,10 @@ void __thiscall fn_0041D610(void* self, void* arg1, void* arg2) {
 
 // [0x0041D3D0] Properties::GWCPropertiesControlDriver::vfunc_3 (52 bytes)
 namespace lift_0041D3D0 {
-extern void* __thiscall ext_006A89B0(void* self, uint32_t targetId);
-extern void __thiscall ext_006A7BC0(void* self, void* item);
-extern void __thiscall ext_006AC2E0(void* self);
-extern void __thiscall ext_006A93A0(void* self, uint8_t enable);
+extern void* __thiscall ext_006A89B0(void* self, uint32_t targetId); // findItemByIdInArray
+extern void __thiscall ext_006A7BC0(void* self, void* item); // setFieldAt0x68
+extern void __thiscall ext_006AC2E0(void* self); // CWnd_UnlockAndRedraw
+extern void __thiscall ext_006A93A0(void* self, uint8_t enable); // CWnd_EnableToolTips
 
 // @name Properties::GWCPropertiesControlDriver::vfunc_3
 // @class Properties::GWCPropertiesControlDriver
@@ -178,15 +179,15 @@ extern void __thiscall ext_006A93A0(void* self, uint8_t enable);
 // @field Properties::GWCPropertiesControlDriver +0x2C uint8_t field_0x2C
 void __thiscall fn_0041D3D0(void* self) {
     uint32_t targetId = lift_field<uint32_t>(self, 0x18);
-    lift_field<uint8_t>(self, 0x2C) = 0;
+    lift_field<uint8_t>(self, lifted_layout::Properties_GWCPropertiesControlDriver_Fields::kOffset_end_cap) = 0;
 
-    void* item = ext_006A89B0(lift_field<void*>(self, 0x0C), targetId);
+    void* item = ext_006A89B0(lift_field<void*>(self, lifted_layout::Properties_GWCPropertiesControlDriver_Fields::kOffset_owner), targetId);
     if (item != nullptr) {
-        ext_006A7BC0(lift_field<void*>(self, 0x0C), item);
+        ext_006A7BC0(lift_field<void*>(self, lifted_layout::Properties_GWCPropertiesControlDriver_Fields::kOffset_owner), item);
     }
 
-    ext_006AC2E0(lift_field<void*>(self, 0x0C));
-    ext_006A93A0(lift_field<void*>(self, 0x0C), 1);
+    ext_006AC2E0(lift_field<void*>(self, lifted_layout::Properties_GWCPropertiesControlDriver_Fields::kOffset_owner));
+    ext_006A93A0(lift_field<void*>(self, lifted_layout::Properties_GWCPropertiesControlDriver_Fields::kOffset_owner), 1);
 }
 } // namespace lift_0041D3D0
 
@@ -213,61 +214,61 @@ extern uint32_t mem_00B599BC;
 extern uint32_t mem_00B5D220;
 extern uint32_t mem_00B5D224;
 
-extern void* __cdecl ext_006A6E9E(void* ptr, int32_t vf_delta, void* src_type, void* dst_type, int32_t is_ref);
-extern intptr_t __thiscall ext_00673B90(void* self);
-extern void __thiscall ext_006616C0(void* self);
-extern int32_t __cdecl ext_00594000(void);
-extern void* __thiscall ext_00676780(void* self);
-extern bool __thiscall ext_00677900(void* self, void* arg1, void* arg2);
-extern void* __thiscall ext_00676230(void* self, void* ret_str);
-extern void* __thiscall ext_00675100(void* self, void* key_str);
-extern DWORD* __thiscall ext_00675000(void* self, DWORD* dst);
-extern void* __thiscall ext_0041CF50(void* self, void* other);
-extern void __thiscall ext_00673B80(void* self, DWORD value);
-extern void __cdecl ext_006A5C5C(void* ptr);
-extern void* __thiscall ext_00673B60(void* self);
-extern void* __thiscall ext_006AFD40(void* self, uint32_t arg1, const char* arg2);
-extern void* __thiscall ext_006ABF00(void* self, uint32_t arg1, const char* arg2, uint32_t arg3);
-extern void* __thiscall ext_0041CEB0(void* self, void* out_str);
-extern void* __cdecl ext_006A5C62(size_t size);
-extern void* __thiscall ext_006B0520(void* self, uint32_t arg1, void* arg2, uint8_t arg3, const char* arg4, const char* arg5, uint32_t arg6, uint32_t arg7);
-extern void* __thiscall ext_006AF770(void* self, void* item);
-extern void* __thiscall ext_006A8760(void* self, void* item);
-extern void* __thiscall ext_006B0280(void* self, uint32_t arg1, void* arg2, uint8_t arg3, uint32_t arg4);
-extern uint32_t* __thiscall ext_00598FF0(void* self, const uint32_t* val);
-extern bool __thiscall ext_0041E160(void* self, const uint32_t* a, const uint32_t* b, uint8_t flag);
-extern void __thiscall ext_006AEC70(void* self, uint8_t expanded);
-extern void* __thiscall ext_006AFCD0(void* self, uint32_t arg0, const char* arg1, uint32_t arg2, void* arg3, uint32_t arg4);
-extern uint32_t __thiscall ext_006A8840(void* self, uint32_t arg0);
-extern void __thiscall ext_006AD060(void* self, uint32_t arg);
-extern void* __thiscall ext_006B0040(void* self);
-extern void* __thiscall ext_006B4440(void* self);
-extern void __thiscall ext_006AD920(void* self, void* arg);
-extern int32_t __thiscall ext_0060E860(void* self);
-extern void* __thiscall ext_0041CD10(void* self, uint32_t index);
-extern void __thiscall ext_006ADD30(void* self, const char* arg1, uint32_t arg2);
-extern void* __thiscall ext_0041CF00(void* self, void* src);
-extern int32_t __cdecl ext_0041DA50(void);
-extern uint32_t* __thiscall ext_00489320(void* self, uint32_t* out);
-extern void* __thiscall ext_00492A50(void* self);
-extern void __thiscall ext_0041E0D0(void* self, const uint8_t* item);
-extern void __thiscall ext_00403530(void* self);
-extern void* __cdecl ext_00660A50(void);
-extern void __thiscall ext_004026E0(void* self);
-extern void __thiscall ext_00672D10(void* self);
-extern void* __cdecl ext_0041E540(void);
-extern void __thiscall ext_0041DF10(void* self, void* dst);
-extern void* __thiscall ext_0041CCC0(void* self, uint32_t index);
-extern int32_t __thiscall ext_00401AC0(void* self);
-extern void* __thiscall ext_004622F0(void* self, void* arg1, void* arg2, uint32_t arg3);
-extern void* __thiscall ext_006AF5D0(void* self, uint32_t arg0, const char* arg1, void* arg2, uint32_t arg3);
-extern void* __thiscall ext_006AFDC0(void* self);
+extern void* __cdecl ext_006A6E9E(void* ptr, int32_t vf_delta, void* src_type, void* dst_type, int32_t is_ref); // thunk_MSVCR80___RTDynamicCast
+extern intptr_t __thiscall ext_00673B90(void* self); // Properties::GWCPropertiesControlDriver::findFirstValidNode
+extern void __thiscall ext_006616C0(void* self); // ForwardToSubobject7
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void* __thiscall ext_00676780(void* self); // Properties::GWCPropertiesControlDriver::GWCPropertiesControlDriver
+extern bool __thiscall ext_00677900(void* self, void* arg1, void* arg2); // Properties::GWCPropertiesControlDriver::loadListIntoReversedVector_00677900
+extern void* __thiscall ext_00676230(void* self, void* ret_str); // formatObjectWithChildren
+extern void* __thiscall ext_00675100(void* self, void* key_str); // thunk_findValueAtIterator
+extern DWORD* __thiscall ext_00675000(void* self, DWORD* dst); // initDwordToZero_00675000
+extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
+extern void __thiscall ext_00673B80(void* self, DWORD value); // SetIntValueAndSetFlag
+extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern void* __thiscall ext_00673B60(void* self); // SubObject::getInlineOrDelegate
+extern void* __thiscall ext_006AFD40(void* self, uint32_t arg1, const char* arg2); // GWCTreeItem::createAndAppendChildItemWithTempString
+extern void* __thiscall ext_006ABF00(void* self, uint32_t arg1, const char* arg2, uint32_t arg3); // wrapperWithTempString
+extern void* __thiscall ext_0041CEB0(void* self, void* out_str); // forwardToSubobjectSlot4
+extern void* __cdecl ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_006B0520(void* self, uint32_t arg1, void* arg2, uint8_t arg3, const char* arg4, const char* arg5, uint32_t arg6, uint32_t arg7); // Properties::GWCPropertiesControlDriver::GWCPropertiesControlDriver
+extern void* __thiscall ext_006AF770(void* self, void* item); // GWCTreeItem::appendChildItem
+extern void* __thiscall ext_006A8760(void* self, void* item); // Container::appendItem
+extern void* __thiscall ext_006B0280(void* self, uint32_t arg1, void* arg2, uint8_t arg3, uint32_t arg4); // Properties::GWCPropertiesControlDriver::GWCPropertiesControlDriver
+extern uint32_t* __thiscall ext_00598FF0(void* self, const uint32_t* val); // Properties::GWCPropertiesControlDriver::advanceIteratorInRange_00598FF0
+extern bool __thiscall ext_0041E160(void* self, const uint32_t* a, const uint32_t* b, uint8_t flag); // SortedVector::insertUniqueOrThrow
+extern void __thiscall ext_006AEC70(void* self, uint8_t expanded); // TreeListItem::setExpanded
+extern void* __thiscall ext_006AFCD0(void* self, uint32_t arg0, const char* arg1, uint32_t arg2, void* arg3, uint32_t arg4); // GWCTreeItem::addChildItemWithString
+extern uint32_t __thiscall ext_006A8840(void* self, uint32_t arg0); // Properties::GWCPropertiesControlDriver::invokeSubobjectB0Thunk
+extern void __thiscall ext_006AD060(void* self, uint32_t arg); // SelectionBuffer::vfunc_0
+extern void* __thiscall ext_006B0040(void* self); // initVtable_006B0040
+extern void* __thiscall ext_006B4440(void* self); // getIntField44
+extern void __thiscall ext_006AD920(void* self, void* arg); // Properties::GWCPropertiesControlDriver::call_vfunc_9
+extern int32_t __thiscall ext_0060E860(void* self); // getVectorSize56
+extern void* __thiscall ext_0041CD10(void* self, uint32_t index); // Vector56::at
+extern void __thiscall ext_006ADD30(void* self, const char* arg1, uint32_t arg2); // Properties::GWCPropertiesControlDriver::registerPropertyItem
+extern void* __thiscall ext_0041CF00(void* self, void* src); // CopyFromSource_0041CF00
+extern int32_t __cdecl ext_0041DA50(void); // getFirstVectorElementOrZero
+extern uint32_t* __thiscall ext_00489320(void* self, uint32_t* out); // Cursor::initFromSelf
+extern void* __thiscall ext_00492A50(void* self); // checkIndexAgainstCount
+extern void __thiscall ext_0041E0D0(void* self, const uint8_t* item); // std::vector<32-byte element>::push_back_slow_or_fill
+extern void __thiscall ext_00403530(void* self); // advanceCursor28
+extern void* __cdecl ext_00660A50(void); // getSymbolResolver
+extern void __thiscall ext_004026E0(void* self); // std_vector_string_Tidy
+extern void __thiscall ext_00672D10(void* self); // StdVectorStringTidy
+extern void* __cdecl ext_0041E540(void); // initStaticObjectOnce
+extern void __thiscall ext_0041DF10(void* self, void* dst); // copyStringVector
+extern void* __thiscall ext_0041CCC0(void* self, uint32_t index); // Vector28::at
+extern int32_t __thiscall ext_00401AC0(void* self); // getVectorSize28
+extern void* __thiscall ext_004622F0(void* self, void* arg1, void* arg2, uint32_t arg3); // Properties::GWCPropertiesControlDriver::initWithPairAndAllocString_004622F0
+extern void* __thiscall ext_006AF5D0(void* self, uint32_t arg0, const char* arg1, void* arg2, uint32_t arg3); // GWCTreeItem::addChildItem
+extern void* __thiscall ext_006AFDC0(void* self); // NMCSingleLineLook::setVtable
 extern void __cdecl ext_006A6C87(void* fn);
-extern void* __thiscall ext_006AF9F0(void* self, uint32_t arg1, const char* arg2, uint32_t arg3);
-extern void __thiscall ext_006AD040(void* self, const char* arg);
-extern void __thiscall ext_006AD170(void* self, void* value);
-extern void __thiscall ext_00465CF0(void* self, uint32_t value);
-extern void __thiscall ext_006ACEE0(void* self, uint8_t flag, const uint8_t* src);
+extern void* __thiscall ext_006AF9F0(void* self, uint32_t arg1, const char* arg2, uint32_t arg3); // Properties::GWCPropertiesControlDriver::wrapperWithTempString
+extern void __thiscall ext_006AD040(void* self, const char* arg); // thisAdjustor_0xC_mem_009242F8
+extern void __thiscall ext_006AD170(void* self, void* value); // storeThroughPointerField_006AD170
+extern void __thiscall ext_00465CF0(void* self, uint32_t value); // VMCActionDoc::vfunc_25
+extern void __thiscall ext_006ACEE0(void* self, uint8_t flag, const uint8_t* src); // setFlagAndForwardByte
 
 struct StdStringBuf {
     uint8_t bytes[0x1C];

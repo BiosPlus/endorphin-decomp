@@ -8,8 +8,8 @@
 namespace lift_00713730 {
 // @name initDerivedObjectAndForward
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713740(void);
-extern void ext_00713750(void);
+extern void ext_00713740(void); // call_initDerivedObject
+extern void ext_00713750(void); // forwardMem006D2CB0
 
 void fn_00713730(void) {
     ext_00713740();
@@ -20,8 +20,8 @@ void fn_00713730(void) {
 namespace lift_00713770 {
 // @name initDerivedObjectAndForward
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713780(void);
-extern void ext_00713790(void);
+extern void ext_00713780(void); // call_initAndReturnSelf
+extern void ext_00713790(void); // registerAtExit_007137A0
 
 void fn_00713770(void) {
     ext_00713780();
@@ -33,8 +33,8 @@ void fn_00713770(void) {
 namespace lift_007137B0 {
 // @name initVtableAndRegisterSingletonAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_007137C0(void);
-extern void ext_007137D0(void);
+extern void ext_007137C0(void); // call_initObjectVtable
+extern void ext_007137D0(void); // registerAtExit_initSingleton_007137E0
 
 void fn_007137B0(void) {
     ext_007137C0();
@@ -46,8 +46,8 @@ void fn_007137B0(void) {
 namespace lift_007137F0 {
 // @name initObjectAndForward
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713800(void);
-extern void ext_00713810(void);
+extern void ext_00713800(void); // call_initObject
+extern void ext_00713810(void); // forwardMem006D2CB0
 
 void fn_007137F0(void) {
     ext_00713800();
@@ -59,8 +59,8 @@ void fn_007137F0(void) {
 namespace lift_00713830 {
 // @name constructAndRegisterAtExit_00B5F410
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713840(void);
-extern void ext_00713850(void);
+extern void ext_00713840(void); // call_ctor
+extern void ext_00713850(void); // registerAtExit_tailcall_00714060_global_00B5F410
 
 void fn_00713830(void) {
     ext_00713840();
@@ -72,8 +72,8 @@ void fn_00713830(void) {
 namespace lift_00713870 {
 // @name initVtableAndRegisterAtExit_00713870
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713880(void);
-extern void ext_00713890(void);
+extern void ext_00713880(void); // call_call_initObjectVtable
+extern void ext_00713890(void); // registerAtExit_007138A0
 
 void fn_00713870(void) {
     ext_00713880();
@@ -85,8 +85,8 @@ void fn_00713870(void) {
 namespace lift_007138B0 {
 // @name initVtableAndRegisterAtExit_00B5F7E0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_007138C0(void);
-extern void ext_007138D0(void);
+extern void ext_007138C0(void); // call_call_initObjectVtable
+extern void ext_007138D0(void); // registerAtExit_tailCall_00714060_with_00B5F7E0
 
 void fn_007138B0(void) {
     ext_007138C0();
@@ -98,8 +98,8 @@ void fn_007138B0(void) {
 namespace lift_007138F0 {
 // @name initVtableAndRegisterAtExit_007138F0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713900(void);
-extern void ext_00713910(void);
+extern void ext_00713900(void); // call_call_initObjectVtable
+extern void ext_00713910(void); // registerAtExit_thunk_sub_00714060
 
 void fn_007138F0(void) {
     ext_00713900();
@@ -111,8 +111,8 @@ void fn_007138F0(void) {
 namespace lift_00713950 {
 // @name initVtableAndRegisterAtExit_00713950
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713960(void);
-extern void ext_00713970(void);
+extern void ext_00713960(void); // call_call_initObjectVtable
+extern void ext_00713970(void); // registerAtExit_00713980
 
 void fn_00713950(void) {
     ext_00713960();
@@ -124,8 +124,8 @@ void fn_00713950(void) {
 namespace lift_00713990 {
 // @name initVtableAndRegisterAtExit_00B5F498
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_007139A0(void);
-extern void ext_007139B0(void);
+extern void ext_007139A0(void); // call_call_initObjectVtable
+extern void ext_007139B0(void); // registerAtExit_initGlobal_00B5F498
 
 void fn_00713990(void) {
     ext_007139A0();
@@ -137,8 +137,8 @@ void fn_00713990(void) {
 namespace lift_007139D0 {
 // @name initVtableAndRegisterAtExit_007139D0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_007139E0(void);
-extern void ext_007139F0(void);
+extern void ext_007139E0(void); // call_call_initObjectVtable
+extern void ext_007139F0(void); // registerAtExit_00713A00
 
 void fn_007139D0(void) {
     ext_007139E0();
@@ -150,8 +150,8 @@ void fn_007139D0(void) {
 namespace lift_00713A10 {
 // @name initVtableAndRegisterAtExit_00713A10
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713A20(void);
-extern void ext_00713A30(void);
+extern void ext_00713A20(void); // call_call_initObjectVtable
+extern void ext_00713A30(void); // registerAtExit
 
 void fn_00713A10(void) {
     ext_00713A20();
@@ -163,8 +163,8 @@ void fn_00713A10(void) {
 namespace lift_00713A50 {
 // @name initVtableAndRegisterAtExit_00713A50
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713A60(void);
-extern void ext_00713A70(void);
+extern void ext_00713A60(void); // call_call_initObjectVtable
+extern void ext_00713A70(void); // registerAtExit_00713A80
 
 void fn_00713A50(void) {
     ext_00713A60();
@@ -176,8 +176,8 @@ void fn_00713A50(void) {
 namespace lift_00713A90 {
 // @name initVtableAndRegisterAtExit_00713A90
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713AA0(void);
-extern void ext_00713AB0(void);
+extern void ext_00713AA0(void); // call_call_initObjectVtable
+extern void ext_00713AB0(void); // registerAtExit_00713AC0
 
 void fn_00713A90(void) {
     ext_00713AA0();
@@ -189,8 +189,8 @@ void fn_00713A90(void) {
 namespace lift_00713AD0 {
 // @name initVtableAndRegisterAtExit_00713AD0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713AE0(void);
-extern void ext_00713AF0(void);
+extern void ext_00713AE0(void); // call_call_initObjectVtable
+extern void ext_00713AF0(void); // registerAtExit
 
 void fn_00713AD0(void) {
     ext_00713AE0();
@@ -202,8 +202,8 @@ void fn_00713AD0(void) {
 namespace lift_00713B10 {
 // @name initVtableAndRegisterAtExit_00713B10
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713B20(void);
-extern void ext_00713B30(void);
+extern void ext_00713B20(void); // call_call_initObjectVtable
+extern void ext_00713B30(void); // registerAtExit
 
 void fn_00713B10(void) {
     ext_00713B20();
@@ -215,8 +215,8 @@ void fn_00713B10(void) {
 namespace lift_00713B50 {
 // @name initVtableAndRegisterAtExit_00713B50
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713B60(void);
-extern void ext_00713B70(void);
+extern void ext_00713B60(void); // call_call_initObjectVtable
+extern void ext_00713B70(void); // registerAtExit
 
 void fn_00713B50(void) {
     ext_00713B60();
@@ -228,8 +228,8 @@ void fn_00713B50(void) {
 namespace lift_00713B90 {
 // @name initVtableAndRegisterAtExit_00713B90
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713BA0(void);
-extern void ext_00713BB0(void);
+extern void ext_00713BA0(void); // call_call_initObjectVtable
+extern void ext_00713BB0(void); // registerAtExit
 
 void fn_00713B90(void) {
     ext_00713BA0();
@@ -241,8 +241,8 @@ void fn_00713B90(void) {
 namespace lift_00713BD0 {
 // @name initVtableAndRegisterAtExit_00713BD0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713BE0(void);
-extern void ext_00713BF0(void);
+extern void ext_00713BE0(void); // call_call_initObjectVtable
+extern void ext_00713BF0(void); // registerAtExit
 
 void fn_00713BD0(void) {
     ext_00713BE0();
@@ -254,8 +254,8 @@ void fn_00713BD0(void) {
 namespace lift_00713C10 {
 // @name initVtableAndRegisterAtExit_00713C10
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713C20(void);
-extern void ext_00713C30(void);
+extern void ext_00713C20(void); // call_call_initObjectVtable
+extern void ext_00713C30(void); // registerAtExit
 
 void fn_00713C10(void) {
     ext_00713C20();
@@ -267,8 +267,8 @@ void fn_00713C10(void) {
 namespace lift_00713C50 {
 // @name initVtableAndRegisterAtExit_00713C50
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713C60(void);
-extern void ext_00713C70(void);
+extern void ext_00713C60(void); // call_call_initObjectVtable
+extern void ext_00713C70(void); // registerAtExit
 
 void fn_00713C50(void) {
     ext_00713C60();
@@ -280,8 +280,8 @@ void fn_00713C50(void) {
 namespace lift_00713C90 {
 // @name initVtableAndRegisterAtExit_00713C90
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713CA0(void);
-extern void ext_00713CB0(void);
+extern void ext_00713CA0(void); // call_call_initObjectVtable
+extern void ext_00713CB0(void); // registerAtExit
 
 void fn_00713C90(void) {
     ext_00713CA0();
@@ -293,8 +293,8 @@ void fn_00713C90(void) {
 namespace lift_00713CD0 {
 // @name initVtableAndRegisterAtExit_00713CD0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713CE0(void);
-extern void ext_00713CF0(void);
+extern void ext_00713CE0(void); // call_call_initObjectVtable
+extern void ext_00713CF0(void); // registerAtExit
 
 void fn_00713CD0(void) {
     ext_00713CE0();
@@ -306,8 +306,8 @@ void fn_00713CD0(void) {
 namespace lift_00713DF0 {
 // @name constructAndRegisterAtExit_00713DF0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713E00(void);
-extern void ext_00713E10(void);
+extern void ext_00713E00(void); // call_Ctor
+extern void ext_00713E10(void); // registerAtExit
 
 void fn_00713DF0(void) {
     ext_00713E00();
@@ -319,8 +319,8 @@ void fn_00713DF0(void) {
 namespace lift_00713E80 {
 // @name initWithArgAndRegisterAtExit_00713E80
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713E90(void);
-extern void ext_00713EA0(void);
+extern void ext_00713E90(void); // call_initWithArg
+extern void ext_00713EA0(void); // registerAtExit
 
 void fn_00713E80(void) {
     ext_00713E90();
@@ -332,8 +332,8 @@ void fn_00713E80(void) {
 namespace lift_00713EF0 {
 // @name initWithArgAndRegisterAtExit_00713EF0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00713F00(void);
-extern void ext_00713F10(void);
+extern void ext_00713F00(void); // call_initWithArg
+extern void ext_00713F10(void); // registerAtExit
 
 void fn_00713EF0(void) {
     ext_00713F00();
@@ -345,8 +345,8 @@ void fn_00713EF0(void) {
 namespace lift_00714020 {
 // @name initVtableAndRegisterAtExit_00714020
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00714030(void);
-extern void ext_00714040(void);
+extern void ext_00714030(void); // call_call_initObjectVtable
+extern void ext_00714040(void); // registerAtExit
 
 void fn_00714020(void) {
     ext_00714030();
@@ -358,8 +358,8 @@ void fn_00714020(void) {
 namespace lift_00714070 {
 // @name initVtableAndRegisterAtExit_00714070
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00714080(void);
-extern void ext_00714090(void);
+extern void ext_00714080(void); // call_call_initObjectVtable
+extern void ext_00714090(void); // registerAtExit
 
 void fn_00714070(void) {
     ext_00714080();
@@ -371,8 +371,8 @@ void fn_00714070(void) {
 namespace lift_007140E0 {
 // @name initVtableAndRegisterAtExit_007140E0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_007140F0(void);
-extern void ext_00714100(void);
+extern void ext_007140F0(void); // call_call_initObjectVtable
+extern void ext_00714100(void); // registerAtExit
 
 void fn_007140E0(void) {
     ext_007140F0();
@@ -384,8 +384,8 @@ void fn_007140E0(void) {
 namespace lift_00714120 {
 // @name initVtableAndRegisterAtExit_00714120
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00714130(void);
-extern void ext_00714140(void);
+extern void ext_00714130(void); // call_call_initObjectVtable
+extern void ext_00714140(void); // registerAtExit
 
 void fn_00714120(void) {
     ext_00714130();
@@ -397,8 +397,8 @@ void fn_00714120(void) {
 namespace lift_00714160 {
 // @name initVtableAndRegisterAtExit_00714160
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00714170(void);
-extern void ext_00714180(void);
+extern void ext_00714170(void); // call_call_initObjectVtable
+extern void ext_00714180(void); // registerAtExit
 
 void fn_00714160(void) {
     ext_00714170();
@@ -410,8 +410,8 @@ void fn_00714160(void) {
 namespace lift_007141A0 {
 // @name initVtableAndRegisterAtExit_007141A0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_007141B0(void);
-extern void ext_007141C0(void);
+extern void ext_007141B0(void); // call_call_initObjectVtable
+extern void ext_007141C0(void); // registerAtExit
 
 void fn_007141A0(void) {
     ext_007141B0();
@@ -423,8 +423,8 @@ void fn_007141A0(void) {
 namespace lift_007141E0 {
 // @name initGlobalAndRegisterAtExit_007141E0
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_007141F0(void);
-extern void ext_00714200(void);
+extern void ext_007141F0(void); // call_Unknown
+extern void ext_00714200(void); // registerAtExit
 
 void fn_007141E0(void) {
     ext_007141F0();
@@ -436,8 +436,8 @@ void fn_007141E0(void) {
 namespace lift_00714220 {
 // @name initGlobalAndRegisterAtExit_00714220
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00714230(void);
-extern void ext_00714240(void);
+extern void ext_00714230(void); // call_Unknown
+extern void ext_00714240(void); // registerAtExit
 
 void fn_00714220(void) {
     ext_00714230();
@@ -449,8 +449,8 @@ void fn_00714220(void) {
 namespace lift_00714290 {
 // @name initStaticObject
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_007142A0(void);
-extern void ext_007142B0(void);
+extern void ext_007142A0(void); // call_Unknown
+extern void ext_007142B0(void); // registerAtExit
 
 void fn_00714290(void) {
     ext_007142A0();
@@ -462,8 +462,8 @@ void fn_00714290(void) {
 namespace lift_007142D0 {
 // @name initStaticObject
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_007142E0(void);
-extern void ext_007142F0(void);
+extern void ext_007142E0(void); // call_Unknown
+extern void ext_007142F0(void); // registerAtExit
 
 void fn_007142D0(void) {
     ext_007142E0();
@@ -475,8 +475,8 @@ void fn_007142D0(void) {
 namespace lift_00714310 {
 // @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00714320(void);
-extern void ext_00714330(void);
+extern void ext_00714320(void); // call_call_initObjectVtable
+extern void ext_00714330(void); // registerAtExit
 
 void fn_00714310(void) {
     ext_00714320();
@@ -488,8 +488,8 @@ void fn_00714310(void) {
 namespace lift_00714350 {
 // @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00714360(void);
-extern void ext_00714370(void);
+extern void ext_00714360(void); // call_call_initObjectVtable
+extern void ext_00714370(void); // registerAtExit
 
 void fn_00714350(void) {
     ext_00714360();
@@ -501,8 +501,8 @@ void fn_00714350(void) {
 namespace lift_00714390 {
 // @name initWithVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_007143A0(void);
-extern void ext_007143B0(void);
+extern void ext_007143A0(void); // call_initWithVtable
+extern void ext_007143B0(void); // registerAtExit
 
 void fn_00714390(void) {
     ext_007143A0();
@@ -514,8 +514,8 @@ void fn_00714390(void) {
 namespace lift_00714400 {
 // @name initWithVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00714410(void);
-extern void ext_00714420(void);
+extern void ext_00714410(void); // call_initWithVtable
+extern void ext_00714420(void); // registerAtExit
 
 void fn_00714400(void) {
     ext_00714410();
@@ -527,8 +527,8 @@ void fn_00714400(void) {
 namespace lift_00714470 {
 // @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00714480(void);
-extern void ext_00714490(void);
+extern void ext_00714480(void); // call_call_initObjectVtable
+extern void ext_00714490(void); // registerAtExit
 
 void fn_00714470(void) {
     ext_00714480();
@@ -540,8 +540,8 @@ void fn_00714470(void) {
 namespace lift_007144B0 {
 // @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_007144C0(void);
-extern void ext_007144D0(void);
+extern void ext_007144C0(void); // call_call_initObjectVtable
+extern void ext_007144D0(void); // registerAtExit
 
 void fn_007144B0(void) {
     ext_007144C0();
@@ -553,8 +553,8 @@ void fn_007144B0(void) {
 namespace lift_007144F0 {
 // @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00714500(void);
-extern void ext_00714510(void);
+extern void ext_00714500(void); // call_call_initObjectVtable
+extern void ext_00714510(void); // registerAtExit
 
 void fn_007144F0(void) {
     ext_00714500();
@@ -566,8 +566,8 @@ void fn_007144F0(void) {
 namespace lift_00714530 {
 // @name initObjectVtableAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00714540(void);
-extern void ext_00714550(void);
+extern void ext_00714540(void); // call_call_initObjectVtable
+extern void ext_00714550(void); // registerAtExit
 
 void fn_00714530(void) {
     ext_00714540();
@@ -1016,7 +1016,7 @@ namespace lift_00713740 {
 
 
 extern uint8_t mem_00B5F810;
-extern void* __thiscall ext_00713050(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00713050(void* self_ptr, int32_t count); // initDerivedObject_00713050
 
 void* fn_00713740() {
     return ext_00713050(&mem_00B5F810, 0xAABAF4);
@@ -1030,7 +1030,7 @@ namespace lift_00713780 {
 
 
 extern uint8_t mem_00B5F7B0;
-extern void* __thiscall ext_00713510(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00713510(void* self_ptr, int32_t count); // initAndReturnSelf_00713510
 
 void* fn_00713780() {
     return ext_00713510(&mem_00B5F7B0, 0xAAC1C4);
@@ -1044,7 +1044,7 @@ namespace lift_007137C0 {
 
 
 extern uint8_t mem_00B5F888;
-extern void* __thiscall ext_007131E0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_007131E0(void* self_ptr, int32_t count); // initObjectVtable_007131E0
 
 void* fn_007137C0() {
     return ext_007131E0(&mem_00B5F888, 0xAA9494);
@@ -1058,7 +1058,7 @@ namespace lift_00713800 {
 
 
 extern uint8_t mem_00B5F708;
-extern void* __thiscall ext_00713360(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00713360(void* self_ptr, int32_t count); // initObject
 
 void* fn_00713800() {
     return ext_00713360(&mem_00B5F708, 0xAAC1CC);
@@ -1072,7 +1072,7 @@ namespace lift_00713840 {
 
 
 extern uint8_t mem_00B5F410;
-extern void* __thiscall ext_00713590(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00713590(void* self_ptr, int32_t count); // ctor_00713590
 
 void* fn_00713840() {
     return ext_00713590(&mem_00B5F410, 0xAAC1D4);
@@ -1086,7 +1086,7 @@ namespace lift_00713880 {
 
 
 extern uint8_t mem_00B5F8A0;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713880() {
     return ext_00714440(&mem_00B5F8A0, 0xAA94A4);
@@ -1100,7 +1100,7 @@ namespace lift_007138C0 {
 
 
 extern uint8_t mem_00B5F7E0;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_007138C0() {
     return ext_00714440(&mem_00B5F7E0, 0xAA949C);
@@ -1114,7 +1114,7 @@ namespace lift_00713900 {
 
 
 extern uint8_t mem_00B5F798;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713900() {
     return ext_00714440(&mem_00B5F798, 0xAABFA4);
@@ -1128,7 +1128,7 @@ namespace lift_00713960 {
 
 
 extern uint8_t mem_00B5F3E0;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713960() {
     return ext_00714440(&mem_00B5F3E0, 0xAA8CF4);
@@ -1142,7 +1142,7 @@ namespace lift_007139A0 {
 
 
 extern uint8_t mem_00B5F498;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_007139A0() {
     return ext_00714440(&mem_00B5F498, 0xAA8D00);
@@ -1156,7 +1156,7 @@ namespace lift_007139E0 {
 
 
 extern uint8_t mem_00B5F5F0;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_007139E0() {
     return ext_00714440(&mem_00B5F5F0, 0xAA8D0C);
@@ -1170,7 +1170,7 @@ namespace lift_00713A20 {
 
 
 extern uint8_t mem_00B5F780;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713A20() {
     return ext_00714440(&mem_00B5F780, 0xAABEBC);
@@ -1184,7 +1184,7 @@ namespace lift_00713A60 {
 
 
 extern uint8_t mem_00B5F650;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713A60() {
     return ext_00714440(&mem_00B5F650, 0xAA8D10);
@@ -1198,7 +1198,7 @@ namespace lift_00713AA0 {
 
 
 extern uint8_t mem_00B5F608;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713AA0() {
     return ext_00714440(&mem_00B5F608, 0xAA8D1C);
@@ -1212,7 +1212,7 @@ namespace lift_00713AE0 {
 
 
 extern uint8_t mem_00B5F620;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713AE0() {
     return ext_00714440(&mem_00B5F620, 0xAA8D2C);
@@ -1226,7 +1226,7 @@ namespace lift_00713B20 {
 
 
 extern uint8_t mem_00B5F428;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713B20() {
     return ext_00714440(&mem_00B5F428, 0xAA8D3C);
@@ -1240,7 +1240,7 @@ namespace lift_00713B60 {
 
 
 extern uint8_t mem_00B5F440;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713B60() {
     return ext_00714440(&mem_00B5F440, 0xAA8D4C);
@@ -1254,7 +1254,7 @@ namespace lift_00713BA0 {
 
 
 extern uint8_t mem_00B5F6D8;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713BA0() {
     return ext_00714440(&mem_00B5F6D8, 0xAA8D5C);
@@ -1268,7 +1268,7 @@ namespace lift_00713BE0 {
 
 
 extern uint8_t mem_00B5F4C8;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713BE0() {
     return ext_00714440(&mem_00B5F4C8, 0xAA8D80);
@@ -1282,7 +1282,7 @@ namespace lift_00713C20 {
 
 
 extern uint8_t mem_00B5F398;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713C20() {
     return ext_00714440(&mem_00B5F398, 0xAAC1DC);
@@ -1296,7 +1296,7 @@ namespace lift_00713C60 {
 
 
 extern uint8_t mem_00B5F738;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713C60() {
     return ext_00714440(&mem_00B5F738, 0xAA88C4);
@@ -1310,7 +1310,7 @@ namespace lift_00713CA0 {
 
 
 extern uint8_t mem_00B5F720;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713CA0() {
     return ext_00714440(&mem_00B5F720, 0xAA94AC);
@@ -1324,7 +1324,7 @@ namespace lift_00713CE0 {
 
 
 extern uint8_t mem_00B5F5D8;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00713CE0() {
     return ext_00714440(&mem_00B5F5D8, 0xAAC1E8);
@@ -1338,7 +1338,7 @@ namespace lift_00713E00 {
 
 
 extern uint8_t mem_00B5F870;
-extern void* __thiscall ext_00713DC0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00713DC0(void* self_ptr, int32_t count); // Ctor_00713DC0
 
 void* fn_00713E00() {
     return ext_00713DC0(&mem_00B5F870, 0xAAC1FC);
@@ -1352,7 +1352,7 @@ namespace lift_00713E90 {
 
 
 extern uint8_t mem_00B5F768;
-extern void* __thiscall ext_00713EC0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00713EC0(void* self_ptr, int32_t count); // Object::initWithArg_00713EC0
 
 void* fn_00713E90() {
     return ext_00713EC0(&mem_00B5F768, 0xAAC210);
@@ -1366,7 +1366,7 @@ namespace lift_00713F00 {
 
 
 extern uint8_t mem_00B5F750;
-extern void* __thiscall ext_00713EC0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00713EC0(void* self_ptr, int32_t count); // Object::initWithArg_00713EC0
 
 void* fn_00713F00() {
     return ext_00713EC0(&mem_00B5F750, 0xAAC228);
@@ -1380,7 +1380,7 @@ namespace lift_00714030 {
 
 
 extern uint8_t mem_00B5F668;
-extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00714030() {
     return ext_007140B0(&mem_00B5F668, 0xAA8D90);
@@ -1394,7 +1394,7 @@ namespace lift_00714080 {
 
 
 extern uint8_t mem_00B5F5A8;
-extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00714080() {
     return ext_007140B0(&mem_00B5F5A8, 0xAA8DA8);
@@ -1408,7 +1408,7 @@ namespace lift_007140F0 {
 
 
 extern uint8_t mem_00B5F698;
-extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_007140F0() {
     return ext_007140B0(&mem_00B5F698, 0xAA8D9C);
@@ -1422,7 +1422,7 @@ namespace lift_00714130 {
 
 
 extern uint8_t mem_00B5F828;
-extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00714130() {
     return ext_007140B0(&mem_00B5F828, 0xAA88EC);
@@ -1436,7 +1436,7 @@ namespace lift_00714170 {
 
 
 extern uint8_t mem_00B5F4F8;
-extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00714170() {
     return ext_007140B0(&mem_00B5F4F8, 0xAA88D0);
@@ -1450,7 +1450,7 @@ namespace lift_007141B0 {
 
 
 extern uint8_t mem_00B5F3C8;
-extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_007141B0() {
     return ext_007140B0(&mem_00B5F3C8, 0xAA88DC);
@@ -1464,7 +1464,7 @@ namespace lift_007141F0 {
 
 
 extern uint8_t mem_00B5F6C0;
-extern void* __thiscall ext_00714260(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714260(void* self_ptr, int32_t count); // Unknown_00714260
 
 void* fn_007141F0() {
     return ext_00714260(&mem_00B5F6C0, 0xAAC240);
@@ -1478,7 +1478,7 @@ namespace lift_00714230 {
 
 
 extern uint8_t mem_00B5F7C8;
-extern void* __thiscall ext_00714260(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714260(void* self_ptr, int32_t count); // Unknown_00714260
 
 void* fn_00714230() {
     return ext_00714260(&mem_00B5F7C8, 0xAAC254);
@@ -1492,7 +1492,7 @@ namespace lift_007142A0 {
 
 
 extern uint8_t mem_00B5F5C0;
-extern void* __thiscall ext_00714260(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714260(void* self_ptr, int32_t count); // Unknown_00714260
 
 void* fn_007142A0() {
     return ext_00714260(&mem_00B5F5C0, 0xAAC264);
@@ -1506,7 +1506,7 @@ namespace lift_007142E0 {
 
 
 extern uint8_t mem_00B5F6F0;
-extern void* __thiscall ext_00714260(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714260(void* self_ptr, int32_t count); // Unknown_00714260
 
 void* fn_007142E0() {
     return ext_00714260(&mem_00B5F6F0, 0xAAC274);
@@ -1520,7 +1520,7 @@ namespace lift_00714320 {
 
 
 extern uint8_t mem_00B5F680;
-extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00714320() {
     return ext_007140B0(&mem_00B5F680, 0xAAC28C);
@@ -1534,7 +1534,7 @@ namespace lift_00714360 {
 
 
 extern uint8_t mem_00B5F638;
-extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_007140B0(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00714360() {
     return ext_007140B0(&mem_00B5F638, 0xAAC298);
@@ -1548,7 +1548,7 @@ namespace lift_007143A0 {
 
 
 extern uint8_t mem_00B5F3F8;
-extern void* __thiscall ext_007143D0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_007143D0(void* self_ptr, int32_t count); // initWithVtable_007143D0
 
 void* fn_007143A0() {
     return ext_007143D0(&mem_00B5F3F8, 0xAAC2A0);
@@ -1562,7 +1562,7 @@ namespace lift_00714410 {
 
 
 extern uint8_t mem_00B5F3B0;
-extern void* __thiscall ext_007143D0(void* self_ptr, int32_t count);
+extern void* __thiscall ext_007143D0(void* self_ptr, int32_t count); // initWithVtable_007143D0
 
 void* fn_00714410() {
     return ext_007143D0(&mem_00B5F3B0, 0xAAC2AC);
@@ -1576,7 +1576,7 @@ namespace lift_00714480 {
 
 
 extern uint8_t mem_00B5F550;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00714480() {
     return ext_00714440(&mem_00B5F550, 0xAAC2BC);
@@ -1590,7 +1590,7 @@ namespace lift_007144C0 {
 
 
 extern uint8_t mem_00B5F4B0;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_007144C0() {
     return ext_00714440(&mem_00B5F4B0, 0xAAB3C8);
@@ -1604,7 +1604,7 @@ namespace lift_00714500 {
 
 
 extern uint8_t mem_00B5F840;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00714500() {
     return ext_00714440(&mem_00B5F840, 0xAAC2C8);
@@ -1618,7 +1618,7 @@ namespace lift_00714540 {
 
 
 extern uint8_t mem_00B5F7F8;
-extern void* __thiscall ext_00714440(void* self_ptr, int32_t count);
+extern void* __thiscall ext_00714440(void* self_ptr, int32_t count); // call_initObjectVtable
 
 void* fn_00714540() {
     return ext_00714440(&mem_00B5F7F8, 0xAAC2E0);
@@ -2141,9 +2141,9 @@ void fn_0071E1A0(void) {
 // [0x0071E510] sub_0071E510 (217 bytes)
 namespace lift_0071E510 {
 // Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
-extern void __fastcall ext_006D2160(void* self);
+extern void __fastcall ext_006D2160(void* self); // thunk_ResetAndFreeBuffer156
 // Known callee 0x0071F060: sub_0071F060 (Auto-lifted identical-shape clone of 0x006F8AC0 (Unknown::InitZeroAndDelegate).)
-extern void* __fastcall ext_0071F060(void* self);
+extern void* __fastcall ext_0071F060(void* self); // InitZeroAndDelegate
 // Listed in metadata only; the disassembly never calls 0x006A6C87. Declared and
 // address-taken below so the check sees the reference without adding a call.
 extern int mem_0099679C;
@@ -2187,9 +2187,9 @@ void fn_0071E510(void* self) {
 // [0x00712820] sub_00712820 (49 bytes)
 namespace lift_00712820 {
 // Known callee 0x006FBD30: Unknown::GetPayloadForSlotKey (Selects table entry (field_0x14 + index) of 12-byte records at field_0x10; if its record pointer is non-null and the record's first DWORD matches the entry's first DWORD, forwards the record's second DWORD to ext_006FBC50, otherwise forwards 0.)
-extern DWORD ext_006FBD30(void* self, DWORD index);
+extern DWORD ext_006FBD30(void* self, DWORD index); // GetPayloadForSlotKey
 // Callee 0x006FBD70 takes the receiver in ecx (thiscall) plus one stack argument.
-extern DWORD ext_006FBD70(void* self, DWORD arg);
+extern DWORD ext_006FBD70(void* self, DWORD arg); // Node::disconnectFromSlot
 
 // Metadata-only data references from the original asm (not accessed by the code path).
 extern int mem_00925284;
@@ -2287,9 +2287,9 @@ DWORD fn_00712820(void* self, DWORD arg) {
 
 // [0x00717D60] sub_00717D60 (79 bytes)
 namespace lift_00717D60 {
-extern void __fastcall ext_0070CD30(void* self);
-extern void __fastcall ext_00717DE0(void* self);
-extern int mem_00996310;
+extern void __fastcall ext_0070CD30(void* self); // ObjectBase::initAndPopulateChildren_0070CD30
+extern void __fastcall ext_00717DE0(void* self); // Object::reset
+extern int mem_00996310; // "0*q"
 
 // @name ObjectBase::destructor
 // @class ObjectBase
@@ -2304,8 +2304,8 @@ void fn_00717D60(void* self) {
 
 // [0x007152D0] sub_007152D0 (143 bytes)
 namespace lift_007152D0 {
-extern void __fastcall ext_00705450(void* self);
-extern void __fastcall ext_00711220(void* self);
+extern void __fastcall ext_00705450(void* self); // Node::destroy_00705450
+extern void __fastcall ext_00711220(void* self); // Node::~Node_00711220
 
 // @name destroyEmbeddedSubobjects
 // @summary Destroys five embedded subobjects (+0xE0, +0x168, +0x1F0, +0x290, +0x318) via ext_00711220 in reverse order of declaration, then runs base cleanup ext_00705450 on self.

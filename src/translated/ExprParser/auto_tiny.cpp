@@ -4,10 +4,10 @@
 #include <new>
 #include <string>
 
-extern "C" void __fastcall ext_00420070(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_00420070(void* self); // ExprParser::ExpressionException::call_~DIBException
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name ExprParser::BoolType::vfunc_14
 // @class ExprParser::BoolType
 // @summary Stdcall leaf (ret 4): takes one pointer argument and returns the 32-bit value stored at its first dword.
@@ -15,14 +15,14 @@ extern "C" void __cdecl ext_006A5C5C(void* ptr);
 extern "C" uint32_t __stdcall fn_0049C000(const uint32_t* self) {
     return *self;
 }
-extern "C" void __fastcall ext_0065F440(void* self);
-extern "C" void __fastcall ext_0066EDB0(void* self);
-extern "C" void __fastcall ext_006710E0(void* self);
-extern "C" void __fastcall ext_006737B0(void* self);
-extern "C" void __fastcall ext_006991A0(void* self);
-extern "C" void __fastcall ext_0069AA80(void* self);
-extern "C" void __fastcall ext_0069A830(void* self);
-extern "C" void __fastcall ext_006A2C20(void* self);
+extern "C" void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
+extern "C" void __fastcall ext_0066EDB0(void* self); // ExprParser::ExpressionContainerType::scalarDeletingDestructor
+extern "C" void __fastcall ext_006710E0(void* self); // scalarDeletingDestructor
+extern "C" void __fastcall ext_006737B0(void* self); // ExprParser::DeclarationsParser::~DeclarationsParser (base body)
+extern "C" void __fastcall ext_006991A0(void* self); // UnknownClass_dtor_006991A0
+extern "C" void __fastcall ext_0069AA80(void* self); // ExprParser::ExpressionContainer::vfunc_0
+extern "C" void __fastcall ext_0069A830(void* self); // ReleaseOwnedBuffers
+extern "C" void __fastcall ext_006A2C20(void* self); // ExprParser::ParseException::~ParseException
 
 // @name ExprParser::RealType::vfunc_1
 // @class ExprParser::RealType

@@ -8,7 +8,7 @@ extern void ext_00537EC0(void* self);   // member destructor for embedded object
 extern void ext_0053A810(void* self);   // base-class destructor chain
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 // cdecl, single pointer argument (deletes the object storage).
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name Primitives::HingeLimit::vfunc_0
 // @class Primitives::HingeLimit
@@ -31,9 +31,9 @@ void* fn_0052FD30(void* self, uint32_t flags) {
 // [0x0053BEF0] Primitives::HingeLimit::vfunc_28 (152 bytes)
 namespace lift_0053BEF0 {
 // OglRenderer::vfunc_118 (thiscall: ecx = renderer, returns pointer to float pair)
-extern float* ext_005B11F0(void* ecx);
+extern float* ext_005B11F0(void* ecx); // OglRenderer::vfunc_118
 // sub_00537ED0 (thiscall: ecx = sub-object, 5 stack args)
-extern void __thiscall ext_00537ED0(void* ecx, float a0, float a1, float a2, float a3, uint32_t a4);
+extern void __thiscall ext_00537ED0(void* ecx, float a0, float a1, float a2, float a3, uint32_t a4); // RenderPieSlice
 // OPENGL32 IAT slots (function pointers)
 extern void* mem_00925414; // glPushMatrix
 extern void* mem_009254CC; // glRotatef

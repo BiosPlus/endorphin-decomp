@@ -2,8 +2,8 @@
 #include "lift_compat.h"
 
 extern "C" uint32_t mem_00A9F288;
-extern "C" void* ext_006404E0(void* arg, uint32_t value);
-extern "C" void ext_005AA6C0(void* self, void* arg);
+extern "C" void* ext_006404E0(void* arg, uint32_t value); // createChild_006404E0
+extern "C" void ext_005AA6C0(void* self, void* arg); // NMData::RigNode::vfunc_22
 
 // [0x005AAA40] NMData::RigRoot::vfunc_22 (36 bytes)
 // @name NMData::RigRoot::vfunc_22
@@ -27,9 +27,9 @@ namespace lift_005ABE20 {
 // @field NMData::RigRoot +0x150 void* field_0x150
 
 // Allocator thunk (IAT forward to MFC80 ord_762); cdecl, takes the byte count.
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Base-class initializer sub_005ABA70; __thiscall with one stack argument.
-extern void ext_005ABA70(void* self, void* outer);
+extern void ext_005ABA70(void* self, void* outer); // AnimatableTransformDerived::AnimatableTransformDerived
 
 void* fn_005ABE20(void* self) {
     // Caller's this points at the RigRoot sub-object at +0x0C; recover the outer pointer.

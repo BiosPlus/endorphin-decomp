@@ -25,7 +25,7 @@ void __thiscall ext_005184B0(void* out, uint32_t a, uint32_t b);
 double __thiscall ext_0050FA20(void* self);
 void* __cdecl ext_00435D00(void* os, const char* str);
 
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 extern void* mem_00924E90;
 extern void* mem_00924FA0;
 extern void* mem_00924E5C;
@@ -97,13 +97,13 @@ void __thiscall fn_005196C0(void* self) {
 
 // [0x00519AE0] SelectionMethodSteadyStateGrid::vfunc_2 (284 bytes)
 namespace lift_00519AE0 {
-extern void* __thiscall ext_006955D0(void* self);
+extern void* __thiscall ext_006955D0(void* self); // getStaticInstance00B5BDB8
 // Known callee 0x00435D00: ostreamInsertCString (Inserts a null-terminated C-string into an ostream with width padding and error state handling.)
-extern void* ext_00435D00(void* os, const char* str);
-extern void __thiscall ext_005193A0(void* self, uint32_t arg);
+extern void* ext_00435D00(void* os, const char* str); // ostreamInsertCString
+extern void __thiscall ext_005193A0(void* self, uint32_t arg); // SelectionMethodSteadyStateGrid::selectBestChildAndReport
 // Known callee 0x00695240: Unknown::twistMersenneState_00695240 (MT19937 state regeneration: twists the 624-word state at this, then sets left=624 and next=this.)
-extern void __thiscall ext_00695240(void* self);
-extern void __thiscall ext_00519820(void* self);
+extern void __thiscall ext_00695240(void* self); // twistMersenneState_00695240
+extern void __thiscall ext_00519820(void* self); // SelectionMethodSteadyStateGrid::sampleAndCopyGroupRecords_00519820
 extern int mem_00924E90; // std::endl (function address value)
 extern int mem_00924FA0; // std::cout
 extern int mem_00924E5C; // basic_ostream<char>::operator<<(int) (thiscall)

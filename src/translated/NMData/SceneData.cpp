@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/SceneData.cpp
 #include "lift_compat.h"
+#include "NMData_SceneData.h"
 #include <cstdint>
 #include <cstdlib>
 #include <new>
@@ -74,7 +75,7 @@ void __thiscall ext_00675020(void* self, void* node);
 void __thiscall ext_004C43E0(void* self, void* node);
 
 extern void* mem_00A9F558;
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 extern void* mem_00A9FAB0;
@@ -386,20 +387,20 @@ extern uint8_t mem_00924FE8[];
 extern uint8_t mem_00924FEC[];
 extern uint8_t mem_00924FF0[];
 extern uint8_t mem_00924FF4[];
-extern uint8_t mem_00925134[];
-extern uint8_t mem_009251E4[];
+extern uint8_t mem_00925134[]; // "P{b"
+extern uint8_t mem_009251E4[]; // "B|b"
 extern uint8_t mem_00928B5D[];
 extern uint8_t mem_0092A0D0[];
-extern uint8_t mem_00934424[];
-extern uint8_t mem_0093C170[];
-extern uint8_t mem_0093C1E4[];
-extern uint8_t mem_0093C1F8[];
-extern uint8_t mem_0093C20C[];
-extern uint8_t mem_0093C220[];
-extern uint8_t mem_0093C240[];
-extern uint8_t mem_0093C25C[];
-extern uint8_t mem_0093C270[];
-extern uint8_t mem_0093C288[];
+extern uint8_t mem_00934424[]; // "background"
+extern uint8_t mem_0093C170[]; // "Loading characters..."
+extern uint8_t mem_0093C1E4[]; // "Pre-processing..."
+extern uint8_t mem_0093C1F8[]; // "Loading Channels..."
+extern uint8_t mem_0093C20C[]; // "Loading world..."
+extern uint8_t mem_0093C220[]; // "Loading animation options..."
+extern uint8_t mem_0093C240[]; // "Loading timeline events..."
+extern uint8_t mem_0093C25C[]; // "Loading poses..."
+extern uint8_t mem_0093C270[]; // "Loading environment..."
+extern uint8_t mem_0093C288[]; // "Clearing current scene..."
 extern uint8_t mem_00A2E914[];
 extern uint8_t mem_00A32928[];
 extern const char* mem_00A9ED2C;
@@ -500,7 +501,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     (void)mem_00925134; (void)mem_009251E4;
     ext_0047CAD0(self);
 
-    void* progress = lift_field<void*>(self, 0x558);
+    void* progress = lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
     if (progress) {
         int32_t end_t = lift_field<int32_t>(xmlNode, 0x5C);
         int32_t start_t = lift_field<int32_t>(xmlNode, 0x50);
@@ -513,7 +514,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     void* ver_prop = ext_0063EFE0(xmlNode, mem_00A9F8E8);
     int32_t version = 0;
     ext_0053F5F0(&version, ver_prop);
-    lift_field<int32_t>(self, 0x538) = version;
+    lift_field<int32_t>(self, lifted_layout::NMData_SceneData_Fields::kOffset_version) = version;
 
     void* p1 = ext_0063EFE0(xmlNode, mem_00A9FAB0);
     if (!isSentinelNode(p1)) {
@@ -522,9 +523,9 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
 
     void* p2 = ext_0063EFE0(xmlNode, mem_00A9F58C);
     if (!isSentinelNode(p2)) {
-        ext_004275E0(&lift_field<std::string>(self, 0x53C), p2);
+        ext_004275E0(&lift_field<std::string>(self, lifted_layout::NMData_SceneData_Fields::kOffset_str_0x53C), p2);
     } else {
-        lift_field<std::string>(self, 0x53C) = ext_00679D80();
+        lift_field<std::string>(self, lifted_layout::NMData_SceneData_Fields::kOffset_str_0x53C) = ext_00679D80();
     }
 
     lift_field<uint8_t>(self, 0x530) = 0;
@@ -534,14 +535,14 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         lift_field<uint8_t>(self, 0x530) = 1;
     }
 
-    if (lift_field<void*>(self, 0x558)) {
+    if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback)) {
         int32_t diff = lift_field<int32_t>(env_node, 0x5C) - lift_field<int32_t>(env_node, 0x50) + 0x28;
-        reportProgress(lift_field<void*>(self, 0x558), diff, reinterpret_cast<const char*>(mem_0093C270));
+        reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), diff, reinterpret_cast<const char*>(mem_0093C270));
     }
 
     void* global_mgr = ext_006690D0();
     void* bg_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE90, 0, 1));
-    void* bg_obj = lift_field<void*>(self, 0x24);
+    void* bg_obj = lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_taken);
     if (!isSentinelNode(bg_node)) {
         void** vt = *reinterpret_cast<void***>(bg_obj);
         auto fn_load = reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[1]);
@@ -558,21 +559,21 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
 
     {
         std::string s_bg(reinterpret_cast<const char*>(mem_00934424));
-        void* bg_sub = lift_ptr<void>(lift_field<void*>(self, 0x24), 4);
+        void* bg_sub = lift_ptr<void>(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_taken), 4);
         void** vt = *reinterpret_cast<void***>(bg_sub);
         auto fn_set_name = reinterpret_cast<void(__thiscall*)(void*, std::string*)>(vt[0x5C / 4]);
         fn_set_name(bg_sub, &s_bg);
     }
 
-    lift_field<uint8_t>(lift_field<void*>(self, 0x24), 0x4E1) = 0;
+    lift_field<uint8_t>(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_taken), 0x4E1) = 0;
 
-    if (lift_field<void*>(self, 0x558)) {
+    if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback)) {
         int32_t diff = lift_field<int32_t>(bg_node, 0x5C) - lift_field<int32_t>(bg_node, 0x50);
-        reportProgress(lift_field<void*>(self, 0x558), diff, reinterpret_cast<const char*>(mem_0093C170));
+        reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), diff, reinterpret_cast<const char*>(mem_0093C170));
     }
 
     {
-        void* head = lift_field<void*>(self, 0x1C);
+        void* head = lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_flag_1c);
         void* first = lift_field<void*>(head, 0);
         void* m18 = lift_ptr<void>(self, 0x18);
         ext_005A0910(m18, m18, first, m18, head);
@@ -596,7 +597,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
             it.ptr = static_cast<uint8_t*>(it.ptr) + 4;
             ext_00427A60(&it);
         }
-        reportProgress(lift_field<void*>(self, 0x558), 0, reinterpret_cast<const char*>(mem_0093C25C));
+        reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), 0, reinterpret_cast<const char*>(mem_0093C25C));
     } else {
         std::string key(mem_00A9ED98);
         void* found = ext_00668150(global_mgr, 0, &key);
@@ -657,9 +658,9 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
             it.ptr = static_cast<uint8_t*>(it.ptr) + 4;
             ext_00427A60(&it);
         }
-        if (lift_field<void*>(self, 0x558)) {
+        if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback)) {
             int32_t diff = lift_field<int32_t>(events_node, 0x5C) - lift_field<int32_t>(events_node, 0x50);
-            reportProgress(lift_field<void*>(self, 0x558), diff, reinterpret_cast<const char*>(mem_0093C240));
+            reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), diff, reinterpret_cast<const char*>(mem_0093C240));
         }
     } else {
         void* ev_node2 = normalizeSentinel(ext_0063F530(events_node, mem_00A9F1A4, 0, 1));
@@ -671,7 +672,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
             fn_load(ev, ev_node2);
             std::string ev_name(lift_field<std::string>(ev, 0x64));
             if (ev_name.empty()) {
-                void* head = lift_field<void*>(self, 0x1C);
+                void* head = lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_flag_1c);
                 void* first = lift_field<void*>(head, 0);
                 void* ch = lift_field<void*>(first, 0x28);
                 void* ch_sub = lift_ptr<void>(ch, 4);
@@ -681,9 +682,9 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
             }
             ext_00479990(lift_ptr<void>(self, 0x524), ev_name, ev);
         }
-        if (lift_field<void*>(self, 0x558)) {
+        if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback)) {
             int32_t diff = lift_field<int32_t>(events_node, 0x5C) - lift_field<int32_t>(events_node, 0x50);
-            reportProgress(lift_field<void*>(self, 0x558), diff, reinterpret_cast<const char*>(mem_0093C240));
+            reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), diff, reinterpret_cast<const char*>(mem_0093C240));
         }
     }
 
@@ -840,8 +841,8 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         ext_0059A8D0(g594, &s_key, lift_ptr<void>(self, 0x50));
     }
 
-    if (lift_field<void*>(self, 0x558)) {
-        reportProgress(lift_field<void*>(self, 0x558), max_t - min_t, reinterpret_cast<const char*>(mem_0093C220));
+    if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback)) {
+        reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), max_t - min_t, reinterpret_cast<const char*>(mem_0093C220));
     }
 
     if (version == 1) {
@@ -864,7 +865,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     }
 
     void* world_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F414, 0, 1));
-    reportProgress(lift_field<void*>(self, 0x558), 0, reinterpret_cast<const char*>(mem_0093C20C));
+    reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), 0, reinterpret_cast<const char*>(mem_0093C20C));
 
     if (terrain_obj && !isSentinelNode(world_node)) {
         void* sub_w = normalizeSentinel(ext_0063F530(world_node, mem_00A9EDAC, 0, 1));
@@ -885,20 +886,20 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         c_it.ptr = static_cast<uint8_t*>(c_it.ptr) + 4;
     }
 
-    if (lift_field<void*>(self, 0x558)) {
+    if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback)) {
         int32_t diff = lift_field<int32_t>(chans_node, 0x5C) - lift_field<int32_t>(chans_node, 0x50);
-        reportProgress(lift_field<void*>(self, 0x558), diff, reinterpret_cast<const char*>(mem_0093C1F8));
+        reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), diff, reinterpret_cast<const char*>(mem_0093C1F8));
     }
 
     void* anim_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9ED2C, 0, 1));
-    ext_004C4A40(lift_ptr<void>(self, 8), anim_node, lift_field<void*>(self, 0x558));
+    ext_004C4A40(lift_ptr<void>(self, 8), anim_node, lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback));
 
-    if (lift_field<void*>(self, 0x558)) {
-        reportProgress(lift_field<void*>(self, 0x558), 0, reinterpret_cast<const char*>(mem_0093C1E4));
+    if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback)) {
+        reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), 0, reinterpret_cast<const char*>(mem_0093C1E4));
         int32_t diff = lift_field<int32_t>(xmlNode, 0x5C) - lift_field<int32_t>(xmlNode, 0x50);
-        void** vt = *reinterpret_cast<void***>(lift_field<void*>(self, 0x558));
+        void** vt = *reinterpret_cast<void***>(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback));
         auto fn_4 = reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vt[1]);
-        fn_4(lift_field<void*>(self, 0x558), diff);
+        fn_4(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), diff);
     }
 
     if (lift_field<void*>(self, 0x514)) {
@@ -930,8 +931,8 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         }
     }
 
-    ext_004C4440(lift_field<void*>(self, 0x28), xmlNode);
+    ext_004C4440(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_pointer), xmlNode);
     ext_0047D720(self);
-    lift_field<void*>(self, 0x558) = nullptr;
+    lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback) = nullptr;
 }
 } // namespace lift_0047DD50

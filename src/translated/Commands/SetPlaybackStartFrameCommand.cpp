@@ -4,7 +4,7 @@
 
 // [0x0048E070] Commands::SetPlaybackStartFrameCommand::vfunc_1 (13 bytes)
 namespace lift_0048E070 {
-extern void ext_00473670(void* ecxArg, uint32_t stackArg);
+extern void ext_00473670(void* ecxArg, uint32_t stackArg); // Object::setStartFrameAndUpdateBounds
 
 // @name Commands::SetPlaybackStartFrameCommand::vfunc_1
 // @class Commands::SetPlaybackStartFrameCommand
@@ -20,7 +20,7 @@ void fn_0048E070(void* self) {
 
 // [0x0048E080] Commands::SetPlaybackStartFrameCommand::vfunc_2 (13 bytes)
 namespace lift_0048E080 {
-extern void ext_00473670(void* ecx_this, uintptr_t arg0);
+extern void ext_00473670(void* ecx_this, uintptr_t arg0); // Object::setStartFrameAndUpdateBounds
 
 // @name Commands::SetPlaybackStartFrameCommand::vfunc_2
 // @class Commands::SetPlaybackStartFrameCommand
@@ -42,7 +42,7 @@ namespace lift_0048E4D0 {
 // @field Commands::SetPlaybackStartFrameCommand +0x14 int32_t field_0x14
 
 
-extern void* ext_00435D00(void*, const char*);
+extern void* ext_00435D00(void*, const char*); // ostreamInsertCString
 extern void* (__thiscall *mem_00924E4C)(void*, int, int);
 extern void* (__thiscall *mem_00924E5C)(void*, int32_t);
 extern void* (__thiscall *mem_00924E54)(void*, void*);

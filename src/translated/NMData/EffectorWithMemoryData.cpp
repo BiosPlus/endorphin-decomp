@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/EffectorWithMemoryData.cpp
 #include "lift_compat.h"
+#include "NMData_EffectorWithMemoryData.h"
 #include <cstdint>
 #include <string>
 
@@ -10,14 +11,14 @@ extern "C" void* ext_string_concat_str_str(void* result, const void* lhs, const 
 extern "C" void* ext_string_concat_str_cstr(void* result, const void* lhs, const char* rhs);
 extern "C" void __thiscall ext_string_dtor(void* self);
 // Read-only C string literals in .rdata.
-extern "C" const char mem_00972218[];
-extern "C" const char mem_0093BF0C[];
+extern "C" const char mem_00972218[]; // "EffectorWithMemoryData("
+extern "C" const char mem_0093BF0C[]; // ")"
 
 // [0x0060C2C0] NMData::EffectorWithMemoryData::vfunc_20 (157 bytes)
 namespace lift_0060C2C0 {
 // .rdata string literals (0x00972218 prefix, 0x0093BF0C suffix).
-extern const char mem_00972218[];
-extern const char mem_0093BF0C[];
+extern const char mem_00972218[]; // "EffectorWithMemoryData("
+extern const char mem_0093BF0C[]; // ")"
 // MSVCP80 IAT slots (std::string ctor / concat / dtor). Replaced by portable std::string ops below.
 extern void* mem_00924ECC;
 extern void* mem_00924FD0;
@@ -44,11 +45,11 @@ std::string fn_0060C2C0(void* self) {
 namespace lift_0060D3E0 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // cdecl allocator, called with 0x88 bytes.
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x00607E70: sub_00607E70 (85B). Thiscall, no stack args; constructs the new object.
-extern void __thiscall ext_00607E70(void* self);
+extern void __thiscall ext_00607E70(void* self); // NMData::EffectorWithMemoryData::initBaseVtableAndRebuild_00607E70
 // Known callee 0x0060CDE0: NMData::EffectorData::vfunc_15 (If arg3 is null, allocates and constructs a 0x60-byte object; then fills it from arg1 and this, invokes its vtable slot 0x30 with this, stores it at this+0x40 and returns it.)
-extern void* __thiscall ext_0060CDE0(void* self, void* arg1, uint32_t arg2, void* arg3);
+extern void* __thiscall ext_0060CDE0(void* self, void* arg1, uint32_t arg2, void* arg3); // NMData::EffectorData::vfunc_15
 
 // @name NMData::EffectorWithMemoryData::vfunc_15
 // @class NMData::EffectorWithMemoryData
@@ -66,8 +67,8 @@ extern void* __thiscall fn_0060D3E0(void* self, void* arg1, uint32_t arg2, void*
         ext_00607E70(obj);
     }
 
-    lift_field<uint32_t>(obj, 0x68) = lift_field<uint32_t>(self, 0x60);
-    lift_field<float>(obj, 0x60) = lift_field<float>(self, 0x5C);
+    lift_field<uint32_t>(obj, 0x68) = lift_field<uint32_t>(self, lifted_layout::NMData_EffectorWithMemoryData_Fields::kOffset_m_memorySpan);
+    lift_field<float>(obj, 0x60) = lift_field<float>(self, lifted_layout::NMData_EffectorWithMemoryData_Fields::kOffset_m_integralGradient);
 
     return ext_0060CDE0(self, arg1, arg2, obj);
 }
@@ -77,16 +78,16 @@ extern void* __thiscall fn_0060D3E0(void* self, void* arg1, uint32_t arg2, void*
 namespace lift_0060C910 {
 // Known callee 0x0060C640: NMData::EffectorData::vfunc_13 (thiscall: ECX = this, stack arg1).
 // Initializes base data from arg1, then reads float/int/bool attributes into this+0x44..+0x58.
-extern void __thiscall ext_0060C640(void* self, void* arg1);
+extern void __thiscall ext_0060C640(void* self, void* arg1); // NMData::EffectorData::vfunc_13
 // Known callee 0x0063F530 (thiscall: ECX = arg1; stack: name, 0, 1). Returns a pointer-sized
 // lookup result in EAX.
-extern uint32_t __thiscall ext_0063F530(void* self, const char* name, uint32_t zero, uint32_t one);
+extern uint32_t __thiscall ext_0063F530(void* self, const char* name, uint32_t zero, uint32_t one); // findNamedEntryValue_0063F530
 // Known callee 0x0053F5F0: parseIntFromStringProp (ECX = &slot; stack: out, &slot).
 // Calls ext_004275C0 to get a string, converts it with atoi, and stores the integer at *out.
-extern void __thiscall ext_0053F5F0(void* slot, void* out, void* slot_arg);
+extern void __thiscall ext_0053F5F0(void* slot, void* out, void* slot_arg); // parseIntFromStringProp
 // Known callee 0x0046C0A0: parseFloatFromString (ECX = &slot; stack: out, &slot).
 // Calls ext_004275C0 to get a std::string, converts it with atof, and stores the float at *out.
-extern void __thiscall ext_0046C0A0(void* slot, float* out, void* slot_arg);
+extern void __thiscall ext_0046C0A0(void* slot, float* out, void* slot_arg); // parseFloatFromString
 
 // .data globals holding C string pointers (attribute names).
 extern uint32_t mem_00A9F0BC;
@@ -133,27 +134,27 @@ void __thiscall fn_0060C910(void* self, void* arg1) {
     // Integer attribute into this+0x60.
     const char* name_int = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F0BC));
     uint32_t slot = normalize_sentinel(ext_0063F530(arg1, name_int, 0, 1));
-    ext_0053F5F0(&slot, &lift_field<uint32_t>(self, 0x60), &slot);
+    ext_0053F5F0(&slot, &lift_field<uint32_t>(self, lifted_layout::NMData_EffectorWithMemoryData_Fields::kOffset_m_memorySpan), &slot);
 
     // Float attribute into this+0x5C.
     const char* name_float = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EFEC));
     slot = normalize_sentinel(ext_0063F530(arg1, name_float, 0, 1));
-    ext_0046C0A0(&slot, &lift_field<float>(self, 0x5C), &slot);
+    ext_0046C0A0(&slot, &lift_field<float>(self, lifted_layout::NMData_EffectorWithMemoryData_Fields::kOffset_m_integralGradient), &slot);
 }
 } // namespace lift_0060C910
 
 // [0x0060CE80] NMData::EffectorWithMemoryData::vfunc_22 (126 bytes)
 namespace lift_0060CE80 {
 // __thiscall helpers: self = ecx, remaining args pushed (callee pops).
-extern void ext_0060C820(void* self, void* a1, void* a2, void* a3);
-extern void ext_0060C070(void* self, void* p0, void* p1, const char* name);
-extern void ext_00487A30(void* self, float p0, float p1, const char* name);
+extern void ext_0060C820(void* self, void* a1, void* a2, void* a3); // NMData::EffectorLinearData::validateEqual
+extern void ext_0060C070(void* self, void* p0, void* p1, const char* name); // assertIntsEqualOrThrow
+extern void ext_00487A30(void* self, float p0, float p1, const char* name); // checkRangeOrThrow
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (cdecl, 5 args).
-extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, void* srcType, void* targetType, int isReference);
+extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, void* srcType, void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 extern int mem_00A94EC4;
 extern int mem_00A93790;
-extern int mem_00972380;
-extern int mem_0097236C;
+extern int mem_00972380; // "m_memorySpan"
+extern int mem_0097236C; // "m_integralGradient"
 
 // @name NMData::EffectorWithMemoryData::vfunc_22
 // @class NMData::EffectorWithMemoryData
@@ -165,14 +166,14 @@ void fn_0060CE80(void* self, void* a1, void* a2, void* a3) {
 
     void* other = ext_006A6E9E(a1, 0, &mem_00A93790, &mem_00A94EC4, 1);
 
-    uint32_t selfMemorySpan = lift_field<uint32_t>(self, 0x60);
+    uint32_t selfMemorySpan = lift_field<uint32_t>(self, lifted_layout::NMData_EffectorWithMemoryData_Fields::kOffset_m_memorySpan);
     uint32_t otherMemorySpan = lift_field<uint32_t>(other, 0x60);
     ext_0060C070(&a2,
                  &selfMemorySpan,
                  &otherMemorySpan,
                  reinterpret_cast<const char*>(&mem_00972380));
 
-    float selfIntegralGradient = lift_field<float>(self, 0x5C);
+    float selfIntegralGradient = lift_field<float>(self, lifted_layout::NMData_EffectorWithMemoryData_Fields::kOffset_m_integralGradient);
     float otherIntegralGradient = lift_field<float>(other, 0x5C);
     ext_00487A30(&a2,
                  selfIntegralGradient,
@@ -208,10 +209,10 @@ void* __thiscall fn_0060BF00(void* self, void* arg1) {
     ext_00427550(&tmp, "WithMemory");
 
     void* node_60 = ext_00640390(edi, mem_00A9F0BC, 0);
-    ext_00640AA0(node_60, lift_field<uint32_t>(self, 0x60));
+    ext_00640AA0(node_60, lift_field<uint32_t>(self, lifted_layout::NMData_EffectorWithMemoryData_Fields::kOffset_m_memorySpan));
 
     void* node_5c = ext_00640390(edi, mem_00A9EFEC, 0);
-    ext_00640BC0(node_5c, lift_field<float>(self, 0x5C));
+    ext_00640BC0(node_5c, lift_field<float>(self, lifted_layout::NMData_EffectorWithMemoryData_Fields::kOffset_m_integralGradient));
 
     return arg1;
 }

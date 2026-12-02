@@ -5,10 +5,10 @@
 
 namespace lift_00444520 {
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x00430310: sub_00430310 (Auto-lifted identical-shape clone of 0x00433B70 (forwardToChildAt114IfPresent).)
-extern void __thiscall ext_00430310(void* self, int32_t stackArg);
-extern void __thiscall ext_00584C00(void* self);
+extern void __thiscall ext_00430310(void* self, int32_t stackArg); // NodeView::forwardToChildAt114IfPresent
+extern void __thiscall ext_00584C00(void* self); // getByteField68
 extern int mem_00ACDB40;
 
 // @name NodeView::vfunc_2_off_150
@@ -68,7 +68,7 @@ uint8_t fn_00444520(void* self, int32_t arg) {
 // [0x00445F80]
 namespace lift_00445F80 {
 extern int (__stdcall *mem_009256CC)(void* hWnd);
-    extern void (__cdecl *mem_00925134)(void);
+    extern void (__cdecl *mem_00925134)(void); // "P{b"
     void __thiscall ext_0045C1C0(void* self);
     void* __cdecl ext_006A6E9E(void* inptr, int vf_delta, void* src_type, void* dst_type, int is_ref);
     void __thiscall ext_0045CA40(void* self, void* obj);
@@ -144,18 +144,18 @@ struct CMenu_LIFT {
     void* hMenu;
 };
 
-extern void* __thiscall ext_00584A10(void* self);
-extern void __thiscall ext_006A616C(void* self, void* hMenu);
-extern uint8_t __thiscall ext_00584C00(void* self);
-extern uint8_t __thiscall ext_00584C20(void* self);
-extern int32_t __thiscall ext_006A65E0(void* self, uint32_t flags, int32_t x, int32_t y, void* pWnd, void* lpRect);
-extern void __thiscall ext_0045C240(void* self);
-extern void __thiscall ext_005867A0(void* self, uint32_t arg0);
-extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
-extern void __thiscall ext_00430310(void* self, int32_t stackArg);
-extern void __thiscall ext_00446790(void* this_ptr, void* node, int32_t action);
-extern void __thiscall ext_004444C0(void* this_ptr, void* obj);
-extern void __thiscall ext_006A6166(void* self);
+extern void* __thiscall ext_00584A10(void* self); // getStringFieldOrFallback_00584A10
+extern void __thiscall ext_006A616C(void* self, void* hMenu); // thunk_MFC80_ord_1283
+extern uint8_t __thiscall ext_00584C00(void* self); // getByteField68
+extern uint8_t __thiscall ext_00584C20(void* self); // getByteField69
+extern int32_t __thiscall ext_006A65E0(void* self, uint32_t flags, int32_t x, int32_t y, void* pWnd, void* lpRect); // thunk_MFC80_ord_6144
+extern void __thiscall ext_0045C240(void* self); // NodeView::call_WalkAndNotifyItems
+extern void __thiscall ext_005867A0(void* self, uint32_t arg0); // dispatchToRangeElements_005867A0
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern void __thiscall ext_00430310(void* self, int32_t stackArg); // NodeView::forwardToChildAt114IfPresent
+extern void __thiscall ext_00446790(void* this_ptr, void* node, int32_t action); // dispatchNodeActionByType
+extern void __thiscall ext_004444C0(void* this_ptr, void* obj); // updateField0x69FromSub00584C20
+extern void __thiscall ext_006A6166(void* self); // thunk_MFC80_ord_1955
 
 extern uint32_t mem_00924FE0;
 extern uint32_t mem_00924FC0;

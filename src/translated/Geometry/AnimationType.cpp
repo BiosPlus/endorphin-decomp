@@ -23,7 +23,7 @@ extern "C" uint32_t mem_00B435B4;
 extern "C" uint32_t mem_00B435B8;
 extern "C" uint32_t mem_00B435BC;
 extern "C" uint32_t mem_00B435C0;
-extern "C" void ext_00671F30(DWORD a0, DWORD a1, DWORD a2);
+extern "C" void ext_00671F30(DWORD a0, DWORD a1, DWORD a2); // initOutputBufferWithGlobal
 
 // [0x005B4860] Geometry::AnimationType::vfunc_12 (89 bytes)
 void* fn_005B4860() {

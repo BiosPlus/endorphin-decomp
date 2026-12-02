@@ -37,17 +37,17 @@ namespace lift_005B0820 {
 // @field NMData::PoseData +0x64 std::string field_0x64
 // @field NMData::PoseData +0x80 uint32_t field_0x80
 
-extern void __cdecl ext_004275E0(void* dst, void* obj);
-extern void __thiscall ext_00427A60(void* self);
-extern void __thiscall ext_005877B0(void* self);
-extern void __thiscall ext_00593520(void* self);
-extern uint32_t __cdecl ext_00593710(std::string s);
-extern void __thiscall ext_00593910(void* self, void* node);
-extern void __thiscall ext_005A2640(void* self, void* key, uint32_t val);
-extern void __thiscall ext_005B0780(void* self);
-extern void* __thiscall ext_0063EFE0(void* self, const char* name);
-extern void* __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b);
-extern void __thiscall ext_0065F2A0(void* self);
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
+extern void __thiscall ext_00427A60(void* self); // advanceIteratorUntilMatch
+extern void __thiscall ext_005877B0(void* self); // initState_005877B0
+extern void __thiscall ext_00593520(void* self); // initWithChildSubobject_00593520
+extern uint32_t __cdecl ext_00593710(std::string s); // ClassifyStringToken
+extern void __thiscall ext_00593910(void* self, void* node); // Transform::vfunc_21
+extern void __thiscall ext_005A2640(void* self, void* key, uint32_t val); // NMData::PoseData::insertUniqueChecked_005A2640
+extern void __thiscall ext_005B0780(void* self); // call_DestroyNodeChain
+extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
+extern void* __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
+extern void __thiscall ext_0065F2A0(void* self); // dispatchFirstFieldToGlobal
 
 extern const char* mem_00A9F554;
 extern const char* mem_00A9F8D8;
@@ -56,7 +56,7 @@ extern const char* mem_00A9F838;
 extern const char* mem_00A9F200;
 extern const char* mem_00A9ED98;
 extern void* mem_00924FF4;
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 namespace {
 
@@ -180,20 +180,20 @@ extern uint32_t mem_00B40640;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FF4;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 
-extern void* __thiscall ext_00640110(void* self, uint32_t tag);
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern std::string* __cdecl ext_005937B0(std::string* out, uint32_t val);
-extern void* __thiscall ext_006404E0(void* self, uint32_t tag);
-extern void __thiscall ext_00593520(void* self);
-extern void* __thiscall ext_00593D00(void* self, uint32_t arg);
-extern void* __thiscall ext_00593AE0(void* self, void* xmlNode);
-extern void __thiscall ext_0063F8D0(void* self);
-extern void __thiscall ext_00640270(void* self, const std::string* name);
-extern void __thiscall ext_0065F2A0(void* self);
-extern void __thiscall ext_005877B0(void* self);
-extern void __thiscall ext_00486E30(void* self);
+extern void* __thiscall ext_00640110(void* self, uint32_t tag); // findOrCreateChild_00640110
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern std::string* __cdecl ext_005937B0(std::string* out, uint32_t val); // nameForKind
+extern void* __thiscall ext_006404E0(void* self, uint32_t tag); // createChild_006404E0
+extern void __thiscall ext_00593520(void* self); // initWithChildSubobject_00593520
+extern void* __thiscall ext_00593D00(void* self, uint32_t arg); // AnimatableTransform::vfunc_2_off_4
+extern void* __thiscall ext_00593AE0(void* self, void* xmlNode); // Transform::vfunc_22
+extern void __thiscall ext_0063F8D0(void* self); // clearOwnedObjects
+extern void __thiscall ext_00640270(void* self, const std::string* name); // assignOrCreateChild
+extern void __thiscall ext_0065F2A0(void* self); // dispatchFirstFieldToGlobal
+extern void __thiscall ext_005877B0(void* self); // initState_005877B0
+extern void __thiscall ext_00486E30(void* self); // TreeIterator::increment
 
 namespace {
 

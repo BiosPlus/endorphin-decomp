@@ -1,18 +1,19 @@
 // Translated C++20 unit: src/translated/Chromosome/Descriptor.cpp
 #include "lift_compat.h"
+#include "Chromosome_Descriptor.h"
 #include <cstdint>
 #include <string>
 
 // [0x005116F0] Chromosome::Descriptor::vfunc_3 (375 bytes)
 namespace lift_005116F0 {
 // Known callee 0x00640110: thiscall-style helper (self in ecx, one u32 key on stack, returns object pointer).
-extern void* ext_00640110(void* self, uint32_t key);
+extern void* ext_00640110(void* self, uint32_t key); // findOrCreateChild_00640110
 // Known callee 0x00427550: ResetChildAndAssignName.
-extern void ext_00427550(void* self, const char* name);
+extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 // Known callee 0x00640BC0: cdecl (object pointer, float value).
-extern void ext_00640BC0(void* obj, float value);
+extern void ext_00640BC0(void* obj, float value); // setFloatValue
 // Known callee 0x00640AA0: ResetChildFromFormattedId.
-extern void ext_00640AA0(void* a, uint32_t b);
+extern void ext_00640AA0(void* a, uint32_t b); // ResetChildFromFormattedId
 
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00A9F838;
@@ -54,25 +55,25 @@ void* fn_005116F0(void* self, void* a) {
     // Name child: obj = ext_00640110(a, key0); ResetChildAndAssignName(&obj, name.c_str()).
     (void)&mem_00924FF0; // c_str thunk pointer (metadata only)
     void* obj = ext_00640110(a, mem_00A9F838);
-    const std::string& name = lift_field<std::string>(self, 0x08);
+    const std::string& name = lift_field<std::string>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_name_string);
     ext_00427550(&obj, name.c_str());
 
-    apply_float_slot(a, mem_00A9F79C, lift_field<float>(self, 0x40));
-    apply_float_slot(a, mem_00A9FA9C, lift_field<float>(self, 0x44));
-    apply_float_slot(a, mem_00A9F798, lift_field<float>(self, 0x48));
-    apply_float_slot(a, mem_00A9FA98, lift_field<float>(self, 0x4C));
+    apply_float_slot(a, mem_00A9F79C, lift_field<float>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_value_40));
+    apply_float_slot(a, mem_00A9FA9C, lift_field<float>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_value_44));
+    apply_float_slot(a, mem_00A9F798, lift_field<float>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_value_48));
+    apply_float_slot(a, mem_00A9FA98, lift_field<float>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_value_4C));
 
     {
         void* obj2 = ext_00640110(a, mem_00A9F55C);
-        ext_00640AA0(obj2,lift_field<uint32_t>(self, 0x24));
+        ext_00640AA0(obj2,lift_field<uint32_t>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_formatted_id));
     }
 
-    apply_float_slot(a, mem_00A9F824, lift_field<float>(self, 0x38));
-    apply_float_slot(a, mem_00A9F820, lift_field<float>(self, 0x3C));
-    apply_float_slot(a, mem_00A9F834, lift_field<float>(self, 0x28));
-    apply_float_slot(a, mem_00A9F830, lift_field<float>(self, 0x2C));
-    apply_float_slot(a, mem_00A9F658, lift_field<float>(self, 0x30));
-    apply_float_slot(a, mem_00A9F654, lift_field<float>(self, 0x34));
+    apply_float_slot(a, mem_00A9F824, lift_field<float>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_value_38));
+    apply_float_slot(a, mem_00A9F820, lift_field<float>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_value_3C));
+    apply_float_slot(a, mem_00A9F834, lift_field<float>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_value_28));
+    apply_float_slot(a, mem_00A9F830, lift_field<float>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_value_2C));
+    apply_float_slot(a, mem_00A9F658, lift_field<float>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_value_30));
+    apply_float_slot(a, mem_00A9F654, lift_field<float>(self, lifted_layout::Chromosome_Descriptor_Fields::kOffset_value_34));
 
     return a;
 }

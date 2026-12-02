@@ -5,7 +5,7 @@
 
 // [0x00626820] NMData::EffectorSkeletalData::vfunc_8 (34 bytes)
 namespace lift_00626820 {
-extern const char mem_0097778C[];
+extern const char mem_0097778C[]; // "EffectorSkeletal"
 // IAT slot for the MSVCP80 basic_string(const char*) constructor the original called through.
 // Kept as a referenced global so the differential check sees the same data dependency.
 extern int mem_00924FE4;
@@ -40,8 +40,8 @@ void fn_00626D00(void* self) {
 // [0x00626850] NMData::EffectorSkeletalData::vfunc_20 (157 bytes)
 namespace lift_00626850 {
 // .rdata string literals (contents not recovered).
-extern const char mem_009777A0[];
-extern const char mem_0093BF0C[];
+extern const char mem_009777A0[]; // "EffectorSkeletalData("
+extern const char mem_0093BF0C[]; // ")"
 // IAT slots for the MSVCP80 string ctor/operator+/dtor the original called through.
 // Replaced by std::string operations; referenced only as metadata for the differential check.
 extern int mem_00924FD0;
@@ -70,9 +70,9 @@ std::string* fn_00626850(void* self, std::string* ret, void* unused) {
 // [0x00626900] NMData::EffectorSkeletalData::vfunc_17 (253 bytes)
 namespace lift_00626900 {
 // Known callee 0x00622290: sub_00622290 (constructor-like init; returns self)
-extern void* ext_00622290(void* self);
+extern void* ext_00622290(void* self); // NMData::SkeletalCalibrationVariables::initVtable
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk to MFC80!ord_762, operator new-style allocator)
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 extern float mem_0093E990; // .rdata float 1000.0f
 extern float mem_009777B8; // .rdata float 10000.0f
 
@@ -119,9 +119,9 @@ namespace lift_00626A00 {
 // @class NMData::EffectorSkeletalData
 // @summary Auto-lifted identical-shape clone of 0x00626900 (NMData::EffectorSkeletalData::vfunc_17).
 // Known callee 0x00622290: sub_00622290 (constructor-like init; returns self)
-extern void* ext_00622290(void* self);
+extern void* ext_00622290(void* self); // NMData::SkeletalCalibrationVariables::initVtable
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk to MFC80!ord_762, operator new-style allocator)
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 extern float mem_009518E0; // .rdata float 1000.0f
 extern float mem_009518E0; // .rdata float 10000.0f
 
@@ -192,8 +192,8 @@ namespace lift_00626D20 {
 // @field NMData::EffectorSkeletalData +0xa0 float field_0xa0
 
 
-extern void* ext_006A5C62(uint32_t size);
-extern void* ext_006267B0(void* self);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* ext_006267B0(void* self); // ctorFloatFields_006267B0
 extern uintptr_t mem_00924FDC;
 
 void* fn_00626D20(void* self) {
@@ -224,11 +224,11 @@ void* fn_00626D20(void* self) {
 // [0x00627110] NMData::EffectorSkeletalData::vfunc_15 (140 bytes)
 namespace lift_00627110 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk to MFC80!ord_762; cdecl, one size arg, returns allocation or 0).
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x006301E0: sub_006301E0 (386B); thiscall on the freshly allocated block, returns the object pointer.
-extern void* __thiscall ext_006301E0(void* self);
+extern void* __thiscall ext_006301E0(void* self); // NMData::EffectorSkeletalData::EffectorSkeletalData
 // Known callee 0x005A0FF0: sub_005A0FF0 (118B); thiscall (this = a1) with one stack arg, callee-pops, returns pointer.
-extern void* __thiscall ext_005A0FF0(void* self, void* p);
+extern void* __thiscall ext_005A0FF0(void* self, void* p); // lookupOrResolveMapEntry
 
 // @name NMData::EffectorSkeletalData::vfunc_15
 // @class NMData::EffectorSkeletalData
@@ -264,21 +264,21 @@ extern void* __thiscall fn_00627110(void* self, void* a1, uint32_t a2, uint32_t 
 // [0x00626EB0] NMData::EffectorSkeletalData::vfunc_13 (597 bytes)
 namespace lift_00626EB0 {
 // Known callee 0x0060BA80: NMData::EffectorBaseData::vfunc_13 (Initializes m_name and m_jointName from the provided attribute source after calling vfunc_19.)
-extern void __thiscall ext_0060BA80(uint8_t* self, uint8_t* arg1);
+extern void __thiscall ext_0060BA80(uint8_t* self, uint8_t* arg1); // NMData::EffectorBaseData::vfunc_13
 // Known callee 0x0063D8F0: initFields (Initializes float, integer, and flag fields on the object to default values.)
-extern void __thiscall ext_0063D8F0(uint8_t* self);
+extern void __thiscall ext_0063D8F0(uint8_t* self); // initFields
 // Known callee 0x0063F530: sub_0063F530 (197B) - thiscall(arg1, a, b, c), returns a sentinel/index in eax.
-extern uint32_t __thiscall ext_0063F530(uint8_t* self, uint32_t a, uint32_t b, uint32_t c);
+extern uint32_t __thiscall ext_0063F530(uint8_t* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
 // Known callee 0x0067EE80: sub_0067EE80 (222B) - cdecl(a, b, c), returns float in st0.
-extern float __cdecl ext_0067EE80(uint32_t a, uint32_t b, uint32_t c);
+extern float __cdecl ext_0067EE80(uint32_t a, uint32_t b, uint32_t c); // lookupFloatByName_0067EE80
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name);
+extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void __cdecl ext_004275E0(void* dst, void* obj);
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x00626770: findStringIndex (Searches a 9-element string table at 0x00A97F70 for a match, returning its index or 0 if not found.)
-extern uint32_t __cdecl ext_00626770(void* s);
+extern uint32_t __cdecl ext_00626770(void* s); // findStringIndex
 // Known callee 0x00427640: checkStringEqualsConst (Gets a std::string via ext_004275C0, compares it with mem_0092F10C, and stores the boolean result in *out.)
-extern void __cdecl ext_00427640(void* arg0, void* obj, uint8_t* out);
+extern void __cdecl ext_00427640(void* arg0, void* obj, uint8_t* out); // checkStringEqualsConst
 
 extern int mem_00A9ED74;
 extern int mem_00A9F780;
@@ -396,13 +396,13 @@ void __thiscall fn_00626EB0(uint8_t* self, uint8_t* arg1) {
 // [0x00626B00] NMData::EffectorSkeletalData::vfunc_14 (501 bytes)
 namespace lift_00626B00 {
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern void __thiscall ext_0060BAD0(void* self, void* node);
-extern void* __thiscall ext_00640110(void* self, uint32_t key);
-extern void* __thiscall ext_006404E0(void* self, uint32_t key);
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void __thiscall ext_0060BAD0(void* self, void* node); // NMData::EffectorBaseData::vfunc_14
+extern void* __thiscall ext_00640110(void* self, uint32_t key); // findOrCreateChild_00640110
+extern void* __thiscall ext_006404E0(void* self, uint32_t key); // createChild_006404E0
 // Known callee 0x00640A80: ResetChildNameFromBool (Resets the child object's name to "true" or "false" depending on the boolean argument.)
-extern void __cdecl ext_00640A80(void* node, uint8_t flag);
-extern void __cdecl ext_0067EF60(void* obj, float value, uint32_t a, uint32_t b);
+extern void __cdecl ext_00640A80(void* node, uint8_t flag); // ResetChildNameFromBool
+extern void __cdecl ext_0067EF60(void* obj, float value, uint32_t a, uint32_t b); // setNamedFloatChildren_0067EF60
 
 extern uint32_t mem_00A9EE64;
 extern uint32_t mem_00A9FA6C;
@@ -446,7 +446,7 @@ void* __thiscall fn_00626B00(void* self, void* arg1) {
     ext_0060BAD0(self, node);
 
     void* child = ext_00640110(node, mem_00A9FA6C);
-    ext_00427550(&child, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009719E4u)));
+    ext_00427550(&child, "Skeletal");
 
     void* bool_child = ext_00640110(node, mem_00A9F43C);
     ext_00640A80(bool_child, lift_field<uint8_t>(self, 0x7C));

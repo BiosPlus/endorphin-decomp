@@ -3,14 +3,14 @@
 
 // [0x006A1CF0] ExprParser::Operators::Evaluate::vfunc_3 (242 bytes)
 namespace lift_006A1CF0 {
-extern uint32_t ext_0067F960();
-extern uint32_t ext_0041CEB0(void* self, uint32_t arg1);
-extern uint32_t ext_00681020(void* out, uint32_t a, uint32_t b, uint32_t c);
-extern void*    ext_0041CF50(void* self, void* other);
-extern uint32_t ext_00435D00(uint32_t out, uint32_t lit, uint32_t sub, uint32_t manip);
-extern void     ext_006720C0(void* self, uint32_t flag);
-extern int      ext_00486980(void* self, int arg);
-extern void     ext_00401CC0(void* self);
+extern uint32_t ext_0067F960(); // GlobalArrayGetLastElement
+extern uint32_t ext_0041CEB0(void* self, uint32_t arg1); // forwardToSubobjectSlot4
+extern uint32_t ext_00681020(void* out, uint32_t a, uint32_t b, uint32_t c); // evaluateExprToPair
+extern void*    ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
+extern uint32_t ext_00435D00(uint32_t out, uint32_t lit, uint32_t sub, uint32_t manip); // ostreamInsertCString
+extern void     ext_006720C0(void* self, uint32_t flag); // call_call_initStaticObjectTable
+extern int      ext_00486980(void* self, int arg); // popReturnToEdiAndRet4
+extern void     ext_00401CC0(void* self); // FwdChildVfunc_78
 extern uintptr_t mem_00924FF4;  // std::string dtor import slot
 extern uintptr_t mem_00924E90;  // std::endl manipulator import slot
 extern uintptr_t mem_00924FA0;  // std::cout import slot

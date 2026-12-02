@@ -3,18 +3,18 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" void __fastcall ext_0065D570(void* self);
-extern "C" void __fastcall ext_0065D6C0(void* self);
-extern "C" void __fastcall ext_0065DD60(void* self);
-extern "C" void __fastcall ext_0065E440(void* self);
-extern "C" void __fastcall ext_0065E260(void* self);
-extern "C" void __fastcall ext_0065DEE0(void* self);
-extern "C" void __fastcall ext_0065D350(void* self);
-extern "C" void __fastcall ext_0065D2B0(void* self);
-extern "C" void __fastcall ext_0065D300(void* self);
+extern "C" void __fastcall ext_0065D570(void* self); // getBackListElement
+extern "C" void __fastcall ext_0065D6C0(void* self); // getFrontListElement
+extern "C" void __fastcall ext_0065DD60(void* self); // appendIndexAndIdentity_0065DD60
+extern "C" void __fastcall ext_0065E440(void* self); // appendUint32PropertyElement
+extern "C" void __fastcall ext_0065E260(void* self); // appendFloatPropertyElement
+extern "C" void __fastcall ext_0065DEE0(void* self); // addItem_0065DEE0
+extern "C" void __fastcall ext_0065D350(void* self); // getVectorElementAt0x34
+extern "C" void __fastcall ext_0065D2B0(void* self); // getVectorElementAt0x04
+extern "C" void __fastcall ext_0065D300(void* self); // getVectorElementAt0x14
 extern "C" int mem_00987A04;
 extern "C" int32_t mem_00B59420;
-extern "C" void __fastcall ext_006667A0(void* self);
+extern "C" void __fastcall ext_006667A0(void* self); // releaseRefAndDispatch
 extern "C" int mem_0092DF34;
 
 // [0x00661A00] sub_00661A00 (8 bytes)

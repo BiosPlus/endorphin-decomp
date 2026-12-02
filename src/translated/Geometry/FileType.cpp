@@ -2,9 +2,9 @@
 #include "lift_compat.h"
 
 // Known callee 0x005B1140: sub_005B1140 (Stores address of mem_0095F7EC into field at offset +0x0.)
-extern "C" void ext_005B1140(void* self);
+extern "C" void ext_005B1140(void* self); // Geometry::GeometryType::initVtable
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern "C" void ext_006A5C5C(void* p);
+extern "C" void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // IAT slot holding the MSVCP80 std::basic_string<char> destructor.
 extern "C" int mem_00924FF4;
 

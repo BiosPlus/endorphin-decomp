@@ -4,16 +4,16 @@
 // [0x005141D0] Chromosome::vfunc_13 (189 bytes)
 namespace lift_005141D0 {
 // Callees
-extern DWORD ext_00512950();
-extern void ext_0055DA20(DWORD self, DWORD a, DWORD b);
-extern void ext_00661650(DWORD self, DWORD a);
-extern void ext_0046F7D0(DWORD a);
+extern DWORD ext_00512950(); // getStaticObject_00AEBE14
+extern void ext_0055DA20(DWORD self, DWORD a, DWORD b); // initDwordPair
+extern void ext_00661650(DWORD self, DWORD a); // call_DispatchSubcallByIndex
+extern void ext_0046F7D0(DWORD a); // initAndReturnObject
 
 // IAT slot for MSVCP80 operator==(const std::string&, const char*)
 extern bool (*mem_00924FC0)(DWORD str, const char* s);
 // Rodata C strings compared against arg2 (contents not yet recovered)
-extern const char mem_009518F0[];
-extern const char mem_009518E4[];
+extern const char mem_009518F0[]; // "Elements"
+extern const char mem_009518E4[]; // "Descriptor"
 // Lazy-init state: bit 0 of flags guards mem_00AEBE1C
 extern DWORD mem_00AEBE20;
 extern DWORD mem_00AEBE1C;

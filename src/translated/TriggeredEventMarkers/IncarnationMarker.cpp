@@ -23,8 +23,8 @@ void* __thiscall ext_006A610C(void* self, void* obj);
 void __thiscall ext_006A5FF2(void* self);
 void __thiscall ext_00493D90(void* self);
 
-extern float mem_009324A4;
-extern float mem_00932478;
+extern float mem_009324A4; // 0.5f
+extern float mem_00932478; // 0.4f
 extern void* mem_009240D8;
 extern void* mem_0092A23C;
 

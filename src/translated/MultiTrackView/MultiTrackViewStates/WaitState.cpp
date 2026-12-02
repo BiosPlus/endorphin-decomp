@@ -64,8 +64,8 @@ uint8_t fn_00442DC0(void* self, int32_t /* stack arg, popped by callee (ret 4); 
 
 // [0x00442B20]
 namespace lift_00442B20 {
-extern double __thiscall ext_0043CDD0(void* self, int32_t x);
-extern void __thiscall ext_0043E140(void* self, uint32_t arg1, double time);
+extern double __thiscall ext_0043CDD0(void* self, int32_t x); // pixelToTime
+extern void __thiscall ext_0043E140(void* self, uint32_t arg1, double time); // drawVerticalMarkerLine_0043E140
 
 // @name MultiTrackView::MultiTrackViewStates::WaitState::vfunc_18
 // @class MultiTrackView::MultiTrackViewStates::WaitState
@@ -88,15 +88,15 @@ uint8_t __thiscall fn_00442B20(void* self, uint32_t arg1) {
 // [0x00443200] MultiTrackView::MultiTrackViewStates::WaitState::vfunc_12 (153 bytes)
 namespace lift_00443200 {
 // Known callee 0x004429C0: resetOwnerTimer (Calls helper on owner, clears byte flag at +0x0D, kills owner timer, then restarts it with owner's +0x168 interval.)
-extern void ext_004429C0(void* self);
+extern void ext_004429C0(void* self); // resetOwnerTimer
 // Known callee 0x0043CA00: CWindow::trackMouseLeave (Registers the window to receive a WM_MOUSELEAVE notification via TrackMouseEvent.)
-extern void ext_0043CA00(void* self);
+extern void ext_0043CA00(void* self); // CWindow::trackMouseLeave
 // Unlifted callee 0x0043D900: thiscall(owner, int* out) -> object pointer
-extern void* ext_0043D900(void* self, int32_t* out);
+extern void* ext_0043D900(void* self, int32_t* out); // findHitElementReverse_0043D900
 // Known callee 0x0043C900: SetCursorFromTable (Loads a cursor handle from the object's table at +0x128 (indexed by arg) and tail-calls SetCursor through the IAT slot at 0x925704.)
-extern HCURSOR ext_0043C900(void* self, uint32_t index);
+extern HCURSOR ext_0043C900(void* self, uint32_t index); // SetCursorFromTable
 // Unlifted callee 0x0043D620: stdcall(int* in) -> object pointer
-extern void* ext_0043D620(int32_t* in);
+extern void* ext_0043D620(int32_t* in); // findItemAtPoint
 // IAT slot for USER32!InvalidateRect (holds the resolved function pointer at runtime)
 extern int mem_00925688;
 
@@ -146,19 +146,19 @@ uint8_t fn_00443200(void* self, int32_t a, int32_t b, int32_t c) {
 // [0x004430A0] MultiTrackView::MultiTrackViewStates::WaitState::vfunc_7 (221 bytes)
 namespace lift_004430A0 {
 // Known callee 0x0043C9B0: Unknown::forwardVirtual150WithSubobject80 (Forwards its argument to virtual slot 0x150 on self, passing self+0x80 as the second argument, and returns the result.)
-extern uintptr_t ext_0043C9B0(void* self, void* arg);
+extern uintptr_t ext_0043C9B0(void* self, void* arg); // forwardVirtual150WithSubobject80
 // Known callee 0x0043CEB0: lerpByClientWidthRounded (Evaluates lerpByClientWidth for arg, adds the constant at mem_0092BD70, and rounds the result to the nearest int32 (FPU default rounding).)
-extern int32_t ext_0043CEB0(void* self, int32_t arg);
+extern int32_t ext_0043CEB0(void* self, int32_t arg); // lerpByClientWidthRounded
 // Known callee 0x0043D620 (225B): thiscall, out-param pointer, returns object pointer.
-extern void* ext_0043D620(void* self, int32_t* out);
+extern void* ext_0043D620(void* self, int32_t* out); // findItemAtPoint
 // Known callee 0x0043F460 (45B): thiscall, one object argument, no return value used.
-extern void ext_0043F460(void* self, void* arg);
+extern void ext_0043F460(void* self, void* arg); // MultiTrackView::MultiTrackViewStates::DragSelectState::selectSingleObject
 // Known callee 0x004407B0: GetPointerChainDword10 (Returns the DWORD at +0x10 of the pointer stored at self+0x44, or 0 if that pointer is null.)
-extern DWORD ext_004407B0(void* self);
+extern DWORD ext_004407B0(void* self); // GetPointerChainDword10
 // Known callee 0x004429C0: resetOwnerTimer (Calls helper on owner, clears byte flag at +0x0D, kills owner timer, then restarts it with owner's +0x168 interval.)
-extern void ext_004429C0(void* self);
+extern void ext_004429C0(void* self); // resetOwnerTimer
 // Known callee 0x0043D900 (173B): thiscall, out-param pointer, returns object pointer.
-extern void* ext_0043D900(void* self, int32_t* out);
+extern void* ext_0043D900(void* self, int32_t* out); // findHitElementReverse_0043D900
 // IAT slot: USER32!InvalidateRect (stdcall).
 extern uintptr_t mem_00925688;
 // IAT slot: USER32!UpdateWindow (stdcall).

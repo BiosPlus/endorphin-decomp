@@ -3,10 +3,10 @@
 
 // [0x0044A470]
 namespace lift_0044A470 {
-extern void* ext_006A6004(HDC hdc);
-extern void ext_006A6172(void* pDC, const RECT* lpRect, COLORREF clr);
-extern void ext_006A5F4A(void* self, void* str);
-extern int ext_006A6010(void* pDC, int nBkMode);
+extern void* ext_006A6004(HDC hdc); // thunk_MFC80_ord_2367
+extern void ext_006A6172(void* pDC, const RECT* lpRect, COLORREF clr); // thunk_MFC80_ord_2264
+extern void ext_006A5F4A(void* self, void* str); // thunk_MFC80_ord_3761
+extern int ext_006A6010(void* pDC, int nBkMode); // thunk_MFC80_ord_5731
 
 extern uint32_t mem_009256C8; // USER32!DrawFrameControl
 extern uint32_t mem_00925658; // USER32!GetDC

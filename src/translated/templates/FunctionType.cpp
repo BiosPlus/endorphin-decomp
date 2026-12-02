@@ -3,7 +3,7 @@
 
 // Lifted from 0x005B8660: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk to MSVCR80!__RTDynamicCast, cdecl, 5 args).
-extern "C" void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference);
+extern "C" void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 extern "C" int mem_00A2FB78;
 extern "C" int mem_00A2E2F8;
 // Lifted from 0x0062E3C0: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
@@ -108,9 +108,9 @@ void* fn_005C5EA0(void* self, void* const* arg2, void* arg3) {
 // [0x005B80A0] ExprParser::FunctionType<NMData::MetaBodyData, float, NM::Vector3 const &, {public: float __thiscall NMData::MetaBodyData::getDistanceToPoint(class NM::Vector3 const &), 0}>::vfunc_48 (69 bytes)
 namespace lift_005B80A0 {
 // sub_005B7060: thiscall (this in ECX, one 4-byte arg, callee cleans), returns float in ST0.
-extern float ext_005B7060(void* self, int32_t arg);
+extern float ext_005B7060(void* self, int32_t arg); // NMData::MetaBodyData::getDistanceToPoint
 // sub_00672080: thiscall (this in ECX, one float arg, callee cleans), no result used.
-extern void ext_00672080(void* self, float value);
+extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 
 // @name ExprParser::FunctionType::vfunc_48 (getDistanceToPoint wrapper)
 // @class ExprParser::FunctionType<NMData::MetaBodyData, float, NM::Vector3 const &, {public: float __thiscall NMData::MetaBodyData::getDistanceToPoint(class NM::Vector3 const &), 0}>
@@ -136,8 +136,8 @@ void* fn_005B80A0(void* /*unused*/, void** objRef, void* arg) {
 
 // [0x005C5E50] ExprParser::FunctionType<NMData::CollisionModelDataBase, float, NM::Vector3 const &, {public: float __thiscall NMData::CollisionModelDataBase::getDistanceToPoint(class NM::Vector3 const &), 0}>::vfunc_48 (69 bytes)
 namespace lift_005C5E50 {
-extern float __thiscall ext_005C3C20(void* self, uint32_t arg);
-extern void __thiscall ext_00672080(void* self, float value);
+extern float __thiscall ext_005C3C20(void* self, uint32_t arg); // TransformableObject::computeDistance
+extern void __thiscall ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 
 // @name ExprParser::FunctionType<NMData::CollisionModelDataBase, float, NM::Vector3 const &, {public: float __thiscall NMData::CollisionModelDataBase::getDistanceToPoint(class NM::Vector3 const &), 0}>::vfunc_48
 // @class ExprParser::FunctionType<NMData::CollisionModelDataBase, float, NM::Vector3 const &, {public: float __thiscall NMData::CollisionModelDataBase::getDistanceToPoint(class NM::Vector3 const &), 0}>
@@ -163,8 +163,8 @@ void* fn_005C5E50(void* self, void* a1, void* p, void* q) {
 
 // [0x005B8130] ExprParser::FunctionType<NMData::MetaBodyData, float, NM::Vector3 const &, {public: float __thiscall NMData::MetaBodyData::getAreaToNormal(class NM::Vector3 const &), 0}>::vfunc_48 (69 bytes)
 namespace lift_005B8130 {
-extern float ext_005B71E0(void* self, uint32_t value);
-extern void ext_00672080(void* self, float value);
+extern float ext_005B71E0(void* self, uint32_t value); // NMData::MetaBodyData::getAreaToNormal
+extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 
 // @name FunctionType_MetaBodyData_getAreaToNormal_vfunc_48
 // @class ExprParser::FunctionType<NMData::MetaBodyData, float, NM::Vector3 const &, {public: float __thiscall NMData::MetaBodyData::getAreaToNormal(class NM::Vector3 const &), 0}>
@@ -200,8 +200,8 @@ namespace lift_0062E3E0 {
 // @name ExprParser::FunctionType<Sensors::CompoundSensorPlanes, float, NM::Vector3 const &, &public: float __thiscall Sensors::CompoundSensorPlanes::checkDistance(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::FunctionType<Sensors::CompoundSensorPlanes, float, NM::Vector3 const &, &public: float __thiscall Sensors::CompoundSensorPlanes::checkDistance(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B8130 (FunctionType_MetaBodyData_getAreaToNormal_vfunc_48).
-extern float ext_0062E2D0(void* self, uint32_t value);
-extern void ext_00672080(void* self, float value);
+extern float ext_0062E2D0(void* self, uint32_t value); // ExprParser::FunctionType<Sensors::CompoundSensorPlanes, float, NM::Vector3 const &, &public: float __thiscall Sensors::CompoundSensorPlanes::checkDistance(class NM::Vector3 const &)>::normalizeDirectionAndStoreComponents
+extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 
 // @field UnknownArg +0x00 void* field_0x00
 // @field UnknownArg +0x04 void* field_0x04
@@ -328,9 +328,9 @@ uint32_t __thiscall fn_0068C230(uint32_t self, uint32_t arg1, uint32_t arg2, uin
 // [0x0068BF40] ExprParser::FunctionType<Randomizer, int, int, {public: int __thiscall Randomizer::randIntExcN(int), 0}>::vfunc_48 (58 bytes)
 namespace lift_0068BF40 {
 // Known callee 0x0068BC00: DecrementAndForwardAt0x10 (If the count argument is nonzero, decrement it and forward the decremented count (by pointer) to ext_005111E0 on this+0x10; otherwise return 0.)
-extern DWORD __thiscall ext_0068BC00(void* self, DWORD count);
+extern DWORD __thiscall ext_0068BC00(void* self, DWORD count); // DecrementAndForwardAt0x10
 // Known callee 0x006720C0: sub_006720C0 (18B), thiscall with one stack argument (return value unused).
-extern DWORD __thiscall ext_006720C0(void* self, DWORD value);
+extern DWORD __thiscall ext_006720C0(void* self, DWORD value); // call_call_initStaticObjectTable
 
 // @name ExprParser::FunctionType<Randomizer,int,int,Randomizer::randIntExcN>::vfunc_48
 // @class ExprParser::FunctionType<Randomizer, int, int, {public: int __thiscall Randomizer::randIntExcN(int), 0}>
@@ -362,7 +362,7 @@ DWORD __stdcall fn_0068BF40([[maybe_unused]] DWORD a, DWORD b, DWORD c) {
 // [0x00692310] ExprParser::FunctionType<ValuePtrArrayObject, ValuePtr const &, int, {public: class ValuePtr const & __thiscall ValuePtrArrayObject::getElement(int), 0}>::vfunc_48 (109 bytes)
 namespace lift_00692310 {
 // Known callee 0x00692230: VectorElementAt (Bounds-checked element address lookup on a vector of 8-byte elements; throws when index is out of range.)
-extern void* ext_00692230(void* self, int32_t index);
+extern void* ext_00692230(void* self, int32_t index); // VectorElementAt
 
 namespace {
 
@@ -412,9 +412,9 @@ void fn_00692310(void* out, void* holder, void* ctx) {
 // [0x005B7320] ExprParser::FunctionType<NMData::MetaBodyData, ValuePtr, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class ValuePtr __thiscall NMData::MetaBodyData::getCollisionWithSensor(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_48 (206 bytes)
 namespace lift_005B7320 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (calls vtable slot 4 on self with two forwarded args and a zero arg; returns the first arg).
-extern void* ext_0046E780(void* self, void* a1, void* a2, void* a3);
+extern void* ext_0046E780(void* self, void* a1, void* a2, void* a3); // forwardVtableSlot4
 // Known callee 0x005B64E0: sub_005B64E0 (thiscall on self; writes result to a1, returns the result object pointer).
-extern void* ext_005B64E0(void* self, void* a1, void* a2);
+extern void* ext_005B64E0(void* self, void* a1, void* a2); // resolveAndQuerySymbolEntry
 // IAT slot 0x00924FF4: MSVCP80 std::basic_string<char>::~basic_string (thiscall, one pointer arg).
 extern void (*mem_00924FF4)(void* self);
 
@@ -483,7 +483,7 @@ uint32_t fn_005B7320(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
 
 // [0x00692FD0]
 namespace lift_00692FD0 {
-extern uint32_t __thiscall ext_00692F50(void* self, uint32_t arg);
+extern uint32_t __thiscall ext_00692F50(void* self, uint32_t arg); // ValuePtrArrayObject::push
 
 // @name ExprParser::FunctionType<ValuePtrArrayObject, ValuePtr const &, ValuePtr const &, ValuePtrArrayObject::push>::vfunc_48
 // @class ExprParser::FunctionType<ValuePtrArrayObject, ValuePtr const &, ValuePtr const &, ValuePtrArrayObject::push>

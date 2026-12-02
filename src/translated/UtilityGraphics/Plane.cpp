@@ -8,7 +8,7 @@ extern int mem_0092546C;
 extern int mem_0092551C;
 extern int mem_00925438;
 extern int mem_00925490;
-extern int mem_009254AC;
+extern int mem_009254AC; // "bvb"
 extern int mem_0092548C;
 extern int mem_00925488;
 extern int mem_0092552C;

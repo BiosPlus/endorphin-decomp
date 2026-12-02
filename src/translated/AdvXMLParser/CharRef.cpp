@@ -6,7 +6,7 @@ namespace lift_0063E270 {
 // @name AdvXMLParser::CharRef::vfunc_3
 // @class AdvXMLParser::CharRef
 // @summary Auto-lifted identical-shape clone of 0x0063E180 (AdvXMLParser::Text::vfunc_3).
-extern uint32_t ext_004701E0(void* self, uint32_t arg);
+extern uint32_t ext_004701E0(void* self, uint32_t arg); // AnimatableTransform::vfunc_13_off_C
 
 // @field none (this function does not read or write any member of self)
 uint32_t fn_0063E270(void* self, uint32_t arg) {
@@ -42,9 +42,9 @@ extern void* (__thiscall* mem_00924ED0)(void* self, const char* s);
 // MSVCP80 import slot [0x924EC0]: std::basic_string<char>::operator+=(char) (thiscall).
 extern void* (__thiscall* mem_00924EC0)(void* self, char ch);
 // .rdata string literal at 0x97CD10 (appended first).
-extern const char mem_0097CD10[];
+extern const char mem_0097CD10[]; // "&#x"
 // Helper: converts a character code to text in buf (radix 10); returns a pointer to the result.
-extern const char* ext_00640960(int ch, char* buf, int radix);
+extern const char* ext_00640960(int ch, char* buf, int radix); // intToHexBackward
 
 // @name AdvXMLParser::CharRef::vfunc_5
 // @class AdvXMLParser::CharRef

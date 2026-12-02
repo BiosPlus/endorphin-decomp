@@ -3,8 +3,8 @@
 
 // [0x006AD980]
 namespace lift_006AD980 {
-extern void ext_006A5C5C(void*);
-extern void* ext_006A5C62(uint32_t);
+extern void ext_006A5C5C(void*); // thunk_MFC80_ord_764
+extern void* ext_006A5C62(uint32_t); // thunk_MFC80_ord_762
 
 extern void (__thiscall *mem_009242F4)(void*);
 extern void (__thiscall *mem_00924FF4)(void*);
@@ -119,11 +119,11 @@ namespace lift_006AE360 {
 // @field GWCPropertyValue +0x10 uint32_t* field_0x10
 
 
-extern uint32_t __thiscall ext_006ADE30(void* self, int32_t index);
-extern uint32_t __thiscall ext_0049AA40(void* self);
-extern uint8_t __thiscall ext_0049AD40(void* self, const void* other);
-extern void* __thiscall ext_00673DD0(void* self);
-extern void __thiscall ext_00673C20(void* self);
+extern uint32_t __thiscall ext_006ADE30(void* self, int32_t index); // GetEntryOrRegister_006ADE30
+extern uint32_t __thiscall ext_0049AA40(void* self); // getIntField20
+extern uint8_t __thiscall ext_0049AD40(void* self, const void* other); // CompareSecondDword_0049AD40
+extern void* __thiscall ext_00673DD0(void* self); // checkedListIteratorDeref
+extern void __thiscall ext_00673C20(void* self); // advanceCursorSkipFlagged
 
 extern uint32_t mem_00924494;
 extern uint32_t mem_009242FC;
@@ -303,9 +303,9 @@ namespace lift_006ADE80 {
 // @field GWCPropertyValue +0x10 uint32_t* field_0x10
 
 
-extern uint32_t __thiscall ext_004142A0(void* self, void* arg1, uint32_t arg2, uint32_t arg3);
-extern uint32_t __thiscall ext_006ADE30(void* self, int32_t index);
-extern uint32_t __thiscall ext_0049AA40(void* self);
+extern uint32_t __thiscall ext_004142A0(void* self, void* arg1, uint32_t arg2, uint32_t arg3); // GWCPropertyValue::dispatchToSlot70
+extern uint32_t __thiscall ext_006ADE30(void* self, int32_t index); // GetEntryOrRegister_006ADE30
+extern uint32_t __thiscall ext_0049AA40(void* self); // getIntField20
 extern void ext_006AE316();
 
 extern uint32_t mem_009242F0;

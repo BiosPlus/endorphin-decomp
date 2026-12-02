@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/GoToFrameCommand.cpp
 #include "lift_compat.h"
+#include "Commands_GoToFrameCommand.h"
 #include <ios>
 #include <new>
 #include <sstream>
@@ -7,7 +8,7 @@
 
 // [0x0048E420] Commands::GoToFrameCommand::vfunc_3 (163 bytes)
 namespace lift_0048E420 {
-extern void* ext_00435D00(void* os, const char* text);
+extern void* ext_00435D00(void* os, const char* text); // ostreamInsertCString
 // MSVCP80 import slots used by the original (ostringstream ctor/<</str()/dtor, and ostream::operator<<(int)).
 // Replaced here by std::ostringstream; the slot addresses are kept as references for differential mapping.
 extern int mem_00924E4C;
@@ -26,9 +27,9 @@ void* __thiscall fn_0048E420(void* self, void* out) {
     (void)&mem_00924E58; // dtor slot
     (void)&mem_00924E5C; // ostream::operator<<(int) slot
     // Text literal at VA 0x0093E5FC (.rdata); referenced by address as in the original push.
-    const char* text = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093E5FC));
+    const char* text = "Go To Frame ";
     ext_00435D00(&ss, text);
-    ss << lift_field<int32_t>(self, 0x10);
+    ss << lift_field<int32_t>(self, lifted_layout::Commands_GoToFrameCommand_Fields::kOffset_arg);
     // sret: construct the returned std::string in place in the caller's buffer.
     new (out) std::string(ss.str());
     return out;

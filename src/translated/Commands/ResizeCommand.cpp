@@ -5,14 +5,14 @@
 
 // [0x00480220] Commands::ResizeCommand::vfunc_3 (34 bytes)
 namespace lift_00480220 {
-extern const std::string mem_0092AAFC;
+extern const std::string mem_0092AAFC; // "Scale"
 
 // @name Commands::ResizeCommand::vfunc_3
 // @class Commands::ResizeCommand
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field Commands::ResizeCommand +0x0 void** vptr
 // Static std::string object at VA 0x00B44944 (copy source).
-extern const std::string mem_0092AAFC;
+extern const std::string mem_0092AAFC; // "Scale"
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
@@ -27,7 +27,7 @@ void* __thiscall fn_00480220(void* self, void* out) {
 // [0x00485ED0] Commands::ResizeCommand::vfunc_2 (28 bytes)
 namespace lift_00485ED0 {
 // Callee takes four sub-object addresses (passed on the stack in the original).
-extern void ext_00484A70(void* a, void* b, void* c, void* d);
+extern void ext_00484A70(void* a, void* b, void* c, void* d); // Collector::applyTransforms
 
 // @name Commands::ResizeCommand::vfunc_2
 // @class Commands::ResizeCommand
@@ -52,7 +52,7 @@ namespace lift_00485EB0 {
 // @field Commands::ResizeCommand +0xA0 uint8_t field_0xA0
 // @field Commands::ResizeCommand +0xB4 uint8_t field_0xB4
 // Callee takes four sub-object addresses (passed on the stack in the original).
-extern void ext_00484A70(void* a, void* b, void* c, void* d);
+extern void ext_00484A70(void* a, void* b, void* c, void* d); // Collector::applyTransforms
 
 // @field Commands::ResizeCommand +0x50 uint8_t field_0x50
 // @field Commands::ResizeCommand +0x70 uint8_t field_0x70

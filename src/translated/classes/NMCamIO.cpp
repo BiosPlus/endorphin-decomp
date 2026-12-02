@@ -3,9 +3,9 @@
 
 // [0x0055D640] NMCamIO::vfunc_3 (37 bytes)
 namespace lift_0055D640 {
-extern void* ext_00640390(void* object, const char* key, uint32_t flags);
-extern void ext_00553720(void* self, void* arg);
-extern const char mem_0092FE1C[];
+extern void* ext_00640390(void* object, const char* key, uint32_t flags); // lookupOrCreateNamedEntry_00640390
+extern void ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
+extern const char mem_0092FE1C[]; // "NMCAM"
 
 // @name NMCamIO::vfunc_3
 // @class NMCamIO
@@ -25,34 +25,34 @@ struct MsvcString {
 };
 
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new thunk into MFC80!ord_762)
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x005DDAE0: sub_005DDAE0 (thiscall, takes freshly allocated object)
-extern void* __thiscall ext_005DDAE0(void* self);
+extern void* __thiscall ext_005DDAE0(void* self); // NMData::CameraData::CameraData
 // Known callee 0x00476DB0: sub_00476DB0 (thiscall, takes freshly allocated object)
-extern void* __thiscall ext_00476DB0(void* self);
+extern void* __thiscall ext_00476DB0(void* self); // NMCamIO::call_AnimatableTransform
 // Known callee 0x0067E650: Unknown::initTransformFromFloat (sets bottom row of 4x4 matrix at self)
-extern void __thiscall ext_0067E650(void* self);
+extern void __thiscall ext_0067E650(void* self); // initTransformFromFloat
 // Known callee 0x00587920: Node::addChild
-extern void __thiscall ext_00587920(void* self, void* child, int32_t addToList);
+extern void __thiscall ext_00587920(void* self, void* child, int32_t addToList); // Node::addChild
 // Known callee 0x00468180: sub_00468180 (returns global pointer from mem_00AD7CD8)
-extern void* __cdecl ext_00468180(void);
+extern void* __cdecl ext_00468180(void); // getGlobal_00AD7CD8
 // Known callee 0x0058A200: Unknown::BuildLabelFromTableEntry_0058A200
-extern void* __thiscall ext_0058A200(void* self, void* out, int32_t idx);
+extern void* __thiscall ext_0058A200(void* self, void* out, int32_t idx); // BuildLabelFromTableEntry_0058A200
 // Known callee 0x00594000: sub_00594000 (returns global pointer from mem_00B40D08)
-extern void* __cdecl ext_00594000(void);
+extern void* __cdecl ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x005DF5C0: TreeMap::findValue
-extern void* __thiscall ext_005DF5C0(void* self, MsvcString key);
+extern void* __thiscall ext_005DF5C0(void* self, MsvcString key); // TreeMap::findValue
 // Known callee 0x0065C660: sub_0065C660 (stores address of mem_00928E8C into +0x0)
-extern void __thiscall ext_0065C660(void* self);
+extern void __thiscall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
-extern const float mem_00957754;
+extern const float mem_00957754; // 1.570796f
 extern uintptr_t mem_00B40640;
 extern uintptr_t mem_00924FE4;
 extern uintptr_t mem_00924FF4;
 extern uintptr_t mem_00924FF0;
 extern uintptr_t mem_0095843C;
 extern uintptr_t mem_00924FE0;
-extern char mem_0095853C[];
+extern char mem_0095853C[]; // "ZUp_Dummy"
 extern char mem_0095841C[];
 
 // @name NMCamIO::vfunc_12

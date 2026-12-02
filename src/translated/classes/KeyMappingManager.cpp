@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/KeyMappingManager.cpp
 #include "lift_compat.h"
+#include "KeyMappingManager.h"
 #include <cstdlib>
 #include <new>
 #include <string>
@@ -24,8 +25,8 @@ std::string fn_0042E920(const void* /*self*/) {
 
 // [0x004272F0] KeyMappingManager::vfunc_9 (126 bytes)
 namespace lift_004272F0 {
-extern void ext_00663DB0(const char* filename);
-extern void ext_00663110(const char* filename, const void* data);
+extern void ext_00663DB0(const char* filename); // ensureParentDirectories
+extern void ext_00663110(const char* filename, const void* data); // writeStringToFile
 
 extern uint32_t mem_00924FE8; // MSVCP80!basic_string::basic_string()
 extern uint32_t mem_00924FF4; // MSVCP80!basic_string::~basic_string()
@@ -43,7 +44,7 @@ extern void __fastcall fn_004272F0(void* self, void* edx, const char* filename, 
     using StringCtorFn = void(__fastcall*)(void* self, void* edx);
     (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(str_buf, nullptr);
 
-    void* const vtable = lift_field<void*>(self, 0x00);
+    void* const vtable = lift_field<void*>(self, lifted_layout::KeyMappingManager_Fields::kOffset_vtable);
     using VFunc4Fn = void(__fastcall*)(void* self, void* edx, void* out_str, uint32_t flag);
     const VFunc4Fn vfunc4 = *reinterpret_cast<VFunc4Fn*>(static_cast<uint8_t*>(vtable) + 0x10);
     vfunc4(self, nullptr, str_buf, 1);
@@ -64,11 +65,11 @@ namespace lift_00428470 {
 // @field KeyMappingManager +0x2c void* field_0x2C
 // @field KeyMappingManager +0x34 void* field_0x34
 
-extern void* __thiscall ext_00640110(void* self, uint32_t key);
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern void* __thiscall ext_006404E0(void* self, const char* name);
-extern void* __thiscall ext_00427BF0(void* self, void* arg0);
-extern void __thiscall ext_00420680(void* self);
+extern void* __thiscall ext_00640110(void* self, uint32_t key); // findOrCreateChild_00640110
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void* __thiscall ext_006404E0(void* self, const char* name); // createChild_006404E0
+extern void* __thiscall ext_00427BF0(void* self, void* arg0); // serializeFilteredEntries
+extern void __thiscall ext_00420680(void* self); // TreeIterator::increment
 
 extern uint32_t mem_00A9F5A8;
 extern uint32_t mem_00A9F018;
@@ -76,7 +77,7 @@ extern char mem_00ACDAB0[];
 extern bool (__thiscall* mem_00924FEC)(void* self);
 extern const char* (__thiscall* mem_00924FF0)(void* self);
 extern bool (__cdecl* mem_00924FB0)(const void* lhs, const void* rhs);
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 namespace {
 struct TreeIter {
@@ -160,18 +161,18 @@ extern void* mem_00924FD8;      // MSVCP80 string operator+= IAT slot
 extern void* mem_00924ED0;      // MSVCP80 string operator+= (const char*) IAT slot
 extern void* mem_00924FF0;      // MSVCP80 string c_str IAT slot
 
-extern uint32_t ext_0063EFE0(void* self, uint32_t key);
-extern void ext_004275E0(void* dst, void* obj);
-extern void ext_00427A60(void* self);
-extern void ext_0042BD00(void* self, void* a1, uint32_t a2, void* a3);
-extern void ext_00428560(void* self, uint32_t a1, void* a2);
-extern void* ext_0042C600(void* self, const void* name, const void* value);
-extern void ext_00428130(void* self, void* arg);
-extern uint32_t ext_00420600(uint32_t arg);
-extern void* ext_0041FF30(void* self, uint32_t arg1);
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
-extern void ext_006A5C5C(void* p);
-extern void ext_006A5E60(void* p);
+extern uint32_t ext_0063EFE0(void* self, uint32_t key); // findItemByName
+extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
+extern void ext_00427A60(void* self); // advanceIteratorUntilMatch
+extern void ext_0042BD00(void* self, void* a1, uint32_t a2, void* a3); // KeyMappingManager::insertMatchingEntries_0042BD00
+extern void ext_00428560(void* self, uint32_t a1, void* a2); // KeyMappingManager::populateAndValidateEntries
+extern void* ext_0042C600(void* self, const void* name, const void* value); // KeyMappingManager::insertUniqueBinding
+extern void ext_00428130(void* self, void* arg); // buildAcceleratorTable_00428130
+extern uint32_t ext_00420600(uint32_t arg); // StaticInitOnce_00420600
+extern void* ext_0041FF30(void* self, uint32_t arg1); // ConstructDecoratedExceptionMessage_0041FF30
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
+extern void ext_006A5E60(void* p); // thunk_MFC80_ord_1123
 
 static inline void* as_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));

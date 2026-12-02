@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Properties/MultiSelectProxy.cpp
 #include "lift_compat.h"
+#include "Properties_MultiSelectProxy.h"
 
 // [0x004EFC40] Properties::MultiSelectProxy::vfunc_1 (356 bytes)
 namespace lift_004EFC40 {
@@ -18,7 +19,7 @@ extern void* fn_0041CF50(void* self, void* other);
 extern void* fn_00666320(void* self, void* arg1, const void* arg2);
 extern void __fastcall fn_006667D0(void* self);
 
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
@@ -64,15 +65,15 @@ void __thiscall fn_004EFC40(void* self, void* arg0, void* arg1) {
     ext_00666320(&arg0, lift_field<void*>(self, 0x0C), msg_buf);
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(msg_buf);
 
-    int32_t count = lift_field<int32_t>(self, 0x30);
+    int32_t count = lift_field<int32_t>(self, lifted_layout::Properties_MultiSelectProxy_Fields::kOffset_target_count);
     for (int32_t i = 0; i < count; ++i) {
-        void** targets_begin = lift_field<void**>(self, 0x14);
+        void** targets_begin = lift_field<void**>(self, lifted_layout::Properties_MultiSelectProxy_Fields::kOffset_targets_begin);
         if (!targets_begin ||
-            static_cast<uint32_t>(i) >= static_cast<uint32_t>(lift_field<void**>(self, 0x18) - targets_begin)) {
+            static_cast<uint32_t>(i) >= static_cast<uint32_t>(lift_field<void**>(self, lifted_layout::Properties_MultiSelectProxy_Fields::kOffset_targets_end) - targets_begin)) {
             reinterpret_cast<void (*)()>(mem_00925134)();
         }
 
-        void* target = lift_field<void**>(self, 0x14)[i];
+        void* target = lift_field<void**>(self, lifted_layout::Properties_MultiSelectProxy_Fields::kOffset_targets_begin)[i];
         void** vec_begin = lift_field<void**>(vec, 0x04);
         if (!vec_begin ||
             static_cast<uint32_t>(i) >= static_cast<uint32_t>(lift_field<void**>(vec, 0x08) - vec_begin)) {
@@ -109,7 +110,7 @@ namespace lift_004F27A0 {
 // @field Properties::MultiSelectProxy +0x48 uint32_t field_0x48
 
 
-extern void __thiscall ext_004F2750(void* self, void* arg1, uint32_t arg2);
+extern void __thiscall ext_004F2750(void* self, void* arg1, uint32_t arg2); // initializeBindings_004F2750
 
 void __thiscall fn_004F27A0(void* self, uint32_t event_type) {
     if (event_type == 1) {
@@ -129,7 +130,7 @@ namespace lift_004EF2D0 {
 // @field Properties::MultiSelectProxy +0x5C uint8_t field_0x5C
 
 
-extern uint32_t ext_00675DD0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern uint32_t ext_00675DD0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // formatPropertyValueToString
 
 uint32_t __thiscall fn_004EF2D0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     uint32_t field_5c = lift_field<uint8_t>(self, 0x5C);

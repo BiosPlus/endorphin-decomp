@@ -5,8 +5,8 @@
 #include <new>
 #include <string>
 
-extern "C" void ext_004FD870(void* self);
-extern "C" void ext_0050E990(void* self);
+extern "C" void ext_004FD870(void* self); // initDefaultConfig
+extern "C" void ext_0050E990(void* self); // NMData::EvolveEngineData::assignFromTemp_0050E990
 
 // [0x004FDA70] NMData::EvolveEngineData::vfunc_7 (21 bytes)
 // @name NMData::EvolveEngineData::vfunc_7
@@ -55,8 +55,8 @@ namespace lift_005004C0 {
     extern const char* mem_00A9EFC0;
     extern const char* mem_00A9F304;
     extern const char* mem_00A9F3B4;
-    extern const char mem_0094EE3C[];
-    extern const char mem_0094EE24[];
+    extern const char mem_0094EE3C[]; // "PopulationData"
+    extern const char mem_0094EE24[]; // "EvolverRuntimeOptions"
     extern bool (__cdecl *mem_00924FC0)(const void*, const char*);
 
     void* __cdecl ext_0046F7D0(void* obj);
@@ -105,7 +105,7 @@ void* __thiscall fn_005004C0(void* self, void* ret_buf, const void* name) {
 namespace lift_00501D40 {
 void ext_0065F550(void* self, void* arg);
 void ext_0040ECB0(void* self, const void* value);
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name NMData::EvolveEngineData::vfunc_7_off_8
 // @class NMData::EvolveEngineData
@@ -153,11 +153,11 @@ void fn_00501D40(void* self, void* arg) {
 // [0x005012A0] NMData::EvolveEngineData::vfunc_2_off_8 (245 bytes)
 namespace lift_005012A0 {
 // Callees (MSVC __thiscall / __stdcall ABIs, preserved from the original).
-extern void* __thiscall ext_005010D0(void* self);
-extern void* __thiscall ext_00685900(void* self, void* out, uint32_t a, uint32_t b);
-extern void __thiscall ext_00679030(void* self);
-extern void* __stdcall ext_006798D0(void* a, void* sub, void* b, void* guard);
-extern void* __thiscall ext_0041CF50(void* self, void* other);
+extern void* __thiscall ext_005010D0(void* self); // ObjectRange::findByVirtualKeyChecked
+extern void* __thiscall ext_00685900(void* self, void* out, uint32_t a, uint32_t b); // resolveRefCountedPair
+extern void __thiscall ext_00679030(void* self); // lookupTypeHierarchyValue
+extern void* __stdcall ext_006798D0(void* a, void* sub, void* b, void* guard); // getGlobalContainer
+extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 
 // Global compared against the first word of arg1 (.data pointer sentinel).
 extern uint32_t mem_00B599BC;
@@ -246,7 +246,7 @@ extern uint32_t mem_00A9F1A0;
 extern uint32_t mem_00A9F304;
 extern uint32_t mem_00A9F3B0;
 extern uint32_t mem_00A9F3B4;
-extern const char* mem_0094EE4C;
+extern const char* mem_0094EE4C; // "lastBestIndividual"
 extern void* mem_00924FF0;
 
 extern void* (__thiscall* ext_00640390)(void* self, uint32_t name, uint32_t flags);
@@ -295,19 +295,19 @@ namespace lift_00502E00 {
 // @field NMData::EvolveEngineData +0x12C void* field_0x12C
 
 
-extern void __cdecl ext_004275E0(void* dst, void* obj);
-extern std::ostream& __cdecl ext_00435D00(std::ostream& os, const char* str);
-extern void __thiscall ext_004FD8A0(void* self, uint32_t node);
-extern void __cdecl ext_00501F20(uint32_t node, void* dst, uint32_t arg2, uint32_t arg3);
-extern void __thiscall ext_00502D60(void* self);
-extern void __thiscall ext_0050E550(void* self, uint32_t node);
-extern void* __thiscall ext_0063EFE0(void* self, const char* name);
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a2, uint32_t a3);
-extern uint8_t __cdecl ext_006629B0(void* str);
-extern void __cdecl ext_00662D00(std::string* out, void* base, void* rel);
-extern void* __thiscall ext_00668150(void* self, int32_t index, const void* key);
-extern void* __cdecl ext_006690D0();
-extern void __thiscall ext_00669470(void* self, void* dst);
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
+extern std::ostream& __cdecl ext_00435D00(std::ostream& os, const char* str); // ostreamInsertCString
+extern void __thiscall ext_004FD8A0(void* self, uint32_t node); // NMData::EvolveEngineData::loadItemProps_004FD8A0
+extern void __cdecl ext_00501F20(uint32_t node, void* dst, uint32_t arg2, uint32_t arg3); // processMatchingEntries_00501F20
+extern void __thiscall ext_00502D60(void* self); // NMData::EvolveEngineData::rebuildSubobject_00502D60
+extern void __thiscall ext_0050E550(void* self, uint32_t node); // NMData::EvolveEngineData::loadItemProps_0050E550
+extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a2, uint32_t a3); // findNamedEntryValue_0063F530
+extern uint8_t __cdecl ext_006629B0(void* str); // fileExistsFromString
+extern void __cdecl ext_00662D00(std::string* out, void* base, void* rel); // PathJoinAbsoluteOrRelative
+extern void* __thiscall ext_00668150(void* self, int32_t index, const void* key); // lookupVector4MapOrFallback
+extern void* __cdecl ext_006690D0(); // getStaticObject_00B59548
+extern void __thiscall ext_00669470(void* self, void* dst); // resolveAndLoadResource_00669470
 
 extern uint32_t mem_00A9EEA4;
 extern uint32_t mem_00A9F1A0;
@@ -322,9 +322,9 @@ extern uint32_t mem_00924FA0;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FEC;
 extern uint32_t mem_00924FF4;
-extern uint32_t mem_00925134;
-extern const char mem_0094EE4C[];
-extern const char mem_0094EEDC[];
+extern uint32_t mem_00925134; // "P{b"
+extern const char mem_0094EE4C[]; // "lastBestIndividual"
+extern const char mem_0094EEDC[]; // "Loaded best individual from previous run: "
 
 static uint32_t normalize_xml_sentinel(uint32_t val) {
     if (val == 0x00B53A34u || val == 0x00B53B30u || val == 0x00B53AB0u ||

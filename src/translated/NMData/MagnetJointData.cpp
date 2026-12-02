@@ -1,12 +1,13 @@
 // Translated C++20 unit: src/translated/NMData/MagnetJointData.cpp
 #include "lift_compat.h"
+#include "NMData_MagnetJointData.h"
 #include <cstddef>
 #include <cstdint>
 #include <new>
 #include <string>
 
 // C string literal at VA 0x0096AFE8.
-extern "C" const char mem_0096AFE8[];
+extern "C" const char mem_0096AFE8[]; // "MagnetJoint"
 
 // Original (ret 4): calls vtable slot 59 (+0xEC) on self with (arg, 0), ignores its result, returns arg.
 // The original also pushes the saved esi as a stack word; that word is not modelled here.
@@ -14,7 +15,7 @@ extern "C" const char mem_0096AFE8[];
 // @class NMData::MagnetJointData
 // @summary Calls vtable slot 59 on self with (arg, 0) and returns arg.
 void* fn_005F0D20(void* self, void* arg) {
-    void** vtbl = lift_field<void**>(self, 0);
+    void** vtbl = lift_field<void**>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_vtable);
     using VFn = void (*)(void* obj, void* a, int flag);
     reinterpret_cast<VFn>(vtbl[59])(self, arg, 0);
     return arg;
@@ -29,8 +30,8 @@ namespace lift_005F0FA0 {
 // @field NMData::MagnetJointData +0x148 uint8_t field_0x148
 
 
-extern void* ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_005F0AE0(void* self);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_005F0AE0(void* self); // NMData::MagnetJointData::ctor_005F0AE0
 
 extern void* __thiscall fn_005F0FA0(uint8_t* self_off_c) {
     uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0x318));
@@ -53,7 +54,7 @@ extern void* __thiscall fn_005F0FA0(uint8_t* self_off_c) {
 // [0x005F0D40]
 namespace lift_005F0D40 {
 // C string literal at VA 0x0096AFE8.
-extern const char mem_0096AFE8[];
+extern const char mem_0096AFE8[]; // "MagnetJoint"
 // MSVCP80 import slot at VA 0x00924FE4: holds the address of
 // std::basic_string<char>::basic_string(const char*, const allocator&).
 extern void* mem_00924FE4;
@@ -83,9 +84,9 @@ namespace lift_005EE590 {
 // @field NMData::MagnetJointData +0x184 void* field_0x184
 // @field NMData::MagnetJointData +0x2FC uint32_t field_0x2FC
 // Known callee 0x005EDFD0: NMData::FixedPathJointData::vfunc_33 (thiscall, no stack args)
-extern void __thiscall ext_005EDFD0(void* self);
+extern void __thiscall ext_005EDFD0(void* self); // NMData::FixedPathJointData::vfunc_33
 // Known callee 0x00587920: sub_00587920 (thiscall, two stack args: (value, 0))
-extern void __thiscall ext_00587920(void* self, void* value, uint32_t flag);
+extern void __thiscall ext_00587920(void* self, void* value, uint32_t flag); // Node::addChild
 
 // @field NMData::SkeletalJointData +0x17C void* field_0x17c
 // @field NMData::SkeletalJointData +0x180 void* field_0x180
@@ -159,19 +160,19 @@ void* fn_005E2AB0(void* self) {
 namespace lift_005F3370 {
 // Callees (signatures taken from the call sites: stack args pushed in order, callee/caller cleanup as observed).
 // NMData::NullRelationshipData::vfunc_21: thiscall(this, arg), one stack arg, callee cleans (ret 4).
-extern void __thiscall ext_005F2970(void* self, void* arg);
+extern void __thiscall ext_005F2970(void* self, void* arg); // NMData::NullRelationshipData::vfunc_21
 // sub_0063EFE0: thiscall(this=arg, const char* name), returns uint32 (found item or sentinel), callee cleans.
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // parseIntFromStringProp: cdecl(int* out, uint32_t* key); caller cleans 8 bytes (add esp,8 after the call).
-extern void ext_0053F5F0(int* out, uint32_t* key);
+extern void ext_0053F5F0(int* out, uint32_t* key); // parseIntFromStringProp
 // sub_00587920: thiscall(this, a, b), two stack args, callee cleans (ret 8).
-extern void __thiscall ext_00587920(void* self, void* a, int b);
+extern void __thiscall ext_00587920(void* self, void* a, int b); // Node::addChild
 
 // .rdata string literals referenced by the function (contents not recovered here).
-extern const char mem_0096AFD8[];
-extern const char mem_0096B500[];
-extern const char mem_0096B4F4[];
-extern const char mem_0096B938[];
+extern const char mem_0096AFD8[]; // "fixedCoordsRaw"
+extern const char mem_0096B500[]; // "Limit"
+extern const char mem_0096B4F4[]; // "LimitOffset"
+extern const char mem_0096B938[]; // "DriveFrame"
 
 // MSVCP80 import slots (IAT entries holding function pointers).
 // operator+(const std::string& lhs, const char* rhs): sret-by-hidden-pointer, returns sret pointer.
@@ -248,15 +249,15 @@ extern void __thiscall fn_005F3370(void* self, void* arg) {
 namespace lift_005EC320 {
 // Callees (x86 thiscall/cdecl conventions are preserved by argument order here).
 // ext_006404E0: thiscall(self=arg, const char* literal) -> returns object pointer.
-extern void* __thiscall ext_006404E0(void* self, const void* s);
+extern void* __thiscall ext_006404E0(void* self, const void* s); // createChild_006404E0
 // ext_005EB5A0 = NMData::RelationshipData::vfunc_22: thiscall(self, void* arg), result unused.
-extern void __thiscall ext_005EB5A0(void* self, void* arg);
+extern void __thiscall ext_005EB5A0(void* self, void* arg); // NMData::RelationshipData::vfunc_22
 // ext_00640110: thiscall(self, const void* value) -> returns object pointer.
-extern void* __thiscall ext_00640110(void* self, const void* value);
+extern void* __thiscall ext_00640110(void* self, const void* value); // findOrCreateChild_00640110
 // Known callee 0x00640A80: ResetChildNameFromBool. Caller pushes (obj, flag).
-extern void ext_00640A80(void* obj, uint8_t flag);
+extern void ext_00640A80(void* obj, uint8_t flag); // ResetChildNameFromBool
 // Known callee 0x00640AA0: ResetChildFromFormattedId. Caller pushes (a, b).
-extern void ext_00640AA0(void* a, uint32_t b);
+extern void ext_00640AA0(void* a, uint32_t b); // ResetChildFromFormattedId
 
 // Data referenced by the original asm.
 extern const char mem_0096AFE8[];   // literal pushed at 0x005EC329

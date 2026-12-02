@@ -4,10 +4,10 @@
 
 // [0x0045B150]
 namespace lift_0045B150 {
-extern void ext_006A6226(void);
-extern void* ext_00664840(void* out_str, float value);
-extern void* ext_00404F00(void* out_str, int32_t value);
-extern void __thiscall ext_006A5F50(void* self, const char* text);
+extern void ext_006A6226(void); // thunk_MFC80_ord_4867
+extern void* ext_00664840(void* out_str, float value); // formatFloatTrimmedString
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
+extern void __thiscall ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 
 extern int mem_00925694;  // IAT slot: USER32!SendMessageA
 extern int mem_00924FF0;  // IAT slot: MSVCP80 std::string::c_str

@@ -53,13 +53,13 @@ Every translation unit in `src/translated/` compiles cleanly with standard C++20
 
 ```bash
 # Compile-check a single edited file
-g++ -std=c++20 -c -o /dev/null -Wall -Werror -Wno-unused -Wno-int-to-pointer-cast -Wno-attributes \
+g++ -std=c++20 -c -o /dev/null -Wall -Werror -Wno-unused -Wno-attributes \
   -Iinclude/translated -Iinclude/matched src/translated/classes/BVHIO.cpp
 
 # Compile-check all 730 translation units in parallel (same check as CI)
 find src/translated -name '*.cpp' -print0 | \
   xargs -0 -P "$(nproc)" -I {} sh -c \
-  'g++ -std=c++20 -c -o /dev/null -Wall -Werror -Wno-unused -Wno-int-to-pointer-cast -Wno-attributes -Iinclude/translated -Iinclude/matched "$1" || exit 1' _ {}
+  'g++ -std=c++20 -c -o /dev/null -Wall -Werror -Wno-unused -Wno-attributes -Iinclude/translated -Iinclude/matched "$1" || exit 1' _ {}
 ```
 
 ### 3. Contributing

@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/Primitives/auto_tiny.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_0053A810(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_0053A810(void* self); // dtor_0053A810
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name Primitives::Marker::vfunc_30
 // @class Primitives::Marker
 // @summary Returns the buffered unsigned int at +0x24 offset by 8.
@@ -14,17 +14,17 @@ DWORD fn_0053B790(const void* self) {
     DWORD value = *reinterpret_cast<const DWORD*>(base + 0x24);
     return value + 8;
 }
-extern "C" void __fastcall ext_0052F920(void* self);
-extern "C" void __fastcall ext_0052FB80(void* self);
-extern "C" void __fastcall ext_0052F710(void* self);
-extern "C" void __fastcall ext_0053B710(void* self);
-extern "C" void __fastcall ext_0053B850(void* self);
-extern "C" void __fastcall ext_0053BA10(void* self);
-extern "C" void __fastcall ext_0053BBF0(void* self);
-extern "C" void __fastcall ext_0053BCA0(void* self);
-extern "C" void __fastcall ext_0053BE80(void* self);
-extern "C" void __fastcall ext_0053C060(void* self);
-extern "C" void __fastcall ext_0053C9A0(void* self);
+extern "C" void __fastcall ext_0052F920(void* self); // InitSubobjects_0052F920
+extern "C" void __fastcall ext_0052FB80(void* self); // Primitives::RPRO::dtor_0052FB80
+extern "C" void __fastcall ext_0052F710(void* self); // Primitives::Sensor::releaseOwnedAndDestroyBase_0052F710
+extern "C" void __fastcall ext_0053B710(void* self); // destroyQuadricRenderer44
+extern "C" void __fastcall ext_0053B850(void* self); // destroyQuadricRenderer4C
+extern "C" void __fastcall ext_0053BA10(void* self); // Primitives::Cylinder::releaseQuadricAndForward_0053BA10
+extern "C" void __fastcall ext_0053BBF0(void* self); // destroyQuadricObject44
+extern "C" void __fastcall ext_0053BCA0(void* self); // Primitives::File::initSubobjectAndTeardown_0053BCA0
+extern "C" void __fastcall ext_0053BE80(void* self); // destroyQuadricObject
+extern "C" void __fastcall ext_0053C060(void* self); // Primitives::RadiusLimit::releaseQuadricAndForward
+extern "C" void __fastcall ext_0053C9A0(void* self); // Primitives::Sensor2::dtor_0053C9A0
 extern "C" UINT __stdcall glGenLists(UINT range);
 extern "C" int mem_00AEE8A8;
 // Virtual-call target: (this, arg1, arg2, arg3), callee cleans its own stack args.
@@ -282,8 +282,8 @@ void fn_0052EF80(void* self, uint32_t arg) {
 
 // [0x0053D260] Primitives::RadiusLimit::vfunc_0 (30 bytes)
 namespace lift_0053D260 {
-extern void __fastcall ext_0053C060(void* self);
-extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __fastcall ext_0053C060(void* self); // Primitives::RadiusLimit::releaseQuadricAndForward
+extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 // @name Primitives::RadiusLimit::vfunc_0
 // @class Primitives::RadiusLimit

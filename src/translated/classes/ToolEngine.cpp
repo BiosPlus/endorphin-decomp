@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ToolEngine.cpp
 #include "lift_compat.h"
+#include "ToolEngine.h"
 #include <algorithm>
 #include <bit>
 #include <cmath>
@@ -75,7 +76,7 @@ void fn_00480160(void* self) {
 
 // [0x00480060]
 namespace lift_00480060 {
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
 
 // @name ToolEngine::vfunc_17
 // @class ToolEngine
@@ -105,16 +106,16 @@ namespace lift_00480EA0 {
 // @field ToolEngine +0x3B4 void* delegate_0x3B4
 
 // Callee at 0x004A66D0: thiscall, this = delegate, one 32-bit argument.
-extern void __thiscall ext_004A66D0(void* self, uint32_t value);
+extern void __thiscall ext_004A66D0(void* self, uint32_t value); // setAndCastTarget
 
 // Invalid-parameter handler pointer loaded from the import slot at 0x00925134.
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 extern void __thiscall fn_00480EA0(void* self) {
     uint8_t* sub = static_cast<uint8_t*>(self) + 0x10;
 
     // vtable of the subobject at +0x10 (its value is stored in field_0x10).
-    void* vtbl = lift_field<void*>(self, 0x10);
+    void* vtbl = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_vptr_embedded_subobject);
     // Virtual slot 11 (offset 0x2C) is called with this = sub.
     void* slot = lift_field<void*>(vtbl, 0x2C);
     using RangeGetter = uint32_t* (__thiscall*)(void* self);
@@ -133,7 +134,7 @@ extern void __thiscall fn_00480EA0(void* self) {
 
     uint32_t value = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(cur)), 0);
 
-    void* delegate = lift_field<void*>(self, 0x3B4);
+    void* delegate = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_delegate_0x3B4);
     ext_004A66D0(delegate, value);
 }
 } // namespace lift_00480EA0
@@ -146,7 +147,7 @@ namespace lift_004812B0 {
 // @field ToolEngine +0x10 void* field_0x10
 
 
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 
 uint32_t __thiscall ToolEngine_vfunc_10(void* self) {
     uint8_t* sub = reinterpret_cast<uint8_t*>(self) + 0x10;
@@ -193,8 +194,8 @@ namespace lift_00480E40 {
 // @field ToolEngine +0x10 void* field_0x10
 
 
-extern uint8_t __thiscall ext_00584C00(uint32_t self);
-extern uint32_t mem_00925134;
+extern uint8_t __thiscall ext_00584C00(uint32_t self); // getByteField68
+extern uint32_t mem_00925134; // "P{b"
 
 uint8_t __thiscall fn_00480E40(uint32_t self) {
     uint32_t subobj = self + 0x10;
@@ -243,16 +244,16 @@ namespace lift_004809E0 {
 // @field ToolEngine +0x1C uint32_t field_0x1C
 // @field ToolEngine +0x30 uint8_t field_0x30
 int fn_004809E0(void* self) {
-    const uint32_t begin = lift_field<uint32_t>(self, 0x18);
+    const uint32_t begin = lift_field<uint32_t>(self, lifted_layout::ToolEngine_Fields::kOffset_m12);
     if (begin == 0) {
         return 1;
     }
-    const uint32_t end = lift_field<uint32_t>(self, 0x1C);
+    const uint32_t end = lift_field<uint32_t>(self, lifted_layout::ToolEngine_Fields::kOffset_m13);
     const int32_t count = (static_cast<int32_t>(end - begin)) >> 2;
     if (count == 0) {
         return 1;
     }
-    if (lift_field<uint8_t>(self, 0x30) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::ToolEngine_Fields::kOffset_m30) != 0) {
         return 1;
     }
     return 0;
@@ -262,7 +263,7 @@ int fn_004809E0(void* self) {
 // [0x004800E0] ToolEngine::vfunc_13 (29 bytes)
 namespace lift_004800E0 {
 // Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
-extern void ext_00530290(void* self);
+extern void ext_00530290(void* self); // selectIndex3Adjusted
 
 // @name ToolEngine::vfunc_13
 // @class ToolEngine
@@ -287,11 +288,11 @@ void fn_004800E0(void* self) {
 // [0x00480F60] ToolEngine::vfunc_19 (154 bytes)
 namespace lift_00480F60 {
 // Known callee 0x00594000: ext_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t ext_00594000(void);
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x0065D120: sub_0065D120 (16B), thiscall on the sub-object at eax+0xFC.
-extern void ext_0065D120(void* self);
+extern void ext_0065D120(void* self); // applyMemberCCTo6C
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (debug iterator range checks).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name ToolEngine::vfunc_19
 // @class ToolEngine
@@ -339,7 +340,7 @@ void fn_00480F60(void* self, uint32_t arg) {
 
 // [0x00482490]
 namespace lift_00482490 {
-extern uint32_t __thiscall ext_00451670(void* self, uint32_t* arg0);
+extern uint32_t __thiscall ext_00451670(void* self, uint32_t* arg0); // Vector::eraseValue
 
 // @name ToolEngine::vfunc_2
 // @class ToolEngine
@@ -353,10 +354,10 @@ uint32_t __thiscall ToolEngine_vfunc_2(void* self, uint32_t arg0) {
 // [0x00486230] ToolEngine::vfunc_20 (133 bytes)
 namespace lift_00486230 {
 // Thiscall callee 0x00485C90 (sub_00485C90): this = new object, 3 stack args.
-extern void* ext_00485C90(void* self, void* p1, void* p2, void* p3);
+extern void* ext_00485C90(void* self, void* p1, void* p2, void* p3); // ToolEngine::ctor_00485C90
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // cdecl, one size argument; returns allocated pointer.
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 
 // @name ToolEngine::vfunc_20
 // @class ToolEngine
@@ -371,7 +372,7 @@ void fn_00486230(void* self) {
     void* fresh = ext_006A5C62(0x60);
     void* result = nullptr;
     if (fresh != nullptr) {
-        void* f04 = lift_field<void*>(self, 0x04);
+        void* f04 = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_begin);
         result = ext_00485C90(fresh, base + 0x10, base + 0x218, f04);
     }
 
@@ -389,11 +390,11 @@ void fn_00486230(void* self) {
 // [0x004862C0] ToolEngine::vfunc_21 (49 bytes)
 namespace lift_004862C0 {
 // Callee 0x00485E40: sub_00485E40 (110B), thiscall; ECX = the object at self+0x600.
-extern void ext_00485E40(void* ecx);
+extern void ext_00485E40(void* ecx); // ToolEngine::pushEachElementIntoVector_00485E40
 // Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
-extern int32_t ext_00665870();
+extern int32_t ext_00665870(); // getGlobal_00B59420
 // Callee 0x00666670: sub_00666670 (292B), thiscall; ECX = the int32 result of ext_00665870.
-extern void ext_00666670(void* ecx);
+extern void ext_00666670(void* ecx); // DispatchOrDrain_00666670
 
 // @name ToolEngine::vfunc_21
 // @class ToolEngine
@@ -422,7 +423,7 @@ namespace lift_00485150 {
 // @class ToolEngine
 // @summary Auto-lifted identical-shape clone of 0x00676C70 (sub_00676C70).
 // Callee 0x005A6300 (sub_005A6300): thiscall, ECX = sub-object, one stack arg = pointer to value.
-extern void ext_005A6300(void* self, DWORD* value);
+extern void ext_005A6300(void* self, DWORD* value); // Vector::insertUnique
 
 // @field Unknown +0x50 <opaque subobject> field_0x50
 void fn_00485150(void* self, DWORD arg) {
@@ -442,10 +443,10 @@ namespace lift_004866B0 {
 // @field ToolEngine +0x218 void* field_0x218
 // @field ToolEngine +0x608 void* field_0x608
 // Thiscall callee 0x00485C90 (sub_00485C90): this = new object, 3 stack args.
-extern void* ext_00486430(void* self, void* p1, void* p2, void* p3);
+extern void* ext_00486430(void* self, void* p1, void* p2, void* p3); // Collector::ctor_00486430
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // cdecl, one size argument; returns allocated pointer.
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 
 // @field ToolEngine +0x04 void* field_0x04
 // @field ToolEngine +0x10 void* field_0x10
@@ -457,7 +458,7 @@ void fn_004866B0(void* self) {
     void* fresh = ext_006A5C62(0xB0);
     void* result = nullptr;
     if (fresh != nullptr) {
-        void* f04 = lift_field<void*>(self, 0x04);
+        void* f04 = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_begin);
         result = ext_00486430(fresh, base + 0x10, base + 0x218, f04);
     }
 
@@ -479,11 +480,11 @@ namespace lift_00486740 {
 // @summary Auto-lifted identical-shape clone of 0x004862C0 (ToolEngine::vfunc_21).
 // @field ToolEngine +0x608 void* field_0x608
 // Callee 0x00485E40: sub_00485E40 (110B), thiscall; ECX = the object at self+0x600.
-extern void ext_00486680(void* ecx);
+extern void ext_00486680(void* ecx); // Collector::collectAndBuild_00486680
 // Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
-extern int32_t ext_00665870();
+extern int32_t ext_00665870(); // getGlobal_00B59420
 // Callee 0x00666670: sub_00666670 (292B), thiscall; ECX = the int32 result of ext_00665870.
-extern void ext_00666670(void* ecx);
+extern void ext_00666670(void* ecx); // DispatchOrDrain_00666670
 
 // @field ToolEngine +0x600 void* field_0x600
 void fn_00486740(void* self) {
@@ -513,10 +514,10 @@ namespace lift_00486780 {
 // @field ToolEngine +0x218 void* field_0x218
 // @field ToolEngine +0x604 void* field_0x604
 // Thiscall callee 0x00485C90 (sub_00485C90): this = new object, 3 stack args.
-extern void* ext_00486300(void* self, void* p1, void* p2, void* p3);
+extern void* ext_00486300(void* self, void* p1, void* p2, void* p3); // Collector::ctor_00486300
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // cdecl, one size argument; returns allocated pointer.
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 
 // @field ToolEngine +0x04 void* field_0x04
 // @field ToolEngine +0x10 void* field_0x10
@@ -528,7 +529,7 @@ void fn_00486780(void* self) {
     void* fresh = ext_006A5C62(0xB8);
     void* result = nullptr;
     if (fresh != nullptr) {
-        void* f04 = lift_field<void*>(self, 0x04);
+        void* f04 = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_begin);
         result = ext_00486300(fresh, base + 0x10, base + 0x218, f04);
     }
 
@@ -550,11 +551,11 @@ namespace lift_00486810 {
 // @summary Auto-lifted identical-shape clone of 0x004862C0 (ToolEngine::vfunc_21).
 // @field ToolEngine +0x604 void* field_0x604
 // Callee 0x00485E40: sub_00485E40 (110B), thiscall; ECX = the object at self+0x600.
-extern void ext_00486400(void* ecx);
+extern void ext_00486400(void* ecx); // Collector::buildBlocks_00486400
 // Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
-extern int32_t ext_00665870();
+extern int32_t ext_00665870(); // getGlobal_00B59420
 // Callee 0x00666670: sub_00666670 (292B), thiscall; ECX = the int32 result of ext_00665870.
-extern void ext_00666670(void* ecx);
+extern void ext_00666670(void* ecx); // DispatchOrDrain_00666670
 
 // @field ToolEngine +0x600 void* field_0x600
 void fn_00486810(void* self) {
@@ -576,19 +577,19 @@ void fn_00486810(void* self) {
 
 // [0x00485320] ToolEngine::vfunc_58 (267 bytes)
 namespace lift_00485320 {
-extern void ext_0041A920(void* self, void* value);
-extern void ext_00483D20(void* self, void* a, void* b);
+extern void ext_0041A920(void* self, void* value); // push_back_0041A920
+extern void ext_00483D20(void* self, void* a, void* b); // ToolEngine::updateSelectionAndValidateScene
 // Known callee 0x00531AE0: PointerVector::destroyAndFree (Destroys every non-null object in the pointer range, frees the buffer, and zeroes begin/end/capacity.)
-extern void ext_00531AE0(void* self);
+extern void ext_00531AE0(void* self); // PointerVector::destroyAndFree
 // Known callee 0x005B0E60: getTypeName (Constructs a std::string from a name lookup table indexed by field_0x08.)
-extern void ext_005B0E60(void* self, void* out_str);
+extern void ext_005B0E60(void* self, void* out_str); // getTypeName
 // Known callee 0x005B18E0: AssignStringAndSetFlag (Copy-assigns the std::string argument into this+0x28 and sets the byte flag at this+0x04 to 1.)
-extern void ext_005B18E0(void* self, const void* src);
-extern void ext_005C3690(void* self, void* arg);
+extern void ext_005B18E0(void* self, const void* src); // AssignStringAndSetFlag
+extern void ext_005C3690(void* self, void* arg); // ToolEngine::replaceCopy_005C3690
 // Known callee 0x005CC2F0: NMData::CollisionModelData::ctor_005CC2F0 (Constructor body: runs base init (ext_005CC100), installs the vtable pointers at +0x00..+0x0C and +0x150..+0x158, then calls ext_005C4020 (vfunc_33).)
-extern void ext_005CC2F0(void* self);
+extern void ext_005CC2F0(void* self); // NMData::CollisionModelData::ctor_005CC2F0
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 extern int mem_00A9F570;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
@@ -637,19 +638,19 @@ namespace lift_00485430 {
 // @name ToolEngine::vfunc_57
 // @class ToolEngine
 // @summary Auto-lifted identical-shape clone of 0x00485320 (ToolEngine::vfunc_58).
-extern void ext_0041A920(void* self, void* value);
-extern void ext_00483D20(void* self, void* a, void* b);
+extern void ext_0041A920(void* self, void* value); // push_back_0041A920
+extern void ext_00483D20(void* self, void* a, void* b); // ToolEngine::updateSelectionAndValidateScene
 // Known callee 0x00531AE0: PointerVector::destroyAndFree (Destroys every non-null object in the pointer range, frees the buffer, and zeroes begin/end/capacity.)
-extern void ext_00531AE0(void* self);
+extern void ext_00531AE0(void* self); // PointerVector::destroyAndFree
 // Known callee 0x005B0E60: getTypeName (Constructs a std::string from a name lookup table indexed by field_0x08.)
-extern void ext_005B0E60(void* self, void* out_str);
+extern void ext_005B0E60(void* self, void* out_str); // getTypeName
 // Known callee 0x005B18E0: AssignStringAndSetFlag (Copy-assigns the std::string argument into this+0x28 and sets the byte flag at this+0x04 to 1.)
-extern void ext_005B18E0(void* self, const void* src);
-extern void ext_005C3690(void* self, void* arg);
+extern void ext_005B18E0(void* self, const void* src); // AssignStringAndSetFlag
+extern void ext_005C3690(void* self, void* arg); // ToolEngine::replaceCopy_005C3690
 // Known callee 0x005CC2F0: NMData::CollisionModelData::ctor_005CC2F0 (Constructor body: runs base init (ext_005CC100), installs the vtable pointers at +0x00..+0x0C and +0x150..+0x158, then calls ext_005C4020 (vfunc_33).)
-extern void ext_005CC520(void* self);
+extern void ext_005CC520(void* self); // NMData::CollisionModelData::ctor
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 extern int mem_00A9F664;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
@@ -699,9 +700,9 @@ namespace lift_004810B0 {
 // @field ToolEngine +0x10 void* field_0x10
 
 
-extern int32_t __cdecl ext_00594000(void);
-extern void __thiscall ext_0065D120(void* self);
-extern void* mem_00925134;
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void __thiscall ext_0065D120(void* self); // applyMemberCCTo6C
+extern void* mem_00925134; // "P{b"
 
 extern void __thiscall fn_004810B0(void* self, int32_t arg0, int32_t arg1, float arg2) {
     int32_t g = ext_00594000();
@@ -744,7 +745,7 @@ extern void __thiscall fn_004810B0(void* self, int32_t arg0, int32_t arg1, float
         ++it;
     }
 
-    void* f4 = lift_field<void*>(self, 0x4);
+    void* f4 = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_begin);
     if (f4 != nullptr) {
         void* f4_vptr = *reinterpret_cast<void**>(f4);
         using VFunc0 = void (__thiscall*)(void*);
@@ -755,11 +756,11 @@ extern void __thiscall fn_004810B0(void* self, int32_t arg0, int32_t arg1, float
 
 // [0x00483150] ToolEngine::vfunc_53 (150 bytes)
 namespace lift_00483150 {
-extern int32_t __cdecl ext_00594000(void);
-extern void ext_00586D00(void* self);
-extern void ext_00481D80(void* self);
-extern void ext_0041A920(void* self, uint32_t valuePtr);
-extern void (*mem_00925134)();
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void ext_00586D00(void* self); // markSubtreeFlag
+extern void ext_00481D80(void* self); // vectorDestroyAndClear
+extern void ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
+extern void (*mem_00925134)(); // "P{b"
 
 // @name ToolEngine::vfunc_53
 // @class ToolEngine
@@ -801,10 +802,10 @@ void fn_00483150(void* self) {
 
 // [0x00480EE0] ToolEngine::vfunc_25 (128 bytes)
 namespace lift_00480EE0 {
-extern int32_t ext_00594000(void);
-extern void ext_0065D120(void* self);
-extern void ext_005870B0(void* self, uint32_t a1);
-extern int mem_00925134;
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
+extern void ext_0065D120(void* self); // applyMemberCCTo6C
+extern void ext_005870B0(void* self, uint32_t a1); // TransformableObject::resetAndApplyTransform
+extern int mem_00925134; // "P{b"
 
 // @name ToolEngine::vfunc_25
 // @class ToolEngine
@@ -853,13 +854,13 @@ struct PtrVector {
     uint32_t* cap;
 };
 
-extern void* ext_005B11F0(void);
-extern void* __thiscall ext_004A6970(void* self, const void* other);
-extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
-extern void ext_0046B190(void* dst, void* src);
-extern void __thiscall ext_00480700(void* self, void* arg);
-extern void ext_006A5C5C(void* ptr);
-extern void (*mem_00925134)(void);
+extern void* ext_005B11F0(void); // OglRenderer::vfunc_118
+extern void* __thiscall ext_004A6970(void* self, const void* other); // PtrVector::PtrVector
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last); // eraseInt32Range
+extern void ext_0046B190(void* dst, void* src); // PtrVector::forEachProcess
+extern void __thiscall ext_00480700(void* self, void* arg); // dispatchToGlobalObject
+extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern void (*mem_00925134)(void); // "P{b"
 
 void __thiscall fn_00484650(void* self) {
     void* renderer = ext_005B11F0();
@@ -903,9 +904,9 @@ namespace lift_00481160 {
 // @field ToolEngine +0x108 uint8_t field_0x108
 
 
-extern int32_t __cdecl ext_00594000(void);
-extern void __thiscall ext_0065D120(void* self);
-extern void (__cdecl* mem_00925134)(void);
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void __thiscall ext_0065D120(void* self); // applyMemberCCTo6C
+extern void (__cdecl* mem_00925134)(void); // "P{b"
 
 extern void __thiscall fn_00481160(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2)
 {
@@ -966,10 +967,10 @@ namespace lift_00480680 {
 // @field ToolEngine +0x3B4 void* delegate_0x3B4
 
 
-extern void __thiscall ext_004A8C60(void* self, void* pivot, void* axis, float angle);
+extern void __thiscall ext_004A8C60(void* self, void* pivot, void* axis, float angle); // ToolEngine::setConstraintModeAndRotateAll
 
 void __thiscall fn_00480680(void* self, void* pivot, void* axis, float angle) {
-    void* delegate = lift_field<void*>(self, 0x3B4);
+    void* delegate = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_delegate_0x3B4);
     ext_004A8C60(delegate, pivot, axis, angle);
 }
 } // namespace lift_00480680
@@ -984,12 +985,12 @@ namespace lift_004833B0 {
 // @field ToolEngine +0x3B4 void* delegate_0x3B4
 
 
-extern void* __thiscall ext_00482640(void* self, const void* first, const void* second);
-extern void __thiscall ext_004A6C70(void* self);
-extern uint8_t __thiscall ext_004831F0(void* self);
-extern int32_t __cdecl ext_00665870(void);
-extern void __thiscall ext_00666120(void* self);
-extern void __cdecl ext_006A5C5C(void* ptr);
+extern void* __thiscall ext_00482640(void* self, const void* first, const void* second); // ToolEngine::call_PtrVector
+extern void __thiscall ext_004A6C70(void* self); // pruneTwoIndexRanges_004A6C70
+extern uint8_t __thiscall ext_004831F0(void* self); // ToolEngine::sortAndProcessItems
+extern int32_t __cdecl ext_00665870(void); // getGlobal_00B59420
+extern void __thiscall ext_00666120(void* self); // clearAndDestroyObject
+extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 void __thiscall fn_004833B0(void* self) {
     uint8_t localObj[0x14] = {};
@@ -1003,11 +1004,11 @@ void __thiscall fn_004833B0(void* self) {
     using VFunc0 = void (__thiscall*)(void*);
     (*reinterpret_cast<VFunc0**>(self))[0](self);
 
-    void* delegate = lift_field<void*>(self, 0x3B4);
+    void* delegate = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_delegate_0x3B4);
     ext_004A6C70(delegate);
 
     if (ext_004831F0(localObj) != 0) {
-        void* field04 = lift_field<void*>(self, 0x04);
+        void* field04 = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_begin);
         if (field04 != nullptr) {
             using VFunc1 = void (__thiscall*)(void*);
             (*reinterpret_cast<VFunc1**>(field04))[1](field04);
@@ -1129,11 +1130,11 @@ float* __thiscall fn_00485170(void* self, uint32_t mode) {
 
 // [0x00481000] ToolEngine::vfunc_31 (161 bytes)
 namespace lift_00481000 {
-extern int32_t ext_00594000(void);
-extern void __thiscall ext_0065D120(void* self);
-extern void* __thiscall ext_006AD940(void* self);
-extern void __thiscall ext_00493D30(void* self);
-extern int mem_00925134;
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
+extern void __thiscall ext_0065D120(void* self); // applyMemberCCTo6C
+extern void* __thiscall ext_006AD940(void* self); // getIntField2C
+extern void __thiscall ext_00493D30(void* self); // NodeMatcher::rebuild
+extern int mem_00925134; // "P{b"
 
 // @name ToolEngine::vfunc_31
 // @class ToolEngine
@@ -1187,18 +1188,18 @@ namespace lift_00481360 {
 // @field ToolEngine +0x10 void* field_0x10
 
 
-extern int32_t __cdecl ext_00594000(void);
-extern void __thiscall ext_0065D120(void* self);
-extern void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference);
-extern bool __stdcall ext_004801C0(uint32_t a, uint32_t b);
-extern float* __thiscall ext_0047FFA0(const float* a, float* out, const float* b);
-extern double __cdecl ext_006A7250(double x);
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void __thiscall ext_0065D120(void* self); // applyMemberCCTo6C
+extern void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
+extern bool __stdcall ext_004801C0(uint32_t a, uint32_t b); // hasDifferentMatchingAncestor
+extern float* __thiscall ext_0047FFA0(const float* a, float* out, const float* b); // Vector4Subtract_0047FFA0
+extern double __cdecl ext_006A7250(double x); // thunk_MSVCR80__CIsqrt
 
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 extern uint32_t mem_00B40640;
 extern void* mem_00A2E2BC;
 extern void* mem_00A2E35C;
-extern double mem_0093C2B0;
+extern double mem_0093C2B0; // 0.0001
 
 namespace {
 struct PtrVec {
@@ -1214,7 +1215,7 @@ uint8_t __thiscall fn_00481360(void* self, PtrVec* candidates, float* outDelta) 
     int32_t g = ext_00594000();
     ext_0065D120(reinterpret_cast<uint8_t*>(g) + 0xFC);
 
-    void* field10 = lift_field<void*>(self, 0x10);
+    void* field10 = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_vptr_embedded_subobject);
     using GetVecFn = PtrVec* (__thiscall*)(void*);
     void** vtbl10 = *reinterpret_cast<void***>(field10);
     PtrVec* vec = reinterpret_cast<GetVecFn>(vtbl10[0x10 / 4])(reinterpret_cast<uint8_t*>(self) + 0x10);
@@ -1320,7 +1321,7 @@ namespace lift_00485310 {
 // @field ToolEngine +0x3CC void* field_0x3CC
 
 
-extern uint32_t ext_00483D20(void* arg1, uint32_t arg2);
+extern uint32_t ext_00483D20(void* arg1, uint32_t arg2); // ToolEngine::updateSelectionAndValidateScene
 
 uint32_t __thiscall fn_00485310(void* self) {
     void* field_ptr = static_cast<uint8_t*>(self) + 0x3CC;
@@ -1336,7 +1337,7 @@ namespace lift_004852F0 {
 // @field ToolEngine +0x00 void* vptr
 // @field ToolEngine +0x3CC void* field_0x3CC
 
-extern void __thiscall ext_00483D20(void* self, void* arg1, uint32_t arg2);
+extern void __thiscall ext_00483D20(void* self, void* arg1, uint32_t arg2); // ToolEngine::updateSelectionAndValidateScene
 
 void __thiscall ToolEngine_vfunc_55(void* self) {
     void** vtable = *reinterpret_cast<void***>(self);
@@ -1350,10 +1351,10 @@ void __thiscall ToolEngine_vfunc_55(void* self) {
 
 // [0x00481CE0]
 namespace lift_00481CE0 {
-extern uint32_t __cdecl ext_004E9540(void* vec, uint32_t flags, void* outVec);
-extern void ext_004800A0(void* self, uint8_t arg);
-extern void ext_004B07E0(void* self, void* out, uint32_t a, uint32_t b, void* c, void* d);
-extern void __cdecl ext_006A5C5C(void* p);
+extern uint32_t __cdecl ext_004E9540(void* vec, uint32_t flags, void* outVec); // collectFilteredObjects_004E9540
+extern void ext_004800A0(void* self, uint8_t arg); // setField3E0FromInvertedArgBit0
+extern void ext_004B07E0(void* self, void* out, uint32_t a, uint32_t b, void* c, void* d); // dispatchSelection_004B07E0
+extern void __cdecl ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name ToolEngine::vfunc_18
 // @class ToolEngine
@@ -1378,10 +1379,10 @@ extern void fn_00481CE0(void* self, void* vec, uint32_t flags) {
 
 // [0x00481EF0]
 namespace lift_00481EF0 {
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
-extern void ext_004B07E0(void* self, void* out, uint32_t a, uint32_t b, void* c, void* d);
-extern void ext_006A5C5C(void* p);
-extern void ext_004A5850(void* self);
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
+extern void ext_004B07E0(void* self, void* out, uint32_t a, uint32_t b, void* c, void* d); // dispatchSelection_004B07E0
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
+extern void ext_004A5850(void* self); // thisAdjustor_0x4
 
 // @name ToolEngine::vfunc_0
 // @class ToolEngine
@@ -1415,11 +1416,11 @@ namespace lift_004838D0 {
 // Known callee 0x00492590: sub_00492590 (lifted as fn_00492590). Takes self in ecx, returns bool in al.
 // Known callee 0x004830A0: sub_004830A0 (164B). Takes this in ecx.
 // Known callee 0x004825C0: sub_004825C0 (127B). Tail-called with this in ecx.
-extern int32_t ext_00594000(void);
-extern void* ext_006AD940(void* self);
-extern int ext_00492590(void* self);
-extern void ext_004830A0(void* self);
-extern void ext_004825C0(void* self);
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
+extern void* ext_006AD940(void* self); // getIntField2C
+extern int ext_00492590(void* self); // HasNonZeroField0AndField8
+extern void ext_004830A0(void* self); // ToolEngine::dispatchAnimType_004830A0
+extern void ext_004825C0(void* self); // ToolEngine::teardownAndRelease_004825C0
 
 // @name ToolEngine::vfunc_35
 // @class ToolEngine
@@ -1429,7 +1430,7 @@ void fn_004838D0(void* self) {
     void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* sub = ext_006AD940(lift_field<void*>(obj, 0x26C));
     if (ext_00492590(sub)) {
-        void* vt = lift_field<void*>(self, 0x0);
+        void* vt = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_vptr);
         void* target = lift_field<void*>(vt, 0x88);
         reinterpret_cast<void (*)(void*)>(target)(self);
         ext_004830A0(self);
@@ -1440,13 +1441,13 @@ void fn_004838D0(void* self) {
 
 // [0x00486130] ToolEngine::vfunc_34 (241 bytes)
 namespace lift_00486130 {
-extern void* ext_006A5C62(size_t size);
-extern void ext_00472350(void* self);
-extern void ext_0046F930(void* self);
-extern void ext_006A5C5C(void* ptr);
-extern void ext_004A91B0(void* self);
-extern int32_t ext_00468180(void);
-extern void ext_00408B90(void* self, uint32_t index, uint32_t value);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
+extern void ext_0046F930(void* self); // RequestStop
+extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern void ext_004A91B0(void* self); // ToolEngine::syncAndMergeState_004A91B0
+extern int32_t ext_00468180(void); // getGlobal_00AD7CD8
+extern void ext_00408B90(void* self, uint32_t index, uint32_t value); // Container::dispatchToElement
 
 extern int32_t mem_00AD89B4;
 
@@ -1457,7 +1458,7 @@ extern int32_t mem_00AD89B4;
 // @field ToolEngine +0x3B4 void* delegate_0x3B4
 // @field ToolEngine +0x3F4 void* field_0x3F4
 void fn_00486130(void* self) {
-    void** vtable = lift_field<void**>(self, 0x0);
+    void** vtable = lift_field<void**>(self, lifted_layout::ToolEngine_Fields::kOffset_vptr);
     auto vfunc16 = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x40 / sizeof(void*)]);
     vfunc16(self);
 
@@ -1493,9 +1494,9 @@ void fn_00486130(void* self) {
     }
 
     lift_field<void*>(self, 0x3F4) = newGuard;
-    ext_004A91B0(lift_field<void*>(self, 0x3B4));
+    ext_004A91B0(lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_delegate_0x3B4));
 
-    void* delegateObj = lift_field<void*>(self, 0x3B4);
+    void* delegateObj = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_delegate_0x3B4);
     int32_t container = ext_00468180();
     ext_00408B90(
         reinterpret_cast<void*>(static_cast<uintptr_t>(container)),
@@ -1506,20 +1507,20 @@ void fn_00486130(void* self) {
 
 // [0x00483910]
 namespace lift_00483910 {
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_005A9110(void* self);
-extern void* __cdecl ext_006690D0(void);
-extern int __thiscall ext_00669AD0(void* self, int arg1, int arg2, int arg3);
-extern void __thiscall ext_0040ECB0(void* self, const void* value);
-extern int32_t __cdecl ext_00594000(void);
-extern void* __thiscall ext_0047A6C0(void* self, const void* key);
-extern int32_t __cdecl ext_00468180(void);
-extern uint32_t __thiscall ext_00468660(void* self);
-extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
-extern void* __thiscall ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
-extern void __thiscall ext_004B07E0(void* self, void* p1, uint32_t p2, uint32_t p3, void* p4, void* p5);
-extern void __cdecl ext_006A5C5C(void* p);
-extern void __thiscall ext_004026E0(void* this_ptr);
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_005A9110(void* self); // NMData::CharacterData::ctor_005A9110
+extern void* __cdecl ext_006690D0(void); // getStaticObject_00B59548
+extern int __thiscall ext_00669AD0(void* self, int arg1, int arg2, int arg3); // forwardTo_00669140
+extern void __thiscall ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void* __thiscall ext_0047A6C0(void* self, const void* key); // LookupOrRegisterStringKey
+extern int32_t __cdecl ext_00468180(void); // getGlobal_00AD7CD8
+extern uint32_t __thiscall ext_00468660(void* self); // AVIIO::vfunc_23
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
+extern void* __thiscall ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
+extern void __thiscall ext_004B07E0(void* self, void* p1, uint32_t p2, uint32_t p3, void* p4, void* p5); // dispatchSelection_004B07E0
+extern void __cdecl ext_006A5C5C(void* p); // thunk_MFC80_ord_764
+extern void __thiscall ext_004026E0(void* this_ptr); // std_vector_string_Tidy
 
 // @name ToolEngine::vfunc_61
 // @class ToolEngine
@@ -1619,15 +1620,15 @@ void __thiscall fn_00483910(void* self, uint32_t arg1)
 
 // [0x004824B0]
 namespace lift_004824B0 {
-extern void ext_00472F70(void* self);
-extern void* ext_004A6970(void* self, const void* other);
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
-extern void ext_004AFC60(void* self, uint32_t arg);
-extern void ext_004B07E0(void* self, void* out, uint32_t a, uint32_t b, void* c, void* d);
-extern void ext_006A5C5C(void* p);
-extern int32_t ext_00665870(void);
-extern void ext_00666120(int32_t self);
+extern void ext_00472F70(void* self); // Object::resetStageAndNotify_00472F70
+extern void* ext_004A6970(void* self, const void* other); // PtrVector::PtrVector
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
+extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
+extern void ext_004AFC60(void* self, uint32_t arg); // resetAndDispatchFlag_004AFC60
+extern void ext_004B07E0(void* self, void* out, uint32_t a, uint32_t b, void* c, void* d); // dispatchSelection_004B07E0
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
+extern int32_t ext_00665870(void); // getGlobal_00B59420
+extern void ext_00666120(int32_t self); // clearAndDestroyObject
 
 // Virtual slot calls: thiscall methods modeled as plain functions taking the object first.
 // Slot index = vtable byte offset / 4 (32-bit target layout).
@@ -1701,25 +1702,25 @@ extern void fn_004824B0(void* self, uint8_t flag) {
 // [0x00485540] ToolEngine::vfunc_59 (446 bytes)
 namespace lift_00485540 {
 // Known callee 0x005B18E0: AssignStringAndSetFlag (copy-assigns the std::string into target+0x28 and sets the flag byte at target+0x04).
-extern void ext_005B18E0(void* self, const std::string& src);
+extern void ext_005B18E0(void* self, const std::string& src); // AssignStringAndSetFlag
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk to MFC80!ord_762, cdecl operator new).
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x005C0E70: AnimatableTransformSub::AnimatableTransformSub (constructs in place and returns this).
-extern void* ext_005C0E70(void* self);
+extern void* ext_005C0E70(void* self); // AnimatableTransformSub::AnimatableTransformSub
 // Known callee 0x005CF150: sub_005CF150 (185B constructor for the 0xB4-byte object; returns this).
-extern void* ext_005CF150(void* self);
+extern void* ext_005CF150(void* self); // ctor_005CF150
 // Known callee 0x005B6750: sub_005B6750 (47B).
-extern void ext_005B6750(void* self, void* arg);
+extern void ext_005B6750(void* self, void* arg); // setOwnedChild
 // Known callee 0x005B5990: sub_005B5990 (118B).
-extern void ext_005B5990(void* self, void* arg);
+extern void ext_005B5990(void* self, void* arg); // copyAssign_005B5990
 // Known callee 0x0041A920: Unknown::push_back_0041A920 (push_back of a 4-byte element; valuePtr points at the element).
-extern void ext_0041A920(void* self, const void* valuePtr);
+extern void ext_0041A920(void* self, const void* valuePtr); // push_back_0041A920
 // Known callee 0x00483D20: sub_00483D20 (2350B; takes a pointer to the local vector and a flag).
-extern void ext_00483D20(void* self, void* vec, uint32_t flag);
+extern void ext_00483D20(void* self, void* vec, uint32_t flag); // ToolEngine::updateSelectionAndValidateScene
 // Known callee 0x00531AE0: PointerVector::destroyAndFree (destroys non-null entries, frees the buffer, zeroes begin/end/cap).
-extern void ext_00531AE0(void* self);
+extern void ext_00531AE0(void* self); // PointerVector::destroyAndFree
 // MSVCR80!_invalid_parameter_noinfo, reached through an IAT slot.
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 // MSVCP80 std::string ctor/dtor IAT slots (boilerplate; replaced by std::string below, referenced for metadata only).
 extern int mem_00924FE4;
 extern int mem_00924FF4;
@@ -1827,14 +1828,14 @@ void fn_00485540(void* self, void* target) {
 
 // [0x004800C0] ToolEngine::vfunc_16 (11 bytes)
 namespace lift_004800C0 {
-extern float ext_004AFC60(uint32_t ecx, uint32_t index);
+extern float ext_004AFC60(uint32_t ecx, uint32_t index); // resetAndDispatchFlag_004AFC60
 
 // @name ToolEngine::vfunc_16
 // @class ToolEngine
 // @summary Auto-lifted identical-shape clone of 0x005478D0 (ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, 0>::readFloatAtIndex3).
 // @field ToolEngine +0x8 uint32_t field_0x08
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
-extern float ext_004AFC60(uint32_t ecx, uint32_t index);
+extern float ext_004AFC60(uint32_t ecx, uint32_t index); // resetAndDispatchFlag_004AFC60
 
 float fn_004800C0(uint32_t ecx) {
     return ext_004AFC60(ecx + 0x8u, 0u);

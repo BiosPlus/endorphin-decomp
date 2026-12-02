@@ -12,7 +12,7 @@ namespace lift_004816E0 {
 // @field FolderDialog +0x68 uint8_t field_0x68
 
 
-extern uint32_t ext_00480B00(uintptr_t arg0);
+extern uint32_t ext_00480B00(uintptr_t arg0); // Commands::BufferTransformsCommand::copyBlocksToChildrenAndFlag
 
 uint32_t __thiscall fn_004816E0(uintptr_t self) {
     return ext_00480B00(self + 0x50);
@@ -28,7 +28,7 @@ namespace lift_004816F0 {
 // @field FolderDialog +0x68 uint8_t field_0x68
 
 
-extern uint32_t ext_00480B00(uintptr_t arg0);
+extern uint32_t ext_00480B00(uintptr_t arg0); // Commands::BufferTransformsCommand::copyBlocksToChildrenAndFlag
 
 uint32_t __thiscall fn_004816F0(uintptr_t self) {
     return ext_00480B00(self + 0x40);
@@ -37,14 +37,14 @@ uint32_t __thiscall fn_004816F0(uintptr_t self) {
 
 // [0x004801F0] Commands::BufferTransformsCommand::vfunc_3 (34 bytes)
 namespace lift_004801F0 {
-extern const std::string mem_0093C3E0;
+extern const std::string mem_0093C3E0; // "Move / Rotate"
 
 // @name Commands::BufferTransformsCommand::vfunc_3
 // @class Commands::BufferTransformsCommand
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field Commands::BufferTransformsCommand +0x0 void** vptr
 // Static std::string object at VA 0x00B44944 (copy source).
-extern const std::string mem_0093C3E0;
+extern const std::string mem_0093C3E0; // "Move / Rotate"
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 

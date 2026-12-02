@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/PrimaryTwistAndSwingConstraint.cpp
 #include "lift_compat.h"
+#include "NMData_PrimaryTwistAndSwingConstraint.h"
 #include <cstddef>
 #include <cstdint>
 #include <new>
@@ -7,10 +8,10 @@
 
 extern "C" int mem_00A9F294;
 extern "C" int mem_00A9EF94;
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_0061D7C0(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_0061D7C0(void* self, void* owner); // NMData::PrimaryTwistAndSwingConstraint::copyCtor_0061D7C0
 
-extern "C" void* ext_0061D7C0(void* self, void* owner);
+extern "C" void* ext_0061D7C0(void* self, void* owner); // NMData::PrimaryTwistAndSwingConstraint::copyCtor_0061D7C0
 // @name NMData::PrimaryTwistAndSwingConstraint::vfunc_69
 // @class NMData::PrimaryTwistAndSwingConstraint
 // @summary Stdcall (ret 8) selector: constructs a std::string in the caller-supplied buffer from the C string stored at mem_00A9F294 (kind 0), mem_00A9EF94 (kind 1), or a fixed literal address (other kinds), then returns the buffer.
@@ -21,17 +22,17 @@ extern "C" void* __stdcall fn_00611B80(void* out, uint32_t kind) {
     } else if (kind == 1) {
         text = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9EF94)));
     } else {
-        text = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5Du));
+        text = "";
     }
     new (out) std::string(text);
     return out;
 }
 // Known callee 0x00612310: sub_00612310 (82B). Called with ecx = this + offset (thiscall-style)
 // and two stack arguments forwarded unchanged from this function's arguments.
-extern "C" void ext_00612310(void* self, uint32_t a, uint32_t b);
+extern "C" void ext_00612310(void* self, uint32_t a, uint32_t b); // NMData::PrimaryTwistAndSwingConstraint::applySourceParams
 
 // and two stack arguments forwarded unchanged from this function's arguments.
-extern "C" void ext_00612310(void* self, uint32_t a, uint32_t b);
+extern "C" void ext_00612310(void* self, uint32_t a, uint32_t b); // NMData::PrimaryTwistAndSwingConstraint::applySourceParams
 // @class NMData::PrimaryTwistAndSwingConstraint
 // @summary Auto-lifted identical-shape clone of 0x004CFC30 (NMData::IncarnationEventData::vfunc_17_off_C).
 void* fn_0061DB80(void* self) {
@@ -50,18 +51,18 @@ void* fn_0061DB80(void* self) {
 // @field NMData::PrimaryTwistAndSwingConstraint +0x224 uint8_t field_0x224
 void fn_00612E80(void* self, uint32_t a, uint32_t b, uint32_t flag) {
     if (flag != 0) {
-        ext_00612310(&lift_field<uint8_t>(self, 0x224), a, b);
+        ext_00612310(&lift_field<uint8_t>(self, lifted_layout::NMData_PrimaryTwistAndSwingConstraint_Fields::kOffset_subobject_0x224), a, b);
     } else {
-        ext_00612310(&lift_field<uint8_t>(self, 0x164), a, b);
+        ext_00612310(&lift_field<uint8_t>(self, lifted_layout::NMData_PrimaryTwistAndSwingConstraint_Fields::kOffset_subobject_0x164), a, b);
     }
 }
 
 // [0x00611CA0] NMData::PrimaryTwistAndSwingConstraint::vfunc_66 (60 bytes)
 namespace lift_00611CA0 {
 // Known callee 0x00468180: fn_00468180 (Returns global int32 value from mem_00AD7CD8.)
-extern int32_t __cdecl ext_00468180(void);
+extern int32_t __cdecl ext_00468180(void); // getGlobal_00AD7CD8
 // Known callee 0x00469530: sub_00469530 (56B), thiscall-style with two stack args, ret 8.
-extern void __thiscall ext_00469530(void* self, int32_t a1, int32_t a2);
+extern void __thiscall ext_00469530(void* self, int32_t a1, int32_t a2); // dispatchToChildAtIndex
 
 // @name NMData::PrimaryTwistAndSwingConstraint::vfunc_66
 // @class NMData::PrimaryTwistAndSwingConstraint
@@ -87,7 +88,7 @@ void __thiscall fn_00611CA0(void* self, int32_t index, uint8_t value) {
 
 // [0x0061DBF0] NMData::PrimaryTwistAndSwingConstraint::vfunc_70 (69 bytes)
 namespace lift_0061DBF0 {
-extern void ext_0061CF90(void* self, void* arg1, void* arg2);
+extern void ext_0061CF90(void* self, void* arg1, void* arg2); // NMData::JointLimit::initFromSlotIndex_0061CF90
 
 // @name NMData::PrimaryTwistAndSwingConstraint::vfunc_70
 // @class NMData::PrimaryTwistAndSwingConstraint
@@ -106,7 +107,7 @@ void* fn_0061DBF0(void* self, void* arg1, void* arg2, uint32_t flag) {
 // [0x00611E00] NMData::PrimaryTwistAndSwingConstraint::vfunc_9_off_C (145 bytes)
 namespace lift_00611E00 {
 // Known callee 0x00528C30: AnimatableTransform::vfunc_9_off_C (If the sub-object at +0x4 is non-null, forwards the call (same stack argument) to its vtable slot 8; otherwise returns 0.)
-extern std::uint32_t ext_00528C30(void* self, std::uint32_t arg0);
+extern std::uint32_t ext_00528C30(void* self, std::uint32_t arg0); // AnimatableTransform::vfunc_9_off_C
 
 namespace {
 
@@ -170,9 +171,9 @@ void __thiscall fn_00611E00(void* self, std::uint32_t arg) {
 // [0x00611BF0] NMData::PrimaryTwistAndSwingConstraint::vfunc_14 (157 bytes)
 namespace lift_00611BF0 {
 // Known callee 0x0046F7D0: sub_00467320 (Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).)
-extern void ext_0046F7D0(void* arg);
+extern void ext_0046F7D0(void* arg); // initAndReturnObject
 // Known callee 0x00661650: sub_00661650 (35B). Called with arg in ecx and one stack argument.
-extern void ext_00661650(void* self_arg, void* stack_arg);
+extern void ext_00661650(void* self_arg, void* stack_arg); // call_DispatchSubcallByIndex
 
 // @name NMData::PrimaryTwistAndSwingConstraint::vfunc_14
 // @class NMData::PrimaryTwistAndSwingConstraint
@@ -215,14 +216,14 @@ void* fn_00611BF0(void* self, void* arg1, uint32_t id) {
 namespace lift_0061FDB0 {
 // Known callee 0x0061F030: sub_0061F030 (Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).)
 // Shape: (dst, value). Caller passes self as dst and the ecx register as value.
-extern void* ext_0061F030(void* dst, DWORD value);
+extern void* ext_0061F030(void* dst, DWORD value); // NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
 // Known callee 0x0061F050: sub_0061F050 (Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).)
-extern void* ext_0061F050(void* dst, DWORD value);
+extern void* ext_0061F050(void* dst, DWORD value); // NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
 // Known callee 0x0061F070: sub_0061F070 (Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).)
-extern void* ext_0061F070(void* dst, DWORD value);
+extern void* ext_0061F070(void* dst, DWORD value); // NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
 // Known callee 0x0061F990: NMData::SecondaryTwistAndSwingConstraint::vfunc_15
 // Dispatches on arg2 to one of three helpers, otherwise forwards to AnimatableTransform::vfunc_15; always returns self.
-extern void* ext_0061F990(void* self, DWORD arg2);
+extern void* ext_0061F990(void* self, DWORD arg2); // NMData::SecondaryTwistAndSwingConstraint::vfunc_15
 
 // @name NMData::PrimaryTwistAndSwingConstraint::vfunc_15
 // @class NMData::PrimaryTwistAndSwingConstraint
@@ -279,9 +280,9 @@ void* __stdcall fn_00611B80(void* out, uint32_t mode) {
 
 // [0x00612C00] NMData::PrimaryTwistAndSwingConstraint::vfunc_68 (151 bytes)
 namespace lift_00612C00 {
-extern void ext_0067DAD0(void* self);
-extern void ext_00694900(void* self);
-extern void ext_00694880(void* self, float* out);
+extern void ext_0067DAD0(void* self); // extractMat3FromMat4
+extern void ext_00694900(void* self); // Matrix3x3::invertInPlace
+extern void ext_00694880(void* self, float* out); // matrixToOrthoTripleAlt
 extern int mem_00B40640;
 
 // @name NMData::PrimaryTwistAndSwingConstraint::vfunc_68
@@ -319,13 +320,13 @@ float* __thiscall fn_00612C00(void* self, float* out) {
 // [0x00612B60] NMData::PrimaryTwistAndSwingConstraint::vfunc_61 (150 bytes)
 namespace lift_00612B60 {
 // Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject (Loads the object pointer stored at *ecx; if non-null, calls its vtable slot at +0x154 with the object as this and returns that result (tail call).)
-extern void* __thiscall ext_00493EE0(void* ecx);
+extern void* __thiscall ext_00493EE0(void* ecx); // dispatchVirtualSlot154OfPointedObject
 // Known callee 0x00551D20: sub_00551D20 (88B)
-extern void __thiscall ext_00551D20(void* ecx);
+extern void __thiscall ext_00551D20(void* ecx); // invertPadded3x3InPlace
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern uint32_t ext_00594000(void);
+extern uint32_t ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x0067E600: buildPaddedMatrixFromParam (Starts from a packed 3x3 identity, applies ext_006951E0 with the stack parameter, then copies the result into the padded matrix at self.)
-extern void __thiscall ext_0067E600(void* ecx);
+extern void __thiscall ext_0067E600(void* ecx); // buildPaddedMatrixFromParam
 extern int32_t mem_00B40640;
 
 // @name NMData::PrimaryTwistAndSwingConstraint::vfunc_61
@@ -422,12 +423,12 @@ void fn_00611CE0(void* self) {
 
 // [0x00612D70] NMData::PrimaryTwistAndSwingConstraint::vfunc_7_off_C (261 bytes)
 namespace lift_00612D70 {
-extern void ext_004875A0();
-extern void ext_0067DAD0();
+extern void ext_004875A0(); // Matrix4x4::multiply
+extern void ext_0067DAD0(); // extractMat3FromMat4
 // Known callee 0x0067E5B0: setPaddedMatrixFromAdjustedIdentity (Builds a packed 3x3 identity, adjusts it via sub_006951A0 using the stack argument, then copies it into self's padded 4-stride matrix.)
-extern void ext_0067E5B0();
-extern void ext_0067E990();
-extern void ext_00694840();
+extern void ext_0067E5B0(); // setPaddedMatrixFromAdjustedIdentity
+extern void ext_0067E990(); // multiplyByInverse
+extern void ext_00694840(); // matrixToOrthoTriple
 extern void* mem_00B40644;
 
 // @name PrimaryTwistAndSwingConstraint::vfunc_7_off_C
@@ -507,17 +508,17 @@ void fn_00612D70(void* self) {
 
 // [0x0061D9F0] NMData::PrimaryTwistAndSwingConstraint::vfunc_34 (398 bytes)
 namespace lift_0061D9F0 {
-extern void* ext_005B5AF0(void* a);
+extern void* ext_005B5AF0(void* a); // getStaticObject_00B435C8
 // Known callee 0x00493E40: forwardVtableSlot194 (thiscall: ecx = self, one stack argument)
-extern void* ext_00493E40(void* self, void* a);
+extern void* ext_00493E40(void* self, void* a); // forwardVtableSlot194
 // Known callee 0x00493E70: forwardVtable198_viaFirstField (thiscall: ecx = self, one stack argument)
-extern void* ext_00493E70(void* self, void* a);
-extern void* ext_00480920(void* a, void* b);
+extern void* ext_00493E70(void* self, void* a); // forwardVtable198_viaFirstField
+extern void* ext_00480920(void* a, void* b); // getStaticMatrix4x4
 // Known callee 0x005AC360: Matrix44::Matrix44_fromVec4s (ecx = this, four row pointers)
-extern void* ext_005AC360(void* self, const float* row0, const float* row1, const float* row2, const float* row3);
+extern void* ext_005AC360(void* self, const float* row0, const float* row1, const float* row2, const float* row3); // Matrix44::Matrix44_fromVec4s
 extern void ext_006A6C87(void* fn);
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (ecx = self, one stack argument)
-extern void ext_00528B90(void* self, void* peer);
+extern void ext_00528B90(void* self, void* peer); // setPeerWithBackLink
 extern int mem_00B40640;
 extern int mem_00B490D0;
 extern int mem_009769A8;

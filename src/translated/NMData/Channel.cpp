@@ -1,15 +1,16 @@
 // Translated C++20 unit: src/translated/NMData/Channel.cpp
 #include "lift_compat.h"
+#include "NMData_Channel.h"
 #include <string>
 
 // [0x00519EC0] NMData::Channel::vfunc_1 (209 bytes)
 namespace lift_00519EC0 {
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern void* ext_0063EFE0(void* self, const char* name);
+extern void* ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void ext_004275E0(void* dst, void* obj);
+extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x00519C00: StringFindInTable3_00519C00 (Compares a std::string against the 3 C-string table entries; returns the matching index (0..2), or 1 if none match.)
-extern int ext_00519C00(const void* str);
+extern int ext_00519C00(const void* str); // StringFindInTable3_00519C00
 extern int mem_00A9F838;
 extern int mem_00A9FA6C;
 extern int mem_00924FE8;
@@ -55,16 +56,16 @@ void fn_00519EC0(void* self, void* owner, uint32_t unusedArg2) {
     std::string tmp;
     void* item2 = ext_0063EFE0(owner, nameB);
     ext_004275E0(&tmp, item2);
-    lift_field<int32_t>(self, 0x20) = ext_00519C00(&tmp);
+    lift_field<int32_t>(self, lifted_layout::NMData_Channel_Fields::kOffset_m_interpolationType) = ext_00519C00(&tmp);
 }
 } // namespace lift_00519EC0
 
 // [0x0051A730]
 namespace lift_0051A730 {
-extern void __thiscall ext_00486CB0(void* ctx, const void* a, const void* b, const char* name);
-extern void __thiscall ext_004769F0(void* ctx, const uint32_t* a, const uint32_t* b, const char* name);
-extern char mem_00952560[];
-extern char mem_0095254C[];
+extern void __thiscall ext_00486CB0(void* ctx, const void* a, const void* b, const char* name); // ThrowIfFirstGreater
+extern void __thiscall ext_004769F0(void* ctx, const uint32_t* a, const uint32_t* b, const char* name); // assertIntsEqualOrThrow
+extern char mem_00952560[]; // "m_channelName"
+extern char mem_0095254C[]; // "m_interpolationType"
 
 // @name NMData::Channel::vfunc_17
 // @class NMData::Channel
@@ -77,7 +78,7 @@ void __thiscall fn_0051A730(void* self, const void* other, void* arg2, void* arg
     const void* other_name = reinterpret_cast<const uint8_t*>(other) + 0x04;
     ext_00486CB0(&arg2, self_name, other_name, mem_00952560);
 
-    uint32_t self_interp = lift_field<uint32_t>(self, 0x20);
+    uint32_t self_interp = lift_field<uint32_t>(self, lifted_layout::NMData_Channel_Fields::kOffset_m_interpolationType);
     uint32_t other_interp = lift_field<uint32_t>(other, 0x20);
     ext_004769F0(&arg2, &self_interp, &other_interp, mem_0095254C);
 }
@@ -90,8 +91,8 @@ extern uint32_t mem_00924FF0;
 extern uint32_t mem_00A9FA6C;
 extern uint32_t mem_00A430F4[];
 
-extern void* __thiscall ext_00640110(void* self, uint32_t arg);
-extern void __thiscall ext_00427550(void* self, const char* name);
+extern void* __thiscall ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 
 // @name NMData::Channel::vfunc_2
 // @class NMData::Channel
@@ -107,7 +108,7 @@ void* __thiscall fn_00519FA0(void* self, void* out) {
     ext_00427550(&child, name);
 
     child = ext_00640110(out, mem_00A9FA6C);
-    uint32_t interpType = lift_field<uint32_t>(self, 0x20);
+    uint32_t interpType = lift_field<uint32_t>(self, lifted_layout::NMData_Channel_Fields::kOffset_m_interpolationType);
     const char* interpName = reinterpret_cast<const char*>(mem_00A430F4[interpType]);
     ext_00427550(&child, interpName);
 

@@ -164,11 +164,11 @@ uint8_t* fn_006B41F0(void* self, uint8_t* sret, void* obj, uint32_t arg3, const 
 // [0x006B4310] GWCDateTimePropertyValue::vfunc_5 (210 bytes)
 namespace lift_006B4310 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; allocator, returns pointer or 0.)
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x006B42B0: convertTime64ThenDecimalRoundTrip (thiscall; fills the 8-byte double at this, sets this+0x08 status, returns this.)
-extern void* ext_006B42B0(void* self, const void* time64);
+extern void* ext_006B42B0(void* self, const void* time64); // convertTime64ThenDecimalRoundTrip
 // MSVCR80!_time64 import slot (call dword ptr [0x925310]).
 extern char mem_00925310[];
 

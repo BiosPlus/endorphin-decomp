@@ -1,11 +1,12 @@
 // Translated C++20 unit: src/translated/classes/HotkeyEditDialog.cpp
 #include "lift_compat.h"
+#include "HotkeyEditDialog.h"
 #include <cstdint>
 #include <string>
 
 namespace lift_00422130 {
 // Known callee 0x006A5F7A: thunk_MFC80_ord_5203 (IAT jump thunk forwarding to MFC80!ord_5203.)
-extern void ext_006A5F7A();
+extern void ext_006A5F7A(); // thunk_MFC80_ord_5203
 extern int mem_009255F4;  // IAT slot: USER32!GetKeyState
 extern int mem_00925694;  // IAT slot: USER32!SendMessageA
 
@@ -79,7 +80,7 @@ namespace lift_00421FB0 {
     extern uint32_t mem_00924FE4;
     extern uint32_t mem_00924FD8;
     extern uint32_t mem_00924FF4;
-    extern uint8_t mem_0092E764;
+    extern uint8_t mem_0092E764; // "Command: "
 
 uint32_t fn_00421FB0(void* self) {
     if (ext_006A5FC8(self) == 0) {
@@ -101,10 +102,10 @@ uint32_t fn_00421FB0(void* self) {
     uint32_t hinst2 = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(app2)), 0x8);
     uint32_t icon_small = load_icon(hinst2, 0xFD);
 
-    uint32_t hwnd = lift_field<uint32_t>(self, 0x20);
+    uint32_t hwnd = lift_field<uint32_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_m_hWnd);
     send_message(hwnd, 0x80, 1, icon_big);
 
-    uint32_t hwnd2 = lift_field<uint32_t>(self, 0x20);
+    uint32_t hwnd2 = lift_field<uint32_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_m_hWnd);
     send_message(hwnd2, 0x80, 0, icon_small);
 
     const char* s1 = str_c_str(&lift_field<uint8_t>(self, 0xC8));
@@ -151,9 +152,9 @@ namespace lift_00422540 {
 // @field HotkeyEditDialog +0x74 uint8_t field_0x74
 
 
-extern void ext_006A6436(void* ctrl, void* out_cstring);
-extern void ext_00422270(void* self, void* str_ptr);
-extern void ext_006A5FB0(void* self);
+extern void ext_006A6436(void* ctrl, void* out_cstring); // thunk_MFC80_ord_2802
+extern void ext_00422270(void* self, void* str_ptr); // parseStringFlagsAndToken
+extern void ext_006A5FB0(void* self); // thunk_MFC80_ord_4735
 
 extern const char* (*mem_00924300)(void* cstring);
 extern void (*mem_00924FE4)(void* str_ptr, const char* cstr);

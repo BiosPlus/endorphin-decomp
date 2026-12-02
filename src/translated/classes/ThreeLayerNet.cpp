@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ThreeLayerNet.cpp
 #include "lift_compat.h"
+#include "ThreeLayerNet.h"
 #include <cmath>
 #include <cstdint>
 
@@ -11,7 +12,7 @@ namespace lift_00522160 {
 // MSVCP80 import slot [0x924FE4]: std::basic_string<char>::basic_string(const char*, const allocator&) (thiscall).
 extern void* (__thiscall* mem_00924FE4)(void* self, const char* s, const void* alloc);
 // Read-only C string literal at VA 0x00952958.
-extern const char mem_00952958[];
+extern const char mem_00952958[]; // "netElement"
 
 void* __stdcall fn_00522160(void* out, void* a2, void* a3) {
     (void)a2;
@@ -24,11 +25,11 @@ void* __stdcall fn_00522160(void* out, void* a2, void* a3) {
 // [0x005227C0] ThreeLayerNet::vfunc_13 (118 bytes)
 namespace lift_005227C0 {
 // Known callee 0x00522580: sub_00522580 (35B), result cached in mem_00AED29C.
-extern uint32_t ext_00522580(void);
+extern uint32_t ext_00522580(void); // getStaticInstance952968
 // Known callee 0x00524CE0: NMData::NetworkConnectorData::vfunc_13 (__thiscall, one stack arg).
-extern uint32_t ext_00524CE0(void* self, uint32_t arg);
+extern uint32_t ext_00524CE0(void* self, uint32_t arg); // NMData::NetworkConnectorData::vfunc_13
 // Known callee 0x0055DA20: initDwordPair (stores two stack-passed DWORDs into object at ECX).
-extern void ext_0055DA20(void* self, uint32_t a, void* b);
+extern void ext_0055DA20(void* self, uint32_t a, void* b); // initDwordPair
 // Known callee 0x005049B0: Unknown::GetElementPtr (metadata only in this function; not called).
 // Known callee 0x006A725C: thunk_MSVCR80__CIexp (metadata only in this function; not called).
 
@@ -38,7 +39,7 @@ extern void* mem_00924FC0;
 extern uint32_t mem_00AED2A0;
 extern uint32_t mem_00AED29C;
 // Rdata string used by the CRT check path (metadata only in this function).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name ThreeLayerNet::vfunc_13
 // @class ThreeLayerNet
@@ -49,7 +50,7 @@ void* fn_005227C0(void* self, uint32_t arg1, void* arg2) {
     using MatchFn = bool (*)(const void* str, const char* lit);
     MatchFn match = *reinterpret_cast<MatchFn*>(&mem_00924FC0);
 
-    if (match(arg2, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00952B4C)))) {
+    if (match(arg2, "Weights")) {
         if (!(mem_00AED2A0 & 1u)) {
             mem_00AED2A0 |= 1u;
             mem_00AED29C = ext_00522580();
@@ -65,11 +66,11 @@ void* fn_005227C0(void* self, uint32_t arg1, void* arg2) {
 
 // [0x00523580]
 namespace lift_00523580 {
-extern void ext_00514A70(void* self, uint32_t n, uint32_t value, uint32_t extra);
-extern void ext_00524C10(void* self, void* obj);
-extern void ext_0053F5F0(void* out, void* val);
-extern uint32_t ext_0063EFE0(void* self, uint32_t name);
-extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void ext_00514A70(void* self, uint32_t n, uint32_t value, uint32_t extra); // resizeFill8
+extern void ext_00524C10(void* self, void* obj); // NMData::NetworkConnectorData::vfunc_21
+extern void ext_0053F5F0(void* out, void* val); // parseIntFromStringProp
+extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
 extern uint32_t mem_00A9F32C;
 extern uint32_t mem_00A9F844;
 
@@ -88,7 +89,7 @@ void fn_00523580(void* self, void* obj) {
     uint32_t local = ext_0063EFE0(reinterpret_cast<void*>(item), mem_00A9F844);
     void* p = reinterpret_cast<uint8_t*>(self) + 0xC4;
     ext_0053F5F0(p, &local);
-    ext_00514A70(reinterpret_cast<uint8_t*>(self) + 0xCC, lift_field<uint32_t>(self, 0xC4), 0, local);
+    ext_00514A70(reinterpret_cast<uint8_t*>(self) + 0xCC, lift_field<uint32_t>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_num_hidden), 0, local);
     void** vt = *reinterpret_cast<void***>(self);
     reinterpret_cast<void(__thiscall*)(void*, int)>(vt[0x5C / 4])(self, 0);
 }
@@ -97,13 +98,13 @@ void fn_00523580(void* self, void* obj) {
 // [0x005221D0] ThreeLayerNet::vfunc_22 (66 bytes)
 namespace lift_005221D0 {
 // Callee 0x00640390 (thiscall: receiver = arg, two stack args, callee-cleans): Unknown::lookupOrCreateNamedEntry_00640390.
-extern void* __thiscall ext_00640390(void* self, uint32_t key, uint32_t flags);
+extern void* __thiscall ext_00640390(void* self, uint32_t key, uint32_t flags); // lookupOrCreateNamedEntry_00640390
 // Callee 0x00640110 (thiscall: receiver = previous result, one stack arg, callee-cleans): Unknown::findOrCreateChild_00640110.
-extern void* __thiscall ext_00640110(void* self, uint32_t name);
+extern void* __thiscall ext_00640110(void* self, uint32_t name); // findOrCreateChild_00640110
 // Callee 0x00640A50 (cdecl, two stack args, caller-cleans): FormatAndAssignChildName.
-extern void __cdecl ext_00640A50(void* obj, int32_t value);
+extern void __cdecl ext_00640A50(void* obj, int32_t value); // FormatAndAssignChildName
 // Callee 0x005246E0 (thiscall: receiver = this, one stack arg, callee-cleans): NMData::NetworkConnectorData::vfunc_22.
-extern int32_t __thiscall ext_005246E0(void* self, void* arg);
+extern int32_t __thiscall ext_005246E0(void* self, void* arg); // NMData::NetworkConnectorData::vfunc_22
 extern uint32_t mem_00A9F32C;
 extern uint32_t mem_00A9F844;
 
@@ -135,8 +136,8 @@ namespace lift_005228A0 {
 // @field ThreeLayerNet +0xCC void* hidden_outputs
 
 
-extern void* ext_005049B0(void* self, uint32_t idx);
-extern void (*mem_00925134)(void);
+extern void* ext_005049B0(void* self, uint32_t idx); // GetElementPtr
+extern void (*mem_00925134)(void); // "P{b"
 
 struct FloatVec {
     uint32_t pad;
@@ -220,9 +221,9 @@ namespace lift_00522AE0 {
 // @field ThreeLayerNet +0xC8 int32_t num_outputs
 
 
-extern void* __thiscall ext_005049B0(void* self, uint32_t idx);
-extern char* __thiscall ext_0066A980(void* self, const char* src);
-extern char* __cdecl ext_0066A820(void* self, const char* fmt, ...);
+extern void* __thiscall ext_005049B0(void* self, uint32_t idx); // GetElementPtr
+extern char* __thiscall ext_0066A980(void* self, const char* src); // appendCString
+extern char* __cdecl ext_0066A820(void* self, const char* fmt, ...); // appendFormat
 
 extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
 extern void* mem_00924FF0; // MSVCP80!std::string::c_str
@@ -277,7 +278,7 @@ void __thiscall fn_00522AE0(void* self, void* out_buf) {
 
     ext_0066A980(out_buf, (const char*)0x00952BD0);
 
-    int32_t num_inputs = lift_field<int32_t>(self, 0xC0);
+    int32_t num_inputs = lift_field<int32_t>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_num_inputs);
     for (int32_t i = 0; i < num_inputs; ++i) {
         ext_0066A980(out_buf, (const char*)0x0092F67C);
     }
@@ -310,7 +311,7 @@ void __thiscall fn_00522AE0(void* self, void* out_buf) {
         ++in_it;
     }
 
-    int32_t num_hidden = lift_field<int32_t>(self, 0xC4);
+    int32_t num_hidden = lift_field<int32_t>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_num_hidden);
     for (int32_t i = 0; i < num_hidden; ++i) {
         ext_0066A820(out_buf, (const char*)0x00952B9C, i);
     }
@@ -339,7 +340,7 @@ void __thiscall fn_00522AE0(void* self, void* out_buf) {
         call_invalid_parameter();
     }
 
-    int32_t num_outputs = lift_field<int32_t>(self, 0xC8);
+    int32_t num_outputs = lift_field<int32_t>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_num_outputs);
     for (int32_t o = 0; o < num_outputs; ++o) {
         double d0 = weights[0];
         double d1 = weights[1];
@@ -374,13 +375,13 @@ void __thiscall fn_00522AE0(void* self, void* out_buf) {
 
 // [0x005242F0]
 namespace lift_005242F0 {
-extern void* __thiscall ext_00514B20(void* self);
-extern void __thiscall ext_005241E0(void* self, uint32_t count);
-extern void __thiscall ext_00523760(void* self, uint32_t count);
-extern void __thiscall ext_004A2500(void* self, uint32_t count);
-extern void __thiscall ext_00514E00(void* self, uint32_t mode);
+extern void* __thiscall ext_00514B20(void* self); // ChromosomeHolder::ChromosomeHolder
+extern void __thiscall ext_005241E0(void* self, uint32_t count); // resize104ByteElement
+extern void __thiscall ext_00523760(void* self, uint32_t count); // ThreeLayerNet::initElementGrid
+extern void __thiscall ext_004A2500(void* self, uint32_t count); // setFieldAt0x24
+extern void __thiscall ext_00514E00(void* self, uint32_t mode); // initRandomSamples_00514E00
 
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 extern uint32_t mem_00A9F32C;
 extern void (__thiscall *mem_00924FE4)(void* self, const char* str);
 extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);

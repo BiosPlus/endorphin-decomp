@@ -10,8 +10,8 @@ namespace lift_00666FC0 {
 // @field FileProject +0x84 void* field_0x84
 
 
-extern void* ext_00666A60(void* self, void* out_string);
-extern void ext_00665670(void* str);
+extern void* ext_00666A60(void* self, void* out_string); // FileProject::initStringRecordAndDispatchVfunc5
+extern void ext_00665670(void* str); // filterNonEmptyLines
 extern void* mem_00924FDC;
 extern void* mem_00924FF4;
 
@@ -45,15 +45,15 @@ extern uint32_t mem_009849A0;
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FE4;
 
-extern void __fastcall ext_00870E10(void* self);
-extern void* __fastcall ext_008726F0(void* self, uint32_t edx, const char* data, uint32_t len);
-extern uint32_t __fastcall ext_0063EFE0(void* self, uint32_t edx, const char* name);
-extern void __cdecl ext_0053F5F0(uint32_t* entry_ptr, int32_t* out_val);
-extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
-extern void __fastcall ext_0065C770(void* self, uint32_t edx, void* node, int32_t code, void* msg);
-extern void __cdecl ext_006A6DD2(void* exc, void* throw_info);
-extern uint32_t __fastcall ext_0063F530(void* self, uint32_t edx, const char* name, uint32_t a, uint32_t b);
-extern void __fastcall ext_00870E30(void* self);
+extern void __fastcall ext_00870E10(void* self); // AdvXMLParser::Parser::initVtable
+extern void* __fastcall ext_008726F0(void* self, uint32_t edx, const char* data, uint32_t len); // call_parseXmlDocument
+extern uint32_t __fastcall ext_0063EFE0(void* self, uint32_t edx, const char* name); // findItemByName
+extern void __cdecl ext_0053F5F0(uint32_t* entry_ptr, int32_t* out_val); // parseIntFromStringProp
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value); // formatIntToString
+extern void __fastcall ext_0065C770(void* self, uint32_t edx, void* node, int32_t code, void* msg); // constructStringException
+extern void __cdecl ext_006A6DD2(void* exc, void* throw_info); // thunk_MSVCR80__CxxThrowException
+extern uint32_t __fastcall ext_0063F530(void* self, uint32_t edx, const char* name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
+extern void __fastcall ext_00870E30(void* self); // AdvXMLParser::Parser::initVtable
 
 static bool is_sentinel(uint32_t val) {
     return val == 0x00B53A34u || val == 0x00B53B30u ||
@@ -124,8 +124,8 @@ extern bool __fastcall fn_00666DE0(void* self, uint32_t edx, const char* arg1, c
 
 // [0x00666880] FileProject::vfunc_10 (41 bytes)
 namespace lift_00666880 {
-extern void ext_00663690(const char* path, void* outDir, void* outFname);
-extern uint32_t __thiscall ext_0067CFF0(void* self, const char* path, void* arg2);
+extern void ext_00663690(const char* path, void* outDir, void* outFname); // splitFullPath
+extern uint32_t __thiscall ext_0067CFF0(void* self, const char* path, void* arg2); // LoadableFromXMLStrict::vfunc_10
 
 // @name FileProject::vfunc_10
 // @class FileProject
@@ -140,16 +140,16 @@ uint32_t __thiscall fn_00666880(void* self, const char* path, void* arg2) {
 
 // [0x00669CD0] FileProject::vfunc_1 (368 bytes)
 namespace lift_00669CD0 {
-extern void ext_00668C90(void* self);
-extern uint32_t ext_0063EFE0(void* self, uint32_t name);
-extern void ext_004275E0(void* dst, uint32_t obj);
-extern uint32_t ext_0063F530(void* self, uint32_t key, uint32_t a1, uint32_t a2);
-extern void ext_006695C0(void* self, uint32_t slot, uint32_t item);
-extern void ext_00427A60(void* iter);
+extern void ext_00668C90(void* self); // resetFourTreeHeaders_00668C90
+extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
+extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
+extern uint32_t ext_0063F530(void* self, uint32_t key, uint32_t a1, uint32_t a2); // findNamedEntryValue_0063F530
+extern void ext_006695C0(void* self, uint32_t slot, uint32_t item); // ResourceRegistry::loadEntries
+extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
 
 extern int mem_00A9F5BC;
 extern int mem_00A9F050;
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 extern int mem_00A9F1D4;
 extern int mem_00924FC0;
 extern int mem_00A9EFB4;

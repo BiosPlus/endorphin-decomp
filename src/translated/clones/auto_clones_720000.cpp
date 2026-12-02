@@ -6,8 +6,8 @@
 namespace lift_0072B810 {
 // @name initCStringAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_0072B820(void);
-extern void ext_0072B830(void);
+extern void ext_0072B820(void); // initAssignCString_0072B820
+extern void ext_0072B830(void); // registerAtExit
 
 void fn_0072B810(void) {
     ext_0072B820();
@@ -167,7 +167,7 @@ void __cdecl fn_0072D210(void)
 // [0x0072B820] sub_0072B820 (16 bytes)
 namespace lift_0072B820 {
 // Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
-extern void* ext_006B9D80(void* ecx, const char* s);
+extern void* ext_006B9D80(void* ecx, const char* s); // initAssignCString_006B9D80
 extern int mem_00B5D2C0;
 extern int mem_00B600B8;
 
@@ -312,8 +312,8 @@ void fn_0072D340(void) {
 namespace lift_0072B850 {
 // @name callPair6B98E0
 // @summary Auto-lifted identical-shape clone of 0x006B98D0 (callPair6B98E0).
-extern void ext_0072B860(void);
-extern void ext_0072B870(void);
+extern void ext_0072B860(void); // call_InitAndReturnSelf
+extern void ext_0072B870(void); // registerAtExit
 
 void fn_0072B850(void) {
     ext_0072B860();

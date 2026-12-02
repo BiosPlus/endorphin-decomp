@@ -3,12 +3,12 @@
 
 // [0x006B1AF0] GWCPropertyCheckboxFeel::vfunc_5 (268 bytes)
 namespace lift_006B1AF0 {
-extern void* ext_006A5C62(size_t size);
-extern void* ext_006B4840(void* self);
-extern DWORD ext_006B4870(void* self, DWORD a1, void* a2, DWORD a3, DWORD a4);
-extern void ext_006A5E5A(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
-extern void ext_006B4C20(void* self, DWORD a1);
-extern DWORD ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern void* ext_006B4840(void* self); // GWCPropertyCheckboxFeel::call_thunk_MFC80_ord_572
+extern DWORD ext_006B4870(void* self, DWORD a1, void* a2, DWORD a3, DWORD a4); // CallCreateWithArgsAndNotify
+extern void ext_006A5E5A(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // thunk_MFC80_ord_4125
+extern void ext_006B4C20(void* self, DWORD a1); // setFieldAt0x54
+extern DWORD ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // GWCPropertyFeel::vfunc_5
 
 extern void* mem_00925694;
 extern DWORD mem_00B5D20C;

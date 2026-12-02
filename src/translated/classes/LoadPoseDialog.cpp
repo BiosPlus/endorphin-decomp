@@ -4,9 +4,9 @@
 // [0x0042F5A0] LoadPoseDialog::vfunc_84 (169 bytes)
 namespace lift_0042F5A0 {
 // Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.)
-extern uint32_t ext_006A5EDE(void);
+extern uint32_t ext_006A5EDE(void); // thunk_MFC80_ord_1084
 // Known callee 0x006A5FC8: thunk_MFC80_ord_4580 (IAT jump thunk forwarding to MFC80!ord_4580.)
-extern void ext_006A5FC8(void);
+extern void ext_006A5FC8(void); // thunk_MFC80_ord_4580
 // IAT slots: USER32!LoadIconA and USER32!SendMessageA (addresses held in .rdata).
 extern uint32_t mem_0092565C;
 extern uint32_t mem_00925694;

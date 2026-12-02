@@ -1,7 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/SensorTreeCentreOfMassX.cpp
 #include "lift_compat.h"
 
-extern "C" void ext_006298B0(void* self);
+extern "C" void ext_006298B0(void* self); // computeWeightedNormal_006298B0
 
 // [0x00629A70]
 // @name Sensors::SensorTreeCentreOfMassX::vfunc_17

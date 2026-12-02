@@ -4,10 +4,10 @@
 // [0x00533E90] sub_00533E90 (54 bytes)
 namespace lift_00533E90 {
 // Known callee 0x00532B40: Unknown::dtor_00532B40 (Sets vtable to 0x009543E4 and unlinks peer at +0x08 if it points back to this at +0x04.)
-extern void ext_00532B40(void* self);
+extern void ext_00532B40(void* self); // dtor_00532B40
 
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; used as operator delete(this) when flag bit 0 is set.)
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // IAT slot 0x009253E8 -> OPENGL32!glDeleteLists
 extern void (*mem_009253E8)(GLuint list, GLsizei range);
@@ -47,10 +47,10 @@ namespace lift_00533ED0 {
 // @field ManagedDisplayList<RenderableList> +0x0 void* vptr
 // @field ManagedDisplayList<RenderableList> +0x2C GLuint field_0x2C
 // Known callee 0x00532B40: Unknown::dtor_00532B40 (Sets vtable to 0x009543E4 and unlinks peer at +0x08 if it points back to this at +0x04.)
-extern void ext_0054C5E0(void* self);
+extern void ext_0054C5E0(void* self); // DerivedRangeOwner::destroyOwnedRangeAndBase
 
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; used as operator delete(this) when flag bit 0 is set.)
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // IAT slot 0x009253E8 -> OPENGL32!glDeleteLists
 extern void (*mem_009253E8)(GLuint list, GLsizei range);
@@ -81,7 +81,7 @@ void* fn_00533ED0(void* self, uint32_t flags) {
 
 // [0x0054C090]
 namespace lift_0054C090 {
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @name ManagedDisplayList<RenderableList>::vfunc_17
 // @class ManagedDisplayList<RenderableList>
@@ -130,7 +130,7 @@ namespace lift_0054C030 {
 // @summary Auto-lifted identical-shape clone of 0x0054C090 (ManagedDisplayList<RenderableList>::vfunc_17).
 // @field ManagedDisplayList<RenderableList> +0x18 void** field_0x18
 // @field ManagedDisplayList<RenderableList> +0x1C void** field_0x1C
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @field ManagedDisplayList<RenderableList> +0x18 void** field_0x18
 // @field ManagedDisplayList<RenderableList> +0x1C void** field_0x1C
@@ -179,7 +179,7 @@ namespace lift_0054C260 {
 
 
 // _invalid_parameter_noinfo pointer (MSVCR80), used by the iterator range checks.
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 void ManagedDisplayList_RenderableList_vfunc_2(void* self) {
     unsigned char* base = static_cast<unsigned char*>(self);
@@ -202,7 +202,7 @@ void ManagedDisplayList_RenderableList_vfunc_2(void* self) {
 
 // [0x0054C490] ManagedDisplayList<RenderableList>::vfunc_24 (76 bytes)
 namespace lift_0054C490 {
-extern void (__cdecl* mem_00925134)();
+extern void (__cdecl* mem_00925134)(); // "P{b"
 
 // @name ManagedDisplayList<RenderableList>::vfunc_24
 // @class ManagedDisplayList<RenderableList>
@@ -229,7 +229,7 @@ void fn_0054C490(void* self) {
 namespace lift_0054C1F0 {
 // MSVCR80!_invalid_parameter_noinfo IAT slot; only referenced by the CRT
 // bounds checks, which are not reproduced here.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name ManagedDisplayList<RenderableList>::callVfunc1OnEach
 // @class ManagedDisplayList<RenderableList>
@@ -266,7 +266,7 @@ namespace lift_0054C3A0 {
 
 // MSVCR80!_invalid_parameter_noinfo import slot. The original calls through it
 // only on failed bounds asserts, which are unreachable for valid lists.
-extern char mem_00925134;
+extern char mem_00925134; // "P{b"
 
 typedef void (__thiscall *ElementVfn12)(void* self, void* a1, void* a2, void* a3);
 
@@ -298,7 +298,7 @@ namespace lift_0054C0F0 {
 // @field ManagedDisplayList<RenderableList> +0x1C void** field_0x1C
 
 
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 int __thiscall fn_0054C0F0(void* this_ptr, int arg) {
     void** begin = lift_field<void**>(this_ptr, 0x18);
@@ -366,7 +366,7 @@ namespace lift_0054C420 {
 // @field ManagedDisplayList<RenderableList> +0x1C void** field_0x1C
 
 
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 void __thiscall fn_0054C420(void* self, uint32_t arg1, uint32_t arg2) {
     uint8_t* esi = reinterpret_cast<uint8_t*>(self) + 0x14;
@@ -409,7 +409,7 @@ namespace lift_0054C330 {
 // @field ManagedDisplayList<RenderableList> +0x1C void** field_0x1C
 
 
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 void __thiscall fn_0054C330(void* self, uint32_t arg0, uint32_t arg1) {
     void** begin = lift_field<void**>(self, 0x18);
@@ -460,7 +460,7 @@ uint8_t fn_0054C4E0(void* self, uint32_t unused_arg0, uint32_t arg) {
 
 // [0x00533D80]
 namespace lift_00533D80 {
-extern void __thiscall ext_00538FC0(void* this_ptr, void* arg0);
+extern void __thiscall ext_00538FC0(void* this_ptr, void* arg0); // UtilityGraphics::Grid::vfunc_22
 extern uint32_t mem_009253F8;
 extern uint32_t mem_009253F4;
 extern uint32_t mem_009253F0;
@@ -490,7 +490,7 @@ void __thiscall ManagedDisplayList_UtilityGraphics_Grid_vfunc_22(void* this_ptr,
 
 // [0x00533E30]
 namespace lift_00533E30 {
-extern void __thiscall ext_0054C160(void* this_ptr, uint32_t arg1);
+extern void __thiscall ext_0054C160(void* this_ptr, uint32_t arg1); // RenderableList::vfunc_22
 extern uint32_t mem_009253F8;
 extern uint32_t mem_009253F4;
 extern uint32_t mem_009253F0;

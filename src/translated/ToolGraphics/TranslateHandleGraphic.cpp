@@ -4,14 +4,14 @@
 // [0x0054A8F0]
 namespace lift_0054A8F0 {
 extern void* mem_00AF6108;
-extern double mem_00932468;
-extern double mem_009552D0;
-extern double mem_00956D58;
-extern double mem_00993828;
-extern float mem_00940694;
-extern float mem_00955A30;
-extern float mem_00955D14;
-extern float mem_009324A4;
+extern double mem_00932468; // 0.150000006
+extern double mem_009552D0; // 0.400000006
+extern double mem_00956D58; // 0.07500000298
+extern double mem_00993828; // 0.5
+extern float mem_00940694; // 0.2f
+extern float mem_00955A30; // 90f
+extern float mem_00955D14; // -90f
+extern float mem_009324A4; // 0.5f
 
 extern void (__stdcall* mem_0092546C)(uint32_t mask); // glPushAttrib
 extern void (__stdcall* mem_00925520)(float width); // glLineWidth
@@ -30,7 +30,7 @@ extern void (__stdcall* mem_009254B8)(uint32_t pname, float* params); // glGetFl
 extern void (__stdcall* mem_009254B4)(const float* m); // glLoadMatrixf
 extern void (__stdcall* mem_0092552C)(); // glPopAttrib
 
-extern void __thiscall ext_00549950(void* self, float radius, float height);
+extern void __thiscall ext_00549950(void* self, float radius, float height); // ToolGraphics::TranslateHandleGraphic::call_thunk_GLU32_gluCylinder
 
 // @name ToolGraphics::TranslateHandleGraphic::vfunc_4
 // @class ToolGraphics::TranslateHandleGraphic

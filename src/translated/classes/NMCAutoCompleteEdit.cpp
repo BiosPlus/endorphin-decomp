@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/NMCAutoCompleteEdit.cpp
 #include "lift_compat.h"
+#include "NMCAutoCompleteEdit.h"
 
 // [0x006B8470] NMCAutoCompleteEdit::vfunc_79 (42 bytes)
 namespace lift_006B8470 {
@@ -35,11 +36,11 @@ void fn_006B8470(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
 
 // [0x006B8BE0] NMCAutoCompleteEdit::vfunc_22 (218 bytes)
 namespace lift_006B8BE0 {
-extern void* ext_006A5E00(void* hwnd);
-extern void ext_006B87B0(void* self);
-extern void* ext_006A5C68(void* hObj);
-extern void ext_006A5CE0(void* self);
-extern void ext_006A5FF2(void* obj);
+extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
+extern void ext_006B87B0(void* self); // SubobjectWindowRedrawNotify
+extern void* ext_006A5C68(void* hObj); // thunk_MFC80_ord_2368
+extern void ext_006A5CE0(void* self); // thunk_MFC80_ord_5200
+extern void ext_006A5FF2(void* obj); // thunk_MFC80_ord_1934
 
 extern int mem_00925650; // USER32!GetParent
 extern int mem_00924100; // GDI32!GetStockObject
@@ -52,8 +53,8 @@ extern int mem_00925694; // USER32!SendMessageA
 // @field NMCAutoCompleteEdit +0x5C void* subobject
 // @field NMCAutoCompleteEdit +0x7C void* popupHwnd
 void fn_006B8BE0(void* self) {
-    if (lift_field<void*>(self, 0x7C) == nullptr) {
-        void* hwnd = lift_field<void*>(self, 0x20);
+    if (lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_popupHwnd) == nullptr) {
+        void* hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         using GetParentFn = void* (__stdcall*)(void*);
         auto getParent = reinterpret_cast<GetParentFn>(
             static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925650)));
@@ -61,7 +62,7 @@ void fn_006B8BE0(void* self) {
         void* parentWnd = ext_006A5E00(parentHwnd);
 
         void* subobject = static_cast<uint8_t*>(self) + 0x5C;
-        void* vtable = lift_field<void*>(self, 0x5C);
+        void* vtable = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_subobject_0x5C);
         using CreateExFn = void (__thiscall*)(void*, uint32_t, uintptr_t, uintptr_t, uint32_t, void*, void*, void*, void*);
         auto createEx = reinterpret_cast<CreateExFn>(
             static_cast<uintptr_t>(lift_field<uint32_t>(vtable, 0x60)));
@@ -84,7 +85,7 @@ void fn_006B8BE0(void* self) {
     void* gdiObj = ext_006A5C68(stockFont);
     void* hFont = gdiObj ? lift_field<void*>(gdiObj, 0x4) : nullptr;
 
-    void* popupHwnd = lift_field<void*>(self, 0x7C);
+    void* popupHwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_popupHwnd);
     using SendMessageAFn = intptr_t (__stdcall*)(void*, uint32_t, void*, intptr_t);
     auto sendMessageA = reinterpret_cast<SendMessageAFn>(
         static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925694)));
@@ -150,9 +151,9 @@ int32_t __thiscall fn_006B9350(void* self, void* pMsg) {
 
     if (key == 0x9) {
         // VK_TAB
-        void* hwnd = lift_field<void*>(self, 0x20);
+        void* hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         reinterpret_cast<KillTimerFn>(mem_00925660)(hwnd, 1);
-        hwnd = lift_field<void*>(self, 0x20);
+        hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, hwnd, 0, 0, 1);
         if (ext_006B8B70(sub)) {
             ext_006B87F0(self, 1);
@@ -167,9 +168,9 @@ int32_t __thiscall fn_006B9350(void* self, void* pMsg) {
         if (!ext_006B8B70(sub)) {
             return fallback();
         }
-        void* hwnd = lift_field<void*>(self, 0x20);
+        void* hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         reinterpret_cast<KillTimerFn>(mem_00925660)(hwnd, 1);
-        hwnd = lift_field<void*>(self, 0x20);
+        hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, hwnd, 0, 0, 1);
         ext_006B87F0(self, 1);
         return 1;
@@ -177,12 +178,12 @@ int32_t __thiscall fn_006B9350(void* self, void* pMsg) {
 
     if (key == 0x26 || key == 0x28 || key == 0x21 || key == 0x22 || key == 0x24 || key == 0x23) {
         // VK_UP / VK_DOWN / VK_PRIOR / VK_NEXT / VK_HOME / VK_END-group navigation
-        void* hwnd = lift_field<void*>(self, 0x20);
+        void* hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         reinterpret_cast<KillTimerFn>(mem_00925660)(hwnd, 1);
         if (!ext_006B8B70(sub)) {
             return fallback();
         }
-        hwnd = lift_field<void*>(self, 0x20);
+        hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, hwnd, 0, 0, 1);
         // Original writes the subobject's +0x20 (popup hwnd, +0x7C) into msg->hwnd.
         void* popup = lift_field<void*>(sub, 0x20);
@@ -195,9 +196,9 @@ int32_t __thiscall fn_006B9350(void* self, void* pMsg) {
         if (!ext_006B8B70(sub)) {
             return fallback();
         }
-        void* hwnd = lift_field<void*>(self, 0x20);
+        void* hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         reinterpret_cast<KillTimerFn>(mem_00925660)(hwnd, 1);
-        hwnd = lift_field<void*>(self, 0x20);
+        hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, hwnd, 0, 0, 1);
         ext_006B87B0(self);
         return 1;
@@ -205,7 +206,7 @@ int32_t __thiscall fn_006B9350(void* self, void* pMsg) {
 
     // Default: re-arm the timer, then defer to the base class.
     {
-        void* hwnd = lift_field<void*>(self, 0x20);
+        void* hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         uint32_t timerId = lift_field<uint32_t>(self, 0x114);
         reinterpret_cast<SetTimerFn>(mem_00925664)(hwnd, timerId, 1, nullptr);
     }

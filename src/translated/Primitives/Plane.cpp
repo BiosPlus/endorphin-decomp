@@ -3,7 +3,7 @@
 
 // Known callee 0x00661A80: sub_00661A80 (Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065E440.)
 // Called thiscall on the global object with one stack argument; returns a pointer.
-extern "C" void* ext_00661A80(void* self, void* arg);
+extern "C" void* ext_00661A80(void* self, void* arg); // forwardMember_0x4
 extern "C" void* mem_00AEE8A8;
 
 // [0x0053A610] Primitives::Plane::vfunc_25 (55 bytes)
@@ -31,7 +31,7 @@ void fn_0053A610(void* self, uint32_t /*arg1*/, uint32_t /*arg2*/, uint32_t arg3
 // [0x0053B590] Primitives::Plane::vfunc_28 (277 bytes)
 namespace lift_0053B590 {
 // Callee: Primitives accessor; returns float* to element `index` of the object it is called on.
-extern float* __thiscall ext_005B11D0(void* self, uint32_t index);
+extern float* __thiscall ext_005B11D0(void* self, uint32_t index); // getElementPtr
 
 // OpenGL entry points, reached through IAT slots (OPENGL32!*).
 extern void (__stdcall* mem_00925404)(void);                          // glPopMatrix
@@ -46,10 +46,10 @@ extern void (__stdcall* mem_009254D4)(const GLfloat* uv);             // glTexCo
 extern void (__stdcall* mem_009254D8)(GLdouble x, GLdouble y, GLdouble z); // glScaled
 
 // Read-only .rdata texcoord pairs (2 x float each) used by glTexCoord2fv.
-extern const float mem_00955610[2];
-extern const float mem_00955618[2];
-extern const float mem_00955620[2];
-extern const float mem_00955628[2];
+extern const float mem_00955610[2]; // 0f
+extern const float mem_00955618[2]; // 1f
+extern const float mem_00955620[2]; // 1f
+extern const float mem_00955628[2]; // 0f
 
 // GL_RESCALE_NORMAL (0x803A), passed to glEnable/glDisable.
 constexpr GLenum kGlRescaleNormal = 0x803A;

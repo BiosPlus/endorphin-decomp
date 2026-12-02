@@ -6,9 +6,9 @@
 #include <string>
 
 // Base-class implementation NMData::CollisionModelDataBase::vfunc_15 at 0x005C3010.
-extern "C" void __thiscall ext_005C3010(void* self, void* a, void* b);
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_005CC5C0(void* self, void* owner);
+extern "C" void __thiscall ext_005C3010(void* self, void* a, void* b); // NMData::CollisionModelDataBase::vfunc_15
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_005CC5C0(void* self, void* owner); // NMData::FluidObjectData::ctorFromOther_005CC5C0
 
 // @name NMData::FluidObjectData::vfunc_15
 // @class NMData::FluidObjectData
@@ -38,7 +38,7 @@ void* fn_005CC650(void* self) {
 // @field NMData::FluidObjectData +0x198 u32 field_0x198
 
 
-extern "C" void __thiscall ext_005C3660(void* self);
+extern "C" void __thiscall ext_005C3660(void* self); // NMData::CollisionModelDataBase::vfunc_33
 
 // MSVCP80 std::string helpers (thiscall, passed as plain function pointers).
 extern "C" void (*mem_00924FE4)(void* self, const char* s);            // basic_string(const char*)
@@ -52,7 +52,7 @@ struct alignas(8) StringStorage {
 
 extern "C" void fn_005C44A0(void* self) {
     StringStorage tmp{};
-    const char* literal = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D));
+    const char* literal = "";
 
     mem_00924FE4(&tmp, literal);
     mem_00924FDC(&lift_field<uint8_t>(self, 0x17C), &tmp);
@@ -86,7 +86,7 @@ namespace lift_005C32E0 {
 // @class NMData::FluidObjectData
 // @summary Auto-lifted identical-shape clone of 0x005C31D0 (NMData::CollisionModelData::vfunc_13_off_C).
 // @field NMData::FluidObjectData +0x14 std::string field_0x14
-extern void ext_005BF510();
+extern void ext_005BF510(); // Registrar::attach
 extern int mem_00924FDC;
 extern int mem_00924FF4;
 
@@ -151,7 +151,7 @@ extern void ext_00481BD0(void* self, uint32_t value);        // ZeroMatchingDwor
 extern void ext_005BF570(void* self, const void* arg);       // sub_005BF460
 extern void ext_006A5C5C(uint32_t code);                     // thunk_MFC80_ord_764
 // Import slot 0x00925134: MSVCR80!_invalid_parameter_noinfo (called on failed range checks).
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @field NMData::CollisionModelData +0x74 uint32_t field_0x74
 // @field NMData::CollisionModelData +0x78 uint32_t field_0x78
@@ -227,13 +227,13 @@ bool fn_005CCF60(void* self, void* arg1, uint32_t value) {
 // [0x005CC6C0] NMData::FluidObjectData::vfunc_16_off_C (134 bytes)
 namespace lift_005CC6C0 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762, operator new(size)).
-extern void* __cdecl ext_006A5C62(size_t size);
+extern void* __cdecl ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Callee 0x005CC5C0 (sub_005CC5C0, 131B): thiscall on the freshly allocated object, one stack arg (base-adjusted this).
-extern void* __thiscall ext_005CC5C0(void* self, void* base);
+extern void* __thiscall ext_005CC5C0(void* self, void* base); // NMData::FluidObjectData::ctorFromOther_005CC5C0
 // Callee 0x005BF510 (sub_005BF510, 93B): thiscall on arg1, one stack arg (constructed object).
-extern void __thiscall ext_005BF510(void* self, void* obj);
+extern void __thiscall ext_005BF510(void* self, void* obj); // Registrar::attach
 // Callee 0x005BF570 (sub_005BF570, 59B): thiscall on this->field_0x158, one stack arg (base-adjusted this).
-extern void __thiscall ext_005BF570(void* self, void* base);
+extern void __thiscall ext_005BF570(void* self, void* base); // removeObjectByName
 
 // @name NMData::FluidObjectData::vfunc_16_off_C
 // @class NMData::FluidObjectData
@@ -255,23 +255,23 @@ void* __thiscall fn_005CC6C0(void* self, void* arg1) {
 // [0x005C4520] NMData::FluidObjectData::vfunc_21 (452 bytes)
 namespace lift_005C4520 {
 // Base-class vfunc_21 (NMData::CollisionModelDataBase::vfunc_21), thiscall with one stack arg.
-extern void ext_0058F630(void* self, void* arg);
+extern void ext_0058F630(void* self, void* arg); // NMData::CollisionModelDataBase::vfunc_21
 // sub_0063EFE0: thiscall on container (ecx), one stack arg (C-string name); returns item or sentinel.
-extern void* ext_0063EFE0(void* container, const char* name);
+extern void* ext_0063EFE0(void* container, const char* name); // findItemByName
 // sub_00427640: cdecl helper, two stack args (arg0 = this+0x160, obj = address of item slot).
-extern void ext_00427640(void* arg0, void* obj);
+extern void ext_00427640(void* arg0, void* obj); // checkStringEqualsConst
 // sub_004275E0 (assignVirtualString): cdecl, (dst, obj).
-extern void ext_004275E0(void* dst, void* obj);
+extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
 // sub_0063F530: thiscall on container (ecx) with three stack args (value, 0, 1); returns item or sentinel.
-extern void* ext_0063F530(void* container, void* value, uint32_t zero, uint32_t one);
+extern void* ext_0063F530(void* container, void* value, uint32_t zero, uint32_t one); // findNamedEntryValue_0063F530
 // AssignStringAndSetFlag: thiscall on target (ecx), one stack arg (const std::string&).
-extern void ext_005B18E0(void* self, void* src);
+extern void ext_005B18E0(void* self, void* src); // AssignStringAndSetFlag
 // Unknown::ctor_005B3500: thiscall on freshly allocated object, returns this.
-extern void* ext_005B3500(void* self);
+extern void* ext_005B3500(void* self); // ctor_005B3500
 // sub_005B5E50: thiscall on target (ecx), one stack arg.
-extern void ext_005B5E50(void* self, void* arg);
+extern void ext_005B5E50(void* self, void* arg); // loadFromConfig_005B5E50
 // thunk_MFC80_ord_762 (operator new): cdecl, one stack arg (size).
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 
 extern uintptr_t mem_00A9EF58;
 extern uintptr_t mem_00A9F570;
@@ -353,12 +353,12 @@ extern uint32_t mem_00A9F724;
 extern uint32_t mem_00924FEC;
 extern uint32_t mem_00924FF0;
 
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg);
-extern void __thiscall ext_0058F650(void* self, void* node);
-extern void* __thiscall ext_00640110(void* self, uint32_t arg);
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern void __cdecl ext_00640A80(void* node, uint32_t flag);
-extern void __thiscall ext_005B44B0(void* self, void* node);
+extern void* __thiscall ext_006404E0(void* self, uint32_t arg); // createChild_006404E0
+extern void __thiscall ext_0058F650(void* self, void* node); // NMData::CollisionModelDataBase::vfunc_22
+extern void* __thiscall ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void __cdecl ext_00640A80(void* node, uint32_t flag); // ResetChildNameFromBool
+extern void __thiscall ext_005B44B0(void* self, void* node); // buildChildNameTree_005B44B0
 
 // @name NMData::FluidObjectData::vfunc_22
 // @class NMData::FluidObjectData

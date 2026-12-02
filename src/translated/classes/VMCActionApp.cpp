@@ -8,13 +8,13 @@ namespace lift_00465010 {
 // @summary One-time guarded initialization of performance timer at mem_00AD6590, times a dispatch call to child index 4, then forwards to MFC80_ord_4568.
 
 
-extern void* ext_006799F0(void* self);
+extern void* ext_006799F0(void* self); // PerformanceTimer::PerformanceTimer
 extern void ext_006A6C87(const void* arg);
-extern void ext_00679A30(void* self);
-extern void* ext_00465B30(void);
-extern void ext_00469530(void* self, unsigned int index, int arg);
-extern void ext_00679A40(void* self);
-extern void ext_006A69B8(void* self, int arg);
+extern void ext_00679A30(void* self); // QueryPerformanceCounterFromSelf
+extern void* ext_00465B30(void); // get_global_field_0x58
+extern void ext_00469530(void* self, unsigned int index, int arg); // dispatchToChildAtIndex
+extern void ext_00679A40(void* self); // QueryPerformanceCounterAtSelfPlus8
+extern void ext_006A69B8(void* self, int arg); // thunk_MFC80_ord_4568
 
 extern uint32_t mem_00AD6594;
 extern uint8_t mem_00AD6590;
@@ -42,8 +42,8 @@ namespace lift_00464740 {
 
 
 extern uint32_t mem_00ACDB40;
-extern void __thiscall ext_00439FD0(void* self);
-extern void __thiscall ext_006A69A6(void* self);
+extern void __thiscall ext_00439FD0(void* self); // MenuManager::refreshAcceleratorTable
+extern void __thiscall ext_006A69A6(void* self); // thunk_MFC80_ord_5566
 
 void __thiscall VMCActionApp_vfunc_23(void* self) {
     ext_00439FD0(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00ACDB40)));
@@ -54,9 +54,9 @@ void __thiscall VMCActionApp_vfunc_23(void* self) {
 // [0x00465850] VMCActionApp::vfunc_24 (44 bytes)
 namespace lift_00465850 {
 extern uint32_t mem_00ACDB40;
-extern void ext_004650B0(void* arg);
-extern void ext_00464710(void* self, void* arg);
-extern void ext_006A6A00(void* self, void* arg);
+extern void ext_004650B0(void* arg); // handleMouseFocusCapture
+extern void ext_00464710(void* self, void* arg); // handleEscapeKeyFullscreen
+extern void ext_006A6A00(void* self, void* arg); // thunk_MFC80_ord_5213
 
 // @name VMCActionApp::vfunc_24
 // @class VMCActionApp
@@ -72,46 +72,46 @@ void fn_00465850(void* self, void* arg) {
 
 // [0x00465540]
 namespace lift_00465540 {
-extern void ext_006A69FA(void* self);
-extern void ext_006A69F4(void* self, const void* arg);
-extern void* ext_0044B070(void* self);
-extern void* ext_0042F920(void* self);
-extern void* ext_004658A0(void);
-extern void ext_006A6898(void* self, uint32_t size, void* doc, void* frame, void* render_view);
-extern void* ext_006A5C62(uint32_t size);
-extern void ext_006A69EE(void* self, uint32_t arg);
-extern void ext_006A69E8(void* self, void* arg);
-extern void* ext_004675B0(void* self);
-extern uint32_t ext_006A3F80(uint32_t value);
-extern void ext_004652C0(void* self);
-extern void ext_006A5E72(void* self, uint32_t arg);
-extern void ext_00662F20(void);
-extern void* ext_00426960(void* self);
-extern uint8_t ext_00426A00(void* self, int32_t arg);
-extern void ext_00435B50(void* self);
-extern void ext_00504A70(void* self);
-extern void* ext_004616F0(void* self, const void* arg1, const void* arg2, uint32_t arg3);
-extern void ext_00461C70(void* self, int32_t arg);
-extern void ext_006A6886(void* self);
-extern void ext_006A69E2(void* self, void* arg);
-extern uint32_t ext_006A69DC(void* self, void* arg);
-extern void ext_006A6892(void* self);
-extern void ext_0046FAD0(void* self);
+extern void ext_006A69FA(void* self); // thunk_MFC80_ord_3830
+extern void ext_006A69F4(void* self, const void* arg); // thunk_MFC80_ord_5975
+extern void* ext_0044B070(void* self); // RenderView::vfunc_0
+extern void* ext_0042F920(void* self); // MainFrame::vfunc_0
+extern void* ext_004658A0(void); // VMCActionDoc::vfunc_0
+extern void ext_006A6898(void* self, uint32_t size, void* doc, void* frame, void* render_view); // thunk_MFC80_ord_547
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void ext_006A69EE(void* self, uint32_t arg); // thunk_MFC80_ord_4031
+extern void ext_006A69E8(void* self, void* arg); // thunk_MFC80_ord_959
+extern void* ext_004675B0(void* self); // VMCActionApp::call_thunk_MFC80_ord_364
+extern uint32_t ext_006A3F80(uint32_t value); // setGlobal_00AA4B74
+extern void ext_004652C0(void* self); // VMCActionApp::EnterStateIfReady
+extern void ext_006A5E72(void* self, uint32_t arg); // thunk_MFC80_ord_6090
+extern void ext_00662F20(void); // signalNamedEvent
+extern void* ext_00426960(void* self); // ConstructEmptyStdString
+extern uint8_t ext_00426A00(void* self, int32_t arg); // VMCActionApp::validateLicenseStringAndInit
+extern void ext_00435B50(void* self); // VMCActionApp::forwardChildSubobjects_00435B50
+extern void ext_00504A70(void* self); // thunk_MSVCP80_??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+extern void* ext_004616F0(void* self, const void* arg1, const void* arg2, uint32_t arg3); // NamedStringPair::NamedStringPair
+extern void ext_00461C70(void* self, int32_t arg); // VMCActionApp::buildKeyAndDispatch_00461C70
+extern void ext_006A6886(void* self); // thunk_MFC80_ord_334
+extern void ext_006A69E2(void* self, void* arg); // thunk_MFC80_ord_5119
+extern uint32_t ext_006A69DC(void* self, void* arg); // thunk_MFC80_ord_5225
+extern void ext_006A6892(void* self); // thunk_MFC80_ord_593
+extern void ext_0046FAD0(void* self); // destroyTwoStrings
 
 extern void* (*mem_00924240)(void* attrs, int32_t initial_owner, const char* name);
 extern void (*mem_00924064)(void);
 extern void* (*mem_00924FE4)(void* self, const char* s);
 extern const char* (*mem_00924FF0)(void* self);
-extern void (*mem_009251D8)(void* ptr);
-extern char* (*mem_00925238)(const char* s);
+extern void (*mem_009251D8)(void* ptr); // "&|b"
+extern char* (*mem_00925238)(const char* s); // "$}b"
 extern void* (*mem_00924FD4)(void* self, const char* s);
 extern void (*mem_00924FF4)(void* self);
 extern int32_t (*mem_0092568C)(void* hwnd);
 extern int32_t (*mem_00925668)(void* hwnd, const void* rect, void* rgn, uint32_t flags);
 
-extern const char mem_00939B3C[];
-extern const char mem_00939B2C[];
-extern const char mem_00939B08[];
+extern const char mem_00939B3C[]; // "NaturalMotionEndorphin"
+extern const char mem_00939B2C[]; // "NaturalMotion"
+extern const char mem_00939B08[]; // "endorphinLearningEdition2.7.1.7332"
 extern const char mem_00AD7C9C[];
 extern const char mem_00AD7CB8[];
 extern uint8_t mem_00B58E00[];

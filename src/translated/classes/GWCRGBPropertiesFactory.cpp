@@ -9,8 +9,8 @@ namespace lift_006B1250 {
 // @field GWCRGBPropertiesFactory +0x00 void* vtable
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_006B3A90(void* self, DWORD arg1, DWORD arg2);
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_006B3A90(void* self, DWORD arg1, DWORD arg2); // GWCRGBPropertiesFactory::descriptiveName
 extern uint32_t mem_009919B4;
 
 extern void* __thiscall fn_006B1250(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/RenderProperties.cpp
 #include "lift_compat.h"
+#include "RenderProperties.h"
 #include <cmath>
 #include <new>
 #include <string>
@@ -25,21 +26,21 @@ std::string fn_0054C910(const void* /*self*/) {
 // [0x0054DAE0] RenderProperties::vfunc_1 (2138 bytes)
 namespace lift_0054DAE0 {
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t ext_0063EFE0(void* self, uint32_t name);
+extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void ext_004275E0(void* dst, void* obj);
+extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x0063F530: named-entry finder (thiscall, pushes key, 0, 1).
-extern uint32_t ext_0063F530(void* self, uint32_t key, uint32_t a, uint32_t b);
+extern uint32_t ext_0063F530(void* self, uint32_t key, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
 // Known callee 0x0053F5F0: parseIntFromStringProp (called as (field, &out)).
-extern void ext_0053F5F0(void* dst, void* out);
+extern void ext_0053F5F0(void* dst, void* out); // parseIntFromStringProp
 // Known callee 0x00427640: checkStringEqualsConst (called as (bool field, &obj)).
-extern void ext_00427640(void* dst, void* obj);
+extern void ext_00427640(void* dst, void* obj); // checkStringEqualsConst
 // Known callee 0x0063EA50: identical-shape clone of IsEmptyDwordRange_00480280.
-extern BOOLEAN ext_0063EA50(void* self);
+extern BOOLEAN ext_0063EA50(void* self); // IsEmptyDwordRange
 // Known callee 0x0046C0A0: parseFloatFromString (called as (float field, &obj)).
-extern void ext_0046C0A0(void* dst, void* obj);
+extern void ext_0046C0A0(void* dst, void* obj); // parseFloatFromString
 // Known callee 0x0054D420: sub_0054D420 (thiscall, one stack argument).
-extern void ext_0054D420(void* self, uint32_t arg);
+extern void ext_0054D420(void* self, uint32_t arg); // RenderProperties::deserializeFromXml
 
 extern uint32_t mem_00A9F838;
 extern uint32_t mem_00A9F3D0;
@@ -169,7 +170,7 @@ void __thiscall fn_0054DAE0(uint8_t* self, uint8_t* arg) {
         uint8_t* o = as_ptr(finder(obj, mem_00A9EF4C));
         void** vt = *reinterpret_cast<void***>(o);
         reinterpret_cast<void (*)(void*, void*)>(vt[2])(o, &s14);
-        lift_field<uint8_t>(self, 0x38) =
+        lift_field<uint8_t>(self, lifted_layout::RenderProperties_Fields::kOffset_assigned) =
             (as_cstr(mem_00A9FAF8) == s14) ? 1 : 0;
     }
 
@@ -185,7 +186,7 @@ void __thiscall fn_0054DAE0(uint8_t* self, uint8_t* arg) {
         uint32_t s = finder(obj, mem_00A9EF3C);
         ext_0053F5F0(&f, &s);
         double d = mem_00928E78 / static_cast<double>(f) + mem_0092BD70;
-        lift_field<int32_t>(self, 0x34) =
+        lift_field<int32_t>(self, lifted_layout::RenderProperties_Fields::kOffset_int) =
             static_cast<int32_t>(std::nearbyint(d));
     }
 
@@ -211,7 +212,7 @@ void __thiscall fn_0054DAE0(uint8_t* self, uint8_t* arg) {
     // Optional sub-object notifications.
     {
         uint32_t t = finder(arg_val, mem_00A9ED84);
-        uint8_t* o = as_ptr(lift_field<uint32_t>(self, 0xd0));
+        uint8_t* o = as_ptr(lift_field<uint32_t>(self, lifted_layout::RenderProperties_Fields::kOffset_ext_00541410));
         if (o) {
             void** vt = *reinterpret_cast<void***>(o);
             reinterpret_cast<void (*)(void*, void*)>(vt[1])(o, as_ptr(t));
@@ -225,7 +226,7 @@ void __thiscall fn_0054DAE0(uint8_t* self, uint8_t* arg) {
 
     {
         uint32_t t = finder(arg_val, mem_00A9EFE0);
-        uint8_t* o = as_ptr(lift_field<uint32_t>(self, 0xd4));
+        uint8_t* o = as_ptr(lift_field<uint32_t>(self, lifted_layout::RenderProperties_Fields::kOffset_invoked));
         if (o) {
             void** vt = *reinterpret_cast<void***>(o);
             reinterpret_cast<void (*)(void*, void*)>(vt[1])(o, as_ptr(t));
@@ -263,16 +264,16 @@ namespace lift_0054CD50 {
 // @field RenderProperties +0xd4 void* field_0xd4 (optional object; vtable slot 3 is invoked)
 
 // Child-tree helpers (thiscall/cdecl as in the original call sites).
-extern void* __thiscall ext_00640110(void* self, const char* name);
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern void* __thiscall ext_006404E0(void* self, const char* name);
-extern void* __thiscall ext_00640390(void* self, const char* name, int flag);
-extern void __cdecl ext_00640A50(void* obj, int value);
-extern void __cdecl ext_00640A80(void* obj, uint8_t flag);
-extern void __cdecl ext_00640BC0(void* obj, float value);
-extern void __cdecl ext_00640AA0(void* obj, uint32_t value);
-extern void* __thiscall ext_00541410(void* self, void* arg0, uint8_t arg1);
-extern void __thiscall ext_0054C940(void* self, void* arg);
+extern void* __thiscall ext_00640110(void* self, const char* name); // findOrCreateChild_00640110
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void* __thiscall ext_006404E0(void* self, const char* name); // createChild_006404E0
+extern void* __thiscall ext_00640390(void* self, const char* name, int flag); // lookupOrCreateNamedEntry_00640390
+extern void __cdecl ext_00640A50(void* obj, int value); // FormatAndAssignChildName
+extern void __cdecl ext_00640A80(void* obj, uint8_t flag); // ResetChildNameFromBool
+extern void __cdecl ext_00640BC0(void* obj, float value); // setFloatValue
+extern void __cdecl ext_00640AA0(void* obj, uint32_t value); // ResetChildFromFormattedId
+extern void* __thiscall ext_00541410(void* self, void* arg0, uint8_t arg1); // exportAndInitChildren_00541410
+extern void __thiscall ext_0054C940(void* self, void* arg); // SerializeNodeProperties_0054C940
 
 // Data globals (values are pointers to name strings, or numeric constants).
 extern int mem_00A9F838;
@@ -305,12 +306,12 @@ extern int mem_00A9EF78;
 extern int mem_00A9EFE0;
 
 // .rdata string literals passed directly as names (address pushed as immediate).
-extern const char mem_00956ECC[];
-extern const char mem_00956EB8[];
-extern const char mem_00956EAC[];
-extern const char mem_00956EA0[];
-extern const char mem_00956E94[];
-extern const char mem_00956E88[];
+extern const char mem_00956ECC[]; // "IsSingleThreaded"
+extern const char mem_00956EB8[]; // "IsRunningFirstTime"
+extern const char mem_00956EAC[]; // "altWidth"
+extern const char mem_00956EA0[]; // "altLength"
+extern const char mem_00956E94[]; // "altNumMajor"
+extern const char mem_00956E88[]; // "altNumMinor"
 
 // Reads a pointer-sized global value stored at `slot`.
 static inline const char* mem_ptr(const int& slot) {

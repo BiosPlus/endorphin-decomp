@@ -3,8 +3,8 @@
 
 // [0x00626290] Sensors::SensorIsCollidingWith::vfunc_26 (52 bytes)
 namespace lift_00626290 {
-extern void ext_00624E80(DWORD* key_ref, DWORD a, DWORD b);
-extern DWORD* ext_00626210(void* table, DWORD* key_ref);
+extern void ext_00624E80(DWORD* key_ref, DWORD a, DWORD b); // UnsignedOrderedPair_store
+extern DWORD* ext_00626210(void* table, DWORD* key_ref); // Tree64::operatorBracket
 extern int mem_00B4B3EC;
 
 // @name Sensors::SensorIsCollidingWith::vfunc_26

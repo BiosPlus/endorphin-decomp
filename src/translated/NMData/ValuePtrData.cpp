@@ -1,22 +1,23 @@
 // Translated C++20 unit: src/translated/NMData/ValuePtrData.cpp
 #include "lift_compat.h"
+#include "NMData_ValuePtrData.h"
 #include <cstdint>
 #include <string>
 
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
-extern "C" void* ext_006A6E9E(void* inptr, long vfDelta, const void* srcType, const void* targetType, int isReference);
+extern "C" void* ext_006A6E9E(void* inptr, long vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x0067A050: sub_0067A050 (ecx = a2, stack arg = pointer to self+0x50; returns eax).
-extern "C" uint32_t ext_0067A050(uint32_t a2, void* subobject);
+extern "C" uint32_t ext_0067A050(uint32_t a2, void* subobject); // findInPrimaryOrSecondary
 
-extern "C" uint32_t ext_0067A050(uint32_t a2, void* subobject);
+extern "C" uint32_t ext_0067A050(uint32_t a2, void* subobject); // findInPrimaryOrSecondary
 // @name NMData::ValuePtrData::vfunc_19
 // @class NMData::ValuePtrData
 // @summary If field +0x4C is set, calls its vtable slot 24 with &field+0x48, dynamic-casts the result; returns 0x67 if arg==0x67 else 0x66 on cast success, otherwise arg.
 // @field NMData::ValuePtrData +0x48 uint8_t field_0x48 (embedded sub-object; address only, passed to virtual call)
 // @field NMData::ValuePtrData +0x4C void* field_0x4c (object pointer; vtable dispatched)
 uint32_t fn_00682C20(void* self, uint32_t arg) {
-    void* obj = lift_field<void*>(self, 0x4C);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_dispatched_0x4C);
     if (obj == nullptr) {
         return arg;
     }
@@ -60,7 +61,7 @@ uint32_t fn_00682CE0(void* self, uint32_t a1, uint32_t a2, uint32_t* a3) {
         }
     }
 
-    if (lift_field<uint32_t>(self, 0x64) != 0 && a3 != nullptr) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_taken_0x64) != 0 && a3 != nullptr) {
         void* subobject = static_cast<uint8_t*>(self) + 0x50;
         *a3 = ext_0067A050(a2, subobject);
     }
@@ -70,9 +71,9 @@ uint32_t fn_00682CE0(void* self, uint32_t a1, uint32_t a2, uint32_t* a3) {
 
 // [0x00682C70]
 namespace lift_00682C70 {
-extern void __cdecl ext_0046F7D0(void* arg1);
-extern void __thiscall ext_00661650(void* self, void* arg1);
-extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vf_delta, void* src_type, void* target_type, int32_t is_reference);
+extern void __cdecl ext_0046F7D0(void* arg1); // initAndReturnObject
+extern void __thiscall ext_00661650(void* self, void* arg1); // call_DispatchSubcallByIndex
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vf_delta, void* src_type, void* target_type, int32_t is_reference); // thunk_MSVCR80___RTDynamicCast
 
 // @name NMData::ValuePtrData::vfunc_14
 // @class NMData::ValuePtrData
@@ -110,17 +111,17 @@ extern void* __thiscall fn_00682C70(void* self, void* arg1, uint32_t arg2) {
 // [0x00685F80] NMData::ValuePtrData::vfunc_15 (172 bytes)
 namespace lift_00685F80 {
 // Known callee 0x00671F30: sub_00671F30 (Zeroes the first dword of the output buffer and stores the global mem_00B599BC into the second dword.)
-extern void ext_00671F30(DWORD* out);
+extern void ext_00671F30(DWORD* out); // initOutputBufferWithGlobal
 // Known callee 0x006836F0: sub_006836F0 (Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).)
-extern DWORD ext_006836F0(DWORD* dst, DWORD value);
+extern DWORD ext_006836F0(DWORD* dst, DWORD value); // NMData::ValuePtrData::StoreValueAndSingleton
 // Known callee 0x00685BA0: sub_00685BA0 (Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).)
-extern DWORD ext_00685BA0(DWORD* dst, DWORD value);
+extern DWORD ext_00685BA0(DWORD* dst, DWORD value); // NMData::ValuePtrData::StoreValueAndSingleton
 // Known callee 0x00685BC0: sub_00685BC0 (Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).)
-extern DWORD ext_00685BC0(DWORD* dst, DWORD value);
+extern DWORD ext_00685BC0(DWORD* dst, DWORD value); // NMData::ValuePtrData::StoreValueAndSingleton
 // Known callee 0x00685BE0: sub_00685BE0 (Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).)
-extern DWORD ext_00685BE0(DWORD* dst, DWORD value);
+extern DWORD ext_00685BE0(DWORD* dst, DWORD value); // NMData::ValuePtrData::StoreValueAndSingleton
 // Known callee 0x00685C00: sub_00685C00 (Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).)
-extern DWORD ext_00685C00(DWORD* dst, DWORD value);
+extern DWORD ext_00685C00(DWORD* dst, DWORD value); // NMData::ValuePtrData::StoreValueAndSingleton
 
 // @name NMData::ValuePtrData::vfunc_15
 // @class NMData::ValuePtrData
@@ -155,17 +156,17 @@ DWORD fn_00685F80(void* self, DWORD* dst, DWORD value) {
 // [0x00682A00] NMData::ValuePtrData::vfunc_3_off_8 (208 bytes)
 namespace lift_00682A00 {
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void ext_00427550(void* self, const char* name);
+extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 // Known callee 0x00640110: sub_00640110 (296B)
-extern void* ext_00640110(void* self, uint32_t arg);
+extern void* ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
 // Known callee 0x00640A50: FormatAndAssignChildName (Formats the int argument into a 16-byte buffer with sprintf and assigns the result as the child name of the object referenced by the first argument.)
-extern void ext_00640A50(void* obj, int32_t value);
+extern void ext_00640A50(void* obj, int32_t value); // FormatAndAssignChildName
 // Known callee 0x00662810: sub_00662810 (49B)
-extern void ext_00662810(void* self, uint32_t a, void* out);
+extern void ext_00662810(void* self, uint32_t a, void* out); // setChildNameFromStr_00662810
 // Known callee 0x006722D0: sub_006722D0 (Auto-lifted identical-shape clone of 0x006722B0 (sub_0067AEE8).)
-extern void ext_006722D0(void* self, void* arg);
+extern void ext_006722D0(void* self, void* arg); // popReturnToEdiAndRet4
 // Known callee 0x00682460: sub_00682460 (96B)
-extern void ext_00682460(void* self, void* obj, uint32_t a);
+extern void ext_00682460(void* self, void* obj, uint32_t a); // UpdateChildFromNameOrColor
 extern int mem_00AA23DC;
 extern int mem_00AA2404;
 extern int mem_00AA23D4;
@@ -191,13 +192,13 @@ void* fn_00682A00(void* self, void* arg) {
     using CStrFn = const char* (*)(void*);
     using VFn = int32_t (*)(void*);
 
-    if (lift_field<uint32_t>(self, 0x18) != 0) {
-        ext_00682460(arg, &lift_field<uint8_t>(self, 0x04),
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_call) != 0) {
+        ext_00682460(arg, &lift_field<uint8_t>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_only),
                      static_cast<uint32_t>(mem_00AA23DC));
     }
 
     void* name_obj = ext_00640110(arg, static_cast<uint32_t>(mem_00AA2404));
-    void* vobj = lift_field<void*>(self, 0x20);
+    void* vobj = lift_field<void*>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_dispatched);
     void** vtable = *reinterpret_cast<void***>(vobj);
     int32_t vresult = reinterpret_cast<VFn>(vtable[12])(vobj);
     ext_00640A50(name_obj, vresult);
@@ -205,22 +206,22 @@ void* fn_00682A00(void* self, void* arg) {
     ext_00662810(arg, static_cast<uint32_t>(mem_00AA23D4),
                  &lift_field<void*>(self, 0x24));
 
-    if (lift_field<uint32_t>(self, 0x5C) != 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_assignment) != 0) {
         void* tmp = ext_00640110(arg, static_cast<uint32_t>(mem_00AA23E4));
         const char* s = (*reinterpret_cast<CStrFn*>(&mem_00924FF0))(
-            &lift_field<uint8_t>(self, 0x48));
+            &lift_field<uint8_t>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_taken));
         ext_00427550(&tmp, s);
     }
 
-    if (lift_field<uint32_t>(self, 0x78) != 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_assignment_0x78) != 0) {
         void* tmp = ext_00640110(arg, static_cast<uint32_t>(mem_00AA23A0));
         const char* s = (*reinterpret_cast<CStrFn*>(&mem_00924FF0))(
-            &lift_field<uint8_t>(self, 0x64));
+            &lift_field<uint8_t>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_taken_0x64));
         ext_00427550(&tmp, s);
     }
 
     void* target_obj = lift_field<void*>(self, 0x84);
-    void* target = &lift_field<uint8_t>(self, 0x40);
+    void* target = &lift_field<uint8_t>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_only_0x40);
     if (target_obj != nullptr && mem_00B5A0B8 != 0) {
         target = target_obj;
     }
@@ -243,17 +244,17 @@ namespace lift_006863A0 {
 // @field NMData::ValuePtrData +0x64 uint8_t field_0x64
 
 
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
-extern void __cdecl ext_004275E0(void* dst, void* obj);
-extern uint32_t __thiscall ext_0041CEB0(void* self, void* arg1);
-extern void* __thiscall ext_0041CF00(void* self, void* src);
-extern void* __thiscall ext_0041CF50(void* self, void* other);
-extern void* __cdecl ext_00671100(int id);
-extern void __thiscall ext_006722B0(void* self, void* arg1);
-extern void __cdecl ext_006824E0(void* arg1, void* arg2, uint32_t arg3, uint32_t arg4);
-extern void* __thiscall ext_00685900(void* self, void* arg1, uint32_t arg2, uint32_t arg3);
-extern void __thiscall ext_00685E40(void* self, void* arg1);
-extern void __cdecl ext_0053F5F0(int* out, void* prop);
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
+extern uint32_t __thiscall ext_0041CEB0(void* self, void* arg1); // forwardToSubobjectSlot4
+extern void* __thiscall ext_0041CF00(void* self, void* src); // CopyFromSource_0041CF00
+extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
+extern void* __cdecl ext_00671100(int id); // initStaticObjectTable_00671100
+extern void __thiscall ext_006722B0(void* self, void* arg1); // popReturnToEdiAndRet4
+extern void __cdecl ext_006824E0(void* arg1, void* arg2, uint32_t arg3, uint32_t arg4); // AssignLookupResult
+extern void* __thiscall ext_00685900(void* self, void* arg1, uint32_t arg2, uint32_t arg3); // resolveRefCountedPair
+extern void __thiscall ext_00685E40(void* self, void* arg1); // FindCachedEntry_00685E40
+extern void __cdecl ext_0053F5F0(int* out, void* prop); // parseIntFromStringProp
 
 extern uint32_t mem_00A9FA6C;
 extern uint32_t mem_00A9F838;
@@ -267,7 +268,7 @@ extern uint32_t mem_00AA23E4;
 extern uint32_t mem_00AA23A0;
 extern uint32_t mem_00AA2404;
 extern uint32_t mem_00B599BC;
-extern const char* mem_0092A0D0;
+extern const char* mem_0092A0D0; // "0"
 extern uint32_t mem_00924EA8;
 extern uint32_t mem_00924FC0;
 extern uint32_t mem_00924FDC;

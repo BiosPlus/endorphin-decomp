@@ -5,7 +5,7 @@
 namespace lift_00422BC0 {
 // Known callee 0x006A5DB2: thunk_MFC80_ord_5073 (IAT jump thunk forwarding to MFC80!ord_5073.)
 // Tail-jumped with the original stack arguments, so it receives the same args as this function.
-extern LRESULT ext_006A5DB2(void* self, UINT msg, WPARAM wParam, LPARAM lParam, LRESULT* pResult);
+extern LRESULT ext_006A5DB2(void* self, UINT msg, WPARAM wParam, LPARAM lParam, LRESULT* pResult); // thunk_MFC80_ord_5073
 // IAT slot holding USER32!InvalidateRect.
 extern void* mem_00925688;
 

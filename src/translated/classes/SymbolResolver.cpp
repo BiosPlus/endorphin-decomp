@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/SymbolResolver.cpp
 #include "lift_compat.h"
+#include "SymbolResolver.h"
 #include <new>
 #include <string>
 
@@ -26,14 +27,14 @@ void* __thiscall fn_0065F790(void* self, void* out) {
 
 // [0x0065F7C0] SymbolResolver::vfunc_1 (34 bytes)
 namespace lift_0065F7C0 {
-extern const std::string mem_009876E0;
+extern const std::string mem_009876E0; // "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$"
 
 // @name SymbolResolver::vfunc_1
 // @class SymbolResolver
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field SymbolResolver +0x0 void** vptr
 // Static std::string object at VA 0x00B44944 (copy source).
-extern const std::string mem_009876E0;
+extern const std::string mem_009876E0; // "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$"
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
@@ -49,8 +50,8 @@ void* __thiscall fn_0065F7C0(void* self, void* out) {
 namespace lift_00660C90 {
 extern void* __thiscall ext_00660B40(
     void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
-extern uint32_t __thiscall ext_006606C0(void* self);
-extern void __thiscall ext_00660C10(void* self);
+extern uint32_t __thiscall ext_006606C0(void* self); // PathResolver::resolveAny
+extern void __thiscall ext_00660C10(void* self); // SymbolResolver::destroyMembers_00660C10
 
 // @name SymbolResolver::vfunc_6
 // @class SymbolResolver
@@ -60,7 +61,7 @@ extern void __thiscall ext_00660C10(void* self);
 extern uint32_t __thiscall fn_00660C90(
     void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
     uint32_t buf[23];
-    uint32_t f04 = lift_field<uint32_t>(self, 0x04);
+    uint32_t f04 = lift_field<uint32_t>(self, lifted_layout::SymbolResolver_Fields::kOffset_strMember);
     uint32_t f08 = lift_field<uint32_t>(self, 0x08);
     ext_00660B40(buf, a0, f08, f04, a1, a2, a3);
     uint32_t res = ext_006606C0(buf);
@@ -73,8 +74,8 @@ extern uint32_t __thiscall fn_00660C90(
 namespace lift_00660D50 {
 extern void* __thiscall ext_00660B40(
     void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
-extern void* __thiscall ext_00660770(void* self, void* out);
-extern void __thiscall ext_00660C10(void* self);
+extern void* __thiscall ext_00660770(void* self, void* out); // SymbolResolver::resolveAndQueryComponent_00660770
+extern void __thiscall ext_00660C10(void* self); // SymbolResolver::destroyMembers_00660C10
 
 // @name SymbolResolver::vfunc_5
 // @class SymbolResolver
@@ -84,7 +85,7 @@ extern void __thiscall ext_00660C10(void* self);
 extern void* __thiscall fn_00660D50(
     void* self, void* out, uint32_t a1, uint32_t a2, uint32_t a3) {
     uint32_t buf[23];
-    uint32_t f04 = lift_field<uint32_t>(self, 0x04);
+    uint32_t f04 = lift_field<uint32_t>(self, lifted_layout::SymbolResolver_Fields::kOffset_strMember);
     uint32_t f08 = lift_field<uint32_t>(self, 0x08);
     ext_00660B40(buf, a1, f08, f04, a2, a3, 0);
     ext_00660770(buf, out);
@@ -97,8 +98,8 @@ extern void* __thiscall fn_00660D50(
 namespace lift_006615A0 {
 extern void* __thiscall ext_00660B40(
     void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
-extern void __thiscall ext_00661330(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
-extern void __thiscall ext_00660C10(void* self);
+extern void __thiscall ext_00661330(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // Node::collectCompletions
+extern void __thiscall ext_00660C10(void* self); // SymbolResolver::destroyMembers_00660C10
 
 // @name SymbolResolver::vfunc_2
 // @class SymbolResolver
@@ -110,7 +111,7 @@ extern void __thiscall fn_006615A0(
     (void)a2;
     (void)a4;
     uint32_t buf[23];
-    uint32_t f04 = lift_field<uint32_t>(self, 0x04);
+    uint32_t f04 = lift_field<uint32_t>(self, lifted_layout::SymbolResolver_Fields::kOffset_strMember);
     uint32_t f08 = lift_field<uint32_t>(self, 0x08);
     ext_00660B40(buf, a1, f08, f04, a3, a5, 0);
     ext_00661330(buf, a1, a3, a5);

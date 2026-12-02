@@ -4,7 +4,7 @@
 // [0x00681B50] Properties::PropertyIteratorTypes::PropertySourceType::vfunc_0 (60 bytes)
 namespace lift_00681B50 {
 // Known callee 0x00671F30: sub_00671F30 (Zeroes the first dword of the output buffer and stores the global mem_00B599BC into the second dword.)
-extern void ext_00671F30(uint32_t* out);
+extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 // @name Properties::PropertyIteratorTypes::PropertySourceType::vfunc_0
 // @class Properties::PropertyIteratorTypes::PropertySourceType
@@ -27,7 +27,7 @@ uint32_t* fn_00681B50(uint32_t* out, void* const* src, uint32_t arg) {
 // [0x00681BD0] Properties::PropertyIteratorTypes::PropertySourceType::vfunc_1 (60 bytes)
 namespace lift_00681BD0 {
 // Known callee 0x0046F7D0: sub_00467320 (Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).)
-extern void ext_0046F7D0(void* a);
+extern void ext_0046F7D0(void* a); // initAndReturnObject
 
 // @name Properties::PropertyIteratorTypes::PropertySourceType::vfunc_1
 // @class Properties::PropertyIteratorTypes::PropertySourceType

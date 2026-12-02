@@ -4,9 +4,9 @@
 #include <string>
 
 // Known callee 0x0061E780: member function (thiscall, 2 stack args) invoked on the subobject at self+0x164.
-extern "C" void ext_0061E780(void* subobj, uint32_t a, uint32_t c);
+extern "C" void ext_0061E780(void* subobj, uint32_t a, uint32_t c); // Entry::extractSlice
 
-extern "C" void ext_0061E780(void* subobj, uint32_t a, uint32_t c);
+extern "C" void ext_0061E780(void* subobj, uint32_t a, uint32_t c); // Entry::extractSlice
 // @name NMData::HingeConstraint::setFirstComponentVector
 // @class NMData::HingeConstraint
 // @summary When index < 1, forwards the vector (value, 0, 0) to virtual slot 61 (offset 0xF4) on self.
@@ -32,10 +32,10 @@ float fn_00611740(void* self, int32_t index) {
     }
     return 0.0f;
 }
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_0061D2A0(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_0061D2A0(void* self, void* owner); // NMData::HingeConstraint::copyCtor_0061D2A0
 
-extern "C" void* ext_0061D2A0(void* self, void* owner);
+extern "C" void* ext_0061D2A0(void* self, void* owner); // NMData::HingeConstraint::copyCtor_0061D2A0
 // @name NMData::HingeConstraint::forwardToSubobject
 // @class NMData::HingeConstraint
 // @summary Calls ext_0061E780 on the embedded subobject at self+0x164 with (a, c) and returns a unchanged; the second argument is unused.
@@ -97,9 +97,9 @@ namespace lift_006116E0 {
 
 extern uint32_t mem_00B40640;
 
-extern void __fastcall ext_0067E410(void* ecx);
-extern int32_t __cdecl ext_00594000(void);
-extern void* __fastcall ext_00493EE0(void* ecx);
+extern void __fastcall ext_0067E410(void* ecx); // buildIdentityEulerMatrix_0067E410
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void* __fastcall ext_00493EE0(void* ecx); // dispatchVirtualSlot154OfPointedObject
 
 void __thiscall fn_006116E0(void* this_ptr, const float* angle) {
     float vec[3];
@@ -182,10 +182,10 @@ namespace lift_00611650 {
 
 extern uint32_t mem_00B40644;
 
-extern int32_t __cdecl ext_00468180(void);
-extern void ext_00586AD0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
-extern void ext_00586A50(void* self, uint32_t arg0, uint32_t arg1);
-extern void __thiscall ext_00469530(void* self, unsigned int index, int arg);
+extern int32_t __cdecl ext_00468180(void); // getGlobal_00AD7CD8
+extern void ext_00586AD0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // ApplyToChildTree
+extern void ext_00586A50(void* self, uint32_t arg0, uint32_t arg1); // forwardToChildAndRecurseRange
+extern void __thiscall ext_00469530(void* self, unsigned int index, int arg); // dispatchToChildAtIndex
 
 void __thiscall fn_00611650(void* self, uint32_t arg1, uint32_t arg2) {
     (void)arg1;
@@ -203,13 +203,13 @@ void __thiscall fn_00611650(void* self, uint32_t arg1, uint32_t arg2) {
 // [0x0061D3F0] NMData::HingeConstraint::vfunc_34 (170 bytes)
 namespace lift_0061D3F0 {
 // Known callee 0x00493E40: forwardVtableSlot194 (Dereferences a pointer-to-pointer held in self, then tail-jumps to the)
-extern uintptr_t __cdecl ext_00493E40(void* self, uintptr_t arg1);
+extern uintptr_t __cdecl ext_00493E40(void* self, uintptr_t arg1); // forwardVtableSlot194
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (Stores the argument at this+0x04; if it is non-null, writes this into argument+0x08.)
-extern void __fastcall ext_00528B90(void* self, int edx_unused, void* peer);
+extern void __fastcall ext_00528B90(void* self, int edx_unused, void* peer); // setPeerWithBackLink
 // Known callee 0x00586A50: forwardToChildAndRecurseRange (Forwards (arg0, arg1) to the sub-object at this+0x0C via 0x00528BB0, then recursively calls itself on each DWORD pointer in the range [this->field_0x80, this->field_0x84).)
-extern void __fastcall ext_00586A50(void* self, int edx_unused, DWORD arg0, DWORD arg1);
+extern void __fastcall ext_00586A50(void* self, int edx_unused, DWORD arg0, DWORD arg1); // forwardToChildAndRecurseRange
 // Known callee 0x00586AD0: Unknown::ApplyToChildTree (Forwards (a0, a1, a2) to the sub-object at this+0x0C, then recursively applies the same call to every child pointer stored in the vector at this+0x80..this+0x84.)
-extern void __fastcall ext_00586AD0(void* self, int edx_unused, DWORD a0, DWORD a1, DWORD a2);
+extern void __fastcall ext_00586AD0(void* self, int edx_unused, DWORD a0, DWORD a1, DWORD a2); // ApplyToChildTree
 extern DWORD mem_00B40640;
 extern DWORD mem_00B40644;
 
@@ -253,9 +253,9 @@ uintptr_t fn_0061D3F0(void* self, int edx_unused, DWORD stack_arg) {
 // [0x00612980] NMData::HingeConstraint::vfunc_68 (152 bytes)
 namespace lift_00612980 {
 extern uint32_t mem_00B40640;
-extern double mem_00993830;
-extern void ext_0067DAD0(void* self, void* m);
-extern void ext_00694B60(void* self, uint32_t flag, void* out);
+extern double mem_00993830; // -1
+extern void ext_0067DAD0(void* self, void* m); // extractMat3FromMat4
+extern void ext_00694B60(void* self, uint32_t flag, void* out); // EulerAnglesFromHMatrixReordered
 
 // @name NMData::HingeConstraint::vfunc_68
 // @class NMData::HingeConstraint
@@ -300,8 +300,8 @@ namespace lift_0061F760 {
     uint32_t __thiscall ext_0063EFE0(void* self, uint32_t key);
     void __cdecl ext_00427640(void* out, void* obj);
 
-    extern uint8_t mem_00972D68[];
-    extern uint8_t mem_00972D60[];
+    extern uint8_t mem_00972D68[]; // "InitialHingeAngle"
+    extern uint8_t mem_00972D60[]; // "bvalue"
     extern uint32_t mem_00A9FAC0;
     extern uint32_t mem_00A9F34C;
     extern uint32_t mem_00A9F6D8;
@@ -373,13 +373,13 @@ namespace lift_006114F0 {
 extern uint32_t mem_00A9FAC0;
 extern uint32_t mem_00A9F604;
 
-extern void* __thiscall ext_00611270(void* self, void* other);
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg);
-extern void __cdecl ext_0067EF60(void* obj, float val, uint32_t a3, uint32_t a4);
-extern void __thiscall ext_00593AE0(void* self, void* arg);
-extern void __thiscall ext_006112B0(void* self, void* arg);
-extern void* __thiscall ext_00640110(void* self, uint32_t arg);
-extern void __cdecl ext_00640A80(void* obj, uint32_t flag);
+extern void* __thiscall ext_00611270(void* self, void* other); // NMData::Constraint::vfunc_22
+extern void* __thiscall ext_006404E0(void* self, uint32_t arg); // createChild_006404E0
+extern void __cdecl ext_0067EF60(void* obj, float val, uint32_t a3, uint32_t a4); // setNamedFloatChildren_0067EF60
+extern void __thiscall ext_00593AE0(void* self, void* arg); // Transform::vfunc_22
+extern void __thiscall ext_006112B0(void* self, void* arg); // NMData::HingeConstraint::exportActiveEntries_006112B0
+extern void* __thiscall ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
+extern void __cdecl ext_00640A80(void* obj, uint32_t flag); // ResetChildNameFromBool
 
 void* __thiscall fn_006114F0(void* self, void* arg) {
     ext_00611270(self, arg);

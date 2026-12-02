@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/AcclaimIO.cpp
 #include "lift_compat.h"
+#include "AcclaimIO.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -9,7 +10,7 @@
 // @field AcclaimIO +0x00 void** vtable
 // @field AcclaimIO +0x428 uint8_t field_0x428
 bool fn_00584660(void* self) {
-    void** vtbl = lift_field<void**>(self, 0x00);
+    void** vtbl = lift_field<void**>(self, lifted_layout::AcclaimIO_Fields::kOffset_vtable);
     using Slot57 = uint8_t (*)(void* self);
     Slot57 slot = reinterpret_cast<Slot57>(vtbl[57]);
     uint8_t flags = slot(self);
@@ -28,7 +29,7 @@ bool fn_00584660(void* self) {
 bool fn_0055BE30(void* self) {
     using FlagsFn = uint8_t (*)(void*);
 
-    void* vtable = lift_field<void*>(self, 0x00);
+    void* vtable = lift_field<void*>(self, lifted_layout::AcclaimIO_Fields::kOffset_vtable);
     FlagsFn flags_fn = reinterpret_cast<FlagsFn>(lift_field<void*>(vtable, 0xE4));
     const uint8_t flags = flags_fn(self);
 
@@ -86,7 +87,7 @@ void fn_005846B0(void* self) {
 // @field AcclaimIO +0x964 uint8_t subobjB
 uint32_t fn_005846F0(void* self) {
     // Each embedded object's vptr is stored at its own offset 0.
-    void** selfVtable = lift_field<void**>(self, 0x000);
+    void** selfVtable = lift_field<void**>(self, lifted_layout::AcclaimIO_Fields::kOffset_vtable);
 
     // vtable slot 57 (+0xE4): bool-like predicate on self, result in AL.
     using PredicateFn = uint8_t (*)(void* thisPtr);
@@ -126,10 +127,10 @@ uint32_t fn_005846F0(void* self) {
 
 
 extern "C" int mem_00924FDC; // MSVCP80 std::basic_string<char>::operator=(const basic_string&)
-extern "C" void __thiscall ext_00521350(void* self, void* arg);
-extern "C" void __thiscall ext_00553750(void* self, void* arg);
-extern "C" void __thiscall ext_00558A20(void* self, void* arg);
-extern "C" void __thiscall ext_00559180(void* self, uint32_t arg);
+extern "C" void __thiscall ext_00521350(void* self, void* arg); // thisAdjustor_0x8_mem_00924FDC
+extern "C" void __thiscall ext_00553750(void* self, void* arg); // thisAdjustor_0x24_mem_00924FDC
+extern "C" void __thiscall ext_00558A20(void* self, void* arg); // thisAdjustor_0x16C_call_assign
+extern "C" void __thiscall ext_00559180(void* self, uint32_t arg); // setBoundsAndForward
 
 extern "C" uint32_t __thiscall fn_00584730(void* self, uint32_t arg) {
     using StringAssignFn = void* (__thiscall*)(void* dst, const void* src);
@@ -145,7 +146,7 @@ extern "C" uint32_t __thiscall fn_00584730(void* self, uint32_t arg) {
     string_assign(dst_block + 0x20, src_block + 0x20);
     lift_field<uint32_t>(dst_block, 0x3C) = lift_field<uint32_t>(src_block, 0x3C);
 
-    void* const subobjA = &lift_field<uint8_t>(self, 0x46C);
+    void* const subobjA = &lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_called);
     ext_00521350(subobjA, &lift_field<uint8_t>(self, 0x08));
     ext_00553750(subobjA, &lift_field<uint8_t>(self, 0x24));
     ext_00558A20(subobjA, &lift_field<uint8_t>(self, 0x16C));
@@ -168,7 +169,7 @@ namespace lift_00584610 {
 // @field AcclaimIO +0x46C uint8_t subobjA       (embedded object; vtable slot at +0x38 called)
 // @field AcclaimIO +0x6E8 uint8_t field_0x6E8   (embedded object; vtable slot at +0x24 called)
 
-extern void ext_005557A0(void* self, void* a, void* b);
+extern void ext_005557A0(void* self, void* a, void* b); // buildAnimatableTransformHierarchy
 
 namespace {
 
@@ -200,12 +201,12 @@ int fn_00584610(void* self, DWORD arg) {
 
 // [0x005847C0] AcclaimIO::vfunc_10 (147 bytes)
 namespace lift_005847C0 {
-extern void __thiscall ext_00406FC0(void* self, void* arg);
-extern void __thiscall ext_0055D2C0(void* self, uint32_t arg);
-extern void __thiscall ext_0055D600(void* self);
+extern void __thiscall ext_00406FC0(void* self, void* arg); // call_assign
+extern void __thiscall ext_0055D2C0(void* self, uint32_t arg); // buildTreeFromNodeList_0055D2C0
+extern void __thiscall ext_0055D600(void* self); // Tree_clear_0055D600
 // Known callee 0x00558A10: sub_00558A10 (This-adjustor thunk: adjusts `this` by +0x5C and tail-calls sub_00406FC0.)
-extern void __thiscall ext_00558A10(void* self, void* arg);
-extern void __thiscall ext_00559180(void* self, uint32_t arg);
+extern void __thiscall ext_00558A10(void* self, void* arg); // thisAdjustor_0x5C_call_assign
+extern void __thiscall ext_00559180(void* self, uint32_t arg); // setBoundsAndForward
 
 // @name AcclaimIO::vfunc_10
 // @class AcclaimIO
@@ -224,7 +225,7 @@ extern void __thiscall ext_00559180(void* self, uint32_t arg);
 // @field AcclaimIO +0x0890 uint32_t field_0x890
 extern void __thiscall fn_005847C0(void* self, uint32_t arg) {
     void* sub_5c = &lift_field<uint8_t>(self, 0x5C);
-    void* subobjA = &lift_field<uint8_t>(self, 0x46C);
+    void* subobjA = &lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_called);
 
     ext_00558A10(subobjA, sub_5c);
     ext_00559180(subobjA, lift_field<uint32_t>(self, 0x418));
@@ -249,13 +250,13 @@ extern void __thiscall fn_005847C0(void* self, uint32_t arg) {
 // [0x00584510] AcclaimIO::vfunc_11 (247 bytes)
 namespace lift_00584510 {
 // Known callee 0x00558A10: sub_00558A10 (This-adjustor thunk: adjusts `this` by +0x5C and tail-calls sub_00406FC0.)
-extern void ext_00558A10(uint32_t self, uint32_t arg);
+extern void ext_00558A10(uint32_t self, uint32_t arg); // thisAdjustor_0x5C_call_assign
 // Known callee 0x00559180: sub_00559180 (31 bytes)
-extern void ext_00559180(uint32_t self, uint32_t arg);
+extern void ext_00559180(uint32_t self, uint32_t arg); // setBoundsAndForward
 // Known callee 0x005576F0: sub_005576F0 (20 bytes)
-extern void ext_005576F0(uint32_t self);
+extern void ext_005576F0(uint32_t self); // forwardKeyedFieldsTo_005576F0
 // Metadata-only callee (see note at end of fn_00584510).
-extern void ext_005557A0();
+extern void ext_005557A0(); // buildAnimatableTransformHierarchy
 // MSVCP80 std::basic_string<char> ctor (from c-string) and dtor import slots.
 extern int mem_00924FE4;
 extern int mem_00924FF4;
@@ -311,7 +312,7 @@ void fn_00584510(void* self, uint32_t arg) {
         uint8_t str_buf[0x1C];
         uint32_t str_ptr = lift_addr(str_buf);
         reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(
-            str_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D)));
+            str_ptr, "");
         reinterpret_cast<vfn_fn>(static_cast<uintptr_t>(lift_vslot(obj, 0xC)))(obj, str_ptr);
         reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 

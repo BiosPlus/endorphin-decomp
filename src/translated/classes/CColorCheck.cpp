@@ -5,10 +5,10 @@
 namespace lift_0040FDA0 {
 // Known callee 0x006A5EA2: thunk_MFC80_ord_4115 (IAT jump thunk forwarding to MFC80!ord_4115.)
 // Called thiscall-style with `this` in ecx and three stack arguments (0x1f, 0x0b, 0x20).
-extern void ext_006A5EA2(void* self, int32_t arg0, int32_t arg1, int32_t arg2);
+extern void ext_006A5EA2(void* self, int32_t arg0, int32_t arg1, int32_t arg2); // thunk_MFC80_ord_4115
 // Known callee 0x006A5CE0: thunk_MFC80_ord_5200 (IAT jump thunk forwarding to MFC80!ord_5200.)
 // Tail-called with `this` in ecx and no stack arguments.
-extern void ext_006A5CE0(void* self);
+extern void ext_006A5CE0(void* self); // thunk_MFC80_ord_5200
 
 // @name CColorCheck::vfunc_22
 // @class CColorCheck
@@ -22,16 +22,16 @@ void fn_0040FDA0(void* self) {
 // [0x0040FEE0] CColorCheck::vfunc_80 (696 bytes)
 namespace lift_0040FEE0 {
 extern void ext_00874F81();
-extern void ext_0040FE10();
-extern void* ext_006A5EC0(void* self);
-extern void ext_006A5FF2(void* obj);
-extern void* ext_006A6004(uint32_t hdc);
-extern void ext_006A6100(void* dc, int x, int y);
-extern void ext_006A6106(void* dc, void* pt, int a, int b);
-extern void ext_006A610C(void* dc, void* obj);
-extern void ext_006A6142(void* dc, int a, int b, int c, int d, uint32_t color);
-extern void ext_006A6148(void* obj, int a, int b, uint32_t color);
-extern void ext_006A614E(void* self, char* buf, int max);
+extern void ext_0040FE10(); // copyTextToBuffer
+extern void* ext_006A5EC0(void* self); // thunk_MFC80_ord_2654
+extern void ext_006A5FF2(void* obj); // thunk_MFC80_ord_1934
+extern void* ext_006A6004(uint32_t hdc); // thunk_MFC80_ord_2367
+extern void ext_006A6100(void* dc, int x, int y); // thunk_MFC80_ord_4001
+extern void ext_006A6106(void* dc, void* pt, int a, int b); // thunk_MFC80_ord_4123
+extern void ext_006A610C(void* dc, void* obj); // thunk_MFC80_ord_5641
+extern void ext_006A6142(void* dc, int a, int b, int c, int d, uint32_t color); // thunk_MFC80_ord_2263
+extern void ext_006A6148(void* obj, int a, int b, uint32_t color); // thunk_MFC80_ord_502
+extern void ext_006A614E(void* self, char* buf, int max); // thunk_MFC80_ord_3760
 extern int mem_0092563C;
 extern int mem_00924080;
 extern int mem_00925640;

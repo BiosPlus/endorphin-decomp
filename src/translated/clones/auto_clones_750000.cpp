@@ -36,7 +36,7 @@ void fn_00755270(void* self) {
 
 // [0x007558C0] sub_007558C0 (8 bytes)
 namespace lift_007558C0 {
-extern void ext_0072CB90(uint32_t arg);
+extern void ext_0072CB90(uint32_t arg); // FbxReader::allocAndConstructObject
 
 // @name vfunc_5
 // @summary Auto-lifted identical-shape clone of 0x00551A10 (NMCamera::Orthogonal::vfunc_5).
@@ -119,8 +119,8 @@ namespace lift_007554F0 {
 // @field Unknown +0xD8 uint8_t subobj_0xD8
 
 
-extern void* ext_00754F20(void* self, DWORD arg1);
-extern void ext_00784620(void* self, DWORD arg);
+extern void* ext_00754F20(void* self, DWORD arg1); // initWithArgsAndInitSubobject_00754F20
+extern void ext_00784620(void* self, DWORD arg); // initRecordWithFlag
 
 void* fn_007554F0(void* self, DWORD arg1, DWORD arg2) {
     ext_00754F20(self, arg1);
@@ -207,21 +207,21 @@ void fn_00755310(void) {
 // [0x00759D40] sub_00759D40 (384 bytes)
 namespace lift_00759D40 {
 // Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
-extern void* __thiscall ext_006B9D80(void* self, const char* s);
-extern void __thiscall ext_00724BF0(void* self, uint32_t arg);
-extern void __thiscall ext_007275F0(void* self, uint32_t arg);
-extern void __thiscall ext_00727C80(void* self, uint32_t arg);
-extern void __thiscall ext_00727FE0(void* self, uint32_t a, uint32_t b);
+extern void* __thiscall ext_006B9D80(void* self, const char* s); // initAssignCString_006B9D80
+extern void __thiscall ext_00724BF0(void* self, uint32_t arg); // writeTempStringRecord_00724BF0
+extern void __thiscall ext_007275F0(void* self, uint32_t arg); // serializeStringRecord_007275F0
+extern void __thiscall ext_00727C80(void* self, uint32_t arg); // writeInt32_00727C80
+extern void __thiscall ext_00727FE0(void* self, uint32_t a, uint32_t b); // writeDouble_00727FE0
 // Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
-extern void __thiscall ext_007283B0(void* self);
-extern void __thiscall ext_00728410(void* self);
-extern void __thiscall ext_007284D0(void* self);
+extern void __thiscall ext_007283B0(void* self); // conditionalRefresh_007283B0
+extern void __thiscall ext_00728410(void* self); // advanceFieldEntry
+extern void __thiscall ext_007284D0(void* self); // conditionalAdvance_007284D0
 // Known callee 0x0072BDB0: Unknown::getIndexedDwordOrDefault (Looks up the dword at index via getIndexedDword; if it is 0, substitutes the global object at 0x00B600B8, then returns the int32 read by sub_006E7460 from that object.)
-extern int32_t __thiscall ext_0072BDB0(void* self, int32_t index);
+extern int32_t __thiscall ext_0072BDB0(void* self, int32_t index); // getIndexedDwordOrDefault
 // Known callee 0x0072BDD0: Unknown::getIndexedDwordOffset50 (Fetches the indexed dword via ext_0072BC70; if it is non-zero returns it plus 0x50, otherwise returns the constant 0xB60020.)
-extern void* __thiscall ext_0072BDD0(void* self, int32_t index);
+extern void* __thiscall ext_0072BDD0(void* self, int32_t index); // getIndexedDwordOffset50
 // sub_0072BDF0 (32B): single stack argument, callee pops it (stdcall-style), returns a byte in AL.
-extern uint8_t __stdcall ext_0072BDF0(int32_t index);
+extern uint8_t __stdcall ext_0072BDF0(int32_t index); // getIndexedByteD0
 
 // @name FbxExporter::processEntries_00759D40
 // @class FbxExporter

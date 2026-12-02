@@ -3,8 +3,8 @@
 
 // [0x006B98D0]
 namespace lift_006B98D0 {
-extern void ext_006B98E0(void);
-extern void ext_006B98F0(void);
+extern void ext_006B98E0(void); // call_InitAndReturnSelf
+extern void ext_006B98F0(void); // registerAtExit_006B9900
 
 // @name callPair6B98E0
 // @summary Calls sub_006B98E0 and tail-calls sub_006B98F0

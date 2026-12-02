@@ -4,19 +4,19 @@
 // [0x006B2450] GWCPropertySpinEditFeel::vfunc_5 (314 bytes)
 namespace lift_006B2450 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (allocator; cdecl, takes byte size, returns block or null).
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x006A5E5A: thunk_MFC80_ord_4125 (MFC80 forwarder; 5 stack args, callee-cleaned).
-extern void ext_006A5E5A(DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
+extern void ext_006A5E5A(DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // thunk_MFC80_ord_4125
 // Known callee 0x006A7BF0: sub_006A7BF0 (thiscall on the sub-object at +0x0C; returns a pointer or null).
-extern void* ext_006A7BF0(void* self);
+extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
 // Known callee 0x006B0C10: GWCPropertyFeel::vfunc_5 (direct thiscall; 5 stack args, callee-cleaned).
-extern void ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
+extern void ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // GWCPropertyFeel::vfunc_5
 // Known callee 0x006B6260: sub_006B6260 (this-adjustor thunk; one stack arg, callee-cleaned).
-extern void ext_006B6260(void* self, DWORD arg);
+extern void ext_006B6260(void* self, DWORD arg); // thisAdjustor_0x120_thunk_MFC80_ord_1280
 // Known callee 0x006B6270: sub_006B6270 (fastcall-style; one stack arg, callee-cleaned).
-extern void ext_006B6270(void* self, DWORD arg);
+extern void ext_006B6270(void* self, DWORD arg); // GWCPropertySpinEditFeel::call_sub
 // Known callee 0x006B6290: ConstructWithEmbeddedSubobjects_006B6290 (thiscall initializer; returns this).
-extern void* ext_006B6290(void* self);
+extern void* ext_006B6290(void* self); // ConstructWithEmbeddedSubobjects_006B6290
 
 // IAT slot for USER32!SendMessageA (called via pointer in the asm).
 extern void* mem_00925694;

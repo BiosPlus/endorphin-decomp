@@ -1,11 +1,12 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/Element.cpp
 #include "lift_compat.h"
+#include "AdvXMLParser_Element.h"
 
 // [0x0063E3C0] AdvXMLParser::Element::vfunc_3 (23 bytes)
 namespace lift_0063E3C0 {
-extern int ext_004701E0(void* self, int arg);
+extern int ext_004701E0(void* self, int arg); // AnimatableTransform::vfunc_13_off_C
 extern int mem_00924FE8;
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 extern int mem_00924FD8;
 extern int mem_00924FF4;
 
@@ -34,12 +35,12 @@ int fn_0063E3C0(void* self, int arg) {
 // [0x0063EEF0] AdvXMLParser::Element::vfunc_2 (228 bytes)
 namespace lift_0063EEF0 {
 // Known callee 0x00641F80: sub_00641F80 (22B; cdecl, takes the std::string* out pointer).
-extern void ext_00641F80(void* str);
+extern void ext_00641F80(void* str); // normalizeWhitespace
 
 // IAT slots the original asm used for MSVCP80 std::string ctor/operator+=/dtor and
 // MSVCR80 _invalid_parameter_noinfo. Replaced by typed calls through these slots.
 extern int mem_00924FE8;
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 extern int mem_00924FD8;
 extern int mem_00924FF4;
 extern int mem_00924EC0;
@@ -76,8 +77,8 @@ void* fn_0063EEF0(void* self, void* ret) {
     (*reinterpret_cast<StrCtorFn*>(&mem_00924FE8))(ret);
 
     alignas(8) unsigned char tmp[kMsvc80StdStringSize];
-    void** cur  = lift_field<void**>(self, 0x28);
-    void** last = lift_field<void**>(self, 0x2C);
+    void** cur  = lift_field<void**>(self, lifted_layout::AdvXMLParser_Element_Fields::kOffset_childrenBegin);
+    void** last = lift_field<void**>(self, lifted_layout::AdvXMLParser_Element_Fields::kOffset_childrenEnd);
 
     if (!(cur <= last)) {
         (*reinterpret_cast<InvalidFn*>(&mem_00925134))();
@@ -168,12 +169,12 @@ void fn_00640FA0(void* self, void* writer) {
     append_name();
 
     // Attributes: for each entry in [this+0x40, this+0x44): " " then entry->vfunc_5(writer).
-    void** cur = lift_field<void**>(self, 0x40);
-    void** attr_last = lift_field<void**>(self, 0x44);
+    void** cur = lift_field<void**>(self, lifted_layout::AdvXMLParser_Element_Fields::kOffset_attrBegin);
+    void** attr_last = lift_field<void**>(self, lifted_layout::AdvXMLParser_Element_Fields::kOffset_attrEnd);
     if (!(cur <= attr_last)) {
         (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
     }
-    while (cur < lift_field<void**>(self, 0x44)) {
+    while (cur < lift_field<void**>(self, lifted_layout::AdvXMLParser_Element_Fields::kOffset_attrEnd)) {
         append_char(' ');
         void* attr = *cur;
         void** vtbl = *reinterpret_cast<void***>(attr);
@@ -183,8 +184,8 @@ void fn_00640FA0(void* self, void* writer) {
     }
 
     // Children: present when the child range at this+0x28 is non-null and non-empty.
-    void** child_begin = lift_field<void**>(self, 0x28);
-    void** child_end = lift_field<void**>(self, 0x2C);
+    void** child_begin = lift_field<void**>(self, lifted_layout::AdvXMLParser_Element_Fields::kOffset_childrenBegin);
+    void** child_end = lift_field<void**>(self, lifted_layout::AdvXMLParser_Element_Fields::kOffset_childrenEnd);
     if (child_begin == nullptr || child_end == child_begin) {
         // No children: self-closing tag, then finish the writer's pending state.
         append_cstr("/>");

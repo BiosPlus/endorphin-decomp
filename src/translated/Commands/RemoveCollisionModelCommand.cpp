@@ -5,14 +5,14 @@
 
 // [0x005AC750] Commands::RemoveCollisionModelCommand::vfunc_3 (34 bytes)
 namespace lift_005AC750 {
-extern const std::string mem_0095F520;
+extern const std::string mem_0095F520; // "Delete Collision Object"
 
 // @name Commands::RemoveCollisionModelCommand::vfunc_3
 // @class Commands::RemoveCollisionModelCommand
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field Commands::RemoveCollisionModelCommand +0x0 void** vptr
 // Static std::string object at VA 0x00B44944 (copy source).
-extern const std::string mem_0095F520;
+extern const std::string mem_0095F520; // "Delete Collision Object"
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
@@ -27,13 +27,13 @@ void* __thiscall fn_005AC750(void* self, void* out) {
 // [0x005ACC90] Commands::RemoveCollisionModelCommand::vfunc_1 (81 bytes)
 namespace lift_005ACC90 {
 // Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
-extern int32_t ext_00468180(void);
+extern int32_t ext_00468180(void); // getGlobal_00AD7CD8
 // Known callee 0x00468F70: sub_00468F70 (Auto-lifted identical-shape clone of 0x00468F90 (Unknown::forwardFieldsToSub004AF4D0).)
-extern void ext_00468F70(void* self, uint32_t arg);
+extern void ext_00468F70(void* self, uint32_t arg); // forwardFieldsToSub004AF4D0
 // Known callee 0x00528B60: sub_00528B60 (36B)
-extern void ext_00528B60(void* self);
+extern void ext_00528B60(void* self); // releaseChildObject
 // Known callee 0x005BF4A0: sub_005BF4A0 (Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).)
-extern void ext_005BF4A0(void* self, void* obj);
+extern void ext_005BF4A0(void* self, void* obj); // Commands::RemoveCollisionModelCommand::removeObjectByName
 
 // @name Commands::RemoveCollisionModelCommand::vfunc_1
 // @class Commands::RemoveCollisionModelCommand
@@ -75,8 +75,8 @@ void fn_005ACC90(void* self) {
 
 // [0x005ACCF0]
 namespace lift_005ACCF0 {
-extern void ext_005BF400(void* self, void* arg);
-extern void ext_00587180(void* self, void* arg);
+extern void ext_005BF400(void* self, void* arg); // Registrar::attach
+extern void ext_00587180(void* self, void* arg); // dispatchGuarded_00587180
 
 // @name Commands::RemoveCollisionModelCommand::vfunc_2
 // @class Commands::RemoveCollisionModelCommand

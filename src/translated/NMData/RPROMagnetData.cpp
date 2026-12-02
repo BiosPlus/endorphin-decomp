@@ -25,8 +25,8 @@ std::string* fn_00584F50(std::string* out) {
 
 // [0x005E2470] NMData::RPROMagnetData::vfunc_54 (128 bytes)
 namespace lift_005E2470 {
-extern void ext_005B5780(void* self, int arg);
-extern void ext_005E0380(void* self, void* arg);
+extern void ext_005B5780(void* self, int arg); // ctor_005B5780
+extern void ext_005E0380(void* self, void* arg); // applyStringsIfSubEnabled_005E0380
 extern void ext_006A6C87(const void* fn);
 extern int mem_00B45E0C;
 extern unsigned char mem_00B45E04;
@@ -49,13 +49,13 @@ void fn_005E2470(void* self) {
 // [0x005EC2D0] NMData::RPROMagnetData::vfunc_22 (80 bytes)
 namespace lift_005EC2D0 {
 // Known callee 0x006404E0: sub_006404E0 (224B, thiscall-style: ecx = arg1, one stack argument, returns object in EAX).
-extern void* __fastcall ext_006404E0(void* ecx, uint32_t arg);
+extern void* __fastcall ext_006404E0(void* ecx, uint32_t arg); // createChild_006404E0
 // Known callee 0x005EB5A0: NMData::RelationshipData::vfunc_22 (752B, thiscall: this = self, one stack argument).
-extern void __thiscall ext_005EB5A0(void* self, void* arg);
+extern void __thiscall ext_005EB5A0(void* self, void* arg); // NMData::RelationshipData::vfunc_22
 // Known callee 0x00640110: sub_00640110 (296B, thiscall-style: ecx = object, one stack argument, returns object in EAX).
-extern void* __fastcall ext_00640110(void* ecx, uint32_t arg);
+extern void* __fastcall ext_00640110(void* ecx, uint32_t arg); // findOrCreateChild_00640110
 // Known callee 0x00640A80: ResetChildNameFromBool (cdecl: child object, bool flag).
-extern void ext_00640A80(void* child, uint8_t flag);
+extern void ext_00640A80(void* child, uint8_t flag); // ResetChildNameFromBool
 extern int mem_00A9F724;
 extern int mem_00A9F1E8;
 

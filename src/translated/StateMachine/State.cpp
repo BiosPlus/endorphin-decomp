@@ -45,9 +45,9 @@ uint32_t __thiscall fn_0051DE30(void* self) {
 
 // [0x0051EBB0]
 namespace lift_0051EBB0 {
-extern uint32_t __thiscall ext_00501140(void* self, uint32_t arg);
-extern void ext_006721F0(void* arg0, uint32_t arg1);
-extern void __thiscall ext_0065F450(void* self, void* arg);
+extern uint32_t __thiscall ext_00501140(void* self, uint32_t arg); // ValidatedCursorAdvance_00501140
+extern void ext_006721F0(void* arg0, uint32_t arg1); // InitFirstDwordSeedSecondAndStore_006721F0
+extern void __thiscall ext_0065F450(void* self, void* arg); // Character::vfunc_2
 
 // @name StateMachine::State::vfunc_2
 // @class StateMachine::State

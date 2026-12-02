@@ -14,16 +14,16 @@ namespace lift_00459F20 {
 // @field MultiTrackView::TimeRulerMarkerTrack +0x28 int32_t field_0x28
 
 // Callees (MSVC __thiscall / __stdcall ABIs).
-extern void __thiscall ext_0043B450(void* self);
-extern void __thiscall ext_00459920(void* self, void* a, void* b);
-extern void __thiscall ext_006A6142(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, const char* text);
-extern int32_t __thiscall ext_00441020(void* self);
-extern void __thiscall ext_0043F2C0(void* self, void* arg);
-extern void* __thiscall ext_0066A180(void* self, ...);
-extern void* __thiscall ext_0041AEE0(void* self, void* arg);
-extern void __thiscall ext_00412690(void* self, const void* elem);
+extern void __thiscall ext_0043B450(void* self); // initFourVec4Members
+extern void __thiscall ext_00459920(void* self, void* a, void* b); // MultiTrackView::TimeRulerMarkerTrack::strokeClampedRangeOutline_00459920
+extern void __thiscall ext_006A6142(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, const char* text); // thunk_MFC80_ord_2263
+extern int32_t __thiscall ext_00441020(void* self); // GetStringLiteral_00440680
+extern void __thiscall ext_0043F2C0(void* self, void* arg); // ForwardSubobjectArg
+extern void* __thiscall ext_0066A180(void* self, ...); // floatRgbToColorRef
+extern void* __thiscall ext_0041AEE0(void* self, void* arg); // PenCache::getOrCreatePen
+extern void __thiscall ext_00412690(void* self, const void* elem); // Container_EmplaceOrGrow_00412690
 extern int32_t __cdecl ext_006A6DE0(char* buf, int32_t radix, double st0);
-extern void __thiscall ext_0043B4D0(void* self);
+extern void __thiscall ext_0043B4D0(void* self); // AddCharacterDialog::ResetSlots
 
 // Import IAT slots. The original performs `call dword ptr [slot]`; here the slot is read
 // through its address and called with the matching ABI.
@@ -35,7 +35,7 @@ extern void* mem_00925230;  // MSVCR80!_itoa
 
 // .rdata: format string passed to ext_006A6142, and the double constant added before rounding.
 extern const char mem_00675753[];
-extern double mem_0092BD70;
+extern double mem_0092BD70; // 1e-11
 
 namespace {
 

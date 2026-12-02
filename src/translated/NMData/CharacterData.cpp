@@ -9,7 +9,7 @@ namespace lift_005A98B0 {
 // @summary Returns true if vfunc_10() or ext_00410390(this) returns non-zero.
 
 
-extern uint8_t __thiscall ext_00410390(void* self);
+extern uint8_t __thiscall ext_00410390(void* self); // isKnownStateString
 
 uint8_t __thiscall fn_005A98B0(void* self) {
     using Vfunc10Fn = uint8_t(__thiscall*)(void*);
@@ -69,9 +69,9 @@ uintptr_t NMData_CharacterData_vfunc_34_off_4(void* self) {
 
 // [0x0059DFB0] NMData::CharacterData::vfunc_24_off_4 (164 bytes)
 namespace lift_0059DFB0 {
-extern void __thiscall ext_0059D930(void* self, void* out, const void* key);
+extern void __thiscall ext_0059D930(void* self, void* out, const void* key); // makeUniqueName_0059D930
 // Known callee 0x00594600: descriptiveName: forwardToChildSlot1Zero (Forwards a call with argument 0 to the child object at +0x2DC via its vtable slot 1; returns immediately if no child.)
-extern void ext_00594600(void* self);
+extern void ext_00594600(void* self); // descriptiveName: forwardToChildSlot1Zero
 extern int mem_00924FC8;
 extern int mem_00924FB0;
 extern int mem_00924FDC;
@@ -133,13 +133,13 @@ void __thiscall fn_0059DFB0(void* self, const void* key) {
 // [0x005A4D60] NMData::CharacterData::vfunc_20 (327 bytes)
 namespace lift_005A4D60 {
 // Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
-extern void ext_00427A60(void* iter);
+extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
 // Known callee 0x005A3540: sub_005A3540 (50B), thiscall(self, obj)
-extern void ext_005A3540(void* self, void* obj);
+extern void ext_005A3540(void* self, void* obj); // forwardVirtualStringToMember
 // Known callee 0x005C0E70: sub_005C0E70 (480B), thiscall constructor on a new block; returns the constructed object
-extern void* ext_005C0E70(void* self);
+extern void* ext_005C0E70(void* self); // AnimatableTransformSub::AnimatableTransformSub
 // Known callee 0x006A5C62: thunk_MFC80_ord_762, forwards to MFC80!ord_762 (operator new)
-extern void* ext_006A5C62(std::size_t size);
+extern void* ext_006A5C62(std::size_t size); // thunk_MFC80_ord_762
 // Comparison literal pointer (.data u32 0x00986A00)
 extern int mem_00A9F0C4;
 // IAT slots replaced by portable code below (not real accesses)
@@ -236,10 +236,10 @@ void fn_005A4D60(void* self, void* arg) {
 
 // [0x0059DEE0] NMData::CharacterData::vfunc_23_off_4 (208 bytes)
 namespace lift_0059DEE0 {
-extern void ext_00599E40(void* str);
-extern void ext_0059A8D0(void* str, void* owner);
-extern void ext_0059D7F0(void* thisAdj, void* out, void* arg);
-extern void ext_00664F50(void* str);
+extern void ext_00599E40(void* str); // eraseIfFound_00599E40
+extern void ext_0059A8D0(void* str, void* owner); // StringMapTree::call_findOrInsertValue
+extern void ext_0059D7F0(void* thisAdj, void* out, void* arg); // trimAndIndexLoop_0059D7F0
+extern void ext_00664F50(void* str); // StringUpperFirstCharRange
 extern int mem_00924FB0;
 extern int mem_00924FDC;
 extern int mem_00924FC0;

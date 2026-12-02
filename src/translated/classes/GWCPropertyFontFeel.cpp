@@ -13,7 +13,7 @@ void ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
 
 extern void* mem_00925694;
 extern DWORD mem_00B5D20C;
-extern const char mem_0092F680[];
+extern const char mem_0092F680[]; // "..."
 
 using SendMessageAFn = LRESULT (*)(HWND, UINT, WPARAM, LPARAM);
 using VirtualMethod7 = void (*)(void*, DWORD, const char*, DWORD, DWORD*, void*, DWORD, DWORD);

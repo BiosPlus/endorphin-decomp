@@ -10,7 +10,7 @@ namespace lift_00682100 {
 
 void ext_006408C0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
 extern uint32_t mem_00928B5D;
-extern char mem_00936128[];
+extern char mem_00936128[]; // "  "
 
 void fn_00682100(void* self, uint32_t arg0, uint32_t /*arg1*/) {
     auto** vtbl = *reinterpret_cast<void***>(self);
@@ -31,13 +31,13 @@ void fn_00682100(void* self, uint32_t arg0, uint32_t /*arg1*/) {
 // [0x00682020] XMLDocumentLoader::vfunc_2 (222 bytes)
 namespace lift_00682020 {
 // Known callee 0x00870E10: sub_00870E10 (Constructor initializing vtable pointer and member fields)
-extern void ext_00870E10(void* self);
+extern void ext_00870E10(void* self); // AdvXMLParser::Parser::initVtable
 // Known callee 0x008726F0: sub_008726F0 (49B)
-extern void* ext_008726F0(void* self, const char* name, uint32_t len);
+extern void* ext_008726F0(void* self, const char* name, uint32_t len); // call_parseXmlDocument
 // Known callee 0x00640390: Unknown::lookupOrCreateNamedEntry_00640390 (Returns the sentinel-free named lookup result; if the lookup yields a sentinel, allocates a 0x64-byte entry built from the name, registers it via ext_00640240, and retries until the lookup succeeds.)
-extern void* ext_00640390(void* self, uint32_t arg0, uint32_t arg1);
+extern void* ext_00640390(void* self, uint32_t arg0, uint32_t arg1); // lookupOrCreateNamedEntry_00640390
 // Known callee 0x00870E30: sub_00870E30 (Stores address of mem_0099F140 into field at offset +0x0.)
-extern void ext_00870E30(void* self);
+extern void ext_00870E30(void* self); // AdvXMLParser::Parser::initVtable
 extern char mem_00B53B30[];
 extern char mem_00B53A34[];
 extern char mem_00B53AB0[];

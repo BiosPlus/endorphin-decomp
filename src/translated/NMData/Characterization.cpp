@@ -2,8 +2,8 @@
 #include "lift_compat.h"
 
 extern "C" uint32_t mem_00A9ED9C;
-extern "C" void* ext_006404E0(void* arg, uint32_t value);
-extern "C" void ext_0058F650(void* self, void* arg);
+extern "C" void* ext_006404E0(void* arg, uint32_t value); // createChild_006404E0
+extern "C" void ext_0058F650(void* self, void* arg); // NMData::CollisionModelDataBase::vfunc_22
 
 // [0x005AAA70] NMData::Characterization::vfunc_22 (36 bytes)
 // @name NMData::Characterization::vfunc_22
@@ -27,8 +27,8 @@ namespace lift_005ABEA0 {
 // @field NMData::Characterization +0x150 uint32_t vptr_150
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void __thiscall ext_0058F2F0(void* self, void* src);
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void __thiscall ext_0058F2F0(void* self, void* src); // AnimatableTransform::AnimatableTransform
 
 extern void* __thiscall fn_005ABEA0(uint8_t* self_off_C) {
     uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0x154));

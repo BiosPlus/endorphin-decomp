@@ -1,11 +1,12 @@
 // Translated C++20 unit: src/translated/NMData/MetaBodyData.cpp
 #include "lift_compat.h"
+#include "NMData_MetaBodyData.h"
 #include <new>
 #include <string>
 
-extern "C" void __thiscall ext_0058A370(void* self, void* a, void* b);
-extern "C" const float* ext_005B11F0(void* self);
-extern "C" const float* __thiscall ext_005B11F0(void* self);
+extern "C" void __thiscall ext_0058A370(void* self, void* a, void* b); // AnimatableTransform::vfunc_2
+extern "C" const float* ext_005B11F0(void* self); // OglRenderer::vfunc_118
+extern "C" const float* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 // [0x005B64A0] NMData::MetaBodyData::vfunc_2 (32 bytes)
 // @name NMData::MetaBodyData::vfunc_2
@@ -85,7 +86,7 @@ void __thiscall fn_005B6E70(void* this_ptr, const float* scale) {
 // @field NMData::MetaBodyData +0x158 void* field_0x158
 
 
-extern "C" const float* __thiscall ext_005B11F0(void* self);
+extern "C" const float* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 void __thiscall fn_005B6F00(void* self, const float* scale) {
     uint8_t* obj = static_cast<uint8_t*>(self);
@@ -130,8 +131,8 @@ namespace lift_005C0E00 {
 // @field NMData::MetaBodyData +0x84 uint32_t* field_0x84
 
 
-extern uint32_t mem_00925134;
-extern void __thiscall ext_0040ECB0(void* self, uint32_t arg);
+extern uint32_t mem_00925134; // "P{b"
+extern void __thiscall ext_0040ECB0(void* self, uint32_t arg); // PushBackString_0040ECB0
 
 void __thiscall fn_005C0E00(void* self, void* arg1) {
     uint8_t* esi = static_cast<uint8_t*>(self) + 0x7C;
@@ -180,10 +181,10 @@ namespace lift_005BFC90 {
 // @field NMData::MetaBodyData +0x16C void* field_0x16C
 
 
-extern void* __thiscall ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
-extern void __thiscall ext_00661650(void* self, void* arg1);
-extern void __thiscall ext_00673C20(void* iter);
-extern void (*mem_00925134)();
+extern void* __thiscall ext_0058F6B0(void* self, void* arg1, uint32_t arg2); // NMData::AxisDefineSensorData::vfunc_14
+extern void __thiscall ext_00661650(void* self, void* arg1); // call_DispatchSubcallByIndex
+extern void __thiscall ext_00673C20(void* iter); // advanceCursorSkipFlagged
+extern void (*mem_00925134)(); // "P{b"
 
 namespace {
 
@@ -225,7 +226,7 @@ void* find_matching_entry(void* self, uint32_t container_offset) {
 
 void* __thiscall fn_005BFC90(void* self, void* arg1, uint32_t arg2) {
     if (arg2 == 0xB8) {
-        void* val = lift_field<void*>(self, 0x158);
+        void* val = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_self_motion_ctx);
         if (val != nullptr) {
             ext_00661650(arg1, val);
             return arg1;
@@ -299,11 +300,11 @@ void* __thiscall fn_005C1410(void* self) {
 // [0x005BFBD0] NMData::MetaBodyData::vfunc_5_off_C (188 bytes)
 namespace lift_005BFBD0 {
 // Known callee 0x005B11F0: OglRenderer::vfunc_118 (4B) (thiscall; ecx = this, returns float* in eax).
-extern float* ext_005B11F0(void* self);
+extern float* ext_005B11F0(void* self); // OglRenderer::vfunc_118
 // Known callee 0x005B1B60: Unknown::copyVec4AndSetFlag04 (lifted; copies four floats from src into self+0x10..0x1c and sets the flag byte at self+0x04 to 1).
-extern void ext_005B1B60(void* self, const void* src);
+extern void ext_005B1B60(void* self, const void* src); // copyVec4AndSetFlag04
 // Known callee 0x005BFA80: sub_005BFA80 (329B) (thiscall; ecx = self-0xC, args: (sub, out_vec3*)).
-extern void ext_005BFA80(void* self, void* sub, float* out);
+extern void ext_005BFA80(void* self, void* sub, float* out); // NMData::MetaBodyData::applyKeyedScaleToTransforms_005BFA80
 
 // @name NMData::MetaBodyData::vfunc_5_off_C
 // @class NMData::MetaBodyData
@@ -341,7 +342,7 @@ void fn_005BFBD0(void* self, const float* src) {
         r[2] = src[2] / p2;
     }
 
-    void* obj = lift_field<void*>(self, 0x4);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_called);
     if (obj != nullptr) {
         float* p3 = ext_005B11F0(sub);
         void* vt = lift_field<void*>(obj, 0);
@@ -356,7 +357,7 @@ void fn_005BFBD0(void* self, const float* src) {
 // [0x005B8D90]
 namespace lift_005B8D90 {
 // Known callee 0x00435D00 (ext_00435D00): one stack arg, returns eax; applied three times to the stream result.
-extern uint32_t ext_00435D00(uint32_t);
+extern uint32_t ext_00435D00(uint32_t); // ostreamInsertCString
 
 // MSVCP80 IAT slots (values hold the imported function pointers).
 extern int mem_00924E4C;  // basic_ostringstream::ctor(openmode)
@@ -423,11 +424,11 @@ void* fn_005B8D90(void* self, void* out) {
 
 // [0x005C16C0] NMData::MetaBodyData::vfunc_0_off_154 (233 bytes)
 namespace lift_005C16C0 {
-extern void ext_005C1310(void* self, uint32_t arg0, float arg1);
+extern void ext_005C1310(void* self, uint32_t arg0, float arg1); // NMData::MetaBodyData::advanceNodeAndApplyMotion_005C1310
 // Known callee 0x00647F00: sub_00647F00 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
-extern void* ext_00647F00(void* self);
-extern void ext_00647FB0(void* self, const float* arg0);
-extern void ext_0067DAD0(void* self, const float* arg0);
+extern void* ext_00647F00(void* self); // GetIndirectField_0x5c_0x00
+extern void ext_00647FB0(void* self, const float* arg0); // call_setRotationFromMatrix3x3
+extern void ext_0067DAD0(void* self, const float* arg0); // extractMat3FromMat4
 extern uint32_t mem_00B40640;
 
 // @name NMData::MetaBodyData::vfunc_0_off_154
@@ -477,13 +478,13 @@ void fn_005C16C0(void* self) {
 // [0x005C01A0] NMData::MetaBodyData::vfunc_4_off_C (85 bytes)
 namespace lift_005C01A0 {
 // Callee sub_005B1AB0 (165B): thiscall, one stack argument; signature not yet recovered.
-extern void ext_005B1AB0(void* self, uint32_t arg);
+extern void ext_005B1AB0(void* self, uint32_t arg); // scaleByAbsComponents_005B1AB0
 // Known callee 0x005BEDD0: Unknown::notifyAcceptingEntries (Walks the intrusive list whose sentinel is at +0x15C; for each entry whose object at node+0x28 accepts (vtable +0x6C), forwards arg to its subobject at +0x0C (vtable +0x10).)
-extern void ext_005BEDD0(void* self, uint32_t arg);
+extern void ext_005BEDD0(void* self, uint32_t arg); // NMData::MetaBodyData::notifyAcceptingEntries
 // Callee sub_005BFA80 (329B): thiscall, two stack arguments; signature not yet recovered.
-extern void ext_005BFA80(void* self, void* a1, uint32_t a2);
+extern void ext_005BFA80(void* self, void* a1, uint32_t a2); // NMData::MetaBodyData::applyKeyedScaleToTransforms_005BFA80
 // Known callee 0x005B11F0: OglRenderer::vfunc_118 (4B); thiscall, returns a value in EAX.
-extern void* ext_005B11F0(void* self);
+extern void* ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 // @name NMData::MetaBodyData::vfunc_4_off_C
 // @class NMData::MetaBodyData
@@ -499,7 +500,7 @@ void fn_005C01A0(void* self, uint32_t arg) {
     void* subEdi = static_cast<uint8_t*>(sub) + 0x24;
     ext_005B1AB0(subEdi, arg);
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_called);
     if (obj != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj);
         void* r = ext_005B11F0(subEdi);
@@ -556,13 +557,13 @@ void* fn_005B8D00(void* self, void* arg0) {
 // [0x005C00E0] NMData::MetaBodyData::vfunc_33 (178 bytes)
 namespace lift_005C00E0 {
 // Known callee 0x0050BE20: Vector_eraseTailChecked (Validates the vector's begin/end/bound pointers, deletes the owned elements through ext_00536230, then erases the tail range via ext_00596660.)
-extern void ext_0050BE20(void* self);
+extern void ext_0050BE20(void* self); // Vector_eraseTailChecked
 // Callee 0x005A0910: sub_005A0910 (86B, unnamed; thiscall with four stack args)
-extern void ext_005A0910(void* self, void* a0, void* a1, void* a2, void* a3);
+extern void ext_005A0910(void* self, void* a0, void* a1, void* a2, void* a3); // TreeIterator_EraseRange_005A0910
 // Known callee 0x005AE480: ReleaseChainNodes (Recursively releases a sibling chain: for each node, releases its child chain, destroys its string member, and invokes the cleanup thunk.)
-extern void ext_005AE480(void* self, void* first);
+extern void ext_005AE480(void* self, void* first); // ReleaseChainNodes
 // Callee 0x0058A1A0: AnimatableTransform::vfunc_33 (22B), tail-called with this.
-extern void ext_0058A1A0(void* self);
+extern void ext_0058A1A0(void* self); // AnimatableTransform::vfunc_33
 
 // @name NMData::MetaBodyData::vfunc_33
 // @class NMData::MetaBodyData
@@ -575,12 +576,12 @@ extern void ext_0058A1A0(void* self);
 // @field NMData::MetaBodyData +0x174 void* field_0x174
 void fn_005C00E0(void* self) {
     // if (self->field_0x158) self->field_0x158->vtable[0](1);  (virtual deleting dtor)
-    void* owned = lift_field<void*>(self, 0x158);
+    void* owned = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_self_motion_ctx);
     if (owned != nullptr) {
         void** vtable = *reinterpret_cast<void***>(owned);
         reinterpret_cast<void (*)(void*, int)>(vtable[0])(owned, 1);
     }
-    lift_field<void*>(self, 0x158) = nullptr;
+    lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_self_motion_ctx) = nullptr;
 
     // Vector_eraseTailChecked(&self->field_0x174)
     ext_0050BE20(reinterpret_cast<uint8_t*>(self) + 0x174);
@@ -630,11 +631,11 @@ struct MsvcString {
 };
 
 // Callees (thiscall in the original; `self` is passed explicitly here).
-extern void ext_005C0360(void* self);
+extern void ext_005C0360(void* self); // NMData::MetaBodyData::removeMatchingEntries
 // Known callee 0x00481BD0: ZeroMatchingDwordRange (Zeroes every uint32_t in [self->+0x08, self->+0x0C) equal to value; calls the invalid-parameter handler if begin > end.)
-extern void ext_00481BD0(void* self, uint32_t value);
-extern void ext_00587520(void* self, void* arg1, void* arg2);
-extern void ext_005BFEE0(void* self, MsvcString str);
+extern void ext_00481BD0(void* self, uint32_t value); // ZeroMatchingDwordRange
+extern void ext_00587520(void* self, void* arg1, void* arg2); // AnimatableTransform::forEachRangeChildDispatchAndDetach
+extern void ext_005BFEE0(void* self, MsvcString str); // TreeMap::eraseAndDeleteByKey
 
 // MSVCP80 std::string IAT slots (function pointers loaded from the import table).
 extern void (*mem_00924FE4)(void* self, const char* s);    // basic_string(const char*)
@@ -707,11 +708,11 @@ namespace lift_005BE840 {
 
 extern uint32_t mem_00A9F0C4;
 
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg);
-extern void __thiscall ext_0058F650(void* self, void* node);
-extern void __cdecl ext_00585C10(void* field_ptr, void* node, uint32_t a, uint32_t b, uint32_t c);
-extern void __cdecl ext_005A09D0(void* field_ptr, void* node, uint32_t a, uint32_t b, uint32_t c);
-extern void __thiscall ext_005CE560(void* self, void* node);
+extern void* __thiscall ext_006404E0(void* self, uint32_t arg); // createChild_006404E0
+extern void __thiscall ext_0058F650(void* self, void* node); // NMData::CollisionModelDataBase::vfunc_22
+extern void __cdecl ext_00585C10(void* field_ptr, void* node, uint32_t a, uint32_t b, uint32_t c); // dispatchChildCreation_00585C10
+extern void __cdecl ext_005A09D0(void* field_ptr, void* node, uint32_t a, uint32_t b, uint32_t c); // DispatchToCircularNodesSlot58_005A09D0
+extern void __thiscall ext_005CE560(void* self, void* node); // NMData::MetaBodyData::buildNamedChildAndFloatRows_005CE560
 
 void* __thiscall fn_005BE840(void* self, void* arg1) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -758,7 +759,7 @@ namespace lift_005BF770 {
     extern uint32_t mem_00A9F004;
     extern uint32_t mem_00924ECC;
     extern uint32_t mem_00924FF4;
-    extern uint32_t mem_00925134;
+    extern uint32_t mem_00925134; // "P{b"
     extern uint8_t mem_00B44014[];
 
 struct MsvcListIter {
@@ -889,23 +890,23 @@ struct MsvcStringStorage {
     uint32_t data[7];
 };
 
-extern void __thiscall ext_00427A60(void* self);
-extern void __thiscall ext_0058F630(void* self, void* arg0);
-extern void __thiscall ext_00593910(void* self, void* arg0);
-extern void __thiscall ext_005B6750(void* self, void* arg0);
-extern void __thiscall ext_005BF400(void* self, void* arg0);
-extern void __thiscall ext_005BF510(void* self, void* arg0);
-extern void __thiscall ext_005C0200(void* self, void* arg0);
-extern void* __thiscall ext_005CC2F0(void* self);
-extern void* __thiscall ext_005CC520(void* self);
-extern void* __thiscall ext_005CF150(void* self);
-extern void __thiscall ext_005CF4C0(void* self, void* arg0);
-extern void* __thiscall ext_006201B0(void* self);
-extern void* __thiscall ext_0063EFE0(void* self, const char* name);
-extern uint32_t __thiscall ext_0063F530(void* self, void* arg0, uint32_t arg1, uint32_t arg2);
-extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __thiscall ext_00427A60(void* self); // advanceIteratorUntilMatch
+extern void __thiscall ext_0058F630(void* self, void* arg0); // NMData::CollisionModelDataBase::vfunc_21
+extern void __thiscall ext_00593910(void* self, void* arg0); // Transform::vfunc_21
+extern void __thiscall ext_005B6750(void* self, void* arg0); // setOwnedChild
+extern void __thiscall ext_005BF400(void* self, void* arg0); // Registrar::attach
+extern void __thiscall ext_005BF510(void* self, void* arg0); // Registrar::attach
+extern void __thiscall ext_005C0200(void* self, void* arg0); // Node::addChildToList_005C0200
+extern void* __thiscall ext_005CC2F0(void* self); // NMData::CollisionModelData::ctor_005CC2F0
+extern void* __thiscall ext_005CC520(void* self); // NMData::CollisionModelData::ctor
+extern void* __thiscall ext_005CF150(void* self); // ctor_005CF150
+extern void __thiscall ext_005CF4C0(void* self, void* arg0); // NMData::MetaBodyData::loadFromConfig_005CF4C0
+extern void* __thiscall ext_006201B0(void* self); // ctor_006201B0
+extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
+extern uint32_t __thiscall ext_0063F530(void* self, void* arg0, uint32_t arg1, uint32_t arg2); // findNamedEntryValue_0063F530
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 
-extern void (__cdecl* mem_00925134)(void);
+extern void (__cdecl* mem_00925134)(void); // "P{b"
 extern bool (__cdecl* mem_00924FC0)(const void* str, const char* cstr);
 extern void* (__thiscall* mem_00924FDC)(void* dst, const void* src);
 extern void (__thiscall* mem_00924FF4)(void* str);
@@ -1012,7 +1013,7 @@ void __thiscall fn_005C0A50(void* self, void* arg0) {
 
     if (lift_field<uint8_t>(self, 0x210) != 0 &&
         lift_field<uint32_t>(self, 0x164) == 0 &&
-        lift_field<void*>(self, 0x158) != nullptr) {
+        lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_self_motion_ctx) != nullptr) {
         void* raw = ext_006A5C62(0x1A0);
         void* obj = raw ? ext_005CC2F0(raw) : nullptr;
         MsvcStringStorage default_str{};

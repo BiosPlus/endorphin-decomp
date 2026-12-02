@@ -3,9 +3,9 @@
 
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762).
 // Called with a single size argument (0x164); used as allocator.
-extern "C" void* ext_006A5C62(size_t size);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x0061E9D0: sub_0061E9D0 (constructor body; receives the new object as `this`).
-extern "C" void* ext_0061E9D0(void* self);
+extern "C" void* ext_0061E9D0(void* self); // NMData::HingeSecondaryConstraint::call_AnimatableTransformSub
 
 // [0x0061EA10] NMData::HingeSecondaryConstraint::vfunc_17_off_C (89 bytes)
 // @name HingeSecondaryConstraint::AllocAndConstruct
@@ -25,9 +25,9 @@ void* fn_0061EA10() {
 // [0x00611790] NMData::HingeSecondaryConstraint::vfunc_8_off_C (52 bytes)
 namespace lift_00611790 {
 // Known callee 0x00528BB0: descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull) (If this->field_0x04 is non-null, tail-dispatch virtual slot 0x2C/4 on it with the same args; otherwise return 0 (callee pops 8 bytes).)
-extern DWORD ext_00528BB0(void* self, DWORD arg0, DWORD arg1);
+extern DWORD ext_00528BB0(void* self, DWORD arg0, DWORD arg1); // descriptiveName_00528BB0 (forwardVirtual0x2CIfNonNull)
 // Known callee 0x00528C70: setFlagOnPointedObject (If the pointer at self+0x04 is non-null, sets the byte at (that pointer)+0x04 to 1.)
-extern void ext_00528C70(void* self);
+extern void ext_00528C70(void* self); // setFlagOnPointedObject
 
 // @name NMData::HingeSecondaryConstraint::vfunc_8_off_C
 // @class NMData::HingeSecondaryConstraint

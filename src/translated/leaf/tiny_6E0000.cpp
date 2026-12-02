@@ -2,11 +2,11 @@
 #include "lift_compat.h"
 #include <cstdint>
 
-extern "C" void __fastcall ext_006E7460(void* self);
-extern "C" void __fastcall ext_006E9A40(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_006E7460(void* self); // getField_0x0
+extern "C" void __fastcall ext_006E9A40(void* self); // DestroyArrayAndBase
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name thisAdjustor_0x4C
 // @summary This-adjustor thunk: adjusts `this` by +0x4C and tail-calls sub_006E7460.
 extern "C" void __fastcall fn_006E6340(void* self) {
@@ -15,7 +15,7 @@ extern "C" void __fastcall fn_006E6340(void* self) {
 extern "C" int32_t mem_00B5DF20;
 extern "C" int32_t mem_00B5DF18;
 extern "C" int mem_00B5DF10;
-extern "C" void __fastcall ext_006EA190(void* self);
+extern "C" void __fastcall ext_006EA190(void* self); // Object::destructor
 extern "C" int32_t mem_00B5E0A8;
 extern "C" int32_t mem_00B5E0B8;
 extern "C" int mem_00B5E0B0;
@@ -391,7 +391,7 @@ uint8_t fn_006E3A40(void* self) {
 // [0x006E7F90] sub_006E7F90 (16 bytes)
 namespace lift_006E7F90 {
 // Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
-extern int32_t __fastcall ext_006E7460(void* self);
+extern int32_t __fastcall ext_006E7460(void* self); // getField_0x0
 
 // @name call_getField_0x0
 // @summary Loads the pointer stored at +0x00 of self, offsets it by 8, and tail-calls the int32 getter at 0x006E7460 on that sub-object.
@@ -452,7 +452,7 @@ namespace lift_006E8900 {
 // @name call_getField_0x0
 // @summary Auto-lifted identical-shape clone of 0x006E7F90 (sub_006E6340).
 // Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
-extern int32_t __fastcall ext_006D2250(void* self);
+extern int32_t __fastcall ext_006D2250(void* self); // ResetAndFreeBuffer156
 
 // @field Unknown +0x00 uint32_t field_0x00
 __declspec(noinline) extern int32_t __fastcall fn_006E8900(void* self) {

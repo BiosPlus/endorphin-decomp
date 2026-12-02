@@ -4,29 +4,29 @@
 // glPushAttrib (OPENGL32, stdcall).
 extern "C" void (*mem_0092546C)(unsigned int mask);
 // glLineWidth (OPENGL32, stdcall).
-extern "C" void (*mem_00925520)(float width);
+extern "C" void (*mem_00925520)(float width); // 9.041113e-39f
 // glPushMatrix (OPENGL32, stdcall).
-extern "C" void (*mem_00925414)(void);
+extern "C" void (*mem_00925414)(void); // ":tb"
 // glPopMatrix (OPENGL32, stdcall).
 extern "C" void (*mem_00925404)(void);
 // glPopAttrib (OPENGL32, stdcall).
 extern "C" void (*mem_0092552C)(void);
 // glRotatef (OPENGL32, stdcall; angle, x, y, z).
-extern "C" void (*mem_009254CC)(float angle, float x, float y, float z);
+extern "C" void (*mem_009254CC)(float angle, float x, float y, float z); // 9.042537e-39f
 // glTranslatef (OPENGL32, stdcall; x, y, z).
-extern "C" void (*mem_009253D0)(float x, float y, float z);
+extern "C" void (*mem_009253D0)(float x, float y, float z); // 9.04122e-39f
 // glBegin (OPENGL32, stdcall).
 extern "C" void (*mem_00925490)(unsigned int mode);
 // glEnd (OPENGL32, stdcall).
 extern "C" void (*mem_00925488)(void);
 // glVertex3f (OPENGL32, stdcall).
-extern "C" void (*mem_0092548C)(float x, float y, float z);
+extern "C" void (*mem_0092548C)(float x, float y, float z); // 9.042192e-39f
 // glNormal3f (OPENGL32, stdcall).
-extern "C" void (*mem_009254AC)(float x, float y, float z);
+extern "C" void (*mem_009254AC)(float x, float y, float z); // 9.042346e-39f
 // Rotation angle constant: 90.0f.
-extern "C" const float mem_00955A30;
+extern "C" const float mem_00955A30; // 90f
 // Axis component constant: -1.0f.
-extern "C" const float mem_0093F7B8;
+extern "C" const float mem_0093F7B8; // -1f
 // Double-precision scale factors applied to field_0x3c.
 extern "C" const double mem_00955A38; // 0.04
 extern "C" const double mem_00955C58; // 0.85
@@ -35,7 +35,7 @@ extern "C" const double mem_00955C68; // 0.133
 extern "C" const double mem_00955C70; // 0.116
 extern "C" const double mem_00955C78; // 0.033
 extern "C" const double mem_0092C528; // 0.001
-extern "C" void ext_0053A930();
+extern "C" void ext_0053A930(); // GetColorForFlags_0053A930
 extern "C" int mem_009553B0;
 
 extern "C" int mem_009553B0;
@@ -160,8 +160,8 @@ void fn_0053BED0(void* self, uint32_t value) {
 
 // [0x0053BE10] Primitives::Hinge::vfunc_13 (105 bytes)
 namespace lift_0053BE10 {
-extern void ext_00538550(void* self, float a, int32_t b, int32_t c);
-extern void ext_0053A050(void* self, float a, float b, int32_t c, int32_t d);
+extern void ext_00538550(void* self, float a, int32_t b, int32_t c); // SetFloatAndFlagBytes
+extern void ext_0053A050(void* self, float a, float b, int32_t c, int32_t d); // buildHelixAndAxisAngle_0053A050
 
 // @name Primitives::Hinge::vfunc_13
 // @class Primitives::Hinge
@@ -198,14 +198,14 @@ namespace lift_0053DC50 {
 // @field Primitives::Hinge +0xa0 subobject field_0xa0
 // @field Primitives::Hinge +0xbc subobject field_0xbc
 
-extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
-extern void ext_00538550(void* self, float arg1, uint32_t arg2, uint32_t arg3);
-extern void ext_0053A050(void* self, float arg1, float arg2, uint32_t arg3, uint32_t arg4);
-extern void* ext_005371F0();
+extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
+extern void ext_00538550(void* self, float arg1, uint32_t arg2, uint32_t arg3); // SetFloatAndFlagBytes
+extern void ext_0053A050(void* self, float arg1, float arg2, uint32_t arg3, uint32_t arg4); // buildHelixAndAxisAngle_0053A050
+extern void* ext_005371F0(); // InitOnceGuarded_005371F0
 
-extern double mem_0092C508;
-extern double mem_00932470;
-extern double mem_009559A0;
+extern double mem_0092C508; // 0.1000000015
+extern double mem_00932470; // 0.05000000075
+extern double mem_009559A0; // 0.3330000043
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
 

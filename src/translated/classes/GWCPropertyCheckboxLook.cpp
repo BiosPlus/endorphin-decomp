@@ -32,14 +32,14 @@ extern uint32_t* __stdcall fn_006B32D0(uint32_t* out, uint32_t, uint32_t, const 
 // [0x006B0060] GWCPropertyCheckboxLook::vfunc_1 (541 bytes)
 namespace lift_006B0060 {
 extern int __stdcall ext_006A6DE0(void);
-extern void __thiscall ext_006A6148(void* self, int nPenStyle, int nWidth, uint32_t crColor);
-extern void* __thiscall ext_006A610C(void* self, void* pPen);
-extern void* __thiscall ext_006A6106(void* self, void* sret, int x, int y);
-extern int __thiscall ext_006A6100(void* self, int x, int y);
-extern void __thiscall ext_006A5FF2(void* self);
+extern void __thiscall ext_006A6148(void* self, int nPenStyle, int nWidth, uint32_t crColor); // thunk_MFC80_ord_502
+extern void* __thiscall ext_006A610C(void* self, void* pPen); // thunk_MFC80_ord_5641
+extern void* __thiscall ext_006A6106(void* self, void* sret, int x, int y); // thunk_MFC80_ord_4123
+extern int __thiscall ext_006A6100(void* self, int x, int y); // thunk_MFC80_ord_4001
+extern void __thiscall ext_006A5FF2(void* self); // thunk_MFC80_ord_1934
 
 extern int (__stdcall* mem_0092563C)(int nIndex);
-extern double mem_009324A8;
+extern double mem_009324A8; // -0.5
 extern void* (__stdcall* mem_00924070)(void* hdc, void* h);
 extern int (__thiscall* mem_0092449C)(void* self, const char* psz);
 extern void (__thiscall* mem_009242F4)(void* self);

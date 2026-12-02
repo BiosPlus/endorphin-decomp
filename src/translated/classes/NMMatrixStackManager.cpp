@@ -1,13 +1,14 @@
 // Translated C++20 unit: src/translated/classes/NMMatrixStackManager.cpp
 #include "lift_compat.h"
+#include "NMMatrixStackManager.h"
 #include <cstring>
 
 // [0x0054EA30] NMMatrixStackManager::vfunc_1 (77 bytes)
 namespace lift_0054EA30 {
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (no arguments, returns to caller).
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 // IAT slot for OPENGL32!glGetFloatv (WINAPI / stdcall; callee cleans its args).
-extern void (*mem_009254B8)(uint32_t pname, float* params);
+extern void (*mem_009254B8)(uint32_t pname, float* params); // 9.042405e-39f
 
 // @name NMMatrixStackManager::vfunc_1
 // @class NMMatrixStackManager
@@ -45,8 +46,8 @@ namespace lift_0054ECF0 {
 // @field NMMatrixStackManager +0x0C uint32_t field_0x0C
 
 
-extern void* mem_00925134;
-extern void* mem_009254B4;
+extern void* mem_00925134; // "P{b"
+extern void* mem_009254B4; // "|vb"
 
 void __thiscall fn_0054ECF0(void* self) {
     uint8_t* obj = static_cast<uint8_t*>(self);
@@ -90,23 +91,23 @@ namespace lift_0054EB50 {
 // @field NMMatrixStackManager +0x0C uint32_t field_0x0C
 
 
-extern void (*mem_00925134)(void);
-extern void (__stdcall *mem_009254B4)(const float*);
+extern void (*mem_00925134)(void); // "P{b"
+extern void (__stdcall *mem_009254B4)(const float*); // 9.042383e-39f
 
 void __thiscall fn_0054EB50(void* self, const float* matrix) {
-    uint32_t begin = lift_field<uint32_t>(self, 0x08);
-    uint32_t end = lift_field<uint32_t>(self, 0x0C);
+    uint32_t begin = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_compare);
+    uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end);
 
     if (begin > end) {
         mem_00925134();
     }
 
     uint32_t dst = end - 0x40u;
-    if (dst > lift_field<uint32_t>(self, 0x0C) || dst < lift_field<uint32_t>(self, 0x08)) {
+    if (dst > lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end) || dst < lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_compare)) {
         mem_00925134();
     }
 
-    if (dst >= lift_field<uint32_t>(self, 0x0C)) {
+    if (dst >= lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end)) {
         mem_00925134();
     }
 
@@ -118,8 +119,8 @@ void __thiscall fn_0054EB50(void* self, const float* matrix) {
 // [0x0054EC30] NMMatrixStackManager::vfunc_6 (121 bytes)
 namespace lift_0054EC30 {
 // Import slots (IAT entries) for the CRT invalid-parameter handler and glLoadIdentity.
-extern void (*mem_00925134)();
-extern void (*mem_009253D4)();
+extern void (*mem_00925134)(); // "P{b"
+extern void (*mem_009253D4)(); // "Nsb"
 
 // @name NMMatrixStackManager::resetTopMatrixToIdentity
 // @class NMMatrixStackManager
@@ -127,8 +128,8 @@ extern void (*mem_009253D4)();
 // @field NMMatrixStackManager +0x08 uint32_t field_0x08 (window lower bound)
 // @field NMMatrixStackManager +0x0C uint32_t field_0x0C (window end; matrix block is [end-0x40, end))
 void fn_0054EC30(void* self) {
-    const uint32_t lower = lift_field<uint32_t>(self, 0x08);
-    const uint32_t end = lift_field<uint32_t>(self, 0x0C);
+    const uint32_t lower = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_compare);
+    const uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end);
 
     // Window checks: each failing check calls the CRT invalid-parameter handler
     // (which does not return in practice); execution then continues as in the original.
@@ -153,9 +154,9 @@ void fn_0054EC30(void* self) {
 // [0x0054EBB0]
 namespace lift_0054EBB0 {
 // _invalid_parameter_noinfo import slot (IAT entry at 0x00925134).
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 // glTranslatef import slot (IAT entry at 0x009253D0).
-extern void (*mem_009253D0)(float x, float y, float z);
+extern void (*mem_009253D0)(float x, float y, float z); // 9.04122e-39f
 
 // @name NMMatrixStackManager::vfunc_7
 // @class NMMatrixStackManager
@@ -163,8 +164,8 @@ extern void (*mem_009253D0)(float x, float y, float z);
 // @field NMMatrixStackManager +0x08 uint32_t field_0x08
 // @field NMMatrixStackManager +0x0C uint32_t field_0x0C
 void fn_0054EBB0(void* self, const float* src) {
-    const uint32_t lower = lift_field<uint32_t>(self, 0x08);
-    const uint32_t end = lift_field<uint32_t>(self, 0x0C);
+    const uint32_t lower = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_compare);
+    const uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end);
 
     // Bounds assertions (each reports via _invalid_parameter_noinfo on failure).
     if (lower > end) {
@@ -194,9 +195,9 @@ void fn_0054EBB0(void* self, const float* src) {
 // [0x0054EEF0] NMMatrixStackManager::vfunc_2 (88 bytes)
 namespace lift_0054EEF0 {
 // Known callee 0x00484E90: Vector::PushBack64Block_00484E90 (Appends one 64-byte block to a Vector of 64-byte elements: if capacity allows, calls the slot helper at the end pointer and advances end by 0x40; otherwise validates the range and calls the grow/insert helper.)
-extern void ext_00484E90(void* self, const void* block);
+extern void ext_00484E90(void* self, const void* block); // Vector::PushBack64Block_00484E90
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (value read at runtime).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMMatrixStackManager::vfunc_2
 // @class NMMatrixStackManager
@@ -207,8 +208,8 @@ void fn_0054EEF0(void* self) {
     auto invalid_parameter = reinterpret_cast<void (*)()>(
         static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)));
 
-    const uint32_t lower = lift_field<uint32_t>(self, 0x08);
-    const uint32_t end = lift_field<uint32_t>(self, 0x0C);
+    const uint32_t lower = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_compare);
+    const uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end);
 
     if (lower > end) {
         invalid_parameter();
@@ -234,9 +235,9 @@ void fn_0054EEF0(void* self) {
 
 // [0x0054EA80]
 namespace lift_0054EA80 {
-extern uintptr_t mem_00925134;
-extern uintptr_t mem_009254B4;
-extern void* __thiscall ext_004875A0(void* self, void* out_buf, const void* mat);
+extern uintptr_t mem_00925134; // "P{b"
+extern uintptr_t mem_009254B4; // "|vb"
+extern void* __thiscall ext_004875A0(void* self, void* out_buf, const void* mat); // Matrix4x4::multiply
 
 // @name NMMatrixStackManager::vfunc_4
 // @class NMMatrixStackManager
@@ -247,32 +248,32 @@ void __thiscall fn_0054EA80(void* self, void* mat) {
     auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
     auto glLoadMatrixf_fn = reinterpret_cast<void(__stdcall*)(const float*)>(mem_009254B4);
 
-    uint32_t low = lift_field<uint32_t>(self, 0x08);
-    uint32_t end = lift_field<uint32_t>(self, 0x0C);
+    uint32_t low = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_compare);
+    uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end);
     if (low > end) {
         invalid_param();
     }
 
     uint32_t top = end - 0x40;
-    if (top > lift_field<uint32_t>(self, 0x0C) || top < lift_field<uint32_t>(self, 0x08)) {
+    if (top > lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end) || top < lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_compare)) {
         invalid_param();
     }
 
-    if (top >= lift_field<uint32_t>(self, 0x0C)) {
+    if (top >= lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end)) {
         invalid_param();
     }
 
-    uint32_t end2 = lift_field<uint32_t>(self, 0x0C);
-    if (lift_field<uint32_t>(self, 0x08) > end2) {
+    uint32_t end2 = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end);
+    if (lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_compare) > end2) {
         invalid_param();
     }
 
     uint32_t top2 = end2 - 0x40;
-    if (top2 > lift_field<uint32_t>(self, 0x0C) || top2 < lift_field<uint32_t>(self, 0x08)) {
+    if (top2 > lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end) || top2 < lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_compare)) {
         invalid_param();
     }
 
-    if (top2 >= lift_field<uint32_t>(self, 0x0C)) {
+    if (top2 >= lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end)) {
         invalid_param();
     }
 
@@ -280,17 +281,17 @@ void __thiscall fn_0054EA80(void* self, void* mat) {
     void* res = ext_004875A0(mat, temp_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(top)));
     std::memcpy(reinterpret_cast<void*>(static_cast<uintptr_t>(top2)), res, 0x40);
 
-    uint32_t end3 = lift_field<uint32_t>(self, 0x0C);
-    if (lift_field<uint32_t>(self, 0x08) > end3) {
+    uint32_t end3 = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end);
+    if (lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_compare) > end3) {
         invalid_param();
     }
 
     uint32_t top3 = end3 - 0x40;
-    if (top3 > lift_field<uint32_t>(self, 0x0C) || top3 < lift_field<uint32_t>(self, 0x08)) {
+    if (top3 > lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end) || top3 < lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_compare)) {
         invalid_param();
     }
 
-    if (top3 >= lift_field<uint32_t>(self, 0x0C)) {
+    if (top3 >= lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end)) {
         invalid_param();
     }
 

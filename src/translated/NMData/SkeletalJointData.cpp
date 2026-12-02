@@ -1,12 +1,13 @@
 // Translated C++20 unit: src/translated/NMData/SkeletalJointData.cpp
 #include "lift_compat.h"
+#include "NMData_SkeletalJointData.h"
 #include <new>
 #include <string>
 
 extern "C" const char* mem_00A9F280;
-extern "C" void ext_00661650(void* self);
-extern "C" void ext_005E29F0(void* self, void* arg1, uint32_t arg2);
-extern "C" void __thiscall ext_00587450(void* self, uint32_t arg);
+extern "C" void ext_00661650(void* self); // call_DispatchSubcallByIndex
+extern "C" void ext_005E29F0(void* self, void* arg1, uint32_t arg2); // NMData::FixedPathJointData::vfunc_14
+extern "C" void __thiscall ext_00587450(void* self, uint32_t arg); // call_markSubtreeFlag
 extern "C" const uint32_t mem_009849A8;
 extern "C" uint32_t mem_00B40640;
 
@@ -138,7 +139,7 @@ int fn_005E0970(void* self) {
     using SlotFn = bool (*)(void* self, int index);
 
     // Vtable pointer lives at the start of the object.
-    void** vtable = lift_field<void**>(self, 0);
+    void** vtable = lift_field<void**>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_vtable);
 
     int count = 0;
     for (int i = 0; i < 6; ++i) {
@@ -160,11 +161,11 @@ namespace lift_005EE3F0 {
 // @summary Dispatches property/attribute codes 0x25D, 0x33B, 0x33E, and 0x356 to static-object helpers, delegating all other codes to NMData::FixedPathJointData::vfunc_15.
 
 
-extern void ext_005EC930(void* out, uint32_t value);
-extern void ext_005EC950(DWORD* out, DWORD value);
-extern void ext_005EC970(DWORD* dst, DWORD value);
-extern void ext_005EC990(DWORD* dst, DWORD value);
-extern uint32_t __thiscall ext_005EE360(void* self, uint32_t out, uint32_t code);
+extern void ext_005EC930(void* out, uint32_t value); // getOrInitStaticObjectAndStore_005EC930
+extern void ext_005EC950(DWORD* out, DWORD value); // getOrInitStaticObject_005EC950
+extern void ext_005EC970(DWORD* dst, DWORD value); // storeValueAndStaticObject_005EC970
+extern void ext_005EC990(DWORD* dst, DWORD value); // NMData::SkeletalJointData::storeValueAndStaticObject
+extern uint32_t __thiscall ext_005EE360(void* self, uint32_t out, uint32_t code); // NMData::FixedPathJointData::vfunc_15
 
 uint32_t __thiscall fn_005EE3F0(void* self, uint32_t out, uint32_t code) {
     uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
@@ -191,9 +192,9 @@ uint32_t __thiscall fn_005EE3F0(void* self, uint32_t out, uint32_t code) {
 // [0x005EE2F0] NMData::SkeletalJointData::vfunc_33 (104 bytes)
 namespace lift_005EE2F0 {
 // Known callee 0x005EDFD0: NMData::FixedPathJointData::vfunc_33 (thiscall, no stack args)
-extern void __thiscall ext_005EDFD0(void* self);
+extern void __thiscall ext_005EDFD0(void* self); // NMData::FixedPathJointData::vfunc_33
 // Known callee 0x00587920: sub_00587920 (thiscall, two stack args: (value, 0))
-extern void __thiscall ext_00587920(void* self, void* value, uint32_t flag);
+extern void __thiscall ext_00587920(void* self, void* value, uint32_t flag); // Node::addChild
 
 // @name NMData::SkeletalJointData::vfunc_33
 // @class NMData::SkeletalJointData
@@ -225,8 +226,8 @@ void fn_005EE2F0(void* self) {
 
 // [0x005E4BB0] NMData::SkeletalJointData::vfunc_66 (182 bytes)
 namespace lift_005E4BB0 {
-extern void* ext_00435D00(void* os, const char* text);
-extern void* ext_0067E9E0(void* os, void* value);
+extern void* ext_00435D00(void* os, const char* text); // ostreamInsertCString
+extern void* ext_0067E9E0(void* os, void* value); // printMatrix4
 extern void* mem_00924E90;          // std::endl manipulator (function address)
 extern void* mem_00924FA0;          // std::cout object address
 extern void* mem_00924E98;          // ostream::operator<<(manip) (__thiscall, returns ostream&)
@@ -288,29 +289,29 @@ void fn_005E4BB0(void* self) {
 namespace lift_005ED030 {
 // Known callees: each stores `value` into dst[0] and a static-object address into dst[1] (cdecl, caller cleans).
 // 0x005EC9B0: fillValueAndStaticObject_005EC9B0
-extern void ext_005EC9B0(void* dst, DWORD value);
+extern void ext_005EC9B0(void* dst, DWORD value); // fillValueAndStaticObject_005EC9B0
 // 0x005EC9D0: storeValueAndLazyStaticObject_005EC9D0
-extern void ext_005EC9D0(void* dst, DWORD value);
+extern void ext_005EC9D0(void* dst, DWORD value); // storeValueAndLazyStaticObject_005EC9D0
 // 0x005EC9F0: sub_005EC9F0 (clone of 0x005EC8D0 storeValueAndStaticObject)
-extern void ext_005EC9F0(void* dst, DWORD value);
+extern void ext_005EC9F0(void* dst, DWORD value); // NMData::SkeletalJointData::storeValueAndStaticObject
 // 0x005ECA10: sub_005ECA10 (clone of 0x005EC8D0)
-extern void ext_005ECA10(void* dst, DWORD value);
+extern void ext_005ECA10(void* dst, DWORD value); // NMData::SkeletalJointData::storeValueAndStaticObject
 // 0x005ECA30: sub_005ECA30 (clone of 0x005EC8D0)
-extern void ext_005ECA30(void* dst, DWORD value);
+extern void ext_005ECA30(void* dst, DWORD value); // NMData::SkeletalJointData::storeValueAndStaticObject
 // 0x005ECA50: sub_005ECA50 (clone of 0x005EC8D0)
-extern void ext_005ECA50(void* dst, DWORD value);
+extern void ext_005ECA50(void* dst, DWORD value); // NMData::SkeletalJointData::storeValueAndStaticObject
 // 0x005ECA70: sub_005ECA70 (clone of 0x005EC8D0)
-extern void ext_005ECA70(void* dst, DWORD value);
+extern void ext_005ECA70(void* dst, DWORD value); // NMData::SkeletalJointData::storeValueAndStaticObject
 // 0x005ECA90: sub_005ECA90 (clone of 0x005EC8D0)
-extern void ext_005ECA90(void* dst, DWORD value);
+extern void ext_005ECA90(void* dst, DWORD value); // NMData::SkeletalJointData::storeValueAndStaticObject
 // 0x005ECAB0: sub_005ECAB0 (clone of 0x005EC8D0)
-extern void ext_005ECAB0(void* dst, DWORD value);
+extern void ext_005ECAB0(void* dst, DWORD value); // NMData::SkeletalJointData::storeValueAndStaticObject
 // 0x005ECAD0: sub_005ECAD0 (clone of 0x005EC8D0)
-extern void ext_005ECAD0(void* dst, DWORD value);
+extern void ext_005ECAD0(void* dst, DWORD value); // NMData::SkeletalJointData::storeValueAndStaticObject
 // 0x005ECAF0: sub_005ECAF0 (clone of 0x005EC8D0)
-extern void ext_005ECAF0(void* dst, DWORD value);
+extern void ext_005ECAF0(void* dst, DWORD value); // NMData::SkeletalJointData::storeValueAndStaticObject
 // 0x005E24F0: NMData::FixedPathJointData::vfunc_2 (thiscall: self in ECX, two stack args)
-extern void ext_005E24F0(void* self, void* a, void* b);
+extern void ext_005E24F0(void* self, void* a, void* b); // NMData::FixedPathJointData::vfunc_2
 // 0x00588330: AnimatableTransform::vfunc_40 (not invoked by this function; referenced for metadata only)
 // 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (not invoked by this function; referenced for metadata only)
 
@@ -321,17 +322,17 @@ extern int mem_00A2E2BC;
 extern int mem_00A8F318;
 
 // Literal strings in .rdata compared against the std::string argument.
-extern const char mem_0096B094[];
-extern const char mem_0096B084[];
-extern const char mem_0096B074[];
-extern const char mem_0096B064[];
-extern const char mem_0096B054[];
-extern const char mem_0096B044[];
-extern const char mem_0096B034[];
-extern const char mem_0096B024[];
-extern const char mem_0096B014[];
-extern const char mem_0096B004[];
-extern const char mem_0096AFF4[];
+extern const char mem_0096B094[]; // "hardLimitTwist"
+extern const char mem_0096B084[]; // "hardLimitSwing1"
+extern const char mem_0096B074[]; // "hardLimitSwing2"
+extern const char mem_0096B064[]; // "hardLimitRadius"
+extern const char mem_0096B054[]; // "softLimitTwist"
+extern const char mem_0096B044[]; // "softLimitSwing1"
+extern const char mem_0096B034[]; // "softLimitSwing2"
+extern const char mem_0096B024[]; // "softLimitRadius"
+extern const char mem_0096B014[]; // "currentTwist"
+extern const char mem_0096B004[]; // "currentSwing1"
+extern const char mem_0096AFF4[]; // "currentSwing2"
 
 using StringEqFn = bool (*)(const void* str, const char* lit);
 
@@ -407,10 +408,10 @@ extern void* fn_006A5C62(uint32_t size);
 #define ext_006A5C62 fn_006A5C62
 extern void* __thiscall fn_006267B0(void* self);
 #define ext_006267B0 fn_006267B0
-extern uint32_t __thiscall ext_005DF5C0(void* self, MsvcString str);
-extern void __thiscall ext_005A7320(void* self, void* str, uint32_t flag);
-extern void __thiscall ext_005A2F70(void* self, void* str, uint32_t arg1, uint32_t arg2);
-extern void __thiscall ext_005A3500(void* self, void* obj);
+extern uint32_t __thiscall ext_005DF5C0(void* self, MsvcString str); // TreeMap::findValue
+extern void __thiscall ext_005A7320(void* self, void* str, uint32_t flag); // insertNamedEntry
+extern void __thiscall ext_005A2F70(void* self, void* str, uint32_t arg1, uint32_t arg2); // Endorphin::forwardNamedEntry
+extern void __thiscall ext_005A3500(void* self, void* obj); // forwardVirtualStringToMember
 
 extern uint32_t mem_00924FDC;
 extern const char* mem_00A9EE64;
@@ -491,14 +492,14 @@ namespace lift_005F0620 {
 // @field NMData::SkeletalJointData +0x184 void* field_0x184
 // @field NMData::SkeletalJointData +0x308 uint32_t field_0x308
 
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_005EFFF0(void* self);
-extern void __thiscall ext_00505F00(void* self, void* src);
-extern void __thiscall ext_0065F440(void* self);
-extern void __thiscall ext_005881D0(void* self, void* src);
-extern void __thiscall ext_0065F280(void* self, void* src);
-extern void __thiscall ext_00587920(void* self, void* child, int32_t flag);
-extern void __thiscall ext_005B6610(void* self, void* src);
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_005EFFF0(void* self); // NMData::SkeletalJointData::ctor_005EFFF0
+extern void __thiscall ext_00505F00(void* self, void* src); // assignRangeFrom8ByteVector
+extern void __thiscall ext_0065F440(void* self); // SymbolSource::initVtable
+extern void __thiscall ext_005881D0(void* self, void* src); // Node::assignFrom
+extern void __thiscall ext_0065F280(void* self, void* src); // CriticalSectionLock::adjustThisAndCall
+extern void __thiscall ext_00587920(void* self, void* child, int32_t flag); // Node::addChild
+extern void __thiscall ext_005B6610(void* self, void* src); // Node::assignFromFull_005B6610
 
 extern void* __fastcall fn_005F0620(void* self) {
     void* mem = ext_006A5C62(0x324);
@@ -604,9 +605,9 @@ extern uint32_t mem_00A8F2B4;
 extern uint32_t mem_00A8F2B8;
 extern uint32_t mem_00A9EE64;
 
-extern void __thiscall ext_005B5780(void* self, int32_t arg);
+extern void __thiscall ext_005B5780(void* self, int32_t arg); // ctor_005B5780
 extern void __cdecl ext_006A6C87(void* fn);
-extern void __thiscall ext_005E0380(void* self, void* arg);
+extern void __thiscall ext_005E0380(void* self, void* arg); // applyStringsIfSubEnabled_005E0380
 
 void* __thiscall fn_005E22C0(void* self) {
     if ((mem_00B45D6C & 1) == 0) {
@@ -644,21 +645,21 @@ namespace lift_005EC0A0 {
 // @field NMData::SkeletalJointData +0x308 uint32_t field_0x308
 
 
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern bool __thiscall ext_00582A70(void* self, float tol);
-extern void* __thiscall ext_005E0670(void* self, uint32_t val);
-extern void* __thiscall ext_005EB5A0(void* self, void* arg0);
-extern void* __thiscall ext_00611270(void* self, void* other);
-extern void* __thiscall ext_00640110(void* self, uint32_t key);
-extern void* __thiscall ext_006404E0(void* self, uint32_t key);
-extern void __cdecl ext_00640A80(void* node, uint8_t flag);
-extern void __cdecl ext_0067F040(void* node, void* vec4);
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern bool __thiscall ext_00582A70(void* self, float tol); // Matrix4x4::isIdentity
+extern void* __thiscall ext_005E0670(void* self, uint32_t val); // lookupStaticEntryByCode
+extern void* __thiscall ext_005EB5A0(void* self, void* arg0); // NMData::RelationshipData::vfunc_22
+extern void* __thiscall ext_00611270(void* self, void* other); // NMData::Constraint::vfunc_22
+extern void* __thiscall ext_00640110(void* self, uint32_t key); // findOrCreateChild_00640110
+extern void* __thiscall ext_006404E0(void* self, uint32_t key); // createChild_006404E0
+extern void __cdecl ext_00640A80(void* node, uint8_t flag); // ResetChildNameFromBool
+extern void __cdecl ext_0067F040(void* node, void* vec4); // setNamedVec3Children
 
 extern uint32_t mem_00A9F280;
 extern uint32_t mem_00A9F65C;
 extern const char* (__thiscall* mem_00924FF0)(void* str);
 extern uint32_t mem_00B40640;
-extern float mem_0094CE80;
+extern float mem_0094CE80; // 1e-06f
 extern uint32_t mem_00A9F24C;
 extern uint32_t mem_00A9F34C;
 extern uint32_t mem_00A9F3C8;
@@ -731,17 +732,17 @@ void* __thiscall fn_005EC0A0(void* self, void* arg0) {
 // [0x005F30E0] NMData::SkeletalJointData::vfunc_21 (590 bytes)
 namespace lift_005F30E0 {
 // Known callee 0x005F2970: NMData::NullRelationshipData::vfunc_21 (Deserializes NullRelationshipData properties, coordinates, and child relationship items from a data node.)
-extern void __thiscall ext_005F2970(void* self, void* arg0);
+extern void __thiscall ext_005F2970(void* self, void* arg0); // NMData::NullRelationshipData::vfunc_21
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern void* __thiscall ext_0063EFE0(void* self, const char* name);
+extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void __cdecl ext_004275E0(void* dst, void* obj);
-extern uint32_t __thiscall ext_005E0770(void* self, void* str_ptr);
-extern void __thiscall ext_00587920(void* self, void* child, uint32_t flag);
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
+extern uint32_t __thiscall ext_005E0770(void* self, void* str_ptr); // stringToCollisionMaskOrType
+extern void __thiscall ext_00587920(void* self, void* child, uint32_t flag); // Node::addChild
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x005B11E0: ReadFloatArrayElement (Returns float element `index` from the float array at this+0x10 (thiscall, ret 4).)
-extern float __thiscall ext_005B11E0(void* self, int32_t index);
+extern float __thiscall ext_005B11E0(void* self, int32_t index); // ReadFloatArrayElement
 
 extern uint32_t mem_00924FE8;
 extern const char* mem_00A9F65C;

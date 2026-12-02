@@ -4,8 +4,8 @@
 // [0x00645570] NullRelationship::vfunc_43 (49 bytes)
 namespace lift_00645570 {
 // Known callee 0x00647F00: sub_00647F00 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
-extern uint32_t ext_00647F00(void* self);
-extern void ext_0067E990(void* self, uint32_t arg);
+extern uint32_t ext_00647F00(void* self); // GetIndirectField_0x5c_0x00
+extern void ext_0067E990(void* self, uint32_t arg); // multiplyByInverse
 
 // @name NullRelationship::vfunc_43
 // @class NullRelationship
@@ -68,7 +68,7 @@ uint32_t fn_00645A80(void* self, void* obj, uint32_t arg2) {
 
 // [0x00645880] NullRelationship::vfunc_41 (179 bytes)
 namespace lift_00645880 {
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NullRelationship::vfunc_41
 // @class NullRelationship
@@ -119,7 +119,7 @@ void fn_00645880(void* self, const float* v) {
 
 // [0x00645940]
 namespace lift_00645940 {
-extern void (__cdecl *mem_00925134)(void);
+extern void (__cdecl *mem_00925134)(void); // "P{b"
 
 // @name NullRelationship::vfunc_42
 // @class NullRelationship
@@ -134,7 +134,7 @@ void __thiscall NullRelationship_vfunc_42(void* self, const float* v) {
         if (begin == 0 || (uint32_t)((int32_t)(end - begin) / 24) <= (uint32_t)i) {
             mem_00925134();
         }
-        *(double*)(*(uint32_t*)(base + 0x10) + 0x18 * i) = (double)v[i];
+        *reinterpret_cast<double*>(static_cast<uintptr_t>(*(uint32_t*)(base + 0x10)) + static_cast<uintptr_t>(0x18 * i)) = (double)v[i];
     }
 }
 } // namespace lift_00645940
@@ -148,8 +148,8 @@ namespace lift_00645AD0 {
 // @field NullRelationship +0x6c float[16] field_0x6c
 
 
-extern uint32_t ext_00647F00(void* self);
-extern void* __thiscall ext_004875A0(void* self, void* out_tmp, void* rhs);
+extern uint32_t ext_00647F00(void* self); // GetIndirectField_0x5c_0x00
+extern void* __thiscall ext_004875A0(void* self, void* out_tmp, void* rhs); // Matrix4x4::multiply
 
 void __thiscall fn_00645AD0(void* self, float* out_matrix) {
     uint8_t* base = static_cast<uint8_t*>(self);

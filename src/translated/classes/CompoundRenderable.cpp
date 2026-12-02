@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CompoundRenderable.cpp
 #include "lift_compat.h"
+#include "CompoundRenderable.h"
 #include <cstdint>
 
 // [0x00537CA0]
@@ -12,7 +13,7 @@ namespace lift_00537CA0 {
 
 extern void CompoundRenderable_vfunc_2(void* self) {
     // mov ecx, [esi+0x14]; if (ecx) ecx->vtbl[2]();
-    void* obj14 = lift_field<void*>(self, 0x14);
+    void* obj14 = lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_ownedObject);
     if (obj14 != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj14);
         using Fn = void (*)(void*);
@@ -20,10 +21,10 @@ extern void CompoundRenderable_vfunc_2(void* self) {
     }
 
     // eax = [esi+0x18]; edx = eax->vtbl[2]; ecx = esi+0x18; jmp edx
-    void* obj18 = lift_field<void*>(self, 0x18);
+    void* obj18 = lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_here);
     void** vtbl18 = *reinterpret_cast<void***>(obj18);
     using Fn = void (*)(void*);
-    reinterpret_cast<Fn>(vtbl18[2])(&lift_field<void*>(self, 0x18));
+    reinterpret_cast<Fn>(vtbl18[2])(&lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_here));
 }
 } // namespace lift_00537CA0
 
@@ -38,13 +39,13 @@ void fn_00537D60(void* self) {
     // Slot 24 (byte offset 0x60) of the vtable.
     using VFunc = void (*)(void*);
 
-    void* first = lift_field<void*>(self, 0x14);
+    void* first = lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_ownedObject);
     if (first != nullptr) {
         void** vt = *reinterpret_cast<void***>(first);
         reinterpret_cast<VFunc>(vt[24])(first);
     }
 
-    void* second = lift_field<void*>(self, 0x18);
+    void* second = lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_here);
     void** vt2 = *reinterpret_cast<void***>(second);
     // The callee receives the address of the field itself (lea ecx, [esi+0x18]),
     // while the vtable is taken from the object stored at +0x18.
@@ -73,7 +74,7 @@ inline void call_vslot22(void* obj, uint32_t arg) {
 
 void CompoundRenderable_vfunc_22(void* self, uint32_t arg) {
     // Child object pointer at +0x14: notify only if present.
-    void* child = lift_field<void*>(self, 0x14);
+    void* child = lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_ownedObject);
     if (child != nullptr) {
         call_vslot22(child, arg);
     }
@@ -92,7 +93,7 @@ namespace lift_00537C70 {
 // @field CompoundRenderable +0x18 void* field_0x18
 void fn_00537C70(void* self, void* arg) {
     // mov ecx, [esi+0x14]; if (ecx) ecx->vtbl[1](arg);
-    void* obj14 = lift_field<void*>(self, 0x14);
+    void* obj14 = lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_ownedObject);
     if (obj14 != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj14);
         using Fn = void (*)(void* self_, void* arg_);
@@ -100,10 +101,10 @@ void fn_00537C70(void* self, void* arg) {
     }
 
     // eax = [esi+0x18]; edx = eax->vtbl[1]; ecx = esi+0x18; push arg; call edx
-    void* obj18 = lift_field<void*>(self, 0x18);
+    void* obj18 = lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_here);
     void** vtbl18 = *reinterpret_cast<void***>(obj18);
     using Fn = void (*)(void* self_, void* arg_);
-    reinterpret_cast<Fn>(vtbl18[1])(&lift_field<void*>(self, 0x18), arg);
+    reinterpret_cast<Fn>(vtbl18[1])(&lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_here), arg);
 }
 } // namespace lift_00537C70
 
@@ -173,7 +174,7 @@ extern int32_t ext_vcall_0x44(void* thisp);
 // @field CompoundRenderable +0x18 void* field_0x18
 
 int32_t fn_00537BB0(void* self) {
-    void* obj = lift_field<void*>(self, 0x14);
+    void* obj = lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_ownedObject);
     void* thisp = reinterpret_cast<uint8_t*>(self) + 0x18;
 
     if (obj != nullptr && ext_vcall_0x3C(obj) != 0) {
@@ -200,7 +201,7 @@ static void call_vslot12(void* obj, uint32_t a1, uint32_t a2, uint32_t a3) {
 
 void fn_00537CC0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     // Optional child object pointer at +0x14.
-    void* child = lift_field<void*>(self, 0x14);
+    void* child = lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_ownedObject);
     if (child != nullptr) {
         call_vslot12(child, a1, a2, a3);
     }
@@ -237,17 +238,17 @@ static uint8_t callVirtual23(void* obj, TagValue arg) {
 uint8_t fn_00537D80(void* self, uint32_t /*arg0 unused*/, uint32_t arg1) {
     TagValue tv{ mem_0093A444, arg1 };
 
-    void* childPtr = lift_field<void*>(self, 0x14);
+    void* childPtr = lift_field<void*>(self, lifted_layout::CompoundRenderable_Fields::kOffset_ownedObject);
     if (childPtr != nullptr && callVirtual23(childPtr, tv) != 0) {
-        lift_field<uint8_t>(self, 0x04) = 1;
+        lift_field<uint8_t>(self, lifted_layout::CompoundRenderable_Fields::kOffset_child) = 1;
     }
 
     // +0x18 is an embedded sub-object: its address is `this + 0x18` and no null check is done.
     void* embeddedObj = static_cast<uint8_t*>(self) + 0x18;
     if (callVirtual23(embeddedObj, tv) != 0) {
-        lift_field<uint8_t>(self, 0x04) = 1;
+        lift_field<uint8_t>(self, lifted_layout::CompoundRenderable_Fields::kOffset_child) = 1;
     }
 
-    return lift_field<uint8_t>(self, 0x04);
+    return lift_field<uint8_t>(self, lifted_layout::CompoundRenderable_Fields::kOffset_child);
 }
 } // namespace lift_00537D80

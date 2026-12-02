@@ -5,10 +5,10 @@
 namespace lift_00443390 {
 // Known callee 0x0043C900: sub_0043C900 (21 bytes). Caller pushes one argument (3) and
 // performs no cleanup afterwards, so the callee is assumed to pop it.
-extern void ext_0043C900(DWORD arg0);
+extern void ext_0043C900(DWORD arg0); // SetCursorFromTable
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372).
 // Called with one stack argument: the HWND returned by SetCapture.
-extern void ext_006A5E00(DWORD arg0);
+extern void ext_006A5E00(DWORD arg0); // thunk_MFC80_ord_2372
 // IAT slot for USER32!SetCapture.
 extern int mem_009256D8;
 
@@ -41,7 +41,7 @@ void fn_00443390(void* self) {
 
 // [0x004433D0]
 namespace lift_004433D0 {
-extern void __thiscall ext_0043DD60(void* self, double start, double end);
+extern void __thiscall ext_0043DD60(void* self, double start, double end); // clampAndDispatchFloatPair
 extern uint32_t mem_00925688;
 
 // @name MultiTrackView::MultiTrackViewStates::ZoomState::vfunc_12

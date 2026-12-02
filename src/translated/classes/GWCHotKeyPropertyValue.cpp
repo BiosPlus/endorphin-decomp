@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/GWCHotKeyPropertyValue.cpp
 #include "lift_compat.h"
+#include "GWCHotKeyPropertyValue.h"
 
 // [0x006B3DC0]
 namespace lift_006B3DC0 {
@@ -19,13 +20,13 @@ extern void* (__thiscall* mem_00924B80)(void* self, const void* src);
 extern void* (__thiscall* mem_00924518)(void* self, const char* psz);
 extern void* (__thiscall* mem_009242F8)(void* self, const char* psz);
 
-extern const char mem_00991A04[];
-extern const char mem_00938D40[];
+extern const char mem_00991A04[]; // " + "
+extern const char mem_00938D40[]; // "None"
 
 void* __thiscall sub_006B3DC0(void* self, void* out) {
     mem_009242FC(out);
 
-    uint16_t* hotKey = lift_field<uint16_t*>(self, 0x40);
+    uint16_t* hotKey = lift_field<uint16_t*>(self, lifted_layout::GWCHotKeyPropertyValue_Fields::kOffset_m_pHotKey);
     uint32_t vk = hotKey[0];
     if (vk == 0) {
         mem_009242F8(out, mem_00938D40);

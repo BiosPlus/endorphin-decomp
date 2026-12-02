@@ -47,7 +47,7 @@ namespace lift_005EB5A0 {
     extern void* mem_00924FE8;
     extern void* mem_00924FF0;
     extern void* mem_00924FF4;
-    extern void* mem_00925134;
+    extern void* mem_00925134; // "P{b"
 
 void* __thiscall fn_005EB5A0(void* self, void* arg0) {
     (void)mem_00924FD8;

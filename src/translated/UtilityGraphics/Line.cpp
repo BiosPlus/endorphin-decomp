@@ -10,7 +10,7 @@ namespace lift_00538E40 {
 
 
 extern void (__stdcall* mem_00925490)(uint32_t mode);
-extern void (__stdcall* mem_0092548C)(float x, float y, float z);
+extern void (__stdcall* mem_0092548C)(float x, float y, float z); // 9.042192e-39f
 extern void (__stdcall* mem_00925488)();
 
 void __thiscall fn_00538E40(void* this_ptr, uint32_t /*unused*/) {

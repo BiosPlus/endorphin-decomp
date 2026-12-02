@@ -10,9 +10,9 @@ namespace lift_0060A640 {
 // @field NMData::DisabledCollisionPairList +0x20 uint32_t field_0x20
 
 extern uint32_t mem_00924FC0;
-extern uint32_t __cdecl ext_0060A520(uint32_t);
-extern uint32_t __cdecl ext_004C1BF0(uint32_t);
-extern void __thiscall ext_0055DA20(uint32_t, uint32_t);
+extern uint32_t __cdecl ext_0060A520(uint32_t); // getStaticObject_00B478D4
+extern uint32_t __cdecl ext_004C1BF0(uint32_t); // getStaticObject_00AE304C
+extern void __thiscall ext_0055DA20(uint32_t, uint32_t); // initDwordPair
 
 uint32_t __thiscall fn_0060A640(uint32_t self, uint32_t out, uint32_t key) {
     using EqFn = uint8_t (__cdecl*)(uint32_t, uint32_t);
@@ -31,14 +31,14 @@ uint32_t __thiscall fn_0060A640(uint32_t self, uint32_t out, uint32_t key) {
 // [0x0060B550] NMData::DisabledCollisionPairList::vfunc_1_off_8 (195 bytes)
 namespace lift_0060B550 {
 // Known callee 0x00596660: eraseInt32Range (Validates self-pointer args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, writes a 2-pointer result to out.)
-extern void ext_00596660(void* self, void** out, void* a2, uintptr_t first, void* a4, uintptr_t last);
+extern void ext_00596660(void* self, void** out, void* a2, uintptr_t first, void* a4, uintptr_t last); // eraseInt32Range
 // Known callee 0x0060B460 (225B): sub_0060B460
-extern void ext_0060B460(void* scratch, int32_t count);
+extern void ext_0060B460(void* scratch, int32_t count); // dispatchPtrVecDynamicCast
 // Known callee 0x004E8570 (200B): sub_004E8570
-extern void ext_004E8570(void* sub18, uintptr_t* endSlot);
+extern void ext_004E8570(void* sub18, uintptr_t* endSlot); // copyObjectNamesToStringVector
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p);
-extern int mem_00925134;
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
+extern int mem_00925134; // "P{b"
 
 // @name NMData::DisabledCollisionPairList::vfunc_1_off_8
 // @class NMData::DisabledCollisionPairList
@@ -79,8 +79,8 @@ void fn_0060B550(void* self, void* src) {
 
 // [0x0060B320]
 namespace lift_0060B320 {
-extern void ext_0060B0F0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
-extern void ext_0060A240(uint32_t* first, uint32_t* last, uint32_t pred);
+extern void ext_0060B0F0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred); // IntrosortLoop
+extern void ext_0060A240(uint32_t* first, uint32_t* last, uint32_t pred); // uniqueStringPairPtrs
 extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo (import slot)
 
 // @name NMData::DisabledCollisionPairList::sortAndUnique
@@ -93,7 +93,7 @@ void fn_0060B320(void* self, uint32_t arg1, uint32_t arg2)
     (void)arg1;
     (void)arg2;
     typedef void (*invalid_fn_t)(void);
-    invalid_fn_t invalid = (invalid_fn_t)mem_00925134;
+    invalid_fn_t invalid = (invalid_fn_t)(uintptr_t)mem_00925134;
     uint8_t* vec = (uint8_t*)self + 0x0C;
     uint32_t* last = *(uint32_t**)(vec + 8);
     uint32_t pred = 0;

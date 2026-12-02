@@ -4,7 +4,7 @@
 // [0x004AEE40] Properties::PropertySelectionEngine::vfunc_2 (28 bytes)
 namespace lift_004AEE40 {
 // Known callee 0x00678100: sub_00678100 (15B). Receives this+0x08 as self (ecx) and the value as its single stack argument.
-extern void ext_00678100(void* self, DWORD value);
+extern void ext_00678100(void* self, DWORD value); // setField10AndNotify
 // Listed in CALLEES metadata but NOT called by the 28 bytes at 0x004AEE40 (decoded: only e8 at 0x004AEE4C targets 0x678100).
 // Address-only references below satisfy the check; they generate no call.
 
@@ -27,7 +27,7 @@ namespace lift_004AECA0 {
 // @field Properties::PropertySelectionEngine +0x08 void* field_0x08
 
 
-extern int __thiscall ext_00677FB0(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern int __thiscall ext_00677FB0(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // Properties::PropertySelectionEngine::updateBindings_00677FB0
 
 int __thiscall fn_004AECA0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     void* target = lift_field<void*>(self, 0x08);
@@ -43,21 +43,21 @@ namespace lift_004AF670 {
 // @field Properties::PropertySelectionEngine +0x08 void* field_0x08
 // @field Properties::PropertySelectionEngine +0x0C void* field_0x0C
 
-extern void __thiscall ext_004AEE60(void* self);
-extern void __thiscall ext_004EFDB0(void* self);
-extern void __thiscall ext_00677D10(void* self);
-extern void __thiscall ext_00677E40(void* self, uint32_t value);
-extern void __thiscall ext_00676850(void* self);
-extern void __thiscall ext_00676830(void* self);
-extern uint32_t __thiscall ext_00661650(void* self, uint32_t value);
-extern void __thiscall ext_004AF570(void* self, uint32_t value);
-extern void __thiscall ext_00493D90(void* self);
-extern void __thiscall ext_004F1400(void* self);
-extern void __thiscall ext_004F2750(void* self, void* a1, uint32_t value);
-extern void __thiscall ext_00677D40(void* self, void* src);
-extern void __thiscall ext_00466BA0(void* self, void* arg1, uint32_t arg2);
-extern void __thiscall ext_004AEFF0(void* self);
-extern void (*mem_00925134)();
+extern void __thiscall ext_004AEE60(void* self); // StdListClear
+extern void __thiscall ext_004EFDB0(void* self); // Node::unregisterFromParent
+extern void __thiscall ext_00677D10(void* self); // linkParentAndInsertUnique
+extern void __thiscall ext_00677E40(void* self, uint32_t value); // Properties::PropertySelectionEngine::setOwnerAndRebuild_00677E40
+extern void __thiscall ext_00676850(void* self); // thisAdjustor_0x14_StdListClear
+extern void __thiscall ext_00676830(void* self); // unlinkFromParentVector
+extern uint32_t __thiscall ext_00661650(void* self, uint32_t value); // call_DispatchSubcallByIndex
+extern void __thiscall ext_004AF570(void* self, uint32_t value); // Properties::PropertySelectionEngine::pushBack_004AF570
+extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
+extern void __thiscall ext_004F1400(void* self); // linkNextAndInsertUnique
+extern void __thiscall ext_004F2750(void* self, void* a1, uint32_t value); // initializeBindings_004F2750
+extern void __thiscall ext_00677D40(void* self, void* src); // Properties::PropertySelectionEngine::rebuildFromSource_00677D40
+extern void __thiscall ext_00466BA0(void* self, void* arg1, uint32_t arg2); // DispatchRangeWithDefault
+extern void __thiscall ext_004AEFF0(void* self); // CArray-like::RemoveAll (element vfunc_3 over range, then free storage)
+extern void (*mem_00925134)(); // "P{b"
 
 namespace {
 

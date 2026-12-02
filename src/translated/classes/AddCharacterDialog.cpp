@@ -5,13 +5,13 @@
 // [0x0040E7E0] AddCharacterDialog::vfunc_89 (30 bytes)
 namespace lift_0040E7E0 {
 // Known callee 0x0040DA90: ListBox::addDefaultItems (Adds two default string items to the ListBox control.)
-extern void ext_0040DA90(void* self);
+extern void ext_0040DA90(void* self); // ListBox::addDefaultItems
 // Known callee 0x0040E780: sub_0040E780 (Auto-lifted identical-shape clone of 0x0040DA90 (ListBox::addDefaultItems).)
-extern void ext_0040E780(void* self);
+extern void ext_0040E780(void* self); // ListBox::addDefaultItems
 // Known callee 0x0040E7C0: sub_0040E7C0 (Auto-lifted identical-shape clone of 0x0040DA90 (ListBox::addDefaultItems).)
-extern void ext_0040E7C0(void* self);
+extern void ext_0040E7C0(void* self); // ListBox::addDefaultItems
 // Known callee 0x0040C330: Unknown::UpdateSelectionMarker_0040C330 (Sends message 0x18B to the control handle at +0xA4 and then message 0x186 with wParam 1 (count >= 2) or -1 (otherwise).)
-extern void ext_0040C330(void* self);
+extern void ext_0040C330(void* self); // UpdateSelectionMarker_0040C330
 
 // @name AddCharacterDialog::vfunc_89
 // @class AddCharacterDialog
@@ -27,13 +27,13 @@ void fn_0040E7E0(void* self) {
 // [0x0040DFE0] AddCharacterDialog::vfunc_84 (49 bytes)
 namespace lift_0040DFE0 {
 // Known callee 0x0040AE10: sub_0040AE10 (This-adjustor thunk: adjusts `this` by +0x84 and tail-calls thunk_MFC80_ord_5833.)
-extern void __fastcall ext_0040AE10(void* self);
+extern void __fastcall ext_0040AE10(void* self); // thisAdjustor_0x84_thunk_MFC80_ord_5833
 // Known callee 0x0040B710: InitSubobjectDefaults (Calls a function pointer stored in the object at +0x340 (with arg 0) and then runs four helpers on the +0x340 subobject with constant arguments.)
-extern void __fastcall ext_0040B710(void* self);
+extern void __fastcall ext_0040B710(void* self); // InitSubobjectDefaults
 // Known callee 0x0040DA50: CharacterDialog::vfunc_84 (Runs the dialog's MFC thunk, notify/clear helper, and two virtual hooks (slots 89 and 91), then returns 0.)
-extern int __fastcall ext_0040DA50(void* self);
+extern int __fastcall ext_0040DA50(void* self); // CharacterDialog::vfunc_84
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
-extern void __thiscall ext_006A5F50(void* self, const char* arg);
+extern void __thiscall ext_006A5F50(void* self, const char* arg); // thunk_MFC80_ord_6067
 // IAT slot 0x00924FF0: MSVCP80 std::string::c_str (thiscall, this in ecx).
 extern uintptr_t mem_00924FF0;
 // Global std::string object at 0x00AC88D8 (passed as `this` to c_str).
@@ -63,13 +63,13 @@ namespace lift_0040CC60 {
 
 
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk to MFC80!ord_2372; stdcall-style, one arg, returns CWnd*).
-extern intptr_t ext_006A5E00(void* hwnd);
+extern intptr_t ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
 
 // Known callee 0x0040C380: list box selection validator (thiscall, returns bool in al).
-extern uint8_t ext_0040C380(void* self);
+extern uint8_t ext_0040C380(void* self); // ListBoxSelectionCheck_0040C380
 
 // Known callee 0x006A5F7A: thunk_MFC80_ord_5203 (thiscall, one stack arg, callee-cleaned, returns intptr_t).
-extern intptr_t ext_006A5F7A(void* self, void* msg);
+extern intptr_t ext_006A5F7A(void* self, void* msg); // thunk_MFC80_ord_5203
 
 // Win32 GetFocus is reached through its IAT slot at 0x00925654.
 static inline intptr_t get_focus_iat() {
@@ -109,10 +109,10 @@ namespace lift_0040D070 {
 // @summary Validates the base dialog and two string fields, then enables or disables the control at +0x340.
 // @field AddCharacterDialog +0x340 uint8_t field_0x340[1] (embedded CWnd control passed as this to ext_006A5FDA)
 
-extern void __thiscall ext_0040CAA0(void* self);
-extern void* __thiscall ext_0040C7F0(void* self, void* out, int index);
-extern bool __thiscall ext_0040C380(void* self);
-extern void __thiscall ext_006A5FDA(void* self, uint32_t enable);
+extern void __thiscall ext_0040CAA0(void* self); // CharacterDialog::vfunc_90
+extern void* __thiscall ext_0040C7F0(void* self, void* out, int index); // getSelectedListItemName
+extern bool __thiscall ext_0040C380(void* self); // ListBoxSelectionCheck_0040C380
+extern void __thiscall ext_006A5FDA(void* self, uint32_t enable); // thunk_MFC80_ord_2164
 
 extern int mem_00924FC8;          // MSVCP80!operator!=(const std::string&, const char*)
 extern const char mem_00928B5D[]; // empty/default string literal
@@ -149,13 +149,13 @@ namespace lift_0040EF10 {
 // @class AddCharacterDialog
 // @summary Initializes the MFC app object, runs the conditional selection-update helpers, refreshes the dialog state, then enters the application message loop.
 
-extern void* __fastcall ext_006A5EDE(void* self);
-extern void __fastcall ext_006A60D6(void* self);
-extern uint8_t __fastcall ext_0040CEF0(void* self);
-extern void __fastcall ext_0040ED60(void* self, int32_t arg1);
-extern uint8_t __fastcall ext_0040CF60(void* self);
-extern void __fastcall ext_0040E2F0(void* self);
-extern void __fastcall ext_0040BF20(void* self);
+extern void* __fastcall ext_006A5EDE(void* self); // thunk_MFC80_ord_1084
+extern void __fastcall ext_006A60D6(void* self); // thunk_MFC80_ord_1308
+extern uint8_t __fastcall ext_0040CEF0(void* self); // hasSelectedListItemName
+extern void __fastcall ext_0040ED60(void* self, int32_t arg1); // CharacterDialog::applySelectedListItemName
+extern uint8_t __fastcall ext_0040CF60(void* self); // AddCharacterDialog::isSelectionValid
+extern void __fastcall ext_0040E2F0(void* self); // CharacterDialog::vfunc_86
+extern void __fastcall ext_0040BF20(void* self); // RunAppWithExceptionHandler
 
 extern void __fastcall fn_0040EF10(void* self) {
     void* app = ext_006A5EDE(self);

@@ -119,10 +119,10 @@ extern uint32_t mem_00925630;
 extern uint32_t mem_00925634;
 extern uint32_t mem_00925638;
 extern uint32_t mem_00925688;
-extern uint32_t mem_0092BD7C;
-extern char mem_0092BF14;
-extern char mem_00937960;
-extern char mem_00937974;
+extern uint32_t mem_0092BD7C; // "Taj"
+extern char mem_0092BF14; // "Zoom To Fit"
+extern char mem_00937960; // "Reset Loop Range"
+extern char mem_00937974; // "Reset Save Range"
 
 uint32_t __thiscall ext_0043C930(void* self, void* menu, void* pt);
 void* __cdecl ext_00468180(void);
@@ -148,15 +148,15 @@ void __thiscall fn_00459560(void* self, uint32_t arg0, uint32_t arg1, uint32_t a
 
     void* parent = lift_field<void*>(self, 0x30);
     void* hwnd = lift_field<void*>(parent, 0x20);
-    ((int32_t(__stdcall*)(void*, void*))mem_00925630)(hwnd, pt);
+    ((int32_t(__stdcall*)(void*, void*))(uintptr_t)mem_00925630)(hwnd, pt);
 
     uint32_t menu[2] = {(uint32_t)(uintptr_t)&mem_0092BD7C, 0};
-    void* hMenu = ((void*(__stdcall*)(void))mem_00925638)();
+    void* hMenu = ((void*(__stdcall*)(void))(uintptr_t)mem_00925638)();
     ext_006A616C(menu, hMenu);
 
     void* timeline = ext_00468180();
     typedef int32_t(__stdcall* AppendMenuAFn)(uint32_t, uint32_t, uint32_t, const char*);
-    AppendMenuAFn appendMenu = (AppendMenuAFn)mem_00925634;
+    AppendMenuAFn appendMenu = (AppendMenuAFn)(uintptr_t)mem_00925634;
 
     appendMenu(menu[1], 0, 0x65, &mem_0092BF14);
     if (ext_00468770(timeline) != 0) {
@@ -194,7 +194,7 @@ void __thiscall fn_00459560(void* self, uint32_t arg0, uint32_t arg1, uint32_t a
 
         void* p = lift_field<void*>(self, 0x30);
         void* h = lift_field<void*>(p, 0x20);
-        ((int32_t(__stdcall*)(void*, void*, int32_t))mem_00925688)(h, nullptr, 1);
+        ((int32_t(__stdcall*)(void*, void*, int32_t))(uintptr_t)mem_00925688)(h, nullptr, 1);
     }
 
     menu[0] = (uint32_t)(uintptr_t)&mem_0092BD7C;
@@ -341,7 +341,7 @@ void __thiscall ext_00468890(void* self, int32_t arg);
 void __thiscall ext_00468920(void* self, int32_t arg);
 void __thiscall ext_00413480(void* self);
 void __thiscall ext_00482080(void* self, uint32_t arg1, void* arg2);
-extern void (__cdecl *mem_00925134)(void);
+extern void (__cdecl *mem_00925134)(void); // "P{b"
 
 // @name MultiTrackView::TimeRuler::vfunc_8
 // @class MultiTrackView::TimeRuler

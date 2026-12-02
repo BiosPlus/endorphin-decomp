@@ -3,15 +3,15 @@
 
 // [0x006B1C50] GWCPropertyHotKeyFeel::vfunc_5 (521 bytes)
 namespace lift_006B1C50 {
-extern void* ext_006A5C62(size_t size);
-extern void* ext_006B4C30(void* self);
-extern void* ext_006A7BF0(void* self);
-extern void* ext_006B4440(DWORD arg);
-extern DWORD* ext_006B4430(void* self);
-extern void* ext_006A6004(HDC hdc);
-extern void ext_006A5E5A(void* self, int32_t x, int32_t y, int32_t w, int32_t h, int32_t repaint);
-extern void ext_006B4C20(void* self, DWORD arg);
-extern DWORD ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern void* ext_006B4C30(void* self); // GWCPropertyHotKeyFeel::call_thunk_MFC80_ord_572
+extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
+extern void* ext_006B4440(DWORD arg); // getIntField44
+extern DWORD* ext_006B4430(void* self); // getIntField40
+extern void* ext_006A6004(HDC hdc); // thunk_MFC80_ord_2367
+extern void ext_006A5E5A(void* self, int32_t x, int32_t y, int32_t w, int32_t h, int32_t repaint); // thunk_MFC80_ord_4125
+extern void ext_006B4C20(void* self, DWORD arg); // setFieldAt0x54
+extern DWORD ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // GWCPropertyFeel::vfunc_5
 
 extern DWORD mem_00B5D20C;
 extern void* mem_00925694; // USER32!SendMessageA

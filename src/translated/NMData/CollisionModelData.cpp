@@ -1,14 +1,15 @@
 // Translated C++20 unit: src/translated/NMData/CollisionModelData.cpp
 #include "lift_compat.h"
+#include "NMData_CollisionModelData.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
 #include <string>
 
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_005CC390(void* self, void* owner);
-extern "C" const float* __thiscall ext_005B11F0(void* self);
-extern "C" void ext_005C3660(void* self);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_005CC390(void* self, void* owner); // SubObject::construct
+extern "C" const float* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
+extern "C" void ext_005C3660(void* self); // NMData::CollisionModelDataBase::vfunc_33
 
 // [0x005C2FB0]
 // @name NMData::CollisionModelData::vfunc_1_off_158
@@ -29,7 +30,7 @@ void __thiscall fn_005C2FB0(void* self, const float* vec3) {
 // @summary Queries OglRenderer::vfunc_118 on field_0x150 and writes vec3 with w=0.0f to output
 // @field NMData::CollisionModelData +0x150 void* field_0x150
 
-extern "C" const float* __thiscall ext_005B11F0(void* self);
+extern "C" const float* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 void __thiscall fn_005C3840(void* self, float* out_vec4) {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x150);
@@ -95,7 +96,7 @@ extern "C" void __thiscall fn_005C3AB0(void* self, const float* scale) {
         return;
     }
 
-    void* sub = lift_field<void*>(self, 0x0c);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_base3);
     void** subVt = *reinterpret_cast<void***>(sub);
 
     float t[3] = {0.0f, 0.0f, 0.0f};
@@ -144,7 +145,7 @@ void fn_005C3B40(void* self, const float* scale) {
     }
 
     // Sub-object at +0x0C: vtable slot 6 fills the vector, slot 5 consumes it.
-    void* sub = lift_field<void*>(self, 0x0C);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_base3);
     void* const* sub_vt = *reinterpret_cast<void* const* const*>(sub);
 
     Vec3 v{0.0f, 0.0f, 0.0f};
@@ -196,8 +197,8 @@ extern int32_t __thiscall fn_005C2F70(void* self) {
 
 // [0x005C37A0] NMData::CollisionModelData::vfunc_4_off_C (60 bytes)
 namespace lift_005C37A0 {
-extern void __thiscall ext_005B1AB0(void* self, const void* arg);
-extern const float* __thiscall ext_005B11F0(void* self);
+extern void __thiscall ext_005B1AB0(void* self, const void* arg); // scaleByAbsComponents_005B1AB0
+extern const float* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 // @name NMData::CollisionModelData::vfunc_4_off_C
 // @class NMData::CollisionModelData
@@ -234,7 +235,7 @@ namespace lift_005C38B0 {
 // @summary Copies a 64-byte transform matrix from TransformInterface vfunc[5] into the buffer returned by ext_00648480 if field_0x18 is non-null.
 // @field NMData::CollisionModelData +0x16C void* field_0x16c
 
-extern void* __thiscall ext_00648480(void* self);
+extern void* __thiscall ext_00648480(void* self); // GetIndirectField_0x5c_0x00
 
 void __thiscall fn_005C38B0(void* self, uint32_t arg1) {
     auto* base = static_cast<uint8_t*>(self);
@@ -274,7 +275,7 @@ void* __stdcall fn_005C3180(void* self) {
 
 // [0x005C37E0]
 namespace lift_005C37E0 {
-extern void __fastcall ext_005B1B60(void* self, void* edx, const void* src);
+extern void __fastcall ext_005B1B60(void* self, void* edx, const void* src); // copyVec4AndSetFlag04
 
 
 // @name NMData::CollisionModelData::vfunc_5_off_C
@@ -344,12 +345,12 @@ void fn_005C4020(void* self) {
 // [0x005CCCF0] NMData::CollisionModelData::vfunc_15 (147 bytes)
 namespace lift_005CCCF0 {
 // Callees (stack args pushed as: first arg = selector value, second = self/ECX).
-extern uint32_t ext_005CC750(uint32_t value, uintptr_t self);
-extern uint32_t ext_005CC770(uint32_t value, uintptr_t self);
-extern uint32_t ext_005CC790(uint32_t value, uintptr_t self);
-extern uint32_t ext_005CC7B0(uint32_t value, uintptr_t self);
+extern uint32_t ext_005CC750(uint32_t value, uintptr_t self); // NMData::CollisionModelData::StoreValueAndSingleton
+extern uint32_t ext_005CC770(uint32_t value, uintptr_t self); // NMData::CollisionModelData::StoreValueAndSingleton
+extern uint32_t ext_005CC790(uint32_t value, uintptr_t self); // NMData::CollisionModelData::StoreValueAndSingleton
+extern uint32_t ext_005CC7B0(uint32_t value, uintptr_t self); // NMData::CollisionModelData::StoreValueAndSingleton
 // Base-class vfunc_15: thiscall (self in ECX), two stack args.
-extern uint32_t ext_005C3010(void* self, uint32_t a, uint32_t b);
+extern uint32_t ext_005C3010(void* self, uint32_t a, uint32_t b); // NMData::CollisionModelDataBase::vfunc_15
 
 // @name NMData::CollisionModelData::vfunc_15
 // @class NMData::CollisionModelData
@@ -380,7 +381,7 @@ extern uint32_t fn_005CCCF0(void* self, uint32_t unused, uint32_t value) {
 
 // [0x005C31D0] NMData::CollisionModelData::vfunc_13_off_C (145 bytes)
 namespace lift_005C31D0 {
-extern void ext_005BF400();
+extern void ext_005BF400(); // Registrar::attach
 extern int mem_00924FDC;
 extern int mem_00924FF4;
 
@@ -442,7 +443,7 @@ extern void ext_00481BD0(void* self, uint32_t value);        // ZeroMatchingDwor
 extern void ext_005BF460(void* self, const void* arg);       // sub_005BF460
 extern void ext_006A5C5C(uint32_t code);                     // thunk_MFC80_ord_764
 // Import slot 0x00925134: MSVCR80!_invalid_parameter_noinfo (called on failed range checks).
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name NMData::CollisionModelData::vfunc_12_off_C
 // @class NMData::CollisionModelData
@@ -453,7 +454,7 @@ extern void (*mem_00925134)(void);
 bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
     // Optional query: if this->+0x158 -> +0x20C -> +0x18C is set, call its vtable slot 0x48
     // (slot index 18); bail out with false if it reports failure.
-    void* obj = lift_field<void*>(self, 0x158);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_sub3);
     if (obj != nullptr) {
         void* sub = lift_field<void*>(obj, 0x20C);
         void* q = lift_field<void*>(sub, 0x18C);
@@ -470,7 +471,7 @@ bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
     uint8_t* self_m12 = static_cast<uint8_t*>(self) - 0x0C;
     ext_00481BD0(self_m12, value);
 
-    if (lift_field<void*>(self, 0x158) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_sub3) == nullptr) {
         return false;
     }
 
@@ -508,7 +509,7 @@ bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
     auto notify = reinterpret_cast<void (*)(void*, uint32_t*)>(vt2[0x44 / 4]);
     notify(arg1, &ret_code);
 
-    obj = lift_field<void*>(self, 0x158);
+    obj = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_sub3);
     ext_005BF460(obj, self_m12);
 
     if (ret_code != 0) {
@@ -520,21 +521,21 @@ bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
 
 // [0x005CC490] NMData::CollisionModelData::vfunc_16_off_C (134 bytes)
 namespace lift_005CC490 {
-extern void* ext_006A5C62(size_t size);
-extern void* ext_005CC390(void* self, void* owner);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern void* ext_005CC390(void* self, void* owner); // SubObject::construct
 
 // @name NMData::CollisionModelData::vfunc_16_off_C
 // @class NMData::CollisionModelData
 // @summary Auto-lifted identical-shape clone of 0x005CC6C0 (NMData::FluidObjectData::vfunc_16_off_C).
 // @field NMData::CollisionModelData +0x158 void* field_0x158
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762, operator new(size)).
-extern void* __cdecl ext_006A5C62(size_t size);
+extern void* __cdecl ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Callee 0x005CC5C0 (sub_005CC5C0, 131B): thiscall on the freshly allocated object, one stack arg (base-adjusted this).
-extern void* __thiscall ext_005CC390(void* self, void* base);
+extern void* __thiscall ext_005CC390(void* self, void* base); // SubObject::construct
 // Callee 0x005BF510 (sub_005BF510, 93B): thiscall on arg1, one stack arg (constructed object).
-extern void __thiscall ext_005BF400(void* self, void* obj);
+extern void __thiscall ext_005BF400(void* self, void* obj); // Registrar::attach
 // Callee 0x005BF570 (sub_005BF570, 59B): thiscall on this->field_0x158, one stack arg (base-adjusted this).
-extern void __thiscall ext_005BF460(void* self, void* base);
+extern void __thiscall ext_005BF460(void* self, void* base); // Owner::removeObjectByName
 
 // @field NMData::FluidObjectData +0x158 void* field_0x158
 void* __thiscall fn_005CC490(void* self, void* arg1) {
@@ -545,7 +546,7 @@ void* __thiscall fn_005CC490(void* self, void* arg1) {
         result = ext_005CC390(obj, base);
     }
     ext_005BF400(arg1, result);
-    ext_005BF460(lift_field<void*>(self, 0x158), base);
+    ext_005BF460(lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_sub3), base);
     return result;
 }
 } // namespace lift_005CC490
@@ -553,16 +554,16 @@ void* __thiscall fn_005CC490(void* self, void* arg1) {
 // [0x005C87C0] NMData::CollisionModelData::vfunc_63 (160 bytes)
 namespace lift_005C87C0 {
 // Allocator thunk 0x006A5C62 -> MFC80!ord_762 (cdecl, takes byte count, returns new block).
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x006486B0 (sub_006486B0): thiscall, this passed in ecx, returns result in eax.
-extern void* ext_006486B0(void* self);
+extern void* ext_006486B0(void* self); // NMData::CollisionModelData::initFloatsAndReplaceObject_006486B0
 // Known callee 0x00648790: Unknown::ReleaseOwnedPointers (thiscall, this passed in ecx).
-extern void ext_00648790(void* self);
+extern void ext_00648790(void* self); // ReleaseOwnedPointers
 // Free thunk 0x006A5C5C -> MFC80!ord_764 (cdecl, takes the block to release).
-extern void ext_006A5C5C(void* ptr);
+extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // Known callee 0x00648530 (sub_00648530): thiscall, this = ecx (the new object);
 // stack args are (self, a1, a2, a3).
-extern void ext_00648530(void* thisObj, void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_00648530(void* thisObj, void* self, uint32_t a1, uint32_t a2, uint32_t a3); // CollisionModel::initOrAttach
 
 // @name NMData::CollisionModelData::vfunc_63
 // @class NMData::CollisionModelData
@@ -592,11 +593,11 @@ void fn_005C87C0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
 namespace lift_005C84C0 {
 // Known callee 0x00493E40: forwardVtableSlot194 (Dereferences a pointer-to-pointer held in self, then tail-jumps to the)
 // Variadic: called with (self, x, v) on one path and (self, w) on the other.
-extern void* ext_00493E40(void* self, ...);
+extern void* ext_00493E40(void* self, ...); // forwardVtableSlot194
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (Stores the argument at this+0x04; if it is non-null, writes this into argument+0x08.)
-extern void ext_00528B90(void* self, void* peer);
+extern void ext_00528B90(void* self, void* peer); // setPeerWithBackLink
 // Unlifted callee 0x005B5AF0 (sub_005B5AF0, 92B): one stack argument, result in eax.
-extern void* ext_005B5AF0(void* a);
+extern void* ext_005B5AF0(void* a); // getStaticObject_00B435C8
 // Metadata-only: listed in CALLEES/RDATA but never referenced by the original bytes.
 // Address-of only below, so nothing executes or reads at runtime.
 extern int mem_00924FDC;
@@ -644,15 +645,15 @@ void* fn_005C84C0(void* self, void* arg) {
 
 // [0x005C4100] NMData::CollisionModelData::vfunc_21 (650 bytes)
 namespace lift_005C4100 {
-extern void ext_0058F630(void* self, void* obj);
-extern uint32_t ext_0063EFE0(void* self, const char* name);
-extern void ext_00427640(void* out, void* item_slot);
-extern void ext_004275E0(void* dst, void* obj);
-extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
-extern void* ext_006A5C62(uint32_t size);
-extern void* ext_005B3500(void* self);
-extern void ext_005B18E0(void* self, void* src);
-extern void ext_005B5E50(void* self, uint32_t code);
+extern void ext_0058F630(void* self, void* obj); // NMData::CollisionModelDataBase::vfunc_21
+extern uint32_t ext_0063EFE0(void* self, const char* name); // findItemByName
+extern void ext_00427640(void* out, void* item_slot); // checkStringEqualsConst
+extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* ext_005B3500(void* self); // ctor_005B3500
+extern void ext_005B18E0(void* self, void* src); // AssignStringAndSetFlag
+extern void ext_005B5E50(void* self, uint32_t code); // loadFromConfig_005B5E50
 extern int mem_00A9F568;
 extern int mem_00A9F56C;
 extern int mem_00A9F564;
@@ -763,17 +764,17 @@ void fn_005C4100(void* self, void* obj) {
 // [0x005C4390] NMData::CollisionModelData::vfunc_22 (263 bytes)
 namespace lift_005C4390 {
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void __thiscall ext_00427550(void* self, const char* name);
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 // Base vfunc_22 (NMData::CollisionModelDataBase::vfunc_22), called with ecx=this, one stack arg.
-extern void __thiscall ext_0058F650(void* self, void* obj);
+extern void __thiscall ext_0058F650(void* self, void* obj); // NMData::CollisionModelDataBase::vfunc_22
 // Helper sub_005B44B0, called with ecx=field_0x15c and one stack arg.
-extern void __thiscall ext_005B44B0(void* self, void* obj);
+extern void __thiscall ext_005B44B0(void* self, void* obj); // buildChildNameTree_005B44B0
 // Helper sub_00640110, called with ecx=object and one stack arg; returns a new object pointer.
-extern void* __thiscall ext_00640110(void* self, uint32_t arg);
+extern void* __thiscall ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
 // Helper sub_006404E0, called with ecx=stack argument and one stack arg; returns an object pointer.
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg);
+extern void* __thiscall ext_006404E0(void* self, uint32_t arg); // createChild_006404E0
 // Known callee 0x00640A80: ResetChildNameFromBool (Resets the child object's name to "true" or "false" depending on the boolean argument.)
-extern void ext_00640A80(void* child, uint8_t flag);
+extern void ext_00640A80(void* child, uint8_t flag); // ResetChildNameFromBool
 
 // Global values pushed as call arguments (data-section constants).
 extern int mem_00A9EDCC;

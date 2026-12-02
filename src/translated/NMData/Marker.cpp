@@ -5,8 +5,8 @@
 
 // [0x00870930] NMData::Marker::vfunc_34
 namespace lift_00870930 {
-extern uintptr_t __attribute__((thiscall)) ext_00493E40(void* self, uintptr_t a);
-extern void __attribute__((thiscall)) ext_00528B90(void* self, void* peer);
+extern uintptr_t __attribute__((thiscall)) ext_00493E40(void* self, uintptr_t a); // forwardVtableSlot194
+extern void __attribute__((thiscall)) ext_00528B90(void* self, void* peer); // setPeerWithBackLink
 
 // @name NMData::Marker::vfunc_34
 // @class NMData::Marker
@@ -37,9 +37,9 @@ uintptr_t __attribute__((thiscall)) fn_00870930(void* self, uintptr_t arg) {
 // [0x00870870] NMData::Marker::vfunc_54 (180 bytes)
 namespace lift_00870870 {
 // Known callee 0x005B18E0: AssignStringAndSetFlag (Copy-assigns the std::string argument into this+0x28 and sets the byte flag at this+0x04 to 1.)
-extern void __attribute__((thiscall)) ext_005B18E0(void* self, const void* src);
+extern void __attribute__((thiscall)) ext_005B18E0(void* self, const void* src); // AssignStringAndSetFlag
 // Callee 0x005B5810 (thiscall, callee-cleans): (int n, float* v) on a global object.
-extern void __attribute__((thiscall)) ext_005B5810(void* self, int n, float* v);
+extern void __attribute__((thiscall)) ext_005B5810(void* self, int n, float* v); // ctorFromVector_005B5810
 // Callee 0x006A6C87 (cdecl): registers the destructor at mem_009221C0 for atexit-style teardown.
 extern void ext_006A6C87(const void* dtor_entry);
 
@@ -88,7 +88,7 @@ void* __attribute__((thiscall)) fn_00870870(void* self) {
 // [0x008704D0] NMData::Marker::vfunc_3 (351 bytes)
 namespace lift_008704D0 {
 // .rdata string literal at 0x0092AB70 (seed for both local std::strings)
-extern const char mem_0092AB70[];
+extern const char mem_0092AB70[]; // "."
 // global const char* at 0x00B41AFC (appended to a local string)
 extern const char* mem_00B41AFC;
 
@@ -141,15 +141,15 @@ std::string* __thiscall fn_008704D0(void* self, std::string* out) {
 // [0x00870650] NMData::Marker::vfunc_21 (412 bytes)
 namespace lift_00870650 {
 // Known callee 0x0058F630: NMData::CollisionModelDataBase::vfunc_21 (thiscall, one stack argument)
-extern void __thiscall ext_0058F630(void* self, void* arg);
+extern void __thiscall ext_0058F630(void* self, void* arg); // NMData::CollisionModelDataBase::vfunc_21
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void __cdecl ext_004275E0(void* dst, void* obj);
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x0063F530: sub_0063F530 (thiscall, three stack arguments)
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // findNamedEntryValue_0063F530
 // Known callee 0x0067B930: loadThreeNamedFloats (Looks up three named items in the container and parses each item's string as a float into this+0x00, this+0x04 and this+0x08.)
-extern void __thiscall ext_0067B930(void* self, uint32_t container);
+extern void __thiscall ext_0067B930(void* self, uint32_t container); // loadThreeNamedFloats
 extern uint32_t mem_00A9F7F4;
 extern uint32_t mem_00A9F744;
 extern uint32_t mem_00A9F1B0;
@@ -229,11 +229,11 @@ void __thiscall fn_00870650(void* self, void* owner) {
 // [0x00870B70] NMData::Marker::vfunc_17_off_C (167 bytes)
 namespace lift_00870B70 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
-extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x00587EE0: sub_00587EE0 (129B) - thiscall, returns object pointer in eax
-extern void* __thiscall ext_00587EE0(void* self);
+extern void* __thiscall ext_00587EE0(void* self); // NMData::Marker::Marker
 // Known callee 0x005881D0: sub_005881D0 (352B) - thiscall, one stack argument
-extern void __thiscall ext_005881D0(void* self, void* arg);
+extern void __thiscall ext_005881D0(void* self, void* arg); // Node::assignFrom
 // IAT slot 0x924FDC holds the address of MSVCP80 std::string::operator=(const string&)
 extern uint32_t mem_00924FDC;
 // Global pointer/value at 0xB40640, passed as the argument to two virtual calls
@@ -300,8 +300,8 @@ void* __thiscall fn_00870B70(void* self) {
 
 // [0x00870C20]
 namespace lift_00870C20 {
-extern void ext_005BE710(void*, void*);
-extern void ext_005A2340(void);
+extern void ext_005BE710(void*, void*); // makeUniqueRtrimmedKey
+extern void ext_005A2340(void); // validateStateAndDelegate
 
 extern void* mem_00924FDC;
 extern void* mem_00924FE0;
@@ -365,10 +365,10 @@ extern void* mem_00924FF0;
 extern void* mem_00924FDC;
 extern void* mem_00924FE0;
 
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg);
-extern void __thiscall ext_0058F650(void* self, void* node);
-extern void* __thiscall ext_00640110(void* self, uint32_t arg);
-extern void __thiscall ext_00427550(void* self, const char* name);
+extern void* __thiscall ext_006404E0(void* self, uint32_t arg); // createChild_006404E0
+extern void __thiscall ext_0058F650(void* self, void* node); // NMData::CollisionModelDataBase::vfunc_22
+extern void* __thiscall ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 
 void* __thiscall fn_00870460(void* self, void* arg1) {
     (void)mem_00924FDC;
@@ -394,14 +394,14 @@ void* __thiscall fn_00870460(void* self, void* arg1) {
 
 // [0x00870C90]
 namespace lift_00870C90 {
-extern void ext_0041A920(void* self, void* arg);
-extern void ext_00481BD0(void* self, uint32_t value);
-extern void ext_00587470(void* self, void* arg);
-extern void ext_0059A140(void* self, void* out_iter, void* pos, void* val_ptr);
-extern void ext_005BFFE0(void* self, void* str_val);
-extern void ext_006A5C5C(void* ptr);
+extern void ext_0041A920(void* self, void* arg); // push_back_0041A920
+extern void ext_00481BD0(void* self, uint32_t value); // ZeroMatchingDwordRange
+extern void ext_00587470(void* self, void* arg); // detachNodeAndResetDepth_00587470
+extern void ext_0059A140(void* self, void* out_iter, void* pos, void* val_ptr); // vectorRangeInsertHelper
+extern void ext_005BFFE0(void* self, void* str_val); // TreeMap::eraseAndDeleteByKey
+extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 extern void* mem_00924FE0;
 
 // @name NMData::Marker::vfunc_12_off_C

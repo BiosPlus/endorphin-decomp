@@ -2,7 +2,7 @@
 #include "lift_compat.h"
 #include <cstdint>
 
-extern "C" uint32_t __thiscall ext_006484B0(uint32_t self, uint32_t arg);
+extern "C" uint32_t __thiscall ext_006484B0(uint32_t self, uint32_t arg); // forwardMember_0x5C
 
 // [0x005B10B0] Geometry::FrustumType::vfunc_2 (17 bytes)
 // @name Geometry::FrustumType::vfunc_2
@@ -19,7 +19,7 @@ uint32_t __stdcall fn_005B10B0(uint32_t first, uint32_t second) {
 
 // [0x005B1A70] Geometry::FrustumType::vfunc_3 (64 bytes)
 namespace lift_005B1A70 {
-extern double ext_005B11E0(int which);
+extern double ext_005B11E0(int which); // ReadFloatArrayElement
 
 // @name Geometry::FrustumType::vfunc_3
 // @class Geometry::FrustumType

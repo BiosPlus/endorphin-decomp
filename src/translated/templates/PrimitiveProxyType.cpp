@@ -5,8 +5,8 @@
 #include <string>
 
 // Known callee 0x006720E0: sub_006720E0 (43B) - string construct/assign from (const char*, flag).
-extern "C" void ext_006720E0(void* self, const char* src, int flag);
-extern "C" void ext_00671100(int selector, void* arg);
+extern "C" void ext_006720E0(void* self, const char* src, int flag); // call_initStaticObjectTable
+extern "C" void ext_00671100(int selector, void* arg); // initStaticObjectTable_00671100
 
 // @name ExprParser::PrimitiveProxyType<std::string>::vfunc_0
 // @class ExprParser::PrimitiveProxyType<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>
@@ -17,15 +17,15 @@ void* fn_00497900(void* self, void* src) {
     ext_006720E0(self, s, 0);
     return self;
 }
-extern "C" void __thiscall ext_006720C0(void* self, int32_t value);
-extern "C" void __thiscall ext_006720A0(void* self, uint32_t value);
-extern "C" const double mem_0093F958;
+extern "C" void __thiscall ext_006720C0(void* self, int32_t value); // call_call_initStaticObjectTable
+extern "C" void __thiscall ext_006720A0(void* self, uint32_t value); // call_call_initStaticObjectTable
+extern "C" const double mem_0093F958; // 1e-06
 // Known callee 0x00672080: sub_00672080 (18B). Member call on self with a float, a stack slot
 // holding the caller's saved esi (not meaningful to the callee; passed as nullptr here), and flag 0.
-extern "C" void __thiscall ext_00672080(void* self, float value, void* savedSlot, int flag);
+extern "C" void __thiscall ext_00672080(void* self, float value, void* savedSlot, int flag); // call_call_initStaticObjectTable
 
 // holding the caller's saved esi (not meaningful to the callee; passed as nullptr here), and flag 0.
-extern "C" void __thiscall ext_00672080(void* self, float value, void* savedSlot, int flag);
+extern "C" void __thiscall ext_00672080(void* self, float value, void* savedSlot, int flag); // call_call_initStaticObjectTable
 // @class ExprParser::PrimitiveProxyType<bool>
 // @summary Auto-lifted identical-shape clone of 0x0051A4D0 (ExprParser::ROWriteMethodType::vfunc_13 (EffectorBase vcall 76)).
 void fn_004A25D0(void* arg) {
@@ -34,11 +34,11 @@ void fn_004A25D0(void* arg) {
 // Known callee 0x006A6DE0: sub_006A6DE0 (171B). Takes its argument on the x87 stack;
 // modelled here as a double parameter (assumption, see lift notes).
 extern "C" int32_t ext_006A6DE0(double value);
-extern "C" const double mem_00993828;
+extern "C" const double mem_00993828; // 0.5
 
 // modelled here as a double parameter (assumption, see lift notes).
 extern "C" int32_t ext_006A6DE0(double value);
-extern "C" const double mem_00993828;
+extern "C" const double mem_00993828; // 0.5
 // @summary Auto-lifted identical-shape clone of 0x0051A4D0 (ExprParser::ROWriteMethodType::vfunc_13 (EffectorBase vcall 76)).
 void fn_00511F80(void* arg) {
     ext_00671100(3, arg);
@@ -51,13 +51,13 @@ void fn_00594460(void* arg) {
 // Imported std::operator==(const std::string&, const char*) (MSVCP80, cdecl), read through its IAT slot.
 extern "C" bool (*mem_00924FC0)(const std::string& lhs, const char* rhs);
 // C-string literals compared against (addresses pushed as const char* arguments in the original).
-extern "C" const char mem_0092F10C[];
-extern "C" const char mem_0093A810[];
+extern "C" const char mem_0092F10C[]; // "true"
+extern "C" const char mem_0093A810[]; // "TRUE"
 
 extern "C" bool (*mem_00924FC0)(const std::string& lhs, const char* rhs);
 // C-string literals compared against (addresses pushed as const char* arguments in the original).
-extern "C" const char mem_0092F10C[];
-extern "C" const char mem_0093A810[];
+extern "C" const char mem_0092F10C[]; // "true"
+extern "C" const char mem_0093A810[]; // "TRUE"
 // Project-wide convention for this helper (see lifted/ExprParser/RealType.cpp): takes the
 // rounded double, returns nothing in portable form. Its eax result is modeled below.
 extern "C" int32_t ext_006A6DE0(double value);
@@ -168,35 +168,35 @@ void fn_0049C080(void* self, float value) {
     *dst = result;
 }
 extern "C" int32_t ext_006A6DE0(double rounded);
-extern "C" uint32_t ext_00498F90();
+extern "C" uint32_t ext_00498F90(); // initStaticObjectOnce_00498F90
 // Callee 0x004989F0: sub_004989F0 (87B). Takes no stack arguments; its 32-bit result is returned in eax.
-extern "C" uint32_t ext_004989F0();
+extern "C" uint32_t ext_004989F0(); // initStaticObjectOnce_004989F0
 
-extern "C" uint32_t ext_004989F0();
+extern "C" uint32_t ext_004989F0(); // initStaticObjectOnce_004989F0
 // @name ExprParser::PrimitiveProxyType<std::string>::vfunc_3
 // @class ExprParser::PrimitiveProxyType<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>
 // @summary Checks whether the string pointed to by *arg equals either of two constant strings (0x0092F10C or 0x0093A810).
 uint32_t __thiscall fn_004975E0(void* self, const std::string* const* arg) {
     (void)self;
     const std::string* str_ptr = *arg;
-    if (mem_00924FC0(*str_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F10C)))) {
+    if (mem_00924FC0(*str_ptr, "true")) {
         return 1;
     }
-    if (mem_00924FC0(*str_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093A810)))) {
+    if (mem_00924FC0(*str_ptr, "TRUE")) {
         return 1;
     }
     return 0;
 }
 // Callee 0x004276B0 (32B): takes two pointer-sized arguments (cdecl, caller cleans up).
-extern "C" void ext_004276B0(void* a, uintptr_t b);
-extern "C" void ext_0046C500(void* self, int32_t value);
-extern "C" void ext_0046C460(void* self, uint8_t raw_value);
+extern "C" void ext_004276B0(void* a, uintptr_t b); // StdStringCopyConstruct
+extern "C" void ext_0046C500(void* self, int32_t value); // forwardMakeBoolString
+extern "C" void ext_0046C460(void* self, uint8_t raw_value); // StdString::constructFromLiteral_0046C460
 // Known callee 0x0046C390: sub_0046C390 (36B). Called with two stack arguments (self, float value);
 // the caller pops both (add esp, 8), so it is modelled as a cdecl-style external taking (void*, float).
-extern "C" void ext_0046C390(void* self, float value);
+extern "C" void ext_0046C390(void* self, float value); // formatFloatTrimmedStringWrapper
 
 // the caller pops both (add esp, 8), so it is modelled as a cdecl-style external taking (void*, float).
-extern "C" void ext_0046C390(void* self, float value);
+extern "C" void ext_0046C390(void* self, float value); // formatFloatTrimmedStringWrapper
 // @class ExprParser::PrimitiveProxyType<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>
 // @summary Calls ext_00498F90 and stores its 32-bit result into self+0x04; takes one stack argument (self) and returns with ret 4.
 // @field ExprParser::PrimitiveProxyType<std::basic_string<char, std::char_traits<char>, std::allocator<char>>> +0x04 uint32_t field_0x04
@@ -204,7 +204,7 @@ void fn_00499190(void* self) {
     uint32_t result = ext_00498F90();
     lift_field<uint32_t>(self, 0x04) = result;
 }
-extern "C" uint8_t ext_0049B170(const std::string& text);
+extern "C" uint8_t ext_0049B170(const std::string& text); // StringEqualsEitherLiteral_0049B170
 extern "C" int mem_00924FE0;
 
 extern "C" int mem_00924FE0;
@@ -214,7 +214,7 @@ extern "C" int mem_00924FE0;
 // @field ExprParser::PrimitiveProxyType<int> +0x04 uint32_t field_0x04
 
 // External helper sub_0049DA40 (returns result in eax).
-extern uint32_t ext_0049DA40(void);
+extern uint32_t ext_0049DA40(void); // initStaticObjectOnce_0049DA40
 
 // Single stack argument: pointer to the proxy object (stdcall, ret 4).
 void fn_0049DBE0(uint8_t* self) {
@@ -242,7 +242,7 @@ void fn_00498F80(void* self) {
 // @summary Calls sub_0049CFF0 to obtain a 32-bit result and stores it into this+0x04.
 // @field ExprParser::PrimitiveProxyType<bool> +0x04 uint32_t field_0x04
 
-extern "C" uint32_t __cdecl ext_0049CFF0(void);
+extern "C" uint32_t __cdecl ext_0049CFF0(void); // ensureStaticObjectInitialized_0049CFF0
 
 extern "C" void __stdcall fn_0049E2E0(void* self) {
     uint32_t eax = ext_0049CFF0();
@@ -255,7 +255,7 @@ extern "C" void __stdcall fn_0049E2E0(void* self) {
 // @summary Calls sub_004B99B0 to obtain a 32-bit result and stores it into this+0x04.
 // @field ExprParser::PrimitiveProxyType<float> +0x04 uint32_t field_0x04
 
-extern "C" uint32_t __cdecl ext_004B99B0(void);
+extern "C" uint32_t __cdecl ext_004B99B0(void); // initStaticObjectOnce_004B99B0
 
 extern "C" void __stdcall fn_004BA260(void* self) {
     uint32_t eax = ext_004B99B0();
@@ -265,7 +265,7 @@ extern "C" void __stdcall fn_004BA260(void* self) {
 // [0x004BA3A0]
 
 // Known callee 0x004BA270: sub_004BA270 (87B). Takes no stack arguments; result returned in eax.
-extern "C" void* ext_004BA270(void);
+extern "C" void* ext_004BA270(void); // initStaticObjectOnce_004BA270
 
 // @name ExprParser::PrimitiveProxyType<float>::vfunc_38
 // @class ExprParser::PrimitiveProxyType<float>
@@ -329,7 +329,7 @@ void* fn_004B71C0(void* self, void* src) {
 // [0x004B7AE0]
 namespace lift_004B7AE0 {
 extern uint32_t mem_00924FE0;
-extern float ext_004B79B0(char[0x1c], void*);
+extern float ext_004B79B0(char[0x1c], void*); // parseFloatFromString
 
 // @name ExprParser::PrimitiveProxyType<float>::vfunc_10
 // @class ExprParser::PrimitiveProxyType<float>
@@ -351,7 +351,7 @@ namespace lift_00497B50 {
 // @summary Evaluates arg1 into a temporary std::string via ext_00497650 and assigns it to *arg0.
 
 
-extern uint32_t ext_00497650(void* out_str, uint32_t arg1);
+extern uint32_t ext_00497650(void* out_str, uint32_t arg1); // forwardVtableSlot4Passthrough
 extern uint32_t mem_00924FDC;
 extern uint32_t mem_00924FF4;
 
@@ -374,7 +374,7 @@ namespace lift_00497BB0 {
 // @summary Appends the string representation of arg1 to *arg0
 
 
-extern uint32_t __stdcall ext_00497650(void* out_str, void* val);
+extern uint32_t __stdcall ext_00497650(void* out_str, void* val); // forwardVtableSlot4Passthrough
 extern uint32_t mem_00924FD8;
 extern uint32_t mem_00924FF4;
 
@@ -398,7 +398,7 @@ namespace lift_004979F0 {
 // @class ExprParser::PrimitiveProxyType<std::string>
 // @summary Evaluates/converts a value to std::string via sub_00497830 and assigns it to *arg0
 
-extern uint32_t __cdecl ext_00497830(void* out_str, uint32_t a1, uint32_t a2);
+extern uint32_t __cdecl ext_00497830(void* out_str, uint32_t a1, uint32_t a2); // ExprParser::PrimitiveProxyType<std::string>::forwardMakeBoolString
 extern uint32_t mem_00924FDC;
 extern uint32_t mem_00924FF4;
 
@@ -423,7 +423,7 @@ namespace lift_00497A60 {
 // @summary Converts/copies arg1 via sub_00497860 into a temporary std::string and assigns it to *arg0.
 
 
-extern uint32_t ext_00497860(void* out_str, uint32_t a1, uint32_t a2);
+extern uint32_t ext_00497860(void* out_str, uint32_t a1, uint32_t a2); // forwardMakeBoolString
 extern uint32_t mem_00924FDC; // std::string::operator=(const std::string&)
 extern uint32_t mem_00924FF4; // std::string::~basic_string()
 
@@ -447,7 +447,7 @@ namespace lift_00497780 {
 // @class ExprParser::PrimitiveProxyType<std::string>
 // @summary Compares a dereferenced string pointer with the string value extracted from arg2.
 
-extern uint32_t __stdcall ext_00497650(void* out_str, uint32_t arg2);
+extern uint32_t __stdcall ext_00497650(void* out_str, uint32_t arg2); // forwardVtableSlot4Passthrough
 extern uint32_t mem_00924FC4;
 extern uint32_t mem_00924FF4;
 
@@ -473,7 +473,7 @@ namespace lift_00497980 {
 // @class ExprParser::PrimitiveProxyType<std::string>
 // @summary Converts a float argument to std::string via sub_00497800 and assigns it to *out_str_ptr.
 
-extern uint32_t ext_00497800(void* out_str, float val, uint32_t raw_val);
+extern uint32_t ext_00497800(void* out_str, float val, uint32_t raw_val); // formatFloatTrimmedStringSlot
 extern void* mem_00924FDC;
 extern void* mem_00924FF4;
 
@@ -525,13 +525,13 @@ void __stdcall fn_00497AD0(uint32_t* dst_ptr, const void* src_str) {
 
 // [0x0049CFE0] ExprParser::PrimitiveProxyType<bool>::vfunc_37 (15 bytes)
 namespace lift_0049CFE0 {
-extern uint32_t ext_0049B3A0();
+extern uint32_t ext_0049B3A0(); // initStaticObjectOnce_0049B3A0
 
 // @name ExprParser::PrimitiveProxyType<bool>::vfunc_37
 // @class ExprParser::PrimitiveProxyType<bool>
 // @summary Auto-lifted identical-shape clone of 0x0049E2E0 (ExprParser::PrimitiveProxyType<bool>::vfunc_38).
 // @field ExprParser::PrimitiveProxyType<bool> +0x4 uint32_t field_0x04
-extern uint32_t __cdecl ext_0049CFF0(void);
+extern uint32_t __cdecl ext_0049CFF0(void); // ensureStaticObjectInitialized_0049CFF0
 
 extern void __stdcall fn_0049CFE0(void* self) {
     uint32_t eax = ext_0049B3A0();
@@ -541,13 +541,13 @@ extern void __stdcall fn_0049CFE0(void* self) {
 
 // [0x0049DA30] ExprParser::PrimitiveProxyType<int>::vfunc_37 (15 bytes)
 namespace lift_0049DA30 {
-extern uint32_t ext_0049CC60();
+extern uint32_t ext_0049CC60(); // ensureStaticObjectInitialized_0049CC60
 
 // @name ExprParser::PrimitiveProxyType<int>::vfunc_37
 // @class ExprParser::PrimitiveProxyType<int>
 // @summary Auto-lifted identical-shape clone of 0x0049E2E0 (ExprParser::PrimitiveProxyType<bool>::vfunc_38).
 // @field ExprParser::PrimitiveProxyType<int> +0x4 uint32_t field_0x04
-extern uint32_t __cdecl ext_0049CFF0(void);
+extern uint32_t __cdecl ext_0049CFF0(void); // ensureStaticObjectInitialized_0049CFF0
 
 extern void __stdcall fn_0049DA30(void* self) {
     uint32_t eax = ext_0049CC60();
@@ -559,7 +559,7 @@ extern void __stdcall fn_0049DA30(void* self) {
 namespace lift_004975B0 {
 // IAT slots (populated by the loader): MSVCP80 std::string::c_str (thiscall, this in ecx) and MSVCR80 atof.
 extern const char* (*mem_00924FF0)(void* self);
-extern double (*mem_009251F0)(const char* text);
+extern double (*mem_009251F0)(const char* text); // 8.226539712e-307
 
 // @name ExprParser::PrimitiveProxyType<std::string>::vfunc_1
 // @class ExprParser::PrimitiveProxyType<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>
@@ -577,11 +577,11 @@ float fn_004975B0(void* self) {
 namespace lift_00497930 {
 // Import slots (MSVCP80 std::string::c_str, MSVCR80 atof) and the rounding callee.
 extern void* mem_00924FF0;
-extern void* mem_009251F0;
+extern void* mem_009251F0; // "b|b"
 extern void ext_006A6DE0(double rounded);
 
 // 0x00993828 holds the constant 0.5 (double), used as the rounding bias.
-extern double mem_00993828;
+extern double mem_00993828; // 0.5
 
 // @name ExprParser::PrimitiveProxyType<std::basic_string<char>>::vfunc_2
 // @class ExprParser::PrimitiveProxyType<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>
@@ -608,7 +608,7 @@ void __stdcall fn_00497930(void* arg) {
 // [0x0049B2C0] ExprParser::PrimitiveProxyType<bool>::vfunc_10 (45 bytes)
 namespace lift_0049B2C0 {
 // Known callee 0x0049B170: StringEqualsEitherLiteral_0049B170 (Builds a local std::string temporary, returns true if it equals either of two literals (short-circuit OR), then destroys the temporary.)
-extern uint8_t ext_0049B170();
+extern uint8_t ext_0049B170(); // StringEqualsEitherLiteral_0049B170
 
 // Import slot (IAT entry) for MSVCP80 std::basic_string<char>::basic_string(const basic_string&).
 extern uint32_t mem_00924FE0;
@@ -635,7 +635,7 @@ void __stdcall fn_0049B2C0(uint8_t** out_holder, const void* str_src) {
 // [0x0049C0F0] ExprParser::PrimitiveProxyType<int>::vfunc_10 (45 bytes)
 namespace lift_0049C0F0 {
 // Known callee 0x0049BF70: parseRoundedFloatAndCall_0049BF70 (Converts the string's c_str() with atof to float, rounds half away from zero (+/-0.5), then forwards the caller's esi as the sole argument to ext_006A6DE0 and returns its result.)
-extern uint32_t ext_0049BF70(const char* text, uint32_t esi_in);
+extern uint32_t ext_0049BF70(const char* text, uint32_t esi_in); // parseRoundedFloatAndCall_0049BF70
 // IAT slot for MSVCP80 std::string copy ctor; metadata-only reference (not a real access).
 extern int mem_00924FE0;
 

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/LightList.cpp
 #include "lift_compat.h"
+#include "LightList.h"
 
 // [0x0054F850]
 namespace lift_0054F850 {
@@ -12,16 +13,16 @@ namespace lift_0054F850 {
 // @field LightList +0x16 uint8_t field_0x16
 // @field LightList +0x18 uint8_t[12] field_0x18
 
-extern void ext_0054F300(void* self);
-extern void* ext_004275C0(void* self, void* out_str);
-extern void ext_00427640(void* out, void* obj);
-extern void ext_00427A60(void* iter);
-extern uint32_t ext_0063EFE0(void* self, uint32_t name);
-extern uint32_t ext_0063F530(void* self, uint32_t name, uint32_t arg1, uint32_t arg2);
-extern void ext_0066A550(void* self, uint32_t value);
-extern void* ext_0054E7F0(void* self, uint32_t a1);
-extern void ext_0054F7A0(void* self, const void* value);
-extern void ext_0054E360(void* self);
+extern void ext_0054F300(void* self); // LightList::InitStateAndCopyTail_0054F300
+extern void* ext_004275C0(void* self, void* out_str); // getDefaultConstantPtr
+extern void ext_00427640(void* out, void* obj); // checkStringEqualsConst
+extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
+extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
+extern uint32_t ext_0063F530(void* self, uint32_t name, uint32_t arg1, uint32_t arg2); // findNamedEntryValue_0063F530
+extern void ext_0066A550(void* self, uint32_t value); // readFloat4FromData
+extern void* ext_0054E7F0(void* self, uint32_t a1); // ctorFromXmlNode
+extern void ext_0054F7A0(void* self, const void* value); // LightList::emplaceBack_0054F7A0
+extern void ext_0054E360(void* self); // initSubobjectsAndResetVptr
 
 // IAT slots (MSVCP80 / MSVCR80 imports), called through the slot value.
 extern void* mem_00924FC0;   // basic_string operator==(const string&, const char*)
@@ -37,7 +38,7 @@ extern uint32_t mem_00A9F2AC;
 extern uint32_t mem_00A9ED08;
 extern uint32_t mem_00A9FAF8;
 extern uint32_t mem_00A9EDD0;
-extern uint32_t mem_0092F10C;
+extern uint32_t mem_0092F10C; // "true"
 
 // Checked vector iterator as laid out in the 32-bit original.
 struct CheckedVecIter {
@@ -87,7 +88,7 @@ void __thiscall fn_0054F850(uint8_t* self, uint8_t* src) {
 
         if (str_eq(addr(item + 4), mem_00A9F604)) {
             void* s = ext_004275C0(&slot, tmp);
-            lift_field<uint8_t>(self, 0x14) = str_eq(s, gaddr(&mem_0092F10C));
+            lift_field<uint8_t>(self, lifted_layout::LightList_Fields::kOffset_flag14) = str_eq(s, gaddr(&mem_0092F10C));
             str_dtor(tmp);
         } else if (str_eq(addr(item + 4), mem_00A9FA60)) {
             ext_00427640(self + 0x15, &slot);

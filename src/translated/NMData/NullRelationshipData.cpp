@@ -34,9 +34,9 @@ namespace lift_005E1830 {
 // @summary One-time guarded initialisation (flag bit 0 of mem_00B45C2C), then calls ext_005E0380 on self and caches self+0x178 into mem_00B45C24.
 // @field NMData::NullRelationshipData +0x178 uint8_t field_0x178
 
-extern void ext_005B5780(void* ecx, uint32_t arg);
+extern void ext_005B5780(void* ecx, uint32_t arg); // ctor_005B5780
 extern void ext_006A6C87(const void* arg);
-extern void ext_005E0380(void* ecx, void* arg);
+extern void ext_005E0380(void* ecx, void* arg); // applyStringsIfSubEnabled_005E0380
 extern uint32_t mem_00B45C2C;
 extern uint8_t mem_00B45C24;
 extern uint8_t mem_00B45BE0;
@@ -61,10 +61,10 @@ namespace lift_005EBE00 {
 // @field NMData::NullRelationshipData +0x178 uint8_t field_0x178
 // @field NMData::NullRelationshipData +0x190 void* field_0x190
 
-extern void* ext_006404E0(void* arg, uint32_t value);
-extern void ext_005EB5A0(void* self, void* arg);
-extern uint32_t ext_00640110(void* self, uint32_t value);
-extern void ext_00640A80(uint32_t value, uint8_t flag);
+extern void* ext_006404E0(void* arg, uint32_t value); // createChild_006404E0
+extern void ext_005EB5A0(void* self, void* arg); // NMData::RelationshipData::vfunc_22
+extern uint32_t ext_00640110(void* self, uint32_t value); // findOrCreateChild_00640110
+extern void ext_00640A80(uint32_t value, uint8_t flag); // ResetChildNameFromBool
 extern uint32_t mem_00A9F118;
 extern uint32_t mem_00A9F724;
 
@@ -120,19 +120,19 @@ namespace lift_005F2970 {
 // @field NMData::NullRelationshipData +0x238 int32_t field_0x238
 
 
-extern void __thiscall ext_0058F630(void* self, void* arg0);
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
-extern void __cdecl ext_00427640(void* out, void* obj);
-extern void __cdecl ext_0053F5F0(int* out, void* obj);
-extern void __cdecl ext_004275E0(void* dst, void* obj);
-extern uint32_t __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b);
-extern float* __cdecl ext_0067EFD0(void* buf, uint32_t item);
-extern void __thiscall ext_00412690(void* self, void* elem);
-extern void __thiscall ext_00427A60(void* iter);
-extern void* __cdecl ext_005F28D0(void* sub_item, void* mgr, void* self);
-extern void __thiscall ext_005A35D0(void* mgr, void* res);
-extern void __thiscall ext_005EE9A0(void* self, void* res);
-extern void __thiscall ext_005ED750(void* self);
+extern void __thiscall ext_0058F630(void* self, void* arg0); // NMData::CollisionModelDataBase::vfunc_21
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
+extern void __cdecl ext_00427640(void* out, void* obj); // checkStringEqualsConst
+extern void __cdecl ext_0053F5F0(int* out, void* obj); // parseIntFromStringProp
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
+extern uint32_t __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
+extern float* __cdecl ext_0067EFD0(void* buf, uint32_t item); // lookupVec3ByKey
+extern void __thiscall ext_00412690(void* self, void* elem); // Container_EmplaceOrGrow_00412690
+extern void __thiscall ext_00427A60(void* iter); // advanceIteratorUntilMatch
+extern void* __cdecl ext_005F28D0(void* sub_item, void* mgr, void* self); // NMData::NullRelationshipData::initFromKeyedRecord_005F28D0
+extern void __thiscall ext_005A35D0(void* mgr, void* res); // Owner::attachChild
+extern void __thiscall ext_005EE9A0(void* self, void* res); // addChildNode_005EE9A0
+extern void __thiscall ext_005ED750(void* self); // Node::resolveLinkedTargets
 
 extern const char* mem_00A9F724;
 extern const char* mem_00A9F738;
@@ -149,7 +149,7 @@ extern void* mem_00924FE8;
 extern void* mem_00924FEC;
 extern void* mem_00924FF4;
 extern void* mem_0092500C;
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 static bool is_sentinel(uint32_t v) {
     return v == 0x00B53A34u || v == 0x00B53B30u || v == 0x00B53AB0u ||
@@ -300,8 +300,8 @@ namespace lift_005F17B0 {
 // @field NMData::NullRelationshipData +0x178 uint8_t field_0x178
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void __thiscall ext_005EEEF0(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void __thiscall ext_005EEEF0(void* self); // ctor_005EEEF0
 
 extern uint32_t mem_00B40640;
 extern uint32_t mem_00924EAC;
@@ -311,7 +311,7 @@ extern uint32_t mem_00924FE8;
 extern uint32_t mem_00924FEC;
 extern uint32_t mem_00924FF4;
 extern uint32_t mem_0092500C;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00A9EDA8;
 extern uint32_t mem_00A9F5D0;
 extern uint32_t mem_00A9F738;

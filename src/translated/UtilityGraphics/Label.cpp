@@ -4,7 +4,7 @@
 // [0x00539340] UtilityGraphics::Label::vfunc_22 (101 bytes)
 namespace lift_00539340 {
 // Known callee 0x0054C800: glPrintFormatted (Formats a string with vsprintf and renders it using OpenGL display lists)
-extern void ext_0054C800(const char* fmt, ...);
+extern void ext_0054C800(const char* fmt, ...); // glPrintFormatted
 // OpenGL32 import slots (IAT) used by the original call sites
 extern int mem_009254A8;   // glColor4fv
 extern int mem_00925414;   // glPushMatrix

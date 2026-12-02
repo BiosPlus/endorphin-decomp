@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" void ext_00868180(void);
+extern "C" void ext_00868180(void); // initDynamicModule
 
 // [0x0085DA80] sub_0085DA80 (16 bytes)
 // @name noop

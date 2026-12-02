@@ -4,11 +4,11 @@
 #include <cstring>
 
 extern "C" int32_t mem_00A44B84;
-extern "C" void __fastcall ext_00531AE0(void* self);
+extern "C" void __fastcall ext_00531AE0(void* self); // PointerVector::destroyAndFree
 extern "C" int mem_00954474;
-extern "C" void __fastcall ext_00532B40(void* self);
-extern "C" void __fastcall ext_00541000(void* self);
-extern "C" void __fastcall ext_00533CF0(void* self);
+extern "C" void __fastcall ext_00532B40(void* self); // dtor_00532B40
+extern "C" void __fastcall ext_00541000(void* self); // LayoutViewports
+extern "C" void __fastcall ext_00533CF0(void* self); // descriptiveName_00533CF0
 
 // [0x0053F894] sub_0053F894 (5 bytes)
 // @name epilogueDiscardTwoAndRet4
@@ -141,7 +141,7 @@ namespace lift_00530690 {
 // @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
-extern int __thiscall ext_00540D00(void* self);
+extern int __thiscall ext_00540D00(void* self); // VTableDispatch::readFloatAtIndex3
 
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00530690(void* self) {
@@ -155,7 +155,7 @@ namespace lift_00530720 {
 // @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
-extern int __thiscall ext_00542FE0(void* self);
+extern int __thiscall ext_00542FE0(void* self); // collectUnknownNamesIntoRange_00542FE0
 
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00530720(void* self) {
@@ -169,7 +169,7 @@ namespace lift_00530730 {
 // @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
-extern int __thiscall ext_00542740(void* self);
+extern int __thiscall ext_00542740(void* self); // removeAndReplaceEntry
 
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00530730(void* self) {
@@ -200,7 +200,7 @@ void __thiscall fn_005304A0(Unknown* self, uint8_t value) {
 namespace lift_00532DB0 {
 // @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
-extern void ext_0054C6E0(void* self, void* arg);
+extern void ext_0054C6E0(void* self, void* arg); // call_push_back
 
 // @class CompoundRenderable
 // @field CompoundRenderable +0x18 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)
@@ -217,7 +217,7 @@ void fn_00532DB0(void* self, void* arg) {
 namespace lift_00532E00 {
 // @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
-extern void ext_0054C6E0(void* self, void* arg);
+extern void ext_0054C6E0(void* self, void* arg); // call_push_back
 
 // @class CompoundRenderable
 // @field CompoundRenderable +0x18 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)
@@ -234,7 +234,7 @@ void fn_00532E00(void* self, void* arg) {
 namespace lift_00532E20 {
 // @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
-extern void ext_0054C6E0(void* self, void* arg);
+extern void ext_0054C6E0(void* self, void* arg); // call_push_back
 
 // @class CompoundRenderable
 // @field CompoundRenderable +0x18 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)
@@ -251,7 +251,7 @@ void fn_00532E20(void* self, void* arg) {
 namespace lift_00532E40 {
 // @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
-extern void ext_0054C6E0(void* self, void* arg);
+extern void ext_0054C6E0(void* self, void* arg); // call_push_back
 
 // @class CompoundRenderable
 // @field CompoundRenderable +0x18 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)

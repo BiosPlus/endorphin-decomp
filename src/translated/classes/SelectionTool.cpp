@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/SelectionTool.cpp
 #include "lift_compat.h"
+#include "SelectionTool.h"
 #include <cstdint>
 
 // [0x0053F660] sub_0053F660 (37 bytes)
@@ -35,12 +36,12 @@ namespace lift_0053F6C0 {
 
 
 uint8_t ext_005434C0(void* self);
-extern uint32_t mem_00925424;
+extern uint32_t mem_00925424; // "ztb"
 extern uint32_t mem_00925438;
-extern uint32_t mem_00925414;
-extern uint32_t mem_009253C8;
+extern uint32_t mem_00925414; // ":tb"
+extern uint32_t mem_009253C8; // ".sb"
 extern uint32_t mem_00925404;
-extern uint32_t mem_00925418;
+extern uint32_t mem_00925418; // "Jtb"
 
 void fn_0053F6C0(void* self, uint32_t render_mode, uint32_t arg1) {
     (void)arg1;
@@ -82,7 +83,7 @@ void fn_0053F6C0(void* self, uint32_t render_mode, uint32_t arg1) {
 
 // [0x0053FA10]
 namespace lift_0053FA10 {
-extern uint8_t ext_00543630();
+extern uint8_t ext_00543630(); // IsAltKeyDown
 
 // @name SelectionTool::vfunc_15
 // @class SelectionTool
@@ -118,11 +119,11 @@ int SelectionTool_vfunc_15(void* self, int a1, const int32_t* pos, uint32_t flag
 // [0x0053F900] SelectionTool::vfunc_3 (90 bytes)
 namespace lift_0053F900 {
 // Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
-extern void* ext_00640110(void* self, int name);
+extern void* ext_00640110(void* self, int name); // findOrCreateChild_00640110
 // Known callee 0x00640A50: FormatAndAssignChildName (Formats the int argument into a 16-byte buffer with sprintf and assigns the result as the child name of the object referenced by the first argument.)
-extern void ext_00640A50(void* unused, int a1);
+extern void ext_00640A50(void* unused, int a1); // FormatAndAssignChildName
 // Known callee 0x00640AA0: ResetChildFromFormattedId (Formats the integer argument with the rdata format string into a 16-byte buffer and passes it to ResetChildAndAssignName on the address of the first argument.)
-extern void ext_00640AA0(void* a, uint32_t b);
+extern void ext_00640AA0(void* a, uint32_t b); // ResetChildFromFormattedId
 extern int mem_00A9F8A0;
 extern int mem_00A44B84;
 extern int mem_00AF1420;
@@ -188,11 +189,11 @@ void __thiscall fn_0053FB80(uint8_t* self, uint8_t* node) {
 namespace lift_005403C0 {
 extern uint32_t mem_00A44B84;
 
-extern uint8_t ext_00543630();
-extern void __thiscall ext_0053F990(void* self);
-extern int32_t __thiscall ext_0053F960(void* self);
-extern uint8_t __thiscall ext_005401A0(void* self, RECT* rect, int32_t arg2, int32_t flag);
-extern RECT* __thiscall ext_0053F9D0(void* self, RECT* out, LONG cx, LONG dy, LONG size);
+extern uint8_t ext_00543630(); // IsAltKeyDown
+extern void __thiscall ext_0053F990(void* self); // SelectionTool::UpdateRangeStreakCounter
+extern int32_t __thiscall ext_0053F960(void* self); // RangeExceedsThreshold
+extern uint8_t __thiscall ext_005401A0(void* self, RECT* rect, int32_t arg2, int32_t flag); // SelectionManager::pickAndUpdate
+extern RECT* __thiscall ext_0053F9D0(void* self, RECT* out, LONG cx, LONG dy, LONG size); // SelectionTool::ComputeCenteredRect
 
 // @name SelectionTool::vfunc_17
 // @class SelectionTool
@@ -226,23 +227,23 @@ int32_t __thiscall fn_005403C0(void* self, const POINT* pt, int32_t arg2) {
         }
     }
 
-    lift_field<int32_t>(self, 0xC8) = lift_field<int32_t>(self, 0xC0);
-    lift_field<int32_t>(self, 0xC4) = lift_field<int32_t>(self, 0xBC);
+    lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_rectBottom) = lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_rectTop);
+    lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_rectRight) = lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_rectLeft);
     return 1;
 }
 } // namespace lift_005403C0
 
 // [0x005402E0]
 namespace lift_005402E0 {
-extern int32_t __thiscall ext_005362C0(void* ctx, void* vec, void* rect);
-extern uint8_t __thiscall ext_0053FF80(void* self, int32_t index);
-extern int32_t __thiscall ext_0053F8A0(void* self, int32_t count, const void* records);
+extern int32_t __thiscall ext_005362C0(void* ctx, void* vec, void* rect); // SceneRenderer::pickScene
+extern uint8_t __thiscall ext_0053FF80(void* self, int32_t index); // doubleGlobalVectorIfInvalidIndex
+extern int32_t __thiscall ext_0053F8A0(void* self, int32_t count, const void* records); // FindMinKeyPayload
 
 extern int32_t mem_00A44B84;
 extern uint32_t mem_00AF141C;
 extern uint32_t mem_00AF1420;
 extern uint32_t mem_00AF1424;
-extern void (__cdecl* mem_00925134)();
+extern void (__cdecl* mem_00925134)(); // "P{b"
 
 // @name SelectionTool::vfunc_16
 // @class SelectionTool
@@ -270,12 +271,12 @@ void __thiscall fn_005402E0(void* self, const int32_t* pos, void* /*unused*/) {
     int32_t y = lift_field<int32_t>(ctx, 0x1D4) - y_in;
     int32_t half = mem_00A44B84 / 2;
 
-    lift_field<int32_t>(self, 0xBC) = x - half;
-    lift_field<int32_t>(self, 0xC0) = y - half;
-    lift_field<int32_t>(self, 0xC4) = x + half;
-    lift_field<int32_t>(self, 0xC8) = y + half;
+    lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_rectLeft) = x - half;
+    lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_rectTop) = y - half;
+    lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_rectRight) = x + half;
+    lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_rectBottom) = y + half;
 
-    int32_t* rect = &lift_field<int32_t>(self, 0xBC);
+    int32_t* rect = &lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_rectLeft);
     int32_t count = ext_005362C0(ctx, &mem_00AF141C, rect);
     while (ext_0053FF80(self, count) == 0) {
         count = ext_005362C0(lift_field<void*>(self, 0xB4), &mem_00AF141C, rect);

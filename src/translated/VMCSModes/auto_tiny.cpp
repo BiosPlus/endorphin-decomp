@@ -1,12 +1,12 @@
 // Translated C++20 unit: src/translated/VMCSModes/auto_tiny.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_004690F0(void* self);
-extern "C" void __fastcall ext_00469150(void* self);
-extern "C" void __fastcall ext_004F9820(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_004690F0(void* self); // VMCSModes::RunEvolutionMode::applyField28AndRun
+extern "C" void __fastcall ext_00469150(void* self); // VMCSModes::RunEvolutionMode::Global_CheckThenTailCall
+extern "C" void __fastcall ext_004F9820(void* self); // VMCSMode::initVtable
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name VMCSModes::RunEvolutionMode::vfunc_17
 // @class VMCSModes::RunEvolutionMode
 // @summary Member forwarding thunk: loads subobject pointer at +0x8 and tail-calls sub_004690F0.
@@ -15,11 +15,11 @@ extern "C" void __fastcall fn_004F27C0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x8);
     ext_004690F0(delegate_obj);
 }
-extern "C" void __fastcall ext_00469130(void* self);
-extern "C" void __fastcall ext_00468A40(void* self);
-extern "C" void __fastcall ext_00468A80(void* self);
-extern "C" void __fastcall ext_00468AD0(void* self);
-extern "C" void __fastcall ext_00468B10(void* self);
+extern "C" void __fastcall ext_00469130(void* self); // Global_CheckThenTailCall_00469130
+extern "C" void __fastcall ext_00468A40(void* self); // VMCSModes::DefaultImplementation::latchRangeFromInner_00468A40
+extern "C" void __fastcall ext_00468A80(void* self); // VMCSModes::DefaultImplementation::forwardRangeToCommit_00468A80
+extern "C" void __fastcall ext_00468AD0(void* self); // VMCSModes::DefaultImplementation::commitRangeFromPeer_00468AD0
+extern "C" void __fastcall ext_00468B10(void* self); // UnknownObject::getInnerFields
 
 // [0x004F27D0] VMCSModes::RunEvolutionMode::vfunc_19 (8 bytes)
 // @name VMCSModes::RunEvolutionMode::vfunc_19
@@ -114,7 +114,7 @@ namespace lift_004F9BD0 {
 // @field VMCSModes::DefaultImplementation +0x8 void* delegate_0x8
 
 
-extern uint32_t __thiscall ext_0046F890(void* this_ptr);
+extern uint32_t __thiscall ext_0046F890(void* this_ptr); // getByteField0x290
 
 uint32_t __thiscall fn_004F9BD0(void* this_ptr) {
     const auto* self = static_cast<const uint8_t*>(this_ptr);
@@ -133,7 +133,7 @@ namespace lift_004F2890 {
 // @field VMCSModes::DefaultImplementation +0x8 void* delegate_0x8
 
 
-extern uint32_t __thiscall ext_00472350(void* this_ptr);
+extern uint32_t __thiscall ext_00472350(void* this_ptr); // Object::ReleaseAndStopTimer
 
 uint32_t __thiscall fn_004F2890(void* this_ptr) {
     const auto* self = static_cast<const uint8_t*>(this_ptr);
@@ -212,7 +212,7 @@ namespace lift_004F9BE0 {
 // @field VMCSModes::DefaultImplementation +0x8 void* delegate_0x8
 
 
-extern uint32_t __thiscall ext_0046F8A0(void* this_ptr);
+extern uint32_t __thiscall ext_0046F8A0(void* this_ptr); // getByteField0x292
 
 uint32_t __thiscall fn_004F9BE0(void* this_ptr) {
     const auto* self = static_cast<const uint8_t*>(this_ptr);
@@ -225,7 +225,7 @@ uint32_t __thiscall fn_004F9BE0(void* this_ptr) {
 // [0x004F9D20] VMCSModes::DefaultImplementation::vfunc_98 (14 bytes)
 namespace lift_004F9D20 {
 // Known callee 0x00480700: Unknown::dispatchToGlobalObject (Forwards self to dispatchToChildren and ChildRangeVisit using the global object's sub-objects (no-op when self is null).)
-extern void ext_00480700(void* self);
+extern void ext_00480700(void* self); // dispatchToGlobalObject
 
 // @name VMCSModes::DefaultImplementation::vfunc_98
 // @class VMCSModes::DefaultImplementation

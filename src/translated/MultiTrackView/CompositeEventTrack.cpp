@@ -1,12 +1,13 @@
 // Translated C++20 unit: src/translated/MultiTrackView/CompositeEventTrack.cpp
 #include "lift_compat.h"
+#include "MultiTrackView_CompositeEventTrack.h"
 #include <string>
 
 // Known callee 0x00594000: sub_00594000 (cdecl, no args; returns global int32 mem_00B40D08).
-extern "C" int32_t __cdecl ext_00594000();
+extern "C" int32_t __cdecl ext_00594000(); // getGlobal_00B40D08
 // Callee 0x00597630: sub_00597630 (99B, not yet lifted). Called with ecx = int32 result from
 // ext_00594000 and returns a pointer in eax, so modelled as thiscall returning an object pointer.
-extern "C" void* __thiscall ext_00597630(void* self);
+extern "C" void* __thiscall ext_00597630(void* self); // findValueByKey
 
 // [0x004104E0] MultiTrackView::CompositeEventTrack::vfunc_2 (47 bytes)
 // @name MultiTrackView::CompositeEventTrack::vfunc_2
@@ -40,13 +41,13 @@ extern "C" int32_t __thiscall fn_004104E0(void* self) {
 // [0x004104A0] MultiTrackView::CompositeEventTrack::vfunc_1 (52 bytes)
 namespace lift_004104A0 {
 // Known callee 0x00594000: sub_00594000 (cdecl, no args; returns global int32 mem_00B40D08).
-extern int32_t __cdecl ext_00594000();
+extern int32_t __cdecl ext_00594000(); // getGlobal_00B40D08
 // Callee 0x00597630: sub_00597630 (99B, not yet lifted). ecx = int32 key, returns object pointer in eax.
-extern void* __thiscall ext_00597630(void* self);
+extern void* __thiscall ext_00597630(void* self); // findValueByKey
 // Callee 0x0059DC50: sub_0059DC50 (7B, not yet lifted). ecx = object pointer, returns uint32 in eax.
-extern uint32_t __thiscall ext_0059DC50(void* self);
+extern uint32_t __thiscall ext_0059DC50(void* self); // getSubobject520
 // Callee 0x0052ADA0: sub_0052ADA0 (16B, not yet lifted). ecx = this, one stack arg, returns int32 in eax.
-extern int32_t __thiscall ext_0052ADA0(void* self, uint32_t arg);
+extern int32_t __thiscall ext_0052ADA0(void* self, uint32_t arg); // lookupAndOffsetBy8
 // Global pointer loaded into esi (mem_00AED9D0 = 0x00AED9D0).
 extern void* mem_00AED9D0;
 
@@ -75,11 +76,11 @@ extern int32_t __thiscall fn_004104A0(void* self) {
 // [0x00413020] MultiTrackView::CompositeEventTrack::vfunc_4 (524 bytes)
 namespace lift_00413020 {
 // Known callee 0x00412F80: findMaxByField28 (Returns the element pointer in the vector at +0x4 with the largest signed int32_t at +0x28, or nullptr if empty.)
-extern void* __thiscall ext_00412F80(void* self);
+extern void* __thiscall ext_00412F80(void* self); // findMaxByField28
 // SetRect import slot (IAT entry); SetRect is inlined below as plain RECT stores.
 extern int mem_00925640;
 // _invalid_parameter_noinfo import slot: only guards debug-iterator asserts, so it is dropped.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 // CALLEES listed in metadata but never called by these bytes; declared for reference only.
 
 // Signature of the virtual slots used below: (this, int32 t, RECT* out).
@@ -119,8 +120,8 @@ extern void __thiscall fn_00413020(void* self, int32_t t, void* range) {
         rc.bottom = lift_field<int32_t>(self, 0x4c) + len - 1;
     }
 
-    void** const begin = lift_field<void**>(self, 0x08);
-    void** const end   = lift_field<void**>(self, 0x0c);
+    void** const begin = lift_field<void**>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x08_begin);
+    void** const end   = lift_field<void**>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x0C_end);
 
     if (lift_field<uint8_t>(self, 0x37) == 0) {
         // Flag clear: lay out every child in the vector with a running offset.
@@ -158,7 +159,7 @@ extern void __thiscall fn_00413020(void* self, int32_t t, void* range) {
     }
 
     // Self virtual slot 5 with (t, range).
-    void** svt = lift_field<void**>(self, 0x00);
+    void** svt = lift_field<void**>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_vtable);
     reinterpret_cast<VSlotFn>(svt[5])(self, t, range);
 
     // Pass 2: reset rc.top to len, then child vfunc slot 2 for each child.
@@ -182,30 +183,30 @@ namespace lift_00410B50 {
 // @field MultiTrackView::CompositeEventTrack +0x50 void* field_0x50
 
 // Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8; result unused.)
-extern int32_t ext_00468180();
+extern int32_t ext_00468180(); // getGlobal_00AD7CD8
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk to MFC80!ord_762; used as operator new.)
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x00665DC0: Unknown::Construct (thiscall; initialises self from a string, returns self.)
-extern void* ext_00665DC0(void* self, const void* arg1, uint32_t arg2);
+extern void* ext_00665DC0(void* self, const void* arg1, uint32_t arg2); // MultiTrackView::CompositeEventTrack::Construct
 // Known callee 0x00441020: GetStringLiteral_00440680 (thiscall; returns const char* "$aj".)
-extern const char* ext_00441020(void* self);
+extern const char* ext_00441020(void* self); // GetStringLiteral_00440680
 // Known callee 0x00441040: Unknown::addConstantAndTruncateToInt (thiscall; returns int32 truncated sum.)
-extern int32_t ext_00441040(void* self);
+extern int32_t ext_00441040(void* self); // addConstantAndTruncateToInt
 // Known callee 0x004407A0: sub_004407A0 (thiscall; returns int32.)
-extern int32_t ext_004407A0(void* self);
+extern int32_t ext_004407A0(void* self); // ForwardSubObject0x250Value
 // Known callee 0x0045E930: sub_0045E930 (this-adjustor thunk, +0x258; one stack arg.)
-extern void* ext_0045E930(void* self, void* arg);
+extern void* ext_0045E930(void* self, void* arg); // MultiTrackView::TriggeredEventView::thisAdjustor_0x258_LookupOrDefault
 // Known callee 0x00594000: sub_00594000 (returns a global pointer-sized value; object base used for +0x26C.)
-extern void* ext_00594000();
+extern void* ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x0048F870: sub_0048F870 (thiscall with five stack args.)
-extern void* ext_0048F870(void* self, void* a1, const char* a2, int32_t a3, int32_t a4, int32_t a5);
+extern void* ext_0048F870(void* self, void* a1, const char* a2, int32_t a3, int32_t a4, int32_t a5); // MultiTrackView::CompositeEventTrack::construct_0048F870
 // Known callee 0x00666570: sub_00666570 (thiscall with one stack arg.)
-extern void ext_00666570(void* self, void* arg);
+extern void ext_00666570(void* self, void* arg); // MultiTrackView::CompositeEventTrack::insertEventNode
 
-extern int mem_0092BE1C;
+extern int mem_0092BE1C; // "Move markers"
 extern int mem_00924FE4;
 extern int mem_00924FF4;
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 void* fn_00410B50(void* self, void* vec, uint8_t flag) {
     // IAT / CRT data slots referenced by the original asm (string ctor/dtor, _invalid_parameter).
@@ -263,14 +264,14 @@ void* fn_00410B50(void* self, void* vec, uint8_t flag) {
 
 // [0x00410460] MultiTrackView::CompositeEventTrack::vfunc_11 (58 bytes)
 namespace lift_00410460 {
-extern int32_t ext_00468180(void);
-extern int32_t ext_0043CEB0(int32_t arg);
-extern void ext_004686A0(void* self, int32_t arg);
-extern void* ext_00468660(void* self);
+extern int32_t ext_00468180(void); // getGlobal_00AD7CD8
+extern int32_t ext_0043CEB0(int32_t arg); // lerpByClientWidthRounded
+extern void ext_004686A0(void* self, int32_t arg); // forwardClampedAllocation_004686A0
+extern void* ext_00468660(void* self); // AVIIO::vfunc_23
 // Metadata-only references (CALLEES list / RDATA_CONSTANTS); the disassembly never calls or reads these.
 extern int mem_00924FE4;
 extern int mem_00924FF4;
-extern int mem_0092BE1C;
+extern int mem_0092BE1C; // "Move markers"
 
 // @name MultiTrackView::CompositeEventTrack::vfunc_11
 // @class MultiTrackView::CompositeEventTrack
@@ -282,7 +283,7 @@ void fn_00410460(void* self, int32_t arg0, int32_t arg1, int32_t arg2, int32_t a
     (void)arg3;
 
     // Loaded into ecx before a cdecl-style call that does not consume it; value is unused.
-    (void)lift_field<void*>(self, 0x30);
+    (void)lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap);
 
     // Address-only references to metadata callees/globals; no call or read happens.
     (void)&mem_00924FE4;
@@ -304,17 +305,17 @@ void fn_00410460(void* self, int32_t arg0, int32_t arg1, int32_t arg2, int32_t a
 // [0x00412B20] MultiTrackView::CompositeEventTrack::vfunc_5 (227 bytes)
 namespace lift_00412B20 {
 // Known callee 0x00594000: sub_00594000 (cdecl, no args; returns global int32 mem_00B40D08).
-extern uint32_t __cdecl ext_00594000();
+extern uint32_t __cdecl ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x00597630: Unknown::findValueByKey. ecx = object pointer (from ext_00594000),
 // one stack arg = key (self+0x14). Returns the value pointer in eax.
-extern void* __thiscall ext_00597630(void* self, uintptr_t key);
+extern void* __thiscall ext_00597630(void* self, uintptr_t key); // findValueByKey
 // Known callee 0x0041A4F0: sub_0041A4F0 (thiscall, no stack args).
-extern void __thiscall ext_0041A4F0(void* self);
+extern void __thiscall ext_0041A4F0(void* self); // NMData::RealChannel::clear
 // Callee 0x00412720: sub_00412720 (1022B, not yet lifted). thiscall, six stack args.
 extern void __thiscall ext_00412720(void* self, uintptr_t a1, uintptr_t a2, uintptr_t a3,
                                         uintptr_t a4, uintptr_t a5, uintptr_t a6);
 // Callee 0x0041AB80: sub_0041AB80 (349B, not yet lifted). thiscall, two stack args.
-extern void __thiscall ext_0041AB80(void* self, uintptr_t a1, uintptr_t a2);
+extern void __thiscall ext_0041AB80(void* self, uintptr_t a1, uintptr_t a2); // MultiTrackView::CompositeEventTrack::emitTagBytesAndNotify_0041AB80
 // Callee 0x00410DD0: sub_00410DD0 (997B, not yet lifted). thiscall, four stack args.
 extern void __thiscall ext_00410DD0(void* self, uintptr_t a1, uintptr_t a2, uintptr_t a3,
                                         uintptr_t a4);
@@ -332,7 +333,7 @@ extern void __thiscall fn_00412B20(void* self, uint32_t a1, uint32_t a2) {
         return;
     }
 
-    ext_0041A4F0(static_cast<uint8_t*>(lift_field<void*>(self, 0x30)) + 0x1B4);
+    ext_0041A4F0(static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap)) + 0x1B4);
 
     // Seven ext_00412720 calls: (this=self, a1, ebx, ebp, a2, k, flag).
     ext_00412720(self, a1, ebx, ebp, a2, 0, 0);
@@ -343,7 +344,7 @@ extern void __thiscall fn_00412B20(void* self, uint32_t a1, uint32_t a2) {
     ext_00412720(self, a1, ebx, ebp, a2, 2, 1);
     ext_00412720(self, a1, ebx, ebp, a2, 4, 1);
 
-    ext_0041AB80(static_cast<uint8_t*>(lift_field<void*>(self, 0x30)) + 0x1B4, a1,
+    ext_0041AB80(static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap)) + 0x1B4, a1,
                  0x00453C3Cu);
 
     ext_00410DD0(self, a1, ebx, ebp, a2);
@@ -415,17 +416,17 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
 
     int32_t pt[2] = { pt_x, pt_y };
     void* obj = ext_0045E930(lift_field<void*>(self, 0x50), arg0);
-    void* view_obj = lift_field<void*>(self, 0x30);
+    void* view_obj = lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap);
     void* hwnd = lift_field<void*>(view_obj, 0x20);
-    ((ClientToScreenFn)mem_00925630)(hwnd, pt);
+    ((ClientToScreenFn)(uintptr_t)mem_00925630)(hwnd, pt);
 
     uint32_t menu_buf[2] = { 0x0092BD7C, 0 };
-    uint32_t hmenu = ((CreatePopupMenuFn)mem_00925638)();
+    uint32_t hmenu = ((CreatePopupMenuFn)(uintptr_t)mem_00925638)();
     ext_006A616C(menu_buf, hmenu);
 
     void* doc = reinterpret_cast<void*>(ext_00468180());
     uint32_t item_type = lift_field<uint32_t>(arg0, 0x08);
-    AppendMenuAFn append_menu = (AppendMenuAFn)mem_00925634;
+    AppendMenuAFn append_menu = (AppendMenuAFn)(uintptr_t)mem_00925634;
 
     if (ext_004409C0(arg0) != 0) {
         append_menu(menu_buf[1], 0, 0x6F, "&Disable Event");
@@ -451,7 +452,7 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
     append_menu(menu_buf[1], 0x800, 0, nullptr);
     append_menu(menu_buf[1], 0, 0x6E, "&Delete Selected Events");
 
-    int32_t cmd = ext_0043C930(lift_field<void*>(self, 0x30), menu_buf, pt);
+    int32_t cmd = ext_0043C930(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), menu_buf, pt);
     switch (cmd) {
         case 0x65: {
             ext_004313A0(reinterpret_cast<void*>(mem_00ACDB40));
@@ -462,9 +463,9 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
             uint8_t str_buf[32];
             uint8_t dlg_buf[480];
             uint8_t guard[4];
-            ((StdStringConcatFn)mem_00924FD0)(str_buf, reinterpret_cast<void*>(0x00B593AC), reinterpret_cast<void*>(0x00AD7A88));
-            const char* s1 = ((StdStringCStrFn)mem_00924FF0)(str_buf);
-            const char* s2 = ((StdStringCStrFn)mem_00924FF0)(reinterpret_cast<void*>(0x00B59240));
+            ((StdStringConcatFn)(uintptr_t)mem_00924FD0)(str_buf, reinterpret_cast<void*>(0x00B593AC), reinterpret_cast<void*>(0x00AD7A88));
+            const char* s1 = ((StdStringCStrFn)(uintptr_t)mem_00924FF0)(str_buf);
+            const char* s2 = ((StdStringCStrFn)(uintptr_t)mem_00924FF0)(reinterpret_cast<void*>(0x00B59240));
             ext_006A5F68(dlg_buf, 0, s2, 0, 0, s1, 0, 0);
             if (ext_006A5F62(dlg_buf) == 1) {
                 ext_0040BF00(guard);
@@ -475,24 +476,24 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
                     void* sub = reinterpret_cast<uint8_t*>(casted) + 0x19C;
                     void* vt_obj = lift_field<void*>(casted, 0x19C);
                     void* vt = reinterpret_cast<uint8_t*>(vt_obj) + 0x24;
-                    const char* txt = ((CStringGetBufferFn)mem_00924300)(cstr_buf, 1);
+                    const char* txt = ((CStringGetBufferFn)(uintptr_t)mem_00924300)(cstr_buf, 1);
                     typedef void (__thiscall *Vfn0)(void*, const char*);
                     ((*reinterpret_cast<Vfn0**>(vt))[0])(sub, txt);
                 }
-                ((CStringDtorFn)mem_009242F4)(cstr_buf);
+                ((CStringDtorFn)(uintptr_t)mem_009242F4)(cstr_buf);
                 ext_0040BF20(guard);
             }
             ext_006A5F56(dlg_buf);
-            ((StdStringDtorFn)mem_00924FF4)(str_buf);
+            ((StdStringDtorFn)(uintptr_t)mem_00924FF4)(str_buf);
             break;
         }
         case 0x68: {
             uint8_t str_buf[32];
             uint8_t dlg_buf[480];
             uint8_t guard[4];
-            ((StdStringConcatFn)mem_00924FD0)(str_buf, reinterpret_cast<void*>(0x00B593AC), reinterpret_cast<void*>(0x00AD7A88));
-            const char* s1 = ((StdStringCStrFn)mem_00924FF0)(str_buf);
-            const char* s2 = ((StdStringCStrFn)mem_00924FF0)(reinterpret_cast<void*>(0x00B59240));
+            ((StdStringConcatFn)(uintptr_t)mem_00924FD0)(str_buf, reinterpret_cast<void*>(0x00B593AC), reinterpret_cast<void*>(0x00AD7A88));
+            const char* s1 = ((StdStringCStrFn)(uintptr_t)mem_00924FF0)(str_buf);
+            const char* s2 = ((StdStringCStrFn)(uintptr_t)mem_00924FF0)(reinterpret_cast<void*>(0x00B59240));
             ext_006A5F68(dlg_buf, 1, s2, 0, 0x1004, s1, 0, 0);
             if (ext_006A5F62(dlg_buf) == 1) {
                 ext_0040BF00(guard);
@@ -511,11 +512,11 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
                     typedef void (__thiscall *VfnD4)(void*);
                     ((*reinterpret_cast<VfnD4**>(d2_sub))[0xD4 / 4])(d2_sub);
 
-                    const char* txt = ((CStringGetBufferFn)mem_00924300)(cstr_buf, 0);
+                    const char* txt = ((CStringGetBufferFn)(uintptr_t)mem_00924300)(cstr_buf, 0);
                     uint8_t tmp_str[32];
-                    ((StdStringCtorFn)mem_00924FE4)(tmp_str, txt);
+                    ((StdStringCtorFn)(uintptr_t)mem_00924FE4)(tmp_str, txt);
                     ext_00486AF0(casted, tmp_str);
-                    ((StdStringDtorFn)mem_00924FF4)(tmp_str);
+                    ((StdStringDtorFn)(uintptr_t)mem_00924FF4)(tmp_str);
 
                     void* d3 = reinterpret_cast<void*>(ext_00468180());
                     void* d3_14 = lift_field<void*>(d3, 0x14);
@@ -527,11 +528,11 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
                     typedef void (__thiscall *VfnB4)(void*);
                     ((*reinterpret_cast<VfnB4**>(d4_sub))[0xB4 / 4])(d4_sub);
                 }
-                ((CStringDtorFn)mem_009242F4)(cstr_buf);
+                ((CStringDtorFn)(uintptr_t)mem_009242F4)(cstr_buf);
                 ext_0040BF20(guard);
             }
             ext_006A5F56(dlg_buf);
-            ((StdStringDtorFn)mem_00924FF4)(str_buf);
+            ((StdStringDtorFn)(uintptr_t)mem_00924FF4)(str_buf);
             break;
         }
         case 0x69: {
@@ -652,7 +653,7 @@ namespace lift_00411A80 {
     extern int32_t (__stdcall *mem_0092562C)(void*, uint32_t, uint32_t); // USER32!SetMenuDefaultItem
     extern int32_t (__stdcall *mem_00925630)(void*, POINT*); // USER32!ClientToScreen
     extern void* mem_00ACDB40;
-    extern double mem_00993828;
+    extern double mem_00993828; // 0.5
     extern int32_t (__stdcall *mem_00925688)(void*, void*, int32_t); // USER32!InvalidateRect
 
 void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
@@ -676,7 +677,7 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
     mem_00925634(menu_obj[1] ? reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])) : nullptr, 0x2, 0xFFFFFFFFu, track_name);
     mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
 
-    void* parent_view = lift_field<void*>(self, 0x30);
+    void* parent_view = lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap);
     int32_t divider_x = lift_field<int32_t>(parent_view, 0xFC);
     if (pt.x <= divider_x) {
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x75, "Show Character");
@@ -792,9 +793,9 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
     }
 
     mem_0092562C(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 1);
-    void* hwnd = lift_field<void*>(lift_field<void*>(self, 0x30), 0x20);
+    void* hwnd = lift_field<void*>(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), 0x20);
     mem_00925630(hwnd, &pt);
-    uint32_t cmd = ext_0043C930(lift_field<void*>(self, 0x30), menu_obj, &pt);
+    uint32_t cmd = ext_0043C930(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), menu_obj, &pt);
 
     switch (cmd) {
         case 0x65:
@@ -891,19 +892,19 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             break;
         }
         case 0x75:
-            ext_0043DE60(lift_field<void*>(self, 0x30), self);
+            ext_0043DE60(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), self);
             break;
         case 0x76:
-            ext_0043DEA0(lift_field<void*>(self, 0x30), self);
+            ext_0043DEA0(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), self);
             break;
         case 0x77:
-            ext_0043DEE0(lift_field<void*>(self, 0x30));
+            ext_0043DEE0(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap));
             break;
         case 0x78:
-            ext_0043DFB0(lift_field<void*>(self, 0x30));
+            ext_0043DFB0(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap));
             break;
         case 0x79: {
-            void* pv = lift_field<void*>(self, 0x30);
+            void* pv = lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap);
             using VFn = void(__thiscall*)(void*);
             void** vtbl = lift_field<void**>(pv, 0);
             reinterpret_cast<VFn>(vtbl[0x144 / 4])(pv);
@@ -1013,7 +1014,7 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             break;
     }
 
-    void* hwnd2 = lift_field<void*>(lift_field<void*>(self, 0x30), 0x20);
+    void* hwnd2 = lift_field<void*>(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), 0x20);
     mem_00925688(hwnd2, nullptr, 1);
     menu_obj[0] = 0x0092BD7C;
     ext_006A6166(menu_obj);

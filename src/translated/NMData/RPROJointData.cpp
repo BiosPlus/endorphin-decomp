@@ -4,7 +4,7 @@
 #include <string>
 
 extern "C" const char* mem_00A9F1E4;
-extern "C" void ext_005EB920(void* self, int32_t kind, int32_t arg2);
+extern "C" void ext_005EB920(void* self, int32_t kind, int32_t arg2); // NMData::FixedPathJointData::vfunc_63
 
 // [0x005EC2A0] NMData::RPROJointData::vfunc_63 (34 bytes)
 // @name NMData::RPROJointData::vfunc_63
@@ -40,8 +40,8 @@ std::string* fn_00584FD0(std::string* out) {
 
 // [0x005E23F0] NMData::RPROJointData::vfunc_54 (128 bytes)
 namespace lift_005E23F0 {
-extern void ext_005B5780(void* self, uint32_t size);
-extern void ext_005E0380(void* self, void* arg);
+extern void ext_005B5780(void* self, uint32_t size); // ctor_005B5780
+extern void ext_005E0380(void* self, void* arg); // applyStringsIfSubEnabled_005E0380
 extern void ext_006A6C87(const void* fn);
 extern uint8_t mem_00B45DBC;
 extern uint8_t mem_00B45DB4;
@@ -67,7 +67,7 @@ void* fn_005E23F0(void* self) {
 namespace lift_005F0A20 {
 extern void* ext_006A5C62(uint32_t size);        // IAT thunk -> MFC80!ord_762 (operator new)
 extern void* ext_005F0960(void* mem);            // ctor: constructs object at mem, returns it
-extern void ext_005881D0(void* self, void* arg);
+extern void ext_005881D0(void* self, void* arg); // Node::assignFrom
 extern void ext_0065F280(void* self, void* arg); // this-adjustor thunk -> sub_0065F2A0
 
 // @name NMData::RPROJointData::vfunc_17_off_C
@@ -127,10 +127,10 @@ namespace lift_005EC250 {
 // @summary Resolves a handle from arg via 0x006404E0, forwards it to RelationshipData::vfunc_22, and when the flag at +0x2F8 is set, updates the child name via 0x00640110 and 0x00640A80.
 // @field NMData::RPROJointData +0x2F8 uint8_t field_0x2f8
 
-extern uint32_t ext_006404E0(void* self, uint32_t value);
-extern void ext_005EB5A0(void* self, void* arg);
-extern uint32_t ext_00640110(void* self, uint32_t value);
-extern void ext_00640A80(uint32_t value, uint8_t flag);
+extern uint32_t ext_006404E0(void* self, uint32_t value); // createChild_006404E0
+extern void ext_005EB5A0(void* self, void* arg); // NMData::RelationshipData::vfunc_22
+extern uint32_t ext_00640110(void* self, uint32_t value); // findOrCreateChild_00640110
+extern void ext_00640A80(uint32_t value, uint8_t flag); // ResetChildNameFromBool
 extern uint32_t mem_00A9F1E4;
 extern uint32_t mem_00A9F718;
 

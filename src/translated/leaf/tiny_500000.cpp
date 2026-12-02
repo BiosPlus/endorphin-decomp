@@ -100,7 +100,7 @@ extern void __thiscall fn_0050E350(void* self, uint32_t value) {
 namespace lift_0050AD20 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_0050AB00(void* self);
+extern void ext_0050AB00(void* self); // applyVectorEntries
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0050AD20(void* self) {
@@ -115,7 +115,7 @@ void fn_0050AD20(void* self) {
 namespace lift_0050F180 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_0050F100(void* self);
+extern void ext_0050F100(void* self); // dumpEntriesAndNotify_0050F100
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0050F180(void* self) {
@@ -128,8 +128,8 @@ void fn_0050F180(void* self) {
 
 // [0x0050FA00] sub_0050FA00 (20 bytes)
 namespace lift_0050FA00 {
-extern const double mem_00950A90;
-extern const double mem_00950A60;
+extern const double mem_00950A90; // -1.797693135e+308
+extern const double mem_00950A60; // 1.797693135e+308
 
 // @name ReturnConstantByField8
 // @summary Returns one of two double constants depending on whether the dword at self+0x08 is zero.
@@ -145,8 +145,8 @@ double fn_0050FA00(void* self) {
 
 // [0x0050FA20] sub_0050FA20 (20 bytes)
 namespace lift_0050FA20 {
-extern double mem_00950A60;
-extern double mem_00950A90;
+extern double mem_00950A60; // 1.797693135e+308
+extern double mem_00950A90; // -1.797693135e+308
 
 // @name SelectConstantByField8
 // @summary Returns one of two qword constants (as x87 st0) depending on whether this->field_0x08 is nonzero.
@@ -164,7 +164,7 @@ double fn_0050FA20(void* self) {
 namespace lift_00508C10 {
 // Known callee 0x005087F0: sub_005087F0 (10 bytes). Tail-jumped to with the
 // (possibly rewritten) stack argument still in place.
-extern void __stdcall ext_005087F0(DWORD arg);
+extern void __stdcall ext_005087F0(DWORD arg); // setFieldAt0xc
 
 // @name ForwardArgIfAtMost2
 // @summary Forwards its single stdcall argument to sub_005087F0 (tail call) when the argument is <= 2 unsigned; otherwise returns immediately, popping the 4-byte argument.
@@ -295,7 +295,7 @@ double fn_0050EA10(void* self) {
 // [0x00507EB0] sub_00507EB0 (25 bytes)
 namespace lift_00507EB0 {
 // Known callee 0x005179E0: RangeOwner::destroyOwnedRange (Re-stamps this object's vtable slots, releases the owned pointer range at +0x10, then finalizes the object via ext_0065C660.)
-extern void ext_005179E0(void* self);
+extern void ext_005179E0(void* self); // RangeOwner::destroyOwnedRange
 extern int mem_0094F860;
 extern int mem_0094F854;
 extern int mem_0094F7FC;

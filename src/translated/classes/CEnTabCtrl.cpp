@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CEnTabCtrl.cpp
 #include "lift_compat.h"
+#include "CEnTabCtrl.h"
 
 // [0x00416010] CEnTabCtrl::vfunc_85 (46 bytes)
 namespace lift_00416010 {
@@ -40,7 +41,7 @@ namespace lift_00415F00 {
 // Tail-jump target outside the 151-byte body (je/jne at 0x415F1E).
 extern uint32_t ext_00415FDA();
 // Lifted callee 0x00415E30: ScaleRgbBytesClamped(packed, scale).
-extern uint32_t ext_00415E30(uint32_t packed, float scale_in);
+extern uint32_t ext_00415E30(uint32_t packed, float scale_in); // ScaleRgbBytesClamped
 extern int mem_00AC9CD8;     // global flag word
 extern void* mem_00925680;   // IAT slot holding USER32!GetSysColor
 extern float mem_0092C8C0;   // 1.4f scale constant
@@ -85,15 +86,15 @@ uint32_t fn_00415F00(void* self, uint32_t arg) {
 // [0x00416680] CEnTabCtrl::vfunc_82 (126 bytes)
 namespace lift_00416680 {
 // Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367.)
-extern uint32_t ext_006A6004(uint32_t arg);
+extern uint32_t ext_006A6004(uint32_t arg); // thunk_MFC80_ord_2367
 // Known callee 0x006A6172: thunk_MFC80_ord_2264 (IAT jump thunk forwarding to MFC80!ord_2264.)
-extern void ext_006A6172(void* self, RECT* rc, uint32_t value);
+extern void ext_006A6172(void* self, RECT* rc, uint32_t value); // thunk_MFC80_ord_2264
 // Known callee 0x00415D50: ScaleRgbByFactor_00415D50
-extern uint32_t ext_00415D50(uint32_t packed, float factor);
+extern uint32_t ext_00415D50(uint32_t packed, float factor); // ScaleRgbByFactor_00415D50
 // Known callee 0x00415E30: ScaleRgbBytesClamped
-extern uint32_t ext_00415E30(uint32_t packed, float scale_in);
+extern uint32_t ext_00415E30(uint32_t packed, float scale_in); // ScaleRgbBytesClamped
 // Known callee 0x006A61C6: thunk_MFC80_ord_2075 (IAT jump thunk forwarding to MFC80!ord_2075.)
-extern void ext_006A61C6(void* self, RECT* rc, uint32_t value);
+extern void ext_006A61C6(void* self, RECT* rc, uint32_t value); // thunk_MFC80_ord_2075
 // IAT slot holding USER32!CopyRect.
 extern int mem_00925670;
 
@@ -128,13 +129,13 @@ void fn_00416680(void* self, uint8_t* arg) {
 // [0x00416520] CEnTabCtrl::vfunc_83 (340 bytes)
 namespace lift_00416520 {
 // Lifted callee 0x006A6004: thunk_MFC80_ord_2367 (CDC::FromHandle-style: HDC -> CDC*).
-extern void* ext_006A6004(uint32_t hdc);
+extern void* ext_006A6004(uint32_t hdc); // thunk_MFC80_ord_2367
 // Lifted callee 0x00415E30: ScaleRgbBytesClamped(packed, scale).
-extern uint32_t ext_00415E30(uint32_t packed, float scale_in);
+extern uint32_t ext_00415E30(uint32_t packed, float scale_in); // ScaleRgbBytesClamped
 // Lifted callee 0x00415D50: ScaleRgbByFactor_00415D50(packed, factor).
-extern uint32_t ext_00415D50(uint32_t packed, float factor);
+extern uint32_t ext_00415D50(uint32_t packed, float factor); // ScaleRgbByFactor_00415D50
 // Lifted callee 0x006A6172: thunk_MFC80_ord_2264 (CDC::FillSolidRect(const RECT*, COLORREF), thiscall on the CDC).
-extern void ext_006A6172(void* self, RECT* rc, uint32_t value);
+extern void ext_006A6172(void* self, RECT* rc, uint32_t value); // thunk_MFC80_ord_2264
 // IAT slots (USER32 imports) and globals.
 extern int mem_00925694;   // IAT slot: USER32!SendMessageA
 extern int mem_00925670;   // IAT slot: USER32!CopyRect
@@ -150,7 +151,7 @@ void fn_00416520(void* self, void* item) {
     // Stack-frame layout of the original function is folded into locals; the
     // rectangle copy lives in `rc`, and the four-DWORD rect pointed at by the
     // FillSolidRect calls is `fill`.
-    const HWND hwnd = lift_field<HWND>(self, 0x20);
+    const HWND hwnd = lift_field<HWND>(self, lifted_layout::CEnTabCtrl_Fields::kOffset_m_hWnd);
     using SendMessageAFn = LRESULT(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
     using CopyRectFn = BOOL(__stdcall*)(RECT*, const RECT*);
     using VFn = int32_t(__thiscall*)(void*, int32_t);

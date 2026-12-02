@@ -9,9 +9,9 @@
 
 // [0x0066EBA0] ExprParser::ReadWriteMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getX(void) const, float, &public: void __thiscall NM::Vector3::setX(float)>::vfunc_41 (62 bytes)
 namespace lift_0066EBA0 {
-extern void ext_0046C3C0();
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::ReadWriteMethodType<NM::Vector3>::vfunc_41 (NM::Vector3::getX into float out-slot)
 // @class ExprParser::ReadWriteMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getX(void) const, float, &public: void __thiscall NM::Vector3::setX(float)>
@@ -46,8 +46,8 @@ namespace lift_004B1A70 {
 // @field Unknown +0x20 uint32_t field_0x20
 
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004B1A70(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -76,8 +76,8 @@ namespace lift_004B1D40 {
 // @field Unknown +0x01 uint8_t field_0x01
 
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004B1D40(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -105,8 +105,8 @@ namespace lift_004B7B80 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004B7B80(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -127,9 +127,9 @@ extern void __stdcall fn_004B7B80(void* const* self, void* arg) {
 
 // [0x00605960] ExprParser::ReadWriteMethodType<Effector, float, getForceBaseCap, setBaseForceCap>::vfunc_41 (63 bytes)
 namespace lift_00605960 {
-extern void ext_0046C3C0();
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // RTTI/throw info referenced by the null-target error path (pushed as the throw's ThrowInfo argument).
 extern const char mem_009DEC1C[];
 
@@ -167,8 +167,8 @@ namespace lift_004B7BC0 {
 // @field Unknown +0x01 uint8_t field_0x01
 
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004B7BC0(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -196,8 +196,8 @@ namespace lift_00617300 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00617300(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -225,8 +225,8 @@ namespace lift_00617520 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00617520(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -254,8 +254,8 @@ namespace lift_00618460 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00618460(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -283,8 +283,8 @@ namespace lift_00618880 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00618880(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -312,8 +312,8 @@ namespace lift_00618BB0 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00618BB0(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -341,8 +341,8 @@ namespace lift_00619F40 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00619F40(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -370,8 +370,8 @@ namespace lift_0061A220 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0061A220(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -399,8 +399,8 @@ namespace lift_0061A4E0 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0061A4E0(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -428,8 +428,8 @@ namespace lift_0061A7D0 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0061A7D0(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -457,8 +457,8 @@ namespace lift_0061AE50 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0061AE50(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -486,8 +486,8 @@ namespace lift_0061B2F0 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0061B2F0(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -515,8 +515,8 @@ namespace lift_00632D20 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00632D20(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -544,8 +544,8 @@ namespace lift_00632D70 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00632D70(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -573,8 +573,8 @@ namespace lift_00632DC0 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00632DC0(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -602,8 +602,8 @@ namespace lift_00632E10 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00632E10(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -631,8 +631,8 @@ namespace lift_00632E60 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00632E60(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -660,8 +660,8 @@ namespace lift_00632EB0 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00632EB0(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -689,8 +689,8 @@ namespace lift_00632F00 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00632F00(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -718,8 +718,8 @@ namespace lift_00632F50 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00632F50(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -747,8 +747,8 @@ namespace lift_00632FA0 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00632FA0(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -776,8 +776,8 @@ namespace lift_0066EC60 {
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x24 float field_0x24
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0066EC60(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -805,8 +805,8 @@ namespace lift_00678960 {
 // @field Unknown +0x01 uint8_t field_0x01
 
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00678960(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -827,9 +827,9 @@ extern void __stdcall fn_00678960(void* const* self, void* arg) {
 
 // [0x006059A0] ExprParser::ReadWriteMethodType<Effector, float, &public: float __thiscall Effector::getGradient(void) const, float, &public: void __thiscall Effector::setGradient(float)>::vfunc_41 (63 bytes)
 namespace lift_006059A0 {
-extern void ext_0046C3C0();
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // Virtual slot 1 of the object at ctx+0x04: float (this, ctx).
 typedef float (*ReadMethodSlot1Fn)(void* self, void* ctx);
@@ -859,9 +859,9 @@ void fn_006059A0(void* self, void* ctx) {
 
 // [0x006059E0] ExprParser::ReadWriteMethodType<Effector, float, &public: float __thiscall Effector::getGradientCap(void) const, float, &public: void __thiscall Effector::setGradientCap(float)>::vfunc_41 (63 bytes)
 namespace lift_006059E0 {
-extern void ext_0046C3C0();
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // Virtual slot 1 of the object at ctx+0x04: float (this, ctx).
 typedef float (*ReadMethodSlot1Fn)(void* self, void* ctx);
@@ -891,10 +891,10 @@ void fn_006059E0(void* self, void* ctx) {
 
 // [0x0046EA50] ExprParser::ReadWriteMethodType<ImageExporter, int, {public: int __thiscall ImageExporter::getEndFrame(void) const, 0}, int, {public: void __thiscall ImageExporter::setEndFrame(int), 0}>::vfunc_41 (68 bytes)
 namespace lift_0046EA50 {
-extern void ext_00454BB0();
-extern void ext_0046C3C0();
+extern void ext_00454BB0(); // setField10
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @name ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)
@@ -935,7 +935,7 @@ namespace lift_0046E140 {
 extern void ext_0046C040(void* self, void* value);  // sub_0046C040 (thiscall, ecx=self, one stack arg)
 extern void ext_0046C3C0(void* self);               // sub_0046C3C0 (thiscall, ecx=self)
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc_obj, const void* type_info);
+extern void ext_006A6DD2(void* exc_obj, const void* type_info); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @name ExprParser::ReadWriteMethodType<ImageExporter,bool,isEnabled,bool,setEnabled>::vfunc_41
@@ -963,10 +963,10 @@ void fn_0046E140(void* a, void* b) {
 
 // [0x0046E450] ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}>::vfunc_41 (68 bytes)
 namespace lift_0046E450 {
-extern void ext_0046C2D0();
-extern void ext_0046C3C0();
+extern void ext_0046C2D0(); // setByte24
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @name ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)
@@ -1007,10 +1007,10 @@ namespace lift_004A2530 {
 // @field ValuePtrType +0x00 void* target
 // @field ReadMethodType +0x04 void* inner
 
-extern void ext_004A24B0(void* self, uint32_t value);
-extern void ext_0046C3C0(void* exc);
+extern void ext_004A24B0(void* self, uint32_t value); // setByteFieldAt0x2c
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 void fn_004A2530(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -1032,11 +1032,11 @@ void fn_004A2530(void* const* self, void* arg) {
 // [0x0046F080] ExprParser::ReadWriteMethodType<ImageExporter, int, {public: int __thiscall ImageExporter::getImageWidth(void) const, 0}, int, {public: void __thiscall ImageExporter::setImageWidth(int), 0}>::vfunc_41 (68 bytes)
 namespace lift_0046F080 {
 // Callee 0x0046C3C0: sub_0046C3C0 (thiscall, takes the address of the first argument as `self`).
-extern void ext_0046C3C0(void* self);
+extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Callee 0x006AD060: SelectionBuffer::vfunc_0 (thiscall, one value argument).
-extern void ext_006AD060(void* self, int value);
+extern void ext_006AD060(void* self, int value); // SelectionBuffer::vfunc_0
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException).
-extern void ext_006A6DD2(void* exceptionObject, const void* throwInfo);
+extern void ext_006A6DD2(void* exceptionObject, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // ThrowInfo pointer pushed before the throw call in the original (VA 0x009DEC1C).
 static constexpr uintptr_t kThrowInfo = 0x009DEC1Cu;
@@ -1067,11 +1067,11 @@ void fn_0046F080(void* a, void* b) {
 // [0x004A2580] ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, bool, {public: void __thiscall StateMachineEditor::FSMEditView::setDrawActions(bool), 0}>::vfunc_41 (68 bytes)
 namespace lift_004A2580 {
 // Setter: StateMachineEditor::FSMEditView::setDrawActions(bool), thiscall with one stack argument.
-extern void ext_004A24C0(void* self, bool value);
+extern void ext_004A24C0(void* self, bool value); // setByteFieldAt0x2d
 // Null-target path helper (sub_0046C3C0): constructs the exception object from arg1.
-extern void ext_0046C3C0();
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView>::vfunc_41 (drawActions -> setDrawActions)
 // @class ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, bool, {public: void __thiscall StateMachineEditor::FSMEditView::setDrawActions(bool), 0}>
@@ -1105,10 +1105,10 @@ namespace lift_004701F0 {
 // @name ExprParser::ReadWriteMethodType<RuntimeEngine, bool, {public: bool __thiscall RuntimeEngine::getPlaybackLoopingEnabled(void) const, 0}, bool, {public: void __thiscall RuntimeEngine::enablePlaybackLooping(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<RuntimeEngine, bool, {public: bool __thiscall RuntimeEngine::getPlaybackLoopingEnabled(void) const, 0}, bool, {public: void __thiscall RuntimeEngine::enablePlaybackLooping(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_0046F8F0();
-extern void ext_0046C3C0();
+extern void ext_0046F8F0(); // SetByteAt1D8
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -1143,10 +1143,10 @@ namespace lift_004712B0 {
 // @name ExprParser::ReadWriteMethodType<RuntimeEngine, int, {public: int __thiscall RuntimeEngine::getNumTicksToRun(void) const, 0}, int, {public: void __thiscall RuntimeEngine::setNumTicksToRun(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<RuntimeEngine, int, {public: int __thiscall RuntimeEngine::getNumTicksToRun(void) const, 0}, int, {public: void __thiscall RuntimeEngine::setNumTicksToRun(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_0046FF50();
-extern void ext_0046C3C0();
+extern void ext_0046FF50(); // SetValueAndForwardToChild
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -1183,10 +1183,10 @@ namespace lift_004A2740 {
 // @name ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, int, {public: int __thiscall StateMachineEditor::FSMEditView::getCodeWindowFontSize(void) const, 0}, int, {public: void __thiscall StateMachineEditor::FSMEditView::setCodeWindowFontSize(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, int, {public: int __thiscall StateMachineEditor::FSMEditView::getCodeWindowFontSize(void) const, 0}, int, {public: void __thiscall StateMachineEditor::FSMEditView::setCodeWindowFontSize(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004A24A0();
-extern void ext_0046C3C0();
+extern void ext_004A24A0(); // setGlobalU32FromArg
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -1223,10 +1223,10 @@ namespace lift_004B54F0 {
 // @name ExprParser::ReadWriteMethodType<NMData::GraphEngineData, bool, {public: bool __thiscall NMData::GraphEngineData::attachToFrameBuffer(void) const, 0}, bool, {public: void __thiscall NMData::GraphEngineData::setAttachToFrameBuffer(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::GraphEngineData, bool, {public: bool __thiscall NMData::GraphEngineData::attachToFrameBuffer(void) const, 0}, bool, {public: void __thiscall NMData::GraphEngineData::setAttachToFrameBuffer(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004B5250();
-extern void ext_0046C3C0();
+extern void ext_004B5250(); // setFlagAndSyncBytes
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -1261,10 +1261,10 @@ namespace lift_004C0FF0 {
 // @name ExprParser::ReadWriteMethodType<NMData::TriggeredEventData, int, {public: int __thiscall NMData::TriggeredEventData::getStartFrameNumber(void) const, 0}, int, {[thunk]: __thiscall NMData::TriggeredEventData::`vcall'{276, {flat}}, 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::TriggeredEventData, int, {public: int __thiscall NMData::TriggeredEventData::getStartFrameNumber(void) const, 0}, int, {[thunk]: __thiscall NMData::TriggeredEventData::`vcall'{276, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004C0FE0();
-extern void ext_0046C3C0();
+extern void ext_004C0FE0(); // vcallSlot_0x114
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -1301,10 +1301,10 @@ namespace lift_004C1C70 {
 // @name ExprParser::ReadWriteMethodType<NMData::TriggeredEventData, int, {public: int __thiscall NMData::TriggeredEventData::getEndFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::TriggeredEventData::setEndFrameNumber(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::TriggeredEventData, int, {public: int __thiscall NMData::TriggeredEventData::getEndFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::TriggeredEventData::setEndFrameNumber(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004C1AC0();
-extern void ext_0046C3C0();
+extern void ext_004C1AC0(); // setValueAboveField15cAndNotify
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -1341,10 +1341,10 @@ namespace lift_004C5840 {
 // @name ExprParser::ReadWriteMethodType<NMData::ForceEventData, int, {public: int __thiscall NMData::ForceEventData::getFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::ForceEventData::setFrameNumber(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::ForceEventData, int, {public: int __thiscall NMData::ForceEventData::getFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::ForceEventData::setFrameNumber(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004C4DC0();
-extern void ext_0046C3C0();
+extern void ext_004C4DC0(); // GWCCategoryWithButtonsItem::vfunc_11
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -1381,10 +1381,10 @@ namespace lift_004CAE90 {
 // @name ExprParser::ReadWriteMethodType<NMData::MetaBodyConstraintData, bool, {public: bool __thiscall NMData::MetaBodyConstraintData::mustKeepOffset(void) const, 0}, bool, {public: void __thiscall NMData::MetaBodyConstraintData::setMustKeepOffset(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyConstraintData, bool, {public: bool __thiscall NMData::MetaBodyConstraintData::mustKeepOffset(void) const, 0}, bool, {public: void __thiscall NMData::MetaBodyConstraintData::setMustKeepOffset(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004CA2E0();
-extern void ext_0046C3C0();
+extern void ext_004CA2E0(); // setByteFieldAt0x1a0
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -1419,10 +1419,10 @@ namespace lift_004D5320 {
 // @name ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setIsInitTargetPoseEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setIsInitTargetPoseEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004D3B30();
-extern void ext_0046C3C0();
+extern void ext_004D3B30(); // ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setIsInitTargetPoseEnabled(bool), 0}>::call_SetGlobalObjectFlag4IfPresent
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -1457,10 +1457,10 @@ namespace lift_004D5370 {
 // @name ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setIsUseSubticksEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setIsUseSubticksEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004D3B50();
-extern void ext_0046C3C0();
+extern void ext_004D3B50(); // ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setIsUseSubticksEnabled(bool), 0}>::call_SetGlobalObjectFlag4IfPresent
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -1495,10 +1495,10 @@ namespace lift_004D53C0 {
 // @name ExprParser::ReadWriteMethodType<NMData::RigEventData, int, {public: int __thiscall NMData::RigEventData::getInitialPhysicsTicks(void) const, 0}, int, {public: void __thiscall NMData::RigEventData::setInitialPhysicsTicks(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::RigEventData, int, {public: int __thiscall NMData::RigEventData::getInitialPhysicsTicks(void) const, 0}, int, {public: void __thiscall NMData::RigEventData::setInitialPhysicsTicks(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004D3B70();
-extern void ext_0046C3C0();
+extern void ext_004D3B70(); // ExprParser::ReadWriteMethodType<NMData::RigEventData, int, {public: int __thiscall NMData::RigEventData::getInitialPhysicsTicks(void) const, 0}, int, {public: void __thiscall NMData::RigEventData::setInitialPhysicsTicks(int), 0}>::call_SetGlobalObjectFlag4IfPresent
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -1535,10 +1535,10 @@ namespace lift_004D5410 {
 // @name ExprParser::ReadWriteMethodType<NMData::RigEventData, int, {public: int __thiscall NMData::RigEventData::getPhysicsTicks(void) const, 0}, int, {public: void __thiscall NMData::RigEventData::setPhysicsTicks(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::RigEventData, int, {public: int __thiscall NMData::RigEventData::getPhysicsTicks(void) const, 0}, int, {public: void __thiscall NMData::RigEventData::setPhysicsTicks(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004D3B90();
-extern void ext_0046C3C0();
+extern void ext_004D3B90(); // ExprParser::ReadWriteMethodType<NMData::RigEventData, int, {public: int __thiscall NMData::RigEventData::getPhysicsTicks(void) const, 0}, int, {public: void __thiscall NMData::RigEventData::setPhysicsTicks(int), 0}>::call_SetGlobalObjectFlag4IfPresent
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -1575,10 +1575,10 @@ namespace lift_004D5460 {
 // @name ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isGravityEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setGravityEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isGravityEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setGravityEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004D3BD0();
-extern void ext_0046C3C0();
+extern void ext_004D3BD0(); // ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isGravityEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setGravityEnabled(bool), 0}>::call_SetGlobalObjectFlag4IfPresent
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -1613,10 +1613,10 @@ namespace lift_004D54B0 {
 // @name ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setFrictionEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setFrictionEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004D3BF0();
-extern void ext_0046C3C0();
+extern void ext_004D3BF0(); // ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setFrictionEnabled(bool), 0}>::call_SetGlobalObjectFlag4IfPresent
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -1651,10 +1651,10 @@ namespace lift_004D6C80 {
 // @name ExprParser::ReadWriteMethodType<NMData::RigEventData, int, {private: int __thiscall NMData::RigEventData::getSaveTweakToStockCharacterDummy(void) const, 0}, int, {private: void __thiscall NMData::RigEventData::saveTweakToStockCharacter(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::RigEventData, int, {private: int __thiscall NMData::RigEventData::getSaveTweakToStockCharacterDummy(void) const, 0}, int, {private: void __thiscall NMData::RigEventData::saveTweakToStockCharacter(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004D4650();
-extern void ext_0046C3C0();
+extern void ext_004D4650(); // RigManager::removeSelectedEntry_004D4650
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -1691,10 +1691,10 @@ namespace lift_004D9DA0 {
 // @name ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isVisible(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setIsVisible(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isVisible(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setIsVisible(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004D9CE0();
-extern void ext_0046C3C0();
+extern void ext_004D9CE0(); // SubsystemHost::broadcastFlagThenDispatch
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -1729,10 +1729,10 @@ namespace lift_004DE7D0 {
 // @name ExprParser::ReadWriteMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, bool, {public: void __thiscall NMData::AnimationEventData::setIsPassiveAnimationEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, bool, {public: void __thiscall NMData::AnimationEventData::setIsPassiveAnimationEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004DDEB0();
-extern void ext_0046C3C0();
+extern void ext_004DDEB0(); // setByteField9d6
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -1767,10 +1767,10 @@ namespace lift_004DE840 {
 // @name ExprParser::ReadWriteMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isActiveAnimationEnabled(void) const, 0}, bool, {public: void __thiscall NMData::AnimationEventData::setIsActiveAnimationEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isActiveAnimationEnabled(void) const, 0}, bool, {public: void __thiscall NMData::AnimationEventData::setIsActiveAnimationEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004DDEA0();
-extern void ext_0046C3C0();
+extern void ext_004DDEA0(); // setByteFieldAt0x9d5
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -1805,10 +1805,10 @@ namespace lift_004DE930 {
 // @name ExprParser::ReadWriteMethodType<NMData::AnimationEventData, int, {public: int __thiscall NMData::AnimationEventData::getCopyFromReferenceObjectDummy(void) const, 0}, int, {public: void __thiscall NMData::AnimationEventData::copyFromReferenceObject(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::AnimationEventData, int, {public: int __thiscall NMData::AnimationEventData::getCopyFromReferenceObjectDummy(void) const, 0}, int, {public: void __thiscall NMData::AnimationEventData::copyFromReferenceObject(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00402040();
-extern void ext_0046C3C0();
+extern void ext_00402040(); // AVIIO::vfunc_1
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -1845,10 +1845,10 @@ namespace lift_004E25D0 {
 // @name ExprParser::ReadWriteMethodType<NMData::AnimationEventData, int, {public: int __thiscall NMData::AnimationEventData::getMotionStartFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::AnimationEventData::setMotionStartFrameNumber(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::AnimationEventData, int, {public: int __thiscall NMData::AnimationEventData::getMotionStartFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::AnimationEventData::setMotionStartFrameNumber(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004E1D10();
-extern void ext_0046C3C0();
+extern void ext_004E1D10(); // syncFrameDeltaAndDispatch
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -1885,10 +1885,10 @@ namespace lift_004E2620 {
 // @name ExprParser::ReadWriteMethodType<NMData::AnimationEventData, int, {public: int __thiscall NMData::AnimationEventData::getMotionEndFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::AnimationEventData::setMotionEndFrameNumber(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::AnimationEventData, int, {public: int __thiscall NMData::AnimationEventData::getMotionEndFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::AnimationEventData::setMotionEndFrameNumber(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004E1D40();
-extern void ext_0046C3C0();
+extern void ext_004E1D40(); // syncFrameDeltaAndDispatchOffset
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -1925,10 +1925,10 @@ namespace lift_004E2670 {
 // @name ExprParser::ReadWriteMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::getAnimationVisibility(void) const, 0}, bool, {public: void __thiscall NMData::AnimationEventData::setAnimationVisibility(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::getAnimationVisibility(void) const, 0}, bool, {public: void __thiscall NMData::AnimationEventData::setAnimationVisibility(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004E1DC0();
-extern void ext_0046C3C0();
+extern void ext_004E1DC0(); // Container::setFlagOnChildren
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -1963,10 +1963,10 @@ namespace lift_004ECCA0 {
 // @name ExprParser::ReadWriteMethodType<SelectionVariable, int, {public: int __thiscall SelectionVariable::getNumRequiredObjects(void) const, 0}, int, {public: void __thiscall SelectionVariable::setNumRequiredObjects(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<SelectionVariable, int, {public: int __thiscall SelectionVariable::getNumRequiredObjects(void) const, 0}, int, {public: void __thiscall SelectionVariable::setNumRequiredObjects(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004D3930();
-extern void ext_0046C3C0();
+extern void ext_004D3930(); // Sensors::CompoundSensorFrontalPlane::vfunc_26
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -2003,10 +2003,10 @@ namespace lift_00505A30 {
 // @name ExprParser::ReadWriteMethodType<Interpreter, int, &public: int __thiscall Interpreter::bogus(void) const, int, &public: void __thiscall Interpreter::printThroughProperties(int)>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<Interpreter, int, &public: int __thiscall Interpreter::bogus(void) const, int, &public: void __thiscall Interpreter::printThroughProperties(int)>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00505980();
-extern void ext_0046C3C0();
+extern void ext_00505980(); // Interpreter::printThroughProperties
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -2043,10 +2043,10 @@ namespace lift_00509600 {
 // @name ExprParser::ReadWriteMethodType<NMData::TaskManager, int, {public: int __thiscall NMData::TaskManager::getAccumulationType(void) const, 0}, int, {public: void __thiscall NMData::TaskManager::setAccumulationType(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::TaskManager, int, {public: int __thiscall NMData::TaskManager::getAccumulationType(void) const, 0}, int, {public: void __thiscall NMData::TaskManager::setAccumulationType(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00508C10();
-extern void ext_0046C3C0();
+extern void ext_00508C10(); // ForwardArgIfAtMost2
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -2083,10 +2083,10 @@ namespace lift_00522260 {
 // @name ExprParser::ReadWriteMethodType<ThreeLayerNet, int, &public: int __thiscall ThreeLayerNet::getNumHidden(void) const, int, &public: void __thiscall ThreeLayerNet::setNumHidden(int)>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<ThreeLayerNet, int, &public: int __thiscall ThreeLayerNet::getNumHidden(void) const, int, &public: void __thiscall ThreeLayerNet::setNumHidden(int)>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00522190();
-extern void ext_0046C3C0();
+extern void ext_00522190(); // setFieldC4AndNotify
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -2123,10 +2123,10 @@ namespace lift_005C73A0 {
 // @name ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithAncestors(void) const, 0}, bool, {public: void __thiscall NMData::CollisionModelData::setCollidesWithAncestors(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithAncestors(void) const, 0}, bool, {public: void __thiscall NMData::CollisionModelData::setCollidesWithAncestors(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005B6460();
-extern void ext_0046C3C0();
+extern void ext_005B6460(); // setByteField19e
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2161,10 +2161,10 @@ namespace lift_005C76E0 {
 // @name ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithParent(void) const, 0}, bool, {public: void __thiscall NMData::CollisionModelData::setCollidesWithParent(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithParent(void) const, 0}, bool, {public: void __thiscall NMData::CollisionModelData::setCollidesWithParent(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005B6440();
-extern void ext_0046C3C0();
+extern void ext_005B6440(); // setByteField19c
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2199,10 +2199,10 @@ namespace lift_005C7900 {
 // @name ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithSiblings(void) const, 0}, bool, {public: void __thiscall NMData::CollisionModelData::setCollidesWithSiblings(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithSiblings(void) const, 0}, bool, {public: void __thiscall NMData::CollisionModelData::setCollidesWithSiblings(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005B6450();
-extern void ext_0046C3C0();
+extern void ext_005B6450(); // setByteField19d
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2237,10 +2237,10 @@ namespace lift_005C7C50 {
 // @name ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{108, {flat}}, 0}, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{104, {flat}}, 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{108, {flat}}, 0}, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{104, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_0064F930();
-extern void ext_0046C3C0();
+extern void ext_0064F930(); // VTable::VirtualSlot26Thunk
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2275,10 +2275,10 @@ namespace lift_005D1760 {
 // @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, bool, &public: bool __thiscall NMData::VideoPlaneData::mustDrawTimeCode(void) const, bool, &public: void __thiscall NMData::VideoPlaneData::setMustDrawTimeCode(bool)>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, bool, &public: bool __thiscall NMData::VideoPlaneData::mustDrawTimeCode(void) const, bool, &public: void __thiscall NMData::VideoPlaneData::setMustDrawTimeCode(bool)>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005CFB60();
-extern void ext_0046C3C0();
+extern void ext_005CFB60(); // GlobalSubobjectLockedDispatch
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2313,10 +2313,10 @@ namespace lift_005D1B20 {
 // @name ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {private: bool __thiscall NMData::CameraData::isFrustumVisible(void) const, 0}, bool, {private: void __thiscall NMData::CameraData::setFrustumVisible(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {private: bool __thiscall NMData::CameraData::isFrustumVisible(void) const, 0}, bool, {private: void __thiscall NMData::CameraData::setFrustumVisible(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005CFE10();
-extern void ext_0046C3C0();
+extern void ext_005CFE10(); // set_field_0x1f2
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2351,10 +2351,10 @@ namespace lift_005D1B70 {
 // @name ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isSettingsLocked(void) const, 0}, bool, {public: void __thiscall NMData::CameraData::setIsSettingsLocked(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isSettingsLocked(void) const, 0}, bool, {public: void __thiscall NMData::CameraData::setIsSettingsLocked(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005CF920();
-extern void ext_0046C3C0();
+extern void ext_005CF920(); // setByteField1f1
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2389,10 +2389,10 @@ namespace lift_005DC510 {
 // @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getStartFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setStartFrame(int)>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getStartFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setStartFrame(int)>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005DC1E0();
-extern void ext_0046C3C0();
+extern void ext_005DC1E0(); // ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getStartFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setStartFrame(int)>::setField20AndUpdateChild
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -2429,10 +2429,10 @@ namespace lift_005DC560 {
 // @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getEndFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setEndFrame(int)>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getEndFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setEndFrame(int)>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005DC270();
-extern void ext_0046C3C0();
+extern void ext_005DC270(); // ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getEndFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setEndFrame(int)>::setValueAndNotify
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -2469,10 +2469,10 @@ namespace lift_005DC5B0 {
 // @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getFrameOffset(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setFrameOffset(int)>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getFrameOffset(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setFrameOffset(int)>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005DC390();
-extern void ext_0046C3C0();
+extern void ext_005DC390(); // ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getFrameOffset(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setFrameOffset(int)>::setValueAndNotify
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -2509,10 +2509,10 @@ namespace lift_005DCD10 {
 // @name ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, bool, {public: void __thiscall NMData::CameraData::setIsVideoPlaneEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, bool, {public: void __thiscall NMData::CameraData::setIsVideoPlaneEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005DCBC0();
-extern void ext_0046C3C0();
+extern void ext_005DCBC0(); // SetEnabledWithLock
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2547,10 +2547,10 @@ namespace lift_005F5D70 {
 // @name ExprParser::ReadWriteMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, bool, {public: void __thiscall HelperGraphic::setFSMVisibility(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, bool, {public: void __thiscall HelperGraphic::setFSMVisibility(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005F51D0();
-extern void ext_0046C3C0();
+extern void ext_005F51D0(); // ExprParser::ReadWriteMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, bool, {public: void __thiscall HelperGraphic::setFSMVisibility(bool), 0}>::setField20cAndNotifySubobject
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2585,10 +2585,10 @@ namespace lift_0061B910 {
 // @name ExprParser::ReadWriteMethodType<NMData::HingeConstraint, bool, {private: bool __thiscall NMData::HingeConstraint::isEnabled(void) const, 0}, bool, {private: void __thiscall NMData::HingeConstraint::setIsEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::HingeConstraint, bool, {private: bool __thiscall NMData::HingeConstraint::isEnabled(void) const, 0}, bool, {private: void __thiscall NMData::HingeConstraint::setIsEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00610A60();
-extern void ext_0046C3C0();
+extern void ext_00610A60(); // VirtualSlot66Forward
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2623,10 +2623,10 @@ namespace lift_0061C8C0 {
 // @name ExprParser::ReadWriteMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isSwingEnabled(void) const, 0}, bool, {private: void __thiscall NMData::PrimaryTwistAndSwingConstraint::setIsSwingEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isSwingEnabled(void) const, 0}, bool, {private: void __thiscall NMData::PrimaryTwistAndSwingConstraint::setIsSwingEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00610AB0();
-extern void ext_0046C3C0();
+extern void ext_00610AB0(); // ForwardArgToVirtualSlot66
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2661,10 +2661,10 @@ namespace lift_0061CCA0 {
 // @name ExprParser::ReadWriteMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isLinearEnabled(void) const, 0}, bool, {private: void __thiscall NMData::PrimaryTwistAndSwingConstraint::setIsLinearEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isLinearEnabled(void) const, 0}, bool, {private: void __thiscall NMData::PrimaryTwistAndSwingConstraint::setIsLinearEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00610AD0();
-extern void ext_0046C3C0();
+extern void ext_00610AD0(); // ForwardArgToVirtualSlot66WithFlag2
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2699,10 +2699,10 @@ namespace lift_00632FF0 {
 // @name ExprParser::ReadWriteMethodType<EffectorSkeletal, int, &public: int __thiscall EffectorSkeletal::getAngularDriveMode(void) const, int, &public: void __thiscall EffectorSkeletal::setAngularDriveMode(int)>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, int, &public: int __thiscall EffectorSkeletal::getAngularDriveMode(void) const, int, &public: void __thiscall EffectorSkeletal::setAngularDriveMode(int)>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00630370();
-extern void ext_0046C3C0();
+extern void ext_00630370(); // setFieldC4
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -2739,10 +2739,10 @@ namespace lift_00633040 {
 // @name ExprParser::ReadWriteMethodType<EffectorSkeletal, int, &public: int __thiscall EffectorSkeletal::getLinearDriveMode(void) const, int, &public: void __thiscall EffectorSkeletal::setLinearDriveMode(int)>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, int, &public: int __thiscall EffectorSkeletal::getLinearDriveMode(void) const, int, &public: void __thiscall EffectorSkeletal::setLinearDriveMode(int)>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00630380();
-extern void ext_0046C3C0();
+extern void ext_00630380(); // setFieldC0
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -2779,10 +2779,10 @@ namespace lift_00642040 {
 // @name ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDebugDrawEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDebugDrawEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDebugDrawEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDebugDrawEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00641FA0();
-extern void ext_0046C3C0();
+extern void ext_00641FA0(); // setByteFieldAt0x18
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2817,10 +2817,10 @@ namespace lift_006429E0 {
 // @name ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactsEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawContactsEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactsEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawContactsEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00642390();
-extern void ext_0046C3C0();
+extern void ext_00642390(); // ToggleFlagBit0IfMismatch
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2855,10 +2855,10 @@ namespace lift_00642D20 {
 // @name ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactForcesEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawContactForcesEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactForcesEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawContactForcesEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_006423B0();
-extern void ext_0046C3C0();
+extern void ext_006423B0(); // setFlag2IfDiffers
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2893,10 +2893,10 @@ namespace lift_00643060 {
 // @name ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawAABBSEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawAABBSEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawAABBSEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawAABBSEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_006423D0();
-extern void ext_0046C3C0();
+extern void ext_006423D0(); // setFlag8To
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2931,10 +2931,10 @@ namespace lift_006433A0 {
 // @name ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawGeometryEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawGeometryEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawGeometryEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawGeometryEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_006423F0();
-extern void ext_0046C3C0();
+extern void ext_006423F0(); // ToggleFlagBit0IfMismatch
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -2969,10 +2969,10 @@ namespace lift_00643630 {
 // @name ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawEnabledOnlyEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawEnabledOnlyEnabled(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawEnabledOnlyEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawEnabledOnlyEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046E450 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00642410();
-extern void ext_0046C3C0();
+extern void ext_00642410(); // ToggleFlagBit0IfMismatch
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -3007,10 +3007,10 @@ namespace lift_0068C460 {
 // @name ExprParser::ReadWriteMethodType<Randomizer, int, {public: int __thiscall Randomizer::getSeed(void) const, 0}, int, {public: void __thiscall Randomizer::setSeed(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<Randomizer, int, {public: int __thiscall Randomizer::getSeed(void) const, 0}, int, {public: void __thiscall Randomizer::setSeed(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_006B0C30();
-extern void ext_0046C3C0();
+extern void ext_006B0C30(); // setFieldAt0x8
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -3047,10 +3047,10 @@ namespace lift_006930E0 {
 // @name ExprParser::ReadWriteMethodType<ValuePtrArrayObject, int, {public: int __thiscall ValuePtrArrayObject::getSize(void) const, 0}, int, {public: void __thiscall ValuePtrArrayObject::setSize(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<ValuePtrArrayObject, int, {public: int __thiscall ValuePtrArrayObject::getSize(void) const, 0}, int, {public: void __thiscall ValuePtrArrayObject::setSize(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004EDC60();
-extern void ext_0046C3C0();
+extern void ext_004EDC60(); // ExprParser::ReadWriteMethodType<ValuePtrArrayObject, int, {public: int __thiscall ValuePtrArrayObject::getSize(void) const, 0}, int, {public: void __thiscall ValuePtrArrayObject::setSize(int), 0}>::resizeEmbeddedVector8
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -3121,10 +3121,10 @@ void fn_004A2630(uint32_t self_ptr, uint32_t arg) {
 
 // [0x004A26A0] ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditionNumber(void) const, 0}, bool, {public: void __thiscall StateMachineEditor::FSMEditView::setDrawConditionNumber(bool), 0}>::vfunc_41 (68 bytes)
 namespace lift_004A26A0 {
-extern void ext_004A24F0(void* self, uintptr_t value);
-extern void ext_0046C3C0(void* self);
+extern void ext_004A24F0(void* self, uintptr_t value); // setByteFieldAt0x2f
+extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, uintptr_t throwInfo);
+extern void ext_006A6DD2(void* exc, uintptr_t throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // @name ReadWriteMethodType<FSMEditView>::vfunc_41 (drawConditionNumber -> setDrawConditionNumber)
 // @class ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditionNumber(void) const, 0}, bool, {public: void __thiscall StateMachineEditor::FSMEditView::setDrawConditionNumber(bool), 0}>
@@ -3153,9 +3153,9 @@ void fn_004A26A0(void* arg1, void* arg2) {
 // [0x004B1ED0] ExprParser::ReadWriteMethodType<NMData::GraphEngineData, int, {public: int __thiscall NMData::GraphEngineData::getMinNumTimeSteps(void) const, 0}, int, {public: void __thiscall NMData::GraphEngineData::setMinNumTimeSteps(int), 0}>::vfunc_41 (68 bytes)
 namespace lift_004B1ED0 {
 // Setter NMData::GraphEngineData::setMinNumTimeSteps(int) (thiscall in the binary; self = target).
-extern void ext_004B0EB0(void* self, int32_t value);
+extern void ext_004B0EB0(void* self, int32_t value); // setFieldAt0x34
 // Helper invoked with the address of the valuePtr parameter slot before the throw path (thiscall in the binary).
-extern void ext_0046C3C0(void* self);
+extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 // Replaced below by a portable C++ throw.
 
@@ -3183,11 +3183,11 @@ void fn_004B1ED0(void** valuePtr, void* readWrite) {
 // [0x004AA9B0] ExprParser::ReadWriteMethodType<NMData::BehaviourData,...>::vfunc_41 (68 bytes)
 namespace lift_004AA9B0 {
 // Callee 0x004C1710 (thiscall: ecx = self, one stack argument, callee pops 4 bytes).
-extern void __thiscall ext_004C1710(void* self, uint32_t value);
+extern void __thiscall ext_004C1710(void* self, uint32_t value); // vcallSlot_0x110
 // Callee 0x0046C3C0 (thiscall: ecx = exception object slot); builds the null-target exception.
-extern void __thiscall ext_0046C3C0(void* self);
+extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
 // IAT thunk forwarding to MSVCR80!_CxxThrowException(object, throw_info).
-extern void __cdecl ext_006A6DD2(void* object, const void* throw_info);
+extern void __cdecl ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // ThrowInfo descriptor for the exception thrown on a null target.
 extern uint8_t mem_009DEC1C[];
 
@@ -3214,11 +3214,11 @@ void __stdcall fn_004AA9B0(void* ctx, void* src) {
 // [0x005F5CC0] ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getColour(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setColour(class NM::Vector3 const &), 0}>::vfunc_41 (68 bytes)
 namespace lift_005F5CC0 {
 // Callee 0x005F53E0: thiscall HelperGraphic::setColour(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005F53E0();
+extern void ext_005F53E0(); // setVec3AndMarkDirty
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetColourFn)(void* self, const void* colour);
 typedef const void* (*GetColourVFunc)(void* self, void* arg);
@@ -3250,11 +3250,11 @@ void fn_005F5CC0(void** target, void* src) {
 // [0x005F5DC0] ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getPosition(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setPosition(class NM::Vector3 const &), 0}>::vfunc_41 (68 bytes)
 namespace lift_005F5DC0 {
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005F5670();
+extern void ext_005F5670(); // setTargetVec3AtOffset30
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -3285,10 +3285,10 @@ void fn_005F5DC0(void** target, void* src) {
 
 // [0x006332E0] ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingVelocity(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingVelocity(class NM::Vector3 const &)>::vfunc_41 (68 bytes)
 namespace lift_006332E0 {
-extern void ext_006304E0();
-extern void ext_0046C3C0(void* exc);
+extern void ext_006304E0(); // setVec3AtB4AndClearFlagF6
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::ReadWriteMethodType<EffectorSkeletal>::vfunc_41 (EffectorSkeletal::getDesiredTwistAndSwingVelocity -> setDesiredTwistAndSwingVelocity)
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingVelocity(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingVelocity(class NM::Vector3 const &)>
@@ -3322,9 +3322,9 @@ void fn_006332E0(void** dst, void* src) {
 
 // [0x00635740] ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector4 const &, &public: class NM::Vector4 const & __thiscall EffectorSkeletal::getDesiredQuat(void) const, NM::Vector4 const &, &public: void __thiscall EffectorSkeletal::setDesiredQuat(class NM::Vector4 const &)>::vfunc_41 (68 bytes)
 namespace lift_00635740 {
-extern void ext_00630D90();
-extern void ext_0046C3C0();
-extern void ext_006A6DD2();
+extern void ext_00630D90(); // setOrthoTripleAndClearFlag
+extern void ext_0046C3C0(); // DerivedException::DerivedException
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // RTTI/throw info referenced by the null-target error path (pushed as the throw's ThrowInfo argument).
 extern const char mem_009DEC1C[];
 
@@ -3360,11 +3360,11 @@ void fn_00635740(void* const* self, void* src) {
 // [0x006331F0] ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingAngle(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingAngle(class NM::Vector3 const &)>::vfunc_41 (68 bytes)
 namespace lift_006331F0 {
 // Setter: EffectorSkeletal::setDesiredTwistAndSwingAngle (thiscall, one stack argument).
-extern void ext_00630480(void);
+extern void ext_00630480(void); // setVec3At90AndClearFlagF5
 // Exception helper (sub_0046C3C0): builds the exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, uint32_t throwInfo);
+extern void ext_006A6DD2(void* exc, uint32_t throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // Getter shape: vtable slot 5 (+0x14) of the source's inner object; thiscall, one stack argument, returns NM::Vector3 const*.
 typedef const void* (__thiscall* GetVector3Fn)(void* self, void* arg);
@@ -3400,10 +3400,10 @@ void fn_006331F0(void** self, void* src) {
 
 // [0x00633240] ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingAngle(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingAngleRaw(class NM::Vector3 const &)>::vfunc_41 (68 bytes)
 namespace lift_00633240 {
-extern void ext_006304B0(void* self, const void* value);
-extern void ext_0046C3C0(void* exc);
+extern void ext_006304B0(void* self, const void* value); // setVec3At90AndSetFlagF5
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException).
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 
 // Virtual-call shape of the source's inner getter (vtable +0x14 = slot 5): returns a Vector3 const* and takes one stack argument.
@@ -3443,9 +3443,9 @@ namespace lift_0051D310 {
 // @name ExprParser::ReadWriteMethodType<NMData::QuatChannel, NM::Vector4 const &, &public: class NM::Vector4 const & __thiscall NMData::QuatChannel::getValue(void) const, NM::Vector4 const &, &public: void __thiscall NMData::QuatChannel::setKeyFrame(class NM::Vector4 const &)>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::QuatChannel, NM::Vector4 const &, &public: class NM::Vector4 const & __thiscall NMData::QuatChannel::getValue(void) const, NM::Vector4 const &, &public: void __thiscall NMData::QuatChannel::setKeyFrame(class NM::Vector4 const &)>
 // @summary Auto-lifted identical-shape clone of 0x00635740 (ExprParser::ReadWriteMethodType<EffectorSkeletal>::vfunc_41 (EffectorSkeletal::getDesiredQuat -> setDesiredQuat)).
-extern void ext_0051D2D0();
-extern void ext_0046C3C0();
-extern void ext_006A6DD2();
+extern void ext_0051D2D0(); // NMData::VectorChannel::setValue
+extern void ext_0046C3C0(); // DerivedException::DerivedException
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // RTTI/throw info referenced by the null-target error path (pushed as the throw's ThrowInfo argument).
 extern const char mem_009DEC1C[];
 
@@ -3480,9 +3480,9 @@ namespace lift_0058C010 {
 // @name ExprParser::ReadWriteMethodType<AnimatableTransform, NM::Vector4 const &, {protected: class NM::Vector4 const & __thiscall AnimatableTransform::getQuat(void) const, 0}, NM::Vector4 const &, {protected: void __thiscall AnimatableTransform::setQuat(class NM::Vector4 const &), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<AnimatableTransform, NM::Vector4 const &, {protected: class NM::Vector4 const & __thiscall AnimatableTransform::getQuat(void) const, 0}, NM::Vector4 const &, {protected: void __thiscall AnimatableTransform::setQuat(class NM::Vector4 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00635740 (ExprParser::ReadWriteMethodType<EffectorSkeletal>::vfunc_41 (EffectorSkeletal::getDesiredQuat -> setDesiredQuat)).
-extern void ext_0058B350();
-extern void ext_0046C3C0();
-extern void ext_006A6DD2();
+extern void ext_0058B350(); // ExprParser::ReadWriteMethodType<AnimatableTransform, NM::Vector4 const &, {protected: class NM::Vector4 const & __thiscall AnimatableTransform::getQuat(void) const, 0}, NM::Vector4 const &, {protected: void __thiscall AnimatableTransform::setQuat(class NM::Vector4 const &), 0}>::setQuaternionAndEulerAngles
+extern void ext_0046C3C0(); // DerivedException::DerivedException
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // RTTI/throw info referenced by the null-target error path (pushed as the throw's ThrowInfo argument).
 extern const char mem_009DEC1C[];
 
@@ -3517,9 +3517,9 @@ namespace lift_005F5F50 {
 // @name ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector4 const &, {public: class NM::Vector4 const & __thiscall HelperGraphic::getOrientationQuat(void) const, 0}, NM::Vector4 const &, {public: void __thiscall HelperGraphic::setOrientationQuat(class NM::Vector4 const &), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector4 const &, {public: class NM::Vector4 const & __thiscall HelperGraphic::getOrientationQuat(void) const, 0}, NM::Vector4 const &, {public: void __thiscall HelperGraphic::setOrientationQuat(class NM::Vector4 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00635740 (ExprParser::ReadWriteMethodType<EffectorSkeletal>::vfunc_41 (EffectorSkeletal::getDesiredQuat -> setDesiredQuat)).
-extern void ext_005F5730();
-extern void ext_0046C3C0();
-extern void ext_006A6DD2();
+extern void ext_005F5730(); // ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector4 const &, {public: class NM::Vector4 const & __thiscall HelperGraphic::getOrientationQuat(void) const, 0}, NM::Vector4 const &, {public: void __thiscall HelperGraphic::setOrientationQuat(class NM::Vector4 const &), 0}>::CallSlot3ThenForwardToSubcall
+extern void ext_0046C3C0(); // DerivedException::DerivedException
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // RTTI/throw info referenced by the null-target error path (pushed as the throw's ThrowInfo argument).
 extern const char mem_009DEC1C[];
 
@@ -3551,8 +3551,8 @@ void fn_005F5F50(void* const* self, void* src) {
 
 // [0x004B7C60]
 namespace lift_004B7C60 {
-extern void __thiscall ext_0046C3C0(void* self);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::ReadWriteMethodType<NMData::EngineData,float>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::EngineData,float>
@@ -3588,9 +3588,9 @@ namespace lift_00488270 {
 // @field ExprParser::Value +0x04 void* type
 
 
-extern void __fastcall ext_00486C10(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* exc, int edx_unused);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, const void* pThrowInfo);
+extern void __fastcall ext_00486C10(void* self, int edx_unused, float value); // setField_0x220
+extern void __fastcall ext_0046C3C0(void* exc, int edx_unused); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, const void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00488270(void* dst_ptr_holder, void* src_value) {
     void* target = *reinterpret_cast<void**>(dst_ptr_holder);
@@ -3647,9 +3647,9 @@ namespace lift_004C5B80 {
 // @field ExprParser::Value arg2 +0x04 void* valueType
 
 
-extern void __thiscall ext_004C4E80(void* self, float val);
-extern void __thiscall ext_0046C3C0(void* self);
-extern void __stdcall ext_006A6DD2(void* exc, uint32_t throwInfo);
+extern void __thiscall ext_004C4E80(void* self, float val); // ExprParser::ReadWriteMethodType::call_SetGlobalObjectFlag4IfPresent
+extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* exc, uint32_t throwInfo); // thunk_MSVCR80__CxxThrowException
 
 void __thiscall fn_004C5B80(void* self, void** arg1, void** arg2) {
     (void)self;
@@ -3678,9 +3678,9 @@ namespace lift_004CEEF0 {
 // @field NMData::IncarnationEventData +0x00 void* instance
 // @field ExprParser::ValuePtr +0x04 void* evaluator
 
-extern void __fastcall ext_004CE570(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self);
-extern void ext_006A6DD2(void);
+extern void __fastcall ext_004CE570(void* self, int edx_unused, float value); // setField_0x18C
+extern void __fastcall ext_0046C3C0(void* self); // DerivedException::DerivedException
+extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004CEEF0(void* arg1, void* arg2) {
     void* instance = *reinterpret_cast<void**>(arg1);
@@ -3707,9 +3707,9 @@ namespace lift_004D1C60 {
 // @field NMData::TransitionEventData +0x194 float m_momentumScaleFactor
 
 
-extern void __fastcall ext_004D0AE0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+extern void __fastcall ext_004D0AE0(void* self, int edx_unused, float value); // setField_0x194
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 void __stdcall fn_004D1C60(void** targetPtr, void* valueWrapper) {
     void* target = *targetPtr;
@@ -3738,9 +3738,9 @@ namespace lift_004DE890 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004DDE80(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004DDE80(void* self, int edx_unused, float value); // setField_0x998
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004DE890(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -3768,9 +3768,9 @@ namespace lift_004DE8E0 {
 // @field ExprArg +0x04 void* valueObj
 
 
-extern void __fastcall ext_004DDE90(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+extern void __fastcall ext_004DDE90(void* self, int edx_unused, float value); // setField_0x994
+extern void __fastcall ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004DE8E0(void** targetPtr, void* exprArg) {
     void* target = *targetPtr;
@@ -3798,9 +3798,9 @@ namespace lift_004F6620 {
 // @field ExprArg +0x04 void* evaluator
 
 
-extern void __fastcall ext_004F4E00(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* exc, int edx_unused);
-extern void ext_006A6DD2(void* exc, void* throw_info);
+extern void __fastcall ext_004F4E00(void* self, int edx_unused, float value); // setField_0x30
+extern void __fastcall ext_0046C3C0(void* exc, int edx_unused); // DerivedException::DerivedException
+extern void ext_006A6DD2(void* exc, void* throw_info); // thunk_MSVCR80__CxxThrowException
 
 extern void __fastcall fn_004F6620(void* self, int edx_unused, void** target_ptr, void* expr_arg) {
     (void)self;
@@ -3826,9 +3826,9 @@ extern void __fastcall fn_004F6620(void* self, int edx_unused, void** target_ptr
 
 // [0x004F69A0]
 namespace lift_004F69A0 {
-extern void __fastcall ext_004F4E10(void* self, int edx_unused, float value);
-extern void __thiscall ext_0046C3C0(void* self);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+extern void __fastcall ext_004F4E10(void* self, int edx_unused, float value); // setField_0x34
+extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::ReadWriteMethodType<MatrixWithProperties, float, getY, float, setY>::vfunc_41
 // @class ExprParser::ReadWriteMethodType
@@ -3856,9 +3856,9 @@ extern void __thiscall fn_004F69A0(void* self, void* target_ptr, void* value_obj
 
 // [0x00470190]
 namespace lift_00470190 {
-extern void __thiscall ext_0046FA50(void* self, float value);
-extern void __thiscall ext_0046C3C0(void* self);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __thiscall ext_0046FA50(void* self, float value); // setNonZeroScaleAndUpdate
+extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::ReadWriteMethodType<RuntimeEngine,float,&RuntimeEngine::getTimeZoomFactor,float,&RuntimeEngine::setTimeZoomFactor>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<RuntimeEngine,float,&RuntimeEngine::getTimeZoomFactor,float,&RuntimeEngine::setTimeZoomFactor>
@@ -3894,9 +3894,9 @@ namespace lift_0046DF10 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0046C2F0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0046C2F0(void* self, int edx_unused, float value); // ImageExporter::setFrameRate
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0046DF10(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -3925,9 +3925,9 @@ namespace lift_00470240 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0046FEA0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0046FEA0(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType::setPosBufferFrameRate
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00470240(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -3956,9 +3956,9 @@ namespace lift_00470AF0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0046FC10(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0046FC10(void* self, int edx_unused, float value); // setReciprocalAndStoreValue
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00470AF0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -3987,9 +3987,9 @@ namespace lift_004B1F20 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004B10A0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004B10A0(void* self, int edx_unused, float value); // ObjectVec3_callWithScalar
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004B1F20(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4018,9 +4018,9 @@ namespace lift_004B2020 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004B10D0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004B10D0(void* self, int edx_unused, float value); // vfunc_28
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004B2020(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4049,9 +4049,9 @@ namespace lift_004B2370 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004B1100(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004B1100(void* self, int edx_unused, float value); // packQuadAndCall
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004B2370(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4080,9 +4080,9 @@ namespace lift_004B2710 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004B1130(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004B1130(void* self, int edx_unused, float value); // forwardVec3WithScalar_004B1130
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004B2710(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4111,9 +4111,9 @@ namespace lift_004F63B0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004F5170(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004F5170(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getAlpha(void) const, float, &public: void __thiscall MatrixWithProperties::setAlpha(float)>::initFromScalar_004F5170
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004F63B0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4142,9 +4142,9 @@ namespace lift_004F6480 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004F51F0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004F51F0(void* self, int edx_unused, float value); // MatrixWithProperties::setBeta
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004F6480(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4173,9 +4173,9 @@ namespace lift_004F6550 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004F5270(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004F5270(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getGamma(void) const, float, &public: void __thiscall MatrixWithProperties::setGamma(float)>::setEulerZ_004F5270
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004F6550(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4204,9 +4204,9 @@ namespace lift_004F6CF0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004F4E20(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004F4E20(void* self, int edx_unused, float value); // setField_0x38
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004F6CF0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4235,9 +4235,9 @@ namespace lift_004F7250 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004F71B0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004F71B0(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getMagnitude(void) const, float, &public: void __thiscall MatrixWithProperties::setMagnitude(float)>::scaleByInverseRatioUnderLock_004F71B0
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004F7250(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4266,9 +4266,9 @@ namespace lift_004F75A0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004F7160(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004F7160(void* self, int edx_unused, float value); // NMData::SkeletalCalibrationVariables::setFromDegreesAndCallbacks_004F7160
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004F75A0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4297,9 +4297,9 @@ namespace lift_004F75F0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_004F7110(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_004F7110(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getTheta(void) const, float, &public: void __thiscall MatrixWithProperties::setTheta(float)>::setFromSinCosDegrees_004F7110
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_004F75F0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4328,9 +4328,9 @@ namespace lift_00511F90 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00511290(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00511290(void* self, int edx_unused, float value); // setField_0x40
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00511F90(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4359,9 +4359,9 @@ namespace lift_00512060 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005112A0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005112A0(void* self, int edx_unused, float value); // setField_0x44
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00512060(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4390,9 +4390,9 @@ namespace lift_0051A400 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0051A000(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0051A000(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::RealChannel, float, &public: float __thiscall NMData::RealChannel::getValue(void) const, float, &public: void __thiscall NMData::RealChannel::setKeyFrame(float)>::ApplyFloatFromNodeOrDefault
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0051A400(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4421,9 +4421,9 @@ namespace lift_00524DA0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00524B50(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00524B50(void* self, int edx_unused, float value); // set_field_0x08_double_value
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00524DA0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4452,9 +4452,9 @@ namespace lift_00524DF0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00524BC0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00524BC0(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getBestValue(void) const, float, &public: void __thiscall NMData::VariableValue::setBestValue(float)>::SetElementDoubleFromFloat
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00524DF0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4483,9 +4483,9 @@ namespace lift_0058C0E0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058B140(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058B140(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getEulerX(void) const, 0}, float, {protected: void __thiscall AnimatableTransform::setEulerX(float), 0}>::updateOrientationFromValue_0058B140
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058C0E0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4514,9 +4514,9 @@ namespace lift_0058C1B0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058B190(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058B190(void* self, int edx_unused, float value); // UpdateOrientationFromMatrix
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058C1B0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4545,9 +4545,9 @@ namespace lift_0058C280 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058B1E0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058B1E0(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getEulerZ(void) const, 0}, float, {protected: void __thiscall AnimatableTransform::setEulerZ(float), 0}>::updateOrientationFromValue_0058B1E0
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058C280(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4576,9 +4576,9 @@ namespace lift_0058C350 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058A9A0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058A9A0(void* self, int edx_unused, float value); // SetFloatAndDispatch
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058C350(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4607,9 +4607,9 @@ namespace lift_0058C750 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058A9E0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058A9E0(void* self, int edx_unused, float value); // Owner::ForwardFloatToSubobject
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058C750(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4638,9 +4638,9 @@ namespace lift_0058CAA0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058AA20(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058AA20(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getTZ(void) const, 0}, float, {protected: void __thiscall AnimatableTransform::setTZ(float), 0}>::SetFloatAndDispatch
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058CAA0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4669,9 +4669,9 @@ namespace lift_0058F800 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058F570(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058F570(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerX(void) const, 0}, float, {public: void __thiscall TransformNode::setUserEulerX(float), 0}>::call_setScaledEulerValue
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058F800(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4700,9 +4700,9 @@ namespace lift_0058F850 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058F580(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058F580(void* self, int edx_unused, float value); // forwardFloatCall
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058F850(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4731,9 +4731,9 @@ namespace lift_0058F8A0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058F590(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058F590(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerZ(void) const, 0}, float, {public: void __thiscall TransformNode::setUserEulerZ(float), 0}>::call_setScaledEulerZ
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058F8A0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4762,9 +4762,9 @@ namespace lift_0058F8F0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058F600(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058F600(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTX(void) const, 0}, float, {public: void __thiscall TransformNode::setUserTX(float), 0}>::call_runLockedVtableSequence
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058F8F0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4793,9 +4793,9 @@ namespace lift_0058F940 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058F610(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058F610(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTY(void) const, 0}, float, {public: void __thiscall TransformNode::setUserTY(float), 0}>::call_dispatchUnderCriticalSection
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058F940(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4824,9 +4824,9 @@ namespace lift_0058F990 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_0058F620(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_0058F620(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTZ(void) const, 0}, float, {public: void __thiscall TransformNode::setUserTZ(float), 0}>::call_runLockedVtableSequence
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0058F990(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4855,9 +4855,9 @@ namespace lift_005B2A00 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005B1BE0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005B1BE0(void* self, int edx_unused, float value); // SomeClass::lockAndDispatchVec4
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005B2A00(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4886,9 +4886,9 @@ namespace lift_005B2C30 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005B1CA0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005B1CA0(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<Geometry, float, &private: float __thiscall Geometry::getParam1(void) const, float, &private: void __thiscall Geometry::setParam1(float)>::updateWithLockedVirtualCall_005B1CA0
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005B2C30(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4917,9 +4917,9 @@ namespace lift_005B2E00 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005B1D60(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005B1D60(void* self, int edx_unused, float value); // Object::setValueAndNotify
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005B2E00(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4948,9 +4948,9 @@ namespace lift_005B8A90 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005B67C0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005B67C0(void* self, int edx_unused, float value); // ForwardFloatToNestedAc
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005B8A90(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -4979,9 +4979,9 @@ namespace lift_005B8B60 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005B7020(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005B7020(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getLinearVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setLinearVelocityDamping(float), 0}>::ForwardFloatToNestedAc
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005B8B60(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5010,9 +5010,9 @@ namespace lift_005B8C30 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005B7000(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005B7000(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAngularVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setAngularVelocityDamping(float), 0}>::ForwardFloatToNestedAc
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005B8C30(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5041,9 +5041,9 @@ namespace lift_005CED90 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00648E10(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00648E10(void* self, int edx_unused, float value); // setField_0x70
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005CED90(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5072,9 +5072,9 @@ namespace lift_005D17B0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005CF960(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005CF960(void* self, int edx_unused, float value); // lockedDispatchAndStoreFloat
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D17B0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5103,9 +5103,9 @@ namespace lift_005D1800 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005CFA60(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005CFA60(void* self, int edx_unused, float value); // setFloat38AndDispatchLocked
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D1800(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5134,9 +5134,9 @@ namespace lift_005D1850 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005CF9E0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005CF9E0(void* self, int edx_unused, float value); // setFloatAndDispatchUnderCriticalSection
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D1850(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5165,9 +5165,9 @@ namespace lift_005D18A0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005CFAE0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005CFAE0(void* self, int edx_unused, float value); // setFloat40AndDispatchUnderLock
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D18A0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5196,9 +5196,9 @@ namespace lift_005D1A10 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005D0110(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005D0110(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getCentreOfInterest(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setCentreOfInterest(float), 0}>::storeFloatUnderOwnerLock
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D1A10(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5227,9 +5227,9 @@ namespace lift_005D1A60 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005D01A0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005D01A0(void* self, int edx_unused, float value); // setFloatElement5AndNotify
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D1A60(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5258,9 +5258,9 @@ namespace lift_005D1AB0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005D0240(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005D0240(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getOverscanRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setOverscanRatio(float), 0}>::storeFloatAndDispatchUnderLock
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D1AB0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5289,9 +5289,9 @@ namespace lift_005D1BC0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005D1460(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005D1460(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFieldOfView(void) const, 0}, float, {private: void __thiscall NMData::CameraData::setVPFieldOfView(float), 0}>::scaleThenStore_005D1460
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D1BC0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5320,9 +5320,9 @@ namespace lift_005D1C90 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005D1430(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005D1430(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFocalLength(void) const, 0}, float, {private: void __thiscall NMData::CameraData::setVPFocalLength(float), 0}>::call_getElementPtr
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D1C90(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5351,9 +5351,9 @@ namespace lift_005D40A0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005D1020(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005D1020(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setApertureX(float), 0}>::UpdateFloatAndDispatch
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D40A0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5382,9 +5382,9 @@ namespace lift_005D45F0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005D10C0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005D10C0(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureY(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setApertureY(float), 0}>::setElement0AndDispatch
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D45F0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5413,9 +5413,9 @@ namespace lift_005D5360 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005D1160(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005D1160(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFrontCutPlane(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setFrontCutPlane(float), 0}>::setElement3AndDispatchLocked
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D5360(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5444,9 +5444,9 @@ namespace lift_005D5640 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005D1200(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005D1200(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setBackCutPlane(float), 0}>::SetFloatElementUnderLock
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005D5640(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5475,9 +5475,9 @@ namespace lift_005DB580 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005D9E00(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005D9E00(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFocalLength(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setFocalLength(float), 0}>::updateIfEnabled_005D9E00
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005DB580(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5506,9 +5506,9 @@ namespace lift_005DB5D0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005D9EA0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005D9EA0(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getPictureRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setPictureRatio(float), 0}>::ScaleFloatAndDispatch
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005DB5D0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5537,9 +5537,9 @@ namespace lift_005DC600 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005DC300(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005DC300(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getFrameRate(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setFrameRate(float)>::StoreFloatAndDispatchUnderLock
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005DC600(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5568,9 +5568,9 @@ namespace lift_005E3970 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E25E0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E25E0(void* self, int edx_unused, float value); // NMData::HingeData::setConvertedFloat
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E3970(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5599,9 +5599,9 @@ namespace lift_005E3A40 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E2650(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E2650(void* self, int edx_unused, float value); // NMData::SkeletalJointData::setConvertedTwist
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E3A40(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5630,9 +5630,9 @@ namespace lift_005E3B10 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E26C0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E26C0(void* self, int edx_unused, float value); // NMData::SkeletalJointData::setConvertedSwing1
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E3B10(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5661,9 +5661,9 @@ namespace lift_005E3BE0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E2730(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E2730(void* self, int edx_unused, float value); // NMData::SkeletalJointData::setConvertedSwing2
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E3BE0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5692,9 +5692,9 @@ namespace lift_005E3DC0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E2790(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E2790(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitTwistSizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitTwistSizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E3DC0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5723,9 +5723,9 @@ namespace lift_005E3E90 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E27E0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E27E0(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing1SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitSwing1SizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E3E90(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5754,9 +5754,9 @@ namespace lift_005E3F60 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E2830(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E2830(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing2SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitSwing2SizeFromValuePtr(float), 0}>::forwardSetElement2ViaSubobject
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E3F60(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5785,9 +5785,9 @@ namespace lift_005E4030 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E2880(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E2880(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitRadiusForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitRadiusFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E4030(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5816,9 +5816,9 @@ namespace lift_005E4100 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E28D0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E28D0(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitTwistSizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitTwistSizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E4100(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5847,9 +5847,9 @@ namespace lift_005E41D0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E2920(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E2920(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing1SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitSwing1SizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E41D0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5878,9 +5878,9 @@ namespace lift_005E42A0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E2970(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E2970(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing2SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitSwing2SizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E42A0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5909,9 +5909,9 @@ namespace lift_005E4370 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E29C0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E29C0(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitRadiusForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitRadiusFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E4370(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5940,9 +5940,9 @@ namespace lift_005E4440 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E2200(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E2200(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentTwist(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setCurrentTwist(float), 0}>::passZeroThenValueToHelpers_005E2200
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E4440(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -5971,9 +5971,9 @@ namespace lift_005E4510 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E2240(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E2240(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentSwing1(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setCurrentSwing1(float), 0}>::setVec3YViaHelpers_005E2240
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E4510(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6002,9 +6002,9 @@ namespace lift_005E45E0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005E2280(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005E2280(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentSwing2(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setCurrentSwing2(float), 0}>::setZTransformFromParam_005E2280
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005E45E0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6033,9 +6033,9 @@ namespace lift_005F5D10 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005F5110(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005F5110(void* self, int edx_unused, float value); // setField_0x17C
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005F5D10(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6064,9 +6064,9 @@ namespace lift_005F5FA0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_005F5BC0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_005F5BC0(void* self, int edx_unused, float value); // setScaleAndInitForceMatrix
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_005F5FA0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6095,9 +6095,9 @@ namespace lift_00605A20 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00603090(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00603090(void* self, int edx_unused, float value); // blendChildRange_00603090
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00605A20(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6126,9 +6126,9 @@ namespace lift_00605A70 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00603130(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00603130(void* self, int edx_unused, float value); // blendVirtualSamplesWithEpsilon_00603130
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00605A70(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6157,9 +6157,9 @@ namespace lift_00617060 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00610B40(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00610B40(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getUserValue(void) const, float, &public: void __thiscall NMData::JointLimit::setUserValue(float)>::setFieldF08FromChild
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00617060(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6188,9 +6188,9 @@ namespace lift_006178D0 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00612230(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00612230(void* self, int edx_unused, float value); // setConvertedFloatB
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_006178D0(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6219,9 +6219,9 @@ namespace lift_00617B50 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_006121F0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_006121F0(void* self, int edx_unused, float value); // setConvertedFloatA
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00617B50(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6250,9 +6250,9 @@ namespace lift_00618E20 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_006124D0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_006124D0(void* self, int edx_unused, float value); // convertAndSetElement0
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00618E20(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6281,9 +6281,9 @@ namespace lift_00619250 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00612510(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00612510(void* self, int edx_unused, float value); // convertAndSetElement1
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00619250(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6312,9 +6312,9 @@ namespace lift_00619560 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00612550(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00612550(void* self, int edx_unused, float value); // convertAndSetElement2
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00619560(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6343,9 +6343,9 @@ namespace lift_00619990 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_006124B0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_006124B0(void* self, int edx_unused, float value); // setElement3AndSync
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00619990(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6374,9 +6374,9 @@ namespace lift_0061B630 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_006118A0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_006118A0(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::HingeConstraint, float, {private: float __thiscall NMData::HingeConstraint::getUserInitialTwist(void) const, 0}, float, {private: void __thiscall NMData::HingeConstraint::setUserInitialTwist(float), 0}>::ForwardFloatThroughGlobalSubobjectToVtblSlot60
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0061B630(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6405,9 +6405,9 @@ namespace lift_0061BE30 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00611910(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00611910(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialSwing1(void) const, 0}, float, {private: void __thiscall NMData::SecondaryTwistAndSwingConstraint::setUserInitialSwing1(float), 0}>::forwardFloatThroughChildAndVirtualF0
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0061BE30(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6436,9 +6436,9 @@ namespace lift_0061C390 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00611980(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00611980(void* self, int edx_unused, float value); // ExprParser::ReadWriteMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialSwing2(void) const, 0}, float, {private: void __thiscall NMData::SecondaryTwistAndSwingConstraint::setUserInitialSwing2(float), 0}>::forwardFloatThroughChildAndVirtualF0
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_0061C390(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6467,9 +6467,9 @@ namespace lift_00633090 {
 // @field ExprParser::ExprArg +0x04 void* typeObj
 
 
-extern void __fastcall ext_00630CB0(void* self, int edx_unused, float value);
-extern void __fastcall ext_0046C3C0(void* self, int edx_unused);
-extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo);
+extern void __fastcall ext_00630CB0(void* self, int edx_unused, float value); // initTimerState
+extern void __fastcall ext_0046C3C0(void* self, int edx_unused); // DerivedException::DerivedException
+extern void __cdecl ext_006A6DD2(void* exceptionObject, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00633090(void** targetPtr, void* valueArg) {
     void* target = *targetPtr;
@@ -6492,11 +6492,11 @@ extern void __stdcall fn_00633090(void** targetPtr, void* valueArg) {
 // [0x0059EF40] ExprParser::ReadWriteMethodType<NMData::CharacterData, float, {[thunk]: __thiscall NMData::CharacterData::`vcall'{128, {flat}}, 4}, float, {[thunk]: __thiscall NMData::CharacterData::`vcall'{100, {flat}}, 4}>::vfunc_41 (72 bytes)
 namespace lift_0059EF40 {
 // Known callee 0x006036C0: VTable::VirtualSlot25Thunk (loads the object's vtable and tail-calls slot 25 (+0x64) with the same this; result passed through).
-extern void* ext_006036C0(void* self, float value);
+extern void* ext_006036C0(void* self, float value); // VTable::VirtualSlot25Thunk
 // Known callee 0x0046C3C0: sub_0046C3C0 (105B, not yet lifted). Called with this = address of the arg1 stack slot.
-extern void ext_0046C3C0(void* self);
+extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException).
-extern void ext_006A6DD2(void* exceptionObject, const void* throwInfo);
+extern void ext_006A6DD2(void* exceptionObject, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::ReadWriteMethodType<NMData::CharacterData, float, getter, float, setter>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::CharacterData, float, {[thunk]: __thiscall NMData::CharacterData::`vcall'{128, {flat}}, 4}, float, {[thunk]: __thiscall NMData::CharacterData::`vcall'{100, {flat}}, 4}>
@@ -6536,8 +6536,8 @@ namespace lift_006330E0 {
 // @field EffectorSkeletal +0xa4 float desiredPosition_z
 
 
-extern void __thiscall ext_0046C3C0(void* self);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 void __stdcall fn_006330E0(uint32_t* arg1, uint32_t* arg2) {
     uint8_t* esi = reinterpret_cast<uint8_t*>(*arg1);
@@ -6569,8 +6569,8 @@ namespace lift_00633140 {
 // @field EffectorSkeletal +0xAC float desiredLinearVelocity_y
 // @field EffectorSkeletal +0xB0 float desiredLinearVelocity_z
 
-extern void __thiscall ext_0046C3C0(void* self);
-extern void ext_006A6DD2(void* exceptionObject, uint32_t throwInfo);
+extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
+extern void ext_006A6DD2(void* exceptionObject, uint32_t throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00633140(uint32_t* targetPtr, uint32_t* valueArg) {
     uint32_t target = *targetPtr;
@@ -6596,7 +6596,7 @@ extern void __stdcall fn_00633140(uint32_t* targetPtr, uint32_t* valueArg) {
 
 // [0x004882C0] ExprParser::ReadWriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::DesiredPoseEventData::getStrength(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::setStrength(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_004882C0 {
-extern void ext_0067A670(void* self, int arg);
+extern void ext_0067A670(void* self, int arg); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AD9E30; // function-local static guard word (bit 0 = initialized)
 extern uint32_t mem_00AD9E2C; // function-local static object storage (vptr in first dword)
 
@@ -6624,7 +6624,7 @@ void fn_004882C0(void* ret) {
 // [0x00488510] ExprParser::ReadWriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::DesiredPoseEventData::getCharacterName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall NMData::DesiredPoseEventData::`vcall'{324, {flat}}, 0}>::vfunc_40 (122 bytes)
 namespace lift_00488510 {
 // Callee 0x0067A670: thiscall(ecx = object address) with one stack argument.
-extern void ext_0067A670(uint32_t ecx_this, int32_t arg0);
+extern void ext_0067A670(uint32_t ecx_this, int32_t arg0); // storeArgIntoFirstDword_006721B0
 // Guest-global one-time-init guard flag and static instance (32-bit guest addresses).
 extern uint32_t mem_00AD9E38;
 extern uint32_t mem_00AD9E34;
@@ -6648,7 +6648,7 @@ void fn_00488510(void* self) {
 
 // [0x004886F0] ExprParser::ReadWriteMethodType<NMData::DesiredPoseEventData, float, {public: float __thiscall NMData::DesiredPoseEventData::getEntryBlendPeriod(void) const, 0}, float, {public: void __thiscall NMData::DesiredPoseEventData::setEntryBlendPeriod(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_004886F0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AD9E40;
 extern int mem_00AD9E3C;
 
@@ -6677,7 +6677,7 @@ namespace lift_0046E190 {
 extern uint32_t mem_00AD8318;
 extern uint32_t mem_00AD8314;
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_0046E190(void* self, void* out) {
     (void)self;
@@ -6695,7 +6695,7 @@ void __thiscall fn_0046E190(void* self, void* out) {
 namespace lift_00497D50 {
 // Constructor-style call for the function-local static object at mem_00ADD15C.
 // Original: call 0x0067A670 with ecx = &obj and one stack argument (0).
-extern void ext_0067A670(std::uint32_t self, std::uint32_t arg0);
+extern void ext_0067A670(std::uint32_t self, std::uint32_t arg0); // storeArgIntoFirstDword_006721B0
 
 // Guard word (bit 0 = "static already initialized/initializing") and the static object storage.
 extern int mem_00ADD160;
@@ -6728,7 +6728,7 @@ void fn_00497D50(void* self) {
 namespace lift_0046E4A0 {
 extern uint32_t mem_00AD8320;
 extern uint32_t mem_00AD831C;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 // @name ExprParser::ReadWriteMethodType<ImageExporter, bool>::vfunc_40
 // @class ExprParser::ReadWriteMethodType<ImageExporter, bool>
@@ -6751,7 +6751,7 @@ namespace lift_0049C160 {
 // @summary Lazily constructs the static State::setName ReadWriteMethodType object (once, guarded by bit 0 of mem_00ADD7F8) and publishes its address into the out-object's +0x04 slot.
 // @field ExprParser::ValuePtrType +0x04 uint32_t field_0x04
 
-extern void ext_0067A670(void* self, uint32_t flag);
+extern void ext_0067A670(void* self, uint32_t flag); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00ADD7F8; // one-time initialization guard word (bit 0)
 extern uint32_t mem_00ADD7F4; // static object storage; first dword becomes its vtable VA
 
@@ -6767,7 +6767,7 @@ void fn_0049C160(void* out) {
 
 // [0x00498260] ExprParser::ReadWriteMethodType<NMData::Transition, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::Transition::getResultantStateID(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::Transition::setResultantState(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_00498260 {
-extern void ext_0067A670(void* self, int arg);
+extern void ext_0067A670(void* self, int arg); // storeArgIntoFirstDword_006721B0
 extern int mem_00ADD168;
 extern int mem_00ADD164;
 
@@ -6799,7 +6799,7 @@ namespace lift_0046EDF0 {
 // @summary Lazily initializes static singleton at 0x00AD8334 and stores its pointer at arg0 + 0x4.
 
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AD8338;
 extern uint32_t mem_00AD8334;
 
@@ -6825,7 +6825,7 @@ namespace lift_0046E840 {
 
 extern uint32_t mem_00AD8328;
 extern uint32_t mem_00AD8324;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_0046E840(void* self, void* arg1) {
     (void)self;
@@ -6847,7 +6847,7 @@ namespace lift_0046F0D0 {
 
 extern uint32_t mem_00AD8340;
 extern uint8_t mem_00AD833C[];
-extern void ext_0067A670(void* self);
+extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_0046F0D0(void* /*self*/, void* out) {
     if ((mem_00AD8340 & 1) == 0) {
@@ -6869,7 +6869,7 @@ namespace lift_0046EAA0 {
 
 extern uint32_t mem_00AD8330;
 extern uint32_t mem_00AD832C;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_0046EAA0(void* self, uint32_t arg0) {
     (void)self;
@@ -6888,7 +6888,7 @@ namespace lift_004A2790 {
 // The frame bookkeeping (fs:[0] push/pop, EH state -1) has no portable equivalent and is omitted.
 
 // Callee 0x0067A670: constructor of the function-local static accessor object (thiscall, object in ecx, one stack arg 0).
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 
 // Init-guard byte/dword at 0x00ADE0D8 (bit 0 = "accessor constructed").
 extern unsigned char mem_00ADE0D8;
@@ -6919,7 +6919,7 @@ void fn_004A2790(void* out) {
 
 // [0x0049C270] ExprParser::ReadWriteMethodType<NMData::State, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::State::getFileName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::State::setFileName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_0049C270 {
-extern void ext_0067A670(void* thiz);
+extern void ext_0067A670(void* thiz); // storeArgIntoFirstDword_006721B0
 extern int mem_00ADD800;
 extern int mem_00ADD7FC;
 
@@ -6949,7 +6949,7 @@ namespace lift_0049C610 {
 // @summary One-time guarded setup: on first call, runs the static initializer ext_0067A670 on mem_00ADD804 and sets its vtable word to 0x93FE74; every call binds the out-object's +4 slot to the static at 0x00ADD804 and returns (stdcall, 1 arg).
 // @field ExprParser::ValuePtrType +0x04 uint32_t field_0x04
 
-extern void __thiscall ext_0067A670(void* self, uint32_t arg);
+extern void __thiscall ext_0067A670(void* self, uint32_t arg); // storeArgIntoFirstDword_006721B0
 
 extern uint32_t mem_00ADD808; // init-guard flags (bit 0 = initialized/initializing)
 extern uint32_t mem_00ADD804; // static object; first word holds vtable 0x0093FE74
@@ -6980,7 +6980,7 @@ namespace lift_00470290 {
 extern uint8_t mem_00AD8FF0;
 extern uint32_t mem_00AD8FEC;
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_00470290(void* self, uint32_t arg0) {
     (void)self;
@@ -7003,7 +7003,7 @@ namespace lift_004706A0 {
 
 extern uint32_t mem_00AD8FF8;
 extern uint8_t mem_00AD8FF4[];
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_004706A0(void* self, void* out) {
     (void)self;
@@ -7019,7 +7019,7 @@ void __thiscall fn_004706A0(void* self, void* out) {
 
 // [0x004A2AD0] ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, bool, {public: void __thiscall StateMachineEditor::FSMEditView::setDrawActions(bool), 0}>::vfunc_40 (122 bytes)
 namespace lift_004A2AD0 {
-extern void ext_0067A670(void* ctor_this, int arg);
+extern void ext_0067A670(void* ctor_this, int arg); // storeArgIntoFirstDword_006721B0
 extern int mem_00ADE0E0;
 extern int mem_00ADE0DC;
 
@@ -7043,7 +7043,7 @@ void fn_004A2AD0(void* self) {
 
 // [0x004A3820] ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, int, {public: int __thiscall StateMachineEditor::FSMEditView::getFontSize(void) const, 0}, int, {public: void __thiscall StateMachineEditor::FSMEditView::setFontSize(int), 0}>::vfunc_40 (122 bytes)
 namespace lift_004A3820 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00ADE100;
 extern int mem_00ADE0FC;
 
@@ -7066,7 +7066,7 @@ void fn_004A3820(void* self) {
 
 // [0x004A3BA0] ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, int, {public: int __thiscall StateMachineEditor::FSMEditView::getCodeWindowFontSize(void) const, 0}, int, {public: void __thiscall StateMachineEditor::FSMEditView::setCodeWindowFontSize(int), 0}>::vfunc_40 (122 bytes)
 namespace lift_004A3BA0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00ADE108;
 extern int mem_00ADE104;
 
@@ -7090,7 +7090,7 @@ void fn_004A3BA0(void* out) {
 
 // [0x004A34B0] ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawConditionNumber(void) const, 0}, bool, {public: void __thiscall StateMachineEditor::FSMEditView::setDrawConditionNumber(bool), 0}>::vfunc_40 (122 bytes)
 namespace lift_004A34B0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00ADE0F8;
 extern int mem_00ADE0F4;
 
@@ -7124,7 +7124,7 @@ extern uint32_t mem_00ADE0E8;
 // Storage of the static method-type object; first dword is its vtable pointer.
 extern uint32_t mem_00ADE0E4;
 // Base-class constructor: this in ecx, one stack argument (always 0 here).
-extern void ext_0067A670(void* self, int32_t arg);
+extern void ext_0067A670(void* self, int32_t arg); // storeArgIntoFirstDword_006721B0
 
 void ExprParser_ReadWriteMethodType_FSMEditView_DrawDepth_vfunc_40(void* out)
 {
@@ -7161,7 +7161,7 @@ void __thiscall vfunc_40(void* /*this*/, void* out) {
 // [0x004AAA00] ExprParser::ReadWriteMethodType<NMData::BehaviourData, bool, isEnabled, bool, vcall{272}>::vfunc_40 (122 bytes)
 namespace lift_004AAA00 {
 // Known callee 0x0067A670: ctor-like init routine invoked once for the static object at mem_00ADF9F0 (26 bytes).
-extern void ext_0067A670(void* self, uint32_t arg);
+extern void ext_0067A670(void* self, uint32_t arg); // storeArgIntoFirstDword_006721B0
 
 // Static one-time-init guard (bit 0 of the dword) and the static object storage.
 extern uint32_t mem_00ADF9F4;
@@ -7197,7 +7197,7 @@ namespace lift_00470B40 {
 extern uint32_t mem_00AD9000;
 extern uint32_t mem_00AD8FFC;
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 // @name ExprParser::ReadWriteMethodType<RuntimeEngine, float, getSimulationFrameRate, float, setSimulationFrameRate>::vfunc_40
 // @class ExprParser::ReadWriteMethodType<RuntimeEngine, float, getSimulationFrameRate, float, setSimulationFrameRate>
@@ -7238,7 +7238,7 @@ void __thiscall fn_00470FD0(void* this_ptr, uint8_t* out) {
 namespace lift_00471300 {
 extern uint32_t mem_00AD9010;
 extern uint32_t mem_00AD900C;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 // @name ExprParser::ReadWriteMethodType<RuntimeEngine,int,getNumTicksToRun,int,setNumTicksToRun>::vfunc_40
 // @class ExprParser::ReadWriteMethodType
@@ -7266,7 +7266,7 @@ namespace lift_004B1D80 {
 
 extern uint32_t mem_00AE0D08;
 extern uint32_t mem_00AE0D0C;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __stdcall fn_004B1D80(uint32_t arg1) {
     if ((mem_00AE0D0C & 1u) == 0u) {
@@ -7288,7 +7288,7 @@ namespace lift_004B1910 {
 extern uint32_t mem_00AE0CFC;
 extern uint32_t mem_00AE0CF8;
 
-extern void __thiscall ext_0067A670(void* this_ptr);
+extern void __thiscall ext_0067A670(void* this_ptr); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_004B1910(void* this_ptr, uintptr_t arg0) {
     (void)this_ptr;
@@ -7310,7 +7310,7 @@ namespace lift_004B1AB0 {
 
 extern uint32_t mem_00AE0D04;
 extern uint32_t mem_00AE0D00;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_004B1AB0(void* self, uint8_t* out) {
     (void)self;
@@ -7356,7 +7356,7 @@ namespace lift_004B1F70 {
 
 extern uint32_t mem_00AE0D14;
 extern uint8_t mem_00AE0D10[];
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_004B1F70(void* /*self*/, uint8_t* out) {
     if ((mem_00AE0D14 & 1u) == 0u) {
@@ -7392,7 +7392,7 @@ void __thiscall fn_004B2760(void* /*this*/, uint8_t* arg1) {
 namespace lift_004B23C0 {
 extern uint32_t mem_00AE0D24;
 extern uint32_t mem_00AE0D20;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 // @name ExprParser::ReadWriteMethodType<NMData::GraphEngineData, float, getYMin, float, setYMin>::vfunc_40
 // @class ExprParser::ReadWriteMethodType
@@ -7413,7 +7413,7 @@ void __thiscall fn_004B23C0(void* self, void* out) {
 namespace lift_004B2070 {
 extern uint32_t mem_00AE0D1C;
 extern uint32_t mem_00AE0D18;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 // @name ExprParser::ReadWriteMethodType<NMData::GraphEngineData,float,getXMax,float,setXMax>::vfunc_40
 // @class ExprParser::ReadWriteMethodType
@@ -7433,7 +7433,7 @@ void __thiscall fn_004B2070(void* self, uint32_t arg1) {
 
 // [0x004C1380] ExprParser::ReadWriteMethodType<NMData::TriggeredEventData, int, {public: int __thiscall NMData::TriggeredEventData::getEndFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::TriggeredEventData::setEndFrameNumber(int), 0}>::vfunc_40 (122 bytes)
 namespace lift_004C1380 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE301C;
 extern int mem_00AE3020;
 
@@ -7458,7 +7458,7 @@ void fn_004C1380(void* self) {
 
 // [0x004C17A0] ExprParser::ReadWriteMethodType<NMData::TriggeredEventData, bool, {public: bool __thiscall NMData::TriggeredEventData::isEnabled(void) const, 0}, bool, {[thunk]: __thiscall NMData::TriggeredEventData::`vcall'{272, {flat}}, 0}>::vfunc_40 (122 bytes)
 namespace lift_004C17A0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE3048;
 extern int mem_00AE3044;
 
@@ -7488,7 +7488,7 @@ namespace lift_004A3140 {
 extern uint32_t mem_00ADE0F0;
 extern uint32_t mem_00ADE0EC;
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_004A3140(void* self, uint8_t* arg1) {
     (void)self;
@@ -7513,7 +7513,7 @@ extern uint32_t mem_00AE36FC;
 // Static storage for the shared object; first dword is its vtable pointer.
 extern uint8_t mem_00AE36F8[];
 // Constructor-style init routine for the static object (thiscall, no stack args).
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall ExprParser_ReadWriteMethodType_vfunc40(void* self, void* out) {
     (void)self;
@@ -7537,7 +7537,7 @@ namespace lift_004B2DE0 {
 // @summary Lazily initializes static singleton at 0x00AE0D38 with vtable 0x00943014 and stores its pointer at arg0+0x4.
 
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AE0D3C;
 extern uint32_t mem_00AE0D38;
 
@@ -7560,7 +7560,7 @@ namespace lift_004B2AB0 {
 // @field OutStruct +0x04 uint32_t type_ptr
 
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AE0D30;
 extern uint32_t mem_00AE0D34;
 
@@ -7585,7 +7585,7 @@ namespace lift_004B2FE0 {
 
 extern uint8_t mem_00AE0D44;
 extern uint32_t mem_00AE0D40;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_004B2FE0(void* /*self*/, void* arg0) {
     if ((mem_00AE0D44 & 1) == 0) {
@@ -7621,7 +7621,7 @@ void __thiscall fn_004B7CB0(void* self, void* arg0) {
 // [0x004B7F40] ExprParser::ReadWriteMethodType<NMData::EngineData, float, &public: float __thiscall NMData::EngineData::getTimeZoomFactor(void) const, float, &public: void __thiscall NMData::EngineData::setTimeZoomFactor(float)>::vfunc_40 (122 bytes)
 namespace lift_004B7F40 {
 // Callee 0x0067A670 (sub_0067A670): one-time init of the static object; called with the object as `this`.
-extern void ext_0067A670(void* self);
+extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 // Guard word for the function-local static (bit 0 = initialized). Original: [0x00AE1678].
 extern uint32_t mem_00AE1678;
 // Static object storage. Original: [0x00AE1674], first dword receives the vtable pointer 0x00943ACC.
@@ -7642,7 +7642,7 @@ void fn_004B7F40(void* out) {
 
 // [0x004B8310] ExprParser::ReadWriteMethodType<NMData::EngineData, bool, &public: bool __thiscall NMData::EngineData::enableNonSphericalInertialBodies(void) const, bool, &public: void __thiscall NMData::EngineData::setEnableNonSphericalInertialBodies(bool)>::vfunc_40 (122 bytes)
 namespace lift_004B8310 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE1680;
 extern int mem_00AE167C;
 
@@ -7671,7 +7671,7 @@ namespace lift_004CB1D0 {
 // @summary Lazily constructs the shared static accessor object (guarded by a one-bit init flag) and stores its address into the ValuePtr argument at +0x04.
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 
-extern void ext_0067A670(void* self, int arg);
+extern void ext_0067A670(void* self, int arg); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE44BC;  // init-guard flags (bit 0)
 extern int mem_00AE44B8;  // static accessor object storage (vptr slot)
 
@@ -7689,7 +7689,7 @@ void fn_004CB1D0(void* out) {
 // [0x004C1040] ExprParser::ReadWriteMethodType<NMData::TriggeredEventData, int, {public: int __thiscall NMData::TriggeredEventData::getStartFrameNumber(void) const, 0}, int, {[thunk]: __thiscall NMData::TriggeredEventData::`vcall'{276, {flat}}, 0}>::vfunc_40 (122 bytes)
 namespace lift_004C1040 {
 // Constructor-style helper that initializes the function-local static at mem_00AE3014.
-extern void ext_0067A670(void* self, int arg);
+extern void ext_0067A670(void* self, int arg); // storeArgIntoFirstDword_006721B0
 // One-time initialization guard (bit 0) and the static object storage.
 extern int mem_00AE3018;
 extern int mem_00AE3014;
@@ -7713,7 +7713,7 @@ void* fn_004C1040(void* out) {
 
 // [0x004C5BD0]
 namespace lift_004C5BD0 {
-extern void ext_0067A670(int self, int arg);
+extern void ext_0067A670(int self, int arg); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE3704;
 extern int mem_00AE3700;
 
@@ -7735,7 +7735,7 @@ void GetReadWriteMethodType_ForceEventData_RelativeAcceleration(void* out) {
 
 // [0x004C0F40] ExprParser::ReadWriteMethodType<NMData::TriggeredEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall NMData::TriggeredEventData::`vcall'{36, {flat}}, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall NMData::TriggeredEventData::`vcall'{368, {flat}}, 0}>::vfunc_40 (122 bytes)
 namespace lift_004C0F40 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE3010;
 extern int mem_00AE300C;
 
@@ -7759,7 +7759,7 @@ void fn_004C0F40(void* out) {
 
 // [0x004B88A0] ExprParser::ReadWriteMethodType<NMData::EngineData, float, &public: float __thiscall NMData::EngineData::getUnitMass(void) const, float, &public: void __thiscall NMData::EngineData::setUnitMass(float)>::vfunc_40 (122 bytes)
 namespace lift_004B88A0 {
-extern void ext_0067A670(void* self, std::uint32_t arg);
+extern void ext_0067A670(void* self, std::uint32_t arg); // storeArgIntoFirstDword_006721B0
 extern std::uint32_t mem_00AE1690;
 extern std::uint32_t mem_00AE168C;
 
@@ -7788,7 +7788,7 @@ void fn_004B88A0(void* self, void* out) {
 
 // [0x004C7400] ExprParser::ReadWriteMethodType<NMData::SeverEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::SeverEventData::getSeverEventType(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::SeverEventData::setSeverEventType(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_004C7400 {
-extern void ext_0067A670(uint32_t self, uint32_t arg);
+extern void ext_0067A670(uint32_t self, uint32_t arg); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AE3D88;
 extern uint32_t mem_00AE3D84;
 
@@ -7815,7 +7815,7 @@ void fn_004C7400(uint32_t* out) {
 
 // [0x004B86C0] ExprParser::ReadWriteMethodType<NMData::EngineData, float, &public: float __thiscall NMData::EngineData::getUnitLength(void) const, float, &public: void __thiscall NMData::EngineData::setUnitLength(float)>::vfunc_40 (122 bytes)
 namespace lift_004B86C0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE1688;
 extern int mem_00AE1684;
 
@@ -7837,7 +7837,7 @@ void fn_004B86C0(void* self) {
 
 // [0x004CB250] ExprParser::ReadWriteMethodType<NMData::MetaBodyConstraintData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyConstraintData::getAngularStrengthFromFSM(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyConstraintData::setAngularStrengthFromFSM(class NM::Vector3 const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_004CB250 {
-extern void ext_0067A670(void* self);
+extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE44C4;
 extern int mem_00AE44C0;
 
@@ -7867,7 +7867,7 @@ void fn_004CB250(void* self, void* out) {
 
 // [0x004CB360] ExprParser::ReadWriteMethodType<NMData::MetaBodyConstraintData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::MetaBodyConstraintData::getLockTypeString(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::MetaBodyConstraintData::setLockTypeString(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_004CB360 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE44CC;
 extern int mem_00AE44C8;
 
@@ -7891,7 +7891,7 @@ void __stdcall fn_004CB360(void* self) {
 
 // [0x004CEE70] ExprParser::ReadWriteMethodType<NMData::IncarnationEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::IncarnationEventData::getPhysicsLevel(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::IncarnationEventData::setPhysicsLevel(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_004CEE70 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE4B78;
 extern int mem_00AE4B74;
 
@@ -7950,7 +7950,7 @@ void __stdcall ReadWriteMethodType_TransitionEventData_vfunc_40(void* obj) {
 
 // [0x004CEF40] ExprParser::ReadWriteMethodType<NMData::IncarnationEventData, float, {public: float __thiscall NMData::IncarnationEventData::getMomentumScaleFactor(void) const, 0}, float, {public: void __thiscall NMData::IncarnationEventData::setMomentumScaleFactor(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_004CEF40 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AE4B80;
 extern uint32_t mem_00AE4B7C;
 
@@ -7976,11 +7976,11 @@ void fn_004CEF40(void* self) {
 // [0x004E9DE0] sub_004E9DE0 (70 bytes)
 namespace lift_004E9DE0 {
 // Known callee 0x004E9D70: Unknown::DispatchIndex5ToSelector (Fetches a global int32 as the receiver and dispatches index 5 to its indexed child.)
-extern INT ext_004E9D70(void);
+extern INT ext_004E9D70(void); // DispatchIndex5ToSelector
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void);
+extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
 // Throw-info descriptor pushed before the throw.
 extern int mem_009DEC1C;
 
@@ -8019,11 +8019,11 @@ void ExprParser_ReadWriteMethodType_vfunc_41(void** pSelf, void* arg1) {
 // [0x004E9F60] ExprParser::ReadWriteMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isCollisionEnabled(void) const, bool, &public: void __thiscall NMData::PoseToolOptions::setCollisionEnabled(bool)>::vfunc_41 (70 bytes)
 namespace lift_004E9F60 {
 // Known callee 0x004E9D70: Unknown::DispatchIndex5ToSelector (Fetches a global int32 as the receiver and dispatches index 5 (arg 0) to its indexed child.)
-extern void ext_004E9D70();
+extern void ext_004E9D70(); // DispatchIndex5ToSelector
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0();
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::ReadWriteMethodType::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isCollisionEnabled(void) const, bool, &public: void __thiscall NMData::PoseToolOptions::setCollisionEnabled(bool)>
@@ -8054,8 +8054,8 @@ void fn_004E9F60(void** target, void* source) {
 
 // [0x004EA400]
 namespace lift_004EA400 {
-extern INT ext_004E9D70(void);
-extern void* ext_0046C3C0(void* self);
+extern INT ext_004E9D70(void); // DispatchIndex5ToSelector
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 
 // @name ExprParser::ReadWriteMethodType::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::PoseToolOptions, bool, isProjectRootEnabled, bool, setProjectRootEnabled>
@@ -8090,10 +8090,10 @@ namespace lift_0046EDA0 {
 // @name ExprParser::ReadWriteMethodType<ImageExporter, int, {public: int __thiscall ImageExporter::getImageHeight(void) const, 0}, int, {public: void __thiscall ImageExporter::setImageHeight(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<ImageExporter, int, {public: int __thiscall ImageExporter::getImageHeight(void) const, 0}, int, {public: void __thiscall ImageExporter::setImageHeight(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C1C70 (ExprParser::ReadWriteMethodType<NMData::TriggeredEventData, int, {public: int __thiscall NMData::TriggeredEventData::getEndFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::TriggeredEventData::setEndFrameNumber(int), 0}>::vfunc_41).
-extern void ext_0046C050();
-extern void ext_0046C3C0();
+extern void ext_0046C050(); // setField14
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -8130,10 +8130,10 @@ namespace lift_0049BF20 {
 // @name ExprParser::ReadWriteMethodType<NMData::State, bool, {public: bool __thiscall NMData::State::isDeactivated(void) const, 0}, bool, {public: void __thiscall NMData::State::setIsDeactivated(bool), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::State, bool, {public: bool __thiscall NMData::State::isDeactivated(void) const, 0}, bool, {public: void __thiscall NMData::State::setIsDeactivated(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004DE7D0 (ExprParser::ReadWriteMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, bool, {public: void __thiscall NMData::AnimationEventData::setIsPassiveAnimationEnabled(bool), 0}>::vfunc_41).
-extern void ext_0049AA00();
-extern void ext_0046C3C0();
+extern void ext_0049AA00(); // setByte65
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadWriteMethodType<ImageExporter, bool, {public: bool __thiscall ImageExporter::getUseRenderer(void) const, 0}, bool, {public: void __thiscall ImageExporter::setUseRenderer(bool), 0}> +0x00 void* field_0x00
@@ -8168,10 +8168,10 @@ namespace lift_004A25E0 {
 // @name ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, int, {public: int __thiscall StateMachineEditor::FSMEditView::getDrawDepth(void) const, 0}, int, {public: void __thiscall StateMachineEditor::FSMEditView::setDrawDepth(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, int, {public: int __thiscall StateMachineEditor::FSMEditView::getDrawDepth(void) const, 0}, int, {public: void __thiscall StateMachineEditor::FSMEditView::setDrawDepth(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C1C70 (ExprParser::ReadWriteMethodType<NMData::TriggeredEventData, int, {public: int __thiscall NMData::TriggeredEventData::getEndFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::TriggeredEventData::setEndFrameNumber(int), 0}>::vfunc_41).
-extern void ext_004A24D0();
-extern void ext_0046C3C0();
+extern void ext_004A24D0(); // setFieldAt0x20
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -8208,10 +8208,10 @@ namespace lift_004A26F0 {
 // @name ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, int, {public: int __thiscall StateMachineEditor::FSMEditView::getFontSize(void) const, 0}, int, {public: void __thiscall StateMachineEditor::FSMEditView::setFontSize(int), 0}>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<StateMachineEditor::FSMEditView, int, {public: int __thiscall StateMachineEditor::FSMEditView::getFontSize(void) const, 0}, int, {public: void __thiscall StateMachineEditor::FSMEditView::setFontSize(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C1C70 (ExprParser::ReadWriteMethodType<NMData::TriggeredEventData, int, {public: int __thiscall NMData::TriggeredEventData::getEndFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::TriggeredEventData::setEndFrameNumber(int), 0}>::vfunc_41).
-extern void ext_004A2500();
-extern void ext_0046C3C0();
+extern void ext_004A2500(); // setFieldAt0x24
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -8248,8 +8248,8 @@ namespace lift_004B7C10 {
 // @name ExprParser::ReadWriteMethodType<NMData::EngineData, float, &public: float __thiscall NMData::EngineData::getUnitLength(void) const, float, &public: void __thiscall NMData::EngineData::setUnitLength(float)>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::EngineData, float, &public: float __thiscall NMData::EngineData::getUnitLength(void) const, float, &public: void __thiscall NMData::EngineData::setUnitLength(float)>
 // @summary Auto-lifted identical-shape clone of 0x004B7C60 (ExprParser::ReadWriteMethodType<NMData::EngineData,float>::vfunc_41).
-extern void __thiscall ext_0046C3C0(void* self);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 // @field NMData::EngineData +0x48 float unitMass
 // @field NMData::EngineData +0x84 uint8_t field_0x84
@@ -8279,11 +8279,11 @@ namespace lift_004CCB90 {
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyConstraintData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyConstraintData::getPositionStrengthFromFSM(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyConstraintData::setPositionStrengthFromFSM(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_004CCB10();
+extern void ext_004CCB10(); // ExprParser::ReadWriteMethodType<NMData::MetaBodyConstraintData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyConstraintData::getPositionStrengthFromFSM(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyConstraintData::setPositionStrengthFromFSM(class NM::Vector3 const &), 0}>::SetVec3IfNoPendingNotify
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8315,11 +8315,11 @@ namespace lift_004CCBE0 {
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyConstraintData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyConstraintData::getAngularStrengthFromFSM(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyConstraintData::setAngularStrengthFromFSM(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_004CCB50();
+extern void ext_004CCB50(); // ExprParser::ReadWriteMethodType<NMData::MetaBodyConstraintData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyConstraintData::getAngularStrengthFromFSM(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyConstraintData::setAngularStrengthFromFSM(class NM::Vector3 const &), 0}>::SetVec3IfNoPendingNotify
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8351,11 +8351,11 @@ namespace lift_004EA260 {
 // @class ExprParser::ReadWriteMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isGravityEnabled(void) const, bool, &public: void __thiscall NMData::PoseToolOptions::setGravityEnabled(bool)>
 // @summary Auto-lifted identical-shape clone of 0x004E9F60 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x004E9D70: Unknown::DispatchIndex5ToSelector (Fetches a global int32 as the receiver and dispatches index 5 (arg 0) to its indexed child.)
-extern void ext_004E9D70();
+extern void ext_004E9D70(); // DispatchIndex5ToSelector
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0();
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field UnknownTarget +0x00 void* field_0x00
 // @field UnknownTarget +0x05 uint8_t field_0x05
@@ -8387,11 +8387,11 @@ namespace lift_005B8680 {
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getAbsolutePosition(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setPosition(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005B6980();
+extern void ext_005B6980(); // forwardToField158Subobject
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8423,11 +8423,11 @@ namespace lift_005B8750 {
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTS(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTS(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005B6D20();
+extern void ext_005B6D20(); // ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTS(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTS(class NM::Vector3 const &), 0}>::updateIdentityTransform
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8459,11 +8459,11 @@ namespace lift_005B8820 {
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTSA(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTSA(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005B6D90();
+extern void ext_005B6D90(); // ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTSA(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTSA(class NM::Vector3 const &), 0}>::updateIdentityTransform
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8495,11 +8495,11 @@ namespace lift_005B88F0 {
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationSE(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005B6E00();
+extern void ext_005B6E00(); // ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationSE(class NM::Vector3 const &), 0}>::updateIdentityTransform
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8531,11 +8531,11 @@ namespace lift_005B89C0 {
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientation(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientation(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005B6CB0();
+extern void ext_005B6CB0(); // ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientation(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientation(class NM::Vector3 const &), 0}>::updateEulerMatrixTransform
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8567,11 +8567,11 @@ namespace lift_005F5E10 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationTS(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationTS(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005F56A0();
+extern void ext_005F56A0(); // ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationTS(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationTS(class NM::Vector3 const &), 0}>::CallSubobjectVirtual3ThenSetPaddedMatrix
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8603,11 +8603,11 @@ namespace lift_005F5E60 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationTSA(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationTSA(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005F56C0();
+extern void ext_005F56C0(); // buildPaddedMatrixFromParamThunk
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8639,11 +8639,11 @@ namespace lift_005F5EB0 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationSE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationSE(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005F56E0();
+extern void ext_005F56E0(); // ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationSE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationSE(class NM::Vector3 const &), 0}>::forwardPaddedViaSubobject
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8675,11 +8675,11 @@ namespace lift_005F5F00 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationE(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005F5700();
+extern void ext_005F5700(); // ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationE(class NM::Vector3 const &), 0}>::forwardOrderToEulerBuild_005F5700
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8711,11 +8711,11 @@ namespace lift_005F8030 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationXVector(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationXVector(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_005F59B0();
+extern void ext_005F59B0(); // ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationXVector(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationXVector(class NM::Vector3 const &), 0}>::makeFromDirectionOrIdentity
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8747,11 +8747,11 @@ namespace lift_006331A0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredPositionNormalized(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredPositionNormalized(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_00630390();
+extern void ext_00630390(); // ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredPositionNormalized(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredPositionNormalized(class NM::Vector3 const &)>::call_normalizeVec3ReturnSelf
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8783,11 +8783,11 @@ namespace lift_00633290 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingNormalized(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingNormalized(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_00630600();
+extern void ext_00630600(); // ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingNormalized(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingNormalized(class NM::Vector3 const &)>::storeClampedDelta_00630600
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8819,11 +8819,11 @@ namespace lift_00633330 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingVelocity(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingVelocityRaw(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_00630510();
+extern void ext_00630510(); // setPositionAndFlag
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8855,11 +8855,11 @@ namespace lift_006362D0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwing(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwing(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005F5DC0 (ExprParser::ReadWriteMethodType<HelperGraphic>::vfunc_41 (HelperGraphic::getPosition -> setPosition)).
 // Callee 0x005F5670: thiscall HelperGraphic::setPosition(const Vector3&) (self in ecx, one stack arg).
-extern void ext_00630E10();
+extern void ext_00630E10(); // setRotationFromVector
 // Callee 0x0046C3C0: builds the MSVC exception object in place.
-extern void ext_0046C3C0(void* exc);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 typedef void (*SetPositionFn)(void* self, const void* position);
 typedef const void* (*GetPositionVFunc)(void* self, void* arg);
@@ -8888,9 +8888,9 @@ void fn_006362D0(void** target, void* src) {
 // [0x00695620] ExprParser::ReadWriteMethodType<DoubleWithProperties, float, &public: float __thiscall DoubleWithProperties::getValue(void) const, float, &public: void __thiscall DoubleWithProperties::setValue(float)>::vfunc_41 (62 bytes)
 namespace lift_00695620 {
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void __fastcall ext_0046C3C0(void* self);
+extern void __fastcall ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* obj, void* throw_info);
+extern void ext_006A6DD2(void* obj, void* throw_info); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @name ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41
@@ -8917,11 +8917,11 @@ extern void __stdcall fn_00695620(void* a1, void* a2) {
 // [0x005853E0] ExprParser::ReadWriteMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::getVisibility(void) const, 0}, bool, {[thunk]: __thiscall NMData::BehaviourData::`vcall'{32, {flat}}, 12}>::vfunc_41 (69 bytes)
 namespace lift_005853E0 {
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Constructs the exception object in the buffer passed as this.
-extern void ext_0046C3C0(void* self);
+extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x004AA580: VirtualSlot8Thunk. Takes this plus one stack value and tail-calls vtable slot 8 (+0x20) with the same this.
-extern uint32_t ext_004AA580(void* self, uint32_t value);
+extern uint32_t ext_004AA580(void* self, uint32_t value); // VirtualSlot8Thunk
 // Known callee 0x006A6DD2: thunk forwarding to MSVCR80!_CxxThrowException(exceptionObject, throwInfo). Does not return.
-extern void ext_006A6DD2(void* obj, void* throwInfo);
+extern void ext_006A6DD2(void* obj, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::ReadWriteMethodType<NMData::BehaviourData, bool, getVisibility, bool, vcall32>::vfunc_41
 // @class ExprParser::ReadWriteMethodType<NMData::BehaviourData, bool, {public: bool __thiscall NMData::BehaviourData::getVisibility(void) const, 0}, bool, {[thunk]: __thiscall NMData::BehaviourData::`vcall'{32, {flat}}, 12}>
@@ -8978,7 +8978,7 @@ void fn_004CAEE0([[maybe_unused]] void* self, void* out) {
 // [0x004D1840] ExprParser::ReadWriteMethodType<NMData::TransitionEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::TransitionEventData::getRequiredPhysicsLevelName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::TransitionEventData::setRequiredPhysicsLevelName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_004D1840 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670(void* self, uint32_t value);
+extern void ext_0067A670(void* self, uint32_t value); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE55A8;
 extern int mem_00AE55A4;
 
@@ -9001,7 +9001,7 @@ void fn_004D1840(void* out) {
 // [0x004D1CB0] ExprParser::ReadWriteMethodType<NMData::TransitionEventData, float, {public: float __thiscall NMData::TransitionEventData::getMomentumScaleFactor(void) const, 0}, float, {public: void __thiscall NMData::TransitionEventData::setMomentumScaleFactor(float), 0}>::vfunc_40 (122 bytes)
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack argument; calls ext_00672000 on self, then stores the stack argument into the first DWORD of self and returns it).
 // Declared with the logical signature; the lifted call site passes self and value explicitly.
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // Static object at 0x00AE55AC (vtable 0x00947F44) and its one-time-init guard flag at 0x00AE55B0.
 extern uint8_t mem_00AE55AC[16];
@@ -9028,7 +9028,7 @@ __stdcall void fn_004D1CB0(void* self) {
 // [0x004D55F0] ExprParser::ReadWriteMethodType<NMData::RigEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RigEventData::getSourceName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::RigEventData::setSourceName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_004D55F0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AE5D08;  // one-time-init guard word (bit 0)
 extern DWORD mem_00AE5D04;  // function-local static object; first dword = vptr
 
@@ -9060,7 +9060,7 @@ DWORD fn_004D55F0(void* out) {
 // [0x004D5670] ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isInitTargetPoseEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setIsInitTargetPoseEnabled(bool), 0}>::vfunc_40 (122 bytes)
 namespace lift_004D5670 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 // Once-init guard dword (bit 0 = initialized) and the static object at 0x00AE5D0C (its first DWORD is the vtable pointer).
 extern uint32_t mem_00AE5D10;
 extern uint32_t mem_00AE5D0C;
@@ -9088,7 +9088,7 @@ void __stdcall fn_004D5670(void* arg) {
 // [0x004D5980] ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isUseSubTicksEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setIsUseSubticksEnabled(bool), 0}>::vfunc_40 (122 bytes)
 namespace lift_004D5980 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; calls ext_00672000 on self, then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 // One-time initialisation guard flag (bit 0 = initialised).
 extern uint32_t mem_00AE5D18;
 // Static singleton object storage; first DWORD holds its vtable pointer.
@@ -9122,7 +9122,7 @@ void __stdcall fn_004D5980(void* self) {
 // [0x004D5BE0] ExprParser::ReadWriteMethodType<NMData::RigEventData, int, {public: int __thiscall NMData::RigEventData::getInitialPhysicsTicks(void) const, 0}, int, {public: void __thiscall NMData::RigEventData::setInitialPhysicsTicks(int), 0}>::vfunc_40 (122 bytes)
 namespace lift_004D5BE0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (calls ext_00672000 on self, then stores the stack argument into the first DWORD of self; returns that value).
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE5D20;
 extern int mem_00AE5D1C;
 
@@ -9146,7 +9146,7 @@ void fn_004D5BE0(void* self) {
 // [0x004D6580] ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isFrictionEnabled(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setFrictionEnabled(bool), 0}>::vfunc_40 (122 bytes)
 namespace lift_004D6580 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE5D40;
 extern int mem_00AE5D3C;
 
@@ -9171,7 +9171,7 @@ void fn_004D6580(void* self) {
 // [0x004D5DC0] ExprParser::ReadWriteMethodType<NMData::RigEventData, int, {public: int __thiscall NMData::RigEventData::getPhysicsTicks(void) const, 0}, int, {public: void __thiscall NMData::RigEventData::setPhysicsTicks(int), 0}>::vfunc_40 (122 bytes)
 namespace lift_004D5DC0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AE5D28; // init guard flag (bit 0)
 extern DWORD mem_00AE5D24; // static object; first DWORD is its vtable pointer
 
@@ -9196,7 +9196,7 @@ void fn_004D5DC0([[maybe_unused]] void* self, void* out) {
 // [0x004D6320]
 namespace lift_004D6320 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 // Static object storage at 0x00AE5D34 (first dword receives vtable 0x0094902C after init).
 extern uint32_t mem_00AE5D34;
 // One-shot initialization guard flag at 0x00AE5D38 (bit 0).
@@ -9228,7 +9228,7 @@ void fn_004D6320(void* self) {
 // [0x004D6090] ExprParser::ReadWriteMethodType<NMData::RigEventData, bool, {public: bool __thiscall NMData::RigEventData::isVisible(void) const, 0}, bool, {public: void __thiscall NMData::RigEventData::setIsVisible(bool), 0}>::vfunc_40 (122 bytes)
 namespace lift_004D6090 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AE5D30;
 extern uint32_t mem_00AE5D2C;
 
@@ -9254,7 +9254,7 @@ void __stdcall fn_004D6090(void* self) {
 // [0x004D6CD0] ExprParser::ReadWriteMethodType<NMData::RigEventData, int, {private: int __thiscall NMData::RigEventData::getSaveTweakToStockCharacterDummy(void) const, 0}, int, {private: void __thiscall NMData::RigEventData::saveTweakToStockCharacter(int), 0}>::vfunc_40 (122 bytes)
 namespace lift_004D6CD0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern unsigned char mem_00AE5D50;  // one-time init guard (bit 0)
 extern uint32_t mem_00AE5D4C;       // function-local static object; first dword = vtable 0x0094953C
 
@@ -9276,7 +9276,7 @@ void fn_004D6CD0(void* out) {
 // [0x004D6980] ExprParser::ReadWriteMethodType<NMData::RigEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getUserRetargetRefFrame(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, {public: void __thiscall NMData::RigEventData::setUserRetargetRefFrame(class std::basic_string<char, std::char_traits<char>, std::allocator<char>>), 0}>::vfunc_40 (122 bytes)
 namespace lift_004D6980 {
 // Known callee 0x0067A670: thiscall (ECX = object), no stack arguments; initializes the static accessor object at mem_00AE5D44.
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 // Function-local static guard flag (bit 0 = initialized/in-progress) and the static accessor object storage.
 extern uint32_t mem_00AE5D48;
 extern uint8_t mem_00AE5D44;
@@ -9304,7 +9304,7 @@ void __stdcall fn_004D6980(void** out) {
 // [0x004DE980] ExprParser::ReadWriteMethodType<NMData::AnimationEventData, int, {getCopyFromReferenceObjectDummy}, int, {copyFromReferenceObject}>::vfunc_40 (122 bytes)
 namespace lift_004DE980 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; stores its single stack argument into the first DWORD of self and returns it).
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 // Guard word for the function-local static; bit 0 = "initialization started/done".
 extern uint32_t mem_00AE6420;
 // Static object whose first DWORD receives the vtable pointer below.
@@ -9331,7 +9331,7 @@ void __stdcall fn_004DE980(void* self) {
 // [0x004DEAE0] ExprParser::ReadWriteMethodType<NMData::AnimationEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::AnimationEventData::getCharacterName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall NMData::AnimationEventData::`vcall'{324, {flat}}, 0}>::vfunc_40 (122 bytes)
 namespace lift_004DEAE0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE6428;
 extern int mem_00AE6424;
 
@@ -9356,7 +9356,7 @@ void fn_004DEAE0(void* holder) {
 namespace lift_004DF840 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
 // Called here with ECX = &mem_00AE6444 (static object); no meaningful stack argument is passed in the original asm.
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AE6448;  // one-shot init guard (bit 0)
 extern DWORD mem_00AE6444;  // static object; first DWORD receives vtable 0x0094A61C
 
@@ -9379,7 +9379,7 @@ void fn_004DF840(void* self) {
 // [0x004DF460] ExprParser::ReadWriteMethodType<NMData::AnimationEventData, float, {public: float __thiscall NMData::AnimationEventData::getStrength(void) const, 0}, float, {public: void __thiscall NMData::AnimationEventData::setStrength(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_004DF460 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE6440;
 extern int mem_00AE643C;
 
@@ -9405,7 +9405,7 @@ void __stdcall fn_004DF460(void* self) {
 // [0x004DEC00] ExprParser::ReadWriteMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isPassiveAnimationEnabled(void) const, 0}, bool, {public: void __thiscall NMData::AnimationEventData::setIsPassiveAnimationEnabled(bool), 0}>::vfunc_40 (122 bytes)
 namespace lift_004DEC00 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self, one stack arg)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 // Guard dword for the function-local static object.
 extern int mem_00AE6430;
 // Storage of the function-local static object (its first DWORD is the vtable pointer).
@@ -9433,7 +9433,7 @@ void fn_004DEC00(void* out) {
 // [0x004DFC60] ExprParser::ReadWriteMethodType<NMData::AnimationEventData, int, {public: int __thiscall NMData::AnimationEventData::getMotionEndFrameNumber(void) const, 0}, int, {public: void __thiscall NMData::AnimationEventData::setMotionEndFrameNumber(int), 0}>::vfunc_40 (122 bytes)
 namespace lift_004DFC60 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AE6450;   // guard flag word; bit 0 = initialized
 extern DWORD mem_00AE644C;   // function-local static object; first DWORD = vtable
 
@@ -9461,7 +9461,7 @@ extern DWORD mem_00AE6438; // one-time-init guard flag (bit 0)
 extern DWORD mem_00AE6434; // shared link object; first DWORD holds its vtable pointer
 
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; stores the single stack argument into the first DWORD of self; returns that value).
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // @name ExprParser::ReadWriteMethodType<NMData::AnimationEventData, bool, isActiveAnimationEnabled, setIsActiveAnimationEnabled>::vfunc_40 (static-guarded link to shared object)
 // @class ExprParser::ReadWriteMethodType<NMData::AnimationEventData, bool, {public: bool __thiscall NMData::AnimationEventData::isActiveAnimationEnabled(void) const, 0}, bool, {public: void __thiscall NMData::AnimationEventData::setIsActiveAnimationEnabled(bool), 0}>
@@ -9489,7 +9489,7 @@ void fn_004DEF80(void* obj) {
 // [0x004EA2B0] sub_004EA2B0 (122 bytes)
 namespace lift_004EA2B0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self, one stack arg).
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AE7130;
 extern DWORD mem_00AE712C;
 
@@ -9520,7 +9520,7 @@ void __stdcall fn_004EA2B0(void* arg) {
 // [0x004EA450] ExprParser::ReadWriteMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isProjectRootEnabled(void) const, bool, &public: void __thiscall NMData::PoseToolOptions::setProjectRootEnabled(bool)>::vfunc_40 (122 bytes)
 namespace lift_004EA450 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE7138;
 extern int mem_00AE7134;
 
@@ -9549,7 +9549,7 @@ void fn_004EA450(void* obj) {
 // [0x004E9E30] ExprParser::ReadWriteMethodType<...>::vfunc_40 (122 bytes)
 namespace lift_004E9E30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword (ECX = self, stack arg = value; stores value into self[0] and returns it)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // Static guard flag (dword, bit 0 = initialized) and static object storage.
 extern DWORD mem_00AE7120;
@@ -9576,7 +9576,7 @@ void fn_004E9E30(void* obj) {
 // [0x004E9FB0] ExprParser::ReadWriteMethodType<NMData::PoseToolOptions, bool, &public: bool __thiscall NMData::PoseToolOptions::isCollisionEnabled(void) const, bool, &public: void __thiscall NMData::PoseToolOptions::setCollisionEnabled(bool)>::vfunc_40 (122 bytes)
 namespace lift_004E9FB0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self, one stack arg; stores arg into first DWORD of self; returns it)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AE7128; // one-time init guard flag (bit 0)
 extern DWORD mem_00AE7124; // static object whose address is published
 
@@ -9599,7 +9599,7 @@ void fn_004E9FB0(void* arg0) {
 // [0x004DFCE0] sub_004DFCE0 (122 bytes)
 namespace lift_004DFCE0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (calls ext_00672000 on self, stores stack arg into first DWORD of self).
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 // Guard word for the one-time initialization of mem_00AE6454 (bit 0 = initialized).
 extern DWORD mem_00AE6458;
 // Static descriptor object; first slot holds its vtable pointer (0x0094A97C).
@@ -9622,7 +9622,7 @@ void fn_004DFCE0(void* self) {
 // [0x004DFFF0] ExprParser::ReadWriteMethodType<NMData::AnimationEventData, float, {public: float __thiscall NMData::AnimationEventData::getEntryBlendPeriod(void) const, 0}, float, {public: void __thiscall NMData::AnimationEventData::setEntryBlendPeriod(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_004DFFF0 {
 // Known callee 0x0067A670 (thiscall, ECX = &mem_00AE645C, no stack args in this call site).
-extern void ext_0067A670(void* self);
+extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE6460;   // init guard flag (bit 0)
 extern int mem_00AE645C;   // function-local static object (vtable slot at +0)
 
@@ -9660,7 +9660,7 @@ namespace lift_004ECCF0 {
 // @field ExprParser::ReadWriteMethodType +0x04 DWORD field_0x04
 
 
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern uint8_t mem_00AE79D0;
 extern uint8_t mem_00AE79CC;
 
@@ -9683,7 +9683,7 @@ void fn_004ECCF0(void* self)
 // [0x004ECD70] ExprParser::ReadWriteMethodType<SelectionVariable, int, {public: int __thiscall SelectionVariable::getNumRequiredObjects(void) const, 0}, int, {public: void __thiscall SelectionVariable::setNumRequiredObjects(int), 0}>::vfunc_40 (122 bytes)
 namespace lift_004ECD70 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE79D8;
 extern int mem_00AE79D4;
 
@@ -9708,7 +9708,7 @@ void fn_004ECD70(void* self) {
 // [0x004F64D0] ExprParser::ReadWriteMethodType<MatrixWithProperties, float, {public: float __thiscall MatrixWithProperties::getBeta(void) const, 0}, float, {public: void __thiscall MatrixWithProperties::setBeta(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_004F64D0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AE9EF8;
 extern DWORD mem_00AE9EF4;
 
@@ -9733,7 +9733,7 @@ void fn_004F64D0(void* self) {
 namespace lift_004F6090 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
 // The original asm passes the static object address in ECX and no stack arguments to this call.
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE9ED8;  // one-time-initialization guard flags (bit 0 = initialized/in progress)
 extern int mem_00AE9ED4;  // function-local static object; first DWORD is its vtable pointer
 
@@ -9757,7 +9757,7 @@ void fn_004F6090(void* self) {
 // [0x004F6670] ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getX(void) const, float, &public: void __thiscall MatrixWithProperties::setX(float)>::vfunc_40 (122 bytes)
 namespace lift_004F6670 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (calls ext_00672000 on self, stores the stack argument into the first DWORD of self, returns it).
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AE9F08;
 extern uint32_t mem_00AE9F04;
 
@@ -9779,7 +9779,7 @@ void fn_004F6670(void* self) {
 // [0x004F65A0] ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getGamma(void) const, float, &public: void __thiscall MatrixWithProperties::setGamma(float)>::vfunc_40 (122 bytes)
 namespace lift_004F65A0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AE9F00;
 extern DWORD mem_00AE9EFC;
 
@@ -9801,7 +9801,7 @@ void fn_004F65A0(void* self) {
 namespace lift_004F6330 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self, one stack arg;
 // calls ext_00672000 on self, then stores the argument into the first DWORD of self.)
-extern void __thiscall ext_0067A670(void* self, uint32_t value);
+extern void __thiscall ext_0067A670(void* self, uint32_t value); // storeArgIntoFirstDword_006721B0
 
 // Static one-time-init guard (bit 0) and the static accessor object it initializes.
 extern uint32_t mem_00AE9EE8;
@@ -9826,7 +9826,7 @@ void fn_004F6330(void* self) {
 // [0x004F6110] ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getPhi(void) const, float, &public: void __thiscall MatrixWithProperties::setPhi(float)>::vfunc_40 (122 bytes)
 namespace lift_004F6110 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = object; calls ext_00672000 on self).
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 // Function-local static guard (bit 0 = initialized/initializing).
 extern DWORD mem_00AE9EE0;
 // Function-local static object storage; first DWORD is its vtable pointer.
@@ -9849,7 +9849,7 @@ void fn_004F6110(void* self) {
 // [0x004F6400] ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getAlpha(void) const, float, &public: void __thiscall MatrixWithProperties::setAlpha(float)>::vfunc_40 (122 bytes)
 namespace lift_004F6400 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE9EF0;  // one-time initialisation guard (bit 0)
 extern int mem_00AE9EEC;  // static object; first DWORD holds its vtable pointer
 
@@ -9876,7 +9876,7 @@ void fn_004F6400(void* out) {
 // [0x004F69F0] ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getY(void) const, float, &public: void __thiscall MatrixWithProperties::setY(float)>::vfunc_40 (122 bytes)
 namespace lift_004F69F0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (calls ext_00672000 on self, then stores the single stack argument into the first DWORD of self; returns that value).
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE9F10;
 extern int mem_00AE9F0C;
 
@@ -9906,7 +9906,7 @@ namespace lift_005120B0 {
 // @summary One-time guarded init of a static type-descriptor object; stores its address into obj+0x04 (stdcall, 1 arg).
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AEBE10;
 extern DWORD mem_00AEBE0C;
 
@@ -9923,7 +9923,7 @@ void fn_005120B0(void* obj) {
 // [0x0051A450] ExprParser::ReadWriteMethodType<NMData::RealChannel, float, &public: float __thiscall NMData::RealChannel::getValue(void) const, float, &public: void __thiscall NMData::RealChannel::setKeyFrame(float)>::vfunc_40 (122 bytes)
 namespace lift_0051A450 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AEC750;
 extern DWORD mem_00AEC74C;
 
@@ -9945,7 +9945,7 @@ void fn_0051A450(void* out) {
 // [0x005214B0] ExprParser::ReadWriteMethodType<PoseLoader, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall PoseLoader::getPath(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall PoseLoader::setPath(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005214B0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern BYTE mem_00AECC50;   // one-time initialization guard (bit 0)
 extern DWORD mem_00AECC4C;  // function-local static object (vtable slot at its first DWORD)
 
@@ -9966,7 +9966,7 @@ void fn_005214B0(void* self) {
 // [0x0051A4E0] ExprParser::ReadWriteMethodType<NMData::QuatChannel, NM::Vector4 const &, &public: class NM::Vector4 const & __thiscall NMData::QuatChannel::getValue(void) const, NM::Vector4 const &, &public: void __thiscall NMData::QuatChannel::setKeyFrame(class NM::Vector4 const &)>::vfunc_40 (122 bytes)
 namespace lift_0051A4E0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00AEC758;
 extern int mem_00AEC754;
 
@@ -9991,7 +9991,7 @@ void __stdcall fn_0051A4E0(void* out) {
 // [0x00511FE0] ExprParser::ReadWriteMethodType<Chromosome::Descriptor, float, {public: float __thiscall Chromosome::Descriptor::getLowerLimit(void) const, 0}, float, {public: void __thiscall Chromosome::Descriptor::setLowerLimit(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_00511FE0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AEBE08; // one-time init guard flags (bit 0 = initialized)
 extern DWORD mem_00AEBE04; // static object storage (first DWORD = vtable 0x00951654)
 
@@ -10016,7 +10016,7 @@ void fn_00511FE0(void* self) {
 // [0x005222B0] ExprParser::ReadWriteMethodType<ThreeLayerNet, int, &public: int __thiscall ThreeLayerNet::getNumHidden(void) const, int, &public: void __thiscall ThreeLayerNet::setNumHidden(int)>::vfunc_40 (122 bytes)
 namespace lift_005222B0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; stores the single stack argument into the first DWORD of self; returns that value.)
-extern std::uint32_t ext_0067A670(void* self, std::uint32_t value);
+extern std::uint32_t ext_0067A670(void* self, std::uint32_t value); // storeArgIntoFirstDword_006721B0
 extern int mem_00AED290;
 extern int mem_00AED28C;
 
@@ -10043,7 +10043,7 @@ void fn_005222B0(void* self) {
 // [0x004F6D40] ExprParser::ReadWriteMethodType<MatrixWithProperties, float, &public: float __thiscall MatrixWithProperties::getZ(void) const, float, &public: void __thiscall MatrixWithProperties::setZ(float)>::vfunc_40 (122 bytes)
 namespace lift_004F6D40 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE9F18;
 extern int mem_00AE9F14;
 
@@ -10068,7 +10068,7 @@ void fn_004F6D40(void* self) {
 namespace lift_00504C10 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; calls ext_00672000 on self).
 // The original passes self in ECX only; no stack argument is pushed for this call.
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 // Init guard (dword at 0xAEBB48, bit 0 tested) and the static object at 0xAEBB44 (first DWORD = vtable).
 extern uint32_t mem_00AEBB48;
@@ -10091,7 +10091,7 @@ void fn_00504C10(void* obj) {
 // [0x00511F00] ExprParser::ReadWriteMethodType<Chromosome::Descriptor, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall Chromosome::Descriptor::`vcall'{36, {flat}}, 4}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall Chromosome::Descriptor::setName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_00511F00 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AEBE00;
 extern int mem_00AEBDFC;
 
@@ -10114,7 +10114,7 @@ void fn_00511F00(void* self) {
 namespace lift_00509650 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg;
 // calls ext_00672000 on self, then stores the stack argument into the first DWORD of self).
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AEBC90;  // init-guard flags (bit 0 = initialized)
 extern DWORD mem_00AEBC8C;  // static object storage; first DWORD is its vtable pointer
 
@@ -10137,7 +10137,7 @@ void fn_00509650(void* out) {
 // [0x00504CF0] ExprParser::ReadWriteMethodType<Interpreter, int, &public: int __thiscall Interpreter::bogus(void) const, int, &public: void __thiscall Interpreter::printThroughProperties(int)>::vfunc_40 (122 bytes)
 namespace lift_00504CF0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00AEBB70;
 extern int mem_00AEBB6C;
 
@@ -10158,7 +10158,7 @@ void fn_00504CF0(void* self) {
 // [0x00524850] ExprParser::ReadWriteMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getInitialValue(void) const, float, &public: void __thiscall NMData::VariableValue::setInitialValue(float)>::vfunc_40 (122 bytes)
 namespace lift_00524850 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AED2C0;
 extern DWORD mem_00AED2BC;
 
@@ -10191,7 +10191,7 @@ void fn_00524850(void* self) {
 // [0x005248D0] ExprParser::ReadWriteMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getBestValue(void) const, float, &public: void __thiscall NMData::VariableValue::setBestValue(float)>::vfunc_40 (122 bytes)
 namespace lift_005248D0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00AED2C8;
 extern DWORD mem_00AED2C4;
 
@@ -10222,7 +10222,7 @@ void fn_005248D0(void* holder) {
 // [0x0058C2D0] ExprParser::ReadWriteMethodType<AnimatableTransform, float, getEulerZ, float, setEulerZ>::vfunc_40 (122 bytes)
 namespace lift_0058C2D0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B3F918; // guard byte (bit 0 = initialized)
 extern int mem_00B3F914; // static accessor object storage
 
@@ -10280,7 +10280,7 @@ DWORD fn_00585430(void* holder) {
 // [0x0058CB10] ExprParser::ReadWriteMethodType<AnimatableTransform, float, getTZ, float, setTZ>::vfunc_40 (122 bytes)
 namespace lift_0058CB10 {
 // Callee 0x0067A670: thiscall (ECX = self), one stack argument; stores the argument into the first DWORD of self.
-extern uint32_t __thiscall ext_0067A670(void* self, uint32_t value);
+extern uint32_t __thiscall ext_0067A670(void* self, uint32_t value); // storeArgIntoFirstDword_006721B0
 
 // Guard byte/flags for the function-local static (bit 0 = initialized).
 extern uint32_t mem_00B3F930;
@@ -10308,7 +10308,7 @@ void __stdcall fn_0058CB10(void* holder) {
 // [0x0058C200] ExprParser::ReadWriteMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getEulerY(void) const, 0}, float, {protected: void __thiscall AnimatableTransform::setEulerY(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_0058C200 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B3F910;
 extern DWORD mem_00B3F90C;
 
@@ -10361,7 +10361,7 @@ void __thiscall fn_00585360(void* self, void* holder) {
 // [0x0058C7A0] ExprParser::ReadWriteMethodType<AnimatableTransform, float, getTY, float, setTY>::vfunc_40 (122 bytes)
 namespace lift_0058C7A0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B3F928; // one-time init guard flags (bit 0 = initialized)
 extern DWORD mem_00B3F924; // static accessor object storage
 
@@ -10385,7 +10385,7 @@ void fn_0058C7A0(void* obj) {
 // [0x005249E0] ExprParser::ReadWriteMethodType<NMData::NetworkConnectorData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &[thunk]: __thiscall NMData::NetworkConnectorData::`vcall'{36, {flat}}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall NMData::NetworkConnectorData::setName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>::vfunc_40 (122 bytes)
 namespace lift_005249E0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; stores the single stack argument into the first DWORD of self; returns that value).
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AED2D0;
 extern int mem_00AED2CC;
 
@@ -10411,7 +10411,7 @@ void fn_005249E0(void* holder) {
 // [0x0058C130] ExprParser::ReadWriteMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getEulerX(void) const, 0}, float, {protected: void __thiscall AnimatableTransform::setEulerX(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_0058C130 {
 // Callee 0x0067A670 (thiscall, ECX = holder object). Called with no stack args.
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 // Init-guard dword (bit 0 = "holder constructed") and static holder object.
 extern int mem_00B3F908;
 extern int mem_00B3F904;
@@ -10433,7 +10433,7 @@ void __stdcall fn_0058C130(void* self) {
 // [0x0058C060] ExprParser::ReadWriteMethodType<AnimatableTransform, NM::Vector4 const &, {protected: class NM::Vector4 const & __thiscall AnimatableTransform::getQuat(void) const, 0}, NM::Vector4 const &, {protected: void __thiscall AnimatableTransform::setQuat(class NM::Vector4 const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_0058C060 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B3F900;
 extern int mem_00B3F8FC;
 
@@ -10465,7 +10465,7 @@ void __stdcall fn_0058C060(void* holder) {
 // [0x0058C3A0] ExprParser::ReadWriteMethodType<AnimatableTransform, float, getTX, setTX>::vfunc_40 (122 bytes)
 namespace lift_0058C3A0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B3F920; // one-time-init flag word; bit 0 = initialized
 extern uint32_t mem_00B3F91C; // static accessor object; first DWORD = vtable (0x0095BADC)
 
@@ -10500,7 +10500,7 @@ void __stdcall fn_0058C3A0(void* holder) {
 // [0x0058F9E0] ExprParser::ReadWriteMethodType<TransformNode, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall TransformNode::getUserRefFrame(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, {public: void __thiscall TransformNode::setUserRefFrame(class std::basic_string<char, std::char_traits<char>, std::allocator<char>>), 0}>::vfunc_40 (122 bytes)
 namespace lift_0058F9E0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B3F970;
 extern int mem_00B3F96C;
 
@@ -10532,7 +10532,7 @@ void __stdcall fn_0058F9E0(void* holder) {
 // [0x0058FE00] ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerX(void) const, 0}, float, {public: void __thiscall TransformNode::setUserEulerX(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_0058FE00 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = &mem_00B3F974; constructs the function-local static accessor object.)
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 // Guard dword for the function-local static accessor (bit 0 = initialized).
 extern uint32_t mem_00B3F978;
 // Static accessor object; first dword is its vtable pointer.
@@ -10559,7 +10559,7 @@ void __stdcall fn_0058FE00(void* holder) {
 // [0x005901D0] ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerY(void) const, 0}, float, {public: void __thiscall TransformNode::setUserEulerY(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_005901D0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B3F980;
 extern int mem_00B3F97C;
 
@@ -10584,7 +10584,7 @@ void fn_005901D0(void* self) {
 // [0x00590AA0] ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTY(void) const, 0}, float, {public: void __thiscall TransformNode::setUserTY(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_00590AA0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; calls ext_00672000 on self, then stores the single stack argument into the first DWORD of self; returns that value.)
-extern uint32_t ext_0067A670(void* self, uint32_t value);
+extern uint32_t ext_0067A670(void* self, uint32_t value); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B3F998; // once-init guard flags (bit 0 = initialized)
 extern uint32_t mem_00B3F994; // static accessor object (first DWORD = vtable 0x0095CA54)
 
@@ -10605,7 +10605,7 @@ void fn_00590AA0(void* self) {
 // [0x00590420] ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerZ(void) const, 0}, float, {public: void __thiscall TransformNode::setUserEulerZ(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_00590420 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B3F988;
 extern uint32_t mem_00B3F984;
 
@@ -10629,7 +10629,7 @@ void fn_00590420(void* self) {
 // [0x005B2E50] ExprParser::ReadWriteMethodType<Geometry, float, &private: float __thiscall Geometry::getParam2(void) const, float, &private: void __thiscall Geometry::setParam2(float)>::vfunc_40 (122 bytes)
 namespace lift_005B2E50 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B43538;
 extern DWORD mem_00B43534;
 
@@ -10653,7 +10653,7 @@ void fn_005B2E50(void* holder) {
 namespace lift_0059EF90 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; calls ext_00672000 on self,
 // then stores the single stack argument into the first DWORD of self; returns that value).
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B414A8;  // one-time init guard (bit 0)
 extern int mem_00B414A4;  // static accessor object (first DWORD = vtable 0x0095E60C)
 
@@ -10676,7 +10676,7 @@ void fn_0059EF90(void* self) {
 // [0x005B2A50] ExprParser::ReadWriteMethodType<Geometry, float, &private: float __thiscall Geometry::getParam0(void) const, float, &private: void __thiscall Geometry::setParam0(float)>::vfunc_40 (122 bytes)
 namespace lift_005B2A50 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B43528;
 extern int mem_00B43524;
 
@@ -10704,7 +10704,7 @@ void* fn_005B2A50(void* holder) {
 // [0x005AADD0] ExprParser::ReadWriteMethodType<NMData::RigNode, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RigNode::getHoldModeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {private: void __thiscall NMData::RigNode::setHoldModeFromNameProperty(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005AADD0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B42208;
 extern int mem_00B42204;
 
@@ -10731,7 +10731,7 @@ void fn_005AADD0(void* holder) {
 // [0x00590770] ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTX(void) const, 0}, float, {public: void __thiscall TransformNode::setUserTX(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_00590770 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B3F990;
 extern DWORD mem_00B3F98C;
 
@@ -10757,7 +10757,7 @@ void fn_00590770(void* self) {
 // [0x00590E80] ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTZ(void) const, 0}, float, {public: void __thiscall TransformNode::setUserTZ(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_00590E80 {
 // Known callee 0x0067A670: one-time initializer for the static accessor object at mem_00B3F99C (ECX = object).
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B3F9A0;   // one-time-init guard flag (bit 0)
 extern int mem_00B3F99C;   // static accessor object (first DWORD = vtable)
 
@@ -10807,7 +10807,7 @@ void vfunc_40_005B2C80(void* holder) {
 // [0x0059EBF0] ExprParser::ReadWriteMethodType<NMData::CharacterData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CharacterData::getDisplayName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall NMData::CharacterData::`vcall'{96, {flat}}, 4}>::vfunc_40 (122 bytes)
 namespace lift_0059EBF0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B414A0;  // one-time-init guard flag (bit 0)
 extern int mem_00B4149C;  // static accessor object; first DWORD holds its vtable
 
@@ -10833,7 +10833,7 @@ void fn_0059EBF0(void* holder) {
 // [0x005AB1A0] ExprParser::ReadWriteMethodType<NMData::RigNode, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RigNode::getMetaBodyName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {private: void __thiscall NMData::RigNode::setMetaBodyNameProperty(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005AB1A0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B42210;
 extern DWORD mem_00B4220C;
 
@@ -10855,7 +10855,7 @@ void __stdcall fn_005AB1A0(void* holder) {
 // [0x005B30F0] ExprParser::ReadWriteMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall Geometry::getFileName(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall Geometry::setFileName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>::vfunc_40 (122 bytes)
 namespace lift_005B30F0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (calls ext_00672000 on self, then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B43540;  // one-time-init guard bit (bit 0)
 extern DWORD mem_00B4353C;  // static accessor object; first DWORD is its vtable
 
@@ -10879,7 +10879,7 @@ void fn_005B30F0(void* self) {
 // [0x005B86D0] ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getAbsolutePosition(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setPosition(class NM::Vector3 const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005B86D0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B43D08;  // one-time-init guard flag (bit 0)
 extern DWORD mem_00B43D04;  // static accessor object; first DWORD is its vtable pointer
 
@@ -10906,7 +10906,7 @@ void fn_005B86D0(void* holder) {
 // [0x005B3170] ExprParser::ReadWriteMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall Geometry::getTypeNameNonConst(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, &public: void __thiscall Geometry::setTypeString(class std::basic_string<char, std::char_traits<char>, std::allocator<char>>)>::vfunc_40 (122 bytes)
 namespace lift_005B3170 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern uint32_t __thiscall ext_0067A670(void* self, uint32_t value);
+extern uint32_t __thiscall ext_0067A670(void* self, uint32_t value); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B43548;
 extern uint32_t mem_00B43544;
 
@@ -10935,7 +10935,7 @@ void fn_005B3170(void* holder) {
 // [0x005B8870] ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTSA(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTSA(class NM::Vector3 const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005B8870 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B43D18;
 extern DWORD mem_00B43D14;
 
@@ -10961,7 +10961,7 @@ void fn_005B8870(void* holder) {
 // [0x005C7730] ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithParent(void) const, 0}, bool, {public: void __thiscall NMData::CollisionModelData::setCollidesWithParent(bool), 0}>::vfunc_40 (122 bytes)
 namespace lift_005C7730 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; stores its single stack argument into the first DWORD of self; returns that value)
-extern void ext_0067A670(void* self, DWORD value);
+extern void ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B444DC;
 extern int mem_00B444D8;
 
@@ -11007,7 +11007,7 @@ void fn_005B8940(void* holder) {
 // [0x005C7D80] ExprParser::ReadWriteMethodType<NMData::CollisionModelDataBase, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CollisionModelDataBase::getMaterialName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005C7D80 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; stores the single stack argument into the first DWORD of self and returns it).
-extern void __thiscall ext_0067A670(void* self, uint32_t value);
+extern void __thiscall ext_0067A670(void* self, uint32_t value); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B44514;   // one-time initialisation guard flags
 extern uint32_t mem_00B44510;   // static accessor object (first DWORD = vtable 0x00964B94)
 
@@ -11031,7 +11031,7 @@ void fn_005C7D80(void* holder) {
 // [0x005B8A10] ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientation(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientation(class NM::Vector3 const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005B8A10 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B43D28;
 extern DWORD mem_00B43D24;
 
@@ -11057,7 +11057,7 @@ void fn_005B8A10(void* holder) {
 // [0x005B8C80] ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAngularVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setAngularVelocityDamping(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_005B8C80 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B43D40;
 extern int mem_00B43D3C;
 
@@ -11082,7 +11082,7 @@ void fn_005B8C80(void* self) {
 // [0x005C7950] ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithSiblings(void) const, 0}, bool, {public: void __thiscall NMData::CollisionModelData::setCollidesWithSiblings(bool), 0}>::vfunc_40 (122 bytes)
 namespace lift_005C7950 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; stores the arg into self's first DWORD and returns it)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B444E4;  // one-time init guard flags (bit 0 = initialized)
 extern DWORD mem_00B444E0;  // static accessor object (vtable pointer at +0)
 extern DWORD mem_00B444E8;
@@ -11107,7 +11107,7 @@ void fn_005C7950(void* holder) {
 // [0x005C7CA0] ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{108, {flat}}, 0}, bool, {[thunk]: __thiscall NMData::CollisionModelData::`vcall'{104, {flat}}, 0}>::vfunc_40 (122 bytes)
 namespace lift_005C7CA0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B444EC;
 extern int mem_00B444E8;
 extern int mem_00B44514;
@@ -11151,7 +11151,7 @@ void fn_005C7CA0(void* holder) {
 // [0x005C73F0] ExprParser::ReadWriteMethodType<NMData::CollisionModelData, bool, {public: bool __thiscall NMData::CollisionModelData::collidesWithAncestors(void) const, 0}, bool, {public: void __thiscall NMData::CollisionModelData::setCollidesWithAncestors(bool), 0}>::vfunc_40 (122 bytes)
 namespace lift_005C73F0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 // Guard byte for the function-local static object (bit 0 = initialized).
 extern uint8_t mem_00B444D4;
 // Storage of the function-local static object at 0x00B444D0 (first DWORD = vtable 0x00964D44).
@@ -11179,7 +11179,7 @@ void fn_005C73F0(void* arg) {
 // [0x005B8AE0] ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getMass(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setMass(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_005B8AE0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // Function-local static accessor object (at 0x00B43D2C) and its one-shot init guard (0x00B43D30, bit 0).
 extern DWORD mem_00B43D2C;
@@ -11213,7 +11213,7 @@ void fn_005B8AE0(void* holder) {
 // [0x005B8BB0] ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getLinearVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setLinearVelocityDamping(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_005B8BB0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B43D38;
 extern int mem_00B43D34;
 
@@ -11235,7 +11235,7 @@ void fn_005B8BB0(void* self) {
 // [0x005B87A0] ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTS(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTS(class NM::Vector3 const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005B87A0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670(void* self, uint32_t arg);
+extern void ext_0067A670(void* self, uint32_t arg); // storeArgIntoFirstDword_006721B0
 
 // @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData>::vfunc_40 (bind holder+0x04 to static accessor object)
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTS(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTS(class NM::Vector3 const &), 0}>
@@ -11264,7 +11264,7 @@ void fn_005B87A0(void* holder) {
 // [0x005CEE00] ExprParser::ReadWriteMethodType<NMData::InertialBodyData, float, {public: float __thiscall NMData::InertialBodyData::getDensity(void) const, 0}, float, {public: void __thiscall NMData::InertialBodyData::setDensity(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_005CEE00 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B44C18;  // one-time initialization guard (bit 0)
 extern DWORD mem_00B44C14;  // static accessor object; first DWORD holds its vtable
 
@@ -11286,7 +11286,7 @@ void fn_005CEE00(void* self) {
 // [0x005D1C10] ExprParser::ReadWriteMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFieldOfView(void) const, 0}, float, {private: void __thiscall NMData::CameraData::setVPFieldOfView(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_005D1C10 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into the first DWORD of self).
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 // Static-init guard flag (bit 0) and the static accessor object it guards.
 extern int mem_00B459AC;
 extern int mem_00B459A8;
@@ -11309,7 +11309,7 @@ void fn_005D1C10(void* self) {
 // [0x005D1CE0] ExprParser::ReadWriteMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFocalLength(void) const, 0}, float, {private: void __thiscall NMData::CameraData::setVPFocalLength(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_005D1CE0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B459B4; // init guard word (bit 0 = initialized/in-progress)
 extern DWORD mem_00B459B0; // static accessor object; first DWORD is its vtable
 
@@ -11330,7 +11330,7 @@ void fn_005D1CE0(void* self) {
 // [0x005D2B80] ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getYScale(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setYScale(float)>::vfunc_40 (122 bytes)
 namespace lift_005D2B80 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = &static accessor object, one stack arg: stores arg into first DWORD of that object)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B459F4;   // init guard byte/dword for static accessor object
 extern int mem_00B459F0;   // static accessor object (first DWORD = value, then vtable)
 
@@ -11363,7 +11363,7 @@ void fn_005D2B80(void* holder) {
 // [0x005D2560] ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getFrameRate(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setFrameRate(float)>::vfunc_40 (122 bytes)
 namespace lift_005D2560 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern uint32_t __thiscall ext_0067A670(void* self, uint32_t value);
+extern uint32_t __thiscall ext_0067A670(void* self, uint32_t value); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B459DC;
 extern uint32_t mem_00B459D8;
 
@@ -11390,7 +11390,7 @@ void __stdcall fn_005D2560(void* holder) {
 // [0x005D2F80] ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getXOffset(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setXOffset(float)>::vfunc_40 (122 bytes)
 namespace lift_005D2F80 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B459FC; // one-time init guard (bit 0)
 extern uint32_t mem_00B459F8; // static accessor object (first DWORD = vtable)
 
@@ -11419,7 +11419,7 @@ void __stdcall fn_005D2F80(void* holder) {
 // [0x005D3710] ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005D3710 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670(void* self, DWORD value);
+extern void ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B45A0C; // init guard flag word
 extern DWORD mem_00B45A08; // function-local static object (vtable pointer in first DWORD)
 
@@ -11443,7 +11443,7 @@ void fn_005D3710(void* holder) {
 // [0x005D2390] ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getFrameOffset(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setFrameOffset(int)>::vfunc_40 (122 bytes)
 namespace lift_005D2390 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern uint32_t ext_0067A670(void* self, uint32_t value);
+extern uint32_t ext_0067A670(void* self, uint32_t value); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B459D4;
 extern uint32_t mem_00B459D0;
 
@@ -11471,7 +11471,7 @@ void fn_005D2390(void* holder) {
 // [0x005D2310] ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getEndFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setEndFrame(int)>::vfunc_40 (122 bytes)
 namespace lift_005D2310 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; stores the single stack argument into the first DWORD of self; returns it).
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 // Function-local static guard dword (bit 0 = initialized); also the +0x04 slot of the static accessor object.
 extern DWORD mem_00B459CC;
 // Static accessor object; first DWORD is its vtable pointer.
@@ -11496,7 +11496,7 @@ void fn_005D2310(void* holder) {
 // [0x005D2290] ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getStartFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setStartFrame(int)>::vfunc_40 (122 bytes)
 namespace lift_005D2290 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B459C0;   // static accessor object (first DWORD = vtable pointer)
 extern BYTE  mem_00B459C4;   // one-time initialization flag (bit 0)
 
@@ -11521,7 +11521,7 @@ void __stdcall fn_005D2290(void* self) {
 // [0x005D3790] ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraModeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraModeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005D3790 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern uint32_t __thiscall ext_0067A670(void* self, uint32_t value);
+extern uint32_t __thiscall ext_0067A670(void* self, uint32_t value); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B45A14;
 extern uint32_t mem_00B45A10;
 
@@ -11547,7 +11547,7 @@ void fn_005D3790(void* self) {
 // [0x005D2740] ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, bool, {public: bool __thiscall NMData::VideoPlaneData::mustDrawTimeCode(void) const, 0}, bool, {public: void __thiscall NMData::VideoPlaneData::setMustDrawTimeCode(bool), 0}>::vfunc_40 (122 bytes)
 namespace lift_005D2740 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 // Init guard word (bit 0 = initialized/in-progress) and the static accessor object it guards.
 extern DWORD mem_00B459E4;
 extern DWORD mem_00B459E0;
@@ -11571,7 +11571,7 @@ void fn_005D2740(void* self) {
 // [0x005D2970] ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getXScale(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setXScale(float)>::vfunc_40 (122 bytes)
 namespace lift_005D2970 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -11611,7 +11611,7 @@ void fn_005D2970(void* holder) {
 // [0x005D3390] ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getYOffset(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setYOffset(float)>::vfunc_40 (122 bytes)
 namespace lift_005D3390 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B45A04;
 extern int mem_00B45A00;
 
@@ -11637,7 +11637,7 @@ namespace lift_005D20D0 {
 // @summary Lazily initializes the static fileName accessor object (guarded by a one-bit flag) and binds holder+0x04 to it.
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B459BC;
 extern DWORD mem_00B459B8;
 extern DWORD mem_00B459C0;
@@ -11658,7 +11658,7 @@ void fn_005D20D0(void* holder) {
 // [0x005D3810] ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getFilmGateDrawModeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setFilmGateDrawModeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005D3810 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B45A1C;
 extern int mem_00B45A18;
 
@@ -11682,7 +11682,7 @@ void fn_005D3810(void* self) {
 // [0x005D3890] ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getCentreOfInterest(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setCentreOfInterest(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_005D3890 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern uint32_t __thiscall ext_0067A670(void* self, uint32_t value);
+extern uint32_t __thiscall ext_0067A670(void* self, uint32_t value); // storeArgIntoFirstDword_006721B0
 extern uint8_t mem_00B45A24;   // init guard byte for the function-local static accessor
 extern uint32_t mem_00B45A20;  // function-local static accessor object (first DWORD = vtable)
 
@@ -11708,7 +11708,7 @@ void fn_005D3890(void* self) {
 // [0x005D3D10] ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFocalLength(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setFocalLength(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_005D3D10 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B45A2C;
 extern int mem_00B45A28;
 
@@ -11739,7 +11739,7 @@ void __stdcall fn_005D3D10(void* holder) {
 // [0x005D40F0] ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setApertureX(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_005D40F0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B45A34;
 extern int mem_00B45A30;
 
@@ -11771,7 +11771,7 @@ namespace lift_0046DF60 {
 // @class ExprParser::ReadWriteMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, float, {public: void __thiscall ImageExporter::setFrameRate(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -11811,7 +11811,7 @@ namespace lift_005D4640 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureY(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setApertureY(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -11851,7 +11851,7 @@ namespace lift_005D4A60 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getSqueezeRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setSqueezeRatio(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -11891,7 +11891,7 @@ namespace lift_005D4D40 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getPictureRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setPictureRatio(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -11931,7 +11931,7 @@ namespace lift_005D50B0 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getOverscanRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setOverscanRatio(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -11971,7 +11971,7 @@ namespace lift_005D53B0 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getFrontCutPlane(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setFrontCutPlane(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12011,7 +12011,7 @@ namespace lift_005D5690 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setBackCutPlane(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12051,7 +12051,7 @@ namespace lift_005D5A80 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isVideoPlaneEnabled(void) const, 0}, bool, {public: void __thiscall NMData::CameraData::setIsVideoPlaneEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12091,7 +12091,7 @@ namespace lift_005D5CE0 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {private: bool __thiscall NMData::CameraData::isFrustumVisible(void) const, 0}, bool, {private: void __thiscall NMData::CameraData::setFrustumVisible(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12131,7 +12131,7 @@ namespace lift_005D60A0 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, bool, {public: bool __thiscall NMData::CameraData::isSettingsLocked(void) const, 0}, bool, {public: void __thiscall NMData::CameraData::setIsSettingsLocked(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12171,7 +12171,7 @@ namespace lift_005E32D0 {
 // @class ExprParser::ReadWriteMethodType<NMData::RelationshipData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RelationshipData::getMetaBodyName0(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::RelationshipData::setMetaBodyName0(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12211,7 +12211,7 @@ namespace lift_005E3580 {
 // @class ExprParser::ReadWriteMethodType<NMData::RelationshipData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RelationshipData::getMetaBodyName1(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::RelationshipData::setMetaBodyName1(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12251,7 +12251,7 @@ namespace lift_005E39C0 {
 // @class ExprParser::ReadWriteMethodType<NMData::HingeData, float, {private: float __thiscall NMData::HingeData::getUserCurrentAngle(void) const, 0}, float, {private: void __thiscall NMData::HingeData::setUserCurrentAngle(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12291,7 +12291,7 @@ namespace lift_005E3A90 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentTwist(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setUserCurrentTwist(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12331,7 +12331,7 @@ namespace lift_005E3B60 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing1(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setUserCurrentSwing1(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12371,7 +12371,7 @@ namespace lift_005E3C30 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing2(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setUserCurrentSwing2(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12411,7 +12411,7 @@ namespace lift_005E3D40 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::SkeletalJointData::getFixedCoordsName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::SkeletalJointData::setFixedCoordsName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12451,7 +12451,7 @@ namespace lift_005E3E10 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitTwistSizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitTwistSizeFromValuePtr(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12491,7 +12491,7 @@ namespace lift_005E3EE0 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing1SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitSwing1SizeFromValuePtr(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12531,7 +12531,7 @@ namespace lift_005E3FB0 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing2SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitSwing2SizeFromValuePtr(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12571,7 +12571,7 @@ namespace lift_005E4080 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitRadiusForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitRadiusFromValuePtr(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12611,7 +12611,7 @@ namespace lift_005E4150 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitTwistSizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitTwistSizeFromValuePtr(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12651,7 +12651,7 @@ namespace lift_005E4220 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing1SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitSwing1SizeFromValuePtr(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12691,7 +12691,7 @@ namespace lift_005E42F0 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing2SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitSwing2SizeFromValuePtr(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12731,7 +12731,7 @@ namespace lift_005E43C0 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitRadiusForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitRadiusFromValuePtr(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12771,7 +12771,7 @@ namespace lift_005E4490 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentTwist(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setCurrentTwist(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12811,7 +12811,7 @@ namespace lift_005E4560 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentSwing1(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setCurrentSwing1(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12851,7 +12851,7 @@ namespace lift_005E4630 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getCurrentSwing2(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setCurrentSwing2(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12891,7 +12891,7 @@ namespace lift_005F5FF0 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, float, {public: float __thiscall HelperGraphic::getFSMScale(void) const, 0}, float, {public: void __thiscall HelperGraphic::setFSMScale(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12931,7 +12931,7 @@ namespace lift_005F63A0 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall HelperGraphic::getType(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall HelperGraphic::setType(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -12971,7 +12971,7 @@ namespace lift_005F6880 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getColour(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setColour(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13011,7 +13011,7 @@ namespace lift_005F6AE0 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, float, {public: float __thiscall HelperGraphic::getFSMAlpha(void) const, 0}, float, {public: void __thiscall HelperGraphic::setFSMAlpha(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13051,7 +13051,7 @@ namespace lift_005F6F90 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall HelperGraphic::getLineAxisName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall HelperGraphic::setLineAxisName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13091,7 +13091,7 @@ namespace lift_005F7380 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, bool, {public: bool __thiscall HelperGraphic::getFSMVisibility(void) const, 0}, bool, {public: void __thiscall HelperGraphic::setFSMVisibility(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13131,7 +13131,7 @@ namespace lift_005F7630 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getPosition(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setPosition(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13171,7 +13171,7 @@ namespace lift_005F79A0 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationTS(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationTS(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13211,7 +13211,7 @@ namespace lift_005F7A20 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationTSA(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationTSA(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13251,7 +13251,7 @@ namespace lift_005F7AA0 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationSE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationSE(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13291,7 +13291,7 @@ namespace lift_005F7B20 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationE(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13331,7 +13331,7 @@ namespace lift_005F7BA0 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector4 const &, {public: class NM::Vector4 const & __thiscall HelperGraphic::getOrientationQuat(void) const, 0}, NM::Vector4 const &, {public: void __thiscall HelperGraphic::setOrientationQuat(class NM::Vector4 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13371,7 +13371,7 @@ namespace lift_005F8080 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall HelperGraphic::getOrientationXVector(void) const, 0}, NM::Vector3 const &, {public: void __thiscall HelperGraphic::setOrientationXVector(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13411,7 +13411,7 @@ namespace lift_00605B20 {
 // @class ExprParser::ReadWriteMethodType<Effector, float, &public: float __thiscall Effector::getForceBaseCap(void) const, float, &public: void __thiscall Effector::setBaseForceCap(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13451,7 +13451,7 @@ namespace lift_00605DF0 {
 // @class ExprParser::ReadWriteMethodType<Effector, float, &public: float __thiscall Effector::getGradient(void) const, float, &public: void __thiscall Effector::setGradient(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13491,7 +13491,7 @@ namespace lift_00606200 {
 // @class ExprParser::ReadWriteMethodType<Effector, float, &public: float __thiscall Effector::getGradientCap(void) const, float, &public: void __thiscall Effector::setGradientCap(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13531,7 +13531,7 @@ namespace lift_00606570 {
 // @class ExprParser::ReadWriteMethodType<Effector, float, &public: float __thiscall Effector::getRawDesiredDisplacement(void) const, float, &public: void __thiscall Effector::setRawDesiredDisplacement(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13571,7 +13571,7 @@ namespace lift_00606980 {
 // @class ExprParser::ReadWriteMethodType<Effector, float, &public: float __thiscall Effector::getScaledDesiredDisplacement(void) const, float, &public: void __thiscall Effector::setScaledDesiredDisplacement(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13611,7 +13611,7 @@ namespace lift_006170B0 {
 // @class ExprParser::ReadWriteMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getUserValue(void) const, float, &public: void __thiscall NMData::JointLimit::setUserValue(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13651,7 +13651,7 @@ namespace lift_00617370 {
 // @class ExprParser::ReadWriteMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getStiffness(void) const, float, &public: void __thiscall NMData::JointLimit::setStiffness(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13691,7 +13691,7 @@ namespace lift_00617560 {
 // @class ExprParser::ReadWriteMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getRestitution(void) const, float, &public: void __thiscall NMData::JointLimit::setRestitution(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13731,7 +13731,7 @@ namespace lift_006177E0 {
 // @class ExprParser::ReadWriteMethodType<NMData::JointLimit, float, &public: float __thiscall NMData::JointLimit::getDamping(void) const, float, &public: void __thiscall NMData::JointLimit::setDamping(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13771,7 +13771,7 @@ namespace lift_00617920 {
 // @class ExprParser::ReadWriteMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getUserUpperLimit(void) const, float, &public: void __thiscall NMData::HingeLimit::setUserUpperLimit(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13811,7 +13811,7 @@ namespace lift_00617BA0 {
 // @class ExprParser::ReadWriteMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getUserLowerLimit(void) const, float, &public: void __thiscall NMData::HingeLimit::setUserLowerLimit(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13851,7 +13851,7 @@ namespace lift_00618050 {
 // @class ExprParser::ReadWriteMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getLowerStiffness(void) const, float, &public: void __thiscall NMData::HingeLimit::setLowerStiffness(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13891,7 +13891,7 @@ namespace lift_006182E0 {
 // @class ExprParser::ReadWriteMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getUpperStiffness(void) const, float, &public: void __thiscall NMData::HingeLimit::setUpperStiffness(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13931,7 +13931,7 @@ namespace lift_006184A0 {
 // @class ExprParser::ReadWriteMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getLowerDamping(void) const, float, &public: void __thiscall NMData::HingeLimit::setLowerDamping(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -13971,7 +13971,7 @@ namespace lift_006188C0 {
 // @class ExprParser::ReadWriteMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getUpperDamping(void) const, float, &public: void __thiscall NMData::HingeLimit::setUpperDamping(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14011,7 +14011,7 @@ namespace lift_00618B30 {
 // @class ExprParser::ReadWriteMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getLowerRestitution(void) const, float, &public: void __thiscall NMData::HingeLimit::setLowerRestitution(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14051,7 +14051,7 @@ namespace lift_00618BF0 {
 // @class ExprParser::ReadWriteMethodType<NMData::HingeLimit, float, &public: float __thiscall NMData::HingeLimit::getUpperRestitution(void) const, float, &public: void __thiscall NMData::HingeLimit::setUpperRestitution(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14091,7 +14091,7 @@ namespace lift_00618E70 {
 // @class ExprParser::ReadWriteMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserTwistSize(void) const, float, &public: void __thiscall NMData::TwistAndSwingLimit::setUserTwistSize(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14131,7 +14131,7 @@ namespace lift_006192A0 {
 // @class ExprParser::ReadWriteMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserSwing1Size(void) const, float, &public: void __thiscall NMData::TwistAndSwingLimit::setUserSwing1Size(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14171,7 +14171,7 @@ namespace lift_006195B0 {
 // @class ExprParser::ReadWriteMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserSwing2Size(void) const, float, &public: void __thiscall NMData::TwistAndSwingLimit::setUserSwing2Size(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14211,7 +14211,7 @@ namespace lift_006199E0 {
 // @class ExprParser::ReadWriteMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getUserRadiusSize(void) const, float, &public: void __thiscall NMData::TwistAndSwingLimit::setUserRadiusSize(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14251,7 +14251,7 @@ namespace lift_00619F90 {
 // @class ExprParser::ReadWriteMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getTwistStiffness(void) const, float, &public: void __thiscall NMData::TwistAndSwingLimit::setTwistStiffness(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14291,7 +14291,7 @@ namespace lift_0061A270 {
 // @class ExprParser::ReadWriteMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getSwingStiffness(void) const, float, &public: void __thiscall NMData::TwistAndSwingLimit::setSwingStiffness(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14331,7 +14331,7 @@ namespace lift_0061A550 {
 // @class ExprParser::ReadWriteMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getLinearStiffness(void) const, float, &public: void __thiscall NMData::TwistAndSwingLimit::setLinearStiffness(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14371,7 +14371,7 @@ namespace lift_0061A820 {
 // @class ExprParser::ReadWriteMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getSwingDamping(void) const, float, &public: void __thiscall NMData::TwistAndSwingLimit::setSwingDamping(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14411,7 +14411,7 @@ namespace lift_0061AEA0 {
 // @class ExprParser::ReadWriteMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getTwistDamping(void) const, float, &public: void __thiscall NMData::TwistAndSwingLimit::setTwistDamping(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14451,7 +14451,7 @@ namespace lift_0061B340 {
 // @class ExprParser::ReadWriteMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getLinearDamping(void) const, float, &public: void __thiscall NMData::TwistAndSwingLimit::setLinearDamping(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14491,7 +14491,7 @@ namespace lift_0061B680 {
 // @class ExprParser::ReadWriteMethodType<NMData::HingeConstraint, float, {private: float __thiscall NMData::HingeConstraint::getUserInitialTwist(void) const, 0}, float, {private: void __thiscall NMData::HingeConstraint::setUserInitialTwist(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14531,7 +14531,7 @@ namespace lift_0061B980 {
 // @class ExprParser::ReadWriteMethodType<NMData::HingeConstraint, bool, {private: bool __thiscall NMData::HingeConstraint::isEnabled(void) const, 0}, bool, {private: void __thiscall NMData::HingeConstraint::setIsEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14571,7 +14571,7 @@ namespace lift_0061BC90 {
 // @class ExprParser::ReadWriteMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialTwist(void) const, 0}, float, {private: void __thiscall NMData::SecondaryTwistAndSwingConstraint::setUserInitialTwist(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14611,7 +14611,7 @@ namespace lift_0061BEA0 {
 // @class ExprParser::ReadWriteMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialSwing1(void) const, 0}, float, {private: void __thiscall NMData::SecondaryTwistAndSwingConstraint::setUserInitialSwing1(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14651,7 +14651,7 @@ namespace lift_0061C3E0 {
 // @class ExprParser::ReadWriteMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialSwing2(void) const, 0}, float, {private: void __thiscall NMData::SecondaryTwistAndSwingConstraint::setUserInitialSwing2(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14691,7 +14691,7 @@ namespace lift_0061C650 {
 // @class ExprParser::ReadWriteMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isTwistEnabled(void) const, 0}, bool, {private: void __thiscall NMData::PrimaryTwistAndSwingConstraint::setIsTwistEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14731,7 +14731,7 @@ namespace lift_0061C930 {
 // @class ExprParser::ReadWriteMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isSwingEnabled(void) const, 0}, bool, {private: void __thiscall NMData::PrimaryTwistAndSwingConstraint::setIsSwingEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14771,7 +14771,7 @@ namespace lift_0061CCF0 {
 // @class ExprParser::ReadWriteMethodType<NMData::PrimaryTwistAndSwingConstraint, bool, {private: bool __thiscall NMData::PrimaryTwistAndSwingConstraint::isLinearEnabled(void) const, 0}, bool, {private: void __thiscall NMData::PrimaryTwistAndSwingConstraint::setIsLinearEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14811,7 +14811,7 @@ namespace lift_00633380 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearStiffness(void) const, float, &public: void __thiscall EffectorSkeletal::setLinearStiffness(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14851,7 +14851,7 @@ namespace lift_006336C0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearDamping(void) const, float, &public: void __thiscall EffectorSkeletal::setLinearDamping(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14891,7 +14891,7 @@ namespace lift_00633A60 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearForceLimit(void) const, float, &public: void __thiscall EffectorSkeletal::setLinearForceLimit(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14931,7 +14931,7 @@ namespace lift_00633D80 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingStiffness(void) const, float, &public: void __thiscall EffectorSkeletal::setSwingStiffness(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -14971,7 +14971,7 @@ namespace lift_006340F0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingDamping(void) const, float, &public: void __thiscall EffectorSkeletal::setSwingDamping(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15011,7 +15011,7 @@ namespace lift_00634360 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingForceLimit(void) const, float, &public: void __thiscall EffectorSkeletal::setSwingForceLimit(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15051,7 +15051,7 @@ namespace lift_006345F0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistStiffness(void) const, float, &public: void __thiscall EffectorSkeletal::setTwistStiffness(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15091,7 +15091,7 @@ namespace lift_00634920 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistDamping(void) const, float, &public: void __thiscall EffectorSkeletal::setTwistDamping(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15131,7 +15131,7 @@ namespace lift_00634D00 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistForceLimit(void) const, float, &public: void __thiscall EffectorSkeletal::setTwistForceLimit(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15171,7 +15171,7 @@ namespace lift_00634FE0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, int, &public: int __thiscall EffectorSkeletal::getAngularDriveMode(void) const, int, &public: void __thiscall EffectorSkeletal::setAngularDriveMode(int)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15211,7 +15211,7 @@ namespace lift_006350A0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, int, &public: int __thiscall EffectorSkeletal::getLinearDriveMode(void) const, int, &public: void __thiscall EffectorSkeletal::setLinearDriveMode(int)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15251,7 +15251,7 @@ namespace lift_00635480 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTimeDelay(void) const, float, &public: void __thiscall EffectorSkeletal::setTimeDelay(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15291,7 +15291,7 @@ namespace lift_00635790 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector4 const &, &public: class NM::Vector4 const & __thiscall EffectorSkeletal::getDesiredQuat(void) const, NM::Vector4 const &, &public: void __thiscall EffectorSkeletal::setDesiredQuat(class NM::Vector4 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15331,7 +15331,7 @@ namespace lift_00635A20 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredPosition(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredPosition(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15371,7 +15371,7 @@ namespace lift_00635CD0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredLinearVelocity(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredLinearVelocity(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15411,7 +15411,7 @@ namespace lift_00635EE0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredPositionNormalized(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredPositionNormalized(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15451,7 +15451,7 @@ namespace lift_00636320 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwing(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwing(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15491,7 +15491,7 @@ namespace lift_006363A0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingAngle(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingAngle(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15531,7 +15531,7 @@ namespace lift_006367A0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingAngle(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingAngleRaw(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15571,7 +15571,7 @@ namespace lift_00636820 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingNormalized(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingNormalized(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15611,7 +15611,7 @@ namespace lift_00636B60 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingVelocity(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingVelocity(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15651,7 +15651,7 @@ namespace lift_00636DB0 {
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingVelocity(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingVelocityRaw(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15691,7 +15691,7 @@ namespace lift_00642090 {
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDebugDrawEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDebugDrawEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15731,7 +15731,7 @@ namespace lift_00642110 {
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactsEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawContactsEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15771,7 +15771,7 @@ namespace lift_00642190 {
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawContactForcesEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawContactForcesEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15811,7 +15811,7 @@ namespace lift_00642210 {
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawAABBSEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawAABBSEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15851,7 +15851,7 @@ namespace lift_00642290 {
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawGeometryEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawGeometryEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15891,7 +15891,7 @@ namespace lift_00642310 {
 // @class ExprParser::ReadWriteMethodType<MainPhysicsAdapter, bool, {public: bool __thiscall MainPhysicsAdapter::isDrawEnabledOnlyEnabled(void) const, 0}, bool, {public: void __thiscall MainPhysicsAdapter::setIsDrawEnabledOnlyEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15931,7 +15931,7 @@ namespace lift_0066EBE0 {
 // @class ExprParser::ReadWriteMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getX(void) const, float, &public: void __thiscall NM::Vector3::setX(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -15971,7 +15971,7 @@ namespace lift_0066ECA0 {
 // @class ExprParser::ReadWriteMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getY(void) const, float, &public: void __thiscall NM::Vector3::setY(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16011,7 +16011,7 @@ namespace lift_0066ED20 {
 // @class ExprParser::ReadWriteMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getZ(void) const, float, &public: void __thiscall NM::Vector3::setZ(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16051,7 +16051,7 @@ namespace lift_00674880 {
 // @class ExprParser::ReadWriteMethodType<ExpressionEntry, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ExpressionEntry::getExpression(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall ExpressionEntry::setExpression(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16091,7 +16091,7 @@ namespace lift_006789A0 {
 // @class ExprParser::ReadWriteMethodType<SystemInfo, bool, &public: bool __thiscall SystemInfo::getSaveBinaryAttributes(void) const, bool, &public: void __thiscall SystemInfo::setSaveBinaryAttributes(bool)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16131,7 +16131,7 @@ namespace lift_00683280 {
 // @class ExprParser::ReadWriteMethodType<NMData::ValuePtrData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall NMData::ValuePtrData::`vcall'{36, {flat}}, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::ValuePtrData::setName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16171,7 +16171,7 @@ namespace lift_00683300 {
 // @class ExprParser::ReadWriteMethodType<NMData::ValuePtrData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::ValuePtrData::getType(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::ValuePtrData::setType(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16211,7 +16211,7 @@ namespace lift_00683380 {
 // @class ExprParser::ReadWriteMethodType<NMData::ValuePtrData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::ValuePtrData::getInitialValue(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::ValuePtrData::setInitialValue(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16251,7 +16251,7 @@ namespace lift_00683490 {
 // @class ExprParser::ReadWriteMethodType<NMData::ValuePtrData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::ValuePtrData::getPropertyType(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::ValuePtrData::setPropertyType(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16291,7 +16291,7 @@ namespace lift_006835A0 {
 // @class ExprParser::ReadWriteMethodType<NMData::ValuePtrData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::ValuePtrData::getComment(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::ValuePtrData::setComment(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16331,7 +16331,7 @@ namespace lift_0068C4B0 {
 // @class ExprParser::ReadWriteMethodType<Randomizer, int, {public: int __thiscall Randomizer::getSeed(void) const, 0}, int, {public: void __thiscall Randomizer::setSeed(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16371,7 +16371,7 @@ namespace lift_0068EF70 {
 // @class ExprParser::ReadWriteMethodType<UnitsWithProperties, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall UnitsWithProperties::getAngleUnitName(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall UnitsWithProperties::setAngleUnitName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16411,7 +16411,7 @@ namespace lift_006924C0 {
 // @class ExprParser::ReadWriteMethodType<ValuePtrArrayObject, int, {public: int __thiscall ValuePtrArrayObject::getSize(void) const, 0}, int, {public: void __thiscall ValuePtrArrayObject::setSize(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16451,7 +16451,7 @@ namespace lift_00695660 {
 // @class ExprParser::ReadWriteMethodType<DoubleWithProperties, float, &public: float __thiscall DoubleWithProperties::getValue(void) const, float, &public: void __thiscall DoubleWithProperties::setValue(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -16488,13 +16488,13 @@ void fn_00695660(void* holder) {
 // [0x00488480] ExprParser::ReadWriteMethodType<NMData::AnimationEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::AnimationEventData::getCharacterName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall NMData::AnimationEventData::`vcall'{324, {flat}}, 0}>::vfunc_41 (134 bytes)
 namespace lift_00488480 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (returns its first argument)
-extern uint32_t ext_0046E780(void* ret, const void* a1, void* const* a2);
+extern uint32_t ext_0046E780(void* ret, const void* a1, void* const* a2); // forwardVtableSlot4
 // Known callee 0x00488260: sub_00488260 (virtual dispatch thunk: forwards to vtable slot at +0x144)
-extern uint32_t ext_00488260(void* self, void* ret);
+extern uint32_t ext_00488260(void* self, void* ret); // vcallSlot_0x144
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception with fixed message)
-extern void ext_0046C3C0(void* self);
+extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* obj, uintptr_t throw_info);
+extern void ext_006A6DD2(void* obj, uintptr_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding std::basic_string dtor (MSVCP80); the temporary's dtor is not modeled portably.
 extern int mem_00924FF4;
 
@@ -16521,13 +16521,13 @@ uint32_t fn_00488480(void* const* holder, const void* arg2) {
 // [0x0046E7B0] ExprParser::ReadWriteMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall ImageExporter::setDestination(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_41 (134 bytes)
 namespace lift_0046E7B0 {
 // Known callee 0x0046C060: sub_0046C060 (This-adjustor thunk: adjusts `this` by +0x28 and forwards through mem_00924FDC.)
-extern void ext_0046C060(void* self, void* arg);
+extern void ext_0046C060(void* self, void* arg); // thisAdjustor_0x28_mem_00924FDC
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (Calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg.)
-extern void* ext_0046E780(void* self, void* a1, void* a2, void* a3);
+extern void* ext_0046E780(void* self, void* a1, void* a2, void* a3); // forwardVtableSlot4
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, const void* throwInfo);
+extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // IAT slot for MSVCP80 std::string destructor (called on the local string at scope exit).
 extern int mem_00924FF4;
 
@@ -16570,13 +16570,13 @@ void fn_0046E7B0(void* arg1, void* arg2) {
 // [0x004881D0] ExprParser::ReadWriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::DesiredPoseEventData::getStrength(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::setStrength(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_41 (134 bytes)
 namespace lift_004881D0 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (Calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg.)
-extern void* ext_0046E780(void* self, void* a1, void* a2, void* a3);
+extern void* ext_0046E780(void* self, void* a1, void* a2, void* a3); // forwardVtableSlot4
 // Known callee 0x00486BB0: Unknown::setStringIfNonEmpty_00486BB0 (If the given std::string is non-empty, copy it into self+0x180 and then call SetGlobalObjectFlag4IfPresent(self); otherwise do nothing.)
-extern void ext_00486BB0(void* self, const void* str);
+extern void ext_00486BB0(void* self, const void* str); // ExprParser::ReadWriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::DesiredPoseEventData::getStrength(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::setStrength(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::setStringIfNonEmpty_00486BB0
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throwInfo);
+extern void ext_006A6DD2(void* object, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding the std::string destructor (MSVCP80); replaced by a C++ destructor call below.
 extern int mem_00924FF4;
 
@@ -16613,13 +16613,13 @@ void fn_004881D0(void* holder, void* value) {
 // [0x004C7310] ExprParser::ReadWriteMethodType<NMData::SeverEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::SeverEventData::getSeverEventType(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::SeverEventData::setSeverEventType(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_41 (134 bytes)
 namespace lift_004C7310 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (Calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg.)
-extern void ext_0046E780();
+extern void ext_0046E780(); // forwardVtableSlot4
 // Known callee 0x004C6F50: sub_004C6F50 (This-adjustor thunk: adjusts `this` by +0x180 and forwards through mem_00924FDC.)
-extern void ext_004C6F50();
+extern void ext_004C6F50(); // thisAdjustor_0x180_mem_00924FDC
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0();
+extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding std::basic_string<char>::~basic_string (MSVCP80).
 extern int mem_00924FF4;
 
@@ -16666,13 +16666,13 @@ void fn_004C7310(void* arg1, void* arg2) {
 // [0x00497CC0] ExprParser::ReadWriteMethodType<NMData::Transition, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::Transition::getResultantStateID(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::Transition::setResultantState(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_41 (134 bytes)
 namespace lift_00497CC0 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (Calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg.)
-extern void* ext_0046E780(void* self, void* a1, void* a2, void* a3);
+extern void* ext_0046E780(void* self, void* a1, void* a2, void* a3); // forwardVtableSlot4
 // Known callee 0x00497030: Unknown::setKeyAndLookup (Copies the key string into +0x30, looks up its value in the list at +0xB8 (via child +0xFC when set) into +0xBC, then forwards to the global object if present.)
-extern void ext_00497030(void* self, const void* key);
+extern void ext_00497030(void* self, const void* key); // ExprParser::ReadWriteMethodType<NMData::Transition, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::Transition::getResultantStateID(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::Transition::setResultantState(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::setKeyAndLookup
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+extern void ext_006A6DD2(void* exception, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // ThrowInfo for the exception thrown when the wrapped pointer is null.
 extern int mem_009DEC1C;
 // MSVCP80 basic_string destructor slot; the std::string temporary below
@@ -16706,13 +16706,13 @@ void fn_00497CC0(void* self, void* value) {
 // [0x00497C10] ExprParser::ReadWriteMethodType<NMData::Transition, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::Transition::getCondition(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::Transition::setCondition(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_41 (134 bytes)
 namespace lift_00497C10 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (Calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg.)
-extern void* ext_0046E780(void* self, void* a1, void* a2, void* a3);
+extern void* ext_0046E780(void* self, void* a1, void* a2, void* a3); // forwardVtableSlot4
 // Known callee 0x00496F00: sub_00496F00 (This-adjustor thunk: adjusts `this` by +0x4C and forwards through mem_00924FDC.)
-extern void ext_00496F00(void* self, void* arg);
+extern void ext_00496F00(void* self, void* arg); // thisAdjustor_0x4C_mem_00924FDC
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* obj, void* throw_info);
+extern void ext_006A6DD2(void* obj, void* throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot 0x00924FF4 (MSVCP80 std::string destructor), used to release the temporary string.
 extern int mem_00924FF4;
 
@@ -16742,11 +16742,11 @@ void fn_00497C10(void* holder, void* value) {
 // [0x004CB2D0] ExprParser::ReadWriteMethodType<NMData::MetaBodyConstraintData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::MetaBodyConstraintData::getLockTypeString(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::MetaBodyConstraintData::setLockTypeString(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_41 (134 bytes)
 namespace lift_004CB2D0 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (Calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg.)
-extern void* ext_0046E780(void* self, void* out, void* a2, void* a1);
+extern void* ext_0046E780(void* self, void* out, void* a2, void* a1); // forwardVtableSlot4
 // Known callee 0x004CA590: Unknown::SetIndexFromName (Compares name against the 5-entry string table; passes the matching index (or 2 if none) to SetIndexClamped0To4.)
-extern void ext_004CA590(void* self, const char* name);
+extern void ext_004CA590(void* self, const char* name); // SetIndexFromName
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 [[noreturn]] void ext_006A6DD2(void* pObject, const void* pThrowInfo);
 // IAT slot 0x00924FF4 holds the MSVCP80 std::string destructor (thiscall, called with the string object as self).
@@ -16778,13 +16778,13 @@ void fn_004CB2D0(void** arg1, void* arg2) {
 // [0x004C0EB0] ExprParser::ReadWriteMethodType<...>::vfunc_41 (134 bytes)
 namespace lift_004C0EB0 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_004C0EA0(void* self, uint32_t a1);
+extern void ext_004C0EA0(void* self, uint32_t a1); // vcallSlot_0x170
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -16828,13 +16828,13 @@ namespace lift_0049C1E0 {
 // @class ExprParser::ReadWriteMethodType<NMData::State, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::State::getFileName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::State::setFileName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_0049B090(void* self, uint32_t a1);
+extern void ext_0049B090(void* self, uint32_t a1); // ExprParser::ReadWriteMethodType<NMData::State, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::State::getFileName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::State::setFileName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::assignPathAndNotify_0049B090
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -16875,13 +16875,13 @@ namespace lift_0049F760 {
 // @class ExprParser::ReadWriteMethodType<NMData::State, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall NMData::State::`vcall'{4, {flat}}, 8}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::State::setName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_0049F490(void* self, uint32_t a1);
+extern void ext_0049F490(void* self, uint32_t a1); // ExprParser::ReadWriteMethodType<NMData::State, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall NMData::State::`vcall'{4, {flat}}, 8}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::State::setName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::cacheKeyAndAssignEntries
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -16922,13 +16922,13 @@ namespace lift_004B6430 {
 // @class ExprParser::ReadWriteMethodType<NMData::GraphEntryData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::GraphEntryData::getExpression(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall NMData::GraphEntryData::setExpression(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_004B6180(void* self, uint32_t a1);
+extern void ext_004B6180(void* self, uint32_t a1); // NMData::GraphEntryData::setExpression
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -16969,13 +16969,13 @@ namespace lift_004CEDE0 {
 // @class ExprParser::ReadWriteMethodType<NMData::IncarnationEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::IncarnationEventData::getPhysicsLevel(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::IncarnationEventData::setPhysicsLevel(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_004CEA10(void* self, uint32_t a1);
+extern void ext_004CEA10(void* self, uint32_t a1); // ExprParser::ReadWriteMethodType<NMData::IncarnationEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::IncarnationEventData::getPhysicsLevel(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::IncarnationEventData::setPhysicsLevel(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::call_findStringNameIndex
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17016,13 +17016,13 @@ namespace lift_004D1680 {
 // @class ExprParser::ReadWriteMethodType<NMData::TransitionEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::TransitionEventData::getWindowTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::TransitionEventData::setWindowTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_004D0DE0(void* self, uint32_t a1);
+extern void ext_004D0DE0(void* self, uint32_t a1); // ExprParser::ReadWriteMethodType<NMData::TransitionEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::TransitionEventData::getWindowTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::TransitionEventData::setWindowTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::call_FindNameTableIndex
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17063,13 +17063,13 @@ namespace lift_004D1790 {
 // @class ExprParser::ReadWriteMethodType<NMData::TransitionEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::TransitionEventData::getRequiredPhysicsLevelName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::TransitionEventData::setRequiredPhysicsLevelName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_004D0D40(void* self, uint32_t a1);
+extern void ext_004D0D40(void* self, uint32_t a1); // FindNameIndexInTable
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17110,13 +17110,13 @@ namespace lift_004DCDB0 {
 // @class ExprParser::ReadWriteMethodType<NMData::RigEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RigEventData::getSourceName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::RigEventData::setSourceName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_004DCC80(void* self, uint32_t a1);
+extern void ext_004DCC80(void* self, uint32_t a1); // assignFirstRecordAndRefreshEntries_004DCC80
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17157,13 +17157,13 @@ namespace lift_00506F50 {
 // @class ExprParser::ReadWriteMethodType<Interpreter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall Interpreter::getType(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall Interpreter::setType(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_00506ED0(void* self, uint32_t a1);
+extern void ext_00506ED0(void* self, uint32_t a1); // ExprParser::ReadWriteMethodType<Interpreter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall Interpreter::getType(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall Interpreter::setType(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>::setNameAndReparent
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17204,13 +17204,13 @@ namespace lift_00511E70 {
 // @class ExprParser::ReadWriteMethodType<Chromosome::Descriptor, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall Chromosome::Descriptor::`vcall'{36, {flat}}, 4}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall Chromosome::Descriptor::setName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_00521350(void* self, uint32_t a1);
+extern void ext_00521350(void* self, uint32_t a1); // thisAdjustor_0x8_mem_00924FDC
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17251,13 +17251,13 @@ namespace lift_005852D0 {
 // @class ExprParser::ReadWriteMethodType<ObjectNode, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall ObjectNode::`vcall'{36, {flat}}, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall ObjectNode::`vcall'{92, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_0064F8E0(void* self, uint32_t a1);
+extern void ext_0064F8E0(void* self, uint32_t a1); // VirtualSlot23Thunk
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17298,13 +17298,13 @@ namespace lift_005AAD40 {
 // @class ExprParser::ReadWriteMethodType<NMData::RigNode, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RigNode::getMetaBodyName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {private: void __thiscall NMData::RigNode::setMetaBodyNameProperty(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_00402040(void* self, uint32_t a1);
+extern void ext_00402040(void* self, uint32_t a1); // AVIIO::vfunc_1
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17345,13 +17345,13 @@ namespace lift_005ABCE0 {
 // @class ExprParser::ReadWriteMethodType<NMData::RigNode, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RigNode::getHoldModeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {private: void __thiscall NMData::RigNode::setHoldModeFromNameProperty(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_005ABBE0(void* self, uint32_t a1);
+extern void ext_005ABBE0(void* self, uint32_t a1); // ObjectWithChild::ForwardValueFromStringKeyIfAllowed
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17392,13 +17392,13 @@ namespace lift_005CCD90 {
 // @class ExprParser::ReadWriteMethodType<NMData::CollisionModelDataBase, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CollisionModelDataBase::getMaterialName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_005CCBD0(void* self, uint32_t a1);
+extern void ext_005CCBD0(void* self, uint32_t a1); // ExprParser::ReadWriteMethodType<NMData::CollisionModelDataBase, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CollisionModelDataBase::getMaterialName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::lookupStringEntryAndAssign
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17439,13 +17439,13 @@ namespace lift_005D18F0 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraModeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraModeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_005D0740(void* self, uint32_t a1);
+extern void ext_005D0740(void* self, uint32_t a1); // cacheStringTableIndexIfUnset
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17486,13 +17486,13 @@ namespace lift_005D1980 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getFilmGateDrawModeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setFilmGateDrawModeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_005D0760(void* self, uint32_t a1);
+extern void ext_005D0760(void* self, uint32_t a1); // ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getFilmGateDrawModeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setFilmGateDrawModeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::conditionalFindAndStore_005D0760
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17533,13 +17533,13 @@ namespace lift_005DCC80 {
 // @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::VideoPlaneData::getFileName(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall NMData::VideoPlaneData::setFileName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_005DC970(void* self, uint32_t a1);
+extern void ext_005DC970(void* self, uint32_t a1); // setOwnedFileHandlerPath
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17580,13 +17580,13 @@ namespace lift_005DD340 {
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_005DD310(void* self, uint32_t a1);
+extern void ext_005DD310(void* self, uint32_t a1); // ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::conditionalFindAndStore
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17627,13 +17627,13 @@ namespace lift_005E3CB0 {
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::SkeletalJointData::getFixedCoordsName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::SkeletalJointData::setFixedCoordsName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_005E0E20(void* self, uint32_t a1);
+extern void ext_005E0E20(void* self, uint32_t a1); // ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::SkeletalJointData::getFixedCoordsName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::SkeletalJointData::setFixedCoordsName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::call_stringToCollisionMaskOrType
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17674,13 +17674,13 @@ namespace lift_005EE600 {
 // @class ExprParser::ReadWriteMethodType<NMData::RelationshipData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RelationshipData::getMetaBodyName0(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::RelationshipData::setMetaBodyName0(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_005EDF90(void* self, uint32_t a1);
+extern void ext_005EDF90(void* self, uint32_t a1); // ExprParser::ReadWriteMethodType<NMData::RelationshipData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RelationshipData::getMetaBodyName0(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::RelationshipData::setMetaBodyName0(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::call_resolveLinkedTargets
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17721,13 +17721,13 @@ namespace lift_005EE690 {
 // @class ExprParser::ReadWriteMethodType<NMData::RelationshipData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RelationshipData::getMetaBodyName1(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::RelationshipData::setMetaBodyName1(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_005EDFB0(void* self, uint32_t a1);
+extern void ext_005EDFB0(void* self, uint32_t a1); // ExprParser::ReadWriteMethodType<NMData::RelationshipData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::RelationshipData::getMetaBodyName1(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::RelationshipData::setMetaBodyName1(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::call_resolveLinkedTargets
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17768,13 +17768,13 @@ namespace lift_005F5C30 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall HelperGraphic::getType(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall HelperGraphic::setType(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_005F54A0(void* self, uint32_t a1);
+extern void ext_005F54A0(void* self, uint32_t a1); // setModeByName
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17815,13 +17815,13 @@ namespace lift_005F6F00 {
 // @class ExprParser::ReadWriteMethodType<HelperGraphic, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall HelperGraphic::getLineAxisName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall HelperGraphic::setLineAxisName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_005F5BA0(void* self, uint32_t a1);
+extern void ext_005F5BA0(void* self, uint32_t a1); // FindStringIndexAndInvoke
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17862,13 +17862,13 @@ namespace lift_006747F0 {
 // @class ExprParser::ReadWriteMethodType<ExpressionEntry, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ExpressionEntry::getExpression(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall ExpressionEntry::setExpression(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_006744A0(void* self, uint32_t a1);
+extern void ext_006744A0(void* self, uint32_t a1); // NMData::State::vfunc_7
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17909,13 +17909,13 @@ namespace lift_006831F0 {
 // @class ExprParser::ReadWriteMethodType<NMData::ValuePtrData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall NMData::ValuePtrData::`vcall'{36, {flat}}, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::ValuePtrData::setName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_004FDD60(void* self, uint32_t a1);
+extern void ext_004FDD60(void* self, uint32_t a1); // thisAdjustor_0xC_mem_00924FDC
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -17956,13 +17956,13 @@ namespace lift_00683400 {
 // @class ExprParser::ReadWriteMethodType<NMData::ValuePtrData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::ValuePtrData::getPropertyType(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::ValuePtrData::setPropertyType(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_00682E00(void* self, uint32_t a1);
+extern void ext_00682E00(void* self, uint32_t a1); // thisAdjustor_0x50_mem_00924FDC
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -18003,13 +18003,13 @@ namespace lift_00683510 {
 // @class ExprParser::ReadWriteMethodType<NMData::ValuePtrData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::ValuePtrData::getComment(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::ValuePtrData::setComment(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_00682990(void* self, uint32_t a1);
+extern void ext_00682990(void* self, uint32_t a1); // thisAdjustor_0x6C_mem_00924FDC
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -18050,13 +18050,13 @@ namespace lift_00685C20 {
 // @class ExprParser::ReadWriteMethodType<NMData::ValuePtrData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::ValuePtrData::getInitialValue(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::ValuePtrData::setInitialValue(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_00685AE0(void* self, uint32_t a1);
+extern void ext_00685AE0(void* self, uint32_t a1); // setStringAndRefreshRef_00685AE0
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -18097,13 +18097,13 @@ namespace lift_006860F0 {
 // @class ExprParser::ReadWriteMethodType<NMData::ValuePtrData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::ValuePtrData::getType(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::ValuePtrData::setType(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x004C0EB0 (ExprParser::ReadWriteMethodType::vfunc_41).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (3 stack args; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x004C0EA0: sub_004C0EA0 (thiscall dispatch thunk: forwards to vtable slot at +0x170; one stack arg).
-extern void ext_00685E40(void* self, uint32_t a1);
+extern void ext_00685E40(void* self, uint32_t a1); // FindCachedEntry_00685E40
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* exc, uint32_t throw_info);
+extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding MSVCP80 std::basic_string<char>::~basic_string.
 extern int mem_00924FF4;
 
@@ -18141,13 +18141,13 @@ extern void fn_006860F0(void* arg1, void* arg2) {
 // [0x0059EB60] ExprParser::ReadWriteMethodType<NMData::CharacterData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CharacterData::getDisplayName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {[thunk]: __thiscall NMData::CharacterData::`vcall'{96, {flat}}, 4}>::vfunc_41 (135 bytes)
 namespace lift_0059EB60 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (Calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg.)
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2); // forwardVtableSlot4
 // Known callee 0x0064F8F0: VirtualSlot24Thunk (Loads the object's vtable pointer and dispatches through vtable slot 24 (offset +0x60), tail-jumping with the caller's arguments.)
-extern void ext_0064F8F0(void* self, uint32_t arg);
+extern void ext_0064F8F0(void* self, uint32_t arg); // VirtualSlot24Thunk
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, uint32_t throwInfo);
+extern void ext_006A6DD2(void* exc, uint32_t throwInfo); // thunk_MSVCR80__CxxThrowException
 // IAT slot holding the MSVCP80 std::basic_string<char> destructor address.
 extern int mem_00924FF4;
 
@@ -18187,11 +18187,11 @@ void fn_0059EB60(void* holder, void* arg2) {
 // [0x00524950] ExprParser::ReadWriteMethodType<NMData::NetworkConnectorData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &[thunk]: __thiscall NMData::NetworkConnectorData::`vcall'{36, {flat}}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall NMData::NetworkConnectorData::setName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>::vfunc_41 (139 bytes)
 namespace lift_00524950 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (Calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg.)
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, void* throwInfo);
+extern void ext_006A6DD2(void* exc, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // IAT slots: std::string::operator=(const string&) and std::string::~string() (MSVCP80).
 extern void* mem_00924FDC;
 extern void* mem_00924FF4;
@@ -18233,13 +18233,13 @@ void fn_00524950(void* arg1, void* arg2) {
 // [0x0068EEE0] ExprParser::ReadWriteMethodType<UnitsWithProperties, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall UnitsWithProperties::getAngleUnitName(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall UnitsWithProperties::setAngleUnitName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>::vfunc_41 (140 bytes)
 namespace lift_0068EEE0 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (returns its first argument; the temp string slot)
-extern void* ext_0046E780(void* self, void* a1, void* a2);
+extern void* ext_0046E780(void* self, void* a1, void* a2); // forwardVtableSlot4
 // Known callee 0x0068EE80: FindStringInStaticTable (linear search of the 3-entry static string table at 0x00B5AE40; returns matching index or 0)
-extern uint32_t ext_0068EE80(void* self, const void* key);
+extern uint32_t ext_0068EE80(void* self, const void* key); // FindStringInStaticTable
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception object, installs vtable)
-extern void ext_0046C3C0(void* self);
+extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* obj, const void* throwInfo);
+extern void ext_006A6DD2(void* obj, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // Import slot MSVCP80 std::string destructor (0x00924FF4 holds the function pointer)
 extern uint32_t mem_00924FF4;
 
@@ -18274,11 +18274,11 @@ void __stdcall fn_0068EEE0(void* holder, void* a2) {
 // [0x005B3060] ExprParser::ReadWriteMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall Geometry::getFileName(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall Geometry::setFileName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>::vfunc_41 (141 bytes)
 namespace lift_005B3060 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (Calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg.)
-extern void* ext_0046E780(void* self, void* a1, void* a2, uint32_t a3);
+extern void* ext_0046E780(void* self, void* a1, void* a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* exc);
+extern void* ext_0046C3C0(void* exc); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 // IAT slot 0x00924FF4: MSVCP80 basic_string<char> destructor (function pointer value).
 extern uint32_t mem_00924FF4;
 
@@ -18325,16 +18325,16 @@ namespace lift_004D5500 {
 // @summary Setter thunk: dereferences the holder to a target object (throws if null), then forwards the by-value std::string argument to ClassifyStringFieldStore on that target.
 
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (returns its first argument; called with three stack args).
-extern uint32_t ext_0046E780(void* self, const void* a1, void* a2);
+extern uint32_t ext_0046E780(void* self, const void* a1, void* a2); // forwardVtableSlot4
 // Known callee 0x004D3940: ClassifyStringFieldStore (thiscall; copies the by-value std::string, stores classification at this+0x394; callee pops 0x1C).
 struct LiftStdStringBlob {
     unsigned char bytes[0x1C];
 };
-extern void ext_004D3940(void* self, LiftStdStringBlob str);
+extern void ext_004D3940(void* self, LiftStdStringBlob str); // ClassifyStringFieldStore (sub_004D3940)
 // Known callee 0x0046C3C0: DerivedException::DerivedException (thiscall; constructs the exception object in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (forwards to _CxxThrowException(object, throwInfo)).
-extern void ext_006A6DD2(void* object, void* throwInfo);
+extern void ext_006A6DD2(void* object, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 void __stdcall fn_004D5500(void* holder, const void* arg2) {
     void* target = *static_cast<void**>(holder);
@@ -18364,16 +18364,16 @@ namespace lift_0058F710 {
 // @summary Auto-lifted identical-shape clone of 0x004D5500 (ExprParser::ReadWriteMethodType::vfunc_41).
 
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (returns its first argument; called with three stack args).
-extern uint32_t ext_0046E780(void* self, const void* a1, void* a2);
+extern uint32_t ext_0046E780(void* self, const void* a1, void* a2); // forwardVtableSlot4
 // Known callee 0x004D3940: ClassifyStringFieldStore (thiscall; copies the by-value std::string, stores classification at this+0x394; callee pops 0x1C).
 struct LiftStdStringBlob {
     unsigned char bytes[0x1C];
 };
-extern void ext_0058F4F0(void* self, LiftStdStringBlob str);
+extern void ext_0058F4F0(void* self, LiftStdStringBlob str); // ClassifyStringTokenWrapper
 // Known callee 0x0046C3C0: DerivedException::DerivedException (thiscall; constructs the exception object in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (forwards to _CxxThrowException(object, throwInfo)).
-extern void ext_006A6DD2(void* object, void* throwInfo);
+extern void ext_006A6DD2(void* object, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 void __stdcall fn_0058F710(void* holder, const void* arg2) {
     void* target = *static_cast<void**>(holder);
@@ -18403,16 +18403,16 @@ namespace lift_005B5DF0 {
 // @summary Auto-lifted identical-shape clone of 0x004D5500 (ExprParser::ReadWriteMethodType::vfunc_41).
 
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (returns its first argument; called with three stack args).
-extern uint32_t ext_0046E780(void* self, const void* a1, void* a2);
+extern uint32_t ext_0046E780(void* self, const void* a1, void* a2); // forwardVtableSlot4
 // Known callee 0x004D3940: ClassifyStringFieldStore (thiscall; copies the by-value std::string, stores classification at this+0x394; callee pops 0x1C).
 struct LiftStdStringBlob {
     unsigned char bytes[0x1C];
 };
-extern void ext_005B5B50(void* self, LiftStdStringBlob str);
+extern void ext_005B5B50(void* self, LiftStdStringBlob str); // ExprParser::ReadWriteMethodType<Geometry, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall Geometry::getTypeNameNonConst(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>>, &public: void __thiscall Geometry::setTypeString(class std::basic_string<char, std::char_traits<char>, std::allocator<char>>)>::setKindByNameArgs_005B5B50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (thiscall; constructs the exception object in place).
-extern void* ext_0046C3C0(void* self);
+extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (forwards to _CxxThrowException(object, throwInfo)).
-extern void ext_006A6DD2(void* object, void* throwInfo);
+extern void ext_006A6DD2(void* object, void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 void __stdcall fn_005B5DF0(void* holder, const void* arg2) {
     void* target = *static_cast<void**>(holder);
@@ -18444,8 +18444,8 @@ namespace lift_00618010 {
 // @field Unknown +0x04 void* field_0x04
 // @field NM::Vector3 +0x08 float z
 
-extern void ext_0046C3C0(void* exc);
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 extern uint32_t mem_00AEBB48;
 
 extern void __stdcall fn_00618010(void* const* self, void* arg) {

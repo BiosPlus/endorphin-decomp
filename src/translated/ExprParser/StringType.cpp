@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/StringType.cpp
 #include "lift_compat.h"
+#include "ExprParser_StringType.h"
 #include <cstdlib>
 #include <cstring>
 #include <new>
@@ -11,8 +12,8 @@ namespace lift_0066B200 {
 // @class ExprParser::StringType
 // @summary Converts or formats a StringType value pointer into an output string object.
 
-extern void __thiscall ext_006720E0(void* self, uint32_t value);
-extern void __thiscall ext_0041CE40(void* self, uint32_t str_addr);
+extern void __thiscall ext_006720E0(void* self, uint32_t value); // call_initStaticObjectTable
+extern void __thiscall ext_0041CE40(void* self, uint32_t str_addr); // call_call_initStaticObjectTable
 
 void* __stdcall fn_0066B200(void* out_str, const uint32_t* value_ptr) {
     uint32_t val = *value_ptr;
@@ -34,7 +35,7 @@ namespace lift_0066CFD0 {
 extern uint32_t mem_00B59678;
 extern uint8_t mem_00B59670[];
 
-extern void* __thiscall ext_0041CE40(void* self, uint32_t arg);
+extern void* __thiscall ext_0041CE40(void* self, uint32_t arg); // call_call_initStaticObjectTable
 extern int __cdecl ext_006A6C87(uint32_t func);
 
 uint32_t __thiscall fn_0066CFD0(void* self, uint32_t arg1) {
@@ -86,8 +87,8 @@ namespace lift_00671930 {
 // @summary Appends a string representation of the second argument to the string value pointed to by the first argument.
 
 
-extern void __cdecl ext_00671840(void* arg);
-extern void* __thiscall ext_0041CEB0(void* self, void* out_str);
+extern void __cdecl ext_00671840(void* arg); // ensureStringAllocated
+extern void* __thiscall ext_0041CEB0(void* self, void* out_str); // forwardToSubobjectSlot4
 
 extern void* mem_00924FD8;
 extern void* mem_00924FF4;
@@ -116,7 +117,7 @@ namespace lift_0066B4A0 {
 // @field ExprParser::StringType +0x00 void* vtable
 
 
-extern void* __thiscall ext_00698AD0(void* self, void* out_str, void* arg3);
+extern void* __thiscall ext_00698AD0(void* self, void* out_str, void* arg3); // ByteVector::readString
 extern uintptr_t mem_00924FDC;
 extern uintptr_t mem_00924FF4;
 
@@ -144,13 +145,13 @@ namespace lift_006718A0 {
 // @summary Calls ext_00671840 on self, then assigns *src into the std::string referenced by self's first field.
 // @field ExprParser::StringType +0x00 std::string* field_0x00
 
-extern void __stdcall ext_00671840(void* self);
+extern void __stdcall ext_00671840(void* self); // ensureStringAllocated
 // MSVCP80 std::string::operator= import slot, replaced by native std::string assignment below.
 extern int mem_00924FDC;
 
 extern void __stdcall fn_006718A0(void* self, const std::string* src) {
     ext_00671840(self);
-    std::string* dst = lift_field<std::string*>(self, 0);
+    std::string* dst = lift_field<std::string*>(self, lifted_layout::ExprParser_StringType_Fields::kOffset_vtable);
     *dst = *src;
     (void)&mem_00924FDC; // keep IAT slot referenced for differential testing
 }
@@ -167,7 +168,7 @@ extern const char* ext_00924FF0(void* std_string_this); // std::string::c_str (M
 extern double ext_009251F0(const char* s);              // atof (MSVCR80)
 
 float __stdcall fn_0066B240(void* self) {
-    void* str = lift_field<void*>(self, 0x00);
+    void* str = lift_field<void*>(self, lifted_layout::ExprParser_StringType_Fields::kOffset_vtable);
     if (str == nullptr) {
         return 0.0f;
     }
@@ -178,7 +179,7 @@ float __stdcall fn_0066B240(void* self) {
 
 // [0x0066B2E0]
 namespace lift_0066B2E0 {
-extern void* ext_004276B0(void* dst, const void* src);
+extern void* ext_004276B0(void* dst, const void* src); // StdStringCopyConstruct
 extern const char mem_00928B5D[];
 // MSVCP80 basic_string(const char*) import slot; the call is replaced by a portable std::string construction.
 extern void* mem_00924FE4;
@@ -188,7 +189,7 @@ extern void* mem_00924FE4;
 // @summary If the slot at arg1 holds a non-null string pointer, copy-construct a std::string into arg1 from it; otherwise construct an empty-literal std::string in place. Returns arg1.
 // @field ExprParser::StringType +0x00 void* field_0x00
 void* fn_0066B2E0(void* self, [[maybe_unused]] void* arg2) {
-    void* src = lift_field<void*>(self, 0x00);
+    void* src = lift_field<void*>(self, lifted_layout::ExprParser_StringType_Fields::kOffset_vtable);
     if (src != nullptr) {
         ext_004276B0(self, src);
     } else {
@@ -230,7 +231,7 @@ bool fn_0066B290(void* self) {
 // [0x0066B320] ExprParser::StringType::vfunc_23 (36 bytes)
 namespace lift_0066B320 {
 // Callee 0x006720E0 (sub_006720E0, 43 bytes): receives self in ecx, then two stack args.
-extern void ext_006720E0(void* self, const void* arg0, DWORD arg1);
+extern void ext_006720E0(void* self, const void* arg0, DWORD arg1); // call_initStaticObjectTable
 
 // @name ExprParser::StringType::vfunc_23
 // @class ExprParser::StringType
@@ -250,7 +251,7 @@ namespace lift_0066B410 {
 // Known callee 0x0041CEB0: UnknownClass::forwardToSubobjectSlot4.
 // Calls vtable slot 4 of the subobject at +0x04 with (arg1, self, 0, 0), then returns arg1.
 // Used as a getter that fills the std::string passed as arg1, with `self` as the holder.
-extern void* ext_0041CEB0(void* self, void* out);
+extern void* ext_0041CEB0(void* self, void* out); // forwardToSubobjectSlot4
 
 // MSVCP80 imports used by the original code (operator==(string, string) and
 // ~basic_string). Replaced below by the standard operators; kept as references
@@ -282,9 +283,9 @@ namespace lift_0066EEE0 {
 // @class ExprParser::StringType
 // @summary Converts two arguments to strings via ext_0041CEB0 and throws via ext_00486CB0 if the first is greater than the second.
 
-extern uint32_t ext_0041CEB0(void* self, uint32_t arg1);
-extern void ext_00486CB0(const void* arg1, const void* arg2, const char* arg3);
-extern const char* mem_0098B7D8;
+extern uint32_t ext_0041CEB0(void* self, uint32_t arg1); // forwardToSubobjectSlot4
+extern void ext_00486CB0(const void* arg1, const void* arg2, const char* arg3); // ThrowIfFirstGreater
+extern const char* mem_0098B7D8; // "StringValue"
 extern void* mem_00924FF4;
 
 void __stdcall fn_0066EEE0(void* arg1, void* arg2, void* arg3, void* arg4) {
@@ -309,10 +310,10 @@ namespace lift_0066B350 {
 // @class ExprParser::StringType
 // @summary Fetches a std::string from ext_0041CEB0(value, buf), then writes ("" + fetched + "") into out_str and returns out_str.
 
-extern void* ext_0041CEB0(void* self, void* out_str);
+extern void* ext_0041CEB0(void* self, void* out_str); // forwardToSubobjectSlot4
 // Metadata lists ext_006720E0 as a callee, but the 188 bytes never call it.
 // Only the address is taken below (no runtime effect); no call is added.
-extern void ext_006720E0(void);
+extern void ext_006720E0(void); // call_initStaticObjectTable
 
 // MSVCP80 std::string IAT slots used by the original code.
 // 0x00924FE4: basic_string::basic_string(const char*)
@@ -325,7 +326,7 @@ static auto& mem_00924ECC = *reinterpret_cast<void* (**)(void*, const void*, con
 static auto& mem_00924FF4 = *reinterpret_cast<void (**)(void*)>(static_cast<uintptr_t>(0x00924FF4u));
 
 // String literal at 0x0092B4A0 (contents not recovered here).
-static const char* const lit_0092B4A0 = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092B4A0u));
+static const char* const lit_0092B4A0 = "\"";
 
 void* __stdcall fn_0066B350(void* out_str, void* value) {
 

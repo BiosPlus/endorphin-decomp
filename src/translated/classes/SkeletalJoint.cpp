@@ -6,9 +6,9 @@
 
 namespace lift_0064E3F0 {
 // Known callee 0x007C5900: getField0x1A4 (Returns the 32-bit field at offset 0x1A4 of the given object.)
-extern uint32_t ext_007C5900(uint32_t obj);
+extern uint32_t ext_007C5900(uint32_t obj); // readDwordAt0x0C
 // Known callee 0x007C5910: get_field_0x1a8 (Returns the float field at offset 0x1a8 from the given object pointer.)
-extern float ext_007C5910(uint32_t obj);
+extern float ext_007C5910(uint32_t obj); // readFloatAt10
 extern int mem_009802E0;
 
 // @name SkeletalJoint::vfunc_19
@@ -33,13 +33,13 @@ namespace lift_0064E380 {
 // @summary Retrieves joint limits into an output 3-float array based on flags from field_0x64.
 // @field SkeletalJoint +0x64 uint32_t field_0x64
 
-extern uint32_t ext_007C5900(uint32_t obj);
-extern float ext_007C5920(uint32_t obj);
-extern float ext_007C5950(uint32_t obj);
-extern float ext_007C5980(uint32_t obj);
+extern uint32_t ext_007C5900(uint32_t obj); // readDwordAt0x0C
+extern float ext_007C5920(uint32_t obj); // getDoubleAcos1AC
+extern float ext_007C5950(uint32_t obj); // doubleAcosOfField1B0
+extern float ext_007C5980(uint32_t obj); // getDoubleAcos1B4
 
 extern uint32_t mem_009802E0;
-extern float mem_00955A40;
+extern float mem_00955A40; // 3.141592f
 
 void __thiscall fn_0064E380(void* self, float* out) {
     uint32_t obj = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x64);
@@ -99,13 +99,13 @@ namespace lift_00650710 {
 // @field SkeletalJoint +0x88 void* field_0x88
 // Original calls with cdecl-style stack arguments (callers pop via the single
 // `add esp, 0x20` in the prologue region) and thiscall for the ecx-based helpers.
-extern void* __cdecl ext_007D8700(void* arg0);
-extern void __cdecl ext_007C93E0(void* arg0, uint32_t arg1, float* out0, float* out1);
-extern void __cdecl ext_007C93A0(void* self, uint32_t flag, void* unused_arg);
-extern void* __thiscall ext_0067B7F0(float* self);
-extern void __thiscall ext_0067E7B0(void* self, float eps);
-extern void __thiscall ext_0067E880(void* self);
-extern void* __thiscall ext_004875A0(void* self, void* out_slot, void* arg0);
+extern void* __cdecl ext_007D8700(void* arg0); // identityUint32
+extern void __cdecl ext_007C93E0(void* arg0, uint32_t arg1, float* out0, float* out1); // transformBodyAnchorPair
+extern void __cdecl ext_007C93A0(void* self, uint32_t flag, void* unused_arg); // DispatchSelectedSubobject
+extern void* __thiscall ext_0067B7F0(float* self); // normalizeVec3ReturnSelf
+extern void __thiscall ext_0067E7B0(void* self, float eps); // ensureOrthonormalPadded_0067E7B0
+extern void __thiscall ext_0067E880(void* self); // RigidTransform::invert
+extern void* __thiscall ext_004875A0(void* self, void* out_slot, void* arg0); // Matrix4x4::multiply
 extern const double mem_00A9CE00;
 
 // @field MagnetJoint +0x6C void* field_0x6c
@@ -148,15 +148,15 @@ void fn_00650710(void* self, void* arg0) {
 // [0x00650040] SkeletalJoint::vfunc_8 (401 bytes)
 namespace lift_00650040 {
 // Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged (mov eax, [esp+4]; ret).)
-extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 // Unlifted callee 0x007C93E0: cdecl, four stack args (value, mode, float* out0, float* out1); caller cleans up.
-extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1);
+extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1); // transformBodyAnchorPair
 // Unlifted callee 0x0067B7F0: thiscall on a 3-float vector; returns a pointer to a float[3] result.
-extern float* ext_0067B7F0(void* self);
+extern float* ext_0067B7F0(void* self); // normalizeVec3ReturnSelf
 // Unlifted callee 0x00554490: thiscall on a 3-float vector with one stack float* out; callee cleans up.
-extern void ext_00554490(void* self, float* out);
+extern void ext_00554490(void* self, float* out); // Matrix3x3::multiplyAssignTransposed
 // Unlifted callee 0x00694B60: thiscall on a 3-float vector with (uint32 mode, float* out[3]); callee cleans up.
-extern void ext_00694B60(void* self, uint32_t mode, float* out);
+extern void ext_00694B60(void* self, uint32_t mode, float* out); // EulerAnglesFromHMatrixReordered
 
 // @name SkeletalJoint::vfunc_8_00650040
 // @class SkeletalJoint
@@ -221,10 +221,10 @@ float __thiscall fn_00650040(void* self, uint32_t arg0) {
 
 // [0x00650980]
 namespace lift_00650980 {
-extern double mem_00993830;
-extern void __thiscall ext_0064E7C0(void* self, float* vec);
-extern void __thiscall ext_00693F40(void* self, float* vec);
-extern void __cdecl ext_007C5BD0(void* obj, float* vec);
+extern double mem_00993830; // -1
+extern void __thiscall ext_0064E7C0(void* self, float* vec); // JointLimit::clampTwistAndSwing
+extern void __thiscall ext_00693F40(void* self, float* vec); // Quat::call_fromVector
+extern void __cdecl ext_007C5BD0(void* obj, float* vec); // setVec4At170
 
 // @name SkeletalJoint::vfunc_31
 // @class SkeletalJoint
@@ -282,12 +282,12 @@ namespace lift_0064FAA0 {
 
 extern void* mem_00B55748;
 
-extern void* ext_007C5D00(void* self);
-extern uint32_t ext_007D8700(uint32_t arg0);
-extern uint32_t ext_007C9480(void* self, uint32_t a, uint32_t b);
-extern void ext_007C5A20(void* self, uint32_t value);
-extern void ext_007C97A0(void* self, uint32_t value);
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
+extern void* ext_007C5D00(void* self); // call_initObject2
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
+extern uint32_t ext_007C9480(void* self, uint32_t a, uint32_t b); // invokeCallbackA8
+extern void ext_007C5A20(void* self, uint32_t value); // setField20
+extern void ext_007C97A0(void* self, uint32_t value); // setField44IfBit0Clear
+extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 
 void __thiscall fn_0064FAA0(void* self, void* arg0, void* /*arg1*/) {
     lift_field<uint32_t>(self, 0x6c) = 1;
@@ -343,12 +343,12 @@ namespace lift_0064E430 {
 // @field SkeletalJoint +0x64 void* field_0x64
 
 
-extern uint32_t ext_007D8700(uint32_t arg0);
-extern void ext_007C93E0(void* self, uint32_t flag, float* out_vec2, float* out_vec1);
-extern void ext_007C93A0(void* self, uint32_t flag, float* out_vec3);
-extern void ext_007C9550(void* self, int32_t flag, float x1, float y1, float z1, float x2, float y2, float z2);
-extern void ext_007C9490(void* self, int32_t flag, float x, float y, float z);
-extern void ext_007C5A20(void* self, uint32_t value);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
+extern void ext_007C93E0(void* self, uint32_t flag, float* out_vec2, float* out_vec1); // transformBodyAnchorPair
+extern void ext_007C93A0(void* self, uint32_t flag, float* out_vec3); // DispatchSelectedSubobject
+extern void ext_007C9550(void* self, int32_t flag, float x1, float y1, float z1, float x2, float y2, float z2); // buildOrthonormalBasis
+extern void ext_007C9490(void* self, int32_t flag, float x, float y, float z); // forwardVectorWithSelection
+extern void ext_007C5A20(void* self, uint32_t value); // setField20
 
 void __thiscall fn_0064E430(void* self) {
     uint32_t raw_obj = lift_field<uint32_t>(self, 0x64);
@@ -375,16 +375,16 @@ void __thiscall fn_0064E430(void* self) {
 // [0x00650AF0]
 namespace lift_00650AF0 {
 extern double mem_00A9CE00;
-extern double mem_00993828;
+extern double mem_00993828; // 0.5
 
-extern double ext_006A7250(double x);
-extern void __thiscall ext_0064E8C0(void* self, float* vec);
-extern void __thiscall ext_00693F40(float* quat, const float* vec);
-extern double ext_006A7256(double x);
-extern uint8_t __cdecl ext_0056B670(double a, double b, double tol);
-extern double ext_006A6EB0(double x);
-extern void __thiscall ext_0067B7F0(float* vec);
-extern void __cdecl ext_007C5C00(void* dst, const float* src);
+extern double ext_006A7250(double x); // thunk_MSVCR80__CIsqrt
+extern void __thiscall ext_0064E8C0(void* self, float* vec); // clampVelocityWithJointLimitStep
+extern void __thiscall ext_00693F40(float* quat, const float* vec); // Quat::call_fromVector
+extern double ext_006A7256(double x); // thunk_MSVCR80__CIacos
+extern uint8_t __cdecl ext_0056B670(double a, double b, double tol); // compareDifferenceWithThreshold
+extern double ext_006A6EB0(double x); // thunk_MSVCR80__CIsin
+extern void __thiscall ext_0067B7F0(float* vec); // normalizeVec3ReturnSelf
+extern void __cdecl ext_007C5C00(void* dst, const float* src); // copyVec3To190
 
 // @name SkeletalJoint::vfunc_34
 // @class SkeletalJoint
@@ -443,14 +443,14 @@ namespace lift_00656D90 {
 // @summary Checks whether the joint's twist and swing angles are within its angular limits, logging errors to std::cout if exceeded.
 
 
-extern void* __cdecl ext_00435D00(void* os, const char* str);
+extern void* __cdecl ext_00435D00(void* os, const char* str); // ostreamInsertCString
 extern uintptr_t mem_0092F67C;
 extern uintptr_t mem_00924FA0;
-extern uintptr_t mem_0098432C;
+extern uintptr_t mem_0098432C; // "twist error: "
 extern uintptr_t mem_00925010;
 extern uintptr_t mem_00924E90;
 extern uintptr_t mem_00924E98;
-extern uintptr_t mem_0098431C;
+extern uintptr_t mem_0098431C; // "swing error: "
 
 bool __fastcall fn_00656D90(void* self) {
     float limits[3] = { 0.0f, 0.0f, 0.0f };
@@ -513,16 +513,16 @@ namespace lift_00650320 {
 // @field SkeletalJoint +0x88 void* field_0x88
 
 
-extern uint32_t ext_007D8700(uint32_t arg0);
-extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2);
-extern void ext_007C5A20(void* self, uint32_t value);
-extern void ext_007C5C30(void* self, uint32_t val1, uint32_t val2);
-extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index);
-extern void ext_007C9550(void* self, int32_t flag, float x1, float y1, float z1, float x2, float y2, float z2);
-extern void ext_007C9490(uint8_t* self, int32_t flag, float x, float y, float z);
-extern void __thiscall ext_0067DAD0(void* self, void* out_buf);
-extern void __thiscall ext_00694880(void* self, void* out_ptr);
-extern void __thiscall ext_00645A00(void* self);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
+extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2); // invokeCallbackA8
+extern void ext_007C5A20(void* self, uint32_t value); // setField20
+extern void ext_007C5C30(void* self, uint32_t val1, uint32_t val2); // setFields_0x1e4_0x1f4
+extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index); // Matrix4::getRow
+extern void ext_007C9550(void* self, int32_t flag, float x1, float y1, float z1, float x2, float y2, float z2); // buildOrthonormalBasis
+extern void ext_007C9490(uint8_t* self, int32_t flag, float x, float y, float z); // forwardVectorWithSelection
+extern void __thiscall ext_0067DAD0(void* self, void* out_buf); // extractMat3FromMat4
+extern void __thiscall ext_00694880(void* self, void* out_ptr); // matrixToOrthoTripleAlt
+extern void __thiscall ext_00645A00(void* self); // ZeroDoubleTripleRange
 
 static uint32_t read_nested_u32(uint8_t* ptr) {
     if (!ptr) return 0;
@@ -634,25 +634,25 @@ namespace lift_0064FBD0 {
 // @field SkeletalJoint +0x64 void* field_0x64
 
 
-extern void __fastcall ext_0065F440(void* self);
-extern uint32_t __cdecl ext_007C59B0(void* self);
-extern void __cdecl ext_007C5AB0(void* self, uint32_t value);
-extern void __thiscall ext_0064F9B0(void* self, void* param, float* out1, float* out2, float* out3, uint32_t a4, uint32_t a5);
-extern void __cdecl ext_007C5AC0(void* self, float value);
-extern void __cdecl ext_007C5B30(void* self, float value);
-extern void __cdecl ext_007C5B50(void* self, float value);
-extern uint32_t __cdecl ext_007C5900(void* self);
-extern void __cdecl ext_007C5A30(void* self, uint32_t value);
-extern void __cdecl ext_007C5AD0(void* self, float value);
-extern void __cdecl ext_007C6310(void* self, float value);
-extern void __cdecl ext_007C6320(void* self, float value);
-extern void __cdecl ext_007C5A50(void* self, float value);
-extern void __cdecl ext_007C5AF0(void* self, float value);
-extern void __cdecl ext_007C5B40(void* self, float value);
-extern void __cdecl ext_007C5B60(void* self, float value);
-extern void __cdecl ext_007C5A70(void* self, float value);
-extern void __cdecl ext_007C5B10(void* self, float value);
-extern void __cdecl ext_007C5A90(void* self, float value);
+extern void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
+extern uint32_t __cdecl ext_007C59B0(void* self); // readDwordAt0x0C
+extern void __cdecl ext_007C5AB0(void* self, uint32_t value); // setField20
+extern void __thiscall ext_0064F9B0(void* self, void* param, float* out1, float* out2, float* out3, uint32_t a4, uint32_t a5); // getClampedScaledDimensions
+extern void __cdecl ext_007C5AC0(void* self, float value); // setField58
+extern void __cdecl ext_007C5B30(void* self, float value); // setField58
+extern void __cdecl ext_007C5B50(void* self, float value); // setField58
+extern uint32_t __cdecl ext_007C5900(void* self); // readDwordAt0x0C
+extern void __cdecl ext_007C5A30(void* self, uint32_t value); // setField20
+extern void __cdecl ext_007C5AD0(void* self, float value); // setCosAngle1C8
+extern void __cdecl ext_007C6310(void* self, float value); // setField58
+extern void __cdecl ext_007C6320(void* self, float value); // setField58
+extern void __cdecl ext_007C5A50(void* self, float value); // setCosAngle1AC
+extern void __cdecl ext_007C5AF0(void* self, float value); // setCosAngle1D4
+extern void __cdecl ext_007C5B40(void* self, float value); // setField58
+extern void __cdecl ext_007C5B60(void* self, float value); // setField58
+extern void __cdecl ext_007C5A70(void* self, float value); // setCosAngle1B0
+extern void __cdecl ext_007C5B10(void* self, float value); // setCosAngle1D8
+extern void __cdecl ext_007C5A90(void* self, float value); // setCosAngle1B4
 
 static bool check_sub_flag(void* sub, uint32_t a, uint32_t b) {
     uint8_t temp[16];
@@ -751,10 +751,10 @@ extern void __thiscall fn_0064FBD0(void* self, void* param) {
 
 // [0x0064E110]
 namespace lift_0064E110 {
-extern void __thiscall ext_0067E820(void* self, const float* mat);
-extern uint32_t __cdecl ext_007D8700(uint32_t arg0);
-extern void __cdecl ext_007C9550(void* self, int flag, float x1, float y1, float z1, float x2, float y2, float z2);
-extern void __cdecl ext_007C9490(void* self, int32_t flag, float x, float y, float z);
+extern void __thiscall ext_0067E820(void* self, const float* mat); // Matrix4x4::multiplyOrthonormalized
+extern uint32_t __cdecl ext_007D8700(uint32_t arg0); // identityUint32
+extern void __cdecl ext_007C9550(void* self, int flag, float x1, float y1, float z1, float x2, float y2, float z2); // buildOrthonormalBasis
+extern void __cdecl ext_007C9490(void* self, int32_t flag, float x, float y, float z); // forwardVectorWithSelection
 
 // @name SkeletalJoint::vfunc_43
 // @class SkeletalJoint

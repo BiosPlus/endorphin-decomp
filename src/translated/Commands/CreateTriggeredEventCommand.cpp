@@ -5,14 +5,14 @@
 
 // [0x0048E0F0] Commands::CreateTriggeredEventCommand::vfunc_3 (34 bytes)
 namespace lift_0048E0F0 {
-extern const std::string mem_0093E574;
+extern const std::string mem_0093E574; // "Create Event"
 
 // @name Commands::CreateTriggeredEventCommand::vfunc_3
 // @class Commands::CreateTriggeredEventCommand
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field Commands::CreateTriggeredEventCommand +0x0 void** vptr
 // Static std::string object at VA 0x00B44944 (copy source).
-extern const std::string mem_0093E574;
+extern const std::string mem_0093E574; // "Create Event"
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
@@ -35,9 +35,9 @@ namespace lift_0048EAA0 {
 // @field Commands::CreateTriggeredEventCommand +0x20 uint8_t* field_0x20
 // @field Commands::CreateTriggeredEventCommand +0x24 uint8_t* field_0x24
 
-extern int32_t __cdecl ext_00468180(void);
-extern void __thiscall ext_00479550(void* self, void* child);
-extern void (__cdecl* const mem_00925134)();
+extern int32_t __cdecl ext_00468180(void); // getGlobal_00AD7CD8
+extern void __thiscall ext_00479550(void* self, void* child); // removeChild_00479550
+extern void (__cdecl* const mem_00925134)(); // "P{b"
 
 void __thiscall fn_0048EAA0(void* self) {
     void* owner = lift_field<void*>(self, 0x18);
@@ -105,27 +105,27 @@ void __thiscall fn_0048EAA0(void* self) {
 // [0x0048F620] Commands::CreateTriggeredEventCommand::vfunc_1 (280 bytes)
 namespace lift_0048F620 {
 // Known callee 0x0048EF20: Vector12::eraseRange
-extern void* __thiscall ext_0048EF20(void* self, void* out_iter, void* first_cont, void* first_ptr, void* last_cont, void* last_ptr);
+extern void* __thiscall ext_0048EF20(void* self, void* out_iter, void* first_cont, void* first_ptr, void* last_cont, void* last_ptr); // Vector12::eraseRange
 // Known callee 0x0047D870: Unknown::validateElementRanges_0047D870
-extern void __thiscall ext_0047D870(void* self, void* target);
+extern void __thiscall ext_0047D870(void* self, void* target); // validateElementRanges_0047D870
 // Known callee 0x0047D7C0
-extern void __thiscall ext_0047D7C0(void* self, void* arg);
+extern void __thiscall ext_0047D7C0(void* self, void* arg); // updateChildBounds_0047D7C0
 // Known callee 0x00468180: returns global int32 value from mem_00AD7CD8
-extern int32_t __cdecl ext_00468180(void);
+extern int32_t __cdecl ext_00468180(void); // getGlobal_00AD7CD8
 // Known callee 0x0041A920: Unknown::push_back_0041A920 (valuePtr is the address of the value to append)
-extern void __thiscall ext_0041A920(void* self, void* valuePtr);
+extern void __thiscall ext_0041A920(void* self, void* valuePtr); // push_back_0041A920
 // Known callee 0x00494000: setDwordTriple
-extern void* __thiscall ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* __thiscall ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
 // Known callee 0x00469570: getVectorElementAt
-extern uint32_t __thiscall ext_00469570(void* self, uint32_t index);
+extern uint32_t __thiscall ext_00469570(void* self, uint32_t index); // getVectorElementAt
 // Known callee 0x004B07E0
-extern void __thiscall ext_004B07E0(void* self, void* a1, uint32_t a2, uint32_t a3, void* a4, void* a5);
+extern void __thiscall ext_004B07E0(void* self, void* a1, uint32_t a2, uint32_t a3, void* a4, void* a5); // dispatchSelection_004B07E0
 // Known callee 0x004AFC60
-extern void __thiscall ext_004AFC60(void* self, void* arg);
+extern void __thiscall ext_004AFC60(void* self, void* arg); // resetAndDispatchFlag_004AFC60
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764
-extern void __cdecl ext_006A5C5C(void* arg);
+extern void __cdecl ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 // MSVCR80 import slot [0x925134]: _invalid_parameter_noinfo
-extern void (__cdecl* const mem_00925134)();
+extern void (__cdecl* const mem_00925134)(); // "P{b"
 
 // @name Commands::CreateTriggeredEventCommand::vfunc_1
 // @class Commands::CreateTriggeredEventCommand

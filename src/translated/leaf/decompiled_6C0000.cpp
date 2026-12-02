@@ -14,7 +14,7 @@ namespace lift_006CA060 {
 // @name NotifySlot17IfSelfLinkedWrapper
 // @summary Auto-lifted identical-shape clone of 0x00707980 (Unknown::NotifySlot17IfSelfLinkedWrapper).
 // Known callee 0x006FA920: Unknown::NotifySlot17IfSelfLinked (If the object's field at +0x08 points back to the object itself, calls virtual slot 17 with arg 0 and returns true; otherwise returns false.)
-extern bool ext_006CA020(void* self);
+extern bool ext_006CA020(void* self); // getEntryPtr
 
 // @class Unknown
 bool fn_006CA060(void* self) {
@@ -190,7 +190,7 @@ void Unknown_SetBits0F00(Unknown* self, uint32_t arg) {
 // [0x006C59C0] sub_006C59C0 (32 bytes)
 namespace lift_006C59C0 {
 // Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
-extern int32_t __fastcall ext_006E7460(void* self);
+extern int32_t __fastcall ext_006E7460(void* self); // getField_0x0
 
 // @name FbxImporter::GetChildByIndex
 // @class FbxImporter
@@ -279,7 +279,7 @@ extern uint32_t __thiscall fn_006CE080(void* self, uint32_t arg1, uint32_t arg2,
 namespace lift_006CA6B0 {
 // Callee: 0x006CA060 (identical-shape clone of 0x00707980, Unknown::NotifySlot17IfSelfLinkedWrapper).
 // Used here as a source-pointer provider: its return value is the address of a 40-byte block.
-extern void* ext_006CA060(void* self);
+extern void* ext_006CA060(void* self); // NotifySlot17IfSelfLinkedWrapper
 
 // @name CopyTenDwordsFromResolved
 // @summary Resolve a source block via ext_006CA060(arg2), then copy 10 dwords (40 bytes) into arg1 (stdcall, ret 8).
@@ -316,7 +316,7 @@ namespace lift_006CA4F0 {
 // @name TestFlag0x08At0x78
 // @summary Auto-lifted identical-shape clone of 0x00711A90 (Unknown::TestFlag0x08At0x78).
 // Known callee 0x00711D20: Unknown::TestMaskedFieldAt0x78 (Returns true when (this->field_0x78 & mask) is nonzero, else false.)
-extern bool ext_006D0370(void* self, DWORD mask);
+extern bool ext_006D0370(void* self, DWORD mask); // KeyframeTrack::call_thisAdjustor_0x54
 
 bool fn_006CA4F0(void* self) {
     return ext_006D0370(self, 0x0u);
@@ -404,7 +404,7 @@ namespace lift_006C2CB0 {
 // @field unknown +0x118 uint8_t field_0x118
 
 
-extern void* ext_006D2390(void* self, uint32_t arg1);
+extern void* ext_006D2390(void* self, uint32_t arg1); // ForwardArgToCalleeReturnThis
 
 void* fn_006C2CB0(void* self, void* arg1) {
     uint32_t field_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x118));
@@ -420,7 +420,7 @@ namespace lift_006C2E30 {
 // @field unknown +0x118 uint8_t field_0x118
 
 
-extern void* ext_006D2390(void* self, uint32_t arg1);
+extern void* ext_006D2390(void* self, uint32_t arg1); // ForwardArgToCalleeReturnThis
 
 void* fn_006C2E30(void* self, void* arg1) {
     uint32_t field_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x138));
@@ -559,7 +559,7 @@ namespace lift_006C9DC0 {
 // @field Unknown +0x18 float field_0x18
 // @field Unknown +0x1C int16_t field_0x1C (int16 array; element idx at +0x18+2*idx for idx >= 2)
 
-extern const float mem_0099381C;
+extern const float mem_0099381C; // 0.00010001f
 
 // Original: __thiscall-style (ecx = this, one stack arg), `ret 4`.
 //   if (idx < 2) return *(float*)(this + 0x14 + 4*idx);
@@ -676,10 +676,10 @@ void* fn_006CA020(void* self, int n) {
 // [0x006CC6B0] sub_006CC6B0 (64 bytes)
 namespace lift_006CC6B0 {
 // Known callee 0x006C9D20: Unknown::GetMaskedFlags18 (Returns the bits 0x03000000 of the DWORD at this+0x10.)
-extern uint32_t ext_006C9D20(void* self);
+extern uint32_t ext_006C9D20(void* self); // GetMaskedFlags18
 // Known callee 0x006CA060: sub_006CA060 (Auto-lifted identical-shape clone of 0x00707980 (Unknown::NotifySlot17IfSelfLinkedWrapper).)
 // Takes one stack argument (ret 4) and returns a pointer.
-extern void* ext_006CA060(void* self, int32_t arg);
+extern void* ext_006CA060(void* self, int32_t arg); // NotifySlot17IfSelfLinkedWrapper
 
 // @name CheckCountedSelfFlag18
 // @class KeyframeTrack
@@ -699,9 +699,9 @@ bool fn_006CC6B0(void* self, int32_t count) {
 namespace lift_006CC950 {
 // Known callee 0x006CA060: sub_006CA060 (Auto-lifted identical-shape clone of 0x00707980 (Unknown::NotifySlot17IfSelfLinkedWrapper).)
 // Machine code: receiver in ecx, one stack argument (ret 4). Returns a pointer in eax, used below as a receiver.
-extern void* ext_006CA060(void* self, int32_t arg);
+extern void* ext_006CA060(void* self, int32_t arg); // NotifySlot17IfSelfLinkedWrapper
 // Known callee 0x006C9D60: Unknown::GetMaskedFlags30 (Returns the bits 28-29 (mask 0x30000000) of the dword at this+0x10.)
-extern uint32_t ext_006C9D60(void* self);
+extern uint32_t ext_006C9D60(void* self); // GetMaskedFlags30
 
 // @name KeyframeTrack::HasFlag29OfFirstOfRange
 // @class KeyframeTrack
@@ -726,9 +726,9 @@ namespace lift_006CC810 {
 // @class KeyframeTrack
 // @summary If the counted self-flag check passes for count, return the scaled int16 value (index 3) of the element resolved at count-1; otherwise return the constant 1/3.
 
-extern bool ext_006CC6B0(void* self, int32_t count);
-extern void* ext_006CA060(void* self, int32_t count);
-extern float ext_006C9DC0(void* self, int32_t edx_unused, int32_t idx);
+extern bool ext_006CC6B0(void* self, int32_t count); // CheckCountedSelfFlag18
+extern void* ext_006CA060(void* self, int32_t count); // NotifySlot17IfSelfLinkedWrapper
+extern float ext_006C9DC0(void* self, int32_t edx_unused, int32_t idx); // GetScaledOrRawValue
 
 float fn_006CC810(void* self, int32_t count) {
     if (ext_006CC6B0(self, count)) {
@@ -743,15 +743,15 @@ float fn_006CC810(void* self, int32_t count) {
 namespace lift_006CCAB0 {
 // Known callee 0x006CC950: Unknown::HasFlag29OfFirstOfRange (For count > 0, resolves the element at (count - 1) and the element at count via ext_006CA060, then returns true if bit 29 (0x20000000) of ext_006C9D60(first) is set; false for count <= 0.)
 // Original: __fastcall-style (ecx = self, one stack arg), `ret 4`.
-extern bool __fastcall ext_006CC950(void* self, int edx_unused, int32_t count);
+extern bool __fastcall ext_006CC950(void* self, int edx_unused, int32_t count); // KeyframeTrack::HasFlag29OfFirstOfRange
 
 // Known callee 0x006CA060: sub_006CA060 (returns the element pointer in eax for index idx).
 // Original: ecx = self, one stack arg (idx); result returned in eax.
-extern void* __fastcall ext_006CA060(void* self, int edx_unused, int32_t idx);
+extern void* __fastcall ext_006CA060(void* self, int edx_unused, int32_t idx); // NotifySlot17IfSelfLinkedWrapper
 
 // Known callee 0x006C9DC0: Unknown::GetScaledOrRawValue (For idx < 2 returns the float at this+0x14+4*idx; otherwise returns int16 at this+0x18+2*idx scaled by 0.00010001f.)
 // Original: __fastcall-style (ecx = self, one stack arg), `ret 4`.
-extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx);
+extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx); // GetScaledOrRawValue
 
 // @name KeyframeTrack::GetScaledValueOfPrevElementIfFlagged
 // @class KeyframeTrack
@@ -1341,8 +1341,8 @@ namespace lift_006C2DE0 {
 // @field Unknown +0x138 uint8_t[] field_0x138
 
 
-extern void __thiscall ext_007873F0(void* self, void* arg);
-extern void __cdecl ext_006D80A0(void);
+extern void __thiscall ext_007873F0(void* self, void* arg); // copy8Ints
+extern void __cdecl ext_006D80A0(void); // noop
 
 extern void __thiscall fn_006C2DE0(
     void* self,
@@ -1356,8 +1356,8 @@ extern void __thiscall fn_006C2DE0(
 
 // [0x006C2C60]
 namespace lift_006C2C60 {
-extern void __thiscall ext_007873F0(void* this_ptr, void* arg0);
-extern void __cdecl ext_006D80A0(void);
+extern void __thiscall ext_007873F0(void* this_ptr, void* arg0); // copy8Ints
+extern void __cdecl ext_006D80A0(void); // noop
 
 // @name FbxImporter::forwardMember118Args
 // @class FbxImporter
@@ -1376,11 +1376,11 @@ extern void __thiscall fn_006C2C60(
 
 // [0x006CC6F0]
 namespace lift_006CC6F0 {
-extern int32_t __fastcall ext_006CA6A0(void* self);
-extern void* __fastcall ext_006CA060(void* self, int32_t edx_unused, int32_t index);
-extern uint32_t __fastcall ext_006C9C30(void* self);
-extern uint32_t __fastcall ext_006C9CD0(void* self);
-extern uint32_t __fastcall ext_006C9D20(void* self);
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
+extern void* __fastcall ext_006CA060(void* self, int32_t edx_unused, int32_t index); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t __fastcall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t __fastcall ext_006C9CD0(void* self); // GetFlagsMask0F00
+extern uint32_t __fastcall ext_006C9D20(void* self); // GetMaskedFlags18
 
 // @name KeyframeTrack::hasMatchingItemFlags
 // @class KeyframeTrack
@@ -1465,7 +1465,7 @@ void sub_006C3C10(uint32_t out_ptr, uint32_t a_ptr, uint32_t b_ptr) {
 
 // [0x006C8440]
 namespace lift_006C8440 {
-extern void ext_006D80A0(void);
+extern void ext_006D80A0(void); // noop
 
 // @name call_noop
 // @summary Destructor that invokes empty subobject destructors at +0xa8 and +0x28.
@@ -1480,8 +1480,8 @@ extern void __thiscall fn_006C8440(void* self) {
 
 // [0x006C84B0]
 namespace lift_006C84B0 {
-extern void* __fastcall ext_00714570(void* self);
-extern void __fastcall ext_006C8510(void* self);
+extern void* __fastcall ext_00714570(void* self); // InitAndReturnSelf
+extern void __fastcall ext_006C8510(void* self); // setField_0x0_const
 
 // @name InitWithSubobject
 // @summary Initializes subobject at +0x8, initializes self via ext_006C8510, and returns self.
@@ -1502,7 +1502,7 @@ namespace lift_006C92D0 {
 // @field Unknown +0x00 void** vtable
 
 
-extern uint32_t ext_006DEEA0(const uint8_t* self);
+extern uint32_t ext_006DEEA0(const uint8_t* self); // GetFlag08
 
 void __thiscall sub_006C92D0(void* self, void* node) {
     auto* vtable = *reinterpret_cast<void***>(node);
@@ -1544,9 +1544,9 @@ float __fastcall fn_006CC850(void* self, int32_t /*edx*/, int32_t index) {
 
 // [0x006CCAF0]
 namespace lift_006CCAF0 {
-extern bool __fastcall ext_006CC990(void* self, int edx_unused, int32_t index);
-extern void* __fastcall ext_006CA060(void* self, int edx_unused, int32_t index);
-extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx);
+extern bool __fastcall ext_006CC990(void* self, int edx_unused, int32_t index); // checkItemFlagsAtIndex
+extern void* __fastcall ext_006CA060(void* self, int edx_unused, int32_t index); // NotifySlot17IfSelfLinkedWrapper
+extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx); // GetScaledOrRawValue
 
 // @name getItemScaledValue4IfFlagged
 // @class KeyframeTrack
@@ -1565,7 +1565,7 @@ namespace lift_006C1AF0 {
 // @name (none; free function)::ThunkCallVirtualSlot4OverArray
 // @summary Auto-lifted identical-shape clone of 0x0079DB50 (ThunkCallVirtualSlot4OverArray).
 // Known callee 0x007857A0: callVirtualSlot4OverArray (Walks a uint32 array and calls virtual slot 4 on this for each element, alternating which return values are kept; returns the final flag (initially true).)
-extern uint8_t ext_00705790(void* self, const uint32_t* values);
+extern uint8_t ext_00705790(void* self, const uint32_t* values); // (none; free function)::returnSelfIfMagicOrForward_00705790
 
 // @class (none; free function)
 uint8_t __stdcall fn_006C1AF0(void* self, const uint32_t* values) {
@@ -1575,7 +1575,7 @@ uint8_t __stdcall fn_006C1AF0(void* self, const uint32_t* values) {
 
 // [0x006C42E0]
 namespace lift_006C42E0 {
-extern const double mem_0092A278;
+extern const double mem_0092A278; // 0
 
 // @name isMatrix3x3DetNonNegative
 // @summary Computes the 3x3 determinant of a double matrix and returns 1 if >= 0.0, else 0
@@ -1665,7 +1665,7 @@ void sub_006C4A30(double* out, const double* mat, const double* vec) {
 // [0x006CA520] sub_006CA520 (32 bytes)
 namespace lift_006CA520 {
 // Known callee 0x006D0370: sub_006D0370 (Sets enabled state at +0x1C and, when enabling with positive count at +0x64, invokes callbacks in +0x78 with +0x90 args and calls sub_006D03D0.)
-extern uint32_t __thiscall ext_006D0370(void* self, uint8_t flag);
+extern uint32_t __thiscall ext_006D0370(void* self, uint8_t flag); // KeyframeTrack::call_thisAdjustor_0x54
 
 // @name KeyframeTrack::resetCountersAndEnable
 // @class KeyframeTrack
@@ -1685,7 +1685,7 @@ extern uint32_t __thiscall fn_006CA520(void* self) {
 // [0x006CA540] sub_006CA540 (48 bytes)
 namespace lift_006CA540 {
 // Known callee 0x006D0370: sub_006D0370 (Sets enabled state at +0x1C and, when enabling with positive count at +0x64, invokes callbacks in +0x78 with +0x90 args and calls sub_006D03D0.)
-extern uint32_t ext_006D0370(void* self, uint8_t flag);
+extern uint32_t ext_006D0370(void* self, uint8_t flag); // KeyframeTrack::call_thisAdjustor_0x54
 
 // @name setValueAndEnable
 // @summary Resets two range fields to sentinel values, bumps the counter at +0x18, stores the stack argument at +0x24, then calls ext_006D0370 with flag 1 and returns its result.
@@ -1707,7 +1707,7 @@ namespace lift_006C9320 {
 // @name initAndReturnArg
 // @summary Auto-lifted identical-shape clone of 0x007B2210 (Unknown::initAndReturnArg).
 // Known callee 0x006BA780: Unknown::InitAndReturnSelf (Zero-inits the object's fields, sets its vtable, and returns the same object pointer.)
-extern void* ext_006B9EC0(void* self);
+extern void* ext_006B9EC0(void* self); // assignCString_006B9EC0
 
 extern void* fn_006C9320(void* arg) {
     return ext_006B9EC0(arg);
@@ -1721,8 +1721,8 @@ namespace lift_006C3520 {
 // @field Unknown +0xF0 uint32_t field_0xF0
 
 
-extern void __thiscall ext_007873F0(void* self, void* arg);
-extern void __cdecl ext_006D80A0(void);
+extern void __thiscall ext_007873F0(void* self, void* arg); // copy8Ints
+extern void __cdecl ext_006D80A0(void); // noop
 
 extern void __thiscall fn_006C3520(
     void* self,
@@ -1763,8 +1763,8 @@ namespace lift_006C83D0 {
 // @field Unknown +0xA8 uint8_t field_0xa8
 
 
-extern void* __fastcall ext_00714570(void* ecx);
-extern void __fastcall ext_006C8490(void* ecx);
+extern void* __fastcall ext_00714570(void* ecx); // InitAndReturnSelf
+extern void __fastcall ext_006C8490(void* ecx); // resetStateFields
 
 void* __fastcall fn_006C83D0(void* ecx) {
     uint8_t* self = static_cast<uint8_t*>(ecx);
@@ -1809,10 +1809,10 @@ extern void __thiscall fn_006C9DF0(void* self, int32_t index, float value) {
 
 // [0x006C9EA0]
 namespace lift_006C9EA0 {
-extern uint32_t __thiscall ext_006C9C30(void* self);
-extern uint32_t __thiscall ext_006C9CD0(void* self);
-extern float __thiscall ext_006C9DC0(void* self, int32_t idx);
-extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+extern uint32_t __thiscall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t __thiscall ext_006C9CD0(void* self); // GetFlagsMask0F00
+extern float __thiscall ext_006C9DC0(void* self, int32_t idx); // GetScaledOrRawValue
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
 
 // @name ScaleFirstTwoValues
 // @summary Scales the first two float parameters by a given factor when flag bits match 0x8 and 0x400/0xC00.
@@ -1857,8 +1857,8 @@ namespace lift_006C3490 {
 // @field Unknown +0xF0 uint32_t field_0xF0
 
 
-extern void __thiscall ext_007873F0(void* self, void* arg);
-extern void __cdecl ext_006D80A0(void);
+extern void __thiscall ext_007873F0(void* self, void* arg); // copy8Ints
+extern void __cdecl ext_006D80A0(void); // noop
 
 extern void __thiscall fn_006C3490(
     void* self,
@@ -2041,7 +2041,7 @@ namespace lift_006CA090 {
 // Global running byte counter (decremented when a tracked block is freed).
 extern uint32_t mem_00B5D768;
 // Import slot for MSVCR80!free (IAT entry at 0x009251D8).
-extern void (*mem_009251D8)(void*);
+extern void (*mem_009251D8)(void*); // "&|b"
 
 // @name FreeTrackedBlock_006CA090
 // @class KeyframeTrack
@@ -2096,9 +2096,9 @@ namespace lift_006C9C40 {
 
 struct Unknown;
 
-extern uint32_t ext_006C9D30(void* self, uint32_t value, uint32_t flags);
-extern void ext_006C9D70(void* self, uint32_t value, uint32_t maskSource);
-extern void ext_006C9DF0(void* self, int32_t index, float value);
+extern uint32_t ext_006C9D30(void* self, uint32_t value, uint32_t flags); // KeyframeTrack::setMaskedBitsField10
+extern void ext_006C9D70(void* self, uint32_t value, uint32_t maskSource); // KeyframeTrack::mergeMaskedBitsField10
+extern void ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
 
 extern void fn_006C9C40(Unknown* self, uint32_t arg) {
     auto* field10 = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10);
@@ -2120,13 +2120,13 @@ extern void fn_006C9C40(Unknown* self, uint32_t arg) {
 // [0x006C9250] sub_006C9250 (128 bytes)
 namespace lift_006C9250 {
 // Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
-extern void __fastcall ext_006B9D70(void* self);
+extern void __fastcall ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
 // Known callee 0x006C92D0: Unknown::PruneFlag08Children (Recursively removes child items whose flag 0x08 is set via vtable calls.)
-extern void __thiscall ext_006C92D0(void* self, void* node);
+extern void __thiscall ext_006C92D0(void* self, void* node); // Object::PruneFlag08Children
 // Known callee 0x006DEEA0: Unknown::GetFlag08 (Returns bit 0x08 of the dword at this+0x18 (0 or 8).)
-extern uint32_t __fastcall ext_006DEEA0(const uint8_t* self);
+extern uint32_t __fastcall ext_006DEEA0(const uint8_t* self); // GetFlag08
 // Known callee 0x007641C0: sub_007641C0 (This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006B9D70.)
-extern void __fastcall ext_007641C0(void* self);
+extern void __fastcall ext_007641C0(void* self); // FbxImporter::thisAdjustor_0x8_thunk_detachAndRelease
 
 // @name Object::ReleaseChildAndTeardown
 // @class Object
@@ -2158,13 +2158,13 @@ namespace lift_006C9B70 {
 // @name InitSixArgs_006C9B70
 // @summary Forwards six stack arguments to a sequence of field setters on this (bits, float array slots, flag setters).
 
-extern void ext_0079E5B0(void* self, uint32_t a1, uint32_t a2);
-extern void ext_00789BA0(void* self, uint32_t edx_unused, uint32_t value);
-extern void ext_006C9C40(void* self, uint32_t arg);
-extern void ext_006C9D00(void* self, uint32_t arg);
-extern void ext_006C9DA0(void* self, uint32_t arg);
-extern void ext_006C9E70(void* self, int32_t idx, float value);
-extern void ext_006C9F20(void* self, uint8_t flag);
+extern void ext_0079E5B0(void* self, uint32_t a1, uint32_t a2); // setPairAt08
+extern void ext_00789BA0(void* self, uint32_t edx_unused, uint32_t value); // setField_0x0
+extern void ext_006C9C40(void* self, uint32_t arg); // KeyframeTrack::applyModeBits10
+extern void ext_006C9D00(void* self, uint32_t arg); // KeyframeTrack::SetBits0F00
+extern void ext_006C9DA0(void* self, uint32_t arg); // KeyframeTrack::SetFlags0x300000
+extern void ext_006C9E70(void* self, int32_t idx, float value); // setFloatArrayElement14
+extern void ext_006C9F20(void* self, uint8_t flag); // KeyframeTrack::setBits16to19Field10
 
 extern void fn_006C9B70(void* self, uint32_t a1, uint32_t a2, uint32_t a3,
                             uint32_t a4, uint32_t a5, uint32_t a6) {
@@ -2187,8 +2187,8 @@ namespace lift_006C2ED0 {
 // @summary Looks up child "name 0xAA88C4" under this->+0xF0; returns 1 if its virtual slot 0x7C yields a nonzero, non-NaN value, else 0.
 // @field Unknown +0xF0 void* field_0xF0
 
-extern uint32_t __fastcall ext_00708000(void* self, const char* name);
-extern const double mem_0092A278;
+extern uint32_t __fastcall ext_00708000(void* self, const char* name); // FindChildByName_00708000
+extern const double mem_0092A278; // 0
 
 extern uint32_t __fastcall fn_006C2ED0(void* self) {
     void* obj = lift_field<void*>(self, 0xF0);
@@ -2215,7 +2215,7 @@ extern uint32_t __fastcall fn_006C2ED0(void* self) {
 // [0x006C2E60] sub_006C2E60 (112 bytes)
 namespace lift_006C2E60 {
 // Known callee 0x00708000: Unknown::FindChildByName_00708000 (Scans the count-sized pointer array at +0xD0 and returns the first element whose fn_00712000 string equals the name argument, or 0 if none matches.)
-extern uint32_t __fastcall ext_00708000(void* self, const char* name);
+extern uint32_t __fastcall ext_00708000(void* self, const char* name); // FindChildByName_00708000
 
 // String constant pushed as the name argument (0x00AA88C4).
 extern const char mem_00AA88C4[];
@@ -2254,7 +2254,7 @@ void __thiscall fn_006C2E60(void* self, uint32_t flag) {
 namespace lift_006C4D70 {
 // Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
 // Calling convention: __thiscall (self in ECX), index and elem on the stack.
-extern void ext_006D2170(void* self, int32_t index, const void* elem);
+extern void ext_006D2170(void* self, int32_t index, const void* elem); // DynamicArray::InsertAt
 
 // @name FbxImporter::appendToArray_006C4D70
 // @class FbxImporter
@@ -2278,9 +2278,9 @@ void fn_006C4D70(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4) {
 // [0x006C78D0] sub_006C78D0 (100 bytes)
 namespace lift_006C78D0 {
 // Known callee 0x006C3030: sub_006C3030 (Getter returning int32_t field at offset +0x158.)
-extern int32_t ext_006C3030(void* self);
+extern int32_t ext_006C3030(void* self); // getField_0x158
 // Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
-extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem); // DynamicArray::InsertAt
 
 // @name insertAllFromSource_006C78D0
 // @summary For each entry of the owner's sub-array (count at +0xc0 of the +0xf0 object), inserts it into the array at arg; then, if the getter at +0x158 yields a non-null object, invokes its vtable slot 6 with arg.
@@ -2312,11 +2312,11 @@ void fn_006C78D0(void* self, void* arg) {
 // [0x006C5940] sub_006C5940 (128 bytes)
 namespace lift_006C5940 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new)
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (thiscall: zero-inits object, assigns C string, returns this)
-extern void* ext_006B9D80(void* self, const char* s);
+extern void* ext_006B9D80(void* self, const char* s); // initAssignCString_006B9D80
 // Known callee 0x006D2170: DynamicArray::InsertAt (thiscall: inserts elem at index, clamped to count, grows buffer)
-extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem); // DynamicArray::InsertAt
 
 // @name FbxImporter::appendNewCString_006C5940
 // @class FbxImporter
@@ -2340,7 +2340,7 @@ namespace lift_006C1B10 {
 // @name call_applyNodeByMappedName
 // @summary Auto-lifted identical-shape clone of 0x00704B00 (sub_00704B00).
 // Known callee 0x006D3B50: Unknown::insertVirtualResultIntoArray_006D3B50 (Calls virtual slot 0x48 on self with arg1; if it returns non-zero, appends that result to the DynamicArray at +0xdc. Returns the virtual call's result.)
-extern int32_t ext_006DC8E0(void* self, int32_t arg1);
+extern int32_t ext_006DC8E0(void* self, int32_t arg1); // applyNodeByMappedName_006DC8E0
 
 // @field Unknown +0xb4 void* member
 int32_t fn_006C1B10(void* self, int32_t arg1) {
@@ -2356,10 +2356,10 @@ namespace lift_006CA0E0 {
 // @summary Auto-lifted identical-shape clone of 0x007721F0 (sub_007721F0).
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Cdecl, one argument (0x34 pushed by caller), returns an allocated block or NULL.
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x00771B90: sub_00771B90 (Constructor that initializes base via sub_007ABC20, initializes a 20-byte member at +0x1C, sets inline pointer at +0x30, and sets vtable mem_00996C88.)
 // __thiscall: object pointer in ecx, returns the object pointer.
-extern void* ext_006CA140(void* self);
+extern void* ext_006CA140(void* self); // ctor_006CA140
 
 // @class Node
 void* fn_006CA0E0() {
@@ -2378,7 +2378,7 @@ namespace lift_006C9F80 {
 // @summary Sets field_0x30 and calls sub_006D03E0 with (0x10, -1)
 // @field unknown +0x30 uint32_t field_0x30
 
-extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2);
+extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2); // KeyframeTrack::updateRangeAndNotify
 
 uint32_t __thiscall sub_006C9F80(void* self, uint32_t arg0) {
     lift_field<uint32_t>(self, 0x30) = arg0;
@@ -2407,7 +2407,7 @@ void fn_006C8F90(void* self) {
 
 // [0x006C9FB0] sub_006C9FB0 (32 bytes)
 namespace lift_006C9FB0 {
-extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2);
+extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2); // KeyframeTrack::updateRangeAndNotify
 
 // @name KeyframeTrack::setFieldAt34AndInit
 // @class KeyframeTrack
@@ -2423,7 +2423,7 @@ uint32_t fn_006C9FB0(void* self, uint32_t arg0) {
 namespace lift_006C9FE0 {
 // @name KeyframeTrack::setFieldAt34AndInit
 // @summary Auto-lifted identical-shape clone of 0x006C9FB0 (Unknown::setFieldAt34AndInit).
-extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2);
+extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2); // KeyframeTrack::updateRangeAndNotify
 
 // @class KeyframeTrack
 // @field Unknown +0x34 uint32_t field_0x34
@@ -2437,7 +2437,7 @@ uint32_t fn_006C9FE0(void* self, uint32_t arg0) {
 namespace lift_006CA000 {
 // @name KeyframeTrack::setFieldAt34AndInit
 // @summary Auto-lifted identical-shape clone of 0x006C9FB0 (Unknown::setFieldAt34AndInit).
-extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2);
+extern uint32_t ext_006D03E0(void* self, uint32_t a1, int32_t a2); // KeyframeTrack::updateRangeAndNotify
 
 // @class KeyframeTrack
 // @field Unknown +0x34 uint32_t field_0x34
@@ -2449,8 +2449,8 @@ uint32_t fn_006CA000(void* self, uint32_t arg0) {
 
 // [0x006C3250] sub_006C3250 (48 bytes)
 namespace lift_006C3250 {
-extern void* ext_006BB1A0(uintptr_t arg);
-extern void ext_006E6C30(void* self, void* a, void* b, void* c);
+extern void* ext_006BB1A0(uintptr_t arg); // findItemByName_006BB1A0
+extern void ext_006E6C30(void* self, void* a, void* b, void* c); // readPositionByType_006E6C30
 
 // @name initPairIfReady_006C3250
 // @summary Calls ext_006BB1A0(0xAA88EC); if it yields a non-null object, forwards self and two sub-object addresses (self+0x8, self+0x10) to ext_006E6C30 on that object. Always returns self.
@@ -2469,8 +2469,8 @@ void* fn_006C3250(void* self) {
 namespace lift_006C32C0 {
 // @name initPairIfReady
 // @summary Auto-lifted identical-shape clone of 0x006C3250 (Unknown::initPairIfReady_006C3250).
-extern void* ext_006BB1A0(uintptr_t arg);
-extern void ext_006E6C30(void* self, void* a, void* b, void* c);
+extern void* ext_006BB1A0(uintptr_t arg); // findItemByName_006BB1A0
+extern void ext_006E6C30(void* self, void* a, void* b, void* c); // readPositionByType_006E6C30
 
 // @field none (only the addresses self+0x8 and self+0x10 are computed and passed; no dereference)
 void* fn_006C32C0(void* self) {
@@ -2487,8 +2487,8 @@ void* fn_006C32C0(void* self) {
 namespace lift_006C3330 {
 // @name initPairIfReady
 // @summary Auto-lifted identical-shape clone of 0x006C3250 (Unknown::initPairIfReady_006C3250).
-extern void* ext_006BB1A0(uintptr_t arg);
-extern void ext_006E6C30(void* self, void* a, void* b, void* c);
+extern void* ext_006BB1A0(uintptr_t arg); // findItemByName_006BB1A0
+extern void ext_006E6C30(void* self, void* a, void* b, void* c); // readPositionByType_006E6C30
 
 // @field none (only the addresses self+0x8 and self+0x10 are computed and passed; no dereference)
 void* fn_006C3330(void* self) {
@@ -2504,7 +2504,7 @@ void* fn_006C3330(void* self) {
 // [0x006C3210] sub_006C3210 (64 bytes)
 namespace lift_006C3210 {
 // sub_006BB1A0: stdcall, one argument, returns a pointer in eax (null gates the call; callee cleans stack).
-extern void* __stdcall ext_006BB1A0(DWORD key);
+extern void* __stdcall ext_006BB1A0(DWORD key); // findItemByName_006BB1A0
 // sub_006E69A0: thiscall (this in ecx), six stack args, callee cleans stack.
 extern void __thiscall ext_006E69A0(void* self, DWORD a0, DWORD a1, DWORD a2,
                                         DWORD a3, DWORD a4, DWORD a5);
@@ -2538,7 +2538,7 @@ namespace lift_006C3280 {
 // @name ObjLoader::forwardSixFieldsIfKeyed
 // @summary Auto-lifted identical-shape clone of 0x006C3210 (Unknown::forwardSixFieldsIfKeyed_006C3210).
 // sub_006BB1A0: stdcall, one argument, returns a pointer in eax (null gates the call; callee cleans stack).
-extern void* __stdcall ext_006BB1A0(DWORD key);
+extern void* __stdcall ext_006BB1A0(DWORD key); // findItemByName_006BB1A0
 // sub_006E69A0: thiscall (this in ecx), six stack args, callee cleans stack.
 extern void __thiscall ext_006E69A0(void* self, DWORD a0, DWORD a1, DWORD a2,
                                         DWORD a3, DWORD a4, DWORD a5);
@@ -2570,7 +2570,7 @@ namespace lift_006C32F0 {
 // @name ObjLoader::forwardSixFieldsIfKeyed
 // @summary Auto-lifted identical-shape clone of 0x006C3210 (Unknown::forwardSixFieldsIfKeyed_006C3210).
 // sub_006BB1A0: stdcall, one argument, returns a pointer in eax (null gates the call; callee cleans stack).
-extern void* __stdcall ext_006BB1A0(DWORD key);
+extern void* __stdcall ext_006BB1A0(DWORD key); // findItemByName_006BB1A0
 // sub_006E69A0: thiscall (this in ecx), six stack args, callee cleans stack.
 extern void __thiscall ext_006E69A0(void* self, DWORD a0, DWORD a1, DWORD a2,
                                         DWORD a3, DWORD a4, DWORD a5);
@@ -2600,9 +2600,9 @@ __stdcall void fn_006C32F0(void* self) {
 // [0x006C9900] sub_006C9900 (48 bytes)
 namespace lift_006C9900 {
 // Known callee 0x006C9960: sub_006C9960 (112B), stdcall with 3 DWORD args, returns object pointer or 0.
-extern void* __stdcall ext_006C9960(uint32_t a, uint32_t b, uint32_t c);
+extern void* __stdcall ext_006C9960(uint32_t a, uint32_t b, uint32_t c); // FbxExporter::resolveChain_006C9960
 // Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24), __fastcall, ECX = self.
-extern int32_t __fastcall ext_006CA6A0(void* self);
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
 
 // @name ForwardCheckGetter_006C9900
 // @class FbxExporter
@@ -2621,9 +2621,9 @@ namespace lift_006C9930 {
 // @name FbxExporter::ForwardCheckGetter
 // @summary Auto-lifted identical-shape clone of 0x006C9900 (ForwardCheckGetter_006C9900).
 // Known callee 0x006C9960: sub_006C9960 (112B), stdcall with 3 DWORD args, returns object pointer or 0.
-extern void* __stdcall ext_006C99D0(uint32_t a, uint32_t b, uint32_t c);
+extern void* __stdcall ext_006C99D0(uint32_t a, uint32_t b, uint32_t c); // FbxExporter::resolveChainById_006C99D0
 // Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24), __fastcall, ECX = self.
-extern int32_t __fastcall ext_006CA6A0(void* self);
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
 
 // @class FbxExporter
 uint8_t __stdcall fn_006C9930(uint32_t a, uint32_t b, uint32_t c) {
@@ -2637,9 +2637,9 @@ uint8_t __stdcall fn_006C9930(uint32_t a, uint32_t b, uint32_t c) {
 
 // [0x006C2B60]
 namespace lift_006C2B60 {
-extern void __fastcall ext_006FB650(void* self, int edx_unused, void* a, int b);
-extern unsigned char __fastcall ext_006FC200(void* self, int edx_unused, void* a);
-extern uint32_t __fastcall ext_00708000(void* self, int edx_unused, const char* name);
+extern void __fastcall ext_006FB650(void* self, int edx_unused, void* a, int b); // call_call_readAndPopulateNode
+extern unsigned char __fastcall ext_006FC200(void* self, int edx_unused, void* a); // FbxImporter::LookupTableEntry
+extern uint32_t __fastcall ext_00708000(void* self, int edx_unused, const char* name); // FindChildByName_00708000
 
 // @name FbxImporter::SyncChildByName_006C2B60
 // @class FbxImporter
@@ -2651,7 +2651,7 @@ extern void __fastcall fn_006C2B60(void* self, int edx_unused, void* arg)
     void* edi = *(void**)((char*)arg + 0xF0);
     if (!edi) return;
     void* container = *(void**)((char*)self + 0xF0);
-    void* esi = (void*)ext_00708000(container, 0, (const char*)0x00AA8934);
+    void* esi = (void*)(uintptr_t)ext_00708000(container, 0, (const char*)(uintptr_t)0x00AA8934);
     if (!esi) return;
     if (ext_006FC200(esi, 0, edi)) return;
     ext_006FB650(esi, 0, edi, 0);
@@ -2662,9 +2662,9 @@ extern void __fastcall fn_006C2B60(void* self, int edx_unused, void* arg)
 namespace lift_006C2CE0 {
 // @name FbxImporter::SyncChildByName
 // @summary Auto-lifted identical-shape clone of 0x006C2B60 (Unknown::SyncChildByName_006C2B60).
-extern void __fastcall ext_006FB650(void* self, int edx_unused, void* a, int b);
-extern unsigned char __fastcall ext_006FC200(void* self, int edx_unused, void* a);
-extern uint32_t __fastcall ext_00708000(void* self, int edx_unused, const char* name);
+extern void __fastcall ext_006FB650(void* self, int edx_unused, void* a, int b); // call_call_readAndPopulateNode
+extern unsigned char __fastcall ext_006FC200(void* self, int edx_unused, void* a); // FbxImporter::LookupTableEntry
+extern uint32_t __fastcall ext_00708000(void* self, int edx_unused, const char* name); // FindChildByName_00708000
 
 // @class FbxImporter
 // @field Unknown +0xF0 void* field_0xF0
@@ -2674,7 +2674,7 @@ extern void __fastcall fn_006C2CE0(void* self, int edx_unused, void* arg)
     void* edi = *(void**)((char*)arg + 0xF0);
     if (!edi) return;
     void* container = *(void**)((char*)self + 0xF0);
-    void* esi = (void*)ext_00708000(container, 0, (const char*)0xAA8920);
+    void* esi = (void*)(uintptr_t)ext_00708000(container, 0, (const char*)(uintptr_t)0xAA8920);
     if (!esi) return;
     if (ext_006FC200(esi, 0, edi)) return;
     ext_006FB650(esi, 0, edi, 0);
@@ -2683,10 +2683,10 @@ extern void __fastcall fn_006C2CE0(void* self, int edx_unused, void* arg)
 
 // [0x006C2BB0] Unknown::invokeNamedChildEntry_006C2BB0 (176 bytes)
 namespace lift_006C2BB0 {
-extern uint32_t ext_00708000(void* self, const char* name);
-extern uint32_t ext_006FC6E0(uint32_t index);
-extern void* ext_006FA5A0(void* self, uint32_t arg);
-extern uint32_t ext_006C1B30(void* self);
+extern uint32_t ext_00708000(void* self, const char* name); // FindChildByName_00708000
+extern uint32_t ext_006FC6E0(uint32_t index); // GetEntryFieldC_ByIndex
+extern void* ext_006FA5A0(void* self, uint32_t arg); // findOrCreateAcceptingEntry
+extern uint32_t ext_006C1B30(void* self); // getIntField0x20F8
 extern int mem_00B5D448;
 extern int mem_00B5E400;
 
@@ -2754,10 +2754,10 @@ uint32_t fn_006C2BB0(void* self) {
 namespace lift_006C2D30 {
 // @name invokeNamedChildEntry
 // @summary Auto-lifted identical-shape clone of 0x006C2BB0 (Unknown::invokeNamedChildEntry_006C2BB0).
-extern uint32_t ext_00708000(void* self, const char* name);
-extern uint32_t ext_006FC6E0(uint32_t index);
-extern void* ext_006FA5A0(void* self, uint32_t arg);
-extern uint32_t ext_006C1B30(void* self);
+extern uint32_t ext_00708000(void* self, const char* name); // FindChildByName_00708000
+extern uint32_t ext_006FC6E0(uint32_t index); // GetEntryFieldC_ByIndex
+extern void* ext_006FA5A0(void* self, uint32_t arg); // findOrCreateAcceptingEntry
+extern uint32_t ext_006C1B30(void* self); // getIntField0x20F8
 extern int mem_00B5D448;
 extern int mem_00B5E400;
 
@@ -2820,11 +2820,11 @@ uint32_t fn_006C2D30(void* self) {
 
 // [0x006CC7B0]
 namespace lift_006CC7B0 {
-extern int32_t ext_006CA6A0(void* self);
-extern void* ext_006CA060(void* self, int32_t index);
-extern uint32_t ext_006C9C30(void* self);
-extern uint32_t ext_006C9D30(void* self, uint32_t value, uint32_t flags);
-extern void ext_006D03E0(void* self, int32_t a, int32_t b);
+extern int32_t ext_006CA6A0(void* self); // getField_0x24
+extern void* ext_006CA060(void* self, int32_t index); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t ext_006C9D30(void* self, uint32_t value, uint32_t flags); // KeyframeTrack::setMaskedBitsField10
+extern void ext_006D03E0(void* self, int32_t a, int32_t b); // KeyframeTrack::updateRangeAndNotify
 
 // @name KeyframeTrack::setSlotFlag24IfMode8
 // @class KeyframeTrack
@@ -2844,11 +2844,11 @@ extern void sub_006CC7B0(void* self, int32_t index, uint8_t flag) {
 
 // [0x006CC890]
 namespace lift_006CC890 {
-extern void* __stdcall ext_006CA060(int32_t index);
-extern uint32_t __thiscall ext_006C9C30(void* self);
-extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t flags);
-extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
-extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b);
+extern void* __stdcall ext_006CA060(int32_t index); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t __thiscall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t flags); // KeyframeTrack::setMaskedBitsField10
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
+extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b); // KeyframeTrack::updateRangeAndNotify
 
 // @name KeyframeTrack::applyCountWithSlotFlag
 // @class KeyframeTrack
@@ -2867,12 +2867,12 @@ extern void __thiscall sub_006CC890(void* self, int32_t count, float value) {
 
 // [0x006CC8F0]
 namespace lift_006CC8F0 {
-extern int32_t __fastcall ext_006CA6A0(void* self);
-extern void* __thiscall ext_006CA060(void* self, int32_t index);
-extern uint32_t __thiscall ext_006C9C30(void* self);
-extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t flags);
-extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
-extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b);
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
+extern void* __thiscall ext_006CA060(void* self, int32_t index); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t __thiscall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t flags); // KeyframeTrack::setMaskedBitsField10
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
+extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b); // KeyframeTrack::updateRangeAndNotify
 
 // @name KeyframeTrack::setSlotParam2IfFlagged
 // @class KeyframeTrack
@@ -2893,7 +2893,7 @@ void __thiscall sub_006CC8F0(void* self, int32_t index, float value)
 
 // [0x006C4BB0] sub_006C4BB0 (214 bytes)
 namespace lift_006C4BB0 {
-extern bool __stdcall ext_006C4C90(int64_t* a, int64_t* b);
+extern bool __stdcall ext_006C4C90(int64_t* a, int64_t* b); // clampInt64PairBoundsRecursive
 
 // @name clampInt64PairBounds
 // @summary If ext_006C4C90 accepts the bounds {INT64_MAX, 0x8000000000000001}, clamp *p down to the upper bound and *q up to the lower bound (signed 64-bit); otherwise leave both untouched.
@@ -2921,11 +2921,11 @@ void __stdcall fn_006C4BB0(int64_t* p, int64_t* q) {
 // [0x006C9960] sub_006C9960 (112 bytes)
 namespace lift_006C9960 {
 // Known callee 0x006DE7C0: sub_006DE7C0 (432B). Receiver in ECX, one stack argument.
-extern void* __thiscall ext_006DE7C0(void* self, void* arg);
+extern void* __thiscall ext_006DE7C0(void* self, void* arg); // Node::FindByPath
 // Known callee 0x006DEEC0: sub_006DEEC0 (Getter returning int32_t field at offset +0x38.)
-extern int32_t __fastcall ext_006DEEC0(void* self);
+extern int32_t __fastcall ext_006DEEC0(void* self); // getField_0x38
 // Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
-extern void* __thiscall ext_006E7440(void* self, DWORD index);
+extern void* __thiscall ext_006E7440(void* self, DWORD index); // assignStringByIndex_006E7440
 
 // @name FbxExporter::resolveChain_006C9960
 // @class FbxExporter
@@ -2983,15 +2983,15 @@ int32_t __thiscall fn_006C9960(void* self, void* a, void* b, void* c) {
 // [0x006CC740] sub_006CC740 (112 bytes)
 namespace lift_006CC740 {
 // Known callee 0x006CA060: sub_006CA060 (takes an index, returns the element pointer used as the next `this`).
-extern void* ext_006CA060(void* self, int32_t index);
+extern void* ext_006CA060(void* self, int32_t index); // NotifySlot17IfSelfLinkedWrapper
 // Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
-extern int32_t ext_006CA6A0(void* self);
+extern int32_t ext_006CA6A0(void* self); // getField_0x24
 // Known callee 0x006C9C30: sub_006C9C30 (Returns the low-nibble flag bits (mask 0x0E) of the dword at this+0x10.)
-extern uint32_t ext_006C9C30(void* self);
+extern uint32_t ext_006C9C30(void* self); // getLowNibbleFlags10
 // Known callee 0x006C9D30: Unknown::setMaskedBitsField10 (Replaces the bits of this+0x10 selected by (arg2 & 0x3000000) with the same bits of arg1; other bits are kept.)
-extern void ext_006C9D30(void* self, uint32_t value, uint32_t flags);
+extern void ext_006C9D30(void* self, uint32_t value, uint32_t flags); // KeyframeTrack::setMaskedBitsField10
 // Known callee 0x006D03E0: sub_006D03E0 (112B, signature not yet established; called as (this, 0x10, count).)
-extern void ext_006D03E0(void* self, int32_t a, int32_t b);
+extern void ext_006D03E0(void* self, int32_t a, int32_t b); // KeyframeTrack::updateRangeAndNotify
 
 // @name KeyframeTrack::setTailFlagAndNotify
 // @class KeyframeTrack
@@ -3017,15 +3017,15 @@ namespace lift_006CC9E0 {
 // @name KeyframeTrack::setTailFlagAndNotify
 // @summary Auto-lifted identical-shape clone of 0x006CC740 (Unknown::setTailFlagAndNotify).
 // Known callee 0x006CA060: sub_006CA060 (takes an index, returns the element pointer used as the next `this`).
-extern void* ext_006CA060(void* self, int32_t index);
+extern void* ext_006CA060(void* self, int32_t index); // NotifySlot17IfSelfLinkedWrapper
 // Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
-extern int32_t ext_006CA6A0(void* self);
+extern int32_t ext_006CA6A0(void* self); // getField_0x24
 // Known callee 0x006C9C30: sub_006C9C30 (Returns the low-nibble flag bits (mask 0x0E) of the dword at this+0x10.)
-extern uint32_t ext_006C9C30(void* self);
+extern uint32_t ext_006C9C30(void* self); // getLowNibbleFlags10
 // Known callee 0x006C9D30: Unknown::setMaskedBitsField10 (Replaces the bits of this+0x10 selected by (arg2 & 0x3000000) with the same bits of arg1; other bits are kept.)
-extern void ext_006C9D70(void* self, uint32_t value, uint32_t flags);
+extern void ext_006C9D70(void* self, uint32_t value, uint32_t flags); // KeyframeTrack::mergeMaskedBitsField10
 // Known callee 0x006D03E0: sub_006D03E0 (112B, signature not yet established; called as (this, 0x10, count).)
-extern void ext_006D03E0(void* self, int32_t a, int32_t b);
+extern void ext_006D03E0(void* self, int32_t a, int32_t b); // KeyframeTrack::updateRangeAndNotify
 
 // @class KeyframeTrack
 void fn_006CC9E0(void* self, int32_t count, uint8_t flag) {
@@ -3047,7 +3047,7 @@ void fn_006CC9E0(void* self, int32_t count, uint8_t flag) {
 // [0x006C9340] sub_006C9340 (32 bytes)
 namespace lift_006C9340 {
 // Known callee 0x006E5150: sub_006E5150 (Auto-lifted identical-shape clone of 0x006C4BB0 (clampInt64PairBounds).)
-extern void __stdcall ext_006E5150(int64_t* p, int64_t* q);
+extern void __stdcall ext_006E5150(int64_t* p, int64_t* q); // CameraExporter::clampInt64PairBounds
 
 // @name CameraExporter::forwardInt64PairToClamp
 // @class CameraExporter
@@ -3063,9 +3063,9 @@ void fn_006C9340(void* self, int64_t* p, int64_t* q) {
 // [0x006C3420] sub_006C3420 (48 bytes)
 namespace lift_006C3420 {
 // Known callee 0x006C78B0: sub_006C78B0 (Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).)
-extern void __thiscall ext_006C78B0(void* self, uint8_t value);
+extern void __thiscall ext_006C78B0(void* self, uint8_t value); // SetByteAt1D8
 // Known callee 0x00714990: Unknown::SetByteAndForwardIfChild (Stores the byte argument at +0xDD and forwards it to the child at +0xD8 via ext_006C78B0 when that child pointer is non-null.)
-extern void __thiscall ext_00714990(void* self, uint8_t value);
+extern void __thiscall ext_00714990(void* self, uint8_t value); // SetByteAndForwardIfChild
 
 // @name FBXIO::forwardByteToChild_006C3420
 // @class FBXIO
@@ -3165,14 +3165,14 @@ extern double* sub_006C4220(double* out, const double* m) {
 
 // [0x006C9AB0]
 namespace lift_006C9AB0 {
-extern void __thiscall ext_0079E5B0(void* self, uint32_t a, uint32_t b);
-extern void __fastcall ext_00789BA0(void* self, int edx_unused, int32_t value);
-extern void __thiscall ext_006C9C40(void* self, uint32_t arg);
-extern void __thiscall ext_006C9D00(void* self, uint32_t arg);
-extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
-extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t flags);
-extern void __thiscall ext_006C9F20(void* self, uint8_t flag);
-extern void __thiscall ext_006C9DA0(void* self, uint32_t arg);
+extern void __thiscall ext_0079E5B0(void* self, uint32_t a, uint32_t b); // setPairAt08
+extern void __fastcall ext_00789BA0(void* self, int edx_unused, int32_t value); // setField_0x0
+extern void __thiscall ext_006C9C40(void* self, uint32_t arg); // KeyframeTrack::applyModeBits10
+extern void __thiscall ext_006C9D00(void* self, uint32_t arg); // KeyframeTrack::SetBits0F00
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
+extern uint32_t __thiscall ext_006C9D30(void* self, uint32_t value, uint32_t flags); // KeyframeTrack::setMaskedBitsField10
+extern void __thiscall ext_006C9F20(void* self, uint8_t flag); // KeyframeTrack::setBits16to19Field10
+extern void __thiscall ext_006C9DA0(void* self, uint32_t arg); // KeyframeTrack::SetFlags0x300000
 
 // @name initParams
 // @summary Initializes an object by forwarding 12 stack arguments to base init, field setters, bit-field setters and indexed float params, then clears two flag fields.
@@ -3199,11 +3199,11 @@ extern void __thiscall fn_006C9AB0(void* self, uint32_t a1, uint32_t a2, int32_t
 // [0x006C7940]
 namespace lift_006C7940 {
 // Callees and globals referenced by the original asm.
-extern void* __thiscall ext_006B9D10(void* self);
-extern void* __thiscall ext_006B9D20(void* self, void* obj);
-extern void __thiscall ext_006B9D70(void* self);
-extern void* __thiscall ext_006B9E60(void* self, void* arg);
-extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __thiscall ext_006B9D10(void* self); // InitAndReturnSelf
+extern void* __thiscall ext_006B9D20(void* self, void* obj); // initOrCopy_006B9D20
+extern void __thiscall ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
+extern void* __thiscall ext_006B9E60(void* self, void* arg); // conditionalAllocAndCopy_006B9E60
+extern void* __thiscall ext_006B9EC0(void* self, const char* s); // assignCString_006B9EC0
 extern char mem_00AA8CC4[];
 
 // @name initOrCopyFromChild_006C7940
@@ -3455,11 +3455,11 @@ extern uint32_t __fastcall fn_006CD330(void* self, void* /*edx*/, uint32_t value
 
 // [0x006CCA50]
 namespace lift_006CCA50 {
-extern int32_t ext_006CA6A0(void* self);
-extern void* ext_006CA060(void* self, int32_t index);
-extern uint32_t ext_006C9C30(void* self);
-extern void ext_006C9D70(void* self, uint32_t value, uint32_t maskSource);
-extern void ext_006D03E0(void* self, uint32_t mask, int32_t value);
+extern int32_t ext_006CA6A0(void* self); // getField_0x24
+extern void* ext_006CA060(void* self, int32_t index); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t ext_006C9C30(void* self); // getLowNibbleFlags10
+extern void ext_006C9D70(void* self, uint32_t value, uint32_t maskSource); // KeyframeTrack::mergeMaskedBitsField10
+extern void ext_006D03E0(void* self, uint32_t mask, int32_t value); // KeyframeTrack::updateRangeAndNotify
 
 // @name KeyframeTrack::setSlotFlag28IfMode8
 // @class KeyframeTrack
@@ -3479,11 +3479,11 @@ extern void sub_006CCA50(void* self, int32_t index, uint8_t flag) {
 
 // [0x006CCB30]
 namespace lift_006CCB30 {
-extern void* __stdcall ext_006CA060(int32_t index);
-extern uint32_t __thiscall ext_006C9C30(void* self);
-extern void __thiscall ext_006C9D70(void* self, uint32_t value, uint32_t maskSource);
-extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
-extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
+extern void* __stdcall ext_006CA060(int32_t index); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t __thiscall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern void __thiscall ext_006C9D70(void* self, uint32_t value, uint32_t maskSource); // KeyframeTrack::mergeMaskedBitsField10
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
+extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value); // KeyframeTrack::updateRangeAndNotify
 
 // @name KeyframeTrack::applyCountWithSlotFlag5
 // @class KeyframeTrack
@@ -3502,12 +3502,12 @@ extern void __thiscall sub_006CCB30(void* self, int32_t count, float value) {
 
 // [0x006CCB90]
 namespace lift_006CCB90 {
-extern int32_t __fastcall ext_006CA6A0(void* self);
-extern void* __thiscall ext_006CA060(void* self, int32_t index);
-extern uint32_t __thiscall ext_006C9C30(void* self);
-extern uint32_t __thiscall ext_006C9D70(void* self, uint32_t value, uint32_t maskSource);
-extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
-extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b);
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
+extern void* __thiscall ext_006CA060(void* self, int32_t index); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t __thiscall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t __thiscall ext_006C9D70(void* self, uint32_t value, uint32_t maskSource); // KeyframeTrack::mergeMaskedBitsField10
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
+extern void __thiscall ext_006D03E0(void* self, int32_t a, int32_t b); // KeyframeTrack::updateRangeAndNotify
 
 // @name KeyframeTrack::setSlotParam4IfFlagged
 // @class KeyframeTrack
@@ -3539,7 +3539,7 @@ namespace lift_006CA2F0 {
 // @field self +0x4c int32_t field_0x4c
 
 
-extern void ext_006CA090(void* block, uint32_t size);
+extern void ext_006CA090(void* block, uint32_t size); // FreeTrackedBlock_006CA090
 extern void __fastcall ext_006D03E0(void* self, void* /*edx*/, uint32_t mask, int32_t value);
 
 extern void __fastcall fn_006CA2F0(void* self, void* /*edx*/) {
@@ -3618,9 +3618,9 @@ extern void __thiscall fn_006CC310(void* self, int32_t index, float value) {
 // [0x006CA250]
 namespace lift_006CA250 {
 extern const uint32_t mem_00993820;
-extern void __thiscall ext_006CA2F0(void* self);
-extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
-extern void __thiscall ext_006D2160(void* self);
+extern void __thiscall ext_006CA2F0(void* self); // KeyframeTrack::clear
+extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value); // KeyframeTrack::updateRangeAndNotify
+extern void __thiscall ext_006D2160(void* self); // thunk_ResetAndFreeBuffer156
 
 // @name destroy_006CA250
 // @summary Destructor that sets the vtable, clears the paged block array, updates the RangeTracker, and destroys two member subobjects.
@@ -3643,7 +3643,7 @@ void __thiscall sub_006CA250(void* self) {
 
 // [0x006C4340]
 namespace lift_006C4340 {
-extern double mem_00993808;
+extern double mem_00993808; // 0.01745329252
 
 // @name eulerDegreesToMatrix34
 // @summary Converts X, Y, Z Euler angles in degrees into a 3x4 double rotation matrix
@@ -3749,7 +3749,7 @@ int32_t __thiscall fn_006CA6D0(void* self, int32_t index, const void* src) {
 
 // [0x006C4440]
 namespace lift_006C4440 {
-extern double mem_00993808;
+extern double mem_00993808; // 0.01745329252
 
 // @name eulerVecDegreesToMatrix34
 // @summary Converts a 3-element X, Y, Z Euler angle vector in degrees into a 3x4 double rotation matrix
@@ -3847,29 +3847,29 @@ extern void __thiscall fn_006CC4F0(void* self, int32_t index, float value) {
 // [0x006CC3E0] sub_006CC3E0 (272 bytes)
 namespace lift_006CC3E0 {
 // Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
-extern int32_t ext_006CA6A0(void* self);
+extern int32_t ext_006CA6A0(void* self); // getField_0x24
 // Known callee 0x006CC8F0: Unknown::setSlotParam2IfFlagged (Sets param 2 on a slot when its flag nibble is 8, then notifies via ext_006D03E0.)
-extern void ext_006CC8F0(void* self, int32_t index, float value);
+extern void ext_006CC8F0(void* self, int32_t index, float value); // KeyframeTrack::setSlotParam2IfFlagged
 // Known callee 0x006CC7B0: Unknown::setSlotFlag24IfMode8 (If index is below count-1 and the slot's flag nibble equals 8, sets/clears bit 0x1000000 and notifies.)
-extern void ext_006CC7B0(void* self, int32_t index, uint32_t flag);
+extern void ext_006CC7B0(void* self, int32_t index, uint32_t flag); // KeyframeTrack::setSlotFlag24IfMode8
 // Known callee 0x006CCB90: Unknown::setSlotParam4IfFlagged (Sets param 4 on a slot when its flag nibble is 8, then notifies via ext_006D03E0.)
-extern void ext_006CCB90(void* self, int32_t index, float value);
+extern void ext_006CCB90(void* self, int32_t index, float value); // KeyframeTrack::setSlotParam4IfFlagged
 // Known callee 0x006CCA50: Unknown::setSlotFlag28IfMode8 (If index is below count-1 and the slot's flag nibble equals 8, sets/clears bit 0x10000000 and notifies.)
-extern void ext_006CCA50(void* self, int32_t index, uint32_t flag);
+extern void ext_006CCA50(void* self, int32_t index, uint32_t flag); // KeyframeTrack::setSlotFlag28IfMode8
 // Known callee 0x006CA6B0: CopyTenDwordsFromResolved (Resolve a source block via ext_006CA060(arg2), then copy 10 dwords (40 bytes) into arg1 (stdcall, ret 8).)
-extern void* ext_006CA6B0(void* self, void* dst, int32_t index);
+extern void* ext_006CA6B0(void* self, void* dst, int32_t index); // CopyTenDwordsFromResolved
 // Known callee 0x006C9C30: sub_006C9C30 (Returns the low-nibble flag bits (mask 0x0E) of the dword at this+0x10.)
-extern uint32_t ext_006C9C30(void* self);
+extern uint32_t ext_006C9C30(void* self); // getLowNibbleFlags10
 // Known callee 0x006C9CD0: Unknown::GetFlagsMask0F00 (Returns the 0x0F00 bit-field of the dword at this+0x10.)
-extern uint32_t ext_006C9CD0(void* self);
+extern uint32_t ext_006C9CD0(void* self); // GetFlagsMask0F00
 // Known callee 0x006CC4F0: sub_006CC4F0 (Updates an element's parameter at index (with optional pair computation) and notifies listeners.)
-extern void ext_006CC4F0(void* self, int32_t index, float value);
+extern void ext_006CC4F0(void* self, int32_t index, float value); // KeyframeTrack::setParameter
 // Known callee 0x006CC310: sub_006CC310 (Updates an element's parameter at index and notifies listeners if index is in range.)
-extern void ext_006CC310(void* self, int32_t index, float value);
+extern void ext_006CC310(void* self, int32_t index, float value); // KeyframeTrack::setParameter
 // Known callee 0x006CA060: sub_006CA060 (Auto-lifted identical-shape clone of 0x00707980 (Unknown::NotifySlot17IfSelfLinkedWrapper).)
-extern void* ext_006CA060(void* self, int32_t index, uint32_t zero, float value);
+extern void* ext_006CA060(void* self, int32_t index, uint32_t zero, float value); // NotifySlot17IfSelfLinkedWrapper
 // Known callee 0x006C9DF0: sub_006C9DF0 (Sets a float or scaled 16-bit integer parameter by index, clamping indices 2 and 3.)
-extern void ext_006C9DF0(void* self, int32_t index, float value);
+extern void ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
 
 // @name KeyframeTrack::updateSlotParamsAndNotify
 // @class KeyframeTrack
@@ -3920,9 +3920,9 @@ void fn_006CC3E0(void* self, int32_t index, float arg2, float arg3, uint32_t arg
 // [0x006CA570] sub_006CA570 (304 bytes)
 namespace lift_006CA570 {
 // Known callee 0x006CA0C0: AllocZeroedAndAdvanceTotal (Adds n to the global running total at mem_00B5D768, then returns calloc(n, 1).)
-extern void* ext_006CA0C0(int32_t n);
+extern void* ext_006CA0C0(int32_t n); // AllocZeroedAndAdvanceTotal
 // Known callee 0x006CA090: FreeTrackedBlock_006CA090 (Frees a heap block, subtracting its size from the global counter when the pointer is non-null.)
-extern void ext_006CA090(void* block, uint32_t size);
+extern void ext_006CA090(void* block, uint32_t size); // FreeTrackedBlock_006CA090
 
 // @name KeyframeTrack::reserveChunkedElems_006CA570
 // @class KeyframeTrack
@@ -3975,9 +3975,9 @@ void __thiscall fn_006CA570(void* self, int32_t n) {
 // [0x006CA500] sub_006CA500 (32 bytes)
 namespace lift_006CA500 {
 // Known callee 0x006D0370: sub_006D0370 (Sets enabled state at +0x1C and, when enabling with positive count at +0x64, invokes callbacks in +0x78 with +0x90 args and calls sub_006D03D0.)
-extern uint32_t ext_006D0370(void* self, uint8_t flag);
+extern uint32_t ext_006D0370(void* self, uint8_t flag); // KeyframeTrack::call_thisAdjustor_0x54
 // Known callee 0x006CA570: Unknown::reserveChunkedElems_006CA570 (Grows a chunk-pointer table (capacity in 1600-element steps, 25 elements per 1024-byte chunk) to hold n elements, copying and freeing the old table on growth.)
-extern void ext_006CA570(void* self, int32_t n);
+extern void ext_006CA570(void* self, int32_t n); // KeyframeTrack::reserveChunkedElems_006CA570
 
 // @name disableAndReserveElems_006CA500
 // @summary Clears the enabled flag via 0x006D0370 (flag 0), then grows the chunk table to hold n elements via 0x006CA570.
@@ -3989,9 +3989,9 @@ void fn_006CA500(void* self, int32_t n) {
 
 // [0x006CAE80]
 namespace lift_006CAE80 {
-extern void ext_006CA570(void* self, int32_t n);
-extern void* ext_006CA020(void* self, int32_t n, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
-extern void ext_006C9AB0(void* self, uint32_t a1, uint32_t a2, int32_t a3, uint32_t a4, uint32_t a5, float a6, float a7, uint32_t a8);
+extern void ext_006CA570(void* self, int32_t n); // KeyframeTrack::reserveChunkedElems_006CA570
+extern void* ext_006CA020(void* self, int32_t n, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // getEntryPtr
+extern void ext_006C9AB0(void* self, uint32_t a1, uint32_t a2, int32_t a3, uint32_t a4, uint32_t a5, float a6, float a7, uint32_t a8); // initParams
 
 // @name FbxImporter::appendEntry_006CAE80
 // @class FbxImporter
@@ -4021,13 +4021,13 @@ int32_t fn_006CAE80(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
 // [0x006CE720] sub_006CE720 (224 bytes)
 namespace lift_006CE720 {
 // Known callee 0x006CA2F0: sub_006CA2F0 (Clears a paged block array by freeing all allocated 0x400-byte blocks and the page table, resetting state fields, and notifying the embedded RangeTracker.)
-extern void ext_006CA2F0(void* self, void* edx);
+extern void ext_006CA2F0(void* self, void* edx); // KeyframeTrack::clear
 // Known callee 0x006CA500: Unknown::disableAndReserveElems_006CA500 (Clears the enabled flag via 0x006D0370 (flag 0), then grows the chunk table to hold n elements via 0x006CA570.)
-extern void ext_006CA500(void* self, int32_t n);
+extern void ext_006CA500(void* self, int32_t n); // disableAndReserveElems_006CA500
 // Known callee 0x006CA540: Unknown::setValueAndEnable (Resets two range fields to sentinel values, bumps the counter at +0x18, stores the stack argument at +0x24, then calls ext_006D0370 with flag 1 and returns its result.)
-extern uint32_t ext_006CA540(void* self, uint32_t value);
+extern uint32_t ext_006CA540(void* self, uint32_t value); // setValueAndEnable
 // Known callee 0x006D03E0: sub_006D03E0 (Updates an embedded RangeTracker at +0x54, increments counters at +0x18, and invokes registered callbacks if enabled.)
-extern void ext_006D03E0(void* self, void* edx, uint32_t mask, int32_t value);
+extern void ext_006D03E0(void* self, void* edx, uint32_t mask, int32_t value); // KeyframeTrack::updateRangeAndNotify
 
 // @name KeyframeTrack::copyStateFrom_006CE720
 // @class KeyframeTrack
@@ -4107,13 +4107,13 @@ void fn_006CE720(void* self, void* /*edx*/, void* src, uint32_t flag) {
 namespace lift_006CE800 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // MFC80 operator new thunk (cdecl, size in bytes).
-extern void* ext_006A5C62(size_t size);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x006CA140: Unknown::ctor_006CA140 (Constructor initializing object fields, two sub-objects, vtable, and scaling a global timer/value.)
 // Constructor: fastcall, ecx = object, returns self.
-extern void* __fastcall ext_006CA140(void* self);
+extern void* __fastcall ext_006CA140(void* self); // ctor_006CA140
 // Known callee 0x006CE720: Unknown::copyStateFrom_006CE720 (Copies state from a source object into self; when flag is set, also deep-copies the chunk table (256-dword chunks) and re-initialises the range state, otherwise clears self first. Bumps the counter at +0x18 and notifies the RangeTracker at +0x54.)
 // thiscall-style: ecx = self, two stack arguments (src, flag); callee pops.
-extern void ext_006CE720(void* self, void* edx, void* src, uint32_t flag);
+extern void ext_006CE720(void* self, void* edx, void* src, uint32_t flag); // KeyframeTrack::copyStateFrom_006CE720
 
 // @name cloneState_006CE800
 // @summary Allocates a 0x98-byte object, constructs it, and copies state from self into it (full deep copy via copyStateFrom when the four range arguments match the full-range sentinel, otherwise a field-by-field copy); returns the new object.
@@ -4150,9 +4150,9 @@ namespace lift_006C25E0 {
 extern uint32_t* __thiscall ext_006D23B0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
                                              uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
 // Known callee 0x007873F0: sub_007873F0 (thiscall, one stack arg, returns eax used as next arg).
-extern void* __thiscall ext_007873F0(void* self, void* arg);
+extern void* __thiscall ext_007873F0(void* self, void* arg); // copy8Ints
 // Known callee 0x006D80A0: sub_006D80A0 (empty thiscall; used as temp-object destructor thunk).
-extern void __thiscall ext_006D80A0(void* self);
+extern void __thiscall ext_006D80A0(void* self); // noop
 
 // @name initSubobjects_006C25E0
 // @summary Fills two 0x20-byte temporaries with constant words, chains sub-objects at +0x20..+0x140 through sub_007873F0, clears the flags at +0x160/+0x164/+0x1e8, sets +0x1ec to 1, and destroys the temporaries.
@@ -4215,12 +4215,12 @@ namespace lift_006C7A10 {
 // @summary Builds a temporary item list (from this->+0x158 virtual source or a fallback string ctor), constructs out_obj from it via ext_006E72D0, then frees both temporary item lists.
 // @field Unknown +0x158 void* source
 
-extern void* __thiscall ext_006E72A0(void* self);
-extern void* __thiscall ext_006E7390(void* self, uint32_t arg1);
-extern void __thiscall ext_006B9D70(void* self);
-extern void __cdecl ext_006A5C5C(void* ptr);
-extern void __thiscall ext_006D2250(void* self);
-extern void __thiscall ext_006D2160(void* self);
+extern void* __thiscall ext_006E72A0(void* self); // initWithInlineBuffer_006E72A0
+extern void* __thiscall ext_006E7390(void* self, uint32_t arg1); // FbxExporter::ForwardArgToCalleeReturnThis
+extern void __thiscall ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
+extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern void __thiscall ext_006D2250(void* self); // ResetAndFreeBuffer156
+extern void __thiscall ext_006D2160(void* self); // thunk_ResetAndFreeBuffer156
 extern void* __fastcall ext_006E72D0(void* self, void* /*edx*/, void* arg1);
 
 extern void* __thiscall fn_006C7A10(void* self, void* out_obj) {
@@ -4280,27 +4280,27 @@ extern void* __thiscall fn_006C7A10(void* self, void* out_obj) {
 // [0x006CA940] sub_006CA940 (336 bytes)
 namespace lift_006CA940 {
 // Known callee 0x006CA6A0: sub_006CA6A0 (Getter returning int32_t field at offset +0x24.)
-extern int32_t __thiscall ext_006CA6A0(void* self);
+extern int32_t __thiscall ext_006CA6A0(void* self); // getField_0x24
 // Known callee 0x006C9F70: sub_006C9F70 (Getter returning float field at offset +0x14.)
-extern float __thiscall ext_006C9F70(void* self);
+extern float __thiscall ext_006C9F70(void* self); // getField_0x14
 // Known callee 0x006CD330: setField14AndNotify (Stores a 32-bit value at +0x14, calls ext_006D03E0(self, 1, -1), and increments the counter at +0x18.)
-extern uint32_t __thiscall ext_006CD330(void* self, uint32_t value);
+extern uint32_t __thiscall ext_006CD330(void* self, uint32_t value); // setField14AndNotify
 // Known callee 0x006CA020: Unknown::getEntryPtr (Returns self->field_0x20[n / 100] + 40 * (n % 25), using signed division/modulo on the int argument n.)
-extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern void* __thiscall ext_006CA020(void* self, int32_t n); // getEntryPtr
 // Known callee 0x006CA060: sub_006CA060 (Takes one stack index argument and returns a pointer; used as an entry lookup here.)
 extern void* __thiscall fn_006CA060(void* self, int32_t n);
 // Known callee 0x006C9F50: Unknown::GetFlagBit16 (Returns bit 16 of the dword at this+0x10 as a 0/1 byte.)
-extern uint8_t __thiscall ext_006C9F50(const void* self);
+extern uint8_t __thiscall ext_006C9F50(const void* self); // GetFlagBit16
 // Known callee 0x006C9E90: Unknown::ScaleFloatField (Multiplies the float at [this+0x00] by the float argument and stores it back in place.)
-extern void __thiscall ext_006C9E90(void* self, float factor);
+extern void __thiscall ext_006C9E90(void* self, float factor); // ScaleFloatField
 // Known callee 0x006C9EA0: Unknown::ScaleFirstTwoValues (Scales the first two float parameters by a given factor when flag bits match 0x8 and 0x400/0xC00.)
-extern void __thiscall ext_006C9EA0(void* self, float scale);
+extern void __thiscall ext_006C9EA0(void* self, float scale); // ScaleFirstTwoValues
 // Known callee 0x006CA4F0: sub_006CA4F0 (Auto-lifted identical-shape clone of 0x00711A90 (Unknown::TestFlag0x08At0x78).)
-extern bool __thiscall ext_006CA4F0(void* self);
+extern bool __thiscall ext_006CA4F0(void* self); // TestFlag0x08At0x78
 // Known callee 0x006D03E0: sub_006D03E0 (Updates an embedded RangeTracker at +0x54, increments counters at +0x18, and invokes registered callbacks if enabled.)
-extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
+extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value); // KeyframeTrack::updateRangeAndNotify
 // Known callee 0x006CA520: Unknown::resetCountersAndEnable (Resets the two range fields at +0x48/+0x4c, increments the counter at +0x18, then calls ext_006D0370 with flag=1.)
-extern uint32_t __thiscall ext_006CA520(void* self);
+extern uint32_t __thiscall ext_006CA520(void* self); // KeyframeTrack::resetCountersAndEnable
 
 // @name scaleEntriesAndUpdateRange
 // @summary Scales per-entry floats (selected by a flag) and refreshes the embedded range tracker from the first/last flagged entry indices.
@@ -4365,13 +4365,13 @@ uint32_t fn_006CA940(void* self, uint8_t flag, float scale) {
 // [0x006C99D0] sub_006C99D0 (112 bytes)
 namespace lift_006C99D0 {
 // Known callee 0x006DE7C0: Node::FindByPath
-extern void* __fastcall ext_006DE7C0(void* self, char* path);
+extern void* __fastcall ext_006DE7C0(void* self, char* path); // Node::FindByPath
 // Known callee 0x006DE970: Unknown::FindChildById
-extern void* __thiscall ext_006DE970(void* self, uint32_t id);
+extern void* __thiscall ext_006DE970(void* self, uint32_t id); // Node::FindChildById
 // Known callee 0x006DEEC0: sub_006DEEC0 (Getter returning int32_t field at offset +0x38.)
-extern int32_t __fastcall ext_006DEEC0(void* self);
+extern int32_t __fastcall ext_006DEEC0(void* self); // getField_0x38
 // Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440
-extern void* __thiscall ext_006E7440(void* self, DWORD index);
+extern void* __thiscall ext_006E7440(void* self, DWORD index); // assignStringByIndex_006E7440
 
 // @name FbxExporter::resolveChainById_006C99D0
 // @class FbxExporter
@@ -4427,9 +4427,9 @@ int32_t __thiscall fn_006C99D0(void* self, char* a, char* b, uint32_t id) {
 
 // [0x006C2720]
 namespace lift_006C2720 {
-extern uint32_t ext_006FC6E0(uint32_t index);
-extern void* ext_006FA5A0(void* self, uint32_t arg);
-extern uint32_t ext_006C1B30(void* self);
+extern uint32_t ext_006FC6E0(uint32_t index); // GetEntryFieldC_ByIndex
+extern void* ext_006FA5A0(void* self, uint32_t arg); // findOrCreateAcceptingEntry
+extern uint32_t ext_006C1B30(void* self); // getIntField0x20F8
 extern int32_t mem_00B5D448;
 extern int32_t mem_00B5E400;
 
@@ -4497,9 +4497,9 @@ uint32_t fn_006C2720(void* self) {
 
 // [0x006C28D0]
 namespace lift_006C28D0 {
-extern uint32_t ext_006FC6E0(uint32_t index);
-extern void* ext_006FA5A0(void* self, uint32_t arg);
-extern uint32_t ext_006C1B30(void* self);
+extern uint32_t ext_006FC6E0(uint32_t index); // GetEntryFieldC_ByIndex
+extern void* ext_006FA5A0(void* self, uint32_t arg); // findOrCreateAcceptingEntry
+extern uint32_t ext_006C1B30(void* self); // getIntField0x20F8
 extern int mem_00B5D448;
 extern int mem_00B5E400;
 
@@ -4570,9 +4570,9 @@ namespace lift_006C2860 {
 extern uint32_t mem_00B5D448;
 extern uint32_t mem_00B5E400;
 
-extern uint32_t ext_006FC6E0(uint32_t index);
-extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
-extern void* __thiscall ext_006C28D0(void* self, uint32_t index, uint32_t arg);
+extern uint32_t ext_006FC6E0(uint32_t index); // GetEntryFieldC_ByIndex
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg); // findOrCreateAcceptingEntry
+extern void* __thiscall ext_006C28D0(void* self, uint32_t index, uint32_t arg); // invokeIndexedChildEntry_006C28D0
 
 int32_t __thiscall fn_006C2860(void* self, uint32_t recursive) {
     using VFuncC = void* (__thiscall*)(void*);
@@ -4631,8 +4631,8 @@ namespace lift_006C59F0 {
 // @field Unknown +0x4CC uint8_t field_0x4CC
 
 
-extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
-extern void* __thiscall ext_006C28D0(void* self, int32_t index);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive); // countChildNodes
+extern void* __thiscall ext_006C28D0(void* self, int32_t index); // invokeIndexedChildEntry_006C28D0
 
 uint8_t __thiscall fn_006C59F0(void* self, uint8_t checkChildren) {
     uint8_t flag = lift_field<uint8_t>(self, 0x4CC);
@@ -4701,16 +4701,16 @@ namespace lift_006C2990 {
 
 extern uint32_t mem_00B5D448;
 
-extern uint32_t ext_006FC6E0(uint32_t index);
-extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
-extern void* __thiscall ext_006B9D10(void* self);
-extern void* __cdecl ext_006D57D0(void* out, const char* prefix, const char* src);
-extern void* __thiscall ext_006C1B30(void* self);
-extern const char* __thiscall ext_006BAF70(void* self);
-extern const char* __thiscall ext_006BADB0(void* self);
-extern void* __thiscall ext_006B9EC0(void* self, const char* s);
-extern uint8_t __thiscall ext_006BA780(void* self, void* other);
-extern void __thiscall ext_006B9D70(void* self);
+extern uint32_t ext_006FC6E0(uint32_t index); // GetEntryFieldC_ByIndex
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg); // findOrCreateAcceptingEntry
+extern void* __thiscall ext_006B9D10(void* self); // InitAndReturnSelf
+extern void* __cdecl ext_006D57D0(void* out, const char* prefix, const char* src); // buildPathOrName_006D57D0
+extern void* __thiscall ext_006C1B30(void* self); // getIntField0x20F8
+extern const char* __thiscall ext_006BAF70(void* self); // thisAdjustor_0x4
+extern const char* __thiscall ext_006BADB0(void* self); // thisAdjustor_0x4
+extern void* __thiscall ext_006B9EC0(void* self, const char* s); // assignCString_006B9EC0
+extern uint8_t __thiscall ext_006BA780(void* self, void* other); // InitAndReturnSelf
+extern void __thiscall ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
 
 extern void* __thiscall fn_006C2990(void* self, const char* name, uint32_t recursive, uint32_t useAltName)
 {
@@ -4920,16 +4920,16 @@ extern void __thiscall fn_006CB8E0(void* self, int32_t index, float value) {
 
 // [0x006CBAC0] sub_006CBAC0 (272 bytes)
 namespace lift_006CBAC0 {
-extern int32_t ext_006CA6A0(void* self);
-extern void ext_006CC890(void* self, int32_t count, float value);
-extern void ext_006CC740(void* self, int32_t count, uint8_t flag);
-extern void ext_006CCB30(void* self, int32_t count, float value);
-extern void ext_006CC9E0(void* self, int32_t count, uint8_t flag);
-extern void* ext_006CA6B0(void* self, void* dst, int32_t index);
-extern uint32_t ext_006C9C30(void* self);
-extern uint32_t ext_006C9CD0(void* self);
-extern void ext_006CBBD0(void* self, int32_t index, float value);
-extern void ext_006CB8E0(void* self, int32_t index, float value);
+extern int32_t ext_006CA6A0(void* self); // getField_0x24
+extern void ext_006CC890(void* self, int32_t count, float value); // KeyframeTrack::applyCountWithSlotFlag
+extern void ext_006CC740(void* self, int32_t count, uint8_t flag); // KeyframeTrack::setTailFlagAndNotify
+extern void ext_006CCB30(void* self, int32_t count, float value); // KeyframeTrack::applyCountWithSlotFlag5
+extern void ext_006CC9E0(void* self, int32_t count, uint8_t flag); // KeyframeTrack::setTailFlagAndNotify
+extern void* ext_006CA6B0(void* self, void* dst, int32_t index); // CopyTenDwordsFromResolved
+extern uint32_t ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t ext_006C9CD0(void* self); // GetFlagsMask0F00
+extern void ext_006CBBD0(void* self, int32_t index, float value); // KeyframeTrack::updateAndPropagateParam
+extern void ext_006CB8E0(void* self, int32_t index, float value); // KeyframeTrack::updateAndPropagateParamEx
 
 // @name KeyframeTrack::updateSlotParamsAndNotifyTail
 // @class KeyframeTrack
@@ -5015,12 +5015,12 @@ void __cdecl sub_006C7BC0(double* out, const double* a, const double* b) {
 
 // [0x006C1350] sub_006C1350 (526 bytes)
 namespace lift_006C1350 {
-extern void* __thiscall ext_006D2370(void* self);
-extern void* __thiscall ext_00714570(void* self);
+extern void* __thiscall ext_006D2370(void* self); // zeroEightDwords
+extern void* __thiscall ext_00714570(void* self); // InitAndReturnSelf
 extern uint32_t* __thiscall ext_006D23B0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
                                              uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
-extern void* __thiscall ext_007873F0(void* self, void* arg);
-extern void __thiscall ext_006D80A0(void* self);
+extern void* __thiscall ext_007873F0(void* self, void* arg); // copy8Ints
+extern void __thiscall ext_006D80A0(void* self); // noop
 
 // @name initSubobjects_006C1350
 // @summary Initializes sub-objects at +0x00..+0x140 and +0x168, chains them through sub_007873F0 with two 0x20-byte temporaries, sets state fields at +0x160/+0x164/+0x1e8/+0x1ec, and returns self.
@@ -5096,16 +5096,16 @@ namespace lift_006C1DD0 {
 // @field Unknown +0x4E0 void* field_0x4E0
 
 
-extern int32_t __fastcall ext_006F76E0(void* self);
-extern void __cdecl ext_006D80A0(void);
-extern void __cdecl ext_006A5C5C(void* ptr);
-extern void __fastcall ext_006B9D70(void* self);
-extern void __fastcall ext_006D2250(void* self);
-extern void __fastcall ext_007641C0(void* self);
-extern void __fastcall ext_006D2160(void* self);
-extern void __fastcall ext_006C8500(void* self);
-extern void __fastcall ext_006C8440(void* self);
-extern void __fastcall ext_006DC2C0(void* self);
+extern int32_t __fastcall ext_006F76E0(void* self); // getField_0x8AE8
+extern void __cdecl ext_006D80A0(void); // noop
+extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern void __fastcall ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
+extern void __fastcall ext_006D2250(void* self); // ResetAndFreeBuffer156
+extern void __fastcall ext_007641C0(void* self); // FbxImporter::thisAdjustor_0x8_thunk_detachAndRelease
+extern void __fastcall ext_006D2160(void* self); // thunk_ResetAndFreeBuffer156
+extern void __fastcall ext_006C8500(void* self); // thisAdjustor_0x8
+extern void __fastcall ext_006C8440(void* self); // call_noop
+extern void __fastcall ext_006DC2C0(void* self); // Object::releaseChildrenAndDestroy_006DC2C0
 
 extern void __fastcall fn_006C1DD0(void* self) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -5253,9 +5253,9 @@ namespace lift_006CAEF0 {
 
 
 extern void* __fastcall ext_006CA060(void* self, DWORD /*unused*/, int32_t index, void* outBuf);
-extern int64_t* __fastcall ext_006C9F00(void* self);
+extern int64_t* __fastcall ext_006C9F00(void* self); // GetField0x08Pair
 extern void* __fastcall ext_006DBE10(void* self, DWORD /*unused*/, void* arg);
-extern double __fastcall ext_006DADE0(void* self);
+extern double __fastcall ext_006DADE0(void* self); // DivideQwordByConstant
 
 extern const double mem_00993830; // -1.0
 extern const double mem_009324A8; // -0.5
@@ -5381,15 +5381,15 @@ namespace lift_006CABD0 {
 // @field Unknown +0x48 int32_t cachedIndexLo
 // @field Unknown +0x4C int32_t cachedIndexHi
 
-extern void __thiscall ext_006CA570(void* self, int32_t n);
-extern void* __cdecl ext_006CA0C0(int32_t n);
-extern void __thiscall ext_0079E5B0(void* self, int64_t timestamp);
-extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern void __thiscall ext_006CA570(void* self, int32_t n); // KeyframeTrack::reserveChunkedElems_006CA570
+extern void* __cdecl ext_006CA0C0(int32_t n); // AllocZeroedAndAdvanceTotal
+extern void __thiscall ext_0079E5B0(void* self, int64_t timestamp); // setPairAt08
+extern void* __thiscall ext_006CA020(void* self, int32_t n); // getEntryPtr
 extern void __fastcall ext_006D03E0(void* self, void* /*edx*/, uint32_t mask, int32_t value);
 extern double __fastcall ext_006CAEF0(void* self, uint32_t /*unused*/, int64_t target, int32_t* outIndex);
-extern int32_t __thiscall ext_006CA6D0(void* self, int32_t index, const void* src);
+extern int32_t __thiscall ext_006CA6D0(void* self, int32_t index, const void* src); // KeyframeTrack::setEntryChecked
 extern void* (__cdecl* mem_0092528C)(void* dst, const void* src, size_t size);
-extern double (__cdecl* mem_0092520C)(double x);
+extern double (__cdecl* mem_0092520C)(double x); // 8.227082943e-307
 
 static inline void copyEntry40(uint8_t* dst, const uint8_t* src) {
     *reinterpret_cast<uint32_t*>(dst + 0x00) = *reinterpret_cast<const uint32_t*>(src + 0x00);
@@ -5468,7 +5468,7 @@ extern int32_t __thiscall fn_006CABD0(void* self, int64_t timestamp, void* src, 
 // [0x006C4CF0] sub_006C4CF0 (128 bytes)
 namespace lift_006C4CF0 {
 // Known callee 0x006C8520: Unknown::equals16 (Returns 1 if the four uint32 words at +0x00..+0x0C of self and other are all identical, else 0.)
-extern uint8_t ext_006C8520(void* self, const void* other);
+extern uint8_t ext_006C8520(void* self, const void* other); // equals128AndPropertyAccessors
 
 // @name findRecord16
 // @class FbxImporter
@@ -5496,29 +5496,29 @@ int32_t fn_006C4CF0(void* self, uint32_t key0, uint32_t key1, uint32_t key2, uin
 // [0x006C5600] sub_006C5600 (832 bytes)
 namespace lift_006C5600 {
 // Callees (32-bit thiscall/fastcall ABI, modelled as plain C++ functions).
-extern int32_t ext_007025B0(void* self);
-extern void* ext_0071E380(void* self, int32_t arg1);
-extern void ext_0071F070(void* self, void* owner);
-extern void* ext_0071E680(void* self);
-extern void* ext_0071E6C0(void* self);
-extern void* ext_0071E6E0(void* self);
-extern void* ext_0071E6A0(void* self);
-extern void* ext_006E7440(void* self, uint32_t index);
-extern void ext_0071E510(void* self);
-extern void* ext_0071E670(void* self);
-extern uint8_t ext_006E8C60(void* self, uint32_t key);
-extern void* ext_0071E690(void* self);
-extern uint8_t ext_006E8F70(void* self, uint32_t value);
-extern void* ext_0071E6B0(void* self);
-extern uint8_t ext_006E9150(void* self, uint32_t key);
-extern void* ext_0071E6D0(void* self);
-extern uint8_t ext_006E9390(void* self, uint32_t key);
-extern int32_t ext_006E7460(void* self);
-extern void ext_006E98E0(void* self);
-extern uint8_t ext_006E8BF0(void* self, int32_t index);
-extern uint8_t ext_006E8EF0(void* self, uint32_t key);
-extern uint8_t ext_006E90D0(void* self, uint32_t key);
-extern uint8_t ext_006E92B0(void* self, uint32_t arg0);
+extern int32_t ext_007025B0(void* self); // getField_0x10C
+extern void* ext_0071E380(void* self, int32_t arg1); // FbxImporter::ctorInitTenClampedLists_0071E380
+extern void ext_0071F070(void* self, void* owner); // FbxImporter::scalarDeletingDestructor
+extern void* ext_0071E680(void* self); // getSubobject_0x40
+extern void* ext_0071E6C0(void* self); // getSubobject_0xA0
+extern void* ext_0071E6E0(void* self); // getSubobjectD0
+extern void* ext_0071E6A0(void* self); // getSubobject_0x70
+extern void* ext_006E7440(void* self, uint32_t index); // assignStringByIndex_006E7440
+extern void ext_0071E510(void* self); // FbxImporter::initSubobjectsAndDelegate_0071E510
+extern void* ext_0071E670(void* self); // getSubobject_0x28
+extern uint8_t ext_006E8C60(void* self, uint32_t key); // FBXIO::removeKeyFromArray_006E8C60
+extern void* ext_0071E690(void* self); // getSubobject_0x58
+extern uint8_t ext_006E8F70(void* self, uint32_t value); // FBXIO::releaseByKey_006E8F70
+extern void* ext_0071E6B0(void* self); // getSubobject_0x88
+extern uint8_t ext_006E9150(void* self, uint32_t key); // FBXIO::releaseItemByKey_006E9150
+extern void* ext_0071E6D0(void* self); // getSubobject_0xB8
+extern uint8_t ext_006E9390(void* self, uint32_t key); // FBXIO::releaseEntry_006E9390
+extern int32_t ext_006E7460(void* self); // getField_0x0
+extern void ext_006E98E0(void* self); // FBXIO::clearAndResetArrays_006E98E0
+extern uint8_t ext_006E8BF0(void* self, int32_t index); // FBXIO::addUniqueIndex_006E8BF0
+extern uint8_t ext_006E8EF0(void* self, uint32_t key); // FBXIO::findOrAddByKey_006E8EF0
+extern uint8_t ext_006E90D0(void* self, uint32_t key); // MeshImporter::findOrAllocAndInsert_006E90D0
+extern uint8_t ext_006E92B0(void* self, uint32_t arg0); // FBXIO::AddItem_006E92B0
 
 namespace {
 
@@ -5634,16 +5634,16 @@ bool fn_006C5600(void* self, uint32_t arg1, uint8_t arg2, uint8_t arg3) {
 // [0x006C7DB0] sub_006C7DB0 (1008 bytes)
 namespace lift_006C7DB0 {
 // Known callee 0x006C3C10: vec3dCross (Computes the 3D cross product of two double-precision vectors: out = a x b.)
-extern void ext_006C3C10(uint32_t out_ptr, uint32_t a_ptr, uint32_t b_ptr);
+extern void ext_006C3C10(uint32_t out_ptr, uint32_t a_ptr, uint32_t b_ptr); // vec3dCross
 // Known callee 0x006A73BA: thunk_MSVCR80__CIasin (IAT jump thunk forwarding to MSVCR80!_CIasin.)
 // Not referenced: the x87-convention thunk is replaced by std::asin (same CRT function).
-extern void ext_006A73BA();
+extern void ext_006A73BA(); // thunk_MSVCR80__CIasin
 extern uint32_t mem_0092A278;
-extern double mem_0092A270;
-extern double mem_00993800;
-extern double mem_009937F8;
-extern double mem_009937F0;
-extern double mem_009937E8;
+extern double mem_0092A270; // 1
+extern double mem_00993800; // 0.999999
+extern double mem_009937F8; // 57.29577951
+extern double mem_009937F0; // -0.999999
+extern double mem_009937E8; // -57.29577951
 
 // @name matrixToEulerAnglesDeg
 // @summary Extracts Euler angles (degrees) from the 3x3 block of a row-major 4x4 double matrix: rows 0-2 are orthonormalized, and the angles come from atan2/asin with gimbal-lock handling.
@@ -5940,8 +5940,8 @@ namespace lift_006C2080 {
 // @field Unknown +0xf0 uint8_t* field_0xf0
 
 
-extern void* __thiscall ext_006C25B0(void* self, void* arg);
-extern void __thiscall ext_006C25E0(void* self);
+extern void* __thiscall ext_006C25B0(void* self, void* arg); // copySixInts
+extern void __thiscall ext_006C25E0(void* self); // initSubobjects_006C25E0
 
 static void copy24(void* dst, const void* src) {
     std::memcpy(dst, src, 24);
@@ -6034,7 +6034,7 @@ void __thiscall fn_006C2080(void* self) {
 // [0x006C2830] sub_006C2830 (48 bytes)
 namespace lift_006C2830 {
 // Known callee 0x006FBC70: Node::disconnectFrom (Thiscall wrapper that forwards (arg, this) to Node::disconnectPair (0x006FB6D0).)
-extern void __thiscall ext_006FBC70(void* self, void* node);
+extern void __thiscall ext_006FBC70(void* self, void* node); // Node::disconnectFrom
 
 // @name Node::disconnectViaVirtual_006C2830
 // @class Node
@@ -6058,9 +6058,9 @@ void* fn_006C2830(void* self, void* other) {
 
 // [0x006C27E0]
 namespace lift_006C27E0 {
-extern void* __thiscall ext_006C2720(void* self);
-extern void* __thiscall ext_006C2830(void* self, void* other);
-extern uint8_t __thiscall ext_006FB650(void* self, void* arg0, uint32_t arg1);
+extern void* __thiscall ext_006C2720(void* self); // invokeActiveEntry_006C2720
+extern void* __thiscall ext_006C2830(void* self, void* other); // Node::disconnectViaVirtual_006C2830
+extern uint8_t __thiscall ext_006FB650(void* self, void* arg0, uint32_t arg1); // call_call_readAndPopulateNode
 
 // @name Node::connectViaVirtual_006C27E0
 // @class Node
@@ -6097,15 +6097,15 @@ namespace lift_006C7230 {
 // @field Unknown +0x4C8 void* field_0x4C8
 
 
-extern void* __fastcall ext_006D2A30(void* self);
-extern uint8_t __fastcall ext_00714980(void* self);
-extern void __thiscall ext_00714880(const uint8_t* src, uint8_t* dst0, uint8_t* dst1, uint8_t* dst2);
-extern void __thiscall ext_007148C0(void* self, uint8_t* out0, uint8_t* out1, uint8_t* out2);
-extern void* __thiscall ext_00714920(void* self, void* arg);
-extern void __cdecl ext_006D80A0(void);
-extern void* __thiscall ext_00714950(void* self, void* arg);
-extern uint8_t __fastcall ext_007149B0(void* self);
-extern uint8_t __fastcall ext_007149D0(void* self);
+extern void* __fastcall ext_006D2A30(void* self); // getSelf
+extern uint8_t __fastcall ext_00714980(void* self); // getField_0xDC
+extern void __thiscall ext_00714880(const uint8_t* src, uint8_t* dst0, uint8_t* dst1, uint8_t* dst2); // CopyFirstThreeBytesOut
+extern void __thiscall ext_007148C0(void* self, uint8_t* out0, uint8_t* out1, uint8_t* out2); // CopyBytes3To5Out
+extern void* __thiscall ext_00714920(void* self, void* arg); // CallArgWithSubObjectAddr
+extern void __cdecl ext_006D80A0(void); // noop
+extern void* __thiscall ext_00714950(void* self, void* arg); // CallArgWithSubObjectAddr0x10
+extern uint8_t __fastcall ext_007149B0(void* self); // getField_0xDD
+extern uint8_t __fastcall ext_007149D0(void* self); // getField_0xDE
 
 static inline void copy_24_via_6D2A30(uint8_t* dst, uint32_t dst_off, const uint8_t* src_ptr) {
     void* p = ext_006D2A30(const_cast<uint8_t*>(src_ptr));
@@ -6172,9 +6172,9 @@ extern void __thiscall fn_006C7230(void* self) {
 // [0x006C1670] sub_006C1670 (892 bytes)
 namespace lift_006C1670 {
 extern void ext_006A6D5C(void* ptr, uint32_t elem_size, uint32_t count, void* dtor);
-extern void __fastcall ext_00711220(void* self);
-extern void __fastcall ext_00712580(void* self);
-extern void __fastcall ext_00705450(void* self);
+extern void __fastcall ext_00711220(void* self); // Node::~Node_00711220
+extern void __fastcall ext_00712580(void* self); // destructor
+extern void __fastcall ext_00705450(void* self); // Node::destroy_00705450
 
 // @name Node::~Node_006C1670
 // @class Node
@@ -6292,7 +6292,7 @@ extern void __fastcall fn_006C1670(void* self) {
 
 // [0x006C5A50]
 namespace lift_006C5A50 {
-extern const double mem_0092A270;
+extern const double mem_0092A270; // 1
 
 // @name transformInverseMultiply
 // @summary Computes out = inverse(a) * b for 4x3 affine double matrices (with 0x20 row stride)
@@ -6521,9 +6521,9 @@ extern void __fastcall fn_006C6350(void* self) {
 
 // [0x006C91E0]
 namespace lift_006C91E0 {
-extern void* __thiscall ext_006B9D20(void* self, void* obj);
-extern void* __thiscall ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
-extern uint32_t __thiscall ext_006DE1A0(void* self, uint32_t arg0);
+extern void* __thiscall ext_006B9D20(void* self, void* obj); // initOrCopy_006B9D20
+extern void* __thiscall ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2); // Resolver::initWithArgs_006E73B0
+extern uint32_t __thiscall ext_006DE1A0(void* self, uint32_t arg0); // call_cloneNode
 
 // @name copyCtor_006C91E0
 // @summary Copy-constructs base/sub-objects at +0x00 and +0x50 and clones field +0x4C from obj.
@@ -6563,20 +6563,20 @@ namespace lift_006C1BE0 {
 // @field Unknown +0x4E8 uint8_t field_0x4e8
 // @field Unknown +0x540 uint32_t field_0x540
 
-extern void* __thiscall ext_006DC200(void* self, void* arg0, uint32_t arg1, void* arg2);
-extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
-extern void __thiscall ext_006D2370(void* self);
-extern void* __thiscall ext_006C83D0(void* self);
-extern void* __thiscall ext_006C84B0(void* self);
-extern void* __thiscall ext_006E73B0(void* self, void* arg1, uint32_t arg2);
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_006BECD0(void* self, void* arg);
-extern void* __thiscall ext_007149E0(void* self, void* arg);
-extern void __thiscall ext_006C2080(void* self);
-extern void __thiscall ext_006DCB40(void* self);
-extern void __thiscall ext_006C2E60(void* self, uint32_t flag);
-extern void __thiscall ext_006C2F10(void* self, int32_t value);
-extern void __thiscall ext_006DCFD0(void* self);
+extern void* __thiscall ext_006DC200(void* self, void* arg0, uint32_t arg1, void* arg2); // TextureVideoClip::initWithCStringAndInt_006DC200
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2); // InitClampedMin1
+extern void __thiscall ext_006D2370(void* self); // zeroEightDwords
+extern void* __thiscall ext_006C83D0(void* self); // InitWithSubObjects
+extern void* __thiscall ext_006C84B0(void* self); // InitWithSubobject
+extern void* __thiscall ext_006E73B0(void* self, void* arg1, uint32_t arg2); // Resolver::initWithArgs_006E73B0
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_006BECD0(void* self, void* arg); // initChildrenAndNodes_006BECD0
+extern void* __thiscall ext_007149E0(void* self, void* arg); // InitThreeSubstructsAndArg
+extern void __thiscall ext_006C2080(void* self); // resetState_006C2080
+extern void __thiscall ext_006DCB40(void* self); // TextureVideoClip::call_findOrCreateItem
+extern void __thiscall ext_006C2E60(void* self, uint32_t flag); // ObjLoader::NotifyNamedChild
+extern void __thiscall ext_006C2F10(void* self, int32_t value); // setField_0x15C
+extern void __thiscall ext_006DCFD0(void* self); // appendUnresolvedChildren_006DCFD0
 
 extern uint8_t mem_00AA87C4[];
 
@@ -6639,7 +6639,7 @@ extern void* __thiscall fn_006C1BE0(void* self, void* arg0, uint32_t arg1) {
 
 // [0x006CE020]
 namespace lift_006CE020 {
-extern float __thiscall ext_006CD350(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
+extern float __thiscall ext_006CD350(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2); // KeyframeTrack::EvaluateWithExtrapolation
 
 // @name getCachedFloatValue
 // @summary Returns a cached float at +0x50 if (arg0, arg1) match (+0x48, +0x4C), otherwise recomputes via ext_006CD350 and caches it.
@@ -6658,9 +6658,9 @@ float __thiscall sub_006CE020(void* self, uint32_t arg0, uint32_t arg1, uint32_t
 
 // [0x006C9170]
 namespace lift_006C9170 {
-extern void* __thiscall ext_006B9D80(void* self, const char* s);
-extern void* __thiscall ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
-extern uint32_t __cdecl ext_006DDC90(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* __thiscall ext_006B9D80(void* self, const char* s); // initAssignCString_006B9D80
+extern void* __thiscall ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2); // Resolver::initWithArgs_006E73B0
+extern uint32_t __cdecl ext_006DDC90(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3); // allocAndInitObject_006DDC90
 
 // @name ctor_006C9170
 // @summary Constructs base/sub-objects at +0x00 and +0x50 and initializes field +0x4C.
@@ -6708,13 +6708,13 @@ namespace lift_006CADF0 {
 // @field Unknown +0x4c int32_t field_0x4c
 
 
-extern void __thiscall ext_006C9F60(void* self);
+extern void __thiscall ext_006C9F60(void* self); // ClearFieldsA
 extern float __thiscall ext_006CD350(
     void* self, uint32_t a0, uint32_t a1, uint32_t a2,
     uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6,
     uint32_t a7, uint32_t a8, uint32_t a9, uint32_t a10, uint32_t a11);
-extern void __thiscall ext_006C9AB0(void* self, uint32_t a0, uint32_t a1, float a2);
-extern void __thiscall ext_006CABD0(void* self, uint32_t a0, uint32_t a1, void* entry, uint32_t a2);
+extern void __thiscall ext_006C9AB0(void* self, uint32_t a0, uint32_t a1, float a2); // initParams
+extern void __thiscall ext_006CABD0(void* self, uint32_t a0, uint32_t a1, void* entry, uint32_t a2); // KeyframeTrack::insertEntry_006CABD0
 
 extern void __thiscall fn_006CADF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
     uint8_t entry[40] = {};
@@ -6773,13 +6773,13 @@ namespace lift_006C3C60 {
 // @summary Ensures the entry at index in the 0x1f0-byte stride table at +0xf0 is initialized, computes the signed lengths of its three 3D basis vectors at +0x1e80, +0x1ea0, and +0x1ec0, and writes the result to out_ptr.
 // @field Unknown +0xf0 void* entryTable
 
-extern void __thiscall ext_006D2370(void* self);
-extern void* __thiscall ext_006C35D0(void* self, uint32_t index, uint8_t force);
-extern void __cdecl ext_006C3C10(void* out_ptr, const void* a_ptr, const void* b_ptr);
-extern void* __thiscall ext_006D2390(void* self, const void* arg1);
-extern void __cdecl ext_006D80A0(void);
+extern void __thiscall ext_006D2370(void* self); // zeroEightDwords
+extern void* __thiscall ext_006C35D0(void* self, uint32_t index, uint8_t force); // Node::getEntryPtr_006C35D0
+extern void __cdecl ext_006C3C10(void* out_ptr, const void* a_ptr, const void* b_ptr); // vec3dCross
+extern void* __thiscall ext_006D2390(void* self, const void* arg1); // ForwardArgToCalleeReturnThis
+extern void __cdecl ext_006D80A0(void); // noop
 
-extern const double mem_0092A278;
+extern const double mem_0092A278; // 0
 
 static double vec3_len(const double* v) {
     return std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
@@ -6822,19 +6822,19 @@ namespace lift_006C3710 {
 // @field Unknown +0xf0 uint32_t entryTablePtr
 
 
-extern void ext_006D2370(void* self);
-extern void* ext_006C35D0(void* self, uint32_t index, uint8_t force);
-extern void ext_006C3C10(uint32_t out_ptr, uint32_t a_ptr, uint32_t b_ptr);
-extern void ext_006A73BA();
-extern void* ext_006D2390(void* self, uint32_t arg1);
-extern void ext_006D80A0();
+extern void ext_006D2370(void* self); // zeroEightDwords
+extern void* ext_006C35D0(void* self, uint32_t index, uint8_t force); // Node::getEntryPtr_006C35D0
+extern void ext_006C3C10(uint32_t out_ptr, uint32_t a_ptr, uint32_t b_ptr); // vec3dCross
+extern void ext_006A73BA(); // thunk_MSVCR80__CIasin
+extern void* ext_006D2390(void* self, uint32_t arg1); // ForwardArgToCalleeReturnThis
+extern void ext_006D80A0(); // noop
 
 extern uint32_t mem_0092A278;
-extern double mem_0092A270;
-extern double mem_00993800;
-extern double mem_009937F8;
-extern double mem_009937F0;
-extern double mem_009937E8;
+extern double mem_0092A270; // 1
+extern double mem_00993800; // 0.999999
+extern double mem_009937F8; // 57.29577951
+extern double mem_009937F0; // -0.999999
+extern double mem_009937E8; // -57.29577951
 
 void* fn_006C3710(void* self, void* out_raw, uint32_t index, uint8_t force) {
     double out_vec[3];
@@ -6912,10 +6912,10 @@ namespace lift_006C3640 {
 // @field Unknown +0xf0 void* table
 
 
-extern void __thiscall ext_006D2370(void* self);
-extern void* __thiscall ext_006C35D0(void* self, uint32_t index, uint8_t force);
-extern void* __thiscall ext_006D2390(void* self, void* arg1);
-extern void __thiscall ext_006D80A0(void* self);
+extern void __thiscall ext_006D2370(void* self); // zeroEightDwords
+extern void* __thiscall ext_006C35D0(void* self, uint32_t index, uint8_t force); // Node::getEntryPtr_006C35D0
+extern void* __thiscall ext_006D2390(void* self, void* arg1); // ForwardArgToCalleeReturnThis
+extern void __thiscall ext_006D80A0(void* self); // noop
 
 extern void* __thiscall fn_006C3640(void* self, void* out, uint32_t index, uint8_t force) {
     uint32_t temp[6];
@@ -6939,28 +6939,28 @@ namespace lift_006C4550 {
 // @summary Computes the local-to-world transform matrix for node slot `index` and recursively updates child nodes.
 // @field Node +0xF0 uint8_t* field_0xF0
 
-extern void* __fastcall ext_00714570(void* self);
-extern void __cdecl ext_006C4A90(void* mat);
-extern void __fastcall ext_006D2370(void* vec);
-extern int32_t __fastcall ext_006C2860(void* self, int edx_unused, uint32_t recursive);
-extern void* __fastcall ext_006C2720(void* self);
-extern void* __fastcall ext_006C35D0(void* self, int edx_unused, uint32_t index, uint8_t force);
-extern void __cdecl ext_006C3F10(void* dst, const void* src);
-extern double* __fastcall ext_006C3250(void* self, int edx_unused, void* out);
-extern double* __fastcall ext_006C3470(void* self, int edx_unused, int32_t idx);
-extern void __fastcall ext_007873F0(void* dst, int edx_unused, const void* src);
-extern double* __fastcall ext_006C3590(void* self, int edx_unused, int32_t idx);
-extern void __cdecl ext_006C4340(void* out, double angleX, double angleY, double angleZ);
-extern void __cdecl ext_006C4B00(void* out, const void* in);
-extern void __cdecl ext_006C4A30(double* out, const double* mat, const double* vec);
-extern void __cdecl ext_006D80A0(void);
-extern double* __fastcall ext_006C3450(void* self, int edx_unused, int32_t idx);
-extern double* __fastcall ext_006C3500(void* self, int edx_unused, int32_t idx);
-extern double* __fastcall ext_006C32C0(void* self, int edx_unused, void* out);
-extern double* __fastcall ext_006C3330(void* self, int edx_unused, void* out);
-extern void __cdecl ext_006C3FB0(double* out, const double* a, const double* b);
-extern void* __fastcall ext_006C28D0(void* self, int edx_unused, int32_t childIdx, int32_t slotIdx);
-extern void __fastcall ext_006C4550(void* self, int edx_unused, int32_t index);
+extern void* __fastcall ext_00714570(void* self); // InitAndReturnSelf
+extern void __cdecl ext_006C4A90(void* mat); // setIdentityTransform
+extern void __fastcall ext_006D2370(void* vec); // zeroEightDwords
+extern int32_t __fastcall ext_006C2860(void* self, int edx_unused, uint32_t recursive); // countChildNodes
+extern void* __fastcall ext_006C2720(void* self); // invokeActiveEntry_006C2720
+extern void* __fastcall ext_006C35D0(void* self, int edx_unused, uint32_t index, uint8_t force); // Node::getEntryPtr_006C35D0
+extern void __cdecl ext_006C3F10(void* dst, const void* src); // copyPartialDwords_006C3F10
+extern double* __fastcall ext_006C3250(void* self, int edx_unused, void* out); // initPairIfReady_006C3250
+extern double* __fastcall ext_006C3470(void* self, int edx_unused, int32_t idx); // GetEntryAddressAlt
+extern void __fastcall ext_007873F0(void* dst, int edx_unused, const void* src); // copy8Ints
+extern double* __fastcall ext_006C3590(void* self, int edx_unused, int32_t idx); // Node::GetEntryAddressAlt
+extern void __cdecl ext_006C4340(void* out, double angleX, double angleY, double angleZ); // eulerDegreesToMatrix34
+extern void __cdecl ext_006C4B00(void* out, const void* in); // transposeMat3x4d
+extern void __cdecl ext_006C4A30(double* out, const double* mat, const double* vec); // vec3Transform3x3
+extern void __cdecl ext_006D80A0(void); // noop
+extern double* __fastcall ext_006C3450(void* self, int edx_unused, int32_t idx); // GetEntryAddress
+extern double* __fastcall ext_006C3500(void* self, int edx_unused, int32_t idx); // Node::GetEntryAddressAlt
+extern double* __fastcall ext_006C32C0(void* self, int edx_unused, void* out); // initPairIfReady
+extern double* __fastcall ext_006C3330(void* self, int edx_unused, void* out); // initPairIfReady
+extern void __cdecl ext_006C3FB0(double* out, const double* a, const double* b); // Mat44d::mulAffine
+extern void* __fastcall ext_006C28D0(void* self, int edx_unused, int32_t childIdx, int32_t slotIdx); // invokeIndexedChildEntry_006C28D0
+extern void __fastcall ext_006C4550(void* self, int edx_unused, int32_t index); // Node::updateTransformHierarchy
 
 extern void __fastcall fn_006C4550(void* self, int edx_unused, int32_t index) {
     (void)edx_unused;
@@ -7118,17 +7118,17 @@ void* __fastcall fn_006CC290(void* self, int32_t /*edx*/, void* out, int32_t ind
 
 // [0x006CCD20]
 namespace lift_006CCD20 {
-extern void* __thiscall ext_006CA060(void* self, int arg0);
-extern uint32_t __thiscall ext_006C9C30(void* self);
-extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
-extern void* __thiscall ext_006DBE10(void* self, void* arg);
-extern double __thiscall ext_006DADE0(void* self);
-extern float __thiscall ext_006CB190(void* self, int arg0);
-extern float __thiscall ext_006C9E80(void* self);
-extern void* __thiscall ext_006CA020(void* self, int n);
+extern void* __thiscall ext_006CA060(void* self, int arg0); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t __thiscall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out); // GetField0x08Pair
+extern void* __thiscall ext_006DBE10(void* self, void* arg); // KeyframeTrack::subInt64IntoArg_006DBE10
+extern double __thiscall ext_006DADE0(void* self); // DivideQwordByConstant
+extern float __thiscall ext_006CB190(void* self, int arg0); // KeyframeTrack::ComputeIncomingTangent
+extern float __thiscall ext_006C9E80(void* self); // getField_0x0
+extern void* __thiscall ext_006CA020(void* self, int n); // getEntryPtr
 
 extern uint32_t mem_00993838;
-extern double mem_00991558;
+extern double mem_00991558; // 0.3333333333
 
 // @name Channel::evaluateFloat
 // @class Channel
@@ -7173,18 +7173,18 @@ float __thiscall fn_006CCD20(void* self, int arg0) {
 
 // [0x006CCBF0]
 namespace lift_006CCBF0 {
-extern void* __thiscall ext_006CA020(void* self, int n);
-extern float __thiscall ext_006C9E80(void* self);
-extern int32_t __thiscall ext_006CA6A0(void* self);
-extern void* __thiscall ext_006CA060(void* self, int arg0);
-extern uint32_t __thiscall ext_006C9C30(void* self);
-extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
-extern void* __thiscall ext_006DBE10(void* self, void* arg);
-extern double __thiscall ext_006DADE0(void* self);
-extern float __thiscall ext_006CBF00(void* self, int arg0);
+extern void* __thiscall ext_006CA020(void* self, int n); // getEntryPtr
+extern float __thiscall ext_006C9E80(void* self); // getField_0x0
+extern int32_t __thiscall ext_006CA6A0(void* self); // getField_0x24
+extern void* __thiscall ext_006CA060(void* self, int arg0); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t __thiscall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out); // GetField0x08Pair
+extern void* __thiscall ext_006DBE10(void* self, void* arg); // KeyframeTrack::subInt64IntoArg_006DBE10
+extern double __thiscall ext_006DADE0(void* self); // DivideQwordByConstant
+extern float __thiscall ext_006CBF00(void* self, int arg0); // KeyframeTrack::ComputeTangent
 
 extern uint32_t mem_00993838;
-extern double mem_00991558;
+extern double mem_00991558; // 0.3333333333
 
 // @name evaluateChannelFloat
 // @summary Interpolates or retrieves a float value from entry at index arg0 based on mode and flags.
@@ -7234,7 +7234,7 @@ float __thiscall fn_006CCBF0(void* self, int arg0) {
 
 // [0x006CAA90]
 namespace lift_006CAA90 {
-extern double (*mem_0092520C)(double);
+extern double (*mem_0092520C)(double); // 8.227082943e-307
     double __fastcall ext_006CAEF0(void* self, DWORD /*unused*/, int64_t target, int32_t* outIndex);
     int32_t __fastcall ext_006CA6A0(void* self);
     void* __thiscall ext_006CA020(void* self, int32_t n);
@@ -7288,7 +7288,7 @@ namespace lift_006CEBB0 {
 // @class KeyframeTrack
 // @summary Finds exclusive index bounds for two timestamps and delegates range processing to ext_006CE8B0.
 
-extern int32_t __fastcall ext_006CA6A0(void* self);
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
 extern double __fastcall ext_006CAEF0(void* self, DWORD /*unused*/, int64_t target, int32_t* outIndex);
 extern uint8_t __fastcall ext_006CE8B0(void* self, DWORD /*unused*/, int32_t startIdx, int32_t endIdx);
 
@@ -7331,8 +7331,8 @@ float __thiscall ext_006C9DC0(void* self, int32_t idx);
 double __thiscall ext_006CB190(void* self, int32_t index);
 void* __cdecl ext_00722D00(double* out, double* in, void* src, int32_t index);
 
-extern float mem_00993838;
-extern float mem_00943350;
+extern float mem_00993838; // 0f
+extern float mem_00943350; // 100f
 
 extern float __thiscall fn_006CBDB0(void* self, int32_t index) {
     float result = 0.0f;
@@ -7375,7 +7375,7 @@ extern float __thiscall fn_006CBDB0(void* self, int32_t index) {
 namespace lift_006CA7D0 {
 extern void* (__cdecl* mem_0092528C)(void*, const void*, size_t);
 extern void* __fastcall ext_006CA060(void* self, void* /*edx*/, int32_t index);
-extern float __fastcall ext_006C9E80(void* self);
+extern float __fastcall ext_006C9E80(void* self); // getField_0x0
 extern void __fastcall ext_006CB860(void* self, void* /*edx*/, void* out, int32_t index);
 extern void __fastcall ext_006CBAC0(void* self, void* /*edx*/, int32_t index,
                                         float arg1, float arg2, uint8_t arg3,
@@ -7671,14 +7671,14 @@ namespace lift_006CE8B0 {
 
 extern void* (__cdecl *mem_0092528C)(void* dst, const void* src, size_t size);
 
-extern int32_t __fastcall ext_006CA6A0(void* self);
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
 extern void* __fastcall ext_006CA020(void* self, void* /*edx*/, int32_t n);
-extern float __fastcall ext_006C9E80(void* self);
+extern float __fastcall ext_006C9E80(void* self); // getField_0x0
 extern int32_t __fastcall ext_006CA7D0(void* self, void* /*edx*/, int32_t index);
 extern void __fastcall ext_006CA2F0(void* self, void* /*edx*/);
-extern uint8_t* __fastcall ext_006C9A90(uint8_t* self);
+extern uint8_t* __fastcall ext_006C9A90(uint8_t* self); // KeyframeTrack::InitDefaults
 extern void* __fastcall ext_006CB860(void* self, void* /*edx*/, void* out, int32_t index);
-extern void ext_006CA090(void* block, uint32_t size);
+extern void ext_006CA090(void* block, uint32_t size); // FreeTrackedBlock_006CA090
 extern void __fastcall ext_006CBAC0(void* self, void* /*edx*/, int32_t index, float arg1, float arg2, uint8_t arg3, float arg4, uint8_t arg5, float arg6);
 extern void __fastcall ext_006D03E0(void* self, void* /*edx*/, uint32_t mask, int32_t value);
 extern uint32_t __fastcall ext_006CD330(void* self, void* /*edx*/, uint32_t value);
@@ -7792,21 +7792,21 @@ namespace lift_006CBF00 {
 // @class KeyframeTrack
 // @summary Computes the outgoing/interpolated tangent slope at keyframe index idx based on interpolation mode and flags.
 
-extern int32_t __fastcall ext_006CA6A0(void* self);
-extern double __fastcall ext_006CB190(void* self, void* edx_unused, int32_t idx);
-extern void* __fastcall ext_006CA060(void* self, void* edx_unused, int32_t idx);
-extern uint32_t __fastcall ext_006C9C30(void* self);
-extern uint32_t __fastcall ext_006C9CD0(void* self);
-extern float __fastcall ext_006C9E60(void* self, void* edx_unused, uint32_t idx);
-extern float __fastcall ext_006C9E80(void* self);
-extern DWORD* __fastcall ext_006C9F00(void* self, void* edx_unused, DWORD* out);
-extern void* __fastcall ext_006DBE10(void* self, DWORD edx_unused, void* arg);
-extern double __fastcall ext_006DADE0(void* self);
-extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx);
-extern void* __cdecl ext_00722D60(void* out1, void* out2, void* src, int32_t idx);
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
+extern double __fastcall ext_006CB190(void* self, void* edx_unused, int32_t idx); // KeyframeTrack::ComputeIncomingTangent
+extern void* __fastcall ext_006CA060(void* self, void* edx_unused, int32_t idx); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t __fastcall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t __fastcall ext_006C9CD0(void* self); // GetFlagsMask0F00
+extern float __fastcall ext_006C9E60(void* self, void* edx_unused, uint32_t idx); // GetFloatAt
+extern float __fastcall ext_006C9E80(void* self); // getField_0x0
+extern DWORD* __fastcall ext_006C9F00(void* self, void* edx_unused, DWORD* out); // GetField0x08Pair
+extern void* __fastcall ext_006DBE10(void* self, DWORD edx_unused, void* arg); // KeyframeTrack::subInt64IntoArg_006DBE10
+extern double __fastcall ext_006DADE0(void* self); // DivideQwordByConstant
+extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx); // GetScaledOrRawValue
+extern void* __cdecl ext_00722D60(void* out1, void* out2, void* src, int32_t idx); // computePairFromSource
 
-extern const double mem_0092A270;
-extern const double mem_00993828;
+extern const double mem_0092A270; // 1
+extern const double mem_00993828; // 0.5
 extern const uint32_t mem_00993838;
 
 double __thiscall fn_006CBF00(void* self, int32_t idx) {
@@ -7924,22 +7924,22 @@ namespace lift_006CB190 {
 // @class KeyframeTrack
 // @summary Computes the incoming/interpolated tangent slope at keyframe index idx based on interpolation mode and flags.
 
-extern int32_t __fastcall ext_006CA6A0(void* self);
-extern double __fastcall ext_006CBF00(void* self, void* edx_unused, int32_t idx);
-extern void* __fastcall ext_006CA060(void* self, void* edx_unused, int32_t idx);
-extern uint32_t __fastcall ext_006C9C30(void* self);
-extern uint32_t __fastcall ext_006C9CD0(void* self);
-extern float __fastcall ext_006C9E60(void* self, void* edx_unused, uint32_t idx);
-extern float __fastcall ext_006C9E80(void* self);
-extern DWORD* __fastcall ext_006C9F00(void* self, void* edx_unused, DWORD* out);
-extern void* __fastcall ext_006DBE10(void* self, DWORD edx_unused, void* arg);
-extern double __fastcall ext_006DADE0(void* self);
-extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx);
-extern void* __cdecl ext_00722CA0(void* out, void* arg1, void* src, int32_t arg3);
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
+extern double __fastcall ext_006CBF00(void* self, void* edx_unused, int32_t idx); // KeyframeTrack::ComputeTangent
+extern void* __fastcall ext_006CA060(void* self, void* edx_unused, int32_t idx); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t __fastcall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t __fastcall ext_006C9CD0(void* self); // GetFlagsMask0F00
+extern float __fastcall ext_006C9E60(void* self, void* edx_unused, uint32_t idx); // GetFloatAt
+extern float __fastcall ext_006C9E80(void* self); // getField_0x0
+extern DWORD* __fastcall ext_006C9F00(void* self, void* edx_unused, DWORD* out); // GetField0x08Pair
+extern void* __fastcall ext_006DBE10(void* self, DWORD edx_unused, void* arg); // KeyframeTrack::subInt64IntoArg_006DBE10
+extern double __fastcall ext_006DADE0(void* self); // DivideQwordByConstant
+extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx); // GetScaledOrRawValue
+extern void* __cdecl ext_00722CA0(void* out, void* arg1, void* src, int32_t arg3); // computePairFromSource
 
 extern uint8_t mem_00B5FFC7;
-extern const double mem_0092A270;
-extern const double mem_00993828;
+extern const double mem_0092A270; // 1
+extern const double mem_00993828; // 0.5
 extern const uint32_t mem_00993838;
 
 static double compute_tcb_tangent(void* self, void* k_prev, void* k_curr, int32_t idx, float p0, float p1, float p2) {
@@ -8121,19 +8121,19 @@ namespace lift_006CA3A0 {
 // @field KeyframeTrack +0x4C int32_t dirtyMaxIndex
 
 
-extern void* __thiscall ext_006CA060(void* self, int32_t idx);
-extern uint8_t __thiscall ext_006C9F50(const void* self);
-extern uint32_t __thiscall ext_006C9C30(void* self);
-extern double __thiscall ext_006CBF00(void* self, int32_t idx);
-extern double __thiscall ext_006CB190(void* self, int32_t idx);
-extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
-extern void __thiscall ext_006C9C40(void* self, uint32_t arg);
-extern void __thiscall ext_006C9DA0(void* self, uint32_t arg);
-extern void __thiscall ext_006CC310(void* self, int32_t index, float value);
-extern void __thiscall ext_006CB8E0(void* self, int32_t index, float value);
+extern void* __thiscall ext_006CA060(void* self, int32_t idx); // NotifySlot17IfSelfLinkedWrapper
+extern uint8_t __thiscall ext_006C9F50(const void* self); // GetFlagBit16
+extern uint32_t __thiscall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern double __thiscall ext_006CBF00(void* self, int32_t idx); // KeyframeTrack::ComputeTangent
+extern double __thiscall ext_006CB190(void* self, int32_t idx); // KeyframeTrack::ComputeIncomingTangent
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
+extern void __thiscall ext_006C9C40(void* self, uint32_t arg); // KeyframeTrack::applyModeBits10
+extern void __thiscall ext_006C9DA0(void* self, uint32_t arg); // KeyframeTrack::SetFlags0x300000
+extern void __thiscall ext_006CC310(void* self, int32_t index, float value); // KeyframeTrack::setParameter
+extern void __thiscall ext_006CB8E0(void* self, int32_t index, float value); // KeyframeTrack::updateAndPropagateParamEx
 extern void __fastcall ext_006D03E0(void* self, void* /*edx*/, uint32_t mask, int32_t value);
 
-extern double mem_0092A278;
+extern double mem_0092A278; // 0
 
 extern void __thiscall fn_006CA3A0(void* self, uint8_t only_selected, uint32_t mode) {
     lift_field<int32_t>(self, 0x48) = -1;
@@ -8218,12 +8218,12 @@ float __fastcall ext_006C9E80(void* self);
 double __fastcall ext_006CBF00(void* self, uint32_t unused, int32_t idx);
 void ext_00872828(void);
 
-extern double (__cdecl *mem_009251DC)(double);
-extern double (__cdecl *mem_0092520C)(double);
-extern double mem_00991558;
-extern double mem_0092A270;
-extern double mem_00993840;
-extern float mem_00993838;
+extern double (__cdecl *mem_009251DC)(double); // 8.226186612e-307
+extern double (__cdecl *mem_0092520C)(double); // 8.227082943e-307
+extern double mem_00991558; // 0.3333333333
+extern double mem_0092A270; // 1
+extern double mem_00993840; // 3
+extern float mem_00993838; // 0f
 
 double __fastcall fn_006CDB40(void* self, uint32_t /*unused*/, int64_t target, int32_t* outIndex) {
     if (lift_field<int32_t>(self, 0x24) <= 1) {
@@ -8313,14 +8313,14 @@ namespace lift_006CDDB0 {
 
 
 extern double __fastcall ext_006CAEF0(void* self, uint32_t /*unused*/, int64_t target, int32_t* outIndex);
-extern double __thiscall ext_006CBF00(void* self, int32_t idx);
-extern void* __thiscall ext_006CA060(void* self, int32_t idx);
-extern uint32_t __thiscall ext_006C9C30(void* key);
-extern uint32_t* __thiscall ext_006C9F00(void* key, uint32_t* out);
+extern double __thiscall ext_006CBF00(void* self, int32_t idx); // KeyframeTrack::ComputeTangent
+extern void* __thiscall ext_006CA060(void* self, int32_t idx); // NotifySlot17IfSelfLinkedWrapper
+extern uint32_t __thiscall ext_006C9C30(void* key); // getLowNibbleFlags10
+extern uint32_t* __thiscall ext_006C9F00(void* key, uint32_t* out); // GetField0x08Pair
 extern void* __fastcall ext_006DBE10(void* self, uint32_t /*unused*/, void* arg);
-extern double __fastcall ext_006DADE0(void* self);
-extern float __fastcall ext_006C9E80(void* self);
-extern double __thiscall ext_006CB190(void* self, int32_t idx);
+extern double __fastcall ext_006DADE0(void* self); // DivideQwordByConstant
+extern float __fastcall ext_006C9E80(void* self); // getField_0x0
+extern double __thiscall ext_006CB190(void* self, int32_t idx); // KeyframeTrack::ComputeIncomingTangent
 
     extern double (*mem_009251DC)(double); // MSVCR80!floor
     extern double (*mem_0092520C)(double); // MSVCR80!ceil
@@ -8414,24 +8414,24 @@ extern double __thiscall fn_006CDDB0(void* self, int64_t target, int32_t* outInd
 
 // [0x006CD7C0]
 namespace lift_006CD7C0 {
-extern double (*mem_009251DC)(double);
-extern double (*mem_0092520C)(double);
+extern double (*mem_009251DC)(double); // 8.226186612e-307
+extern double (*mem_0092520C)(double); // 8.227082943e-307
 
 extern void* __fastcall ext_006CA020(void* self, uint32_t /*edx*/, int32_t n);
-extern float __fastcall ext_006C9E80(void* self);
-extern void ext_00872828(void);
+extern float __fastcall ext_006C9E80(void* self); // getField_0x0
+extern void ext_00872828(void); // thunk_MSVCR80__ftol
 extern void* __fastcall ext_006CA060(void* self, uint32_t /*edx*/, int32_t n);
-extern uint32_t __fastcall ext_006C9C30(void* self);
-extern uint32_t __fastcall ext_006C9D20(void* self);
+extern uint32_t __fastcall ext_006C9C30(void* self); // getLowNibbleFlags10
+extern uint32_t __fastcall ext_006C9D20(void* self); // GetMaskedFlags18
 extern float __fastcall ext_006CC850(void* self, uint32_t /*edx*/, int32_t index);
 extern float __fastcall ext_006CC810(void* self, uint32_t /*edx*/, int32_t count);
-extern float __cdecl ext_006CD6D0(float (*fn)(float, uint32_t, uint32_t, uint32_t), float x0, float x1, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+extern float __cdecl ext_006CD6D0(float (*fn)(float, uint32_t, uint32_t, uint32_t), float x0, float x1, uint32_t arg3, uint32_t arg4, uint32_t arg5); // secantRootFind
 extern uint32_t* __fastcall ext_006C9F00(void* self, uint32_t /*edx*/, uint32_t* out);
 extern void* __fastcall ext_006DBE10(void* self, uint32_t /*edx*/, void* arg);
-extern double __fastcall ext_006DADE0(void* self);
+extern double __fastcall ext_006DADE0(void* self); // DivideQwordByConstant
 extern double __fastcall ext_006CBF00(void* self, uint32_t /*edx*/, int32_t idx);
 extern double __fastcall ext_006CB190(void* self, uint32_t /*edx*/, int32_t idx);
-extern uint32_t __fastcall ext_006C9CC0(void* self);
+extern uint32_t __fastcall ext_006C9CC0(void* self); // GetFlag100
 
 // @name KeyframeTrack::Evaluate
 // @class KeyframeTrack
@@ -8545,16 +8545,16 @@ namespace lift_006CD350 {
 // @field KeyframeTrack +0x3C int32_t postExtrapolationLimit
 
 
-extern int32_t __fastcall ext_006C9FA0(void* self);
-extern int32_t __fastcall ext_006CA6A0(void* self);
+extern int32_t __fastcall ext_006C9FA0(void* self); // getField_0x30
+extern int32_t __fastcall ext_006CA6A0(void* self); // getField_0x24
 extern void* __fastcall ext_006CA060(void* self, uint32_t /*edx*/, int32_t idx);
 extern int64_t* __fastcall ext_006C9F00(void* self, uint32_t /*edx*/, int64_t* out);
 extern int64_t* __fastcall ext_006DBE10(void* self, uint32_t /*edx*/, int64_t* out, int64_t* rhs);
 extern int64_t* __fastcall ext_006DBE30(void* self, uint32_t /*edx*/, int64_t* out, int32_t value);
-extern double __fastcall ext_006DADE0(void* self);
+extern double __fastcall ext_006DADE0(void* self); // DivideQwordByConstant
 extern double __fastcall ext_006CBF00(void* self, uint32_t /*edx*/, int32_t idx);
-extern float __fastcall ext_006C9E80(void* self);
-extern int32_t __fastcall ext_006DEEC0(void* self);
+extern float __fastcall ext_006C9E80(void* self); // getField_0x0
+extern int32_t __fastcall ext_006DEEC0(void* self); // getField_0x38
 extern int64_t* __fastcall ext_006DBDF0(void* self, uint32_t /*edx*/, int64_t* out, int64_t* rhs);
 extern double __fastcall ext_006CB190(void* self, uint32_t /*edx*/, int32_t idx);
 extern double __fastcall ext_006CCE40(void* self, uint32_t /*edx*/, int64_t target, int32_t* outIndex);
@@ -8670,11 +8670,11 @@ namespace lift_006CE0C0 {
     void __thiscall ext_006CBAC0(void* self, int32_t index, uint8_t state[24]);
     void __thiscall ext_006CC3E0(void* self, int32_t index, uint8_t state[24]);
 
-    extern double mem_00993830;
-    extern double mem_0092A278;
-    extern double mem_009334D8;
-    extern double (*mem_009251DC)(double);
-    extern double (*mem_0092520C)(double);
+    extern double mem_00993830; // -1
+    extern double mem_0092A278; // 0
+    extern double mem_009334D8; // 100
+    extern double (*mem_009251DC)(double); // 8.226186612e-307
+    extern double (*mem_0092520C)(double); // 8.227082943e-307
 
 static void initEntry40(
     uint8_t* entry,
@@ -8868,32 +8868,32 @@ namespace lift_006CFD30 {
 // @field KeyframeTrack +0x4C int32_t field_0x4C
 
 
-extern int32_t __thiscall ext_006CA6A0(void* self);
-extern void* __thiscall ext_006CA020(void* self, int32_t n);
-extern int64_t* __thiscall ext_006C9F00(void* self, void* out);
-extern int64_t* __thiscall ext_006DBE10(void* self, void* tmp, void* arg);
-extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex);
-extern double __thiscall ext_006CDB40(void* self, int64_t target, int32_t* outIndex);
-extern double __thiscall ext_006CDDB0(void* self, int64_t target, int32_t* outIndex);
-extern int64_t* __thiscall ext_006DBDF0(void* self, void* tmp, void* dst);
-extern uint8_t __thiscall ext_006CEBB0(void* self, int64_t t1, int64_t t2);
-extern int32_t __thiscall ext_006CABD0(void* self, int64_t time, void* entry, int32_t* outIdx);
-extern float __thiscall ext_006C9E80(void* self);
-extern void __thiscall ext_00789BA0(void* self, float value);
-extern void __thiscall ext_006CB8E0(void* self, int32_t index, float value);
-extern uint32_t __thiscall ext_006C9CD0(void* self);
-extern void __thiscall ext_006CC310(void* self, int32_t index, float value);
-extern float __thiscall ext_006CE020(void* self, int64_t time, int32_t* outIdx);
-extern void __thiscall ext_006CE0C0(void* self, int32_t* outIdx, uint32_t type, uint32_t flags, uint32_t arg4, uint32_t arg5, int64_t arg6, uint32_t arg7);
-extern float __thiscall ext_006C9F70(void* self);
-extern uint32_t __thiscall ext_006CE080(void* self, int64_t time, double value);
-extern double __thiscall ext_006CB190(void* self, int32_t idx);
-extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
-extern double __thiscall ext_006CBF00(void* self, int32_t idx);
-extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
-extern uint32_t __thiscall ext_006CA520(void* self);
+extern int32_t __thiscall ext_006CA6A0(void* self); // getField_0x24
+extern void* __thiscall ext_006CA020(void* self, int32_t n); // getEntryPtr
+extern int64_t* __thiscall ext_006C9F00(void* self, void* out); // GetField0x08Pair
+extern int64_t* __thiscall ext_006DBE10(void* self, void* tmp, void* arg); // KeyframeTrack::subInt64IntoArg_006DBE10
+extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex); // FindTimestampIndex
+extern double __thiscall ext_006CDB40(void* self, int64_t target, int32_t* outIndex); // KeyframeTrack::EvaluateDerivative
+extern double __thiscall ext_006CDDB0(void* self, int64_t target, int32_t* outIndex); // KeyframeTrack::EvaluateDerivative
+extern int64_t* __thiscall ext_006DBDF0(void* self, void* tmp, void* dst); // KeyframeTrack::AddInt64ToOutParam
+extern uint8_t __thiscall ext_006CEBB0(void* self, int64_t t1, int64_t t2); // KeyframeTrack::DeleteTimeRange
+extern int32_t __thiscall ext_006CABD0(void* self, int64_t time, void* entry, int32_t* outIdx); // KeyframeTrack::insertEntry_006CABD0
+extern float __thiscall ext_006C9E80(void* self); // getField_0x0
+extern void __thiscall ext_00789BA0(void* self, float value); // setField_0x0
+extern void __thiscall ext_006CB8E0(void* self, int32_t index, float value); // KeyframeTrack::updateAndPropagateParamEx
+extern uint32_t __thiscall ext_006C9CD0(void* self); // GetFlagsMask0F00
+extern void __thiscall ext_006CC310(void* self, int32_t index, float value); // KeyframeTrack::setParameter
+extern float __thiscall ext_006CE020(void* self, int64_t time, int32_t* outIdx); // getCachedFloatValue
+extern void __thiscall ext_006CE0C0(void* self, int32_t* outIdx, uint32_t type, uint32_t flags, uint32_t arg4, uint32_t arg5, int64_t arg6, uint32_t arg7); // KeyframeTrack::InsertOrUpdateKeyframe
+extern float __thiscall ext_006C9F70(void* self); // getField_0x14
+extern uint32_t __thiscall ext_006CE080(void* self, int64_t time, double value); // KeyframeTrack::SetValues0x48
+extern double __thiscall ext_006CB190(void* self, int32_t idx); // KeyframeTrack::ComputeIncomingTangent
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
+extern double __thiscall ext_006CBF00(void* self, int32_t idx); // KeyframeTrack::ComputeTangent
+extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value); // KeyframeTrack::updateRangeAndNotify
+extern uint32_t __thiscall ext_006CA520(void* self); // KeyframeTrack::resetCountersAndEnable
 
-extern float mem_00993860;
+extern float mem_00993860; // 1f
 
 extern void __thiscall fn_006CFD30(
     void* self,
@@ -9055,29 +9055,29 @@ namespace lift_006CECF0 {
 // @field KeyframeTrack +0x48 int32_t field_0x48
 // @field KeyframeTrack +0x4C int32_t field_0x4C
 
-extern bool __thiscall ext_006CA4F0(void* self);
-extern int32_t __thiscall ext_006CA6A0(void* self);
-extern void* __thiscall ext_006CA020(void* self, int32_t n);
-extern DWORD* __thiscall ext_006C9F00(void* self, void* out);
-extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex);
-extern double __thiscall ext_006CDB40(void* self, int64_t target, int32_t* outIndex);
-extern double __thiscall ext_006CDDB0(void* self, int64_t target, int32_t* outIndex);
-extern uint8_t __thiscall ext_006CEBB0(void* self, int64_t t1, int64_t t2);
-extern void __thiscall ext_006CABD0(void* self, int64_t ts, void* entry, int32_t* outIdx);
-extern uint32_t __thiscall ext_006C9CD0(void* self);
-extern void __thiscall ext_006CB8E0(void* self, int32_t index, float value);
-extern void __thiscall ext_006CC310(void* self, int32_t index, float value);
-extern float __thiscall ext_006CE020(void* self, uint32_t arg0, uint32_t arg1);
-extern void __thiscall ext_006CE0C0(void* self, int32_t* outIdx, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, int64_t a6, uint32_t a7, uint32_t a8);
-extern float __thiscall ext_006C9F70(void* self);
-extern uint32_t __thiscall ext_006CE080(void* self, uint32_t arg1, uint32_t arg2, double arg3);
-extern double __thiscall ext_006CB190(void* self, int32_t idx);
-extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
-extern double __thiscall ext_006CBF00(void* self, int32_t idx);
-extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
-extern uint32_t __thiscall ext_006CA520(void* self);
-extern int64_t* __thiscall ext_006DBDF0(void* self, int64_t* out, int64_t* addend);
-extern int64_t* __thiscall ext_006DBE10(void* self, int64_t* out, int64_t* subtrahend);
+extern bool __thiscall ext_006CA4F0(void* self); // TestFlag0x08At0x78
+extern int32_t __thiscall ext_006CA6A0(void* self); // getField_0x24
+extern void* __thiscall ext_006CA020(void* self, int32_t n); // getEntryPtr
+extern DWORD* __thiscall ext_006C9F00(void* self, void* out); // GetField0x08Pair
+extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex); // FindTimestampIndex
+extern double __thiscall ext_006CDB40(void* self, int64_t target, int32_t* outIndex); // KeyframeTrack::EvaluateDerivative
+extern double __thiscall ext_006CDDB0(void* self, int64_t target, int32_t* outIndex); // KeyframeTrack::EvaluateDerivative
+extern uint8_t __thiscall ext_006CEBB0(void* self, int64_t t1, int64_t t2); // KeyframeTrack::DeleteTimeRange
+extern void __thiscall ext_006CABD0(void* self, int64_t ts, void* entry, int32_t* outIdx); // KeyframeTrack::insertEntry_006CABD0
+extern uint32_t __thiscall ext_006C9CD0(void* self); // GetFlagsMask0F00
+extern void __thiscall ext_006CB8E0(void* self, int32_t index, float value); // KeyframeTrack::updateAndPropagateParamEx
+extern void __thiscall ext_006CC310(void* self, int32_t index, float value); // KeyframeTrack::setParameter
+extern float __thiscall ext_006CE020(void* self, uint32_t arg0, uint32_t arg1); // getCachedFloatValue
+extern void __thiscall ext_006CE0C0(void* self, int32_t* outIdx, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, int64_t a6, uint32_t a7, uint32_t a8); // KeyframeTrack::InsertOrUpdateKeyframe
+extern float __thiscall ext_006C9F70(void* self); // getField_0x14
+extern uint32_t __thiscall ext_006CE080(void* self, uint32_t arg1, uint32_t arg2, double arg3); // KeyframeTrack::SetValues0x48
+extern double __thiscall ext_006CB190(void* self, int32_t idx); // KeyframeTrack::ComputeIncomingTangent
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value); // call_thunk_MSVCR80__ftol
+extern double __thiscall ext_006CBF00(void* self, int32_t idx); // KeyframeTrack::ComputeTangent
+extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value); // KeyframeTrack::updateRangeAndNotify
+extern uint32_t __thiscall ext_006CA520(void* self); // KeyframeTrack::resetCountersAndEnable
+extern int64_t* __thiscall ext_006DBDF0(void* self, int64_t* out, int64_t* addend); // KeyframeTrack::AddInt64ToOutParam
+extern int64_t* __thiscall ext_006DBE10(void* self, int64_t* out, int64_t* subtrahend); // KeyframeTrack::subInt64IntoArg_006DBE10
 
 extern double (*mem_009251DC)(double); // MSVCR80!floor
 extern double (*mem_0092520C)(double); // MSVCR80!ceil
@@ -9268,9 +9268,9 @@ double __thiscall ext_006CBF00(void* self, int32_t idx);
 void __fastcall ext_006D03E0(void* self, void* unused, uint32_t mask, int32_t value);
 uint32_t __thiscall ext_006CA520(void* self);
 
-extern double (*mem_0092520C)(double);
-extern double (*mem_009251DC)(double);
-extern float mem_0099385C;
+extern double (*mem_0092520C)(double); // 8.227082943e-307
+extern double (*mem_009251DC)(double); // 8.226186612e-307
+extern float mem_0099385C; // 1e-07f
 
 static inline int32_t float_to_bits(float f) {
     int32_t bits;

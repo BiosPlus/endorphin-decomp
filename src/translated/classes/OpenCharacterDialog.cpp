@@ -7,13 +7,13 @@ namespace lift_0040E820 {
 // @class OpenCharacterDialog
 // @summary Auto-lifted identical-shape clone of 0x0040E7E0 (AddCharacterDialog::vfunc_89).
 // Known callee 0x0040DA90: ListBox::addDefaultItems (Adds two default string items to the ListBox control.)
-extern void ext_0040DAB0(void* self);
+extern void ext_0040DAB0(void* self); // ListBox::addDefaultItems
 // Known callee 0x0040E780: sub_0040E780 (Auto-lifted identical-shape clone of 0x0040DA90 (ListBox::addDefaultItems).)
-extern void ext_0040E780(void* self);
+extern void ext_0040E780(void* self); // ListBox::addDefaultItems
 // Known callee 0x0040E7C0: sub_0040E7C0 (Auto-lifted identical-shape clone of 0x0040DA90 (ListBox::addDefaultItems).)
-extern void ext_0040E7C0(void* self);
+extern void ext_0040E7C0(void* self); // ListBox::addDefaultItems
 // Known callee 0x0040C330: Unknown::UpdateSelectionMarker_0040C330 (Sends message 0x18B to the control handle at +0xA4 and then message 0x186 with wParam 1 (count >= 2) or -1 (otherwise).)
-extern void ext_0040C330(void* self);
+extern void ext_0040C330(void* self); // UpdateSelectionMarker_0040C330
 
 void fn_0040E820(void* self) {
     ext_0040DAB0(self);
@@ -26,11 +26,11 @@ void fn_0040E820(void* self) {
 // [0x0040E0B0] OpenCharacterDialog::vfunc_84 (42 bytes)
 namespace lift_0040E0B0 {
 // Known callee 0x0040AE10: sub_0040AE10 (This-adjustor thunk: adjusts `this` by +0x84 and tail-calls thunk_MFC80_ord_5833.)
-extern void ext_0040AE10(void* self);
+extern void ext_0040AE10(void* self); // thisAdjustor_0x84_thunk_MFC80_ord_5833
 // CharacterDialog::vfunc_84 (returns its result in eax)
-extern uint32_t ext_0040DA50(void* self);
+extern uint32_t ext_0040DA50(void* self); // CharacterDialog::vfunc_84
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
-extern void ext_006A5F50(void* self, const char* arg);
+extern void ext_006A5F50(void* self, const char* arg); // thunk_MFC80_ord_6067
 extern int mem_00924FF0;
 extern int mem_00AC8910;
 

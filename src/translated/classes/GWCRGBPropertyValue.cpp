@@ -5,8 +5,8 @@
 // [0x006B3C40]
 namespace lift_006B3C40 {
 extern uint32_t mem_0092563C;
-extern void ext_006A6172(void);
-extern void ext_006A61C6(void);
+extern void ext_006A6172(void); // thunk_MFC80_ord_2264
+extern void ext_006A61C6(void); // thunk_MFC80_ord_2075
 
 // @name GWCRGBPropertyValue::vfunc_1
 // @class GWCRGBPropertyValue
@@ -59,8 +59,8 @@ namespace lift_006B3AC0 {
 // @field GWCRGBPropertyValue +0x34 uint8_t field_0x34
 // @field GWCRGBPropertyValue +0x40 uint32_t* field_0x40
 
-extern void ext_006A5C5C(uint32_t arg);
-extern uint32_t* ext_006A5C62(uint32_t size);
+extern void ext_006A5C5C(uint32_t arg); // thunk_MFC80_ord_764
+extern uint32_t* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 
 struct GWCRGBPropertyValue_vfunc5_view {
     uint8_t  pad0[0x04];

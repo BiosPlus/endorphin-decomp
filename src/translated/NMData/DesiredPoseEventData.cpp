@@ -1,15 +1,16 @@
 // Translated C++20 unit: src/translated/NMData/DesiredPoseEventData.cpp
 #include "lift_compat.h"
+#include "NMData_DesiredPoseEventData.h"
 #include <cstdint>
 #include <new>
 #include <string>
 
-extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
+extern "C" void* __thiscall ext_006404E0(void* self, void* arg); // createChild_006404E0
 extern "C" void* mem_00A9EE2C;
-extern "C" void ext_004C2070(void* self, void* arg1, uint32_t arg2);
-extern "C" void ext_00661650(void* self, void* arg);
+extern "C" void ext_004C2070(void* self, void* arg1, uint32_t arg2); // NMData::SeverEventData::vfunc_14
+extern "C" void ext_00661650(void* self, void* arg); // call_DispatchSubcallByIndex
 
-extern "C" void ext_00661650(void* self, void* arg);
+extern "C" void ext_00661650(void* self, void* arg); // call_DispatchSubcallByIndex
 // @name NMData::DesiredPoseEventData::vfunc_59
 // @class NMData::DesiredPoseEventData
 // @summary Auto-lifted identical-shape clone of 0x004DDED0 (NMData::AnimationEventData::vfunc_59).
@@ -21,11 +22,11 @@ extern "C" void __thiscall fn_004869A0(void* self, void* a) {
     void** vt = *reinterpret_cast<void***>(self);
     reinterpret_cast<VFn>(vt[22])(self, r);
 }
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_0048DB80(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_0048DB80(void* self, void* owner); // NMData::PoseAnimationEventData::PoseAnimationEventData
 
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_0048DB80(void* self, void* owner);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_0048DB80(void* self, void* owner); // NMData::PoseAnimationEventData::PoseAnimationEventData
 // @class NMData::DesiredPoseEventData
 // @summary Auto-lifted identical-shape clone of 0x0061FF40 (NMData::GraphicData::vfunc_14).
 // @field NMData::DesiredPoseEventData +0x224 uint8_t field_0x154 (address of subobject only; not read or written field_0x224
@@ -48,20 +49,20 @@ namespace lift_0048DE30 {
 // @field NMData::MetaBodyConstraintData +0x180 void* field_0x180
 
 
-extern void __thiscall ext_0048D350(void* self);
-extern void __thiscall ext_0048D390(void* self);
-extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_0048D350(void* self); // Vector::clear
+extern void __thiscall ext_0048D390(void* self); // Container::destroy
+extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 extern void __thiscall fn_0048DE30(void* self) {
-    void* obj = lift_field<void*>(self, 0x234);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_containerPtr);
     if (obj != nullptr) {
         ext_0048D350(obj);
-        void* obj2 = lift_field<void*>(self, 0x234);
+        void* obj2 = lift_field<void*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_containerPtr);
         if (obj2 != nullptr) {
             ext_0048D390(obj2);
             ext_006A5C5C(obj2);
         }
-        lift_field<void*>(self, 0x234) = nullptr;
+        lift_field<void*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_containerPtr) = nullptr;
     }
 }
 } // namespace lift_0048DE30
@@ -69,9 +70,9 @@ extern void __thiscall fn_0048DE30(void* self) {
 // [0x00486A70] NMData::DesiredPoseEventData::vfunc_74 (35 bytes)
 namespace lift_00486A70 {
 // Callee 0x005A3DF0 (thiscall: ecx = object at +0x168; stack args: subobject at +0x19c, then global value).
-extern void ext_005A3DF0(void* self, void* subobject, int value);
+extern void ext_005A3DF0(void* self, void* subobject, int value); // mergeFlaggedEntries_005A3DF0
 // Known callee 0x004C0340: SetGlobalObjectFlag4IfPresent (If the global object pointer mem_00AE29D0 is non-null, set the byte at its +0x04 offset to 1.)
-extern void ext_004C0340(void* self);
+extern void ext_004C0340(void* self); // SetGlobalObjectFlag4IfPresent
 extern int mem_00B40640;
 
 // @name NMData::DesiredPoseEventData::vfunc_74
@@ -90,8 +91,8 @@ void fn_00486A70(void* self) {
 
 // [0x0048DD30] NMData::DesiredPoseEventData::vfunc_17_off_C (99 bytes)
 namespace lift_0048DD30 {
-extern void* ext_006A5C62(size_t size);
-extern void* ext_0048DB80(void* self, void* owner);
+extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern void* ext_0048DB80(void* self, void* owner); // NMData::PoseAnimationEventData::PoseAnimationEventData
 
 // @name NMData::DesiredPoseEventData::vfunc_17_off_C
 // @class NMData::DesiredPoseEventData
@@ -109,15 +110,15 @@ void* fn_0048DD30(void* self) {
 // [0x004C3410] NMData::DesiredPoseEventData::vfunc_15 (156 bytes)
 namespace lift_004C3410 {
 // Known callee 0x004C2230: storePairWithStaticObject (Stores the value into dst[0], then stores the address returned by the one-time static object initializer into dst[1].)
-extern void ext_004C2230(DWORD* dst, DWORD value);
+extern void ext_004C2230(DWORD* dst, DWORD value); // storePairWithStaticObject
 // Known callee 0x004C2250: StorePairWithStaticObject (Writes the value argument to out[0], then writes the address returned by initStaticObjectOnce_004C1D20 to out[1].)
-extern void ext_004C2250(DWORD* out, DWORD value);
+extern void ext_004C2250(DWORD* out, DWORD value); // StorePairWithStaticObject
 // Known callee 0x004C2270: storeValueAndStaticObjectAddr (Ensures the static object is initialized, then writes value into dst[0] and the static object's address into dst[1].)
-extern void ext_004C2270(DWORD* dst, DWORD value);
+extern void ext_004C2270(DWORD* dst, DWORD value); // storeValueAndStaticObjectAddr
 // Known callee 0x00671F30: sub_00671F30 (Zeroes the first dword of the output buffer and stores the global mem_00B599BC into the second dword.)
-extern void ext_00671F30(DWORD* out);
+extern void ext_00671F30(DWORD* out); // initOutputBufferWithGlobal
 // Known callee 0x004C1BD0: storeValueAndStaticPtrPair_004C1BD0 (Stores value into dst+0x00 and the result of ext_004C0E40(0) into dst+0x04.)
-extern void ext_004C1BD0(void* dst, DWORD value);
+extern void ext_004C1BD0(void* dst, DWORD value); // storeValueAndStaticPtrPair_004C1BD0
 
 // @name NMData::DesiredPoseEventData::vfunc_15
 // @class NMData::DesiredPoseEventData
@@ -156,12 +157,12 @@ namespace lift_0048B580 {
 // @summary Collects strings from a tree at field_0x168+0x5A4, passes them to ext_004C28C0, and cleans up.
 // @field NMData::DesiredPoseEventData +0x168 void* field_0x168
 
-extern void ext_0040ECB0(void* self, const void* value);
-extern void ext_004C28C0(void* self, void* vec_wrapper);
-extern void ext_00673C20(void* it);
-extern void ext_006A5C5C(void* ptr);
+extern void ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
+extern void ext_004C28C0(void* self, void* vec_wrapper); // assignStringVectorAndNotify
+extern void ext_00673C20(void* it); // advanceCursorSkipFlagged
+extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00924FF4;
 
 void fn_0048B580(void* self) {
@@ -239,12 +240,12 @@ namespace lift_00487B00 {
 // @field NMData::DesiredPoseEventData +0x224 uint8_t field_0x224
 
 
-extern void __thiscall ext_004C24C0(void* self, void* arg0);
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
-extern void __cdecl ext_004275E0(void* dst, void* obj);
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a1, uint32_t a2);
-extern void __thiscall ext_004E9BD0(void* self, uint32_t arg0);
-extern float __cdecl ext_0067EE80(void* arg0, uint32_t a1, uint32_t a2);
+extern void __thiscall ext_004C24C0(void* self, void* arg0); // NMData::TriggeredEventData::vfunc_21
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a1, uint32_t a2); // findNamedEntryValue_0063F530
+extern void __thiscall ext_004E9BD0(void* self, uint32_t arg0); // NMData::DesiredPoseEventData::checkItemNames_004E9BD0
+extern float __cdecl ext_0067EE80(void* arg0, uint32_t a1, uint32_t a2); // lookupFloatByName_0067EE80
 
 extern uint32_t mem_00A9F9C4;
 extern uint32_t mem_00A9F1A4;
@@ -387,7 +388,7 @@ extern uint32_t mem_00B40640;
 extern const char* mem_00A8F2B8;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 uint32_t* __thiscall ext_00489320(uint32_t* self, uint32_t* out);
 void __cdecl ext_0048A1D0(void* self, uint32_t arg);
@@ -395,7 +396,7 @@ void __thiscall ext_0048A360(void* self, float arg);
 void __thiscall ext_0048A810(void* self);
 
 void __thiscall fn_0048AA10(void* self, int32_t frame) {
-    void* field_234 = lift_field<void*>(self, 0x234);
+    void* field_234 = lift_field<void*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_containerPtr);
     if (!field_234) {
         return;
     }
@@ -409,13 +410,13 @@ void __thiscall fn_0048AA10(void* self, int32_t frame) {
     if (lift_field<float>(self, 0x220) != 0.0f) {
         if (frame == start_frame) {
             ext_0048A1D0(self, mem_00B40640);
-            void* target = lift_field<void*>(self, 0x234);
+            void* target = lift_field<void*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_containerPtr);
             lift_field<float>(target, 0x70) = 0.0f;
         }
     }
 
     if (frame >= start_frame && frame < end_frame) {
-        void* target = lift_field<void*>(self, 0x234);
+        void* target = lift_field<void*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_containerPtr);
         ext_0048A360(target, 0.0f);
     }
 
@@ -424,7 +425,7 @@ void __thiscall fn_0048AA10(void* self, int32_t frame) {
     }
 
     if (lift_field<uint8_t>(self, 0x230) != 0) {
-        void* target = lift_field<void*>(self, 0x234);
+        void* target = lift_field<void*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_containerPtr);
         ext_0048A810(target);
         return;
     }

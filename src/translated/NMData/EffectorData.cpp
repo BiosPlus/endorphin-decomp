@@ -3,8 +3,8 @@
 #include <new>
 #include <string>
 
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_00622750(void* self);
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_00622750(void* self); // InitTaggedZeroFloatTriple
 
 // [0x0060BEA0] NMData::EffectorData::vfunc_18 (86 bytes)
 // @name NMData::EffectorData::vfunc_18
@@ -24,10 +24,10 @@ void* fn_0060BEA0() {
 namespace lift_0060BE10 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Called cdecl with a 0x10-byte size; returns the allocated block in eax (0 on failure).
-extern void* ext_006A5C62(std::size_t size);
+extern void* ext_006A5C62(std::size_t size); // thunk_MFC80_ord_762
 // Known callee 0x00622750: InitTaggedZeroFloatTriple
 // Stores the tag mem_0097707C at +0x00, zeroes floats at +0x04/+0x08/+0x0C, returns self.
-extern void* ext_00622750(void* self);
+extern void* ext_00622750(void* self); // InitTaggedZeroFloatTriple
 // .rdata float constants read by this function.
 extern const float mem_00956EE0; // 20.0f
 extern const float mem_00993858; // 3.0f
@@ -64,9 +64,9 @@ void* fn_0060BE10(void* self) {
 // [0x0060BDF0] NMData::EffectorData::vfunc_19 (24 bytes)
 namespace lift_0060BDF0 {
 // Base-class vfunc_19 (0x0060BB50), called with the same this pointer.
-extern void ext_0060BB50();
+extern void ext_0060BB50(); // NMData::EffectorBaseData::vfunc_19
 // Known callee 0x0060BCD0: descriptiveName (unknown class; initializes a 0x11-byte record) (Sets floats at +0x0 (1.0), +0x4 (1.0), +0x8 (mem_009518E0 = 10.0), +0xC (0.0) and byte at +0x10 (1); thiscall, this in ecx.)
-extern void ext_0060BCD0();
+extern void ext_0060BCD0(); // descriptiveName (unknown class; initializes a 0x11-byte record)
 
 // @name NMData::EffectorData::vfunc_19
 // @class NMData::EffectorData
@@ -113,8 +113,8 @@ namespace lift_0060C5A0 {
 // @field NMData::EffectorData +0x58 uint8_t field_0x58
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_0060C570(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* __thiscall ext_0060C570(void* self); // constructWithRecord
 extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
 
 void* __thiscall fn_0060C5A0(void* self) {
@@ -143,12 +143,12 @@ void* __thiscall fn_0060C5A0(void* self) {
 // [0x0060CDE0] NMData::EffectorData::vfunc_15 (156 bytes)
 namespace lift_0060CDE0 {
 // sub_005A0FF0: thiscall(arg1 in ecx) with one stack arg (pointer to this->field_0x20); returns object pointer.
-extern void* ext_005A0FF0(void* self, void* arg);
+extern void* ext_005A0FF0(void* self, void* arg); // lookupOrResolveMapEntry
 // Known callee 0x00602F70: Unknown::ctor_00602F70 (Runs the base ctor (sub_00602EC0), sets vtable to 0x0096F8A4, zeroes floats at +0x2c/+0x30 and int at +0x34, initializes sub-records at +0x38 and +0x4c via sub_0060BCD0; returns this.)
-extern void* ext_00602F70(void* self);
+extern void* ext_00602F70(void* self); // NMData::EffectorData::ctor_00602F70
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // cdecl, one stack arg (allocation size 0x60), returns allocated pointer in eax.
-extern void* ext_006A5C62(uint32_t size);
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 
 // @name NMData::EffectorData::vfunc_15
 // @class NMData::EffectorData
@@ -181,17 +181,17 @@ void* fn_0060CDE0(void* self, void* arg1, uint32_t arg2, void* arg3) {
 // [0x0060C640] NMData::EffectorData::vfunc_13 (475 bytes)
 namespace lift_0060C640 {
 // Known callee 0x0060BA80: NMData::EffectorBaseData::vfunc_13 (thiscall, one stack arg)
-extern void __thiscall ext_0060BA80(void* self, void* arg1);
+extern void __thiscall ext_0060BA80(void* self, void* arg1); // NMData::EffectorBaseData::vfunc_13
 // Known callee 0x0063EFE0: sub_0063EFE0 (thiscall; searches item vector at +0x3c by name, returns item or sentinel)
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x0063F530: sub_0063F530 (thiscall; 3 stack args: name, a, b; returns a found value or sentinel)
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a, uint32_t b);
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
 // Known callee 0x0053F5F0: parseIntFromStringProp (cdecl; stores an int at *out; second arg is a pointer to the item slot)
-extern void ext_0053F5F0(void* out, const uint32_t* slot);
+extern void ext_0053F5F0(void* out, const uint32_t* slot); // parseIntFromStringProp
 // Known callee 0x0046C0A0: parseFloatFromString (cdecl; stores a float at *out; second arg is a pointer to the item slot)
-extern void ext_0046C0A0(float* out, const uint32_t* slot);
+extern void ext_0046C0A0(float* out, const uint32_t* slot); // parseFloatFromString
 // Known callee 0x00427640: checkStringEqualsConst (cdecl; stores a bool at *out; second arg is a pointer to the item slot)
-extern void ext_00427640(uint8_t* out, const uint32_t* slot);
+extern void ext_00427640(uint8_t* out, const uint32_t* slot); // checkStringEqualsConst
 
 // .data pointer-valued globals (C-string addresses used as lookup keys).
 extern const uint32_t mem_00A9F5CC;
@@ -295,14 +295,14 @@ extern uint32_t mem_00A9EE38;
 extern uint32_t mem_00A9EF60;
 extern uint32_t mem_00A9ED5C;
 
-extern void* __thiscall ext_006404E0(void* self, uint32_t a);
-extern void __thiscall ext_0060BAD0(void* self, void* node);
-extern void* __thiscall ext_00640110(void* self, uint32_t a);
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern void __cdecl ext_00640AA0(void* a, uint32_t b);
-extern void __cdecl ext_00640A80(void* a, uint8_t flag);
-extern void* __thiscall ext_00640390(void* self, uint32_t a, uint32_t b);
-extern void __cdecl ext_00640BC0(void* a, float val);
+extern void* __thiscall ext_006404E0(void* self, uint32_t a); // createChild_006404E0
+extern void __thiscall ext_0060BAD0(void* self, void* node); // NMData::EffectorBaseData::vfunc_14
+extern void* __thiscall ext_00640110(void* self, uint32_t a); // findOrCreateChild_00640110
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void __cdecl ext_00640AA0(void* a, uint32_t b); // ResetChildFromFormattedId
+extern void __cdecl ext_00640A80(void* a, uint8_t flag); // ResetChildNameFromBool
+extern void* __thiscall ext_00640390(void* self, uint32_t a, uint32_t b); // lookupOrCreateNamedEntry_00640390
+extern void __cdecl ext_00640BC0(void* a, float val); // setFloatValue
 
 // @name NMData::EffectorData::vfunc_14
 // @class NMData::EffectorData

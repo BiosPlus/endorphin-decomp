@@ -4,7 +4,7 @@
 
 // [0x005FF200] Sensors::SensorTreeCentreOfMassVelocity::vfunc_14 (51 bytes)
 namespace lift_005FF200 {
-extern void ext_00629B10();
+extern void ext_00629B10(); // computeWeightedNormal
 
 // @name Sensors::SensorTreeCentreOfMassVelocity::vfunc_14
 // @class Sensors::SensorTreeCentreOfMassVelocity

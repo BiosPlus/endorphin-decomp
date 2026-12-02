@@ -3,13 +3,13 @@
 
 // [0x00539DF0]
 namespace lift_00539DF0 {
-extern void* ext_00539740(const float* begin, const float* end, float* dst);
+extern void* ext_00539740(const float* begin, const float* end, float* dst); // copyFloat3Range_00539740
 
 extern float* mem_00AEFEC0;
 extern float* mem_00AEFEC4;
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 extern void* mem_00925498;
-extern void* mem_0092540C;
+extern void* mem_0092540C; // "\"tb"
 extern void* mem_00925490;
 extern void* mem_00925488;
 

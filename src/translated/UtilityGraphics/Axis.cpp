@@ -4,17 +4,17 @@
 // [0x00538570]
 namespace lift_00538570 {
 extern void (__stdcall *mem_00925490)(uint32_t mode);
-extern void (__stdcall *mem_009254A4)(float red, float green, float blue);
-extern void (__stdcall *mem_0092548C)(float x, float y, float z);
+extern void (__stdcall *mem_009254A4)(float red, float green, float blue); // 9.04231e-39f
+extern void (__stdcall *mem_0092548C)(float x, float y, float z); // 9.042192e-39f
 extern void (__stdcall *mem_00925488)();
-extern void (__stdcall *mem_00925414)();
-extern void (__stdcall *mem_009253D0)(float x, float y, float z);
-extern void (__stdcall *mem_009254A0)(float x, float y);
+extern void (__stdcall *mem_00925414)(); // ":tb"
+extern void (__stdcall *mem_009253D0)(float x, float y, float z); // 9.04122e-39f
+extern void (__stdcall *mem_009254A0)(float x, float y); // 9.042288e-39f
 extern void (__stdcall *mem_00925404)();
 extern const char* mem_00A9F420;
 extern const char* mem_00A9F428;
 extern const char* mem_00A9F430;
-extern void __cdecl ext_0054C800(const char* fmt, ...);
+extern void __cdecl ext_0054C800(const char* fmt, ...); // glPrintFormatted
 
 // @name UtilityGraphics::Axis::vfunc_22
 // @class UtilityGraphics::Axis

@@ -6,7 +6,7 @@
 #include <stdexcept>
 
 // Known callee 0x006036A0: VirtualSlot20Thunk (Virtual dispatch thunk: loads the object's vtable and tail-calls slot 20 (offset +0x50) with the same this pointer; the callee's result is passed through.)
-extern "C" void ext_006036A0(void* self, uint32_t value);
+extern "C" void ext_006036A0(void* self, uint32_t value); // VirtualSlot20Thunk
 
 // @name WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41
 // @class ExprParser::WriteMethodType<EffectorBase, NM::Vector4 const &, &[thunk]: __thiscall EffectorBase::`vcall'{80, {flat}}>
@@ -19,78 +19,78 @@ void fn_00604C40(void* self, void* arg) {
     uint32_t value = reinterpret_cast<uint32_t (*)(void*, void*)>(vtbl[0x18 / 4])(sub, arg);
     ext_006036A0(target, value);
 }
-extern "C" void ext_0064DDE0(void* self, uint32_t value);
-extern "C" void ext_00594080(void* self, float value);
-extern "C" void ext_00486C10(void* self, float value);
-extern "C" void ext_0048ABD0(void* self, float value);
-extern "C" void ext_004FDC80(void* self, float value);
-extern "C" void ext_005C3030(void* self, uint32_t value);
-extern "C" void ext_005C3090(void* self, uint32_t value);
-extern "C" void ext_005F4480(void* self, float value);
-extern "C" void ext_005F4570(void* self, float value);
-extern "C" void ext_005F4660(void* self, float value);
-extern "C" void ext_005F4750(void* self, float value);
-extern "C" void ext_006032B0(void* self, float value);
-extern "C" void ext_006036C0(void* self, float value);
-extern "C" void ext_00629EB0(void* self, float value);
-extern "C" void ext_00629F10(void* self, float value);
-extern "C" void ext_0062B0A0(void* self, float value);
-extern "C" void ext_00649010(void* self, float value);
-extern "C" void ext_00649050(void* self, float value);
-extern "C" void ext_00648E40(void* self, float value);
-extern "C" void ext_00648E50(void* self, float value);
-extern "C" void ext_00648E60(void* self, float value);
-extern "C" void ext_00648E70(void* self, float value);
-extern "C" void ext_00648E80(void* self, float value);
-extern "C" void ext_00648E90(void* self, float value);
-extern "C" void ext_00648E00(void* self, float value);
-extern "C" void ext_00648E10(void* self, float value);
-extern "C" void ext_00648E20(void* self, float value);
-extern "C" void ext_0064C950(void* self, float value);
-extern "C" void ext_0064CB00(void* self, float value);
-extern "C" void ext_0064DEE0(void* self, uint32_t value);
-extern "C" void ext_0064DE80(void* self, float value);
-extern "C" void ext_0064DEA0(void* self, float value);
-extern "C" void ext_0064DEC0(void* self, float value);
-extern "C" void ext_0064DF20(void* self, uint32_t value);
-extern "C" void ext_0064DC20(void* self, float value);
-extern "C" void ext_0064DC40(void* self, float value);
-extern "C" void ext_0064DC60(void* self, float value);
-extern "C" void ext_0064DC80(void* self, float value);
-extern "C" void ext_0064DCA0(void* self, float value);
-extern "C" void ext_0064DCC0(void* self, float value);
-extern "C" void ext_0064DCE0(void* self, float value);
-extern "C" void ext_0064DD00(void* self, float value);
-extern "C" void ext_0064DD20(void* self, float value);
-extern "C" void ext_0064DD40(void* self, float value);
-extern "C" void ext_0064DD60(void* self, float value);
-extern "C" void ext_0064DD80(void* self, float value);
-extern "C" void ext_0064DDA0(void* self, float value);
-extern "C" void ext_0064DDC0(void* self, float value);
-extern "C" void ext_0064F900(void* self, uint32_t value);
-extern "C" void ext_0064F910(void* self, float value);
-extern "C" void ext_0064F930(void* self, float value);
-extern "C" void ext_0064F8F0(void* self, float value);
-extern "C" void ext_0064F940(void* self, float value);
-extern "C" void ext_005C3640(void* self, float value);
-extern "C" void ext_0067C3D0(void* self, float value);
-extern "C" void ext_0067C450(void* self, float value);
-extern "C" void ext_0067C4D0(void* self, float value);
-extern "C" void ext_0067BA60(void* self, uint32_t value);
-extern "C" void ext_0067BB00(void* self, uint32_t value);
-extern "C" void ext_0067C060(void* self, uint32_t value);
+extern "C" void ext_0064DDE0(void* self, uint32_t value); // ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDriveAngularVel(class NM::Vector3 const &), 0}>::call_copyVec3To190
+extern "C" void ext_00594080(void* self, float value); // ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setGravity(float), 0}>::call_forwardSetField8Float
+extern "C" void ext_00486C10(void* self, float value); // setField_0x220
+extern "C" void ext_0048ABD0(void* self, float value); // ExprParser::WriteMethodType<NMData::DesiredPoseEventData, float, {public: void __thiscall NMData::DesiredPoseEventData::fireWithStrength(float), 0}>::forwardClampToSubobject_0048ABD0
+extern "C" void ext_004FDC80(void* self, float value); // ForwardFloatToSubobjectSlot1
+extern "C" void ext_005C3030(void* self, uint32_t value); // ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addForce(class NM::Vector3 const &), 0}>::forwardToChildWithOffset30
+extern "C" void ext_005C3090(void* self, uint32_t value); // CObjectHolder::ForwardToSubobject
+extern "C" void ext_005F4480(void* self, float value); // ObjectList::applyFloatToFiltered
+extern "C" void ext_005F4570(void* self, float value); // ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradientCaps(float)>::forEachMatchInRange
+extern "C" void ext_005F4660(void* self, float value); // ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradients(float)>::forEachMatchInRange_005F4660
+extern "C" void ext_005F4750(void* self, float value); // ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setAll(float)>::forEachMatchInRange
+extern "C" void ext_006032B0(void* self, float value); // ExprParser::WriteMethodType<Effector, float, &public: void __thiscall Effector::setDesiredVelocity(float)>::scaledDeltaFromVirtualSample_006032B0
+extern "C" void ext_006036C0(void* self, float value); // VTable::VirtualSlot25Thunk
+extern "C" void ext_00629EB0(void* self, float value); // storeOffsetFromGlobalF8
+extern "C" void ext_00629F10(void* self, float value); // StoreDeltaToField38
+extern "C" void ext_0062B0A0(void* self, float value); // updateRollingSum
+extern "C" void ext_00649010(void* self, float value); // ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setPositionStrength(float), 0}>::forwardFloatToVfunc3Loop
+extern "C" void ext_00649050(void* self, float value); // setAll3Components
+extern "C" void ext_00648E40(void* self, float value); // setField_0x78
+extern "C" void ext_00648E50(void* self, float value); // setField_0x7C
+extern "C" void ext_00648E60(void* self, float value); // setField_0x80
+extern "C" void ext_00648E70(void* self, float value); // setField_0x84
+extern "C" void ext_00648E80(void* self, float value); // setField_0x88
+extern "C" void ext_00648E90(void* self, float value); // setField_0x8C
+extern "C" void ext_00648E00(void* self, float value); // setField_0x6C
+extern "C" void ext_00648E10(void* self, float value); // setField_0x70
+extern "C" void ext_00648E20(void* self, float value); // setField_0x74
+extern "C" void ext_0064C950(void* self, float value); // ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundAxis(float), 0}>::forwardFloatToSubobject_0064C950
+extern "C" void ext_0064CB00(void* self, float value); // ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundLocalAxis(float), 0}>::forwardFloatToSubobject
+extern "C" void ext_0064DEE0(void* self, uint32_t value); // ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwingAngles(class NM::Vector3 const &), 0}>::AccumulateAndDispatchField64
+extern "C" void ext_0064DE80(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredTwist(float), 0}>::call_setFloatAtIndexAndRebuildQuat
+extern "C" void ext_0064DEA0(void* self, float value); // call_setFloatAtIndexAndRebuildQuat
+extern "C" void ext_0064DEC0(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredSwing2(float), 0}>::call_setFloatAtIndexAndRebuildQuat
+extern "C" void ext_0064DF20(void* self, uint32_t value); // ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwing(class NM::Vector3 const &), 0}>::AccumulateAndDispatchField64
+extern "C" void ext_0064DC20(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitRadius(float), 0}>::call_setField58
+extern "C" void ext_0064DC40(void* self, float value); // forwardFloatWithField64_A
+extern "C" void ext_0064DC60(void* self, float value); // forwardFloatWithField64_B
+extern "C" void ext_0064DC80(void* self, float value); // ForwardScaledFieldToCallee
+extern "C" void ext_0064DCA0(void* self, float value); // call_setField58
+extern "C" void ext_0064DCC0(void* self, float value); // forwardFloatToHandle64
+extern "C" void ext_0064DCE0(void* self, float value); // forwardFloatToHandle64B
+extern "C" void ext_0064DD00(void* self, float value); // forwardFloatToHandle64C
+extern "C" void ext_0064DD20(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialStiffness(float), 0}>::call_setField58
+extern "C" void ext_0064DD40(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitTwistStiffness(float), 0}>::call_setField58
+extern "C" void ext_0064DD60(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingStiffness(float), 0}>::call_setField58
+extern "C" void ext_0064DD80(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialDamping(float), 0}>::call_setField58
+extern "C" void ext_0064DDA0(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitTwistDamping(float), 0}>::call_setField58
+extern "C" void ext_0064DDC0(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingDamping(float), 0}>::call_setField58
+extern "C" void ext_0064F900(void* self, uint32_t value); // VirtualSlot21Thunk
+extern "C" void ext_0064F910(void* self, float value); // VirtualSlot29Thunk
+extern "C" void ext_0064F930(void* self, float value); // VTable::VirtualSlot26Thunk
+extern "C" void ext_0064F8F0(void* self, float value); // VirtualSlot24Thunk
+extern "C" void ext_0064F940(void* self, float value); // VTable::VirtualSlot30Thunk
+extern "C" void ext_005C3640(void* self, float value); // VirtualSlot27Thunk
+extern "C" void ext_0067C3D0(void* self, float value); // Vec3::rotateX
+extern "C" void ext_0067C450(void* self, float value); // Vec3::rotateY
+extern "C" void ext_0067C4D0(void* self, float value); // Vec2::rotate
+extern "C" void ext_0067BA60(void* self, uint32_t value); // Vector3::buildBasisFromPair
+extern "C" void ext_0067BB00(void* self, uint32_t value); // Vec3::buildBasisFromCross
+extern "C" void ext_0067C060(void* self, uint32_t value); // Vector3::setOrthogonal
 // Known callee 0x006036B0: VirtualSlot28Thunk (loads the object's vtable and tail-calls slot 28 (offset +0x70) with the same this pointer; the callee's result is passed through in eax).
 // Called as thiscall: ecx = this, one float stack argument; result returned in eax.
-extern "C" uint32_t ext_006036B0(void* self, float value);
+extern "C" uint32_t ext_006036B0(void* self, float value); // VirtualSlot28Thunk
 
 // Called as thiscall: ecx = this, one float stack argument; result returned in eax.
-extern "C" uint32_t ext_006036B0(void* self, float value);
-extern "C" void __thiscall ext_00648E30(void* self, bool value);
-extern "C" void __thiscall ext_00649080(void* self, bool value);
-extern "C" uint32_t ext_005A45A0(void* self, void* arg);
-extern "C" void __thiscall ext_0062A580(void* self, bool value);
-extern "C" void ext_00603680(void* self, uint32_t value);
-extern "C" void __thiscall ext_00648EA0(void* self, bool value);
+extern "C" uint32_t ext_006036B0(void* self, float value); // VirtualSlot28Thunk
+extern "C" void __thiscall ext_00648E30(void* self, bool value); // setByteField98
+extern "C" void __thiscall ext_00649080(void* self, bool value); // syncVec3AndNotify
+extern "C" uint32_t ext_005A45A0(void* self, void* arg); // ExprParser::WriteMethodType<NMData::CharacterData, ValuePtr const &, {public: void __thiscall NMData::CharacterData::setPoseFromFSM(class ValuePtr const &), 0}>::loadFromPairOwner_005A45A0
+extern "C" void __thiscall ext_0062A580(void* self, bool value); // VirtualDispatchThunk_Slot17
+extern "C" void ext_00603680(void* self, uint32_t value); // VirtualSlot19Thunk
+extern "C" void __thiscall ext_00648EA0(void* self, bool value); // dispatchVirtualByFlag
 
 // @class ExprParser::WriteMethodType<NMData::DesiredPoseEventData, float, {public: void __thiscall NMData::DesiredPoseEventData::setEntryBlendPeriodFromFSM(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00594520 (ExprParser::WriteMethodType<World, float, setFriction>::vfunc_41).
@@ -1084,7 +1084,7 @@ void __thiscall fn_00649D80(void* self, void* out, void* dst, void* src) {
 // @field ExprParser::WriteMethodType +0x4 void* expr
 
 
-extern "C" void ext_006036A0(void* self, uint32_t value);
+extern "C" void ext_006036A0(void* self, uint32_t value); // VirtualSlot20Thunk
 
 struct ExprVT{ void* pad[6]; void* (__thiscall *eval)(void*, void*); void* pad2[9]; void** (__thiscall *get)(void*, void*, void*); };
 struct ExprNode { ExprVT* vt; };
@@ -1121,7 +1121,7 @@ struct FloatEvaluator {
     virtual float evaluate(void* value) = 0;
 };
 
-extern "C" void ext_0064F900(void* self, uint32_t value);
+extern "C" void ext_0064F900(void* self, uint32_t value); // VirtualSlot21Thunk
 
 void __fastcall fn_005F3680(void* self, void* edx, void** target, uint8_t* value) {
     (void)self; (void)edx;
@@ -1135,7 +1135,7 @@ void __fastcall fn_005F3680(void* self, void* edx, void** target, uint8_t* value
 
 // [0x00604930] ExprParser::WriteMethodType<EffectorBase, bool, &[thunk]: __thiscall EffectorBase::`vcall'{68, {flat}}>::vfunc_41 (34 bytes)
 namespace lift_00604930 {
-extern void __thiscall ext_0062A580(void* self, bool value);
+extern void __thiscall ext_0062A580(void* self, bool value); // VirtualDispatchThunk_Slot17
 
 // @name ExprParser::WriteMethodType<EffectorBase, bool, &[thunk]: __thiscall EffectorBase::`vcall'{68, {flat}}>::vfunc_41
 // @class ExprParser::WriteMethodType<EffectorBase, bool, &[thunk]: __thiscall EffectorBase::`vcall'{68, {flat}}>
@@ -1156,13 +1156,13 @@ void __thiscall fn_00604930(void* self, void* dst, void* src) {
 
 // [0x00604BD0] ExprParser::WriteMethodType<EffectorBase, NM::Vector4 const &, &[thunk]: __thiscall EffectorBase::`vcall'{76, {flat}}>::vfunc_48 (110 bytes)
 namespace lift_00604BD0 {
-extern void ext_00603680(void* self, uint32_t value);
+extern void ext_00603680(void* self, uint32_t value); // VirtualSlot19Thunk
 
 // @name ExprParser::WriteMethodType<EffectorBase, NM::Vector4 const &, &[thunk]: __thiscall EffectorBase::`vcall'{76, {flat}}>::vfunc_48
 // @class ExprParser::WriteMethodType<EffectorBase, NM::Vector4 const &, &[thunk]: __thiscall EffectorBase::`vcall'{76, {flat}}>
 // @summary Auto-lifted identical-shape clone of 0x00604C70 (ExprParser::WriteMethodType<EffectorBase, NM::Vector4 const &>::vfunc_48).
 // @field ExprParser::WriteMethodType<EffectorBase, NM::Vector4 const &, &[thunk]: __thiscall EffectorBase::`vcall'{76, {flat}}> +0x4 void* expr
-extern void ext_006036A0(void* self, uint32_t value);
+extern void ext_006036A0(void* self, uint32_t value); // VirtualSlot20Thunk
 
 struct ExprVT{ void* pad[6]; void* (__thiscall *eval)(void*, void*); void* pad2[9]; void** (__thiscall *get)(void*, void*, void*); };
 struct ExprNode { ExprVT* vt; };
@@ -1191,8 +1191,8 @@ Pair* __stdcall fn_00604BD0(Pair* out, void** target, ParserSelf* self)
 
 // [0x0064F840] ExprParser::WriteMethodType<SkeletalJoint, NM::Vector4 const &, {public: void __thiscall SkeletalJoint::setDriveQuaternion(class NM::Vector4 const &), 0}>::vfunc_41 (34 bytes)
 namespace lift_0064F840 {
-extern void ext_00402040(void* self, uint32_t value);
-extern void ext_00402040(void* self, DWORD arg);
+extern void ext_00402040(void* self, uint32_t value); // AVIIO::vfunc_1
+extern void ext_00402040(void* self, DWORD arg); // AVIIO::vfunc_1
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, NM::Vector4 const &, {public: void __thiscall SkeletalJoint::setDriveQuaternion(class NM::Vector4 const &), 0}>::vfunc_41
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector4 const &, {public: void __thiscall SkeletalJoint::setDriveQuaternion(class NM::Vector4 const &), 0}>
@@ -1211,14 +1211,14 @@ void __thiscall fn_0064F840(void* self, void* targetPtr, void* valuePtr) {
 
 // [0x0064F870] ExprParser::WriteMethodType<SkeletalJoint, NM::Vector4 const &, {public: void __thiscall SkeletalJoint::setDriveQuaternion(class NM::Vector4 const &), 0}>::vfunc_48 (110 bytes)
 namespace lift_0064F870 {
-extern void ext_00402040(void* self, uint32_t value);
-extern void ext_00402040(void* self, DWORD arg);
+extern void ext_00402040(void* self, uint32_t value); // AVIIO::vfunc_1
+extern void ext_00402040(void* self, DWORD arg); // AVIIO::vfunc_1
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, NM::Vector4 const &, {public: void __thiscall SkeletalJoint::setDriveQuaternion(class NM::Vector4 const &), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector4 const &, {public: void __thiscall SkeletalJoint::setDriveQuaternion(class NM::Vector4 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00604C70 (ExprParser::WriteMethodType<EffectorBase, NM::Vector4 const &>::vfunc_48).
 // @field ExprParser::WriteMethodType<SkeletalJoint, NM::Vector4 const &, {public: void __thiscall SkeletalJoint::setDriveQuaternion(class NM::Vector4 const &), 0}> +0x4 void* expr
-extern void ext_006036A0(void* self, uint32_t value);
+extern void ext_006036A0(void* self, uint32_t value); // VirtualSlot20Thunk
 
 struct ExprVT{ void* pad[6]; void* (__thiscall *eval)(void*, void*); void* pad2[9]; void** (__thiscall *get)(void*, void*, void*); };
 struct ExprNode { ExprVT* vt; };
@@ -1247,7 +1247,7 @@ Pair* __stdcall fn_0064F870(Pair* out, void** target, ParserSelf* self)
 
 // [0x006513E0] ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {[thunk]: __thiscall SkeletalJoint::`vcall'{132, {flat}}, 0}>::vfunc_41 (34 bytes)
 namespace lift_006513E0 {
-extern void ext_0064F920(void* self, uint32_t value);
+extern void ext_0064F920(void* self, uint32_t value); // vcallSlot_0x84
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {[thunk]: __thiscall SkeletalJoint::`vcall'{132, {flat}}, 0}>::vfunc_41
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {[thunk]: __thiscall SkeletalJoint::`vcall'{132, {flat}}, 0}>
@@ -1266,7 +1266,7 @@ void __thiscall fn_006513E0(void* self, void* targetPtr, void* valuePtr) {
 
 // [0x0068BC60] ExprParser::WriteMethodType<Randomizer, int, {public: void __thiscall Randomizer::setSeed(int), 0}>::vfunc_41 (34 bytes)
 namespace lift_0068BC60 {
-extern void ext_006B0C30(void* self, uint32_t value);
+extern void ext_006B0C30(void* self, uint32_t value); // setFieldAt0x8
 
 // @name ExprParser::WriteMethodType<Randomizer, int, {public: void __thiscall Randomizer::setSeed(int), 0}>::vfunc_41
 // @class ExprParser::WriteMethodType<Randomizer, int, {public: void __thiscall Randomizer::setSeed(int), 0}>
@@ -1347,7 +1347,7 @@ void fn_0063CB90(void* out, void* const* selfRef, void* ctx) {
 // [0x00650DB0] ExprParser::WriteMethodType<SkeletalJoint, int, {[thunk]: __thiscall SkeletalJoint::`vcall'{84, {flat}}, 0}>::vfunc_48 (110 bytes)
 namespace lift_00650DB0 {
 // Known callee 0x0064F900: VirtualSlot21Thunk (virtual dispatch thunk; tail-calls slot 21 with the same this pointer).
-extern void* ext_0064F900(void* self, int32_t arg);
+extern void* ext_0064F900(void* self, int32_t arg); // VirtualSlot21Thunk
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, int, ...>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, int, {[thunk]: __thiscall SkeletalJoint::`vcall'{84, {flat}}, 0}>
@@ -1394,7 +1394,7 @@ void fn_00650DB0(void* /*unused*/, Pair* io, Holder* holder) {
 
 // [0x0064F7C0] ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, setDriveAngularVel>::vfunc_48 (110 bytes)
 namespace lift_0064F7C0 {
-extern void __fastcall ext_0064DDE0(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0064DDE0(void* self, int edx_unused, uint32_t arg); // ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDriveAngularVel(class NM::Vector3 const &), 0}>::call_copyVec3To190
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDriveAngularVel(class NM::Vector3 const &), 0}>
@@ -1448,13 +1448,13 @@ extern void __stdcall fn_0064F7C0(uint32_t* out, void* b, void* c) {
 
 // [0x005A2C40] ExprParser::WriteMethodType<NMData::CharacterData, int, {public: void __thiscall NMData::CharacterData::setPhysicsLevelFromFSM(int), 0}>::vfunc_48 (110 bytes)
 namespace lift_005A2C40 {
-extern void ext_005A1A30(void* self, uint32_t value);
+extern void ext_005A1A30(void* self, uint32_t value); // ExprParser::WriteMethodType<NMData::CharacterData, int, {public: void __thiscall NMData::CharacterData::setPhysicsLevelFromFSM(int), 0}>::dispatchRange_005A1A30
 
 // @name ExprParser::WriteMethodType<NMData::CharacterData, int, {public: void __thiscall NMData::CharacterData::setPhysicsLevelFromFSM(int), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<NMData::CharacterData, int, {public: void __thiscall NMData::CharacterData::setPhysicsLevelFromFSM(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00650DB0 (ExprParser::WriteMethodType<SkeletalJoint, int, ...>::vfunc_48).
 // Known callee 0x0064F900: VirtualSlot21Thunk (virtual dispatch thunk; tail-calls slot 21 with the same this pointer).
-extern void* ext_005A1A30(void* self, int32_t arg);
+extern void* ext_005A1A30(void* self, int32_t arg); // ExprParser::WriteMethodType<NMData::CharacterData, int, {public: void __thiscall NMData::CharacterData::setPhysicsLevelFromFSM(int), 0}>::dispatchRange_005A1A30
 
 // @field ExprParser::WriteMethodType +0x04 void* subObject (holder sub-object pointer; its vtable is used for slots +0x08 and +0x70)
 
@@ -1498,12 +1498,12 @@ void fn_005A2C40(void* /*unused*/, Pair* io, Holder* holder) {
 
 // [0x005B7420] ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::applyImpulseViaVelocity(class NM::Vector3 const &), 0}>::vfunc_48 (110 bytes)
 namespace lift_005B7420 {
-extern void ext_005B6780(void* self, uint32_t value);
+extern void ext_005B6780(void* self, uint32_t value); // forwardToChildAt154
 
 // @name ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::applyImpulseViaVelocity(class NM::Vector3 const &), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::applyImpulseViaVelocity(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_005B6780(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_005B6780(void* self, int edx_unused, uint32_t arg); // forwardToChildAt154
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -1554,12 +1554,12 @@ extern void __stdcall fn_005B7420(uint32_t* out, void* b, void* c) {
 
 // [0x005B7B50] ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addForce(class NM::Vector3 const &), 0}>::vfunc_48 (110 bytes)
 namespace lift_005B7B50 {
-extern void ext_005B7240(void* self, uint32_t value);
+extern void ext_005B7240(void* self, uint32_t value); // forwardToChildAt154
 
 // @name ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addForce(class NM::Vector3 const &), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addForce(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_005B7240(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_005B7240(void* self, int edx_unused, uint32_t arg); // forwardToChildAt154
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -1610,12 +1610,12 @@ extern void __stdcall fn_005B7B50(uint32_t* out, void* b, void* c) {
 
 // [0x005B7C70] ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addTorque(class NM::Vector3 const &), 0}>::vfunc_48 (110 bytes)
 namespace lift_005B7C70 {
-extern void ext_005B72C0(void* self, uint32_t value);
+extern void ext_005B72C0(void* self, uint32_t value); // forwardToChildAt154
 
 // @name ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addTorque(class NM::Vector3 const &), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addTorque(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_005B72C0(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_005B72C0(void* self, int edx_unused, uint32_t arg); // forwardToChildAt154
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -1666,12 +1666,12 @@ extern void __stdcall fn_005B7C70(uint32_t* out, void* b, void* c) {
 
 // [0x005B7D90] ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addImpulse(class NM::Vector3 const &), 0}>::vfunc_48 (110 bytes)
 namespace lift_005B7D90 {
-extern void ext_005B7280(void* self, uint32_t value);
+extern void ext_005B7280(void* self, uint32_t value); // forwardToChildAt154
 
 // @name ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addImpulse(class NM::Vector3 const &), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addImpulse(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_005B7280(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_005B7280(void* self, int edx_unused, uint32_t arg); // forwardToChildAt154
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -1722,12 +1722,12 @@ extern void __stdcall fn_005B7D90(uint32_t* out, void* b, void* c) {
 
 // [0x005C3410] ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addForce(class NM::Vector3 const &), 0}>::vfunc_48 (110 bytes)
 namespace lift_005C3410 {
-extern void ext_005C3030(void* self, uint32_t value);
+extern void ext_005C3030(void* self, uint32_t value); // ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addForce(class NM::Vector3 const &), 0}>::forwardToChildWithOffset30
 
 // @name ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addForce(class NM::Vector3 const &), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addForce(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_005C3030(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_005C3030(void* self, int edx_unused, uint32_t arg); // ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addForce(class NM::Vector3 const &), 0}>::forwardToChildWithOffset30
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -1778,12 +1778,12 @@ extern void __stdcall fn_005C3410(uint32_t* out, void* b, void* c) {
 
 // [0x005C34B0] ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addTorque(class NM::Vector3 const &), 0}>::vfunc_48 (110 bytes)
 namespace lift_005C34B0 {
-extern void ext_005C30F0(void* self, uint32_t value);
+extern void ext_005C30F0(void* self, uint32_t value); // forwardToChildAt154
 
 // @name ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addTorque(class NM::Vector3 const &), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addTorque(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_005C30F0(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_005C30F0(void* self, int edx_unused, uint32_t arg); // forwardToChildAt154
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -1834,12 +1834,12 @@ extern void __stdcall fn_005C34B0(uint32_t* out, void* b, void* c) {
 
 // [0x005C3550] ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addImpulse(class NM::Vector3 const &), 0}>::vfunc_48 (110 bytes)
 namespace lift_005C3550 {
-extern void ext_005C3090(void* self, uint32_t value);
+extern void ext_005C3090(void* self, uint32_t value); // CObjectHolder::ForwardToSubobject
 
 // @name ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addImpulse(class NM::Vector3 const &), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addImpulse(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_005C3090(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_005C3090(void* self, int edx_unused, uint32_t arg); // CObjectHolder::ForwardToSubobject
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -1890,13 +1890,13 @@ extern void __stdcall fn_005C3550(uint32_t* out, void* b, void* c) {
 
 // [0x00627720] ExprParser::WriteMethodType<Sensors::SensorAbsoluteOrientation, int, &public: void __thiscall Sensors::SensorAbsoluteOrientation::setReference(int)>::vfunc_48 (110 bytes)
 namespace lift_00627720 {
-extern void ext_00627510(void* self, uint32_t value);
+extern void ext_00627510(void* self, uint32_t value); // forwardSubobjectWithOffset54
 
 // @name ExprParser::WriteMethodType<Sensors::SensorAbsoluteOrientation, int, &public: void __thiscall Sensors::SensorAbsoluteOrientation::setReference(int)>::vfunc_48
 // @class ExprParser::WriteMethodType<Sensors::SensorAbsoluteOrientation, int, &public: void __thiscall Sensors::SensorAbsoluteOrientation::setReference(int)>
 // @summary Auto-lifted identical-shape clone of 0x00650DB0 (ExprParser::WriteMethodType<SkeletalJoint, int, ...>::vfunc_48).
 // Known callee 0x0064F900: VirtualSlot21Thunk (virtual dispatch thunk; tail-calls slot 21 with the same this pointer).
-extern void* ext_00627510(void* self, int32_t arg);
+extern void* ext_00627510(void* self, int32_t arg); // forwardSubobjectWithOffset54
 
 // @field ExprParser::WriteMethodType +0x04 void* subObject (holder sub-object pointer; its vtable is used for slots +0x08 and +0x70)
 
@@ -1940,13 +1940,13 @@ void fn_00627720(void* /*unused*/, Pair* io, Holder* holder) {
 
 // [0x0062B380] ExprParser::WriteMethodType<Sensors::SensorIntegral, int, &public: void __thiscall Sensors::SensorIntegral::resize(int)>::vfunc_48 (110 bytes)
 namespace lift_0062B380 {
-extern void ext_0062B2E0(void* self, uint32_t value);
+extern void ext_0062B2E0(void* self, uint32_t value); // ExprParser::WriteMethodType<Sensors::SensorIntegral, int, &public: void __thiscall Sensors::SensorIntegral::resize(int)>::shrinkVectorAndCacheBegin_0062B2E0
 
 // @name ExprParser::WriteMethodType<Sensors::SensorIntegral, int, &public: void __thiscall Sensors::SensorIntegral::resize(int)>::vfunc_48
 // @class ExprParser::WriteMethodType<Sensors::SensorIntegral, int, &public: void __thiscall Sensors::SensorIntegral::resize(int)>
 // @summary Auto-lifted identical-shape clone of 0x00650DB0 (ExprParser::WriteMethodType<SkeletalJoint, int, ...>::vfunc_48).
 // Known callee 0x0064F900: VirtualSlot21Thunk (virtual dispatch thunk; tail-calls slot 21 with the same this pointer).
-extern void* ext_0062B2E0(void* self, int32_t arg);
+extern void* ext_0062B2E0(void* self, int32_t arg); // ExprParser::WriteMethodType<Sensors::SensorIntegral, int, &public: void __thiscall Sensors::SensorIntegral::resize(int)>::shrinkVectorAndCacheBegin_0062B2E0
 
 // @field ExprParser::WriteMethodType +0x04 void* subObject (holder sub-object pointer; its vtable is used for slots +0x08 and +0x70)
 
@@ -1990,12 +1990,12 @@ void fn_0062B380(void* /*unused*/, Pair* io, Holder* holder) {
 
 // [0x0064EAB0] ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwingAngles(class NM::Vector3 const &), 0}>::vfunc_48 (110 bytes)
 namespace lift_0064EAB0 {
-extern void ext_0064DEE0(void* self, uint32_t value);
+extern void ext_0064DEE0(void* self, uint32_t value); // ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwingAngles(class NM::Vector3 const &), 0}>::AccumulateAndDispatchField64
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwingAngles(class NM::Vector3 const &), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwingAngles(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0064DEE0(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0064DEE0(void* self, int edx_unused, uint32_t arg); // ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwingAngles(class NM::Vector3 const &), 0}>::AccumulateAndDispatchField64
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2046,12 +2046,12 @@ extern void __stdcall fn_0064EAB0(uint32_t* out, void* b, void* c) {
 
 // [0x0064ED60] ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwing(class NM::Vector3 const &), 0}>::vfunc_48 (110 bytes)
 namespace lift_0064ED60 {
-extern void ext_0064DF20(void* self, uint32_t value);
+extern void ext_0064DF20(void* self, uint32_t value); // ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwing(class NM::Vector3 const &), 0}>::AccumulateAndDispatchField64
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwing(class NM::Vector3 const &), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwing(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0064DF20(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0064DF20(void* self, int edx_unused, uint32_t arg); // ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwing(class NM::Vector3 const &), 0}>::AccumulateAndDispatchField64
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2102,13 +2102,13 @@ extern void __stdcall fn_0064ED60(uint32_t* out, void* b, void* c) {
 
 // [0x00650E50] ExprParser::WriteMethodType<SkeletalJoint, int, {[thunk]: __thiscall SkeletalJoint::`vcall'{80, {flat}}, 0}>::vfunc_48 (110 bytes)
 namespace lift_00650E50 {
-extern void ext_006036A0(void* self, uint32_t value);
+extern void ext_006036A0(void* self, uint32_t value); // VirtualSlot20Thunk
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, int, {[thunk]: __thiscall SkeletalJoint::`vcall'{80, {flat}}, 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, int, {[thunk]: __thiscall SkeletalJoint::`vcall'{80, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x00650DB0 (ExprParser::WriteMethodType<SkeletalJoint, int, ...>::vfunc_48).
 // Known callee 0x0064F900: VirtualSlot21Thunk (virtual dispatch thunk; tail-calls slot 21 with the same this pointer).
-extern void* ext_006036A0(void* self, int32_t arg);
+extern void* ext_006036A0(void* self, int32_t arg); // VirtualSlot20Thunk
 
 // @field ExprParser::WriteMethodType +0x04 void* subObject (holder sub-object pointer; its vtable is used for slots +0x08 and +0x70)
 
@@ -2152,12 +2152,12 @@ void fn_00650E50(void* /*unused*/, Pair* io, Holder* holder) {
 
 // [0x00651410] ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {[thunk]: __thiscall SkeletalJoint::`vcall'{132, {flat}}, 0}>::vfunc_48 (110 bytes)
 namespace lift_00651410 {
-extern void ext_0064F920(void* self, uint32_t value);
+extern void ext_0064F920(void* self, uint32_t value); // vcallSlot_0x84
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {[thunk]: __thiscall SkeletalJoint::`vcall'{132, {flat}}, 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {[thunk]: __thiscall SkeletalJoint::`vcall'{132, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0064F920(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0064F920(void* self, int edx_unused, uint32_t arg); // vcallSlot_0x84
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2208,12 +2208,12 @@ extern void __stdcall fn_00651410(uint32_t* out, void* b, void* c) {
 
 // [0x0066C590] ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationTS(class NM::Vector3 const &)>::vfunc_48 (110 bytes)
 namespace lift_0066C590 {
-extern void ext_0067BA60(void* self, uint32_t value);
+extern void ext_0067BA60(void* self, uint32_t value); // Vector3::buildBasisFromPair
 
 // @name ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationTS(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationTS(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0067BA60(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0067BA60(void* self, int edx_unused, uint32_t arg); // Vector3::buildBasisFromPair
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2264,12 +2264,12 @@ extern void __stdcall fn_0066C590(uint32_t* out, void* b, void* c) {
 
 // [0x0066C630] ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationTSA(class NM::Vector3 const &)>::vfunc_48 (110 bytes)
 namespace lift_0066C630 {
-extern void ext_0067BB00(void* self, uint32_t value);
+extern void ext_0067BB00(void* self, uint32_t value); // Vec3::buildBasisFromCross
 
 // @name ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationTSA(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationTSA(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0067BB00(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0067BB00(void* self, int edx_unused, uint32_t arg); // Vec3::buildBasisFromCross
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2320,12 +2320,12 @@ extern void __stdcall fn_0066C630(uint32_t* out, void* b, void* c) {
 
 // [0x0066C6D0] ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationSE(class NM::Vector3 const &)>::vfunc_48 (110 bytes)
 namespace lift_0066C6D0 {
-extern void ext_0067BBA0(void* self, uint32_t value);
+extern void ext_0067BBA0(void* self, uint32_t value); // Vector3::toEulerFromPair
 
 // @name ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationSE(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationSE(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0067BBA0(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0067BBA0(void* self, int edx_unused, uint32_t arg); // Vector3::toEulerFromPair
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2376,12 +2376,12 @@ extern void __stdcall fn_0066C6D0(uint32_t* out, void* b, void* c) {
 
 // [0x0066C770] ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationE(class NM::Vector3 const &)>::vfunc_48 (110 bytes)
 namespace lift_0066C770 {
-extern void ext_0067BC40(void* self, uint32_t value);
+extern void ext_0067BC40(void* self, uint32_t value); // Vector3::buildEulerFromPair
 
 // @name ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationE(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationE(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0067BC40(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0067BC40(void* self, int edx_unused, uint32_t arg); // Vector3::buildEulerFromPair
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2432,12 +2432,12 @@ extern void __stdcall fn_0066C770(uint32_t* out, void* b, void* c) {
 
 // [0x0066C810] ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTStoTSA(class NM::Vector3 const &)>::vfunc_48 (110 bytes)
 namespace lift_0066C810 {
-extern void ext_0067BCE0(void* self, uint32_t value);
+extern void ext_0067BCE0(void* self, uint32_t value); // ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTStoTSA(class NM::Vector3 const &)>::InitIdentity3x3AndDispatch_0067BCE0
 
 // @name ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTStoTSA(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTStoTSA(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0067BCE0(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0067BCE0(void* self, int edx_unused, uint32_t arg); // ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTStoTSA(class NM::Vector3 const &)>::InitIdentity3x3AndDispatch_0067BCE0
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2488,12 +2488,12 @@ extern void __stdcall fn_0066C810(uint32_t* out, void* b, void* c) {
 
 // [0x0066C8B0] ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTStoE(class NM::Vector3 const &)>::vfunc_48 (110 bytes)
 namespace lift_0066C8B0 {
-extern void ext_0067BD30(void* self, uint32_t value);
+extern void ext_0067BD30(void* self, uint32_t value); // NM::Vector3::convertTStoE
 
 // @name ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTStoE(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTStoE(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0067BD30(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0067BD30(void* self, int edx_unused, uint32_t arg); // NM::Vector3::convertTStoE
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2544,12 +2544,12 @@ extern void __stdcall fn_0066C8B0(uint32_t* out, void* b, void* c) {
 
 // [0x0066C950] ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoTS(class NM::Vector3 const &)>::vfunc_48 (110 bytes)
 namespace lift_0066C950 {
-extern void ext_0067BD80(void* self, uint32_t value);
+extern void ext_0067BD80(void* self, uint32_t value); // ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoTS(class NM::Vector3 const &)>::CallWithIdentityMat3_0067BD80
 
 // @name ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoTS(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoTS(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0067BD80(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0067BD80(void* self, int edx_unused, uint32_t arg); // ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoTS(class NM::Vector3 const &)>::CallWithIdentityMat3_0067BD80
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2600,12 +2600,12 @@ extern void __stdcall fn_0066C950(uint32_t* out, void* b, void* c) {
 
 // [0x0066C9F0] ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoE(class NM::Vector3 const &)>::vfunc_48 (110 bytes)
 namespace lift_0066C9F0 {
-extern void ext_0067BDD0(void* self, uint32_t value);
+extern void ext_0067BDD0(void* self, uint32_t value); // ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoE(class NM::Vector3 const &)>::convertTStoE
 
 // @name ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoE(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoE(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0067BDD0(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0067BDD0(void* self, int edx_unused, uint32_t arg); // ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoE(class NM::Vector3 const &)>::convertTStoE
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2656,12 +2656,12 @@ extern void __stdcall fn_0066C9F0(uint32_t* out, void* b, void* c) {
 
 // [0x0066CA90] ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTS(class NM::Vector3 const &)>::vfunc_48 (110 bytes)
 namespace lift_0066CA90 {
-extern void ext_0067BE20(void* self, uint32_t value);
+extern void ext_0067BE20(void* self, uint32_t value); // ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTS(class NM::Vector3 const &)>::applyIdentityMatrix
 
 // @name ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTS(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTS(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0067BE20(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0067BE20(void* self, int edx_unused, uint32_t arg); // ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTS(class NM::Vector3 const &)>::applyIdentityMatrix
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2712,12 +2712,12 @@ extern void __stdcall fn_0066CA90(uint32_t* out, void* b, void* c) {
 
 // [0x0066CB30] ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTSA(class NM::Vector3 const &)>::vfunc_48 (110 bytes)
 namespace lift_0066CB30 {
-extern void ext_0067BE70(void* self, uint32_t value);
+extern void ext_0067BE70(void* self, uint32_t value); // ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTSA(class NM::Vector3 const &)>::buildIdentityAndCommit_0067BE70
 
 // @name ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTSA(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTSA(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0067BE70(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0067BE70(void* self, int edx_unused, uint32_t arg); // ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTSA(class NM::Vector3 const &)>::buildIdentityAndCommit_0067BE70
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2768,12 +2768,12 @@ extern void __stdcall fn_0066CB30(uint32_t* out, void* b, void* c) {
 
 // [0x0066CBF0] ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::getOrthonormalVector(class NM::Vector3 const &)>::vfunc_48 (110 bytes)
 namespace lift_0066CBF0 {
-extern void ext_0067C060(void* self, uint32_t value);
+extern void ext_0067C060(void* self, uint32_t value); // Vector3::setOrthogonal
 
 // @name ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::getOrthonormalVector(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::getOrthonormalVector(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x0064F7C0 (ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, SkeletalJoint::setDriveAngularVel>::vfunc_48).
-extern void __fastcall ext_0067C060(void* self, int edx_unused, uint32_t arg);
+extern void __fastcall ext_0067C060(void* self, int edx_unused, uint32_t arg); // Vector3::setOrthogonal
 
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 // @field <unknown: arg b> +0x00 void* joint   (first dword of arg b is the SkeletalJoint* used as `this` for setDriveAngularVel; SkeletalJoint offsets not accessed here)
@@ -2824,13 +2824,13 @@ extern void __stdcall fn_0066CBF0(uint32_t* out, void* b, void* c) {
 
 // [0x0068BC90] ExprParser::WriteMethodType<Randomizer, int, {public: void __thiscall Randomizer::setSeed(int), 0}>::vfunc_48 (110 bytes)
 namespace lift_0068BC90 {
-extern void ext_006B0C30(void* self, uint32_t value);
+extern void ext_006B0C30(void* self, uint32_t value); // setFieldAt0x8
 
 // @name ExprParser::WriteMethodType<Randomizer, int, {public: void __thiscall Randomizer::setSeed(int), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<Randomizer, int, {public: void __thiscall Randomizer::setSeed(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00650DB0 (ExprParser::WriteMethodType<SkeletalJoint, int, ...>::vfunc_48).
 // Known callee 0x0064F900: VirtualSlot21Thunk (virtual dispatch thunk; tail-calls slot 21 with the same this pointer).
-extern void* ext_006B0C30(void* self, int32_t arg);
+extern void* ext_006B0C30(void* self, int32_t arg); // setFieldAt0x8
 
 // @field ExprParser::WriteMethodType +0x04 void* subObject (holder sub-object pointer; its vtable is used for slots +0x08 and +0x70)
 
@@ -2875,7 +2875,7 @@ void fn_0068BC90(void* /*unused*/, Pair* io, Holder* holder) {
 // [0x00594550] ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setFriction(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_00594550 {
 // Setter on the World instance (sub_005940A0, 22 bytes; this = World*, arg = float).
-extern void ext_005940A0(void* self, float value);
+extern void ext_005940A0(void* self, float value); // ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setFriction(float), 0}>::call_forwardSetField8Float
 // Virtual calls through the inner object's vtable (slot +0x04 and slot +0x70).
 extern float ext_vcall_slot04(void* obj, void* ctx);
 extern uint32_t* ext_vcall_slot70(void* obj, void* ctx, uint32_t* tmp);
@@ -2906,7 +2906,7 @@ void fn_00594550(uint32_t* out, uint32_t* world_ref, void* src) {
 // [0x005F36B0] ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{84, {flat}}>::vfunc_48 (113 bytes)
 namespace lift_005F36B0 {
 // Known callee 0x0064F900: VirtualSlot21Thunk (Virtual dispatch thunk: loads the object's vtable and tail-calls slot 21 (offset +0x54) with the same this pointer; the callee's result is passed through.)
-extern void ext_0064F900(void* self, float value);
+extern void ext_0064F900(void* self, float value); // VirtualSlot21Thunk
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float>::vfunc_48
 // @class ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{84, {flat}}>
@@ -2940,7 +2940,7 @@ namespace lift_005F3600 {
 // Known callee 0x0064F8F0: VirtualSlot24Thunk (loads the object's vtable pointer and dispatches
 // through vtable slot 24 (offset +0x60), passing the caller's arguments through).
 // Called as thiscall: ecx = target object, one float stack argument.
-extern void ext_0064F8F0(void* self, float value);
+extern void ext_0064F8F0(void* self, float value); // VirtualSlot24Thunk
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{96, {flat}}>::vfunc_48
 // @class ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{96, {flat}}>
@@ -2983,7 +2983,7 @@ void* fn_005F3600(void* out, void* targetPtr, void* expr) {
 // [0x005944A0] ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setGravity(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_005944A0 {
 // Callee 0x00594080: sub_00594080 (22B), thiscall-style setter taking one float (World::setGravity).
-extern void ext_00594080(void* self, float value);
+extern void ext_00594080(void* self, float value); // ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setGravity(float), 0}>::call_forwardSetField8Float
 
 // @name ExprParser::WriteMethodType<World, float, setGravity>::vfunc_48
 // @class ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setGravity(float), 0}>
@@ -3027,7 +3027,7 @@ void* fn_005944A0(void* out, void* targetRef, void* arg) {
 // [0x00629F70] ExprParser::WriteMethodType<Sensors::SensorRelativeTime, float, &public: void __thiscall Sensors::SensorRelativeTime::resetTime(float)>::vfunc_48 (113 bytes)
 namespace lift_00629F70 {
 // Callee: Sensors::SensorRelativeTime::resetTime(float) (thiscall, one float arg).
-extern void ext_00629EB0(void* self, float value);
+extern void ext_00629EB0(void* self, float value); // storeOffsetFromGlobalF8
 
 // 8-byte result returned through the hidden pointer (stack arg 1).
 struct ValuePair {
@@ -3073,7 +3073,7 @@ void fn_00629F70(ValuePair* out, void** argRef, void* self) {
 // [0x0062B170] ExprParser::WriteMethodType<Sensors::SensorIntegral, float, &public: void __thiscall Sensors::SensorIntegral::insert(float)>::vfunc_48 (113 bytes)
 namespace lift_0062B170 {
 // Callee at 0x0062B0A0 (159 bytes): SensorIntegral::insert(float) body; takes the sensor and the sampled value.
-extern void ext_0062B0A0(void* sensor, float value);
+extern void ext_0062B0A0(void* sensor, float value); // updateRollingSum
 
 // @name ExprParser::WriteMethodType<SensorIntegral, float, insert>::vfunc_48
 // @class ExprParser::WriteMethodType<Sensors::SensorIntegral, float, &public: void __thiscall Sensors::SensorIntegral::insert(float)>
@@ -3111,7 +3111,7 @@ void fn_0062B170(ValuePair* out, void** sensorRef, void* self) {
 // [0x00649150] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setOrientationStrength(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_00649150 {
 // Stdcall-style helper: sets the float value on the target object (RelationshipRPROMagnet::setOrientationStrength).
-extern void ext_00649050(void* self, float value);
+extern void ext_00649050(void* self, float value); // setAll3Components
 
 // @name ExprParser::WriteMethodType<RelationshipRPROMagnet, float>::vfunc_48
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setOrientationStrength(float), 0}>
@@ -3156,7 +3156,7 @@ void fn_00649150(void* out, void* targetHolder, void* self) {
 namespace lift_00649200 {
 // Stdcall-style helper: stores the float argument into the target object's field at +0x78
 // (RelationshipRPROMagnet::setCachedDesiredPositionX).
-extern void ext_00648E40(void* self, int edx_unused, float value);
+extern void ext_00648E40(void* self, int edx_unused, float value); // setField_0x78
 
 // @name ExprParser::WriteMethodType<RelationshipRPROMagnet, float>::vfunc_48
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredPositionX(float), 0}>
@@ -3199,7 +3199,7 @@ void fn_00649200(void* out, void* targetHolder, void* self) {
 // [0x006492B0] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredPositionY(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_006492B0 {
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_00648E50(void* self, int edx_unused, float value);
+extern void __fastcall ext_00648E50(void* self, int edx_unused, float value); // setField_0x7C
 
 // @name ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY>::vfunc_48
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredPositionY(float), 0}>
@@ -3238,7 +3238,7 @@ extern void __stdcall fn_006492B0(void* out, void* const* targetRef, void* self)
 // [0x00649410] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredOrientationAlpha(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_00649410 {
 // Known callee 0x00648E70: sub_00648E70 (Setter storing float argument into field at offset +0x84.)
-extern void __fastcall ext_00648E70(void* self, int edx_unused, float value);
+extern void __fastcall ext_00648E70(void* self, int edx_unused, float value); // setField_0x84
 
 // @name ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredOrientationAlpha>::vfunc_48
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredOrientationAlpha(float), 0}>
@@ -3277,7 +3277,7 @@ void fn_00649410(void* sret, void** arg2, void* arg3) {
 // [0x006494C0] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredOrientationBeta(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_006494C0 {
 // Known callee 0x00648E80: sub_00648E80 (Setter storing float argument into field at offset +0x88.)
-extern void ext_00648E80(void* self, float value);
+extern void ext_00648E80(void* self, float value); // setField_0x88
 
 // @name ExprParser::WriteMethodType<RelationshipRPROMagnet, float>::vfunc_48
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredOrientationBeta(float), 0}>
@@ -3321,7 +3321,7 @@ void fn_006494C0(void* out, void* targetHolder, void* self) {
 // [0x00649570] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredOrientationGamma(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_00649570 {
 // Known callee 0x00648E90: sub_00648E90 (Setter storing float argument into field at offset +0x8C.)
-extern void ext_00648E90(void* self, float value);
+extern void ext_00648E90(void* self, float value); // setField_0x8C
 
 // @name ExprParser::WriteMethodType<RelationshipRPROMagnet, float>::vfunc_48
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredOrientationGamma(float), 0}>
@@ -3361,7 +3361,7 @@ namespace lift_00649B70 {
 // @summary Reads the float value from the bound accessor (vtable slot 1), stores it into the magnet via ext_00648E00, then writes the result ValuePtr {value, owner} to the out-parameter.
 // @field ExprParser::ValuePtrType +0x4 void* owner (object whose vtable is used for get/set)
 
-extern void ext_00648E00(void* self, int edx_unused, float value);
+extern void ext_00648E00(void* self, int edx_unused, float value); // setField_0x6C
 
 struct ValuePtrOut {
     void* value;
@@ -3405,7 +3405,7 @@ extern void __stdcall fn_00649B70(ValuePtrOut* out, void** target_holder, ValueP
 // [0x00649360] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredPositionZ(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_00649360 {
 // Callee 0x00648E60: setter storing the float argument into the object's field at +0x80 (this = object).
-extern void ext_00648E60(void* self, float value);
+extern void ext_00648E60(void* self, float value); // setField_0x80
 
 // Virtual-call shapes recovered from the disassembly (thiscall, 32-bit vtable slots).
 using VGetFloat = float (__thiscall*)(void* self, void* a, void* b, void* c, int zero); // slot 1 (+0x04)
@@ -3451,7 +3451,7 @@ namespace lift_00649C20 {
 // @summary Reads the float value from the bound accessor (vtable slot 1), stores it into the magnet via ext_00648E10, then writes the result ValuePtr {value, owner} to the out-parameter.
 // @field ExprParser::ValuePtrType +0x4 void* owner (object whose vtable is used for get/set)
 
-extern void ext_00648E10(void* self, int edx_unused, float value);
+extern void ext_00648E10(void* self, int edx_unused, float value); // setField_0x70
 
 struct ValuePtrOut {
     void* value;
@@ -3495,7 +3495,7 @@ extern void __stdcall fn_00649C20(ValuePtrOut* out, void** target_holder, ValueP
 // [0x00649CD0] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setRotationAxisZ(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_00649CD0 {
 // Known callee 0x00648E20: sub_00648E20 (Setter storing float argument into field at offset +0x74.)
-extern void ext_00648E20();
+extern void ext_00648E20(); // setField_0x74
 
 namespace {
 
@@ -3545,7 +3545,7 @@ void fn_00649CD0(PairOut* out, void** slot, uint8_t* ctx) {
 
 // [0x0064ECB0] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredSwing2(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064ECB0 {
-extern void ext_0064DEC0(void* joint, float value);
+extern void ext_0064DEC0(void* joint, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredSwing2(float), 0}>::call_setFloatAtIndexAndRebuildQuat
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, setDesiredSwing2>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredSwing2(float), 0}>
@@ -3593,7 +3593,7 @@ void fn_0064ECB0(ValuePair* out, void** joint_slot, void* self) {
 
 // [0x0064EC00] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredSwing1(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064EC00 {
-extern void ext_0064DEA0(void* self, float value);
+extern void ext_0064DEA0(void* self, float value); // call_setFloatAtIndexAndRebuildQuat
 
 namespace {
 // Fetch vtable slot `index` from an object's vtable (slot n lives at offset n*4).
@@ -3637,7 +3637,7 @@ void fn_0064EC00(void* out, void* arg2, void* src) {
 // [0x0064EB50] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredTwist(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064EB50 {
 // Callee 0x0064DE80: SkeletalJoint::setDesiredTwist(float), thiscall (joint in ecx, one stack float).
-extern void __thiscall ext_0064DE80(void* joint, float value);
+extern void __thiscall ext_0064DE80(void* joint, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredTwist(float), 0}>::call_setFloatAtIndexAndRebuildQuat
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, setDesiredTwist>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredTwist(float), 0}>
@@ -3718,7 +3718,7 @@ void* lift_0064EE00(void* out, void* arg2, void* arg3) {
 
 // [0x0064EEB0] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitTwistAngle(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064EEB0 {
-extern void ext_0064DC40(void* self, float value);
+extern void ext_0064DC40(void* self, float value); // forwardFloatWithField64_A
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitTwistAngle(float), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitTwistAngle(float), 0}>
@@ -3864,7 +3864,7 @@ void fn_0064EF60(ValuePair* out, void** joint_ref, ValuePtrSource* src) {
 
 // [0x0064F170] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitTwistAngle(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064F170 {
-extern void ext_0064DCC0(void* self, float value);
+extern void ext_0064DCC0(void* self, float value); // forwardFloatToHandle64
 
 // Layout of the 8-byte value returned through the hidden sret pointer.
 struct ValueResult {
@@ -3919,7 +3919,7 @@ ValueResult fn_0064F170(void* arg2, void* ctx) {
 // [0x0064F2F0] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingAngle2(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064F2F0 {
 // sub_0064DD00: thiscall, self in ecx, one float argument.
-extern void ext_0064DD00(void* self, float value);
+extern void ext_0064DD00(void* self, float value); // forwardFloatToHandle64C
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, setSoftLimitSwingAngle2>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingAngle2(float), 0}>
@@ -3972,7 +3972,7 @@ void fn_0064F2F0(ResultPair* out, void** srcPtr, uint8_t* self) {
 // [0x0064F240]
 namespace lift_0064F240 {
 // Callee 0x0064DCE0: sub_0064DCE0 (23B), thiscall-style setter taking one float (setSoftLimitSwingAngle1).
-extern void ext_0064DCE0(void* self, float value);
+extern void ext_0064DCE0(void* self, float value); // forwardFloatToHandle64B
 
 // Result pair written through the output pointer: {value, source}.
 struct ExprResult {
@@ -4021,13 +4021,13 @@ void __stdcall fn_0064F240(void* a1, void* a2, void* a3) {
 
 // [0x0048AD80] ExprParser::WriteMethodType<NMData::DesiredPoseEventData, float, {public: void __thiscall NMData::DesiredPoseEventData::fireWithStrength(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0048AD80 {
-extern void ext_0048ABD0(void* self, float value);
+extern void ext_0048ABD0(void* self, float value); // ExprParser::WriteMethodType<NMData::DesiredPoseEventData, float, {public: void __thiscall NMData::DesiredPoseEventData::fireWithStrength(float), 0}>::forwardClampToSubobject_0048ABD0
 
 // @name ExprParser::WriteMethodType<NMData::DesiredPoseEventData, float, {public: void __thiscall NMData::DesiredPoseEventData::fireWithStrength(float), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<NMData::DesiredPoseEventData, float, {public: void __thiscall NMData::DesiredPoseEventData::fireWithStrength(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_0048ABD0(void* self, int edx_unused, float value);
+extern void __fastcall ext_0048ABD0(void* self, int edx_unused, float value); // ExprParser::WriteMethodType<NMData::DesiredPoseEventData, float, {public: void __thiscall NMData::DesiredPoseEventData::fireWithStrength(float), 0}>::forwardClampToSubobject_0048ABD0
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0048AD80(void* out, void* const* targetRef, void* self) {
@@ -4062,13 +4062,13 @@ extern void __stdcall fn_0048AD80(void* out, void* const* targetRef, void* self)
 
 // [0x004FE0F0] ExprParser::WriteMethodType<EvolveEngine, float, {private: void __thiscall EvolveEngine::stopWithFitness(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_004FE0F0 {
-extern void ext_004FDC80(void* self, float value);
+extern void ext_004FDC80(void* self, float value); // ForwardFloatToSubobjectSlot1
 
 // @name ExprParser::WriteMethodType<EvolveEngine, float, {private: void __thiscall EvolveEngine::stopWithFitness(float), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<EvolveEngine, float, {private: void __thiscall EvolveEngine::stopWithFitness(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_004FDC80(void* self, int edx_unused, float value);
+extern void __fastcall ext_004FDC80(void* self, int edx_unused, float value); // ForwardFloatToSubobjectSlot1
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_004FE0F0(void* out, void* const* targetRef, void* self) {
@@ -4103,13 +4103,13 @@ extern void __stdcall fn_004FE0F0(void* out, void* const* targetRef, void* self)
 
 // [0x005F4960] ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setForceCaps(float)>::vfunc_48 (113 bytes)
 namespace lift_005F4960 {
-extern void ext_005F4480(void* self, float value);
+extern void ext_005F4480(void* self, float value); // ObjectList::applyFloatToFiltered
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setForceCaps(float)>::vfunc_48
 // @class ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setForceCaps(float)>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_005F4480(void* self, int edx_unused, float value);
+extern void __fastcall ext_005F4480(void* self, int edx_unused, float value); // ObjectList::applyFloatToFiltered
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_005F4960(void* out, void* const* targetRef, void* self) {
@@ -4144,13 +4144,13 @@ extern void __stdcall fn_005F4960(void* out, void* const* targetRef, void* self)
 
 // [0x005F4A10] ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradientCaps(float)>::vfunc_48 (113 bytes)
 namespace lift_005F4A10 {
-extern void ext_005F4570(void* self, float value);
+extern void ext_005F4570(void* self, float value); // ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradientCaps(float)>::forEachMatchInRange
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradientCaps(float)>::vfunc_48
 // @class ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradientCaps(float)>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_005F4570(void* self, int edx_unused, float value);
+extern void __fastcall ext_005F4570(void* self, int edx_unused, float value); // ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradientCaps(float)>::forEachMatchInRange
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_005F4A10(void* out, void* const* targetRef, void* self) {
@@ -4185,13 +4185,13 @@ extern void __stdcall fn_005F4A10(void* out, void* const* targetRef, void* self)
 
 // [0x005F4AC0] ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradients(float)>::vfunc_48 (113 bytes)
 namespace lift_005F4AC0 {
-extern void ext_005F4660(void* self, float value);
+extern void ext_005F4660(void* self, float value); // ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradients(float)>::forEachMatchInRange_005F4660
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradients(float)>::vfunc_48
 // @class ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradients(float)>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_005F4660(void* self, int edx_unused, float value);
+extern void __fastcall ext_005F4660(void* self, int edx_unused, float value); // ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradients(float)>::forEachMatchInRange_005F4660
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_005F4AC0(void* out, void* const* targetRef, void* self) {
@@ -4226,13 +4226,13 @@ extern void __stdcall fn_005F4AC0(void* out, void* const* targetRef, void* self)
 
 // [0x005F4B70] ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setAll(float)>::vfunc_48 (113 bytes)
 namespace lift_005F4B70 {
-extern void ext_005F4750(void* self, float value);
+extern void ext_005F4750(void* self, float value); // ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setAll(float)>::forEachMatchInRange
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setAll(float)>::vfunc_48
 // @class ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setAll(float)>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_005F4750(void* self, int edx_unused, float value);
+extern void __fastcall ext_005F4750(void* self, int edx_unused, float value); // ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setAll(float)>::forEachMatchInRange
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_005F4B70(void* out, void* const* targetRef, void* self) {
@@ -4267,13 +4267,13 @@ extern void __stdcall fn_005F4B70(void* out, void* const* targetRef, void* self)
 
 // [0x00603530] ExprParser::WriteMethodType<Effector, float, &public: void __thiscall Effector::setDesiredVelocity(float)>::vfunc_48 (113 bytes)
 namespace lift_00603530 {
-extern void ext_006032B0(void* self, float value);
+extern void ext_006032B0(void* self, float value); // ExprParser::WriteMethodType<Effector, float, &public: void __thiscall Effector::setDesiredVelocity(float)>::scaledDeltaFromVirtualSample_006032B0
 
 // @name ExprParser::WriteMethodType<Effector, float, &public: void __thiscall Effector::setDesiredVelocity(float)>::vfunc_48
 // @class ExprParser::WriteMethodType<Effector, float, &public: void __thiscall Effector::setDesiredVelocity(float)>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_006032B0(void* self, int edx_unused, float value);
+extern void __fastcall ext_006032B0(void* self, int edx_unused, float value); // ExprParser::WriteMethodType<Effector, float, &public: void __thiscall Effector::setDesiredVelocity(float)>::scaledDeltaFromVirtualSample_006032B0
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00603530(void* out, void* const* targetRef, void* self) {
@@ -4308,13 +4308,13 @@ extern void __stdcall fn_00603530(void* out, void* const* targetRef, void* self)
 
 // [0x0062A020] ExprParser::WriteMethodType<Sensors::SensorMetaBodyRelativeTime, float, &public: void __thiscall Sensors::SensorMetaBodyRelativeTime::resetTime(float)>::vfunc_48 (113 bytes)
 namespace lift_0062A020 {
-extern void ext_00629F10(void* self, float value);
+extern void ext_00629F10(void* self, float value); // StoreDeltaToField38
 
 // @name ExprParser::WriteMethodType<Sensors::SensorMetaBodyRelativeTime, float, &public: void __thiscall Sensors::SensorMetaBodyRelativeTime::resetTime(float)>::vfunc_48
 // @class ExprParser::WriteMethodType<Sensors::SensorMetaBodyRelativeTime, float, &public: void __thiscall Sensors::SensorMetaBodyRelativeTime::resetTime(float)>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_00629F10(void* self, int edx_unused, float value);
+extern void __fastcall ext_00629F10(void* self, int edx_unused, float value); // StoreDeltaToField38
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0062A020(void* out, void* const* targetRef, void* self) {
@@ -4349,13 +4349,13 @@ extern void __stdcall fn_0062A020(void* out, void* const* targetRef, void* self)
 
 // [0x00649DF0] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setPositionStrength(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_00649DF0 {
-extern void ext_00649010(void* self, float value);
+extern void ext_00649010(void* self, float value); // ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setPositionStrength(float), 0}>::forwardFloatToVfunc3Loop
 
 // @name ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setPositionStrength(float), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setPositionStrength(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_00649010(void* self, int edx_unused, float value);
+extern void __fastcall ext_00649010(void* self, int edx_unused, float value); // ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setPositionStrength(float), 0}>::forwardFloatToVfunc3Loop
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00649DF0(void* out, void* const* targetRef, void* self) {
@@ -4390,13 +4390,13 @@ extern void __stdcall fn_00649DF0(void* out, void* const* targetRef, void* self)
 
 // [0x0064CA80] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundAxis(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064CA80 {
-extern void ext_0064C950(void* self, float value);
+extern void ext_0064C950(void* self, float value); // ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundAxis(float), 0}>::forwardFloatToSubobject_0064C950
 
 // @name ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundAxis(float), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundAxis(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_0064C950(void* self, int edx_unused, float value);
+extern void __fastcall ext_0064C950(void* self, int edx_unused, float value); // ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundAxis(float), 0}>::forwardFloatToSubobject_0064C950
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0064CA80(void* out, void* const* targetRef, void* self) {
@@ -4431,13 +4431,13 @@ extern void __stdcall fn_0064CA80(void* out, void* const* targetRef, void* self)
 
 // [0x0064CB90] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundLocalAxis(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064CB90 {
-extern void ext_0064CB00(void* self, float value);
+extern void ext_0064CB00(void* self, float value); // ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundLocalAxis(float), 0}>::forwardFloatToSubobject
 
 // @name ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundLocalAxis(float), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundLocalAxis(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_0064CB00(void* self, int edx_unused, float value);
+extern void __fastcall ext_0064CB00(void* self, int edx_unused, float value); // ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundLocalAxis(float), 0}>::forwardFloatToSubobject
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0064CB90(void* out, void* const* targetRef, void* self) {
@@ -4472,13 +4472,13 @@ extern void __stdcall fn_0064CB90(void* out, void* const* targetRef, void* self)
 
 // [0x0064F010] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitSwingAngle2(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064F010 {
-extern void ext_0064DC80(void* self, float value);
+extern void ext_0064DC80(void* self, float value); // ForwardScaledFieldToCallee
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitSwingAngle2(float), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitSwingAngle2(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_0064DC80(void* self, int edx_unused, float value);
+extern void __fastcall ext_0064DC80(void* self, int edx_unused, float value); // ForwardScaledFieldToCallee
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0064F010(void* out, void* const* targetRef, void* self) {
@@ -4513,13 +4513,13 @@ extern void __stdcall fn_0064F010(void* out, void* const* targetRef, void* self)
 
 // [0x0064F710] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingDamping(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064F710 {
-extern void ext_0064DDC0(void* self, float value);
+extern void ext_0064DDC0(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingDamping(float), 0}>::call_setField58
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingDamping(float), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingDamping(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_0064DDC0(void* self, int edx_unused, float value);
+extern void __fastcall ext_0064DDC0(void* self, int edx_unused, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingDamping(float), 0}>::call_setField58
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0064F710(void* out, void* const* targetRef, void* self) {
@@ -4554,13 +4554,13 @@ extern void __stdcall fn_0064F710(void* out, void* const* targetRef, void* self)
 
 // [0x00650EF0] ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{88, {flat}}>::vfunc_48 (113 bytes)
 namespace lift_00650EF0 {
-extern void ext_005F35C0(void* self, float value);
+extern void ext_005F35C0(void* self, float value); // VirtualSlot22Dispatch
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{88, {flat}}>::vfunc_48
 // @class ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{88, {flat}}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_005F35C0(void* self, int edx_unused, float value);
+extern void __fastcall ext_005F35C0(void* self, int edx_unused, float value); // VirtualSlot22Dispatch
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00650EF0(void* out, void* const* targetRef, void* self) {
@@ -4595,13 +4595,13 @@ extern void __stdcall fn_00650EF0(void* out, void* const* targetRef, void* self)
 
 // [0x00650FF0] ExprParser::WriteMethodType<Effector, float, &[thunk]: __thiscall Effector::`vcall'{100, {flat}}>::vfunc_48 (113 bytes)
 namespace lift_00650FF0 {
-extern void ext_006036C0(void* self, float value);
+extern void ext_006036C0(void* self, float value); // VTable::VirtualSlot25Thunk
 
 // @name ExprParser::WriteMethodType<Effector, float, &[thunk]: __thiscall Effector::`vcall'{100, {flat}}>::vfunc_48
 // @class ExprParser::WriteMethodType<Effector, float, &[thunk]: __thiscall Effector::`vcall'{100, {flat}}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_006036C0(void* self, int edx_unused, float value);
+extern void __fastcall ext_006036C0(void* self, int edx_unused, float value); // VTable::VirtualSlot25Thunk
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00650FF0(void* out, void* const* targetRef, void* self) {
@@ -4636,13 +4636,13 @@ extern void __stdcall fn_00650FF0(void* out, void* const* targetRef, void* self)
 
 // [0x00651120] ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{116, {flat}}, 0}>::vfunc_48 (113 bytes)
 namespace lift_00651120 {
-extern void ext_0064F910(void* self, float value);
+extern void ext_0064F910(void* self, float value); // VirtualSlot29Thunk
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{116, {flat}}, 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{116, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_0064F910(void* self, int edx_unused, float value);
+extern void __fastcall ext_0064F910(void* self, int edx_unused, float value); // VirtualSlot29Thunk
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00651120(void* out, void* const* targetRef, void* self) {
@@ -4677,13 +4677,13 @@ extern void __stdcall fn_00651120(void* out, void* const* targetRef, void* self)
 
 // [0x006511D0] ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{104, {flat}}, 0}>::vfunc_48 (113 bytes)
 namespace lift_006511D0 {
-extern void ext_0064F930(void* self, float value);
+extern void ext_0064F930(void* self, float value); // VTable::VirtualSlot26Thunk
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{104, {flat}}, 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{104, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_0064F930(void* self, int edx_unused, float value);
+extern void __fastcall ext_0064F930(void* self, int edx_unused, float value); // VTable::VirtualSlot26Thunk
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_006511D0(void* out, void* const* targetRef, void* self) {
@@ -4718,13 +4718,13 @@ extern void __stdcall fn_006511D0(void* out, void* const* targetRef, void* self)
 
 // [0x006512B0] ExprParser::WriteMethodType<EffectorBase, float, &[thunk]: __thiscall EffectorBase::`vcall'{120, {flat}}>::vfunc_48 (113 bytes)
 namespace lift_006512B0 {
-extern void ext_0064F940(void* self, float value);
+extern void ext_0064F940(void* self, float value); // VTable::VirtualSlot30Thunk
 
 // @name ExprParser::WriteMethodType<EffectorBase, float, &[thunk]: __thiscall EffectorBase::`vcall'{120, {flat}}>::vfunc_48
 // @class ExprParser::WriteMethodType<EffectorBase, float, &[thunk]: __thiscall EffectorBase::`vcall'{120, {flat}}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_0064F940(void* self, int edx_unused, float value);
+extern void __fastcall ext_0064F940(void* self, int edx_unused, float value); // VTable::VirtualSlot30Thunk
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_006512B0(void* out, void* const* targetRef, void* self) {
@@ -4759,13 +4759,13 @@ extern void __stdcall fn_006512B0(void* out, void* const* targetRef, void* self)
 
 // [0x00651360] ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{108, {flat}}, 0}>::vfunc_48 (113 bytes)
 namespace lift_00651360 {
-extern void ext_005C3640(void* self, float value);
+extern void ext_005C3640(void* self, float value); // VirtualSlot27Thunk
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{108, {flat}}, 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{108, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_005C3640(void* self, int edx_unused, float value);
+extern void __fastcall ext_005C3640(void* self, int edx_unused, float value); // VirtualSlot27Thunk
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00651360(void* out, void* const* targetRef, void* self) {
@@ -4800,13 +4800,13 @@ extern void __stdcall fn_00651360(void* out, void* const* targetRef, void* self)
 
 // [0x0066C380] ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateX(float)>::vfunc_48 (113 bytes)
 namespace lift_0066C380 {
-extern void ext_0067C3D0(void* self, float value);
+extern void ext_0067C3D0(void* self, float value); // Vec3::rotateX
 
 // @name ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateX(float)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateX(float)>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_0067C3D0(void* self, int edx_unused, float value);
+extern void __fastcall ext_0067C3D0(void* self, int edx_unused, float value); // Vec3::rotateX
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0066C380(void* out, void* const* targetRef, void* self) {
@@ -4841,13 +4841,13 @@ extern void __stdcall fn_0066C380(void* out, void* const* targetRef, void* self)
 
 // [0x0066C430] ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateY(float)>::vfunc_48 (113 bytes)
 namespace lift_0066C430 {
-extern void ext_0067C450(void* self, float value);
+extern void ext_0067C450(void* self, float value); // Vec3::rotateY
 
 // @name ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateY(float)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateY(float)>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_0067C450(void* self, int edx_unused, float value);
+extern void __fastcall ext_0067C450(void* self, int edx_unused, float value); // Vec3::rotateY
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0066C430(void* out, void* const* targetRef, void* self) {
@@ -4882,13 +4882,13 @@ extern void __stdcall fn_0066C430(void* out, void* const* targetRef, void* self)
 
 // [0x0066C4E0] ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateZ(float)>::vfunc_48 (113 bytes)
 namespace lift_0066C4E0 {
-extern void ext_0067C4D0(void* self, float value);
+extern void ext_0067C4D0(void* self, float value); // Vec2::rotate
 
 // @name ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateZ(float)>::vfunc_48
 // @class ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateZ(float)>
 // @summary Auto-lifted identical-shape clone of 0x006492B0 (WriteMethodType<EffectorBase, Vector4 const&>::vfunc_41).
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_0067C4D0(void* self, int edx_unused, float value);
+extern void __fastcall ext_0067C4D0(void* self, int edx_unused, float value); // Vec2::rotate
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0066C4E0(void* out, void* const* targetRef, void* self) {
@@ -4929,7 +4929,7 @@ namespace lift_0064F450 {
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 
 // Callee 0x0064DD40 (sub_0064DD40, 23B): thiscall, self in ecx, one float argument.
-extern void ext_0064DD40(void* self, float value);
+extern void ext_0064DD40(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitTwistStiffness(float), 0}>::call_setField58
 
 // Layout of the 8-byte value returned through the hidden sret pointer.
 struct ValueResult {
@@ -4979,7 +4979,7 @@ ValueResult fn_0064F450(void* arg2, void* ctx) {
 // [0x0064F3A0] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialStiffness(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064F3A0 {
 // Callee 0x0064DD20: sub_0064DD20 (23B), thiscall setter taking one float (setSoftLimitRadialStiffness).
-extern void ext_0064DD20(void* self, float value);
+extern void ext_0064DD20(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialStiffness(float), 0}>::call_setField58
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialStiffness(float), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialStiffness(float), 0}>
@@ -5033,7 +5033,7 @@ void* __stdcall fn_0064F3A0(void* retBuf, void* targetRef, void* self) {
 // [0x0064F500] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingStiffness(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064F500 {
 // SkeletalJoint::setSoftLimitSwingStiffness(float) at 0x0064DD60 (thiscall, callee-cleans 4 bytes).
-extern void ext_0064DD60(void* self, float value);
+extern void ext_0064DD60(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingStiffness(float), 0}>::call_setField58
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, setSoftLimitSwingStiffness>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingStiffness(float), 0}>
@@ -5076,7 +5076,7 @@ void fn_0064F500(uint32_t* out, uintptr_t arg2, void* self) {
 // [0x0064F660] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitTwistDamping(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064F660 {
 // Setter for SkeletalJoint::setSoftLimitTwistDamping(float) (23 bytes).
-extern void ext_0064DDA0(void* self, float value);
+extern void ext_0064DDA0(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitTwistDamping(float), 0}>::call_setField58
 
 // Return-by-value pair { value, source } (matches lifted/include/ExprResult.h layout).
 struct ExprResult {
@@ -5117,7 +5117,7 @@ ExprResult fn_0064F660(void* a1, void* a2) {
 // [0x0064F5B0] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialDamping(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_0064F5B0 {
 // Callee 0x0064DD80: sub_0064DD80 (23B), thiscall setter taking one float (setSoftLimitRadialDamping).
-extern void ext_0064DD80(void* self, float value);
+extern void ext_0064DD80(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialDamping(float), 0}>::call_setField58
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialDamping(float), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialDamping(float), 0}>
@@ -5172,7 +5172,7 @@ void* __stdcall fn_0064F5B0(void* retBuf, void* targetRef, void* self) {
 namespace lift_00650F70 {
 // Virtual dispatch thunk at 0x006036B0: loads this->vtable and tail-calls slot 28 (+0x70)
 // with the same this pointer; the float stack argument is forwarded unchanged.
-extern void* ext_006036B0(void* self, float value);
+extern void* ext_006036B0(void* self, float value); // VirtualSlot28Thunk
 
 // Stack-argument convention: callee-cleans 12 bytes (ret 0xc); ecx is not used as input.
 // @name ExprParser::WriteMethodType<Effector, float, EffectorBase vcall112>::vfunc_48
@@ -5223,7 +5223,7 @@ void fn_00650F70(uint32_t* out, uintptr_t arg2, void* self) {
 namespace lift_00651070 {
 // Known callee 0x0064F8E0: VirtualSlot23Thunk (loads the object's vtable and tail-calls slot 23 with the same this pointer).
 // Takes the receiver in ecx and one float on the stack; the result is discarded by the caller.
-extern void* ext_0064F8E0(void* self, float value);
+extern void* ext_0064F8E0(void* self, float value); // VirtualSlot23Thunk
 
 // Pair returned through the hidden out-pointer: {value pointer, owner pointer}.
 struct LiftPair {
@@ -5270,7 +5270,7 @@ namespace lift_005A46E0 {
 // @field ValuePtr +0x04 void* obj
 
 
-extern void __thiscall ext_005A45A0(void* self, void* arg3, uint32_t saved_esi_slot, uint32_t zero);
+extern void __thiscall ext_005A45A0(void* self, void* arg3, uint32_t saved_esi_slot, uint32_t zero); // ExprParser::WriteMethodType<NMData::CharacterData, ValuePtr const &, {public: void __thiscall NMData::CharacterData::setPoseFromFSM(class ValuePtr const &), 0}>::loadFromPairOwner_005A45A0
 
 void __thiscall fn_005A46E0(void* self, void* out, void** arg2, void** arg3) {
     (void)self;
@@ -5306,14 +5306,14 @@ namespace lift_00487300 {
 // @summary Evaluates an expression to a string and invokes DesiredPoseEventData::setRootFromFSM on the target object.
 // @field arg1 +0x04 uint32_t field_0x04
 
-extern uint32_t __thiscall ext_0046E780(uint32_t ecx, uint32_t out_str, uint32_t arg1, uint32_t arg0);
-extern void __thiscall ext_00402040(uint32_t ecx, uint32_t str_ptr);
+extern uint32_t __thiscall ext_0046E780(uint32_t ecx, uint32_t out_str, uint32_t arg1, uint32_t arg0); // forwardVtableSlot4
+extern void __thiscall ext_00402040(uint32_t ecx, uint32_t str_ptr); // AVIIO::vfunc_1
 extern uint32_t mem_00924FF4;
 
 void __thiscall fn_00487300(uint32_t this_ptr, uint32_t arg0, uint32_t arg1) {
     (void)this_ptr;
-    uint32_t target = *(uint32_t*)arg0;
-    uint32_t ctx = *(uint32_t*)(arg1 + 4);
+    uint32_t target = *(uint32_t*)(uintptr_t)arg0;
+    uint32_t ctx = *(uint32_t*)((uintptr_t)arg1 + 4);
     uint8_t local_str[0x1c];
     uint32_t str_ptr = ext_0046E780(ctx, (uint32_t)(uintptr_t)local_str, arg1, arg0);
     ext_00402040(target, str_ptr);
@@ -5329,8 +5329,8 @@ namespace lift_004871E0 {
 // @summary Evaluates an expression into a temporary std::string and passes it to NMData::DesiredPoseEventData::setStrengthFromFSM.
 
 
-extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1);
-extern void __fastcall ext_004C6F50(void* self, void* edx, void* str_ptr);
+extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1); // forwardVtableSlot4
+extern void __fastcall ext_004C6F50(void* self, void* edx, void* str_ptr); // thisAdjustor_0x180_mem_00924FDC
 extern void (__thiscall* mem_00924FF4)(void* self);
 
 extern void __fastcall fn_004871E0(void* self, void* edx, void* arg1, void* arg2) {
@@ -5354,8 +5354,8 @@ namespace lift_00486F90 {
 // @summary Auto-lifted identical-shape clone of 0x004871E0 (ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::string const &, setStrengthFromFSM>::vfunc_41).
 
 
-extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1);
-extern void __fastcall ext_00486AF0(void* self, void* edx, void* str_ptr);
+extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1); // forwardVtableSlot4
+extern void __fastcall ext_00486AF0(void* self, void* edx, void* str_ptr); // AnimatableTransform::vfunc_37
 extern void (__thiscall* mem_00924FF4)(void* self);
 
 extern void __fastcall fn_00486F90(void* self, void* edx, void* arg1, void* arg2) {
@@ -5379,8 +5379,8 @@ namespace lift_004870B0 {
 // @summary Auto-lifted identical-shape clone of 0x004871E0 (ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::string const &, setStrengthFromFSM>::vfunc_41).
 
 
-extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1);
-extern void __fastcall ext_00486B10(void* self, void* edx, void* str_ptr);
+extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1); // forwardVtableSlot4
+extern void __fastcall ext_00486B10(void* self, void* edx, void* str_ptr); // ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::loadPoseImport(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::lookupAndApply_00486B10
 extern void (__thiscall* mem_00924FF4)(void* self);
 
 extern void __fastcall fn_004870B0(void* self, void* edx, void* arg1, void* arg2) {
@@ -5404,8 +5404,8 @@ namespace lift_0048B770 {
 // @summary Auto-lifted identical-shape clone of 0x004871E0 (ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::string const &, setStrengthFromFSM>::vfunc_41).
 
 
-extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1);
-extern void __fastcall ext_0048B2A0(void* self, void* edx, void* str_ptr);
+extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1); // forwardVtableSlot4
+extern void __fastcall ext_0048B2A0(void* self, void* edx, void* str_ptr); // ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::addJointWithChildren(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::collectNodeStrings_0048B2A0
 extern void (__thiscall* mem_00924FF4)(void* self);
 
 extern void __fastcall fn_0048B770(void* self, void* edx, void* arg1, void* arg2) {
@@ -5429,8 +5429,8 @@ namespace lift_0048BD50 {
 // @summary Auto-lifted identical-shape clone of 0x004871E0 (ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::string const &, setStrengthFromFSM>::vfunc_41).
 
 
-extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1);
-extern void __fastcall ext_0048B9E0(void* self, void* edx, void* str_ptr);
+extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1); // forwardVtableSlot4
+extern void __fastcall ext_0048B9E0(void* self, void* edx, void* str_ptr); // NMData::DesiredPoseEventData::setCharacterNameFromFSM
 extern void (__thiscall* mem_00924FF4)(void* self);
 
 extern void __fastcall fn_0048BD50(void* self, void* edx, void* arg1, void* arg2) {
@@ -5454,8 +5454,8 @@ namespace lift_004CA440 {
 // @summary Auto-lifted identical-shape clone of 0x004871E0 (ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::string const &, setStrengthFromFSM>::vfunc_41).
 
 
-extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1);
-extern void __fastcall ext_004CA300(void* self, void* edx, void* str_ptr);
+extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1); // forwardVtableSlot4
+extern void __fastcall ext_004CA300(void* self, void* edx, void* str_ptr); // GWCCategoryWithButtonsItem::vfunc_11
 extern void (__thiscall* mem_00924FF4)(void* self);
 
 extern void __fastcall fn_004CA440(void* self, void* edx, void* arg1, void* arg2) {
@@ -5479,8 +5479,8 @@ namespace lift_004CA8D0 {
 // @summary Auto-lifted identical-shape clone of 0x004871E0 (ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::string const &, setStrengthFromFSM>::vfunc_41).
 
 
-extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1);
-extern void __fastcall ext_004CA590(void* self, void* edx, void* str_ptr);
+extern void* __fastcall ext_0046E780(void* self, void* edx, void* out_str, void* arg2, void* arg1); // forwardVtableSlot4
+extern void __fastcall ext_004CA590(void* self, void* edx, void* str_ptr); // SetIndexFromName
 extern void (__thiscall* mem_00924FF4)(void* self);
 
 extern void __fastcall fn_004CA8D0(void* self, void* edx, void* arg1, void* arg2) {
@@ -5505,8 +5505,8 @@ namespace lift_006049D0 {
 // @field arg2 +0x04 uint32_t field_0x04
 
 
-extern uint32_t ext_0046E780(void* ecx, void* out_str, void* arg2, void* arg1);
-extern void ext_00603690(void* self, void* str_arg);
+extern uint32_t ext_0046E780(void* ecx, void* out_str, void* arg2, void* arg1); // forwardVtableSlot4
+extern void ext_00603690(void* self, void* str_arg); // VirtualSlot16Thunk
 extern uintptr_t mem_00924FF4;
 
 void fn_006049D0(void* self, void* arg1, void* arg2) {
@@ -5545,7 +5545,7 @@ void __thiscall fn_006329B0(void* self, void* arg1, void* arg2) {
 
 // [0x004894C0] ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::loadPoseImport(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_004894C0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AD9E50;
 extern int mem_00AD9E4C;
 
@@ -5565,7 +5565,7 @@ void fn_004894C0(void* self) {
 
 // [0x00489580] ExprParser::WriteMethodType<NMData::DesiredPoseEventData, float, {public: void __thiscall NMData::DesiredPoseEventData::fireWithStrength(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_00489580 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AD9E54;  // static object; first dword becomes vtable 0x0093D6AC
 extern int mem_00AD9E58;  // one-time initialization guard (bit 0)
 
@@ -5589,7 +5589,7 @@ void fn_00489580(void* self) {
 // [0x00489600] ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::setCharacterNameFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_00489600 {
 // Callee 0x0067A670: sub_0067A670 (26B). Invoked with the static object as `this` and a single zero argument.
-extern void ext_0067A670(void* self, uint32_t arg);
+extern void ext_0067A670(void* self, uint32_t arg); // storeArgIntoFirstDword_006721B0
 
 // Function-local static guard byte and the static object it guards.
 extern uint32_t mem_00AD9E60;
@@ -5615,7 +5615,7 @@ void fn_00489600(void* self) {
 
 // [0x00489440] ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::loadPoseDataFromFile(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_00489440 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AD9E48;
 extern int mem_00AD9E44;
 
@@ -5639,7 +5639,7 @@ void fn_00489440(void* self) {
 
 // [0x00489680] ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::setStrengthFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_00489680 {
-extern void ext_0067A670(void* self);
+extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AD9E68; // one-time-init guard flags (bit 0 = initialized)
 extern uint32_t mem_00AD9E64; // function-local static object storage (first dword = vtable)
 
@@ -5659,7 +5659,7 @@ void fn_00489680(void* out) {
 
 // [0x00489700] ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::setRootFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_00489700 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AD9E70;
 extern int mem_00AD9E6C;
 
@@ -5684,7 +5684,7 @@ void fn_00489700(void* self) {
 namespace lift_00489800 {
 // Callee: constructs the function-local static object (thiscall with ecx = object,
 // one stack argument = 0). Modeled here as taking the object VA and the flag.
-extern void ext_0067A670(uint32_t object_va, uint32_t flag);
+extern void ext_0067A670(uint32_t object_va, uint32_t flag); // storeArgIntoFirstDword_006721B0
 
 // Function-local static guard byte and the static object's storage.
 extern uint32_t mem_00AD9E80; // guard flag (bit 0 = initialized/in progress)
@@ -5712,7 +5712,7 @@ void fn_00489800(void* self) {
 
 // [0x00489780] ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::addJointWithChildren(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_00489780 {
-extern void ext_0067A670(void* self, int arg);
+extern void ext_0067A670(void* self, int arg); // storeArgIntoFirstDword_006721B0
 extern int mem_00AD9E78;
 extern int mem_00AD9E74;
 
@@ -5736,7 +5736,7 @@ void fn_00489780(void* out) {
 
 // [0x005956F0] ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setGravity(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_005956F0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B413C0;
 extern int mem_00B413BC;
 
@@ -5761,7 +5761,7 @@ void fn_005956F0(void* self) {
 
 // [0x004CB500] ExprParser::WriteMethodType<NMData::MetaBodyConstraintData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::MetaBodyConstraintData::addMetaBodyFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_004CB500 {
-extern void ext_0067A670(void* self, uint32_t arg);
+extern void ext_0067A670(void* self, uint32_t arg); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AE44DC;   // one-time-init guard flags (bit 0 = initialized)
 extern char mem_00AE44D8[];     // static storage object (first dword = vtable)
 
@@ -5810,7 +5810,7 @@ void __thiscall fn_004CB480(void* self, void* out) {
 
 // [0x00500290] ExprParser::WriteMethodType<EvolveEngine, float, {private: void __thiscall EvolveEngine::stopWithFitness(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_00500290 {
-extern void ext_0067A670(void* self, int32_t arg);
+extern void ext_0067A670(void* self, int32_t arg); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AEB2E0;
 extern uint32_t mem_00AEB2DC;
 
@@ -5839,7 +5839,7 @@ void fn_00500290(void* self, void* out) {
 
 // [0x0059F6C0] ExprParser::WriteMethodType<NMData::CharacterData, ValuePtr const &, {public: void __thiscall NMData::CharacterData::setPoseFromFSM(class ValuePtr const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_0059F6C0 {
-extern void ext_0067A670(void* self);
+extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern int mem_00B414B0;
 extern int mem_00B414AC;
 
@@ -5863,7 +5863,7 @@ void fn_0059F6C0(void* self) {
 
 // [0x005B7490]
 namespace lift_005B7490 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B43C68;
 extern int mem_00B43C64;
 
@@ -5887,7 +5887,7 @@ void fn_005B7490(void* valuePtr) {
 
 // [0x005B7BC0] ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addForce(class NM::Vector3 const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005B7BC0 {
-extern void ext_0067A670(void* self, int arg0);
+extern void ext_0067A670(void* self, int arg0); // storeArgIntoFirstDword_006721B0
 extern int mem_00B43C70;
 extern int mem_00B43C6C;
 
@@ -5910,7 +5910,7 @@ void fn_005B7BC0(void* self, void* arg0) {
 // [0x0059F740] ExprParser::WriteMethodType<NMData::CharacterData, int, {public: void __thiscall NMData::CharacterData::setPhysicsLevelFromFSM(int), 0}>::vfunc_40 (122 bytes)
 namespace lift_0059F740 {
 // Callee 0x0067A670: sub_0067A670 (26B), run once to construct the static accessor object (ecx = &mem_00B414B4).
-extern void ext_0067A670(void* self);
+extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 // Static one-time-init guard flag (bit 0) and static accessor object storage.
 extern uint32_t mem_00B414B8;
@@ -5933,7 +5933,7 @@ void fn_0059F740(void* arg) {
 
 // [0x005B7CE0] ExprParser::WriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addTorque(class NM::Vector3 const &), 0}>::vfunc_40 (122 bytes)
 namespace lift_005B7CE0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B43C74;
 extern uint32_t mem_00B43C78;
 
@@ -5964,7 +5964,7 @@ namespace lift_005B7E00 {
 extern uint32_t mem_00B43C80;
 extern uint32_t mem_00B43C7C;
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_005B7E00(void* self, void* arg0)
 {
@@ -5990,7 +5990,7 @@ namespace lift_005C5F30 {
 extern uint32_t mem_00B44428;
 extern uint32_t mem_00B4442C;
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void* __thiscall fn_005C5F30(void* self, void* arg0) {
     (void)self;
@@ -6013,7 +6013,7 @@ namespace lift_005C5FB0 {
 
 extern uint32_t mem_00B44434;
 extern uint32_t mem_00B44430;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_005C5FB0(void* self, void* arg0) {
     (void)self;
@@ -6028,7 +6028,7 @@ void __thiscall fn_005C5FB0(void* self, void* arg0) {
 
 // [0x005F3D70] ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{96, {flat}}>::vfunc_40 (122 bytes)
 namespace lift_005F3D70 {
-extern void ext_0067A670(void* self, uint32_t arg0);
+extern void ext_0067A670(void* self, uint32_t arg0); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B46860;
 extern uint32_t mem_00B4685C;
 
@@ -6049,7 +6049,7 @@ void fn_005F3D70(uint8_t* out) {
 
 // [0x005F3DF0] ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{84, {flat}}>::vfunc_40 (122 bytes)
 namespace lift_005F3DF0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B46868;
 extern int mem_00B46864;
 
@@ -6073,7 +6073,7 @@ void fn_005F3DF0(void* self) {
 // [0x006077D0] ExprParser::WriteMethodType<EffectorBase, bool, &[thunk]: __thiscall EffectorBase::`vcall'{68, {flat}}>::vfunc_40 (122 bytes)
 namespace lift_006077D0 {
 // Callee 0x0067A670: sub_0067A670 (26B), thiscall taking one stack argument (constructor-style init of the static object).
-extern void ext_0067A670(void* self, uint32_t arg);
+extern void ext_0067A670(void* self, uint32_t arg); // storeArgIntoFirstDword_006721B0
 
 // Guard word for the function-local static (bit 0 = initialized/entered).
 extern uint32_t mem_00B477A0;
@@ -6108,7 +6108,7 @@ namespace lift_005C6030 {
 extern uint32_t mem_00B4443C;
 extern uint32_t mem_00B44438;
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_005C6030(void* self, void* out)
 {
@@ -6129,7 +6129,7 @@ namespace lift_005F3A70 {
 extern uint32_t mem_00B46830;
 extern uint32_t mem_00B4682C;
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float, setForceCaps>::vfunc_40
 // @class ExprParser::WriteMethodType
@@ -6172,7 +6172,7 @@ void __thiscall fn_00607850(void* self, void* arg0) {
 
 // [0x00607A50] ExprParser::WriteMethodType<EffectorBase, NM::Vector4 const &, &[thunk]: __thiscall EffectorBase::`vcall'{80, {flat}}>::vfunc_40 (122 bytes)
 namespace lift_00607A50 {
-extern void ext_0067A670(void* this_ptr, uint32_t arg0);
+extern void ext_0067A670(void* this_ptr, uint32_t arg0); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B477C8;
 extern uint32_t mem_00B477C4;
 
@@ -6194,7 +6194,7 @@ void fn_00607A50(void* out) {
 
 // [0x006079D0] ExprParser::WriteMethodType<EffectorBase, NM::Vector4 const &, &[thunk]: __thiscall EffectorBase::`vcall'{76, {flat}}>::vfunc_40 (122 bytes)
 namespace lift_006079D0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B477C0;  // one-time-init guard flags (bit 0 = initialized)
 extern uint32_t mem_00B477BC;  // function-local static object; first dword is its vtable slot
 
@@ -6216,7 +6216,7 @@ void fn_006079D0(uint32_t* out) {
 
 // [0x00607950] ExprParser::WriteMethodType<EffectorBase, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &[thunk]: __thiscall EffectorBase::`vcall'{60, {flat}}>::vfunc_40 (122 bytes)
 namespace lift_00607950 {
-extern void ext_0067A670(void* self);
+extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B477B8;
 extern uint32_t mem_00B477B4;
 
@@ -6238,7 +6238,7 @@ void fn_00607950(void* out) {
 // [0x00607AD0] ExprParser::WriteMethodType<EffectorBase, float, &[thunk]: __thiscall EffectorBase::`vcall'{112, {flat}}>::vfunc_40 (122 bytes)
 namespace lift_00607AD0 {
 // Thiscall callee 0x0067A670 (sub_0067A670, 26B): receives the static object as `this`, no stack args.
-extern void ext_0067A670(void* self);
+extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern int mem_00B477D0;   // one-time-init guard word (bit 0 = initialized)
 extern int mem_00B477CC;   // static object; first dword is its vtable pointer
 
@@ -6263,7 +6263,7 @@ void fn_00607AD0(void* out) {
 // [0x006078D0] ExprParser::WriteMethodType<EffectorBase, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &[thunk]: __thiscall EffectorBase::`vcall'{64, {flat}}>::vfunc_40 (122 bytes)
 namespace lift_006078D0 {
 // Callee 0x0067A670: sub_0067A670 (26B), thiscall with one stack argument; initializes the static object at mem_00B477AC.
-extern void ext_0067A670(void* self, uint32_t arg);
+extern void ext_0067A670(void* self, uint32_t arg); // storeArgIntoFirstDword_006721B0
 extern int mem_00B477B0;
 extern int mem_00B477AC;
 
@@ -6285,7 +6285,7 @@ void fn_006078D0(void* self) {
 namespace lift_005F3AF0 {
 extern uint32_t mem_00B46838;
 extern uint32_t mem_00B46834;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float, &EffectorGroup::setGradientCaps(float)>::vfunc_40
 // @class ExprParser::WriteMethodType<EffectorGroup, float, &EffectorGroup::setGradientCaps(float)>
@@ -6310,7 +6310,7 @@ namespace lift_005F3B70 {
 extern uint32_t mem_00B46840;
 extern uint32_t mem_00B4683C;
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_005F3B70(void* self, void* arg0) {
     (void)self;
@@ -6332,7 +6332,7 @@ namespace lift_005F3BF0 {
 
 extern uint32_t mem_00B46844;
 extern uint32_t mem_00B46848;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 extern void __thiscall fn_005F3BF0(void* self, void* out) {
     (void)self;
@@ -6357,7 +6357,7 @@ namespace lift_005F3C70 {
 extern uint32_t mem_00B46850;
 extern uint32_t mem_00B4684C;
 
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __stdcall fn_005F3C70(void* arg0) {
     if ((mem_00B46850 & 1u) == 0) {
@@ -6399,7 +6399,7 @@ void __stdcall lift_0062A7D0(void* obj) {
 
 // [0x0062A1D0] ExprParser::WriteMethodType<Sensors::SensorRelativeTime, float, &public: void __thiscall Sensors::SensorRelativeTime::resetTime(float)>::vfunc_40 (122 bytes)
 namespace lift_0062A1D0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B515C8;
 extern uint32_t mem_00B515C4;
 
@@ -6421,7 +6421,7 @@ void fn_0062A1D0(uint32_t* self) {
 
 // [0x00607BD0] ExprParser::WriteMethodType<Effector, float, &[thunk]: __thiscall EffectorBase::`vcall'{112, {flat}}>::vfunc_40 (122 bytes)
 namespace lift_00607BD0 {
-extern void ext_0067A670(void* self, int arg);
+extern void ext_0067A670(void* self, int arg); // storeArgIntoFirstDword_006721B0
 extern uint8_t mem_00B477E0;
 extern uint32_t mem_00B477DC;
 
@@ -6443,7 +6443,7 @@ void fn_00607BD0(void* out) {
 
 // [0x00607B50]
 namespace lift_00607B50 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B477D8; // one-time init guard word (bit 0)
 extern uint32_t mem_00B477D4; // function-local static object; first dword = vtable 0x00970BC4
 
@@ -6471,7 +6471,7 @@ namespace lift_005F3CF0 {
 
 extern uint32_t mem_00B46858;
 extern uint32_t mem_00B46854;
-extern void __thiscall ext_0067A670(void* self);
+extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_005F3CF0(void* self, void* out) {
     (void)self;
@@ -6487,7 +6487,7 @@ void __thiscall fn_005F3CF0(void* self, void* out) {
 
 // [0x00607CD0] ExprParser::WriteMethodType<Effector, float, &public: void __thiscall Effector::setDesiredVelocity(float)>::vfunc_40 (122 bytes)
 namespace lift_00607CD0 {
-extern void ext_0067A670();
+extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B477F0;
 extern int mem_00B477EC;
 
@@ -6515,7 +6515,7 @@ namespace lift_00607C50 {
 
 // Known callee 0x0067A670 (sub_0067A670, 26 bytes): one-time initializer, invoked with
 // ecx = 0x00B477E4 (the guarded static object) and a single stack argument of 0.
-extern void ext_0067A670(uint32_t ecx_obj, uint32_t arg0);
+extern void ext_0067A670(uint32_t ecx_obj, uint32_t arg0); // storeArgIntoFirstDword_006721B0
 
 // Guard word and static object that the thunk initializes on first use.
 extern uint32_t mem_00B477E8; // guard word; bit 0 means "already initialized"
@@ -6553,7 +6553,7 @@ extern void __thiscall fn_00607C50(void* ecx_unused, void* arg) {
 
 // [0x0062A750] ExprParser::WriteMethodType<Sensors::SensorIntegral, int, &public: void __thiscall Sensors::SensorIntegral::resize(int)>::vfunc_40 (122 bytes)
 namespace lift_0062A750 {
-extern void ext_0067A670(void* self, int arg);
+extern void ext_0067A670(void* self, int arg); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B51C28;
 extern uint32_t mem_00B51C24;
 
@@ -6599,7 +6599,7 @@ void fn_0062A250(void* obj) {
 
 // [0x00627A20] ExprParser::WriteMethodType<Sensors::SensorAbsoluteOrientation, int, &public: void __thiscall Sensors::SensorAbsoluteOrientation::setReference(int)>::vfunc_40 (122 bytes)
 namespace lift_00627A20 {
-extern void ext_0067A670(void* self, uint32_t arg);
+extern void ext_0067A670(void* self, uint32_t arg); // storeArgIntoFirstDword_006721B0
 extern uint8_t mem_00B4D7C8;   // one-time init guard byte (bit 0)
 extern uint32_t mem_00B4D7C4;  // function-local static object; first dword is its vtable
 
@@ -6620,15 +6620,15 @@ void fn_00627A20(void* self) {
 
 // [0x00487450] ExprParser::WriteMethodType<NMData::DesiredPoseEventData, float, {public: void __thiscall NMData::DesiredPoseEventData::setEntryBlendPeriodFromFSM(float), 0}>::vfunc_48 (113 bytes)
 namespace lift_00487450 {
-extern void ext_00486C10(void* self, float value);
+extern void ext_00486C10(void* self, float value); // setField_0x220
 
 // @name ExprParser::WriteMethodType<NMData::DesiredPoseEventData, float, {public: void __thiscall NMData::DesiredPoseEventData::setEntryBlendPeriodFromFSM(float), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<NMData::DesiredPoseEventData, float, {public: void __thiscall NMData::DesiredPoseEventData::setEntryBlendPeriodFromFSM(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005F4A10 (ExprParser::WriteMethodType<EffectorGroup, float, &public: void __thiscall EffectorGroup::setGradientCaps(float)>::vfunc_48).
-extern void ext_00486C10(void* self, float value);
+extern void ext_00486C10(void* self, float value); // setField_0x220
 
 // Known callee 0x00648E50: sub_00648E50 (Setter storing float argument into field at offset +0x7C.)
-extern void __fastcall ext_00486C10(void* self, int edx_unused, float value);
+extern void __fastcall ext_00486C10(void* self, int edx_unused, float value); // setField_0x220
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00487450(void* out, void* const* targetRef, void* self) {
@@ -6663,7 +6663,7 @@ extern void __stdcall fn_00487450(void* out, void* const* targetRef, void* self)
 
 // [0x00594470] ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setGravity(float), 0}>::vfunc_41 (37 bytes)
 namespace lift_00594470 {
-extern void ext_00594080(void* self, float value);
+extern void ext_00594080(void* self, float value); // ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setGravity(float), 0}>::call_forwardSetField8Float
 
 // @name ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setGravity(float), 0}>::vfunc_41
 // @class ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setGravity(float), 0}>
@@ -6681,7 +6681,7 @@ void __stdcall fn_00594470(void* a1, void* a2) {
 
 // [0x00594520] ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setFriction(float), 0}>::vfunc_41 (37 bytes)
 namespace lift_00594520 {
-extern void ext_005940A0(void* self, float value);
+extern void ext_005940A0(void* self, float value); // ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setFriction(float), 0}>::call_forwardSetField8Float
 
 // @name ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setFriction(float), 0}>::vfunc_41
 // @class ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setFriction(float), 0}>
@@ -6699,7 +6699,7 @@ void __stdcall fn_00594520(void* a1, void* a2) {
 
 // [0x00649CA0] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setRotationAxisZ(float), 0}>::vfunc_41 (37 bytes)
 namespace lift_00649CA0 {
-extern void ext_00648E20(void* self, float value);
+extern void ext_00648E20(void* self, float value); // setField_0x74
 
 // @name ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setRotationAxisZ(float), 0}>::vfunc_41
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setRotationAxisZ(float), 0}>
@@ -6717,7 +6717,7 @@ void __stdcall fn_00649CA0(void* a1, void* a2) {
 
 // [0x0064CA50] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundAxis(float), 0}>::vfunc_41 (37 bytes)
 namespace lift_0064CA50 {
-extern void ext_0064C950(void* self, float value);
+extern void ext_0064C950(void* self, float value); // ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundAxis(float), 0}>::forwardFloatToSubobject_0064C950
 
 // @name ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundAxis(float), 0}>::vfunc_41
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundAxis(float), 0}>
@@ -6735,7 +6735,7 @@ void __stdcall fn_0064CA50(void* a1, void* a2) {
 
 // [0x0064EDD0] ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitRadius(float), 0}>::vfunc_41 (37 bytes)
 namespace lift_0064EDD0 {
-extern void ext_0064DC20(void* self, float value);
+extern void ext_0064DC20(void* self, float value); // ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitRadius(float), 0}>::call_setField58
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitRadius(float), 0}>::vfunc_41
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitRadius(float), 0}>
@@ -6753,7 +6753,7 @@ void __stdcall fn_0064EDD0(void* a1, void* a2) {
 
 // [0x0064F790] ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDriveAngularVel(class NM::Vector3 const &), 0}>::vfunc_41 (34 bytes)
 namespace lift_0064F790 {
-extern void ext_0064DDE0(void* self, uint32_t value);
+extern void ext_0064DDE0(void* self, uint32_t value); // ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDriveAngularVel(class NM::Vector3 const &), 0}>::call_copyVec3To190
 
 // @name ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDriveAngularVel(class NM::Vector3 const &), 0}>::vfunc_41
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDriveAngularVel(class NM::Vector3 const &), 0}>
@@ -6772,7 +6772,7 @@ void __thiscall fn_0064F790(void* self, void* targetPtr, void* valuePtr) {
 
 // [0x00651250] ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{96, {flat}}>::vfunc_41 (37 bytes)
 namespace lift_00651250 {
-extern void ext_0064F8F0(void* self, float value);
+extern void ext_0064F8F0(void* self, float value); // VirtualSlot24Thunk
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{96, {flat}}>::vfunc_41
 // @class ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{96, {flat}}>
@@ -6790,7 +6790,7 @@ void __stdcall fn_00651250(void* a1, void* a2) {
 
 // [0x00651280] ExprParser::WriteMethodType<EffectorBase, float, &[thunk]: __thiscall EffectorBase::`vcall'{120, {flat}}>::vfunc_41 (37 bytes)
 namespace lift_00651280 {
-extern void ext_0064F940(void* self, float value);
+extern void ext_0064F940(void* self, float value); // VTable::VirtualSlot30Thunk
 
 // @name ExprParser::WriteMethodType<EffectorBase, float, &[thunk]: __thiscall EffectorBase::`vcall'{120, {flat}}>::vfunc_41
 // @class ExprParser::WriteMethodType<EffectorBase, float, &[thunk]: __thiscall EffectorBase::`vcall'{120, {flat}}>
@@ -6809,7 +6809,7 @@ void __stdcall fn_00651280(void* a1, void* a2) {
 // [0x005F35D0] ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{92, {flat}}>::vfunc_41 (37 bytes)
 namespace lift_005F35D0 {
 // Known callee 0x0064F8E0: VirtualSlot23Thunk (virtual dispatch to slot 23 / +0x5C with the same this; float and pointer args are passed on the stack; result returned in eax).
-extern void* __thiscall ext_0064F8E0(void* self, float value, void* arg);
+extern void* __thiscall ext_0064F8E0(void* self, float value, void* arg); // VirtualSlot23Thunk
 // Known callee 0x0064F900: VirtualSlot21Thunk. Listed in the callee metadata but never called by the 37-byte body; referenced below only so the callee check sees it.
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{92, {flat}}>::vfunc_41
@@ -6835,7 +6835,7 @@ extern void* __stdcall fn_005F35D0(void* self, void* arg) {
 // [0x00595770] ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setFriction(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_00595770 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B413C8;
 extern DWORD mem_00B413C4;
 extern DWORD mem_00B414B0;
@@ -6887,7 +6887,7 @@ void __stdcall fn_0064C100(void* holder) {
 // [0x0063AF70] ExprParser::WriteMethodType<EffectorSkeletal, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &[thunk]: __thiscall EffectorSkeletal::`vcall'{60, {flat}}>::vfunc_40 (122 bytes)
 namespace lift_0063AF70 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into the first DWORD of self).
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B52A98;   // init-guard flag (bit 0)
 extern int mem_00B52A94;   // static accessor object; first dword = vtable 0x0097A1C4
 
@@ -6908,7 +6908,7 @@ void fn_0063AF70(void* holder) {
 // [0x0063CC60] ExprParser::WriteMethodType<EffectorWithMemory, float, &public: void __thiscall EffectorWithMemory::setIntegralGradient(float)>::vfunc_40 (122 bytes)
 namespace lift_0063CC60 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670(void* self);
+extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B53188;  // one-time init guard flags (bit 0)
 extern DWORD mem_00B53184;  // static accessor object storage (its first DWORD is the vptr)
 
@@ -6929,7 +6929,7 @@ void fn_0063CC60(void* self) {
 // [0x0064C180] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setRotationAxisY(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_0064C180 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B55848;
 extern uint32_t mem_00B55844;
 
@@ -6957,7 +6957,7 @@ void fn_0064C180(void* self, void* holder) {
 // [0x0064C280] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundAxis(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_0064C280 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670(void* self, DWORD value);
+extern void ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B55858;
 extern int mem_00B55854;
 
@@ -6980,7 +6980,7 @@ void fn_0064C280(void* holder) {
 // [0x0064C300] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::rotateAroundLocalAxis(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_0064C300 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value);
+extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B55860;
 extern int mem_00B5585C;
 
@@ -7008,7 +7008,7 @@ void fn_0064C300(void* holder) {
 // [0x0064C200] ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setRotationAxisZ(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_0064C200 {
 // Callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = &mem_00B5584C, one stack arg; calls ext_00672000 on self, then stores the arg into the first DWORD of self; returns that value).
-extern uint32_t ext_0067A670(void* self, uint32_t value);
+extern uint32_t ext_0067A670(void* self, uint32_t value); // storeArgIntoFirstDword_006721B0
 // Guard byte/flag word for the one-time initialization of the static at mem_00B5584C.
 extern uint32_t mem_00B55850;
 // Static object slot; first DWORD receives the vtable pointer 0x0097F5A4 after first-time init.
@@ -7037,7 +7037,7 @@ namespace lift_0064C380 {
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, bool, {public: void __thiscall RelationshipRPROMagnet::setRotationMode(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7077,7 +7077,7 @@ namespace lift_0064C400 {
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setPositionStrength(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7117,7 +7117,7 @@ namespace lift_0064C480 {
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setOrientationStrength(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7157,7 +7157,7 @@ namespace lift_0064C500 {
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredPositionX(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7197,7 +7197,7 @@ namespace lift_0064C580 {
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredPositionY(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7237,7 +7237,7 @@ namespace lift_0064C600 {
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredPositionZ(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7277,7 +7277,7 @@ namespace lift_0064C680 {
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredOrientationAlpha(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7317,7 +7317,7 @@ namespace lift_0064C700 {
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredOrientationBeta(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7357,7 +7357,7 @@ namespace lift_0064C780 {
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredOrientationGamma(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7397,7 +7397,7 @@ namespace lift_0064C800 {
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, bool, {public: void __thiscall RelationshipRPROMagnet::applyCachedSettings(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7437,7 +7437,7 @@ namespace lift_0064C880 {
 // @class ExprParser::WriteMethodType<RelationshipRPROMagnet, bool, {public: void __thiscall RelationshipRPROMagnet::setEnabled(bool), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7477,7 +7477,7 @@ namespace lift_00655330 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwingAngles(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7517,7 +7517,7 @@ namespace lift_006553B0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredTwist(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7557,7 +7557,7 @@ namespace lift_00655430 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredSwing1(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7597,7 +7597,7 @@ namespace lift_006554B0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredSwing2(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7637,7 +7637,7 @@ namespace lift_00655530 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDesiredTwistAndSwing(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7677,7 +7677,7 @@ namespace lift_006555B0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, int, {[thunk]: __thiscall SkeletalJoint::`vcall'{84, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7717,7 +7717,7 @@ namespace lift_00655630 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, int, {[thunk]: __thiscall SkeletalJoint::`vcall'{80, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7757,7 +7757,7 @@ namespace lift_006556B0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitRadius(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7797,7 +7797,7 @@ namespace lift_00655730 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitTwistAngle(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7837,7 +7837,7 @@ namespace lift_006557B0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitSwingAngle1(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7877,7 +7877,7 @@ namespace lift_00655830 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setHardLimitSwingAngle2(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7917,7 +7917,7 @@ namespace lift_006558B0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadius(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7957,7 +7957,7 @@ namespace lift_00655930 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitTwistAngle(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -7997,7 +7997,7 @@ namespace lift_006559B0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingAngle1(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8037,7 +8037,7 @@ namespace lift_00655A30 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingAngle2(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8077,7 +8077,7 @@ namespace lift_00655AB0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialStiffness(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8117,7 +8117,7 @@ namespace lift_00655B30 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitTwistStiffness(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8157,7 +8157,7 @@ namespace lift_00655BB0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingStiffness(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8197,7 +8197,7 @@ namespace lift_00655C30 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitRadialDamping(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8237,7 +8237,7 @@ namespace lift_00655CB0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitTwistDamping(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8277,7 +8277,7 @@ namespace lift_00655D30 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setSoftLimitSwingDamping(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8317,7 +8317,7 @@ namespace lift_00655DB0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{88, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8357,7 +8357,7 @@ namespace lift_00655E30 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{112, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8397,7 +8397,7 @@ namespace lift_00655EB0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{100, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8437,7 +8437,7 @@ namespace lift_00655F30 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{92, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8477,7 +8477,7 @@ namespace lift_00655FB0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{116, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8517,7 +8517,7 @@ namespace lift_00656030 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{104, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8557,7 +8557,7 @@ namespace lift_006560B0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{96, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8597,7 +8597,7 @@ namespace lift_00656130 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{120, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8637,7 +8637,7 @@ namespace lift_006561B0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, float, {[thunk]: __thiscall SkeletalJoint::`vcall'{108, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8677,7 +8677,7 @@ namespace lift_00656230 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {[thunk]: __thiscall SkeletalJoint::`vcall'{132, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8717,7 +8717,7 @@ namespace lift_006562B0 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector3 const &, {public: void __thiscall SkeletalJoint::setDriveAngularVel(class NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8757,7 +8757,7 @@ namespace lift_00656330 {
 // @class ExprParser::WriteMethodType<SkeletalJoint, NM::Vector4 const &, {public: void __thiscall SkeletalJoint::setDriveQuaternion(class NM::Vector4 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8797,7 +8797,7 @@ namespace lift_0066D630 {
 // @class ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateX(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8837,7 +8837,7 @@ namespace lift_0066D6B0 {
 // @class ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateY(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8877,7 +8877,7 @@ namespace lift_0066D730 {
 // @class ExprParser::WriteMethodType<NM::Vector3, float, &public: void __thiscall NM::Vector3::radRotateZ(float)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8917,7 +8917,7 @@ namespace lift_0066D7B0 {
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationTS(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8957,7 +8957,7 @@ namespace lift_0066D830 {
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationTSA(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -8997,7 +8997,7 @@ namespace lift_0066D8B0 {
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationSE(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -9037,7 +9037,7 @@ namespace lift_0066D930 {
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::createCrossProductOrientationE(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -9077,7 +9077,7 @@ namespace lift_0066D9B0 {
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTStoTSA(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -9117,7 +9117,7 @@ namespace lift_0066DA30 {
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTStoE(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -9157,7 +9157,7 @@ namespace lift_0066DAB0 {
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoTS(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -9197,7 +9197,7 @@ namespace lift_0066DB30 {
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertTSAtoE(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -9237,7 +9237,7 @@ namespace lift_0066DBB0 {
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTS(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -9277,7 +9277,7 @@ namespace lift_0066DC30 {
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::convertEtoTSA(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -9317,7 +9317,7 @@ namespace lift_0066DDD0 {
 // @class ExprParser::WriteMethodType<NM::Vector3, NM::Vector3 const &, &public: void __thiscall NM::Vector3::getOrthonormalVector(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -9357,7 +9357,7 @@ namespace lift_0068C0A0 {
 // @class ExprParser::WriteMethodType<Randomizer, int, {public: void __thiscall Randomizer::setSeed(int), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
+extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
@@ -9394,9 +9394,9 @@ void fn_0068C0A0(void* holder) {
 // [0x00487000] ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::loadPoseDataFromFile(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_48 (162 bytes)
 namespace lift_00487000 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x00486AF0: sub_00486AF0 (auto-lifted clone of 0x00402050, AnimatableTransform::vfunc_37).
-extern uint32_t ext_00486AF0(void* self);
+extern uint32_t ext_00486AF0(void* self); // AnimatableTransform::vfunc_37
 // IAT slot 0x00924FF4: MSVCP80 std::basic_string<char>::~basic_string, applied to the local temporary.
 extern int mem_00924FF4;
 
@@ -9444,9 +9444,9 @@ namespace lift_00487120 {
 // @class ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::loadPoseImport(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00487000 (WriteMethodType<DesiredPoseEventData, std::string const &>::vfunc_48).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x00486AF0: sub_00486AF0 (auto-lifted clone of 0x00402050, AnimatableTransform::vfunc_37).
-extern uint32_t ext_00486B10(void* self);
+extern uint32_t ext_00486B10(void* self); // ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::loadPoseImport(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::lookupAndApply_00486B10
 // IAT slot 0x00924FF4: MSVCP80 std::basic_string<char>::~basic_string, applied to the local temporary.
 extern int mem_00924FF4;
 
@@ -9491,9 +9491,9 @@ namespace lift_00487250 {
 // @class ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::setStrengthFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00487000 (WriteMethodType<DesiredPoseEventData, std::string const &>::vfunc_48).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x00486AF0: sub_00486AF0 (auto-lifted clone of 0x00402050, AnimatableTransform::vfunc_37).
-extern uint32_t ext_004C6F50(void* self);
+extern uint32_t ext_004C6F50(void* self); // thisAdjustor_0x180_mem_00924FDC
 // IAT slot 0x00924FF4: MSVCP80 std::basic_string<char>::~basic_string, applied to the local temporary.
 extern int mem_00924FF4;
 
@@ -9534,15 +9534,15 @@ void fn_00487250(void* out, void* arg2, void* arg3) {
 
 // [0x00487370] ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::setRootFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_48 (162 bytes)
 namespace lift_00487370 {
-extern void ext_00402040(void* self, DWORD arg);
+extern void ext_00402040(void* self, DWORD arg); // AVIIO::vfunc_1
 
 // @name ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::setRootFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_48
 // @class ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::setRootFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00487000 (WriteMethodType<DesiredPoseEventData, std::string const &>::vfunc_48).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x00486AF0: sub_00486AF0 (auto-lifted clone of 0x00402050, AnimatableTransform::vfunc_37).
-extern uint32_t ext_00402040(void* self);
+extern uint32_t ext_00402040(void* self); // AVIIO::vfunc_1
 // IAT slot 0x00924FF4: MSVCP80 std::basic_string<char>::~basic_string, applied to the local temporary.
 extern int mem_00924FF4;
 
@@ -9587,9 +9587,9 @@ namespace lift_0048B7E0 {
 // @class ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::addJointWithChildren(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00487000 (WriteMethodType<DesiredPoseEventData, std::string const &>::vfunc_48).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x00486AF0: sub_00486AF0 (auto-lifted clone of 0x00402050, AnimatableTransform::vfunc_37).
-extern uint32_t ext_0048B2A0(void* self);
+extern uint32_t ext_0048B2A0(void* self); // ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::addJointWithChildren(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::collectNodeStrings_0048B2A0
 // IAT slot 0x00924FF4: MSVCP80 std::basic_string<char>::~basic_string, applied to the local temporary.
 extern int mem_00924FF4;
 
@@ -9634,9 +9634,9 @@ namespace lift_0048BDC0 {
 // @class ExprParser::WriteMethodType<NMData::DesiredPoseEventData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::DesiredPoseEventData::setCharacterNameFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00487000 (WriteMethodType<DesiredPoseEventData, std::string const &>::vfunc_48).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x00486AF0: sub_00486AF0 (auto-lifted clone of 0x00402050, AnimatableTransform::vfunc_37).
-extern uint32_t ext_0048B9E0(void* self);
+extern uint32_t ext_0048B9E0(void* self); // NMData::DesiredPoseEventData::setCharacterNameFromFSM
 // IAT slot 0x00924FF4: MSVCP80 std::basic_string<char>::~basic_string, applied to the local temporary.
 extern int mem_00924FF4;
 
@@ -9681,9 +9681,9 @@ namespace lift_004CA4B0 {
 // @class ExprParser::WriteMethodType<NMData::MetaBodyConstraintData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::MetaBodyConstraintData::addMetaBodyFromFSM(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00487000 (WriteMethodType<DesiredPoseEventData, std::string const &>::vfunc_48).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x00486AF0: sub_00486AF0 (auto-lifted clone of 0x00402050, AnimatableTransform::vfunc_37).
-extern uint32_t ext_004CA300(void* self);
+extern uint32_t ext_004CA300(void* self); // GWCCategoryWithButtonsItem::vfunc_11
 // IAT slot 0x00924FF4: MSVCP80 std::basic_string<char>::~basic_string, applied to the local temporary.
 extern int mem_00924FF4;
 
@@ -9728,9 +9728,9 @@ namespace lift_004CA940 {
 // @class ExprParser::WriteMethodType<NMData::MetaBodyConstraintData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::MetaBodyConstraintData::setLockTypeString(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x00487000 (WriteMethodType<DesiredPoseEventData, std::string const &>::vfunc_48).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x00486AF0: sub_00486AF0 (auto-lifted clone of 0x00402050, AnimatableTransform::vfunc_37).
-extern uint32_t ext_004CA590(void* self);
+extern uint32_t ext_004CA590(void* self); // SetIndexFromName
 // IAT slot 0x00924FF4: MSVCP80 std::basic_string<char>::~basic_string, applied to the local temporary.
 extern int mem_00924FF4;
 
@@ -9775,9 +9775,9 @@ namespace lift_00604A40 {
 // @class ExprParser::WriteMethodType<EffectorBase, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &[thunk]: __thiscall EffectorBase::`vcall'{64, {flat}}>
 // @summary Auto-lifted identical-shape clone of 0x00487000 (WriteMethodType<DesiredPoseEventData, std::string const &>::vfunc_48).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x00486AF0: sub_00486AF0 (auto-lifted clone of 0x00402050, AnimatableTransform::vfunc_37).
-extern uint32_t ext_00603690(void* self);
+extern uint32_t ext_00603690(void* self); // VirtualSlot16Thunk
 // IAT slot 0x00924FF4: MSVCP80 std::basic_string<char>::~basic_string, applied to the local temporary.
 extern int mem_00924FF4;
 
@@ -9822,9 +9822,9 @@ namespace lift_00604AF0 {
 // @class ExprParser::WriteMethodType<EffectorBase, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &[thunk]: __thiscall EffectorBase::`vcall'{60, {flat}}>
 // @summary Auto-lifted identical-shape clone of 0x00487000 (WriteMethodType<DesiredPoseEventData, std::string const &>::vfunc_48).
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg).
-extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0046E780(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // forwardVtableSlot4
 // Known callee 0x00486AF0: sub_00486AF0 (auto-lifted clone of 0x00402050, AnimatableTransform::vfunc_37).
-extern uint32_t ext_00603670(void* self);
+extern uint32_t ext_00603670(void* self); // VirtualSlot15Thunk
 // IAT slot 0x00924FF4: MSVCP80 std::basic_string<char>::~basic_string, applied to the local temporary.
 extern int mem_00924FF4;
 

@@ -3,7 +3,7 @@
 
 // [0x005B5C30]
 namespace lift_005B5C30 {
-extern void ext_005B4130();
+extern void ext_005B4130(); // storeValueAndSingleton_005B4130
 
 // @name Geometry::vfunc_15
 // @class Geometry

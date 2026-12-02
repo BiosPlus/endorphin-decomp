@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/State.cpp
 #include "lift_compat.h"
+#include "NMData_State.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
@@ -30,10 +31,10 @@ void fn_0049FAC0(void* self, void* out) {
 bool fn_0049AF70(void* self, const float* pt) {
     const float x = pt[0];
     const float y = pt[1];
-    const float minX = lift_field<float>(self, 0xE0);
-    const float minY = lift_field<float>(self, 0xE4);
-    const float maxX = lift_field<float>(self, 0xE8);
-    const float maxY = lift_field<float>(self, 0xEC);
+    const float minX = lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x1);
+    const float minY = lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_y1);
+    const float maxX = lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x2);
+    const float maxY = lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_y2);
     // Ordered comparisons: NaN inputs yield false, matching the original fcom checks.
     return minX <= x && x <= maxX && minY <= y && y <= maxY;
 }
@@ -46,7 +47,7 @@ namespace lift_0049E000 {
 // @field NMData::State +0xE0 float field_0xE0
 
 
-extern void* __thiscall ext_00498B60(void* self, void* out_rect, void* arg0);
+extern void* __thiscall ext_00498B60(void* self, void* out_rect, void* arg0); // Rect::intersect
 
 uint8_t __thiscall fn_0049E000(void* self, void* arg0) {
     float buf[4];
@@ -65,11 +66,11 @@ uint8_t __thiscall fn_0049E000(void* self, void* arg0) {
 // [0x0049DF50] NMData::State::vfunc_14_off_10 (77 bytes)
 namespace lift_0049DF50 {
 // Known callee 0x0046F7D0: sub_00467320 (Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).)
-extern void ext_0046F7D0(DWORD arg);
+extern void ext_0046F7D0(DWORD arg); // initAndReturnObject
 // Known callee 0x0049D360: sub_0049D360 (35B), takes one stack arg (callee pops), returns in EAX.
-extern DWORD ext_0049D360(DWORD arg);
+extern DWORD ext_0049D360(DWORD arg); // getStaticObject_00ADD81C
 // Known callee 0x0055DA20: initDwordPair (Stores two stack-passed DWORDs into the object at ECX and returns that object pointer (callee pops 8 bytes).)
-extern void* ext_0055DA20(void* self, DWORD a, DWORD b);
+extern void* ext_0055DA20(void* self, DWORD a, DWORD b); // initDwordPair
 
 // @name NMData::State::vfunc_14_off_10
 // @class NMData::State
@@ -105,8 +106,8 @@ namespace lift_0049FC80 {
 // @field NMData::MetaBodyData +0x84 uint32_t* field_0x84
 
 
-extern uint32_t mem_00925134;
-extern void __thiscall ext_0040ECB0(void* self, uint32_t arg);
+extern uint32_t mem_00925134; // "P{b"
+extern void __thiscall ext_0040ECB0(void* self, uint32_t arg); // PushBackString_0040ECB0
 
 void __thiscall fn_0049FC80(void* self, void* arg1) {
     uint8_t* esi = static_cast<uint8_t*>(self) + 0x10C;
@@ -169,7 +170,7 @@ void* fn_0049FA70(void* dst) {
 // [0x0049ABE0] NMData::State::vfunc_35_off_8 (56 bytes)
 namespace lift_0049ABE0 {
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x0046F7D0: initAndReturnObject (Initializes an object via ext_00661620 and returns it.)
 // Known callee 0x0055DA20: initDwordPair (Stores two stack-passed DWORDs into the object at ECX and returns that object pointer (callee pops 8 bytes).)
 
@@ -195,10 +196,10 @@ void __thiscall fn_0049ABE0(void* self, void* arg1, void* arg2) {
 
 // [0x0049E860]
 namespace lift_0049E860 {
-extern uint32_t __thiscall ext_0049E2F0(void* self, uint32_t target_str);
-extern void* __thiscall ext_0041CF00(void* self, void* src);
-extern void __cdecl ext_00671F30(uint32_t* out);
-extern int mem_00925134;
+extern uint32_t __thiscall ext_0049E2F0(void* self, uint32_t target_str); // findByName
+extern void* __thiscall ext_0041CF00(void* self, void* src); // CopyFromSource_0041CF00
+extern void __cdecl ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
+extern int mem_00925134; // "P{b"
 
 // @name NMData::State::lookupValue
 // @class NMData::State
@@ -218,7 +219,7 @@ void* __thiscall fn_0049E860(void* self, void* out, void* unused) {
     }
     uint32_t found = ext_0049E2F0(base + 0x10C, (uint32_t)(uintptr_t)out);
     if (found) {
-        void* sub = (void*)(found + 4);
+        void* sub = (void*)((uintptr_t)found + 4);
         typedef uint32_t (__thiscall *GetFn)(void*);
         void** vtbl = *(void***)sub;
         uint32_t value = ((GetFn)vtbl[0])(sub);
@@ -232,8 +233,8 @@ void* __thiscall fn_0049E860(void* self, void* out, void* unused) {
 
 // [0x0049FCF0]
 namespace lift_0049FCF0 {
-extern void ext_0040ECB0(void* self, const void* value);
-extern char mem_00925134;
+extern void ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
+extern char mem_00925134; // "P{b"
 
 // @name NMData::State::vfunc_6_off_10
 // @class NMData::State
@@ -264,8 +265,8 @@ void fn_0049FCF0(void* self, void* out) {
 // [0x0049E0D0] NMData::State::vfunc_31_off_8 (182 bytes)
 namespace lift_0049E0D0 {
 // Known callee 0x00414D30: Rect2D::initNormalized (Initializes a 2D bounding box from four floats and normalizes min/max X and Y)
-extern void* ext_00414D30(void* self, float x0, float y0, float x1, float y1);
-extern int mem_00925134;
+extern void* ext_00414D30(void* self, float x0, float y0, float x1, float y1); // Rect2D::initNormalized
+extern int mem_00925134; // "P{b"
 
 // @name NMData::State::setRectFromFirstPoint
 // @class NMData::State
@@ -279,8 +280,8 @@ void __thiscall fn_0049E0D0(void* self, void* pts) {
     void (*invalid_parameter)(void) =
         *reinterpret_cast<void (**)(void)>(&mem_00925134);
 
-    float dx = lift_field<float>(self, 0xE8) - lift_field<float>(self, 0xE0);
-    float dy = lift_field<float>(self, 0xEC) - lift_field<float>(self, 0xE4);
+    float dx = lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x2) - lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x1);
+    float dy = lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_y2) - lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_y1);
 
     uint32_t begin = lift_field<uint32_t>(pts, 4);
     uint32_t end   = lift_field<uint32_t>(pts, 8);
@@ -302,24 +303,24 @@ void __thiscall fn_0049E0D0(void* self, void* pts) {
     uint32_t rect[4] = {0, 0, 0, 0};
     void* r = ext_00414D30(rect, px, py, x1, y1);
 
-    lift_field<uint32_t>(self, 0xE0) = lift_field<uint32_t>(r, 0);
-    lift_field<uint32_t>(self, 0xE4) = lift_field<uint32_t>(r, 4);
-    lift_field<uint32_t>(self, 0xE8) = lift_field<uint32_t>(r, 8);
-    lift_field<uint32_t>(self, 0xEC) = lift_field<uint32_t>(r, 12);
+    lift_field<uint32_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x1) = lift_field<uint32_t>(r, 0);
+    lift_field<uint32_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_y1) = lift_field<uint32_t>(r, 4);
+    lift_field<uint32_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x2) = lift_field<uint32_t>(r, 8);
+    lift_field<uint32_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_y2) = lift_field<uint32_t>(r, 12);
 }
 } // namespace lift_0049E0D0
 
 // [0x0049F140] NMData::State::vfunc_14_off_8 (252 bytes)
 namespace lift_0049F140 {
 // Known callee 0x0049F040: searches the intrusive list at this+0xdc for key; returns node+8 (value pointer) or null.
-extern void* __thiscall ext_0049F040(void* self, uint32_t arg);
+extern void* __thiscall ext_0049F040(void* self, uint32_t arg); // NMData::State::findListValueByKey
 // Known callee 0x0049BEE0: walks a sentinel-terminated list and writes the matching {node, value} pair to out; returns out.
-extern void* ext_0049BEE0(void* out, void* sentinel, void* key, void* sentinel2, void* head, uint32_t arg);
+extern void* ext_0049BEE0(void* out, void* sentinel, void* key, void* sentinel2, void* head, uint32_t arg); // FindFirstMatchInList
 // Known callee 0x0049F0C0: searches a sentinel-terminated list for the first node matching arg; returns node+8 or nullptr.
-extern void* __thiscall ext_0049F0C0(void* self, uint32_t arg);
+extern void* __thiscall ext_0049F0C0(void* self, uint32_t arg); // FindMatchingItemInList
 // Metadata lists these as callees, but the 252 bytes never call them; only address is taken below.
 // Import slot for _invalid_parameter_noinfo (MSVC iterator-debug guard); the asm reads it, the portable body omits the guard.
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::State::vfunc_14_off_8
 // @class NMData::State
@@ -375,7 +376,7 @@ namespace lift_0049E190 {
 // @field NMData::State +0xE8 float field_0xE8
 // @field NMData::State +0xEC float field_0xEC
 
-extern float* __thiscall ext_0049CE90(float* self, float* out, float* other);
+extern float* __thiscall ext_0049CE90(float* self, float* out, float* other); // NMData::State::addPairsAndOrder
 
 void __thiscall fn_0049E190(void* self, const float* delta)
 {
@@ -433,9 +434,9 @@ namespace lift_0049CD30 {
 // @field NMData::State +0xEC float rect_y2
 
 extern uint8_t (__thiscall *ext_004976D0)(const void* self, const void* point);
-extern float mem_0094B858;
-extern double mem_00993828;
-extern double mem_00993840;
+extern float mem_0094B858; // 0.007f
+extern double mem_00993828; // 0.5
+extern double mem_00993840; // 3
 
 static inline bool point_in_box(float px, float py, float cx, float cy, float half_extent) {
     float min_x = cx - half_extent;
@@ -474,7 +475,7 @@ int32_t __thiscall fn_0049CD30(const void* self, const void* point) {
 
 // [0x008702F0]
 namespace lift_008702F0 {
-extern void __fastcall ext_006829A0(void* self);
+extern void __fastcall ext_006829A0(void* self); // ReleaseHandleAtOffset88
 
 // @name NMData::State::vfunc_1_off_18
 // @class NMData::State
@@ -489,7 +490,7 @@ void __thiscall fn_008702F0(void* self, void* arg1, void* arg2) {
 // [0x0049AFD0] NMData::State::vfunc_26_off_8 (188 bytes)
 namespace lift_0049AFD0 {
 // Known callee 0x0049ACB0: descriptiveName: allFourFloatsInUnitRange (Returns true if all four float components at p[0..3] lie in [0.0, 1.0]; NaN fails.)
-extern bool ext_0049ACB0(const float* p);
+extern bool ext_0049ACB0(const float* p); // descriptiveName: allFourFloatsInUnitRange
 // Listed in the original callee metadata (sub_00498B60); not called in this function's disasm.
 extern int mem_0094B858;
 
@@ -504,8 +505,8 @@ void fn_0049AFD0(void* self, const float* p, uint32_t arg2) {
     (void)arg2;  // second stack argument (ret 8) is not used by the original code
     // Metadata callee 0x00498B60 is not called by these bytes; address-only reference, no runtime effect.
 
-    const float x1 = lift_field<float>(self, 0xE0);
-    const float y1 = lift_field<float>(self, 0xE4);
+    const float x1 = lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x1);
+    const float y1 = lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_y1);
     const float minDelta = *reinterpret_cast<const float*>(&mem_0094B858);
 
     // Ordered "less than" test: NaN does not reject here (matches the x87 flag logic).
@@ -523,20 +524,20 @@ void fn_0049AFD0(void* self, const float* p, uint32_t arg2) {
         return;
     }
 
-    lift_field<float>(self, 0xE0) = x1;
-    lift_field<float>(self, 0xE4) = y1;
-    lift_field<float>(self, 0xE8) = p[0];
-    lift_field<float>(self, 0xEC) = p[1];
+    lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x1) = x1;
+    lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_y1) = y1;
+    lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x2) = p[0];
+    lift_field<float>(self, lifted_layout::NMData_State_Fields::kOffset_rect_y2) = p[1];
 }
 } // namespace lift_0049AFD0
 
 // [0x004A0150]
 namespace lift_004A0150 {
-extern void ext_00671F30(void* out);
-extern void ext_0049FB70(void* out, void* base, uint32_t prop_id);
-extern void* ext_00499130(void* out, uint32_t value);
-extern void* ext_0049E440(void* self, uint32_t arg2);
-extern void* ext_0049D390(void* dst, uint32_t value);
+extern void ext_00671F30(void* out); // initOutputBufferWithGlobal
+extern void ext_0049FB70(void* out, void* base, uint32_t prop_id); // dispatchObjectPropertyToBuffer
+extern void* ext_00499130(void* out, uint32_t value); // initStaticPairOnce_00499130
+extern void* ext_0049E440(void* self, uint32_t arg2); // initObjectWithStaticBase_0049E440
+extern void* ext_0049D390(void* dst, uint32_t value); // initPairWithStaticHandle
 
 // @name NMData::State::getProperty_004A0150
 // @class NMData::State
@@ -591,19 +592,19 @@ void* __thiscall fn_004A0150(void* self, void* out, uint32_t prop_id) {
 // [0x004A09E0]
 namespace lift_004A09E0 {
 extern void* mem_00ADD190;
-extern const float mem_00940634;
-extern const float mem_009324A4;
-extern const double mem_00993828;
-extern const double mem_0092BD70;
+extern const float mem_00940634; // 0.8f
+extern const float mem_009324A4; // 0.5f
+extern const double mem_00993828; // 0.5
+extern const double mem_0092BD70; // 1e-11
 
-extern void __cdecl ext_00435D00(void* oss, const char* str);
-extern void __thiscall ext_00493D90(void* self);
-extern void __thiscall ext_0049A0D0(void* self, void* ctx, int32_t index);
-extern uint8_t __thiscall ext_0049ABC0(void* self);
-extern void __thiscall ext_0049CCE0(void* self, const std::string* label, void* field, void* oss);
-extern void __thiscall ext_0049E070(void* self, void* ctx);
-extern void __thiscall ext_004A0780(void* self, void* oss);
-extern float* __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3);
+extern void __cdecl ext_00435D00(void* oss, const char* str); // ostreamInsertCString
+extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
+extern void __thiscall ext_0049A0D0(void* self, void* ctx, int32_t index); // Connection::draw
+extern uint8_t __thiscall ext_0049ABC0(void* self); // getByteAt09OfPtr12C
+extern void __thiscall ext_0049CCE0(void* self, const std::string* label, void* field, void* oss); // streamLabeledStringIfNonEmpty
+extern void __thiscall ext_0049E070(void* self, void* ctx); // NMData::State::walkListDraw_0049E070
+extern void __thiscall ext_004A0780(void* self, void* oss); // dumpDebugInfo
+extern float* __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3); // SetFloat4
 
 // @name NMData::State::vfunc_20_off_8
 // @class NMData::State
@@ -870,20 +871,20 @@ extern uint32_t mem_00AA2368;
 extern uint32_t mem_00AA237C;
 extern uint32_t mem_00AA238C;
 extern uint32_t mem_00AA2390;
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern void __thiscall ext_00497450(void* self, void* arg1);
-extern void __cdecl ext_0049D1C0(void* arg0, void* node, uint32_t arg2, uint32_t arg3);
-extern void __cdecl ext_0049D270(void* arg0, void* node, uint32_t arg2, uint32_t arg3, uint32_t arg4);
-extern void __cdecl ext_005006E0(void* arg0, void* node, uint32_t arg2, uint32_t arg3, uint32_t arg4);
-extern void* __thiscall ext_00640110(void* self, uint32_t arg1);
-extern void* __thiscall ext_00640390(void* self, uint32_t arg1, uint32_t arg2);
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg1);
-extern void __cdecl ext_00640A50(void* unused, int a1);
-extern void __cdecl ext_00640A80(void* unused, uint8_t flag);
-extern void __cdecl ext_00662810(void* node, uint32_t arg1, void* arg2);
-extern void __cdecl ext_00682460(void* node, void* arg1, uint32_t arg2);
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void __thiscall ext_00497450(void* self, void* arg1); // feedFieldsToChild_00497450
+extern void __cdecl ext_0049D1C0(void* arg0, void* node, uint32_t arg2, uint32_t arg3); // appendChildrenFromList_0049D1C0
+extern void __cdecl ext_0049D270(void* arg0, void* node, uint32_t arg2, uint32_t arg3, uint32_t arg4); // createNamedChildrenFromRange_0049D270
+extern void __cdecl ext_005006E0(void* arg0, void* node, uint32_t arg2, uint32_t arg3, uint32_t arg4); // dispatchToChildren_005006E0
+extern void* __thiscall ext_00640110(void* self, uint32_t arg1); // findOrCreateChild_00640110
+extern void* __thiscall ext_00640390(void* self, uint32_t arg1, uint32_t arg2); // lookupOrCreateNamedEntry_00640390
+extern void* __thiscall ext_006404E0(void* self, uint32_t arg1); // createChild_006404E0
+extern void __cdecl ext_00640A50(void* unused, int a1); // FormatAndAssignChildName
+extern void __cdecl ext_00640A80(void* unused, uint8_t flag); // ResetChildNameFromBool
+extern void __cdecl ext_00662810(void* node, uint32_t arg1, void* arg2); // setChildNameFromStr_00662810
+extern void __cdecl ext_00682460(void* node, void* arg1, uint32_t arg2); // UpdateChildFromNameOrColor
 
 void* __thiscall fn_0049DBF0(void* self, void* node) {
     if (lift_field<uint8_t>(self, 0x65) != 0 && mem_00B5A0B8 != 0) {
@@ -891,21 +892,21 @@ void* __thiscall fn_0049DBF0(void* self, void* node) {
     }
 
     if (lift_field<uint8_t>(self, 0x64) != 0) {
-        ext_00682460(node, &lift_field<uint8_t>(self, 0x1C), mem_00AA23DC);
+        ext_00682460(node, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x1C), mem_00AA23DC);
         void* tmp = ext_00640110(node, mem_00AA23BC);
         using c_str_fn = const char* (__thiscall*)(void*);
-        const char* str = reinterpret_cast<c_str_fn>(mem_00924FF0)(&lift_field<uint8_t>(self, 0x48));
+        const char* str = reinterpret_cast<c_str_fn>(mem_00924FF0)(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x48));
         ext_00427550(&tmp, str);
-        ext_0049D1C0(&lift_field<uint8_t>(self, 0xC4), node, mem_00AA2388, mem_00AA2384);
+        ext_0049D1C0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_list_0xC4), node, mem_00AA2388, mem_00AA2384);
         if (mem_00B5A0B8 != 0) {
             return node;
         }
         void* sub = ext_00640390(node, mem_00AA2374, 0);
-        ext_00497450(&lift_field<uint8_t>(self, 0xE8), sub);
+        ext_00497450(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x2), sub);
         return node;
     }
 
-    ext_00682460(node, &lift_field<uint8_t>(self, 0x1C), mem_00AA23DC);
+    ext_00682460(node, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x1C), mem_00AA23DC);
     const char* str_ptr = (lift_field<uint32_t>(self, 0x68) != 0)
         ? "0"
         : "1";
@@ -932,18 +933,18 @@ void* __thiscall fn_0049DBF0(void* self, void* node) {
         ext_00662810(node, mem_00AA23AC, lift_field<uint8_t*>(self, 0x12C) + 0x68);
         third_arg = lift_field<uint8_t*>(self, 0x12C) + 0xC4;
     } else {
-        ext_00662810(node, mem_00AA23B0, &lift_field<uint8_t>(self, 0x70));
-        ext_00662810(node, mem_00AA23AC, &lift_field<uint8_t>(self, 0x8C));
-        third_arg = &lift_field<uint8_t>(self, 0xA8);
+        ext_00662810(node, mem_00AA23B0, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x70));
+        ext_00662810(node, mem_00AA23AC, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x8C));
+        third_arg = &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0xA8);
     }
     ext_00662810(node, mem_00AA23B4, third_arg);
 
-    ext_0049D1C0(&lift_field<uint8_t>(self, 0xC4), node, mem_00AA2388, mem_00AA2384);
-    ext_0049D1C0(&lift_field<uint8_t>(self, 0xD0), node, mem_00AA2358, mem_00AA2384);
+    ext_0049D1C0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_list_0xC4), node, mem_00AA2388, mem_00AA2384);
+    ext_0049D1C0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_list_head), node, mem_00AA2358, mem_00AA2384);
 
-    if (lift_field<uint32_t>(self, 0xE4) != 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_y1) != 0) {
         void* list_node_root = ext_00640390(node, mem_00AA2380, 0);
-        void* head = lift_field<void*>(self, 0xE0);
+        void* head = lift_field<void*>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x1);
         void* it = lift_field<void*>(head, 0);
         while (it != head) {
             if (it == nullptr) {
@@ -962,12 +963,12 @@ void* __thiscall fn_0049DBF0(void* self, void* node) {
 
     if (mem_00B5A0B8 == 0) {
         void* sub = ext_00640390(node, mem_00AA2374, 0);
-        ext_00497450(&lift_field<uint8_t>(self, 0xE8), sub);
+        ext_00497450(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x2), sub);
         void* c2 = ext_00640110(node, 0x009404B0u);
         ext_00640A50(c2, lift_field<int>(self, 0xF8));
     }
 
-    ext_005006E0(&lift_field<uint8_t>(self, 0x11C), node, mem_00AA2390, mem_00AA238C, 0);
+    ext_005006E0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_overrideObj), node, mem_00AA2390, mem_00AA238C, 0);
     return node;
 }
 } // namespace lift_0049DBF0
@@ -1025,9 +1026,9 @@ namespace lift_004A1A40 {
     extern uint32_t mem_00A9F104;
     extern uint32_t mem_00AA23BC;
 
-    extern float mem_0093F8EC;
-    extern float mem_00940694;
-    extern float mem_00940690;
+    extern float mem_0093F8EC; // 0.1f
+    extern float mem_00940694; // 0.2f
+    extern float mem_00940690; // 0.3f
 
     extern uint8_t (__cdecl *mem_00924FC0)(const void*, const char*);
     extern void (__thiscall *mem_00924FE8)(void*);
@@ -1035,7 +1036,7 @@ namespace lift_004A1A40 {
     extern const char* (__thiscall *mem_00924FF0)(const void*);
     extern void (__thiscall *mem_00924FF4)(void*);
     extern void (__thiscall *mem_00924FE4)(void*, const char*);
-    extern void (__cdecl *mem_00925134)(void);
+    extern void (__cdecl *mem_00925134)(void); // "P{b"
 
     void* __thiscall ext_00403560(void* self, const void* src);
     void __cdecl ext_004275E0(void* dst, void* obj);
@@ -1280,11 +1281,11 @@ namespace lift_004A0350 {
 // @field NMData::State +0xD8 void* field_0xD8
 
 
-extern uint32_t mem_00925134;
-extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
-extern void ext_0041A920(void* self, uint32_t valuePtr);
-extern void ext_004A02D0(void* self, void* arg1, void* arg2);
-extern void ext_0059A140(void* self, void* out, void* a2, uint32_t pos, void* valuePtr);
+extern uint32_t mem_00925134; // "P{b"
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last); // eraseInt32Range
+extern void ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
+extern void ext_004A02D0(void* self, void* arg1, void* arg2); // NMData::State::collectMatchingChildren
+extern void ext_0059A140(void* self, void* out, void* a2, uint32_t pos, void* valuePtr); // vectorRangeInsertHelper
 
 bool __thiscall fn_004A0350(void* self, void* arg1, void* arg2) {
     void* outPair[2] = {nullptr, nullptr};

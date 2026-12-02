@@ -4,15 +4,15 @@
 // [0x0050C520] sub_0050C520 (238 bytes)
 namespace lift_0050C520 {
 // Known callee 0x00405FB0: throwErrorFromLiteral (Builds a std::string from the .rdata literal at 0x928F30 and throws it wrapped in a std::exception-derived object.)
-extern void __thiscall ext_00405FB0(void* self);
+extern void __thiscall ext_00405FB0(void* self); // throwErrorFromLiteral
 // Known callee 0x004277B0: std_allocate_36byte_array (Allocates an array of 36-byte elements with overflow check, throwing std::bad_alloc on overflow.)
-extern void* ext_004277B0(uint32_t count, uint32_t zero);
+extern void* ext_004277B0(uint32_t count, uint32_t zero); // std_allocate_36byte_array
 // Copies the 36-byte element range [first, last) into dest, with self as the owning object; returns the new end pointer.
-extern void* ext_0050B3E0(const void* first, const void* last, void* dest, void* self, uint32_t hint1, uint32_t hint2);
+extern void* ext_0050B3E0(const void* first, const void* last, void* dest, void* self, uint32_t hint1, uint32_t hint2); // copyStringFloatEntryRange
 // Known callee 0x0050B960: Unknown::DestroyElementsAndReset_0050B960 (Calls vtable slot 0 (deleting-destructor style, flag 0) on each 0x24-byte element between begin and end, frees the buffer at begin, then nulls begin/end/capacity.)
-extern void __thiscall ext_0050B960(void* self);
+extern void __thiscall ext_0050B960(void* self); // DestroyElementsAndReset_0050B960
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (called indirectly through [0x925134]).
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @name NMData::TaskManager::copyFromSourceRange_0050C520
 // @class NMData::TaskManager

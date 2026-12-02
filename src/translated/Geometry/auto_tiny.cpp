@@ -4,10 +4,10 @@
 extern "C" int mem_00B59400;
 extern "C" int mem_0095F7D8;
 extern "C" int mem_00924FDC;
-extern "C" void __fastcall ext_005B1140(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_005B1140(void* self); // Geometry::GeometryType::initVtable
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name Geometry::AnimationType::vfunc_8
 // @class Geometry::AnimationType
 // @summary Returns the address of the global mem_00B59400 (ignores this).
@@ -16,11 +16,11 @@ int* fn_005B1110(void* self) {
     (void)self;
     return &mem_00B59400;
 }
-extern "C" void __fastcall ext_005B5260(void* self);
+extern "C" void __fastcall ext_005B5260(void* self); // Geometry::MeshType::releaseOwnedHandlesAndReset
 // Constant 0x00993828: .rdata double 0.5
-extern "C" const double mem_00993828;
+extern "C" const double mem_00993828; // 0.5
 
-extern "C" const double mem_00993828;
+extern "C" const double mem_00993828; // 0.5
 // @name Geometry::SphereType::vfunc_9
 // @class Geometry::SphereType
 // @summary Loads a single float from the pointer passed as the second stack argument and returns it on the x87 stack (ignores this).

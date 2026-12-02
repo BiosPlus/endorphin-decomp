@@ -5,29 +5,29 @@
 #include <cstdio>
 #include <cstring>
 
-extern "C" void __fastcall ext_00671040(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_00671040(void* self); // cleanupSubObjects_00671040
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name popReturnToEdiAndRet4
 // @summary Pops the return address into edi and returns, releasing 4 bytes of stack arguments.
 extern "C" void __stdcall fn_0067AEE8() {
     // Branchless tiny leaf: restores edi from the stack, then returns popping 4 bytes of arguments.
 }
 extern "C" int32_t mem_00B59DB8;
-extern "C" void __fastcall ext_00493D90(void* self);
-extern "C" void __fastcall ext_004AEE60(void* self);
+extern "C" void __fastcall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
+extern "C" void __fastcall ext_004AEE60(void* self); // StdListClear
 extern "C" int mem_0098C254;
-extern "C" void __fastcall ext_0065F440(void* self);
+extern "C" void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
 
-extern "C" void __fastcall ext_0065F440(void* self);
+extern "C" void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
 // @name cleanup_epilogue_pop_edi_stdcall4
 // @summary Stdcall (ret 4) epilogue fragment: restores the saved edi register and drops one stack argument; no other effect.
 extern "C" void __stdcall fn_0067AF28(void* arg) {
     (void)arg;
 }
-extern "C" void __fastcall ext_00679990(void* self);
-extern "C" void __fastcall ext_0067A080(void* self);
+extern "C" void __fastcall ext_00679990(void* self); // PerfTimer::getElapsedMs
+extern "C" void __fastcall ext_0067A080(void* self); // LookupOrThrow
 extern "C" int mem_0098C5E4;
 
 // @name scalarDeletingDestructor
@@ -228,7 +228,7 @@ void fn_00672060(void* self) {
 // [0x00673B60] sub_00673B60 (17 bytes)
 namespace lift_00673B60 {
 // Known callee 0x00687250: SubObject::getActiveSubobject (Returns the address of the +0x10 subobject when the flag at +0x68 is zero, otherwise the +0x54 subobject.)
-extern void* ext_00687250(void* self);
+extern void* ext_00687250(void* self); // SubObject::getActiveSubobject
 
 // @name SubObject::getInlineOrDelegate
 // @class SubObject

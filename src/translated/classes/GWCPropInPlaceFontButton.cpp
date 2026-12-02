@@ -10,19 +10,19 @@ extern void* mem_00925688;
 extern void* mem_00925694;
 extern void* mem_00B5D200;
 
-extern void __thiscall ext_006AD0C0(void* self, int flag);
-extern void* __thiscall ext_006B4440(void* self);
-extern void* __thiscall ext_006B4430(void* self);
-extern void __thiscall ext_008727E4(void* self, void* lplfInitial, uint32_t dwFlags, void* pdcPrinter, void* pParentWnd);
-extern int __thiscall ext_008727DE(void* self);
-extern void __thiscall ext_006B4450(void* self, uint32_t color);
-extern void __thiscall ext_008727D8(void* self, void* lpLogFont);
-extern void __thiscall ext_006A5FF2(void* self);
-extern uintptr_t __thiscall ext_006A5FFE(void* self, uintptr_t hObj);
-extern void* __stdcall ext_006A5E00(uintptr_t hwnd);
-extern uintptr_t __thiscall ext_006AD940(void* self);
-extern void* __thiscall ext_006A60D0(void* self);
-extern void __thiscall ext_006A5F6E(void* self);
+extern void __thiscall ext_006AD0C0(void* self, int flag); // setByteFieldAt0x41
+extern void* __thiscall ext_006B4440(void* self); // getIntField44
+extern void* __thiscall ext_006B4430(void* self); // getIntField40
+extern void __thiscall ext_008727E4(void* self, void* lplfInitial, uint32_t dwFlags, void* pdcPrinter, void* pParentWnd); // thunk_MFC80_ord_391
+extern int __thiscall ext_008727DE(void* self); // thunk_MFC80_ord_2022
+extern void __thiscall ext_006B4450(void* self, uint32_t color); // Sensors::CompoundSensorConvertRefFrame::vfunc_26
+extern void __thiscall ext_008727D8(void* self, void* lpLogFont); // thunk_MFC80_ord_2584
+extern void __thiscall ext_006A5FF2(void* self); // thunk_MFC80_ord_1934
+extern uintptr_t __thiscall ext_006A5FFE(void* self, uintptr_t hObj); // thunk_MFC80_ord_1280
+extern void* __stdcall ext_006A5E00(uintptr_t hwnd); // thunk_MFC80_ord_2372
+extern uintptr_t __thiscall ext_006AD940(void* self); // getIntField2C
+extern void* __thiscall ext_006A60D0(void* self); // thunk_MFC80_ord_5833
+extern void __thiscall ext_006A5F6E(void* self); // thunk_MFC80_ord_605
 
 // @name GWCPropInPlaceFontButton::vfunc_79
 // @class GWCPropInPlaceFontButton

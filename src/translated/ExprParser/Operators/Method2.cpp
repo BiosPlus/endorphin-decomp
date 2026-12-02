@@ -10,9 +10,9 @@ namespace lift_006A2100 {
 // @field std::vector<Entry8> +0x08 uint8_t* end
 
 
-extern void ext_0048A120(uint8_t* begin, uint8_t* end);
-extern void ext_006A6DD2(void);
-extern void (*mem_00925134)(void);
+extern void ext_0048A120(uint8_t* begin, uint8_t* end); // ForEachEntryDispatchVirtual_0048A120
+extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
+extern void (*mem_00925134)(void); // "P{b"
 
 void __thiscall fn_006A2100(void* self, uint8_t* arg1, uint8_t* arg2) {
     (void)self;

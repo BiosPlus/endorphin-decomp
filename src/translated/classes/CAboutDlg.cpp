@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CAboutDlg.cpp
 #include "lift_compat.h"
+#include "CAboutDlg.h"
 
 // [0x00464670] CAboutDlg::vfunc_7_off_74 (40 bytes)
 namespace lift_00464670 {
@@ -25,16 +26,16 @@ void* fn_00464670(void* self) {
 
 // [0x00464E30]
 namespace lift_00464E30 {
-extern void ext_006A6244(void);
-extern void __thiscall ext_0040F230(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
-extern void* ext_006A5EDE(void);
-extern void* __thiscall ext_006A4010(void* self);
-extern void* __thiscall ext_006A4040(void* self, void* out, int arg);
-extern void __thiscall ext_006A5F50(void* self, const void* arg);
-extern void __thiscall ext_006A5E72(void* self, uint32_t arg);
-extern void* ext_00430E20(void* out, void* str1, const void* psz2);
+extern void ext_006A6244(void); // thunk_MFC80_ord_4579
+extern void __thiscall ext_0040F230(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // setRectAndInvalidate
+extern void* ext_006A5EDE(void); // thunk_MFC80_ord_1084
+extern void* __thiscall ext_006A4010(void* self); // getStaticInstance
+extern void* __thiscall ext_006A4040(void* self, void* out, int arg); // HaspLicense::readStringEntry
+extern void __thiscall ext_006A5F50(void* self, const void* arg); // thunk_MFC80_ord_6067
+extern void __thiscall ext_006A5E72(void* self, uint32_t arg); // thunk_MFC80_ord_6090
+extern void* ext_00430E20(void* out, void* str1, const void* psz2); // CString_concat_cstr
 
-extern uint32_t mem_0093A0C8;
+extern uint32_t mem_0093A0C8; // "MOV"
 extern uint32_t mem_0093A0CC;
 extern uint32_t mem_0093A0D0;
 extern uint32_t mem_0093A0E8;
@@ -102,8 +103,8 @@ int __thiscall fn_00464E30(void* self) {
     ex = ext_006A5EDE();
     void* icon2 = loadIcon(lift_field<void*>(ex, 0x8), reinterpret_cast<const char*>(uintptr_t{0xFD}));
 
-    sendMessage(lift_field<void*>(self, 0x20), 0x80, 1, reinterpret_cast<intptr_t>(icon1));
-    sendMessage(lift_field<void*>(self, 0x20), 0x80, 0, reinterpret_cast<intptr_t>(icon2));
+    sendMessage(lift_field<void*>(self, lifted_layout::CAboutDlg_Fields::kOffset_hwnd), 0x80, 1, reinterpret_cast<intptr_t>(icon1));
+    sendMessage(lift_field<void*>(self, lifted_layout::CAboutDlg_Fields::kOffset_hwnd), 0x80, 0, reinterpret_cast<intptr_t>(icon2));
 
     try {
         cstrCtor(cs18, lit_9399bc);

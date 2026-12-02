@@ -6,7 +6,7 @@
 namespace lift_0048E370 {
 // Known callee 0x00479550: Unknown::removeChild_00479550 (Finds a child pointer in the vector at this+0x30, notifies it and related owners, then erases it.)
 // Signature per metadata: void sub_00479550(void* self, void* child)
-extern void ext_00479550(void* self, void* child);
+extern void ext_00479550(void* self, void* child); // removeChild_00479550
 
 // @name Commands::DestroyTriggeredEventCommand::vfunc_1
 // @class Commands::DestroyTriggeredEventCommand
@@ -46,7 +46,7 @@ void fn_0048E370(void* self) {
 
 // [0x0048E7B0] Commands::DestroyTriggeredEventCommand::vfunc_3 (169 bytes)
 namespace lift_0048E7B0 {
-extern void* ext_00435D00(void* os, const char* text);
+extern void* ext_00435D00(void* os, const char* text); // ostreamInsertCString
 // MSVCP80 import slots used by the original (ostringstream ctor/<</str()/dtor, and ostream::operator<<(int)).
 // Replaced here by std::ostringstream; the slot addresses are kept as references for differential mapping.
 extern int mem_00924E4C;
@@ -69,7 +69,7 @@ void* __thiscall fn_0048E7B0(void* self, void* out) {
     int32_t value = lift_field<int32_t>(obj, 0x15c);
 
     // Text literal at VA 0x0093E68C (.rdata); referenced by address as in the original push.
-    const char* text = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093E68C));
+    const char* text = "Delete Event At Frame ";
     ext_00435D00(&ss, text);
     ss << value;
 
@@ -81,7 +81,7 @@ void* __thiscall fn_0048E7B0(void* self, void* out) {
 
 // [0x0048E3B0]
 namespace lift_0048E3B0 {
-extern void __thiscall ext_0047D7C0(uint32_t self, uint32_t arg);
+extern void __thiscall ext_0047D7C0(uint32_t self, uint32_t arg); // updateChildBounds_0047D7C0
 
 // @name Commands::DestroyTriggeredEventCommand::vfunc_2
 // @class Commands::DestroyTriggeredEventCommand

@@ -4,7 +4,7 @@
 // [0x00681B30] Properties::PropertyIteratorTypes::ConstStringType::vfunc_9 (30 bytes)
 namespace lift_00681B30 {
 // Known callee 0x0046F7D0: sub_00467320 (Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).)
-extern void ext_0046F7D0(void* arg0, uint32_t arg1);
+extern void ext_0046F7D0(void* arg0, uint32_t arg1); // initAndReturnObject
 
 // @name Properties::PropertyIteratorTypes::ConstStringType::vfunc_9
 // @class Properties::PropertyIteratorTypes::ConstStringType

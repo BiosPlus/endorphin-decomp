@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/Sensors/auto_tiny.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_0062B1F0(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_0062B1F0(void* self); // ResourceHolder::destroyObjectAndFreeField
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name Sensors::AxisSensor::vfunc_16
 // @class Sensors::AxisSensor
 // @summary Returns the float at element `index` of the indexed float array at this+0x30 (thiscall, one stack arg, ret 4).
@@ -13,7 +13,7 @@ float fn_0062B6E0(void* self, int32_t index) {
     // mov eax, [esp+4] ; fld dword ptr [ecx + 4*eax + 0x30] ; ret 4
     return lift_field<float>(self, 0x30 + static_cast<ptrdiff_t>(index) * 4);
 }
-extern "C" void __fastcall ext_0062C450(void* self);
+extern "C" void __fastcall ext_0062C450(void* self); // Sensors::AxisSensor::~AxisSensor
 
 // [0x0062B230] Sensors::SensorIntegral::vfunc_0 (30 bytes)
 // @name Sensors::SensorIntegral::vfunc_0

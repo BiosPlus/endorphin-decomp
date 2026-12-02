@@ -3,11 +3,11 @@
 #include <string>
 
 // Callee: sub_006720C0 (thiscall-style: this in ecx, one stack argument).
-extern "C" uint32_t __thiscall ext_006720C0(uint32_t self, uint32_t arg);
+extern "C" uint32_t __thiscall ext_006720C0(uint32_t self, uint32_t arg); // call_call_initStaticObjectTable
 // Callee 0x00672080: receives the object, a float value, and a zero int.
-extern "C" void ext_00672080(void* self, float value, int zero);
+extern "C" void ext_00672080(void* self, float value, int zero); // call_call_initStaticObjectTable
 
-extern "C" void ext_00672080(void* self, float value, int zero);
+extern "C" void ext_00672080(void* self, float value, int zero); // call_call_initStaticObjectTable
 // @name ExprParser::RealType::vfunc_8
 // @class ExprParser::RealType
 // @summary Two-argument stdcall forwarder: passes the first stack argument as the callee's this and the second as its single stack argument, returning the callee's result.
@@ -33,9 +33,9 @@ void* fn_0066AD40(void* self, const float* value) {
     return self;
 }
 // Callee 0x0046C390: receives the object and a float value (cdecl, caller cleans up).
-extern "C" void ext_0046C390(void* self, float value);
+extern "C" void ext_0046C390(void* self, float value); // formatFloatTrimmedStringWrapper
 
-extern "C" void ext_0046C390(void* self, float value);
+extern "C" void ext_0046C390(void* self, float value); // formatFloatTrimmedStringWrapper
 // @name ExprParser::RealType::vfunc_2
 // @class ExprParser::RealType
 // @summary Rounds the stored float half away from zero (x < 0 ? x - 0.5 : x + 0.5) and passes it to 0x006A6DE0.
@@ -81,9 +81,9 @@ void* fn_0066CE30(void* self, int32_t arg) {
 // [0x0066EDE0] ExprParser::RealType::vfunc_50 (63 bytes)
 namespace lift_0066EDE0 {
 // Callee 0x00487A30 (thiscall: ecx = self, one float stack argument, callee pops 4 bytes).
-extern void __thiscall ext_00487A30(void* self, float value);
+extern void __thiscall ext_00487A30(void* self, float value); // checkRangeOrThrow
 // Read-only string literal "RealValue" in .rdata.
-extern const char mem_0098B7B4[];
+extern const char mem_0098B7B4[]; // "RealValue"
 
 // @name ExprParser::RealType::vfunc_50
 // @class ExprParser::RealType
@@ -114,7 +114,7 @@ namespace lift_0066ADE0 {
 // @name ExprParser::RealType::vfunc_4
 // @class ExprParser::RealType
 // @summary Reads a float from the second argument and formats it into the caller-supplied std::string out-slot (first argument), returning that slot.
-extern std::string* ext_0046C390(std::string* out, float value);
+extern std::string* ext_0046C390(std::string* out, float value); // formatFloatTrimmedStringWrapper
 
 std::string* fn_0066ADE0(std::string* out, const float* value) {
     float v = *value;

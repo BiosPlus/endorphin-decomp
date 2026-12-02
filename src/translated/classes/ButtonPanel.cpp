@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ButtonPanel.cpp
 #include "lift_compat.h"
+#include "ButtonPanel.h"
 #include <cstdint>
 
 // [0x00455C30]
@@ -17,13 +18,13 @@ namespace lift_00455C30 {
 
 
 extern uint32_t mem_009256AC;
-extern char mem_00936EFC[];
-extern char mem_00936F08[];
-extern char mem_00936F14[];
-extern char mem_00936F20[];
-extern char mem_00936F2C[];
-extern char mem_00936F38[];
-extern char mem_00936F44[];
+extern char mem_00936EFC[]; // "sizeFloatCY"
+extern char mem_00936F08[]; // "sizeFloatCX"
+extern char mem_00936F14[]; // "sizeVertCY"
+extern char mem_00936F20[]; // "sizeVertCX"
+extern char mem_00936F2C[]; // "sizeHorzCY"
+extern char mem_00936F38[]; // "sizeHorzCX"
+extern char mem_00936F44[]; // "%s-SCBar-%d"
 
 extern uint32_t __thiscall fn_00455C30(
     void* self,
@@ -45,16 +46,16 @@ extern uint32_t __thiscall fn_00455C30(
     (void)mem_00936F38;
     (void)mem_00936F44;
 
-    lift_field<int32_t>(self, 0xB0) = cy;
-    lift_field<int32_t>(self, 0xA8) = cy;
-    lift_field<int32_t>(self, 0xA0) = cy;
+    lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cy) = cy;
+    lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szVert_cy) = cy;
+    lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szHorz_cy) = cy;
 
-    lift_field<int32_t>(self, 0xAC) = cx;
-    lift_field<int32_t>(self, 0xA4) = cx;
-    lift_field<int32_t>(self, 0x9C) = cx;
+    lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cx) = cx;
+    lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szVert_cx) = cx;
+    lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szHorz_cx) = cx;
 
     using VFunc92 = uint32_t(__thiscall*)(void*, uint32_t, uint32_t, uint32_t, uint32_t);
-    uintptr_t vtable = lift_field<uintptr_t>(self, 0x0);
+    uintptr_t vtable = lift_field<uintptr_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_vtable);
     auto vfn = *reinterpret_cast<VFunc92*>(vtable + 0x170);
     return vfn(self, arg0, arg1, arg5, arg6);
 }
@@ -63,9 +64,9 @@ extern uint32_t __thiscall fn_00455C30(
 // [0x004582F0] ButtonPanel::vfunc_81 (35 bytes)
 namespace lift_004582F0 {
 // Known callee 0x00454DB0: CSizingControlBarG::vfunc_81 (thiscall, 2 stack args)
-extern void ext_00454DB0(void* self, int32_t arg1, int32_t arg2);
+extern void ext_00454DB0(void* self, int32_t arg1, int32_t arg2); // CSizingControlBarG::vfunc_81
 // Known callee 0x006A5FE0: thunk_MFC80_ord_6237 (IAT jump thunk forwarding to MFC80!ord_6237.)
-extern void ext_006A5FE0(void* self, int32_t arg1, int32_t arg2);
+extern void ext_006A5FE0(void* self, int32_t arg1, int32_t arg2); // thunk_MFC80_ord_6237
 
 // @name ButtonPanel::vfunc_81
 // @class ButtonPanel
@@ -87,9 +88,9 @@ namespace lift_00456CE0 {
 // @field ButtonPanel +0x104 uint32_t m_bgColor
 
 
-extern void __thiscall ext_00455F10(void* self, uint32_t color);
-extern uintptr_t __stdcall ext_006A64AE(uint32_t style, uintptr_t hCursor, uintptr_t hBrush, uintptr_t hIcon);
-extern int32_t __thiscall ext_006A5CE6(void* self, uintptr_t lpszClassName, uintptr_t lpszWindowName, uint32_t dwStyle, const void* rect, uintptr_t pParentWnd, uint32_t nID, uintptr_t pContext);
+extern void __thiscall ext_00455F10(void* self, uint32_t color); // setBackgroundColor
+extern uintptr_t __stdcall ext_006A64AE(uint32_t style, uintptr_t hCursor, uintptr_t hBrush, uintptr_t hIcon); // thunk_MFC80_ord_1161
+extern int32_t __thiscall ext_006A5CE6(void* self, uintptr_t lpszClassName, uintptr_t lpszWindowName, uint32_t dwStyle, const void* rect, uintptr_t pParentWnd, uint32_t nID, uintptr_t pContext); // thunk_MFC80_ord_1599
 
 extern uintptr_t mem_0092571C;
 extern uintptr_t mem_009242F0;
@@ -149,8 +150,8 @@ namespace lift_00454C30 {
 // @field ButtonPanel +0x114 int32_t field_0x114
 // @field ButtonPanel +0x118 int32_t field_0x118
 
-extern void ext_00456370(void* self, RECT* rect, uint32_t code);
-extern int ext_00455F40(void* self);
+extern void ext_00456370(void* self, RECT* rect, uint32_t code); // CSizingControlBar::vfunc_102
+extern int ext_00455F40(void* self); // returnTrueIfNeitherCheckMatches_00455F40
 extern void* mem_00925670;
 
 using CopyRectFn = int (*)(RECT* dst, const RECT* src);
@@ -173,7 +174,7 @@ extern void fn_00454C30(void* self, RECT* out, uint32_t code)
         return;
     }
 
-    void* vtbl = lift_field<void*>(self, 0);
+    void* vtbl = lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_vtable);
     VirtualIntFn vfunc1A4 = reinterpret_cast<VirtualIntFn>(lift_field<void*>(vtbl, 0x1A4));
     int32_t esi;
     int32_t edi;
@@ -209,14 +210,14 @@ namespace lift_00455070 {
 // @field ButtonPanel +0x10c uint8_t field_0x10c
 // @field ButtonPanel +0x120 uint32_t field_0x120
 
-extern int __fastcall ext_00455F40(void* self);
-extern int __fastcall ext_00455CB0(void* self);
+extern int __fastcall ext_00455F40(void* self); // returnTrueIfNeitherCheckMatches_00455F40
+extern int __fastcall ext_00455CB0(void* self); // isModeE81COrE81D
 extern void __fastcall ext_006A5FFE(void* self, int /*edx*/, void* hObj);
 extern void* __fastcall ext_006A610C(void* self, int /*edx*/, void* pObj);
 extern void* __fastcall ext_006A6106(void* self, int /*edx*/, void* ptOut, int32_t x, int32_t y);
 extern int __fastcall ext_006A6100(void* self, int /*edx*/, int32_t x, int32_t y);
 extern void __fastcall ext_00454E80(void* self, int /*edx*/, void* pDC);
-extern void __fastcall ext_006A5FF2(void* self);
+extern void __fastcall ext_006A5FF2(void* self); // thunk_MFC80_ord_1934
 
 extern uint32_t mem_00924084; // GDI32!CreatePen
 extern uint32_t mem_00925678; // USER32!InflateRect
@@ -313,9 +314,9 @@ namespace lift_00456960 {
 // @field ButtonPanel +0xC8 int32_t field_0xc8
 
 
-extern void* __stdcall ext_006A5EDE(void);
-extern int32_t __thiscall ext_006A5EC0(void* self);
-extern int32_t __thiscall ext_006A6532(void* self, const char* section, const char* entry, int32_t defaultVal);
+extern void* __stdcall ext_006A5EDE(void); // thunk_MFC80_ord_1084
+extern int32_t __thiscall ext_006A5EC0(void* self); // thunk_MFC80_ord_2654
+extern int32_t __thiscall ext_006A6532(void* self, const char* section, const char* entry, int32_t defaultVal); // thunk_MFC80_ord_3109
 
 extern int (__cdecl* mem_009256AC)(char* out, const char* fmt, ...);
 
@@ -375,12 +376,12 @@ struct LiftRect {
     int32_t bottom;
 };
 
-extern int __fastcall ext_00455CB0(void* self);
-extern void __fastcall ext_00456510(void* self, void* _edx, int32_t left, int32_t top, int32_t right, int32_t bottom, int32_t hitCode, LiftRect* outRect);
-extern int __fastcall ext_00455CD0(void* self);
-extern void* __stdcall ext_006A6004(void* hdc);
-extern void* __stdcall ext_006A67D2(void);
-extern void* __fastcall ext_006A61A8(void* self, void* _edx, void* obj);
+extern int __fastcall ext_00455CB0(void* self); // isModeE81COrE81D
+extern void __fastcall ext_00456510(void* self, void* _edx, int32_t left, int32_t top, int32_t right, int32_t bottom, int32_t hitCode, LiftRect* outRect); // ButtonPanel::setRectAndAdjustEdgeByHitCode
+extern int __fastcall ext_00455CD0(void* self); // checkModeE81COrE81DByState
+extern void* __stdcall ext_006A6004(void* hdc); // thunk_MFC80_ord_2367
+extern void* __stdcall ext_006A67D2(void); // thunk_MFC80_ord_2790
+extern void* __fastcall ext_006A61A8(void* self, void* _edx, void* obj); // thunk_MFC80_ord_5640
 
     extern int (__stdcall* mem_00925690)(void* hwnd, LiftRect* rect);
     extern int (__stdcall* mem_0092564C)(LiftRect* rect, int dx, int dy);
@@ -400,15 +401,15 @@ extern void __fastcall fn_004571B0(void* self) {
     LiftRect rect4{};
     LiftRect rect5{};
 
-    mem_00925690(lift_field<void*>(self, 0x20), &rect2);
+    mem_00925690(lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_hWnd), &rect2);
 
-    void* dockBar = lift_field<void*>(self, 0x8C);
+    void* dockBar = lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockBar);
     mem_00925690(lift_field<void*>(dockBar, 0x20), &rect4);
 
-    void* dockSite = lift_field<void*>(self, 0x88);
+    void* dockSite = lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockSite);
     mem_00925690(lift_field<void*>(dockSite, 0x20), &rect5);
 
-    ext_00456510(self, nullptr, rect2.left, rect2.top, rect2.right, rect2.bottom, lift_field<int32_t>(self, 0x98), &rect1);
+    ext_00456510(self, nullptr, rect2.left, rect2.top, rect2.right, rect2.bottom, lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest), &rect1);
 
     if (ext_00455CD0(self) == 0) {
         if (isHorz != 0) {
@@ -420,7 +421,7 @@ extern void __fastcall fn_004571B0(void* self) {
         }
     }
 
-    int32_t hitCode = lift_field<int32_t>(self, 0x98);
+    int32_t hitCode = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest);
     int32_t isVerticalEdge = (hitCode == 0xA || hitCode == 0xB) ? 1 : 0;
     int32_t diff = lift_field<int32_t>(self, 0xD4) - lift_field<int32_t>(self, 0xD8);
     int32_t a = isVerticalEdge ? rect1.left : rect1.top;
@@ -432,7 +433,7 @@ extern void __fastcall fn_004571B0(void* self) {
     mem_0092564C(&rect1, dx, dy);
     mem_0092564C(&rect1, -rect5.left, -rect5.top);
 
-    void* hwndSite = lift_field<void*>(lift_field<void*>(self, 0x88), 0x20);
+    void* hwndSite = lift_field<void*>(lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockSite), 0x20);
     void* hdc = mem_009256B4(hwndSite, nullptr, 0x403);
     void* cdc = ext_006A6004(hdc);
     void* brush = ext_006A67D2();
@@ -442,7 +443,7 @@ extern void __fastcall fn_004571B0(void* self) {
     mem_009240C8(cdcHdc, rect1.left, rect1.top, rect1.right - rect1.left, rect1.bottom - rect1.top, 0x5A0049);
 
     ext_006A61A8(cdc, nullptr, oldBrush);
-    void* hwndSite2 = lift_field<void*>(lift_field<void*>(self, 0x88), 0x20);
+    void* hwndSite2 = lift_field<void*>(lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockSite), 0x20);
     mem_00925620(hwndSite2, lift_field<void*>(cdc, 0x4));
 }
 } // namespace lift_004571B0
@@ -464,12 +465,12 @@ struct LiftRect {
     int32_t bottom;
 };
 
-extern void __fastcall ext_00456680(void* self, int32_t* a, int32_t* b, int32_t* out);
-extern int __fastcall ext_00455CB0(void* self);
-extern void* __cdecl ext_00455C20(void);
-extern int __fastcall ext_006A63BE(void* self, void* runtimeClass);
-extern void __fastcall ext_006A5E5A(void* self, int x, int y, int w, int h, int bRepaint);
-extern void ext_006A60EE(void);
+extern void __fastcall ext_00456680(void* self, int32_t* a, int32_t* b, int32_t* out); // ButtonPanel::findNearestFreeSlots_00456680
+extern int __fastcall ext_00455CB0(void* self); // isModeE81COrE81D
+extern void* __cdecl ext_00455C20(void); // CSizingControlBar::vfunc_0
+extern int __fastcall ext_006A63BE(void* self, void* runtimeClass); // thunk_MFC80_ord_3952
+extern void __fastcall ext_006A5E5A(void* self, int x, int y, int w, int h, int bRepaint); // thunk_MFC80_ord_4125
+extern void ext_006A60EE(void); // thunk_MFC80_ord_1185
 
 extern uint32_t mem_00925690;
 extern uint32_t mem_0092564C;
@@ -483,7 +484,7 @@ void __fastcall fn_00456740(void* self) {
     int32_t is_horiz = ext_00455CB0(self);
     int32_t pos = is_horiz ? -2 : 0;
 
-    void* dockBar = lift_field<void*>(self, 0x8C);
+    void* dockBar = lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockBar);
     void* dockHwnd = lift_field<void*>(dockBar, 0x20);
 
     LiftRect rcDockBar{};
@@ -498,7 +499,7 @@ void __fastcall fn_00456740(void* self) {
     }
 
     while (i <= b) {
-        uint8_t* arr = (uint8_t*)lift_field<void*>(self, 0x8C) + 0x98;
+        uint8_t* arr = (uint8_t*)lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockBar) + 0x98;
         if (i < 0 || i >= lift_field<int32_t>(arr, 0x08)) {
             ext_006A60EE();
             return;
@@ -547,7 +548,7 @@ void __fastcall fn_00456740(void* self) {
     }
 
     if (changed != 0) {
-        void* dockSite = lift_field<void*>(self, 0x88);
+        void* dockSite = lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockSite);
         lift_field<uint32_t>(dockSite, 0xD0) |= 0xC;
     }
 }
@@ -586,19 +587,19 @@ extern int32_t* __thiscall fn_00455F80(void* self, int32_t* outSize, int32_t nLe
     }
 
     if (dwMode & 0x44u) {
-        outSize[0] = lift_field<int32_t>(self, 0xAC);
-        outSize[1] = lift_field<int32_t>(self, 0xB0);
+        outSize[0] = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cx);
+        outSize[1] = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cy);
         return outSize;
     }
 
-    void* dockContext = lift_field<void*>(self, 0x90);
+    void* dockContext = lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockContext);
     int32_t hitTest = lift_field<int32_t>(dockContext, 0x8C);
 
     if (lift_field<int32_t>(self, 0xF0) == 0) {
         if (hitTest == 0xA || hitTest == 0xB || hitTest == 0xD ||
             hitTest == 0x10 || hitTest == 0xE || hitTest == 0x11) {
-            outSize[0] = lift_field<int32_t>(self, 0xAC);
-            outSize[1] = lift_field<int32_t>(self, 0xB0);
+            outSize[0] = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cx);
+            outSize[1] = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cy);
             return outSize;
         }
     }
@@ -606,8 +607,8 @@ extern int32_t* __thiscall fn_00455F80(void* self, int32_t* outSize, int32_t nLe
     if (lift_field<int32_t>(self, 0xEC) == 0) {
         if (hitTest == 0xC || hitTest == 0xF || hitTest == 0xD ||
             hitTest == 0x10 || hitTest == 0xE || hitTest == 0x11) {
-            outSize[0] = lift_field<int32_t>(self, 0xAC);
-            outSize[1] = lift_field<int32_t>(self, 0xB0);
+            outSize[0] = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cx);
+            outSize[1] = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cy);
             return outSize;
         }
     }
@@ -621,53 +622,53 @@ extern int32_t* __thiscall fn_00455F80(void* self, int32_t* outSize, int32_t nLe
         mem_00925718(pt);
         void* parentFrame = ext_006A67A8(self);
         mem_00925690(lift_field<void*>(parentFrame, 0x20), rcFrame);
-        mem_00925690(lift_field<void*>(self, 0x20), rcBar);
+        mem_00925690(lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_hWnd), rcBar);
 
         if (hitTest == 0xD || hitTest == 0x10) {
             int32_t minX = rcBar[2] - lift_field<int32_t>(self, 0xC4) - rcBar[0] + rcFrame[0];
-            lift_field<int32_t>(self, 0xAC) = rcBar[2] - rcBar[0] - pt[0] + rcFrame[0];
+            lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cx) = rcBar[2] - rcBar[0] - pt[0] + rcFrame[0];
             int32_t dragX = (pt[0] >= minX) ? minX : pt[0];
-            lift_field<int32_t>(lift_field<void*>(self, 0x90), 0x48) = dragX;
+            lift_field<int32_t>(lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockContext), 0x48) = dragX;
         }
 
         if (hitTest == 0xD || hitTest == 0xE) {
             int32_t minY = rcBar[3] - lift_field<int32_t>(self, 0xC8) - rcBar[1] + rcFrame[1];
-            lift_field<int32_t>(self, 0xB0) = rcBar[3] - rcBar[1] - pt[1] + rcFrame[1];
+            lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cy) = rcBar[3] - rcBar[1] - pt[1] + rcFrame[1];
             int32_t dragY = (pt[1] >= minY) ? minY : pt[1];
-            lift_field<int32_t>(lift_field<void*>(self, 0x90), 0x4C) = dragY;
+            lift_field<int32_t>(lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockContext), 0x4C) = dragY;
         }
 
         if (hitTest == 0xE || hitTest == 0x11) {
-            lift_field<int32_t>(self, 0xAC) = rcBar[2] - rcBar[0] - rcFrame[2] + pt[0];
+            lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cx) = rcBar[2] - rcBar[0] - rcFrame[2] + pt[0];
         }
 
         if (hitTest == 0x10 || hitTest == 0x11) {
-            lift_field<int32_t>(self, 0xB0) = rcBar[3] - rcBar[1] - rcFrame[3] + pt[1];
+            lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cy) = rcBar[3] - rcBar[1] - rcFrame[3] + pt[1];
         }
     } else {
         if (dwMode & 0x20u) {
-            lift_field<int32_t>(self, 0xB0) = nLength;
+            lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cy) = nLength;
         } else {
-            lift_field<int32_t>(self, 0xAC) = nLength;
+            lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cx) = nLength;
         }
     }
 
-    int32_t cx = lift_field<int32_t>(self, 0xAC);
+    int32_t cx = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cx);
     int32_t minCx = lift_field<int32_t>(self, 0xC4);
     if (cx <= minCx) {
         cx = minCx;
     }
-    lift_field<int32_t>(self, 0xAC) = cx;
+    lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cx) = cx;
 
-    int32_t cy = lift_field<int32_t>(self, 0xB0);
+    int32_t cy = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cy);
     int32_t minCy = lift_field<int32_t>(self, 0xC8);
     if (cy <= minCy) {
         cy = minCy;
     }
-    lift_field<int32_t>(self, 0xB0) = cy;
+    lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cy) = cy;
 
-    outSize[0] = lift_field<int32_t>(self, 0xAC);
-    outSize[1] = lift_field<int32_t>(self, 0xB0);
+    outSize[0] = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cx);
+    outSize[1] = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szFloat_cy);
     return outSize;
 }
 } // namespace lift_00455F80
@@ -732,15 +733,15 @@ void __thiscall fn_004575A0(void* self, int32_t nHitTest, int32_t pt_x, int32_t 
     using RedrawWindowFn = int32_t (__stdcall*)(void*, const void*, void*, uint32_t);
     using GetWindowRectFn = int32_t (__stdcall*)(void*, LiftRect*);
 
-    void* hWnd = lift_field<void*>(self, 0x20);
+    void* hWnd = lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_hWnd);
     void* prevCapture = reinterpret_cast<SetCaptureFn>(mem_009256D8)(hWnd);
     ext_006A5E00(prevCapture);
 
     if (lift_field<int32_t>(self, 0xe8) == 0) {
-        reinterpret_cast<RedrawWindowFn>(mem_00925668)(lift_field<void*>(self, 0x20), nullptr, nullptr, 0x180);
+        reinterpret_cast<RedrawWindowFn>(mem_00925668)(lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_hWnd), nullptr, nullptr, 0x180);
     }
 
-    lift_field<int32_t>(self, 0x98) = nHitTest;
+    lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest) = nHitTest;
     lift_field<int32_t>(self, 0xdc) = 1;
 
     int32_t isHorz = ext_00455CB0(self);
@@ -749,11 +750,11 @@ void __thiscall fn_004575A0(void* self, int32_t nHitTest, int32_t pt_x, int32_t 
     lift_field<int32_t>(self, 0xd4) = startCoord;
 
     LiftRect rcWindow{};
-    reinterpret_cast<GetWindowRectFn>(mem_00925690)(lift_field<void*>(self, 0x20), &rcWindow);
+    reinterpret_cast<GetWindowRectFn>(mem_00925690)(lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_hWnd), &rcWindow);
 
     LiftRect rcEdge{};
     ext_00456510(self, rcWindow.left, rcWindow.top, rcWindow.right, rcWindow.bottom,
-                 lift_field<int32_t>(self, 0x98), &rcEdge);
+                 lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest), &rcEdge);
 
     int32_t edgeSum = isHorzHit ? (rcEdge.left + rcEdge.right) : (rcEdge.top + rcEdge.bottom);
     lift_field<int32_t>(self, 0xd8) = lift_field<int32_t>(self, 0xd4) - (edgeSum / 2);
@@ -782,14 +783,14 @@ void __thiscall fn_004575A0(void* self, int32_t nHitTest, int32_t pt_x, int32_t 
             }
         }
 
-        int32_t sz = isHorz ? lift_field<int32_t>(self, 0xa0) : lift_field<int32_t>(self, 0xa4);
+        int32_t sz = isHorz ? lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szHorz_cy) : lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szVert_cx);
         int32_t diff = sz - maxVal;
 
         LiftRect rcDock{};
-        ext_006A67DE(lift_field<void*>(self, 0x88), 0, 0xffff, 0xe900, 1, &rcDock, nullptr, 1);
+        ext_006A67DE(lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockSite), 0, 0xffff, 0xe900, 1, &rcDock, nullptr, 1);
 
         int32_t avail = (isHorz ? (rcDock.bottom - rcDock.top) : (rcDock.right - rcDock.left)) - 2;
-        int32_t hit = lift_field<int32_t>(self, 0x98);
+        int32_t hit = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest);
         if (hit == 12 || hit == 10) {
             lift_field<int32_t>(self, 0xcc) -= avail;
             lift_field<int32_t>(self, 0xd0) += diff;
@@ -798,7 +799,7 @@ void __thiscall fn_004575A0(void* self, int32_t nHitTest, int32_t pt_x, int32_t 
             lift_field<int32_t>(self, 0xd0) += avail;
         }
     } else {
-        int32_t hit = lift_field<int32_t>(self, 0x98);
+        int32_t hit = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest);
         if (hit == 15 || hit == 11) {
             index += 1;
         }
@@ -846,16 +847,16 @@ namespace lift_00457880 {
 // @field ButtonPanel +0xEC int32_t field_0xec
 // @field ButtonPanel +0xF0 int32_t field_0xf0
 
-extern int32_t __thiscall ext_00455CB0(void* self);
-extern void __thiscall ext_006A6778(void* self);
-extern void __thiscall ext_004573A0(void* self, void* list, int32_t* outIndex);
-extern int32_t __thiscall ext_00455CD0(void* self);
-extern void __cdecl ext_006A60EE(void);
-extern void __thiscall ext_006A6784(void* self);
-extern uint32_t mem_00936D44;
+extern int32_t __thiscall ext_00455CB0(void* self); // isModeE81COrE81D
+extern void __thiscall ext_006A6778(void* self); // thunk_MFC80_ord_530
+extern void __thiscall ext_004573A0(void* self, void* list, int32_t* outIndex); // ButtonPanel::collectMatchingBars
+extern int32_t __thiscall ext_00455CD0(void* self); // checkModeE81COrE81DByState
+extern void __cdecl ext_006A60EE(void); // thunk_MFC80_ord_1185
+extern void __thiscall ext_006A6784(void* self); // thunk_MFC80_ord_722
+extern uint32_t mem_00936D44; // "~gj"
 
 void __thiscall fn_00457880(void* self, const int32_t* pt) {
-    int32_t hitTest = lift_field<int32_t>(self, 0x98);
+    int32_t hitTest = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest);
     int32_t pos = 0;
     int32_t isHorzHit = 0;
 
@@ -898,11 +899,11 @@ void __thiscall fn_00457880(void* self, const int32_t* pt) {
     lift_field<int32_t>(self, 0xD4) = pos;
     int32_t isHorz = ext_00455CB0(self);
 
-    int32_t* szPtr = isHorz ? &lift_field<int32_t>(self, 0x9C) : &lift_field<int32_t>(self, 0xA4);
+    int32_t* szPtr = isHorz ? &lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szHorz_cx) : &lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szVert_cx);
     int32_t cx = szPtr[0];
     int32_t cy = szPtr[1];
 
-    switch (lift_field<int32_t>(self, 0x98)) {
+    switch (lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest)) {
         case 0xA: cx -= delta; break;
         case 0xB: cx += delta; break;
         case 0xC: cy -= delta; break;
@@ -930,7 +931,7 @@ void __thiscall fn_00457880(void* self, const int32_t* pt) {
             }
         }
     } else {
-        int32_t curHit = lift_field<int32_t>(self, 0x98);
+        int32_t curHit = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest);
         int32_t idx = outIndex;
         int32_t dirFlag = 0;
 
@@ -996,7 +997,7 @@ void __thiscall fn_00457880(void* self, const int32_t* pt) {
     vfunc100(self);
 
     if (lift_field<int32_t>(self, 0xE8) != 0) {
-        void* dockSite = lift_field<void*>(self, 0x88);
+        void* dockSite = lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockSite);
         lift_field<uint32_t>(dockSite, 0xD0) |= 0xC;
     }
 
@@ -1007,19 +1008,19 @@ void __thiscall fn_00457880(void* self, const int32_t* pt) {
 // [0x00457F60] ButtonPanel::vfunc_79 (592 bytes)
 namespace lift_00457F60 {
 // Known callee 0x006A6778: thunk_MFC80_ord_530 (IAT jump thunk; ecx-only, initializes the CString-like key local.)
-extern void ext_006A6778(void* self);
+extern void ext_006A6778(void* self); // thunk_MFC80_ord_530
 // Known callee 0x00457B90: member lookup taking the key (ecx=this, one stack arg: pointer to key).
 extern void ext_00457B90(void* self, void* key);
 // Known callee 0x00455F40: Unknown::returnTrueIfNeitherCheckMatches_00455F40 (Returns 1 only if both ext_00455CB0 and ext_004090C0 return 0 for self; otherwise returns 0.)
-extern int32_t ext_00455F40(void* self);
+extern int32_t ext_00455F40(void* self); // returnTrueIfNeitherCheckMatches_00455F40
 // Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
-extern void ext_006A60EE();
+extern void ext_006A60EE(); // thunk_MFC80_ord_1185
 // Known callee 0x00457BB0: sub_00457BB0 (922B) (ecx=this, two stack args: extent, flag.)
-extern int32_t ext_00457BB0(void* self, int32_t extent, int32_t flag);
+extern int32_t ext_00457BB0(void* self, int32_t extent, int32_t flag); // ButtonPanel::layoutPaneExtents_00457BB0
 // Known callee 0x006A6784: thunk_MFC80_ord_722 (IAT jump thunk forwarding to MFC80!ord_722; ecx-only, destroys key local.)
-extern void ext_006A6784(void* self);
+extern void ext_006A6784(void* self); // thunk_MFC80_ord_722
 extern int mem_0087EBC8;
-extern int mem_00936D44;
+extern int mem_00936D44; // "~gj"
 extern int mem_009256A4;
 extern int mem_009256A8;
 extern int mem_00925624;
@@ -1068,9 +1069,9 @@ extern int32_t* __thiscall fn_00457F60(void* self, int32_t* out, int32_t gate, i
     if (gate != 0) {
         if (horizontal != 0) {
             out[0] = 0x7fff;
-            out[1] = lift_field<int32_t>(self, 0xA0);
+            out[1] = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szHorz_cy);
         } else {
-            out[0] = lift_field<int32_t>(self, 0xA4);
+            out[0] = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szVert_cx);
             out[1] = 0x7fff;
         }
         return out;
@@ -1082,7 +1083,7 @@ extern int32_t* __thiscall fn_00457F60(void* self, int32_t* out, int32_t gate, i
     key = reinterpret_cast<uintptr_t>(&mem_00936D44);
     ext_00457B90(self, &key);
 
-    void* dockBar = lift_field<void*>(self, 0x8C);
+    void* dockBar = lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockBar);
 
     ChildList list{};
     void* hdwp = nullptr;
@@ -1118,7 +1119,7 @@ extern int32_t* __thiscall fn_00457F60(void* self, int32_t* out, int32_t gate, i
 
     auto isRectEmpty = *reinterpret_cast<int32_t (__stdcall**)(const RECT*)>(&mem_00925624);
     if (isRectEmpty(&rc) != 0) {
-        void* dockSite = lift_field<void*>(self, 0x88);
+        void* dockSite = lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockSite);
         void* hwnd = lift_field<void*>(dockSite, 0x20);
         auto getClientRect = *reinterpret_cast<int32_t (__stdcall**)(void*, RECT*)>(&mem_0092566C);
         getClientRect(hwnd, &rc);
@@ -1131,7 +1132,7 @@ extern int32_t* __thiscall fn_00457F60(void* self, int32_t* out, int32_t gate, i
         extent = rc.bottom - rc.top - 2;
     }
 
-    const uintptr_t selfVtable = lift_field<uintptr_t>(self, 0);
+    const uintptr_t selfVtable = lift_field<uintptr_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_vtable);
     auto queryReady = *reinterpret_cast<int32_t (__thiscall**)(void*)>(selfVtable + 0x15C);
     if (queryReady(self) != 0) {
         if (ext_00455F40(self) == 0 && lift_field<int32_t>(self, 0xE4) != 0) {
@@ -1154,21 +1155,21 @@ extern int32_t* __thiscall fn_00457F60(void* self, int32_t* out, int32_t gate, i
     int32_t second = 0;
     if (horizontal != 0) {
         second = lift_field<int32_t>(self, 0xB8);
-        if (second <= lift_field<int32_t>(self, 0xA0)) {
-            second = lift_field<int32_t>(self, 0xA0);
+        if (second <= lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szHorz_cy)) {
+            second = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szHorz_cy);
         }
         first = lift_field<int32_t>(self, 0xB4);
-        if (first <= lift_field<int32_t>(self, 0x9C)) {
-            first = lift_field<int32_t>(self, 0x9C);
+        if (first <= lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szHorz_cx)) {
+            first = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szHorz_cx);
         }
     } else {
         second = lift_field<int32_t>(self, 0xC0);
-        if (second <= lift_field<int32_t>(self, 0xA8)) {
-            second = lift_field<int32_t>(self, 0xA8);
+        if (second <= lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szVert_cy)) {
+            second = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szVert_cy);
         }
         first = lift_field<int32_t>(self, 0xBC);
-        if (first <= lift_field<int32_t>(self, 0xA4)) {
-            first = lift_field<int32_t>(self, 0xA4);
+        if (first <= lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szVert_cx)) {
+            first = lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szVert_cx);
         }
     }
 

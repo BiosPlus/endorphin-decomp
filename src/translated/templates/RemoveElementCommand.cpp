@@ -5,9 +5,9 @@
 // [0x00527FE0] PointainerWithUndo<UndoablePointainerVector<Interpreter>>::RemoveElementCommand::vfunc_1 (82 bytes)
 namespace lift_00527FE0 {
 // Known callee 0x00527EC0: VectorPtrFindAndErase (Finds a pointer in a vector, clears it to null, erases it via VectorPtrErase, and returns its index.)
-extern int32_t __thiscall ext_00527EC0(void* self, uintptr_t* target_ptr);
+extern int32_t __thiscall ext_00527EC0(void* self, uintptr_t* target_ptr); // VectorPtrFindAndErase
 // Known callee 0x00517510: CallSlot3OnEachEntryThenDispatch (Forwards its argument to CallSlot3OnEachEntry (0x005170D0) on this, then calls 0x00678D70 on this with flag 1.)
-extern void ext_00517510(void* self, void* arg);
+extern void ext_00517510(void* self, void* arg); // CallSlot3OnEachEntryThenDispatch
 
 // @name PointainerWithUndo<UndoablePointainerVector<Interpreter>>::RemoveElementCommand::vfunc_1
 // @class PointainerWithUndo<UndoablePointainerVector<Interpreter>>::RemoveElementCommand
@@ -95,11 +95,11 @@ void __thiscall fn_00501620(void* self) {
 // [0x004BC240] PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RemoveElementCommand::vfunc_1 (103 bytes)
 namespace lift_004BC240 {
 // Known callee 0x004BBEB0: std::vector<std::string*>::find_and_erase_null (Finds an element in a vector of std::string*, nulls it out, erases it, and returns its index.)
-extern int32_t ext_004BBEB0(void* self, uint32_t* elem_ptr);
+extern int32_t ext_004BBEB0(void* self, uint32_t* elem_ptr); // std::vector<std::string*>::find_and_erase_null
 // Known callee 0x00517510: CallSlot3OnEachEntryThenDispatch (Forwards its argument to CallSlot3OnEachEntry (0x005170D0) on this, then calls 0x00678D70 on this with flag 1.)
-extern void ext_00517510(void* self, void* arg);
+extern void ext_00517510(void* self, void* arg); // CallSlot3OnEachEntryThenDispatch
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.) Called cdecl with one argument (operator delete).
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Function pointer stored at 0x00924FF4 (points to the std::string destructor, 0x00628FF0).
 extern int mem_00924FF4;
 
@@ -206,8 +206,8 @@ void fn_004B55B0(void* self) {
 
 // [0x0049E370]
 namespace lift_0049E370 {
-extern void* ext_0049D190(void* out, uint32_t value);
-extern void* ext_00435D00(void* out, const char* lit, void* str);
+extern void* ext_0049D190(void* out, uint32_t value); // InitGlobalStringAndCopyConstruct
+extern void* ext_00435D00(void* out, const char* lit, void* str); // ostreamInsertCString
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
 extern uint32_t mem_00924E54; // ostringstream::str()
 extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
@@ -245,8 +245,8 @@ namespace lift_004B4AD0 {
 // @name PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>::RemoveElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>::RemoveElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-extern void* ext_004B4AA0(void* out, uint32_t value);
-extern void* ext_00435D00(void* out, const char* lit, void* str);
+extern void* ext_004B4AA0(void* out, uint32_t value); // CopyInitOnceGlobalString_004B4AA0
+extern void* ext_00435D00(void* out, const char* lit, void* str); // ostreamInsertCString
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
 extern uint32_t mem_00924E54; // ostringstream::str()
 extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
@@ -281,8 +281,8 @@ namespace lift_004BB520 {
 // @name PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RemoveElementCommand::vfunc_3
 // @class PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RemoveElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-extern void* ext_004BA5A0(void* out, uint32_t value);
-extern void* ext_00435D00(void* out, const char* lit, void* str);
+extern void* ext_004BA5A0(void* out, uint32_t value); // FormatStreamedString_004BA5A0
+extern void* ext_00435D00(void* out, const char* lit, void* str); // ostreamInsertCString
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
 extern uint32_t mem_00924E54; // ostringstream::str()
 extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
@@ -317,8 +317,8 @@ namespace lift_004BB5F0 {
 // @name PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RemoveElementCommand::vfunc_3
 // @class PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RemoveElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-extern void* ext_004BA670(void* out, uint32_t value);
-extern void* ext_00435D00(void* out, const char* lit, void* str);
+extern void* ext_004BA670(void* out, uint32_t value); // FormatStreamedDescription_004BA670
+extern void* ext_00435D00(void* out, const char* lit, void* str); // ostreamInsertCString
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
 extern uint32_t mem_00924E54; // ostringstream::str()
 extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
@@ -353,8 +353,8 @@ namespace lift_00500610 {
 // @name PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::RemoveElementCommand::vfunc_3
 // @class PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::RemoveElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-extern void* ext_00500050(void* out, uint32_t value);
-extern void* ext_00435D00(void* out, const char* lit, void* str);
+extern void* ext_00500050(void* out, uint32_t value); // FormatStreamedDescription_00500050
+extern void* ext_00435D00(void* out, const char* lit, void* str); // ostreamInsertCString
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
 extern uint32_t mem_00924E54; // ostringstream::str()
 extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
@@ -389,8 +389,8 @@ namespace lift_0050AE00 {
 // @name PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>::RemoveElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>::RemoveElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-extern void* ext_00509F10(void* out, uint32_t value);
-extern void* ext_00435D00(void* out, const char* lit, void* str);
+extern void* ext_00509F10(void* out, uint32_t value); // CopyInitOnceGlobalString
+extern void* ext_00435D00(void* out, const char* lit, void* str); // ostreamInsertCString
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
 extern uint32_t mem_00924E54; // ostringstream::str()
 extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
@@ -425,8 +425,8 @@ namespace lift_0050AED0 {
 // @name PointainerWithUndo<UndoablePointainerVector<NMData::Task>>::RemoveElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<NMData::Task>>::RemoveElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-extern void* ext_00509F40(void* out, uint32_t value);
-extern void* ext_00435D00(void* out, const char* lit, void* str);
+extern void* ext_00509F40(void* out, uint32_t value); // CopyInitOnceGlobalString
+extern void* ext_00435D00(void* out, const char* lit, void* str); // ostreamInsertCString
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
 extern uint32_t mem_00924E54; // ostringstream::str()
 extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
@@ -461,8 +461,8 @@ namespace lift_00517440 {
 // @name PointainerWithUndo<UndoablePointainerVector<Interpreter>>::RemoveElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<Interpreter>>::RemoveElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-extern void* ext_00517070(void* out, uint32_t value);
-extern void* ext_00435D00(void* out, const char* lit, void* str);
+extern void* ext_00517070(void* out, uint32_t value); // InitOnceGlobalStringCopy_00517070
+extern void* ext_00435D00(void* out, const char* lit, void* str); // ostreamInsertCString
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
 extern uint32_t mem_00924E54; // ostringstream::str()
 extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
@@ -497,8 +497,8 @@ namespace lift_005279F0 {
 // @name PointainerWithUndo<UndoablePointainerVector<NMData::VariableValue>>::RemoveElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<NMData::VariableValue>>::RemoveElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-extern void* ext_00527570(void* out, uint32_t value);
-extern void* ext_00435D00(void* out, const char* lit, void* str);
+extern void* ext_00527570(void* out, uint32_t value); // GetGlobalStringCopy_00527570
+extern void* ext_00435D00(void* out, const char* lit, void* str); // ostreamInsertCString
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
 extern uint32_t mem_00924E54; // ostringstream::str()
 extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
@@ -533,8 +533,8 @@ namespace lift_0060A6A0 {
 // @name PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>::RemoveElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>::RemoveElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-extern void* ext_0060A4F0(void* out, uint32_t value);
-extern void* ext_00435D00(void* out, const char* lit, void* str);
+extern void* ext_0060A4F0(void* out, uint32_t value); // CopyOnceInitString_0060A4F0
+extern void* ext_00435D00(void* out, const char* lit, void* str); // ostreamInsertCString
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
 extern uint32_t mem_00924E54; // ostringstream::str()
 extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)

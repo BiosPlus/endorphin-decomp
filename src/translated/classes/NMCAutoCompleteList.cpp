@@ -3,7 +3,7 @@
 
 // [0x006B8AB0]
 namespace lift_006B8AB0 {
-extern uint32_t __stdcall ext_006A5DA0(uint32_t pMsg);
+extern uint32_t __stdcall ext_006A5DA0(uint32_t pMsg); // thunk_MFC80_ord_5214
 extern uintptr_t mem_009255A0;
 
 // @name NMCAutoCompleteList::PreTranslateMessage

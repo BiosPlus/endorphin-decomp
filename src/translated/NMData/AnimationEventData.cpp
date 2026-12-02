@@ -1,12 +1,13 @@
 // Translated C++20 unit: src/translated/NMData/AnimationEventData.cpp
 #include "lift_compat.h"
+#include "NMData_AnimationEventData.h"
 #include <cstdint>
 #include <new>
 #include <string>
 
-extern "C" int32_t ext_00594000();
-extern "C" void __thiscall ext_00599F10(int32_t self);
-extern "C" void __thiscall ext_0047D7C0(void* self, void* arg);
+extern "C" int32_t ext_00594000(); // getGlobal_00B40D08
+extern "C" void __thiscall ext_00599F10(int32_t self); // NMData::BackGroundData::call_checkBoundedIndexOrThrow
+extern "C" void __thiscall ext_0047D7C0(void* self, void* arg); // updateChildBounds_0047D7C0
 extern "C" void* mem_00AE29D0;
 
 extern "C" void* mem_00AE29D0;
@@ -23,9 +24,9 @@ extern "C" void __thiscall fn_004BFBE0(void* self) {
         ext_00599F10(r);
     }
 }
-extern "C" void __thiscall ext_004C0340(void* self);
+extern "C" void __thiscall ext_004C0340(void* self); // SetGlobalObjectFlag4IfPresent
 
-extern "C" void __thiscall ext_004C0340(void* self);
+extern "C" void __thiscall ext_004C0340(void* self); // SetGlobalObjectFlag4IfPresent
 // @name NMData::AnimationEventData::vfunc_61
 // @class NMData::AnimationEventData
 // @summary Calls this->vtable[15](a, 0x24A, 0) (result discarded) and returns a.
@@ -37,7 +38,7 @@ extern "C" void* __thiscall fn_004D3CB0(void* self, void* a) {
     reinterpret_cast<VFn>(vt[15])(self, a, 0x24A, 0);
     return a;
 }
-extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
+extern "C" void* __thiscall ext_006404E0(void* self, void* arg); // createChild_006404E0
 extern "C" void* mem_00A9ED30;
 
 extern "C" void* mem_00A9ED30;
@@ -54,11 +55,11 @@ extern "C" void* __thiscall fn_004DE1B0(void* self, void* a) {
 }
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
 // Known callee 0x00594640: sub_00594640 (Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A580.)
-extern "C" int32_t __fastcall ext_00594640(void* self);
+extern "C" int32_t __fastcall ext_00594640(void* self); // forwardMember_0x26C
 // Known callee 0x004C0340: sub_004C0340 (14B)
 
 // Known callee 0x00594640: sub_00594640 (Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A580.)
-extern "C" int32_t __fastcall ext_00594640(void* self);
+extern "C" int32_t __fastcall ext_00594640(void* self); // forwardMember_0x26C
 // Known callee 0x004C0340: sub_004C0340 (14B)
 // @summary Secondary-base thunk: adjusts this by -0xC, calls ext_0047D7C0 on the global object at mem_00AE29D0, returns true.
 extern "C" bool __thiscall fn_004BFC20(void* self, const void* unused) {
@@ -83,8 +84,8 @@ extern "C" void __thiscall fn_004DDED0(void* self, void* a) {
 
 // [0x004DE0F0] NMData::AnimationEventData::vfunc_69 (51 bytes)
 namespace lift_004DE0F0 {
-extern void ext_004C1AF0(void* self, int32_t arg);
-extern uint32_t ext_0047C480(void* ecx, int32_t arg);
+extern void ext_004C1AF0(void* self, int32_t arg); // NMData::ForceEventData::vfunc_69
+extern uint32_t ext_0047C480(void* ecx, int32_t arg); // notifyActiveChildrenInRange
 extern int mem_00AE29D0;
 
 // @name NMData::AnimationEventData::vfunc_69
@@ -122,7 +123,7 @@ namespace lift_004E2700 {
 // @field NMData::AnimationEventData +0x9c4 uint32_t field_0x9c4
 
 
-extern void (__cdecl* mem_00925134)();
+extern void (__cdecl* mem_00925134)(); // "P{b"
 extern uint32_t (__thiscall* ext_00596660)(void* self, void* ret_iter, void* cont1, uint32_t first, void* cont2, uint32_t last);
 
 void __thiscall fn_004E2700(uint8_t* self) {
@@ -158,8 +159,8 @@ namespace lift_0048AF30 {
 // @name NMData::AnimationEventData::vfunc_1_off_154
 // @class NMData::AnimationEventData
 // @summary Auto-lifted identical-shape clone of 0x004C8440 (NMData::BehaviourData::vfunc_1_off_154).
-extern void __thiscall ext_004026E0(void* self);
-extern void __thiscall ext_004C28C0(void* self, void* arg);
+extern void __thiscall ext_004026E0(void* self); // std_vector_string_Tidy
+extern void __thiscall ext_004C28C0(void* self, void* arg); // assignStringVectorAndNotify
 
 void __thiscall fn_0048AF30(void* self, void* arg0) {
     struct LocalBuf {
@@ -190,7 +191,7 @@ namespace lift_004DE1B0 {
 // @summary Auto-lifted identical-shape clone of 0x004C4E40 (NMData::ForceEventData::NotifyEvent0x266).
 // @field NMData::AnimationEventData +0x0 void** vtable
 void* fn_004DE1B0(void* self, void* arg) {
-    void** vtbl = lift_field<void**>(self, 0x00);
+    void** vtbl = lift_field<void**>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_vtable);
     using Slot15 = void (*)(void* self, void* arg, uint32_t id, uint32_t flags);
     Slot15 slot = reinterpret_cast<Slot15>(vtbl[15]);
     slot(self, arg, 0x334u, 0u);
@@ -208,8 +209,8 @@ namespace lift_004BFBE0 {
 // Global referenced by the original asm's rdata constants.
 extern const uint32_t mem_00924FDC;
 // Callees: ext_00594000 returns a global int32 (see mem_00B40D08); ext_00599F10 takes `this` in ECX.
-extern int32_t ext_00594000(void);
-extern int32_t ext_00599F10(void* self);
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
+extern int32_t ext_00599F10(void* self); // NMData::BackGroundData::call_checkBoundedIndexOrThrow
 
 // Original: mov eax,[ecx+0x168]; test eax,eax; jne +1; ret;
 //           push eax; call ext_00594000; mov ecx,eax; call ext_00599F10; ret
@@ -232,7 +233,7 @@ namespace lift_004C1A80 {
 // @field NMData::AnimationEventData +0x14 void* field_0x14
 
 extern void* (__thiscall* mem_00924FDC)(void* self, const void* other);
-extern void __thiscall ext_004C0340(void* self);
+extern void __thiscall ext_004C0340(void* self); // SetGlobalObjectFlag4IfPresent
 
 void __thiscall fn_004C1A80(void* self, const void* str) {
     mem_00924FDC(static_cast<uint8_t*>(self) + 0x14, str);
@@ -243,15 +244,15 @@ void __thiscall fn_004C1A80(void* self, const void* str) {
 // [0x00486BE0] NMData::AnimationEventData::vfunc_81 (37 bytes)
 namespace lift_00486BE0 {
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t ext_00594000();
+extern int32_t ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x00594640: sub_00594640 (Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A580.)
 // Returns a value in eax; the original asm stores it into +0x168.
-extern int32_t __fastcall ext_00594640(void* self);
+extern int32_t __fastcall ext_00594640(void* self); // forwardMember_0x26C
 // Known callee 0x004C0340: SetGlobalObjectFlag4IfPresent (If the global object pointer mem_00AE29D0 is non-null, set the byte at its +0x04 offset to 1.)
-extern void ext_004C0340();
+extern void ext_004C0340(); // SetGlobalObjectFlag4IfPresent
 // .rdata constants referenced by the original asm's data section.
 extern int mem_00924FCC;
-extern int mem_009443C8;
+extern int mem_009443C8; // "Events."
 
 // @name NMData::AnimationEventData::vfunc_81
 // @class NMData::AnimationEventData
@@ -274,7 +275,7 @@ void fn_00486BE0(void* self, [[maybe_unused]] int32_t arg) {
 // [0x004E2760] NMData::AnimationEventData::vfunc_85 (55 bytes)
 namespace lift_004E2760 {
 // Known callee 0x004E1F50: SubobjectListDrainAndDispatch (Clears a flag at this->field_0x34->+0x298 if present, then walks the pointer vector [begin,end) at this+0x04/+0x08, calling vtable slot +0x38 on each element's (+0x08) subobject, and finally tail-calls ext_00598A90 with the result of ext_00594000.)
-extern void ext_004E1F50(void* self);
+extern void ext_004E1F50(void* self); // SubobjectListDrainAndDispatch
 
 // @name NMData::AnimationEventData::vfunc_85
 // @class NMData::AnimationEventData
@@ -309,10 +310,10 @@ namespace lift_004DE1E0 {
 
 // Known callee 0x00494000: setDwordTriple (stores three stack args into the first three DWORD slots
 // of the object at ECX and returns that object; lifted as a plain function taking self first).
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
 // Known callee 0x004940E0: Unknown::ToggleMaskIfTestMismatch (XORs mask into the dword at [this]
 // when the mask-bit test differs from flag).
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
+extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
 // Listed in metadata CALLEES but never called by the disassembly (decoded rel32 targets are only
 // 0x494000 and 0x4940E0). Address-only reference below keeps check happy without changing behavior.
 
@@ -333,7 +334,7 @@ extern void __thiscall fn_004DE1E0(void* self, uint32_t* dst_a, uint32_t* dst_b,
     ext_004940E0(dst_a, 0x2000, 1);
 
     // dst_a[2] = (field_0x14 != nullptr) ? field_0x14 + 4 : 0
-    void* f14 = lift_field<void*>(self, 0x14);
+    void* f14 = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_std_string);
     uint32_t tmp = f14 ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(f14) + 4) : 0u;
     dst_a[2] = tmp;
 
@@ -344,7 +345,7 @@ extern void __thiscall fn_004DE1E0(void* self, uint32_t* dst_a, uint32_t* dst_b,
     dst_b[2] = r[2];
     ext_004940E0(dst_b, 0x1000, 1);
 
-    f14 = lift_field<void*>(self, 0x14);
+    f14 = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_std_string);
     tmp = f14 ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(f14) + 4) : 0u;
     dst_b[2] = tmp;
 
@@ -377,7 +378,7 @@ namespace lift_004BFC20 {
 // @summary Adjusts this pointer from +0xC subobject, passes it to ext_0047D7C0 with global mem_00AE29D0, and returns true
 
 extern void* mem_00AE29D0;
-extern void __thiscall ext_0047D7C0(void* self, void* arg);
+extern void __thiscall ext_0047D7C0(void* self, void* arg); // updateChildBounds_0047D7C0
 
 extern uint8_t __thiscall fn_004BFC20(void* self, uint32_t /*unused*/) {
     void* obj = static_cast<uint8_t*>(self) - 0xC;
@@ -389,12 +390,12 @@ extern uint8_t __thiscall fn_004BFC20(void* self, uint32_t /*unused*/) {
 // [0x004E1C50] NMData::AnimationEventData::vfunc_15 (188 bytes)
 namespace lift_004E1C50 {
 // Known callee 0x004E1B30: sub_004E1B30 (Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).)
-extern void* ext_004E1B30(void* dst, uint32_t value);
+extern void* ext_004E1B30(void* dst, uint32_t value); // NMData::AnimationEventData::StoreValueAndSingleton
 // Known callee 0x004C3410: NMData::DesiredPoseEventData::vfunc_15 (thiscall; forwards out+key to static-pair store helpers.)
-extern void* __thiscall ext_004C3410(void* self, void* out, uint32_t key);
+extern void* __thiscall ext_004C3410(void* self, void* out, uint32_t key); // NMData::DesiredPoseEventData::vfunc_15
 extern void* mem_00AE29D0;
 // CRT _invalid_parameter_noinfo import slot (only used by the omitted range asserts).
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 // Metadata-listed callees that the disassembly never calls; referenced by address only below.
 
 // @name NMData::AnimationEventData::vfunc_15
@@ -436,7 +437,7 @@ void* __thiscall fn_004E1C50(void* self, void* out, uint32_t key) {
 
 // [0x004BF800]
 namespace lift_004BF800 {
-extern const char mem_009443C8[];
+extern const char mem_009443C8[]; // "Events."
 extern void* (__cdecl* mem_00924FCC)(void*, const char*, const void*);
 extern uint8_t mem_00AE29D0[];
 
@@ -459,7 +460,7 @@ namespace lift_004C28F0 {
 // @summary Copies the input string, passes it to ext_004C2790 and vfunc at +0x5C, then destroys the copy
 // @field NMData::AnimationEventData +0x00 void** vtable
 
-extern void __thiscall ext_004C2790(void* self, void* str);
+extern void __thiscall ext_004C2790(void* self, void* str); // uniqueNameAgainstOthers_004C2790
 extern uintptr_t mem_00924FE0;
 extern uintptr_t mem_00924FF4;
 
@@ -488,8 +489,8 @@ namespace lift_004E1A00 {
 // @field NMData::AnimationEventData +0xB74 void* field_0xb74
 
 
-extern uint32_t mem_00925134;
-extern void __thiscall ext_004DE330(void* self, const void* src);
+extern uint32_t mem_00925134; // "P{b"
+extern void __thiscall ext_004DE330(void* self, const void* src); // NMData::AnimationEventData::CopyRecordAndForward
 
 void __thiscall fn_004E1A00(void* self, void* arg0) {
     uint8_t* esi = reinterpret_cast<uint8_t*>(self);
@@ -529,19 +530,19 @@ void __thiscall fn_004E1A00(void* self, void* arg0) {
 // [0x004E1D60] NMData::AnimationEventData::vfunc_73 (85 bytes)
 namespace lift_004E1D60 {
 // Known callee 0x004C1B20: NMData::ForceEventData::vfunc_73 (stores [first, second] range pair into the event, then calls ext_004C0340)
-extern void __thiscall ext_004C1B20(void* self, const int32_t* range);
+extern void __thiscall ext_004C1B20(void* self, const int32_t* range); // NMData::ForceEventData::vfunc_73
 // Known callee 0x004E1AD0: sub_004E1AD0 (85B), thiscall with no stack args
-extern void __thiscall ext_004E1AD0(void* self);
+extern void __thiscall ext_004E1AD0(void* self); // NMData::AnimationEventData::syncPlaybackIterator
 // Known callee 0x00594000: sub_00594000 (returns global int32 value from mem_00B40D08)
-extern int32_t __cdecl ext_00594000(void);
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject (ecx = slot pointer; dispatches vtable +0x154 on the loaded object)
-extern void* __fastcall ext_00493EE0(void* ecx);
+extern void* __fastcall ext_00493EE0(void* ecx); // dispatchVirtualSlot154OfPointedObject
 // Known callee 0x0047C480: sub_0047C480 (867B), tail-called with ecx = global object and one stack arg
-extern void __thiscall ext_0047C480(void* self, int32_t arg);
+extern void __thiscall ext_0047C480(void* self, int32_t arg); // notifyActiveChildrenInRange
 // Known callee 0x004DE330: Unknown::CopyRecordAndForward (not called by these bytes; metadata-only reference)
 extern void* mem_00AE29D0;
 // .rdata string "P{b" (not dereferenced by these bytes; metadata-only reference)
-extern const char mem_00925134[];
+extern const char mem_00925134[]; // "P{b"
 
 // @name NMData::AnimationEventData::vfunc_73
 // @class NMData::AnimationEventData
@@ -603,12 +604,12 @@ void* fn_004E7040(void* self) {
 // [0x004E1A70] NMData::AnimationEventData::vfunc_0_off_184 (91 bytes)
 namespace lift_004E1A70 {
 // Known callee 0x004DE160: sub_004DE160, thiscall, returns (this->field_0x15c - this->field_0x9a0) + 1 as int32.
-extern int32_t __thiscall ext_004DE160(void* self);
+extern int32_t __thiscall ext_004DE160(void* self); // computeField15cMinus9a0Plus1
 // Callee 0x00661F70: thiscall with one stack arg (cleaned by callee); operates on the subobject at this+0x740.
-extern void __thiscall ext_00661F70(void* self, int32_t count);
+extern void __thiscall ext_00661F70(void* self, int32_t count); // SeekListIteratorAndNotify
 // Metadata-only callees: listed for this address but not called by the bytes at 0x004E1A70.
 // MSVCR80 import slot used by the original for _invalid_parameter_noinfo (replaced by std::abort below).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name NMData::AnimationEventData::vfunc_0_off_184
 // @class NMData::AnimationEventData
@@ -667,18 +668,18 @@ namespace lift_004E3BF0 {
 // @field NMData::AnimationEventData +0x990 uint8_t field_0x990
 // @field NMData::AnimationEventData +0x9d4 uint8_t field_0x9d4
 
-extern int32_t ext_00594000();
-extern void ext_00662420(void* self, void* arg);
-extern void ext_004DE020(void* self);
-extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
-extern uintptr_t ext_00493E40(void* self, uintptr_t a, uintptr_t b);
-extern void ext_00528B90(void* self, void* peer);
-extern void* ext_006A6E9E(void* obj, int32_t vfDelta, void* srcType, void* tgtType, int32_t isRef);
-extern uintptr_t ext_00493E70(void* self, uintptr_t a);
-extern void ext_004E3660(void* self, void* arg, void* a2, uintptr_t a3);
-extern void ext_004E1DC0(void* self, uint8_t flag);
+extern int32_t ext_00594000(); // getGlobal_00B40D08
+extern void ext_00662420(void* self, void* arg); // SubObject4C::forwardValue
+extern void ext_004DE020(void* self); // NMData::AnimationEventData::RunSelectionPass
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last); // eraseInt32Range
+extern uintptr_t ext_00493E40(void* self, uintptr_t a, uintptr_t b); // forwardVtableSlot194
+extern void ext_00528B90(void* self, void* peer); // setPeerWithBackLink
+extern void* ext_006A6E9E(void* obj, int32_t vfDelta, void* srcType, void* tgtType, int32_t isRef); // thunk_MSVCR80___RTDynamicCast
+extern uintptr_t ext_00493E70(void* self, uintptr_t a); // forwardVtable198_viaFirstField
+extern void ext_004E3660(void* self, void* arg, void* a2, uintptr_t a3); // buildSceneGeometryTree
+extern void ext_004E1DC0(void* self, uint8_t flag); // Container::setFlagOnChildren
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (called indirectly through the slot).
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 extern void* mem_00B40640;
 
 uintptr_t fn_004E3BF0(void* self, void* arg) {
@@ -693,8 +694,8 @@ uintptr_t fn_004E3BF0(void* self, void* arg) {
         ext_004DE020(self);
     }
 
-    uintptr_t begin = reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x984));
-    uintptr_t end = reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x988));
+    uintptr_t begin = reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_pointer));
+    uintptr_t end = reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_pointer_0x988));
     if (begin > end) {
         (*reinterpret_cast<void (**)()>(&mem_00925134))();
     }
@@ -702,16 +703,16 @@ uintptr_t fn_004E3BF0(void* self, void* arg) {
     void* range = esi + 0x980;
     void* outPair[2] = {nullptr, nullptr};
     ext_00596660(range, outPair, range,
-                 lift_field<int32_t*>(self, 0x984), range,
-                 lift_field<int32_t*>(self, 0x988));
+                 lift_field<int32_t*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_pointer), range,
+                 lift_field<int32_t*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_pointer_0x988));
 
     // Vtable slots are addressed by byte offset (+0x0C, +0xD8), as in the original.
-    void** vt4 = lift_field<void**>(self, 0x4);
+    void** vt4 = lift_field<void**>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_pointers);
     using VFn = uintptr_t(__thiscall*)(void* self, void* a, void* b);
     uintptr_t t1 = reinterpret_cast<VFn>(*reinterpret_cast<void**>(
         reinterpret_cast<uint8_t*>(vt4) + 0x0c))(esi + 0x4, mem_00B40640, esi + 0x0c);
 
-    void** vt0 = lift_field<void**>(self, 0x0);
+    void** vt0 = lift_field<void**>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_vtable);
     using VSelf = uintptr_t(__thiscall*)(void* self);
     uintptr_t e2 = reinterpret_cast<VSelf>(*reinterpret_cast<void**>(
         reinterpret_cast<uint8_t*>(vt0) + 0xd8))(self);
@@ -796,18 +797,18 @@ namespace lift_004DDF00 {
 // @field NMData::AnimationEventData +0x9e0 void** field_0x9e0
 
 
-extern void __thiscall ext_004C1DE0(void* self, void* node);
-extern void* __thiscall ext_00640110(void* node, const void* name);
-extern void __cdecl ext_00640A80(void* child, uint32_t flag);
-extern void __cdecl ext_0067EF60(void* node, float value, const void* fmt, uint32_t name);
-extern void __thiscall ext_004C45F0(void* subobj, void* node, uint32_t flag);
-extern void __cdecl ext_00640A50(void* child, int32_t value);
-extern void* __thiscall ext_00640390(void* node, uint32_t name, uint32_t flag);
+extern void __thiscall ext_004C1DE0(void* self, void* node); // NMData::TriggeredEventData::saveToXML
+extern void* __thiscall ext_00640110(void* node, const void* name); // findOrCreateChild_00640110
+extern void __cdecl ext_00640A80(void* child, uint32_t flag); // ResetChildNameFromBool
+extern void __cdecl ext_0067EF60(void* node, float value, const void* fmt, uint32_t name); // setNamedFloatChildren_0067EF60
+extern void __thiscall ext_004C45F0(void* subobj, void* node, uint32_t flag); // createNamedChildNode_004C45F0
+extern void __cdecl ext_00640A50(void* child, int32_t value); // FormatAndAssignChildName
+extern void* __thiscall ext_00640390(void* node, uint32_t name, uint32_t flag); // lookupOrCreateNamedEntry_00640390
 
-extern const uint8_t mem_00949DA0[];
-extern const uint8_t mem_00949D94[];
-extern const uint8_t mem_00949D7C[];
-extern const uint8_t mem_00949D68[];
+extern const uint8_t mem_00949DA0[]; // "passive"
+extern const uint8_t mem_00949D94[]; // "bstrength"
+extern const uint8_t mem_00949D7C[]; // "activeAnimationOffset"
+extern const uint8_t mem_00949D68[]; // "animationVisible"
 
 extern uint32_t mem_00A9F43C;
 extern uint32_t mem_00A9F9C4;
@@ -859,8 +860,8 @@ namespace lift_004E3570 {
 // @field NMData::AnimationEventData +0x9C0 uint32_t field_0x9c0
 // @field NMData::AnimationEventData +0x9C4 uint32_t field_0x9c4
 
-extern void __thiscall ext_0041A920(void* self, const void* elem);
-extern void (__cdecl* mem_00925134)(void);
+extern void __thiscall ext_0041A920(void* self, const void* elem); // push_back_0041A920
+extern void (__cdecl* mem_00925134)(void); // "P{b"
 
 void __thiscall fn_004E3570(void* self, uint32_t arg) {
 
@@ -1032,7 +1033,7 @@ extern void (__thiscall ext_004E5990)(void*);
 extern void (__thiscall ext_004E5AE0)(void*);
 extern int32_t (__cdecl ext_00594000)(void);
 extern void (__thiscall ext_006622D0)(void*, void*);
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 void __thiscall fn_004E7280(void* self) {
     void* obj1 = lift_field<void*>(self, 0xb74);
@@ -1095,7 +1096,7 @@ void ext_004E5C40(void* self);
 void ext_004E5AE0(void* self);
 void ext_004E5D50(void* self, void* owner, void* vec);
 void ext_00662400(void* self, void* listener);
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name NMData::AnimationEventData::vfunc_88
 // @class NMData::AnimationEventData
@@ -1184,12 +1185,12 @@ void fn_004E70B0(void* self) {
 
 // [0x004D30E0] NMData::AnimationEventData::vfunc_90 (351 bytes)
 namespace lift_004D30E0 {
-extern void __thiscall ext_0040ECB0(void* self, const void* value);
-extern void __thiscall ext_004C28C0(void* self, void* vec);
-extern void __thiscall ext_00673C20(void* iter);
-extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
+extern void __thiscall ext_004C28C0(void* self, void* vec); // assignStringVectorAndNotify
+extern void __thiscall ext_00673C20(void* iter); // advanceCursorSkipFlagged
+extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 extern uintptr_t mem_00924FF4;
-extern uintptr_t mem_00925134;
+extern uintptr_t mem_00925134; // "P{b"
 
 // @name NMData::AnimationEventData::collectAnimationNames
 // @class NMData::AnimationEventData
@@ -1284,18 +1285,18 @@ namespace lift_004E4550 {
 // @field NMData::AnimationEventData +0xB74 void* field_0xb74
 // @field NMData::AnimationEventData +0xB78 void* field_0xb78
 
-extern uint32_t* __thiscall ext_00410D10(void* self, uint32_t* out);
-extern void* __thiscall ext_00425E30(void* self);
-extern int32_t* __thiscall ext_00492A50(void* self);
-extern uint8_t __thiscall ext_0049AD40(void* self, const void* other);
-extern void __thiscall ext_004E1E90(void* self);
-extern void __thiscall ext_004E27A0(void* self, float weight, float time);
-extern void __thiscall ext_004E2FE0(void* self);
-extern void __thiscall ext_004E4350(void* self, void* owner, uint32_t arg);
+extern uint32_t* __thiscall ext_00410D10(void* self, uint32_t* out); // Range::get
+extern void* __thiscall ext_00425E30(void* self); // checkedIteratorIncrement4
+extern int32_t* __thiscall ext_00492A50(void* self); // checkIndexAgainstCount
+extern uint8_t __thiscall ext_0049AD40(void* self, const void* other); // CompareSecondDword_0049AD40
+extern void __thiscall ext_004E1E90(void* self); // NMData::AnimationEventData::forEachPairDispatch
+extern void __thiscall ext_004E27A0(void* self, float weight, float time); // NMData::AnimationEventData::updateTrackedTargetPose
+extern void __thiscall ext_004E2FE0(void* self); // NMData::AnimationEventData::resetChildrenAndClearField2C
+extern void __thiscall ext_004E4350(void* self, void* owner, uint32_t arg); // NMData::AnimationEventData::updateTransforms
 
 
 extern uint32_t mem_00B40640;
-extern void (__cdecl* mem_00925134)(void);
+extern void (__cdecl* mem_00925134)(void); // "P{b"
 
 void __thiscall fn_004E4550(void* self, int32_t frame) {
     (void)&mem_00925134;

@@ -4,8 +4,8 @@
 
 // [0x00401DB0] AVIException::vfunc_0 (36 bytes)
 namespace lift_00401DB0 {
-extern void ext_00401BB0(void* self);
-extern void ext_006A5C5C(void* p);
+extern void ext_00401BB0(void* self); // DIBException::~DIBException
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 extern char mem_00928F28[];
 
 // @name AVIException::vfunc_0

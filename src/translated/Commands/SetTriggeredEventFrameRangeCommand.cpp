@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/SetTriggeredEventFrameRangeCommand.cpp
 #include "lift_compat.h"
+#include "Commands_SetTriggeredEventFrameRangeCommand.h"
 #include <cstdint>
 #include <new>
 #include <string>
@@ -22,9 +23,9 @@ namespace lift_0048F920 {
 // @field ChangePrimarySelectionCommand +0x3C uint32_t field_0x3C
 // @field ChangePrimarySelectionCommand +0x40 uint32_t field_0x40
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
-extern void ext_00665810(void* self);
+extern void ext_00665810(void* self); // Command::initVtable
 
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x30 void* field_0x30
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x34 uint32_t field_0x34
@@ -61,7 +62,7 @@ void* fn_0048F920(void* self, uint8_t flags) {
 // [0x0048ED30] Commands::SetTriggeredEventFrameRangeCommand::vfunc_2 (238 bytes)
 namespace lift_0048ED30 {
 // Import slot 0x00925134 holding the MSVCR80 _invalid_parameter_noinfo pointer.
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 
 // @name Commands::SetTriggeredEventFrameRangeCommand::vfunc_2
 // @class Commands::SetTriggeredEventFrameRangeCommand
@@ -138,15 +139,15 @@ void fn_0048ED30(void* self) {
         uint32_t start;
         uint32_t end;
     };
-    RangePair pair{lift_field<uint32_t>(self, 0x18), lift_field<uint32_t>(self, 0x20)};
+    RangePair pair{lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_rangeStart), lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_rangeEnd)};
 
-    void* target = lift_field<void*>(self, 0x10);
+    void* target = lift_field<void*>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_target);
     auto vtable1 = *reinterpret_cast<uintptr_t*>(target);
     auto vfunc_124 = reinterpret_cast<void(__thiscall*)(void*, RangePair*)>(
         *reinterpret_cast<uintptr_t*>(vtable1 + 0x124));
     vfunc_124(target, &pair);
 
-    target = lift_field<void*>(self, 0x10);
+    target = lift_field<void*>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_target);
     auto vtable2 = *reinterpret_cast<uintptr_t*>(target);
     auto vfunc_120 = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(
         *reinterpret_cast<uintptr_t*>(vtable2 + 0x120));
@@ -160,7 +161,7 @@ void* __thiscall ext_0048EF20(void* self, void* out_iter, void* first_cont, void
 uint32_t __thiscall ext_0048EF80(void* self, void* ret_iter, void* first_proxy, void* first_ptr, void* last_proxy, void* last_ptr);
 void __thiscall ext_0047D870(void* self, void* target);
 void __thiscall ext_0047D970(void* self, void* target);
-extern void (__cdecl *mem_00925134)(void);
+extern void (__cdecl *mem_00925134)(void); // "P{b"
 
 // @name Commands::SetTriggeredEventFrameRangeCommand::vfunc_1
 // @class Commands::SetTriggeredEventFrameRangeCommand
@@ -223,7 +224,7 @@ void __fastcall sub_0048F430(void* self) {
 
 // [0x0048E9D0] Commands::SetTriggeredEventFrameRangeCommand::vfunc_3 (203 bytes)
 namespace lift_0048E9D0 {
-extern uint8_t* ext_00435D00(void* os, const char* str);
+extern uint8_t* ext_00435D00(void* os, const char* str); // ostreamInsertCString
 
 extern int mem_00924E4C; // basic_ostringstream<char>::basic_ostringstream(openmode, int) (thiscall)
 extern int mem_00924E5C; // basic_ostream<char>::operator<<(int) (thiscall)

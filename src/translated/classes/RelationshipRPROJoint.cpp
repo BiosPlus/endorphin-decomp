@@ -1,12 +1,13 @@
 // Translated C++20 unit: src/translated/classes/RelationshipRPROJoint.cpp
 #include "lift_compat.h"
+#include "RelationshipRPROJoint.h"
 
 // [0x006595F0] RelationshipRPROJoint::vfunc_52 (24 bytes)
 namespace lift_006595F0 {
 // Known callee 0x00645A00: ZeroDoubleTripleRange (Zeroes the three doubles (+0x00, +0x08, +0x10) of every 24-byte entry in the range [begin, end) held at this+0x10/this+0x14.)
-extern void ext_00645A00(void* self);
+extern void ext_00645A00(void* self); // ZeroDoubleTripleRange
 // Callee 0x0065C5E0 (sub_0065C5E0, 10 bytes); receives this+0x68 as its implicit `this` (ecx).
-extern void ext_0065C5E0(void* self);
+extern void ext_0065C5E0(void* self); // processMemberAt4C
 
 // @name RelationshipRPROJoint::vfunc_52
 // @class RelationshipRPROJoint
@@ -14,7 +15,7 @@ extern void ext_0065C5E0(void* self);
 // @field RelationshipRPROJoint +0x64 uint8_t flag
 void fn_006595F0(void* self) {
     ext_00645A00(self);
-    lift_field<uint8_t>(self, 0x64) = 0;
+    lift_field<uint8_t>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_flag) = 0;
     ext_0065C5E0(static_cast<uint8_t*>(self) + 0x68);
 }
 } // namespace lift_006595F0
@@ -32,12 +33,12 @@ namespace lift_00659770 {
 
 extern void* mem_00B55748;
 
-extern void __thiscall ext_0065C340(void* self, void* arg0);
-extern uint32_t ext_007D8700(uint32_t arg0);
-extern uint32_t __thiscall ext_00647F00(void* self);
-extern uint32_t ext_00480920();
-extern void __thiscall ext_0065C590(void* self, uint32_t arg0, uint32_t arg1, const float* src_mat);
-extern void ext_007C97A0(void* self, uint32_t value);
+extern void __thiscall ext_0065C340(void* self, void* arg0); // setSubObject8C
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
+extern uint32_t __thiscall ext_00647F00(void* self); // GetIndirectField_0x5c_0x00
+extern uint32_t ext_00480920(); // getStaticMatrix4x4
+extern void __thiscall ext_0065C590(void* self, uint32_t arg0, uint32_t arg1, const float* src_mat); // RelationshipRPROJoint::setMatrixAndUpdateTransform
+extern void ext_007C97A0(void* self, uint32_t value); // setField44IfBit0Clear
 
 void __thiscall fn_00659770(void* self, void* arg0, void* arg1) {
     void* p228 = lift_field<void*>(arg0, 0x228);
@@ -149,17 +150,17 @@ namespace lift_00659890 {
 // @field RelationshipRPROJoint +0xf4 uint32_t field_0xf4
 
 
-extern void (__cdecl *mem_00925134)();
-extern void __thiscall ext_0067E560(void* self, const void* p);
-extern void __thiscall ext_0067E820(void* self, uint32_t a);
-extern void __thiscall ext_0067E990(void* self, const void* p);
-extern void __thiscall ext_0065C320(void* self, void* dst);
-extern void __thiscall ext_006943B0(void* self, float* dest, const float* src);
-extern void __thiscall ext_006944D0(void* self, void* src);
-extern void __cdecl ext_007C9AA0(void* self, float x, float y, float z, int32_t flag);
-extern void __cdecl ext_007C9B30(int32_t flag, void* dst);
-extern void __cdecl ext_007C9B60(int32_t flag, float a, float b, float c);
-extern void __cdecl ext_007C9B90(int32_t flag, float a, float b, float c);
+extern void (__cdecl *mem_00925134)(); // "P{b"
+extern void __thiscall ext_0067E560(void* self, const void* p); // buildPaddedMatrixFromParam
+extern void __thiscall ext_0067E820(void* self, uint32_t a); // Matrix4x4::multiplyOrthonormalized
+extern void __thiscall ext_0067E990(void* self, const void* p); // multiplyByInverse
+extern void __thiscall ext_0065C320(void* self, void* dst); // CopyBlock64FromOffset0x0C
+extern void __thiscall ext_006943B0(void* self, float* dest, const float* src); // Vec4::transformByMatrixCopy
+extern void __thiscall ext_006944D0(void* self, void* src); // Quaternion::fromMatrix
+extern void __cdecl ext_007C9AA0(void* self, float x, float y, float z, int32_t flag); // SetVec3ByFlag
+extern void __cdecl ext_007C9B30(int32_t flag, void* dst); // setVec4At1A4
+extern void __cdecl ext_007C9B60(int32_t flag, float a, float b, float c); // setVec3At1C0
+extern void __cdecl ext_007C9B90(int32_t flag, float a, float b, float c); // setVec3At1CC
 
 static void check_vec_index(const uint8_t* begin, const uint8_t* end, ptrdiff_t idx) {
     if (!begin || (end - begin) / 24 <= idx) {
@@ -200,7 +201,7 @@ void __fastcall fn_00659890(void* self, void* /*edx*/) {
     ext_0067E560(mat, vecbuf);
     (void)s24;
 
-    if (lift_field<uint8_t>(self, 0x64) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_flag) != 0) {
         uint8_t buf94[64];
         ext_0065C320(static_cast<uint8_t*>(self) + 0x68, buf94);
         ext_0067E820(static_cast<uint8_t*>(self) + 0x98, lift_field<uint32_t>(self, 0x68));

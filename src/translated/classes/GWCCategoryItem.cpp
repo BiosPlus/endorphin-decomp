@@ -1,10 +1,11 @@
 // Translated C++20 unit: src/translated/classes/GWCCategoryItem.cpp
 #include "lift_compat.h"
+#include "GWCCategoryItem.h"
 
 // [0x006AF890] GWCCategoryItem::vfunc_6 (64 bytes)
 namespace lift_006AF890 {
 // Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
-extern void ext_006A60EE();
+extern void ext_006A60EE(); // thunk_MFC80_ord_1185
 
 // Virtual method slot 8 of child items, __thiscall with one stack argument.
 using ChildVFnFlag = void(__thiscall*)(void*, uint8_t);
@@ -18,22 +19,22 @@ using ChildVFnFlag = void(__thiscall*)(void*, uint8_t);
 void fn_006AF890(void* self, uint8_t flag) {
     lift_field<uint8_t>(lift_field<void*>(self, 0x04), 0x04) = flag;
 
-    if (lift_field<int32_t>(self, 0x58) <= 0) {
+    if (lift_field<int32_t>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_childCount) <= 0) {
         return;
     }
 
     int32_t i = 0;
     for (;;) {
-        if (i < 0 || i >= lift_field<int32_t>(self, 0x58)) {
+        if (i < 0 || i >= lift_field<int32_t>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_childCount)) {
             ext_006A60EE();
             return;
         }
-        void* item = lift_field<void**>(self, 0x54)[i];
+        void* item = lift_field<void**>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_children)[i];
         void** vtbl = *reinterpret_cast<void***>(item);
         reinterpret_cast<ChildVFnFlag>(vtbl[8])(item, flag);
 
         ++i;
-        if (i >= lift_field<int32_t>(self, 0x58)) {
+        if (i >= lift_field<int32_t>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_childCount)) {
             return;
         }
     }
@@ -43,9 +44,9 @@ void fn_006AF890(void* self, uint8_t flag) {
 // [0x006AECA0] GWCCategoryItem::vfunc_5 (32 bytes)
 namespace lift_006AECA0 {
 // Known callee 0x006A7B90: sub_006A7B90 (7 bytes), takes the object pointer in ecx.
-extern void ext_006A7B90(void* self);
+extern void ext_006A7B90(void* self); // getByteAtFD
 // Known callee 0x006ACDF0: GWCHotLinkItem::vfunc_5 (41 bytes), __thiscall with two stack arguments.
-extern void ext_006ACDF0(void* self, uint32_t arg1, uint32_t arg2);
+extern void ext_006ACDF0(void* self, uint32_t arg1, uint32_t arg2); // GWCHotLinkItem::vfunc_5
 
 // @name GWCCategoryItem::vfunc_5
 // @class GWCCategoryItem
@@ -60,11 +61,11 @@ void fn_006AECA0(void* self, uint32_t arg1, uint32_t arg2) {
 // [0x006AF1F0] GWCCategoryItem::vfunc_15 (287 bytes)
 namespace lift_006AF1F0 {
 extern void ext_008B76A9(void);
-extern uintptr_t ext_006A7C00(void* self);
-extern void* ext_006A5E00(void* hwnd);
-extern uint32_t ext_006A7D70(void* self);
-extern uint32_t ext_006A7D50(void* self);
-extern void ext_006A6010(void* self, uint32_t mode);
+extern uintptr_t ext_006A7C00(void* self); // getIntField54
+extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
+extern uint32_t ext_006A7D70(void* self); // getDwordAt190
+extern uint32_t ext_006A7D50(void* self); // getDwordAt194
+extern void ext_006A6010(void* self, uint32_t mode); // thunk_MFC80_ord_5731
 
 extern void* (*mem_00925654)(void);
 extern int32_t (*mem_009256BC)(void* hwnd_parent, void* hwnd_child);
@@ -135,13 +136,13 @@ void fn_006AF1F0(void* self, void* dc, void* rect_ptr) {
 
 // [0x006AF0B0] GWCCategoryItem::vfunc_13 (311 bytes)
 namespace lift_006AF0B0 {
-extern bool ext_006A9540(void* self, uint32_t arg0, void* arg1, uint32_t arg2, uint32_t arg3);
-extern uintptr_t ext_006A7C00(void* self);
-extern void* ext_006A5E00(void* hwnd);
-extern uint32_t ext_006A7D70(void* self);
-extern uint32_t ext_006A7D50(void* self);
-extern void ext_006A6010(void* self, uint32_t mode);
-extern void* ext_006AD010(void* self, void* out_str);
+extern bool ext_006A9540(void* self, uint32_t arg0, void* arg1, uint32_t arg2, uint32_t arg3); // GWCCategoryItem::invokeCategoryProc
+extern uintptr_t ext_006A7C00(void* self); // getIntField54
+extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
+extern uint32_t ext_006A7D70(void* self); // getDwordAt190
+extern uint32_t ext_006A7D50(void* self); // getDwordAt194
+extern void ext_006A6010(void* self, uint32_t mode); // thunk_MFC80_ord_5731
+extern void* ext_006AD010(void* self, void* out_str); // getDeviceContext
 
 extern void* (*mem_00925654)(void);
 extern int32_t (*mem_009256BC)(void* hwnd_parent, void* hwnd_child);
@@ -215,20 +216,20 @@ void fn_006AF0B0(void* self, void* dc, void* rect_ptr) {
 
 // [0x006AFAD0]
 namespace lift_006AFAD0 {
-extern uint8_t ext_006AF840(void* self);
-extern int32_t ext_00626440(void* self);
-extern uintptr_t ext_006A7C00(void* self);
-extern void* ext_006A5E00(void* hwnd);
-extern int32_t ext_004545A0(void* self, void* child);
-extern uint32_t ext_006A7D70(void* self);
-extern uint32_t ext_006A7D50(void* self);
-extern void ext_006A61AE(void* brush, uint32_t color);
-extern void ext_006A6148(void* pen, int32_t style, int32_t width, uint32_t color);
-extern void* ext_006A610C(void* dc, void* out_obj, void* pen);
-extern void* ext_006A6106(void* dc, void* out_pt, int32_t x, int32_t y);
-extern int32_t ext_006A6100(void* dc, int32_t x, int32_t y);
-extern uint8_t ext_006AEC90(void* self);
-extern void ext_006A5FF2(void* gdi_obj);
+extern uint8_t ext_006AF840(void* self); // AnyElementMatches
+extern int32_t ext_00626440(void* self); // TransformRefNode::vfunc_6_off_4
+extern uintptr_t ext_006A7C00(void* self); // getIntField54
+extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
+extern int32_t ext_004545A0(void* self, void* child); // CWnd::IsChild
+extern uint32_t ext_006A7D70(void* self); // getDwordAt190
+extern uint32_t ext_006A7D50(void* self); // getDwordAt194
+extern void ext_006A61AE(void* brush, uint32_t color); // thunk_MFC80_ord_326
+extern void ext_006A6148(void* pen, int32_t style, int32_t width, uint32_t color); // thunk_MFC80_ord_502
+extern void* ext_006A610C(void* dc, void* out_obj, void* pen); // thunk_MFC80_ord_5641
+extern void* ext_006A6106(void* dc, void* out_pt, int32_t x, int32_t y); // thunk_MFC80_ord_4123
+extern int32_t ext_006A6100(void* dc, int32_t x, int32_t y); // thunk_MFC80_ord_4001
+extern uint8_t ext_006AEC90(void* self); // NullRelationship::vfunc_49
+extern void ext_006A5FF2(void* gdi_obj); // thunk_MFC80_ord_1934
 
 extern void* (*mem_00925654)(void);
 extern int32_t (*mem_00925604)(void* hdc, const int32_t* rect, void* hbrush);
@@ -240,7 +241,7 @@ extern void* (*mem_00924070)(void* hdc, void* hgdiobj);
 // @field GWCCategoryItem +0x14 void* field_0x14
 // @field GWCCategoryItem +0x58 int32_t field_0x58
 void fn_006AFAD0(void* self, void* dc, const int32_t* rect_ptr) {
-    if (lift_field<int32_t>(self, 0x58) == 0) {
+    if (lift_field<int32_t>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_childCount) == 0) {
         return;
     }
     if (ext_006AF840(self) == 0) {
@@ -319,9 +320,9 @@ namespace lift_006AF910 {
 // @field GWCCategoryItem +0x10 uint32_t field_0x10
 
 
-extern uint8_t __thiscall ext_006AEC90(void* self);
-extern void __thiscall ext_006AF7E0(void* self, uint8_t expanded);
-extern void __thiscall ext_006AEC70(void* self, uint8_t expanded);
+extern uint8_t __thiscall ext_006AEC90(void* self); // NullRelationship::vfunc_49
+extern void __thiscall ext_006AF7E0(void* self, uint8_t expanded); // GWCCategoryItem::setExpandedRecursive
+extern void __thiscall ext_006AEC70(void* self, uint8_t expanded); // TreeListItem::setExpanded
 
 void __thiscall fn_006AF910(void* self, uint32_t arg1) {
     (void)arg1;
@@ -336,22 +337,22 @@ void __thiscall fn_006AF910(void* self, uint32_t arg1) {
 
 // [0x006AED70]
 namespace lift_006AED70 {
-extern uint8_t ext_006A7C50(void* self);
-extern uint32_t ext_006A7BA0(void* self);
-extern void ext_006A6172(void* dc, const int32_t* rect, uint32_t color);
-extern int32_t ext_00626440(void* self);
-extern uintptr_t ext_006A7C00(void* self);
-extern void* ext_006A5E00(void* hwnd);
-extern uint32_t ext_006A7D10(void* self);
-extern int32_t ext_006A7C40(void* self);
-extern uint8_t ext_006A7BE0(void* self);
-extern void ext_006A6148(void* pen, int32_t style, int32_t width, uint32_t color);
-extern void* ext_006A610C(void* dc, void* gdi_obj);
-extern void* ext_006A6106(void* dc, void* out_pt, int32_t x, int32_t y);
-extern int32_t ext_006A6100(void* dc, int32_t x, int32_t y);
-extern void ext_006A5FF2(void* gdi_obj);
-extern void* ext_006A7BF0(void* self);
-extern void ext_006A5FFE(void* cfont, void* hfont);
+extern uint8_t ext_006A7C50(void* self); // getByteAt179
+extern uint32_t ext_006A7BA0(void* self); // getDwordAt184
+extern void ext_006A6172(void* dc, const int32_t* rect, uint32_t color); // thunk_MFC80_ord_2264
+extern int32_t ext_00626440(void* self); // TransformRefNode::vfunc_6_off_4
+extern uintptr_t ext_006A7C00(void* self); // getIntField54
+extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
+extern uint32_t ext_006A7D10(void* self); // getDwordAt188
+extern int32_t ext_006A7C40(void* self); // getDwordAtEC
+extern uint8_t ext_006A7BE0(void* self); // getByteAtF5
+extern void ext_006A6148(void* pen, int32_t style, int32_t width, uint32_t color); // thunk_MFC80_ord_502
+extern void* ext_006A610C(void* dc, void* gdi_obj); // thunk_MFC80_ord_5641
+extern void* ext_006A6106(void* dc, void* out_pt, int32_t x, int32_t y); // thunk_MFC80_ord_4123
+extern int32_t ext_006A6100(void* dc, int32_t x, int32_t y); // thunk_MFC80_ord_4001
+extern void ext_006A5FF2(void* gdi_obj); // thunk_MFC80_ord_1934
+extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
+extern void ext_006A5FFE(void* cfont, void* hfont); // thunk_MFC80_ord_1280
 
 extern void* (*mem_00925654)(void);
 extern int32_t (*mem_009256BC)(void* hwnd_parent, void* hwnd);
@@ -373,7 +374,7 @@ void fn_006AED70(void* self, void* dc, int32_t rect_left, int32_t rect_top, int3
         ext_006A6172(dc, rect, bg_color);
     }
 
-    auto vtable = lift_field<void**>(self, 0x0);
+    auto vtable = lift_field<void**>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_vftable);
     auto vfunc_14 = reinterpret_cast<void (*)(void*, void*, int32_t*)>(vtable[0x38 / 4]);
     vfunc_14(self, dc, rect);
 
@@ -466,7 +467,7 @@ int32_t __thiscall fn_006ACF60(void* self, uint32_t arg1) {
     uint8_t flag = static_cast<uint8_t>(arg1 & 0xFF);
     bool shouldUpdate = (flag == 0);
     if (!shouldUpdate) {
-        uint8_t* ptr3c = lift_field<uint8_t*>(self, 0x3C);
+        uint8_t* ptr3c = lift_field<uint8_t*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_pfnInvoke6);
         if (ptr3c == nullptr || *ptr3c == 1) {
             shouldUpdate = true;
         }

@@ -2,7 +2,7 @@
 #include "lift_compat.h"
 
 // Known callee 0x0053A610: Primitives::Plane::vfunc_25 (If global mem_00AEE8A8 is set, stores ext_00661A80(global, self+0x14 or null) into +0x30; then sets +0x08 = arg3, +0x20 = 0, and +0x04 = 1.)
-extern "C" void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern "C" void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
 // std::string::operator[](size_t) const (MSVCP80), reached through the IAT slot mem_00924FFC whose .rdata value is 0x0062B156.
 extern "C" const char& ext_0062B156(const void* self, uint32_t pos);
 
@@ -25,7 +25,7 @@ namespace lift_0053DA40 {
 
 
 // Plane::vfunc_25 (0x0053A610): (this, arg1, arg2, arg3)
-extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
 
 // IAT slot holding MSVCP80 std::string::operator[](size_type) const
 extern const uint32_t mem_00924FFC;
@@ -63,15 +63,15 @@ namespace lift_0053B8A0 {
 // @field Primitives::Sphyl +0x4C uint32_t field_0x4C
 
 
-extern uint32_t* __thiscall ext_005B11D0(uintptr_t self, uint32_t index);
-extern void __stdcall ext_0063E036(uintptr_t quadric, double radius, int32_t slices, int32_t stacks);
-extern void __stdcall ext_0063E01E(uintptr_t quadric, uint32_t orientation);
-extern void __stdcall ext_0063E02A(uintptr_t quadric, double baseRadius, double topRadius, double height, int32_t slices, int32_t stacks);
+extern uint32_t* __thiscall ext_005B11D0(uintptr_t self, uint32_t index); // getElementPtr
+extern void __stdcall ext_0063E036(uintptr_t quadric, double radius, int32_t slices, int32_t stacks); // thunk_GLU32_gluSphere
+extern void __stdcall ext_0063E01E(uintptr_t quadric, uint32_t orientation); // thunk_GLU32_gluQuadricOrientation
+extern void __stdcall ext_0063E02A(uintptr_t quadric, double baseRadius, double topRadius, double height, int32_t slices, int32_t stacks); // thunk_GLU32_gluCylinder
 
-extern void (__stdcall *mem_00925414)(void);
-extern void (__stdcall *mem_009253D0)(float x, float y, float z);
+extern void (__stdcall *mem_00925414)(void); // ":tb"
+extern void (__stdcall *mem_009253D0)(float x, float y, float z); // 9.04122e-39f
 extern void (__stdcall *mem_00925404)(void);
-extern const double mem_00993828;
+extern const double mem_00993828; // 0.5
 
 void __thiscall fn_0053B8A0(void* self, uint32_t /*unused*/) {
     mem_00925414();

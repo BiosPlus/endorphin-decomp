@@ -3,11 +3,11 @@
 #include <new>
 #include <string>
 
-extern "C" void __thiscall ext_005DF1F0(void* self, void* a, void* b);
-extern "C" void* ext_006A5C62(size_t size);
-extern "C" void* ext_005CCA70(void* self, void* owner);
+extern "C" void __thiscall ext_005DF1F0(void* self, void* a, void* b); // AnimatableTransform::vfunc_15
+extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
+extern "C" void* ext_005CCA70(void* self, void* owner); // NMData::CollisionModelDataBase::CopyConstructor_005CCA70
 
-extern "C" void* ext_005CCA70(void* self, void* owner);
+extern "C" void* ext_005CCA70(void* self, void* owner); // NMData::CollisionModelDataBase::CopyConstructor_005CCA70
 // @name NMData::CollisionModelDataBase::vfunc_15
 // @class NMData::CollisionModelDataBase
 // @summary Auto-lifted identical-shape clone of 0x005C32B0 (NMData::FluidObjectData::vfunc_15).

@@ -4,12 +4,12 @@
 // [0x004BA3B0] NMData::EngineData::vfunc_14 (131 bytes)
 namespace lift_004BA3B0 {
 // Known callee 0x0046F7D0: sub_00467320 (Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).)
-extern void ext_0046F7D0(DWORD arg);
-extern DWORD ext_004BA1D0(void* arg);
-extern DWORD ext_004BA200(void* arg);
+extern void ext_0046F7D0(DWORD arg); // initAndReturnObject
+extern DWORD ext_004BA1D0(void* arg); // getStaticObject_00AE169C
+extern DWORD ext_004BA200(void* arg); // getStaticObject_00AE16A4
 // Known callee 0x0055DA20: initDwordPair (Stores two stack-passed DWORDs into the object at ECX and returns that object pointer (callee pops 8 bytes).)
-extern void* ext_0055DA20(void* self, DWORD a, DWORD b);
-extern void ext_00661680(void* self, DWORD a, DWORD b);
+extern void* ext_0055DA20(void* self, DWORD a, DWORD b); // initDwordPair
+extern void ext_00661680(void* self, DWORD a, DWORD b); // call_DispatchSubcallByIndex
 
 // @name NMData::EngineData::vfunc_14
 // @class NMData::EngineData

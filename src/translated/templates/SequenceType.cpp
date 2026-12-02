@@ -30,9 +30,9 @@ void fn_004C2160(void* self) {
 
 // [0x00505B30]
 namespace lift_00505B30 {
-extern uint32_t mem_00925134;
-extern uint32_t __thiscall ext_00494FF0(void* self, void* arg1, uint32_t arg2);
-extern void __thiscall ext_00493D90(void* self);
+extern uint32_t mem_00925134; // "P{b"
+extern uint32_t __thiscall ext_00494FF0(void* self, void* arg1, uint32_t arg2); // initWithOneAndArg
+extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 
 // @name SequenceType_VectorChromosome_vfunc_3
 // @class Properties::SequenceType<std::vector<Chromosome, std::allocator<Chromosome>>, Properties::GetPropertySource, DeRefValue>
@@ -136,11 +136,11 @@ void __stdcall fn_0050AD30(void* holder, void* visitor) {
 // [0x00514820] Properties::SequenceType<DoubleArray, Properties::GetTerminalParent, DeRefValue>::vfunc_3 (206 bytes)
 namespace lift_00514820 {
 // Known callee 0x005142F0: WrapPairInit_005142F0 (Forwards (self, pair) to ext_005136C0 with a zero DWORD and returns self.)
-extern void* __thiscall ext_005142F0(void* self, void* pair_out, uint32_t value);
+extern void* __thiscall ext_005142F0(void* self, void* pair_out, uint32_t value); // WrapPairInit_005142F0
 // Known callee 0x00493D90: AddCharacterDialog::vfunc_3 (1B), invoked on a temporary as its destructor-like cleanup.
-extern void __thiscall ext_00493D90(void* self);
+extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 // Import slot: _invalid_parameter_noinfo (MSVCR80)
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name Properties::SequenceType::vfunc_3
 // @class Properties::SequenceType<DoubleArray, Properties::GetTerminalParent, DeRefValue>
@@ -193,11 +193,11 @@ void __stdcall fn_00514820(void* self, void* visitor) {
 // [0x00522F00] Properties::SequenceType<std::vector<NMData::VariableValue, std::allocator<NMData::VariableValue>>, Properties::GetPropertySource, DeRefValue>::vfunc_3 (206 bytes)
 namespace lift_00522F00 {
 // Known callee 0x00494FF0: initWithOneAndArg (__stdcall(arg1, arg2); calls ext_00661680 on arg1 with (1, arg2); returns arg1).
-extern uint32_t ext_00494FF0(uint32_t arg1, uint32_t arg2);
+extern uint32_t ext_00494FF0(uint32_t arg1, uint32_t arg2); // initWithOneAndArg
 // Callee 0x00493D90: AddCharacterDialog::vfunc_3 (1 byte, no-op stub; invoked with ecx = frame temp).
-extern void ext_00493D90(void* self);
+extern void ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 // MSVCR80!_invalid_parameter_noinfo IAT slot (address held in the slot).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 static inline void* lift_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
@@ -275,9 +275,9 @@ void fn_00522F00(void* a1, void* a2) {
 // [0x00495910] Properties::SequenceType<UnsortedSet<NMData::SourceRigNode *>, Properties::GetPropertySource, DeRefPointer>::vfunc_3 (208 bytes)
 namespace lift_00495910 {
 // Known callee 0x00494FF0: initWithOneAndArg (Calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
-extern void* __stdcall ext_00494FF0(void* arg1, uint32_t arg2);
+extern void* __stdcall ext_00494FF0(void* arg1, uint32_t arg2); // initWithOneAndArg
 // Callee 0x00493D90: AddCharacterDialog::vfunc_3 (1 byte, invoked on a temporary at esp+0x18)
-extern void __thiscall ext_00493D90(void* self);
+extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 extern uint32_t mem_00925134;  // import slot: _invalid_parameter_noinfo (MSVCR80)
 
 // @name Properties::SequenceType::vfunc_3

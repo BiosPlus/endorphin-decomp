@@ -59,8 +59,8 @@ bool MultiTrackView_MultiTrackViewStates_MoveState_vfunc_7(void* self,
 
 // [0x00442C90]
 namespace lift_00442C90 {
-extern void __thiscall ext_0043F520(void* self, void* arg0, uint32_t arg1);
-extern uint8_t __thiscall ext_0041C880(void* self, uint32_t index);
+extern void __thiscall ext_0043F520(void* self, void* arg0, uint32_t arg1); // collectAndDispatchDequeNodes_0043F520
+extern uint8_t __thiscall ext_0041C880(void* self, uint32_t index); // StateManager::setStateByIndex
 
 // @name MultiTrackView::MultiTrackViewStates::MoveState::vfunc_4
 // @class MultiTrackView::MultiTrackViewStates::MoveState
@@ -91,32 +91,32 @@ using PFN_ScreenToClient = BOOL (*)(HWND, POINT*);
 using PFN_InvalidParam = void (*)(void);
 
 // Known callee 0x0043C900: SetCursorFromTable (thiscall, one arg: index)
-extern void ext_0043C900(void* self, uint32_t index);
+extern void ext_0043C900(void* self, uint32_t index); // SetCursorFromTable
 // Known callee 0x0041A920: sub_0041A920 (thiscall, one arg: pointer to a void* value)
-extern void ext_0041A920(void* self, void** arg);
+extern void ext_0041A920(void* self, void** arg); // push_back_0041A920
 // Known callee 0x0043C920: sub_0043C920 (thiscall, returns int32)
-extern int32_t ext_0043C920(void* self);
+extern int32_t ext_0043C920(void* self); // getSubobjectPtr0x80
 // Known callee 0x0043CDD0: pixelToTime (thiscall, one arg: int32 x, returns double)
-extern double ext_0043CDD0(void* self, int32_t x);
+extern double ext_0043CDD0(void* self, int32_t x); // pixelToTime
 // Known callee 0x004408E0: setDoublePairAt50_58 (thiscall, two double args, callee pops 16)
-extern void ext_004408E0(void* self, double a0, double a1);
+extern void ext_004408E0(void* self, double a0, double a1); // setDoublePairAt50_58
 // Known callee 0x00440900: sub_00440900 (clone of 0x004408E0, two double args)
-extern void ext_00440900(void* self, double a0, double a1);
+extern void ext_00440900(void* self, double a0, double a1); // setDoublePairAt50_58
 // Known callee 0x00441020: called with no stack args in asm, result used as int32.
 // (Callee metadata names it GetStringLiteral_00440680; asm treats return as int32.)
-extern int32_t ext_00441020(void* self);
+extern int32_t ext_00441020(void* self); // GetStringLiteral_00440680
 // Known callee 0x00441040: Unknown::addConstantAndTruncateToInt (returns int32)
-extern int32_t ext_00441040(void* self);
+extern int32_t ext_00441040(void* self); // addConstantAndTruncateToInt
 // Known callee 0x00441060: Unknown::roundedFieldPlusConstToInt (returns int32)
-extern int32_t ext_00441060(void* self);
+extern int32_t ext_00441060(void* self); // MultiTrackView::MultiTrackViewStates::MoveState::roundedFieldPlusConstToInt
 // Known callee 0x00441090: MemberToInt32RoundedOffsetField98 (returns int32)
-extern int32_t ext_00441090(void* self);
+extern int32_t ext_00441090(void* self); // MemberToInt32RoundedOffsetField98
 // Known callee 0x004AFF30: sub_004AFF30 (thiscall, one int32 arg)
-extern void ext_004AFF30(void* self, int32_t value);
+extern void ext_004AFF30(void* self, int32_t value); // Vector::assignFrom_004AFF30
 // Known callee 0x00596660: eraseInt32Range (thiscall; out, a2, first, a4, last)
-extern void ext_00596660(void* self, void** out, void* a2, void** first, void* a4, void** last);
+extern void ext_00596660(void* self, void** out, void* a2, void** first, void* a4, void** last); // eraseInt32Range
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk, cdecl, one arg: previous capture HWND)
-extern void ext_006A5E00(HWND prevCapture);
+extern void ext_006A5E00(HWND prevCapture); // thunk_MFC80_ord_2372
 
 // @name MultiTrackView::MultiTrackViewStates::MoveState::vfunc_1
 // @class MultiTrackView::MultiTrackViewStates::MoveState
@@ -246,7 +246,7 @@ namespace lift_00443C30 {
     int32_t __thiscall ext_00441040(void* self);
     double __thiscall ext_00443A10(void* self, int32_t x, int32_t y);
     int32_t __thiscall ext_00443AE0(void* self, int32_t x, int32_t y);
-    extern void (__cdecl *mem_00925134)();
+    extern void (__cdecl *mem_00925134)(); // "P{b"
     extern BOOL (__stdcall *mem_00925688)(HWND, const RECT*, BOOL);
 
 uint8_t __thiscall fn_00443C30(void* self, int32_t /*unused*/, int32_t x, int32_t y) {

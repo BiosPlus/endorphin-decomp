@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Primitives/File.cpp
 #include "lift_compat.h"
+#include "Primitives_File.h"
 
 // [0x0053BD10]
 // @name Primitives::File::vfunc_29
@@ -49,7 +50,7 @@ extern void(__stdcall* mem_009254D8)(GLdouble, GLdouble, GLdouble); // glScaled
 
 // Internal helpers.
 extern float* __thiscall ext_005B11D0(void* self, int arg);  // returns float* for the given index
-extern void __thiscall ext_00550FA0(void* self, uint32_t* arg);
+extern void __thiscall ext_00550FA0(void* self, uint32_t* arg); // drawIndexedPrimitivesDispatch
 
 static constexpr GLenum kGL_NORMALIZE = 0x0BA1;
 
@@ -65,8 +66,8 @@ void __thiscall fn_0053BD50(void* self, uint32_t /*stack arg, unused, ret 4*/) {
                  static_cast<GLdouble>(*r2),
                  static_cast<GLdouble>(*r1));
 
-    uint32_t* field = &lift_field<uint32_t>(self, 0x86C);
-    ext_00550FA0(&lift_field<uint8_t>(self, 0x3C), field);
+    uint32_t* field = &lift_field<uint32_t>(self, lifted_layout::Primitives_File_Fields::kOffset_initArg);
+    ext_00550FA0(&lift_field<uint8_t>(self, lifted_layout::Primitives_File_Fields::kOffset_subObject), field);
 
     mem_00925438(kGL_NORMALIZE);
     mem_00925404();
@@ -83,11 +84,11 @@ namespace lift_0053DB40 {
 // @field Primitives::File +0x86C uint32_t field_0x86C
 
 
-extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
-extern void ext_00551390(void* self, const char* path, void* out_info);
-extern uint8_t ext_006629B0(void* str);
-extern void* ext_006690D0(void* out_str, void* base_str, void* rel_str);
-extern void ext_00669AD0(void* str);
+extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
+extern void ext_00551390(void* self, const char* path, void* out_info); // ObjLoader::loadFile
+extern uint8_t ext_006629B0(void* str); // fileExistsFromString
+extern void* ext_006690D0(void* out_str, void* base_str, void* rel_str); // getStaticObject_00B59548
+extern void ext_00669AD0(void* str); // forwardTo_00669140
 
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FEC;
@@ -129,7 +130,7 @@ void fn_0053DB40(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     using DtorFn = void (__thiscall*)(void*);
 
     reinterpret_cast<CtorFn>(static_cast<uintptr_t>(mem_00924FE4))(
-        tmp_str1, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00955D18)));
+        tmp_str1, "ImageImport");
 
     void* resolved = ext_006690D0(tmp_str2, tmp_str1, path_str);
     ext_00669AD0(resolved);

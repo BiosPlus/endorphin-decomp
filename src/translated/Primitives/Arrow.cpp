@@ -3,23 +3,23 @@
 
 // GL_RESCALE_NORMAL (0x803A) passed to glEnable / glDisable.
 // glEnable (OPENGL32, cdecl; enables a GL capability).
-extern "C" void (*mem_00925418)(unsigned int cap);
+extern "C" void (*mem_00925418)(unsigned int cap); // "Jtb"
 // glPushMatrix (OPENGL32, cdecl).
-extern "C" void (*mem_00925414)(void);
+extern "C" void (*mem_00925414)(void); // ":tb"
 // glRotatef (OPENGL32, cdecl; angle, x, y, z).
-extern "C" void (*mem_009254CC)(float angle, float x, float y, float z);
+extern "C" void (*mem_009254CC)(float angle, float x, float y, float z); // 9.042537e-39f
 // glPopMatrix (OPENGL32, cdecl).
 extern "C" void (*mem_00925404)(void);
 // glDisable (OPENGL32, cdecl; disables a GL capability).
 extern "C" void (*mem_00925438)(unsigned int cap);
 // Rotation angle constant: 90.0f.
-extern "C" const float mem_00955A30;
+extern "C" const float mem_00955A30; // 90f
 // Rotation axis component constant: -1.0f.
-extern "C" const float mem_0093F7B8;
+extern "C" const float mem_0093F7B8; // -1f
 // Callee: thiscall on (self + 0x3C) with three float stack arguments (x, y, z).
-extern "C" void ext_00538CF0(void* self, float x, float y, float z);
+extern "C" void ext_00538CF0(void* self, float x, float y, float z); // SetFloatsFields18_1C_20
 
-extern "C" void ext_00538CF0(void* self, float x, float y, float z);
+extern "C" void ext_00538CF0(void* self, float x, float y, float z); // SetFloatsFields18_1C_20
 // @name Primitives::Arrow::vfunc_28
 // @class Primitives::Arrow
 // @summary Enables GL_RESCALE_NORMAL, rotates 90 degrees about -Y, invokes the embedded sub-object's vtable slot 0x58 with -1.0f, then restores the matrix and disables GL_RESCALE_NORMAL.
@@ -55,9 +55,9 @@ void fn_0052F420(void* self, const float* v) {
 
 // [0x0052FE50] Primitives::Arrow::vfunc_0 (96 bytes)
 namespace lift_0052FE50 {
-extern void ext_00538CD0(void* self);
-extern void ext_0053A810(void* self);
-extern void ext_006A5C5C(void* p);
+extern void ext_00538CD0(void* self); // destroyQuadricGraphicAlt
+extern void ext_0053A810(void* self); // dtor_0053A810
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name Primitives::Arrow::scalar_deleting_dtor
 // @class Primitives::Arrow
@@ -84,11 +84,11 @@ void* fn_0052FE50(void* self, uint32_t flags) {
 // [0x0053E0C0] Primitives::Arrow::vfunc_25 (162 bytes)
 namespace lift_0053E0C0 {
 // Known callee 0x0053A610: Primitives::Plane::vfunc_25 (thiscall; self in ecx, three stack args, ret 0xC).
-extern void ext_0053A610(void* self, void* arg1, void* arg2, uint32_t arg3);
+extern void ext_0053A610(void* self, void* arg1, void* arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
 // Callee 0x005B11E0: thiscall accessor on arg1; takes an index and one 32-bit value, returns a float.
-extern float ext_005B11E0(void* self, uint32_t index, uint32_t value);
+extern float ext_005B11E0(void* self, uint32_t index, uint32_t value); // ReadFloatArrayElement
 // Callee 0x00538D10: thiscall on the subobject at self+0x3C; takes one float argument.
-extern void ext_00538D10(void* self, float value);
+extern void ext_00538D10(void* self, float value); // SetFloatsFields18_1C_20_And24
 
 // @name Primitives::Arrow::vfunc_25
 // @class Primitives::Arrow

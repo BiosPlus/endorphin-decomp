@@ -1,7 +1,7 @@
 // Translated C++20 unit: src/translated/classes/NMFileIO.cpp
 #include "lift_compat.h"
 
-extern "C" void ext_00552B00(void* self, void* arg);
+extern "C" void ext_00552B00(void* self, void* arg); // SerializeProperties_00552B00
 
 // [0x00553720] NMFileIO::vfunc_3 (36 bytes)
 // @name NMFileIO::vfunc_3
@@ -17,11 +17,11 @@ void* fn_00553720(void* self, void* arg) {
 
 // [0x00558D70] NMFileIO::vfunc_1 (280 bytes)
 namespace lift_00558D70 {
-extern void ext_00406FC0(void* self, void* arg);
-extern void ext_00427A60(void* self);
-extern void ext_00554530(void* self, uint32_t arg);
+extern void ext_00406FC0(void* self, void* arg); // call_assign
+extern void ext_00427A60(void* self); // advanceIteratorUntilMatch
+extern void ext_00554530(void* self, uint32_t arg); // DeserializeProperties_00554530
 extern uint32_t mem_00924FC0;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00A9EFAC;
 
 // Checked vector iterator as laid out on the stack by the original code:

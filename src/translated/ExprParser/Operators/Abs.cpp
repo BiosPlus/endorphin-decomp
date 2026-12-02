@@ -3,12 +3,12 @@
 #include <stdexcept>
 
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern "C" void ext_006A6DD2();
-extern "C" int mem_00925134;
+extern "C" void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
+extern "C" int mem_00925134; // "P{b"
 
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern "C" void ext_006A6DD2();
-extern "C" int mem_00925134;
+extern "C" void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
+extern "C" int mem_00925134; // "P{b"
 // @summary Forwards to virtual slot 47 (+0xBC) of the object at self+0x04, passing self as the argument.
 // @field ExprParser::Operators::Abs +0x04 void* field_0x04   (child object; owning class in the UnaryOperator/UnaryFunction base not confirmed)
 
@@ -25,11 +25,11 @@ uint32_t fn_006A1CD0(void* self) {
 // [0x006A1E20] ExprParser::Operators::Abs::vfunc_2 (116 bytes)
 namespace lift_006A1E20 {
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
+extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // RTTI/ThrowInfo for the std::exception-style throw used when the argument vector is empty.
 extern int mem_00A183E8;
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (only reachable if the index bound check fails).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name ExprParser::Operators::Abs::vfunc_2
 // @class ExprParser::Operators::Abs

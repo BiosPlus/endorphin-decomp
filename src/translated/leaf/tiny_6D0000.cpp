@@ -1,32 +1,32 @@
 // Translated C++20 unit: src/translated/leaf/tiny_6D0000.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_006C9A40(void* self);
-extern "C" void ext_006D2250(void);
-extern "C" void __fastcall ext_006D2FB0(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_006C9A40(void* self); // resetIndicesAndFlags
+extern "C" void ext_006D2250(void); // ResetAndFreeBuffer156
+extern "C" void __fastcall ext_006D2FB0(void* self); // dtor_006D2FB0
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name thisAdjustor_0x54
 // @summary This-adjustor thunk: adjusts `this` by +0x54 and tail-calls sub_006C9A40.
 extern "C" void __fastcall fn_006D03D0(void* self) {
     ext_006C9A40(static_cast<char*>(self) + 0x54);
 }
-extern "C" void __fastcall ext_006D5A60(void* self);
-extern "C" void __fastcall ext_006E7460(void* self);
-extern "C" void __fastcall ext_00755000(void* self);
-extern "C" void __fastcall ext_006D5D60(void* self);
-extern "C" void __fastcall ext_006D6C20(void* self);
-extern "C" void __fastcall ext_006D7910(void* self);
+extern "C" void __fastcall ext_006D5A60(void* self); // dtor
+extern "C" void __fastcall ext_006E7460(void* self); // getField_0x0
+extern "C" void __fastcall ext_00755000(void* self); // thisAdjustor_0x8_getField_0x0
+extern "C" void __fastcall ext_006D5D60(void* self); // dtor
+extern "C" void __fastcall ext_006D6C20(void* self); // dtor
+extern "C" void __fastcall ext_006D7910(void* self); // dtorWrapper_006D7910
 extern "C" int32_t mem_00B5D8F8;
 extern "C" int32_t mem_00B5D908;
 extern "C" int mem_00B5D900;
-extern "C" void __fastcall ext_006D8D60(void* self);
-extern "C" void __fastcall ext_006D8E70(void* self);
+extern "C" void __fastcall ext_006D8D60(void* self); // destroyThreeMemberSubobjects
+extern "C" void __fastcall ext_006D8E70(void* self); // call_storeGlobalPtr_0x0
 extern "C" int32_t mem_00AA91C0;
 extern "C" int32_t mem_00AA91C4;
-extern "C" void __fastcall ext_006DC2C0(void* self);
-extern "C" void __fastcall ext_006DE060(void* self);
+extern "C" void __fastcall ext_006DC2C0(void* self); // Object::releaseChildrenAndDestroy_006DC2C0
+extern "C" void __fastcall ext_006DE060(void* self); // FbxImporter::destructorBody_006DE060
 
 // [0x006D2160] sub_006D2160 (16 bytes)
 // @name thunk_ResetAndFreeBuffer156
@@ -357,7 +357,7 @@ double fn_006D9010(uint32_t self) {
 
 // [0x006D9020] sub_006D9020 (16 bytes)
 namespace lift_006D9020 {
-extern double mem_0092A270;
+extern double mem_0092A270; // 1
 
 // @name LoadConstantOne
 // @summary Returns the double constant 1.0 (loaded from .rdata mem_0092A270); result is the float return value.
@@ -395,7 +395,7 @@ namespace lift_006DE3D0 {
 // @name GetIndirectInt32Plus4C
 // @summary Loads the pointer at self+0x14, offsets it by 0x4C, and returns the int32 at that address via fn_006E7460.
 
-extern int32_t __fastcall ext_006E7460(void* self);
+extern int32_t __fastcall ext_006E7460(void* self); // getField_0x0
 
 extern int32_t __fastcall fn_006DE3D0(void* self) {
     // mov ecx, [self + 0x14]; add ecx, 0x4c; jmp fn_006E7460
@@ -524,7 +524,7 @@ uint32_t __thiscall sub_006D5620(void* self, int32_t index) {
 // [0x006D2CB0] sub_006D2CB0 (11 bytes)
 namespace lift_006D2CB0 {
 // Known callee 0x00728DC0: ReleaseGlobalRefCount_00728DC0 (Decrements the global refcount at mem_00B60018; when it reaches zero, tears down the bucket sets and releases the global objects.)
-extern void ext_00728DC0();
+extern void ext_00728DC0(); // ReleaseGlobalRefCount_00728DC0
 extern int mem_00B5D770;
 
 // @name ReleaseGlobalRefCount_006D2CB0

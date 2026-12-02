@@ -2,8 +2,8 @@
 #include "lift_compat.h"
 #include <cstdint>
 
-extern "C" void __fastcall ext_005DA190(void* self);
-extern "C" void __fastcall ext_005DC480(void* self);
+extern "C" void __fastcall ext_005DA190(void* self); // CompoundRenderable::vfunc_19
+extern "C" void __fastcall ext_005DC480(void* self); // invokeTargetVirtual50WithNodeValue
 
 // [0x005DC420] sub_005DC420 (8 bytes)
 // @name forwardMember_0x44

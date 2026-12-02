@@ -4,7 +4,7 @@
 // [0x005528D0] HandleGraphic::vfunc_1 (16 bytes)
 namespace lift_005528D0 {
 // Known callee 0x005528A0: SubObject::resetScaleAndIndex (Sets the float at +0x0C to 1.0f and the int32 at +0x10 to -1 on the object passed in ecx.)
-extern void __fastcall ext_005528A0(void* self);
+extern void __fastcall ext_005528A0(void* self); // SubObject::resetScaleAndIndex
 
 // @name HandleGraphic::vfunc_1
 // @class HandleGraphic

@@ -9,7 +9,7 @@ namespace lift_004BFBA0 {
 extern int mem_00924FE4;
 extern int mem_00924FF0;
 extern int mem_00924FF4;
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 extern int mem_00A9F140;
 extern int mem_00A9F144;
 extern int mem_00A9F554;
@@ -77,7 +77,7 @@ extern const char* mem_00A9F604;
 extern const char* mem_00A9F144;
 extern const char* mem_00A9F140;
 extern const char* mem_00A9F554;
-extern const char mem_00944DFC[];
+extern const char mem_00944DFC[]; // "priority"
 extern uint8_t* mem_00AE29D0;
 extern int32_t mem_009849B0;
 extern uint8_t mem_00AE2C28[];
@@ -163,14 +163,14 @@ void __thiscall fn_004C24C0(void* self, void* node) {
 
 // [0x004C1DE0] NMData::TriggeredEventData::vfunc_22 (432 bytes)
 namespace lift_004C1DE0 {
-extern void __thiscall ext_0058F650(void* self, void* xmlNode);
-extern void* __thiscall ext_00640110(void* xmlNode, uint32_t key);
-extern void __cdecl ext_00640A50(void* xmlNode, int32_t value);
-extern void __cdecl ext_00640A80(void* xmlNode, uint32_t value);
-extern void __thiscall ext_00427550(void* nodeRef, const char* value);
-extern void* __thiscall ext_006404E0(void* xmlNode, uint32_t key);
-extern void __thiscall ext_0063F8D0(void* xmlNode);
-extern void __thiscall ext_00640270(void* xmlNode, void* strObj);
+extern void __thiscall ext_0058F650(void* self, void* xmlNode); // NMData::CollisionModelDataBase::vfunc_22
+extern void* __thiscall ext_00640110(void* xmlNode, uint32_t key); // findOrCreateChild_00640110
+extern void __cdecl ext_00640A50(void* xmlNode, int32_t value); // FormatAndAssignChildName
+extern void __cdecl ext_00640A80(void* xmlNode, uint32_t value); // ResetChildNameFromBool
+extern void __thiscall ext_00427550(void* nodeRef, const char* value); // ResetChildAndAssignName
+extern void* __thiscall ext_006404E0(void* xmlNode, uint32_t key); // createChild_006404E0
+extern void __thiscall ext_0063F8D0(void* xmlNode); // clearOwnedObjects
+extern void __thiscall ext_00640270(void* xmlNode, void* strObj); // assignOrCreateChild
 
 extern uint32_t mem_00A9F9B8;
 extern uint32_t mem_00A9F610;
@@ -181,7 +181,7 @@ extern uint32_t mem_00A9F144;
 extern uint32_t mem_00A9F140;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 extern int mem_00AE29D0;
 extern int mem_00924FE8;
 extern int mem_00924FEC;

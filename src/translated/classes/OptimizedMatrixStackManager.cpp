@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/OptimizedMatrixStackManager.cpp
 #include "lift_compat.h"
+#include "OptimizedMatrixStackManager.h"
 
 // [0x0054E9D0] OptimizedMatrixStackManager::vfunc_7 (30 bytes)
 namespace lift_0054E9D0 {
@@ -19,15 +20,15 @@ static inline int32_t call_vslot7(void* obj) {
 }
 
 int32_t fn_0054E9D0(void* self) {
-    const int32_t count = lift_field<int32_t>(self, 0x04);
-    const int32_t limit = lift_field<int32_t>(self, 0x08);
+    const int32_t count = lift_field<int32_t>(self, lifted_layout::OptimizedMatrixStackManager_Fields::kOffset_compare);
+    const int32_t limit = lift_field<int32_t>(self, lifted_layout::OptimizedMatrixStackManager_Fields::kOffset_compare_0x8);
 
     if (count < limit) {
         // Tail-dispatch slot 7 on the child at +0x20.
-        return call_vslot7(lift_field<void*>(self, 0x20));
+        return call_vslot7(lift_field<void*>(self, lifted_layout::OptimizedMatrixStackManager_Fields::kOffset_teardown));
     }
     // Tail-dispatch slot 7 on the child at +0x0C.
-    return call_vslot7(lift_field<void*>(self, 0x0C));
+    return call_vslot7(lift_field<void*>(self, lifted_layout::OptimizedMatrixStackManager_Fields::kOffset_sub_0054ECB0));
 }
 } // namespace lift_0054E9D0
 
@@ -124,9 +125,9 @@ intptr_t fn_0054E990(void* self) {
 // [0x0054EFC0] OptimizedMatrixStackManager::vfunc_0 (46 bytes)
 namespace lift_0054EFC0 {
 // Constructs/resets the embedded sub-object at this+0x0C.
-extern void ext_0054ECB0(void* subobject);
+extern void ext_0054ECB0(void* subobject); // releaseAndReset
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p);
+extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name OptimizedMatrixStackManager::vfunc_0
 // @class OptimizedMatrixStackManager

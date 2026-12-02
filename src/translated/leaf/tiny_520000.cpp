@@ -190,7 +190,7 @@ namespace lift_00528CA0 {
 // @field none
 
 // Import slot for MSVCR80!free (indirect call target).
-extern void* mem_009251D8;
+extern void* mem_009251D8; // "&|b"
 
 extern void __stdcall sub_00528CA0(void* ptr) {
     if (ptr != nullptr) {

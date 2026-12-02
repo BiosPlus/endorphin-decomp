@@ -5,7 +5,7 @@
 #include <string>
 
 // Callee sub_005A7FA0 takes (arg, 0); its full signature is not yet recovered.
-extern "C" void ext_005A7FA0(void* arg, int flag);
+extern "C" void ext_005A7FA0(void* arg, int flag); // loadAndInitialize_005A7FA0
 
 // [0x0059DD70] NMData::BackGroundData::vfunc_4_off_10 (40 bytes)
 // @name NMData::BackGroundData::vfunc_4_off_10
@@ -58,9 +58,9 @@ void fn_005A5400(void* self, void* arg) {
 
 // [0x0059F490]
 namespace lift_0059F490 {
-extern uint8_t ext_0059E060(void* self);
-extern void ext_00661650(void* self, void* arg1);
-extern void* ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
+extern uint8_t ext_0059E060(void* self); // IsResolvedChildStateOneWithNonZeroField8
+extern void ext_00661650(void* self, void* arg1); // call_DispatchSubcallByIndex
+extern void* ext_0058F6B0(void* self, void* arg1, uint32_t arg2); // NMData::AxisDefineSensorData::vfunc_14
 
 // @name NMData::BackGroundData::vfunc_14_off_4
 // @class NMData::BackGroundData
@@ -120,7 +120,7 @@ std::string* fn_005A9880(void* self, std::string* out) {
 // [0x0059FF60] NMData::BackGroundData::vfunc_10_off_10 (109 bytes)
 namespace lift_0059FF60 {
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (debug iterator-range guard).
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 // Virtual slots are reached through the vtable at byte offsets 0x24 and 0x28
 // (slots 9 and 10 on the original 32-bit MSVC layout). Calls are __thiscall;
@@ -159,18 +159,18 @@ void fn_0059FF60(void* self, void* arg) {
 // [0x005A6010] NMData::BackGroundData::vfunc_58_off_4 (276 bytes)
 namespace lift_005A6010 {
 // Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
-extern uint32_t ext_00406510(void* self, void* sret, void* a2, uint32_t a3, void* a4, uint32_t a5);
+extern uint32_t ext_00406510(void* self, void* sret, void* a2, uint32_t a3, void* a4, uint32_t a5); // copyStringRangeTruncate
 // Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like container.)
-extern void ext_0040ECB0(void* self, const void* value);
+extern void ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 // Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
-extern void ext_00673C20(void* self);
+extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 
 // MSVCP80 std::string entry points, read from their IAT slots (values are the function addresses).
 extern void* const mem_00924FE0; // MSVCP80 basic_string(const basic_string&) copy ctor
 extern void* const mem_00924FEC; // MSVCP80 basic_string::empty
 extern void* const mem_00924FF4; // MSVCP80 basic_string::~basic_string
 // MSVCRT _invalid_parameter_noinfo IAT slot: only used by MSVC debug iterator guards (boilerplate, omitted).
-extern void* const mem_00925134;
+extern void* const mem_00925134; // "P{b"
 
 static inline uint32_t addr_of(const void* p) {
     return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
@@ -241,9 +241,9 @@ void fn_005A6010(void* self, void* arg) {
 // [0x005A0BF0] NMData::BackGroundData::vfunc_1_off_4 (284 bytes)
 namespace lift_005A0BF0 {
 // Callees
-extern int ext_00586140(void* self, const void* arg0);
-extern int ext_005DF5C0(void* self, const void* key);
-extern void* ext_005A06F0(void* self, const void* key);
+extern int ext_00586140(void* self, const void* arg0); // call_thunk_MSVCR80___RTDynamicCast
+extern int ext_005DF5C0(void* self, const void* key); // TreeMap::findValue
+extern void* ext_005A06F0(void* self, const void* key); // NMData::BackGroundData::ResolveOrThrowMissing
 
 // Rodata/global name pointers (char* values pushed as std::string ctor arguments)
 extern const char* mem_00B41854;
@@ -300,25 +300,25 @@ int fn_005A0BF0(void* self, const std::string& arg0) {
 // [0x0059E080] NMData::BackGroundData::vfunc_25_off_4 (337 bytes)
 namespace lift_0059E080 {
 // Known callee 0x00410390: sub_00410390 (Checks virtual predicate at +0x28 and compares string at +0x458 against three known values)
-extern void ext_00410390();
+extern void ext_00410390(); // isKnownStateString
 // Known callee 0x00410420: checkVirtualPredicateAndStrEq (Returns 0 if the virtual predicate at vtable+0x28 is true or ext_00410390 returns true; otherwise returns 1.)
-extern void ext_00410420();
+extern void ext_00410420(); // checkVirtualPredicateAndStrEq
 // Known callee 0x00492520: fn_00492520 (select field by selector: 0 -> +0x0C, 1 -> +0x10, else 0) (Returns one of two 32-bit fields of self based on a selector argument; returns 0 for other selectors.)
-extern void ext_00492520();
+extern void ext_00492520(); // getFieldBySelector
 // Known callee 0x00492540: isFieldZero (Returns true if the 32-bit value at offset 0 of the object is zero.)
-extern void ext_00492540();
+extern void ext_00492540(); // isFieldZero
 // Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject (Loads the object pointer stored at *ecx; if non-null, calls its vtable slot at +0x154 with the object as this and returns that result (tail call).)
-extern void ext_00493EE0();
+extern void ext_00493EE0(); // dispatchVirtualSlot154OfPointedObject
 // Known callee 0x00586660: Unknown::CallVirtual8COnSelfAndElements (Invokes the virtual slot 0x8c on self, then on every pointer element in the range [self+0x80, self+0x84).)
-extern void ext_00586660();
-extern void ext_00586D00();
+extern void ext_00586660(); // NMData::BackGroundData::CallVirtual8COnSelfAndElements
+extern void ext_00586D00(); // markSubtreeFlag
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern void ext_00594000();
+extern void ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x0059DE20: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern void ext_0059DE20();
+extern void ext_0059DE20(); // getGlobalInt32
 // Known callee 0x0059DE40: MinFloatPtr (Returns the pointer to the smaller float: returns b if *a > *b, otherwise a (NaN-safe: a is returned when unordered).)
-extern void ext_0059DE40();
-extern void ext_006AD940();
+extern void ext_0059DE40(); // MinFloatPtr
+extern void ext_006AD940(); // getIntField2C
 extern int mem_00955998;
 extern int mem_009324A4;
 
@@ -385,11 +385,11 @@ void fn_0059E080(void* self, float p) {
 
 // [0x0059F420]
 namespace lift_0059F420 {
-extern uint8_t __thiscall ext_0059E060(void* self);
-extern void* __thiscall ext_006AD940(void* self);
-extern uint8_t __thiscall ext_004925B0(void* self, uint32_t arg0);
-extern void __thiscall ext_00481BD0(void* self, uint32_t value);
-extern void __thiscall ext_0059A660(void* self, void* arg0);
+extern uint8_t __thiscall ext_0059E060(void* self); // IsResolvedChildStateOneWithNonZeroField8
+extern void* __thiscall ext_006AD940(void* self); // getIntField2C
+extern uint8_t __thiscall ext_004925B0(void* self, uint32_t arg0); // CheckFieldNonZeroAndArgMatches
+extern void __thiscall ext_00481BD0(void* self, uint32_t value); // ZeroMatchingDwordRange
+extern void __thiscall ext_0059A660(void* self, void* arg0); // NMData::BackGroundData::eraseKeyedEntry_0059A660
 
 // @name NMData::BackGroundData::vfunc_12_off_10
 // @class NMData::BackGroundData
@@ -425,10 +425,10 @@ namespace lift_005A1AA0 {
 // @field NMData::BackGroundData +0x5A4 void* field_0x5a4
 
 
-extern int __thiscall ext_0059E060(void* self);
-extern void __thiscall ext_005E09D0(void* self);
-extern void __thiscall ext_00673C20(void* self);
-extern void (__cdecl* mem_00925134)(void);
+extern int __thiscall ext_0059E060(void* self); // IsResolvedChildStateOneWithNonZeroField8
+extern void __thiscall ext_005E09D0(void* self); // applyNodeVectorTransform
+extern void __thiscall ext_00673C20(void* self); // advanceCursorSkipFlagged
+extern void (__cdecl* mem_00925134)(void); // "P{b"
 extern uint32_t mem_00924FF4;
 
 struct IterPair {
@@ -479,9 +479,9 @@ namespace lift_0059D6A0 {
 // @field NMData::BackGroundData +0x5f4 int32_t field_0x5f4
 
 
-extern int32_t __cdecl ext_00594000(void);
-extern void* __thiscall ext_0058A200(void* self, void* out_str, int32_t arg);
-extern float __thiscall ext_005946C0(void* self, void* arg);
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
+extern void* __thiscall ext_0058A200(void* self, void* out_str, int32_t arg); // BuildLabelFromTableEntry_0058A200
+extern float __thiscall ext_005946C0(void* self, void* arg); // call_vfunc_9
 extern uint32_t mem_00924FF4;
 
 float __thiscall fn_0059D6A0(void* self) {
@@ -701,13 +701,13 @@ void __thiscall fn_005A5450(void* self, void* arg0) {
 namespace lift_005A4810 {
 extern uint32_t mem_009849A4;
 
-extern void __thiscall ext_00495A20(uint8_t* self);
-extern void __thiscall ext_00587920(uint8_t* self, void* a1, void* a2);
-extern void __thiscall ext_0058A1A0(uint8_t* self);
-extern void __cdecl ext_00599E40(void* a1);
-extern void __thiscall ext_005A0910(uint8_t* self, void* a1, void* a2, void* a3, void* a4);
-extern void __thiscall ext_005A0970(uint8_t* self, void* a1, void* a2, void* a3, void* a4);
-extern void __thiscall ext_005AE480(uint8_t* self, void* root);
+extern void __thiscall ext_00495A20(uint8_t* self); // NMData::RealChannel::clear
+extern void __thiscall ext_00587920(uint8_t* self, void* a1, void* a2); // Node::addChild
+extern void __thiscall ext_0058A1A0(uint8_t* self); // AnimatableTransform::vfunc_33
+extern void __cdecl ext_00599E40(void* a1); // eraseIfFound_00599E40
+extern void __thiscall ext_005A0910(uint8_t* self, void* a1, void* a2, void* a3, void* a4); // TreeIterator_EraseRange_005A0910
+extern void __thiscall ext_005A0970(uint8_t* self, void* a1, void* a2, void* a3, void* a4); // WalkNodeRange_005A0970
+extern void __thiscall ext_005AE480(uint8_t* self, void* root); // ReleaseChainNodes
 
 static void ClearTree(uint8_t* tree, void(__thiscall* erase_range)(uint8_t*, void*, void*, void*, void*)) {
     uint8_t* head = lift_field<uint8_t*>(tree, 0x4);
@@ -806,28 +806,28 @@ namespace lift_005A68B0 {
 // @field NMData::BackGroundData +0x598 void* field_0x598
 // @field NMData::BackGroundData +0x59C void* field_0x59c
 
-extern void* ext_004EBE30(void* self);
-extern void* ext_005DF5C0(void* self, ...);
-extern void ext_005A1BA0(void* self, void* key, void* val);
-extern void* ext_006A5C62(uint32_t size);
-extern void* ext_005CC390(void* self, void* other);
-extern void ext_005BE710(void* list, void* name);
-extern void ext_005BF400(void* self, void* obj);
-extern void ext_00673C20(void* iter);
-extern void* ext_005C1060(void* self, void* other);
-extern void ext_00587920(void* self, void* item, uint32_t flag);
-extern void ext_005A3540(void* self, void* obj);
-extern void ext_005BE460(void* self, void* parent, void* arg);
-extern void ext_005A6220(void* dst, void* src);
-extern void ext_005F15D0(void* self, void* arg);
-extern void ext_004EC1F0(void* self, void* out_iter, void* first, void* self2, void* last);
-extern void ext_006A5C5C(void* ptr);
+extern void* ext_004EBE30(void* self); // AllocAndInitRecord
+extern void* ext_005DF5C0(void* self, ...); // TreeMap::findValue
+extern void ext_005A1BA0(void* self, void* key, void* val); // NMData::BackGroundData::insertUniqueKeyOrThrow_005A1BA0
+extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
+extern void* ext_005CC390(void* self, void* other); // SubObject::construct
+extern void ext_005BE710(void* list, void* name); // makeUniqueRtrimmedKey
+extern void ext_005BF400(void* self, void* obj); // Registrar::attach
+extern void ext_00673C20(void* iter); // advanceCursorSkipFlagged
+extern void* ext_005C1060(void* self, void* other); // AnimatableTransformSub::AnimatableTransformSub
+extern void ext_00587920(void* self, void* item, uint32_t flag); // Node::addChild
+extern void ext_005A3540(void* self, void* obj); // forwardVirtualStringToMember
+extern void ext_005BE460(void* self, void* parent, void* arg); // BuildNamedMarkerChildren
+extern void ext_005A6220(void* dst, void* src); // Tree::TreeCopyCtor
+extern void ext_005F15D0(void* self, void* arg); // Node::cloneAndRemapSubtree
+extern void ext_004EC1F0(void* self, void* out_iter, void* first, void* self2, void* last); // StringMapTree::eraseRange
+extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 extern uint32_t mem_0093BED0;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FE0;
 extern uint32_t mem_00924FF4;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00924FC8;
 
 struct MsvcpString {
@@ -1027,7 +1027,7 @@ void __thiscall ext_00675020(void* self, void* node);
 
 extern uint32_t mem_00924FEC;
 extern uint32_t mem_00924FF0;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_009849A4;
 extern uint32_t mem_00A9EE74;
 extern uint32_t mem_00A9EEC8;

@@ -1,7 +1,8 @@
 // Translated C++20 unit: src/translated/NMData/MetaBodySensorData.cpp
 #include "lift_compat.h"
+#include "NMData_MetaBodySensorData.h"
 
-extern "C" void ext_006105E0(void* a, void* b, uint32_t c);
+extern "C" void ext_006105E0(void* a, void* b, uint32_t c); // GetSingletonStringOrEmpty
 
 // [0x00610780] NMData::MetaBodySensorData::vfunc_8 (37 bytes)
 // @name NMData::MetaBodySensorData::vfunc_8
@@ -17,13 +18,13 @@ void* fn_00610780(void* self, void* arg)
 
 // [0x0060EA90] NMData::MetaBodySensorData::vfunc_21 (157 bytes)
 namespace lift_0060EA90 {
-extern void ext_0060E890(void* self, void* arg);
+extern void ext_0060E890(void* self, void* arg); // NMData::SensorData::vfunc_21
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t ext_0063EFE0(void* self, uint32_t name);
+extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void ext_004275E0(void* dst, uint32_t obj);
+extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
 // Known callee 0x0053F5F0: parseIntFromStringProp (Calls ext_004275C0 to get a string, converts it with atoi, and stores the integer at *out.)
-extern void ext_0053F5F0(void* obj, int32_t* out);
+extern void ext_0053F5F0(void* obj, int32_t* out); // parseIntFromStringProp
 extern uint32_t mem_00A9F7F4;
 extern uint32_t mem_00A9F7FC;
 extern uint32_t mem_00A9F554;
@@ -39,7 +40,7 @@ extern uint32_t mem_00A9F6D4;
 // @field MetaBodySensorData +0x1bc std::string field_0x1bc
 void fn_0060EA90(void* self, void* arg) {
     // vtable[+0xF8] call on self; return value unused in the original.
-    void* vtbl = lift_field<void*>(self, 0);
+    void* vtbl = lift_field<void*>(self, lifted_layout::NMData_MetaBodySensorData_Fields::kOffset_vtable);
     void (*vfunc)(void*) = lift_field<void (*)(void*)>(vtbl, 0xF8);
     vfunc(self);
 
@@ -65,13 +66,13 @@ void fn_0060EA90(void* self, void* arg) {
 
 // [0x0060E6C0] NMData::MetaBodySensorData::vfunc_22 (228 bytes)
 namespace lift_0060E6C0 {
-extern void* __thiscall ext_006404E0(void* self, void* arg);
-extern void __thiscall ext_0060E590(void* self, void* arg);
-extern void* __thiscall ext_00640110(void* self, void* arg);
+extern void* __thiscall ext_006404E0(void* self, void* arg); // createChild_006404E0
+extern void __thiscall ext_0060E590(void* self, void* arg); // NMData::SensorData::vfunc_22
+extern void* __thiscall ext_00640110(void* self, void* arg); // findOrCreateChild_00640110
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void ext_00427550(void* self, const char* name);
+extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 // Known callee 0x00640A50: FormatAndAssignChildName (Formats the int argument into a 16-byte buffer with sprintf and assigns the result as the child name of the object referenced by the first argument.)
-extern void ext_00640A50(void* unused, int a1);
+extern void ext_00640A50(void* unused, int a1); // FormatAndAssignChildName
 extern uint32_t mem_00A9F268;
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FEC;
@@ -130,17 +131,17 @@ void* fn_0060E6C0(void* self, void* a1) {
 // [0x006107B0] NMData::MetaBodySensorData::vfunc_59 (313 bytes)
 namespace lift_006107B0 {
 // Known callee 0x0040C010: CArray::GetAt (thiscall, element at index from a begin/end-pointer array)
-extern uint32_t ext_0040C010(void* self, uint32_t index);
+extern uint32_t ext_0040C010(void* self, uint32_t index); // CArray::GetAt
 // Known callee 0x00594000: sub_00594000 (cdecl, returns global int32 from mem_00B40D08)
-extern int32_t ext_00594000();
+extern int32_t ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x00594620: sub_00594620 (member forwarding thunk, loads subobject at +0x26C)
-extern uint32_t ext_00594620(void* self);
+extern uint32_t ext_00594620(void* self); // forwardMember_0x26C
 // Known callee 0x005DF5C0: sub_005DF5C0 (thiscall lookup, returns object or 0)
-extern uint32_t ext_005DF5C0(void* self);
+extern uint32_t ext_005DF5C0(void* self); // TreeMap::findValue
 // Known callee 0x005ED5D0: sub_005ED5D0 (thiscall lookup, returns object)
-extern uint32_t ext_005ED5D0(void* self);
+extern uint32_t ext_005ED5D0(void* self); // ResolveOrThrowMissing
 // Known callee 0x006104E0: sub_006104E0 (takes subobject pointer and a 4-word argument block, returns object)
-extern uint32_t ext_006104E0(void* subobj, uint32_t* args);
+extern uint32_t ext_006104E0(void* subobj, uint32_t* args); // findAndInvokeFactory_006104E0
 // MSVCP80 std::string::empty import slot (used via function pointer)
 extern int mem_00924FEC;
 // MSVCP80 std::string copy-ctor import slot: only feeds unused temporaries; metadata reference only.

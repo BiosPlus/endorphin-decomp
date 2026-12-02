@@ -4,9 +4,9 @@
 // [0x00416950]
 namespace lift_00416950 {
 // Thunks into MFC80 / helpers (direct calls).
-extern void ext_006A6226();
-extern void* ext_00404F00(void* out_str, int32_t value);
-extern void ext_006A5F50(void* self, const char* text);
+extern void ext_006A6226(); // thunk_MFC80_ord_4867
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
+extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 
 // IAT slots.
 extern int mem_00925694;  // IAT slot: USER32!SendMessageA

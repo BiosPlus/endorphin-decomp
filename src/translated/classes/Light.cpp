@@ -28,7 +28,7 @@ extern uint32_t mem_00A9EE44;
 extern uint32_t mem_00A9F3B8;
 extern uint32_t mem_00A9ED38;
 extern uint32_t mem_00A9F1B0;
-extern uint32_t mem_0092F10C;
+extern uint32_t mem_0092F10C; // "true"
 
 extern void (__thiscall *ext_0054E400)(void* self, uint8_t flag);
 extern void* (__thiscall *ext_004275C0)(void* self, void* out_str);

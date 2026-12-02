@@ -32,19 +32,19 @@ namespace lift_0052A940 {
 
 
 
-extern void* __thiscall ext_00640110(void* self, uint32_t key);
-extern void __thiscall ext_00427550(void* self, const char* name);
-extern void* __thiscall ext_006404E0(void* self, const char* name);
-extern void __thiscall ext_0063F8D0(void* self);
-extern void __thiscall ext_00640270(void* self, void* name);
-extern void* __thiscall ext_005329A0(void* self, void* xmlNode);
-extern void __thiscall ext_0052A1C0(void* self);
+extern void* __thiscall ext_00640110(void* self, uint32_t key); // findOrCreateChild_00640110
+extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void* __thiscall ext_006404E0(void* self, const char* name); // createChild_006404E0
+extern void __thiscall ext_0063F8D0(void* self); // clearOwnedObjects
+extern void __thiscall ext_00640270(void* self, void* name); // assignOrCreateChild
+extern void* __thiscall ext_005329A0(void* self, void* xmlNode); // saveNameColorAndFlagToXML_005329A0
+extern void __thiscall ext_0052A1C0(void* self); // TreeIterator::increment
 extern uint32_t mem_00A9F838;
 extern uint32_t mem_00A9F06C;
 extern const char* (__thiscall* mem_00924FF0)(void* self);
 extern void (__thiscall* mem_00924FE4)(void* self, const char* s);
 extern void (__thiscall* mem_00924FF4)(void* self);
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 namespace {
 struct ListIter {
@@ -62,7 +62,7 @@ void* __thiscall fn_0052A940(void* self, void* arg) {
     char* base = static_cast<char*>(self);
 
     void* r1 = ext_00640110(arg, mem_00A9F838);
-    ext_00427550(&r1, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00939B2Cu)));
+    ext_00427550(&r1, "NaturalMotion");
 
     ListIter it;
     it.container = base + 0x08;

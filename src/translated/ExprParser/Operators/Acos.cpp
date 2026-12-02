@@ -9,10 +9,10 @@
 // @field ExprParser::Operators::UnaryOperator +0x04 void* field_0x04 (operand object pointer; class of the object at +0x04 is not confirmed)
 
 // CRT thunk to _CIacos (x87 st0 in/out). Replaced below by std::acos on float.
-extern "C" void ext_006A7256(void);
+extern "C" void ext_006A7256(void); // thunk_MSVCR80__CIacos
 
 // Constant float -1.0f in .rdata.
-extern const float mem_0093F7B8;
+extern const float mem_0093F7B8; // -1f
 
 extern "C" float __stdcall fn_006A17D0(void* arg) {
     // Operand object at arg+0x04.

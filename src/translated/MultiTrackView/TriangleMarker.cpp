@@ -4,20 +4,20 @@
 // [0x004413E0] MultiTrackView::TriangleMarker::vfunc_1 (586 bytes)
 namespace lift_004413E0 {
 // Known callee 0x0066A310: identityVec4Init (writes (0,0,0,1) into the vector at self).
-extern void ext_0066A310(void* self);
+extern void ext_0066A310(void* self); // identityVec4Init
 // Known callee 0x00669E40: setFloat4FromStack (writes four floats into the vector at self).
-extern void ext_00669E40(void* self, float a0, float a1, float a2, float a3);
+extern void ext_00669E40(void* self, float a0, float a1, float a2, float a3); // setFloat4FromStack
 // sub_0066A180: thiscall, takes the vector as this, returns int32 in eax.
-extern int32_t ext_0066A180(void* self);
+extern int32_t ext_0066A180(void* self); // floatRgbToColorRef
 // sub_0041A790 / sub_0041A830: thiscall, two stack args (dc, value), return int32 in eax.
-extern int32_t __thiscall ext_0041A790(void* self, void* dc, int32_t value);
-extern int32_t __thiscall ext_0041A830(void* self, void* dc, int32_t value);
+extern int32_t __thiscall ext_0041A790(void* self, void* dc, int32_t value); // getOrInsertValue_0041A790
+extern int32_t __thiscall ext_0041A830(void* self, void* dc, int32_t value); // getOrInsertEntry_0041A830
 // Known callee 0x006A61A8: thunk_MFC80_ord_5640 (thiscall on the DC, one stack arg).
-extern void __thiscall ext_006A61A8(void* dc, int32_t value);
+extern void __thiscall ext_006A61A8(void* dc, int32_t value); // thunk_MFC80_ord_5640
 // Known callee 0x006A610C: thunk_MFC80_ord_5641 (thiscall on the DC, one stack arg).
-extern void __thiscall ext_006A610C(void* dc, int32_t value);
+extern void __thiscall ext_006A610C(void* dc, int32_t value); // thunk_MFC80_ord_5641
 // AddCharacterDialog::vfunc_3 (1-byte no-op, used as the destructor of the local vectors).
-extern void __thiscall ext_00493D90(void* self);
+extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 
 // Rodata float constants.
 extern const float mem_009324A4;  // 0.5f

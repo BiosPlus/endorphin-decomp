@@ -3,7 +3,7 @@
 
 // [0x00593630]
 namespace lift_00593630 {
-extern void ext_00587880(void* self);
+extern void ext_00587880(void* self); // IdentityNode::vfunc_33
 
 // @name Transform::vfunc_33
 // @class Transform
@@ -36,16 +36,16 @@ void fn_00593630(void* self) {
 // [0x00593AE0] Transform::vfunc_22 (299 bytes)
 namespace lift_00593AE0 {
 // Known callee 0x00582A70: Matrix4x4::isIdentity (Checks whether a 4x4 float matrix is the identity matrix within 1e-6 tolerance.)
-extern bool ext_00582A70(void* self, float tolerance);
+extern bool ext_00582A70(void* self, float tolerance); // Matrix4x4::isIdentity
 // Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
-extern void* ext_006404E0(void* self, const char* name);
+extern void* ext_006404E0(void* self, const char* name); // createChild_006404E0
 // Known callee 0x005937B0: nameForKind (Builds a std::string into out from a kind index (0..3 pick global C strings, 3 delegates to kind 2, else empty).)
-extern void* ext_005937B0(void* out, uint32_t kind);
+extern void* ext_005937B0(void* out, uint32_t kind); // nameForKind
 // Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
-extern void* ext_00640110(void* self, const char* name);
+extern void* ext_00640110(void* self, const char* name); // findOrCreateChild_00640110
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void ext_00427550(void* self, const char* name);
-extern void ext_0067F040(void* dst, void* value);
+extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void ext_0067F040(void* dst, void* value); // setNamedVec3Children
 extern int mem_00B40640;
 extern int mem_0094CE80;
 extern int mem_00A9F34C;
@@ -131,10 +131,10 @@ extern uint32_t mem_00A9F3F0;
 extern uint32_t mem_00A9F3F4;
 extern uint32_t mem_00A9F8D8;
 
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t key, uint32_t a2, uint32_t a3);
-extern float* __cdecl ext_0067EFD0(void* out_buf, uint32_t node);
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name);
-extern uint32_t __cdecl ext_00593710(uint8_t str_val[28]);
+extern uint32_t __thiscall ext_0063F530(void* self, uint32_t key, uint32_t a2, uint32_t a3); // findNamedEntryValue_0063F530
+extern float* __cdecl ext_0067EFD0(void* out_buf, uint32_t node); // lookupVec3ByKey
+extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
+extern uint32_t __cdecl ext_00593710(uint8_t str_val[28]); // ClassifyStringToken
 
 static bool is_sentinel_00593910(uint32_t ptr) {
     return ptr == 0x00B53A34u || ptr == 0x00B53B30u || ptr == 0x00B53AB0u ||

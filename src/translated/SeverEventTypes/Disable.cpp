@@ -3,9 +3,9 @@
 
 // [0x004C7A90]
 namespace lift_004C7A90 {
-extern int32_t ext_00594000(void);
-extern void ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
-extern int mem_00925134;
+extern int32_t ext_00594000(void); // getGlobal_00B40D08
+extern void ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // forwardVirtual0x30IfNonNull
+extern int mem_00925134; // "P{b"
 
 static inline void* as_ptr(uint32_t addr) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));

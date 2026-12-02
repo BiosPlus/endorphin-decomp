@@ -1,12 +1,13 @@
 // Translated C++20 unit: src/translated/NMData/GraphEngineData.cpp
 #include "lift_compat.h"
+#include "NMData_GraphEngineData.h"
 
 // [0x004B48E0] NMData::GraphEngineData::vfunc_13 (69 bytes)
 namespace lift_004B48E0 {
 // Callee 0x004B4710 (sub_004B4710): thiscall on the same object, returns a DWORD value.
-extern int ext_004B4710(void* self);
+extern int ext_004B4710(void* self); // getStaticObject_00AE0D48
 // Callee 0x0055DA20 (sub_0055DA20): thiscall on arg1, takes (int value, void* subobject), ret 8.
-extern void ext_0055DA20(void* self, int value, void* subobject);
+extern void ext_0055DA20(void* self, int value, void* subobject); // initDwordPair
 // Global lazy-init flag (bit 0 = initialized/in-progress) and cached value.
 extern int mem_00AE0D6C;
 extern int mem_00AE0D68;
@@ -32,7 +33,7 @@ void* fn_004B48E0(void* self, void* unused_arg0, void* arg1) {
 // [0x004B5940] NMData::GraphEngineData::vfunc_0_off_4 (649 bytes)
 namespace lift_004B5940 {
 // Non-boilerplate externs referenced by the original asm.
-extern void ext_0059A140(void* tmp_this, void* out_iter, void* tmp_arg, int32_t* pos, int32_t* key);
+extern void ext_0059A140(void* tmp_this, void* out_iter, void* tmp_arg, int32_t* pos, int32_t* key); // vectorRangeInsertHelper
 extern void ext_006A5C5C(void* ptr);   // IAT thunk to MFC80!ord_764 (operator delete)
 extern int mem_00925134;               // MSVCR80!_invalid_parameter_noinfo (boilerplate range checks)
 extern int32_t mem_00A372AC;           // table length (0x0C)
@@ -58,7 +59,7 @@ void fn_004B5940(void* self, void* out, void* /*unused stack argument (ret 8)*/)
     IntVecScratch tmp{};
     void* out_iter = nullptr;
 
-    uint8_t** entries_first = lift_field<uint8_t**>(self, 0x08);
+    uint8_t** entries_first = lift_field<uint8_t**>(self, lifted_layout::NMData_GraphEngineData_Fields::kOffset_Vector_destroyAndReset);
     uint8_t** entries_last  = lift_field<uint8_t**>(self, 0x0C);
 
     // Phase 1: insert each entry key (entry+0x20) into tmp at its lower_bound position.

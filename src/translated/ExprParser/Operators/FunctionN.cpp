@@ -5,28 +5,28 @@
 // [0x006A2420] ExprParser::Operators::FunctionN::vfunc_2 (590 bytes)
 namespace lift_006A2420 {
 // Known callee 0x004ECA40: Vector8::operator[] (bounds-checked element access, returns entry address).
-extern void* ext_004ECA40(void* self, uint32_t index);
+extern void* ext_004ECA40(void* self, uint32_t index); // Vector8::operator[]
 // Known callee 0x00699930: identical-shape clone of NMData::RealChannel::vfunc_9 (returns element count).
-extern int32_t ext_00699930(void* self);
+extern int32_t ext_00699930(void* self); // vfunc_9
 // Known callee 0x004ECB40: unrecovered helper, takes entry address and out-slot, returns pointer.
-extern void* ext_004ECB40(void* self, uint32_t* out);
+extern void* ext_004ECB40(void* self, uint32_t* out); // cloneAndQueryHandlePair
 // Known callee 0x00699950: bounds-checked element assignment (Unknown::assignElement_00699950).
-extern void* ext_00699950(void* self, int32_t index, void* other);
+extern void* ext_00699950(void* self, int32_t index, void* other); // ExprParser::Operators::FunctionN::assignElement_00699950
 // Known callee 0x00699FA0: unrecovered helper, (self, n).
-extern void ext_00699FA0(void* self, int32_t n);
+extern void ext_00699FA0(void* self, int32_t n); // ExprParser::Operators::FunctionN::copyItemsFromIndex
 // Known callee 0x006997D0: unrecovered helper, (self) returns pointer.
-extern void* ext_006997D0(void* self);
+extern void* ext_006997D0(void* self); // updateMember28AndGet7C
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy).
-extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0048A120: ForEachEntryDispatchVirtual_0048A120 (cdecl, 3 args as pushed by caller).
-extern void ext_0048A120(void* begin, void* end, void* ctx);
+extern void ext_0048A120(void* begin, void* end, void* ctx); // ForEachEntryDispatchVirtual_0048A120
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (cdecl, 5 args).
-extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, void* srcType, void* targetType, int isRef);
+extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, void* srcType, void* targetType, int isRef); // thunk_MSVCR80___RTDynamicCast
 // RTTI type descriptors referenced by the dynamic_cast.
 extern int mem_00A2E2F8;
 extern int mem_00AA3D80;
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (bounds-check failure handler).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 // @name ExprParser::Operators::FunctionN::vfunc_2
 // @class ExprParser::Operators::FunctionN

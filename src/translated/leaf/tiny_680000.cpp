@@ -5,9 +5,9 @@
 #include <string>
 
 extern "C" uintptr_t mem_00924FDC;
-extern "C" void __fastcall ext_00682FD0(void* self);
+extern "C" void __fastcall ext_00682FD0(void* self); // DestroyObject
 extern "C" uintptr_t mem_00924FF4;
-extern "C" void __fastcall ext_00508680(void* self);
+extern "C" void __fastcall ext_00508680(void* self); // mersenneNextUInt32
 
 // @name VirtualSlot9Thunk
 // @class Object (unidentified; receiver is passed in ecx)
@@ -255,7 +255,7 @@ void fn_00687260(void* self, const std::string* src, std::string* dst, uint32_t 
 namespace lift_0068B7E0 {
 // @name OglRenderer::vfunc_115
 // @summary Auto-lifted identical-shape clone of 0x005356F0 (OglRenderer::vfunc_115).
-extern void ext_0068AE30(void* self);
+extern void ext_0068AE30(void* self); // OglRenderer::parseNodeProperties_0068AE30
 
 // @class OglRenderer
 // @field OglRenderer +0x37 uint8_t field_0x37

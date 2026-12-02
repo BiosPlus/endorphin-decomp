@@ -73,7 +73,7 @@ void fn_006C8EF0(void) {
 
 // [0x006C2020]
 namespace lift_006C2020 {
-extern void ext_006D80A0(void);
+extern void ext_006D80A0(void); // noop
 
 // Data referenced by the original prologue/epilogue (SEH frame bookkeeping and scope data).
 extern int mem_00925284;
@@ -113,7 +113,7 @@ extern void fn_006C2020(void* self) {
 // [0x006C1580] sub_006C1580 (230 bytes)
 namespace lift_006C1580 {
 // Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
-extern void ext_006D80A0();
+extern void ext_006D80A0(); // noop
 
 // @name clearSubobjects_006C1580
 // @summary Invokes the empty helper ext_006D80A0 once per embedded subobject at this+0x00..0x168 (12 calls, 0x20-byte stride with a 0x168 tail), in the original order, inside an SEH-framed prologue/epilogue.

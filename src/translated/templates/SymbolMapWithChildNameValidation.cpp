@@ -12,7 +12,7 @@ struct MsvcStringParam {
     uint8_t data[0x1C];
 };
 
-extern void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key);
+extern void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key); // TreeMap::findValue
 extern uint32_t mem_00924FE0;
 
 void* __thiscall fn_005A27B0(void* self, const MsvcStringParam* key) {
@@ -34,9 +34,9 @@ namespace lift_005A2750 {
 // @field SymbolMapWithChildNameValidation +0x04 void* map
 
 
-extern void* ext_005DF5C0(void* self, const void* key);
-extern void ext_006720E0(void* self, void* arg);
-extern void ext_00671F30(void* out);
+extern void* ext_005DF5C0(void* self, const void* key); // TreeMap::findValue
+extern void ext_006720E0(void* self, void* arg); // call_initStaticObjectTable
+extern void ext_00671F30(void* out); // initOutputBufferWithGlobal
 extern uint32_t mem_00924FE0;
 
 void* fn_005A2750(void* self, void* out, void* key) {

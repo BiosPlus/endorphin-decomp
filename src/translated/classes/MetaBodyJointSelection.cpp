@@ -4,9 +4,9 @@
 // [0x004EC700] MetaBodyJointSelection::vfunc_0_off_18 (159 bytes)
 namespace lift_004EC700 {
 // Known callee 0x00494000: setDwordTriple (Stores three stack arguments into the first three DWORD slots of the object at ECX and returns that object.)
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
 // Known callee 0x004940E0: Unknown::ToggleMaskIfTestMismatch (Tests whether any bit in mask is set in the dword at [this]; if that boolean differs from the byte flag argument, XORs mask into the dword.)
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
+extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
 
 // @name MetaBodyJointSelection::vfunc_0_off_18
 // @class MetaBodyJointSelection
@@ -76,13 +76,13 @@ struct Range28 {
     uint8_t* end;
 };
 
-extern void ext_0048AE00(uint8_t* first, uint8_t* last, int32_t count);
-extern void __thiscall ext_004EDC90(void* self);
-extern void __thiscall ext_00596660(void* self, void* out, void* a2, uint32_t* first, void* a4, uint32_t* last);
-extern void __thiscall ext_0041A920(void* self, uint32_t* valuePtr);
-extern void __thiscall ext_005A63F0(void* self, PtrVec* filterVec, PtrVec* outVec);
-extern void ext_004AC4B0(uint32_t* first, uint32_t* last, int32_t ideal, uint32_t pred);
-extern void (*mem_00925134)();
+extern void ext_0048AE00(uint8_t* first, uint8_t* last, int32_t count); // introsortStringRange
+extern void __thiscall ext_004EDC90(void* self); // rebindVector8FromRecords
+extern void __thiscall ext_00596660(void* self, void* out, void* a2, uint32_t* first, void* a4, uint32_t* last); // eraseInt32Range
+extern void __thiscall ext_0041A920(void* self, uint32_t* valuePtr); // push_back_0041A920
+extern void __thiscall ext_005A63F0(void* self, PtrVec* filterVec, PtrVec* outVec); // collectUnmatchedNamedObjects
+extern void ext_004AC4B0(uint32_t* first, uint32_t* last, int32_t ideal, uint32_t pred); // IntrosortRange
+extern void (*mem_00925134)(); // "P{b"
 
 void __thiscall fn_004EE080(void* self, void* arg1) {
     uint8_t* selfBytes = static_cast<uint8_t*>(self);

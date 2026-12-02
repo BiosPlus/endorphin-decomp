@@ -12,15 +12,15 @@ inline R lift_vcall(void* obj, A... args) {
 }
 
 // Known callee 0x00441020: GetStringLiteral_00440680 (Returns the address of the read-only string "$aj" in .rdata.)
-extern intptr_t ext_00441020();
+extern intptr_t ext_00441020(); // GetStringLiteral_00440680
 // Known callee 0x00441040: Unknown::addConstantAndTruncateToInt (Adds the double constant at mem_0092BD70 to the double at this+0x58 and returns the result converted to a 32-bit int.)
-extern int32_t ext_00441040(void* self);
+extern int32_t ext_00441040(void* self); // addConstantAndTruncateToInt
 // Known callee 0x0066A180 (145 bytes): thiscall, returns int32 in eax.
-extern int32_t ext_0066A180(void* self);
+extern int32_t ext_0066A180(void* self); // floatRgbToColorRef
 // Known callee 0x006A6172: thunk_MFC80_ord_2264 (IAT jump thunk forwarding to MFC80!ord_2264.)
-extern void ext_006A6172(void* self, int32_t* range, int32_t value);
+extern void ext_006A6172(void* self, int32_t* range, int32_t value); // thunk_MFC80_ord_2264
 // Rodata double constant read by fadd qword ptr [0x92BD70].
-extern const double mem_0092BD70;
+extern const double mem_0092BD70; // 1e-11
 
 // @name MultiTrackView::RangeMarker::vfunc_1
 // @class MultiTrackView::RangeMarker

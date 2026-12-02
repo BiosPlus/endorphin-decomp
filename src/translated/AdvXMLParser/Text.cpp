@@ -3,7 +3,7 @@
 
 // [0x0063E180] AdvXMLParser::Text::vfunc_3 (23 bytes)
 namespace lift_0063E180 {
-extern uint32_t ext_004701E0(void* self, uint32_t arg);
+extern uint32_t ext_004701E0(void* self, uint32_t arg); // AnimatableTransform::vfunc_13_off_C
 
 // @name AdvXMLParser::Text::vfunc_3
 // @class AdvXMLParser::Text
@@ -22,8 +22,8 @@ uint32_t fn_0063E180(void* self, uint32_t arg) {
 // [0x00641DF0] AdvXMLParser::Text::vfunc_5 (147 bytes)
 namespace lift_00641DF0 {
 // Known callee 0x00641F10: collapseWhitespace (Collapses contiguous runs of delimiter characters in a string into a single space.)
-extern void ext_00641F10(void* str);
-extern void ext_00641C50(void* a, void* b);
+extern void ext_00641F10(void* str); // collapseWhitespace
+extern void ext_00641C50(void* a, void* b); // XmlWriter::writeEscapedText
 // MSVCP80 std::string imports (IAT slots): ctor, operator=, dtor
 extern void* mem_00924FE8;
 extern void* mem_00924FDC;

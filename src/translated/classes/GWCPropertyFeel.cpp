@@ -4,7 +4,7 @@
 // [0x006B0C10] GWCPropertyFeel::vfunc_5 (30 bytes)
 namespace lift_006B0C10 {
 // Known callee 0x006A5E72: thunk_MFC80_ord_6090 (IAT jump thunk forwarding to MFC80!ord_6090.)
-extern void ext_006A5E72(DWORD arg);
+extern void ext_006A5E72(DWORD arg); // thunk_MFC80_ord_6090
 
 // @name GWCPropertyFeel::vfunc_5
 // @class GWCPropertyFeel

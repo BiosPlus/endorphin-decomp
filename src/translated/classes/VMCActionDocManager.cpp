@@ -3,8 +3,8 @@
 
 // [0x00467F00] VMCActionDocManager::vfunc_13 (30 bytes)
 namespace lift_00467F00 {
-extern void ext_00467AC0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t p);
-extern void ext_00467780(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t p);
+extern void ext_00467AC0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t p); // VMCActionDocManager::showFileDialog_00467AC0
+extern void ext_00467780(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t p); // VMCActionDocManager::buildFilterList_00467780
 
 // @name VMCActionDocManager::vfunc_13
 // @class VMCActionDocManager

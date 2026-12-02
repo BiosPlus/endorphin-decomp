@@ -15,23 +15,23 @@ namespace lift_0067A390 {
 // @field XMLSchema +0x64 XmlPtrVec field_0x64
 
 // Known callee 0x00596660: eraseInt32Range
-extern void ext_00596660(void* self, void* out, void* a2, void* first, void* a4, void* last);
+extern void ext_00596660(void* self, void* out, void* a2, void* first, void* a4, void* last); // eraseInt32Range
 // Known callee 0x00406510: Unknown::copyStringRangeTruncate (sret pair at a1)
-extern void ext_00406510(void* self, void* a1, void* a2, void* a3, void* a4, void* a5);
+extern void ext_00406510(void* self, void* a1, void* a2, void* a3, void* a4, void* a5); // copyStringRangeTruncate
 // Known callee 0x0050BE20: Vector_eraseTailChecked
-extern void ext_0050BE20(void* self);
+extern void ext_0050BE20(void* self); // Vector_eraseTailChecked
 // Known callee 0x00427A60: advanceIteratorUntilMatch
-extern void ext_00427A60(void* self);
+extern void ext_00427A60(void* self); // advanceIteratorUntilMatch
 // Known callee 0x0067A350: Unknown::forwardToSubobject_0067A350
-extern void ext_0067A350(void* self, void* a1, uint32_t a2);
+extern void ext_0067A350(void* self, void* a1, uint32_t a2); // XMLSchema::forwardToSubobject_0067A350
 // Known callee 0x0067A370: sub_0067A370 (value returned in eax is used by the simpleType path)
-extern void* ext_0067A370(void* self, void* a1, uint32_t a2);
+extern void* ext_0067A370(void* self, void* a1, uint32_t a2); // XMLSchema::forwardToSubobject
 // Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0
-extern void ext_0040ECB0(void* self, const void* value);
+extern void ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 // Known callee 0x0068B540: element destructor (ecx = element)
-extern void ext_0068B540(void* self);
+extern void ext_0068B540(void* self); // syncFromResolvedTarget_0068B540
 // Known callee 0x0048AE00: range rebuild (cdecl, 3 stack args)
-extern void ext_0048AE00(uint8_t* first, uint8_t* last, int32_t count);
+extern void ext_0048AE00(uint8_t* first, uint8_t* last, int32_t count); // introsortStringRange
 
 // Imports / rdata referenced through their IAT slots and string constants.
 extern void* mem_00925134;   // _invalid_parameter_noinfo slot

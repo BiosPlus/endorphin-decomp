@@ -4,7 +4,7 @@
 #include <string>
 
 namespace lift_006408B0 {
-extern void ext_00640840(uint32_t arg);
+extern void ext_00640840(uint32_t arg); // AllocInitAndForward_00640840
 
 // @name AdvXMLParser::Document::vfunc_4
 // @class AdvXMLParser::Document
@@ -19,7 +19,7 @@ namespace lift_0063E940 {
 // @name AdvXMLParser::Document::vfunc_3
 // @class AdvXMLParser::Document
 // @summary Auto-lifted identical-shape clone of 0x0063E180 (AdvXMLParser::Text::vfunc_3).
-extern uint32_t ext_004701E0(void* self, uint32_t arg);
+extern uint32_t ext_004701E0(void* self, uint32_t arg); // AnimatableTransform::vfunc_13_off_C
 
 // @field none (this function does not read or write any member of self)
 uint32_t fn_0063E940(void* self, uint32_t arg) {
@@ -41,8 +41,8 @@ namespace lift_006410D0 {
 // @field AdvXMLParser::Document +0x58 std::string field_0x58
 
 
-extern void __thiscall ext_00640940(void* self);
-extern void __thiscall ext_00640EE0(void* self, uint32_t arg);
+extern void __thiscall ext_00640940(void* self); // AppendNewlineOnce
+extern void __thiscall ext_00640EE0(void* self, uint32_t arg); // AdvXMLParser::NodeContainer::vfunc_5
 
 extern uint32_t mem_00924ED0;
 extern uint32_t mem_00924FD8;
@@ -105,9 +105,9 @@ void* __thiscall fn_0065F5E0(void* self, void* out) {
 // [0x0063F070]
 namespace lift_0063F070 {
 // Known callee 0x00641E90: trimWhitespace (Trims leading and trailing whitespace characters from a std::string in-place.)
-extern void __cdecl ext_00641E90(void* str);
+extern void __cdecl ext_00641E90(void* str); // trimWhitespace
 // Known callee 0x00641F10: collapseWhitespace (Collapses contiguous runs of delimiter characters in a string into a single space.)
-extern void __cdecl ext_00641F10(uint32_t str_ptr);
+extern void __cdecl ext_00641F10(uint32_t str_ptr); // collapseWhitespace
 
 // MSVCP80 import slot [0x924FE8]: std::basic_string<char>::basic_string() (thiscall).
 extern void (__thiscall* mem_00924FE8)(void* self);
@@ -116,7 +116,7 @@ extern void* (__thiscall* mem_00924FD8)(void* self, const void* rhs);
 // MSVCP80 import slot [0x924FF4]: std::basic_string<char>::~basic_string() (thiscall).
 extern void (__thiscall* mem_00924FF4)(void* self);
 // MSVCR80 import slot [0x925134]: _invalid_parameter_noinfo (iterator debug check failure).
-extern void (__cdecl* mem_00925134)(void);
+extern void (__cdecl* mem_00925134)(void); // "P{b"
 
 // @name AdvXMLParser::Document::vfunc_2
 // @class AdvXMLParser::Document

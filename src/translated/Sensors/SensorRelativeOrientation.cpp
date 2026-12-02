@@ -4,8 +4,8 @@
 
 // [0x006292E0] Sensors::SensorRelativeOrientation::vfunc_15 (143 bytes)
 namespace lift_006292E0 {
-extern void* ext_0067E110(void* self);
-extern void ext_00554490(void* self, const void* rhs);
+extern void* ext_0067E110(void* self); // ExtractMat3x3FromRows
+extern void ext_00554490(void* self, const void* rhs); // Matrix3x3::multiplyAssignTransposed
 extern int mem_00B40640;
 
 namespace {

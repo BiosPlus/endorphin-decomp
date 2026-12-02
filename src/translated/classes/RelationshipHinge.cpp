@@ -4,9 +4,9 @@
 // [0x006588F0] RelationshipHinge::vfunc_9 (31 bytes)
 namespace lift_006588F0 {
 // Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged (mov eax, [esp+4]; ret).)
-extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 // Known callee 0x007C9340: copyVec3FromIndexedElement (Copies three floats at +0x10 of the idx-th 32-byte element of base into out[0..2].)
-extern void ext_007C9340(const void* base, UINT idx, FLOAT* out);
+extern void ext_007C9340(const void* base, UINT idx, FLOAT* out); // copyVec3FromIndexedElement
 
 // @name RelationshipHinge::vfunc_9
 // @class RelationshipHinge
@@ -42,9 +42,9 @@ void fn_00645F40(float* value, float b, float c) {
 // [0x00658B60] RelationshipHinge::vfunc_1 (34 bytes)
 namespace lift_00658B60 {
 // Known callee 0x007C9C50: addOffset0x160 (Returns the first argument plus 0x160.)
-extern uint32_t ext_007C9C50(uint32_t arg0);
+extern uint32_t ext_007C9C50(uint32_t arg0); // addOffset0x160
 // Known callee 0x007C9E80: sub_007C9E80 (Stores a float parameter, sets a nonzero flag and absolute value for a second float, and clears a field.)
-extern void ext_007C9E80(void* self, float val1, float val2);
+extern void ext_007C9E80(void* self, float val1, float val2); // setFloatAndAbsParam
 
 // @name RelationshipHinge::vfunc_1
 // @class RelationshipHinge
@@ -65,9 +65,9 @@ namespace lift_00658910 {
 // @summary Auto-lifted identical-shape clone of 0x006588F0 (RelationshipHinge::vfunc_9).
 // @field RelationshipHinge +0x64 uint32_t field_0x64
 // Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged (mov eax, [esp+4]; ret).)
-extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 // Known callee 0x007C9340: copyVec3FromIndexedElement (Copies three floats at +0x10 of the idx-th 32-byte element of base into out[0..2].)
-extern void ext_007C9310(const void* base, UINT idx, FLOAT* out);
+extern void ext_007C9310(const void* base, UINT idx, FLOAT* out); // copyVec3FromStride32Array
 
 // @field RelationshipHinge +0x64 uint32_t field_0x64
 void fn_00658910(void* self, FLOAT* out) {
@@ -86,10 +86,10 @@ namespace lift_00658B30 {
 // @field RelationshipHinge +0x64 uint32_t field_0x64
 
 
-extern uint32_t ext_007C9C50(uint32_t arg0);
-extern void ext_007C9E80(void* self, float val1, float val2);
-extern const float mem_00984790;
-extern const char mem_00925134[];
+extern uint32_t ext_007C9C50(uint32_t arg0); // addOffset0x160
+extern void ext_007C9E80(void* self, float val1, float val2); // setFloatAndAbsParam
+extern const float mem_00984790; // 80f
+extern const char mem_00925134[]; // "P{b"
 
 void __thiscall fn_00658B30(void* self) {
     (void)mem_00925134;
@@ -102,10 +102,10 @@ void __thiscall fn_00658B30(void* self) {
 // [0x006593E0] RelationshipHinge::vfunc_0 (142 bytes)
 namespace lift_006593E0 {
 // Known callee 0x007C9C50: addOffset0x160 (Returns the first argument plus 0x160.)
-extern uint32_t ext_007C9C50(uint32_t arg0);
+extern uint32_t ext_007C9C50(uint32_t arg0); // addOffset0x160
 // Known callee 0x007C9E80: sub_007C9E80 (Stores a float parameter, sets a nonzero flag and absolute value for a second float, and clears a field.)
-extern void ext_007C9E80(void* self, float val1, float val2);
-extern int mem_00925134;
+extern void ext_007C9E80(void* self, float val1, float val2); // setFloatAndAbsParam
+extern int mem_00925134; // "P{b"
 
 // @name RelationshipHinge::vfunc_0
 // @class RelationshipHinge
@@ -139,11 +139,11 @@ void fn_006593E0(void* self) {
 // [0x00658B00] RelationshipHinge::vfunc_7 (45 bytes)
 namespace lift_00658B00 {
 // Known callee 0x007D8700: sub_007D8700 (identity: returns its first stack argument unchanged)
-extern uint32_t ext_007D8700(uint32_t arg0);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 // Known callee 0x007C9260: Unknown::getField9CBit0 (returns bit 0 of the 32-bit field at +0x9C of the object)
-extern uint32_t ext_007C9260(uint32_t self);
+extern uint32_t ext_007C9260(uint32_t self); // getField9CBit0
 // Known callee 0x007C9860: sub_007C9860 (87B, single stack argument)
-extern void ext_007C9860(uint32_t arg0);
+extern void ext_007C9860(uint32_t arg0); // removeFromTrees
 // Metadata-only callee: listed in CALLEES but never called by the 45 bytes below.
 
 // @name RelationshipHinge::vfunc_7
@@ -230,14 +230,14 @@ namespace lift_006591F0 {
 // @field RelationshipHinge +0x6c uint32_t field_0x6c
 
 
-extern uint32_t ext_007D8700(uint32_t arg0);
-extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2);
-extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index);
-extern void ext_007C9500(uint32_t arg0, float x, float y, float z);
-extern void ext_007C9720(uint32_t arg0, float x0, float y0, float z0, float x1, float y1, float z1);
-extern void __thiscall ext_00645A00(void* self);
-extern uint32_t ext_007C9C50(uint32_t arg0);
-extern void ext_007C9ED0(void* self);
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
+extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2); // invokeCallbackA8
+extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index); // Matrix4::getRow
+extern void ext_007C9500(uint32_t arg0, float x, float y, float z); // forwardVectorBothSelections
+extern void ext_007C9720(uint32_t arg0, float x0, float y0, float z0, float x1, float y1, float z1); // buildOrthonormalBasisPair
+extern void __thiscall ext_00645A00(void* self); // ZeroDoubleTripleRange
+extern uint32_t ext_007C9C50(uint32_t arg0); // addOffset0x160
+extern void ext_007C9ED0(void* self); // ZeroFloatAndIntFields
 
 static uint32_t read_nested_u32(uint8_t* ptr) {
     if (!ptr) return 0;
@@ -310,7 +310,7 @@ namespace lift_00659470 {
 // @summary Validates hinge limits against current value and logs any violation to std::cout.
 
 
-extern uint8_t* __cdecl ext_00435D00(void* os, const char* str);
+extern uint8_t* __cdecl ext_00435D00(void* os, const char* str); // ostreamInsertCString
 extern uint32_t mem_00924FA0;
 extern uint32_t mem_00925010;
 
@@ -350,13 +350,13 @@ namespace lift_00658E80 {
 // @field RelationshipHinge +0x6c uint32_t field_0x6c
 
 
-extern void* ext_007C9C60(void* self);
-extern uint32_t ext_007D8700(uint32_t arg0);
-extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2);
-extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index);
-extern void ext_007C9500(uint32_t arg0, float x, float y, float z);
-extern void ext_007C9720(uint32_t arg0, float x0, float y0, float z0, float x1, float y1, float z1);
-extern void ext_007C97A0(void* self, uint32_t value);
+extern void* ext_007C9C60(void* self); // call_initObject2
+extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
+extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2); // invokeCallbackA8
+extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index); // Matrix4::getRow
+extern void ext_007C9500(uint32_t arg0, float x, float y, float z); // forwardVectorBothSelections
+extern void ext_007C9720(uint32_t arg0, float x0, float y0, float z0, float x1, float y1, float z1); // buildOrthonormalBasisPair
+extern void ext_007C97A0(void* self, uint32_t value); // setField44IfBit0Clear
 
 extern uint8_t* mem_00B55748;
 
@@ -431,11 +431,11 @@ namespace lift_00658C10 {
 
 
 
-extern void* __cdecl ext_007D8700(void* arg0);
-extern void __cdecl ext_007C93E0(void* arg0, uint32_t arg1, float* out0, float* out1);
-extern void __cdecl ext_007C93A0(void* self, uint32_t flag, void* unused_arg);
-extern void* __thiscall ext_0067B7F0(float* self);
-extern void __thiscall ext_0067E7B0(void* self, float eps);
+extern void* __cdecl ext_007D8700(void* arg0); // identityUint32
+extern void __cdecl ext_007C93E0(void* arg0, uint32_t arg1, float* out0, float* out1); // transformBodyAnchorPair
+extern void __cdecl ext_007C93A0(void* self, uint32_t flag, void* unused_arg); // DispatchSelectedSubobject
+extern void* __thiscall ext_0067B7F0(float* self); // normalizeVec3ReturnSelf
+extern void __thiscall ext_0067E7B0(void* self, float eps); // ensureOrthonormalPadded_0067E7B0
 extern const double mem_00A9EBB8;
 
 void __thiscall fn_00658C10(void* self, void* arg0) {

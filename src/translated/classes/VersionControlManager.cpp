@@ -6,14 +6,14 @@
 
 // [0x004A96B0] VersionControlManager::vfunc_6 (34 bytes)
 namespace lift_004A96B0 {
-extern const std::string mem_009414AC;
+extern const std::string mem_009414AC; // "VersionControlPreferences"
 
 // @name VersionControlManager::vfunc_6
 // @class VersionControlManager
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field VersionControlManager +0x0 void** vptr
 // Static std::string object at VA 0x00B44944 (copy source).
-extern const std::string mem_009414AC;
+extern const std::string mem_009414AC; // "VersionControlPreferences"
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
@@ -36,11 +36,11 @@ namespace lift_004A97D0 {
 // @field VersionControlManager +0x10 uint32_t field_0x10
 // @field VersionControlManager +0x14 uint32_t field_0x14
 
-extern void* ext_00640110(void* self, const char* name);
-extern void ext_00427550(void* self, const char* name);
-extern void* ext_006404E0(void* self, const char* name);
-extern void ext_0063F8D0(void* self);
-extern void ext_00640270(void* self, void* name);
+extern void* ext_00640110(void* self, const char* name); // findOrCreateChild_00640110
+extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
+extern void* ext_006404E0(void* self, const char* name); // createChild_006404E0
+extern void ext_0063F8D0(void* self); // clearOwnedObjects
+extern void ext_00640270(void* self, void* name); // assignOrCreateChild
 
 extern int mem_00924FF0;  // IAT slot: MSVCP80 std::string::c_str
 extern int mem_00924FE4;  // IAT slot: MSVCP80 std::string(const char*) ctor
@@ -90,17 +90,17 @@ void fn_004A97D0(void* self, void* root) {
 // [0x004A9900]
 namespace lift_004A9900 {
 // Known callee 0x0063EFE0: sub_0063EFE0 (thiscall, one C-string argument; searches a vector at +0x3c, returns item or sentinel).
-extern void* ext_0063EFE0(void* self, const char* name);
+extern void* ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (cdecl; vtable[2] on obj yields a temp std::string assigned into dst).
-extern void ext_004275E0(void* dst, void* obj);
+extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x004A96E0: FindStringTableIndex (cdecl, one std::string key; returns matching table index or 0).
-extern uint32_t ext_004A96E0(const void* key);
+extern uint32_t ext_004A96E0(const void* key); // FindStringTableIndex
 // Known callee 0x0063F530: named-entry finder (thiscall, three stack DWORD args; returns DWORD).
-extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
 // Known callee 0x004A9760: NameTableFindIndex (thiscall by call site, one std::string argument; returns index).
-extern int ext_004A9760(void* self, const void* name);
+extern int ext_004A9760(void* self, const void* name); // NameTableFindIndex
 // NUL-terminated string literal at 0x009414D0 (.rdata), used as the lookup name.
-extern const char mem_009414D0[];
+extern const char mem_009414D0[]; // "System"
 // MSVCP80 import slots (std::string ctor/dtor/c_str/operator=) referenced by the original asm; metadata only.
 extern int mem_00924FDC;
 extern int mem_00924FE8;

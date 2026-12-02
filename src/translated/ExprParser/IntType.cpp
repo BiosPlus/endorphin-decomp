@@ -1,12 +1,12 @@
 // Translated C++20 unit: src/translated/ExprParser/IntType.cpp
 #include "lift_compat.h"
 
-extern "C" void __thiscall ext_006720C0(void* self, int32_t value);
+extern "C" void __thiscall ext_006720C0(void* self, int32_t value); // call_call_initStaticObjectTable
 extern "C" int __cdecl ext_006A6C87(void (*fn)(void));
 extern "C" void ext_00921750(void);
 extern "C" uint8_t mem_00B59658[8];
 extern "C" uint32_t mem_00B59660;
-extern "C" void ext_0046C500(void* self, int32_t value);
+extern "C" void ext_0046C500(void* self, int32_t value); // forwardMakeBoolString
 
 // [0x0066AE60] ExprParser::IntType::vfunc_4 (37 bytes)
 // @name ExprParser::IntType::vfunc_4
@@ -21,7 +21,7 @@ void* fn_0066AE60(void* self, const void* src) {
 
 // [0x0066EE20] ExprParser::IntType::vfunc_50 (65 bytes)
 namespace lift_0066EE20 {
-extern int32_t __thiscall ext_004769F0(void* self, const int32_t* lhs, const int32_t* rhs, uint32_t tag);
+extern int32_t __thiscall ext_004769F0(void* self, const int32_t* lhs, const int32_t* rhs, uint32_t tag); // assertIntsEqualOrThrow
 
 // Virtual slot 2 of the object held at +4 of an argument, called with the argument as its sole parameter.
 using ValueSlot2Fn = int32_t(__thiscall*)(void* self, void* arg);
@@ -48,7 +48,7 @@ int32_t __thiscall fn_0066EE20(void* /*self*/, void* arg1, void* arg2, uint32_t 
 
 // [0x0066AE10]
 namespace lift_0066AE10 {
-extern void ext_006720C0(void* self, int32_t value, int32_t zero);
+extern void ext_006720C0(void* self, int32_t value, int32_t zero); // call_call_initStaticObjectTable
 
 // @name ExprParser::IntType::vfunc_0
 // @class ExprParser::IntType
@@ -67,7 +67,7 @@ namespace lift_0066CF10 {
 // @summary Returns the address of the function-local static instance at 0x00B59658, constructing it and registering its atexit destructor on first call.
 
 // Callees (original asm: call 0x6720C0 / call 0x6A6C87).
-extern void __thiscall ext_006720C0(void* self, uint32_t arg0);
+extern void __thiscall ext_006720C0(void* self, uint32_t arg0); // call_call_initStaticObjectTable
 extern int __cdecl ext_006A6C87(uint32_t dtor);
 
 namespace {

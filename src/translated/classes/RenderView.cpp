@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/RenderView.cpp
 #include "lift_compat.h"
+#include "RenderView.h"
 
 // [0x0044BF40] RenderView::vfunc_28 (33 bytes)
 namespace lift_0044BF40 {
@@ -26,7 +27,7 @@ BOOL fn_0044BF40(void* self, RECT* rect) {
 // [0x0044C260] RenderView::vfunc_0_off_60 (58 bytes)
 namespace lift_0044C260 {
 // Known callee 0x0044BC60: invokeVirtualWithTempString (If the object at self+0x64 is non-null, builds a temporary std::string (seeded from a literal, then overwritten by one of two literals chosen from the flag bytes at +0x74/+0x75), passes it to vtable slot 42 (0xA8) of that object, and destroys the temporary.)
-extern void ext_0044BC60(void* self);
+extern void ext_0044BC60(void* self); // invokeVirtualWithTempString
 
 // @name RenderView::vfunc_0_off_60
 // @class RenderView
@@ -60,9 +61,9 @@ void fn_0044C260(void* self, const uint8_t* src) {
 // [0x0044C3A0] RenderView::vfunc_0_off_5C (117 bytes)
 namespace lift_0044C3A0 {
 // Known callee 0x0044BC60: invokeVirtualWithTempString (If the object at self+0x64 is non-null, builds a temporary std::string (seeded from a literal, then overwritten by one of two literals chosen from the flag bytes at +0x74/+0x75), passes it to vtable slot 42 (0xA8) of that object, and destroys the temporary.)
-extern void ext_0044BC60();
+extern void ext_0044BC60(); // invokeVirtualWithTempString
 // IAT slot holding MSVCR80!_invalid_parameter_noinfo (called on failed bounds asserts).
-extern int mem_00925134;
+extern int mem_00925134; // "P{b"
 
 namespace {
 // Calls the virtual method at byte offset `byteOff` of `obj`'s vtable, returning its pointer result.
@@ -115,14 +116,14 @@ void fn_0044C3A0(void* self, void* arg) {
 // [0x0044BE60] RenderView::vfunc_27 (158 bytes)
 namespace lift_0044BE60 {
 // Known callee 0x006A672A: thunk_MFC80_ord_5174 (IAT jump thunk forwarding to MFC80!ord_5174.)
-extern uint32_t ext_006A672A(void* self);
+extern uint32_t ext_006A672A(void* self); // thunk_MFC80_ord_5174
 // Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.)
-extern uint32_t ext_006A5EDE();
+extern uint32_t ext_006A5EDE(); // thunk_MFC80_ord_1084
 // Known callee 0x006A6724: thunk_MFC80_ord_1160 (IAT jump thunk forwarding to MFC80!ord_1160.)
-extern uint32_t ext_006A6724(void* wndclass);
+extern uint32_t ext_006A6724(void* wndclass); // thunk_MFC80_ord_1160
 // Known callee 0x006A631C: thunk_MFC80_ord_1192 (IAT jump thunk forwarding to MFC80!ord_1192.)
-extern void ext_006A631C();
-extern int mem_00934DA0;
+extern void ext_006A631C(); // thunk_MFC80_ord_1192
+extern int mem_00934DA0; // "NMGL_WINDOW_CLASS"
 extern int mem_009256C4;
 
 // @name RenderView::vfunc_27
@@ -136,9 +137,9 @@ int __stdcall fn_0044BE60(void* self) {
     lift_field<uint32_t>(self, 0x2c) |= 0x200u;
 
     // Rewrite +0x20: clear bit 0x00800000, set bits 0x06000000.
-    uint32_t flags = lift_field<uint32_t>(self, 0x20);
+    uint32_t flags = lift_field<uint32_t>(self, lifted_layout::RenderView_Fields::kOffset_m_hWnd);
     flags = (flags & 0xff7fffffu) | 0x06000000u;
-    lift_field<uint32_t>(self, 0x20) = flags;
+    lift_field<uint32_t>(self, lifted_layout::RenderView_Fields::kOffset_m_hWnd) = flags;
 
     if (ext_006A672A(self) == 0) {
         return 0;
@@ -207,7 +208,7 @@ extern uint32_t mem_0092566C;
 extern uint32_t mem_00925630;
 extern void* mem_00ACDB40;
 
-extern void __thiscall ext_0043A100(void* self, int32_t x, int32_t y);
+extern void __thiscall ext_0043A100(void* self, int32_t x, int32_t y); // ContextMenuHost::showContextMenu_0043A100
 
 void __thiscall fn_0044C1B0(void* self, const LiftPoint* pt) {
     LiftPoint local_pt;

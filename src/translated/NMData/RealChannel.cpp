@@ -1,11 +1,12 @@
 // Translated C++20 unit: src/translated/NMData/RealChannel.cpp
 #include "lift_compat.h"
+#include "NMData_RealChannel.h"
 #include <cstdlib>
 #include <string>
 #include <vector>
 
 // Invalid-parameter handler pointer (MSVCR80 _invalid_parameter_noinfo), loaded from the IAT slot.
-extern "C" void (*mem_00925134)();
+extern "C" void (*mem_00925134)(); // "P{b"
 
 // Original: if begin > end (unsigned) calls the CRT invalid-parameter handler (mem_00925134, which terminates by default);
 // then stores &self->+0x2C into +0x3C and begin into +0x40.
@@ -17,8 +18,8 @@ extern "C" void (*mem_00925134)();
 // @field NMData::RealChannel +0x3C void* field_0x3C
 // @field NMData::RealChannel +0x40 int32_t field_0x40
 void fn_0051BEF0(void* self) {
-    int32_t begin = lift_field<int32_t>(self, 0x30);
-    int32_t end = lift_field<int32_t>(self, 0x34);
+    int32_t begin = lift_field<int32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin);
+    int32_t end = lift_field<int32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end);
     if (static_cast<uint32_t>(begin) > static_cast<uint32_t>(end)) {
         // CRT _invalid_parameter_noinfo: the default handler terminates the process.
         std::abort();
@@ -27,8 +28,8 @@ void fn_0051BEF0(void* self) {
     lift_field<int32_t>(self, 0x40) = begin;
 }
 float fn_0051AB80(void* self) {
-    const uint32_t begin = static_cast<uint32_t>(lift_field<int32_t>(self, 0x30));
-    const uint32_t end   = static_cast<uint32_t>(lift_field<int32_t>(self, 0x34));
+    const uint32_t begin = static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin));
+    const uint32_t end   = static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end));
 
     // Empty when begin is null, or when (end - begin) >> 3 == 0.
     if (begin == 0) {
@@ -54,7 +55,7 @@ float fn_0051AB80(void* self) {
     return *reinterpret_cast<const float*>(static_cast<uintptr_t>(last));
 }
 // Callee takes two stack arguments (caller cleans up with add esp,8).
-extern "C" void ext_0051AE20(void* self, uint32_t arg2);
+extern "C" void ext_0051AE20(void* self, uint32_t arg2); // NMData::RealChannel::StoreValueAndSingleton
 
 // @name NMData::RealChannel::vfunc_8
 // @class NMData::RealChannel
@@ -72,7 +73,7 @@ void* fn_0051AED0(void* self, uint32_t ecx_in) {
 
 // [0x0051BF10]
 namespace lift_0051BF10 {
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 void __thiscall ext_0048EF80(void* self, void* out_iter, void* container1, uint32_t begin_it, void* container2, uint32_t end_it);
 
 // @name NMData::RealChannel::clear
@@ -130,11 +131,11 @@ namespace lift_0051BEF0 {
 // @field NMData::RealChannel +0x40 uint32_t field_0x40
 
 // Import slot holding the address of MSVCR80!_invalid_parameter_noinfo.
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 void NMData_RealChannel_vfunc_16(void* self) {
-    uint32_t begin = lift_field<uint32_t>(self, 0x30);
-    uint32_t end   = lift_field<uint32_t>(self, 0x34);
+    uint32_t begin = lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin);
+    uint32_t end   = lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end);
 
     if (begin > end) {
         // call dword ptr [0x925134] ; MSVCR80!_invalid_parameter_noinfo
@@ -149,7 +150,7 @@ void NMData_RealChannel_vfunc_16(void* self) {
 // [0x0051ABD0] NMData::RealChannel::vfunc_13 (89 bytes)
 namespace lift_0051ABD0 {
 // CRT invalid-parameter handler pointer (_invalid_parameter_noinfo), loaded from 0x00925134.
-extern void* mem_00925134;
+extern void* mem_00925134; // "P{b"
 
 static inline void invalid_parameter() {
     reinterpret_cast<void (*)()>(mem_00925134)();
@@ -161,12 +162,12 @@ static inline void invalid_parameter() {
 // @field NMData::RealChannel +0x30 uint32_t begin
 // @field NMData::RealChannel +0x34 uint32_t end
 void fn_0051ABD0(void* self, float scale) {
-    const uint32_t end = lift_field<uint32_t>(self, 0x34);
-    if (lift_field<uint32_t>(self, 0x30) > end) {
+    const uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end);
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin) > end) {
         invalid_parameter();
     }
 
-    uint32_t p = lift_field<uint32_t>(self, 0x30);
+    uint32_t p = lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin);
     while (p != end) {
         if (p >= end) {
             invalid_parameter();
@@ -242,8 +243,8 @@ void fn_0051A050(void* self, int arg) {
 // [0x0051C2A0] NMData::RealChannel::vfunc_10 (89 bytes)
 namespace lift_0051C2A0 {
 // CRT _invalid_parameter_noinfo handler pointer, loaded from the IAT slot.
-extern void (*mem_00925134)();
-extern void ext_0047B170(void* self, uint32_t value);
+extern void (*mem_00925134)(); // "P{b"
+extern void ext_0047B170(void* self, uint32_t value); // FloatVector::push_back_float
 
 // @name NMData::RealChannel::vfunc_10
 // @class NMData::RealChannel
@@ -252,24 +253,24 @@ extern void ext_0047B170(void* self, uint32_t value);
 // @field NMData::RealChannel +0x34 uint32_t end
 void __thiscall fn_0051C2A0(void* self, void* arg) {
     // Original: if begin > end (unsigned) the invalid-parameter handler is called (then execution continues).
-    if (static_cast<uint32_t>(lift_field<uint32_t>(self, 0x30)) > lift_field<uint32_t>(self, 0x34)) {
+    if (static_cast<uint32_t>(lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin)) > lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end)) {
         mem_00925134();
     }
 
     // edi = self + 0x2C; bounds are read through it: [edi+4] = begin, [edi+8] = end.
-    uint32_t cursor = lift_field<uint32_t>(self, 0x30);
-    const uint32_t limit = lift_field<uint32_t>(self, 0x34);
-    if (lift_field<uint32_t>(self, 0x30) > limit) {
+    uint32_t cursor = lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin);
+    const uint32_t limit = lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end);
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin) > limit) {
         mem_00925134();
     }
 
     while (cursor != limit) {
         // Entry must be below the current end (re-read from memory each time).
-        if (!(cursor < lift_field<uint32_t>(self, 0x34))) {
+        if (!(cursor < lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end))) {
             mem_00925134();
         }
         ext_0047B170(arg, cursor);
-        if (!(cursor < lift_field<uint32_t>(self, 0x34))) {
+        if (!(cursor < lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end))) {
             mem_00925134();
         }
         cursor += 8;
@@ -292,13 +293,13 @@ void fn_0051BA70(void* self, float a, float b) {
 
     for (;;) {
         // Restart scan from the beginning of the range.
-        uint32_t begin = lift_field<uint32_t>(self, 0x30);
-        uint32_t end = lift_field<uint32_t>(self, 0x34);
+        uint32_t begin = lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin);
+        uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end);
         if (begin > end) ext_invalid_parameter_noinfo();
         uint32_t cursor = begin;
 
         for (;;) {
-            end = lift_field<uint32_t>(self, 0x34);
+            end = lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end);
             if (begin > end) ext_invalid_parameter_noinfo();
             if (cursor == end) return;
             if (cursor >= end) ext_invalid_parameter_noinfo();
@@ -317,7 +318,7 @@ void fn_0051BA70(void* self, float a, float b) {
                              reinterpret_cast<const void*>(static_cast<uintptr_t>(cursor + 8)),
                              static_cast<size_t>(end - (cursor + 8)));
             }
-            lift_field<uint32_t>(self, 0x34) = end - 8;
+            lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end) = end - 8;
             break; // rescan from begin
         }
     }
@@ -328,13 +329,13 @@ void fn_0051BA70(void* self, float a, float b) {
 namespace lift_0051CB50 {
 // Fallback/lookup helpers are caller-cleaned; self is the sub-vector at this+0x2C.
 // ext_0051C820(self, &arg1, &arg2, 1): fallback path, writes through the float arguments.
-extern void ext_0051C820(void* self, float* a, float* b, uint32_t mode);
+extern void ext_0051C820(void* self, float* a, float* b, uint32_t mode); // Vector::insertSortedFloatUniqueOrThrow
 // ext_0051A780(self, &cursor, arg1, 0.001f): finds the entry matching arg1; *cursor is in/out.
-extern void ext_0051A780(void* self, void** cursor, float a, float b);
+extern void ext_0051A780(void* self, void** cursor, float a, float b); // seekFloatKeyFloor_0051A780
 // ext_00492A50(&{cursor, begin}): validates the pair and returns the element pointer (begin).
-extern void* ext_00492A50(void* pair);
+extern void* ext_00492A50(void* pair); // checkIndexAgainstCount
 // CRT _invalid_parameter_noinfo, loaded from the IAT slot.
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 // Tolerance constant 0.001f.
 extern float mem_00A430F0;
 
@@ -345,8 +346,8 @@ extern float mem_00A430F0;
 // @field NMData::RealChannel +0x34 uint32_t end
 void fn_0051CB50(void* self, float arg1, float arg2) {
     uint8_t* const vec = static_cast<uint8_t*>(self) + 0x2C;
-    const uint32_t begin = lift_field<uint32_t>(self, 0x30);
-    const uint32_t end = lift_field<uint32_t>(self, 0x34);
+    const uint32_t begin = lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin);
+    const uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end);
 
     // Empty range: begin is null, or (end - begin) >> 3 == 0.
     if (begin == 0 || (static_cast<int32_t>(end - begin) >> 3) == 0) {
@@ -407,9 +408,9 @@ void fn_0051CB50(void* self, float arg1, float arg2) {
 
 // [0x0051AAB0] NMData::RealChannel::vfunc_2 (200 bytes)
 namespace lift_0051AAB0 {
-extern void* __thiscall ext_00519FA0(void* self, void* out);
-extern void* __thiscall ext_006404E0(void* self, uint32_t tag);
-extern void __cdecl ext_0067EF60(void* node, float value, uint32_t arg3, uint32_t arg4);
+extern void* __thiscall ext_00519FA0(void* self, void* out); // NMData::Channel::vfunc_2
+extern void* __thiscall ext_006404E0(void* self, uint32_t tag); // createChild_006404E0
+extern void __cdecl ext_0067EF60(void* node, float value, uint32_t arg3, uint32_t arg4); // setNamedFloatChildren_0067EF60
 
 extern uint32_t mem_00A9ED90;
 extern uint32_t mem_00A9F010;
@@ -417,15 +418,15 @@ extern uint32_t mem_00A9FAE8;
 extern uint32_t mem_00A9F530;
 extern uint32_t mem_00A9FAEC;
 extern uint32_t mem_00A9F534;
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 extern int mem_00924FE4;
 extern int mem_00924FE8;
 extern int mem_00924FF0;
 extern int mem_00924FF4;
-extern int mem_009251F0;
-extern int mem_0094539C;
-extern int mem_009525BC;
-extern int mem_009525C0;
+extern int mem_009251F0; // "b|b"
+extern int mem_0094539C; // "timeStep"
+extern int mem_009525BC; // " \t"
+extern int mem_009525C0; // "values"
 
 // @name NMData::RealChannel::vfunc_2
 // @class NMData::RealChannel
@@ -446,25 +447,25 @@ void* __thiscall fn_0051AAB0(void* self, void* out) {
     void* node = ext_006404E0(out, mem_00A9ED90);
     ext_00519FA0(self, node);
 
-    const float* cur = lift_field<const float*>(self, 0x30);
-    const float* end = lift_field<const float*>(self, 0x34);
+    const float* cur = lift_field<const float*>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin);
+    const float* end = lift_field<const float*>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end);
     if (cur > end) {
         mem_00925134();
     }
 
-    while (cur != lift_field<const float*>(self, 0x34)) {
+    while (cur != lift_field<const float*>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end)) {
         void* keyframeNode = ext_006404E0(node, mem_00A9F010);
-        if (cur >= lift_field<const float*>(self, 0x34)) {
+        if (cur >= lift_field<const float*>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end)) {
             mem_00925134();
         }
         ext_0067EF60(keyframeNode, cur[0], mem_00A9F530, mem_00A9FAE8);
 
-        if (cur >= lift_field<const float*>(self, 0x34)) {
+        if (cur >= lift_field<const float*>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end)) {
             mem_00925134();
         }
         ext_0067EF60(keyframeNode, cur[1], mem_00A9F534, mem_00A9FAEC);
 
-        if (cur >= lift_field<const float*>(self, 0x34)) {
+        if (cur >= lift_field<const float*>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end)) {
             mem_00925134();
         }
         cur += 2;
@@ -480,14 +481,14 @@ namespace lift_0051BF50 {
 // @class NMData::RealChannel
 // @summary Loads real-valued keyframe data from "values"/"timeStep" attributes and child elements into the channel.
 
-extern void __thiscall ext_00519EC0(void* self, void* owner, float timeStep);
-extern void* __thiscall ext_0063EFE0(void* self, const char* name);
-extern void __cdecl ext_0046C0A0(float* out_val, void** item_ptr);
-extern void __cdecl ext_004275E0(void* dst, void* obj);
-extern void __cdecl ext_00665570(void* src_str, void* delim_str, void* out_vec);
-extern void __thiscall ext_00427A60(void* iter);
-extern float __cdecl ext_0067EE80(void* item, uint32_t arg1, uint32_t arg2);
-extern void ext_006A5C5C(void);
+extern void __thiscall ext_00519EC0(void* self, void* owner, float timeStep); // NMData::Channel::vfunc_1
+extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
+extern void __cdecl ext_0046C0A0(float* out_val, void** item_ptr); // parseFloatFromString
+extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
+extern void __cdecl ext_00665570(void* src_str, void* delim_str, void* out_vec); // copyStringRangeAndCount
+extern void __thiscall ext_00427A60(void* iter); // advanceIteratorUntilMatch
+extern float __cdecl ext_0067EE80(void* item, uint32_t arg1, uint32_t arg2); // lookupFloatByName_0067EE80
+extern void ext_006A5C5C(void); // thunk_MFC80_ord_764
 
 extern const char* mem_009525C0; // "values"
 extern const char* mem_0094539C; // "timeStep"
@@ -500,8 +501,8 @@ extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FE8;
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FF4;
-extern uint32_t mem_00925134;
-extern uint32_t mem_009251F0;
+extern uint32_t mem_00925134; // "P{b"
+extern uint32_t mem_009251F0; // "b|b"
 extern float mem_00A430F0;
 
 static bool is_sentinel_item(const void* p) {

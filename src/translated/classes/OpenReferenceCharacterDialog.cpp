@@ -7,11 +7,11 @@ namespace lift_0040E170 {
 // @class OpenReferenceCharacterDialog
 // @summary Auto-lifted identical-shape clone of 0x0040E0B0 (OpenCharacterDialog::vfunc_84).
 // Known callee 0x0040AE10: sub_0040AE10 (This-adjustor thunk: adjusts `this` by +0x84 and tail-calls thunk_MFC80_ord_5833.)
-extern void ext_0040AE10(void* self);
+extern void ext_0040AE10(void* self); // thisAdjustor_0x84_thunk_MFC80_ord_5833
 // CharacterDialog::vfunc_84 (returns its result in eax)
-extern uint32_t ext_0040DA50(void* self);
+extern uint32_t ext_0040DA50(void* self); // CharacterDialog::vfunc_84
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
-extern void ext_006A5F50(void* self, const char* arg);
+extern void ext_006A5F50(void* self, const char* arg); // thunk_MFC80_ord_6067
 extern int mem_00924FF0;
 extern int mem_00AC8948;
 

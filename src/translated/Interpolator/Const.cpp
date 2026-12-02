@@ -4,7 +4,7 @@
 // [0x00528570] Interpolator::Const::vfunc_1 (39 bytes)
 namespace lift_00528570 {
 // CRT invalid-parameter handler pointer (_invalid_parameter_noinfo); never returns.
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name Interpolator::Const::vfunc_1
 // @class Interpolator::Const
@@ -29,7 +29,7 @@ uint32_t fn_00528570(void* unused0, void* obj, uint32_t index, uint32_t unused3)
 // [0x00528540] Interpolator::Const::vfunc_3 (39 bytes)
 namespace lift_00528540 {
 // IAT slot holding MSVCR80!_invalid_parameter_noinfo (asm: ebx = [0x925134]; call ebx).
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @name Interpolator::Const::vfunc_3
 // @class Interpolator::Const

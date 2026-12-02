@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Primitives/Animation.cpp
 #include "lift_compat.h"
+#include "Primitives_Animation.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -9,9 +10,9 @@
 #include <string>
 
 // Known callee 0x0053D2B0: Primitives::Cuboid::vfunc_25 (thiscall on self with three stack args, callee-cleans).
-extern "C" void ext_0053D2B0(void* self, void* arg1, uint32_t arg2, uint32_t arg3);
+extern "C" void ext_0053D2B0(void* self, void* arg1, uint32_t arg2, uint32_t arg3); // Primitives::Cuboid::vfunc_25
 
-extern "C" void ext_0053D2B0(void* self, void* arg1, uint32_t arg2, uint32_t arg3);
+extern "C" void ext_0053D2B0(void* self, void* arg1, uint32_t arg2, uint32_t arg3); // Primitives::Cuboid::vfunc_25
 
 // @field ArgObject +0x0C void* field_0x0C
 // The vtable call at slot +0x2C is made portably as a function pointer taking the object as its first argument.
@@ -25,9 +26,9 @@ void fn_0053E240(void* self, void* arg1, uint32_t arg2, uint32_t arg3) {
     uint32_t result = slot(obj);
     lift_field<uint32_t>(self, 0x9C) = result;
 
-    uint32_t flags = lift_field<uint32_t>(self, 0x1C);
+    uint32_t flags = lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags);
     if ((flags & 0x02000000u) == 0) {
-        lift_field<uint32_t>(self, 0x1C) = flags | 0x02000000u;
+        lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags) = flags | 0x02000000u;
     }
 }
 
@@ -78,7 +79,7 @@ void fn_0053AD10(void* self) {
 
 // [0x0053AE40] Primitives::Animation::vfunc_8 (343 bytes)
 namespace lift_0053AE40 {
-extern void ext_0053ACF0(void* self, uint32_t mask, uint32_t flag);
+extern void ext_0053ACF0(void* self, uint32_t mask, uint32_t flag); // SetMaskBitsToMatchFlag
 
 // @name Primitives::Animation::vfunc_8
 // @class Primitives::Animation
@@ -89,7 +90,7 @@ void fn_0053AE40(void* self, uint32_t mode) {
         return;
     }
 
-    uint32_t& flags = lift_field<uint32_t>(self, 0x1C);
+    uint32_t& flags = lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags);
 
     // Normalize: any mask whose bits are all set gets toggled off.
     if ((flags & 0x8008u) == 0x8008u) flags ^= 0x8008u;
@@ -133,8 +134,8 @@ void fn_0053AE40(void* self, uint32_t mode) {
 
 // [0x0053ADD0] Primitives::Animation::vfunc_23 (77 bytes)
 namespace lift_0053ADD0 {
-extern void ext_0053AD70(void* self);
-extern void ext_0053A5E0(void* self, const void* tag, uint32_t arg);
+extern void ext_0053AD70(void* self); // updateThresholdFlag
+extern void ext_0053A5E0(void* self, const void* tag, uint32_t arg); // forwardArgToChildAndStoreResult
 extern uint8_t mem_0093A444;
 
 // @name Primitives::Animation::vfunc_23
@@ -170,8 +171,8 @@ uint8_t fn_0053ADD0(void* self, uint32_t unused_a1, uint32_t arg) {
 
 // [0x0053B2B0] Primitives::Animation::vfunc_12 (112 bytes)
 namespace lift_0053B2B0 {
-extern uint8_t ext_00661B10(void* self);
-extern uint32_t* ext_0053B1F0(void* self, uint32_t index);
+extern uint8_t ext_00661B10(void* self); // isIteratorAtBegin
+extern uint32_t* ext_0053B1F0(void* self, uint32_t index); // GetElementAddress
 
 // @name Primitives::Animation::vfunc_12
 // @class Primitives::Animation
@@ -192,11 +193,11 @@ void fn_0053B2B0(void* self, uint32_t mask, uint8_t flag, void* obj) {
         }
     }
 
-    uint32_t bits = lift_field<uint32_t>(self, 0x1C);
+    uint32_t bits = lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags);
     uint8_t isSet = ((bits & mask) == mask) ? 1 : 0;
     if (isSet != flag) {
         bits ^= mask;
-        lift_field<uint32_t>(self, 0x1C) = bits;
+        lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags) = bits;
     }
 }
 } // namespace lift_0053B2B0
@@ -216,12 +217,12 @@ int32_t ext_00661A00(void* self);
 uint8_t ext_00661E80(void* self);
 void ext_006622C0(void* self);
 
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 extern void (*mem_0092546C)(uint32_t mask);
 extern void (*mem_00925488)(void);
 extern void (*mem_00925490)(uint32_t mode);
-extern void (*mem_00925498)(const float* v);
-extern void (*mem_00925520)(float width);
+extern void (*mem_00925498)(const float* v); // 9.042248e-39f
+extern void (*mem_00925520)(float width); // 9.041113e-39f
 extern void (*mem_0092552C)(void);
 
 void fn_0053F410(void* self, void* arg0) {
@@ -293,11 +294,11 @@ namespace lift_0053AE20 {
 // @summary Toggles the mask bits in the flags word at +0x1C when "all mask bits set" disagrees with the low byte of flag.
 // @field Primitives::Animation +0x1C uint32_t field_0x1C
 void fn_0053AE20(void* self, uint32_t mask, uint8_t flag) {
-    uint32_t bits = lift_field<uint32_t>(self, 0x1C);
+    uint32_t bits = lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags);
     uint8_t allSet = ((bits & mask) == mask) ? 1 : 0;
     if (allSet != flag) {
         bits ^= mask;
-        lift_field<uint32_t>(self, 0x1C) = bits;
+        lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags) = bits;
     }
 }
 } // namespace lift_0053AE20
@@ -310,7 +311,7 @@ namespace lift_0053A8E0 {
 // @summary Returns flag-state predicate for mode 0/1/2 based on bits 0x8/0x18 of flags at +0x1C; 0 otherwise.
 // @field Primitives::Animation +0x1C uint32_t flags
 uint32_t __thiscall fn_0053A8E0(void* self, uint32_t mode) {
-    uint8_t lo = (uint8_t)lift_field<uint32_t>(self, 0x1C);
+    uint8_t lo = (uint8_t)lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags);
     // Callees listed by metadata are not invoked by this asm; referenced only.
     if (mode == 0) return (lo & 0x8) != 0x8 ? 1u : 0u;
     if (mode == 1) return (lo & 0x8) == 0x8 ? 1u : 0u;
@@ -326,7 +327,7 @@ namespace lift_0053ABF0 {
 // @summary Dispatches to sub_0053A930 and optionally copies 3 floats + 0.5f into global color/vector buffer
 
 
-extern float* __thiscall ext_0053A930(void* self, uint32_t a1, uint32_t a2);
+extern float* __thiscall ext_0053A930(void* self, uint32_t a1, uint32_t a2); // GetColorForFlags_0053A930
 
 extern float mem_00AF053C;
 extern float mem_00AF0540;
@@ -349,13 +350,13 @@ float* __thiscall fn_0053ABF0(void* self, uint32_t /*unused*/, uint32_t flags) {
 // [0x0053B320] Primitives::Animation::vfunc_22 (323 bytes)
 namespace lift_0053B320 {
 // Known callee 0x00661C90: sub_00661C90 (Look up element by index from either a fallback vector or the current list node's vector)
-extern uint32_t __thiscall ext_00661C90(void* self, uint32_t index);
+extern uint32_t __thiscall ext_00661C90(void* self, uint32_t index); // Primitives::Animation::getElementAtIndex
 // Helper 0x0053B130: sub_0053B130 (thiscall, 3 stack args: mask, table ptr, flags)
-extern void __thiscall ext_0053B130(void* self, uint32_t mask, const void* tbl, uint32_t flags);
+extern void __thiscall ext_0053B130(void* self, uint32_t mask, const void* tbl, uint32_t flags); // Renderer::setColor
 // Listed in CALLEES metadata for 0x0053ACF0 but the bytes never call it; address-only reference, no call.
 extern int mem_00AEE8A8;
 extern int mem_00AEED24;
-extern int mem_009253CC;
+extern int mem_009253CC; // " sb"
 extern int mem_0092546C;
 extern int mem_0092551C;
 extern int mem_00925438;
@@ -400,12 +401,12 @@ inline Fn vslot(void* obj, ptrdiff_t off) {
 // @field Primitives::Animation +0x38 void* field_0x38
 void fn_0053B320(void* self, uint32_t mask) {
     uint32_t id = lift_field<uint32_t>(self, 0x30);
-    uint32_t flags = lift_field<uint32_t>(self, 0x1C);
+    uint32_t flags = lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags);
     if (id != 0x7FFFFFFFu) {
         flags = ext_00661C90(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00AEE8A8))), id);
     }
 
-    bool al = ((lift_field<uint32_t>(self, 0x1C) & mask) == mask);
+    bool al = ((lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags) & mask) == mask);
 
     bool draw;
     if (flags & 0x200) {
@@ -433,7 +434,7 @@ void fn_0053B320(void* self, uint32_t mask) {
         return;
     }
 
-    if (lift_field<uint32_t>(self, 0x1C) & 0x100) {
+    if (lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags) & 0x100) {
         iat_fn<GlBitsFn>(mem_0092546C)(8);
         iat_fn<GlEnum2Fn>(mem_0092551C)(0x408, 0x1B01);
         iat_fn<GlEnum1Fn>(mem_00925438)(0xB44);
@@ -455,7 +456,7 @@ void fn_0053B320(void* self, uint32_t mask) {
         vslot<MethodFn>(self, 0x70)(self, mask);
     }
 
-    if (lift_field<uint32_t>(self, 0x1C) & 0x100) {
+    if (lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags) & 0x100) {
         iat_fn<GlVoidFn>(mem_0092552C)();
     }
     iat_fn<GlVoidFn>(mem_00925524)();

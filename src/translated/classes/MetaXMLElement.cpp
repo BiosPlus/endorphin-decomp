@@ -12,8 +12,8 @@ namespace lift_0068BA70 {
 
 
     extern const char* mem_00A9F838;
-    extern uint8_t mem_0098D898[];
-    extern uint8_t mem_0098DA04[];
+    extern uint8_t mem_0098D898[]; // "nm:keyScope"
+    extern uint8_t mem_0098DA04[]; // "xs:attribute"
     extern void* mem_00924FF0;
     extern void* mem_00924FC0;
 

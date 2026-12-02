@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/EvolvedIndividual.cpp
 #include "lift_compat.h"
+#include "EvolvedIndividual.h"
 #include <new>
 #include <string>
 
@@ -10,9 +11,9 @@ extern uint32_t mem_00AEC0D0;
 extern uint32_t mem_00AEC0D4;
 extern uint32_t mem_00924FC0;
 
-extern uint32_t ext_005170A0();
-extern void ext_0046F7D0(uint32_t out_ptr);
-extern uint32_t __thiscall ext_0055DA20(uint32_t self, uint32_t a, uint32_t b);
+extern uint32_t ext_005170A0(); // getStaticObject_00AEC0C8
+extern void ext_0046F7D0(uint32_t out_ptr); // initAndReturnObject
+extern uint32_t __thiscall ext_0055DA20(uint32_t self, uint32_t a, uint32_t b); // initDwordPair
 
 // @name EvolvedIndividual::vfunc_13_off_C
 // @class EvolvedIndividual
@@ -58,7 +59,7 @@ std::string fn_00507E80(const void* /*self*/) {
 namespace lift_00516E60 {
 // Import slot holding _invalid_parameter_noinfo (MSVCR80); only reached on an
 // out-of-range path that the loop guard already excludes.
-extern void (*mem_00925134)(void);
+extern void (*mem_00925134)(void); // "P{b"
 
 // @name EvolvedIndividual::vfunc_1_off_8
 // @class EvolvedIndividual
@@ -90,7 +91,7 @@ void __thiscall fn_00516E60(void* self) {
 
 // [0x00516E10]
 namespace lift_00516E10 {
-extern void (*mem_00925134)();
+extern void (*mem_00925134)(); // "P{b"
 
 // @name EvolvedIndividual::vfunc_0_off_8
 // @class EvolvedIndividual
@@ -132,7 +133,7 @@ void __thiscall fn_00516E10(void* this_ptr, void* item, uint32_t /*unused*/) {
 // [0x005173B0] EvolvedIndividual::vfunc_1_off_C (134 bytes)
 namespace lift_005173B0 {
 // MSVCR80!_invalid_parameter_noinfo IAT slot.
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 // MSVCP80 std::operator==(const std::string&, const std::string&) IAT slot.
 extern uint32_t mem_00924FC4;
 
@@ -146,8 +147,8 @@ void* fn_005173B0(void* self, void* arg) {
     auto string_eq = reinterpret_cast<bool (*)(const void*, const void*)>(
         static_cast<uintptr_t>(mem_00924FC4));
 
-    const uint32_t begin = lift_field<uint32_t>(self, 0x08);
-    const uint32_t end = lift_field<uint32_t>(self, 0x0C);
+    const uint32_t begin = lift_field<uint32_t>(self, lifted_layout::EvolvedIndividual_Fields::kOffset_rangeBegin);
+    const uint32_t end = lift_field<uint32_t>(self, lifted_layout::EvolvedIndividual_Fields::kOffset_rangeEnd);
     if (begin > end) {
         invalid_param();
     }
@@ -182,9 +183,9 @@ void* fn_005173B0(void* self, void* arg) {
 // [0x00517D00] EvolvedIndividual::vfunc_6_off_C (175 bytes)
 namespace lift_00517D00 {
 // Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
-extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern void __thiscall ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 // Known callee 0x0065F8E0: CalibrationManager::vfunc_9 (Lazily initializes and returns a static std::string singleton)
-extern void* __thiscall ext_0065F8E0(void* self);
+extern void* __thiscall ext_0065F8E0(void* self); // CalibrationManager::vfunc_9
 extern void ext_006A6C87(uint32_t arg);
 extern uint32_t mem_00AEC0DC;  // guard byte for the singleton at mem_00AEC0D8
 extern uint32_t mem_00AEC0D8;  // singleton object storage (vptr at +0)
@@ -211,8 +212,8 @@ void __thiscall fn_00517D00(void* self, void* out) {
     // MSVC iterator-debug invalid_parameter checks from the original are omitted;
     // the import is referenced only as metadata.
     static_cast<void>(&mem_00925134);
-    for (void** cur = lift_field<void**>(self, 0x8);
-         cur != lift_field<void**>(self, 0xC);
+    for (void** cur = lift_field<void**>(self, lifted_layout::EvolvedIndividual_Fields::kOffset_rangeBegin);
+         cur != lift_field<void**>(self, lifted_layout::EvolvedIndividual_Fields::kOffset_rangeEnd);
          ++cur) {
         void* obj = *cur;
         void** vtbl = *reinterpret_cast<void***>(obj);
@@ -255,9 +256,9 @@ void fn_00507ED0(void* self, void* arg0) {
 // [0x00507F10] EvolvedIndividual::vfunc_3 (60 bytes)
 namespace lift_00507F10 {
 // Known callee 0x0067EF60: setNamedFloatChildren_0067EF60 (If the global object at 0x00B59E70 has its flag byte (+4) set, formats the float's bit pattern as 8 hex digits, assigns that string as the name of the child found under self by name1, then sets the float value of the child found under self by name2.)
-extern void ext_0067EF60(void* self, float value, uint32_t name1, uint32_t name2);
+extern void ext_0067EF60(void* self, float value, uint32_t name1, uint32_t name2); // setNamedFloatChildren_0067EF60
 // Known callee 0x00517140: Individual::vfunc_3 (Serializes each child object in the vector at +0x10 by creating a child node via ext_006404E0 and invoking vfunc +0x58.)
-extern void ext_00517140(void* self, void* arg0);
+extern void ext_00517140(void* self, void* arg0); // Individual::vfunc_3
 extern uint32_t mem_00A9F64C;
 extern uint32_t mem_00A9F48C;
 
@@ -275,7 +276,7 @@ void fn_00507F10(void* self, void* arg0) {
 
 // [0x0067CF70] EvolvedIndividual::vfunc_9 (115 bytes)
 namespace lift_0067CF70 {
-extern void ext_00663470(void* arg0, void* str);
+extern void ext_00663470(void* arg0, void* str); // compressAndEncryptString
 
 using msvcp80_string_ctor_t = void (__thiscall*)(void* self);
 using msvcp80_string_dtor_t = void (__thiscall*)(void* self);
@@ -321,24 +322,24 @@ extern int mem_00924FF4;
 extern int mem_00924FCC;
 
 extern const uint8_t mem_00A9FB8C[];
-extern const char mem_00984A9C[];
-extern const char mem_00984A30[];
-extern const char mem_0093A50C[];
+extern const char mem_00984A9C[]; // "file too short"
+extern const char mem_00984A30[]; // "This file cannot be opened. It may have been created in the e..."
+extern const char mem_0093A50C[]; // "Failed to load "
 extern const char mem_00B590E8[];
 extern const char mem_009D47A4[];
 extern const char mem_00A14D3C[];
 
-extern void* ext_006632B0(const char* path, void* out_str);
-extern void* ext_00403560(void* self, const void* src);
-extern void ext_006A6DD2(void* obj, const void* throw_info);
-extern void ext_006A3BB0(void* a, void* b, const void* c);
-extern void* ext_00697EE0();
-extern void ext_00698060(void* self, void* a, void* b);
-extern uint8_t ext_006644E0(const char* path);
-extern void ext_006633B0(const char* path, void* out_str);
-extern void ext_00679C40(const void* msg);
-extern void ext_006978C0(void* self, const void* source, const void* filename);
-extern void* ext_00697A90(void* self, const void* parse_error, const void* filename, const void* source);
+extern void* ext_006632B0(const char* path, void* out_str); // readFileToString
+extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
+extern void ext_006A6DD2(void* obj, const void* throw_info); // thunk_MSVCR80__CxxThrowException
+extern void ext_006A3BB0(void* a, void* b, const void* c); // decryptLicenseString
+extern void* ext_00697EE0(); // initStaticObjectOnce
+extern void ext_00698060(void* self, void* a, void* b); // ZlibInflateWrapper::inflateString
+extern uint8_t ext_006644E0(const char* path); // readFileMatchesGlobalString
+extern void ext_006633B0(const char* path, void* out_str); // readAndDecryptCompressedLicenseFile
+extern void ext_00679C40(const void* msg); // logWriteString
+extern void ext_006978C0(void* self, const void* source, const void* filename); // formatParseError
+extern void* ext_00697A90(void* self, const void* parse_error, const void* filename, const void* source); // XMLParseException::XMLParseException
 
 // @name EvolvedIndividual::vfunc_10
 // @class EvolvedIndividual

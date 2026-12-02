@@ -34,7 +34,7 @@ namespace lift_00468670 {
 // @field VMCSEngine +0x14 void* field_0x14
 
 
-extern int32_t __cdecl ext_00594000(void);
+extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
 void __thiscall ext_00480130(void* this_);
 
 void __thiscall fn_00468670(void* this_) {

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CSMMotionIO.cpp
 #include "lift_compat.h"
+#include "CSMMotionIO.h"
 #include <cstddef>
 #include <cstdint>
 #include <fstream>
@@ -7,9 +8,9 @@
 #include <string>
 #include <vector>
 
-extern "C" void* ext_00640390(void* object, const char* key, uint32_t flags);
-extern "C" void ext_00553720(void* self, void* arg);
-extern "C" const char mem_0092A0D4[];
+extern "C" void* ext_00640390(void* object, const char* key, uint32_t flags); // lookupOrCreateNamedEntry_00640390
+extern "C" void ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
+extern "C" const char mem_0092A0D4[]; // "CSM"
 
 void* fn_00571DF0(void* self, void* arg) {
     void* resolved = ext_00640390(arg, mem_0092A0D4, 0);
@@ -49,7 +50,7 @@ namespace lift_005722F0 {
     extern uint32_t mem_00924FE4;
     extern uint32_t mem_00924FD0;
     extern uint32_t mem_00924FF4;
-    extern uint32_t mem_00925134;
+    extern uint32_t mem_00925134; // "P{b"
     extern uint32_t mem_009250E0;
     extern uint32_t mem_00925004;
 
@@ -68,7 +69,7 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
     (void)mem_009250E0;
     (void)mem_00925004;
 
-    void* field_0x414 = lift_field<void*>(self, 0x414);
+    void* field_0x414 = lift_field<void*>(self, lifted_layout::CSMMotionIO_Fields::kOffset_containerOwner);
     if (lift_field<int32_t>(field_0x414, 0x5E8) == 0) {
         ext_00435D00(&std::cout, "No Markers to export... ");
         std::cout << std::endl;
@@ -98,8 +99,8 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
 
     ext_00571E80(self, &ofs, 0);
 
-    int32_t start_frame = lift_field<int32_t>(self, 0x16C);
-    void* field_0x420 = lift_field<void*>(self, 0x420);
+    int32_t start_frame = lift_field<int32_t>(self, lifted_layout::CSMMotionIO_Fields::kOffset_unitConverter);
+    void* field_0x420 = lift_field<void*>(self, lifted_layout::CSMMotionIO_Fields::kOffset_evalParam);
     ext_00661F70(field_0x420, start_frame + 1);
 
     void* progress = lift_field<void*>(self, 0x424);
@@ -124,7 +125,7 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
             reinterpret_cast<SetPosFn>(vtable[1])(progress, step);
         }
 
-        void* cursor_obj = lift_field<void*>(self, 0x420);
+        void* cursor_obj = lift_field<void*>(self, lifted_layout::CSMMotionIO_Fields::kOffset_evalParam);
         void* header = lift_field<void*>(cursor_obj, 0x8);
         void* node = lift_field<void*>(cursor_obj, 0xC);
         if (header == nullptr || node == lift_field<void*>(header, 0x4)) {
@@ -133,7 +134,7 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
         if (lift_field<int32_t>(node, 0x8) >= lift_field<int32_t>(self, 0x170) + 1) {
             break;
         }
-    } while (ext_00661E80(lift_field<void*>(self, 0x420)));
+    } while (ext_00661E80(lift_field<void*>(self, lifted_layout::CSMMotionIO_Fields::kOffset_evalParam)));
 
     ofs.close();
 }
@@ -169,7 +170,7 @@ extern uint32_t mem_00924FEC;
 extern uint32_t mem_009250F0;
 extern uint32_t mem_00924FF4;
 extern uint32_t mem_009250CC;
-extern uint32_t mem_00925134;
+extern uint32_t mem_00925134; // "P{b"
 
 void __fastcall fn_00572CC0(void* self, void* arg0) {
     uint8_t map_obj[20] = {};
@@ -227,7 +228,7 @@ void __fastcall fn_00572CC0(void* self, void* arg0) {
         } else if (str_eq(token_str, (const char*)0x009597D4)) {
             void* strm = read_str(ifstream_obj, token_str);
             uint32_t vtbl = *(uint32_t*)strm;
-            uint32_t ios_off = *(uint32_t*)(vtbl + 4);
+            uint32_t ios_off = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vtbl) + 4);
             if (ios_ok((uint8_t*)strm + ios_off)) {
                 while (str_ne(token_str, (const char*)0x009597FC)) {
                     if (!str_empty(token_str)) {
@@ -241,7 +242,7 @@ void __fastcall fn_00572CC0(void* self, void* arg0) {
                     }
                     void* s2 = read_str(ifstream_obj, token_str);
                     uint32_t vtbl2 = *(uint32_t*)s2;
-                    uint32_t ios_off2 = *(uint32_t*)(vtbl2 + 4);
+                    uint32_t ios_off2 = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vtbl2) + 4);
                     if (!ios_ok((uint8_t*)s2 + ios_off2)) {
                         break;
                     }
@@ -271,7 +272,7 @@ void __fastcall fn_00572CC0(void* self, void* arg0) {
             }
             using map_lookup_fn = void* (__fastcall*)(void*, uint8_t*);
             uint32_t map_vtbl = *(uint32_t*)map_obj;
-            void* node = ((map_lookup_fn)(uintptr_t)(*(uint32_t*)map_vtbl))(map_obj, cur);
+            void* node = reinterpret_cast<map_lookup_fn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(map_vtbl))))(map_obj, cur);
             if (!node) {
                 void* msg = ext_00571E20();
                 uint8_t exc[64] = {};

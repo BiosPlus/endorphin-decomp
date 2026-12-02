@@ -1,11 +1,11 @@
 // Translated C++20 unit: src/translated/leaf/tiny_740000.cpp
 #include "lift_compat.h"
 
-extern "C" void __fastcall ext_00743AD0(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
-extern "C" void ext_006D2160(void);
-extern "C" void __fastcall ext_0074B860(void* self);
-extern "C" void __fastcall ext_0074F910(void* self);
+extern "C" void __fastcall ext_00743AD0(void* self); // dtor_00743AD0
+extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
+extern "C" void ext_006D2160(void); // thunk_ResetAndFreeBuffer156
+extern "C" void __fastcall ext_0074B860(void* self); // dtor_0074B860
+extern "C" void __fastcall ext_0074F910(void* self); // dtor_0074F910
 
 // [0x00743AB0] sub_00743AB0 (30 bytes)
 // @name scalarDeletingDestructor

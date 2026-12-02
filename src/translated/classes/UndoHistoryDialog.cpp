@@ -5,10 +5,10 @@
 namespace lift_00460FB0 {
 // Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
 // __cdecl: void* sub_00404F00(void* out_str, int32_t value); returns out_str.
-extern void* ext_00404F00(void* out_str, int32_t value);
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
 // __thiscall with one stack argument (callee cleans up the argument).
-extern void ext_006A5F50(void* self, const char* text);
+extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 // IAT slots: function pointers are read from these addresses.
 extern void* mem_00924FF0; // MSVCP80 std::string::c_str   (__thiscall, returns const char*)
 extern void* mem_00924FF4; // MSVCP80 std::string::~string (__thiscall)
@@ -51,10 +51,10 @@ void fn_00460FB0(void* self, uint32_t id) {
 namespace lift_00461040 {
 // Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
 // __cdecl: void* sub_00404F00(void* out_str, int32_t value); returns out_str.
-extern void* ext_00404F00(void* out_str, int32_t value);
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
 // __thiscall with one stack argument (callee cleans up the argument).
-extern void ext_006A5F50(void* self, const char* text);
+extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 // IAT slots: function pointers are read from these addresses.
 extern void* mem_00924FF0; // MSVCP80 std::string::c_str   (__thiscall, returns const char*)
 extern void* mem_00924FF4; // MSVCP80 std::string::~string (__thiscall)
@@ -104,10 +104,10 @@ namespace lift_00460D40 {
 // @field UndoHistoryDialog +0x128 uint8_t field_0x128
 // @field UndoHistoryDialog +0x19c HWND field_0x19c
 
-extern void ext_006A5FC8(void);
-extern int32_t ext_00665870(void);
-extern void ext_006A5F50(const char* text);
-extern void* ext_00404F00(void* out_str, int32_t value);
+extern void ext_006A5FC8(void); // thunk_MFC80_ord_4580
+extern int32_t ext_00665870(void); // getGlobal_00B59420
+extern void ext_006A5F50(const char* text); // thunk_MFC80_ord_6067
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 extern const char mem_00928B5D[];
 extern const char* (__thiscall* mem_00924FF0)(void*);
 extern void (__thiscall* mem_00924FF4)(void*);
@@ -137,11 +137,11 @@ extern int32_t __fastcall fn_00460D40(void* self)
 // [0x004610E0] UndoHistoryDialog::vfunc_2_off_78 (139 bytes)
 namespace lift_004610E0 {
 // Known callee 0x00460E00: Unknown::confirmAndApplyCheckedValue_00460E00 (__thiscall, bool result).
-extern bool ext_00460E00(void* self);
+extern bool ext_00460E00(void* self); // UndoHistoryDialog::confirmAndApplyCheckedValue_00460E00
 // Known callee 0x00404F00: formatIntToString (__cdecl; returns out_str).
-extern void* ext_00404F00(void* out_str, int32_t value);
+extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk; __thiscall with one stack argument).
-extern void ext_006A5F50(void* self, const char* text);
+extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 // IAT slots: function pointers are read from these addresses.
 extern void* mem_00924FF0; // MSVCP80 std::string::c_str   (__thiscall, returns const char*)
 extern void* mem_00924FF4; // MSVCP80 std::string::~string (__thiscall)

@@ -1,17 +1,18 @@
 // Translated C++20 unit: src/translated/classes/HotkeyDialog.cpp
 #include "lift_compat.h"
+#include "HotkeyDialog.h"
 #include <cstdint>
 
 // [0x004201B0] HotkeyDialog::vfunc_63 (299 bytes)
 namespace lift_004201B0 {
 // Known callee 0x006A5F44: thunk_MFC80_ord_1794 (IAT jump thunk forwarding to MFC80!ord_1794.)
-extern void ext_006A5F44(void* pDX, uint32_t nID, void* ctrl);
+extern void ext_006A5F44(void* pDX, uint32_t nID, void* ctrl); // thunk_MFC80_ord_1794
 // Known callee 0x006A63FA: thunk_MFC80_ord_2882 (CListCtrl::GetItemText-style; hidden CString return buffer, returns it in eax.)
-extern void* ext_006A63FA(void* self, void* retbuf, int32_t nItem, int32_t nSubItem);
+extern void* ext_006A63FA(void* self, void* retbuf, int32_t nItem, int32_t nSubItem); // thunk_MFC80_ord_2882
 // Known callee 0x004271F0: isStringNotEqualToGlobalName (stdcall; ecx is not consumed by the callee.)
-extern bool ext_004271F0(const void* str);
+extern bool ext_004271F0(const void* str); // isStringNotEqualToGlobalName
 // Known callee 0x006A5FDA: thunk_MFC80_ord_2164 (IAT jump thunk forwarding to MFC80!ord_2164.)
-extern void ext_006A5FDA(void* self, int32_t flag);
+extern void ext_006A5FDA(void* self, int32_t flag); // thunk_MFC80_ord_2164
 extern uint32_t mem_00924FB0; // MSVCP80 operator!=(const std::string&, const char*)
 extern uint32_t mem_00925694; // USER32!SendMessageA
 extern uint32_t mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
@@ -41,7 +42,7 @@ void fn_004201B0(void* self, void* pDX) {
 
     using SendMessageA_t = intptr_t(__stdcall*)(void* hwnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
     auto send_message = reinterpret_cast<SendMessageA_t>(static_cast<uintptr_t>(mem_00925694));
-    void* hwnd = lift_field<void*>(self, 0xEC);
+    void* hwnd = lift_field<void*>(self, lifted_layout::HotkeyDialog_Fields::kOffset_hwnd_0xEC);
     const int32_t item = static_cast<int32_t>(
         send_message(hwnd, 0x100Cu, static_cast<uintptr_t>(-1), 2));
     (void)send_message(hwnd, 0x100Cu, static_cast<uintptr_t>(item), 2);
@@ -214,8 +215,8 @@ void fn_004202E0(void* self) {
         alignas(8) uint8_t str3[0x1C];
         alignas(8) uint8_t out[0x1C];
 
-        str_ctor(str2, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E3A0u)));
-        str_ctor(str3, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E390u)));
+        str_ctor(str2, "defaultKeyMapping");
+        str_ctor(str3, "KeyboardProfile");
 
         void* provider1 = ext_006690D0();
         void* r1 = ext_00669AD0(provider1, out, str3, str2);
@@ -232,8 +233,8 @@ void fn_004202E0(void* self) {
         ext_0042E770(obj_c8);
 
         // Second label pass with swapped literals.
-        str_ctor(str3, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E3A0u)));
-        str_ctor(str2, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E390u)));
+        str_ctor(str3, "defaultKeyMapping");
+        str_ctor(str2, "KeyboardProfile");
 
         void* provider2 = ext_006690D0();
         void* r2 = ext_00669AD0(provider2, out, str2, str3);
@@ -257,9 +258,9 @@ void fn_004202E0(void* self) {
         auto append_cstr = reinterpret_cast<StrAppendCStr_t>(static_cast<uintptr_t>(mem_00924ED0));
         auto append_str = reinterpret_cast<StrAppendStr_t>(static_cast<uintptr_t>(mem_00924FD8));
 
-        str_ctor(msg, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E338u)));
-        append_cstr(msg, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E308u)));
-        append_cstr(msg, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E300u)));
+        str_ctor(msg, "Keyboard Profiles cannot be saved. endorphin will use the new profile, but it will not");
+        append_cstr(msg, " be available next time you start endorphin.");
+        append_cstr(msg, "(ERROR:");
         append_str(msg, exc_ctx + 0x0C);
 
         const char* text = reinterpret_cast<StrCStr_t>(static_cast<uintptr_t>(mem_00924FF0))(msg);
@@ -390,8 +391,8 @@ int32_t __thiscall fn_00421070(void* self) {
     void* a2 = lift_ord1084();
     void* iconSmall = mem_0092565C(lift_field<void*>(a2, 0x8), lift_intres(0xfd));
 
-    mem_00925694(lift_field<void*>(self, 0x20), 0x80, 1, reinterpret_cast<intptr_t>(iconBig));
-    mem_00925694(lift_field<void*>(self, 0x20), 0x80, 0, reinterpret_cast<intptr_t>(iconSmall));
+    mem_00925694(lift_field<void*>(self, lifted_layout::HotkeyDialog_Fields::kOffset_hwnd), 0x80, 1, reinterpret_cast<intptr_t>(iconBig));
+    mem_00925694(lift_field<void*>(self, lifted_layout::HotkeyDialog_Fields::kOffset_hwnd), 0x80, 0, reinterpret_cast<intptr_t>(iconSmall));
 
     void* imageList = mem_00924068(0x20, 0x20, 9, 8, 1);
     lift_ord1281(reinterpret_cast<char*>(self) + 0x120, imageList);
@@ -420,7 +421,7 @@ int32_t __thiscall fn_00421070(void* self) {
     lift_ord2370(sendRes);
 
     RECT rc{};
-    mem_0092566C(lift_field<void*>(self, 0xEC), &rc);
+    mem_0092566C(lift_field<void*>(self, lifted_layout::HotkeyDialog_Fields::kOffset_hwnd_0xEC), &rc);
     int32_t width = static_cast<int32_t>(static_cast<uint32_t>(rc.right) - static_cast<uint32_t>(rc.left));
     double ratio = static_cast<double>(width) / mem_00996628;
     uint32_t ebpv = static_cast<uint32_t>(lift_sub6A6DE0(ratio));

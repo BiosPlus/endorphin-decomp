@@ -5,7 +5,7 @@
 namespace lift_006A12C0 {
 // Unnamed callee 0x004ECB40 (247 bytes): thiscall; takes an out-pointer, writes a DWORD pair through it,
 // and returns a pointer to a DWORD pair owned by self.
-extern void* ext_004ECB40(void* self, void* out);
+extern void* ext_004ECB40(void* self, void* out); // cloneAndQueryHandlePair
 
 // Calls virtual slot `offset` (byte offset into the vtable) on obj, passing obj as `this`.
 template <typename R, typename... A>
