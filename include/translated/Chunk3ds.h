@@ -8,6 +8,11 @@
 // Recovered field layout for Chunk3ds:
 namespace lifted_layout {
 struct Chunk3ds_Fields {
-    // +0x18  uint8_t                  field_0x18  (evidence: 0x007B70E8)
+    // +0x0   uint32_t                 tag  (evidence: 0x007B3CF0)
+    // +0x4   uint32_t                 size  (evidence: 0x007B3CF0)
+    // +0x8   uint32_t                 position  (evidence: 0x007B3CF0)
+    // +0xC   void*                    data  (evidence: 0x007B3CF0)
+    // +0x18  uint8_t                  field_0x18  (evidence: 0x007B70E8) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t                  fileIndex  (evidence: 0x007B3CF0) // CONFLICT: multiple definitions at +0x18
 };
 } // namespace lifted_layout

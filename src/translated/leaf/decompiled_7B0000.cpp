@@ -13025,3 +13025,686 @@ inf_leave:
     return ret;
 }
 } // namespace lift_007BFF40
+
+// [0x007B3CF0]
+namespace lift_007B3CF0 {
+// @name read3dsChunkData
+// @summary Reads and parses the payload of a 3DS chunk from the active stream into a newly allocated buffer based on its chunk tag.
+// @field Chunk3ds +0x00 uint32_t tag
+// @field Chunk3ds +0x04 uint32_t size
+// @field Chunk3ds +0x08 uint32_t position
+// @field Chunk3ds +0x0C void* data
+// @field Chunk3ds +0x18 uint8_t fileIndex
+
+
+extern void __cdecl ext_0079EA90(uint32_t a1);
+extern void __cdecl ext_0079EED0(int32_t offset);
+extern void* __cdecl ext_007B3380(void* chunk);
+extern uint8_t __cdecl ext_007B7750(void);
+extern uint16_t __cdecl ext_007B77D0(void);
+extern int32_t __cdecl ext_007B7830(void);
+extern float __cdecl ext_007B7910(void);
+extern void __cdecl ext_007B79B0(uint32_t count, uint8_t* buf);
+extern void __cdecl ext_007B7A90(uint8_t* buf, uint32_t n);
+extern void __cdecl ext_007B7AF0(char** out, uint32_t n);
+extern void __cdecl ext_007B7BA0(char** out, uint32_t n);
+extern void __cdecl ext_007B7DE0(float* out);
+extern void __cdecl ext_007B7E70(void* dst);
+extern void __cdecl ext_007B7F20(void* dst);
+extern void __cdecl ext_007B8000(void* dst);
+extern void __cdecl ext_007B81C0(void* dst);
+
+using MallocFn = void* (__cdecl*)(uint32_t);
+using CallocFn = void* (__cdecl*)(uint32_t, uint32_t);
+extern MallocFn mem_00925208;
+extern CallocFn mem_0092522C;
+
+static inline void* call_malloc(uint32_t size) {
+    return mem_00925208(size);
+}
+
+static inline void* call_calloc(uint32_t count, uint32_t size) {
+    return mem_0092522C(count, size);
+}
+
+extern void* __cdecl fn_007B3CF0(void* chunk) {
+    if (lift_field<void*>(chunk, 0x0C) != nullptr) {
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    ext_0079EA90(static_cast<uint32_t>(lift_field<uint8_t>(chunk, 0x18)));
+    ext_0079EED0(static_cast<int32_t>(lift_field<uint32_t>(chunk, 0x08) + 6u));
+
+    uint32_t tag = lift_field<uint32_t>(chunk, 0x00);
+    switch (tag) {
+    case 0x1200:
+    case 0x2100:
+    case 0x3000:
+    case 0x3D3D:
+    case 0x3DAA:
+    case 0x4100:
+    case 0x4D4D:
+    case 0x8000:
+    case 0x8009:
+    case 0x80F0:
+    case 0xA010:
+    case 0xA020:
+    case 0xA030:
+    case 0xA040:
+    case 0xA041:
+    case 0xA042:
+    case 0xA050:
+    case 0xA052:
+    case 0xA053:
+    case 0xA084:
+    case 0xA200:
+    case 0xA204:
+    case 0xA210:
+    case 0xA220:
+    case 0xA230:
+    case 0xA33A:
+    case 0xA33C:
+    case 0xA33D:
+    case 0xA33E:
+    case 0xA340:
+    case 0xA342:
+    case 0xA344:
+    case 0xA346:
+    case 0xA348:
+    case 0xA34A:
+    case 0xA34C:
+    case 0xAFFF:
+    case 0xB000:
+    case 0xB001:
+    case 0xB002:
+    case 0xB003:
+    case 0xB004:
+    case 0xB005:
+    case 0xB006:
+    case 0xB007:
+    case 0xC23D:
+        return lift_field<void*>(chunk, 0x0C);
+
+    case 0x0010:
+    case 0x0013: {
+        auto* out = static_cast<float*>(call_malloc(0x0C));
+        lift_field<void*>(chunk, 0x0C) = out;
+        out[0] = ext_007B7910();
+        out[1] = ext_007B7910();
+        out[2] = ext_007B7910();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x0011:
+    case 0x0012:
+    case 0xA360:
+    case 0xA362:
+    case 0xA364:
+    case 0xA366:
+    case 0xA368: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x03));
+        lift_field<void*>(chunk, 0x0C) = out;
+        out[0] = ext_007B7750();
+        out[1] = ext_007B7750();
+        out[2] = ext_007B7750();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x0030:
+    case 0x1420:
+    case 0x1430:
+    case 0xA252:
+    case 0xA351:
+    case 0xB030: {
+        auto* out = static_cast<uint16_t*>(call_malloc(0x02));
+        lift_field<void*>(chunk, 0x0C) = out;
+        *out = ext_007B77D0();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x0031:
+    case 0x0100:
+    case 0x1300:
+    case 0x1400:
+    case 0x1410:
+    case 0x1450:
+    case 0x1460:
+    case 0x4656:
+    case 0x4657:
+    case 0x4658:
+    case 0x4659:
+    case 0x465A:
+    case 0x465B:
+    case 0xA087:
+    case 0xA353:
+    case 0xA354:
+    case 0xA356:
+    case 0xA358:
+    case 0xA35A:
+    case 0xA35C:
+    case 0xB015: {
+        auto* out = static_cast<float*>(call_malloc(0x04));
+        lift_field<void*>(chunk, 0x0C) = out;
+        *out = ext_007B7910();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x0002:
+    case 0x1440:
+    case 0x3D3E:
+    case 0xB009: {
+        auto* out = static_cast<int32_t*>(call_malloc(0x04));
+        lift_field<void*>(chunk, 0x0C) = out;
+        *out = ext_007B7830();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x1100:
+    case 0x4181:
+    case 0x4653: {
+        auto* out = static_cast<char**>(call_malloc(0x04));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B7AF0(out, 0x0C);
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x1500:
+    case 0x4600:
+    case 0xB013: {
+        auto* out = static_cast<float*>(call_malloc(0x0C));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B7DE0(out);
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x2200:
+    case 0x2300: {
+        auto* out = static_cast<float*>(call_malloc(0x10));
+        lift_field<void*>(chunk, 0x0C) = out;
+        out[0] = ext_007B7910();
+        out[1] = ext_007B7910();
+        out[2] = ext_007B7910();
+        out[3] = ext_007B7910();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x2302: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x10));
+        lift_field<void*>(chunk, 0x0C) = out;
+        lift_field<float>(out, 0x00) = ext_007B7910();
+        lift_field<float>(out, 0x04) = ext_007B7910();
+        lift_field<float>(out, 0x08) = ext_007B7910();
+        lift_field<int32_t>(out, 0x0C) = ext_007B7830();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x3010:
+    case 0x3020:
+    case 0x3030:
+    case 0x3040:
+    case 0x3050:
+    case 0x3060: {
+        auto* out = static_cast<float*>(call_malloc(0x10));
+        lift_field<void*>(chunk, 0x0C) = out;
+        out[3] = ext_007B7910();
+        ext_007B7DE0(out);
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x3070: {
+        auto* out = static_cast<float*>(call_malloc(0x1C));
+        lift_field<void*>(chunk, 0x0C) = out;
+        out[3] = ext_007B7910();
+        out[4] = ext_007B7910();
+        out[5] = ext_007B7910();
+        out[6] = ext_007B7910();
+        ext_007B7DE0(out);
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x3080:
+    case 0x4000:
+    case 0x4654:
+    case 0xB011: {
+        auto* out = static_cast<char**>(call_malloc(0x04));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B7AF0(out, 0x0A);
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4110: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x08));
+        lift_field<void*>(chunk, 0x0C) = out;
+        uint16_t count = ext_007B77D0();
+        lift_field<uint16_t>(out, 0x00) = count;
+        auto* arr = static_cast<uint8_t*>(call_calloc(count, 0x0C));
+        lift_field<void*>(out, 0x04) = arr;
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_007B7DE0(reinterpret_cast<float*>(arr + i * 0x0C));
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4111: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x08));
+        lift_field<void*>(chunk, 0x0C) = out;
+        uint16_t count = ext_007B77D0();
+        lift_field<uint16_t>(out, 0x00) = count;
+        auto* arr = static_cast<uint16_t*>(call_calloc(count, 0x02));
+        lift_field<void*>(out, 0x04) = arr;
+        for (uint32_t i = 0; i < count; ++i) {
+            arr[i] = ext_007B77D0();
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4120: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x08));
+        lift_field<void*>(chunk, 0x0C) = out;
+        uint16_t count = ext_007B77D0();
+        lift_field<uint16_t>(out, 0x00) = count;
+        auto* arr = static_cast<uint8_t*>(call_calloc(count, 0x08));
+        lift_field<void*>(out, 0x04) = arr;
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_007B7F20(arr + i * 0x08);
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4130: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x0C));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B7AF0(reinterpret_cast<char**>(out), 0x10);
+        uint16_t count = ext_007B77D0();
+        lift_field<uint16_t>(out, 0x04) = count;
+        if (count != 0) {
+            auto* arr = static_cast<uint16_t*>(call_calloc(count, 0x02));
+            lift_field<void*>(out, 0x08) = arr;
+            for (uint32_t i = 0; i < count; ++i) {
+                arr[i] = ext_007B77D0();
+            }
+        } else {
+            lift_field<void*>(out, 0x08) = nullptr;
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4140: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x08));
+        lift_field<void*>(chunk, 0x0C) = out;
+        uint16_t count = ext_007B77D0();
+        lift_field<uint16_t>(out, 0x00) = count;
+        auto* arr = static_cast<uint8_t*>(call_calloc(count, 0x08));
+        lift_field<void*>(out, 0x04) = arr;
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_007B7E70(arr + i * 0x08);
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4150: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x08));
+        lift_field<void*>(chunk, 0x0C) = out;
+        uint16_t count = static_cast<uint16_t>((lift_field<uint32_t>(chunk, 0x04) - 6u) >> 2);
+        lift_field<uint16_t>(out, 0x00) = count;
+        auto* arr = static_cast<int32_t*>(call_calloc(count, 0x04));
+        lift_field<void*>(out, 0x04) = arr;
+        for (uint16_t i = 0; i < lift_field<uint16_t>(out, 0x00); ++i) {
+            arr[i] = ext_007B7830();
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4160: {
+        auto* out = static_cast<float*>(call_malloc(0x30));
+        lift_field<void*>(chunk, 0x0C) = out;
+        for (uint32_t i = 0; i < 12; ++i) {
+            out[i] = ext_007B7910();
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4165: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x01));
+        lift_field<void*>(chunk, 0x0C) = out;
+        *out = ext_007B7750();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4170: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x58));
+        lift_field<void*>(chunk, 0x0C) = out;
+        lift_field<uint16_t>(out, 0x00) = ext_007B77D0();
+        lift_field<float>(out, 0x04) = ext_007B7910();
+        lift_field<float>(out, 0x08) = ext_007B7910();
+        ext_007B7DE0(reinterpret_cast<float*>(out + 0x0C));
+        lift_field<float>(out, 0x18) = ext_007B7910();
+        for (uint32_t i = 0; i < 12; ++i) {
+            lift_field<float>(out, 0x1C + i * 4) = ext_007B7910();
+        }
+        lift_field<float>(out, 0x4C) = ext_007B7910();
+        lift_field<float>(out, 0x50) = ext_007B7910();
+        lift_field<float>(out, 0x54) = ext_007B7910();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4182:
+    case 0xA320:
+    case 0xA321:
+    case 0xA322:
+    case 0xA324:
+    case 0xA325:
+    case 0xA326:
+    case 0xA328:
+    case 0xA32A:
+    case 0xA32C:
+    case 0xA32E:
+    case 0xA330:
+    case 0xA332:
+    case 0xA334:
+    case 0xA336:
+    case 0xA338: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x08));
+        lift_field<void*>(chunk, 0x0C) = out;
+        uint32_t len = lift_field<uint32_t>(chunk, 0x04) - 6u;
+        lift_field<uint32_t>(out, 0x00) = len;
+        auto* buf = static_cast<uint8_t*>(call_calloc(len, 1));
+        lift_field<void*>(out, 0x04) = buf;
+        ext_007B79B0(len, buf);
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4190: {
+        auto* out = static_cast<char**>(call_malloc(0x18));
+        lift_field<void*>(chunk, 0x0C) = out;
+        for (uint32_t i = 0; i < 6; ++i) {
+            ext_007B7AF0(&out[i], 0x10);
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4610: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x14));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B7DE0(reinterpret_cast<float*>(out));
+        lift_field<float>(out, 0x0C) = ext_007B7910();
+        lift_field<float>(out, 0x10) = ext_007B7910();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4641: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x0C));
+        lift_field<void*>(chunk, 0x0C) = out;
+        lift_field<float>(out, 0x00) = ext_007B7910();
+        lift_field<float>(out, 0x04) = ext_007B7910();
+        lift_field<uint16_t>(out, 0x08) = ext_007B77D0();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4700: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x20));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B7DE0(reinterpret_cast<float*>(out));
+        ext_007B7DE0(reinterpret_cast<float*>(out + 0x0C));
+        lift_field<float>(out, 0x18) = ext_007B7910();
+        lift_field<float>(out, 0x1C) = ext_007B7910();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x4720: {
+        auto* out = static_cast<float*>(call_malloc(0x08));
+        lift_field<void*>(chunk, 0x0C) = out;
+        out[0] = ext_007B7910();
+        out[1] = ext_007B7910();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x7001: {
+        auto* out = static_cast<uint16_t*>(call_malloc(0x0E));
+        lift_field<void*>(chunk, 0x0C) = out;
+        for (uint32_t i = 0; i < 7; ++i) {
+            out[i] = ext_007B77D0();
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x7011:
+    case 0x7012: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x2C));
+        lift_field<void*>(chunk, 0x0C) = out;
+        for (uint32_t i = 0; i < 7; ++i) {
+            lift_field<uint16_t>(out, i * 2) = ext_007B77D0();
+        }
+        lift_field<float>(out, 0x10) = ext_007B7910();
+        ext_007B7DE0(reinterpret_cast<float*>(out + 0x14));
+        lift_field<float>(out, 0x20) = ext_007B7910();
+        lift_field<float>(out, 0x24) = ext_007B7910();
+        ext_007B7BA0(reinterpret_cast<char**>(out + 0x28), 0x0A);
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x7020: {
+        auto* out = static_cast<uint16_t*>(call_malloc(0x08));
+        lift_field<void*>(chunk, 0x0C) = out;
+        out[0] = ext_007B77D0();
+        out[1] = ext_007B77D0();
+        out[2] = ext_007B77D0();
+        out[3] = ext_007B77D0();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x8001: {
+        auto* out = static_cast<uint8_t*>(ext_007B3380(chunk));
+        uint32_t len = lift_field<uint32_t>(chunk, 0x04) - 6u;
+        lift_field<uint32_t>(out, 0x00) = len;
+        auto* buf = static_cast<uint8_t*>(call_malloc(len));
+        lift_field<void*>(out, 0x04) = buf;
+        ext_007B79B0(len, buf);
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0x8002:
+    case 0x8003: {
+        auto* out = static_cast<char**>(call_malloc(0x04));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B7AF0(out, lift_field<uint32_t>(chunk, 0x04));
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xA000:
+    case 0xA300: {
+        auto* out = static_cast<char**>(call_malloc(0x04));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B7AF0(out, 0x10);
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xA100: {
+        auto* out = static_cast<uint16_t*>(call_malloc(0x02));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_0079EED0(static_cast<int32_t>(lift_field<uint32_t>(chunk, 0x08) + 6u));
+        *out = ext_007B77D0();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xA310: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x0C));
+        lift_field<void*>(chunk, 0x0C) = out;
+        lift_field<uint8_t>(out, 0x00) = ext_007B7750();
+        lift_field<uint8_t>(out, 0x01) = ext_007B7750();
+        lift_field<uint16_t>(out, 0x02) = ext_007B77D0();
+        lift_field<int32_t>(out, 0x04) = ext_007B7830();
+        lift_field<int32_t>(out, 0x08) = ext_007B7830();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xB008: {
+        auto* out = static_cast<int32_t*>(call_malloc(0x08));
+        lift_field<void*>(chunk, 0x0C) = out;
+        out[0] = ext_007B7830();
+        out[1] = ext_007B7830();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xB00A: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x0C));
+        lift_field<void*>(chunk, 0x0C) = out;
+        lift_field<uint16_t>(out, 0x00) = ext_007B77D0();
+        ext_007B7AF0(reinterpret_cast<char**>(out + 0x04), 0x200);
+        lift_field<int32_t>(out, 0x08) = ext_007B7830();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xB010: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x0C));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B7AF0(reinterpret_cast<char**>(out), 0x0A);
+        lift_field<uint16_t>(out, 0x04) = ext_007B77D0();
+        lift_field<uint16_t>(out, 0x06) = ext_007B77D0();
+        lift_field<uint16_t>(out, 0x08) = ext_007B77D0();
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xB014: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x18));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B7DE0(reinterpret_cast<float*>(out));
+        ext_007B7DE0(reinterpret_cast<float*>(out + 0x0C));
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xB020: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x18));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B8000(out);
+        uint32_t count = lift_field<uint32_t>(out, 0x0C);
+        auto* keys = static_cast<uint8_t*>(call_calloc(count, 0x1C));
+        lift_field<void*>(out, 0x10) = keys;
+        auto* vals = static_cast<uint8_t*>(call_calloc(count, 0x0C));
+        lift_field<void*>(out, 0x14) = vals;
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_007B81C0(keys + i * 0x1C);
+            ext_007B7DE0(reinterpret_cast<float*>(vals + i * 0x0C));
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xB021: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x18));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B8000(out);
+        uint32_t count = lift_field<uint32_t>(out, 0x0C);
+        auto* keys = static_cast<uint8_t*>(call_calloc(count, 0x1C));
+        lift_field<void*>(out, 0x10) = keys;
+        auto* vals = static_cast<uint8_t*>(call_calloc(count, 0x10));
+        lift_field<void*>(out, 0x14) = vals;
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_007B81C0(keys + i * 0x1C);
+            auto* dst = reinterpret_cast<float*>(vals + i * 0x10);
+            dst[0] = ext_007B7910();
+            dst[1] = ext_007B7910();
+            dst[2] = ext_007B7910();
+            dst[3] = ext_007B7910();
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xB022: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x18));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B8000(out);
+        uint32_t count = lift_field<uint32_t>(out, 0x0C);
+        auto* keys = static_cast<uint8_t*>(call_calloc(count, 0x1C));
+        lift_field<void*>(out, 0x10) = keys;
+        auto* vals = static_cast<uint8_t*>(call_calloc(count, 0x0C));
+        lift_field<void*>(out, 0x14) = vals;
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_007B81C0(keys + i * 0x1C);
+            auto* dst = reinterpret_cast<float*>(vals + i * 0x0C);
+            dst[0] = ext_007B7910();
+            dst[1] = ext_007B7910();
+            dst[2] = ext_007B7910();
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xB023:
+    case 0xB024:
+    case 0xB027:
+    case 0xB028: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x18));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B8000(out);
+        uint32_t count = lift_field<uint32_t>(out, 0x0C);
+        auto* keys = static_cast<uint8_t*>(call_calloc(count, 0x1C));
+        lift_field<void*>(out, 0x10) = keys;
+        auto* vals = static_cast<float*>(call_calloc(count, 0x04));
+        lift_field<void*>(out, 0x14) = vals;
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_007B81C0(keys + i * 0x1C);
+            vals[i] = ext_007B7910();
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xB025: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x18));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B8000(out);
+        uint32_t count = lift_field<uint32_t>(out, 0x0C);
+        auto* vals = static_cast<uint8_t*>(call_calloc(count, 0x0C));
+        lift_field<void*>(out, 0x14) = vals;
+        auto* keys = static_cast<uint8_t*>(call_calloc(count, 0x1C));
+        lift_field<void*>(out, 0x10) = keys;
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_007B81C0(keys + i * 0x1C);
+            auto* dst = reinterpret_cast<float*>(vals + i * 0x0C);
+            dst[0] = ext_007B7910();
+            dst[1] = ext_007B7910();
+            dst[2] = ext_007B7910();
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xB026: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x18));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B8000(out);
+        uint32_t count = lift_field<uint32_t>(out, 0x0C);
+        auto* keys = static_cast<uint8_t*>(call_calloc(count, 0x1C));
+        lift_field<void*>(out, 0x10) = keys;
+        auto* vals = static_cast<uint8_t*>(call_calloc(count, 0x0D));
+        lift_field<void*>(out, 0x14) = vals;
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_007B81C0(keys + i * 0x1C);
+            ext_007B7A90(vals + i * 0x0D, 0x0A);
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    case 0xB029: {
+        auto* out = static_cast<uint8_t*>(call_malloc(0x14));
+        lift_field<void*>(chunk, 0x0C) = out;
+        ext_007B8000(out);
+        uint32_t count = lift_field<uint32_t>(out, 0x0C);
+        auto* keys = static_cast<uint8_t*>(call_calloc(count, 0x1C));
+        lift_field<void*>(out, 0x10) = keys;
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_007B81C0(keys + i * 0x1C);
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+
+    default: {
+        uint32_t size = lift_field<uint32_t>(chunk, 0x04);
+        if (size > 6u) {
+            uint32_t payload = size - 6u;
+            auto* buf = static_cast<uint8_t*>(call_malloc(payload));
+            lift_field<void*>(chunk, 0x0C) = buf;
+            ext_007B79B0(payload, buf);
+        }
+        return lift_field<void*>(chunk, 0x0C);
+    }
+    }
+}
+} // namespace lift_007B3CF0
