@@ -9797,3 +9797,133 @@ void __thiscall fn_0069DDB0(void* self, char** cursor, uint8_t* outObj) {
     releasePair(pair);
 }
 } // namespace lift_0069DDB0
+
+// [0x0069ECE0]
+namespace lift_0069ECE0 {
+// @name ScriptParser::parseFunction
+// @class ScriptParser
+// @summary Parses a function declaration (name, parameter list, and brace-delimited body) into the function table and registers it if a symbol table is present.
+// @field ScriptParser +0x14 void* symbolTable
+// @field ScriptParser +0x1c void* functionVector
+// @field ScriptParser +0x9c const char* sourceStart
+// @field ScriptParser +0xa4 char* cursor
+
+extern void* ext_006A2B20(void* self, uint32_t arg1, void* arg2);
+extern void ext_006A6DD2(void);
+extern void* ext_0069C1C0(void* self);
+extern void ext_0069EC30(void* self, const void* value);
+extern void ext_00673420(void* obj);
+extern int ext_0069B100(int8_t c);
+extern void ext_0069DDB0(void* self, char** cursor, void* funcEntry);
+extern bool ext_0069C400(void* self, char** cursor);
+extern void* ext_0069B800(void* self, void* arg1, void* arg2, void* arg3, const void* arg4);
+extern void* ext_006996C0(void* obj);
+extern void ext_0069AAA0(void* self, const void* src);
+
+extern void* mem_00924FE4;
+extern void* mem_00924FE8;
+extern void* mem_00924FF4;
+extern void* mem_00925018;
+extern void* mem_00925134;
+extern void* mem_0092531C;
+
+static void throwParseError(void* self, uint32_t code) {
+    uint8_t exc[80];
+    ext_006A2B20(exc, code, self);
+    ext_006A6DD2();
+}
+
+void fn_0069ECE0(void* self) {
+    (void)mem_00924FE4;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+    (void)mem_00925018;
+    (void)mem_00925134;
+    (void)mem_0092531C;
+
+    void* funcVec = lift_field<void*>(self, 0x1c);
+    if (!funcVec) {
+        throwParseError(self, 0x10);
+        return;
+    }
+
+    uint8_t tmp[0x50];
+    ext_0069C1C0(tmp);
+    ext_0069EC30(funcVec, tmp);
+    ext_00673420(tmp);
+
+    uint8_t* vecEnd = lift_field<uint8_t*>(funcVec, 0x8);
+    uint8_t* funcEntry = vecEnd - 0x50;
+
+    char** cursor = reinterpret_cast<char**>(reinterpret_cast<uint8_t*>(self) + 0xa4);
+
+    if (!std::isspace(static_cast<unsigned char>(**cursor))) {
+        throwParseError(self, 0x0f);
+        return;
+    }
+    while (std::isspace(static_cast<unsigned char>(**cursor))) {
+        (*cursor)++;
+    }
+
+    const char* nameStart = *cursor;
+    if (*nameStart == '\0') {
+        throwParseError(self, 0x0f);
+        return;
+    }
+    while (ext_0069B100(static_cast<int8_t>(**cursor))) {
+        (*cursor)++;
+    }
+    const char* nameEnd = *cursor;
+
+    reinterpret_cast<std::string*>(funcEntry)->assign(nameStart, nameEnd);
+    if (lift_field<uint32_t>(funcEntry, 0x14) == 0) {
+        throwParseError(self, 0x0f);
+        return;
+    }
+
+    while (std::isspace(static_cast<unsigned char>(**cursor))) {
+        (*cursor)++;
+    }
+
+    if (**cursor != '(') {
+        throwParseError(self, 0x0f);
+        return;
+    }
+    (*cursor)++;
+    ext_0069DDB0(self, cursor, funcEntry);
+
+    while (std::isspace(static_cast<unsigned char>(**cursor))) {
+        (*cursor)++;
+    }
+
+    char* bodyStart = *cursor;
+    if (*bodyStart != '{') {
+        throwParseError(self, 0x0f);
+        return;
+    }
+    if (!ext_0069C400(self, cursor)) {
+        throwParseError(self, 0x0f);
+        return;
+    }
+
+    char* bodyEnd = *cursor;
+    if (bodyEnd > bodyStart) {
+        reinterpret_cast<std::string*>(funcEntry + 0x2c)->assign(bodyStart + 1, bodyEnd);
+        const char* sourceStart = lift_field<const char*>(self, 0x9c);
+        lift_field<uint32_t>(funcEntry, 0x48) = static_cast<uint32_t>((bodyStart - sourceStart) + 1);
+        lift_field<uint32_t>(funcEntry, 0x4c) = static_cast<uint32_t>(bodyEnd - sourceStart);
+    }
+    (*cursor)++;
+
+    if (lift_field<void*>(self, 0x14) != nullptr) {
+        std::string s1("");
+        std::string s2("");
+        std::string s3("Function");
+        void* sym = ext_0069B800(self, funcEntry, &s3, &s2, &s1);
+        void* target = ext_006996C0(sym);
+        if (target != nullptr) {
+            ext_0069AAA0(target, funcEntry);
+        }
+    }
+}
+} // namespace lift_0069ECE0
