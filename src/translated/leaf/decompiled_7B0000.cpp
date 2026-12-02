@@ -13775,3 +13775,58 @@ uint32_t fn_007B2B60(uint32_t root, uint32_t out_va) {
     return ext_007B7110(match);
 }
 } // namespace lift_007B2B60
+
+// [0x007BD670]
+namespace lift_007BD670 {
+extern int32_t ext_007BFF40(void* strm, int32_t flush);
+extern int32_t ext_007C15F0(void* strm);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, ...);
+
+// @name ZIPDecode
+// @summary Decodes zlib-compressed TIFF data into the caller's output buffer by driving inflate, resyncing on Z_DATA_ERROR via inflateSync and reporting failures through the error hook.
+// @field TiffContext +0x00 uint32_t tif_name
+// @field TiffContext +0x164 uint32_t field_0x164
+// @field TiffContext +0x1cc uint8_t* tif_data
+// @field ZipState +0x3c uint32_t next_out
+// @field ZipState +0x40 uint32_t avail_out
+// @field ZipState +0x48 uint32_t msg
+extern uint32_t fn_007BD670(void* a1, uint32_t a2, uint32_t a3) {
+    uint8_t* tif = static_cast<uint8_t*>(a1);
+    uint8_t* sp = *reinterpret_cast<uint8_t**>(tif + 0x1cc);
+    void* strm = sp + 0x30;
+
+    *reinterpret_cast<uint32_t*>(sp + 0x3c) = a2;
+    *reinterpret_cast<uint32_t*>(sp + 0x40) = a3;
+
+    int32_t r = ext_007BFF40(strm, 1);
+    while (r != 1) {
+        if (r == -3) {
+            uint32_t name = *reinterpret_cast<uint32_t*>(tif);
+            uint32_t cfg = *reinterpret_cast<uint32_t*>(tif + 0x164);
+            uint32_t msg = *reinterpret_cast<uint32_t*>(sp + 0x48);
+            ext_0079B140(0x00999B90u, 0x00AB229Cu, name, cfg, msg);
+            if (ext_007C15F0(strm) != 0) {
+                return 0;
+            }
+        } else if (r != 0) {
+            uint32_t name = *reinterpret_cast<uint32_t*>(tif);
+            uint32_t msg = *reinterpret_cast<uint32_t*>(sp + 0x48);
+            ext_0079B140(0x00999B90u, 0x00AB2254u, name, msg);
+            return 0;
+        }
+        if (*reinterpret_cast<uint32_t*>(sp + 0x40) == 0) {
+            break;
+        }
+        r = ext_007BFF40(strm, 1);
+    }
+
+    uint32_t avail = *reinterpret_cast<uint32_t*>(sp + 0x40);
+    if (avail == 0) {
+        return 1;
+    }
+    uint32_t name = *reinterpret_cast<uint32_t*>(tif);
+    uint32_t cfg = *reinterpret_cast<uint32_t*>(tif + 0x164);
+    ext_0079B140(0x00999B90u, 0x00AB2268u, name, cfg, avail);
+    return 0;
+}
+} // namespace lift_007BD670

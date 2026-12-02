@@ -10,8 +10,8 @@ namespace lifted_layout {
 struct ZipState_Fields {
     // +0x30  uint32_t                 next_in  (evidence: 0x007BD7D0)
     // +0x34  uint32_t                 avail_in  (evidence: 0x007BD7D0)
-    // +0x3C  uint32_t                 next_out  (evidence: 0x007BD7D0)
-    // +0x40  uint32_t                 avail_out  (evidence: 0x007BD7D0)
-    // +0x48  uint32_t                 msg  (evidence: 0x007BD7D0)
+    // +0x3C  uint32_t                 next_out  (evidence: 0x007BD670, 0x007BD7D0)
+    // +0x40  uint32_t                 avail_out  (evidence: 0x007BD670, 0x007BD7D0)
+    // +0x48  uint32_t                 msg  (evidence: 0x007BD670, 0x007BD7D0)
 };
 } // namespace lifted_layout

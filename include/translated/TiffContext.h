@@ -11,7 +11,7 @@ struct TiffContext_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x007B06F0, 0x007BAA40) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 name  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 namePtr  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 tif_name  (evidence: 0x007BD7D0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 tif_name  (evidence: 0x007BD670, 0x007BD7D0) // CONFLICT: multiple definitions at +0x0
     // +0x8   uint32_t                 mode  (evidence: 0x007B9660)
     // +0xC   uint32_t                 flags  (evidence: 0x007AF940, 0x007B9660) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t                  flags  (evidence: 0x007B06F0, 0x007BAA40) // CONFLICT: multiple definitions at +0xC
@@ -43,7 +43,8 @@ struct TiffContext_Fields {
     // +0x15C uint32_t*                typeShiftTable  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x15C
     // +0x160 uint32_t*                mask_table  (evidence: 0x007B0A40) // CONFLICT: multiple definitions at +0x160
     // +0x160 uint32_t*                typeMaskTable  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x160
-    // +0x164 uint32_t                 rawdata  (evidence: 0x007AF940)
+    // +0x164 uint32_t                 field_0x164  (evidence: 0x007BD670) // CONFLICT: multiple definitions at +0x164
+    // +0x164 uint32_t                 rawdata  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x164
     // +0x168 uint16_t                 curdir  (evidence: 0x007AF940, 0x007B9660)
     // +0x16C uint32_t                 curstrip  (evidence: 0x007AF940)
     // +0x174 uint32_t                 dataOffset  (evidence: 0x007BAA40) // CONFLICT: multiple definitions at +0x174
@@ -57,7 +58,7 @@ struct TiffContext_Fields {
     // +0x1B8 fn_ptr                   prewrite  (evidence: 0x007B9660)
     // +0x1C0 void*                    cleanupFunc  (evidence: 0x007AF940) // CONFLICT: multiple definitions at +0x1C0
     // +0x1C0 fn_ptr                   postwrite  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x1C0
-    // +0x1CC uint8_t*                 tif_data  (evidence: 0x007BD7D0)
+    // +0x1CC uint8_t*                 tif_data  (evidence: 0x007BD670, 0x007BD7D0)
     // +0x1D0 uint32_t                 tileSize  (evidence: 0x007AF940)
     // +0x1D8 uint32_t                 rawdata  (evidence: 0x007B9660) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 uint32_t                 tif_rawdata  (evidence: 0x007BD7D0) // CONFLICT: multiple definitions at +0x1D8
