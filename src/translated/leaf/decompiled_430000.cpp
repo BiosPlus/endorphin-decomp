@@ -11547,7 +11547,7 @@ void fn_00438E40(void* self) {
     void* sub = lift_field<void*>(self, 0x100);
     (static_cast<void>(&v), ext_0044BC40(sub));
 
-    void* key = (ext_0044BC50(sub), static_cast<void*>(nullptr));
+    void* key = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0044BC50(sub)));
     void* begin = v.begin;
     void* oldEnd = v.end;
 

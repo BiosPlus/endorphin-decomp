@@ -445,7 +445,7 @@ void ext_00413480(void*); // dtor_00413480
 void ext_004135A0(void*, void*); // MultiTrackView::TriggeredEventView::call_SubobjectNameLookupSetFlag
 void* ext_004135C0(void*, uint32_t, void*, uint32_t); // MultiTrackView::TriggeredEventView::ctor_004135C0
 void* ext_004136E0(void*, int, unsigned int); // MultiTrackView::CompositeMarkerTrack::vfunc_0
-void ext_00413700(void*); // StringVector::thisAdjustor_0x20_assign_00406940
+void* ext_00413700(void*); // StringVector::thisAdjustor_0x20_assign_00406940
 void ext_00413710(void*, void*); // MultiTrackView::CompositeEventTrack::addTrack
 bool ext_00413750(void*, uint32_t, uint32_t); // MultiTrackView::CompositeEventTrack::appendValueAndRefresh_00413750
 void ext_004137F0(void*); // CleanupEmbeddedAt12CAndChainBaseDtor
@@ -929,7 +929,7 @@ void* ext_0042F520(void*, int, unsigned int); // LoadPoseDialog::vfunc_1
 uint32_t ext_0042F5A0(uint32_t); // LoadPoseDialog::vfunc_84
 void* ext_0042F6E0(void*); // getSubobjectAt28
 void ext_0042F6F0(void*, std::string*); // KeyBinding::formatString
-void ext_0042F750(void*); // thisAdjustor_0x4_getStringFieldOrFallback_00584A10
+void* ext_0042F750(void*); // thisAdjustor_0x4_getStringFieldOrFallback_00584A10
 void* ext_0042F760(void*, const std::string&, const std::string&); // initPaths_0042F760
 void ext_0042F860(void*); // lookupAssignRemoveTemp_0042F860
 void ext_0042F910(); // thunk_thunk_MFC80_ord_3466
@@ -1254,7 +1254,7 @@ uintptr_t ext_0043C9B0(void*, void*); // forwardVirtual150WithSubobject80
 int ext_0043C9D0(void*, int, int, int, int); // MultiTrackView::MultiTrackViewStates::WaitState::forwardFourArgsVfunc155
 uint32_t ext_0043CA00(uint32_t); // CWindow::trackMouseLeave
 void ext_0043CA30(void*); // TimelineView::updateTimeRangeMetrics
-void ext_0043CAA0(void*); // thisAdjustor_0x64_ForwardVirtual44descriptiveownerclassnotyetidentified
+uint32_t ext_0043CAA0(void*); // thisAdjustor_0x64_ForwardVirtual44descriptiveownerclassnotyetidentified
 uint32_t ext_0043CAB0(void*, uint32_t, uint32_t, uint32_t, uint32_t); // MultiTrackView::TriggeredEventView::vfunc_69
 void* ext_0043CB50(void*); // walkLinkUntilFlagSet
 void ext_0043CB70(void*); // callVtableSlot0
@@ -1658,8 +1658,8 @@ void ext_0044BB40(void*); // ConstructTempStringAndCallSub005306A0
 int ext_0044BBB0(void*, void*); // checkFieldAndNotify
 int ext_0044BBE0(void*, void*); // checkFieldAndNotify
 int ext_0044BC10(void*, void*); // checkFieldAndNotify
-void ext_0044BC40(void*); // forwardMember_0x68
-void ext_0044BC50(void*); // forwardMember_0x68
+int ext_0044BC40(void*); // forwardMember_0x68
+int ext_0044BC50(void*); // forwardMember_0x68
 void ext_0044BC60(void*); // invokeVirtualWithTempString
 void ext_0044BCF0(); // updateCursor
 void ext_0044BD20(void*); // VMCActionApp::forwardSubobjectAddrs_0044BD20
@@ -1955,7 +1955,7 @@ void* ext_00458580(void*, uint32_t, uint32_t, void*); // constructWithVtable9374
 void ext_004585B0(void*, void*, uint32_t); // SpinButtonStates::DragSpinState::vfunc_8
 void ext_00458650(void*, uint32_t, void*); // ForwardField54ThenMfcThunk
 void ext_00458670(void*, uint32_t, uint32_t*); // forwardToSubobjectSlot5
-void ext_00458690(void*); // forwardMember_0x54
+void* ext_00458690(void*); // forwardMember_0x54
 UINT_PTR ext_004586A0(void*, UINT_PTR, UINT); // SetTimerOnWindow
 BOOL ext_004586C0(void*, UINT_PTR); // KillOwnerTimerWithId
 void ext_004586E0(void*, const uint32_t*, void*); // cacheKeyPairAndForward
@@ -2095,7 +2095,7 @@ void ext_0045E770(void*, void*, void*); // _Tree::insertUniqueAtHint
 int32_t ext_0045E830(void*, uint32_t); // Tree::eraseEqualRange
 void ext_0045E8A0(void*); // VMCActionApp::forwardSubobjects_0045E8A0
 void ext_0045E920(void*); // thisAdjustor_0x258_FindOrDefault
-void ext_0045E930(void*); // MultiTrackView::TriggeredEventView::thisAdjustor_0x258_LookupOrDefault
+uint32_t ext_0045E930(void*); // MultiTrackView::TriggeredEventView::thisAdjustor_0x258_LookupOrDefault
 void ext_0045E940(void*, void*, void*); // BiMap::insertUnique
 bool ext_0045E9D0(void*, uint32_t); // BiMap::eraseByKey
 bool ext_0045EA60(void*, uint32_t); // BiMap::eraseByKey
@@ -2294,7 +2294,7 @@ void ext_00465E80(void*); // CheckedForwardEraseTail
 void ext_00465EA0(void*); // forwardGlobalSubobjectVfunc100
 void ext_00465ED0(void*); // ForwardToMfcIfEnabled
 void ext_00465EF0(DWORD); // ForwardToChildIfFlagSet
-void ext_00465F10(void*); // forwardMember_0x58
+uint32_t ext_00465F10(void*); // forwardMember_0x58
 void ext_00465F20(void*); // forwardMember_0x58
 void ext_00465F30(void*, void*); // dispatchActionWithDocPath
 void* ext_00465F70(void*, void*); // dispatchMainFrameActionWithDocPath
@@ -4210,7 +4210,7 @@ void ext_004AD770(void*, const char*); // StringSet::InsertName_004AD770
 uint32_t* ext_004AD820(void*, uint32_t*, uint32_t); // lookupStringKeyedValue
 void ext_004AD8B0(void*); // initStaticNameEntry_004AD8B0
 uint32_t ext_004AD950(void*, const void*); // SearchableMap<NM::thunk_Vector4
-void ext_004AD960(void*); // SearchableMap<NM::thisAdjustor_0x10_Vector4
+void* ext_004AD960(void*); // SearchableMap<NM::thisAdjustor_0x10_Vector4
 void ext_004AD970(void*); // TreeMap::DestroyStringAndArray
 void* ext_004AD9C0(void*, void*, void*); // TreeMap::ctor
 void* ext_004ADA20(void*, const void*); // ctor_CopyPairAt1C
@@ -4271,7 +4271,7 @@ void* ext_004B0060(void*, uint32_t); // InitVtblAndHolders_004B0060
 void* ext_004B00E0(void*, void*); // ChangePrimarySelectionCommand::vfunc_3
 void* ext_004B0130(void*, uint8_t); // ChangePrimarySelectionCommand::vfunc_0
 void* ext_004B0190(void*, int, unsigned int); // ChangeSecondarySelectionCommand::vfunc_0
-void ext_004B01B0(void*); // Vector::thisAdjustor_0x200_assignFrom_004AFF30
+void* ext_004B01B0(void*); // Vector::thisAdjustor_0x200_assignFrom_004AFF30
 void ext_004B01C0(void*, DWORD); // SubObject
 void ext_004B01E0(void*, uint32_t); // EventDispatcherWithArgs::vfunc_1
 void* ext_004B01F0(void*); // ToolEngine::ctor_004B01F0
@@ -4645,7 +4645,7 @@ int ext_004BBD60(void**, unsigned int); // Properties::SetType<PointainerWithUnd
 int32_t ext_004BBDB0(void*, int32_t, int32_t, int32_t, int32_t); // AllocAndConstruct_004BBDB0
 uint32_t ext_004BBE30(void*, uint32_t, uint32_t, uint32_t, uint32_t); // Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>::ConstructAndRegister
 int32_t ext_004BBEB0(void*, uint32_t*); // std::vector<std::string*>::find_and_erase_null
-void ext_004BBF50(void*); // thisAdjustor_0x60_findValueAtIterator
+DWORD ext_004BBF50(void*); // thisAdjustor_0x60_findValueAtIterator
 void ext_004BBF60(uint32_t); // VMCSModes::DefaultImplementation::ThrowIfKeyNotFound
 void ext_004BBFD0(void*); // PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::AddElementCommand::vfunc_2
 void* ext_004BC040(void*, void*, void*, void*, void*, void*, void*); // Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_9
@@ -8370,7 +8370,7 @@ void ext_00547BA0(void*); // applyCameraViewTransform
 void ext_00547C20(void*); // initParityBlendTexture
 void ext_00547CD0(void*, void*); // setFieldA4
 int ext_00547CE0(void*); // isFieldA4FlagSet
-void ext_00547D00(void*); // forwardMember_0xA4
+void* ext_00547D00(void*); // forwardMember_0xA4
 void ext_00547D10(void*, float); // CameraTool::forwardOrAccumulateClamped_00547D10
 void ext_00547D70(void*, float); // CameraTool::setFloatOrDelegate
 void ext_00547DC0(void*, float); // CameraTool::call_Unknown_UpdateTransform
@@ -8703,8 +8703,8 @@ void ext_005587E0(void*, uint32_t); // Vector84::clearStringVectorRecord
 void* ext_00558820(uint32_t, uint32_t, uint32_t, const void*, uint8_t); // allocNode_00558820
 void* ext_005588C0(void*, const void*); // Vector44::ctor_CopyPairAt1C
 void ext_00558920(void*); // ~Unknown_00558920
-void ext_00558A10(void*); // thisAdjustor_0x5C_call_assign
-void ext_00558A20(void*); // thisAdjustor_0x16C_call_assign
+uint8_t* ext_00558A10(void*); // thisAdjustor_0x5C_call_assign
+uint8_t* ext_00558A20(void*); // thisAdjustor_0x16C_call_assign
 bool ext_00558A30(void*, const uint32_t*, const void*, uint8_t); // insertRangeRecordUniqueOrThrow_00558A30
 void ext_00558B10(void*); // resetAndRelease
 void ext_00558B50(void*); // destroyAndClearRange_00558B50
@@ -9871,10 +9871,10 @@ void ext_00594010(void*); // forwardMember_0xF8
 void ext_00594020(void*, int32_t); // RaiseFieldF4ToValue
 void ext_00594040(void*, int32_t); // RaiseFieldF4ToMax
 void* ext_00594060(void*); // getIntF0
-void ext_00594070(void*); // forwardMember_0xF8
+float ext_00594070(void*); // forwardMember_0xF8
 void ext_00594080(void*, float); // ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setGravity(float), 0}>::call_forwardSetField8Float
 void ext_005940A0(void*, float); // ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setFriction(float), 0}>::call_forwardSetField8Float
-void ext_005940C0(void*); // forwardMember_0xF8
+uint32_t ext_005940C0(void*); // forwardMember_0xF8
 int32_t ext_005940D0(void*); // getAdjustedMemberF8Value
 void ext_005940E0(uint8_t*); // ExprParser::ExpressionContainerType::destructorBody_005940E0
 void ext_00594140(void*); // DestroyStringAndArray
@@ -9895,8 +9895,8 @@ void ext_00594550(uint32_t*, uint32_t*, void*); // ExprParser::WriteMethodType<W
 void ext_005945D0(void*); // vcallSlot_0x158
 void ext_005945E0(void*); // vcallSlot_0x15C
 void ext_00594600(void*); // descriptiveName: forwardToChildSlot1Zero
-void ext_00594620(void*); // forwardMember_0x26C
-void ext_00594630(void*); // forwardMember_0x26C
+void* ext_00594620(void*); // forwardMember_0x26C
+void* ext_00594630(void*); // forwardMember_0x26C
 void ext_00594640(void*); // forwardMember_0x26C
 void* ext_00594650(void*, void*); // World::vfunc_1
 int ext_005946C0(void*); // call_vfunc_9
@@ -11461,13 +11461,13 @@ void ext_005CE520(void*); // NMData::MetaBodyData::initSubobjects_005CE520
 void* ext_005CE560(void*, void*); // NMData::MetaBodyData::buildNamedChildAndFloatRows_005CE560
 void* ext_005CE760(void*, void*, int32_t); // NMData::InertialBodyData::vfunc_14
 void ext_005CE7A0(void*); // NMData::InertialBodyData::vfunc_0_off_4
-void ext_005CE8B0(void*); // thisAdjustor_0x24_0x005B2110
-void ext_005CE8C0(void*); // thisAdjustor_0x24_ForwardArgToSubobjectVfunc5
+float ext_005CE8B0(void*); // thisAdjustor_0x24_0x005B2110
+DWORD ext_005CE8C0(void*); // thisAdjustor_0x24_ForwardArgToSubobjectVfunc5
 uint32_t ext_005CE8D0(void*, uint32_t); // Forwarder::ForwardToSubobjectAC
 void ext_005CE8F0(void*, DWORD); // forwardToChildAt154
 void ext_005CE910(void*); // ForwardToSubobject158
 void ext_005CE920(void*); // ForwardToSubobject158
-void ext_005CE930(void*); // forwardMember_0xAC
+float ext_005CE930(void*); // forwardMember_0xAC
 void ext_005CE940(void*); // ForwardFieldAC_ToSubobjectVirtualSlot1
 void ext_005CE960(void*); // forwardMember_0xAC
 void ext_005CE970(void*); // forwardMember_0xAC
@@ -11934,7 +11934,7 @@ void ext_005DC1E0(void*, uint32_t); // ExprParser::ReadWriteMethodType<NMData::V
 void ext_005DC270(void*, uint32_t); // ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getEndFrame(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setEndFrame(int)>::setValueAndNotify
 void ext_005DC300(uint8_t*, float); // ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getFrameRate(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setFrameRate(float)>::StoreFloatAndDispatchUnderLock
 void ext_005DC390(void*, uint32_t); // ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getFrameOffset(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setFrameOffset(int)>::setValueAndNotify
-void ext_005DC420(void*); // forwardMember_0x44
+void* ext_005DC420(void*); // forwardMember_0x44
 void ext_005DC430(void*, void*); // ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::VideoPlaneData::getFileName(void) const, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &public: void __thiscall NMData::VideoPlaneData::setFileName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &)>::forwardChildFieldsToTarget
 void ext_005DC480(void*); // invokeTargetVirtual50WithNodeValue
 void ext_005DC4D0(uint32_t*, uint32_t); // NMData::CameraData::storeValueWithStaticSingleton
@@ -15040,12 +15040,12 @@ void* ext_00642430(void*); // RuntimeEngine::ctor_00642430
 void ext_00642500(void*); // MainPhysicsAdapter::vfunc_0_off_8
 void ext_00642510(void*); // resetAndRefreshSubobjects
 void ext_00642530(void*); // teardownOwnedMembers_00642530
-void ext_006425C0(void*); // forwardMember_0xC
-void ext_006425D0(void*); // forwardMember_0xC
+uint32_t ext_006425C0(void*); // forwardMember_0xC
+uint32_t ext_006425D0(void*); // forwardMember_0xC
 void ext_006425E0(void*); // forwardMember_0xC
 void ext_006425F0(void*); // MainPhysicsAdapter::vfunc_1
 void ext_00642600(void*); // forwardEraseTailRange
-void ext_00642620(void*); // forwardMember_0xC
+float ext_00642620(void*); // forwardMember_0xC
 void ext_00642630(void*, float); // SubObjectHolder::forwardSetField8Float
 void ext_00642650(void*); // callGlobalThunk00430D40
 void ext_00642660(void*, uint32_t); // VMCSModes::DefaultImplementation::ForwardToSubobjectField0xC
@@ -15241,7 +15241,7 @@ uint32_t ext_00647F00(void*); // GetIndirectField_0x5c_0x00
 void ext_00647F20(void*); // forwardMember_0xA4
 uint32_t ext_00647F30(void*); // VMCSModes::DefaultImplementation::GetIndirectField_0x5c_0x00
 void ext_00647F50(void*, float); // setInnerFloatValue
-void ext_00647F70(void*); // forwardMember_0xA4
+float ext_00647F70(void*); // forwardMember_0xA4
 uint32_t ext_00647F80(void*, uint32_t); // forwardSetVec3At140
 void ext_00647FB0(void*, float*); // call_setRotationFromMatrix3x3
 int ext_00647FD0(void*); // resetVec3FieldsToZero
@@ -15268,7 +15268,7 @@ void ext_006484A0(void*); // forwardMember_0x5C
 void ext_006484B0(void*); // forwardMember_0x5C
 void ext_006484C0(void*); // forwardMember_0x5C
 void ext_006484D0(void*); // forwardMember_0x5C
-void ext_006484E0(void*); // forwardMember_0x5C
+void* ext_006484E0(void*); // forwardMember_0x5C
 void ext_006484F0(void*); // forwardMember_0x5C
 void ext_00648500(void*); // forwardMember_0x5C
 void ext_00648510(void*); // releaseHeldObject (descriptive; owner class not identified)
@@ -16056,15 +16056,15 @@ uint32_t ext_00661950(void*, void*); // forwardToInnerVfunc8 (descriptive; owner
 void ext_00661980(void*); // setVtable_0093BFB4
 void ext_006619B0(void*, void*, uint32_t); // AnimatableTransform::vfunc_13
 void* ext_006619D0(void*, const void*); // copyFieldsFrom
-void ext_00661A00(void*); // forwardMember_0x4
+uint32_t ext_00661A00(void*); // forwardMember_0x4
 void ext_00661A10(void*, float); // call_SetFieldAt0x138PositiveOrNaNelseOne
 float ext_00661A30(void*); // GetFieldF138ViaF8
 float ext_00661A40(void*); // ReciprocalOfSubobjectField138
 void ext_00661A60(void*); // forwardMember_0x4
-void ext_00661A70(void*); // forwardMember_0x4
-void ext_00661A80(void*); // forwardMember_0x4
-void ext_00661A90(void*); // forwardMember_0x4
-void ext_00661AA0(void*); // forwardMember_0x4
+uint32_t ext_00661A70(void*); // forwardMember_0x4
+uint32_t ext_00661A80(void*); // forwardMember_0x4
+uint32_t ext_00661A90(void*); // forwardMember_0x4
+uint32_t ext_00661AA0(void*); // forwardMember_0x4
 void ext_00661AB0(void*); // forwardMember_0x4
 void ext_00661AC0(void*); // forwardMember_0x4
 void ext_00661AD0(void*); // forwardMember_0x4
@@ -16810,8 +16810,8 @@ uint32_t* ext_00679F10(void*, uint32_t*, uint32_t); // findLowerBoundByStringKey
 DWORD ext_00679FE0(void*, DWORD); // findValueAtIterator
 uint32_t ext_0067A050(uint32_t, void*); // findInPrimaryOrSecondary
 void* ext_0067A080(void*, const void*); // LookupOrThrow
-void ext_0067A0F0(void*); // thisAdjustor_0x14_findOrThrow
-void ext_0067A100(void*); // thisAdjustor_0x24_findOrThrow
+void* ext_0067A0F0(void*); // thisAdjustor_0x14_findOrThrow
+void* ext_0067A100(void*); // thisAdjustor_0x24_findOrThrow
 DWORD ext_0067A110(void*, DWORD); // Container::insertUniqueStringOrThrow
 void ext_0067A220(void*, void*); // OglRenderer::ForwardSubobjectArg
 void ext_0067A230(void*, void*, void*); // appendNameAndId
@@ -17274,7 +17274,7 @@ void ext_0068B7F0(uint32_t, uint32_t); // MetaXMLElement::parseNamedNodeDispatch
 void ext_0068BA70(uint8_t*, uint8_t*); // MetaXMLElement::vfunc_1
 void ext_0068BB30(void*); // constructAndThrow_0068BB30
 void ext_0068BB60(void*); // Randomizer::~Randomizer
-void ext_0068BBF0(void*); // thisAdjustor_0x10
+uint32_t ext_0068BBF0(void*); // thisAdjustor_0x10
 DWORD ext_0068BC00(void*, DWORD); // DecrementAndForwardAt0x10
 float ext_0068BC30(void*); // ExprParser::ReadMethodType<Randomizer, float, {public: float __thiscall Randomizer::gaussian(void) const, 0}, 1>::nextGaussian_0068BC30
 void ext_0068BC50(void*); // seedMersenneStateFromField_0068BC50
@@ -19064,10 +19064,10 @@ void* ext_006BAB80(void*, int32_t, const char*); // TextureVideoClip::initWithCS
 void* ext_006BAC00(void*, int, unsigned int); // scalarDeletingDestructor
 void ext_006BAC20(void*); // Object::~Object
 void ext_006BAC80(void*, const char*); // Export3DS::setSubobjectNameFromType_006BAC80
-void ext_006BADB0(void*); // thisAdjustor_0x4
+int32_t ext_006BADB0(void*); // thisAdjustor_0x4
 void* ext_006BADC0(void*, void*); // stripVirtualCodePrefix_006BADC0
 void ext_006BAF60(uint32_t); // forwardToMember04
-void ext_006BAF70(void*); // thisAdjustor_0x4
+const char* ext_006BAF70(void*); // thisAdjustor_0x4
 void* ext_006BAF80(void*, void*); // buildStringFromVirtualCode
 void* ext_006BAFB0(void*, int); // buildStringFromCode
 int32_t ext_006BB0B0(void*); // getField_0x9C
@@ -19103,9 +19103,9 @@ void* ext_006BBCC0(void*, void*); // FBXIO::ctor_006BBCC0
 void ext_006BBE90(void*); // destroy_006BBE90
 void ext_006BC0D0(void*, uint32_t); // FbxImporter::ForwardSetValueThroughChild
 void ext_006BC0F0(void*); // FbxImporter::teardownAndResetChildren_006BC0F0
-void ext_006BC370(void*); // forwardMember_0x4
+int32_t ext_006BC370(void*); // forwardMember_0x4
 int32_t ext_006BC380(void*); // getField_0x8
-void ext_006BC390(void*); // forwardMember_0x4
+int32_t ext_006BC390(void*); // forwardMember_0x4
 int32_t ext_006BC3A0(void*, void*, int32_t); // FbxImporter::ForwardCountItemsByType
 uint8_t ext_006BC3B0(void*, void*); // FbxImporter::bindField0x04
 uint8_t ext_006BC3D0(void*); // clearObjectField0xF0
@@ -19130,7 +19130,7 @@ int32_t ext_006BC7D0(void*); // getField_0x6C
 int32_t ext_006BC7E0(void*); // getField_0x70
 int32_t ext_006BC7F0(void*); // getField_0x74
 uint8_t ext_006BC800(void*, const char*); // assignIfAllChildrenPass_006BC800
-void ext_006BC960(void*); // thisAdjustor_0x78
+int32_t ext_006BC960(void*); // thisAdjustor_0x78
 void ext_006BC970(void*, void*); // collectUniqueEntries_006BC970
 uint8_t ext_006BCE00(void*, void*); // AnimationExporter::upsertEntry_006BCE00
 void* ext_006BCEE0(void*, void*); // AnimationExporter::findFirstMatch
@@ -19708,8 +19708,8 @@ void ext_006D5A60(void*); // dtor
 uint8_t ext_006D5AD0(void*, const char*); // setString0x5C
 void* ext_006D5AF0(void*, void*);
 void ext_006D5B10(void*, void*, const char*, const char*, void*); // appendStringsThroughVirtual_006D5B10
-void ext_006D5C30(void*); // thisAdjustor_0x4
-void ext_006D5C40(void*); // thisAdjustor_0x4
+int32_t ext_006D5C30(void*); // thisAdjustor_0x4
+int32_t ext_006D5C40(void*); // thisAdjustor_0x4
 void* ext_006D5C50(void*, uint32_t); // InitWithSubobjects_006D5C50
 void* ext_006D5D40(void*, int, unsigned int); // scalarDeletingDestructor
 void ext_006D5D60(void*); // dtor
@@ -19971,7 +19971,7 @@ void ext_006E6260(void*, uint32_t); // setFlagAndPropagateUpdate
 void ext_006E62A0(void*, DWORD); // FbxImporter::SetChainField0x60
 void* ext_006E62C0(void*, const char*); // initAndAssignCString_006E62C0
 void* ext_006E6320(void*, const char*); // Export3DS::assignCStringPair_006E6320
-void ext_006E6340(void*); // thisAdjustor_0x4C
+int32_t ext_006E6340(void*); // thisAdjustor_0x4C
 void* ext_006E6350(void*, uint32_t); // Export3DS::ForwardToSubobject10
 void ext_006E6360(); // init_huge_constants_006E6360
 void ext_006E6390();
@@ -20852,8 +20852,8 @@ void* ext_00702010(void*, uint32_t, const char*); // TextureVideoClip::TextureVi
 void* ext_00702110(void*, int, unsigned int); // scalarDeletingDestructor
 void ext_00702130(void*); // destructor_00702130
 int32_t ext_007021F0(); // getGlobal_00B5E75C
-void ext_00702200(void*); // thisAdjustor_0x114_getField_0x0
-void ext_00702210(void*); // thisAdjustor_0x160_getField_0x0
+int32_t ext_00702200(void*); // thisAdjustor_0x114_getField_0x0
+int32_t ext_00702210(void*); // thisAdjustor_0x160_getField_0x0
 void ext_00702220(void*, const uint8_t*); // DispatchIfNameDiffers
 void ext_007022C0(void*, const uint8_t*); // FbxImporter::DispatchIfNameDiffers
 bool ext_00702360(void*, const char*); // ObjLoader::setName
@@ -21939,8 +21939,8 @@ void* ext_00728880(void*, uint32_t); // FbxWriter::storeIndexedRecord
 void ext_007289E0(void*); // FbxWriter::commitIndexedRecord_007289E0
 void* ext_00728AD0(const char*, void*); // quoteStringIfNeeded
 void* ext_00728D30(void*); // getSubobject_0xEF0
-void ext_00728D40(void*); // thisAdjustor_0xEF0_getField_0x0
-void ext_00728D50(void*); // thisAdjustor_0xEF0
+int32_t ext_00728D40(void*); // thisAdjustor_0xEF0_getField_0x0
+int32_t ext_00728D50(void*); // thisAdjustor_0xEF0
 void ext_00728D60(void*); // normalizeStateCode
 bool ext_00728D90(); // initSubsystemAndBumpRefCount_00728D90
 void ext_00728DC0(); // ReleaseGlobalRefCount_00728DC0
@@ -21968,7 +21968,7 @@ void ext_0072B130(void*); // InitSubobjects
 DWORD ext_0072B180(void*); // FbxImporter::scalarDeletingDtor
 uint32_t ext_0072B1B0(void*); // getInnerDword
 uint32_t ext_0072B1C0(void*); // GetVtableSlot3
-void ext_0072B1D0(void*); // forwardMember_0x0
+DWORD ext_0072B1D0(void*); // forwardMember_0x0
 void ext_0072B1E0(void*, DWORD); // FbxImporter::ReplaceSubobjectValue
 void* ext_0072B220(void*); // allocZeroedBlock12
 void ext_0072B250(void*); // releaseOwnedHandle
@@ -22292,8 +22292,8 @@ void ext_00754AF0(void*, int32_t, double*); // indexToRgbColor
 void* ext_00754F20(void*, DWORD); // initWithArgsAndInitSubobject_00754F20
 void* ext_00754F80(void*, int, unsigned int); // scalarDeletingDestructor
 void ext_00754FA0(void*); // FbxExporter::~FbxExporter
-void ext_00755000(void*); // thisAdjustor_0x8_getField_0x0
-void ext_00755010(void*); // thisAdjustor_0x8_thisAdjustor_0x8_getField_0x0
+int32_t ext_00755000(void*); // thisAdjustor_0x8_getField_0x0
+int32_t ext_00755010(void*); // thisAdjustor_0x8_thisAdjustor_0x8_getField_0x0
 void ext_00755020(void*, void*); // call_conditionalAllocAndCopy
 void* ext_00755030(void*); // findFirstFlaggedSingleChild
 uint8_t ext_007550A0(void*, void*, void*);
@@ -23014,8 +23014,8 @@ uint32_t ext_0079D7A0(); // getOrCreateSingleton_0079D7A0
 void* ext_0079D7C0(void*); // ctor_0079D7C0
 void* ext_0079D890(void*, int, unsigned int); // SubObject::scalarDeletingDestructor
 void ext_0079D8B0(void*); // SubObject::~SubObject
-void ext_0079D980(void*); // thisAdjustor_0x50_getField_0x0
-void ext_0079D990(void*); // thisAdjustor_0x9C_getField_0x0
+int32_t ext_0079D980(void*); // thisAdjustor_0x50_getField_0x0
+int32_t ext_0079D990(void*); // thisAdjustor_0x9C_getField_0x0
 void ext_0079D9B0(void*); // resetState_0079D9B0
 void ext_0079DA20(void*, const char*);
 void ext_0079DAA0(void*);

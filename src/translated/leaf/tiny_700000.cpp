@@ -125,15 +125,15 @@ extern "C" int32_t __cdecl fn_007021F0(void) {
 // [0x00702200] sub_00702200 (16 bytes)
 // @name thisAdjustor_0x114_getField_0x0
 // @summary This-adjustor thunk: adjusts `this` by +0x114 and tail-calls sub_006E7460.
-extern "C" void __fastcall fn_00702200(void* self) {
-    ext_006E7460(static_cast<char*>(self) + 0x114);
+extern "C" int32_t __fastcall fn_00702200(void* self) {
+    return ext_006E7460(static_cast<char*>(self) + 0x114);
 }
 
 // [0x00702210] sub_00702210 (16 bytes)
 // @name thisAdjustor_0x160_getField_0x0
 // @summary This-adjustor thunk: adjusts `this` by +0x160 and tail-calls sub_006E7460.
-extern "C" void __fastcall fn_00702210(void* self) {
-    ext_006E7460(static_cast<char*>(self) + 0x160);
+extern "C" int32_t __fastcall fn_00702210(void* self) {
+    return ext_006E7460(static_cast<char*>(self) + 0x160);
 }
 
 // [0x00702410] sub_00702410 (16 bytes)
@@ -1245,8 +1245,8 @@ void* ext_00701BE0(void* p0, int p1, unsigned int p2) { return ::fn_00701BE0(p0,
 void ext_00701C00() {  ::fn_00701C00(); }
 void* ext_00702110(void* p0, int p1, unsigned int p2) { return ::fn_00702110(p0, p1, p2); }
 int32_t ext_007021F0() { return ::fn_007021F0(); }
-void ext_00702200(void* p0) { ::fn_00702200(p0); }
-void ext_00702210(void* p0) { ::fn_00702210(p0); }
+int32_t ext_00702200(void* p0) { return ::fn_00702200(p0); }
+int32_t ext_00702210(void* p0) { return ::fn_00702210(p0); }
 void ext_00702410(void* p0, int p1, int32_t p2) { ::fn_00702410(p0, p1, p2); }
 int32_t ext_00702420(void* p0) { return ::fn_00702420(p0); }
 int32_t ext_00702460(void* p0) { return ::fn_00702460(p0); }

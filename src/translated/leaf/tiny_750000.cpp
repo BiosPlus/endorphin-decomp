@@ -18,15 +18,15 @@ extern "C" void* __fastcall fn_00754F80(void* self, int edx_unused, unsigned int
 // [0x00755000] sub_00755000 (16 bytes)
 // @name thisAdjustor_0x8_getField_0x0
 // @summary This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006E7460.
-extern "C" void __fastcall fn_00755000(void* self) {
-    ext_006E7460(static_cast<char*>(self) + 0x8);
+extern "C" int32_t __fastcall fn_00755000(void* self) {
+    return ext_006E7460(static_cast<char*>(self) + 0x8);
 }
 
 // [0x00755010] sub_00755010 (16 bytes)
 // @name thisAdjustor_0x8_thisAdjustor_0x8_getField_0x0
 // @summary This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_00755000.
-extern "C" void __fastcall fn_00755010(void* self) {
-    ext_00755000(static_cast<char*>(self) + 0x8);
+extern "C" int32_t __fastcall fn_00755010(void* self) {
+    return ext_00755000(static_cast<char*>(self) + 0x8);
 }
 
 // [0x00755590] sub_00755590 (30 bytes)
@@ -73,7 +73,7 @@ void __thiscall sub_00756ED0(void* this_ptr, uint32_t a1, uint32_t a2) {
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
 void* ext_00754F80(void* p0, int p1, unsigned int p2) { return ::fn_00754F80(p0, p1, p2); }
-void ext_00755000(void* p0) { ::fn_00755000(p0); }
-void ext_00755010(void* p0) { ::fn_00755010(p0); }
+int32_t ext_00755000(void* p0) { return ::fn_00755000(p0); }
+int32_t ext_00755010(void* p0) { return ::fn_00755010(p0); }
 void* ext_00755590(void* p0, int p1, unsigned int p2) { return ::fn_00755590(p0, p1, p2); }
 uint32_t ext_007558B0(void* p0) { return lift_007558B0::fn_007558B0(p0); }

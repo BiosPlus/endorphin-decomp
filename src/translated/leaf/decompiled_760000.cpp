@@ -2000,7 +2000,7 @@ bool __thiscall fn_00762070(void* self, void* node) {
     };
 
     ext_007275F0(getStream(), reinterpret_cast<const char*>(0x00AAD40C));
-    int32_t nodeName = (ext_006BADB0(node), static_cast<int32_t>(0));
+    int32_t nodeName = ext_006BADB0(node);
     ext_007279A0(getStream(), reinterpret_cast<const char*>(static_cast<uintptr_t>(nodeName)));
     ext_00728410(getStream());
 
@@ -2196,11 +2196,11 @@ bool __thiscall fn_00765AE0(void* self, const char* name, void* material, void* 
     mem_0092525C(lift_field<void*>(self, 0xB0), mem_00AAEC5C, name);
 
     if (texture != nullptr && ext_00702700(texture) == 0) {
-        const char* srcPath = (ext_00702200(texture), static_cast<const char*>(nullptr));
+        const char* srcPath = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00702200(texture)));
         ext_00765E20(self, srcPath);
 
         uint8_t baseNameBuf[0x40];
-        const char* srcPath2 = (ext_00702200(texture), static_cast<const char*>(nullptr));
+        const char* srcPath2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00702200(texture)));
         ext_006FE4B0(baseNameBuf, srcPath2, 1);
 
         const char* baseName = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(baseNameBuf)));
@@ -2361,12 +2361,12 @@ bool __thiscall fn_00761720(void* self, void* arg) {
     };
 
     ext_007275F0(getStream(), reinterpret_cast<const char*>(0x00AAD404));
-    ext_007279A0(getStream(), reinterpret_cast<const char*>(static_cast<uintptr_t>((ext_006BADB0(arg), static_cast<int32_t>(0)))));
+    ext_007279A0(getStream(), reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(arg))));
     ext_00728410(getStream());
 
     writeStringField(getStream(), 0x00AA8E24, ext_006E7460(ext_00703BE0(arg)));
     writeIntField(getStream(), 0x00AACD0C, 0xCA);
-    writeStringField(getStream(), 0x00AAE38C, (ext_006BADB0(arg), static_cast<int32_t>(0)));
+    writeStringField(getStream(), 0x00AAE38C, ext_006BADB0(arg));
     writeStringField(getStream(), 0x00AAD214, ext_006E7460(ext_00703B50(arg)));
 
     ext_007275F0(getStream(), reinterpret_cast<const char*>(0x00AA8D90));
@@ -3586,9 +3586,9 @@ extern uint8_t __thiscall fn_00766B00(void* self, void* arg0) {
     uint32_t count1 = static_cast<uint32_t>(ext_006D55F0(lift_field<void*>(obj, 0x4)));
     for (uint32_t i = 0; i < count1; ++i) {
         void* item = ext_006D5600(lift_field<void*>(obj, 0x4), static_cast<int32_t>(i));
-        ext_006E6320(local_str1, (ext_006BADB0(item), static_cast<const char*>(nullptr)));
+        ext_006E6320(local_str1, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(item))));
         ext_00771E00(local_obj1, local_str1, 10);
-        ext_006BAC80(item, (ext_006E6340(local_str1), static_cast<const char*>(nullptr)));
+        ext_006BAC80(item, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E6340(local_str1))));
     }
 
     uint8_t local_obj2[0x38]{};
@@ -3597,9 +3597,9 @@ extern uint8_t __thiscall fn_00766B00(void* self, void* arg0) {
     uint32_t count2 = static_cast<uint32_t>(ext_006E9420(lift_field<void*>(obj, 0x4)));
     for (uint32_t i = 0; i < count2; ++i) {
         void* item = ext_006D5620(lift_field<void*>(obj, 0x4), static_cast<int32_t>(i));
-        ext_006E6320(local_str1, (ext_006BADB0(item), static_cast<const char*>(nullptr)));
+        ext_006E6320(local_str1, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(item))));
         ext_00771E00(local_obj1, local_str1, 15);
-        ext_006BAC80(item, (ext_006E6340(local_str1), static_cast<const char*>(nullptr)));
+        ext_006BAC80(item, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E6340(local_str1))));
     }
 
     lift_field<uint8_t>(obj, 0x300) = lift_field<uint8_t>(obj, 0xAE);
@@ -4450,7 +4450,7 @@ static void emitMaterialRef(void* self, void* matObj, void* texObj, bool replace
         reinterpret_cast<CacheFn>(vtbl[2])(&lift_field<void*>(self, 0x174), matNameObj);
         void* mem = ext_006A5C62(0x54);
         if (mem != nullptr) {
-            const char* s = (ext_006E6340(matNameObj + 4), static_cast<const char*>(nullptr));
+            const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E6340(matNameObj + 4)));
             entry = ext_00764190(mem, s, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(matObj)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(texObj)));
         }
         int32_t matCount = lift_field<int32_t>(self, 0x15c);
@@ -4903,7 +4903,7 @@ extern void* __thiscall fn_0076C1F0(void* self, void* arg0) {
     char* mesh_bytes = reinterpret_cast<char*>(mesh);
     mesh_bytes[0x0a] = 0;
 
-    const char* name0 = (ext_006BADB0(arg0), static_cast<const char*>(nullptr));
+    const char* name0 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(arg0)));
     if (std::strlen(name0) < 0x0a) {
         std::strcpy(mesh_bytes, name0);
     } else {
@@ -5095,7 +5095,7 @@ extern uint8_t __thiscall fn_00764460(void* self, void* arg0, void* options) {
     base[0x14c] = (ext_007AA910(options, 2) == 1) ? 1 : 0;
     base[0x14d] = (ext_007AA910(options, 3) == 1) ? 1 : 0;
 
-    void* rootNode = (ext_006BC370(arg0), static_cast<void*>(nullptr));
+    void* rootNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0)));
     if (fn_007646E0(self, rootNode) == 0) {
         return 0;
     }
@@ -5119,7 +5119,7 @@ extern uint8_t __thiscall fn_00764460(void* self, void* arg0, void* options) {
         auto fillName = reinterpret_cast<FillNameFn>(providerVtbl[0x08 / 4]);
         fillName(provider, tempStr);
 
-        uint32_t key = (ext_006E6340(tempStr), static_cast<uint32_t>(0));
+        uint32_t key = static_cast<uint32_t>(ext_006E6340(tempStr));
         void* found = ext_006D37E0(lift_field<void*>(self, 0x04), key);
         lift_field<void*>(self, 0x158) = found;
 
@@ -5307,7 +5307,7 @@ extern void* __thiscall fn_0076B1E0(void* self, void* source) {
     ext_007A1DC0(reinterpret_cast<uint8_t**>(&result), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0, 0);
 
     uint8_t* resBytes = static_cast<uint8_t*>(result);
-    const char* name = (ext_006BADB0(source), static_cast<const char*>(nullptr));
+    const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(source)));
     std::size_t nameLen = std::strlen(name);
     if (nameLen < 0x0A) {
         std::memcpy(resBytes, name, nameLen + 1);
@@ -5812,7 +5812,7 @@ void* __thiscall fn_0076EBB0(void* self, void* arg) {
     uint8_t* resBytes = reinterpret_cast<uint8_t*>(result);
     resBytes[0x0A] = 0;
 
-    const char* camName = (ext_006BADB0(arg), static_cast<const char*>(nullptr));
+    const char* camName = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(arg)));
     copyTruncatedName(reinterpret_cast<char*>(resBytes), camName, 0x0A, reinterpret_cast<char*>(resBytes + 0x0A));
     resBytes[0x1F] = 0;
 
@@ -5834,13 +5834,13 @@ void* __thiscall fn_0076EBB0(void* self, void* arg) {
     if (targetObj) {
         void* targetInner = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C3030(targetObj)));
         if (targetInner && isCameraType(getVtableType(targetInner))) {
-            const char* targetName = (ext_006BADB0(targetObj), static_cast<const char*>(nullptr));
+            const char* targetName = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(targetObj)));
             copyTruncatedName(reinterpret_cast<char*>(resBytes + 0x58), targetName, 0x14, reinterpret_cast<char*>(resBytes + 0x1F));
         } else {
             uint8_t strBuf[0x20];
             ext_006B9D10(strBuf);
             ext_006B9EC0(strBuf, &mem_00AAED44);
-            ext_006BA220(strBuf, (ext_006BADB0(targetObj), static_cast<const char*>(nullptr)));
+            ext_006BA220(strBuf, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(targetObj))));
             const char* fullStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(strBuf)));
             std::memcpy(resBytes + 0x58, fullStr, std::strlen(fullStr) + 1);
             ext_006B9D70(strBuf);
@@ -5926,12 +5926,12 @@ static void copy_truncated_name(void* targetObj, char* dst, size_t maxLen, bool 
         uint8_t strObj[0x20];
         ext_006B9D10(strObj);
         ext_006B9EC0(strObj, reinterpret_cast<const char*>(0x00AAED44));
-        ext_006BA220(strObj, (ext_006BADB0(targetObj), static_cast<const char*>(nullptr)));
+        ext_006BA220(strObj, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(targetObj))));
         const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(strObj)));
         std::strcpy(dst, s);
         ext_006B9D70(strObj);
     } else {
-        const char* s = (ext_006BADB0(targetObj), static_cast<const char*>(nullptr));
+        const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(targetObj)));
         size_t len = std::strlen(s);
         if (len < maxLen) {
             std::memcpy(dst, s, len + 1);
@@ -6339,7 +6339,7 @@ void __thiscall fn_00766E90(void* self, void* node) {
                 ext_006D5090(lift_field<void*>(self, 0x04), (uint32_t)(uintptr_t)tmp);
             }
 
-            const char* name = (ext_006BADB0(node), static_cast<const char*>(nullptr));
+            const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(node)));
             Vec32 tv0 = copy_vec32(&v0);
             Vec32 tv1 = copy_vec32(&v1);
             Vec32 tv2 = copy_vec32(&v2);
@@ -6361,7 +6361,7 @@ void __thiscall fn_00766E90(void* self, void* node) {
         if (lift_field<uint8_t>(self, 0xB0) != 0) {
             int32_t sub_type = static_cast<int32_t>(ext_00700970(obj));
             if (sub_type == 0) {
-                const char* name = (ext_006BADB0(node), static_cast<const char*>(nullptr));
+                const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(node)));
                 Vec32 tv0 = copy_vec32(&v0);
                 void* light = ext_0076A8C0(self, obj, &tv0, name);
                 if (light != nullptr) {
@@ -6374,7 +6374,7 @@ void __thiscall fn_00766E90(void* self, void* node) {
                     ext_007A1940(&m);
                 }
             } else if (sub_type == 2) {
-                const char* name = (ext_006BADB0(node), static_cast<const char*>(nullptr));
+                const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(node)));
                 Vec32 tv0 = copy_vec32(&v0);
                 Vec32 tv1 = copy_vec32(&v1);
                 void* light = ext_0076AA20(self, obj, &tv0, &tv1, name);
@@ -6391,7 +6391,7 @@ void __thiscall fn_00766E90(void* self, void* node) {
         }
     } else if (obj != nullptr && obj_type == 7) {
         if (lift_field<uint8_t>(self, 0xB1) != 0) {
-            const char* name = (ext_006BADB0(node), static_cast<const char*>(nullptr));
+            const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(node)));
             Vec32 tv0 = copy_vec32(&v0);
             void* cam = ext_0076ABB0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)), &tv0, name);
             if (cam != nullptr) {
@@ -6405,7 +6405,7 @@ void __thiscall fn_00766E90(void* self, void* node) {
             }
         }
     } else {
-        if (mem_009252A0((ext_006BADB0(node), static_cast<const char*>(nullptr)), (const char*)0x00AAECB0, 7) == 0) {
+        if (mem_009252A0(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(node))), (const char*)0x00AAECB0, 7) == 0) {
             Vec32 v3;
             ext_006D2370(&v3);
             (static_cast<void>(&v3), ext_006C3330(node));
@@ -6415,10 +6415,10 @@ void __thiscall fn_00766E90(void* self, void* node) {
         }
 
         if (static_cast<int32_t>(ext_006C2720(node)) != 0 || lift_field<uint8_t>(self, 0xB4) != 0) {
-            if (mem_009252A0((ext_006BADB0(node), static_cast<const char*>(nullptr)), (const char*)0x00AAECB0, 7) != 0) {
+            if (mem_009252A0(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(node))), (const char*)0x00AAECB0, 7) != 0) {
                 uint8_t* dummy = (uint8_t*)ext_0076B1E0(self, node);
                 std::strcpy((char*)dummy, (const char*)0x00AA9098);
-                std::strcpy((char*)(dummy + 0x34), (ext_006BADB0(node), static_cast<const char*>(nullptr)));
+                std::strcpy((char*)(dummy + 0x34), reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(node))));
                 *(uint32_t*)(dummy + 0x40) = 0xBF000000;
                 *(uint32_t*)(dummy + 0x44) = 0xBF000000;
                 *(uint32_t*)(dummy + 0x48) = 0xBF000000;

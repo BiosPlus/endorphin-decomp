@@ -72,8 +72,8 @@ extern "C" void* __fastcall fn_00435360(void* self, int edx_unused, unsigned int
 // [0x0043CAA0] sub_0043CAA0 (8 bytes)
 // @name thisAdjustor_0x64_ForwardVirtual44descriptiveownerclassnotyetidentified
 // @summary This-adjustor thunk: adjusts `this` by +0x64 and tail-calls sub_0041C730.
-extern "C" void __fastcall fn_0043CAA0(void* self) {
-    ext_0041C730(static_cast<char*>(self) + 0x64);
+extern "C" uint32_t __fastcall fn_0043CAA0(void* self) {
+    return ext_0041C730(static_cast<char*>(self) + 0x64);
 }
 
 // [0x00430EE0] sub_00430EE0 (16 bytes)
@@ -248,7 +248,7 @@ const char* ext_0043D360() { return ::fn_0043D360(); }
 void ext_00434FD0(void* p0) { ::fn_00434FD0(p0); }
 void ext_00434FE0(void* p0) { ::fn_00434FE0(p0); }
 void* ext_00435360(void* p0, int p1, unsigned int p2) { return ::fn_00435360(p0, p1, p2); }
-void ext_0043CAA0(void* p0) { ::fn_0043CAA0(p0); }
+uint32_t ext_0043CAA0(void* p0) { return ::fn_0043CAA0(p0); }
 void ext_00430EE0(void* p0) { lift_00430EE0::fn_00430EE0(p0); }
 void ext_0043CD80(void* p0) { lift_0043CD80::fn_0043CD80(p0); }
 void ext_00433290(void* p0, DWORD p1) { lift_00433290::fn_00433290(p0, p1); }

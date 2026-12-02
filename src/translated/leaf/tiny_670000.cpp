@@ -75,15 +75,15 @@ extern "C" void __fastcall fn_00679A50(void* self) {
 // [0x0067A0F0] sub_0067A0F0 (8 bytes)
 // @name thisAdjustor_0x14_findOrThrow
 // @summary This-adjustor thunk: adjusts `this` by +0x14 and tail-calls sub_0067A080.
-extern "C" void __fastcall fn_0067A0F0(void* self) {
-    ext_0067A080(static_cast<char*>(self) + 0x14, static_cast<const void*>(nullptr));
+extern "C" void* __fastcall fn_0067A0F0(void* self) {
+    return ext_0067A080(static_cast<char*>(self) + 0x14, static_cast<const void*>(nullptr));
 }
 
 // [0x0067A100] sub_0067A100 (8 bytes)
 // @name thisAdjustor_0x24_findOrThrow
 // @summary This-adjustor thunk: adjusts `this` by +0x24 and tail-calls sub_0067A080.
-extern "C" void __fastcall fn_0067A100(void* self) {
-    ext_0067A080(static_cast<char*>(self) + 0x24, static_cast<const void*>(nullptr));
+extern "C" void* __fastcall fn_0067A100(void* self) {
+    return ext_0067A080(static_cast<char*>(self) + 0x24, static_cast<const void*>(nullptr));
 }
 
 // [0x0067B2E0] sub_0067B2E0 (7 bytes)
@@ -613,8 +613,8 @@ void ext_00675D20(void* p0) { ::fn_00675D20(p0); }
 void ext_00676850(void* p0) { ::fn_00676850(p0); }
 void ext_00678880(void* p0) { ::fn_00678880(p0); }
 void ext_00679A50(void* p0) { ::fn_00679A50(p0); }
-void ext_0067A0F0(void* p0) { ::fn_0067A0F0(p0); }
-void ext_0067A100(void* p0) { ::fn_0067A100(p0); }
+void* ext_0067A0F0(void* p0) { return ::fn_0067A0F0(p0); }
+void* ext_0067A100(void* p0) { return ::fn_0067A100(p0); }
 void ext_0067B2E0(void* p0) { ::fn_0067B2E0(p0); }
 uint32_t ext_0067F5A0(void* p0) { return lift_0067F5A0::fn_0067F5A0(p0); }
 void ext_00672020(void* p0) { lift_00672020::fn_00672020(p0); }

@@ -5146,7 +5146,7 @@ void fn_00534060(void* self, void* viewport, int32_t mode) {
 
     // Time readout, only if ext_00547CE0(a) reports a valid subobject.
     if (ext_00547CE0(a) != 0) {
-        const int32_t t = (ext_00547D00(a), static_cast<int>(0));
+        const int32_t t = static_cast<int>(reinterpret_cast<uintptr_t>(ext_00547D00(a)));
         const int32_t ms = t % 1000;
         const int32_t totalSec = t / 1000;
         const int32_t secs = totalSec % 60;

@@ -6,8 +6,8 @@ extern "C" int mem_0094200C;
 
 // @name Vector::thisAdjustor_0x200_assignFrom_004AFF30
 // @summary This-adjustor thunk: adjusts `this` by +0x200 and tail-calls sub_004AFF30.
-extern "C" void __fastcall fn_004B01B0(void* self) {
-    ext_004AFF30(static_cast<char*>(self) + 0x200, static_cast<const void*>(nullptr));
+extern "C" void* __fastcall fn_004B01B0(void* self) {
+    return ext_004AFF30(static_cast<char*>(self) + 0x200, static_cast<const void*>(nullptr));
 }
 
 // [0x004B0840] sub_004B0840 (11 bytes)
@@ -30,8 +30,8 @@ extern "C" void __fastcall fn_004B0EC0(void* self, int edx_unused, float value) 
 // [0x004BBF50] sub_004BBF50 (8 bytes)
 // @name thisAdjustor_0x60_findValueAtIterator
 // @summary This-adjustor thunk: adjusts `this` by +0x60 and tail-calls sub_004BBC20.
-extern "C" void __fastcall fn_004BBF50(void* self) {
-    ext_004BBC20(static_cast<char*>(self) + 0x60, static_cast<DWORD>(0));
+extern "C" DWORD __fastcall fn_004BBF50(void* self) {
+    return ext_004BBC20(static_cast<char*>(self) + 0x60, static_cast<DWORD>(0));
 }
 
 // [0x004BF680] sub_004BF680 (20 bytes)
@@ -50,8 +50,8 @@ extern void* __fastcall fn_004BF680(void* self) {
 } // namespace lift_004BF680
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
-void ext_004B01B0(void* p0) { ::fn_004B01B0(p0); }
+void* ext_004B01B0(void* p0) { return ::fn_004B01B0(p0); }
 void ext_004B0840(void* p0) { ::fn_004B0840(p0); }
 void ext_004B0EC0(void* p0, int p1, float p2) { ::fn_004B0EC0(p0, p1, p2); }
-void ext_004BBF50(void* p0) { ::fn_004BBF50(p0); }
+DWORD ext_004BBF50(void* p0) { return ::fn_004BBF50(p0); }
 void* ext_004BF680(void* p0) { return lift_004BF680::fn_004BF680(p0); }

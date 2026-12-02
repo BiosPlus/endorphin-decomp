@@ -226,7 +226,7 @@ void fn_0053F410(void* self, void* arg0) {
         return;
     }
 
-    if ((ext_00661A00(animData), static_cast<int32_t>(0)) <= 1) {
+    if (static_cast<int32_t>(ext_00661A00(animData)) <= 1) {
         return;
     }
 

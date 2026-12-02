@@ -341,15 +341,15 @@ extern "C" void* __fastcall fn_006BAC00(void* self, int edx_unused, unsigned int
 // [0x006BADB0] sub_006BADB0 (8 bytes)
 // @name thisAdjustor_0x4
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_006E6340.
-extern "C" void __fastcall fn_006BADB0(void* self) {
-    ext_006E6340(static_cast<char*>(self) + 0x4);
+extern "C" int32_t __fastcall fn_006BADB0(void* self) {
+    return ext_006E6340(static_cast<char*>(self) + 0x4);
 }
 
 // [0x006BAF70] sub_006BAF70 (16 bytes)
 // @name thisAdjustor_0x4
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_006C9330.
-extern "C" void __fastcall fn_006BAF70(void* self) {
-    ext_006C9330(static_cast<char*>(self) + 0x4);
+extern "C" const char* __fastcall fn_006BAF70(void* self) {
+    return ext_006C9330(static_cast<char*>(self) + 0x4);
 }
 
 // [0x006BB0B0] sub_006BB0B0 (16 bytes)
@@ -374,9 +374,9 @@ extern "C" void* __fastcall fn_006BB520(void* self, int edx_unused, unsigned int
 // [0x006BC370] sub_006BC370 (16 bytes)
 // @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_006E7460.
-extern "C" void __fastcall fn_006BC370(void* self) {
+extern "C" int32_t __fastcall fn_006BC370(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
-    ext_006E7460(delegate_obj);
+    return ext_006E7460(delegate_obj);
 }
 
 // [0x006BC380] sub_006BC380 (16 bytes)
@@ -389,9 +389,9 @@ extern "C" int32_t __fastcall fn_006BC380(void* self) {
 // [0x006BC390] sub_006BC390 (16 bytes)
 // @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_006E9420.
-extern "C" void __fastcall fn_006BC390(void* self) {
+extern "C" int32_t __fastcall fn_006BC390(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
-    ext_006E9420(delegate_obj);
+    return ext_006E9420(delegate_obj);
 }
 
 // [0x006BC600] sub_006BC600 (16 bytes)
@@ -751,8 +751,8 @@ namespace lift_006BC960 {
 
 // @name thisAdjustor_0x78
 // @summary This-adjustor thunk: adjusts `this` by +0x78 and tail-calls sub_006E7460.
-extern void __fastcall fn_006BC960(void* self) {
-    ext_006E7460(static_cast<char*>(self) + 0x78);
+extern int32_t __fastcall fn_006BC960(void* self) {
+    return ext_006E7460(static_cast<char*>(self) + 0x78);
 }
 } // namespace lift_006BC960
 
@@ -879,13 +879,13 @@ void ext_006B95D0(void* p0) { ::fn_006B95D0(p0); }
 int32_t ext_006B99C0(void* p0) { return ::fn_006B99C0(p0); }
 void ext_006B9D70(void* p0) { (void)p0; ::fn_006B9D70(); }
 void* ext_006BAC00(void* p0, int p1, unsigned int p2) { return ::fn_006BAC00(p0, p1, p2); }
-void ext_006BADB0(void* p0) { ::fn_006BADB0(p0); }
-void ext_006BAF70(void* p0) { ::fn_006BAF70(p0); }
+int32_t ext_006BADB0(void* p0) { return ::fn_006BADB0(p0); }
+const char* ext_006BAF70(void* p0) { return ::fn_006BAF70(p0); }
 int32_t ext_006BB0B0(void* p0) { return ::fn_006BB0B0(p0); }
 void* ext_006BB520(void* p0, int p1, unsigned int p2) { return ::fn_006BB520(p0, p1, p2); }
-void ext_006BC370(void* p0) { ::fn_006BC370(p0); }
+int32_t ext_006BC370(void* p0) { return ::fn_006BC370(p0); }
 int32_t ext_006BC380(void* p0) { return ::fn_006BC380(p0); }
-void ext_006BC390(void* p0) { ::fn_006BC390(p0); }
+int32_t ext_006BC390(void* p0) { return ::fn_006BC390(p0); }
 int32_t ext_006BC600(void* p0) { return ::fn_006BC600(p0); }
 int32_t ext_006BC730(void* p0) { return ::fn_006BC730(p0); }
 int32_t ext_006BC7B0(void* p0) { return ::fn_006BC7B0(p0); }
@@ -906,7 +906,7 @@ uint32_t ext_006BB7D0(void* p0) { return lift_006BB7D0::fn_006BB7D0(p0); }
 void* ext_006BB7C0(void* p0) { return lift_006BB7C0::fn_006BB7C0(p0); }
 void ext_006B0C60(void* p0) { lift_006B0C60::fn_006B0C60(p0); }
 uint32_t ext_006B6990(void* p0, uint32_t p1, uint32_t p2) { return lift_006B6990::fn_006B6990(p0, p1, p2); }
-void ext_006BC960(void* p0) { lift_006BC960::fn_006BC960(p0); }
+int32_t ext_006BC960(void* p0) { return lift_006BC960::fn_006BC960(p0); }
 void ext_006B8170(void* p0) { lift_006B8170::fn_006B8170(p0); }
 uint32_t ext_006B67E0(void* p0, uint32_t p1, uint32_t p2) { return lift_006B67E0::fn_006B67E0(p0, p1, p2); }
 void ext_006B6090(void* p0) { lift_006B6090::fn_006B6090(p0); }

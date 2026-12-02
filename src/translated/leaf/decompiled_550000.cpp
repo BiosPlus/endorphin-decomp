@@ -139,7 +139,7 @@ namespace lift_00553760 {
 // @field Unknown +0x420 void* field_0x420
 void fn_00553760(void* self) {
     void* subobject = lift_field<void*>(self, 0x420);
-    int result = (ext_00661A00(subobject), static_cast<int>(0));
+    int result = static_cast<int>(ext_00661A00(subobject));
     result = result - 1;
     ext_00553080(static_cast<char*>(self) + 0x16C, static_cast<int32_t>(result));
 }
@@ -7809,7 +7809,7 @@ namespace lift_0055E050 {
 
 extern void* __thiscall fn_0055E050(void* self, const void* nameStr) {
     void* subobj = lift_field<void*>(self, 0x470);
-    void* rootObj = (ext_006BC370(subobj), static_cast<void*>(nullptr));
+    void* rootObj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(subobj)));
 
     const char* nameCStr = mem_00924FF0(nameStr);
     void* found = ext_006C2990(rootObj, nameCStr, 0, 0);
@@ -7841,7 +7841,7 @@ extern void (__thiscall* const mem_00924FF4)(void* str);
 
 extern void* __thiscall fn_0055DF80(void* self, const void* nameStr) {
     void* subobj = lift_field<void*>(self, 0x470);
-    void* rootObj = (ext_006BC370(subobj), static_cast<void*>(nullptr));
+    void* rootObj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(subobj)));
 
     const char* nameCStr = mem_00924FF0(nameStr);
     void* found = ext_006C2990(rootObj, nameCStr, 1, 0);
@@ -9735,7 +9735,7 @@ uint8_t fn_0055E750(void* self, void* arg0, void* arg1, void* arg2) {
 
     if (!ok) {
         (static_cast<void>(obj + 0x46C), ext_0055E180(reinterpret_cast<void**>(self)));
-        const char* adj = static_cast<const char*>((ext_006D5C40(esi), static_cast<void*>(nullptr)));
+        const char* adj = static_cast<const char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006D5C40(esi))));
 
         uint8_t msg[0x1C];
         reinterpret_cast<str_ctor_t>(mem_00924FE4)(msg, adj);
@@ -11218,7 +11218,7 @@ uint8_t fn_0055E560(void* self, void* arg0, void* arg1, void* arg2) {
 
     if (!ok) {
         (static_cast<void>(obj + 0x46C), ext_0055E180(reinterpret_cast<void**>(self)));
-        const char* adj = static_cast<const char*>((ext_006D5C40(esi), static_cast<void*>(nullptr)));
+        const char* adj = static_cast<const char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006D5C40(esi))));
 
         uint8_t msg[0x1C];
         reinterpret_cast<str_ctor_t>(static_cast<uintptr_t>(mem_00924FE4))(msg, adj);
@@ -11248,7 +11248,7 @@ uint8_t fn_0055E560(void* self, void* arg0, void* arg1, void* arg2) {
     }
 
     (static_cast<void>(obj + 0x46C), ext_0055E180(reinterpret_cast<void**>(self)));
-    if ((ext_006D5C30(esi), static_cast<uint32_t>(0)) == 9) {
+    if (static_cast<uint32_t>(ext_006D5C30(esi)) == 9) {
         uint8_t msgB[0x1C];
         reinterpret_cast<str_ctor_t>(static_cast<uintptr_t>(mem_00924FE4))(
             msgB, reinterpret_cast<const char*>(0x009587E0u));
@@ -11259,7 +11259,7 @@ uint8_t fn_0055E560(void* self, void* arg0, void* arg1, void* arg2) {
         return 0;
     }
 
-    const char* adj2 = static_cast<const char*>((ext_006D5C40(esi), static_cast<void*>(nullptr)));
+    const char* adj2 = static_cast<const char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006D5C40(esi))));
     uint8_t s3[0x1C];
     reinterpret_cast<str_ctor_t>(static_cast<uintptr_t>(mem_00924FE4))(s3, adj2);
 

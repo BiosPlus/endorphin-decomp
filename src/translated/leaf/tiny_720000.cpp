@@ -40,15 +40,15 @@ extern "C" void* __fastcall fn_00728D30(void* self) {
 // [0x00728D40] sub_00728D40 (16 bytes)
 // @name thisAdjustor_0xEF0_getField_0x0
 // @summary This-adjustor thunk: adjusts `this` by +0xEF0 and tail-calls sub_006E7460.
-extern "C" void __fastcall fn_00728D40(void* self) {
-    ext_006E7460(static_cast<char*>(self) + 0xEF0);
+extern "C" int32_t __fastcall fn_00728D40(void* self) {
+    return ext_006E7460(static_cast<char*>(self) + 0xEF0);
 }
 
 // [0x00728D50] sub_00728D50 (16 bytes)
 // @name thisAdjustor_0xEF0
 // @summary This-adjustor thunk: adjusts `this` by +0xEF0 and tail-calls sub_00755000.
-extern "C" void __fastcall fn_00728D50(void* self) {
-    ext_00755000(static_cast<char*>(self) + 0xEF0);
+extern "C" int32_t __fastcall fn_00728D50(void* self) {
+    return ext_00755000(static_cast<char*>(self) + 0xEF0);
 }
 
 // [0x0072B120] sub_0072B120 (16 bytes)
@@ -62,9 +62,9 @@ extern "C" void __fastcall fn_0072B120(void* self, int edx_unused, int32_t value
 // [0x0072B1D0] sub_0072B1D0 (16 bytes)
 // @name forwardMember_0x0
 // @summary Member forwarding thunk: loads subobject pointer at +0x0 and tail-calls sub_0072B180.
-extern "C" void __fastcall fn_0072B1D0(void* self) {
+extern "C" DWORD __fastcall fn_0072B1D0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x0);
-    ext_0072B180(delegate_obj);
+    return ext_0072B180(delegate_obj);
 }
 
 // [0x0072B2A0] sub_0072B2A0 (30 bytes)
@@ -396,10 +396,10 @@ extern void fn_0072B880(void) {
 void* ext_00722F60(void* p0, int p1, unsigned int p2) { return ::fn_00722F60(p0, p1, p2); }
 void ext_00723A30(void* p0) { (void)p0; ::fn_00723A30(); }
 void* ext_00728D30(void* p0) { return ::fn_00728D30(p0); }
-void ext_00728D40(void* p0) { ::fn_00728D40(p0); }
-void ext_00728D50(void* p0) { ::fn_00728D50(p0); }
+int32_t ext_00728D40(void* p0) { return ::fn_00728D40(p0); }
+int32_t ext_00728D50(void* p0) { return ::fn_00728D50(p0); }
 void ext_0072B120(void* p0, int p1, int32_t p2) { ::fn_0072B120(p0, p1, p2); }
-void ext_0072B1D0(void* p0) { ::fn_0072B1D0(p0); }
+DWORD ext_0072B1D0(void* p0) { return ::fn_0072B1D0(p0); }
 void* ext_0072B2A0(void* p0, int p1, unsigned int p2) { return ::fn_0072B2A0(p0, p1, p2); }
 void ext_0072B2C0(void* p0) { ::fn_0072B2C0(p0); }
 void* ext_0072B310(void* p0, int p1, unsigned int p2) { return ::fn_0072B310(p0, p1, p2); }

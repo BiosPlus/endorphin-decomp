@@ -31,23 +31,23 @@ extern "C" void __fastcall fn_005C3650(void* self) {
 // [0x005CE8B0] sub_005CE8B0 (8 bytes)
 // @name thisAdjustor_0x24_0x005B2110
 // @summary This-adjustor thunk: adjusts `this` by +0x24 and tail-calls 0x005B2110.
-extern "C" void __fastcall fn_005CE8B0(void* self) {
-    ext_005B2110(static_cast<char*>(self) + 0x24, static_cast<float*>(nullptr), static_cast<const float*>(nullptr));
+extern "C" float __fastcall fn_005CE8B0(void* self) {
+    return ext_005B2110(static_cast<char*>(self) + 0x24, static_cast<float*>(nullptr), static_cast<const float*>(nullptr));
 }
 
 // [0x005CE8C0] sub_005CE8C0 (8 bytes)
 // @name thisAdjustor_0x24_ForwardArgToSubobjectVfunc5
 // @summary This-adjustor thunk: adjusts `this` by +0x24 and tail-calls sub_005B2130.
-extern "C" void __fastcall fn_005CE8C0(void* self) {
-    ext_005B2130(static_cast<char*>(self) + 0x24, static_cast<DWORD>(0));
+extern "C" DWORD __fastcall fn_005CE8C0(void* self) {
+    return ext_005B2130(static_cast<char*>(self) + 0x24, static_cast<DWORD>(0));
 }
 
 // [0x005CE930] sub_005CE930 (11 bytes)
 // @name forwardMember_0xAC
 // @summary Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647F70.
-extern "C" void __fastcall fn_005CE930(void* self) {
+extern "C" float __fastcall fn_005CE930(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xAC);
-    ext_00647F70(delegate_obj);
+    return ext_00647F70(delegate_obj);
 }
 
 // [0x005CE960] sub_005CE960 (11 bytes)
@@ -440,9 +440,9 @@ float fn_005C2FF0(void* self) {
 // === Linkable C++20 entrypoints (Milestone 2) ===
 void ext_005C3640(void* p0) { ::fn_005C3640(p0); }
 void ext_005C3650(void* p0) { ::fn_005C3650(p0); }
-void ext_005CE8B0(void* p0) { ::fn_005CE8B0(p0); }
-void ext_005CE8C0(void* p0) { ::fn_005CE8C0(p0); }
-void ext_005CE930(void* p0) { ::fn_005CE930(p0); }
+float ext_005CE8B0(void* p0) { return ::fn_005CE8B0(p0); }
+DWORD ext_005CE8C0(void* p0) { return ::fn_005CE8C0(p0); }
+float ext_005CE930(void* p0) { return ::fn_005CE930(p0); }
 void ext_005CE960(void* p0) { ::fn_005CE960(p0); }
 void ext_005CE970(void* p0) { ::fn_005CE970(p0); }
 void ext_005CE980(void* p0) { ::fn_005CE980(p0); }

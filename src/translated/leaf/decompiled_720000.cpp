@@ -4957,12 +4957,12 @@ static uint8_t __stdcall helper_0072D010(void* out_str, void* /*unused*/) {
     void** arr = *reinterpret_cast<void***>(sub + 0x10);
     for (int32_t i = 0; i < count; ++i) {
         uint8_t s1[0x44];
-        const char* name_i = reinterpret_cast<const char*>((ext_006BADB0(arr[i]), static_cast<void*>(nullptr)));
+        const char* name_i = reinterpret_cast<const char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(arr[i]))));
         ext_006B9D80(s1, name_i);
         int32_t j = 0;
         for (; j < i; ++j) {
             uint8_t s2[0x44];
-            const char* name_j = reinterpret_cast<const char*>((ext_006BADB0(arr[j]), static_cast<void*>(nullptr)));
+            const char* name_j = reinterpret_cast<const char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(arr[j]))));
             ext_006B9D80(s2, name_j);
             uint8_t eq = ext_006BA780(s1, s2);
             ext_006B9D70(s2);
@@ -5202,7 +5202,7 @@ extern uint8_t __thiscall fn_0072F760(void* self, void* arg) {
 
     // Snapshot of vtable slot 2 bytes and a count, both used by the trailing loop.
     void* slot2 = ext_006BB7C0(arg);
-    uint32_t count = (ext_0072B1D0(arg), static_cast<uint32_t>(0));
+    uint32_t count = static_cast<uint32_t>(ext_0072B1D0(arg));
 
     // Sub-object at self+0xAC; the writer is at subobject+4.
     auto writer = [&]() -> void* {
@@ -8331,7 +8331,7 @@ extern bool __thiscall fn_0072D710(void* self, const char* filePath) {
     void* sub = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
     uint8_t ok = ext_00723060(sub, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(buf_17c))), static_cast<uint8_t>(0), static_cast<uint8_t>(0), buf_08);
     if (!ok) {
-        uint32_t status = (ext_00728D40(sub), static_cast<uint32_t>(0));
+        uint32_t status = static_cast<uint32_t>(ext_00728D40(sub));
         uint32_t index = 7;
         switch (status) {
             case 0: index = 0; break;
@@ -8341,7 +8341,7 @@ extern bool __thiscall fn_0072D710(void* self, const char* filePath) {
             case 4: index = 4; break;
             default: index = 7; break;
         }
-        uint32_t errStr = (ext_00728D50(sub), static_cast<uint32_t>(0));
+        uint32_t errStr = static_cast<uint32_t>(ext_00728D50(sub));
         ext_006E7410(static_cast<uint8_t*>(self) + 8, index, errStr);
 
         ext_006B9D70(buf_d8);
@@ -10183,12 +10183,12 @@ uint8_t fn_0072DEF0(void* self, void* arg0, void* arg1, void* arg2) {
             ok = static_cast<uint8_t>(ext_00730670(self));
         }
 
-        if ((ext_006BC370(arg0), static_cast<void*>(nullptr)) != nullptr) {
+        if (reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0))) != nullptr) {
             void* ac = lift_field<void*>(self, 0xAC);
             if (ext_0079C410(ac, reinterpret_cast<const char*>(reinterpret_cast<const void*>(0x00AAD1FC))) != 0) {
                 ext_0079C3F0(lift_field<void*>(self, 0xAC), static_cast<int32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(0x00AAD1FC))));
             }
-            void* sub = (ext_006BC370(arg0), static_cast<void*>(nullptr));
+            void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0)));
             void* obj = vcall<void*>(sub, 0x0C);
             void* val = vcall<void*>(obj, 0x00, 0, 0);
             ext_0079C220(lift_field<void*>(self, 0xAC), reinterpret_cast<const char*>(reinterpret_cast<const void*>(0x00AAD1FC)), val);
@@ -10196,7 +10196,7 @@ uint8_t fn_0072DEF0(void* self, void* arg0, void* arg1, void* arg2) {
     }
 
     if (ok) {
-        ok = ext_00731870(self, static_cast<int>(reinterpret_cast<uintptr_t>((ext_006BC370(arg0), static_cast<void*>(nullptr)))), static_cast<void*>(nullptr));
+        ok = ext_00731870(self, static_cast<int>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0))))), static_cast<void*>(nullptr));
         if (!ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
             DynArray_0072DEF0 arr2{};
             ext_006D2130(&arr2, 0x10, 4);

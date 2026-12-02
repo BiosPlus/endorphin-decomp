@@ -2500,7 +2500,7 @@ void* __thiscall fn_006E8E50(void* self) {
         const auto* entry = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(entries[i]));
         void* entryObj = reinterpret_cast<void*>(static_cast<uintptr_t>(*entry));
 
-        const char* other = (ext_006BADB0(entryObj), static_cast<const char*>(nullptr));
+        const char* other = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(entryObj)));
         if (ext_006BA660(static_cast<const void*>(&strTmp), other) == 0) {
             match = entryObj;
             found = true;
@@ -2543,7 +2543,7 @@ void* __thiscall fn_006E9030(void* self) {
         const auto* entry = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(entries[i]));
         void* entryObj = reinterpret_cast<void*>(static_cast<uintptr_t>(*entry));
 
-        const char* other = (ext_006BADB0(entryObj), static_cast<const char*>(nullptr));
+        const char* other = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(entryObj)));
         if (ext_006BA660(static_cast<const void*>(&strTmp), other) == 0) {
             match = entryObj;
             found = true;
@@ -2585,7 +2585,7 @@ void* __thiscall fn_006E9210(void* self) {
         const auto* entry = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(entries[i]));
         void* entryObj = reinterpret_cast<void*>(static_cast<uintptr_t>(*entry));
 
-        const char* other = (ext_006BADB0(entryObj), static_cast<const char*>(nullptr));
+        const char* other = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(entryObj)));
         if (ext_006BA660(static_cast<const void*>(&strTmp), other) == 0) {
             match = entryObj;
             found = true;
@@ -3369,7 +3369,7 @@ extern uint8_t __thiscall fn_006E92B0(void* self, uint32_t arg0) {
 
         const char* name_arg = (ext_006BADB0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg0))), static_cast<const char*>(nullptr));
         void* entry_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(entry[0]));
-        const char* name_entry = (ext_006BADB0(entry_obj), static_cast<const char*>(nullptr));
+        const char* name_entry = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(entry_obj)));
         if (std::strcmp(name_entry, name_arg) == 0) {
             ext_006E7440(self_bytes + 0x94, static_cast<DWORD>(0xA));
             return 0;

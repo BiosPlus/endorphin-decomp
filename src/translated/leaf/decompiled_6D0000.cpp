@@ -3805,7 +3805,7 @@ extern void* __thiscall fn_006D5640(void* self, const char* name) {
     while (i < lift_field<int32_t>(self, 0xc4)) {
         void** entries = lift_field<void**>(self, 0xd4);
         void* entry = entries[i];
-        const char* entryName = (ext_006BADB0(entry), static_cast<const char*>(nullptr));
+        const char* entryName = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(entry)));
         if (std::strcmp(entryName, name) == 0) {
             return entry;
         }
@@ -4275,7 +4275,7 @@ extern void* __fastcall fn_006D5210(void* self, void* /*edx*/, int32_t nameArg, 
     for (int32_t i = 0; i < *(int32_t*)(s + 0x1C); ++i) {
         void* item = (*(void***)(s + 0x2C))[i];
         const char* a = (const char*)(uintptr_t)ext_006E7460(local);
-        const char* b = (const char*)(ext_006BADB0(item), static_cast<void*>(nullptr));
+        const char* b = (const char*)reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(item)));
         if (std::strcmp(b, a) == 0) {
             if (count == nth) {
                 ext_006B9D70(local);
@@ -4379,7 +4379,7 @@ extern void* __fastcall fn_006D5300(void* self, void* /*edx*/, int32_t nameArg, 
     for (int32_t i = 0; i < *(int32_t*)(s + 0x64); ++i) {
         void* item = (*(void***)(s + 0x74))[i];
         const char* a = (const char*)(uintptr_t)ext_006E7460(local);
-        const char* b = (const char*)(ext_006BADB0(item), static_cast<void*>(nullptr));
+        const char* b = (const char*)reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(item)));
         if (std::strcmp(b, a) == 0) {
             if (count == nth) {
                 ext_006B9D70(local);
@@ -4412,7 +4412,7 @@ extern void* __fastcall fn_006D53F0(void* self, void* /*edx*/, int32_t nameArg, 
     for (int32_t i = 0; i < *(int32_t*)(s + 0x94); ++i) {
         void* item = (*(void***)(s + 0xA4))[i];
         const char* a = (const char*)(uintptr_t)ext_006E7460(local);
-        const char* b = (const char*)(ext_006BADB0(item), static_cast<void*>(nullptr));
+        const char* b = (const char*)reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(item)));
         if (std::strcmp(b, a) == 0) {
             if (count == nth) {
                 ext_006B9D70(local);
@@ -4445,7 +4445,7 @@ extern void* __fastcall fn_006D54F0(void* self, void* /*edx*/, int32_t nameArg, 
     for (int32_t i = 0; i < *(int32_t*)(s + 0xAC); ++i) {
         void* item = (*(void***)(s + 0xBC))[i];
         const char* a = (const char*)(uintptr_t)ext_006E7460(local);
-        const char* b = (const char*)(ext_006BADB0(item), static_cast<void*>(nullptr));
+        const char* b = (const char*)reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(item)));
         if (std::strcmp(b, a) == 0) {
             if (count == nth) {
                 ext_006B9D70(local);
@@ -6230,7 +6230,7 @@ extern void* __thiscall fn_006D5750(void* self, const char* name) {
         void** items = lift_field<void**>(self, 0x134);
         for (int32_t i = 0; i < count; ++i) {
             item = items[i];
-            const char* itemName = (ext_006BADB0(item), static_cast<const char*>(nullptr));
+            const char* itemName = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(item)));
             if (std::strcmp(itemName, name) == 0) {
                 return item;
             }
@@ -7654,7 +7654,7 @@ extern uint8_t __thiscall fn_006D4930(void* self, void* item, uint8_t notify) {
 
     void* notifyArg = nullptr;
     if (notify != 0) {
-        notifyArg = (ext_006BC370(item), static_cast<void*>(nullptr));
+        notifyArg = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(item)));
     }
 
     ext_006D2200(arrayPtr, reinterpret_cast<void*>(static_cast<uintptr_t>(foundIndex)), static_cast<int32_t>(0));
@@ -7951,7 +7951,7 @@ uint8_t fn_006D72B0(void* self) {
 
     // Classify the FC subobject state; the thunk result selects the state kind.
     sub = lift_field<void*>(lift_field<void*>(self, 0xFC), 0x04);
-    int32_t r = (ext_00755000(sub), static_cast<int32_t>(0));
+    int32_t r = ext_00755000(sub);
     uint32_t kind;
     if (r == 0) {
         kind = 0;
@@ -7960,7 +7960,7 @@ uint8_t fn_006D72B0(void* self) {
     } else {
         kind = 7;
     }
-    uint32_t value = static_cast<uint32_t>((ext_00755010(sub), static_cast<int32_t>(0)));
+    uint32_t value = static_cast<uint32_t>(ext_00755010(sub));
 
     ext_006E7410(static_cast<char*>(self) + 0x04, kind, value);
     ext_006D7380(self);
@@ -8196,7 +8196,7 @@ uint8_t fn_006D6350(void* self) {
 
     // Slot 1 rejected the value: sync from the getter at offset +0x8 of the held object and dispatch.
     void* o = lift_field<void*>(fc, 4);
-    const int32_t r = (ext_00755000(o), static_cast<int32_t>(0));
+    const int32_t r = ext_00755000(o);
     uint32_t index = 7;
     switch (r) {
     case 0:
@@ -8216,7 +8216,7 @@ uint8_t fn_006D6350(void* self) {
         index = 7;
         break;
     }
-    const int32_t rr = (ext_00755010(o), static_cast<int32_t>(0));
+    const int32_t rr = ext_00755010(o);
     ext_006E7410(base + 0x04, index, static_cast<uint32_t>(rr));
     ext_006D66A0(self);
     return 0;
@@ -8382,7 +8382,7 @@ uint8_t __thiscall fn_006D5FD0(void* self, void* arg1, void* arg2) {
 
     if (bl == 0) {
         void* x = ld_ptr(ld_ptr(self, 0xFC), 4);
-        int32_t r = (ext_00755000(x), static_cast<int32_t>(0));
+        int32_t r = ext_00755000(x);
         if (r == 5) {
             ext_006E7410(s + 4, 9, 0xAA90A4);
         } else {

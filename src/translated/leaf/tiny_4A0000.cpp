@@ -46,8 +46,8 @@ extern "C" void __fastcall fn_004A96A0(void* self) {
 // @name SearchableMap<NM::thisAdjustor_0x10_Vector4
 // @class SearchableMap<NM
 // @summary This-adjustor thunk: adjusts `this` by +0x10 and tail-calls SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>>::vfunc_0.
-extern "C" void __fastcall fn_004AD960(void* self) {
-    ext_00668D80(static_cast<char*>(self) + 0x10, static_cast<const void*>(nullptr));
+extern "C" void* __fastcall fn_004AD960(void* self) {
+    return ext_00668D80(static_cast<char*>(self) + 0x10, static_cast<const void*>(nullptr));
 }
 
 // [0x004AEC70] sub_004AEC70 (8 bytes)
@@ -206,7 +206,7 @@ void ext_004AA580(void* p0) { ::fn_004AA580(p0); }
 int32_t ext_004A2490() { return ::fn_004A2490(); }
 void ext_004A5850(void* p0) { ::fn_004A5850(p0); }
 void ext_004A96A0(void* p0) { ::fn_004A96A0(p0); }
-void ext_004AD960(void* p0) { ::fn_004AD960(p0); }
+void* ext_004AD960(void* p0) { return ::fn_004AD960(p0); }
 void ext_004AEC70(void* p0) { ::fn_004AEC70(p0); }
 void ext_004AEC80(void* p0) { ::fn_004AEC80(p0); }
 void ext_004AF860(void* p0) { ::fn_004AF860(p0); }

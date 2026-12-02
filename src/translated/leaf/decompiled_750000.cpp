@@ -574,7 +574,7 @@ bool fn_00755D70(void* self, void* argA, int32_t argB) {
     for (int32_t i = 0; i < count; ++i) {
         uint8_t* container = lift_field<uint8_t*>(argA, 4);
         void** items = lift_field<void**>(container, 0x14);
-        const char* name = (ext_006BADB0(items[i]), static_cast<const char*>(nullptr));
+        const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(items[i])));
 
         alignas(8) uint8_t label[0x4c] = {};
         alignas(8) uint8_t tail[0x4c] = {};
@@ -647,7 +647,7 @@ bool fn_00755D70(void* self, void* argA, int32_t argB) {
     ext_007275F0(subq(self), mem_00AACD0C);
     ext_00727C80(subq(self), 0x65);
     ext_007283B0(subq(self));
-    int32_t r6 = (ext_006BC960(argA), static_cast<int32_t>(0));
+    int32_t r6 = ext_006BC960(argA);
     ext_007275F0(subq(self), mem_00AAD2C8);
     ext_007279A0(subq(self), reinterpret_cast<const char*>(static_cast<uintptr_t>(r6)));
     ext_007283B0(subq(self));
@@ -953,11 +953,11 @@ extern uint32_t mem_00B6042C;
 extern double mem_00B60420;
 
 extern void* __stdcall fn_00755030(void* node) {
-    if (ext_006C2860((ext_006BC370(node), static_cast<void*>(nullptr)), 0) != 1) {
+    if (ext_006C2860(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(node))), 0) != 1) {
         return nullptr;
     }
 
-    void* cur = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C28D0((ext_006BC370(node), static_cast<void*>(nullptr)), static_cast<int32_t>(0))));
+    void* cur = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C28D0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(node))), static_cast<int32_t>(0))));
     while (!ext_006C59F0(cur, 0)) {
         if (ext_006C2860(cur, 0) != 1) {
             return nullptr;
@@ -970,7 +970,7 @@ extern void* __stdcall fn_00755030(void* node) {
 extern uint8_t __thiscall fn_007550A0(void* self, void* node, void* outStr) {
     uint8_t ok = 1;
     uint8_t tmpStr[0x40]{};
-    ext_006B9D80(tmpStr, (ext_006BADB0(node), static_cast<const char*>(nullptr)));
+    ext_006B9D80(tmpStr, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(node))));
 
     if (ext_006BA320(tmpStr, reinterpret_cast<const char*>(0x00AAE890), 0) != -1) {
         ext_006BA220(outStr, reinterpret_cast<const char*>(0x00AAD1BC));
@@ -1289,7 +1289,7 @@ bool fn_0075B350(void* self, void* arg) {
 
     ext_007275F0(target, reinterpret_cast<const char*>(reinterpret_cast<const void*>(&mem_00AAD264)));
 
-    int32_t val = (ext_006BADB0(arg), static_cast<int32_t>(0));
+    int32_t val = ext_006BADB0(arg);
 
     target = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
     ext_007279A0(target, reinterpret_cast<const char*>(static_cast<uintptr_t>(val)));
@@ -1327,7 +1327,7 @@ uint8_t fn_0075D2E0(void* self, void* node) {
     if (ext_006C2860(node, 0) > 0) {
         do {
             void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C28D0(node, static_cast<int32_t>(static_cast<uint32_t>(i)))));
-            void* text = (ext_006BADB0(child), static_cast<void*>(nullptr));
+            void* text = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(child)));
             ext_007279A0(static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4, reinterpret_cast<const char*>(text));
             ++i;
         } while (i < ext_006C2860(node, 0));
@@ -1422,7 +1422,7 @@ void fn_00759C60(void* self, void* arg) {
 
         ext_007275F0(subp(), mem_00AAD3FC);
         // ext_006BADB0 leaves its result in eax; that value is the string argument below.
-        void* eax = (ext_006BADB0(obj), static_cast<void*>(nullptr));
+        void* eax = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(obj)));
 
         alignas(8) uint8_t temp1[0x4c];
         ext_006B9D80(temp1, static_cast<const char*>(eax));
@@ -1508,7 +1508,7 @@ void __thiscall sub_007596B0(void* self, void* container, int32_t index, int32_t
 
     if (ext_006F8EE0(container, index, &rec)) {
         if (rec != nullptr && ext_007025B0(rec) == expected) {
-            uint32_t value = (ext_006BADB0(rec), static_cast<uint32_t>(0));
+            uint32_t value = static_cast<uint32_t>(ext_006BADB0(rec));
             emitStringRecord(self, value, reinterpret_cast<const char*>(0x00AAD728));
         }
         if (!static_cast<uint8_t>(ext_006B9950(probe))) {
@@ -1569,7 +1569,7 @@ void __thiscall fn_00759960(void* self, void* a1, int32_t row, int32_t expected)
     uint8_t temp1[0x48];
     ext_006B9D80(temp1, s1);
     ext_00724BF0(subobj(), addrOf(mem_00AAD720), temp1);
-    const char* s2 = (ext_006BADB0(temp1), static_cast<const char*>(nullptr));
+    const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(temp1)));
 
     // Second temporary string built from the thunk's return value.
     uint8_t temp2[0x48];
@@ -1665,7 +1665,7 @@ int32_t fn_00759A30(void* self, void* arg) {
         ext_007275F0(subp(), mem_00AAD3FC);
 
         void* obj1 = ext_006BC610(arg, i);
-        void* str = (ext_006BADB0(obj1), static_cast<void*>(nullptr));
+        void* str = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(obj1)));
 
         alignas(8) uint8_t temp1[0x4C];
         ext_006B9D80(temp1, static_cast<const char*>(str));
@@ -1881,7 +1881,7 @@ extern void __thiscall fn_007597A0(void* self, void* arg0, int32_t arg1, int32_t
     ext_006B9D80(temp1, reinterpret_cast<const char*>(static_cast<uintptr_t>(entry)));
     ext_00724BF0(get_serializer(), 0x00AAD720, temp1);
 
-    const char* str = (ext_006BADB0(record_obj), static_cast<const char*>(nullptr));
+    const char* str = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(record_obj)));
     uint8_t temp2[0x4C];
     ext_006B9D80(temp2, str);
     ext_00724BF0(get_serializer(), 0x00AAD728, temp2);
@@ -1933,7 +1933,7 @@ void fn_00759EC0(void* self, void* arg) {
     for (int32_t i = 0; i < count; ++i) {
         ext_007275F0(lift_field<uint8_t*>(self, 0xAC) + 4, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAD21Cu)));
         void* item = ext_006BC440(arg, i);
-        uint32_t strVal = (ext_006BADB0(item), static_cast<uint32_t>(0));
+        uint32_t strVal = static_cast<uint32_t>(ext_006BADB0(item));
         ext_007279A0(lift_field<uint8_t*>(self, 0xAC) + 4, reinterpret_cast<const char*>(static_cast<uintptr_t>(strVal)));
         ext_00728410(lift_field<uint8_t*>(self, 0xAC) + 4);
 
@@ -1987,7 +1987,7 @@ static void write_angle_vec(void* writer, const void* tag, const double* vec) {
 extern uint8_t __thiscall fn_0075C4F0(void* self, void* arg1) {
     if (reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C2BB0(arg1))) != nullptr) {
         void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C2BB0(arg1)));
-        void* str = (ext_006BADB0(entry), static_cast<void*>(nullptr));
+        void* str = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(entry)));
         void* writer = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
         ext_007275F0(writer, reinterpret_cast<const char*>(reinterpret_cast<const void*>(0x00AADAF0)));
         ext_007279A0(writer, reinterpret_cast<const char*>(str));
@@ -2025,7 +2025,7 @@ extern uint8_t __thiscall fn_0075C4F0(void* self, void* arg1) {
 
     if (reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C2D30(arg1))) != nullptr) {
         void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C2D30(arg1)));
-        void* str = (ext_006BADB0(entry), static_cast<void*>(nullptr));
+        void* str = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(entry)));
         void* writer = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
         ext_007275F0(writer, reinterpret_cast<const char*>(reinterpret_cast<const void*>(0x00AADAB8)));
         ext_007279A0(writer, reinterpret_cast<const char*>(str));
@@ -4766,7 +4766,7 @@ uint8_t __thiscall fn_00755630(void* self, const char* filePath) {
 
     if (!ok) {
         void* errWriterSub = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
-        int32_t errCode = (ext_00728D40(errWriterSub), static_cast<int32_t>(0));
+        int32_t errCode = ext_00728D40(errWriterSub);
         uint32_t errIndex = 0;
         if (errCode != 0) {
             errIndex = (errCode == 4) ? 2 : 5;
@@ -4853,7 +4853,7 @@ extern void __thiscall fn_00758890(void* self, void* obj, int32_t index, int32_t
         if ((entryPtr != nullptr && ext_007025B0(entryPtr) == expectedId) ||
             static_cast<uint8_t>(ext_006B9950(slot + 0x04)) == 0) {
             if (entryPtr != nullptr) {
-                writeStreamInt(self, mem_00AAD728, (ext_006BADB0(entryPtr), static_cast<int32_t>(0)));
+                writeStreamInt(self, mem_00AAD728, ext_006BADB0(entryPtr));
             }
             if (static_cast<uint8_t>(ext_006B9950(slot + 0x04)) == 0) {
                 writeStreamInt(self, mem_00AAD720, ext_006E7460(slot + 0x04));
@@ -5994,7 +5994,7 @@ extern void __thiscall fn_00757F30(void* self, void* arg1, int32_t arg2) {
     writeStreamInt(self, 0xAAD690, 0);
     writeStreamInt(self, 0xAAD684, 0);
 
-    const char* name = (ext_006BADB0(obj), static_cast<const char*>(nullptr));
+    const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(obj)));
     void* stream = getStream(self);
     ext_007275F0(stream, reinterpret_cast<const char*>(0xAAD564));
     ext_007279A0(stream, name);
@@ -6162,7 +6162,7 @@ uint8_t __thiscall fn_0075A890(void* self, void* sceneObj, uint8_t includeConten
     for (int32_t i = 0; i < count1; ++i) {
         void** list1 = lift_field<void**>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(sceneObj))), 0x44);
         void* elem = *reinterpret_cast<void**>(list1[i]);
-        const char* rawPath = reinterpret_cast<const char*>(static_cast<uintptr_t>((ext_00702200(elem), static_cast<int32_t>(0))));
+        const char* rawPath = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00702200(elem)));
         ext_006FF230(&str3, rawPath);
         const char* normPath = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(&str3)));
         ext_006FE4B0(&str1, normPath, 0);
@@ -6515,7 +6515,7 @@ extern bool __thiscall fn_00757010(void* self, void* arg) {
         for (int32_t i = 0; i < arr.count; ++i) {
             void** itemPtr = static_cast<void**>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006D59B0(&arr, static_cast<uint32_t>(i)))));
             void* item = *itemPtr;
-            const char* name = (ext_006BADB0(item), static_cast<const char*>(nullptr));
+            const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(item)));
 
             TempStr00757010 tmp = {};
             ext_006B9D80(&tmp, name);
@@ -6681,7 +6681,7 @@ extern uint8_t __thiscall fn_0075D360(void* self, void* obj, void* arg2, const v
 
     uint8_t* stream = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
     ext_007275F0(stream, reinterpret_cast<const char*>(name));
-    void* strVal = (ext_006BADB0(obj), static_cast<void*>(nullptr));
+    void* strVal = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(obj)));
     ext_007279A0(stream, reinterpret_cast<const char*>(strVal));
     ext_00728410(stream);
 
@@ -6926,7 +6926,7 @@ uint8_t __thiscall fn_00750570(void* self, void* arg0) {
             Vfn8 fn8 = *reinterpret_cast<Vfn8*>(static_cast<uint8_t*>(vtbl) + 0x08);
             fn8(sub104, tempObj);
 
-            void* strArg = (ext_006E6340(tempObj), static_cast<void*>(nullptr));
+            void* strArg = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006E6340(tempObj)));
             void* parent4 = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
             void* node = ext_006D3560(parent4, strArg);
 
@@ -6995,7 +6995,7 @@ uint8_t __thiscall fn_00756420(void* self, void* arg0) {
     ext_007275F0(stream(), reinterpret_cast<const char*>(0x00AAD2D0));
     ext_00728410(stream());
 
-    int32_t countVal = (ext_006BC960(arg0), static_cast<int32_t>(0));
+    int32_t countVal = ext_006BC960(arg0);
     ext_007275F0(stream(), reinterpret_cast<const char*>(0x00AAD2C8));
     ext_007279A0(stream(), reinterpret_cast<const char*>(static_cast<uintptr_t>(countVal)));
     ext_007283B0(stream());
@@ -7038,7 +7038,7 @@ uint8_t __thiscall fn_00756420(void* self, void* arg0) {
         reinterpret_cast<CbFn>(cbVtbl[2])(progressCb, 0, ext_006E7460(msgStr), 0, 0);
 
         lift_field<int32_t>(self, 0xBC) = 0;
-        int32_t totalWork = ext_006C2860((ext_006BC370(arg0), static_cast<void*>(nullptr)), 1);
+        int32_t totalWork = ext_006C2860(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0))), 1);
         totalWork += ext_006C9FD0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(arg0))));
         totalWork += ext_006D55F0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(arg0))));
         lift_field<int32_t>(self, 0xC0) = totalWork;
@@ -7068,7 +7068,7 @@ uint8_t __thiscall fn_00756420(void* self, void* arg0) {
                 using GetRangeFn = void(__thiscall*)(void*, int64_t*, int64_t*);
                 reinterpret_cast<GetRangeFn>(vtbl_of(objA)[0x30 / 4])(objA, &curMin, &curMax);
 
-                void* objB = (ext_006BC370(arg0), static_cast<void*>(nullptr));
+                void* objB = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0)));
                 reinterpret_cast<GetRangeFn>(vtbl_of(objB)[0x30 / 4])(objB, &minTime, &maxTime);
 
                 if (curMin < minTime) {
@@ -7129,7 +7129,7 @@ uint8_t __thiscall fn_00756420(void* self, void* arg0) {
         ext_007287E0(stream(), const_cast<void*>(static_cast<const void*>(reinterpret_cast<const char*>(0x00B5D2C0))), static_cast<const char*>(nullptr));
 
         ext_0075D360(self, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC380(arg0))), reinterpret_cast<void*>(ext_006E7460(takeEntry)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00AAD264)), 0);
-        ext_00756EE0(self, (ext_006BC370(arg0), static_cast<void*>(nullptr)), reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006E7460(takeEntry))));
+        ext_00756EE0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0))), reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006E7460(takeEntry))));
 
         ext_007287E0(stream(), const_cast<void*>(static_cast<const void*>(reinterpret_cast<const char*>(0x00AAE8B8))), static_cast<const char*>(nullptr));
         ext_007287E0(stream(), const_cast<void*>(static_cast<const void*>(reinterpret_cast<const char*>(0x00AAE8FC))), static_cast<const char*>(nullptr));
@@ -7215,7 +7215,7 @@ static bool attachOrRemoveNode(void* self, void* arg0, const char* tag, void* (*
     void** vt = *reinterpret_cast<void***>(subObj);
     reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[2])(subObj, temp);
 
-    void* key = (ext_006E6340(temp), static_cast<void*>(nullptr));
+    void* key = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006E6340(temp)));
     void* mgr = lift_field<void*>(self, 0x04);
     void* node = ext_006D3560(mgr, key);
     if (!node) {
@@ -7377,7 +7377,7 @@ extern uint8_t __thiscall fn_007558D0(void* self, void* arg1, void* arg2, void* 
     }
 
     vcall_slot<void>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0079D7A0())), 0x60, progress_steps);
-    ext_007639F0(self, (ext_006BC370(arg1), static_cast<void*>(nullptr)));
+    ext_007639F0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg1))));
 
     if (ok != 0) {
         bool err = false;
@@ -7399,8 +7399,8 @@ extern uint8_t __thiscall fn_007558D0(void* self, void* arg1, void* arg2, void* 
             void* progress = lift_field<void*>(self, 0xB0);
             vcall_slot<void>(progress, 0x8, 0, reinterpret_cast<void*>(0x00AAE894), 0, 0);
             lift_field<uint32_t>(self, 0xBC) = 0;
-            lift_field<int32_t>(self, 0xC0) = ext_006C2860((ext_006BC370(arg1), static_cast<void*>(nullptr)), 1);
-            ext_00756F80(self, (ext_006BC370(arg1), static_cast<void*>(nullptr)));
+            lift_field<int32_t>(self, 0xC0) = ext_006C2860(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg1))), 1);
+            ext_00756F80(self, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg1))));
             vcall_slot<void>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0079D7A0())), 0x64, 0, 0);
             if (has_writer_error(self)) {
                 err = true;
@@ -7475,7 +7475,7 @@ extern uint8_t __thiscall fn_007558D0(void* self, void* arg1, void* arg2, void* 
     }
 
     lift_field<void*>(self, 0xB4) = nullptr;
-    ext_00763A70(self, (ext_006BC370(arg1), static_cast<void*>(nullptr)));
+    ext_00763A70(self, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg1))));
     vcall_slot<void>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0079D7A0())), 0x68);
     vcall_slot<void>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0079D7A0())), 0x4C);
     ext_0072CD20(local_options);

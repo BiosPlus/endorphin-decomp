@@ -2823,7 +2823,7 @@ extern uint8_t __thiscall fn_007ABD40(void* self, void* arg1) {
     for (int32_t i = 0; i < count; ++i) {
         void** items = *reinterpret_cast<void***>(self_bytes + 0x14);
         void* elem = items[i];
-        const char* key = (ext_006E6340(arg1), static_cast<const char*>(nullptr));
+        const char* key = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E6340(arg1)));
         if (ext_006BA7C0(static_cast<const char* const*>(elem), key) != 0) {
             // Found: bump the matched item's counter and re-register it.
             uint8_t local_obj[0x40] = {};
@@ -2846,7 +2846,7 @@ extern uint8_t __thiscall fn_007ABD40(void* self, void* arg1) {
     // Not found: allocate and initialize a new item, then append it.
     void* item = ext_006A5C62(0x50);
     if (item != nullptr) {
-        const char* s = (ext_006E6340(arg1), static_cast<const char*>(nullptr));
+        const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E6340(arg1)));
         ext_006B9D80(item, s);
         *reinterpret_cast<int32_t*>(static_cast<uint8_t*>(item) + 0x4C) = 0;
     }

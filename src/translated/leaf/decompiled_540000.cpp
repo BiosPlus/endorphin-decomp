@@ -4235,7 +4235,7 @@ void fn_005405C0(void* self) {
     ext_0068BC50(obj);
 
     for (uint32_t i = 0; i < 0x40000; ++i) {
-        const uint8_t key = static_cast<uint8_t>((ext_0068BBF0(obj), static_cast<uint32_t>(0)));
+        const uint8_t key = static_cast<uint8_t>(ext_0068BBF0(obj));
         mem_00A450F0[i] ^= key;
     }
 
@@ -4255,7 +4255,7 @@ void fn_005405C0(void* self) {
     ext_0068BC50(obj);
 
     for (uint32_t i = 0; i < 0x40000; ++i) {
-        const uint8_t key = static_cast<uint8_t>((ext_0068BBF0(obj), static_cast<uint32_t>(0)));
+        const uint8_t key = static_cast<uint8_t>(ext_0068BBF0(obj));
         mem_00A450F0[i] ^= key;
     }
 

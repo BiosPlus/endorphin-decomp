@@ -226,7 +226,7 @@ void ext_00648490(void* p0) { (void)p0; }
 void ext_006484A0(void* p0) { (void)p0; }
 void ext_006484B0(void* p0) { (void)p0; }
 void ext_006484C0(void* p0) { (void)p0; }
-void ext_006484E0(void* p0) { (void)p0; }
+void* ext_006484E0(void* p0) { (void)p0; return nullptr; }
 void ext_00661A10(void* p0, float p1) { (void)p0; (void)p1; }
 float ext_00661A40(void* p0) { (void)p0; return 0.0f; }
 bool ext_00661E80(void* p0) { (void)p0; return false; }

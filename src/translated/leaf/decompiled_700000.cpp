@@ -3706,7 +3706,7 @@ void* fn_00701D60(void* self, void* arg1, int32_t arg2, void* arg3, void* arg4, 
         void* ebx = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
 
         void* obj = ext_00701E10(self);
-        void* str = (ext_006BADB0(obj), static_cast<void*>(nullptr));
+        void* str = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(obj)));
 
         // Temporary frame object (0x4c bytes) initialised from str.
         // The original's self-pointer store at +0x68 is not modelled.
@@ -3749,7 +3749,7 @@ void* fn_0070AEA0(void* self, void* arg1, int32_t arg2, void* arg3, void* arg4, 
         void* ebx = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
 
         void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0070AF50(self)));
-        void* str = (ext_006BADB0(obj), static_cast<void*>(nullptr));
+        void* str = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(obj)));
 
         // Temporary frame object (0x4c bytes) initialised from str.
         // The original's self-pointer store at +0x68 is not modelled.
@@ -7913,7 +7913,7 @@ uint8_t __thiscall fn_007048B0(
             ext_007023A0(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(v1)));
 
             sub = ext_00704B20(self);
-            void* v2 = (ext_006BADB0(sub), static_cast<void*>(nullptr));
+            void* v2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(sub)));
             ext_00703B60(esi, static_cast<int>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v2))), static_cast<DWORD>(0));
         } else if (kind == 1) {
             esi = ext_006C31E0(esi);
@@ -7941,7 +7941,7 @@ uint8_t __thiscall fn_007048B0(
             if (target != nullptr) {
                 void* container = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007025B0(target)));
                 void* sub = ext_00704B20(self);
-                void* namePtr = (ext_006BADB0(sub), static_cast<void*>(nullptr));
+                void* namePtr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(sub)));
 
                 StrBuf4C tmp{};
                 ext_006B9D80(&tmp, static_cast<const char*>(namePtr));
@@ -8097,8 +8097,8 @@ extern uint8_t __thiscall fn_0070C3B0(void* self, void* other) {
     uint8_t str1[64]{};
     uint8_t str2[64]{};
 
-    ext_006B9D80(str1 + 4, (ext_006BADB0(self), static_cast<const char*>(nullptr)));
-    ext_006B9D80(str2 + 4, (ext_006BADB0(other), static_cast<const char*>(nullptr)));
+    ext_006B9D80(str1 + 4, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(self))));
+    ext_006B9D80(str2 + 4, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(other))));
 
     double a1[4], a2[4], a3[4], a4[4];
     double b1[4], b2[4], b3[4], b4[4];
@@ -9311,8 +9311,8 @@ static void trim_trailing_digits_and_spaces(uint8_t* str_obj) {
 extern bool __thiscall fn_00703300(void* self, void* other) {
     uint8_t s1[0x4c];
     uint8_t s2[0x4c];
-    ext_006B9D80(s1, (ext_006BADB0(self), static_cast<const char*>(nullptr)));
-    ext_006B9D80(s2, (ext_006BADB0(other), static_cast<const char*>(nullptr)));
+    ext_006B9D80(s1, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(self))));
+    ext_006B9D80(s2, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(other))));
 
     trim_trailing_digits_and_spaces(s1);
     trim_trailing_digits_and_spaces(s2);

@@ -5663,7 +5663,7 @@ extern uint8_t __thiscall fn_0071E7D0(void* self, void* item) {
     void* obj = lift_field<void*>(self, 0x118);
     bool conflict = false;
     if (obj != nullptr && ext_006E7460(obj) != 0) {
-        const char* name = (ext_006BADB0(item), static_cast<const char*>(nullptr));
+        const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(item)));
         void* root = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(lift_field<void*>(self, 0x118)))));
         if (ext_006C2990(root, name, 1, 0) != nullptr) {
             conflict = true;
@@ -5674,8 +5674,8 @@ extern uint8_t __thiscall fn_0071E7D0(void* self, void* item) {
         int32_t count = lift_field<int32_t>(self, 0x28);
         void** items = lift_field<void**>(self, 0x38);
         for (int32_t i = 0; i < count; ++i) {
-            const char* s1 = (ext_006BADB0(items[i]), static_cast<const char*>(nullptr));
-            const char* s2 = (ext_006BADB0(item), static_cast<const char*>(nullptr));
+            const char* s1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(items[i])));
+            const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(item)));
             if (std::strcmp(s2, s1) == 0) {
                 conflict = true;
                 break;
@@ -5898,8 +5898,8 @@ extern uint8_t __thiscall fn_0071E920(void* self, void* arg1) {
                 int32_t cnt118 = ext_006D55F0(f118);
                 for (int32_t k = 0; k < cnt118; ++k) {
                     void* other = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006E8E20(lift_field<void*>(self, 0x118), k)));
-                    const char* s1 = (ext_006BADB0(other), static_cast<const char*>(nullptr));
-                    const char* s2 = (ext_006BADB0(elem), static_cast<const char*>(nullptr));
+                    const char* s1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(other)));
+                    const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(elem)));
                     if (std::strcmp(s2, s1) == 0) {
                         void* elem_copy = elem;
                         void* arr70 = static_cast<uint8_t*>(self) + 0x70;
@@ -5915,8 +5915,8 @@ extern uint8_t __thiscall fn_0071E920(void* self, void* arg1) {
                 int32_t cnt58 = lift_field<int32_t>(self, 0x58);
                 for (int32_t k = 0; k < cnt58; ++k) {
                     void** arr68 = lift_field<void**>(self, 0x68);
-                    const char* s1 = (ext_006BADB0(arr68[k]), static_cast<const char*>(nullptr));
-                    const char* s2 = (ext_006BADB0(elem), static_cast<const char*>(nullptr));
+                    const char* s1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(arr68[k])));
+                    const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(elem)));
                     if (std::strcmp(s2, s1) == 0) {
                         void* elem_copy = elem;
                         void* arr70 = static_cast<uint8_t*>(self) + 0x70;
@@ -6033,8 +6033,8 @@ extern uint8_t __thiscall fn_0071EB40(void* self, void* arg1) {
                 int32_t cnt118 = ext_006C9FD0(f118);
                 for (int32_t k = 0; k < cnt118; ++k) {
                     void* other = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006E9000(lift_field<void*>(self, 0x118), k)));
-                    const char* s1 = (ext_006BADB0(other), static_cast<const char*>(nullptr));
-                    const char* s2 = (ext_006BADB0(elem), static_cast<const char*>(nullptr));
+                    const char* s1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(other)));
+                    const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(elem)));
                     if (std::strcmp(s2, s1) == 0) {
                         void* elem_copy = elem;
                         void* arra0 = static_cast<uint8_t*>(self) + 0xA0;
@@ -6050,8 +6050,8 @@ extern uint8_t __thiscall fn_0071EB40(void* self, void* arg1) {
                 int32_t cnt88 = lift_field<int32_t>(self, 0x88);
                 for (int32_t k = 0; k < cnt88; ++k) {
                     void* other = lift_field<void**>(self, 0x98)[k];
-                    const char* s1 = (ext_006BADB0(other), static_cast<const char*>(nullptr));
-                    const char* s2 = (ext_006BADB0(elem), static_cast<const char*>(nullptr));
+                    const char* s1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(other)));
+                    const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(elem)));
                     if (std::strcmp(s2, s1) == 0) {
                         void* elem_copy = elem;
                         void* arra0 = static_cast<uint8_t*>(self) + 0xA0;
@@ -6228,8 +6228,8 @@ extern uint8_t __thiscall fn_0071ED70(void* self, void* arg1) {
                 int32_t cnt118 = ext_006C9360(f118);
                 for (int32_t k = 0; k < cnt118; ++k) {
                     void* other = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006E91E0(lift_field<void*>(self, 0x118), static_cast<DWORD>(k))));
-                    const char* s1 = (ext_006BADB0(other), static_cast<const char*>(nullptr));
-                    const char* s2 = (ext_006BADB0(elem), static_cast<const char*>(nullptr));
+                    const char* s1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(other)));
+                    const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(elem)));
                     if (std::strcmp(s2, s1) == 0) {
                         void* elem_copy = elem;
                         void* arrD0 = static_cast<uint8_t*>(self) + 0xD0;
@@ -6245,8 +6245,8 @@ extern uint8_t __thiscall fn_0071ED70(void* self, void* arg1) {
                 int32_t cntB8 = lift_field<int32_t>(self, 0xB8);
                 for (int32_t k = 0; k < cntB8; ++k) {
                     void* other = lift_field<void**>(self, 0xC8)[k];
-                    const char* s1 = (ext_006BADB0(other), static_cast<const char*>(nullptr));
-                    const char* s2 = (ext_006BADB0(elem), static_cast<const char*>(nullptr));
+                    const char* s1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(other)));
+                    const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(elem)));
                     if (std::strcmp(s2, s1) == 0) {
                         void* elem_copy = elem;
                         void* arrD0 = static_cast<uint8_t*>(self) + 0xD0;

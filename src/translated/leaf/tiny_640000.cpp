@@ -96,17 +96,17 @@ void* fn_0064F940(void* self) {
 // [0x006425C0] sub_006425C0 (8 bytes)
 // @name forwardMember_0xC
 // @summary Member forwarding thunk: loads subobject pointer at +0xC and tail-calls sub_00648910.
-extern "C" void __fastcall fn_006425C0(void* self) {
+extern "C" uint32_t __fastcall fn_006425C0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xC);
-    ext_00648910(delegate_obj);
+    return ext_00648910(delegate_obj);
 }
 
 // [0x006425D0] sub_006425D0 (8 bytes)
 // @name forwardMember_0xC
 // @summary Member forwarding thunk: loads subobject pointer at +0xC and tail-calls sub_00648920.
-extern "C" void __fastcall fn_006425D0(void* self) {
+extern "C" uint32_t __fastcall fn_006425D0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xC);
-    ext_00648920(delegate_obj);
+    return ext_00648920(delegate_obj);
 }
 
 // [0x006425E0] sub_006425E0 (8 bytes)
@@ -120,9 +120,9 @@ extern "C" void __fastcall fn_006425E0(void* self) {
 // [0x00642620] sub_00642620 (8 bytes)
 // @name forwardMember_0xC
 // @summary Member forwarding thunk: loads subobject pointer at +0xC and tail-calls sub_006488F0.
-extern "C" void __fastcall fn_00642620(void* self) {
+extern "C" float __fastcall fn_00642620(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xC);
-    ext_006488F0(delegate_obj);
+    return ext_006488F0(delegate_obj);
 }
 
 // [0x00642680] sub_00642680 (8 bytes)
@@ -268,9 +268,9 @@ extern "C" void __fastcall fn_00647F20(void* self) {
 // [0x00647F70] sub_00647F70 (11 bytes)
 // @name forwardMember_0xA4
 // @summary Member forwarding thunk: loads subobject pointer at +0xA4 and tail-calls sub_0065A910.
-extern "C" void __fastcall fn_00647F70(void* self) {
+extern "C" float __fastcall fn_00647F70(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xA4);
-    ext_0065A910(delegate_obj);
+    return ext_0065A910(delegate_obj);
 }
 
 // [0x00648450] sub_00648450 (8 bytes)
@@ -340,9 +340,9 @@ extern "C" void __fastcall fn_006484D0(void* self) {
 // [0x006484E0] sub_006484E0 (8 bytes)
 // @name forwardMember_0x5C
 // @summary Member forwarding thunk: loads subobject pointer at +0x5C and tail-calls sub_0065AE90.
-extern "C" void __fastcall fn_006484E0(void* self) {
+extern "C" void* __fastcall fn_006484E0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x5C);
-    ext_0065AE90(delegate_obj, static_cast<void*>(nullptr));
+    return ext_0065AE90(delegate_obj, static_cast<void*>(nullptr));
 }
 
 // [0x006484F0] sub_006484F0 (8 bytes)
@@ -912,10 +912,10 @@ void ext_0064F8F0(void* p0) { ::fn_0064F8F0(p0); }
 void* ext_0064F910(void* p0) { return ::fn_0064F910(p0); }
 void* ext_0064F930(void* p0) { return ::fn_0064F930(p0); }
 void* ext_0064F940(void* p0) { return ::fn_0064F940(p0); }
-void ext_006425C0(void* p0) { ::fn_006425C0(p0); }
-void ext_006425D0(void* p0) { ::fn_006425D0(p0); }
+uint32_t ext_006425C0(void* p0) { return ::fn_006425C0(p0); }
+uint32_t ext_006425D0(void* p0) { return ::fn_006425D0(p0); }
 void ext_006425E0(void* p0) { ::fn_006425E0(p0); }
-void ext_00642620(void* p0) { ::fn_00642620(p0); }
+float ext_00642620(void* p0) { return ::fn_00642620(p0); }
 void ext_00642680(void* p0) { ::fn_00642680(p0); }
 void ext_00642690(void* p0) { ::fn_00642690(p0); }
 void ext_006426A0(void* p0) { ::fn_006426A0(p0); }
@@ -930,7 +930,7 @@ void* ext_006465D0(void* p0, int p1, unsigned int p2) { return ::fn_006465D0(p0,
 void* ext_00646FA0(void* p0, int p1, unsigned int p2) { return ::fn_00646FA0(p0, p1, p2); }
 void ext_00647CA0(void* p0) { ::fn_00647CA0(p0); }
 void ext_00647F20(void* p0) { ::fn_00647F20(p0); }
-void ext_00647F70(void* p0) { ::fn_00647F70(p0); }
+float ext_00647F70(void* p0) { return ::fn_00647F70(p0); }
 void ext_00648450(void* p0) { ::fn_00648450(p0); }
 void ext_00648460(void* p0) { ::fn_00648460(p0); }
 void ext_00648470(void* p0) { ::fn_00648470(p0); }
@@ -939,7 +939,7 @@ void ext_006484A0(void* p0) { ::fn_006484A0(p0); }
 void ext_006484B0(void* p0) { ::fn_006484B0(p0); }
 void ext_006484C0(void* p0) { ::fn_006484C0(p0); }
 void ext_006484D0(void* p0) { ::fn_006484D0(p0); }
-void ext_006484E0(void* p0) { ::fn_006484E0(p0); }
+void* ext_006484E0(void* p0) { return ::fn_006484E0(p0); }
 void ext_006484F0(void* p0) { ::fn_006484F0(p0); }
 void ext_00648500(void* p0) { ::fn_00648500(p0); }
 void ext_006489D0(void* p0) { ::fn_006489D0(p0); }

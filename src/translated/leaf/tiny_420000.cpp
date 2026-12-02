@@ -51,8 +51,8 @@ extern "C" void __fastcall fn_004225D0(void* self) {
 // [0x0042F750] sub_0042F750 (8 bytes)
 // @name thisAdjustor_0x4_getStringFieldOrFallback_00584A10
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_00584A10.
-extern "C" void __fastcall fn_0042F750(void* self) {
-    ext_00584A10(static_cast<char*>(self) + 0x4);
+extern "C" void* __fastcall fn_0042F750(void* self) {
+    return ext_00584A10(static_cast<char*>(self) + 0x4);
 }
 
 // [0x00422CE0]
@@ -269,7 +269,7 @@ int* ext_00422C60() { return ::fn_00422C60(); }
 int* ext_00425D80() { return ::fn_00425D80(); }
 void ext_00421C00(void* p0) { ::fn_00421C00(p0); }
 void ext_004225D0(void* p0) { ::fn_004225D0(p0); }
-void ext_0042F750(void* p0) { ::fn_0042F750(p0); }
+void* ext_0042F750(void* p0) { return ::fn_0042F750(p0); }
 void ext_00422CE0(void* p0, DWORD p1) { lift_00422CE0::fn_00422CE0(p0, p1); }
 void ext_0042FC20(void* p0) { lift_0042FC20::fn_0042FC20(p0); }
 void ext_0042FEC0(void* p0) { lift_0042FEC0::fn_0042FEC0(p0); }

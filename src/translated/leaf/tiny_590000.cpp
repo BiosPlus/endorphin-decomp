@@ -24,17 +24,17 @@ extern "C" void __fastcall fn_00594010(void* self) {
 // [0x00594070] sub_00594070 (11 bytes)
 // @name forwardMember_0xF8
 // @summary Member forwarding thunk: loads subobject pointer at +0xF8 and tail-calls sub_00642620.
-extern "C" void __fastcall fn_00594070(void* self) {
+extern "C" float __fastcall fn_00594070(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xF8);
-    ext_00642620(delegate_obj);
+    return ext_00642620(delegate_obj);
 }
 
 // [0x005940C0] sub_005940C0 (11 bytes)
 // @name forwardMember_0xF8
 // @summary Member forwarding thunk: loads subobject pointer at +0xF8 and tail-calls sub_006425C0.
-extern "C" void __fastcall fn_005940C0(void* self) {
+extern "C" uint32_t __fastcall fn_005940C0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xF8);
-    ext_006425C0(delegate_obj);
+    return ext_006425C0(delegate_obj);
 }
 
 // [0x005945D0] sub_005945D0 (8 bytes)
@@ -60,17 +60,17 @@ extern "C" void __fastcall fn_005945E0(void* self) {
 // [0x00594620] sub_00594620 (11 bytes)
 // @name forwardMember_0x26C
 // @summary Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A4A0.
-extern "C" void __fastcall fn_00594620(void* self) {
+extern "C" void* __fastcall fn_00594620(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x26C);
-    ext_0047A4A0(delegate_obj, static_cast<const void*>(nullptr));
+    return ext_0047A4A0(delegate_obj, static_cast<const void*>(nullptr));
 }
 
 // [0x00594630] sub_00594630 (11 bytes)
 // @name forwardMember_0x26C
 // @summary Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A4E0.
-extern "C" void __fastcall fn_00594630(void* self) {
+extern "C" void* __fastcall fn_00594630(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x26C);
-    ext_0047A4E0(delegate_obj, static_cast<void*>(nullptr));
+    return ext_0047A4E0(delegate_obj, static_cast<void*>(nullptr));
 }
 
 // [0x00594640] sub_00594640 (11 bytes)
@@ -325,12 +325,12 @@ void* fn_005942D0(void* self) {
 // === Linkable C++20 entrypoints (Milestone 2) ===
 int32_t ext_00594000() { return ::fn_00594000(); }
 void ext_00594010(void* p0) { ::fn_00594010(p0); }
-void ext_00594070(void* p0) { ::fn_00594070(p0); }
-void ext_005940C0(void* p0) { ::fn_005940C0(p0); }
+float ext_00594070(void* p0) { return ::fn_00594070(p0); }
+uint32_t ext_005940C0(void* p0) { return ::fn_005940C0(p0); }
 void ext_005945D0(void* p0) { ::fn_005945D0(p0); }
 void ext_005945E0(void* p0) { ::fn_005945E0(p0); }
-void ext_00594620(void* p0) { ::fn_00594620(p0); }
-void ext_00594630(void* p0) { ::fn_00594630(p0); }
+void* ext_00594620(void* p0) { return ::fn_00594620(p0); }
+void* ext_00594630(void* p0) { return ::fn_00594630(p0); }
 void ext_00594640(void* p0) { ::fn_00594640(p0); }
 void ext_0059DCA0(void* p0, int p1, float p2) { ::fn_0059DCA0(p0, p1, p2); }
 void ext_0059DCB0(void* p0) { ::fn_0059DCB0(p0); }

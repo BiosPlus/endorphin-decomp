@@ -89,9 +89,9 @@ extern "C" void __fastcall fn_004584E0(void* self) {
 // [0x00458690] sub_00458690 (8 bytes)
 // @name forwardMember_0x54
 // @summary Member forwarding thunk: loads subobject pointer at +0x54 and tail-calls sub_004584B0.
-extern "C" void __fastcall fn_00458690(void* self) {
+extern "C" void* __fastcall fn_00458690(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x54);
-    ext_004584B0(delegate_obj);
+    return ext_004584B0(delegate_obj);
 }
 
 // [0x004589E0] sub_004589E0 (6 bytes)
@@ -169,8 +169,8 @@ extern "C" void __fastcall fn_0045E920(void* self) {
 // @name MultiTrackView::TriggeredEventView::thisAdjustor_0x258_LookupOrDefault
 // @class MultiTrackView::TriggeredEventView
 // @summary This-adjustor thunk: adjusts `this` by +0x258 and tail-calls sub_0045E690.
-extern "C" void __fastcall fn_0045E930(void* self) {
-    ext_0045E690(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<char*>(self) + 0x258)), static_cast<uint32_t>(0));
+extern "C" uint32_t __fastcall fn_0045E930(void* self) {
+    return ext_0045E690(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<char*>(self) + 0x258)), static_cast<uint32_t>(0));
 }
 
 // [0x00455BB0] sub_00455BB0 (22 bytes)
@@ -412,7 +412,7 @@ void* ext_00455BE0() { return ::fn_00455BE0(); }
 void* ext_00457F50() { return ::fn_00457F50(); }
 void ext_00458200(void* p0) { ::fn_00458200(p0); }
 void ext_004584E0(void* p0) { ::fn_004584E0(p0); }
-void ext_00458690(void* p0) { ::fn_00458690(p0); }
+void* ext_00458690(void* p0) { return ::fn_00458690(p0); }
 void* ext_004589E0() { return ::fn_004589E0(); }
 void ext_00459250(void* p0) { ::fn_00459250(p0); }
 void ext_004592F0(void* p0) { ::fn_004592F0(p0); }
@@ -422,7 +422,7 @@ void ext_0045B6B0(void* p0) { ::fn_0045B6B0(p0); }
 void* ext_0045C2C0() { return ::fn_0045C2C0(); }
 void* ext_0045E4B0() { return ::fn_0045E4B0(); }
 void ext_0045E920(void* p0) { ::fn_0045E920(p0); }
-void ext_0045E930(void* p0) { ::fn_0045E930(p0); }
+uint32_t ext_0045E930(void* p0) { return ::fn_0045E930(p0); }
 void ext_00455BB0(void* p0) { lift_00455BB0::fn_00455BB0(p0); }
 void* ext_00454E70(void* p0) { return lift_00454E70::fn_00454E70(p0); }
 BOOL ext_004586C0(void* p0, UINT_PTR p1) { return lift_004586C0::fn_004586C0(p0, p1); }

@@ -7,9 +7,9 @@
 // [0x005DC420] sub_005DC420 (8 bytes)
 // @name forwardMember_0x44
 // @summary Member forwarding thunk: loads subobject pointer at +0x44 and tail-calls sub_005DA190.
-extern "C" void __fastcall fn_005DC420(void* self) {
+extern "C" void* __fastcall fn_005DC420(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x44);
-    ext_005DA190(delegate_obj);
+    return ext_005DA190(delegate_obj);
 }
 
 // [0x005DC960] sub_005DC960 (8 bytes)
@@ -164,7 +164,7 @@ void fn_005D14A0(void* self) {
 } // namespace lift_005D14A0
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
-void ext_005DC420(void* p0) { ::fn_005DC420(p0); }
+void* ext_005DC420(void* p0) { return ::fn_005DC420(p0); }
 void ext_005DC960(void* p0) { ::fn_005DC960(p0); }
 void* ext_005DA190(void* p0) { return lift_005DA190::fn_005DA190(p0); }
 void ext_005DA130(void* p0, uint32_t p1) { lift_005DA130::fn_005DA130(p0, p1); }

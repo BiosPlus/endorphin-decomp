@@ -80,13 +80,13 @@ extern "C" uint32_t __thiscall fn_00560300(void* self, void* arg0) {
 
     uint8_t ok = ext_006D5FD0(importer, *slot_470, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
     if (!ok) {
-        int32_t err = (ext_006D5C30(importer), static_cast<int32_t>(0));
+        int32_t err = ext_006D5C30(importer);
         if (err == 9) {
             self_bytes[0x90] = 1;
             (static_cast<void>(slot_46c), ext_0055E180(reinterpret_cast<void**>(self)));
             return 1;
         }
-        const char* err_str = (ext_006D5C40(importer), static_cast<const char*>(nullptr));
+        const char* err_str = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006D5C40(importer)));
         RawStdString tmp_err;
         str_ctor(&tmp_err, err_str);
         (static_cast<void>(slot_46c), ext_0055E180(reinterpret_cast<void**>(self)));
@@ -124,7 +124,7 @@ extern "C" uint32_t __thiscall fn_00560300(void* self, void* arg0) {
     vtable_27c = *reinterpret_cast<void***>(subobj_27c);
     reinterpret_cast<Vfunc84Fn>(vtable_27c[0x84 / 4])(subobj_27c);
 
-    int32_t val = (ext_006BC370(*slot_470), static_cast<int32_t>(0));
+    int32_t val = ext_006BC370(*slot_470);
     ext_0055F3D0(self, subobj_27c, reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
     (static_cast<void>(slot_46c), ext_0055E180(reinterpret_cast<void**>(self)));
 

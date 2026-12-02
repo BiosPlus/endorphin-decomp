@@ -843,7 +843,7 @@ extern unsigned char __fastcall fn_00747F00(void* self, void* edx, void* arg) {
     if (*(unsigned char*)(base + 0xB5) != 0) {
         target = *(void**)(base + 0x148);
     } else {
-        target = (ext_006BC370(arg), static_cast<void*>(nullptr));
+        target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg)));
     }
     for (unsigned int i = 0; i < *(unsigned int*)(base + 0x110); ++i) {
         const char* name = *(char**)(*(char***)(base + 0x124) + i) + 0xB;
@@ -877,7 +877,7 @@ extern unsigned char __fastcall fn_00747FD0(void* self, void* edx, void* arg) {
     if (*(unsigned char*)(base + 0xB5) != 0) {
         target = *(void**)(base + 0x148);
     } else {
-        target = (ext_006BC370(arg), static_cast<void*>(nullptr));
+        target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg)));
     }
     for (unsigned int i = 0; i < *(unsigned int*)(base + 0x1B8); ++i) {
         const char* name = *(char**)(*(char***)(base + 0x1CC) + i) + 0xB;
@@ -3087,7 +3087,7 @@ uint8_t __thiscall sub_00748290(void* self, void* arg) {
     if (lift_field<uint8_t>(self, 0xB5) != 0) {
         arg = lift_field<void*>(self, 0x148);
     } else {
-        arg = (ext_006BC370(arg), static_cast<void*>(nullptr));
+        arg = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg)));
     }
 
     uint32_t count = lift_field<uint32_t>(self, 0x288);
@@ -3151,7 +3151,7 @@ extern uint8_t __thiscall fn_00748070(void* self, void* arg0) {
 
     void* target = (lift_field<uint8_t>(self, 0xB5) != 0)
         ? lift_field<void*>(self, 0x148)
-        : (ext_006BC370(arg0), static_cast<void*>(nullptr));
+        : reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0)));
 
     uint32_t count = lift_field<uint32_t>(self, 0x250);
     for (uint32_t i = 0; i < count; ++i) {
@@ -3554,7 +3554,7 @@ uint8_t fn_0074D430(void* self, void* arg) {
     uint8_t* const s = static_cast<uint8_t*>(self);
 
     // Common "other" node (was edi on the flagged path, [esp+0x14] otherwise).
-    void* other = (ext_006BC370(arg), static_cast<void*>(nullptr));
+    void* other = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg)));
 
     if (lift_field<uint8_t>(self, 0xfc) != 0) {
         int32_t v1 = ext_006E7460(s + 0xb0);
@@ -3580,7 +3580,7 @@ uint8_t fn_0074D430(void* self, void* arg) {
         void** vt = *reinterpret_cast<void***>(s + 0x100);
         reinterpret_cast<void (*)(void*, void*)>(vt[2])(s + 0x100, tmp);
 
-        int32_t v3 = (ext_006E6340(tmp), static_cast<int32_t>(0));
+        int32_t v3 = ext_006E6340(tmp);
         void* node = ext_006D3560(lift_field<void*>(self, 0x4), as_ptr(v3));
 
         bool ok = (node != nullptr);
@@ -5371,10 +5371,10 @@ bool __thiscall fn_0074B9B0(void* self, void* arg0, void* arg1) {
                 void** tblVtbl = *reinterpret_cast<void***>(obj + 0x100);
                 using AddNameFn = void(__thiscall*)(void*, void*);
                 reinterpret_cast<AddNameFn>(tblVtbl[0x08 / 4])(obj + 0x100, nameObj);
-                void* item = ext_006D3560(*reinterpret_cast<void**>(obj + 0x04), (ext_006E6340(nameObj), static_cast<void*>(nullptr)));
+                void* item = ext_006D3560(*reinterpret_cast<void**>(obj + 0x04), reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006E6340(nameObj))));
                 if (item) {
                     ext_006C2F50(item, gridObj);
-                    void* node = (ext_006BC370(arg0), static_cast<void*>(nullptr));
+                    void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0)));
                     ext_006C27E0(node, item);
                 }
                 ext_006DE460(nameObj);
@@ -6877,7 +6877,7 @@ uint8_t __thiscall fn_0074FA50(void* self, void* arg0, void* arg1) {
     lift_field<uint8_t>(self, 0x125) = create_group;
 
     if (create_group != 0) {
-        void* node = (ext_006BC370(arg0), static_cast<void*>(nullptr));
+        void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0)));
         int32_t path = ext_006E7460(&lift_field<uint8_t>(self, 0xb0));
         uint8_t str_obj[32] = {};
         ext_006FE4B0(str_obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(path)), 0);
@@ -6888,7 +6888,7 @@ uint8_t __thiscall fn_0074FA50(void* self, void* arg0, void* arg1) {
         ext_006C27E0(node, item);
         ext_006B9D70(str_obj);
     } else {
-        arg0 = (ext_006BC370(arg0), static_cast<void*>(nullptr));
+        arg0 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0)));
     }
 
     int32_t token_type = 0;
@@ -7096,7 +7096,7 @@ uint8_t __thiscall fn_00744A20(void* self, void* arg0) {
     if (lift_field<uint8_t>(self, 0xb5) != 0) {
         void* item = ext_006D3560(lift_field<void*>(self, 0x4), reinterpret_cast<void*>(0x00AAE5EC));
         lift_field<void*>(self, 0x148) = item;
-        ext_006C27E0((ext_006BC370(arg0), static_cast<void*>(nullptr)), item);
+        ext_006C27E0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0))), item);
 
         uint8_t local_70[0x20];
         ext_006D2370(local_70);
@@ -7146,7 +7146,7 @@ uint8_t __thiscall fn_00744A20(void* self, void* arg0) {
         return res;
     }
 
-    void* sub = (ext_006BC370(arg0), static_cast<void*>(nullptr));
+    void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(arg0)));
     auto sub_vtable = *reinterpret_cast<void***>(sub);
     auto slot_0x30 = reinterpret_cast<void(__thiscall*)(void*, int32_t*, int32_t*)>(sub_vtable[0x30 / 4]);
     slot_0x30(sub, &end_lo, &start_lo);

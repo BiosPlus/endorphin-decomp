@@ -6660,7 +6660,7 @@ void* __thiscall fn_006BADC0(void* self, void* out) {
     alignas(8) unsigned char prefixObj[0x4c];
     alignas(8) unsigned char tempObj[0x4c];
 
-    const char* baseStr = static_cast<const char*>((ext_006BADB0(self), static_cast<void*>(nullptr)));
+    const char* baseStr = static_cast<const char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BADB0(self))));
     ext_006B9D80(strObj, baseStr);
     ext_006BAF80(self, prefixObj);
 
@@ -8792,7 +8792,7 @@ extern void __thiscall fn_006BE270(void* self) {
         uint8_t tmp_buf[0x4C];
 
         ext_006B9D80(s1, reinterpret_cast<const char*>(0x00AA87B8));
-        ext_006B9D80(s2, (ext_006BADB0(item), static_cast<const char*>(nullptr)));
+        ext_006B9D80(s2, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(item))));
 
         if (ext_006BA370(s2, reinterpret_cast<const char*>(0x00AA870C), 0) >= 0) {
             int32_t pos = ext_006BA370(s2, reinterpret_cast<const char*>(0x00AA870C), 0);
@@ -8829,7 +8829,7 @@ extern void __thiscall fn_006BE270(void* self) {
 
             ext_006B9D80(s3, reinterpret_cast<const char*>(0x00AA87A4));
             void* child_sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC380(child)));
-            ext_006B9D80(s4, (ext_006BADB0(child_sub), static_cast<const char*>(nullptr)));
+            ext_006B9D80(s4, reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006BADB0(child_sub))));
             ext_006B9D10(s5);
 
             if (ext_006BA370(s4, reinterpret_cast<const char*>(0x00AA870C), 0) >= 0) {
@@ -8934,8 +8934,8 @@ void __thiscall fn_006BD460(void* self) {
         void* owner = lift_field<void*>(self, 0x0);
         const char* strippedStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(stripped)));
         const char* nameStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(strObj)));
-        const char* str2 = (ext_00702210(item), static_cast<const char*>(nullptr));
-        const char* str1 = (ext_00702200(item), static_cast<const char*>(nullptr));
+        const char* str2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00702210(item)));
+        const char* str1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00702200(item)));
         ext_006BD650(item, const_cast<void*>(static_cast<const void*>(str1)), const_cast<void*>(static_cast<const void*>(str2)), nameStr, strippedStr, owner);
 
         ext_006B9D70(tmp1);
@@ -9494,19 +9494,19 @@ void fn_006BC0F0(void* self) {
     uint8_t* esi = static_cast<uint8_t*>(self);
 
     // Phase 1: while the child count is non-zero, detach the last child.
-    while (ext_006C2860((ext_006BC370(self), static_cast<void*>(nullptr)), 0) != 0) {
-        int32_t idx = ext_006C2860((ext_006BC370(self), static_cast<void*>(nullptr)), 0) - 1;
-        void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C28D0((ext_006BC370(self), static_cast<void*>(nullptr)), idx)));
-        ext_006C2830((ext_006BC370(self), static_cast<void*>(nullptr)), node);
+    while (ext_006C2860(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(self))), 0) != 0) {
+        int32_t idx = ext_006C2860(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(self))), 0) - 1;
+        void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C28D0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(self))), idx)));
+        ext_006C2830(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(self))), node);
         vcall_pi(load_ptr(self, 0x00), 0x74, node, 1);
     }
 
     // Phase 2: remove trailing entries from the list behind +0xB8 until one remains.
-    if (ext_006DC550((ext_006BC370(self), static_cast<void*>(nullptr))) > 1) {
+    if (ext_006DC550(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(self)))) > 1) {
         do {
-            int32_t n = ext_006DC550((ext_006BC370(self), static_cast<void*>(nullptr))) - 1;
-            ext_006DC560((ext_006BC370(self), static_cast<void*>(nullptr)), n);
-        } while (ext_006DC550((ext_006BC370(self), static_cast<void*>(nullptr))) > 1);
+            int32_t n = ext_006DC550(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(self)))) - 1;
+            ext_006DC560(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(self))), n);
+        } while (ext_006DC550(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC370(self)))) > 1);
     }
 
     // Phase 3: notify the child at +0x08 (name, flag, int setters).
@@ -9537,12 +9537,12 @@ void fn_006BC0F0(void* self) {
     ext_006D2250(esi + 0x54);
 
     // Phase 7: repeatedly detach and release entries while the flag call holds.
-    if ((ext_006BC390(self), static_cast<uint32_t>(0)) != 0) {
+    if (static_cast<uint32_t>(ext_006BC390(self)) != 0) {
         do {
             uint32_t t = static_cast<uint32_t>(ext_006BC3A0(self, nullptr, 0));
             ext_006BC3D0(as_ptr(t));
             vcall_p(load_ptr(self, 0x00), 0x98, as_ptr(t));
-        } while ((ext_006BC390(self), static_cast<uint32_t>(0)) != 0);
+        } while (static_cast<uint32_t>(ext_006BC390(self)) != 0);
     }
 
     // Phase 8: reset the render/viewport/state sub-objects and the name string.

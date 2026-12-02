@@ -11,9 +11,9 @@ extern "C" int mem_0092DF34;
 // [0x00661A00] sub_00661A00 (8 bytes)
 // @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065D570.
-extern "C" void __fastcall fn_00661A00(void* self) {
+extern "C" uint32_t __fastcall fn_00661A00(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
-    ext_0065D570(delegate_obj);
+    return ext_0065D570(delegate_obj);
 }
 
 // [0x00661A60] sub_00661A60 (8 bytes)
@@ -27,33 +27,33 @@ extern "C" void __fastcall fn_00661A60(void* self) {
 // [0x00661A70] sub_00661A70 (8 bytes)
 // @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065DD60.
-extern "C" void __fastcall fn_00661A70(void* self) {
+extern "C" uint32_t __fastcall fn_00661A70(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
-    ext_0065DD60(delegate_obj, static_cast<uint32_t>(0));
+    return ext_0065DD60(delegate_obj, static_cast<uint32_t>(0));
 }
 
 // [0x00661A80] sub_00661A80 (8 bytes)
 // @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065E440.
-extern "C" void __fastcall fn_00661A80(void* self) {
+extern "C" uint32_t __fastcall fn_00661A80(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
-    ext_0065E440(delegate_obj, static_cast<uint32_t>(0));
+    return ext_0065E440(delegate_obj, static_cast<uint32_t>(0));
 }
 
 // [0x00661A90] sub_00661A90 (8 bytes)
 // @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065E260.
-extern "C" void __fastcall fn_00661A90(void* self) {
+extern "C" uint32_t __fastcall fn_00661A90(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
-    ext_0065E260(delegate_obj, static_cast<uint32_t>(0));
+    return ext_0065E260(delegate_obj, static_cast<uint32_t>(0));
 }
 
 // [0x00661AA0] sub_00661AA0 (8 bytes)
 // @name forwardMember_0x4
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065DEE0.
-extern "C" void __fastcall fn_00661AA0(void* self) {
+extern "C" uint32_t __fastcall fn_00661AA0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
-    ext_0065DEE0(delegate_obj, static_cast<uint32_t>(0));
+    return ext_0065DEE0(delegate_obj, static_cast<uint32_t>(0));
 }
 
 // [0x00661AB0] sub_00661AB0 (8 bytes)
@@ -518,12 +518,12 @@ uint32_t __cdecl fn_00662E50(void* str) {
 } // namespace lift_00662E50
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
-void ext_00661A00(void* p0) { ::fn_00661A00(p0); }
+uint32_t ext_00661A00(void* p0) { return ::fn_00661A00(p0); }
 void ext_00661A60(void* p0) { ::fn_00661A60(p0); }
-void ext_00661A70(void* p0) { ::fn_00661A70(p0); }
-void ext_00661A80(void* p0) { ::fn_00661A80(p0); }
-void ext_00661A90(void* p0) { ::fn_00661A90(p0); }
-void ext_00661AA0(void* p0) { ::fn_00661AA0(p0); }
+uint32_t ext_00661A70(void* p0) { return ::fn_00661A70(p0); }
+uint32_t ext_00661A80(void* p0) { return ::fn_00661A80(p0); }
+uint32_t ext_00661A90(void* p0) { return ::fn_00661A90(p0); }
+uint32_t ext_00661AA0(void* p0) { return ::fn_00661AA0(p0); }
 void ext_00661AB0(void* p0) { ::fn_00661AB0(p0); }
 void ext_00661AC0(void* p0) { ::fn_00661AC0(p0); }
 void ext_00661AD0(void* p0) { ::fn_00661AD0(p0); }

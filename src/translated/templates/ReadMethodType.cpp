@@ -8148,7 +8148,7 @@ extern void* __thiscall fn_0059F010(void* self, void* out_val, void** obj_ptr) {
     (void)self;
     void* obj = *obj_ptr;
     if (obj != nullptr) {
-        int val = (ext_0042F750(obj), static_cast<int>(0));
+        int val = static_cast<int>(reinterpret_cast<uintptr_t>(ext_0042F750(obj)));
         ext_006720E0(out_val, reinterpret_cast<const void*>(static_cast<uintptr_t>(val)));
         return out_val;
     }
@@ -36959,7 +36959,7 @@ void* __stdcall fn_0059EC70(void* dst, void* const* holder) {
         lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return dst; // not reached: the throw helper does not return
     }
-    const void* name = (ext_0042F750(obj), static_cast<const void*>(nullptr));
+    const void* name = ext_0042F750(obj);
     ext_004276B0(dst, name);
     return dst;
 }
@@ -36982,7 +36982,7 @@ using AtofFn = double(__cdecl*)(const char* str);
 float __stdcall fn_0059F060(void** targetPtr) {
     void* obj = *targetPtr;
     if (obj != nullptr) {
-        void* strPtr = (ext_0042F750(obj), static_cast<void*>(nullptr));
+        void* strPtr = ext_0042F750(obj);
         auto cstrFn = reinterpret_cast<StdStringCStrFn>(static_cast<uintptr_t>(mem_00924FF0));
         const char* cstr = cstrFn(strPtr);
         auto atofFn = reinterpret_cast<AtofFn>(static_cast<uintptr_t>(mem_009251F0));
@@ -37017,7 +37017,7 @@ uint8_t fn_0059F130(void* self, void* arg1) {
         return 0;
     }
 
-    void* str = (ext_0042F750(obj), static_cast<void*>(nullptr));
+    void* str = ext_0042F750(obj);
     using StrEqFn = uint8_t(__cdecl*)(void*, void*);
     auto str_eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0));
 
@@ -46055,7 +46055,7 @@ double fn_0059F0B0(void* self) {
     }
 
     const std::string* name =
-        static_cast<const std::string*>((ext_0042F750(holder), static_cast<void*>(nullptr)));
+        static_cast<const std::string*>(ext_0042F750(holder));
     // Indirect calls through the IAT slots. The original is __thiscall (this in ecx) for c_str;
     // here it is modelled as a single-argument call.
     using CStrFn = const char* (*)(const void*);
@@ -100249,7 +100249,7 @@ void* fn_0059ED60(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = (ext_0042F750(src), static_cast<void*>(nullptr));
+    void* value = ext_0042F750(src);
     ext_006720E0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -100307,7 +100307,7 @@ void* fn_0059EE00(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = (ext_0042F750(src), static_cast<void*>(nullptr));
+    void* value = ext_0042F750(src);
     ext_006720E0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -100365,7 +100365,7 @@ void* fn_0059F1D0(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = (ext_0042F750(src), static_cast<void*>(nullptr));
+    void* value = ext_0042F750(src);
     ext_006720E0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -100423,7 +100423,7 @@ void* fn_0059F270(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = (ext_0042F750(src), static_cast<void*>(nullptr));
+    void* value = ext_0042F750(src);
     ext_006720E0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.

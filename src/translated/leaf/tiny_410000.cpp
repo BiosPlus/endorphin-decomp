@@ -91,8 +91,8 @@ extern "C" void __fastcall fn_00412C10(void* self) {
 // @name StringVector::thisAdjustor_0x20_assign_00406940
 // @class StringVector
 // @summary This-adjustor thunk: adjusts `this` by +0x20 and tail-calls sub_00406940.
-extern "C" void __fastcall fn_00413700(void* self) {
-    ext_00406940(static_cast<char*>(self) + 0x20, static_cast<void*>(nullptr));
+extern "C" void* __fastcall fn_00413700(void* self) {
+    return ext_00406940(static_cast<char*>(self) + 0x20, static_cast<void*>(nullptr));
 }
 
 // [0x004153D0] sub_004153D0 (11 bytes)
@@ -535,7 +535,7 @@ const char* ext_0041B580() { return ::fn_0041B580(); }
 const char* ext_0041BFA0() { return ::fn_0041BFA0(); }
 void ext_00410510(void* p0) { ::fn_00410510(p0); }
 void ext_00412C10(void* p0) { ::fn_00412C10(p0); }
-void ext_00413700(void* p0) { ::fn_00413700(p0); }
+void* ext_00413700(void* p0) { return ::fn_00413700(p0); }
 void ext_004153D0(void* p0) { ::fn_004153D0(p0); }
 void ext_00415EF0(void* p0) { ::fn_00415EF0(p0); }
 void ext_0041C790(void* p0) { ::fn_0041C790(p0); }

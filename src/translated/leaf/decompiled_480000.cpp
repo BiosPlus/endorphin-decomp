@@ -8457,7 +8457,7 @@ void __thiscall fn_00483B10(void* self, void* arg) {
 
     // First invariant: dispatch count from ctx vs. the value reported by ext_005940C0.
     const int32_t sumA = ext_005963F0(ctx);
-    const int32_t limitA = (ext_005940C0(ctx), static_cast<int32_t>(0));
+    const int32_t limitA = static_cast<int32_t>(ext_005940C0(ctx));
     if (sumA > limitA) {
         call_vslot_void(self, 0xF8);
         raise_string_exception("Exceeded Maximum Number of Inertial Bodies.", 2);
@@ -9438,7 +9438,7 @@ void __thiscall fn_00483D20(void* self, void* arg0, uint8_t arg1) {
         }
     }
 
-    if (ext_005963F0(global_1) > (ext_005940C0(global_1), static_cast<int32_t>(0))) {
+    if (ext_005963F0(global_1) > static_cast<int32_t>(ext_005940C0(global_1))) {
         using VFuncF8 = void(__thiscall*)(void*);
         (*reinterpret_cast<VFuncF8**>(self_bytes))[0xf8 / 4](self_bytes);
         std::string msg("Exceeded maximum mumber of allowed mass objects.");

@@ -74,8 +74,8 @@ extern "C" void __fastcall fn_00687220(void* self) {
 // [0x0068BBF0] sub_0068BBF0 (8 bytes)
 // @name thisAdjustor_0x10
 // @summary This-adjustor thunk: adjusts `this` by +0x10 and tail-calls sub_00508680.
-extern "C" void __fastcall fn_0068BBF0(void* self) {
-    ext_00508680(static_cast<char*>(self) + 0x10);
+extern "C" uint32_t __fastcall fn_0068BBF0(void* self) {
+    return ext_00508680(static_cast<char*>(self) + 0x10);
 }
 
 // [0x006829D0]
@@ -270,7 +270,7 @@ void ext_00682E00(void* p0) { ::fn_00682E00(p0); }
 void ext_006830F0(void* p0) { ::fn_006830F0(p0); }
 void ext_00687210(void* p0) { ::fn_00687210(p0); }
 void ext_00687220(void* p0) { ::fn_00687220(p0); }
-void ext_0068BBF0(void* p0) { ::fn_0068BBF0(p0); }
+uint32_t ext_0068BBF0(void* p0) { return ::fn_0068BBF0(p0); }
 void* ext_00687250(void* p0) { return lift_00687250::fn_00687250(p0); }
 void* ext_00681FE0(void* p0) { return lift_00681FE0::fn_00681FE0(p0); }
 uint8_t ext_00682DE0(void* p0) { return lift_00682DE0::fn_00682DE0(p0); }
