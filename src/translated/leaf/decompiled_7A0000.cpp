@@ -5202,3 +5202,51 @@ void fn_007A1DC0(uint8_t** outObj, uint32_t count1, uint32_t count2, uint32_t co
     }
 }
 } // namespace lift_007A1DC0
+
+// [0x007AC840] sub_007AC840 (144 bytes)
+namespace lift_007AC840 {
+// Known callee 0x007B2B10: Unknown::findOrAllocByKey_007B2B10 (Looks up the node with key 0xB000 in the list headed at self+0x14; if none is found, allocates and inserts a new node with that value; the result is stored through out.)
+extern void ext_007B2B10(void* self, uint32_t* out);
+// Known callee 0x007B2EF0: SortedList::findOrStoreByKey (Looks up the first node with the given key in the list head; if found, frees it and overwrites its key, otherwise stores a new node via the out slot and inserts it into the sorted list when the gate globals allow.)
+extern void ext_007B2EF0(void* list, uint32_t key, uint32_t* out);
+// Known callee 0x007B3380: alloc3dsChunkData (Allocates data buffer for a 3DS chunk based on its chunk ID and size)
+extern void* ext_007B3380(uint32_t size);
+// Known callee 0x007B2DF0: ListFindFirstByKey (Walks a singly linked list from head and stores the first node whose dword key matches, or 0 if none.)
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+// Known callee 0x007B2D20: clear3dsChunk (Recursively frees a 3DS chunk's child/payload data and resets its header fields.)
+extern void ext_007B2D20(void* chunk);
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name refreshChunkByKeyB008_007AC840
+// @summary Looks up the 0xB008 chunk under the node resolved from *p; if rec[0]==0 it clears the found chunk, otherwise it upserts the 0xB008 entry and, gated by the two globals, copies rec's two payload dwords into a freshly allocated buffer.
+// @field Unknown +0x00 uint8_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x14 uint32_t field_0x14
+void fn_007AC840(uint32_t* p, uint8_t* rec) {
+    uint32_t node = 0;
+    ext_007B2B10(reinterpret_cast<void*>(static_cast<uintptr_t>(*p)), &node);
+    uint8_t* n = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(node));
+
+    uint32_t slot = 0;
+    if (rec[0] == 0) {
+        ext_007B2DF0(lift_field<uint32_t>(n, 0x14), 0xB008u, &slot);
+        ext_007B2D20(reinterpret_cast<void*>(static_cast<uintptr_t>(slot)));
+        return;
+    }
+
+    ext_007B2EF0(n, 0xB008u, &slot);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    void* buf = ext_007B3380(slot);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    lift_field<uint32_t>(buf, 0) = lift_field<uint32_t>(rec, 4);
+    lift_field<uint32_t>(buf, 4) = lift_field<uint32_t>(rec, 8);
+}
+} // namespace lift_007AC840
