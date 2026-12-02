@@ -9496,3 +9496,155 @@ void fn_00566430(void* self) {
     }
 }
 } // namespace lift_00566430
+
+// [0x00566790]
+namespace lift_00566790 {
+// @name Unknown::buildIKChainFromNodes
+// @class Unknown
+// @summary Builds an XSI IK chain from a chain of matching child nodes (type 2/3), configuring joints, lengths, transforms, and FCurves.
+// @field Unknown +0x420 uint32_t field_0x420
+// @field Node +0x1d4 void** children_begin
+// @field Node +0x1d8 void** children_end
+// @field Node +0x1e0 int32_t node_type
+// @field Node +0x1e4 uint8_t name_str
+
+
+void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+void __thiscall ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+void* __thiscall ext_007C574E(void* self, int32_t numJoints);
+void* __thiscall ext_007C5622(void* self);
+void** __thiscall ext_007C5646(void* self);
+void* __thiscall ext_007C5640(void* self);
+void __stdcall ext_005633A0(void* model, void* strObj);
+void __thiscall ext_00563430(void* self, void* model, void* arg2);
+void __thiscall ext_00564090(void* self, void* model, void* node);
+void __thiscall ext_005654A0(void* self, void* model);
+void __thiscall ext_007C5748(void* self, int32_t solverType);
+double __cdecl ext_006A7250(double x);
+void __thiscall ext_007C5742(void* self, float length);
+void __thiscall ext_005660E0(void* self, void* node, void* arg2, void* arg3);
+void __cdecl ext_006A5C5C(void* ptr);
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FC4;
+
+namespace {
+struct LocalVec {
+    uint32_t proxy;
+    void** begin;
+    void** end;
+    void** cap;
+};
+} // namespace
+
+void* __thiscall fn_00566790(void* self, void* node, void* parentModel, void* arg3) {
+    void* result = nullptr;
+    LocalVec vec{};
+    void* tmpOut[2] = {nullptr, nullptr};
+    ext_00596660(&vec, tmpOut, &vec, nullptr, &vec, nullptr);
+
+    void* cur = node;
+    ext_0041A920(&vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&cur)));
+
+    if (cur != nullptr) {
+        while (true) {
+            void* found = nullptr;
+            void** it = lift_field<void**>(cur, 0x1d4);
+            void** end = lift_field<void**>(cur, 0x1d8);
+            if (it > end) {
+                reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+            }
+            for (; it != end; ++it) {
+                void* child = *it;
+                if (child != nullptr && found == nullptr) {
+                    int32_t type = lift_field<int32_t>(child, 0x1e0);
+                    if (type == 2 || type == 3) {
+                        using GetNameFn = void*(__thiscall*)(void*);
+                        void** vtbl = *reinterpret_cast<void***>(cur);
+                        void* nodeName = reinterpret_cast<GetNameFn>(vtbl[0x24 / 4])(cur);
+                        using StrEqFn = bool(__cdecl*)(void*, void*);
+                        void* childName = reinterpret_cast<uint8_t*>(child) + 0x1e4;
+                        if (reinterpret_cast<StrEqFn>(mem_00924FC4)(childName, nodeName)) {
+                            found = child;
+                        }
+                    }
+                }
+            }
+            if (found == nullptr) {
+                break;
+            }
+            if (vec.begin != nullptr && (vec.end - vec.begin) < (vec.cap - vec.begin)) {
+                *vec.end = found;
+                vec.end += 1;
+            } else {
+                void* insOut[2] = {nullptr, nullptr};
+                ext_0059A140(&vec, insOut, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec.end)), 1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&found)));
+            }
+            cur = found;
+        }
+    }
+
+    int32_t count = (vec.begin != nullptr) ? static_cast<int32_t>(vec.end - vec.begin) : 0;
+    for (int32_t i = 0; i <= count - 1; ++i) {
+        void* n = vec.begin[i];
+        if (i == 0) {
+            lift_field<int32_t>(n, 0x1e0) = 1;
+        } else {
+            lift_field<int32_t>(n, 0x1e0) = (i == count - 1) ? 3 : 2;
+        }
+    }
+
+    if (count > 2) {
+        void* ikRoot = ext_007C574E(parentModel, count - 2);
+        result = ikRoot;
+        void* ikPrim = ext_007C5622(ikRoot);
+        void** jointList = ext_007C5646(ikPrim);
+        void* effector = ext_007C5640(ikPrim);
+
+        void* rootNode = vec.begin[0];
+        ext_005633A0(ikRoot, rootNode);
+        ext_00563430(self, ikRoot, arg3);
+        ext_00564090(self, ikRoot, rootNode);
+        ext_005654A0(self, ikRoot);
+
+        for (int32_t i = 1; i <= count - 2; ++i) {
+            void* curNode = vec.begin[i];
+            void* joint = jointList[i - 1];
+            ext_005633A0(joint, curNode);
+            ext_00563430(self, joint, arg3);
+            ext_00564090(self, joint, curNode);
+            ext_005654A0(self, joint);
+
+            void* jointPrim = ext_007C5622(joint);
+            ext_007C5748(jointPrim, 0);
+
+            void* nextNode = vec.begin[i + 1];
+            void* subObj = reinterpret_cast<uint8_t*>(nextNode) + 4;
+            using GetMatFn = void*(__thiscall*)(void*, uint32_t);
+            void** subVtbl = *reinterpret_cast<void***>(subObj);
+            void* matPtr = reinterpret_cast<GetMatFn>(subVtbl[0x0c / 4])(subObj, lift_field<uint32_t>(self, 0x420));
+
+            float m[16];
+            std::memcpy(m, matPtr, sizeof(m));
+            float lenSq = m[12] * m[12] + m[13] * m[13] + m[14] * m[14];
+            float len = static_cast<float>(ext_006A7250(static_cast<double>(lenSq)));
+            ext_007C5742(jointPrim, len);
+
+            ext_005660E0(self, curNode, joint, arg3);
+        }
+
+        void* lastNode = vec.begin[count - 1];
+        ext_005633A0(effector, lastNode);
+        ext_00563430(self, effector, arg3);
+        ext_00564090(self, effector, lastNode);
+        ext_005660E0(self, lastNode, effector, arg3);
+        ext_005654A0(self, effector);
+    }
+
+    if (vec.begin != nullptr) {
+        ext_006A5C5C(vec.begin);
+    }
+    return result;
+}
+} // namespace lift_00566790

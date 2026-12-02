@@ -6295,7 +6295,7 @@ struct Unknown_Fields {
     // +0x41C uint32_t                 field_0x41C  (evidence: 0x00463970, 0x00463B70, 0x00536F10, 0x00558C10) // CONFLICT: multiple definitions at +0x41C
     // +0x41C void*                    field_0x41c  (evidence: 0x0055DB00) // CONFLICT: multiple definitions at +0x41C
     // +0x420 uint32_t                 evalParam  (evidence: 0x005720D0) // CONFLICT: multiple definitions at +0x420
-    // +0x420 uint32_t                 field_0x420  (evidence: 0x00463970, 0x00463B70, 0x00555D70, 0x00557430, 0x005576F0, 0x00558C10, 0x00560B10, 0x00563FE0, 0x005661E0, 0x00566580, 0x0056B930, 0x0056C1F0, 0x00576870) // CONFLICT: multiple definitions at +0x420
+    // +0x420 uint32_t                 field_0x420  (evidence: 0x00463970, 0x00463B70, 0x00555D70, 0x00557430, 0x005576F0, 0x00558C10, 0x00560B10, 0x00563FE0, 0x005661E0, 0x00566580, 0x00566790, 0x0056B930, 0x0056C1F0, 0x00576870) // CONFLICT: multiple definitions at +0x420
     // +0x420 void*                    field_0x420  (evidence: 0x00553760, 0x00556250, 0x0055F4E0, 0x0055FAF0, 0x00564F10, 0x0056C5B0, 0x00571E80) // CONFLICT: multiple definitions at +0x420
     // +0x420 uint32_t                 flag_420  (evidence: 0x004D3A40) // CONFLICT: multiple definitions at +0x420
     // +0x420 void*                    pTargetObject  (evidence: 0x00575400) // CONFLICT: multiple definitions at +0x420
