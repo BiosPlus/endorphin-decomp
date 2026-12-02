@@ -7290,3 +7290,93 @@ void* sub_005379C0(uint32_t arg0) {
     return obj;
 }
 } // namespace lift_005379C0
+
+// [0x00534660]
+namespace lift_00534660 {
+// @name Renderer::initColors
+// @class Renderer
+// @summary Initializes the color palette from config, resolves named color entries, sets OpenGL color material, and updates the contrasting foreground color.
+// @field Renderer +0x38 void* field_0x38
+// @field Renderer +0x300 ColorPalette colorPalette
+// @field Renderer +0x4AC void* backgroundColor
+// @field Renderer +0x4B0 void* field_0x4B0
+
+
+extern void ext_0053A580();
+extern void* ext_006690D0();
+extern int ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3);
+extern void ext_0052B1A0(void* self);
+extern void ext_00679C40(const void* msg);
+extern void* ext_0052AD00(void* self, const void* key);
+extern void* ext_0052ADA0(void* self, const void* key);
+extern void ext_0066A330(void* self, float a0, float a1, float a2, float a3);
+extern void ext_005305E0(void* self, void* arg1);
+extern void ext_00493D90(void* self);
+
+extern const uint32_t mem_00924FE4;
+extern const uint32_t mem_00A9F06C;
+extern const uint32_t mem_00924FF4;
+extern const uint32_t mem_00924FF0;
+extern const uint32_t mem_00924FCC;
+extern const uint32_t mem_0092541C;
+extern const uint32_t mem_00925418;
+extern const uint32_t mem_00A44158;
+extern const uint32_t mem_00A44154;
+extern const uint32_t mem_009324A4;
+
+void fn_00534660(void* self) {
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_00924FF0;
+    (void)mem_00924FCC;
+    ext_0053A580();
+
+    std::string key(reinterpret_cast<const char*>(0x009547D4));
+    std::string section(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F06C)));
+    std::string configPath;
+
+    void* configObj = ext_006690D0();
+    ext_00669AD0(configObj, &configPath, &section, &key);
+
+    void* colorPalette = static_cast<uint8_t*>(self) + 0x300;
+    try {
+        ext_0052B1A0(colorPalette);
+        void** vtable = *reinterpret_cast<void***>(colorPalette);
+        using LoadFn = void(__thiscall*)(void*, const char*, int);
+        reinterpret_cast<LoadFn>(vtable[0x20 / sizeof(void*)])(colorPalette, configPath.c_str(), 0);
+    } catch (const std::exception& ex) {
+        std::string msg = std::string(reinterpret_cast<const char*>(0x00954924)) + ex.what();
+        ext_00679C40(&msg);
+        ext_0052B1A0(colorPalette);
+    }
+
+    uint32_t* outPtr = reinterpret_cast<uint32_t*>(0x00AEFED0);
+    for (uintptr_t keyAddr = 0x00AEF490; keyAddr < 0x00AEF634; keyAddr += 0x1C) {
+        *outPtr++ = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
+            ext_0052AD00(colorPalette, reinterpret_cast<const void*>(keyAddr))));
+    }
+
+    using GlColorMaterialFn = void(__stdcall*)(uint32_t, uint32_t);
+    using GlEnableFn = void(__stdcall*)(uint32_t);
+    reinterpret_cast<GlColorMaterialFn>(static_cast<uintptr_t>(mem_0092541C))(0x408, 0x1201);
+    reinterpret_cast<GlEnableFn>(static_cast<uintptr_t>(mem_00925418))(0xB57);
+
+    std::string name1(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A44158)));
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x4B0) = ext_0052ADA0(colorPalette, &name1);
+
+    std::string name2(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A44154)));
+    void* bgColor = ext_0052ADA0(colorPalette, &name2);
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x4AC) = bgColor;
+
+    const float* rgb = static_cast<const float*>(bgColor);
+    const float threshold = *reinterpret_cast<const float*>(&mem_009324A4);
+    float invR = (rgb[0] >= threshold) ? 0.0f : 1.0f;
+    float invG = (rgb[1] >= threshold) ? 0.0f : 1.0f;
+    float invB = (rgb[2] >= threshold) ? 0.0f : 1.0f;
+
+    uint8_t vec4[16];
+    ext_0066A330(vec4, invR, invG, invB, 1.0f);
+    ext_005305E0(*reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x38), vec4);
+    ext_00493D90(vec4);
+}
+} // namespace lift_00534660

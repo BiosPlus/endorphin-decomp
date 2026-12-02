@@ -10,5 +10,9 @@
 namespace lifted_layout {
 struct Renderer_Fields {
     // +0x0   void*                    vtable  (evidence: 0x0053B130)
+    // +0x38  void*                    field_0x38  (evidence: 0x00534660)
+    // +0x300 ColorPalette             colorPalette  (evidence: 0x00534660)
+    // +0x4AC void*                    backgroundColor  (evidence: 0x00534660)
+    // +0x4B0 void*                    field_0x4B0  (evidence: 0x00534660)
 };
 } // namespace lifted_layout
