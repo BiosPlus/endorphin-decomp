@@ -7982,3 +7982,64 @@ uint32_t fn_006A3FA0(uint32_t* handleOut, uint32_t flag) {
     return result;
 }
 } // namespace lift_006A3FA0
+
+// [0x006A4B50] sub_006A4B50 (202 bytes)
+namespace lift_006A4B50 {
+// Known callee 0x006A6EF8: thunk_MSVCR80_memcpy (IAT jump thunk forwarding to MSVCR80!memcpy.)
+extern void ext_006A6EF8(void* dst, const void* src, size_t n);
+// Known callee 0x006A43D0: MD5::transform (Performs the MD5 compression function on a 64-byte block, updating the 128-bit state at +0x08..+0x14.)
+extern void ext_006A43D0(void* state, const void* block);
+
+// @name MD5::update
+// @class MD5
+// @summary Appends len bytes to the MD5 context, buffering partial blocks at +0x18 and running transform on each full 64-byte block.
+// @field MD5 +0x00 uint32_t bitCountLo
+// @field MD5 +0x04 uint32_t bitCountHi
+// @field MD5 +0x18 uint8_t buffer[64]
+void fn_006A4B50(void* ctx, const uint8_t* data, int32_t len) {
+    if (len <= 0) {
+        return;
+    }
+
+    uint32_t& bitCountLo = lift_field<uint32_t>(ctx, 0x00);
+    uint32_t& bitCountHi = lift_field<uint32_t>(ctx, 0x04);
+    uint8_t* buffer = static_cast<uint8_t*>(ctx) + 0x18;
+
+    // Buffer offset is taken from the bit count before this update.
+    uint32_t bufIndex = (bitCountLo >> 3) & 0x3F;
+
+    const uint32_t bits = static_cast<uint32_t>(len) << 3;
+    bitCountLo += bits;
+    bitCountHi += static_cast<uint32_t>(len >> 29);
+    if (bitCountLo < bits) {
+        bitCountHi += 1; // carry out of the low word
+    }
+
+    const uint8_t* p = data;
+    uint32_t remaining = static_cast<uint32_t>(len);
+
+    if (bufIndex != 0) {
+        uint32_t take = (bufIndex + remaining > 64) ? (64 - bufIndex) : remaining;
+        ext_006A6EF8(buffer + bufIndex, p, take);
+        if (bufIndex + take < 64) {
+            return; // still not a full block
+        }
+        ext_006A43D0(ctx, buffer);
+        p += take;
+        remaining -= take;
+    }
+
+    if (remaining >= 64) {
+        uint32_t blocks = remaining >> 6;
+        remaining &= 0x3F;
+        do {
+            ext_006A43D0(ctx, p);
+            p += 64;
+        } while (--blocks != 0);
+    }
+
+    if (remaining != 0) {
+        ext_006A6EF8(buffer, p, remaining);
+    }
+}
+} // namespace lift_006A4B50
