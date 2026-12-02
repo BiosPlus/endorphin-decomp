@@ -12025,3 +12025,322 @@ int32_t __thiscall fn_006D04E0(void* self, void* stream, uint8_t skip_keys, uint
     return 0;
 }
 } // namespace lift_006D04E0
+
+// [0x006DF190]
+namespace lift_006DF190 {
+// @name Channel::evaluate
+// @class Channel
+// @summary Recursively evaluates an animation channel at a given time, with optional caching, parent/blend-channel combining, and rotation/quaternion conversion.
+// @field Channel +0x18 uint8_t flags
+// @field Channel +0x38 void* scalar_subchannel
+// @field Channel +0x3c Channel* time_remap_channel
+// @field Channel +0x40 Channel* blend_channel
+// @field Channel +0x54 int32_t mode
+// @field Channel +0x58 int32_t field_0x58
+// @field Channel +0x60 int32_t euler_order
+// @field Channel +0x68 uint32_t cache_state
+// @field Channel +0x70 double[4] cached_values
+// @field Channel +0x90 uint32_t cached_time_lo
+// @field Channel +0x94 uint32_t cached_time_hi
+
+
+extern uint8_t __thiscall ext_006E3A40(void* self);
+extern float __thiscall ext_006CE020(void* self, uint32_t arg0, uint32_t arg1, uint32_t* arg2);
+extern float __thiscall ext_006CD350(void* self, uint32_t arg0, uint32_t arg1, uint32_t* arg2);
+extern void __thiscall ext_006E0990(void* self, double* out, uint32_t t_lo, uint32_t t_hi, uint32_t* out_flag, uint8_t use_cache);
+extern void __cdecl ext_006C4440(void* out, const void* angles);
+extern void* __cdecl ext_006E0050(void* out, double value, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
+extern void __cdecl ext_006D2810(void* out_ptr, const void* quat_ptr);
+extern void __cdecl ext_006E05C0(double* out, const double* angles, uint32_t flags);
+extern void __thiscall ext_006E0920(void* self);
+extern void __cdecl ext_006E0390(double* out, double a0, double a1, double a2, uint32_t flags);
+extern void __cdecl ext_006C8200(double* out, const double* a, const double* b);
+extern double* __cdecl ext_006C4220(double* out, const double* m);
+extern double __cdecl ext_006DFFF0(const void* v);
+extern void __cdecl ext_006E00C0(void* out, const void* src, double scale);
+extern double __cdecl ext_006A73BA(double x);
+extern void* __cdecl ext_006E00F0(void* out_quat, const void* in_mat);
+extern void __cdecl ext_006E0090(void* dst, const void* src);
+extern double* __cdecl ext_006E0810(double* out, const double* q1, const double* q2);
+extern void* __thiscall ext_006E0900(void* self);
+extern void __cdecl ext_006E0940(double* dst, const double* q);
+extern double* __cdecl ext_006E01F0(double* out, const double* mat, uint32_t flags);
+
+extern double mem_00993C98;
+extern uint32_t mem_00996D70[];
+extern uint32_t mem_00996D74[];
+extern uint32_t mem_00996D78[];
+extern double mem_00993C90;
+extern double mem_0092A270;
+extern double mem_00993C88;
+extern double mem_0093F7B0;
+extern double mem_00993828;
+extern double mem_00993C80;
+extern double mem_009937F8;
+extern double mem_00993C78;
+extern double mem_00993800;
+extern double mem_00993C70;
+extern double mem_009937F0;
+extern double mem_00993C68;
+extern double mem_009937E8;
+
+namespace {
+
+void init_identity_mat4(double* m) {
+    std::memset(m, 0, sizeof(double) * 16);
+    m[0] = 1.0;
+    m[5] = 1.0;
+    m[10] = 1.0;
+    m[15] = 1.0;
+}
+
+void euler_to_quat_ypr(double* q, double a0, double a1, double a2) {
+    double r0 = a0 * mem_00993C98;
+    double r1 = a1 * mem_00993C98;
+    double r2 = a2 * mem_00993C98;
+    double c0 = std::cos(r0), s0 = std::sin(r0);
+    double c1 = std::cos(r1), s1 = std::sin(r1);
+    double c2 = std::cos(r2), s2 = std::sin(r2);
+    double c1_c2 = c1 * c2;
+    double x = c0 * c1_c2;
+    double y = s1 * c0 - c1 * s0;
+    double z = s1 * s0 + c1 * c0;
+    double w = s0 * c1_c2;
+    uint32_t* p_y = reinterpret_cast<uint32_t*>(&y);
+    uint32_t* p_z = reinterpret_cast<uint32_t*>(&z);
+    uint32_t* p_w = reinterpret_cast<uint32_t*>(&w);
+    ext_006E0050(q, x, p_y[0], p_y[1], p_z[0], p_z[1], p_w[0], p_w[1]);
+}
+
+} // namespace
+
+double* __thiscall fn_006DF190(void* self, double* out, uint32_t t_lo, uint32_t t_hi, uint32_t* out_flag, uint8_t use_cache) {
+    uint32_t local_flag = 0;
+    uint32_t* flag_ptr = out_flag ? out_flag : &local_flag;
+
+    void* remap = lift_field<void*>(self, 0x3C);
+    if (remap != nullptr) {
+        uint32_t child_flag = 0;
+        double child_out[4];
+        fn_006DF190(remap, child_out, t_lo, t_hi, &child_flag, use_cache);
+        uint32_t* co = reinterpret_cast<uint32_t*>(child_out);
+        t_lo = co[0];
+        t_hi = co[1];
+    }
+
+    if (use_cache != 0 && ext_006E3A40(self) != 0) {
+        bool time_match = (lift_field<uint32_t>(self, 0x90) == t_lo && lift_field<uint32_t>(self, 0x94) == t_hi);
+        if ((time_match || (lift_field<uint8_t>(self, 0x18) & 0x80) != 0) && lift_field<int32_t>(self, 0x58) == 0) {
+            double* dst = out;
+            if (lift_field<void*>(self, 0x38) != nullptr) {
+                *dst++ = lift_field<double>(self, 0x70);
+            }
+            int32_t count = 3;
+            if (lift_field<int32_t>(self, 0x54) != 4) {
+                void** vtbl = lift_field<void**>(self, 0x0);
+                using get_count_fn = int32_t (__thiscall*)(void*);
+                count = reinterpret_cast<get_count_fn>(vtbl[0x14 / 4])(self);
+            }
+            double* cached = reinterpret_cast<double*>(static_cast<uint8_t*>(self) + 0x70);
+            for (int32_t i = 0; i < count; ++i) {
+                dst[i] = cached[i];
+            }
+            return dst + count;
+        }
+    }
+
+    double* cur_out = out;
+    double* saved_out = out;
+    double quat_buf[4] = {0.0, 0.0, 0.0, 1.0};
+
+    void* scalar_sub = lift_field<void*>(self, 0x38);
+    if (scalar_sub != nullptr) {
+        double val = use_cache
+            ? static_cast<double>(ext_006CE020(scalar_sub, t_lo, t_hi, flag_ptr))
+            : static_cast<double>(ext_006CD350(scalar_sub, t_lo, t_hi, flag_ptr));
+        *cur_out++ = val;
+    }
+
+    void** vtbl = lift_field<void**>(self, 0x0);
+    using get_count_fn = int32_t (__thiscall*)(void*);
+    using get_sub_fn = void* (__thiscall*)(void*, int32_t);
+    int32_t count = reinterpret_cast<get_count_fn>(vtbl[0x14 / 4])(self);
+    int32_t mode = lift_field<int32_t>(self, 0x54);
+
+    if (mode == 4 && lift_field<int32_t>(self, 0x58) == 0) {
+        saved_out = quat_buf;
+        for (int32_t i = 0; i < count; ++i) {
+            void* sub = reinterpret_cast<get_sub_fn>(vtbl[0x18 / 4])(self, i);
+            fn_006DF190(sub, &quat_buf[i], t_lo, t_hi, flag_ptr, use_cache);
+        }
+    } else if (mode != 2) {
+        for (int32_t i = 0; i < count; ++i) {
+            void* sub = reinterpret_cast<get_sub_fn>(vtbl[0x18 / 4])(self, i);
+            cur_out = fn_006DF190(sub, cur_out, t_lo, t_hi, flag_ptr, use_cache);
+        }
+    } else {
+        ext_006E0990(self, cur_out, t_lo, t_hi, flag_ptr, use_cache);
+    }
+
+    void* blend_ch = lift_field<void*>(self, 0x40);
+    if (blend_ch != nullptr) {
+        void** b_vtbl = lift_field<void**>(blend_ch, 0x0);
+        int32_t blend_count = reinterpret_cast<get_count_fn>(b_vtbl[0x14 / 4])(blend_ch);
+        double blend_buf[4];
+        fn_006DF190(blend_ch, blend_buf, t_lo, t_hi, nullptr, use_cache);
+
+        if (lift_field<void*>(self, 0x38) != nullptr) {
+            if (mode >= 0 && mode <= 1) {
+                saved_out[0] += blend_buf[0];
+            } else if (mode == 3) {
+                saved_out[0] *= blend_buf[0];
+            }
+        } else {
+            if (mode == 0) {
+                for (int32_t i = 0; i < blend_count; ++i) {
+                    saved_out[i] += blend_buf[i];
+                }
+            } else if (mode == 1) {
+                for (int32_t i = 0; i < blend_count; ++i) {
+                    saved_out[i] *= blend_buf[i];
+                }
+            } else if (mode == 2) {
+                uint32_t euler_order = lift_field<uint32_t>(self, 0x60);
+                double mat1[16], mat2[16];
+                init_identity_mat4(mat1);
+                init_identity_mat4(mat2);
+                double euler_out[3] = {0.0, 0.0, 0.0};
+
+                if (euler_order == 0) {
+                    ext_006C4440(mat1, blend_buf);
+                    ext_006C4440(mat2, saved_out);
+                } else if (euler_order == 12) {
+                    double q_tmp[4];
+                    euler_to_quat_ypr(q_tmp, blend_buf[0], blend_buf[1], blend_buf[2]);
+                    ext_006D2810(mat1, q_tmp);
+                    euler_to_quat_ypr(q_tmp, saved_out[0], saved_out[1], saved_out[2]);
+                    ext_006D2810(mat2, q_tmp);
+                } else {
+                    uint32_t idx0 = mem_00996D70[euler_order * 3];
+                    uint32_t idx1 = mem_00996D74[euler_order * 3];
+                    uint32_t idx2 = mem_00996D78[euler_order * 3];
+                    double tmp_ang[3] = {blend_buf[idx0], blend_buf[idx1], blend_buf[idx2]};
+                    ext_006E05C0(mat1, tmp_ang, euler_order);
+                    ext_006E0920(tmp_ang);
+                    ext_006E0390(mat2, saved_out[idx0], saved_out[idx1], saved_out[idx2], euler_order);
+                }
+
+                ext_006C8200(mat1, mat2, mat1);
+
+                if (euler_order == 0) {
+                    ext_006C4220(euler_out, mat1);
+                } else if (euler_order == 12) {
+                    if (mat1[0] > mem_00993C90) {
+                        double q_tmp[4];
+                        double v_x = mat1[0] + mem_0092A270;
+                        double v_y = mat1[1];
+                        double v_z = -mat1[2];
+                        uint32_t* py = reinterpret_cast<uint32_t*>(&v_y);
+                        uint32_t* pz = reinterpret_cast<uint32_t*>(&v_z);
+                        ext_006E0050(q_tmp, v_x, py[0], py[1], pz[0], pz[1], 0, 0);
+                        double len = ext_006DFFF0(q_tmp);
+                        ext_006E00C0(q_tmp, q_tmp, mem_0092A270 / len);
+                        double d = q_tmp[1] * q_tmp[1] * q_tmp[0] * q_tmp[0];
+                        double s_val = 1.0;
+                        if (d > mem_00993C88) {
+                            s_val = std::sqrt(((mem_0092A270 - std::sqrt(mem_0092A270 - d * mem_0093F7B0)) * mem_00993828) / d);
+                        }
+                        euler_out[0] = ext_006A73BA(s_val * q_tmp[1]) * mem_00993C80;
+                        euler_out[1] = ext_006A73BA(s_val * q_tmp[0]) * mem_00993C80;
+                        double q_mat[4];
+                        ext_006E00F0(q_mat, mat1);
+                        ext_006E0090(q_tmp, q_tmp);
+                        ext_006E0810(q_mat, q_tmp, q_mat);
+                        double q_len = ext_006DFFF0(q_mat);
+                        ext_006E00C0(q_mat, q_mat, mem_0092A270 / q_len);
+                        double y_axis[4];
+                        ext_006E0900(y_axis);
+                        ext_006E0940(y_axis, q_mat);
+                        euler_out[2] = std::atan2(y_axis[2], y_axis[1]) * mem_009937F8;
+                    } else {
+                        euler_out[0] = 180.0;
+                        euler_out[1] = 180.0;
+                        euler_out[2] = mem_00993C78;
+                    }
+                } else {
+                    double tmp_ang[3];
+                    ext_006E0920(tmp_ang);
+                    ext_006E01F0(tmp_ang, mat1, euler_order);
+                    uint32_t idx0 = mem_00996D70[euler_order * 3];
+                    uint32_t idx1 = mem_00996D74[euler_order * 3];
+                    uint32_t idx2 = mem_00996D78[euler_order * 3];
+                    euler_out[idx0] = tmp_ang[0];
+                    euler_out[idx1] = tmp_ang[1];
+                    euler_out[idx2] = tmp_ang[2];
+                }
+
+                saved_out[0] = euler_out[0];
+                saved_out[1] = euler_out[1];
+                saved_out[2] = euler_out[2];
+            } else if (mode == 3) {
+                double q1[4] = {blend_buf[0], blend_buf[1], blend_buf[2], blend_buf[3]};
+                double q2[4] = {saved_out[0], saved_out[1], saved_out[2], saved_out[3]};
+                ext_006E0810(q1, q2, q1);
+                saved_out[0] = q1[0];
+                saved_out[1] = q1[1];
+                saved_out[2] = q1[2];
+                saved_out[3] = q1[3];
+            }
+        }
+    }
+
+    double* ret_out = cur_out;
+    if (lift_field<int32_t>(self, 0x54) == 4 && lift_field<int32_t>(self, 0x58) == 0) {
+        double q_in[4] = {saved_out[0], saved_out[1], saved_out[2], saved_out[3]};
+        double mat[16];
+        init_identity_mat4(mat);
+        ext_006D2810(mat, q_in);
+
+        double euler_out[3];
+        if (mat[8] >= mem_00993800) {
+            euler_out[0] = std::atan2(-mat[6], -mat[5]) * mem_009937F8;
+            euler_out[1] = mem_00993C70;
+            euler_out[2] = 0.0;
+        } else if (mat[8] <= mem_009937F0) {
+            euler_out[0] = std::atan2(mat[9], mat[10]) * mem_009937F8;
+            euler_out[1] = mem_00993C68;
+            euler_out[2] = 0.0;
+        } else {
+            euler_out[0] = std::atan2(mat[4], mat[2]) * mem_009937F8;
+            euler_out[1] = ext_006A73BA(mat[8]) * mem_009937E8;
+            euler_out[2] = std::atan2(mat[1], mat[0]) * mem_009937F8;
+        }
+        cur_out[0] = euler_out[0];
+        cur_out[1] = euler_out[1];
+        cur_out[2] = euler_out[2];
+        ret_out = cur_out + 3;
+    }
+
+    if (use_cache != 0 && lift_field<int32_t>(self, 0x58) == 0) {
+        lift_field<uint32_t>(self, 0x68) = 2;
+        lift_field<uint32_t>(self, 0x90) = t_lo;
+        lift_field<uint32_t>(self, 0x94) = t_hi;
+        if (lift_field<void*>(self, 0x38) != nullptr) {
+            lift_field<double>(self, 0x70) = saved_out[0];
+        }
+        double* cached = reinterpret_cast<double*>(static_cast<uint8_t*>(self) + 0x70);
+        if (lift_field<int32_t>(self, 0x54) == 4) {
+            cached[0] = saved_out[0];
+            cached[1] = saved_out[1];
+            cached[2] = saved_out[2];
+            return ret_out;
+        }
+        int32_t n = reinterpret_cast<get_count_fn>(vtbl[0x14 / 4])(self);
+        for (int32_t i = 0; i < n; ++i) {
+            cached[i] = saved_out[i];
+        }
+    }
+
+    return ret_out;
+}
+} // namespace lift_006DF190
