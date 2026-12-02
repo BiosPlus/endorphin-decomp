@@ -3690,3 +3690,133 @@ int __cdecl fn_007E5D10(void* pairPtr, void* resultPtr) {
     return hasContacts;
 }
 } // namespace lift_007E5D10
+
+// [0x007ED7B0]
+namespace lift_007ED7B0 {
+// @name intersectBoxCylinder
+// @summary Computes intersection points between an oriented box and a finite Z-aligned cylinder by clipping box edges against the cylinder and cylinder edges against the box, then transforming results to world space.
+
+    extern uint32_t mem_0099EC8C;
+    extern float mem_0093F7B8;
+
+    void ext_007E8F00(float* self, const float* src);
+    void ext_007ED4E0(const float* dir, const float* origin, float** outPtr, const float* box, float eps);
+    void ext_007ED5A0(const float* dir, const float* box, const float* origin, float** outCursor, float epsScale);
+    void ext_007E9320(const float* origin, const float* dir, uint8_t** poolCursor, float radius, float halfHeight, float tEnd, float tStart, float scale);
+    void ext_007E9460(void* esi, void* edi, float** outCursor, float radius, float halfHeight, float tMin, float tMax, float scale);
+
+static inline float safeRecip(float v, float eps) {
+    return (std::fabs(v) > eps) ? (1.0f / v) : 0.0f;
+}
+
+void sub_007ED7B0(
+    float** outCursor,
+    const float* boxMat,
+    const float* cylBox,
+    float scale0,
+    float scale1,
+    const float* axis0,
+    const float* axis1,
+    const float* axis2,
+    float radius,
+    float halfHeight,
+    float scale
+) {
+    float invBoxMat[16];
+    ext_007E8F00(invBoxMat, boxMat);
+
+    float pool[96];
+    float* poolCursor = pool;
+
+    float v0[3] = { axis0[0] * scale0, axis0[1] * scale0, axis0[2] * scale0 };
+    float v1[3] = { axis1[0] * scale0, axis1[1] * scale0, axis1[2] * scale0 };
+    float v2[3] = { axis2[0] * scale1, axis2[1] * scale1, axis2[2] * scale1 };
+
+    float eps = *reinterpret_cast<const float*>(&mem_0099EC8C);
+    float inv_v1[3] = { safeRecip(v1[0], eps), safeRecip(v1[1], eps), safeRecip(v1[2], eps) };
+    float inv_v2[3] = { safeRecip(v2[0], eps), safeRecip(v2[1], eps), safeRecip(v2[2], eps) };
+
+    const float* boxPos = boxMat + 12;
+    float orig[3];
+
+    orig[0] = boxPos[0] + v0[0]; orig[1] = boxPos[1] + v0[1]; orig[2] = boxPos[2] + v0[2];
+    ext_007ED4E0(v1, orig, &poolCursor, cylBox, halfHeight);
+
+    orig[0] = boxPos[0] + v1[0]; orig[1] = boxPos[1] + v1[1]; orig[2] = boxPos[2] + v1[2];
+    ext_007ED4E0(v0, orig, &poolCursor, cylBox, halfHeight);
+
+    orig[0] = boxPos[0] - v0[0]; orig[1] = boxPos[1] - v0[1]; orig[2] = boxPos[2] - v0[2];
+    ext_007ED4E0(v1, orig, &poolCursor, cylBox, halfHeight);
+
+    orig[0] = boxPos[0] - v1[0]; orig[1] = boxPos[1] - v1[1]; orig[2] = boxPos[2] - v1[2];
+    ext_007ED4E0(v0, orig, &poolCursor, cylBox, halfHeight);
+
+    orig[0] = boxPos[0] + v2[0]; orig[1] = boxPos[1] + v2[1]; orig[2] = boxPos[2] + v2[2];
+    ext_007ED5A0(inv_v1, cylBox, orig, &poolCursor, halfHeight);
+
+    orig[0] = boxPos[0] - v2[0]; orig[1] = boxPos[1] - v2[1]; orig[2] = boxPos[2] - v2[2];
+    ext_007ED5A0(inv_v1, cylBox, orig, &poolCursor, halfHeight);
+
+    float e0[3] = { invBoxMat[0] * cylBox[0], invBoxMat[1] * cylBox[0], invBoxMat[2] * cylBox[0] };
+    float e1[3] = { invBoxMat[4] * cylBox[1], invBoxMat[5] * cylBox[1], invBoxMat[6] * cylBox[1] };
+    float e2[3] = { invBoxMat[8] * cylBox[2], invBoxMat[9] * cylBox[2], invBoxMat[10] * cylBox[2] };
+    const float* invPos = invBoxMat + 12;
+
+    float tStart = mem_0093F7B8;
+    float tEnd = 1.0f;
+    uint8_t** poolByteCursor = reinterpret_cast<uint8_t**>(&poolCursor);
+
+    float p[3];
+    float d[3];
+
+    p[0] = invPos[0] + e1[0]; p[1] = invPos[1] + e1[1]; p[2] = invPos[2] + e1[2];
+    d[0] = p[0] + e0[0]; d[1] = p[1] + e0[1]; d[2] = p[2] + e0[2];
+    ext_007E9320(d, e2, poolByteCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    d[0] = p[0] - e0[0]; d[1] = p[1] - e0[1]; d[2] = p[2] - e0[2];
+    ext_007E9320(d, e2, poolByteCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    p[0] = invPos[0] - e1[0]; p[1] = invPos[1] - e1[1]; p[2] = invPos[2] - e1[2];
+    d[0] = p[0] - e0[0]; d[1] = p[1] - e0[1]; d[2] = p[2] - e0[2];
+    ext_007E9320(d, e2, poolByteCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    d[0] = p[0] + e0[0]; d[1] = p[1] + e0[1]; d[2] = p[2] + e0[2];
+    ext_007E9320(d, e2, poolByteCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    p[0] = invPos[0] + e0[0]; p[1] = invPos[1] + e0[1]; p[2] = invPos[2] + e0[2];
+    d[0] = p[0] + e2[0]; d[1] = p[1] + e2[1]; d[2] = p[2] + e2[2];
+    ext_007E9320(d, e1, poolByteCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    d[0] = p[0] - e2[0]; d[1] = p[1] - e2[1]; d[2] = p[2] - e2[2];
+    ext_007E9320(d, e1, poolByteCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    p[0] = invPos[0] - e0[0]; p[1] = invPos[1] - e0[1]; p[2] = invPos[2] - e0[2];
+    d[0] = p[0] - e2[0]; d[1] = p[1] - e2[1]; d[2] = p[2] - e2[2];
+    ext_007E9320(d, e1, poolByteCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    d[0] = p[0] + e2[0]; d[1] = p[1] + e2[1]; d[2] = p[2] + e2[2];
+    ext_007E9320(d, e1, poolByteCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    p[0] = invPos[0] + e2[0]; p[1] = invPos[1] + e2[1]; p[2] = invPos[2] + e2[2];
+    d[0] = p[0] + e1[0]; d[1] = p[1] + e1[1]; d[2] = p[2] + e1[2];
+    ext_007E9460(e0, d, &poolCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    d[0] = p[0] - e1[0]; d[1] = p[1] - e1[1]; d[2] = p[2] - e1[2];
+    ext_007E9460(e0, d, &poolCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    p[0] = invPos[0] - e2[0]; p[1] = invPos[1] - e2[1]; p[2] = invPos[2] - e2[2];
+    d[0] = p[0] - e1[0]; d[1] = p[1] - e1[1]; d[2] = p[2] - e1[2];
+    ext_007E9460(e0, d, &poolCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    d[0] = p[0] + e1[0]; d[1] = p[1] + e1[1]; d[2] = p[2] + e1[2];
+    ext_007E9460(e0, d, &poolCursor, radius, halfHeight, tStart, tEnd, scale);
+
+    for (const float* it = pool; it != poolCursor; it += 3) {
+        float* out = *outCursor;
+        *outCursor = out + 3;
+        out[0] = it[0] * boxMat[0] + it[1] * boxMat[4] + it[2] * boxMat[8] + boxMat[12];
+        out[1] = it[0] * boxMat[1] + it[1] * boxMat[5] + it[2] * boxMat[9] + boxMat[13];
+        out[2] = it[0] * boxMat[2] + it[1] * boxMat[6] + it[2] * boxMat[10] + boxMat[14];
+    }
+}
+} // namespace lift_007ED7B0
