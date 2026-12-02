@@ -8772,3 +8772,275 @@ L809414:
     return esi;
 }
 } // namespace lift_00808D90
+
+// [0x00809E90] sub_00809E90 (1520 bytes)
+namespace lift_00809E90 {
+extern void ext_0080A750(uint32_t str);
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern void ext_0080F7F0(char* buf, const char* fmt, ...);
+extern uint16_t ext_0080ACF0(uint32_t op, uint32_t arg1);
+extern void* ext_0080B560(void* hMem);
+extern uint32_t ext_00805FA0(uint32_t mode, uint32_t arg1, uint32_t arg2, uint32_t arg3,
+                                 uint32_t arg4, uint32_t arg5, uint32_t arg6, uint8_t** out_ctx);
+extern uint32_t ext_00809580(uint8_t* ctx, uint32_t* out1, uint32_t* out2, uint32_t* out4,
+                                 uint32_t* out5, uint32_t* out3_b, uint32_t* out3_a, uint32_t* out6,
+                                 uint32_t* out7, uint32_t* out8);
+extern uint32_t ext_00809A50(uint8_t* cache, uint8_t* ctx, uint32_t* outSize, uint32_t* outData,
+                                 uint32_t* outCount, uint8_t* outHeader);
+extern uint32_t ext_00806CC0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                                 uint32_t a5, uint32_t a6, uint32_t a7);
+extern uint32_t ext_0080A480(uint8_t* ctx, uint32_t tag, uint32_t width, uint32_t bits,
+                                 uint32_t unused, uint32_t param);
+extern uint32_t ext_008592A0(const uint8_t* data, uint32_t len);
+extern uint32_t ext_00806E30(uint8_t* ctx, uint32_t offset, uint32_t size, const uint8_t* src);
+extern uint32_t ext_00808D90(uint8_t* ctx, char** outBuf, const uint8_t* arg3);
+
+extern int mem_00AB58E8;
+extern int mem_00AB5904;
+extern int mem_00AB593C;
+extern int mem_00AB5970;
+extern int mem_00AB59F8;
+extern int mem_00AB5A34;
+extern int mem_00AB5A70;
+extern int mem_00AB5AB4;
+extern int mem_00AB5AF0;
+extern int mem_00AB5B40;
+extern int mem_00AB5B64;
+extern int mem_00AB5B94;
+extern int mem_00AB5BD0;
+extern int mem_00AB59B0;
+
+static inline uint8_t* to_ptr(uint32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t to_u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Shared tail used by every failure path: flag the session as busy (8), release it,
+// flag it idle (1), release again, then free the record handle (sess).
+static void classic_update_close(uint8_t* sess) {
+    lift_field<uint16_t>(sess, 0x18) = 8;
+    ext_0080ACF0(1, to_u32(sess));
+    lift_field<uint16_t>(sess, 0x18) = 1;
+    ext_0080ACF0(1, to_u32(sess));
+    ext_0080B560(sess);
+}
+
+// @name classic_update
+// @summary Validates a classic memory-update request against the device block table, reads the WPBT header, writes a CRC-protected update block, and logs each failure to the TLS buffer.
+// @field ClassicSession +0x18 uint16_t state
+// @field ClassicCtx +0x0c uint8_t flags
+// @field ClassicCtx +0x10 ClassicMemDesc* memDesc
+// @field ClassicRequest +0x08 uint16_t field_0x08
+// @field ClassicRequest +0x0a uint16_t field_0x0a
+// @field ClassicMemDesc +0x00 uint32_t field_0x00
+// @field ClassicMemDesc +0x04 uint32_t field_0x04
+// @field ClassicMemDesc +0x08 uint32_t field_0x08
+// @field ClassicMemDesc +0x0c uint32_t field_0x0c
+// @field ClassicMemDesc +0x10 uint32_t field_0x10
+// @field ClassicMemDesc +0x14 uint32_t entryCount
+// @field ClassicUpdateTable +0x10 ClassicTableRef* table
+// @field ClassicUpdateTable +0x18 ClassicTableEntry* entries
+// @field ClassicTableEntry +0x00 uint32_t tag
+// @field ClassicTableEntry +0x04 uint32_t field_0x04
+// @field ClassicTableEntry +0x08 uint32_t field_0x08
+// @field ClassicTableEntry +0x0c uint32_t field_0x0c
+uint32_t fn_00809E90(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    uint8_t* sess = nullptr;          // frame slot 0x10: session from classic_search_local
+    uint32_t l14 = 0;                 // frame slot 0x14: outData from readWpbtHeaderCached
+    uint32_t l18 = 0;                 // frame slot 0x18: outSize from readWpbtHeaderCached
+    uint32_t l1c = 0;                 // frame slot 0x1c: outCount
+    uint32_t l20 = 0;                 // frame slot 0x20: out3_b from queryDeviceInfo
+    uint8_t hdr[0x10] = {};           // frame slot 0x24: 14-byte header, then count and CRC
+    char msg[0x20] = {};              // frame slot 0x34: formatted log text
+
+    uint32_t edi = arg2;
+    uint32_t ebx = arg3;
+    uint32_t esi = 0;
+    uint32_t ebp = 0;
+    uint32_t off = 0;
+    uint32_t desc = 0;
+    uint32_t ecx = 0;
+    uint32_t edx = 0;
+    uint32_t tag = 0;
+    uint32_t entry = 0;
+    uint32_t table = 0;
+
+    ext_0080A750(to_u32(&mem_00AB58E8));
+
+    {
+        uint32_t a3 = lift_field<uint32_t>(to_ptr(edi), 0x10);
+        if (a3 != 0) {
+            a3 = lift_field<uint32_t>(to_ptr(a3), 0);
+        }
+        uint32_t cx = lift_field<uint16_t>(to_ptr(ebx), 0x08);
+        uint32_t dx = lift_field<uint16_t>(to_ptr(ebx), 0x0a);
+        uint32_t r = ext_00805FA0(0, 0, 0, a3, cx, dx, 0x1000, &sess);
+        if (r != 0) {
+            ext_0080A800(to_u32(&mem_00AB5904), r);
+            return 0x12;
+        }
+    }
+
+    esi = ext_00809580(sess, nullptr, nullptr, nullptr, nullptr, &l20, nullptr, nullptr, nullptr, nullptr);
+    if (esi != 0) {
+        classic_update_close(sess);
+        ext_0080A800(to_u32(&mem_00AB593C), esi);
+        return esi;
+    }
+
+    esi = ext_00809A50(sess, nullptr, &l18, &l14, &l1c, hdr);
+    if (esi == 0) {
+        goto L_80A006;
+    }
+    if (esi == 0x258) {
+        ext_0080A750(to_u32(&mem_00AB59B0));
+        return 0x14;
+    }
+    classic_update_close(sess);
+    ext_0080A800(to_u32(&mem_00AB5970), esi);
+    return esi;
+
+L_80A006:
+    l18 = l18 - 0x10;
+    desc = lift_field<uint32_t>(to_ptr(edi), 0x10);
+    if (desc == 0) {
+        goto L_80A3F5;
+    }
+    edx = l1c << 2;
+    ecx = l18 - edx;
+    esi = lift_field<uint32_t>(to_ptr(desc), 0x04);
+    if (esi > ecx) {
+        classic_update_close(sess);
+        ext_0080A750(to_u32(&mem_00AB59F8));
+        return 0x13;
+    }
+
+L_80A07F:
+    if (lift_field<uint32_t>(to_ptr(desc), 0x0c) > edx) {
+        classic_update_close(sess);
+        ext_0080A750(to_u32(&mem_00AB5A34));
+        return 0x13;
+    }
+    ecx = lift_field<uint32_t>(to_ptr(desc), 0x08);
+    if (ecx > 0x10) {
+        classic_update_close(sess);
+        ext_0080A750(to_u32(&mem_00AB5A70));
+        return 0x13;
+    }
+    if (ecx != 0 && l20 == 0) {
+        classic_update_close(sess);
+        ext_0080A750(to_u32(&mem_00AB5AB4));
+        return 0x13;
+    }
+
+    ecx = lift_field<uint32_t>(to_ptr(desc), 0x10);
+    if (ecx != 0 && ecx != l14) {
+        classic_update_close(sess);
+        ext_0080F7F0(msg, reinterpret_cast<const char*>(&mem_00AB5AF0), l14, ecx);
+        ext_0080A750(to_u32(msg));
+        return 0x15;
+    }
+
+    ebx = lift_field<uint32_t>(to_ptr(desc), 0x14);
+    if (ebx == 0) {
+        classic_update_close(sess);
+        ext_0080A750(to_u32(&mem_00AB5B40));
+        return 0x13;
+    }
+
+    // 80A266: walk the entries
+    ebp = 0;
+    off = 0;
+    for (;;) {
+        {
+            uint32_t q = lift_field<uint32_t>(to_ptr(arg1), 0x10);
+            table = lift_field<uint32_t>(to_ptr(q), 0x18);
+            entry = table + off;
+            tag = lift_field<uint32_t>(to_ptr(table), off);
+        }
+
+        edx = tag - 0xfff0;
+        if (edx == 0) {
+            goto L_80A295;
+        }
+        edx -= 1;
+        if (edx == 0) {
+            goto L_80A2C7;
+        }
+        edx -= 1;
+        if (edx != 0) {
+            goto L_80A2E9;
+        }
+
+    L_80A295:
+        esi = ext_00806CC0(to_u32(sess), 0, tag,
+                           lift_field<uint32_t>(to_ptr(entry), 0x04),
+                           lift_field<uint32_t>(to_ptr(entry), 0x08),
+                           lift_field<uint32_t>(to_ptr(entry), 0x0c), 1);
+        goto L_80A2B3;
+
+    L_80A2C7:
+        esi = ext_0080A480(sess, 0xfff1,
+                           lift_field<uint32_t>(to_ptr(entry), 0x04),
+                           lift_field<uint32_t>(to_ptr(entry), 0x08),
+                           lift_field<uint32_t>(to_ptr(entry), 0x0c), 1);
+        goto L_80A2B3;
+
+    L_80A2E9:
+        ext_0080A800(to_u32(&mem_00AB5B64), tag);
+        esi = 0x0a;
+        goto L_80A2FC;
+
+    L_80A2B3:
+        if (esi != 0) {
+            goto L_80A2FC;
+        }
+        ebp += 1;
+        off += 0x10;
+        if (ebp >= ebx) {
+            goto L_80A35D;
+        }
+    }
+
+L_80A2FC:
+    ext_0080F7F0(msg, reinterpret_cast<const char*>(&mem_00AB5B94), ebp, esi);
+    ext_0080A750(to_u32(msg));
+    classic_update_close(sess);
+    return esi;
+
+L_80A35D:
+    edi = arg1;
+
+    // 80A364: stamp the count, CRC the header, write the 16-byte block
+    lift_field<uint32_t>(hdr, 0x04) = l14 + 1;
+    {
+        uint32_t crc = ext_008592A0(hdr, 0x0e);
+        lift_field<uint16_t>(hdr, 0x0e) = static_cast<uint16_t>(crc);
+    }
+    esi = ext_00806E30(sess, l18, 0x10, hdr);
+    if (esi == 0) {
+        goto L_80A3EE;
+    }
+    ext_0080A800(to_u32(&mem_00AB5BD0), esi);
+    classic_update_close(sess);
+    return esi;
+
+L_80A3EE:
+    ebx = arg2;
+
+L_80A3F5: {
+    uint8_t flags = lift_field<uint8_t>(to_ptr(edi), 0x0c);
+    esi = 0;
+    if ((flags & 1) != 0) {
+        ebx += 0x0c;
+        esi = ext_00808D90(sess, reinterpret_cast<char**>(static_cast<uintptr_t>(arg3)),
+                           to_ptr(ebx));
+    }
+}
+    classic_update_close(sess);
+    return esi;
+}
+} // namespace lift_00809E90
