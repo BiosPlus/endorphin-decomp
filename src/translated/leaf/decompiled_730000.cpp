@@ -9091,3 +9091,76 @@ bool __thiscall fn_007391F0(void* self, void* container) {
     return true;
 }
 } // namespace lift_007391F0
+
+// [0x00739E90] sub_00739E90 (496 bytes)
+namespace lift_00739E90 {
+// @name sub_00739E90
+// @summary Auto-lifted identical-shape clone of 0x007391F0 (FbxImporter::buildOptionRecords_007391F0).
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern bool __thiscall ext_00726860(void* self);
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern int __cdecl ext_00743480(const char* arg);
+extern int __cdecl ext_007435A0(const char* str);
+extern int32_t __thiscall ext_00726900(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_007268D0(void* self);
+
+bool __thiscall fn_00739E90(void* self, void* container) {
+    auto recv = [self]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    if (!ext_00726770(recv(), 0xAADB60u)) {
+        return true;
+    }
+
+    do {
+        uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0x38));
+        if (obj != nullptr) {
+            lift_field<uint32_t>(obj, 0x00) = 0;
+            lift_field<uint32_t>(obj, 0x04) = 0;
+
+            uint8_t* arrA = obj + 0x08;
+            ext_006D2130(arrA, 0x10, 0x04);
+            lift_field<void*>(arrA, 0x14) = arrA + 0x10;
+
+            uint8_t* arrB = obj + 0x20;
+            ext_006D2130(arrB, 0x10, 0x04);
+            lift_field<void*>(arrB, 0x14) = arrB + 0x10;
+        }
+
+        ext_00726AE0(recv());
+
+        if (ext_00726860(recv())) {
+            ext_00726B40(recv(), 0x00AACD0Cu, 0);
+            uint32_t str1 = ext_00726AA0(recv(), 0x00AADC2Cu, 0x00B5D2C0u);
+            uint32_t str2 = ext_00726AA0(recv(), 0x00AADC10u, 0x00B5D2C0u);
+
+            lift_field<int32_t>(obj, 0x00) = ext_00743480(reinterpret_cast<const char*>(static_cast<uintptr_t>(str1)));
+            lift_field<int32_t>(obj, 0x04) = ext_007435A0(reinterpret_cast<const char*>(static_cast<uintptr_t>(str2)));
+
+            if (ext_00726770(recv(), 0xAADC90u)) {
+                int32_t count = ext_00726900(recv());
+                void* arrB = obj + 0x20;
+                for (int32_t i = 0; i < count; ++i) {
+                    int32_t val = ext_00726AE0(recv());
+                    ext_006D2170(arrB, lift_field<int32_t>(arrB, 0x00), &val);
+                }
+                ext_00726840(recv());
+            }
+
+            ext_007268D0(recv());
+        }
+
+        ext_00726840(recv());
+        ext_006D2170(container, lift_field<int32_t>(container, 0x00), &obj);
+    } while (ext_00726770(recv(), 0xAADB60u));
+
+    return true;
+}
+} // namespace lift_00739E90
