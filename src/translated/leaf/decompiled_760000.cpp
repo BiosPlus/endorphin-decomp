@@ -2591,3 +2591,178 @@ void* fn_0076ABB0(void* self, uint32_t a0, Block32 block, const char* name) {
     return state;
 }
 } // namespace lift_0076ABB0
+
+// [0x00761720]
+namespace lift_00761720 {
+// @name serializeJointAttributes
+// @summary Serializes joint or constraint attributes, limits, and flags to the output stream.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xC4 SortedArray field_0xC4
+
+
+void* __thiscall ext_006B9D10(void* self);
+void __thiscall ext_006D2370(void* self);
+void __thiscall ext_007275F0(void* self, const char* name);
+int32_t __thiscall ext_006BADB0(void* self);
+void __thiscall ext_007279A0(void* self, int32_t strPtr);
+void __thiscall ext_00728410(void* self);
+void* __thiscall ext_00703BE0(void* self);
+int32_t __thiscall ext_006E7460(void* self);
+void __thiscall ext_007283B0(void* self);
+void __thiscall ext_00727C80(void* self, int32_t val);
+void* __thiscall ext_00703B50(void* self);
+double* __thiscall ext_00702A00(void* self, double* out);
+void* __thiscall ext_006D23F0(void* self, uint32_t index);
+void __thiscall ext_00727FE0(void* self, double val);
+double* __thiscall ext_00702AA0(void* self, double* out);
+void* __thiscall ext_00703BA0(void* self);
+void* __thiscall ext_00703BD0(void* self);
+double* __thiscall ext_00702A50(void* self, double* out);
+double __thiscall ext_00702B40(void* self);
+int32_t __thiscall ext_00702420(void* self);
+int32_t __thiscall ext_00702460(void* self);
+int32_t __thiscall ext_00702470(void* self);
+int32_t __thiscall ext_00702480(void* self);
+int32_t __thiscall ext_00702490(void* self);
+uint32_t __thiscall ext_007025B0(void* self);
+int32_t __thiscall ext_0071C920(void* self);
+uint32_t __thiscall ext_00702400(void* self);
+int32_t __thiscall ext_00702640(void* self);
+uint32_t __thiscall ext_00702700(void* self);
+int32_t __thiscall ext_00702780(void* self);
+int32_t __thiscall ext_00702790(void* self);
+int32_t __thiscall ext_007027C0(void* self);
+uint32_t __thiscall ext_007846D0(void* self, uint32_t key, int32_t* outIndex);
+void __thiscall ext_007284D0(void* self);
+void __cdecl ext_006D80A0(void);
+void __thiscall ext_006B9D70(void* self);
+
+static void writeStringField(void* stream, uint32_t nameAddr, int32_t strPtr) {
+    ext_007275F0(stream, reinterpret_cast<const char*>(nameAddr));
+    ext_007279A0(stream, strPtr);
+    ext_007283B0(stream);
+}
+
+static void writeIntField(void* stream, uint32_t nameAddr, int32_t val) {
+    ext_007275F0(stream, reinterpret_cast<const char*>(nameAddr));
+    ext_00727C80(stream, val);
+    ext_007283B0(stream);
+}
+
+static void writeDoublePair(void* stream, uint32_t nameAddr, void* vec) {
+    ext_007275F0(stream, reinterpret_cast<const char*>(nameAddr));
+    double* d0 = static_cast<double*>(ext_006D23F0(vec, 0));
+    ext_00727FE0(stream, *d0);
+    double* d1 = static_cast<double*>(ext_006D23F0(vec, 1));
+    ext_00727FE0(stream, *d1);
+    ext_007283B0(stream);
+}
+
+bool __thiscall fn_00761720(void* self, void* arg) {
+    uint8_t localObj[0x4C];
+    double vec[4];
+    ext_006B9D10(localObj);
+    ext_006D2370(vec);
+
+    auto getStream = [self]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    ext_007275F0(getStream(), reinterpret_cast<const char*>(0x00AAD404));
+    ext_007279A0(getStream(), ext_006BADB0(arg));
+    ext_00728410(getStream());
+
+    writeStringField(getStream(), 0x00AA8E24, ext_006E7460(ext_00703BE0(arg)));
+    writeIntField(getStream(), 0x00AACD0C, 0xCA);
+    writeStringField(getStream(), 0x00AAE38C, ext_006BADB0(arg));
+    writeStringField(getStream(), 0x00AAD214, ext_006E7460(ext_00703B50(arg)));
+
+    ext_007275F0(getStream(), reinterpret_cast<const char*>(0x00AA8D90));
+    ext_00702A00(arg, vec);
+    ext_00727FE0(getStream(), *static_cast<double*>(ext_006D23F0(vec, 0)));
+    ext_00727FE0(getStream(), *static_cast<double*>(ext_006D23F0(vec, 1)));
+    ext_007283B0(getStream());
+
+    ext_007275F0(getStream(), reinterpret_cast<const char*>(0x00AA8DA8));
+    ext_00702AA0(arg, vec);
+    ext_00727FE0(getStream(), *static_cast<double*>(ext_006D23F0(vec, 0)));
+    ext_00727FE0(getStream(), *static_cast<double*>(ext_006D23F0(vec, 1)));
+    ext_007283B0(getStream());
+
+    writeDoublePair(getStream(), 0x00AAE4BC, ext_00703BA0(arg));
+    writeDoublePair(getStream(), 0x00AAE4AC, ext_00703BD0(arg));
+
+    ext_007275F0(getStream(), reinterpret_cast<const char*>(0x00AA8D9C));
+    ext_00702A50(arg, vec);
+    ext_00727FE0(getStream(), *static_cast<double*>(ext_006D23F0(vec, 0)));
+    ext_00727FE0(getStream(), *static_cast<double*>(ext_006D23F0(vec, 1)));
+    ext_00727FE0(getStream(), *static_cast<double*>(ext_006D23F0(vec, 2)));
+    ext_007283B0(getStream());
+
+    double fval = ext_00702B40(arg);
+    ext_007275F0(getStream(), reinterpret_cast<const char*>(0x00AADC6C));
+    ext_00727FE0(getStream(), fval);
+    ext_007283B0(getStream());
+
+    int32_t mode1 = ext_00702420(arg);
+    int32_t str1 = 0x00AAB920;
+    if (mode1 == 1) str1 = 0x00AAE484;
+    else if (mode1 == 2) str1 = 0x00AAE478;
+    writeStringField(getStream(), 0x00AAE494, str1);
+
+    ext_007275F0(getStream(), reinterpret_cast<const char*>(0x00AAE46C));
+    ext_00727C80(getStream(), ext_00702460(arg));
+    ext_00727C80(getStream(), ext_00702470(arg));
+    ext_00727C80(getStream(), ext_00702480(arg));
+    ext_00727C80(getStream(), ext_00702490(arg));
+    ext_007283B0(getStream());
+
+    uint32_t mode2 = ext_007025B0(arg);
+    static const int32_t mode2Table[7] = {
+        0x00AAB920, 0x00AAE44C, 0x00AABBB4, 0x00AABBA8,
+        0x00AABB8C, 0x00AABB84, 0x00AABB9C
+    };
+    int32_t str2 = (mode2 < 7) ? mode2Table[mode2] : 0x00AABBC0;
+    writeStringField(getStream(), 0x00AAE454, str2);
+
+    int32_t mode3 = ext_0071C920(arg);
+    int32_t str3 = 0x00AA8CA8;
+    if (mode3 == 1) str3 = 0x00AA8CA4;
+    else if (mode3 == 2) str3 = 0x00AA8CA0;
+    writeStringField(getStream(), 0x00AAE42C, str3);
+
+    writeIntField(getStream(), 0x00AAE424, static_cast<int32_t>(ext_00702400(arg) & 0xFF));
+    writeIntField(getStream(), 0x00AAE414, ext_00702640(arg));
+
+    uint32_t mode4 = ext_00702700(arg);
+    static const int32_t mode4Table[5] = {
+        0x00AAE3F0, 0x00AAE3E4, 0x00AAE3CC, 0x00AAE3B8, 0x00AAE3A8
+    };
+    int32_t str4 = (mode4 < 5) ? mode4Table[mode4] : 0x00AAE3FC;
+    writeStringField(getStream(), 0x00AAE408, str4);
+
+    writeIntField(getStream(), 0x00AAE398, ext_00702780(arg));
+    writeIntField(getStream(), 0x00AAE3A0, ext_00702790(arg));
+    writeIntField(getStream(), 0x00AADC7C, ext_007027C0(arg));
+
+    uint8_t* flags = reinterpret_cast<uint8_t*>(
+        ext_007846D0(static_cast<uint8_t*>(self) + 0xC4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)), nullptr));
+    if (flags != nullptr && (flags[0] || flags[1] || flags[2] || flags[3])) {
+        static const uint32_t flagKeys[2] = { 0x00AAEAE8, 0x00AAEADC };
+        for (int i = 0; i < 2; ++i) {
+            ext_007275F0(getStream(), reinterpret_cast<const char*>(flagKeys[i]));
+            if (flags[0]) ext_007279A0(getStream(), 0x00AA8D90);
+            if (flags[1]) ext_007279A0(getStream(), 0x00AA8D9C);
+            if (flags[2]) ext_007279A0(getStream(), 0x00AA8DA8);
+            if (flags[3]) ext_007279A0(getStream(), 0x00AA8DB0);
+            ext_007283B0(getStream());
+        }
+    }
+
+    ext_007284D0(getStream());
+    ext_007283B0(getStream());
+    ext_006D80A0();
+    ext_006B9D70(localObj);
+    return true;
+}
+} // namespace lift_00761720
