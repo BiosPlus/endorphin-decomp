@@ -7591,3 +7591,97 @@ extern uint8_t __thiscall fn_0075CFE0(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_0075CFE0
+
+// [0x0075D360]
+namespace lift_0075D360 {
+// @name Unknown::serializeIndexedItems_0075D360
+// @class Unknown
+// @summary Serializes a named object header, version 1.1, and its indexed items (optionally scaling by 100.0f/0.01f) to the stream at +0xAC.
+// @field Unknown +0xAC void* field_0xAC
+
+
+void __thiscall ext_007275F0(void* self, const void* str);
+void* __thiscall ext_006BADB0(void* self);
+void __thiscall ext_007279A0(void* self, const void* str);
+void __thiscall ext_00728410(void* self);
+void __thiscall ext_00727FE0(void* self, double val);
+void __thiscall ext_007283B0(void* self);
+void* __thiscall ext_006DC480(void* self);
+void* __thiscall ext_006DC460(void* self);
+void* __thiscall ext_006C9360(void* self);
+void* __thiscall ext_006C98F0(void* self);
+uint32_t __thiscall ext_006CA940(void* self, uint8_t flag, float scale);
+uint8_t __thiscall ext_0079D6D0(const void* self);
+void __thiscall ext_006E57B0(void* self);
+void __thiscall ext_007284D0(void* self);
+
+extern uint8_t __thiscall fn_0075D360(void* self, void* obj, void* arg2, const void* name, uint8_t flag) {
+    using VSlot28Fn = uint8_t(__thiscall*)(void*, void*);
+    void** objVtbl = *reinterpret_cast<void***>(obj);
+    if (reinterpret_cast<VSlot28Fn>(objVtbl[0x28 / 4])(obj, arg2) != 1) {
+        return 0;
+    }
+
+    uint8_t* stream = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(stream, name);
+    void* strVal = ext_006BADB0(obj);
+    ext_007279A0(stream, strVal);
+    ext_00728410(stream);
+
+    stream = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007275F0(stream, reinterpret_cast<const void*>(0x00AACD0C));
+    ext_00727FE0(stream, 1.1);
+    ext_007283B0(stream);
+
+    void* entry = ext_006DC480(obj);
+    void* active = ext_006DC460(obj);
+    if (entry != active) {
+        void* sub = ext_006C9360(ext_006DC480(obj));
+        using VSlot14Fn = int32_t(__thiscall*)(void*);
+        void** subVtbl = *reinterpret_cast<void***>(sub);
+        int32_t count = reinterpret_cast<VSlot14Fn>(subVtbl[0x14 / 4])(sub);
+
+        if (flag != 0) {
+            void* target = ext_006C98F0(ext_006DC480(obj));
+            if (target != nullptr) {
+                ext_006CA940(ext_006C98F0(ext_006DC480(obj)), 0, 100.0f);
+            }
+        }
+
+        for (int32_t i = 0; i < count; ++i) {
+            void* ac = lift_field<void*>(self, 0xAC);
+            void* loopStream = ac ? (reinterpret_cast<uint8_t*>(ac) + 4) : nullptr;
+            void* loopSub = ext_006C9360(ext_006DC480(obj));
+            uint8_t flagByte = ext_0079D6D0(lift_field<void*>(self, 0xAC));
+            using VSlot18Fn = void*(__thiscall*)(void*, int32_t, void*, int32_t, int32_t, int32_t, const void*, int32_t, uint32_t);
+            void** loopSubVtbl = *reinterpret_cast<void***>(loopSub);
+            void* item = reinterpret_cast<VSlot18Fn>(loopSubVtbl[0x18 / 4])(
+                loopSub,
+                i,
+                loopStream,
+                0,
+                1,
+                1,
+                reinterpret_cast<const void*>(0x00AA9470),
+                1,
+                static_cast<uint32_t>(flagByte)
+            );
+            ext_006E57B0(item);
+        }
+
+        if (flag != 0) {
+            void* target = ext_006C98F0(ext_006DC480(obj));
+            if (target != nullptr) {
+                ext_006CA940(ext_006C98F0(ext_006DC480(obj)), 0, 0.01f);
+            }
+        }
+    }
+
+    stream = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007284D0(stream);
+    stream = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    ext_007283B0(stream);
+
+    return 1;
+}
+} // namespace lift_0075D360
