@@ -9927,3 +9927,427 @@ void fn_0069ECE0(void* self) {
     }
 }
 } // namespace lift_0069ECE0
+
+// [0x0069F040]
+namespace lift_0069F040 {
+// @name ScriptParser::parse
+// @class ScriptParser
+// @summary Tokenizes and parses a script/expression string into bytecode and symbol/constant tables.
+// @field ScriptParser +0x00 uint32_t* controlFlowVec
+// @field ScriptParser +0x04 uint32_t* tokenVec
+// @field ScriptParser +0x08 uint32_t* constVec
+// @field ScriptParser +0x80 const char* source
+// @field ScriptParser +0x84 void* serializedOut
+// @field ScriptParser +0x88 uint32_t contextArg1
+// @field ScriptParser +0x8C uint32_t contextArg2
+// @field ScriptParser +0x91 uint8_t allowEmpty
+// @field ScriptParser +0x92 uint8_t resolveSymbols
+// @field ScriptParser +0x93 uint8_t emitTokenFlag
+// @field ScriptParser +0x98 uint32_t lineNumber
+// @field ScriptParser +0x9C const char* sourceStart
+// @field ScriptParser +0xA0 const char* tokenStart
+// @field ScriptParser +0xA4 char* cursor
+
+    uint32_t __cdecl ext_006A0AC0(uint32_t index);
+    uint32_t __thiscall ext_0048EF80(void* self, void* ret_iter, void* first_proxy, uint32_t first_ptr, void* last_proxy, uint32_t last_ptr);
+    void __thiscall ext_00490960(void* self, void* out, void* first, uint32_t dest, void* check, uint32_t last);
+    uint8_t __cdecl ext_0069B0C0(char** dst, const char* src);
+    uint32_t __thiscall ext_0069B220(void* self, uint32_t arg1, uint32_t arg2, char* arg3);
+    void __thiscall ext_0069B9E0(void* self);
+    void __thiscall ext_00412690(void* self, void* arg1);
+    void __thiscall ext_0069BBE0(void* self);
+    void __thiscall ext_0069C5F0(void* self);
+    uint8_t __cdecl ext_0069B5A0(char** cursor, const char* kw);
+    void __thiscall ext_0069C4A0(void* self);
+    uint32_t __thiscall ext_0069C330(void* self, char** cursor, uint8_t flag);
+    uint32_t __cdecl ext_00686E60(uint32_t arg0);
+    uint8_t __thiscall ext_0069DA50(void* self, char** cursor, uint32_t lineNumber);
+    void __thiscall ext_006720A0(void* self, uint8_t val);
+    void __thiscall ext_004E3D30(void* self, void* value);
+    void __thiscall ext_00401CC0(void* self);
+    void __thiscall ext_0069ECE0(void* self);
+    void __thiscall ext_0069BE90(void* self);
+    uint32_t __thiscall ext_0048FB60(void* self);
+    uint32_t __thiscall ext_0069D750(void* self, char** cursor, uint32_t arg2, uint32_t arg3);
+    uint8_t __cdecl ext_0069B140(uint8_t ch);
+    void __thiscall ext_006720C0(void* self, uint32_t val);
+    int32_t __cdecl ext_006A6DE0(double val);
+    void __thiscall ext_00672080(void* self, float val);
+    uint8_t __thiscall ext_0069B530(void* self);
+    void* __thiscall ext_006A2B20(void* self, uint32_t code, void* parser);
+    void __stdcall ext_006A6DD2(void* exc, void* throwInfo);
+    void __thiscall ext_0069C760(void* self, void* out);
+
+    extern void(__cdecl* mem_00925134)();
+    extern int(__cdecl* mem_0092531C)(int);
+    extern int(__cdecl* mem_00925320)(int);
+    extern double(__cdecl* mem_009251F0)(const char*);
+    extern double mem_0092A278;
+    extern uint32_t mem_00B5A0B8;
+
+namespace {
+
+struct Pair8 {
+    uint32_t first;
+    uint32_t second;
+};
+
+struct Vec8 {
+    uint32_t pad0;
+    uint32_t begin;
+    uint32_t end;
+};
+
+struct TempObj {
+    uint32_t pad0;
+    void* child;
+    uint32_t pad8[2];
+};
+
+static uint32_t vec8_count(const Vec8* v) {
+    if (!v->begin) return 0;
+    return static_cast<uint32_t>(static_cast<int32_t>(v->end - v->begin) >> 3);
+}
+
+static void push_const_int(void* constVec, uint32_t val) {
+    TempObj tmp{};
+    ext_006720C0(&tmp, val);
+    ext_004E3D30(constVec, &tmp);
+    if (tmp.child) {
+        using Vfunc78 = void(__thiscall*)(void*, void*);
+        auto* vtbl = *reinterpret_cast<void***>(tmp.child);
+        reinterpret_cast<Vfunc78>(vtbl[0x78 / 4])(tmp.child, &tmp);
+    }
+}
+
+static void push_const_float(void* constVec, float val) {
+    TempObj tmp{};
+    ext_00672080(&tmp, val);
+    ext_004E3D30(constVec, &tmp);
+    if (tmp.child) {
+        using Vfunc78 = void(__thiscall*)(void*, void*);
+        auto* vtbl = *reinterpret_cast<void***>(tmp.child);
+        reinterpret_cast<Vfunc78>(vtbl[0x78 / 4])(tmp.child, &tmp);
+    }
+}
+
+static void push_const_bool(void* constVec, uint8_t val) {
+    TempObj tmp{};
+    ext_006720A0(&tmp, val);
+    ext_004E3D30(constVec, &tmp);
+    ext_00401CC0(&tmp);
+}
+
+[[noreturn]] static void throw_parse_error(void* self, uint32_t code) {
+    uint8_t exc[40]{};
+    ext_006A2B20(exc, code, self);
+    ext_006A6DD2(exc, reinterpret_cast<void*>(0x00A1A86C));
+    std::abort();
+}
+
+} // namespace
+
+uint8_t __thiscall fn_0069F040(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    ext_006A0AC0(0x58);
+    lift_field<uint32_t>(base, 0x98) = 0;
+
+    uint32_t tmp_iter[2]{};
+    auto* vec_tok = lift_field<Vec8*>(base, 0x04);
+    if (vec_tok->begin > vec_tok->end) mem_00925134();
+    ext_0048EF80(vec_tok, tmp_iter, vec_tok, vec_tok->begin, vec_tok, vec_tok->end);
+
+    auto* vec_const = lift_field<Vec8*>(base, 0x08);
+    if (vec_const->begin > vec_const->end) mem_00925134();
+    ext_00490960(vec_const, tmp_iter, vec_const, vec_const->begin, vec_const, vec_const->end);
+
+    auto* vec_cf = lift_field<Vec8*>(base, 0x00);
+    if (vec_cf->begin > vec_cf->end) mem_00925134();
+    ext_0048EF80(vec_cf, tmp_iter, vec_cf, vec_cf->begin, vec_cf, vec_cf->end);
+
+    char* src = lift_field<char*>(base, 0x80);
+    if (!src || *src == '\0') {
+        if (lift_field<uint8_t>(base, 0x91) != 0) {
+            Pair8 p{0x58, vec8_count(vec_const)};
+            ext_00412690(vec_tok, &p);
+            push_const_int(vec_const, 0);
+            return 1;
+        }
+        throw_parse_error(self, 0x0C);
+    }
+
+    lift_field<char*>(base, 0x9C) = src;
+    lift_field<char*>(base, 0xA0) = src;
+    char** cursor_ptr = reinterpret_cast<char**>(base + 0xA4);
+    *cursor_ptr = src;
+
+    uint8_t has_comment_or_flag = 0;
+    uint32_t prev_op_type = 0x0F;
+    uint32_t edi = 0x1D;
+
+    while (**cursor_ptr != '\0') {
+        while (mem_0092531C(static_cast<unsigned char>(**cursor_ptr))) {
+            ++(*cursor_ptr);
+        }
+        if (**cursor_ptr == '\0') {
+            break;
+        }
+
+        lift_field<uint8_t>(base, 0x93) = 1;
+        char c = **cursor_ptr;
+        bool skip_emit = false;
+        uint32_t ebx = 0;
+
+        if (c == '!') {
+            if (ext_0069B0C0(cursor_ptr, reinterpret_cast<const char*>(0x0098FCA0))) {
+                edi = ext_0069B220(self, 0x27, edi, *cursor_ptr);
+                if (edi == 0x1D) continue;
+            } else {
+                ++(*cursor_ptr);
+                edi = 0x22;
+            }
+        } else if (c == '"') {
+            edi = ext_0069C330(self, cursor_ptr, 1);
+            if (edi == 0x1D) continue;
+        } else if (c == '#') {
+            ++(*cursor_ptr);
+            has_comment_or_flag = 1;
+            while (**cursor_ptr != '\0' && **cursor_ptr != '\n') {
+                ++(*cursor_ptr);
+            }
+            continue;
+        } else if (c == '%') {
+            if (ext_0069B0C0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC78))) {
+                edi = 0x33;
+            } else {
+                edi = ext_0069B220(self, 0x25, edi, *cursor_ptr);
+                ++(*cursor_ptr);
+                if (edi == 0x1D) continue;
+            }
+        } else if (c == '&') {
+            if (ext_0069B0C0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC74))) {
+                edi = 0x23;
+            } else {
+                throw_parse_error(self, 1);
+            }
+        } else if (c == '(') {
+            ++(*cursor_ptr);
+            edi = 0x47;
+        } else if (c == ')') {
+            ++(*cursor_ptr);
+            edi = 0x4C;
+        } else if (c == '*') {
+            if (ext_0069B0C0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC98))) {
+                edi = ext_0069B220(self, 0x29, edi, *cursor_ptr);
+                if (edi == 0x1D) continue;
+            } else {
+                ++(*cursor_ptr);
+                edi = 0x48;
+            }
+        } else if (c == '+') {
+            if (ext_0069B0C0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC84))) {
+                edi = 0x41;
+            } else if (ext_0069B0C0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC80))) {
+                edi = 0x2F;
+            } else {
+                ++(*cursor_ptr);
+                edi = 0x40;
+            }
+        } else if (c == ',') {
+            ++(*cursor_ptr);
+            edi = 0x2C;
+        } else if (c == '-') {
+            if (ext_0069B0C0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC7C))) {
+                edi = 0x3B;
+            } else {
+                ++(*cursor_ptr);
+                edi = 0x3A;
+            }
+        } else if (c == '/') {
+            if (ext_0069B0C0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC94))) {
+                edi = ext_0069B220(self, 0x2A, edi, *cursor_ptr);
+                if (edi == 0x1D) continue;
+            } else {
+                ++(*cursor_ptr);
+                edi = 0x32;
+            }
+        } else if (c == ':') {
+            ext_0069B9E0(self);
+            edi = 0x3F;
+            Pair8 p{edi, vec8_count(vec_tok)};
+            ext_00412690(vec_cf, &p);
+            ++(*cursor_ptr);
+        } else if (c == ';') {
+            ++(*cursor_ptr);
+            while (mem_0092531C(static_cast<unsigned char>(**cursor_ptr)) || **cursor_ptr == ';') {
+                ++(*cursor_ptr);
+            }
+            lift_field<char*>(base, 0xA0) = *cursor_ptr;
+            if (**cursor_ptr == '{') {
+                edi = 0x1B;
+                Pair8 p1{edi, vec8_count(vec_tok)};
+                ext_00412690(vec_cf, &p1);
+                lift_field<uint8_t>(base, 0x93) = 0;
+                Pair8 p2{edi, static_cast<uint32_t>(*cursor_ptr - lift_field<char*>(base, 0x9C))};
+                ext_00412690(vec_tok, &p2);
+                ++(*cursor_ptr);
+            } else if (**cursor_ptr == '}') {
+                edi = 0x1C;
+                ext_0069C5F0(self);
+                ++(*cursor_ptr);
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC8C))) {
+                ext_0069BE90(self);
+                edi = 0x17;
+            } else {
+                ext_0069C4A0(self);
+                edi = 0x2D;
+                lift_field<uint8_t>(base, 0x93) = 0;
+                Pair8 p{edi, static_cast<uint32_t>(*cursor_ptr - lift_field<char*>(base, 0x9C))};
+                ext_00412690(vec_tok, &p);
+            }
+        } else if (c == '<') {
+            ++(*cursor_ptr);
+            edi = 0x3D;
+        } else if (c == '=') {
+            if (ext_0069B0C0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC9C))) {
+                edi = ext_0069B220(self, 0x28, edi, *cursor_ptr);
+                if (edi == 0x1D) continue;
+            } else {
+                ++(*cursor_ptr);
+                edi = 0x54;
+            }
+        } else if (c == '>') {
+            ++(*cursor_ptr);
+            edi = 0x3E;
+        } else if (c == '?') {
+            edi = 0x50;
+            ext_0069BBE0(self);
+            ++(*cursor_ptr);
+        } else if (c == '|') {
+            if (ext_0069B0C0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC70))) {
+                edi = 0x4B;
+            } else {
+                throw_parse_error(self, 1);
+            }
+        } else if (mem_00925320(static_cast<unsigned char>(c))) {
+            char buf[44]{};
+            int len = 0;
+            while ((mem_00925320(static_cast<unsigned char>(**cursor_ptr)) || **cursor_ptr == '.') && len < 0x28) {
+                buf[len++] = **cursor_ptr;
+                ++(*cursor_ptr);
+            }
+            buf[len] = '\0';
+            double val = mem_009251F0(buf);
+            int32_t ival = ext_006A6DE0(val);
+            if (static_cast<double>(ival) == val) {
+                push_const_int(vec_const, static_cast<uint32_t>(ival));
+            } else {
+                push_const_float(vec_const, static_cast<float>(val));
+            }
+            edi = 0x58;
+        } else {
+            bool matched = false;
+            if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0098BEB4))) {
+                if (!ext_0069DA50(self, cursor_ptr, ext_00686E60(2))) throw_parse_error(self, 0x0D);
+                edi = 0x3C; matched = true;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC68))) {
+                push_const_bool(vec_const, 0);
+                edi = 0x58; matched = true;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0098BEA0))) {
+                ext_0069ECE0(self);
+                lift_field<uint8_t>(base, 0x93) = 0;
+                edi = 0x0A; matched = true;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0098BE20))) {
+                if (!ext_0069DA50(self, cursor_ptr, ext_00686E60(0x12))) throw_parse_error(self, 0x0D);
+                edi = 0x3C; matched = true;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0098BEBC))) {
+                if (!ext_0069DA50(self, cursor_ptr, ext_00686E60(1))) throw_parse_error(self, 0x0D);
+                edi = 0x3C; matched = true;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x009868F4))) {
+                if (!ext_0069DA50(self, cursor_ptr, ext_00686E60(7))) throw_parse_error(self, 0x0D);
+                edi = 0x3C; matched = true;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x00986878))) {
+                if (!ext_0069DA50(self, cursor_ptr, ext_00686E60(5))) throw_parse_error(self, 0x0D);
+                edi = 0x3C; matched = true;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0093A810))) {
+                push_const_bool(vec_const, 1);
+                edi = 0x58; matched = true;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0098BEC0))) {
+                if (!ext_0069DA50(self, cursor_ptr, ext_00686E60(0))) throw_parse_error(self, 0x0D);
+                edi = 0x3C; matched = true;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0098BEAC))) {
+                if (!ext_0069DA50(self, cursor_ptr, ext_00686E60(3))) throw_parse_error(self, 0x0D);
+                edi = 0x3C; matched = true;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0096E578))) {
+                edi = ext_0069DA50(self, cursor_ptr, ext_00686E60(4)) ? 0x3C : 0x59;
+                matched = true;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0098FC24))) {
+                Pair8 p{0x14, ext_0048FB60(vec_tok)};
+                ext_00412690(vec_cf, &p);
+                edi = 0x1D;
+                continue;
+            } else if (ext_0069B5A0(cursor_ptr, reinterpret_cast<const char*>(0x0098FBE4))) {
+                Pair8 p{0x18, 0};
+                ext_00412690(vec_cf, &p);
+                edi = 0x1D;
+                continue;
+            }
+
+            if (!matched) {
+                if (lift_field<uint8_t>(base, 0x92) != 0) {
+                    edi = ext_0069D750(self, cursor_ptr, lift_field<uint32_t>(base, 0x88), lift_field<uint32_t>(base, 0x8C));
+                    if (edi == 0x1D) continue;
+                } else {
+                    while (ext_0069B140(static_cast<uint8_t>(**cursor_ptr))) {
+                        ++(*cursor_ptr);
+                    }
+                    push_const_int(vec_const, 0);
+                    edi = 0x3C;
+                }
+            }
+        }
+
+        ebx = *reinterpret_cast<uint32_t*>(0x00B5CA88 + 4 * edi);
+        if (edi == 0x22 || edi == 0x3A || edi == 0x40) {
+            if (prev_op_type != 0x11 && prev_op_type != 0x0E) {
+                if (edi == 0x3A) edi = 0x57;
+                else if (edi == 0x40) skip_emit = true;
+            }
+        }
+
+        if (!skip_emit && lift_field<uint8_t>(base, 0x93) != 0) {
+            if (ebx == 0x11) {
+                uint32_t cnt = vec8_count(vec_const);
+                Pair8 p{edi, cnt ? (cnt - 1) : 0xFFFFFFFFu};
+                ext_00412690(vec_tok, &p);
+            } else {
+                Pair8 p{edi, 0};
+                ext_00412690(vec_tok, &p);
+            }
+        }
+        if (!skip_emit) {
+            prev_op_type = ebx;
+        }
+    }
+
+    ext_0069C4A0(self);
+    if (!ext_0069B530(vec_cf)) {
+        throw_parse_error(self, 5);
+    }
+
+    if (has_comment_or_flag != 0 && ext_0069B530(vec_tok)) {
+        push_const_int(vec_const, 0);
+        Pair8 p{0x58, 0};
+        ext_00412690(vec_tok, &p);
+    }
+
+    if (mem_00B5A0B8 != 0) {
+        void* out = lift_field<void*>(base, 0x84);
+        if (out) {
+            ext_0069C760(self, out);
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_0069F040

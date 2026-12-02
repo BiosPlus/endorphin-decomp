@@ -8,9 +8,21 @@
 // Recovered field layout for ScriptParser:
 namespace lifted_layout {
 struct ScriptParser_Fields {
+    // +0x0   uint32_t*                controlFlowVec  (evidence: 0x0069F040)
+    // +0x4   uint32_t*                tokenVec  (evidence: 0x0069F040)
+    // +0x8   uint32_t*                constVec  (evidence: 0x0069F040)
     // +0x14  void*                    symbolTable  (evidence: 0x0069ECE0)
     // +0x1C  void*                    functionVector  (evidence: 0x0069ECE0)
-    // +0x9C  const char*              sourceStart  (evidence: 0x0069ECE0)
-    // +0xA4  char*                    cursor  (evidence: 0x0069ECE0)
+    // +0x80  const char*              source  (evidence: 0x0069F040)
+    // +0x84  void*                    serializedOut  (evidence: 0x0069F040)
+    // +0x88  uint32_t                 contextArg1  (evidence: 0x0069F040)
+    // +0x8C  uint32_t                 contextArg2  (evidence: 0x0069F040)
+    // +0x91  uint8_t                  allowEmpty  (evidence: 0x0069F040)
+    // +0x92  uint8_t                  resolveSymbols  (evidence: 0x0069F040)
+    // +0x93  uint8_t                  emitTokenFlag  (evidence: 0x0069F040)
+    // +0x98  uint32_t                 lineNumber  (evidence: 0x0069F040)
+    // +0x9C  const char*              sourceStart  (evidence: 0x0069ECE0, 0x0069F040)
+    // +0xA0  const char*              tokenStart  (evidence: 0x0069F040)
+    // +0xA4  char*                    cursor  (evidence: 0x0069ECE0, 0x0069F040)
 };
 } // namespace lifted_layout
