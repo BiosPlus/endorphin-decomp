@@ -6549,3 +6549,65 @@ uint8_t __thiscall fn_0075E260(void* self, void* obj, uint8_t flag) {
     return 1;
 }
 } // namespace lift_0075E260
+
+// [0x00758F40]
+namespace lift_00758F40 {
+extern int32_t ext_0077FE40(void);
+extern void ext_007275F0(void* self, uint32_t arg);
+extern void ext_00728410(void* self);
+extern void* ext_0077FE50(uint32_t index);
+extern void* ext_006B9D80(void* ecx, const char* s);
+extern void ext_00724BF0(void* self, uint32_t arg, void* temp);
+extern uint32_t ext_0077FF70(void* self, uint32_t index);
+extern void ext_00727C80(void* self, int32_t val);
+extern void ext_007283B0(void* self);
+extern double ext_0077FEB0(int32_t index);
+extern void ext_00727FE0(void* self, double val);
+extern double ext_0077FED0(int32_t index);
+extern double ext_0077FFB0(void* self, uint32_t index);
+extern void ext_007284D0(void* self);
+
+// @name Unknown::writeParameterTable_00758F40
+// @class Unknown
+// @summary Serializes all parameter table entries and their values from arg to the subobject at this+0xAC+4.
+// @field Unknown +0xAC void* field_0xAC
+void fn_00758F40(void* self, void* arg) {
+    int32_t count = ext_0077FE40();
+    for (int32_t i = 0; i < count; ++i) {
+        ext_007275F0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AAD76Cu);
+        ext_00728410(lift_field<uint8_t*>(self, 0xAC) + 4);
+
+        void* param_entry = ext_0077FE50(static_cast<uint32_t>(i));
+        uint8_t temp[0x48];
+        ext_006B9D80(temp, reinterpret_cast<const char*>(param_entry));
+        ext_00724BF0(lift_field<uint8_t*>(self, 0xAC) + 4, 0x00AAD720u, temp);
+
+        uint32_t dword_val = ext_0077FF70(arg, static_cast<uint32_t>(i));
+        void* sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+        ext_007275F0(sub, 0x00AAD764u);
+        ext_00727C80(sub, static_cast<int32_t>(dword_val));
+        ext_007283B0(sub);
+
+        double d1 = ext_0077FEB0(i);
+        sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+        ext_007275F0(sub, 0x00AAD750u);
+        ext_00727FE0(sub, d1);
+        ext_007283B0(sub);
+
+        double d2 = ext_0077FED0(i);
+        sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+        ext_007275F0(sub, 0x00AAD74Cu);
+        ext_00727FE0(sub, d2);
+        ext_007283B0(sub);
+
+        double d3 = ext_0077FFB0(arg, static_cast<uint32_t>(i));
+        sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+        ext_007275F0(sub, 0x00AAD754u);
+        ext_00727FE0(sub, d3);
+        ext_007283B0(sub);
+
+        ext_007284D0(lift_field<uint8_t*>(self, 0xAC) + 4);
+        ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
+    }
+}
+} // namespace lift_00758F40
