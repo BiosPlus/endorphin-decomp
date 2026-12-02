@@ -7586,3 +7586,53 @@ float __thiscall fn_006CCBF0(void* self, int arg0) {
     return *reinterpret_cast<const float*>(&mem_00993838);
 }
 } // namespace lift_006CCBF0
+
+// [0x006CAA90]
+namespace lift_006CAA90 {
+extern double (*mem_0092520C)(double);
+    double __fastcall ext_006CAEF0(void* self, DWORD /*unused*/, int64_t target, int32_t* outIndex);
+    int32_t __fastcall ext_006CA6A0(void* self);
+    void* __thiscall ext_006CA020(void* self, int32_t n);
+    DWORD* __thiscall ext_006C9F00(void* self, DWORD* out);
+    uint32_t __thiscall ext_006C9C30(void* self);
+    uint32_t __thiscall ext_006C9CD0(void* self);
+    float __thiscall ext_006CE020(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
+    void __thiscall ext_006CE0C0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+    void __thiscall ext_006CADF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+
+// @name Unknown::FindOrInsertTimestamp_006CAA90
+// @class Unknown
+// @summary Finds the index for a 64-bit timestamp, or inserts/updates an entry if not already present.
+extern int32_t __thiscall fn_006CAA90(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
+    int64_t target = (static_cast<int64_t>(a1) << 32) | a0;
+    double fracIdx = ext_006CAEF0(self, 0, target, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(a2)));
+    double ceilIdx = mem_0092520C(fracIdx);
+
+    int32_t count = ext_006CA6A0(self);
+    double maxIdx = static_cast<double>(count) - 1.0;
+    double clamped = (maxIdx < ceilIdx) ? maxIdx : ceilIdx;
+    int32_t idx = static_cast<int32_t>(clamped);
+
+    if (ext_006CA6A0(self) == 0) {
+        ext_006CADF0(self, a0, a1, a2);
+        return 0;
+    }
+
+    DWORD pair[2] = {0, 0};
+    void* entry = ext_006CA020(self, idx);
+    ext_006C9F00(entry, pair);
+
+    if (pair[0] != a0 || pair[1] != a1) {
+        int32_t prevIdx = (idx > 0) ? (idx - 1) : 0;
+        void* prevEntry = ext_006CA020(self, prevIdx);
+        uint32_t flags1 = ext_006C9C30(prevEntry);
+        void* prevEntry2 = ext_006CA020(self, prevIdx);
+        uint32_t flags2 = ext_006C9CD0(prevEntry2);
+
+        (void)ext_006CE020(self, a0, a1, a2);
+        ext_006CE0C0(self, a2, flags1, flags2, 0, 1, 0xFFFFFFFFu, 0x7FFFFFFFu, 0, 0);
+    }
+
+    return idx;
+}
+} // namespace lift_006CAA90
