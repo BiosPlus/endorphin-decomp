@@ -11696,3 +11696,38 @@ void fn_006750B0(void* self) {
     }
 }
 } // namespace lift_006750B0
+
+// [0x00675050] sub_00675050 (84 bytes)
+namespace lift_00675050 {
+extern void ext_006745F0(void* obj, void* arg);
+extern void (*mem_00925134)();
+
+// @name Unknown::forEachCall6745F0
+// @class Unknown
+// @summary Iterates over pointer elements in vector (+0x04..+0x08) and calls sub_006745F0 on each with arg.
+// @field Unknown +0x04 void** begin
+// @field Unknown +0x08 void** end
+void fn_00675050(void* self, void* arg) {
+    void** it = lift_field<void**>(self, 0x04);
+    if (it > lift_field<void**>(self, 0x08)) {
+        mem_00925134();
+    }
+    for (;;) {
+        void** end = lift_field<void**>(self, 0x08);
+        if (lift_field<void**>(self, 0x04) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<void**>(self, 0x08)) {
+            mem_00925134();
+        }
+        ext_006745F0(*it, arg);
+        if (it >= lift_field<void**>(self, 0x08)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+}
+} // namespace lift_00675050
