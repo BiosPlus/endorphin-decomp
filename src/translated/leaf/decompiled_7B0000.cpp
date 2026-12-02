@@ -13987,3 +13987,59 @@ extern int32_t __cdecl sub_007BD7A0(void* arg0) {
     return (res == 0) ? 1 : 0;
 }
 } // namespace lift_007BD7A0
+
+// [0x007B27D0] sub_007B27D0 (320 bytes)
+namespace lift_007B27D0 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+extern void ext_007B3CF0(uint32_t chunk);
+extern void ext_007B7110(uint32_t chunk);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name find3dsKeyframerNodeByName
+// @summary Searches the 3DS KFDATA (0xB000) subtree for a chunk matching tag whose NODE_HDR (0xB010) name equals name, storing the matching chunk in *out (or 0 if not found).
+// @field Chunk3ds +0x0C uint32_t data
+// @field Chunk3ds +0x10 uint32_t next
+// @field Chunk3ds +0x14 uint32_t children
+extern void fn_007B27D0(uint32_t* db, const char* name, uint32_t tag, uint32_t* out) {
+    if (db == nullptr || name == nullptr || out == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t kfdata = 0;
+    ext_007B2D80(*db, 0xB000, &kfdata);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    *out = 0;
+    uint32_t node = 0;
+    ext_007B2D80(kfdata, tag, &node);
+    while (node != 0) {
+        uint32_t child = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), 0x14);
+        uint32_t hdr = 0;
+        ext_007B2DF0(child, 0xB010, &hdr);
+        if (hdr != 0) {
+            ext_007B3CF0(hdr);
+            uint32_t data = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(hdr)), 0x0C);
+            const char* hdr_name = reinterpret_cast<const char*>(
+                static_cast<uintptr_t>(lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(data)), 0x00)));
+            if (std::strcmp(name, hdr_name) == 0) {
+                *out = node;
+                ext_007B7110(hdr);
+                return;
+            }
+            ext_007B7110(hdr);
+        }
+
+        uint32_t next = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), 0x10);
+        ext_007B2DF0(next, tag, &node);
+    }
+}
+} // namespace lift_007B27D0

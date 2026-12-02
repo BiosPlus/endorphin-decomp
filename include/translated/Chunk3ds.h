@@ -8,11 +8,18 @@
 // Recovered field layout for Chunk3ds:
 namespace lifted_layout {
 struct Chunk3ds_Fields {
-    // +0x0   uint32_t                 tag  (evidence: 0x007B3CF0)
-    // +0x4   uint32_t                 size  (evidence: 0x007B3CF0)
+    // +0x0   uint32_t                 tag  (evidence: 0x007AA030, 0x007B3CF0)
+    // +0x4   uint32_t                 size  (evidence: 0x007AA030, 0x007B3CF0)
     // +0x8   uint32_t                 position  (evidence: 0x007B3CF0)
-    // +0xC   void*                    data  (evidence: 0x007B3CF0)
+    // +0xC   uint32_t                 data  (evidence: 0x007B27D0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    data  (evidence: 0x007B3CF0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 next  (evidence: 0x007B27D0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    nextSibling  (evidence: 0x007AA030) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint32_t                 children  (evidence: 0x007B27D0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    firstChild  (evidence: 0x007AA030) // CONFLICT: multiple definitions at +0x14
     // +0x18  uint8_t                  field_0x18  (evidence: 0x007B70E8) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t                  fileIndex  (evidence: 0x007B3CF0) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t                  sourceStreamIdx  (evidence: 0x007AA030) // CONFLICT: multiple definitions at +0x18
+    // +0x19  uint8_t                  targetStreamIdx  (evidence: 0x007AA030)
 };
 } // namespace lifted_layout
