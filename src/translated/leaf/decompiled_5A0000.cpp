@@ -11911,3 +11911,21 @@ void __thiscall fn_005A7FA0(void* self, void* arg0, uint32_t /*arg1*/) {
     (void)mem_00925134;
 }
 } // namespace lift_005A7FA0
+
+// [0x005A3620]
+namespace lift_005A3620 {
+// @name sub_005A3620
+// @summary Updates state to 7 with arg1 and notifies the subobject at +0x5fc with self+4 (or null).
+// @field Unknown +0x5fc void* field_0x5fc
+
+
+extern void __fastcall ext_005A1150(void* self, void* /*edx*/, int32_t arg1, uint32_t arg2);
+extern void __fastcall ext_00675050(void* self, void* /*edx*/, void* arg1);
+
+extern void __fastcall fn_005A3620(void* self, void* /*edx*/, uint32_t arg1) {
+    ext_005A1150(self, nullptr, 7, arg1);
+    void* subobj = lift_field<void*>(self, 0x5fc);
+    void* arg = self ? static_cast<uint8_t*>(self) + 4 : nullptr;
+    ext_00675050(subobj, nullptr, arg);
+}
+} // namespace lift_005A3620

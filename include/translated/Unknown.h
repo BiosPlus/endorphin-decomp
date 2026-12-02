@@ -6599,7 +6599,7 @@ struct Unknown_Fields {
     // +0x5F8 void*                    field_0x5f8  (evidence: 0x005A7FA0) // CONFLICT: multiple definitions at +0x5F8
     // +0x5FC uint8_t                  field_0x5FC  (evidence: 0x0044D560) // CONFLICT: multiple definitions at +0x5FC
     // +0x5FC void*                    field_0x5FC  (evidence: 0x005A9110, 0x005A9970) // CONFLICT: multiple definitions at +0x5FC
-    // +0x5FC void*                    field_0x5fc  (evidence: 0x005A7FA0) // CONFLICT: multiple definitions at +0x5FC
+    // +0x5FC void*                    field_0x5fc  (evidence: 0x005A3620, 0x005A7FA0) // CONFLICT: multiple definitions at +0x5FC
     // +0x5FC uint8_t                  listBox  (evidence: 0x00451700) // CONFLICT: multiple definitions at +0x5FC
     // +0x5FC uint8_t field_0x5fc (embedded sub-object; address only)  (evidence: 0x00451BE0) // CONFLICT: multiple definitions at +0x5FC
     // +0x5FC std::uint8_t             subobj_0x5FC  (evidence: 0x0044D190) // CONFLICT: multiple definitions at +0x5FC
