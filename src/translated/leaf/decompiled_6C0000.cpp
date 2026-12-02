@@ -6891,3 +6891,104 @@ void* __thiscall fn_006C91E0(void* self, void* obj) {
     return self;
 }
 } // namespace lift_006C91E0
+
+// [0x006C1BE0]
+namespace lift_006C1BE0 {
+// @name Unknown::ctor_006C1BE0
+// @class Unknown
+// @summary Constructs object: calls base initializer with args and sub-object at +0x4E8, initializes embedded sub-objects, sets vtable 0x9937A8, allocates and initializes child objects at +0xF0 and +0x4C8, and runs post-init setup.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0xF0 void* field_0xf0
+// @field Unknown +0xF4 uint8_t field_0xf4
+// @field Unknown +0x10C uint32_t field_0x10c
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x114 uint32_t field_0x114
+// @field Unknown +0x118 uint8_t field_0x118
+// @field Unknown +0x138 uint8_t field_0x138
+// @field Unknown +0x158 uint32_t field_0x158
+// @field Unknown +0x15C uint32_t field_0x15c
+// @field Unknown +0x160 uint8_t field_0x160
+// @field Unknown +0x164 uint32_t field_0x164
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x290 uint8_t field_0x290
+// @field Unknown +0x3B8 uint8_t field_0x3b8
+// @field Unknown +0x440 uint8_t field_0x440
+// @field Unknown +0x4C8 void* field_0x4c8
+// @field Unknown +0x4CC uint8_t field_0x4cc
+// @field Unknown +0x4D0 uint8_t field_0x4d0
+// @field Unknown +0x4E8 uint8_t field_0x4e8
+// @field Unknown +0x540 uint32_t field_0x540
+
+extern void* __thiscall ext_006DC200(void* self, void* arg0, uint32_t arg1, void* arg2);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_006D2370(void* self);
+extern void* __thiscall ext_006C83D0(void* self);
+extern void* __thiscall ext_006C84B0(void* self);
+extern void* __thiscall ext_006E73B0(void* self, void* arg1, uint32_t arg2);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006BECD0(void* self, void* arg);
+extern void* __thiscall ext_007149E0(void* self, void* arg);
+extern void __thiscall ext_006C2080(void* self);
+extern void __thiscall ext_006DCB40(void* self);
+extern void __thiscall ext_006C2E60(void* self, uint32_t flag);
+extern void __thiscall ext_006C2F10(void* self, int32_t value);
+extern void __thiscall ext_006DCFD0(void* self);
+
+extern uint8_t mem_00AA87C4[];
+
+extern void* __thiscall fn_006C1BE0(void* self, void* arg0, uint32_t arg1) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+    uint8_t* ebp = esi + 0x4E8;
+
+    ext_006DC200(esi, arg0, arg1, ebp);
+
+    uint8_t* edi = esi + 0xF4;
+    ext_006D2130(edi, 0x10, 4);
+    *reinterpret_cast<void**>(edi + 0x14) = edi + 0x10;
+
+    *reinterpret_cast<uint32_t*>(esi + 0x10C) = 0;
+    *reinterpret_cast<uint32_t*>(esi + 0x110) = 0;
+    *reinterpret_cast<uint32_t*>(esi + 0x114) = 0;
+    ext_006D2370(esi + 0x118);
+    ext_006D2370(esi + 0x138);
+
+    *reinterpret_cast<uint32_t*>(esi + 0x158) = 0;
+    *reinterpret_cast<uint32_t*>(esi + 0x15C) = 0;
+    *reinterpret_cast<uint8_t*>(esi + 0x160) = 0;
+    *reinterpret_cast<uint32_t*>(esi + 0x164) = 1;
+    ext_006C83D0(esi + 0x168);
+    ext_006C83D0(esi + 0x290);
+    ext_006C84B0(esi + 0x3B8);
+    ext_006C84B0(esi + 0x440);
+
+    edi = esi + 0x4D0;
+    *reinterpret_cast<uint8_t*>(esi + 0x4CC) = 0;
+    ext_006D2130(edi, 0x10, 0x10);
+    *reinterpret_cast<void**>(edi + 0x14) = edi + 0x10;
+
+    ext_006E73B0(ebp, mem_00AA87C4, 8);
+
+    *reinterpret_cast<uint32_t*>(esi + 0x540) = 0;
+    *reinterpret_cast<uint32_t*>(esi + 0x00) = 0x009937A8;
+
+    void* obj = ext_006A5C62(0x2100);
+    if (obj != nullptr) {
+        obj = ext_006BECD0(obj, esi);
+    }
+    *reinterpret_cast<void**>(esi + 0xF0) = obj;
+
+    obj = ext_006A5C62(0xE0);
+    if (obj != nullptr) {
+        obj = ext_007149E0(obj, esi);
+    }
+    *reinterpret_cast<void**>(esi + 0x4C8) = obj;
+
+    ext_006C2080(esi);
+    ext_006DCB40(esi);
+    ext_006C2E60(esi, 1);
+    ext_006C2F10(esi, 3);
+    ext_006DCFD0(esi);
+
+    return esi;
+}
+} // namespace lift_006C1BE0
