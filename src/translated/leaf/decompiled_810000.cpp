@@ -1234,3 +1234,15 @@ uint32_t fn_00810550(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     return (uint32_t)r;
 }
 } // namespace lift_00810550
+
+// [0x008105C0] sub_008105C0 (26 bytes)
+namespace lift_008105C0 {
+// Known callee 0x00810550: ParseFormatAndDispatch (Allocates a 0x5A00 buffer, parses the format via TrioParseFormat, dispatches through ext_0080ECA0 (a non-zero override at +0x1c of *a1 replaces the result), frees the buffer and returns the status.)
+extern uint32_t ext_00810550(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// @name ParseFormatAndDispatchWrapper
+// @summary Forwards its first two arguments and a pointer to the variadic tail (third argument slot) to ParseFormatAndDispatch with a zero fourth argument, returning its status.
+uint32_t fn_008105C0(uint32_t a1, uint32_t a2, uint32_t a3) {
+    return ext_00810550(a1, a2, (uint32_t)(uintptr_t)&a3, 0);
+}
+} // namespace lift_008105C0
