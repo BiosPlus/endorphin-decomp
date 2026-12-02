@@ -10933,3 +10933,58 @@ void fn_007B2EF0(void* list, uint32_t key, uint32_t* out) {
     ext_007B2E50(list, reinterpret_cast<void*>(static_cast<uintptr_t>(*out)));
 }
 } // namespace lift_007B2EF0
+
+// [0x007B9310] sub_007B9310 (181 bytes)
+namespace lift_007B9310 {
+// Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
+extern void ext_007AA510(uint32_t idx);
+// Known callee 0x007B2EF0: SortedList::findOrStoreByKey (Looks up the first node with the given key in the list head; if found, frees it and overwrites its key, otherwise stores a new node via the out slot and inserts it into the sorted list when the gate globals allow.)
+extern void ext_007B2EF0(void* list, uint32_t key, uint32_t* out);
+// Known callee 0x007B3380: alloc3dsChunkData (Allocates data buffer for a 3DS chunk based on its chunk ID and size)
+extern void* ext_007B3380(uint32_t size);
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B61218;
+
+// @name ChunkMain3DS_Resolve_007B9310
+// @summary Validates that *arg1 points at a 3DS main chunk (ID 0x4D4D), resolves it through SortedList lookup key 2 (writing the resulting node back into arg1's slot), allocates the chunk data buffer, and stores mode+1 into its first dword when mode is 0..3; ext_007AA510 is called for null/missing inputs when the gate global mem_00B61219 is clear.
+void fn_007B9310(void* arg1, uint32_t mode) {
+    // Stack copy of arg1: the SortedList out slot aliases it and is later used as the alloc size.
+    uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
+    uint32_t* esi = static_cast<uint32_t*>(arg1);
+
+    if (esi == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+    if (*esi == 0) {
+        ext_007AA510(3);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t* chunk = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(*esi));
+    if (*chunk != 0x4D4D) {
+        return;
+    }
+
+    ext_007B2EF0(reinterpret_cast<void*>(static_cast<uintptr_t>(*esi)), 2, &slot);
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    void* buf = ext_007B3380(slot);
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    if (mode > 3) {
+        return;
+    }
+    *static_cast<uint32_t*>(buf) = mode + 1;
+}
+} // namespace lift_007B9310
