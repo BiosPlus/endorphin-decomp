@@ -7685,3 +7685,123 @@ extern uint8_t __thiscall fn_0075D360(void* self, void* obj, void* arg2, const v
     return 1;
 }
 } // namespace lift_0075D360
+
+// [0x00750EA0]
+namespace lift_00750EA0 {
+// @name ObjLoader::parseMaterialOrObject_00750EA0
+// @class ObjLoader
+// @summary Parses a block of tokens (name and 7 doubles), resolves a keyed record block, and registers the result via virtual call and ext_007509E0.
+// @field ObjLoader +0xac void* stream
+// @field ObjLoader +0x104 void* targetObj
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern uint8_t __thiscall ext_007515F0(void* self, int32_t* outType, char* outBuf);
+extern uint8_t __thiscall ext_007513B0(void* self, const char* target_name);
+extern bool __thiscall ext_00751230(void* self, void* a1, void* a2, void* a3, void* a4);
+extern void* __thiscall ext_006E62C0(void* self, const char* s);
+extern void* __thiscall ext_006E6340(void* self, void* a1, uint32_t a2);
+extern void __thiscall ext_007509E0(void* self, void* a1, void* a2);
+extern void __thiscall ext_006DE460(void* self);
+
+extern void* mem_00925184;
+extern void* mem_0092521C;
+extern void* mem_009252C4;
+
+typedef int32_t (__cdecl *ftell_fn)(void*);
+typedef int32_t (__cdecl *fseek_fn)(void*, int32_t, int32_t);
+typedef int32_t (__cdecl *sscanf_fn)(const char*, const char*, ...);
+
+uint8_t __thiscall fn_00750EA0(void* self, void* arg0) {
+    char* buf1 = (char*)ext_006A5C62(0x4d8);
+    char* buf2 = (char*)ext_006A5C62(0x4d8);
+
+    double d34 = 0.0;
+    double d3c = 0.0;
+    double d44 = 0.0;
+    double d4c = 1.0;
+    double d54 = 1.0;
+    double d5c = 1.0;
+    double d64 = 0.0;
+
+    void* stream = lift_field<void*>(self, 0xac);
+    int32_t savedPos = ((ftell_fn)mem_00925184)(stream);
+
+    int32_t tokenType = 0;
+    if (!ext_007515F0(self, &tokenType, buf1)) {
+        ext_006A5C5C(buf1);
+        ext_006A5C5C(buf2);
+        return 0;
+    }
+
+    while (tokenType != 0) {
+        savedPos = ((ftell_fn)mem_00925184)(lift_field<void*>(self, 0xac));
+        switch (tokenType) {
+            case 8: {
+                char* dst = buf2;
+                const char* src = buf1;
+                while ((*dst++ = *src++) != '\0') {}
+                break;
+            }
+            case 2:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d34);
+                break;
+            case 3:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d3c);
+                break;
+            case 4:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d44);
+                break;
+            case 5:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d4c);
+                break;
+            case 6:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d54);
+                break;
+            case 7:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d5c);
+                break;
+            case 9:
+                ((sscanf_fn)mem_0092521C)(buf1, (const char*)0x00aae640, &d64);
+                break;
+            default:
+                break;
+        }
+
+        if (!ext_007515F0(self, &tokenType, buf1)) {
+            ext_006A5C5C(buf1);
+            ext_006A5C5C(buf2);
+            return 0;
+        }
+    }
+
+    if (buf2[0] != '\0' && ext_007513B0(self, buf2)) {
+        double a1 = 0.0;
+        double a2 = 0.0;
+        double a3 = 0.0;
+        uint32_t a4 = 0;
+        if (ext_00751230(self, &a1, &a2, &a3, &a4)) {
+            uint8_t strObj[0x98];
+            ext_006E62C0(strObj, buf2);
+
+            void* targetObj = (char*)self + 0x104;
+            typedef void (__thiscall *vfn_t)(void*, void*);
+            void** vtable = *(void***)targetObj;
+            ((vfn_t)vtable[2])(targetObj, strObj);
+
+            d34 += a1;
+            d44 += a2;
+            d4c += a3;
+
+            void* res = ext_006E6340(strObj, &d34, 0);
+            ext_007509E0(self, arg0, res);
+            ext_006DE460(strObj);
+        }
+    }
+
+    ((fseek_fn)mem_009252C4)(lift_field<void*>(self, 0xac), savedPos, 0);
+    ext_006A5C5C(buf1);
+    ext_006A5C5C(buf2);
+    return 1;
+}
+} // namespace lift_00750EA0

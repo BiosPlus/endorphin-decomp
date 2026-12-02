@@ -17,11 +17,12 @@ struct ObjLoader_Fields {
     // +0x20  float**                  textureCoordPtrs  (evidence: 0x005505B0)
     // +0x60  uint8_t[1]               errorLog  (evidence: 0x0074B9B0)
     // +0xAC  FILE*                    stream  (evidence: 0x0074B9B0) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  void*                    stream  (evidence: 0x007516A0, 0x00751CA0, 0x00752240, 0x00752BF0, 0x007531B0) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    stream  (evidence: 0x00750EA0, 0x007516A0, 0x00751CA0, 0x00752240, 0x00752BF0, 0x007531B0) // CONFLICT: multiple definitions at +0xAC
     // +0xFC  uint8_t                  field_0xfc  (evidence: 0x0074B9B0) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  int32_t                  materialCounter  (evidence: 0x007516A0) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  int32_t                  nextMaterialId  (evidence: 0x00753720) // CONFLICT: multiple definitions at +0xFC
     // +0x100 void*                    field_0x100  (evidence: 0x0074B9B0)
+    // +0x104 void*                    targetObj  (evidence: 0x00750EA0)
     // +0x11D uint8_t                  hasMtllib  (evidence: 0x0074B9B0)
     // +0x11E uint8_t                  hasMaterialTexture  (evidence: 0x0074B9B0)
     // +0x11F uint8_t                  hasTexcoords  (evidence: 0x0074B9B0)
