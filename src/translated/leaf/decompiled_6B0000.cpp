@@ -10695,3 +10695,370 @@ void fn_006BC0F0(void* self) {
     ext_006D2250(sub);
 }
 } // namespace lift_006BC0F0
+
+// [0x006BECD0] sub_006BECD0 (5826 bytes)
+namespace lift_006BECD0 {
+// Known callee 0x007052F0: Unknown::ctorInitThreeArrays_007052F0 (base ctor; thiscall, returns this)
+extern void* ext_007052F0(void* self);
+// Known callee 0x007111D0: Unknown::initFromPoolNode_007111D0 (thiscall, returns self)
+extern void* ext_007111D0(void* self);
+// Unlifted callee 0x006E0920 (32B); thiscall, no stack args
+extern void ext_006E0920(void* self);
+// Known callee 0x007124C0: Unknown::initSlots_007124C0 (thiscall, returns self)
+extern void* ext_007124C0(void* self);
+// Unlifted callee 0x006A6C99 (77B); 5 stack args, callee cleans
+extern void ext_006A6C99(void* a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
+// Known callee 0x00708B00: Container::InsertItem (thiscall, 1 stack arg)
+extern int32_t ext_00708B00(void* self, void* item);
+// Known callee 0x00712A20: sub_00712A20 (cdecl, returns 2; caller pushes one dummy arg)
+extern int32_t ext_00712A20(uint32_t dummy);
+// Known callee 0x00712A40: sub_00712A40 (cdecl, returns 0xD; caller pushes one dummy arg)
+extern int32_t ext_00712A40(uint32_t dummy);
+// Known callee 0x00711DA0: SetSubobjectField28 (thiscall, 1 stack arg)
+extern void ext_00711DA0(void* self, uint32_t value);
+// Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (thiscall, 4 stack args)
+extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4);
+// Known callee 0x00711CF0: SetOrClearFlags78 (thiscall, mask then flag)
+extern void ext_00711CF0(void* self, uint32_t mask, uint32_t flag);
+// Known callee 0x0071E680: sub_0071E680 (fastcall-style, returns self+0x40, no stack args)
+extern void* ext_0071E680(void* self);
+// Unlifted callee 0x00711140 (26B); thiscall with 1 stack arg
+extern void ext_00711140(void* self, uint32_t arg);
+// Known callee 0x006D7E50: sub_006D7E50 (cdecl, returns 0x4; caller pushes one dummy arg)
+extern int32_t ext_006D7E50(uint32_t dummy);
+// Unlifted callee 0x00712690 (15B); thiscall with 1 stack arg
+extern void ext_00712690(void* self, uint32_t arg);
+// Known callee 0x006FC6E0: ext_006FC6E0 (cdecl, index -> uint32)
+extern uint32_t ext_006FC6E0(uint32_t index);
+// Known callee 0x006FA950: updateFlagAndNotifyParent (thiscall, value then flagBit)
+extern void ext_006FA950(void* self, uint32_t value, uint32_t flagBit);
+// Known callee 0x00712FC0: lookupTriggerOrGlobal (cdecl, const char* -> uint32)
+extern uint32_t ext_00712FC0(const char* name);
+// Known callee 0x00712A80: classifyKnownGlobalPtr (cdecl, 1 arg -> uint32)
+extern uint32_t ext_00712A80(uint32_t ptr);
+// Known callee 0x00710B20: createChildNodeFlagged (thiscall ECX=self, 6 stack args)
+extern void* ext_00710B20(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+// Known callee 0x00710F80: UnknownBitfield::setOrClearBits (ECX=target, mask then flag)
+extern void ext_00710F80(void* target, uint32_t mask, uint32_t flag);
+extern int mem_00B5D448;
+
+// Pointer to sub-object at byte offset `off` from `base`.
+static inline void* at(void* base, ptrdiff_t off) {
+    return static_cast<uint8_t*>(base) + off;
+}
+
+// Interpret a 32-bit image address (rdata string) as a host pointer.
+static inline const char* rdata_str(uint32_t va) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(va));
+}
+
+// Virtual slot lookup: vtable pointer is the dword at +0 of the object.
+template <typename F>
+static inline F vslot(void* obj, uintptr_t off) {
+    uintptr_t vt = static_cast<uintptr_t>(lift_field<uint32_t>(obj, 0));
+    uintptr_t fp = static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(vt + off));
+    return reinterpret_cast<F>(fp);
+}
+
+// Sub-object kind P1: pool init, +0x80 sub-init, double 1.0 at +0x98, vtable 0x993548.
+static void init_P1(void* o) {
+    ext_007111D0(o);
+    ext_006E0920(at(o, 0x80));
+    lift_field<uint32_t>(o, 0x98) = 0;
+    lift_field<uint32_t>(o, 0x9C) = 0x3FF00000u;
+    lift_field<uint32_t>(o, 0x00) = 0x993548u;
+}
+
+// Sub-object kind P2: pool init, byte 0 at +0x80, vtable 0x9935E0.
+static void init_P2(void* o) {
+    ext_007111D0(o);
+    lift_field<uint8_t>(o, 0x80) = 0;
+    lift_field<uint32_t>(o, 0x00) = 0x9935E0u;
+}
+
+// Sub-object kind P3: pool init, dword 0 at +0x80, vtable 0x994D90.
+static void init_P3(void* o) {
+    ext_007111D0(o);
+    lift_field<uint32_t>(o, 0x80) = 0;
+    lift_field<uint32_t>(o, 0x00) = 0x994D90u;
+}
+
+// Sub-object kind P4: pool init, dwords 0 at +0x80 and +0x84, vtable 0x9934B0.
+static void init_P4(void* o) {
+    ext_007111D0(o);
+    lift_field<uint32_t>(o, 0x80) = 0;
+    lift_field<uint32_t>(o, 0x84) = 0;
+    lift_field<uint32_t>(o, 0x00) = 0x9934B0u;
+}
+
+// Insert child at S+off into S's array, set its field28 from valFn(0), then store args.
+static void grp(uint8_t* S, uint32_t off, int32_t (*valFn)(uint32_t),
+                uint32_t key, uint32_t a3, uint32_t a4) {
+    void* c = at(S, off);
+    ext_00708B00(S, c);
+    int32_t v = valFn(0);
+    ext_00711DA0(c, static_cast<uint32_t>(v));
+    ext_00711D40(c, key, S, a3, a4);
+}
+
+// Special group (0xA20 / 0x1388 shape): value 0, then value 6, then child-of-subobject call.
+static void grpSpecial(uint8_t* S, uint32_t off, uint32_t key, uint32_t a3, uint32_t a4, uint32_t stackArg) {
+    void* c = at(S, off);
+    ext_00708B00(S, c);
+    ext_00711DA0(c, 0);
+    ext_00711D40(c, key, S, a3, a4);
+    ext_00711DA0(c, 6);
+    void* p = ext_0071E680(c);
+    ext_00711140(p, stackArg);
+}
+
+// Child-node creation + flag bit setup used for the tail nodes.
+static void* makeNode(uint8_t* S, uint32_t nameVa, uint32_t code, uint32_t ptr) {
+    void* n = ext_00710B20(S, nameVa, code, ptr, 0, 0, 0);
+    void* s = ext_0071E680(n);
+    ext_00710F80(s, 2, 1);
+    ext_00711CF0(n, 8, 1);
+    return n;
+}
+
+// @name Unknown::initChildrenAndNodes_006BECD0
+// @class Unknown
+// @summary Constructor: initializes ~50 embedded child sub-objects (pool init + per-kind vtable/field setup), stores arg at +0x20F8, inserts children into the array at +0xC0, and creates/flags named child nodes; returns this.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xE0 uint8_t field_0xE0
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x208 uint8_t field_0x208
+// @field Unknown +0x2A8 uint8_t field_0x2A8
+// @field Unknown +0x348 uint8_t field_0x348
+// @field Unknown +0x3E8 uint8_t field_0x3E8
+// @field Unknown +0x488 uint8_t field_0x488
+// @field Unknown +0x528 uint8_t field_0x528
+// @field Unknown +0x5B0 uint8_t field_0x5B0
+// @field Unknown +0x650 uint8_t field_0x650
+// @field Unknown +0x6F0 uint8_t field_0x6F0
+// @field Unknown +0x778 uint8_t field_0x778
+// @field Unknown +0x800 uint8_t field_0x800
+// @field Unknown +0x888 uint8_t field_0x888
+// @field Unknown +0x910 uint8_t field_0x910
+// @field Unknown +0x998 uint8_t field_0x998
+// @field Unknown +0xA20 uint8_t field_0xA20
+// @field Unknown +0xAA8 uint8_t field_0xAA8
+// @field Unknown +0xB30 uint8_t field_0xB30
+// @field Unknown +0xBB8 uint8_t field_0xBB8
+// @field Unknown +0xC58 uint8_t field_0xC58
+// @field Unknown +0xCF8 uint8_t field_0xCF8
+// @field Unknown +0xD80 uint8_t field_0xD80
+// @field Unknown +0xE20 uint8_t field_0xE20
+// @field Unknown +0xEC0 uint8_t field_0xEC0
+// @field Unknown +0xF48 uint8_t field_0xF48
+// @field Unknown +0xFD0 uint8_t field_0xFD0
+// @field Unknown +0x1058 uint8_t field_0x1058
+// @field Unknown +0x10E0 uint8_t field_0x10E0
+// @field Unknown +0x1168 uint8_t field_0x1168
+// @field Unknown +0x11F0 uint8_t field_0x11F0
+// @field Unknown +0x1278 uint8_t field_0x1278
+// @field Unknown +0x1300 uint8_t field_0x1300
+// @field Unknown +0x1388 uint8_t field_0x1388
+// @field Unknown +0x1410 uint8_t field_0x1410
+// @field Unknown +0x1498 uint8_t field_0x1498
+// @field Unknown +0x1538 uint8_t field_0x1538
+// @field Unknown +0x15D8 uint8_t field_0x15D8
+// @field Unknown +0x1660 uint8_t field_0x1660
+// @field Unknown +0x16E8 uint8_t field_0x16E8
+// @field Unknown +0x1770 uint8_t field_0x1770
+// @field Unknown +0x17F8 uint8_t field_0x17F8
+// @field Unknown +0x1880 uint8_t field_0x1880
+// @field Unknown +0x1908 uint8_t field_0x1908
+// @field Unknown +0x19A8 uint8_t field_0x19A8
+// @field Unknown +0x1A48 uint8_t field_0x1A48
+// @field Unknown +0x1AE8 uint8_t field_0x1AE8
+// @field Unknown +0x1B78 uint8_t field_0x1B78
+// @field Unknown +0x1C08 uint8_t field_0x1C08
+// @field Unknown +0x1C90 uint8_t field_0x1C90
+// @field Unknown +0x1D18 uint8_t field_0x1D18
+// @field Unknown +0x20F8 uint32_t field_0x20F8
+void* fn_006BECD0(void* self, uint32_t arg) {
+    uint8_t* S = static_cast<uint8_t*>(self);
+
+    // Base construction and first wave of embedded sub-objects.
+    ext_007052F0(S);
+    lift_field<uint32_t>(S, 0x00) = 0x993678u;
+    init_P2(at(S, 0xE0));
+    init_P1(at(S, 0x168));
+    init_P1(at(S, 0x208));
+    init_P1(at(S, 0x2A8));
+    init_P1(at(S, 0x348));
+    init_P1(at(S, 0x3E8));
+    init_P1(at(S, 0x488));
+    init_P2(at(S, 0x528));
+    init_P1(at(S, 0x5B0));
+    init_P1(at(S, 0x650));
+    init_P2(at(S, 0x6F0));
+    init_P2(at(S, 0x778));
+    init_P2(at(S, 0x800));
+    init_P2(at(S, 0x888));
+    init_P2(at(S, 0x910));
+    init_P2(at(S, 0x998));
+    init_P3(at(S, 0xA20));
+    init_P2(at(S, 0xAA8));
+    init_P4(at(S, 0xB30));
+    init_P1(at(S, 0xBB8));
+    init_P1(at(S, 0xC58));
+    init_P2(at(S, 0xCF8));
+    init_P1(at(S, 0xD80));
+    init_P1(at(S, 0xE20));
+    init_P4(at(S, 0xEC0));
+    init_P4(at(S, 0xF48));
+    init_P4(at(S, 0xFD0));
+    init_P2(at(S, 0x1058));
+    init_P2(at(S, 0x10E0));
+    init_P2(at(S, 0x1168));
+    init_P2(at(S, 0x11F0));
+    init_P2(at(S, 0x1278));
+    init_P2(at(S, 0x1300));
+    init_P3(at(S, 0x1388));
+    init_P2(at(S, 0x1410));
+    init_P1(at(S, 0x1498));
+    init_P1(at(S, 0x1538));
+    init_P2(at(S, 0x15D8));
+    init_P2(at(S, 0x1660));
+    init_P2(at(S, 0x16E8));
+    init_P2(at(S, 0x1770));
+    init_P2(at(S, 0x17F8));
+    init_P2(at(S, 0x1880));
+    init_P1(at(S, 0x1908));
+    init_P1(at(S, 0x19A8));
+    init_P1(at(S, 0x1A48));
+    ext_007124C0(at(S, 0x1AE8));
+    ext_007124C0(at(S, 0x1B78));
+    init_P2(at(S, 0x1C08));
+    init_P2(at(S, 0x1C90));
+    ext_006A6C99(at(S, 0x1D18), 0x1F0, 2, 0x6C1350u, 0x6C1580u);
+
+    lift_field<uint32_t>(S, 0x20F8) = arg;
+    lift_field<uint32_t>(S, 0x00) = 0x993200u;
+
+    // Insert children into S's array and wire up their callbacks.
+    grp(S, 0x0E0, ext_00712A20, 0xAA8C20u, 0x6C8D30u, 0x6C8C70u);
+    grp(S, 0x168, ext_00712A40, 0xAA8C10u, 0x6C88B0u, 0x6C8DF0u);
+    grp(S, 0x208, ext_00712A40, 0xAA8C00u, 0x6C8A30u, 0x6C8970u);
+    grp(S, 0x2A8, ext_00712A40, 0xAA8BE4u, 0x6C8BB0u, 0x6C8AF0u);
+    ext_00711CF0(at(S, 0x2A8), 0x10, 1);
+    grp(S, 0x348, ext_00712A40, 0xAA8BD4u, 0x6C8D20u, 0x6C8C60u);
+    grp(S, 0x3E8, ext_00712A40, 0xAA8BC4u, 0x6C88A0u, 0x6C8DE0u);
+    grp(S, 0x488, ext_00712A40, 0xAA8BA8u, 0x6C8A20u, 0x6C8960u);
+    ext_00711CF0(at(S, 0x488), 0x10, 1);
+    grp(S, 0x528, ext_00712A20, 0xAA8B94u, 0x6C8BA0u, 0x6C8AE0u);
+    grp(S, 0x5B0, ext_00712A40, 0xAA8B84u, 0x6C8D10u, 0x6C8C50u);
+    grp(S, 0x650, ext_00712A40, 0xAA8B74u, 0x6C8890u, 0x6C8DD0u);
+    grp(S, 0x6F0, ext_00712A20, 0xAA8B64u, 0x6C8A10u, 0x6C8950u);
+    grp(S, 0x778, ext_00712A20, 0xAA8B54u, 0x6C8B90u, 0x6C8AD0u);
+    grp(S, 0x800, ext_00712A20, 0xAA8B44u, 0x6C8D00u, 0x6C8C40u);
+    grp(S, 0x888, ext_00712A20, 0xAA8B34u, 0x6C8880u, 0x6C8DC0u);
+    grp(S, 0x910, ext_00712A20, 0xAA8B24u, 0x6C8A00u, 0x6C8940u);
+    grp(S, 0x998, ext_00712A20, 0xAA8B14u, 0x6C8B80u, 0x6C8AC0u);
+    grpSpecial(S, 0xA20, 0xAA8B04u, 0x6C8CF0u, 0x6C8C30u, 0x6C1B40u);
+    grp(S, 0xAA8, ext_00712A20, 0xAA8AE8u, 0x6C8870u, 0x6C8DB0u);
+    grp(S, 0xEC0, ext_006D7E50, 0xAA8AD4u, 0x6C8CD0u, 0x6C8C10u);
+    grp(S, 0xF48, ext_006D7E50, 0xAA8AC0u, 0x6C8850u, 0x6C8D90u);
+    grp(S, 0xFD0, ext_006D7E50, 0xAA8AACu, 0x6C89D0u, 0x6C8910u);
+    grp(S, 0xB30, ext_006D7E50, 0xAA8AA4u, 0x6C89F0u, 0x6C8930u);
+    grp(S, 0xBB8, ext_00712A40, 0xAA8A98u, 0x6C8B70u, 0x6C8AB0u);
+    grp(S, 0xC58, ext_00712A40, 0xAA8A88u, 0x6C8CE0u, 0x6C8C20u);
+    grp(S, 0xCF8, ext_00712A20, 0xAA8A78u, 0x6C8860u, 0x6C8DA0u);
+    grp(S, 0xD80, ext_00712A40, 0xAA8A6Cu, 0x6C89E0u, 0x6C8920u);
+    grp(S, 0xE20, ext_00712A40, 0xAA8A60u, 0x6C8B60u, 0x6C8AA0u);
+    grp(S, 0x1058, ext_00712A20, 0xAA8A50u, 0x6C8B50u, 0x6C8A90u);
+    grp(S, 0x10E0, ext_00712A20, 0xAA8A40u, 0x6C8CC0u, 0x6C8C00u);
+    grp(S, 0x1168, ext_00712A20, 0xAA8A30u, 0x6C8840u, 0x6C8D80u);
+    grp(S, 0x11F0, ext_00712A20, 0xAA8A20u, 0x6C89C0u, 0x6C8900u);
+    grp(S, 0x1278, ext_00712A20, 0xAA8A10u, 0x6C8B40u, 0x6C8A80u);
+    grp(S, 0x1300, ext_00712A20, 0xAA8A00u, 0x6C8CB0u, 0x6C8BF0u);
+    {
+        void* c = at(S, 0x1388);
+        ext_00708B00(S, c);
+        ext_00711DA0(c, 0);
+        ext_00711D40(c, 0xAA89F4u, S, 0x6C8830u, 0x6C8D70u);
+        ext_00711DA0(c, 6);
+        void* p = ext_0071E680(c);
+        ext_00711140(p, 0x6C1BB0u);
+    }
+    grp(S, 0x1410, ext_00712A20, 0xAA89E4u, 0x6C89B0u, 0x6C88F0u);
+    grp(S, 0x1498, ext_00712A40, 0xAA89D8u, 0x6C8B30u, 0x6C8A70u);
+    grp(S, 0x1538, ext_00712A40, 0xAA89CCu, 0x6C8CA0u, 0x6C8BE0u);
+    grp(S, 0x15D8, ext_00712A20, 0xAA89C0u, 0x6C8820u, 0x6C8D60u);
+    grp(S, 0x1660, ext_00712A20, 0xAA89B4u, 0x6C89A0u, 0x6C88E0u);
+    grp(S, 0x16E8, ext_00712A20, 0xAA89A8u, 0x6C8B20u, 0x6C8A60u);
+    grp(S, 0x1770, ext_00712A20, 0xAA899Cu, 0x6C8C90u, 0x6C8BD0u);
+    grp(S, 0x17F8, ext_00712A20, 0xAA8990u, 0x6C8810u, 0x6C8D50u);
+    grp(S, 0x1880, ext_00712A20, 0xAA8984u, 0x6C8990u, 0x6C88D0u);
+    grp(S, 0x1908, ext_00712A40, 0xAA896Cu, 0x6C8B10u, 0x6C8A50u);
+    grp(S, 0x19A8, ext_00712A40, 0xAA8958u, 0x6C8C80u, 0x6C8BC0u);
+    grp(S, 0x1A48, ext_00712A40, 0xAA8944u, 0x6C8800u, 0x6C8D40u);
+
+    // Tail: children at 0x1AE8, 0x1B78, 0x1C08, 0x1C90 and the named nodes.
+    void* c1ae8 = at(S, 0x1AE8);
+    ext_00708B00(S, c1ae8);
+    ext_00712690(c1ae8, 0);
+    ext_00711D40(c1ae8, 0xAA8934u, S, 0x6C12B0u, 0x6C1290u);
+    {
+        uint32_t v = ext_006FC6E0(static_cast<uint32_t>(mem_00B5D448));
+        ext_006FA950(c1ae8, v, 0);
+    }
+    ext_00711DA0(c1ae8, 9);
+    vslot<void (*)(void*, uint32_t, uint32_t)>(c1ae8, 0xD4)(c1ae8, 1, static_cast<uint32_t>(mem_00B5D448));
+    lift_field<uint32_t>(c1ae8, 0x34) = (lift_field<uint32_t>(c1ae8, 0x34) & ~6u) | 1u;
+
+    void* b = at(S, 0x1B78);
+    ext_00708B00(S, b);
+    ext_00712690(b, 0);
+    ext_00711D40(b, 0xAA8920u, S, 0x6C12F0u, 0x6C12D0u);
+    {
+        uint32_t v = ext_006FC6E0(static_cast<uint32_t>(mem_00B5D448));
+        ext_006FA950(b, v, 0);
+    }
+    ext_00711DA0(b, 9);
+    vslot<void (*)(void*, uint32_t, uint32_t)>(b, 0xD4)(b, 1, static_cast<uint32_t>(mem_00B5D448));
+    lift_field<uint32_t>(b, 0x34) = (lift_field<uint32_t>(b, 0x34) & ~6u) | 1u;
+    ext_00711CF0(c1ae8, 1, 1);
+    ext_00711CF0(b, 1, 1);
+
+    void* c1c08 = at(S, 0x1C08);
+    ext_00708B00(S, c1c08);
+    ext_00711DA0(c1c08, static_cast<uint32_t>(ext_00712A20(0)));
+    ext_00711D40(c1c08, 0xAA8918u, S, 0x6C8980u, 0x6C88C0u);
+    {
+        uint32_t out = 1;
+        vslot<void (*)(void*, void*, uint32_t, uint32_t, uint32_t)>(c1c08, 0x8C)(c1c08, &out, 0, 0, 0);
+    }
+
+    void* c1c90 = at(S, 0x1C90);
+    ext_00708B00(S, c1c90);
+    ext_00711DA0(c1c90, static_cast<uint32_t>(ext_00712A20(0)));
+    ext_00711D40(c1c90, 0xAA88FCu, S, 0x6C8B00u, 0x6C8A40u);
+    {
+        uint32_t out = 1;
+        vslot<void (*)(void*, void*, uint32_t, uint32_t, uint32_t)>(c1c90, 0x8C)(c1c90, &out, 0, 0, 0);
+    }
+
+    uint32_t p1 = ext_00712FC0(rdata_str(0xAA88ECu));
+    void* n1 = makeNode(S, 0xAA88ECu, ext_00712A80(p1), p1);
+    (void)n1;
+
+    uint32_t p2 = ext_00712FC0(rdata_str(0xAA88DCu));
+    void* n2 = makeNode(S, 0xAA88DCu, ext_00712A80(p2), p2);
+
+    uint32_t p3 = ext_00712FC0(rdata_str(0xAA88D0u));
+    void* n3 = makeNode(S, 0xAA88D0u, ext_00712A80(p3), p3);
+
+    double arr[4] = {1.0, 1.0, 1.0, 1.0};
+    vslot<void (*)(void*, void*, uint32_t, uint32_t)>(n3, 0x8C)(n3, arr, 0, 0);
+    (void)n2;
+
+    uint32_t p4 = ext_00712FC0(rdata_str(0xAA88C4u));
+    void* n4 = makeNode(S, 0xAA88C4u, ext_00712A80(p4), p4);
+    vslot<void (*)(void*, uint32_t, uint32_t)>(n4, 0x80)(n4, 0, 0x3FF00000u);
+
+    return S;
+}
+} // namespace lift_006BECD0
