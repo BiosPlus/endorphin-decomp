@@ -8740,3 +8740,452 @@ bool __thiscall fn_00737BE0(void* self, void* target) {
     return true;
 }
 } // namespace lift_00737BE0
+
+// [0x0073B010]
+namespace lift_0073B010 {
+// @name Unknown::loadCameraSettings_0073B010
+// @class Unknown
+// @summary Reads camera, viewport, and rendering settings from the archive/reader at +0xAC into the target object.
+// @field Unknown +0xAC void* reader
+// @field Unknown +0xF4 StringMap stringMap
+
+extern uint8_t mem_00AACD0C;
+extern uint8_t mem_00AADF80;
+extern uint8_t mem_00AADF7C;
+extern uint8_t mem_00AADF74;
+extern uint8_t mem_00AA8D5C;
+extern uint8_t mem_00AA8E24;
+extern uint8_t mem_00AAC7B4;
+extern uint8_t mem_00AAC7BC;
+extern uint8_t mem_00AADF68;
+extern uint8_t mem_00AADF5C;
+extern uint8_t mem_00B5D2C0;
+extern uint8_t mem_00AADF50;
+extern uint8_t mem_00AAC924;
+extern uint8_t mem_00AAC91C;
+extern uint8_t mem_00AA91F0;
+extern uint8_t mem_00AAC914;
+extern uint8_t mem_00AAC910;
+extern uint8_t mem_00AAC908;
+extern uint8_t mem_00AAC900;
+extern uint8_t mem_00AAC8F8;
+extern uint8_t mem_00AADF48;
+extern uint8_t mem_00AAC8EC;
+extern uint8_t mem_00AADF3C;
+extern uint8_t mem_00AAC7D4;
+extern uint8_t mem_00AADF2C;
+extern uint8_t mem_00AADF1C;
+extern uint8_t mem_00AADF0C;
+extern uint8_t mem_00AAC9C8;
+extern uint8_t mem_00AAC9BC;
+extern uint8_t mem_00AAC9AC;
+extern uint8_t mem_00AAC998;
+extern uint8_t mem_00AAC984;
+extern uint8_t mem_00AAC96C;
+extern uint8_t mem_00AAC95C;
+extern uint8_t mem_00AAC94C;
+extern uint8_t mem_00AAC940;
+extern uint8_t mem_00AAC934;
+extern uint8_t mem_00AAC92C;
+extern uint8_t mem_00AAC730;
+extern uint8_t mem_00AAC724;
+extern uint8_t mem_00AAC7F4;
+extern uint8_t mem_00AADF00;
+extern uint8_t mem_00AADEE8;
+extern uint8_t mem_00AADED0;
+extern uint8_t mem_00AADEB8;
+extern uint8_t mem_00AADEA0;
+extern uint8_t mem_00AA8D64;
+extern uint8_t mem_00AAD214;
+extern uint8_t mem_00AADE8C;
+extern uint8_t mem_00AADE78;
+extern uint8_t mem_00AADE64;
+extern uint8_t mem_00AAC5FC;
+extern uint8_t mem_00AAC5CC;
+extern uint8_t mem_00AADE50;
+extern uint8_t mem_00AADE44;
+extern uint8_t mem_00AADE28;
+extern uint8_t mem_00AADE08;
+extern uint8_t mem_00AADDFC;
+extern uint8_t mem_00AAC6CC;
+extern uint8_t mem_00AAC76C;
+extern uint8_t mem_00AAC74C;
+extern uint8_t mem_00AAC778;
+extern uint8_t mem_00AAC73C;
+extern uint8_t mem_00AAC5BC;
+extern uint8_t mem_00AADDEC;
+extern uint8_t mem_00AADDD4;
+extern uint8_t mem_00AADDC0;
+extern uint8_t mem_00AADDB4;
+extern uint8_t mem_00AADDA4;
+extern uint8_t mem_00AADD98;
+extern uint8_t mem_00AAC790;
+extern uint8_t mem_00AAC784;
+extern uint8_t mem_00AADD88;
+extern uint8_t mem_00AADD78;
+extern uint8_t mem_00AADD68;
+extern uint8_t mem_00AADD58;
+extern uint8_t mem_00AADD44;
+
+uint32_t __thiscall ext_00726B40(void* self, const void* key, uint32_t defaultValue);
+bool __thiscall ext_00726770(void* self, const void* key);
+double __thiscall ext_00726BE0(void* self);
+void* __thiscall ext_006D23B0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+void __thiscall ext_0071AF70(void* self, void* arg);
+void __cdecl ext_006D80A0(void);
+void __thiscall ext_00726840(void* self);
+void* __thiscall ext_0071B010(void* self, void* arg1);
+void* __thiscall ext_0071B040(void* self, void* arg1);
+uint8_t __thiscall ext_0079D6D0(const void* self);
+double __thiscall ext_00726C20(void* self, const void* key, double dflt);
+uint32_t __thiscall ext_0071B070(void* self, double arg);
+void __thiscall ext_0071B100(void* self, uint32_t value);
+void __thiscall ext_0071B500(void* self, uint32_t mode, double a, double b);
+void __thiscall ext_0071B6F0(void* self, double v);
+uint32_t __thiscall ext_00726AA0(void* self, const void* key, const void* defaultValue);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+int32_t __thiscall ext_006BA660(const void* self, const char* other);
+void __thiscall ext_0071B110(void* self, uint32_t preset);
+void __thiscall ext_0071B900(void* self, uint8_t value);
+void __thiscall ext_006B9D70(void* self);
+void __thiscall ext_0071BFB0(void* self, uint32_t value);
+void __thiscall ext_0071BFD0(void* self, double v);
+void __thiscall ext_0071C030(void* self, double v);
+void __thiscall ext_0071C090(void* self, double v);
+uint8_t __thiscall ext_006B9950(void* self);
+void __thiscall ext_0071B920(void* self, uint32_t preset_id);
+void __thiscall ext_0071B7E0(void* self, double x);
+void __thiscall ext_0071B870(void* self, double x);
+void __thiscall ext_0071C0E0(void* self, double v);
+void __thiscall ext_0071C110(void* self, double angleDeg);
+void __thiscall ext_0071CC60(void* self, double value);
+void __thiscall ext_0071CCB0(void* self, double value);
+void __thiscall ext_0071CD00(void* self, double value);
+void __thiscall ext_0071CD50(void* self, double value);
+uint8_t __thiscall ext_0071B0B0(void* self, double value);
+void* __thiscall ext_0071C320(void* self, uint32_t arg1);
+const char* __thiscall ext_00726A40(void* self);
+uint32_t __thiscall ext_0071C2E0(void* self, const char* arg);
+int32_t __thiscall ext_0071C300(void* self);
+void __thiscall ext_00782D90(void* self, int32_t key, void* value);
+void __thiscall ext_0071C350(void* self, uint32_t value);
+void __thiscall ext_0071C370(void* self, uint32_t value);
+void __thiscall ext_0071C390(void* self, uint8_t value);
+void __thiscall ext_0071C3B0(void* self, double v);
+void __thiscall ext_0071C3E0(void* self, uint32_t flags);
+void __thiscall ext_0071C480(void* self, double v);
+void __thiscall ext_0071C4B0(void* self, uint32_t value);
+void __thiscall ext_0071C4D0(void* self, uint8_t value);
+void __thiscall ext_0071C4F0(void* self, uint8_t value);
+void __thiscall ext_0071C510(void* self, uint8_t value);
+void __thiscall ext_0071C540(void* self, uint8_t value);
+void __thiscall ext_0071C550(void* self, uint8_t value);
+void __thiscall ext_0071C590(void* self, uint8_t value);
+void __thiscall ext_0071C5B0(void* self, uint8_t value);
+void __thiscall ext_0071C5F0(void* self, uint32_t value);
+void __thiscall ext_0071C5D0(void* self, uint8_t value);
+void __thiscall ext_0071C570(void* self, uint8_t value);
+void __thiscall ext_0071C610(void* self, uint8_t value);
+void* __thiscall ext_0077FB40(void* self);
+void* __thiscall ext_0071C630(void* self, void* arg);
+void* __thiscall ext_0077FB70(void* self, double a, double b, double c, double d);
+uint32_t __thiscall ext_0071C6E0(void* self, void* arg);
+void __thiscall ext_0071C730(void* self, uint8_t value);
+void __thiscall ext_0071C750(void* self, const void* src);
+bool __thiscall ext_00726860(void* self);
+int32_t __thiscall ext_00726AE0(void* self);
+void __thiscall ext_0071C980(void* self, uint8_t value);
+void __thiscall ext_0071C990(void* self, uint32_t value);
+void __thiscall ext_0071C9E0(void* self, double v);
+void __thiscall ext_0071C9B0(void* self, double v);
+void __thiscall ext_0071C8C0(void* self, uint8_t value);
+void __thiscall ext_0071C910(void* self, int32_t value);
+void __thiscall ext_0071C8E0(void* self, double v);
+void __thiscall ext_0071C930(void* self, uint32_t value);
+void __thiscall ext_006F9DB0(void* self, int32_t value);
+void __thiscall ext_0071C950(void* self, uint8_t value);
+void __thiscall ext_0071C870(void* self, uint32_t value);
+void __thiscall ext_007268D0(void* self);
+
+static inline void* reader_sub(void* self) {
+    return lift_field<uint8_t*>(self, 0xAC) + 4;
+}
+
+static void read_vec3_and_apply(void* self, const void* key, void* target, void (__thiscall *apply)(void*, void*)) {
+    if (!ext_00726770(reader_sub(self), key)) {
+        return;
+    }
+    double d0 = ext_00726BE0(reader_sub(self));
+    double d1 = ext_00726BE0(reader_sub(self));
+    double d2 = ext_00726BE0(reader_sub(self));
+    uint32_t u0[2], u1[2], u2[2];
+    std::memcpy(u0, &d0, sizeof(u0));
+    std::memcpy(u1, &d1, sizeof(u1));
+    std::memcpy(u2, &d2, sizeof(u2));
+    uint8_t buf[32];
+    void* p = ext_006D23B0(buf, u0[0], u0[1], u1[0], u1[1], u2[0], u2[1], 0, 0x3FF00000);
+    apply(target, p);
+    ext_006D80A0();
+    ext_00726840(reader_sub(self));
+}
+
+static void read_double_and_apply(void* self, const void* key, void* target, void (__thiscall *apply)(void*, double)) {
+    if (!ext_00726770(reader_sub(self), key)) {
+        return;
+    }
+    double val = ext_00726BE0(reader_sub(self));
+    apply(target, val);
+    ext_00726840(reader_sub(self));
+}
+
+static void read_color4_and_apply(void* self, const void* key, void* target, void* (__thiscall *apply)(void*, void*),
+                                  double def0, double def1, double def2, double def3) {
+    double buf[4];
+    if (ext_00726770(reader_sub(self), key)) {
+        ext_0077FB40(buf);
+        buf[0] = ext_00726BE0(reader_sub(self));
+        buf[1] = ext_00726BE0(reader_sub(self));
+        buf[2] = ext_00726BE0(reader_sub(self));
+        apply(target, buf);
+        ext_00726840(reader_sub(self));
+    } else {
+        ext_0077FB70(buf, def0, def1, def2, def3);
+        apply(target, buf);
+    }
+    ext_006D80A0();
+}
+
+uint8_t __thiscall fn_0073B010(void* self, void* arg) {
+    int32_t version = static_cast<int32_t>(ext_00726B40(reader_sub(self), &mem_00AACD0C, 0));
+
+    read_vec3_and_apply(self, &mem_00AADF80, arg, [](void* t, void* p) { ext_0071AF70(t, p); });
+    read_vec3_and_apply(self, &mem_00AADF7C, arg, [](void* t, void* p) { ext_0071B010(t, p); });
+    read_vec3_and_apply(self, &mem_00AADF74, arg, [](void* t, void* p) { ext_0071B040(t, p); });
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+        double d = ext_00726C20(reader_sub(self), &mem_00AA8D5C, 0.0);
+        ext_0071B070(arg, d);
+        uint32_t v = ext_00726B40(reader_sub(self), &mem_00AA8E24, 0);
+        ext_0071B100(arg, v);
+    }
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+        double a, b;
+        if (version < 0x75) {
+            a = static_cast<double>(static_cast<int32_t>(ext_00726B40(reader_sub(self), &mem_00AAC7B4, 0)));
+            b = static_cast<double>(static_cast<int32_t>(ext_00726B40(reader_sub(self), &mem_00AAC7BC, 0)));
+        } else {
+            a = ext_00726C20(reader_sub(self), &mem_00AAC7B4, 0.0);
+            b = ext_00726C20(reader_sub(self), &mem_00AAC7BC, 0.0);
+        }
+        uint32_t mode = ext_00726B40(reader_sub(self), &mem_00AADF68, 0);
+        ext_0071B500(arg, mode, a, b);
+    }
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+        double d = ext_00726C20(reader_sub(self), &mem_00AADF5C, 1.0);
+        ext_0071B6F0(arg, d);
+
+        const char* strVal = reinterpret_cast<const char*>(ext_00726AA0(reader_sub(self), &mem_00AADF50, &mem_00B5D2C0));
+        uint8_t strObj[32];
+        ext_006B9D80(strObj, strVal);
+
+        uint32_t preset = 0;
+        if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC924)) == 0) preset = 2;
+        else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC91C)) == 0) preset = 1;
+        else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AA91F0)) == 0) preset = 3;
+        else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC914)) == 0) preset = 4;
+        else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC910)) == 0) preset = 5;
+        else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC908)) == 0) preset = 6;
+        else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC900)) == 0) preset = 7;
+        else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC8F8)) == 0) preset = 8;
+        else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AADF48)) == 0) preset = 9;
+        else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC8EC)) == 0) preset = 10;
+        ext_0071B110(arg, preset);
+
+        uint32_t flag = ext_00726B40(reader_sub(self), &mem_00AADF3C, 0);
+        ext_0071B900(arg, flag != 0 ? 1 : 0);
+        ext_006B9D70(strObj);
+    }
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+        uint32_t v = ext_00726B40(reader_sub(self), &mem_00AAC7D4, 0);
+        ext_0071BFB0(arg, v);
+
+        if (ext_00726770(reader_sub(self), &mem_00AADF2C)) {
+            double d1 = ext_00726BE0(reader_sub(self));
+            ext_0071BFD0(arg, d1);
+            double d2 = ext_00726BE0(reader_sub(self));
+            ext_0071C030(arg, d2);
+            ext_00726840(reader_sub(self));
+        }
+
+        double d3 = ext_00726C20(reader_sub(self), &mem_00AADF1C, 0.0);
+        ext_0071C090(arg, d3);
+
+        const char* strVal = reinterpret_cast<const char*>(ext_00726AA0(reader_sub(self), &mem_00AADF0C, &mem_00B5D2C0));
+        uint8_t strObj[32];
+        ext_006B9D80(strObj, strVal);
+
+        uint32_t presetId = 4;
+        if (ext_006B9950(strObj) == 0) {
+            if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC9C8)) == 0) presetId = 1;
+            else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC9BC)) == 0) presetId = 2;
+            else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC9AC)) == 0) presetId = 3;
+            else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC998)) == 0) presetId = 4;
+            else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC984)) == 0) presetId = 5;
+            else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC96C)) == 0) presetId = 6;
+            else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC95C)) == 0) presetId = 7;
+            else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC94C)) == 0) presetId = 8;
+            else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC940)) == 0) presetId = 9;
+            else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC934)) == 0) presetId = 10;
+            else if (ext_006BA660(strObj, reinterpret_cast<const char*>(&mem_00AAC92C)) == 0) presetId = 11;
+            else presetId = 0;
+        }
+        ext_0071B920(arg, presetId);
+
+        double nearVal = ext_00726C20(reader_sub(self), &mem_00AAC730, 10.0);
+        ext_0071B7E0(arg, nearVal);
+
+        double farVal = ext_00726C20(reader_sub(self), &mem_00AAC724, 4000.0);
+        ext_0071B870(arg, farVal);
+
+        if (version >= 0xD2) {
+            double fov = ext_00726C20(reader_sub(self), &mem_00AAC7F4, 35.0);
+            ext_0071C0E0(arg, fov);
+        } else {
+            double fov = ext_00726C20(reader_sub(self), &mem_00AADF00, 0.0);
+            ext_0071C110(arg, fov);
+        }
+
+        read_double_and_apply(self, &mem_00AADEE8, arg, [](void* t, double v) { ext_0071CC60(t, v); });
+        read_double_and_apply(self, &mem_00AADED0, arg, [](void* t, double v) { ext_0071CCB0(t, v); });
+        read_double_and_apply(self, &mem_00AADEB8, arg, [](void* t, double v) { ext_0071CD00(t, v); });
+        read_double_and_apply(self, &mem_00AADEA0, arg, [](void* t, double v) { ext_0071CD50(t, v); });
+
+        if (ext_00726770(reader_sub(self), &mem_00AA8D64)) {
+            double val = ext_00726BE0(reader_sub(self));
+            ext_0071B0B0(arg, val);
+            ext_00726840(reader_sub(self));
+        }
+
+        ext_006B9D70(strObj);
+    }
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+        if (version >= 0xC8) {
+            uint32_t v = ext_00726AA0(reader_sub(self), &mem_00AAD214, &mem_00B5D2C0);
+            ext_0071C320(arg, v);
+        } else {
+            if (ext_00726770(reader_sub(self), &mem_00AADE8C)) {
+                const char* s = ext_00726A40(reader_sub(self));
+                ext_0071C2E0(arg, s);
+                ext_00726840(reader_sub(self));
+            }
+            if (ext_00726770(reader_sub(self), &mem_00AADE78)) {
+                const char* s = ext_00726A40(reader_sub(self));
+                ext_0071C2E0(arg, s);
+                ext_00726840(reader_sub(self));
+            }
+            if (ext_0071C300(arg) != 0) {
+                int32_t k = ext_0071C300(arg);
+                ext_00782D90(static_cast<uint8_t*>(self) + 0xF4, k, arg);
+            }
+        }
+    }
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+        ext_0071C350(arg, ext_00726B40(reader_sub(self), &mem_00AADE64, 2));
+        ext_0071C370(arg, ext_00726B40(reader_sub(self), &mem_00AAC5FC, 0));
+        ext_0071C390(arg, ext_00726B40(reader_sub(self), &mem_00AAC5CC, 1) != 0 ? 1 : 0);
+        ext_0071C3B0(arg, ext_00726C20(reader_sub(self), &mem_00AADE50, 0.5));
+        ext_0071C3E0(arg, ext_00726B40(reader_sub(self), &mem_00AADE44, 6));
+        ext_0071C480(arg, ext_00726C20(reader_sub(self), &mem_00AADE28, 100.0));
+        ext_0071C4B0(arg, ext_00726B40(reader_sub(self), &mem_00AADE08, 0));
+    }
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+        ext_0071C4D0(arg, ext_00726B40(reader_sub(self), &mem_00AADDFC, 1) != 0 ? 1 : 0);
+        ext_0071C4F0(arg, ext_00726B40(reader_sub(self), &mem_00AAC6CC, 0) != 0 ? 1 : 0);
+        ext_0071C510(arg, ext_00726B40(reader_sub(self), &mem_00AAC76C, 1) != 0 ? 1 : 0);
+        ext_0071C540(arg, ext_00726B40(reader_sub(self), &mem_00AAC74C, 1) != 0 ? 1 : 0);
+        ext_0071C550(arg, ext_00726B40(reader_sub(self), &mem_00AAC778, 1) != 0 ? 1 : 0);
+        ext_0071C590(arg, ext_00726B40(reader_sub(self), &mem_00AAC73C, 0) != 0 ? 1 : 0);
+        ext_0071C5B0(arg, ext_00726B40(reader_sub(self), &mem_00AAC5BC, 0) != 0 ? 1 : 0);
+        ext_0071C5F0(arg, ext_00726B40(reader_sub(self), &mem_00AADDEC, 1));
+        ext_0071C5D0(arg, ext_00726B40(reader_sub(self), &mem_00AADDD4, 0) != 0 ? 1 : 0);
+    }
+
+    ext_0071C570(arg, ext_00726B40(reader_sub(self), &mem_00AADDC0, 1) != 0 ? 1 : 0);
+    ext_0071C610(arg, ext_00726B40(reader_sub(self), &mem_00AADDB4, 0) != 0 ? 1 : 0);
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+        read_color4_and_apply(self, &mem_00AADDA4, arg, ext_0071C630, 0.0, 0.0, 0.0, 1.0);
+    }
+
+    if (ext_00726770(reader_sub(self), &mem_00AADD98)) {
+        double buf[4];
+        ext_0077FB40(buf);
+        buf[0] = ext_00726BE0(reader_sub(self));
+        buf[1] = ext_00726BE0(reader_sub(self));
+        buf[2] = ext_00726BE0(reader_sub(self));
+        ext_0071C6E0(arg, buf);
+        ext_00726840(reader_sub(self));
+        ext_006D80A0();
+    } else {
+        double buf[4];
+        ext_0077FB70(buf, 0.0, 1.0, 0.0, 1.0);
+        ext_0071C6E0(arg, buf);
+        ext_006D80A0();
+    }
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+        ext_0071C730(arg, ext_00726B40(reader_sub(self), &mem_00AAC790, 0) != 0 ? 1 : 0);
+        if (ext_00726770(reader_sub(self), &mem_00AAC784)) {
+            double buf[4];
+            ext_0077FB40(buf);
+            buf[0] = ext_00726BE0(reader_sub(self));
+            buf[1] = ext_00726BE0(reader_sub(self));
+            buf[2] = ext_00726BE0(reader_sub(self));
+            ext_0071C750(arg, buf);
+            ext_00726840(reader_sub(self));
+            ext_006D80A0();
+        } else {
+            double buf[4];
+            ext_0077FB70(buf, 0.3, 0.3, 0.3, 1.0);
+            ext_0071C750(arg, buf);
+            ext_006D80A0();
+        }
+    }
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC)) &&
+        ext_00726770(reader_sub(self), &mem_00AADD88)) {
+        if (ext_00726860(reader_sub(self))) {
+            if (ext_00726770(reader_sub(self), &mem_00AADD78)) {
+                ext_0071C980(arg, ext_00726AE0(reader_sub(self)) != 0 ? 1 : 0);
+                ext_0071C990(arg, static_cast<uint32_t>(ext_00726AE0(reader_sub(self))));
+                ext_0071C9E0(arg, ext_00726BE0(reader_sub(self)));
+                ext_0071C9B0(arg, ext_00726BE0(reader_sub(self)));
+                ext_00726840(reader_sub(self));
+            }
+            if (ext_00726770(reader_sub(self), &mem_00AADD68)) {
+                ext_0071C8C0(arg, ext_00726AE0(reader_sub(self)) != 0 ? 1 : 0);
+                ext_0071C910(arg, ext_00726AE0(reader_sub(self)));
+                ext_0071C8E0(arg, ext_00726BE0(reader_sub(self)));
+                ext_00726840(reader_sub(self));
+            }
+            if (ext_00726770(reader_sub(self), &mem_00AADD58)) {
+                ext_0071C930(arg, static_cast<uint32_t>(ext_00726AE0(reader_sub(self))));
+                ext_006F9DB0(arg, ext_00726AE0(reader_sub(self)));
+                ext_0071C950(arg, ext_00726AE0(reader_sub(self)) != 0 ? 1 : 0);
+                ext_00726840(reader_sub(self));
+            }
+            ext_0071C870(arg, ext_00726B40(reader_sub(self), &mem_00AADD44, 1));
+            ext_007268D0(reader_sub(self));
+        }
+        ext_00726840(reader_sub(self));
+    }
+
+    return 1;
+}
+} // namespace lift_0073B010
