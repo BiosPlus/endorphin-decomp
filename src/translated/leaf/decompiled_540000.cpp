@@ -7463,3 +7463,112 @@ void fn_0054D0D0(void* self) {
     ext_005320B0(scene);
 }
 } // namespace lift_0054D0D0
+
+// [0x0054D2A0] sub_0054D2A0 (369 bytes)
+namespace lift_0054D2A0 {
+// @name Unknown::initViewportOnce_0054D2A0
+// @class Unknown
+// @summary One-time guarded init that builds two std::string args, calls forwardTo on the static object, fires virtual slot 8 with the result, relayouts the view at +0xd0, and optionally sets +0x3a from a display-device check; on exception shows a MessageBox and reinitializes view defaults.
+// @field Unknown +0x00 void* vtbl
+// @field Unknown +0x3A uint8_t field_0x3a
+// @field Unknown +0x3B uint8_t field_0x3b
+// @field Unknown +0xD0 void* field_0xd0
+// @field Unknown +0xD8 uint8_t field_0xd8
+
+// Known callee 0x006690D0: getStaticObject_00B59548
+extern void* ext_006690D0(void);
+// Known callee 0x00669AD0: Unknown::forwardTo_00669140 (returns arg1)
+extern void* ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3);
+// Known callee 0x00541220: ViewportManager::setSplitViewAndRelayout
+extern void ext_00541220(void* self, uint32_t arg1);
+// Known callee 0x0054CC60: anyDisplayDeviceStringMatches_0054CC60 (thiscall; self passed in ecx)
+extern bool ext_0054CC60(void* self);
+// Known callee 0x0054D0D0: initViewAndCameraDefaults
+extern void ext_0054D0D0(void* self);
+
+// Win32 / MSVCP imports are called through their IAT slots.
+extern uint32_t mem_00924FE4; // MSVCP80 std::string::basic_string(const char*)
+extern uint32_t mem_00924FF0; // MSVCP80 std::string::c_str
+extern uint32_t mem_00924FF4; // MSVCP80 std::string::~basic_string
+extern uint32_t mem_00924FD8; // MSVCP80 std::string::operator+=(const std::string&)
+extern uint32_t mem_00924ED0; // MSVCP80 std::string::operator+=(const char*)
+extern uint32_t mem_009255E0; // USER32!MessageBoxA
+extern uint32_t mem_00A9F208; // data slot holding a const char* (0x00986620)
+
+// String literals used by the body and the catch handler.
+extern char mem_009547E4; // first std::string init literal
+extern char mem_009547CC; // MessageBox caption literal
+extern char mem_00956F14; // error message prefix
+extern char mem_00956EF0; // error message suffix
+extern char mem_0093F198; // error message separator
+
+using StrCtor_t = void*(__thiscall*)(void* self, const char* s);
+using StrCStr_t = const char*(__thiscall*)(void* self);
+using StrDtor_t = void(__thiscall*)(void* self);
+using StrAppendCStr_t = void*(__thiscall*)(void* self, const char* s);
+using StrAppendStr_t = void*(__thiscall*)(void* self, const void* s);
+using ObjVirt_t = void(__thiscall*)(void* self, const char* s, int32_t flag);
+using MessageBoxA_t = int32_t(__stdcall*)(void* hwnd, const char* text, const char* caption, uint32_t type);
+
+// Caught exception object; its std::string message lives at +0x0C.
+struct LiftException {
+    uint8_t raw[0x10];
+};
+
+void fn_0054D2A0(void* self) {
+    if (lift_field<uint8_t>(self, 0xD8) != 0) {
+        return;
+    }
+
+    auto str_ctor = reinterpret_cast<StrCtor_t>(static_cast<uintptr_t>(mem_00924FE4));
+    auto str_dtor = reinterpret_cast<StrDtor_t>(static_cast<uintptr_t>(mem_00924FF4));
+    auto str_cstr = reinterpret_cast<StrCStr_t>(static_cast<uintptr_t>(mem_00924FF0));
+
+    try {
+        alignas(8) uint8_t str_a[0x1C]; // ebp-0x6c (arg3)
+        alignas(8) uint8_t str_b[0x1C]; // ebp-0x50 (arg2)
+        alignas(8) uint8_t tmp[0x1C];   // ebp-0x88 (arg1 retbuf)
+
+        str_ctor(str_a, &mem_009547E4);
+        str_ctor(str_b, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F208)));
+
+        void* obj = ext_006690D0();
+        void* result = ext_00669AD0(obj, tmp, str_b, str_a);
+        const char* text = str_cstr(result);
+
+        void* vtbl = lift_field<void*>(self, 0x00);
+        auto virt = reinterpret_cast<ObjVirt_t>(lift_field<void*>(vtbl, 0x20));
+        virt(self, text, 0);
+
+        str_dtor(tmp);
+        str_dtor(str_b);
+        str_dtor(str_a);
+
+        ext_00541220(lift_field<void*>(self, 0xD0), 0);
+
+        if (lift_field<uint8_t>(self, 0x3B) != 0) {
+            const bool matched = ext_0054CC60(self);
+            lift_field<uint8_t>(self, 0x3A) = matched ? 1 : 0;
+        }
+    } catch (const LiftException& ex) {
+        alignas(8) uint8_t msg[0x1C]; // ebp-0x34
+        auto append_str = reinterpret_cast<StrAppendStr_t>(static_cast<uintptr_t>(mem_00924FD8));
+        auto append_cstr = reinterpret_cast<StrAppendCStr_t>(static_cast<uintptr_t>(mem_00924ED0));
+        auto message_box = reinterpret_cast<MessageBoxA_t>(static_cast<uintptr_t>(mem_009255E0));
+
+        str_ctor(msg, &mem_00956F14);
+        const void* exc_msg = reinterpret_cast<const uint8_t*>(&ex) + 0x0C;
+        append_str(msg, exc_msg);
+        append_cstr(msg, &mem_0093F198);
+        append_cstr(msg, &mem_00956EF0);
+
+        const char* text = str_cstr(msg);
+        (void)message_box(nullptr, text, &mem_009547CC, 0x30);
+
+        ext_0054D0D0(self);
+        str_dtor(msg);
+    }
+
+    lift_field<uint8_t>(self, 0xD8) = 1;
+}
+} // namespace lift_0054D2A0
