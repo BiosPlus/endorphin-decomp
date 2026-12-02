@@ -11307,3 +11307,56 @@ void* __thiscall fn_005A9110(void* self) {
     return esi;
 }
 } // namespace lift_005A9110
+
+// [0x005A9BC0]
+namespace lift_005A9BC0 {
+// @name Unknown::ctor_005A9BC0
+// @class Unknown
+// @summary Constructor: runs base ctor ext_005A9110, installs vtables on self and +0x04/+0x08/+0x0C/+0x10 sub-objects, initializes sentinel entries at +0x154/+0x158/+0x15C, assigns three std::string fields (+0x18, +0x34, +0x458), sets flag at +0x4E2, returns self.
+// @field Unknown +0x00 uintptr_t field_0x00
+// @field Unknown +0x04 uintptr_t field_0x04
+// @field Unknown +0x08 uintptr_t field_0x08
+// @field Unknown +0x0C uintptr_t field_0x0C
+// @field Unknown +0x10 uintptr_t field_0x10
+// @field Unknown +0x18 std::string field_0x18
+// @field Unknown +0x34 std::string field_0x34
+// @field Unknown +0x154 uintptr_t field_0x154
+// @field Unknown +0x158 uintptr_t field_0x158
+// @field Unknown +0x15C uintptr_t field_0x15C
+// @field Unknown +0x458 std::string field_0x458
+// @field Unknown +0x4E2 uint8_t field_0x4E2
+
+extern uintptr_t mem_0093BED0;
+extern uintptr_t mem_0093BEDC;
+extern uintptr_t mem_00924FD4;
+
+void __thiscall ext_005A9110(void* self);
+
+using StringAssignFromCStr = void* (__thiscall*)(void*, const char*);
+
+void* __thiscall sub_005A9BC0(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_005A9110(base);
+
+    *reinterpret_cast<uintptr_t*>(base + 0x00) = 0x0095ECFC;
+    *reinterpret_cast<uintptr_t*>(base + 0x04) = 0x0095EC0C;
+    *reinterpret_cast<uintptr_t*>(base + 0x08) = 0x0095EBC4;
+    *reinterpret_cast<uintptr_t*>(base + 0x0C) = 0x0095EB84;
+    *reinterpret_cast<uintptr_t*>(base + 0x10) = 0x0095EB34;
+
+    *reinterpret_cast<uintptr_t*>(base + 0x154) = 0x0095EB1C;
+    *reinterpret_cast<uintptr_t*>(base + 0x158) = 0x0095EB14;
+    *reinterpret_cast<uintptr_t*>(base + 0x15C) = 0x0095EB0C;
+
+    auto assign = reinterpret_cast<StringAssignFromCStr>(mem_00924FD4);
+
+    assign(base + 0x18, reinterpret_cast<const char*>(mem_0093BED0));
+    assign(base + 0x34, reinterpret_cast<const char*>(mem_0093BEDC));
+
+    *reinterpret_cast<uint8_t*>(base + 0x4E2) = 1;
+    assign(base + 0x458, reinterpret_cast<const char*>(0x0095EAF0));
+
+    return self;
+}
+} // namespace lift_005A9BC0
