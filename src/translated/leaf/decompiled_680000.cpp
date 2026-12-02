@@ -12413,3 +12413,205 @@ void* __cdecl fn_00681020(void* out, uint32_t arg1, uint32_t arg2, uint32_t arg3
     return out;
 }
 } // namespace lift_00681020
+
+// [0x00680C10]
+namespace lift_00680C10 {
+// @name Unknown::parseStream_00680C10
+// @class Unknown
+// @summary Copies stream/name and flags, clears state, initializes a parser object (using static buffers or local fallback), and decodes/parses the input.
+// @field Unknown +0x00 std::string name
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint8_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x44 void* vec_begin_0x44
+// @field Unknown +0x48 uint32_t* vec_first_0x48
+// @field Unknown +0x4c uint32_t* vec_last_0x4c
+// @field Unknown +0x54 void* field_0x54
+
+
+void ext_00671F30(uint32_t* out);
+void* __thiscall ext_0041CF50(void* self, void* other);
+void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+void ext_006A6C87(void* fn);
+void* __thiscall ext_00660870(void* self, void* out_iter, void* first_c, void* first_p, void* last_c, void* last_p);
+void* __thiscall ext_0069C220(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, uint32_t a9, uint32_t a10, uint32_t a11, uint32_t a12, uint32_t a13, uint32_t a14);
+uint8_t __thiscall ext_0069CBD0(void* self, void* arg0);
+void __thiscall ext_0069B920(void* self);
+uint8_t __thiscall ext_0069F040(void* self);
+void __thiscall ext_00672D10(void* self);
+void ext_006A5C5C(void* ptr);
+
+extern void* mem_00924FDC;
+extern void* mem_00925134;
+extern void* mem_00924EAC;
+extern void* mem_00924FFC;
+extern void* mem_00924FF0;
+
+extern uint8_t mem_00B5A1BC;
+extern uint32_t mem_00B5A1B8;
+extern uint32_t mem_00B5A1AC;
+extern uint32_t mem_00B5A1B0;
+extern uint32_t mem_00B5A1B4;
+extern uint32_t mem_00B5A19C;
+extern uint32_t mem_00B5A1A0;
+extern uint32_t mem_00B5A1A4;
+
+extern uint8_t __thiscall fn_00680C10(
+    void* self,
+    void* arg0,
+    uint32_t arg1,
+    uint8_t arg2,
+    uint32_t arg3,
+    uint32_t arg4,
+    uint32_t arg5)
+{
+    using str_assign_fn = void* (__thiscall*)(void*, void*);
+    using str_size_fn = uint32_t (__thiscall*)(void*);
+    using str_at_fn = const char* (__thiscall*)(void*, uint32_t);
+    using str_cstr_fn = const char* (__thiscall*)(void*);
+    using invalid_param_fn = void (*)();
+
+    reinterpret_cast<str_assign_fn>(mem_00924FDC)(self, arg0);
+    lift_field<uint32_t>(self, 0x1c) = arg1;
+    lift_field<uint8_t>(self, 0x20) = arg2;
+
+    uint32_t tmp[2] = {0, 0};
+    ext_00671F30(tmp);
+    ext_0041CF50(static_cast<uint8_t*>(self) + 0x54, tmp);
+
+    if (tmp[1] != 0) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(tmp[1]));
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        using vfn_78 = void (__thiscall*)(void*, uint32_t*);
+        reinterpret_cast<vfn_78>(vtbl[0x78 / 4])(obj, tmp);
+    }
+
+    void* vec_0x44 = static_cast<uint8_t*>(self) + 0x44;
+    int32_t* first_0x48 = lift_field<int32_t*>(self, 0x48);
+    int32_t* last_0x4c = lift_field<int32_t*>(self, 0x4c);
+    if (first_0x48 > last_0x4c) {
+        reinterpret_cast<invalid_param_fn>(mem_00925134)();
+    }
+    int32_t* cur_first = lift_field<int32_t*>(vec_0x44, 0x04);
+    if (cur_first > lift_field<int32_t*>(vec_0x44, 0x08)) {
+        reinterpret_cast<invalid_param_fn>(mem_00925134)();
+    }
+    void* out_2ptr[2] = {nullptr, nullptr};
+    ext_00596660(vec_0x44, out_2ptr, vec_0x44, cur_first, vec_0x44, last_0x4c);
+
+    if (lift_field<uint32_t>(arg0, 0x14) != 0) {
+        uint32_t sz = reinterpret_cast<str_size_fn>(mem_00924EAC)(arg0);
+        (void)reinterpret_cast<str_at_fn>(mem_00924FFC)(arg0, sz - 1);
+    }
+
+    uint8_t result = 0;
+    uint8_t local_obj[0x90] = {};
+
+    if (mem_00B5A1BC == 0) {
+        mem_00B5A1BC = 1;
+        if ((mem_00B5A1B8 & 1) == 0) {
+            mem_00B5A1B8 |= 1;
+            mem_00B5A1AC = 0;
+            mem_00B5A1B0 = 0;
+            mem_00B5A1B4 = 0;
+            ext_006A6C87(reinterpret_cast<void*>(0x00921BE0));
+        }
+        if ((mem_00B5A1B8 & 2) == 0) {
+            mem_00B5A1B8 |= 2;
+            mem_00B5A19C = 0;
+            mem_00B5A1A0 = 0;
+            mem_00B5A1A4 = 0;
+            ext_006A6C87(reinterpret_cast<void*>(0x00921D60));
+        }
+
+        uint32_t g_first = mem_00B5A19C;
+        uint32_t g_last = mem_00B5A1A0;
+        if (g_first > g_last) {
+            reinterpret_cast<invalid_param_fn>(mem_00925134)();
+            g_first = mem_00B5A19C;
+            g_last = mem_00B5A1A0;
+        }
+        if (g_first > g_last) {
+            reinterpret_cast<invalid_param_fn>(mem_00925134)();
+        }
+        uint8_t iter_out[8] = {};
+        void* g_vec = reinterpret_cast<void*>(0x00B5A198);
+        ext_00660870(g_vec, iter_out, g_vec, reinterpret_cast<void*>(static_cast<uintptr_t>(g_first)), g_vec, reinterpret_cast<void*>(static_cast<uintptr_t>(g_last)));
+
+        const char* cstr = reinterpret_cast<str_cstr_fn>(mem_00924FF0)(arg0);
+        ext_0069C220(
+            local_obj,
+            0x00B5A1A8,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cstr)),
+            arg3,
+            arg4,
+            arg5,
+            arg4,
+            arg5,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x24)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x34)),
+            0x00B5A198,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec_0x44)),
+            0,
+            0,
+            0,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+
+        bool is_7f = false;
+        if (lift_field<uint32_t>(arg0, 0x14) != 0) {
+            uint32_t sz = reinterpret_cast<str_size_fn>(mem_00924EAC)(arg0);
+            const char* ch = reinterpret_cast<str_at_fn>(mem_00924FFC)(arg0, sz - 1);
+            is_7f = (*ch == 0x7f);
+        }
+        if (is_7f) {
+            result = ext_0069CBD0(local_obj, arg0);
+        } else {
+            result = ext_0069F040(local_obj);
+        }
+        ext_0069B920(local_obj);
+        mem_00B5A1BC = 0;
+    } else {
+        uint32_t local_vec1[4] = {0, 0, 0, 0};
+        uint32_t local_vec2[4] = {0, 0, 0, 0};
+
+        const char* cstr = reinterpret_cast<str_cstr_fn>(mem_00924FF0)(arg0);
+        ext_0069C220(
+            local_obj,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_vec1)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cstr)),
+            arg3,
+            arg4,
+            arg5,
+            arg4,
+            arg5,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x24)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x34)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_vec2)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec_0x44)),
+            0,
+            0,
+            0,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
+
+        bool is_7f = false;
+        if (lift_field<uint32_t>(arg0, 0x14) != 0) {
+            uint32_t sz = reinterpret_cast<str_size_fn>(mem_00924EAC)(arg0);
+            const char* ch = reinterpret_cast<str_at_fn>(mem_00924FFC)(arg0, sz - 1);
+            is_7f = (*ch == 0x7f);
+        }
+        if (is_7f) {
+            result = ext_0069CBD0(local_obj, arg0);
+        } else {
+            result = ext_0069F040(local_obj);
+        }
+        ext_0069B920(local_obj);
+        ext_00672D10(local_vec2);
+        if (local_vec1[1] != 0) {
+            ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(local_vec1[1])));
+        }
+    }
+
+    return result;
+}
+} // namespace lift_00680C10
