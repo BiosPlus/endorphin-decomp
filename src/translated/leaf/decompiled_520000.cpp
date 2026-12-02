@@ -1710,38 +1710,6 @@ void* fn_0052FFD0(void) {
 }
 } // namespace lift_0052FFD0
 
-// [0x00524A60]
-namespace lift_00524A60 {
-extern void (*mem_00925134)(void);
-extern void ext_006A5C62(void);
-
-// @name ExprParser::ReadMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getInitialValue(void) const, 0>::getDoubleAsFloat_00524A60
-// @class ExprParser::ReadMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getInitialValue(void) const, 0>
-// @summary Returns element [index] of the first entry's double array in the referenced container as a float, or 0 if no container.
-// @field Unknown +0x04 void* container
-// @field Unknown +0x08 uint32_t index
-float __fastcall fn_00524A60(void* self)
-{
-    (void)&mem_00925134;
-    char* container = lift_field<char*>(self, 0x04);
-    if (!container) return 0.0f;
-
-    char* vbegin = lift_field<char*>(container, 0x24);
-    if (!vbegin || (lift_field<char*>(container, 0x28) - vbegin) / 52 == 0)
-        ext_006A5C62();
-
-    char* elem = lift_field<char*>(container, 0x24);
-    unsigned idx = lift_field<unsigned>(self, 0x08);
-    char* dbeg = lift_field<char*>(elem, 0x08);
-    char* dend = lift_field<char*>(elem, 0x0C);
-    if (!dbeg || idx >= (unsigned)((dend - dbeg) >> 3))
-        ext_006A5C62();
-
-    dbeg = lift_field<char*>(elem, 0x08);
-    return (float)((double*)dbeg)[idx];
-}
-} // namespace lift_00524A60
-
 // [0x0052A1C0]
 namespace lift_0052A1C0 {
 // @name TreeIterator::increment
@@ -7477,3 +7445,52 @@ void fn_00521280(void* arg1, void* arg2) {
     }
 }
 } // namespace lift_00521280
+
+// [0x00524A60]
+namespace lift_00524A60 {
+extern uint32_t mem_00925134;
+
+// @name get_field_0x08_double_value
+// @class ExprParser::ReadWriteMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getInitialValue(void) const, float, &public: void __thiscall NMData::VariableValue::setInitialValue(float)>
+// @summary Gets a float value from a double in a nested vector at index field_0x08.
+// @field this +0x04 uint32_t field_0x04
+// @field this +0x08 uint32_t field_0x08
+
+float __thiscall sub_00524A60(void* self) {
+    uint8_t* edi = reinterpret_cast<uint8_t*>(self);
+    uint8_t* esi = *reinterpret_cast<uint8_t**>(edi + 0x4);
+    if (!esi) {
+        return 0.0f;
+    }
+
+    using InvalidParamFn = void(__cdecl*)();
+    InvalidParamFn invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    uint8_t* vec_first = *reinterpret_cast<uint8_t**>(esi + 0x24);
+    if (!vec_first) {
+        invalid_param();
+    } else {
+        int32_t diff = static_cast<int32_t>(*reinterpret_cast<uint8_t**>(esi + 0x28) - vec_first);
+        if (diff / 104 == 0) {
+            invalid_param();
+        }
+    }
+
+    uint8_t* elem0 = *reinterpret_cast<uint8_t**>(esi + 0x24);
+    uint8_t* inner_vec = elem0 + 0x4;
+    uint8_t* inner_first = *reinterpret_cast<uint8_t**>(inner_vec + 0x4);
+    uint32_t idx = *reinterpret_cast<uint32_t*>(edi + 0x8);
+
+    if (!inner_first) {
+        invalid_param();
+    } else {
+        int32_t count = static_cast<int32_t>(*reinterpret_cast<uint8_t**>(inner_vec + 0x8) - inner_first) >> 3;
+        if (idx >= static_cast<uint32_t>(count)) {
+            invalid_param();
+        }
+    }
+
+    double* data = *reinterpret_cast<double**>(inner_vec + 0x4);
+    return static_cast<float>(data[idx]);
+}
+} // namespace lift_00524A60
