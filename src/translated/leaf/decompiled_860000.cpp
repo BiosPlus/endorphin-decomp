@@ -8900,3 +8900,152 @@ extern void fn_0086FB20(const DWORD* arg1, const DWORD* arg2, const DWORD* arg3,
     ext_0086F020(R, arg4);
 }
 } // namespace lift_0086F930
+
+// [0x00862980] sub_00862980 (878 bytes)
+namespace lift_00862980 {
+// Known callee 0x00860670: initNethaspNetwork (Initializes NetHASP configuration and UDP/IPX broadcast sockets, returning 1 if at least one transport is active.)
+extern int32_t ext_00860670(void);
+// Known callee 0x00862DD0: sendAndReceivePacketWithRetry (Initializes packet buffers, sends a packet, and retries receiving a response until a valid reply arrives or retries are exhausted.)
+extern int32_t ext_00862DD0(uint32_t arg1, uint16_t arg2, uint16_t arg3, uint32_t arg4, uint32_t arg5);
+// Known callee 0x0085D510: memsetBytes (Fills a memory buffer with a byte value for a given count.)
+extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+
+extern uint32_t mem_00AB98A8;
+extern uint32_t mem_00AB98EC;
+extern uint32_t mem_00AB98AC;
+extern uint32_t mem_00AB9880;
+extern uint32_t mem_00AB98FC;
+extern uint32_t mem_00AB9F28;
+extern uint32_t mem_00ABA454;
+extern uint32_t mem_00ABA458;
+extern uint32_t mem_00BC70F8;
+extern uint32_t mem_00AB9F2C;
+extern uint32_t mem_00AB98A4;
+extern uint32_t mem_00AB98F8;
+extern uint32_t mem_00AB9F38;
+extern uint32_t mem_00AB9F40;
+extern uint32_t mem_00AB9914;
+
+namespace {
+
+// Views a 32-bit global as its 16-bit word (the asm uses word-sized accesses).
+inline uint16_t& word_ref(uint32_t& g) {
+    return *reinterpret_cast<uint16_t*>(&g);
+}
+
+inline void store_u16(uint8_t* p, uint16_t v) {
+    std::memcpy(p, &v, sizeof v);
+}
+
+// Indirect call through the IAT slot mem_00BC70F8 (stdcall, one word argument, word result).
+uint16_t call_slot_word(uint16_t arg) {
+    using Fn = uint16_t (*)(uint16_t);
+    return reinterpret_cast<Fn>(static_cast<uintptr_t>(mem_00BC70F8))(arg);
+}
+
+// Status code reported for each switch case (handler order by address).
+constexpr uint32_t kStatusCodes[19] = {
+    0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 0x88, 0x89, 0x8a,
+    0x8b, 0x8c, 0x8d, 0x94, 0x98, 0x99, 0x9b, 0x9c, 0x96,
+};
+
+} // namespace
+
+// @name nethaspRunSendQueuesAndReportStatus
+// @summary Initializes NetHASP transport, sends the queued request tables (0xAB9F40 / 0xABA458 / 0xAB9914), and maps the current state word to a status code (0x81..0x9C, default 0x0F).
+int32_t fn_00862980(uint16_t arg1, uint16_t arg2, uint32_t arg3, uint32_t arg4) {
+    // Shared 13-byte request record (same stack slot in every stage of the original).
+    uint8_t rec[13] = {};
+
+    word_ref(mem_00AB98A8) = 0;
+    mem_00AB98EC = 0;
+    mem_00AB98AC = 0;
+
+    if (ext_00860670() == 0) {
+        return -270;
+    }
+
+    if (mem_00AB9880 != 0 && mem_00AB98FC != 0) {
+        if (word_ref(mem_00AB9F28) == 0) {
+            word_ref(mem_00AB9F28) = 0x1db;
+        }
+
+        const uint8_t* table = reinterpret_cast<const uint8_t*>(&mem_00ABA458);
+        const int32_t count = static_cast<int32_t>(mem_00ABA454);
+        for (int32_t i = 0; i < count; ++i) {
+            const uint8_t* src = table + static_cast<size_t>(i) * 13;
+            for (size_t k = 0; k < 13; ++k) {
+                rec[k] = src[k];
+            }
+            store_u16(rec + 11, call_slot_word(word_ref(mem_00AB9F28)));
+
+            if (ext_00862DD0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rec + 4)),
+                             arg1, arg2, arg3, arg4) == 0) {
+                mem_00AB98EC = 0;
+                return 0;
+            }
+        }
+
+        if (mem_00AB9F2C != 0) {
+            ext_0085D510(rec, 0, 0x0d);
+            rec[12] = 0x08;
+            store_u16(rec + 11, call_slot_word(word_ref(mem_00AB9F28)));
+            rec[4] = 0xff;
+            rec[3] = 0xff;
+            rec[2] = 0xff;
+            rec[1] = 0xff;
+
+            if (ext_00862DD0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rec)),
+                             arg1, arg2, arg3, arg4) == 0) {
+                mem_00AB98EC = 0;
+                return 0;
+            }
+        }
+    }
+
+    if (mem_00AB98A4 != 0 && mem_00AB98F8 != 0) {
+        const uint8_t* table = reinterpret_cast<const uint8_t*>(&mem_00AB9F40);
+        const int32_t count = static_cast<int32_t>(mem_00AB9F38);
+        for (int32_t i = 0; i < count; ++i) {
+            const uint8_t* src = table + static_cast<size_t>(i) * 13;
+            for (size_t k = 0; k < 13; ++k) {
+                rec[k] = src[k];
+            }
+
+            if (ext_00862DD0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rec)),
+                             arg1, arg2, arg3, arg4) == 0) {
+                mem_00AB98EC = 0;
+                return 0;
+            }
+        }
+    }
+
+    if (mem_00AB9914 != 0) {
+        ext_0085D510(rec, 0, 0x0d);
+        rec[12] = 0x01;
+        store_u16(rec + 11, call_slot_word(0x7483));
+        rec[10] = 0xff;
+        rec[9] = 0xff;
+        rec[8] = 0xff;
+        rec[7] = 0xff;
+        rec[6] = 0xff;
+        rec[5] = 0xff;
+
+        if (ext_00862DD0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rec)),
+                         arg1, arg2, arg3, arg4) == 0) {
+            mem_00AB98EC = 0;
+            return 0;
+        }
+    }
+
+    // Dispatch on the state word (ax - 1). Out-of-range states report 0x0F.
+    const uint32_t state = static_cast<uint32_t>(word_ref(mem_00AB98A8)) - 1;
+    if (state > 0x80) {
+        mem_00AB98EC = 0x0f;
+    } else {
+        const uint32_t idx = state < 19 ? state : 18;
+        mem_00AB98EC = kStatusCodes[idx];
+    }
+    return -1;
+}
+} // namespace lift_00862980
