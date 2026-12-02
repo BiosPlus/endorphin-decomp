@@ -7714,3 +7714,106 @@ uint32_t fn_00856FF0(uint8_t* out, uint32_t len, void* ctx) {
     return 0;
 }
 } // namespace lift_00856FF0
+
+// [0x008570D0]
+namespace lift_008570D0 {
+// @name generateRandomSeed_008570D0
+// @summary Fills a 16-byte seed buffer by accumulating MD5 digests of PRNG state, local time, and tick/random values.
+// @field SeedState +0x00 uint32_t remainingBytes
+// @field SeedState +0x04 uint8_t[16] digest
+// @field SeedState +0x14 uint32_t field_0x14
+
+
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+extern uint32_t __cdecl ext_0083B5FC(uint32_t arg);
+extern void* __cdecl ext_0084B46D(const uint32_t* time_ptr);
+extern uint32_t __cdecl ext_00818AE9();
+extern void __cdecl ext_00869380(void* self);
+extern void __cdecl ext_008693B0(void* self, const uint8_t* data, uint32_t len);
+extern void __cdecl ext_00869460(uint8_t* digest, void* self);
+
+extern uint32_t mem_00BC5C00;
+extern uint32_t mem_00AB86B0[4];
+extern uint32_t mem_00AB86BC[5];
+
+static void add_digest_be(uint8_t* dst, const uint8_t* src) {
+    uint32_t carry = 0;
+    for (int i = 15; i >= 0; --i) {
+        uint32_t sum = static_cast<uint32_t>(dst[i]) + static_cast<uint32_t>(src[i]) + carry;
+        dst[i] = static_cast<uint8_t>(sum & 0xFF);
+        carry = (sum >> 8) & 0xFF;
+    }
+}
+
+static void dec_remaining(uint32_t* remaining, uint32_t amount) {
+    uint32_t val = *remaining;
+    *remaining = (val < amount) ? 0u : (val - amount);
+}
+
+void fn_008570D0(void* out_ptr) {
+    uint8_t* out = static_cast<uint8_t*>(out_ptr);
+    uint32_t* remaining = reinterpret_cast<uint32_t*>(out);
+    uint8_t* seed = out + 4;
+
+    ext_008692F0(seed, 0, 0x10);
+    *reinterpret_cast<uint32_t*>(out + 0x14) = 0;
+    *remaining = 0x200;
+
+    uint8_t* tm_ptr = nullptr;
+
+    do {
+        uint32_t t = ext_0083B5FC(0);
+        tm_ptr = static_cast<uint8_t*>(ext_0084B46D(&t));
+        uint32_t rand_val = ext_00818AE9();
+
+        uint32_t eax = t;
+        if (static_cast<int32_t>(eax) < 0) {
+            eax = static_cast<uint32_t>(-static_cast<int32_t>(eax));
+            mem_00BC5C00 = eax;
+            eax = 1;
+        }
+
+        uint32_t edi = mem_00BC5C00;
+        uint32_t ecx = eax;
+        for (int i = 0; i < 4; ++i) {
+            uint32_t ebx = ecx;
+            uint32_t x = mem_00AB86B0[i] ^ ecx;
+            uint32_t lo = x & 0xFFFFu;
+            uint32_t hi = x >> 16;
+            uint32_t t1 = (~(hi * hi)) + (lo * lo);
+            uint32_t rot = (t1 >> 16) | (t1 << 16);
+            uint32_t ebp = (rot ^ mem_00AB86BC[i + 1]) + (lo * hi);
+            ebp ^= edi;
+            ecx = ebp;
+            edi = ebx;
+        }
+
+        uint32_t mixed = ecx;
+        uint8_t md5_ctx[88];
+        uint8_t digest[16];
+
+        ext_00869380(md5_ctx);
+        ext_008693B0(md5_ctx, reinterpret_cast<const uint8_t*>(&mixed), 4);
+        ext_00869460(digest, md5_ctx);
+        add_digest_be(seed, digest);
+        dec_remaining(remaining, 4);
+        ext_008692F0(digest, 0, 0x10);
+
+        ext_00869380(md5_ctx);
+        ext_008693B0(md5_ctx, tm_ptr, 0x24);
+        ext_00869460(digest, md5_ctx);
+        add_digest_be(seed, digest);
+        dec_remaining(remaining, 0x24);
+        ext_008692F0(digest, 0, 0x10);
+
+        ext_00869380(md5_ctx);
+        ext_008693B0(md5_ctx, reinterpret_cast<const uint8_t*>(&rand_val), 4);
+        ext_00869460(digest, md5_ctx);
+        add_digest_be(seed, digest);
+        dec_remaining(remaining, 4);
+        ext_008692F0(digest, 0, 0x10);
+    } while (*remaining != 0);
+
+    ext_008692F0(tm_ptr, 0, 0x24);
+}
+} // namespace lift_008570D0
