@@ -22,6 +22,7 @@ struct Chunk3DS_Fields {
     // +0x14  void*                    childChunk  (evidence: 0x007B2D20) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    field_0x14  (evidence: 0x007B2CD0) // CONFLICT: multiple definitions at +0x14
     // +0x18  uint8_t                  field_0x18  (evidence: 0x007B2D20)
-    // +0x19  uint8_t                  field_0x19  (evidence: 0x007B2D20)
+    // +0x19  uint8_t                  field_0x19  (evidence: 0x007B2D20) // CONFLICT: multiple definitions at +0x19
+    // +0x19  uint8_t                  freeAfterWrite  (evidence: 0x007AA410) // CONFLICT: multiple definitions at +0x19
 };
 } // namespace lifted_layout

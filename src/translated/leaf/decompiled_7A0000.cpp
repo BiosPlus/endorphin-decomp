@@ -9214,3 +9214,69 @@ void __cdecl fn_007AA190(void* arg1, void* arg2) {
     }
 }
 } // namespace lift_007AA190
+
+// [0x007AA410]
+namespace lift_007AA410 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B9620(void* slot, uint32_t mode);
+extern void ext_007B8B20(void* rootPtr);
+extern void ext_0079EBB0(void* arg0);
+extern void ext_0079EED0(int32_t offset);
+extern void ext_007AA030(void* chunk, uint32_t freeFlag);
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B61218;
+
+static inline bool check3dsWriteError() {
+    if (mem_00B61218 != 0) {
+        ext_007AA510(0x10);
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// @name write3dsSceneFile
+// @summary Initializes 3DS chunks for write mode, processes the keyframe hierarchy, opens/seeks the output stream, and writes the chunk tree.
+// @field StreamContext +0x08 uint32_t mode
+// @field StreamContext +0x0C uint8_t freeAfterWrite
+// @field Chunk3DS +0x19 uint8_t freeAfterWrite
+void fn_007AA410(uint8_t* ctx, void** slot) {
+    if (ctx == nullptr || slot == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007B9620(slot, 2);
+
+    if (lift_field<uint32_t>(ctx, 0x08) != 2) {
+        return;
+    }
+
+    ext_007B8B20(slot);
+    if (check3dsWriteError()) {
+        return;
+    }
+
+    ext_0079EBB0(ctx);
+    if (check3dsWriteError()) {
+        return;
+    }
+
+    ext_0079EED0(0);
+    if (check3dsWriteError()) {
+        return;
+    }
+
+    uint8_t* chunk = reinterpret_cast<uint8_t*>(*slot);
+    uint8_t freeFlag = lift_field<uint8_t>(ctx, 0x0C);
+    lift_field<uint8_t>(chunk, 0x19) = freeFlag;
+    ext_007AA030(chunk, freeFlag);
+
+    if (mem_00B61218 != 0) {
+        ext_007AA510(0x10);
+    }
+}
+} // namespace lift_007AA410
