@@ -349,3 +349,20 @@ void fn_0079F290(void* self) {
 }
 } // namespace lift_007ABF40
 } // namespace lift_0079F290
+
+// [0x0079B960] sub_0079B960 (41 bytes)
+namespace lift_0079B960 {
+extern DWORD mem_00B60FB0;
+extern DWORD mem_00B60FB4;
+extern DWORD mem_00B60FB8;
+extern DWORD mem_00B60FBC;
+
+// @name initGlobals_00B60FB0
+// @summary Initializes four global DWORDs at 0x00B60FB0..0x00B60FBC with static addresses and zero.
+void fn_0079B960() {
+    mem_00B60FB0 = 0x00B60F58u;
+    mem_00B60FB8 = 0x00AAFE44u;
+    mem_00B60FB4 = 0x00B5EB50u;
+    mem_00B60FBC = 0x0u;
+}
+} // namespace lift_0079B960
