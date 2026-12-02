@@ -10518,3 +10518,60 @@ uint32_t fn_00807970(void* self, uint8_t* buf, uint32_t bufLen) {
     return status2;
 }
 } // namespace lift_00807970
+
+// [0x008076C0]
+namespace lift_008076C0 {
+void* ext_0080B590(void* dst, const void* src, size_t n);
+uint32_t ext_008078D0(void* self, uint32_t flag, uint32_t mode, uint32_t value, uint32_t code);
+uint32_t ext_00807970(void* self, uint8_t* buf, uint32_t bufLen);
+uint32_t ext_00807E50(void* self, uint8_t* buf, uint32_t bufLen);
+
+// @name cryptAesCtsBuffer
+// @summary Encrypts or decrypts an AES-CTS buffer of arbitrary length, handling short ciphertext-stealing blocks directly and delegating full/long buffers.
+uint32_t fn_008076C0(void* self, uint32_t flag, uint8_t* buf, uint32_t bufLen) {
+    if (bufLen == 0x10 || bufLen == 0x20) {
+        return ext_008078D0(self, flag, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)), bufLen);
+    }
+    if (bufLen >= 0x20) {
+        if (flag == 0) {
+            return ext_00807970(self, buf, bufLen);
+        }
+        return ext_00807E50(self, buf, bufLen);
+    }
+
+    uint8_t savedBuf[32];
+    uint8_t tmp[16];
+    ext_0080B590(savedBuf, buf, bufLen);
+
+    uint32_t status = ext_008078D0(self, flag, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)), 0x10);
+    if (status != 0) {
+        ext_0080B590(buf, savedBuf, bufLen);
+        return status;
+    }
+
+    uint32_t rem = bufLen & 0xF;
+    if (flag == 0) {
+        ext_0080B590(tmp, buf, 0x10);
+        for (uint32_t i = 0; i < rem; ++i) {
+            tmp[i] ^= buf[0x10 + i];
+        }
+        status = ext_008078D0(self, 0, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp)), 0x10);
+    } else {
+        for (uint32_t i = 0; i < rem; ++i) {
+            buf[i] ^= buf[0x10 + i];
+        }
+        ext_0080B590(tmp, buf + 0x10, rem);
+        ext_0080B590(tmp + rem, buf + rem, 0x10 - rem);
+        status = ext_008078D0(self, flag, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp)), 0x10);
+    }
+
+    if (status != 0) {
+        ext_0080B590(buf, savedBuf, bufLen);
+        return status;
+    }
+
+    ext_0080B590(buf + 0x10, buf, rem);
+    ext_0080B590(buf, tmp, 0x10);
+    return 0;
+}
+} // namespace lift_008076C0
