@@ -6725,3 +6725,217 @@ bool __thiscall fn_0073A260(void* self, void* arg1) {
     return true;
 }
 } // namespace lift_0073A260
+
+// [0x00730670]
+namespace lift_00730670 {
+// @name sub_00730670
+// @summary Loads items from the +0xAC reader subobject into +0xB8 and initializes them via +0x04, updating progress on +0xB0.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB0 void* field_0xB0
+// @field Unknown +0xB8 uint8_t[1] field_0xB8
+
+
+void* __thiscall ext_006B9D10(void* self);
+int32_t __thiscall ext_007266C0(void* self, uint32_t key);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+const char* __thiscall ext_00726A40(void* self);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+int32_t __thiscall ext_006E7460(void* self);
+void* __thiscall ext_006D3560(void* self, void* arg1);
+void* __thiscall ext_006BADB0(void* self);
+void __thiscall ext_00782D90(void* self, const char* key, uint32_t value);
+bool __thiscall ext_00726860(void* self);
+bool __thiscall ext_00736CB0(void* self, void* target);
+void __thiscall ext_007268D0(void* self);
+void __thiscall ext_0079C220(void* self, void* arg1, void* arg2);
+void __thiscall ext_00726840(void* self);
+uint32_t ext_0079D7A0(void);
+void __thiscall ext_006B9D70(void* self);
+
+extern double mem_009334D8;
+
+extern bool __thiscall fn_00730670(void* self) {
+    uint8_t str1[0x4C];
+    uint8_t str2[0x4C];
+    ext_006B9D10(str1);
+    ext_006B9D10(str2);
+
+    void* reader = lift_field<void*>(self, 0xAC);
+    int32_t count = ext_007266C0(static_cast<uint8_t*>(reader) + 4, 0x00AAD264u);
+
+    void* progress = lift_field<void*>(self, 0xB0);
+    using ProgressFn = void(__thiscall*)(void*, uint32_t, uint32_t, uint32_t, float);
+    auto progress_vtable = *reinterpret_cast<uintptr_t**>(progress);
+    reinterpret_cast<ProgressFn>(progress_vtable[0x08 / sizeof(uintptr_t)])(
+        progress, 0, 0x00AAD418u, 0, 0.0f);
+
+    if (count > 0) {
+        double count_d = static_cast<double>(count);
+        for (int32_t i = 0; i < count; ++i) {
+            void* cur_progress = lift_field<void*>(self, 0xB0);
+            auto cur_progress_vt = *reinterpret_cast<uintptr_t**>(cur_progress);
+            float pct = static_cast<float>((static_cast<double>(i) * mem_009334D8) / count_d);
+            reinterpret_cast<ProgressFn>(cur_progress_vt[0x08 / sizeof(uintptr_t)])(
+                cur_progress, 0, 0, 0, pct);
+
+            void* r = lift_field<void*>(self, 0xAC);
+            if (ext_00726770(static_cast<uint8_t*>(r) + 4, 0x00AAD264u)) {
+                r = lift_field<void*>(self, 0xAC);
+                const char* name = ext_00726A40(static_cast<uint8_t*>(r) + 4);
+                ext_006B9EC0(str1, name);
+                int32_t key = ext_006E7460(str1);
+
+                void* mgr = lift_field<void*>(self, 0x04);
+                void* item = ext_006D3560(mgr, reinterpret_cast<void*>(static_cast<uintptr_t>(key)));
+                void* adj = ext_006BADB0(item);
+                ext_00782D90(static_cast<uint8_t*>(self) + 0xB8,
+                             static_cast<const char*>(adj),
+                             static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)));
+
+                r = lift_field<void*>(self, 0xAC);
+                if (ext_00726860(static_cast<uint8_t*>(r) + 4)) {
+                    ext_00736CB0(self, item);
+                    r = lift_field<void*>(self, 0xAC);
+                    ext_007268D0(static_cast<uint8_t*>(r) + 4);
+
+                    using GetSubFn = void*(__thiscall*)(void*);
+                    auto item_vt = *reinterpret_cast<uintptr_t**>(item);
+                    void* sub = reinterpret_cast<GetSubFn>(item_vt[0x0C / sizeof(uintptr_t)])(item);
+
+                    using SubActionFn = void*(__thiscall*)(void*, uint32_t, uint32_t);
+                    auto sub_vt = *reinterpret_cast<uintptr_t**>(sub);
+                    void* sub_res = reinterpret_cast<SubActionFn>(sub_vt[0])(sub, 0, 0);
+
+                    void* adj2 = ext_006BADB0(item);
+                    ext_0079C220(lift_field<void*>(self, 0xAC), adj2, sub_res);
+                }
+
+                r = lift_field<void*>(self, 0xAC);
+                ext_00726840(static_cast<uint8_t*>(r) + 4);
+            }
+        }
+    }
+
+    void* singleton = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0079D7A0()));
+    using SingletonFn = void(__thiscall*)(void*, uint32_t, uint32_t);
+    auto singleton_vt = *reinterpret_cast<uintptr_t**>(singleton);
+    reinterpret_cast<SingletonFn>(singleton_vt[0x64 / sizeof(uintptr_t)])(singleton, 0, 0);
+
+    ext_006B9D70(str2);
+    ext_006B9D70(str1);
+    return true;
+}
+} // namespace lift_00730670
+
+// [0x00733FE0]
+namespace lift_00733FE0 {
+// @name Unknown::loadFromConfig_00733FE0
+// @class Unknown
+// @summary Loads type, lock flags, body part slots, and effector links from config into target.
+// @field Unknown +0xAC void* configObject
+
+
+    int32_t __thiscall ext_006B99C0(void* self);
+    uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+    void __thiscall ext_006FC9A0(void* self, uint32_t value);
+    uint8_t __thiscall ext_006F8E20(void* self);
+    void __thiscall ext_006F8E10(void* self, uint8_t value);
+    uint8_t __thiscall ext_006F8E40(void* self);
+    void __thiscall ext_006F8E30(void* self, uint8_t value);
+    bool __thiscall ext_00726770(void* self, uint32_t key);
+    bool __thiscall ext_00726860(void* self);
+    void __thiscall ext_00734770(void* self, void* arg1, int32_t arg2);
+    void __thiscall ext_007268D0(void* self);
+    void __thiscall ext_00726840(void* self);
+    void __thiscall ext_00734530(void* self, void* arg1, uint32_t arg2);
+    void __thiscall ext_007348E0(void* self, void* target);
+    void __thiscall ext_00734B50(void* self, void* target);
+
+    extern uint32_t mem_00AAD790;
+    extern uint32_t mem_00AAD690;
+    extern uint32_t mem_00AAD684;
+    extern uint32_t mem_00AAD64C;
+    extern uint32_t mem_00AAD60C;
+    extern uint32_t mem_00AAD600;
+    extern uint32_t mem_00AAD5F8;
+    extern uint32_t mem_00AAD5F0;
+    extern uint32_t mem_00AAD5E8;
+    extern uint32_t mem_00AAD5E0;
+    extern uint32_t mem_00AAD5D4;
+    extern uint32_t mem_00AAD5C8;
+    extern uint32_t mem_00AAD5BC;
+    extern uint32_t mem_00AAD5B0;
+    extern uint32_t mem_00AAD784;
+    extern uint32_t mem_00AAD6AC;
+    extern uint32_t mem_00AAD774;
+
+static inline void* get_cfg(void* self) {
+    return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+}
+
+static void process_links(void* self, void* target, uint32_t sectionKey, void (__thiscall *handler)(void*, void*)) {
+    if (ext_00726770(get_cfg(self), sectionKey)) {
+        if (ext_00726860(get_cfg(self))) {
+            while (ext_00726770(get_cfg(self), mem_00AAD6AC)) {
+                if (ext_00726860(get_cfg(self))) {
+                    handler(self, target);
+                    ext_007268D0(get_cfg(self));
+                }
+                ext_00726840(get_cfg(self));
+            }
+            ext_007268D0(get_cfg(self));
+        }
+        ext_00726840(get_cfg(self));
+    }
+}
+
+void __thiscall fn_00733FE0(void* self, void* target) {
+    uint32_t typeVal = ext_00726B40(get_cfg(self), mem_00AAD790, static_cast<uint32_t>(ext_006B99C0(target)));
+    ext_006FC9A0(target, typeVal);
+
+    uint32_t lockXform = ext_00726B40(get_cfg(self), mem_00AAD690, static_cast<uint32_t>(ext_006F8E20(target)));
+    ext_006F8E10(target, lockXform != 0 ? 1 : 0);
+
+    uint32_t lockPick = ext_00726B40(get_cfg(self), mem_00AAD684, static_cast<uint32_t>(ext_006F8E40(target)));
+    ext_006F8E30(target, lockPick != 0 ? 1 : 0);
+
+    if (ext_00726770(get_cfg(self), mem_00AAD64C)) {
+        if (ext_00726860(get_cfg(self))) {
+            ext_00734770(self, target, 0x43);
+            ext_007268D0(get_cfg(self));
+        }
+        ext_00726840(get_cfg(self));
+    }
+
+    struct SlotEntry {
+        uint32_t key;
+        uint32_t index;
+    };
+    const SlotEntry slots[] = {
+        { mem_00AAD60C, 0x0 },
+        { mem_00AAD600, 0x1 },
+        { mem_00AAD5F8, 0x2 },
+        { mem_00AAD5F0, 0x9 },
+        { mem_00AAD5E8, 0x3 },
+        { mem_00AAD5E0, 0x4 },
+        { mem_00AAD5D4, 0x5 },
+        { mem_00AAD5C8, 0x6 },
+        { mem_00AAD5BC, 0xA },
+        { mem_00AAD5B0, 0xB },
+    };
+
+    for (const auto& slot : slots) {
+        if (ext_00726770(get_cfg(self), slot.key)) {
+            if (ext_00726860(get_cfg(self))) {
+                ext_00734530(self, target, slot.index);
+                ext_007268D0(get_cfg(self));
+            }
+            ext_00726840(get_cfg(self));
+        }
+    }
+
+    process_links(self, target, mem_00AAD784, ext_007348E0);
+    process_links(self, target, mem_00AAD774, ext_00734B50);
+}
+} // namespace lift_00733FE0
