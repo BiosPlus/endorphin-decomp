@@ -9009,3 +9009,65 @@ void fn_006F7280(void* self)
     ext_006DC2C0(self);
 }
 } // namespace lift_006F7280
+
+// [0x006F8CF0]
+namespace lift_006F8CF0 {
+// @name Unknown::ResetAndClearEntries
+// @class Unknown
+// @summary Resets state fields, clears 191 primary entries and 44 secondary entries with 14 sub-slots each, and sets specific flag bytes.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x09 uint8_t field_0x09
+// @field Unknown +0x0a uint8_t field_0x0a
+// @field Unknown +0x0c uint8_t[191][0x50] field_0x0c
+// @field Unknown +0x3bbc uint8_t[44][0xc] field_0x3bbc
+// @field Unknown +0x3dcc uint32_t[44][14] field_0x3dcc
+
+
+void ext_006C4DB0(uint32_t arg0, uint32_t arg1, int32_t arg2, int32_t arg3);
+void* ext_006F8AC0(void* ecx);
+void ext_006F8B10(void* ecx);
+
+void fn_006F8CF0(void* ecx) {
+    uint8_t* self = static_cast<uint8_t*>(ecx);
+
+    *reinterpret_cast<uint32_t*>(self + 0x4) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x9) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0xa) = 0;
+
+    uint8_t* entry = self + 0xc;
+    for (int32_t i = 0; i < 0xbf; ++i) {
+        if (*reinterpret_cast<uint32_t*>(entry) != 0) {
+            ext_006C4DB0(*reinterpret_cast<uint32_t*>(self), 1, i, 0);
+            ext_006F8AC0(entry);
+        }
+        entry += 0x50;
+    }
+
+    uint8_t* sec_entry = self + 0x3bbc;
+    uint8_t* sub_slot = self + 0x3dcc;
+    for (int32_t i = 0; i < 0x2c; ++i) {
+        if (*reinterpret_cast<uint32_t*>(sec_entry) != 0) {
+            ext_006C4DB0(*reinterpret_cast<uint32_t*>(self), 2, i, 0);
+        }
+        ext_006F8B10(sec_entry);
+
+        for (int32_t j = 0; j < 0xe; ++j) {
+            if (*reinterpret_cast<uint32_t*>(sub_slot) != 0) {
+                ext_006C4DB0(*reinterpret_cast<uint32_t*>(self), 3, i, j);
+                *reinterpret_cast<uint32_t*>(sub_slot) = 0;
+            }
+            sub_slot += 4;
+        }
+        sec_entry += 0xc;
+    }
+
+    static constexpr uint32_t kFlagOffsets[] = {
+        0x3bc1, 0x3bc2, 0x3bcd, 0x3bce, 0x3bcf, 0x3bd0, 0x3bd9,
+        0x3bda, 0x3bdb, 0x3bdc, 0x3be5, 0x3be7, 0x3bf1, 0x3bf3,
+    };
+    for (uint32_t offset : kFlagOffsets) {
+        *reinterpret_cast<uint8_t*>(self + offset) = 1;
+    }
+}
+} // namespace lift_006F8CF0
