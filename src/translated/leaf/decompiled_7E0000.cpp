@@ -3820,3 +3820,329 @@ void sub_007ED7B0(
     }
 }
 } // namespace lift_007ED7B0
+
+// [0x007E1D70]
+namespace lift_007E1D70 {
+// @name CapsuleVsBoxCollision
+// @summary Computes closest points and contact between a capsule and an oriented box, appending a contact segment if within total radius.
+// @field CapsuleGeom +0x10 float radius
+// @field CapsuleGeom +0x14 float halfLength
+// @field CapsuleXform +0x20 float[3] axis
+// @field CapsuleXform +0x30 float[3] origin
+// @field BoxGeom +0x10 float[3] halfExtents
+// @field ContactBuffer +0x0c uint32_t field_0x0c
+// @field ContactBuffer +0x10 float[3] field_0x10
+// @field ContactBuffer +0x1c uint32_t field_0x1c
+
+
+extern uint32_t ext_007C6F70(uint32_t arg0);
+extern float __cdecl ext_007C6F30(void* self);
+extern uint32_t ext_007C7000(uint32_t self);
+extern void ext_007DB640(const float* src, const float* m, float* out);
+extern void ext_006A7250(void);
+extern void __cdecl ext_007DFF50(
+    const float* pos, const float* dir, float radius, uint32_t flagsLow,
+    uint8_t flagsHigh, const float* extrudeDir, float extrudeLen,
+    const float* matrix, void* buffer);
+
+static const float mem_0099EC5C = 0.00025f;
+static const uint32_t mem_0093C1A8_u32 = 0xFF7FFFFFu;
+static const uint32_t mem_0099D148_u32 = 0x7F7FFFFFu;
+static const double mem_0099EC60 = 0.0002500000118743628;
+static const uint32_t mem_0099EC70_u32 = 0x338637BEu;
+static const double mem_0099EC80 = -1e-6;
+static const float mem_0093F7B8 = -1.0f;
+static const double mem_00993830 = -1.0;
+
+uint32_t __cdecl fn_007E1D70(uint32_t* pair, void* buffer) {
+    uint32_t xform0 = ext_007C6F70(pair[0]);
+    uint32_t xform1 = ext_007C6F70(pair[1]);
+
+    float r1 = ext_007C6F30(reinterpret_cast<void*>(pair[1]));
+    float r0 = ext_007C6F30(reinterpret_cast<void*>(pair[0]));
+    float totalRadius = r0 + r1;
+
+    uint32_t geom0 = ext_007C7000(pair[0]);
+    uint32_t geom1 = ext_007C7000(pair[1]);
+
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(buffer) + 0x0c) = 0;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(buffer) + 0x1c) = 0;
+
+    const float* axis0 = reinterpret_cast<const float*>(xform0 + 0x20);
+    const float* m1 = reinterpret_cast<const float*>(xform1);
+
+    float dir[3];
+    dir[0] = m1[0] * axis0[0] + m1[1] * axis0[1] + m1[2] * axis0[2];
+    dir[1] = m1[4] * axis0[0] + m1[5] * axis0[1] + m1[6] * axis0[2];
+    dir[2] = m1[8] * axis0[0] + m1[9] * axis0[1] + m1[10] * axis0[2];
+
+    float localPos[3];
+    ext_007DB640(reinterpret_cast<const float*>(xform0 + 0x30), m1, localPos);
+
+    float halfLen = *reinterpret_cast<const float*>(geom0 + 0x14);
+    float negHalfLen = -halfLen;
+    float capRadius = *reinterpret_cast<const float*>(geom0 + 0x10);
+    const float* halfExt = reinterpret_cast<const float*>(geom1 + 0x10);
+
+    float p0[3];
+    for (int i = 0; i < 3; ++i) {
+        p0[i] = localPos[i] + negHalfLen * dir[i];
+    }
+
+    float fltMin = -3.402823466e+38f;
+    float fltMax = 3.402823466e+38f;
+
+    float tSlab[6];
+    float clamped[3];
+    int signMask = 0;
+    int insideCount = 0;
+    int insideAxis = 0;
+
+    for (int i = 0; i < 3; ++i) {
+        if (std::fabs(dir[i]) > mem_0099EC5C) {
+            float invD = 1.0f / dir[i];
+            tSlab[2 * i] = (-halfExt[i] - localPos[i]) * invD;
+            tSlab[2 * i + 1] = (halfExt[i] - localPos[i]) * invD;
+            if (dir[i] > 0.0f) {
+                signMask |= (1 << i);
+            }
+        } else {
+            tSlab[2 * i] = fltMin;
+            tSlab[2 * i + 1] = fltMax;
+        }
+
+        if (p0[i] < -halfExt[i]) {
+            clamped[i] = -halfExt[i];
+        } else if (p0[i] > halfExt[i]) {
+            clamped[i] = halfExt[i];
+        } else {
+            insideCount++;
+            if (insideCount == 1) {
+                insideAxis = i;
+            } else if (insideCount == 2) {
+                insideAxis = (3 - i) - insideAxis;
+            }
+            clamped[i] = 0.0f;
+        }
+    }
+
+    int sortedIdx[6];
+    int usedMask = 0;
+    int startIdx = 0;
+    float prevBestT = fltMin;
+
+    for (int i = 0; i < 6; ++i) {
+        float bestT = fltMax;
+        int bestIdx = 0;
+        int xorMask = usedMask ^ signMask;
+        for (int j = 2; j >= 0; --j) {
+            int bit = (xorMask >> j) & 1;
+            int candIdx = 2 * j + bit;
+            if (tSlab[candIdx] < bestT && tSlab[candIdx] >= prevBestT) {
+                bestT = tSlab[candIdx];
+                bestIdx = candIdx;
+            }
+        }
+        sortedIdx[i] = bestIdx;
+        usedMask ^= (1 << (bestIdx >> 1));
+        prevBestT = bestT;
+        if (bestT <= negHalfLen) {
+            startIdx++;
+        }
+    }
+
+    float pt[3] = {0.0f, 0.0f, 0.0f};
+    float bestDist = fltMax;
+    int flag = 2;
+    int curIdx = startIdx;
+
+    for (; curIdx < 7; ++curIdx) {
+        int sIdx = sortedIdx[curIdx];
+        float diff[3];
+        for (int i = 0; i < 3; ++i) {
+            diff[i] = p0[i] - clamped[i];
+        }
+
+        if ((insideCount & 2) == 0) {
+            float dotVal = diff[0] * dir[0] + diff[1] * dir[1] + diff[2] * dir[2];
+            if (insideCount == 0) {
+                float t = -dotVal;
+                if (t < negHalfLen) t = negHalfLen;
+                if (t > halfLen) t = halfLen;
+                if (t <= tSlab[sIdx] - static_cast<float>(mem_0099EC60)) {
+                    for (int i = 0; i < 3; ++i) {
+                        pt[i] = (localPos[i] + t * dir[i]) - clamped[i];
+                    }
+                    flag = 0;
+                    bestDist = t;
+                    break;
+                }
+            } else {
+                float denom = 1.0f - dir[insideAxis] * dir[insideAxis];
+                if (denom <= mem_0099EC5C) {
+                    float t = tSlab[sIdx];
+                    if (t > halfLen) t = halfLen;
+                    t = tSlab[sIdx] - t;
+                    for (int i = 0; i < 3; ++i) {
+                        pt[i] = (localPos[i] + bestDist * dir[i]) - clamped[i];
+                    }
+                    clamped[insideAxis] = pt[insideAxis];
+                    pt[insideAxis] = 0.0f;
+                    flag = 1;
+                    bestDist = t;
+                    break;
+                }
+                float t = (diff[insideAxis] * dir[insideAxis] - dotVal) / denom;
+                if (t < negHalfLen) t = negHalfLen;
+                if (t > halfLen) t = halfLen;
+                if (t <= tSlab[sIdx] - static_cast<float>(mem_0099EC60)) {
+                    for (int i = 0; i < 3; ++i) {
+                        pt[i] = localPos[i] + t * dir[i];
+                    }
+                    clamped[insideAxis] = pt[insideAxis];
+                    for (int i = 0; i < 3; ++i) {
+                        pt[i] -= clamped[i];
+                    }
+                    pt[insideAxis] = 0.0f;
+                    flag = 1;
+                    bestDist = t;
+                    break;
+                }
+            }
+        } else {
+            if ((insideCount & 1) == 0) {
+                float prod = clamped[insideAxis] * dir[insideAxis];
+                if (std::fabs(prod) > mem_0099EC5C) {
+                    if (prod < 0.0f) {
+                        if (tSlab[sIdx] <= halfLen) {
+                            bestDist = halfLen;
+                            for (int i = 0; i < 3; ++i) {
+                                pt[i] = localPos[i] + bestDist * dir[i];
+                            }
+                            float oldC = clamped[insideAxis];
+                            for (int i = 0; i < 3; ++i) {
+                                clamped[i] = pt[i];
+                            }
+                            clamped[insideAxis] = oldC;
+                            for (int i = 0; i < 3; ++i) {
+                                pt[i] -= clamped[i];
+                            }
+                            flag = 2;
+                            break;
+                        }
+                    } else {
+                        pt[0] = pt[1] = pt[2] = 0.0f;
+                        pt[insideAxis] = localPos[insideAxis] - clamped[insideAxis];
+                        for (int i = 0; i < 3; ++i) {
+                            clamped[i] = (localPos[i] + bestDist * dir[i]) - pt[i];
+                        }
+                        float t = tSlab[sIdx];
+                        if (t > halfLen) t = halfLen;
+                        bestDist = tSlab[sIdx] - t;
+                        flag = 2;
+                        break;
+                    }
+                }
+            } else {
+                float t = tSlab[sIdx];
+                if (t > halfLen) t = halfLen;
+                bestDist = tSlab[sIdx] - t;
+                for (int i = 0; i < 3; ++i) {
+                    clamped[i] = localPos[i] + bestDist * dir[i];
+                }
+                break;
+            }
+        }
+
+        bestDist = tSlab[sIdx];
+        int axis = sIdx >> 1;
+        int side = sIdx & 1;
+        int expectedSide = (signMask >> axis) & 1;
+        if (side == expectedSide) {
+            clamped[axis] = 0.0f;
+            insideCount++;
+            if (insideCount == 1) {
+                insideAxis = axis;
+            } else if (insideCount == 2) {
+                insideAxis = (3 - axis) - insideAxis;
+            }
+        } else {
+            clamped[axis] = halfExt[axis] * (side ? 1.0f : -1.0f);
+            insideCount--;
+            if (insideCount == 1) {
+                insideAxis = (3 - axis) - insideAxis;
+            } else if (insideCount == 2) {
+                insideAxis = axis;
+            }
+        }
+    }
+
+    if (curIdx >= 7) {
+        return 0;
+    }
+
+    float lenSq = pt[0] * pt[0] + pt[1] * pt[1] + pt[2] * pt[2];
+    float dist = 0.0f;
+    if (lenSq > 1e-12f) {
+        float invLen = 1.0f / std::sqrt(lenSq);
+        pt[0] *= invLen;
+        pt[1] *= invLen;
+        pt[2] *= invLen;
+        dist = invLen * lenSq - capRadius;
+    } else {
+        float bestPen = fltMin;
+        int bestAxis = 0;
+        float bestSign = 1.0f;
+        for (int i = 0; i < 3; ++i) {
+            float pen = (std::fabs(localPos[i]) + halfLen * std::fabs(dir[i])) - halfExt[i];
+            if (pen > -1e-6f) {
+                if (pen > bestPen) {
+                    bestPen = pen;
+                    bestAxis = i;
+                    bestSign = (localPos[i] >= 0.0f) ? 1.0f : -1.0f;
+                }
+            }
+        }
+        for (int i = 0; i < 3; ++i) {
+            float axisVec[3] = {0.0f, 0.0f, 0.0f};
+            int i1 = (i + 1) % 3;
+            int i2 = (i + 2) % 3;
+            axisVec[i1] = dir[i2];
+            axisVec[i2] = -dir[i1];
+            float aLenSq = axisVec[0] * axisVec[0] + axisVec[1] * axisVec[1] + axisVec[2] * axisVec[2];
+            if (aLenSq > 1e-12f) {
+                float invALen = 1.0f / std::sqrt(aLenSq);
+                axisVec[0] *= invALen;
+                axisVec[1] *= invALen;
+                axisVec[2] *= invALen;
+                float proj = localPos[0] * axisVec[0] + localPos[1] * axisVec[1] + localPos[2] * axisVec[2];
+                float rBox = halfExt[0] * std::fabs(axisVec[0]) + halfExt[1] * std::fabs(axisVec[1]) + halfExt[2] * std::fabs(axisVec[2]);
+                float pen = std::fabs(proj) - rBox;
+                if (pen > bestPen) {
+                    bestPen = pen;
+                    bestAxis = i + 3;
+                    pt[0] = (proj < 0.0f) ? -axisVec[0] : axisVec[0];
+                    pt[1] = (proj < 0.0f) ? -axisVec[1] : axisVec[1];
+                    pt[2] = (proj < 0.0f) ? -axisVec[2] : axisVec[2];
+                }
+            }
+        }
+        if (bestAxis < 3) {
+            pt[bestAxis] = bestSign;
+        }
+        dist = bestPen - capRadius;
+    }
+
+    if (totalRadius > dist) {
+        float* bufFloats = reinterpret_cast<float*>(buffer);
+        bufFloats[4] = 0.0f;
+        bufFloats[5] = 0.0f;
+        bufFloats[6] = 0.0f;
+        ext_007DFF50(
+            clamped, pt, totalRadius - dist, 3,
+            static_cast<uint8_t>(flag), axis0, 0.0f, m1, buffer);
+    }
+
+    return *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(buffer) + 0x1c);
+}
+} // namespace lift_007E1D70
