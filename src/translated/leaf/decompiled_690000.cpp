@@ -9256,3 +9256,51 @@ uint8_t __thiscall fn_0069CBD0(void* self, const void* str) {
     return 1;
 }
 } // namespace lift_0069CBD0
+
+// [0x00697DD0] sub_00697DD0 (157 bytes)
+namespace lift_00697DD0 {
+extern int ext_007BFDF0(void* strm);
+// Known callee 0x007BFF40: inflate (zlib inflate() decompression state machine (zlib/gzip/raw streams))
+extern int ext_007BFF40(void* strm, int flush);
+
+// @name ZlibInflateWrapper::inflateWithOutParams
+// @class ZlibInflateWrapper
+// @summary Points the z_stream at this->+0x04 to the caller's in/out buffers, runs ext_007BFDF0 precheck then one inflate(Z_FINISH) step; returns 0 and writes total_out to *availOutIo on Z_STREAM_END, -3 on NEED_DICT or unresolved BUF_ERROR, -5 on field mismatch, else the inflate result.
+// @field ZlibInflateWrapper +0x04 z_stream* stream
+int fn_00697DD0(void* self, void* nextIn, uint32_t availIn, void* nextOut, uint32_t* availOutIo) {
+    void* strm = lift_field<void*>(self, 0x04);
+
+    lift_field<void*>(strm, 0x00) = nextIn;          // strm->next_in
+    lift_field<uint32_t>(strm, 0x04) = availIn;      // strm->avail_in
+    if (lift_field<uint32_t>(strm, 0x04) != availIn) {
+        return -5;
+    }
+
+    lift_field<void*>(strm, 0x0C) = nextOut;         // strm->next_out
+    lift_field<uint32_t>(strm, 0x10) = *availOutIo;  // strm->avail_out
+    if (lift_field<uint32_t>(strm, 0x10) != *availOutIo) {
+        return -5;
+    }
+
+    int pre = ext_007BFDF0(strm);
+    if (pre != 0) {
+        return pre;
+    }
+
+    int rc = ext_007BFF40(strm, 4);                  // inflate(strm, Z_FINISH)
+    if (rc == 1) {                                   // Z_STREAM_END
+        *availOutIo = lift_field<uint32_t>(strm, 0x14); // total_out
+        return 0;
+    }
+    if (rc == 2) {                                   // Z_NEED_DICT
+        return -3;
+    }
+    if (rc == -5) {                                  // Z_BUF_ERROR
+        if (lift_field<uint32_t>(strm, 0x04) != 0) { // avail_in still nonzero: report it
+            return -5;
+        }
+        return -3;
+    }
+    return rc;
+}
+} // namespace lift_00697DD0
