@@ -8850,3 +8850,213 @@ void __thiscall fn_004A8330(void* self) {
     ext_0059C770(globalObj, 3);
 }
 } // namespace lift_004A8330
+
+// [0x004A91B0]
+namespace lift_004A91B0 {
+// @name Unknown::syncAndMergeState_004A91B0
+// @class Unknown
+// @summary Syncs state flags, updates payload/timer state, merges range entries into the map at +0x2B8, and copies matrix data for matched named objects.
+// @field Unknown +0x254 void* field_0x254
+// @field Unknown +0x258 void* field_0x258
+// @field Unknown +0x270 uint8_t[40] field_0x270
+// @field Unknown +0x298 uint8_t[40] field_0x298
+// @field Unknown +0x2B8 uint8_t[4] field_0x2b8
+// @field Unknown +0x2BC uint8_t[12] field_0x2bc
+// @field Unknown +0x2C8 uint8_t field_0x2c8
+// @field Unknown +0x2CC uint8_t[4] field_0x2cc
+// @field Unknown +0x2D0 uint8_t field_0x2d0
+// @field Unknown +0x2D1 uint8_t field_0x2d1
+// @field Unknown +0x2D2 uint8_t field_0x2d2
+// @field Unknown +0x2D3 uint8_t field_0x2d3
+// @field Unknown +0x2D4 uint8_t field_0x2d4
+// @field Unknown +0x2D5 uint8_t field_0x2d5
+
+extern void* __cdecl ext_00594000(void);
+void __thiscall ext_004E9BB0(void* self);
+void __thiscall ext_0059B5A0(void* self);
+void __thiscall ext_00473060(void* self);
+void __thiscall ext_004A60C0(void* self);
+void __fastcall ext_00642690(void* self);
+void __fastcall ext_006426B0(void* self);
+void __thiscall ext_005A6300(void* self, const uint32_t* target);
+void __thiscall ext_005304A0(void* self, uint8_t value);
+void __thiscall ext_004A68E0(void* self, void* node);
+void __thiscall ext_005B0CA0(void* self);
+void* __thiscall ext_004A90B0(void* self, const void* keySrc, const void* msgSrc);
+void __thiscall ext_005B0D90(void* self);
+void __thiscall ext_005A3DF0(void* self, void* a, void* b);
+void* __cdecl ext_004A5DC0(void);
+void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+[[noreturn]] void __stdcall ext_006A6DD2(void* exc, uint32_t throw_info);
+void* __thiscall ext_005A0F70(void* self, const void* key);
+void __thiscall ext_00486E30(void* self);
+
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern void* mem_00B40640;
+
+namespace {
+
+struct TreeIter {
+    void* container;
+    uint8_t* node;
+};
+
+static inline void call_invalid_param() {
+    using InvalidParamFn = void(__cdecl*)(void);
+    reinterpret_cast<InvalidParamFn>(mem_00925134)();
+}
+
+} // namespace
+
+void __thiscall fn_004A91B0(void* self) {
+    using VfnPtrVoid = void*(__thiscall*)(void*);
+    using VfnPtrArg = void*(__thiscall*)(void*, const void*);
+    using VfnBoolVoid = uint8_t(__thiscall*)(void*);
+
+    uint8_t* globalObj = static_cast<uint8_t*>(ext_00594000());
+    uint8_t* srcObj = lift_field<uint8_t*>(self, 0x258);
+    uint8_t* rangeVec = globalObj + 0x238;
+
+    if (srcObj != nullptr) {
+        for (uint32_t i = 0; i < 6; ++i) {
+            lift_field<uint8_t>(self, 0x2D0 + i) = lift_field<uint8_t>(srcObj, 0x228 + i);
+        }
+    } else {
+        ext_004E9BB0(static_cast<uint8_t*>(self) + 0x2CC);
+        ext_0059B5A0(globalObj);
+    }
+
+    ext_00473060(lift_field<void*>(self, 0x254));
+    ext_004A60C0(self);
+
+    if (lift_field<uint8_t>(self, 0x2D2) == 0) {
+        ext_00642690(lift_field<uint8_t*>(self, 0x254) + 0xD4);
+    }
+    if (lift_field<uint8_t>(self, 0x2D3) == 0) {
+        ext_006426B0(lift_field<uint8_t*>(self, 0x254) + 0xD4);
+    }
+
+    void* p254 = lift_field<void*>(self, 0x254);
+    void* p30 = lift_field<void*>(p254, 0x30);
+    void** p30Vtbl = *reinterpret_cast<void***>(p30);
+    void* vres = reinterpret_cast<VfnPtrVoid>(p30Vtbl[0xB4 / 4])(p30);
+
+    if (vres != nullptr) {
+        uint8_t* vecBegin = lift_field<uint8_t*>(vres, 0x40);
+        uint8_t* vecEnd = lift_field<uint8_t*>(vres, 0x44);
+        if (vecBegin == nullptr || ((vecEnd - vecBegin) >> 2) <= 6) {
+            call_invalid_param();
+        }
+        uint32_t target = *reinterpret_cast<uint32_t*>(lift_field<uint8_t*>(vres, 0x40) + 0x18);
+        ext_005A6300(static_cast<uint8_t*>(self) + 0x270, &target);
+        ext_005A6300(static_cast<uint8_t*>(self) + 0x298, &target);
+        ext_005304A0(vres, 1);
+    }
+
+    if (lift_field<void*>(self, 0x258) != nullptr && lift_field<uint8_t>(self, 0x2C8) == 0) {
+        uint8_t* tree2bc = static_cast<uint8_t*>(self) + 0x2BC;
+        void* head = lift_field<void*>(self, 0x2C0);
+        ext_004A68E0(tree2bc, lift_field<void*>(head, 0x4));
+
+        uint8_t* resetHead = lift_field<uint8_t*>(tree2bc, 0x4);
+        lift_field<void*>(resetHead, 0x4) = resetHead;
+        lift_field<uint32_t>(tree2bc, 0x8) = 0;
+        lift_field<void*>(resetHead, 0x0) = resetHead;
+        lift_field<void*>(resetHead, 0x8) = resetHead;
+
+        uint32_t* it = lift_field<uint32_t*>(rangeVec, 0x4);
+        uint32_t* end = lift_field<uint32_t*>(rangeVec, 0x8);
+        if (it > end) {
+            call_invalid_param();
+        }
+
+        while (true) {
+            end = lift_field<uint32_t*>(rangeVec, 0x8);
+            if (lift_field<uint32_t*>(rangeVec, 0x4) > end) {
+                call_invalid_param();
+            }
+            if (it == end) {
+                break;
+            }
+            if (it >= lift_field<uint32_t*>(rangeVec, 0x8)) {
+                call_invalid_param();
+            }
+
+            uint8_t* elem = reinterpret_cast<uint8_t*>(*it);
+            uint8_t* elemSub = elem + 4;
+            uint8_t tmp[0x88];
+            ext_005B0CA0(tmp);
+
+            void** elemSubVtbl = *reinterpret_cast<void***>(elemSub);
+            const void* key = reinterpret_cast<VfnPtrVoid>(elemSubVtbl[0x24 / 4])(elemSub);
+            void* map2b8 = static_cast<uint8_t*>(self) + 0x2B8;
+            ext_004A90B0(map2b8, key, tmp);
+            ext_005B0D90(tmp);
+
+            if (it >= lift_field<uint32_t*>(rangeVec, 0x8)) {
+                call_invalid_param();
+            }
+            elem = reinterpret_cast<uint8_t*>(*it);
+            elemSub = elem + 4;
+            elemSubVtbl = *reinterpret_cast<void***>(elemSub);
+            const void* key2 = reinterpret_cast<VfnPtrVoid>(elemSubVtbl[0x24 / 4])(elemSub);
+
+            void** mapVtbl = *reinterpret_cast<void***>(map2b8);
+            void* found = reinterpret_cast<VfnPtrArg>(mapVtbl[0])(map2b8, key2);
+            if (found == nullptr) {
+                void* staticObj = ext_004A5DC0();
+                uint8_t exc[0x40];
+                ext_0041FF30(exc, staticObj, key2);
+                ext_006A6DD2(exc, 0x009D3748);
+            }
+
+            if (it >= lift_field<uint32_t*>(rangeVec, 0x8)) {
+                call_invalid_param();
+            }
+            ext_005A3DF0(reinterpret_cast<void*>(*it), found, mem_00B40640);
+
+            if (it >= lift_field<uint32_t*>(rangeVec, 0x8)) {
+                call_invalid_param();
+            }
+            ++it;
+        }
+
+        uint8_t* srcObj2 = lift_field<uint8_t*>(self, 0x258);
+        void* lookupObj = lift_field<void*>(srcObj2, 0x168);
+        uint8_t* treeMap = srcObj2 + 0x1B4;
+        uint8_t* treeHead = lift_field<uint8_t*>(treeMap, 0x4);
+        TreeIter iter{treeMap, lift_field<uint8_t*>(treeHead, 0x0)};
+
+        while (iter.node != lift_field<uint8_t*>(treeMap, 0x4)) {
+            if (iter.node == lift_field<uint8_t*>(treeMap, 0x4)) {
+                call_invalid_param();
+            }
+            uint8_t* keyPtr = iter.node + 0xC;
+            void* foundObj = ext_005A0F70(lookupObj, keyPtr);
+            if (foundObj != nullptr) {
+                bool shouldCopy = (lift_field<uint8_t>(self, 0x2D5) == 0);
+                if (!shouldCopy) {
+                    void** foundVtbl = *reinterpret_cast<void***>(foundObj);
+                    shouldCopy = (reinterpret_cast<VfnBoolVoid>(foundVtbl[0x70 / 4])(foundObj) == 0);
+                }
+                if (shouldCopy) {
+                    if (iter.node == lift_field<uint8_t*>(treeMap, 0x4)) {
+                        call_invalid_param();
+                    }
+                    uint8_t* foundSub = static_cast<uint8_t*>(foundObj) + 4;
+                    void** foundSubVtbl = *reinterpret_cast<void***>(foundSub);
+                    void* dst = reinterpret_cast<VfnPtrArg>(foundSubVtbl[0xC / 4])(foundSub, mem_00B40640);
+                    uint32_t* dstWords = static_cast<uint32_t*>(dst);
+                    const uint32_t* srcWords = reinterpret_cast<const uint32_t*>(keyPtr + 0x1C);
+                    for (uint32_t i = 0; i < 16; ++i) {
+                        dstWords[i] = srcWords[i];
+                    }
+                }
+            }
+            ext_00486E30(&iter);
+        }
+
+        lift_field<uint8_t>(self, 0x2C8) = 1;
+    }
+}
+} // namespace lift_004A91B0
