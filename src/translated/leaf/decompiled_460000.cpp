@@ -10987,3 +10987,52 @@ void __thiscall fn_00466D30(void* self, const void* str, uint32_t arg2) {
     dtor(ext);
 }
 } // namespace lift_00466D30
+
+// [0x00466F70]
+namespace lift_00466F70 {
+struct StdStringArg_00465E00 {
+    uint8_t data[0x1C];
+};
+
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_0047A6C0(void* self, const void* key);
+extern void __thiscall ext_00466D30(void* self, const void* str, uint32_t arg2);
+extern void __thiscall ext_00466E50(void* self, uint32_t arg1, const void* str);
+extern void __thiscall ext_00465E00(void* self, StdStringArg_00465E00 arg);
+extern void __thiscall ext_0065C640(void* self);
+extern void __thiscall ext_0065C650(void* self);
+extern void (__thiscall * const mem_00924FE0)(void* dst, const void* src);
+extern uint8_t mem_00B59208[];
+
+// @name Unknown::refreshFileFieldsAndSync_00466F70
+// @class Unknown
+// @summary Fetches the registered object for key mem_00B59208, clears its +0x73/+0x74 flags, processes the +0xBC/+0xA0 path strings (export or non-literal path), forwards +0x84 string when not exporting, then briefly locks/unlocks the app's critical section.
+// @field Unknown +0x84 std::string field_0x84
+// @field Unknown +0xA0 std::string field_0xA0
+// @field Unknown +0xBC std::string field_0xBC
+void __thiscall fn_00466F70(void* self, uint8_t flag) {
+    uint8_t* s = reinterpret_cast<uint8_t*>(self);
+    uint8_t* app = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void* map = *reinterpret_cast<void**>(app + 0x26C);
+    uint8_t* obj = reinterpret_cast<uint8_t*>(ext_0047A6C0(map, mem_00B59208));
+    obj[0x73] = 0;
+    obj[0x74] = 0;
+    if (flag != 0) {
+        ext_00466D30(self, obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0xBC)));
+        ext_00466D30(self, obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0xA0)));
+    } else {
+        ext_00466E50(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)), s + 0xBC);
+        ext_00466E50(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)), s + 0xA0);
+        StdStringArg_00465E00 arg;
+        mem_00924FE0(&arg, s + 0x84);
+        ext_00465E00(self, arg);
+    }
+    uint8_t* app2 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void* o = *reinterpret_cast<void**>(app2 + 0x258);
+    using VFn = void* (__thiscall*)(void*);
+    VFn fn = *reinterpret_cast<VFn*>(*reinterpret_cast<uint8_t**>(o) + 0x1D8);
+    void* lock = fn(o);
+    ext_0065C640(lock);
+    ext_0065C650(lock);
+}
+} // namespace lift_00466F70

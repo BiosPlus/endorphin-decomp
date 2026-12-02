@@ -3184,7 +3184,7 @@ struct Unknown_Fields {
     // +0x84  DWORD                    field_0x84  (evidence: 0x00422660, 0x00446360, 0x00586850, 0x00586A50, 0x007124C0, 0x0079DAC0) // CONFLICT: multiple definitions at +0x84
     // +0x84  float                    field_0x84  (evidence: 0x00440EE0, 0x0052FA40, 0x00548790, 0x00548FC0, 0x00554040, 0x005CE560, 0x005CF150, 0x00607F90, 0x00622B40, 0x0062E290, 0x0064D030, 0x00656F10, 0x00804530) // CONFLICT: multiple definitions at +0x84
     // +0x84  int32_t                  field_0x84  (evidence: 0x0054D0D0, 0x0054D420, 0x007052F0, 0x0074B230) // CONFLICT: multiple definitions at +0x84
-    // +0x84  std::string              field_0x84  (evidence: 0x00465960) // CONFLICT: multiple definitions at +0x84
+    // +0x84  std::string              field_0x84  (evidence: 0x00465960, 0x00466F70) // CONFLICT: multiple definitions at +0x84
     // +0x84  std::uint8_t             field_0x84  (evidence: 0x00531C80) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint32_t                 field_0x84  (evidence: 0x00422B20, 0x0043EFA0, 0x00445D80, 0x004512C0, 0x004754D0, 0x005609D0, 0x00566BF0, 0x005700F0, 0x00571880, 0x005796E0, 0x0057AB30, 0x005839A0, 0x00584860, 0x00587650, 0x005877B0, 0x005AFB30, 0x005AFD70, 0x006080D0, 0x0069D540, 0x0069D750, 0x006B7BA0, 0x006B7DC0, 0x00705830, 0x00708080, 0x0070AD00, 0x00712960, 0x0079DB70) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint8_t                  field_0x84  (evidence: 0x0040C1D0, 0x00417CD0, 0x00423260, 0x00465B60, 0x00474C40, 0x0049F300, 0x004BD0A0, 0x004E7F30, 0x005309F0, 0x00530B00, 0x00530C40, 0x0055B990, 0x0056B360, 0x007AB380) // CONFLICT: multiple definitions at +0x84
@@ -3431,7 +3431,7 @@ struct Unknown_Fields {
     // +0xA0  DynamicArray<double>     field_0xA0  (evidence: 0x0074B440) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  float                    field_0xA0  (evidence: 0x00499960, 0x005442D0, 0x005CE560, 0x00610D70, 0x00648220) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  int32_t                  field_0xA0  (evidence: 0x0071EB40) // CONFLICT: multiple definitions at +0xA0
-    // +0xA0  std::string              field_0xA0  (evidence: 0x00465960, 0x004660F0) // CONFLICT: multiple definitions at +0xA0
+    // +0xA0  std::string              field_0xA0  (evidence: 0x00465960, 0x004660F0, 0x00466F70) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  std::uint32_t            field_0xA0  (evidence: 0x00531C80) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  u8                       field_0xA0  (evidence: 0x00440EE0) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  uint32_t                 field_0xA0  (evidence: 0x0043EFA0, 0x004754D0, 0x0049F300, 0x00582010, 0x006751B0, 0x007C9BF0) // CONFLICT: multiple definitions at +0xA0
@@ -3711,7 +3711,7 @@ struct Unknown_Fields {
     // +0xBC  uint32_t                 begin_0xBC  (evidence: 0x0043E800) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  float                    field_0xBC  (evidence: 0x0063D970, 0x0063DDF0) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  int32_t                  field_0xBC  (evidence: 0x007052F0, 0x007318F0, 0x00756EE0, 0x00756F80) // CONFLICT: multiple definitions at +0xBC
-    // +0xBC  std::string              field_0xBC  (evidence: 0x00465960, 0x004660F0, 0x006B86E0) // CONFLICT: multiple definitions at +0xBC
+    // +0xBC  std::string              field_0xBC  (evidence: 0x00465960, 0x004660F0, 0x00466F70, 0x006B86E0) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  uint32_t                 field_0xBC  (evidence: 0x0043EFA0, 0x0043F520, 0x00499960, 0x0049F300, 0x00582010, 0x00612270, 0x006AB200, 0x00743750, 0x007554F0) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  uint8_t                  field_0xBC  (evidence: 0x00423260, 0x00689E20) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  void*                    field_0xBC  (evidence: 0x004013C0, 0x00541260, 0x005427E0, 0x00612370, 0x0076ABB0) // CONFLICT: multiple definitions at +0xBC
