@@ -8166,3 +8166,56 @@ std::uint32_t fn_00858A50(const void* data, std::uint32_t length, void* ctx) {
     return 0u;
 }
 } // namespace lift_00858A50
+
+// [0x00858850]
+namespace lift_00858850 {
+// @name rc4Sha1Init
+// @summary Initializes an RC4-like S-box and SHA-1/RIPEMD-160 context from a bit-length-prefixed key.
+
+extern void __cdecl ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern void __cdecl ext_00853680(uint8_t* ctx);
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+extern void __cdecl ext_008536D0(uint8_t* ctx, const uint8_t* data, uint32_t len);
+
+extern uint32_t __cdecl fn_00858850(const uint8_t* key, uint32_t /*unused*/, uint8_t* ctx) {
+    if (!key || !ctx) {
+        return 0xc9;
+    }
+
+    uint16_t bitLen = *reinterpret_cast<const uint16_t*>(key);
+    int32_t byteLen = (static_cast<int32_t>(bitLen) + 7) >> 3;
+    uint32_t keyBytes = static_cast<uint32_t>(byteLen) & 0xffffu;
+
+    uint8_t buf[0x100];
+    ext_00869310(buf, key, keyBytes);
+
+    if (static_cast<uint16_t>(byteLen) > 0xfc) {
+        return 0xc9;
+    }
+
+    ext_00853680(ctx);
+
+    ext_00869310(buf, key, keyBytes);
+    ext_00869310(buf + keyBytes, ctx + 2, 4);
+
+    uint8_t* sbox = ctx + 0x5c;
+    for (int32_t i = 0; i < 0x100; ++i) {
+        sbox[i] = static_cast<uint8_t>(i);
+    }
+
+    int32_t totalLen = static_cast<int32_t>(keyBytes + 4);
+    uint8_t keyIdx = 0;
+    int32_t j = 0;
+    for (int32_t i = 0; i < 0x100; ++i) {
+        uint8_t s_i = sbox[i];
+        j = (j + static_cast<int32_t>(buf[keyIdx]) - static_cast<int32_t>(s_i)) & 0xff;
+        sbox[i] = sbox[j];
+        sbox[j] = s_i;
+        keyIdx = static_cast<uint8_t>((static_cast<int32_t>(keyIdx) + 1) % totalLen);
+    }
+
+    ext_008692F0(buf, 0, 0x100);
+    ext_008536D0(ctx, sbox, 0x100);
+    return 0;
+}
+} // namespace lift_00858850
