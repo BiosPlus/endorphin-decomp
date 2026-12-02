@@ -10162,3 +10162,143 @@ uint8_t fn_0072C870(void* filename_obj, void* img, uint32_t /*unused*/, uint8_t 
     return result;
 }
 } // namespace lift_0072C870
+
+// [0x0072C1D0]
+namespace lift_0072C1D0 {
+// @name LoadTiffToImage
+// @summary Opens a TIFF file, decodes its strips (RGB or YCbCr) into an output image object, and optionally deletes the file.
+
+    int32_t __fastcall ext_006E7460(void* self);
+    void* __cdecl ext_0079AE50(const char* filename, const char* mode);
+    int32_t __cdecl ext_007990D0(void* tif, uint32_t tag, ...);
+    uint32_t __cdecl ext_00798840(void* tif);
+    uint32_t __cdecl ext_007987E0(void* tif);
+    uint32_t __cdecl ext_00798710(void* tif);
+    int32_t __cdecl ext_00798EF0(void* tif, uint32_t tag, ...);
+    void __cdecl ext_00798870(void* tif);
+    void __fastcall ext_006B9D70(void* self);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    void __fastcall ext_0072BFD0(void* self, int32_t edx_pad, int32_t a1, int32_t a2, uint8_t a3, int32_t a4, int8_t a5);
+    uint32_t __cdecl ext_007986B0(void* tif, uint32_t row, uint32_t sample);
+    int32_t __cdecl ext_00798150(void* tif, uint32_t strip, void* buf, int32_t size);
+    void __cdecl ext_0072C600(uint8_t* src, uint8_t* dst, uint32_t width, uint32_t subsampling, uint32_t ycbcr, int32_t flag);
+    void __cdecl ext_0072C820(uint8_t* src, uint8_t* dst, uint32_t rowWidth, uint32_t rowCount);
+    void __cdecl ext_006A5C5C(void* ptr);
+    void* __fastcall ext_006B9D20(void* self, int32_t edx_pad, void* obj);
+    int32_t __cdecl ext_00783700(void* arg0);
+
+struct TiffPathArg {
+    uint8_t data[0x4C];
+};
+
+extern uint8_t __cdecl fn_0072C1D0(TiffPathArg arg0, void* outObj, uint8_t deleteFile) {
+    const char* filename = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(&arg0)));
+    void* tif = ext_0079AE50(filename, reinterpret_cast<const char*>(0x00AAC1F8));
+    uint8_t ok = 0;
+
+    if (!tif) {
+        ext_006B9D70(&arg0);
+        return 0;
+    }
+
+    uint32_t width = 0;
+    uint32_t height = 0;
+    uint32_t samplesPerPixel = 1;
+    uint32_t rowsPerStrip = 0;
+    uint16_t compression = 0;
+    uint16_t photometric = 0;
+    uint16_t bitsPerSample = 0;
+    uint16_t orientation = 0;
+    uint16_t planarConfig = 0;
+    uint32_t ycbcr = 0;
+    uint32_t xres = 0;
+    uint32_t yres = 0;
+    uint32_t subfileType = 0;
+    uint32_t resUnit = 0x42900000;
+    uint16_t subsamplingH = 2;
+    uint16_t subsamplingV = 0;
+
+    ext_007990D0(tif, 0x100, &width);
+    ext_007990D0(tif, 0x101, &height);
+    uint32_t rowBytes = ext_00798840(tif);
+    uint32_t stripSize = ext_007987E0(tif);
+    ext_007990D0(tif, 0x103, &compression);
+    ext_007990D0(tif, 0x106, &photometric);
+    ext_007990D0(tif, 0x115, &samplesPerPixel);
+    ext_007990D0(tif, 0x116, &rowsPerStrip);
+    ext_00798710(tif);
+    ext_00798EF0(tif, 0x102, &bitsPerSample);
+    ext_007990D0(tif, 0x112, &orientation);
+    ext_007990D0(tif, 0x11C, &planarConfig);
+    ext_007990D0(tif, 0x214, &ycbcr);
+    ext_007990D0(tif, 0x11A, &xres);
+    ext_007990D0(tif, 0x11B, &yres);
+    ext_007990D0(tif, 0xFE, &subfileType);
+    ext_007990D0(tif, 0x128, &resUnit);
+    ext_007990D0(tif, 0x212, &subsamplingH, &subsamplingV);
+
+    if (subsamplingH > 2 || subsamplingV != 1) {
+        ext_00798870(tif);
+        ext_006B9D70(&arg0);
+        return 0;
+    }
+
+    uint32_t packedRowBytes = (samplesPerPixel & 0xFFFFu) * width;
+    uint8_t* stripBuf = static_cast<uint8_t*>(ext_006A5C62(stripSize));
+    uint8_t* rowBuf = static_cast<uint8_t*>(ext_006A5C62(packedRowBytes));
+
+    if (planarConfig == 6 || planarConfig == 2) {
+        int32_t isYCbCr = (planarConfig == 6) ? 1 : 0;
+        ext_0072BFD0(outObj, 0, static_cast<int32_t>(width), static_cast<int32_t>(height), 1, isYCbCr, static_cast<int8_t>(samplesPerPixel));
+
+        uint8_t* dstPtr = lift_field<uint8_t*>(outObj, 0x10);
+        if (!dstPtr) {
+            ext_006B9D70(&arg0);
+            return 0;
+        }
+
+        if (photometric != 6) {
+            subsamplingH = 1;
+        }
+
+        for (uint32_t y = 0; y < height; y += rowsPerStrip) {
+            uint32_t rowsThisStrip = (y + rowsPerStrip > height) ? (height - y) : rowsPerStrip;
+            uint32_t stripIdx = ext_007986B0(tif, y, 0);
+            ext_00798150(tif, stripIdx, stripBuf, static_cast<int32_t>(rowsThisStrip * rowBytes));
+
+            for (uint32_t row = 0; row < rowsThisStrip; ++row) {
+                uint32_t srcStride = rowBytes;
+                if (subsamplingH == 2) {
+                    srcStride -= (samplesPerPixel & 0xFFFFu) + 1;
+                }
+                uint8_t* srcRow = stripBuf + row * srcStride;
+
+                if (photometric == 6) {
+                    ext_0072C600(srcRow, rowBuf, width, subsamplingH, ycbcr, 0);
+                } else if (photometric == 2) {
+                    ext_0072C820(srcRow, rowBuf, samplesPerPixel, width);
+                }
+
+                for (uint32_t i = 0; i < packedRowBytes; ++i) {
+                    *dstPtr++ = rowBuf[i];
+                }
+            }
+        }
+
+        ok = 1;
+        ext_00798870(tif);
+    }
+
+    ext_006A5C5C(stripBuf);
+    ext_006A5C5C(rowBuf);
+
+    if (deleteFile != 0 && ok == 1) {
+        TiffPathArg tmp;
+        ext_006B9D20(&tmp, 0, &arg0);
+        ext_00783700(&tmp);
+    }
+
+    ext_006B9D70(&arg0);
+    return ok;
+}
+} // namespace lift_0072C1D0
