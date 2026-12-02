@@ -9339,3 +9339,110 @@ void fn_0068AE30(void* self, void* arg) {
     ext_006877B0(s + 0xBB, s, ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0098DA14)), 0x40000, 1);
 }
 } // namespace lift_0068AE30
+
+// [0x0068B7F0]
+namespace lift_0068B7F0 {
+// Known callee 0x0068AE30: Unknown::parseNodeProperties_0068AE30
+extern void ext_0068AE30(uint32_t self, uint32_t arg);
+// Known callee 0x0063F530: Unknown::findNamedEntryValue_0063F530 (thiscall, key + two flags)
+extern uint32_t ext_0063F530(uint32_t self, uint32_t key, uint32_t a, uint32_t b);
+// Known callee 0x00403560: StringExceptionWithMember::ctor (exception object from std::string)
+extern void ext_00403560(uint32_t self, uint32_t src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException
+extern void ext_006A6DD2(uint32_t exc, uint32_t type_info);
+// Known callee 0x0068A200: sub_0068A200 (returns type code)
+extern uint32_t ext_0068A200(uint32_t self, uint32_t arg);
+// Known callee 0x0068ACB0: Unknown::appendMatchingRecords_0068ACB0
+extern void ext_0068ACB0(uint32_t self, uint32_t arg);
+// Known callee 0x0068AB70: Unknown::appendMatchingRecords_0068AB70
+extern void ext_0068AB70(uint32_t self, uint32_t arg);
+// Known callee 0x0065C770: sub_0065C770 (constructs exception object from message string)
+extern void ext_0065C770(uint32_t self, uint32_t a, uint32_t b, uint32_t c);
+// IAT slot: std::operator==(const std::string&, const char*)
+extern uint32_t mem_00924FC0;
+// IAT slot: std::string::string(const char*)
+extern uint32_t mem_00924FE4;
+
+using StrEqFn = uint8_t (*)(uint32_t str, uint32_t literal);
+using StrCtorFn = void (*)(uint32_t self, uint32_t literal);
+
+static inline void* addr_to_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+static inline uint32_t ptr_to_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static bool str_equals_literal(uint32_t str, uint32_t literal) {
+    return reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC0))(str, literal) != 0;
+}
+
+static void str_construct(uint32_t self, uint32_t literal) {
+    reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(self, literal);
+}
+
+// Set of sentinel type codes that the original maps to 0x00B53B30 and rejects.
+static bool is_rejected_code(uint32_t code) {
+    return code == 0x00B53A34 || code == 0x00B53B30 || code == 0x00B53AB0 ||
+           code == 0x00B53A70 || code == 0x00B53AF0;
+}
+
+// Normalizes any rejected-set code to the canonical 0x00B53B30 value.
+static uint32_t normalize_code(uint32_t code) {
+    return is_rejected_code(code) ? 0x00B53B30u : code;
+}
+
+// @name Unknown::parseNamedNodeDispatch_0068B7F0
+// @class Unknown
+// @summary Dispatches on the std::string at arg+0x04 to one of three named-entry parse paths; stores a type code into this+0x48 or appends records, throwing on invalid codes.
+// @field Unknown +0x48 uint32_t field_0x48
+void fn_0068B7F0(uint32_t self, uint32_t arg) {
+    const uint32_t str = arg + 0x04;
+
+    if (str_equals_literal(str, 0x0098C510)) {
+        ext_0068AE30(self, arg);
+        uint32_t code = ext_0063F530(arg, 0x0098DC50, 0, 1);
+        if (is_rejected_code(code)) {
+            uint8_t msg_buf[0x20];
+            uint8_t exc_buf[0x20];
+            uint32_t msg = ptr_to_addr(msg_buf);
+            uint32_t exc = ptr_to_addr(exc_buf);
+            str_construct(msg, 0x0098DC9C);
+            ext_00403560(exc, msg);
+            ext_006A6DD2(exc, 0x009D47A4);
+            return;
+        }
+        uint32_t type_code = ext_0068A200(self + 0xF8, code);
+        lift_field<uint32_t>(addr_to_ptr(self), 0x48) = type_code;
+        return;
+    }
+
+    uint32_t node = arg;
+    if (str_equals_literal(str, 0x0098C530)) {
+        uint32_t code = ext_0063F530(arg, 0x0098C520, 0, 1);
+        node = normalize_code(code);
+    } else if (!str_equals_literal(str, 0x0098C520)) {
+        uint8_t msg_buf[0x20];
+        uint8_t exc_buf[0x20];
+        uint32_t msg = ptr_to_addr(msg_buf);
+        uint32_t exc = ptr_to_addr(exc_buf);
+        str_construct(msg, 0x00928B5D);
+        ext_0065C770(exc, arg, 0, msg);
+        ext_006A6DD2(exc, 0x00A14D3C);
+        return;
+    }
+
+    uint32_t c1 = ext_0063F530(node, 0x0098DC90, 0, 1);
+    ext_0068ACB0(self, normalize_code(c1));
+
+    uint32_t c2 = ext_0063F530(node, 0x0098DC88, 0, 1);
+    ext_0068ACB0(self, normalize_code(c2));
+
+    uint32_t c3 = ext_0063F530(node, 0x0098DC7C, 0, 1);
+    ext_0068ACB0(self, normalize_code(c3));
+
+    ext_0068AB70(self, node);
+    ext_0068AE30(self, arg);
+}
+} // namespace lift_0068B7F0
