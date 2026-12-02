@@ -9016,3 +9016,36 @@ void __thiscall fn_00565F90(void* self, void* model) {
     }
 }
 } // namespace lift_00565F90
+
+// [0x00565B60] sub_00565B60 (141 bytes)
+namespace lift_00565B60 {
+// @name XSIImporter::importModelChildren
+// @class XSIImporter
+// @summary Iterates over a CSLModel's children, creating sub-objects for mesh/NURBS/0x563220 children and importing each as an IK root node.
+
+
+extern void** __thiscall ext_007C5616(void* self);
+extern int __thiscall ext_007C561C(void* self);
+extern BOOL __thiscall ext_00563280(void* self, DWORD arg1, DWORD arg2);
+extern bool __stdcall ext_005631F0(void* model);
+extern bool __thiscall ext_00563220(void* self, void* model);
+extern void* __thiscall ext_005651B0(void* self, void* arg1, void* arg2);
+extern void __thiscall ext_00565B20(void* self, void* target, void* src_obj);
+
+void __thiscall fn_00565B60(void* self, void* target, void* model) {
+    void** children = ext_007C5616(model);
+    int count = ext_007C561C(model);
+    for (int i = 0; i < count; ++i) {
+        void* child = children[i];
+        if (ext_00563280(self, static_cast<DWORD>(reinterpret_cast<uintptr_t>(model)),
+                         static_cast<DWORD>(reinterpret_cast<uintptr_t>(child)))) {
+            continue;
+        }
+        void* cur_target = target;
+        if (ext_005631F0(child) || ext_00563220(self, child)) {
+            cur_target = ext_005651B0(self, cur_target, child);
+        }
+        ext_00565B20(self, cur_target, child);
+    }
+}
+} // namespace lift_00565B60
