@@ -9967,3 +9967,30 @@ extern void __thiscall fn_0049A0D0(void* self, void* canvas, int32_t labelIndex)
     ext_00493D90(&dummy);
 }
 } // namespace lift_0049A0D0
+
+// [0x0049E070]
+namespace lift_0049E070 {
+// Known callee 0x0049A0D0: Connection::draw (Renders a connection polyline, endpoint markers, and optional label onto the 2D canvas.)
+extern void ext_0049A0D0(void* self, uint32_t arg, uint32_t count);
+// MSVCR80 _invalid_parameter_noinfo IAT slot
+extern void (*mem_00925134)();
+
+// @name Unknown::walkListDraw_0049E070
+// @class unknown
+// @summary Walks the circular list headed at this+0xC8 and calls ext_0049A0D0 on each node's embedded object (node+0x8) with (arg, 1-based index).
+// @field unknown +0xC8 uint8_t* field_0xC8 (circular list head sentinel; *field_0xC8 is the first node, node+0 is next)
+void __thiscall fn_0049E070(void* self, uint32_t arg) {
+    uint8_t* end = lift_field<uint8_t*>(self, 0xC8);
+    uint8_t* node = lift_field<uint8_t*>(end, 0);
+    uint32_t count = 0;
+
+    while (node != end) {
+        ++count;
+        ext_0049A0D0(node + 8, arg, count);
+        if (node == lift_field<uint8_t*>(self, 0xC8)) {
+            (*mem_00925134)();
+        }
+        node = lift_field<uint8_t*>(node, 0);
+    }
+}
+} // namespace lift_0049E070

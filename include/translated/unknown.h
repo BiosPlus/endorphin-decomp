@@ -129,6 +129,7 @@ struct unknown_Fields {
     // +0xA8  void*                    field_0xa8  (evidence: 0x0044A900)
     // +0xAC  uint8_t[32]              field_0xAC  (evidence: 0x0044DAE0)
     // +0xB4  void*                    field_0xB4  (evidence: 0x0053F6A0)
+    // +0xC8  uint8_t* field_0xC8 (circular list head sentinel; *field_0xC8 is the first node, node+0 is next)  (evidence: 0x0049E070)
     // +0xCC  void*                    field_0xCC  (evidence: 0x0044DAE0, 0x0046FC10)
     // +0xD0  float[4]                 field_0xd0  (evidence: 0x007C6250)
     // +0xD4  void                     field_0xD4  (evidence: 0x0046FC10)
