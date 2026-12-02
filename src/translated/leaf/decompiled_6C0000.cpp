@@ -7724,3 +7724,85 @@ extern float __thiscall fn_006CBDB0(void* self, int32_t index) {
     return static_cast<float>(out_val);
 }
 } // namespace lift_006CBDB0
+
+// [0x006CA7D0]
+namespace lift_006CA7D0 {
+extern void* (__cdecl* mem_0092528C)(void*, const void*, size_t);
+extern void* __fastcall ext_006CA060(void* self, void* /*edx*/, int32_t index);
+extern float __fastcall ext_006C9E80(void* self);
+extern void __fastcall ext_006CB860(void* self, void* /*edx*/, void* out, int32_t index);
+extern void __fastcall ext_006CBAC0(void* self, void* /*edx*/, int32_t index,
+                                        float arg1, float arg2, uint8_t arg3,
+                                        float arg4, uint8_t arg5, float arg6);
+extern void __fastcall ext_006D03E0(void* self, void* /*edx*/, uint32_t mask, int32_t value);
+
+struct SlotParams_006CA7D0 {
+    float arg1;
+    float arg2;
+    uint8_t arg3;
+    uint8_t pad1[3];
+    float arg4;
+    uint8_t arg5;
+    uint8_t pad2[3];
+    float arg6;
+};
+
+// @name Unknown::removeSlotAtIndex
+// @class Unknown
+// @summary Removes a slot at the given index from a chunked array of 25-slot blocks, shifts subsequent slots, and notifies listeners.
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x20 uint8_t** chunks
+// @field Unknown +0x24 int32_t count
+extern int32_t __fastcall fn_006CA7D0(void* self, void* /*edx*/, int32_t index) {
+    int32_t count = lift_field<int32_t>(self, 0x24);
+    if (index < 0 || index >= count) {
+        return 1;
+    }
+
+    if (count == 1) {
+        void* obj = ext_006CA060(self, nullptr, 0);
+        lift_field<float>(self, 0x14) = ext_006C9E80(obj);
+    }
+
+    count = lift_field<int32_t>(self, 0x24);
+    if (index < count - 1) {
+        SlotParams_006CA7D0 params{};
+        ext_006CB860(self, nullptr, &params, index + 1);
+
+        int32_t chunk_idx = index / 25;
+        int32_t slot_in_chunk = index % 25;
+        int32_t last_chunk_idx = (count - 1) / 25;
+        uint8_t** chunks = lift_field<uint8_t**>(self, 0x20);
+
+        if (slot_in_chunk < 24) {
+            uint8_t* chunk = chunks[chunk_idx];
+            size_t offset = static_cast<size_t>(slot_in_chunk) * 0x28;
+            mem_0092528C(chunk + offset, chunk + offset + 0x28, 0x3c0 - offset);
+        }
+
+        for (int32_t k = chunk_idx; k < last_chunk_idx; ++k) {
+            uint8_t* prev_tail = chunks[k] + 0x3c0;
+            uint8_t* next_chunk = chunks[k + 1];
+
+            *reinterpret_cast<uint32_t*>(prev_tail + 0x00) = *reinterpret_cast<const uint32_t*>(next_chunk + 0x00);
+            *reinterpret_cast<uint32_t*>(prev_tail + 0x08) = *reinterpret_cast<const uint32_t*>(next_chunk + 0x08);
+            *reinterpret_cast<uint32_t*>(prev_tail + 0x0c) = *reinterpret_cast<const uint32_t*>(next_chunk + 0x0c);
+            *reinterpret_cast<uint32_t*>(prev_tail + 0x10) = *reinterpret_cast<const uint32_t*>(next_chunk + 0x10);
+            for (int32_t i = 0; i < 4; ++i) {
+                *reinterpret_cast<uint32_t*>(prev_tail + 0x14 + i * 4) =
+                    *reinterpret_cast<const uint32_t*>(next_chunk + 0x14 + i * 4);
+            }
+
+            mem_0092528C(next_chunk, next_chunk + 0x28, 0x3c0);
+        }
+
+        ext_006CBAC0(self, nullptr, index,
+                     params.arg1, params.arg2, params.arg3,
+                     params.arg4, params.arg5, params.arg6);
+    }
+
+    lift_field<int32_t>(self, 0x24) = lift_field<int32_t>(self, 0x24) - 1;
+    ext_006D03E0(self, nullptr, 0x10, index - 1);
+    return 0;
+}
+} // namespace lift_006CA7D0
