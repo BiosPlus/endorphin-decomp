@@ -9060,3 +9060,81 @@ void __thiscall fn_004A91B0(void* self) {
     }
 }
 } // namespace lift_004A91B0
+
+// [0x004A9550]
+namespace lift_004A9550 {
+// @name Unknown::updateAndProcessEntries_004A9550
+// @class Unknown
+// @summary Marks global flag, rebuilds subobjects, locks critical section, processes source entries, syncs state, and unlocks.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x25C uint32_t field_0x25c
+
+
+extern int32_t __cdecl ext_00594000(void);
+void __thiscall ext_004A5AF0(void* self);
+void __thiscall ext_0065C640(void* self);
+void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+void __cdecl ext_0046B190(void* self, uint32_t arg);
+void __thiscall ext_004A7A10(void* self, void* src);
+void __thiscall ext_004A5E20(void* self);
+void __thiscall ext_004A91B0(void* self);
+void __cdecl ext_006A5C5C(uint32_t ptr);
+void __thiscall ext_0065C650(void* self);
+extern uint32_t mem_00925134;
+
+void __thiscall fn_004A9550(void* self, void* arg0) {
+    uint8_t* p_this = static_cast<uint8_t*>(self);
+
+    uint8_t* global_obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    uint8_t* flag_obj = *reinterpret_cast<uint8_t**>(global_obj + 0x26C);
+    flag_obj[4] = 1;
+
+    ext_004A5AF0(self);
+
+    void* obj_258 = *reinterpret_cast<void**>(global_obj + 0x258);
+    typedef void* (__thiscall *GetLockFn)(void*);
+    void** vtable_258 = *reinterpret_cast<void***>(obj_258);
+    void* lock_obj = reinterpret_cast<GetLockFn>(vtable_258[0x1D8 / sizeof(void*)])(obj_258);
+    ext_0065C640(lock_obj);
+
+    uint32_t vec[4] = {0, 0, 0, 0};
+
+    void* sub_04 = p_this + 0x04;
+    typedef uint32_t (__thiscall *GetValFn)(void*);
+    void** vtable_04 = *reinterpret_cast<void***>(sub_04);
+    uint32_t val = reinterpret_cast<GetValFn>(vtable_04[0x0C / sizeof(void*)])(sub_04);
+
+    int32_t* begin = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vec[1]));
+    int32_t* end = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vec[2]));
+    if (begin > end) {
+        reinterpret_cast<void(__cdecl*)(void)>(static_cast<uintptr_t>(mem_00925134))();
+        begin = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vec[1]));
+        end = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vec[2]));
+    }
+    if (begin > end) {
+        reinterpret_cast<void(__cdecl*)(void)>(static_cast<uintptr_t>(mem_00925134))();
+    }
+
+    void* out_pair[2] = {nullptr, nullptr};
+    ext_00596660(vec, out_pair, vec, begin, vec, end);
+    ext_0046B190(vec, val);
+    ext_004A7A10(self, vec);
+    ext_004A7A10(self, arg0);
+    ext_004A5E20(self);
+    ext_004A91B0(self);
+
+    void* sub_25c = p_this + 0x25C;
+    typedef void (__thiscall *NotifyFn)(void*);
+    void** vtable_25c = *reinterpret_cast<void***>(sub_25c);
+    reinterpret_cast<NotifyFn>(vtable_25c[0x08 / sizeof(void*)])(sub_25c);
+
+    if (vec[1] != 0) {
+        ext_006A5C5C(vec[1]);
+    }
+    vec[1] = 0;
+    vec[2] = 0;
+    vec[3] = 0;
+
+    ext_0065C650(lock_obj);
+}
+} // namespace lift_004A9550
