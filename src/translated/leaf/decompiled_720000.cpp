@@ -11530,3 +11530,525 @@ uint8_t fn_0072DEF0(void* self, void* arg0, void* arg1, void* arg2) {
     return ok;
 }
 } // namespace lift_0072DEF0
+
+// [0x00720EA0]
+namespace lift_00720EA0 {
+// @name sub_00720EA0
+// @summary Samples, filters, and copies/merges node channel data over a time range.
+// @field Node +0x54 int32_t field_0x54
+// @field Node +0x58 int32_t field_0x58
+
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+int32_t __fastcall ext_006DEEC0(void* self);
+int32_t __fastcall ext_006CD320(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void __cdecl ext_006A5C5C(void* ptr);
+void __stdcall ext_006A6C99(void* ptr, uint32_t size, int32_t count, void* ctor, void* dtor);
+void __stdcall ext_006A6D5C(void* ptr, uint32_t size, int32_t count, void* dtor);
+void* __thiscall ext_006DE1C0(void* self, uint8_t arg1, uint8_t arg2, uint8_t arg3, int32_t arg4);
+void __fastcall ext_006DE140(void* self);
+int32_t __fastcall ext_006BC600(void* self);
+void __cdecl ext_007205F0(void* headNode, void* filterArray, int32_t splitKey, void* beforeArray, void* afterArray);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+void* __thiscall ext_006DBE10(void* self, void* arg);
+void* __thiscall ext_006DBDF0(void* self, void* arg);
+double* __thiscall ext_006DF100(void* self, double* out, uint32_t a2, uint32_t a3, uint32_t a4);
+void __fastcall ext_006DAE00(void* self, void* edx_unused, double scale);
+void __fastcall ext_006E3EA0(void* self, void* edx_unused, double* out);
+void __cdecl ext_00720D80(void* self, double* dst, void* arg2, void* arg3, void* arg4, int32_t index, void* arg6);
+void* __thiscall ext_006E3870(void* self, void* out, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+void __cdecl ext_00720780(void* self, double* buf, const void* list, uint32_t a4, uint32_t a5, uint32_t a6, void* a7, void* a8, void* a9, void* a10);
+int32_t __thiscall ext_006CAE80(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+void __thiscall ext_006E4D30(void* self, double* out, const double* in, int64_t target);
+const void* __thiscall ext_006E50C0(void* self, uint32_t a1, uint32_t a2, const void* a3, uint8_t a4);
+int64_t* __cdecl ext_0071F110(int64_t* out_pair, const int64_t* min_bound, void** streams, int32_t count, void* out_array);
+void __cdecl ext_0071F480(void* obj0, void* obj1, int64_t a2, int32_t a3, int32_t a4);
+void __cdecl ext_0071F900(void* a0, void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint8_t a6, uint32_t a7, uint32_t a8, uint32_t a9, uint32_t a10, uint32_t a11, uint32_t a12);
+uint32_t __thiscall ext_006DEED0(void* self, uint32_t newValue, uint8_t releaseOld);
+void* __cdecl ext_006CA0E0(void);
+uint32_t __fastcall ext_006CD330(void* self, void* edx_unused, uint32_t value);
+uint32_t __thiscall ext_006CE080(void* self, uint32_t arg1, uint32_t arg2, double arg3);
+void __thiscall ext_006CECF0(void* self, void* a0, int64_t a1, int64_t a2, uint8_t a3);
+void __thiscall ext_006DEC60(void* self, uint32_t value, uint8_t release_old);
+void __thiscall ext_006DE130(void* self, int32_t unused_stack_arg);
+void __fastcall ext_006CA2F0(void* self, void* edx_unused);
+void __thiscall ext_006DEF20(void* self, uint32_t arg);
+void __thiscall ext_006DECF0(void* self, int32_t value);
+void* __thiscall ext_006DECA0(void* self, int32_t key);
+void __thiscall ext_006E4240(void* self, void* arg0, int64_t a1, int64_t a2, uint8_t a3);
+void* __fastcall ext_006D89C0(void* self);
+void __thiscall ext_006CA2D0(void* self, const void* src);
+void __fastcall ext_006CD310(void* self, int edx_unused, int32_t value);
+void __thiscall ext_006D2160(void* self);
+
+static inline int32_t vcall_get_count(void* obj) {
+    using Fn = int32_t(__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<Fn>(vtbl[0x14 / 4])(obj);
+}
+
+static inline void* vcall_get_child(void* obj, int32_t idx) {
+    using Fn = void*(__thiscall*)(void*, int32_t);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<Fn>(vtbl[0x18 / 4])(obj, idx);
+}
+
+static inline void vcall_dtor(void* obj) {
+    using Fn = void(__thiscall*)(void*, int32_t);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<Fn>(vtbl[0])(obj, 1);
+}
+
+static inline uint32_t float_bits(double d) {
+    float f = static_cast<float>(d);
+    uint32_t bits = 0;
+    std::memcpy(&bits, &f, sizeof(bits));
+    return bits;
+}
+
+struct DynArrayLocal {
+    int32_t count;
+    int32_t capacity;
+    int32_t grow_by;
+    int32_t elem_size;
+    void* data;
+    uint32_t inline_buf[12];
+};
+
+extern void __cdecl fn_00720EA0(
+    void* node,
+    void* filterArray,
+    int32_t splitKey,
+    uint32_t flags,
+    int64_t startTime,
+    int64_t endTime,
+    int64_t stepTime,
+    void* outNode,
+    void* param8,
+    uint8_t flag38,
+    uint8_t* ctx)
+{
+    bool hasCtxFlag0 = (ctx != nullptr && ctx[0] != 0);
+    bool isParam8Null = (param8 == nullptr);
+
+    DynArrayLocal arr84{};
+    ext_006D2130(&arr84, 0x10, 4);
+    arr84.data = arr84.inline_buf;
+
+    int32_t count40 = vcall_get_count(node);
+    if (count40 == 0 && ext_006DEEC0(node) != 0) {
+        count40 = 1;
+    }
+
+    int32_t chainLen = 1;
+    for (void* cur = reinterpret_cast<void*>(ext_006CD320(node)); cur != nullptr;
+         cur = reinterpret_cast<void*>(ext_006CD320(cur))) {
+        chainLen++;
+    }
+
+    void** streamTable = nullptr;
+    if (hasCtxFlag0) {
+        streamTable = reinterpret_cast<void**>(ext_006A5C62(static_cast<uint32_t>(chainLen) * 4));
+        for (int32_t i = 0; i < chainLen; ++i) {
+            void* raw = ext_006A5C62(0x24);
+            void* slots = nullptr;
+            if (raw != nullptr) {
+                *reinterpret_cast<int32_t*>(raw) = 4;
+                slots = reinterpret_cast<uint8_t*>(raw) + 4;
+                ext_006A6C99(slots, 8, 4, reinterpret_cast<void*>(0x71F100), reinterpret_cast<void*>(0x6D80A0));
+            }
+            streamTable[i] = slots;
+        }
+
+        void* cur = node;
+        for (int32_t i = 0; i < chainLen; ++i) {
+            if (i > 0) {
+                cur = reinterpret_cast<void*>(ext_006CD320(cur));
+            }
+            if (cur != nullptr) {
+                int32_t c = vcall_get_count(cur);
+                if (c <= 4) {
+                    if (c == 0) {
+                        int32_t val = ext_006DEEC0(cur);
+                        if (val != 0) {
+                            *reinterpret_cast<int32_t*>(streamTable[i]) = val;
+                        }
+                    } else {
+                        for (int32_t j = 0; j < c; ++j) {
+                            void* child = vcall_get_child(cur, j);
+                            if (child != nullptr) {
+                                int32_t val = ext_006DEEC0(child);
+                                if (val != 0) {
+                                    reinterpret_cast<int32_t*>(streamTable[i])[j * 2] = val;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    void* clonedNode1 = nullptr;
+    if (hasCtxFlag0) {
+        clonedNode1 = ext_006DE1C0(node, 0, 0, 0, -1);
+        ext_006DE140(clonedNode1);
+    }
+
+    void* clonedNode2 = ext_006DE1C0(node, 0, 0, 0, -1);
+    ext_006DE140(clonedNode2);
+
+    void* subObj3C = flag38 ? reinterpret_cast<void*>(ext_006BC600(node)) : nullptr;
+
+    double valuesBuf[16]{};
+    valuesBuf[12] = 1.0;
+
+    DynArrayLocal arrC8{};
+    ext_006D2130(&arrC8, 0x10, 4);
+    arrC8.data = arrC8.inline_buf;
+
+    DynArrayLocal beforeArr{};
+    ext_006D2130(&beforeArr, 0x10, 4);
+    beforeArr.data = beforeArr.inline_buf;
+
+    DynArrayLocal afterArr{};
+    ext_006D2130(&afterArr, 0x10, 4);
+    afterArr.data = afterArr.inline_buf;
+
+    if (!isParam8Null) {
+        ext_007205F0(node, filterArray, splitKey, &beforeArr, &afterArr);
+    }
+
+    int32_t rootCount = vcall_get_count(node);
+    if (rootCount == 0) {
+        int32_t zero = 0;
+        ext_006D2170(&arrC8, arrC8.count, &zero);
+    } else {
+        for (int32_t i = 0; i < rootCount; ++i) {
+            ext_006D2170(&arrC8, arrC8.count, &i);
+        }
+    }
+
+    int64_t* ctxOffset10 = reinterpret_cast<int64_t*>(ctx + 0x10);
+    int64_t curTime = startTime;
+    int64_t tmpSub1 = startTime;
+    ext_006DBE10(&tmpSub1, ctxOffset10);
+    int64_t minBound = tmpSub1;
+
+    int64_t tmpSub2 = startTime;
+    ext_006DBE10(&tmpSub2, ctxOffset10);
+    int64_t nextBoundA = tmpSub2;
+
+    int64_t tmpAdd = startTime;
+    ext_006DBDF0(&tmpAdd, ctxOffset10);
+    int64_t nextBoundB = tmpAdd;
+
+    int64_t stepTarget = startTime;
+    int64_t streamPair = 0;
+
+    while (curTime <= endTime) {
+        int64_t sampleTime = stepTarget;
+        if (hasCtxFlag0) {
+            if (nextBoundA > minBound && nextBoundA < stepTarget) {
+                sampleTime = nextBoundA;
+            } else if (streamPair > minBound && streamPair < stepTarget) {
+                sampleTime = streamPair;
+            } else if (nextBoundB > minBound && nextBoundB < stepTarget) {
+                sampleTime = nextBoundB;
+            }
+        }
+
+        int64_t evalTime = sampleTime;
+        if (subObj3C != nullptr) {
+            double outD[2]{};
+            double scale = 0.0;
+            ext_006DF100(subObj3C, outD, static_cast<uint32_t>(sampleTime), static_cast<uint32_t>(sampleTime >> 32), 0);
+            std::memcpy(&scale, outD, sizeof(scale));
+            ext_006DAE00(&evalTime, nullptr, scale);
+        }
+
+        if (isParam8Null) {
+            ext_006E3EA0(node, nullptr, valuesBuf);
+            ext_00720D80(node, valuesBuf, reinterpret_cast<void*>(static_cast<uintptr_t>(evalTime)),
+                         reinterpret_cast<void*>(static_cast<uintptr_t>(evalTime >> 32)), filterArray, 0, nullptr);
+        } else {
+            uint32_t p8_58 = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(param8) + 0x58);
+            uint32_t tmpOut[2]{};
+            ext_006E3870(param8, tmpOut, static_cast<uint32_t>(evalTime), static_cast<uint32_t>(evalTime >> 32), p8_58, 0);
+            double combBuf[10]{};
+            ext_00720780(node, combBuf, tmpOut, static_cast<uint32_t>(evalTime), static_cast<uint32_t>(evalTime >> 32),
+                         reinterpret_cast<uintptr_t>(&beforeArr), &afterArr, reinterpret_cast<void*>(static_cast<uintptr_t>(splitKey)), nullptr, nullptr);
+            std::memcpy(valuesBuf + 1, combBuf, sizeof(double) * 8);
+        }
+
+        if (vcall_get_count(node) == 0) {
+            if (hasCtxFlag0 && sampleTime == streamPair) {
+                int32_t c = ext_006DEEC0(clonedNode2);
+                ext_006CAE80(reinterpret_cast<void*>(static_cast<uintptr_t>(c)),
+                             static_cast<uint32_t>(sampleTime), static_cast<uint32_t>(sampleTime >> 32),
+                             float_bits(valuesBuf[0]));
+            }
+            int32_t c = ext_006DEEC0(clonedNode2);
+            ext_006CAE80(reinterpret_cast<void*>(static_cast<uintptr_t>(c)),
+                         static_cast<uint32_t>(sampleTime), static_cast<uint32_t>(sampleTime >> 32),
+                         float_bits(valuesBuf[0]));
+        } else {
+            if (isParam8Null && *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(clonedNode2) + 0x54) == 2) {
+                double unwrapped[6]{};
+                ext_006E4D30(clonedNode2, unwrapped, valuesBuf, sampleTime);
+                std::memcpy(valuesBuf, unwrapped, sizeof(unwrapped));
+            }
+            if (hasCtxFlag0 && sampleTime == streamPair) {
+                for (int32_t i = 0; i < arrC8.count; ++i) {
+                    int32_t idx = reinterpret_cast<int32_t*>(arrC8.data)[i];
+                    if (idx < vcall_get_count(node)) {
+                        void* ch = vcall_get_child(clonedNode1, idx);
+                        int32_t c = ext_006DEEC0(ch);
+                        ext_006CAE80(reinterpret_cast<void*>(static_cast<uintptr_t>(c)),
+                                     static_cast<uint32_t>(sampleTime), static_cast<uint32_t>(sampleTime >> 32),
+                                     float_bits(valuesBuf[idx]));
+                    }
+                }
+            }
+            ext_006E50C0(clonedNode2, static_cast<uint32_t>(sampleTime), static_cast<uint32_t>(sampleTime >> 32), valuesBuf, 0);
+        }
+
+        if (hasCtxFlag0) {
+            if (sampleTime >= streamPair) {
+                int64_t found = 0;
+                ext_0071F110(&found, &sampleTime, streamTable, chainLen, &arrC8);
+                streamPair = found;
+                if (streamPair == 0x7FFFFFFF00000000LL - 1) {
+                    nextBoundA = 0x7FFFFFFFFFFFFFFFLL;
+                } else {
+                    int64_t t = streamPair;
+                    ext_006DBE10(&t, ctxOffset10);
+                    nextBoundA = t;
+                }
+            }
+            if (sampleTime >= nextBoundB) {
+                if (streamPair == 0x7FFFFFFFFFFFFFFFLL) {
+                    nextBoundB = 0x7FFFFFFFFFFFFFFFLL;
+                } else {
+                    int64_t t = streamPair;
+                    ext_006DBDF0(&t, ctxOffset10);
+                    nextBoundB = t;
+                }
+            }
+        }
+
+        if (sampleTime >= stepTarget) {
+            stepTarget += stepTime;
+        }
+        curTime = sampleTime;
+    }
+
+    if (hasCtxFlag0) {
+        if (ctx[1] != 0) {
+            ext_0071F480(clonedNode1, clonedNode2, *reinterpret_cast<int64_t*>(ctx + 8),
+                         static_cast<int32_t>(*ctxOffset10), static_cast<int32_t>(*ctxOffset10 >> 32));
+        }
+        if (ctx[0x18] != 0) {
+            ext_0071F900(clonedNode1, clonedNode2,
+                         *reinterpret_cast<uint32_t*>(ctx + 0x20),
+                         *reinterpret_cast<uint32_t*>(ctx + 0x24),
+                         *reinterpret_cast<uint32_t*>(ctx + 0x2C),
+                         ctx[0x28],
+                         0,
+                         static_cast<uint32_t>(*ctxOffset10),
+                         static_cast<uint32_t>(*ctxOffset10 >> 32),
+                         *reinterpret_cast<uint32_t*>(ctx + 8),
+                         *reinterpret_cast<uint32_t*>(ctx + 0xC),
+                         0, 0);
+        }
+    }
+
+    if (vcall_get_count(node) == 0) {
+        if (hasCtxFlag0 && ctx[0x31] == 0) {
+            uint32_t val = static_cast<uint32_t>(ext_006DEEC0(clonedNode1));
+            ext_006D2170(&arr84, arr84.count, &val);
+            ext_006DEED0(clonedNode1, 0, 0);
+        } else {
+            uint32_t val = static_cast<uint32_t>(ext_006DEEC0(clonedNode2));
+            ext_006D2170(&arr84, arr84.count, &val);
+            ext_006DEED0(clonedNode2, 0, 0);
+        }
+    } else {
+        int32_t cnt = vcall_get_count(node);
+        for (int32_t i = 0; i < cnt; ++i) {
+            if (hasCtxFlag0 && ctx[0x31] == 0) {
+                void* ch = vcall_get_child(clonedNode1, i);
+                uint32_t val = static_cast<uint32_t>(ext_006DEEC0(ch));
+                ext_006D2170(&arr84, arr84.count, &val);
+                ext_006DEED0(vcall_get_child(clonedNode1, i), 0, 0);
+            } else {
+                void* ch = vcall_get_child(clonedNode2, i);
+                uint32_t val = static_cast<uint32_t>(ext_006DEEC0(ch));
+                ext_006D2170(&arr84, arr84.count, &val);
+                ext_006DEED0(vcall_get_child(clonedNode2, i), 0, 0);
+            }
+        }
+    }
+
+    if (streamTable != nullptr) {
+        for (int32_t i = 0; i < chainLen; ++i) {
+            void* slots = streamTable[i];
+            if (slots != nullptr) {
+                int32_t cnt = *(reinterpret_cast<int32_t*>(slots) - 1);
+                ext_006A6D5C(slots, 8, cnt, reinterpret_cast<void*>(0x6D80A0));
+                ext_006A5C5C(reinterpret_cast<uint8_t*>(slots) - 4);
+            }
+        }
+        ext_006A5C5C(streamTable);
+    }
+
+    if ((flags & 4) != 0) {
+        void* tempObj = ext_006CA0E0();
+        double tmpVals[16]{};
+        ext_006E3EA0(node, nullptr, tmpVals);
+
+        if (filterArray != nullptr) {
+            int32_t fCount = *reinterpret_cast<int32_t*>(filterArray);
+            int32_t* fData = *reinterpret_cast<int32_t**>(reinterpret_cast<uint8_t*>(filterArray) + 0x10);
+            void* cur = node;
+            for (int32_t i = 0; i < fCount; ++i) {
+                while (*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) < fData[i]) {
+                    void* nxt = reinterpret_cast<void*>(ext_006CD320(cur));
+                    if (nxt == nullptr) break;
+                    cur = nxt;
+                }
+                if (*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) == fData[i]) {
+                    int32_t c = vcall_get_count(cur);
+                    for (int32_t j = 0; j < c; ++j) {
+                        ext_006CD330(tempObj, nullptr, float_bits(tmpVals[j]));
+                        ext_006CE080(tempObj, 0, 0, tmpVals[j]);
+                        void* ch = vcall_get_child(cur, j);
+                        void* c38 = reinterpret_cast<void*>(ext_006DEEC0(ch));
+                        ext_006CECF0(c38, tempObj, startTime, endTime, 1);
+                    }
+                }
+            }
+        } else {
+            for (void* cur = node; cur != nullptr; cur = reinterpret_cast<void*>(ext_006CD320(cur))) {
+                if ((flags & 0x18) != 0 &&
+                    *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) == splitKey) {
+                    continue;
+                }
+                int32_t c = vcall_get_count(cur);
+                for (int32_t j = 0; j < c; ++j) {
+                    ext_006CD330(tempObj, nullptr, float_bits(tmpVals[j]));
+                    ext_006CE080(tempObj, 0, 0, tmpVals[j]);
+                    void* ch = vcall_get_child(cur, j);
+                    void* c38 = reinterpret_cast<void*>(ext_006DEEC0(ch));
+                    ext_006CECF0(c38, tempObj, startTime, endTime, 1);
+                }
+            }
+        }
+        if (tempObj != nullptr) {
+            vcall_dtor(tempObj);
+        }
+    } else if ((flags & 2) != 0) {
+        int32_t fCount = *reinterpret_cast<int32_t*>(filterArray);
+        int32_t* fData = *reinterpret_cast<int32_t**>(reinterpret_cast<uint8_t*>(filterArray) + 0x10);
+        void* cur = node;
+        void* prev = node;
+        for (int32_t i = 0; i < fCount; ++i) {
+            while (*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) < fData[i]) {
+                void* nxt = reinterpret_cast<void*>(ext_006CD320(cur));
+                if (nxt == nullptr) break;
+                prev = cur;
+                cur = nxt;
+            }
+            if ((flags & 8) != 0 && *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) == splitKey) {
+                continue;
+            }
+            if (*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) == fData[i]) {
+                if (fData[i] != 0) {
+                    void* nextNode = reinterpret_cast<void*>(ext_006CD320(cur));
+                    void* toDel = reinterpret_cast<void*>(ext_006CD320(prev));
+                    ext_006DEC60(toDel, 0, 0);
+                    ext_006DE130(toDel, 0);
+                    ext_006DEC60(prev, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(nextNode)), 0);
+                } else {
+                    int32_t c = vcall_get_count(node);
+                    for (int32_t j = 0; j < c; ++j) {
+                        void* ch = vcall_get_child(node, j);
+                        void* c38 = reinterpret_cast<void*>(ext_006DEEC0(ch));
+                        ext_006CA2F0(c38, nullptr);
+                    }
+                }
+            }
+        }
+    }
+
+    if (outNode != nullptr) {
+        for (int32_t i = 0; i < count40; ++i) {
+            uint32_t val = arr84.inline_buf[i];
+            if (ext_006DEEC0(node) != 0) {
+                ext_006DEF20(outNode, val);
+            } else {
+                ext_006DEF20(vcall_get_child(outNode, i), val);
+            }
+        }
+    }
+
+    if ((flags & 8) != 0) {
+        void* cur = node;
+        while (*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) < splitKey) {
+            void* nxt = reinterpret_cast<void*>(ext_006CD320(cur));
+            if (nxt == nullptr) break;
+            cur = nxt;
+        }
+        if (*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) > splitKey) {
+            ext_006DECF0(node, splitKey);
+            cur = ext_006DECA0(node, splitKey);
+        }
+        if (*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) == splitKey) {
+            void* cloned = ext_006DE1C0(cur, 0, 0, 0, -1);
+            for (int32_t i = 0; i < count40; ++i) {
+                uint32_t val = arr84.inline_buf[i];
+                if (ext_006DEEC0(node) != 0) {
+                    ext_006DEED0(cloned, val, 0);
+                } else {
+                    ext_006DEED0(vcall_get_child(cloned, i), val, 0);
+                }
+            }
+            ext_006E4240(cur, cloned, startTime, endTime, 1);
+            ext_006DE130(cloned, 0);
+        }
+    } else if ((flags & 0x10) != 0) {
+        void* cur = node;
+        while (*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) < splitKey) {
+            void* nxt = reinterpret_cast<void*>(ext_006CD320(cur));
+            if (nxt == nullptr) break;
+            cur = nxt;
+        }
+        if (*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) > splitKey) {
+            ext_006DECF0(node, splitKey);
+            cur = ext_006DECA0(node, splitKey);
+        }
+        if (*reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(cur) + 0x58) == splitKey) {
+            for (int32_t i = 0; i < count40; ++i) {
+                void* target = (ext_006DEEC0(cur) != 0) ? cur : vcall_get_child(cur, i);
+                void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(arr84.inline_buf[i]));
+                void* t38 = reinterpret_cast<void*>(ext_006DEEC0(target));
+                ext_006CA2D0(item, ext_006D89C0(t38));
+                ext_006CD310(item, 0, ext_006CD320(t38));
+                ext_006DEF20(target, arr84.inline_buf[i]);
+            }
+        }
+    }
+
+    if (clonedNode1 != nullptr) {
+        ext_006DE130(clonedNode1, 0);
+    }
+    if (clonedNode2 != nullptr) {
+        ext_006DE130(clonedNode2, 0);
+    }
+
+    ext_006D2160(&afterArr);
+    ext_006D2160(&beforeArr);
+    ext_006D2160(&arrC8);
+    ext_006D2160(&arr84);
+}
+} // namespace lift_00720EA0
