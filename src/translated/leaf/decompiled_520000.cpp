@@ -7043,3 +7043,32 @@ extern void __thiscall fn_0052B1A0(void* self) {
     }
 }
 } // namespace lift_0052B1A0
+
+// [0x00520500] sub_00520500 (158 bytes)
+namespace lift_00520500 {
+extern void __thiscall ext_0051F8C0(void* self, void* arg);
+extern void ext_006A6DD2();
+
+// @name constructElementsWithRollback_0x168
+// @summary Calls ext_0051F8C0 on each 0x168-byte element; on exception destroys the already-processed elements and rethrows.
+// @field Element +0x00 void* field_0x00 (vtable pointer, used for destructor dispatch)
+void fn_00520500(void* self, uint32_t count, void* arg) {
+    uint8_t* const start = static_cast<uint8_t*>(self);
+    uint8_t* cur = start;
+
+    try {
+        for (uint32_t i = count; i != 0; --i, cur += 0x168) {
+            if (cur != nullptr) {
+                ext_0051F8C0(cur, arg);
+            }
+        }
+    } catch (...) {
+        // Destroy elements [start, cur): cur is the element whose construction failed.
+        for (uint8_t* p = start; p != cur; p += 0x168) {
+            void** vtbl = *reinterpret_cast<void***>(p);
+            reinterpret_cast<void(__thiscall*)(void*, int)>(vtbl[0])(p, 0);
+        }
+        ext_006A6DD2();
+    }
+}
+} // namespace lift_00520500
