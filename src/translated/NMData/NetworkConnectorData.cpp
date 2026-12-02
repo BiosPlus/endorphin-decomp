@@ -181,69 +181,62 @@ void fn_00524C10(void* self, void* obj) {
 
 // [0x005261F0]
 namespace lift_005261F0 {
+extern uint32_t mem_00B599BC;
+void* __thiscall ext_00526180(void* self, void* out, uint32_t target_str);
+void* __thiscall ext_0041CF50(void* self, void* other);
+void* __thiscall ext_00870350(void* self, void* out, uint32_t target_str);
+void* __thiscall ext_0065F450(void* self, void* out, uint32_t target_str);
+
 // @name NMData::NetworkConnectorData::vfunc_2
 // @class NMData::NetworkConnectorData
-// @summary Resolves a property/symbol value by checking field_0xa0, field_0x38, field_0x4c, or falling back to Character::vfunc_2.
+// @summary Resolves a named symbol via table lookup or named object resolution, falling back to Character::vfunc_2.
 // @field NMData::NetworkConnectorData +0x38 uint8_t[20] field_0x38
-// @field NMData::NetworkConnectorData +0x4C uint8_t[20] field_0x4c
+// @field NMData::NetworkConnectorData +0x4c uint8_t[20] field_0x4c
 // @field NMData::NetworkConnectorData +0x60 void* field_0x60
-// @field NMData::NetworkConnectorData +0xA0 uint8_t field_0xa0
+// @field NMData::NetworkConnectorData +0xa0 uint8_t field_0xa0
+void* __thiscall fn_005261F0(void* self, void* out, uint32_t target_str) {
+    struct LocalPair {
+        uint32_t f0;
+        void* f4;
+    };
 
-extern void* mem_00B599BC;
-
-extern void* __thiscall ext_00526180(void* self, void* out, void* arg1);
-extern void* __thiscall ext_0041CF50(void* self, void* other);
-extern void* __thiscall ext_00870350(void* self, void* out, void* arg1);
-extern void* __thiscall ext_0065F450(void* self, void* out, void* arg1);
-extern void __thiscall ext_0065F550(void* self);
-extern void __thiscall ext_008703F0(void* self, void* arg1);
-
-struct ValueHandle {
-    void* value;
-    void* obj;
-};
-
-static inline void release_handle_obj(void* obj, void* scratch) {
-    if (obj) {
-        using ReleaseFn = void(__thiscall*)(void*, void*);
-        void** vtable = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<ReleaseFn>(vtable[0x78 / sizeof(void*)])(obj, scratch);
-    }
-}
-
-void* __thiscall fn_005261F0(void* self, void* out, void* arg1) {
-    ValueHandle* out_handle = reinterpret_cast<ValueHandle*>(out);
-    out_handle->value = nullptr;
-    out_handle->obj = mem_00B599BC;
-
-    if (lift_field<uint8_t>(self, 0xA0) != 0) {
-        ValueHandle tmp{};
-        void* res = ext_00526180(reinterpret_cast<uint8_t*>(self) + 0x60, &tmp.obj, arg1);
-        ext_0041CF50(out_handle, res);
-        release_handle_obj(tmp.obj, &tmp.value);
-    } else {
-        ValueHandle tmp{};
-        ext_00870350(reinterpret_cast<uint8_t*>(self) + 0x38, &tmp.obj, arg1);
-        if (tmp.obj == nullptr || tmp.obj == mem_00B599BC) {
-            ValueHandle tmp2{};
-            void* res = ext_00870350(reinterpret_cast<uint8_t*>(self) + 0x4C, &tmp2.obj, arg1);
-            ext_0041CF50(&tmp, res);
-            release_handle_obj(tmp2.obj, &tmp2.value);
+    auto release_local = [](LocalPair& local_obj) {
+        if (local_obj.f4 != nullptr) {
+            using ReleaseFn = void(__thiscall*)(void*, void*);
+            void** vtable = *reinterpret_cast<void***>(local_obj.f4);
+            reinterpret_cast<ReleaseFn>(vtable[0x78 / sizeof(void*)])(local_obj.f4, &local_obj.f0);
         }
-        release_handle_obj(tmp.obj, &tmp.value);
+    };
+
+    lift_field<uint32_t>(out, 0x0) = 0;
+    lift_field<uint32_t>(out, 0x4) = mem_00B599BC;
+
+    if (lift_field<uint8_t>(self, 0xa0) != 0) {
+        LocalPair local_obj{};
+        void* res = ext_00526180(static_cast<char*>(self) + 0x60, &local_obj.f4, target_str);
+        ext_0041CF50(out, res);
+        release_local(local_obj);
+    } else {
+        LocalPair local_obj1{};
+        ext_00870350(static_cast<char*>(self) + 0x38, &local_obj1.f4, target_str);
+        if (local_obj1.f4 == nullptr ||
+            reinterpret_cast<uintptr_t>(local_obj1.f4) == mem_00B599BC) {
+            LocalPair local_obj2{};
+            void* res2 = ext_00870350(static_cast<char*>(self) + 0x4c, &local_obj2.f4, target_str);
+            ext_0041CF50(&local_obj1, res2);
+            release_local(local_obj2);
+        }
+        release_local(local_obj1);
     }
 
-    if (out_handle->obj == nullptr || out_handle->obj == mem_00B599BC) {
-        ValueHandle tmp3{};
-        void* res = ext_0065F450(self, &tmp3.obj, arg1);
-        ext_0041CF50(out_handle, res);
-        release_handle_obj(tmp3.obj, &tmp3.value);
+    uint32_t tag = lift_field<uint32_t>(out, 0x4);
+    if (tag == 0 || tag == mem_00B599BC) {
+        LocalPair local_obj3{};
+        void* res3 = ext_0065F450(self, &local_obj3.f4, target_str);
+        ext_0041CF50(out, res3);
+        release_local(local_obj3);
     }
 
-    return out_handle;
-    if (false) {
-        ext_0065F550(nullptr);
-        ext_008703F0(nullptr, nullptr);
-    }
+    return out;
 }
 } // namespace lift_005261F0

@@ -24,11 +24,12 @@ struct NMData_NetworkConnectorData_Fields {
     // +0x18  uint8_t*                 sub_end  (evidence: 0x00526E40) // CONFLICT: multiple definitions at +0x18
     // +0x20  uint8_t                  field_0x20  (evidence: 0x00526E40)
     // +0x30  uint8_t                  field_0x30  (evidence: 0x00526E40)
-    // +0x38  uint8_t[20]              field_0x38  (evidence: 0x005246E0, 0x00524C10)
+    // +0x38  uint8_t[20]              field_0x38  (evidence: 0x005246E0, 0x00524C10, 0x005261F0)
     // +0x40  uint8_t                  dirty_flag  (evidence: 0x00526E40) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint8_t                  flag  (evidence: 0x00526960) // CONFLICT: multiple definitions at +0x40
-    // +0x4C  uint8_t[20]              field_0x4c  (evidence: 0x005246E0, 0x00524C10)
-    // +0x60  void*                    field_0x60  (evidence: 0x005261E0, 0x005270D0)
+    // +0x4C  uint8_t[20]              field_0x4c  (evidence: 0x005246E0, 0x00524C10, 0x005261F0)
+    // +0x60  void*                    field_0x60  (evidence: 0x005261E0, 0x005261F0, 0x005270D0)
+    // +0xA0  uint8_t                  field_0xa0  (evidence: 0x005261F0)
     // +0xA4  std::string              field_0xa4  (evidence: 0x005246E0, 0x00524C10)
 };
 } // namespace lifted_layout
