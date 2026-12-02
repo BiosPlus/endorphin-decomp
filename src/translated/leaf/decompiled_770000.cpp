@@ -9337,3 +9337,217 @@ extern uint8_t __thiscall fn_00772250(void* self, void* arg1, void* arg2) {
     return 1;
 }
 } // namespace lift_00772250
+
+// [0x00770AF0]
+namespace lift_00770AF0 {
+// @name SampleEulerTracksToAxisAngle
+// @summary Samples 3 Euler angle tracks (in degrees) over N frames, converts each to a rotation matrix, extracts axis-angle, and writes frame/axis-angle records.
+
+void* __thiscall ext_00714570(void* ecx);
+void __thiscall ext_006D2370(void* ecx);
+void __thiscall ext_006C9F60(void* ecx);
+void __thiscall ext_006DAB00(void* ecx, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7);
+double __thiscall ext_006CD350(void* ecx, uint32_t lo, uint32_t hi, int32_t flag);
+uint32_t __thiscall ext_006D23F0(void* ecx, uint32_t index);
+void __cdecl ext_006C3FB0(double* out, const double* a, const double* b);
+void __thiscall ext_00717720(void* ecx, const double* arg);
+void __cdecl ext_006A7256(void);
+void __cdecl ext_006D80A0(void);
+
+// RDATA constants
+static constexpr double kDegToRad = 0.017453292519943295; // mem_00993808
+static constexpr double kOne = 1.0;                         // mem_0092A270
+static constexpr double kQuarter = 0.25;                    // mem_00993CA0
+static constexpr double kNegHalf = -0.5;                    // mem_009324A8
+static constexpr double kHalf = 0.5;                        // mem_00993828
+static constexpr double kZero = 0.0;                        // mem_0092A278
+static constexpr double kNegTwo = -2.0;                     // mem_009548F0
+static constexpr double kEps = 1e-05;                       // mem_0098F3E0
+static constexpr double kMinDiag = 1e-12;                   // mem_00993C88
+
+uint8_t __stdcall fn_00770AF0(
+    uint8_t* outSamples,
+    uint8_t* outAxisAngles,
+    void* trackX,
+    void* trackY,
+    void* trackZ,
+    uint32_t frameCount)
+{
+    uint8_t matD[0x80];
+    uint8_t matA[0x80];
+    uint8_t matC[0x90];
+    uint8_t matB[0x90];
+    uint8_t eulerVec[0x18];
+    uint8_t tmpA[0x28];
+    uint8_t tmpB[0x28];
+    uint8_t tmpC[0x28];
+
+    uint32_t timeVal[2] = {0, 0};
+
+    ext_00714570(matD);
+    ext_00714570(matA);
+    ext_00714570(matC);
+    ext_00714570(matB);
+    ext_006D2370(eulerVec);
+
+    *reinterpret_cast<uint32_t*>(tmpA + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(tmpA + 0x0C) = 0;
+    ext_006C9F60(tmpA);
+
+    *reinterpret_cast<uint32_t*>(tmpB + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(tmpB + 0x0C) = 0;
+    ext_006C9F60(tmpB);
+
+    *reinterpret_cast<uint32_t*>(tmpC + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(tmpC + 0x0C) = 0;
+    ext_006C9F60(tmpC);
+
+    if (frameCount > 0) {
+        uint8_t* aaPtr = outAxisAngles + 0x0C;
+        uint8_t* samplePtr = outSamples + 0x08;
+
+        for (uint32_t i = 0; i < frameCount; ++i) {
+            ext_006DAB00(timeVal, 0, 0, 0, static_cast<int32_t>(i), 0, 0, 6);
+
+            double vx = ext_006CD350(trackX, timeVal[0], timeVal[1], 0);
+            *reinterpret_cast<double*>(ext_006D23F0(eulerVec, 0)) = vx;
+
+            double vy = ext_006CD350(trackY, timeVal[0], timeVal[1], 0);
+            *reinterpret_cast<double*>(ext_006D23F0(eulerVec, 1)) = vy;
+
+            double vz = ext_006CD350(trackZ, timeVal[0], timeVal[1], 0);
+            *reinterpret_cast<double*>(ext_006D23F0(eulerVec, 2)) = vz;
+
+            *reinterpret_cast<uint32_t*>(samplePtr - 0x08) = i;
+            *reinterpret_cast<uint16_t*>(samplePtr - 0x04) = 7;
+            *reinterpret_cast<uint32_t*>(samplePtr + 0x00) = 0;
+            *reinterpret_cast<uint32_t*>(samplePtr + 0x04) = 0;
+            *reinterpret_cast<uint32_t*>(samplePtr + 0x08) = 0;
+            *reinterpret_cast<uint32_t*>(samplePtr + 0x0C) = 0;
+            *reinterpret_cast<uint32_t*>(samplePtr + 0x10) = 0;
+
+            double rx = *reinterpret_cast<double*>(eulerVec + 0x00) * kDegToRad;
+            double ry = *reinterpret_cast<double*>(eulerVec + 0x08) * kDegToRad;
+            double rz = *reinterpret_cast<double*>(eulerVec + 0x10) * kDegToRad;
+
+            double sx = std::sin(rx), cx = std::cos(rx);
+            double sy = std::sin(ry), cy = std::cos(ry);
+            double sz = std::sin(rz), cz = std::cos(rz);
+
+            double* mA = reinterpret_cast<double*>(matA);
+            double sy_cx = sy * cx;
+            double sy_sx = sy * sx;
+
+            mA[0] = cz * cy;
+            mA[1] = sz * cy;
+            mA[2] = -sy;
+            mA[4] = sy_sx * cz - sz * cx;
+            mA[5] = sy_sx * sz + cz * cx;
+            mA[6] = cy * sx;
+            mA[8] = sy_cx * cz + sz * sx;
+            mA[9] = sy_cx * sz - cz * sx;
+            mA[10] = cy * cx;
+
+            double* mD = reinterpret_cast<double*>(matD);
+            double invLen0 = kOne / (mD[0] * mD[0] + mD[1] * mD[1] + mD[2] * mD[2]);
+            double invLen1 = kOne / (mD[4] * mD[4] + mD[5] * mD[5] + mD[6] * mD[6]);
+            double invLen2 = kOne / (mD[8] * mD[8] + mD[9] * mD[9] + mD[10] * mD[10]);
+
+            double* mB = reinterpret_cast<double*>(matB);
+            mB[0] = mD[0] * invLen0;
+            mB[4] = mD[1] * invLen0;
+            mB[8] = mD[2] * invLen0;
+
+            mB[1] = mD[4] * invLen1;
+            mB[5] = mD[5] * invLen1;
+            mB[9] = mD[6] * invLen1;
+
+            mB[2] = mD[8] * invLen2;
+            mB[6] = mD[9] * invLen2;
+            mB[10] = mD[10] * invLen2;
+
+            double negTx = -mD[12];
+            double negTy = -mD[13];
+            double negTz = -mD[14];
+
+            mB[12] = mB[0] * negTx + mB[4] * negTy + mB[8] * negTz;
+            mB[13] = mB[1] * negTx + mB[5] * negTy + mB[9] * negTz;
+            mB[14] = mB[2] * negTx + mB[6] * negTy + mB[10] * negTz;
+
+            double* mC = reinterpret_cast<double*>(matC);
+            ext_006C3FB0(mC, mA, mB);
+
+            double qw = 0.0, qx = 0.0, qy = 0.0, qz = 0.0;
+            double diag = (mC[0] + mC[5] + mC[10] + kOne) * kQuarter;
+            if (diag > kMinDiag) {
+                qw = std::sqrt(diag);
+                double s = kQuarter / qw;
+                qx = (mC[6] - mC[9]) * s;
+                qy = (mC[8] - mC[2]) * s;
+                qz = (mC[1] - mC[4]) * s;
+            } else {
+                qw = 0.0;
+                double qx2 = (mC[5] + mC[10]) * kNegHalf;
+                if (qx2 > kMinDiag) {
+                    qx = std::sqrt(qx2);
+                    double s = kHalf / qx;
+                    qy = mC[1] * s;
+                    qz = mC[2] * s;
+                } else {
+                    qx = 0.0;
+                    double qy2 = (kOne - mC[10]) * kHalf;
+                    if (qy2 > kMinDiag) {
+                        qy = std::sqrt(qy2);
+                        double s = kHalf / qy;
+                        qz = mC[6] * s;
+                    } else {
+                        qy = 0.0;
+                        qz = 1.0;
+                    }
+                }
+            }
+
+            ext_00717720(matD, mA);
+
+            double len = std::sqrt(qx * qx + qy * qy + qz * qz);
+            double ax = 0.0, ay = 0.0, az = 0.0;
+            if (len == kZero) {
+                ax = kZero;
+                ay = 0.0;
+                az = 0.0;
+            } else {
+                double invLen = kOne / len;
+                ax = qx * invLen;
+                ay = qy * invLen;
+                az = qz * invLen;
+            }
+
+            *reinterpret_cast<float*>(aaPtr - 0x08) = static_cast<float>(ax);
+            *reinterpret_cast<float*>(aaPtr - 0x04) = static_cast<float>(-az);
+            *reinterpret_cast<float*>(aaPtr + 0x00) = static_cast<float>(ay);
+
+            float angle = static_cast<float>(std::acos(qw) * kNegTwo);
+            *reinterpret_cast<float*>(aaPtr - 0x0C) = angle;
+
+            if (std::fabs(*reinterpret_cast<float*>(aaPtr - 0x08)) < kEps &&
+                std::fabs(*reinterpret_cast<float*>(aaPtr - 0x04)) < kEps &&
+                std::fabs(*reinterpret_cast<float*>(aaPtr + 0x00)) < kEps &&
+                std::fabs(angle) < kEps) {
+                *reinterpret_cast<float*>(aaPtr - 0x08) = -1.0f;
+                *reinterpret_cast<float*>(aaPtr - 0x0C) = 0.0f;
+            }
+
+            samplePtr += 0x1C;
+            aaPtr += 0x10;
+        }
+    }
+
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D80A0();
+
+    return 1;
+}
+} // namespace lift_00770AF0
