@@ -11205,3 +11205,91 @@ bool __thiscall fn_006D02D0(void* self, int32_t index) {
     return true;
 }
 } // namespace lift_006D02D0
+
+// [0x006DDDB0]
+namespace lift_006DDDB0 {
+// @name Unknown::copyCtor_006DDDB0
+// @class Unknown
+// @summary Copy-constructs an object from another instance, initializing sub-objects, refcounted slot, mode, and copying fields.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0C int32_t field_0x0C
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 int32_t field_0x18
+// @field Unknown +0x1C int32_t field_0x1C
+// @field Unknown +0x20 uint8_t subObj_0x20
+// @field Unknown +0x30 uint8_t subObj_0x30
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x38 int32_t field_0x38
+// @field Unknown +0x3C int32_t field_0x3C
+// @field Unknown +0x40 int32_t field_0x40
+// @field Unknown +0x44 void* field_0x44
+// @field Unknown +0x48 void* field_0x48
+// @field Unknown +0x4C int32_t field_0x4C
+// @field Unknown +0x50 int32_t field_0x50
+// @field Unknown +0x54 int32_t mode
+// @field Unknown +0x58 int32_t field_0x58
+// @field Unknown +0x5C int32_t field_0x5C
+// @field Unknown +0x60 int32_t field_0x60
+// @field Unknown +0x64 int32_t field_0x64
+// @field Unknown +0x68 int32_t field_0x68
+// @field Unknown +0x70 int32_t field_0x70
+// @field Unknown +0x90 int32_t field_0x90
+// @field Unknown +0x94 int32_t field_0x94
+// @field Unknown +0x98 int32_t field_0x98
+// @field Unknown +0x9C int32_t field_0x9C
+
+
+void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void ext_006DE3F0(void* self, void* newObj);
+void ext_006DEBA0(void* self, int32_t mode, int32_t arg2);
+
+void* fn_006DDDB0(void* self, const void* other) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    const uint8_t* src = static_cast<const uint8_t*>(other);
+
+    uint8_t* sub = base + 0x20;
+    ext_006D2130(sub, 0x10, 4);
+    *reinterpret_cast<void**>(sub + 0x14) = sub + 0x10;
+
+    *reinterpret_cast<int32_t*>(base + 0x90) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x94) = 0;
+    *reinterpret_cast<void**>(base + 0x00) = reinterpret_cast<void*>(0x00993C30);
+    *reinterpret_cast<int32_t*>(base + 0x1C) = 0;
+    *reinterpret_cast<void**>(base + 0x14) = nullptr;
+
+    ext_006DE3F0(self, *reinterpret_cast<void* const*>(src + 0x14));
+
+    *reinterpret_cast<int32_t*>(base + 0x50) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x98) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x0C) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x08) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x38) = 0;
+    *reinterpret_cast<const void**>(base + 0x48) = other;
+    *reinterpret_cast<int32_t*>(base + 0x40) = 0;
+    *reinterpret_cast<void**>(base + 0x44) = self;
+    *reinterpret_cast<int32_t*>(base + 0x4C) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x3C) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x18) = 0x60;
+    *reinterpret_cast<int32_t*>(base + 0x5C) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x9C) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x54) = 0;
+
+    ext_006DEBA0(self, *reinterpret_cast<const int32_t*>(src + 0x54), 0);
+
+    *reinterpret_cast<int32_t*>(base + 0x58) = 0;
+    *reinterpret_cast<int32_t*>(base + 0x60) = *reinterpret_cast<const int32_t*>(src + 0x60);
+    *reinterpret_cast<uint8_t*>(base + 0x10) = *reinterpret_cast<const uint8_t*>(src + 0x10);
+    *reinterpret_cast<int32_t*>(base + 0x90) = *reinterpret_cast<const int32_t*>(src + 0x90);
+    *reinterpret_cast<int32_t*>(base + 0x94) = *reinterpret_cast<const int32_t*>(src + 0x94);
+    *reinterpret_cast<int32_t*>(base + 0x64) = *reinterpret_cast<const int32_t*>(src + 0x64);
+    *reinterpret_cast<int32_t*>(base + 0x68) = *reinterpret_cast<const int32_t*>(src + 0x68);
+
+    for (size_t off = 0x70; off < 0x90; off += 4) {
+        *reinterpret_cast<uint32_t*>(base + off) = *reinterpret_cast<const uint32_t*>(src + off);
+    }
+
+    return self;
+}
+} // namespace lift_006DDDB0
