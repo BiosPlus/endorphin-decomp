@@ -6023,3 +6023,106 @@ uint8_t __thiscall fn_00778380(void* self, void* owner) {
     return 1;
 }
 } // namespace lift_00778380
+
+// [0x0077D0D0]
+namespace lift_0077D0D0 {
+extern void ext_0077FB40();
+void* fn_0077FB40(void* self);
+
+extern void ext_007275F0();
+void __thiscall fn_007275F0(void* self, const void* str);
+
+extern void ext_00727C80();
+void __thiscall fn_00727C80(void* self, int32_t val);
+
+extern void ext_007283B0();
+void __thiscall fn_007283B0(void* self);
+
+extern void ext_006BAA50();
+void* __thiscall fn_006BAA50(void* self, void* out);
+
+extern void ext_006E7460();
+int32_t __fastcall fn_006E7460(void* self);
+
+extern void ext_007279A0();
+void __thiscall fn_007279A0(void* self, int32_t str);
+
+extern void ext_006B9D70();
+void __thiscall fn_006B9D70(void* self);
+
+extern void ext_0070C000();
+uint8_t __fastcall fn_0070C000(void* self);
+
+extern void ext_006D2130();
+void __thiscall fn_006D2130(void* self, int32_t arg1, int32_t arg2);
+
+extern void ext_0079C4F0();
+void __thiscall fn_0079C4F0(void* self, void* list);
+
+extern void ext_006D2160();
+void __thiscall fn_006D2160(void* self);
+
+extern void ext_006D80A0();
+void __cdecl fn_006D80A0(void);
+
+// @name Unknown::serializeObject_0077D0D0
+// @class Unknown
+// @summary Serializes an object's header (0x65), uppercase name (+0xF4), byte flag (+0x198), and property list (via vslot 4) to the writer at +0xAC.
+// @field Unknown +0xAC void* writer
+uint8_t __thiscall fn_0077D0D0(void* self, void* arg1) {
+    (void)&ext_0077FB40;
+    (void)&ext_007275F0;
+    (void)&ext_00727C80;
+    (void)&ext_007283B0;
+    (void)&ext_006BAA50;
+    (void)&ext_006E7460;
+    (void)&ext_007279A0;
+    (void)&ext_006B9D70;
+    (void)&ext_0070C000;
+    (void)&ext_006D2130;
+    (void)&ext_0079C4F0;
+    (void)&ext_006D2160;
+    (void)&ext_006D80A0;
+
+    alignas(8) uint8_t local_28[0x20];
+    fn_0077FB40(local_28);
+
+    void* writer = lift_field<void*>(self, 0xAC);
+    void* stream = static_cast<uint8_t*>(writer) + 0x4;
+    fn_007275F0(stream, reinterpret_cast<const void*>(0x00AACD0Cu));
+    fn_00727C80(stream, 0x65);
+    fn_007283B0(stream);
+
+    alignas(4) uint8_t local_48[0x20];
+    void* upper = fn_006BAA50(static_cast<uint8_t*>(arg1) + 0xF4, local_48);
+    int32_t name_str = fn_006E7460(upper);
+
+    writer = lift_field<void*>(self, 0xAC);
+    stream = static_cast<uint8_t*>(writer) + 0x4;
+    fn_007275F0(stream, reinterpret_cast<const void*>(0x00AAE4D0u));
+    fn_007279A0(stream, name_str);
+    fn_007283B0(stream);
+    fn_006B9D70(local_48);
+
+    uint8_t flag = fn_0070C000(arg1);
+    writer = lift_field<void*>(self, 0xAC);
+    stream = static_cast<uint8_t*>(writer) + 0x4;
+    fn_007275F0(stream, reinterpret_cast<const void*>(0x00AAD91Cu));
+    fn_00727C80(stream, static_cast<int32_t>(flag));
+    fn_007283B0(stream);
+
+    alignas(4) uint8_t local_10[0x18];
+    fn_006D2130(local_10, 0x10, 0x4);
+    lift_field<void*>(local_10, 0x14) = local_10 + 0x10;
+
+    void** vtbl = *reinterpret_cast<void***>(arg1);
+    using VSlot4 = void(__thiscall*)(void*, void*);
+    reinterpret_cast<VSlot4>(vtbl[4])(arg1, local_10);
+
+    fn_0079C4F0(lift_field<void*>(self, 0xAC), local_10);
+    fn_006D2160(local_10);
+    fn_006D80A0();
+
+    return 1;
+}
+} // namespace lift_0077D0D0

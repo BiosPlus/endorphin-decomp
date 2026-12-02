@@ -3593,7 +3593,7 @@ struct Unknown_Fields {
     // +0xAC  std::uint32_t            subobj_0xAC_vfptr  (evidence: 0x0044D190) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobject  (evidence: 0x0072DBB0, 0x0073AA20, 0x0075B350, 0x0075B430, 0x0075E200, 0x0075F4A0, 0x00760070, 0x00778060, 0x00779200) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32                   subobjectPtr  (evidence: 0x007415F0) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  void*                    writer  (evidence: 0x00778800, 0x00778930) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    writer  (evidence: 0x00778800, 0x00778930, 0x0077D0D0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    writerBase  (evidence: 0x0075C4F0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint8_t*                 writerContainer  (evidence: 0x007785B0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    writerContainer  (evidence: 0x007796A0, 0x00779860, 0x00779A90, 0x0077A1F0) // CONFLICT: multiple definitions at +0xAC
