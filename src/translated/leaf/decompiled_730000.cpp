@@ -6178,3 +6178,28 @@ extern void __stdcall sub_00738C30(uintptr_t arg1, uintptr_t arg2) {
     }
 }
 } // namespace lift_00738C30
+
+// [0x00738B10]
+namespace lift_00738B10 {
+// @name sub_00738B10
+// @summary Repeatedly calls ext_006E5EE0 with field_0xAC+4 and ext_006C9360(ext_006DC460(arg0)) until it returns 0, then returns 1.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void* __fastcall ext_006DC460(void* self);
+extern int32_t __fastcall ext_006C9360(void* self);
+extern int32_t __cdecl ext_006E5EE0(void* a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4);
+
+extern uint8_t __thiscall fn_00738B10(void* self, void* arg0) {
+    while (true) {
+        uint8_t* ptr = lift_field<uint8_t*>(self, 0xAC);
+        void* esi = ptr ? (ptr + 4) : nullptr;
+        void* obj = ext_006DC460(arg0);
+        int32_t val = ext_006C9360(obj);
+        if (ext_006E5EE0(esi, val, 1, 1, 0) == 0) {
+            break;
+        }
+    }
+    return 1;
+}
+} // namespace lift_00738B10
