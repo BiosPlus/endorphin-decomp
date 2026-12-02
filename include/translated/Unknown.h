@@ -245,6 +245,7 @@ struct Unknown_Fields {
     // +0x0   void*                    target  (evidence: 0x00462C30, 0x00466910, 0x004685F0, 0x00568620) // CONFLICT: multiple definitions at +0x0
     // +0x0   <unknown> (not accessed directly; the frame-local at [ebp-0x18] is passed as the release target)  (evidence: 0x00559A30) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to a sub-object; dereferenced to reach the target)  (evidence: 0x006BB780) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    targetObj  (evidence: 0x00580100) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (embedded object; address only, passed as this)  (evidence: 0x0072B0A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* obj (node's object pointer; vtable dispatched as this)  (evidence: 0x006FACA0) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  total  (evidence: 0x007F0DA0) // CONFLICT: multiple definitions at +0x0
@@ -394,6 +395,7 @@ struct Unknown_Fields {
     // +0x4   int32_t len (chunk word  count)  (evidence: 0x007842E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (inner container begin pointer; read to test emptiness and compute count)  (evidence: 0x0067B280) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    currentNode  (evidence: 0x0048A8F0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              currentToken  (evidence: 0x00580100) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    cursor  (evidence: 0x005943D0, 0x00667030, 0x00673C20) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (pointer to subobject, dereferenced)  (evidence: 0x00661A40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  dirty  (evidence: 0x00479550) // CONFLICT: multiple definitions at +0x4
