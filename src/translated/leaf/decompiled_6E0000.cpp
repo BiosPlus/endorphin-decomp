@@ -7617,3 +7617,86 @@ extern void __thiscall fn_006E4D30(void* self, double* out, const double* in, in
     }
 }
 } // namespace lift_006E4D30
+
+// [0x006E3FA0]
+namespace lift_006E3FA0 {
+// @name Unknown::copyFrom_006E3FA0
+// @class Unknown
+// @summary Copies fields, optional +0x38 sub-object (moving or cloning/copying), mode at +0x54, and recursively copies child objects via vtable+0x14/+0x18.
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x70 uint32_t[8] field_0x70
+// @field Unknown +0x90 uint32_t field_0x90
+// @field Unknown +0x94 uint32_t field_0x94
+
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern uint32_t __fastcall ext_006DEED0(void* self, void* /*edx*/, uint32_t newValue, uint8_t releaseOld);
+extern void* __fastcall ext_006CE800(void* self, void* /*edx*/, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern void __fastcall ext_006CE720(void* self, void* /*edx*/, void* src, uint32_t flag);
+extern void __fastcall ext_006DEBA0(void* self, void* /*edx*/, uint32_t mode, uint32_t arg2);
+extern void __fastcall ext_006E40C0(void* self, void* /*edx*/, void* src, uint32_t move);
+
+namespace {
+
+inline int32_t vcall_14(void* obj) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using Fn = int32_t(__thiscall*)(void*);
+    return reinterpret_cast<Fn>(vtable[0x14 / sizeof(void*)])(obj);
+}
+
+inline void* vcall_18(void* obj, int32_t index) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using Fn = void*(__thiscall*)(void*, int32_t);
+    return reinterpret_cast<Fn>(vtable[0x18 / sizeof(void*)])(obj, index);
+}
+
+} // namespace
+
+extern void __fastcall fn_006E3FA0(void* self, void* /*edx*/, void* src, uint32_t move) {
+    lift_field<uint32_t>(self, 0x90) = lift_field<uint32_t>(src, 0x90);
+    lift_field<uint32_t>(self, 0x94) = lift_field<uint32_t>(src, 0x94);
+    lift_field<uint32_t>(self, 0x64) = lift_field<uint32_t>(src, 0x64);
+    lift_field<uint32_t>(self, 0x68) = lift_field<uint32_t>(src, 0x68);
+
+    for (uint32_t i = 0; i < 4; ++i) {
+        uint32_t off = 0x70 + i * 8;
+        lift_field<uint32_t>(self, off) = lift_field<uint32_t>(src, off);
+        lift_field<uint32_t>(self, off + 4) = lift_field<uint32_t>(src, off + 4);
+    }
+
+    if (ext_006DEEC0(src) != 0) {
+        if (static_cast<uint8_t>(move) != 0) {
+            uint32_t val = static_cast<uint32_t>(ext_006DEEC0(src));
+            ext_006DEED0(self, nullptr, val, 1);
+            ext_006DEED0(src, nullptr, 0, 0);
+        } else {
+            void* dstSub = lift_field<void*>(self, 0x38);
+            if (dstSub == nullptr) {
+                void* srcSub = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006DEEC0(src))));
+                void* cloned = ext_006CE800(srcSub, nullptr, 1, 0x80000000u, 0xFFFFFFFFu, 0x7FFFFFFFu);
+                ext_006DEED0(self, nullptr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cloned)), 0);
+            } else {
+                void* srcSub = lift_field<void*>(src, 0x38);
+                ext_006CE720(dstSub, nullptr, srcSub, 1);
+            }
+        }
+    }
+
+    uint32_t mode = lift_field<uint32_t>(src, 0x54);
+    ext_006DEBA0(self, nullptr, mode, 0);
+
+    int32_t count = vcall_14(self);
+    for (int32_t i = 0; i < count; ++i) {
+        void* childSelf = vcall_18(self, i);
+        if (childSelf != nullptr) {
+            void* childSrc = vcall_18(src, i);
+            if (childSrc != nullptr) {
+                ext_006E40C0(childSelf, nullptr, childSrc, move);
+            }
+        }
+        count = vcall_14(self);
+    }
+}
+} // namespace lift_006E3FA0
