@@ -10754,3 +10754,173 @@ void* __thiscall sub_007290D0(void* self, void* arg) {
     return rebuilt;
 }
 } // namespace lift_007290D0
+
+// [0x00729280]
+namespace lift_00729280 {
+extern int32_t __thiscall ext_0072A720(void* self, void* arg);
+extern void* __cdecl ext_00792810(uint32_t arg1, uint32_t arg2);
+extern int32_t __thiscall ext_006DEEC0(void* self);
+extern int32_t __thiscall ext_00718010(void* self);
+extern int32_t __thiscall ext_00718020(void* self);
+extern int32_t __thiscall ext_006D7A90(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __thiscall ext_006D7970(void* self, uint32_t n);
+extern void __thiscall ext_006D7990(void* self, uint32_t arg);
+extern int32_t __thiscall ext_006D7AA0(void* self);
+extern void __thiscall ext_007299C0(void* self, void* arg);
+extern void __thiscall ext_00729A00(void* self, void* arg);
+extern void* __thiscall ext_0078D260(void* self, int32_t count1, int32_t count2);
+extern void __thiscall ext_0072A750(void* self, void* arg1, void* arg2, void* arg3, int32_t arg4, int32_t arg5);
+extern void __thiscall ext_0072A850(void* self, void* arg1, void* arg2, void* arg3);
+extern void __thiscall ext_00729A60(void* self, void* arg1, void* arg2, int32_t arg3, int32_t arg4, int32_t arg5);
+extern void __thiscall ext_006DE130(void* self, int32_t unused_stack_arg);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_0078D2D0(void* self);
+
+extern const uint8_t mem_008BD998[];
+
+struct alignas(8) TwoPointerBuffers00729280 {
+    uint8_t bytes[0x30];
+};
+
+using VSlot04Fn = void (__thiscall*)(void* self, void* arg);
+using VSlot08Fn = void (__thiscall*)(void* self, int32_t arg);
+using VSlot0CFn = void (__thiscall*)(void* self, int32_t arg);
+using VSlot10Fn = void (__thiscall*)(void* self, uint32_t arg);
+using VSlot14Fn = void (__thiscall*)(void* self, uint32_t arg);
+using VSlot28Fn = void (__thiscall*)(void* self, int32_t arg);
+using VSlot2CFn = int32_t (__thiscall*)(void* self);
+using VSlot30Fn = int32_t (__thiscall*)(void* self);
+using VSlot34Fn = void (__thiscall*)(void* self, int32_t arg);
+using VSlot40Fn = void (__thiscall*)(void* self, int32_t arg1, uint32_t arg2, uint32_t arg3);
+using VSlot44Fn = void (__thiscall*)(void* self, int32_t index, uintptr_t value);
+
+static inline void** vtable_of(void* obj) {
+    return *reinterpret_cast<void***>(obj);
+}
+
+// @name Unknown::buildMeshFromSurface_00729280
+// @class Unknown
+// @summary Allocates and configures a surface/grid builder from arg's parameters, populates vertex/UV/link buffers, builds the grid mesh, and releases temporary buffers.
+// @field Unknown +0x1A8 uint32_t field_0x1A8
+// @field Unknown +0x1AC uint32_t field_0x1AC
+// @field Unknown +0x1B0 uint32_t field_0x1B0
+// @field Unknown +0x1B4 uint32_t field_0x1B4
+// @field Unknown +0x1B8 uint32_t field_0x1B8
+// @field Unknown +0x1BC uint32_t field_0x1BC
+// @field Unknown +0x1C0 int32_t field_0x1C0
+// @field Unknown +0x1C4 int32_t field_0x1C4
+int32_t __thiscall fn_00729280(void* self, void* arg) {
+    int32_t result = ext_0072A720(self, arg);
+    void* result_obj = reinterpret_cast<void*>(static_cast<intptr_t>(result));
+
+    void* builder = ext_00792810(
+        lift_field<uint32_t>(arg, 0x1A8),
+        lift_field<uint32_t>(arg, 0x1AC)
+    );
+
+    reinterpret_cast<VSlot08Fn>(vtable_of(builder)[0x08 / sizeof(void*)])(
+        builder,
+        (lift_field<int32_t>(arg, 0x1C0) == 2) ? 0 : 1
+    );
+    reinterpret_cast<VSlot0CFn>(vtable_of(builder)[0x0C / sizeof(void*)])(
+        builder,
+        (lift_field<int32_t>(arg, 0x1C4) == 2) ? 0 : 1
+    );
+    reinterpret_cast<VSlot10Fn>(vtable_of(builder)[0x10 / sizeof(void*)])(
+        builder,
+        lift_field<uint32_t>(arg, 0x1B8)
+    );
+    reinterpret_cast<VSlot14Fn>(vtable_of(builder)[0x14 / sizeof(void*)])(
+        builder,
+        lift_field<uint32_t>(arg, 0x1BC)
+    );
+
+    int32_t arg_data = ext_006DEEC0(arg);
+    reinterpret_cast<VSlot40Fn>(vtable_of(builder)[0x40 / sizeof(void*)])(
+        builder,
+        arg_data,
+        lift_field<uint32_t>(arg, 0x1B0),
+        lift_field<uint32_t>(arg, 0x1B4)
+    );
+
+    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / sizeof(void*)])(
+        builder,
+        1,
+        static_cast<uintptr_t>(ext_00718010(arg))
+    );
+    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / sizeof(void*)])(
+        builder,
+        2,
+        static_cast<uintptr_t>(ext_00718020(arg))
+    );
+
+    int32_t count = ext_006D7A90(arg);
+    uint8_t* src = reinterpret_cast<uint8_t*>(static_cast<intptr_t>(ext_006DEEC0(arg))) + 0x18;
+    void* buf1 = ext_006A5C62(static_cast<uint32_t>(count) * 8u);
+    void* buf2 = ext_006A5C62(static_cast<uint32_t>(count) * 24u);
+
+    if (count != 0) {
+        uint32_t* dst = static_cast<uint32_t*>(buf1);
+        for (int32_t i = 0; i < count; ++i) {
+            dst[0] = *reinterpret_cast<uint32_t*>(src);
+            dst[1] = *reinterpret_cast<uint32_t*>(src + 4);
+            src += 0x20;
+            dst += 2;
+        }
+    }
+
+    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / sizeof(void*)])(
+        builder,
+        0,
+        reinterpret_cast<uintptr_t>(buf1)
+    );
+    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / sizeof(void*)])(
+        builder,
+        5,
+        reinterpret_cast<uintptr_t>(buf2)
+    );
+
+    int32_t dim_y = reinterpret_cast<VSlot30Fn>(vtable_of(builder)[0x30 / sizeof(void*)])(builder);
+    int32_t dim_x = reinterpret_cast<VSlot2CFn>(vtable_of(builder)[0x2C / sizeof(void*)])(builder);
+    ext_006D7970(result_obj, static_cast<uint32_t>(dim_y * dim_x));
+    ext_006D7990(result_obj, 0);
+
+    reinterpret_cast<VSlot28Fn>(vtable_of(builder)[0x28 / sizeof(void*)])(
+        builder,
+        ext_006DEEC0(result_obj)
+    );
+    reinterpret_cast<VSlot34Fn>(vtable_of(builder)[0x34 / sizeof(void*)])(
+        builder,
+        ext_006D7AA0(result_obj)
+    );
+
+    ext_007299C0(self, result_obj);
+    ext_00729A00(self, result_obj);
+
+    TwoPointerBuffers00729280 twobuf{};
+    ext_0078D260(&twobuf, ext_006D7A90(arg), ext_006D7A90(result_obj));
+    reinterpret_cast<VSlot04Fn>(vtable_of(builder)[0x04 / sizeof(void*)])(builder, &twobuf);
+
+    ext_0072A750(
+        self,
+        arg,
+        result_obj,
+        builder,
+        lift_field<int32_t>(arg, 0x1B0),
+        lift_field<int32_t>(arg, 0x1B4)
+    );
+    ext_0072A850(self, arg, result_obj, &twobuf);
+
+    int32_t u_count = reinterpret_cast<VSlot2CFn>(vtable_of(builder)[0x2C / sizeof(void*)])(builder);
+    int32_t v_count = reinterpret_cast<VSlot30Fn>(vtable_of(builder)[0x30 / sizeof(void*)])(builder);
+    ext_00729A60(self, result_obj, builder, u_count, v_count, 0);
+
+    ext_006DE130(builder, 0);
+    ext_006A5C5C(buf2);
+    ext_006A5C5C(buf1);
+    ext_0078D2D0(&twobuf);
+
+    return result;
+}
+} // namespace lift_00729280
