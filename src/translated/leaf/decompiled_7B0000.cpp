@@ -13736,3 +13736,42 @@ uint16_t fn_007B8DD0(uint32_t root) {
     return si;
 }
 } // namespace lift_007B8DD0
+
+// [0x007B2B60] sub_007B2B60 (111 bytes)
+namespace lift_007B2B60 {
+// Known callee 0x007B2D80: sub_007B2D80 (Searches the key tree rooted at root for key and stores the matching node address (0 if not found) into *out; with out==NULL it first reports idx 2 via ext_007AA510 and only proceeds if mem_00B61219 is set.)
+extern uint32_t ext_007B2D80(uint32_t node, uint32_t key, uint32_t* out);
+// Known callee 0x007B3CF0: read3dsChunkData (Reads and parses the payload of a 3DS chunk from the active stream into a newly allocated buffer based on its chunk tag.)
+extern uint32_t ext_007B3CF0(uint32_t node);
+// External callee 0x007B7110 (takes the matched node, returns uint32_t in eax)
+extern uint32_t ext_007B7110(uint32_t node);
+
+// @name lookupTreeStringIntoBuffer
+// @summary Clears the out buffer, looks up key 0x80F0 in the tree at root; if a node matches and its 3DS chunk has a non-empty string at +0x0, copies that string (with NUL) into out, then calls ext_007B7110 on the node.
+// Note: no @class/@field - free function; the chunk dereference reads the dword at chunk+0x00 (a char* string pointer).
+uint32_t fn_007B2B60(uint32_t root, uint32_t out_va) {
+    char* out = reinterpret_cast<char*>(static_cast<uintptr_t>(out_va));
+    *out = '\0';
+
+    uint32_t match = 0;
+    ext_007B2D80(root, 0x80F0, &match);
+    if (match == 0) {
+        return 0;
+    }
+
+    uint32_t chunk = ext_007B3CF0(match);
+    if (chunk == 0) {
+        return 0;
+    }
+
+    uint32_t str_va = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(chunk)), 0);
+    if (str_va != 0) {
+        const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(str_va));
+        if (*s != '\0') {
+            std::memcpy(out, s, std::strlen(s) + 1);
+        }
+    }
+
+    return ext_007B7110(match);
+}
+} // namespace lift_007B2B60
