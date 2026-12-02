@@ -8844,3 +8844,27 @@ void __thiscall fn_00454120(void* self) {
     fn_0044FB70(dlg);
 }
 } // namespace lift_00454120
+
+// [0x00451140] sub_00451140 (53 bytes)
+namespace lift_00451140 {
+// Callees:
+//   ext_0044CF90  sub_0044CF90 (stack args: arg1, arg2)
+//   ext_00450630  sub_00450630 (this=ecx, stack args: arg1, arg2)
+//   ext_0044E600  LayoutControls (this=ecx, stack args: arg1, arg2)
+extern void ext_0044CF90(uint32_t arg1, uint32_t arg2);
+extern void ext_00450630(void* self, uint32_t arg1, uint32_t arg2);
+extern void ext_0044E600(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name Unknown::layoutIfEnabled_00451140
+// @class Unknown
+// @summary If the flag at +0xa8 is set, runs ext_0044CF90 and then lays out child controls via ext_00450630 and ext_0044E600 using the two stack arguments.
+// @field Unknown +0xa8 uint8_t field_0xa8
+void fn_00451140(void* self, uint32_t arg1, uint32_t arg2) {
+    if (lift_field<uint8_t>(self, 0xa8) == 0) {
+        return;
+    }
+    ext_0044CF90(arg1, arg2);
+    ext_00450630(self, arg1, arg2);
+    ext_0044E600(self, arg1, arg2);
+}
+} // namespace lift_00451140
