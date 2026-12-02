@@ -10542,3 +10542,16 @@ extern uint32_t __thiscall sub_006DE1A0(void* self, uint32_t arg0) {
     return ext_006DE1C0(self, arg0, 1, 0, -1);
 }
 } // namespace lift_006DE1A0
+
+// [0x006DF170]
+namespace lift_006DF170 {
+// @name sub_006DF170
+// @summary Forwards four arguments to sub_006DF190 with an additional flag argument set to 1.
+
+
+extern uint32_t ext_006DF190(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+
+uint32_t sub_006DF170(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    return ext_006DF190(a1, a2, a3, a4, 1);
+}
+} // namespace lift_006DF170
