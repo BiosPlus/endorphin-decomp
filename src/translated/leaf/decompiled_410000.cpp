@@ -9776,3 +9776,70 @@ void __thiscall fn_00418960(void* self) {
     send_msg(combo, 0x14E, 0, selected); // CB_SETCURSEL
 }
 } // namespace lift_00418960
+
+// [0x00418BE0]
+namespace lift_00418BE0 {
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+extern void __thiscall ext_006A5F50(void* self, const char* s);
+// Known callee 0x00418960: populateFilteredFileCombo (Refills combo +0x780 with the entries of the list refreshed by 0x00558220 (this+0x74, filter this+0xac), then selects the entry equal to *(this+0x78)+0xd8 (defaulting to index 0).)
+extern void __thiscall ext_00418960(void* self);
+// Known callee 0x00418A60: populateComboFromEntryList (Repopulates combo +0x7d4 from the list returned by loadEntryFromFile(+0x74) for the text of the selected item in combo +0x780 (via +0x760); selects the entry equal to +0x78+0xf4, defaulting to index 0.)
+extern void __thiscall ext_00418A60(void* self);
+
+extern uint32_t mem_00925694; // USER32!SendMessageA (IAT slot)
+extern uint32_t mem_00924FF0; // MSVCP80!basic_string::c_str
+extern uint32_t mem_00924300; // MFC80!ord_876 (CString -> LPCSTR)
+
+// @name Unknown::refreshComboState_00418BE0
+// @class Unknown
+// @summary Pushes two state values into the controls of this+0x78 and this+0x630/+0x684, rebuilds the list at +0x72c with three CString entries and the current index from *(this+0x78)+0xb4, sets this+0x664 from the string at this+0x90, and conditionally calls populateFilteredFileCombo (arg1) and populateComboFromEntryList (arg2).
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x90 uint8_t field_0x90
+// @field Unknown +0x630 uint32_t field_0x630
+// @field Unknown +0x664 uint8_t field_0x664
+// @field Unknown +0x684 uint32_t field_0x684
+// @field Unknown +0x72c uint32_t field_0x72c
+void __thiscall fn_00418BE0(void* self, uint8_t arg1, uint8_t arg2) {
+    using SendMessageFn = int32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    using StrGetFn = const char*(__thiscall*)(void* self);
+    using CStringToPtrFn = const char*(__thiscall*)(void* self);
+
+    auto send_msg = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
+    auto std_str_cstr = reinterpret_cast<StrGetFn>(static_cast<uintptr_t>(mem_00924FF0));
+    auto cstr_to_ptr = reinterpret_cast<CStringToPtrFn>(static_cast<uintptr_t>(mem_00924300));
+
+    const uint32_t obj78 = lift_field<uint32_t>(self, 0x78);
+    void* inner78 = reinterpret_cast<void*>(static_cast<uintptr_t>(obj78));
+    const uint8_t flag_b8 = lift_field<uint8_t>(inner78, 0xb8);
+
+    send_msg(lift_field<uint32_t>(self, 0x630), 0xf1, flag_b8, 0);
+
+    send_msg(lift_field<uint32_t>(self, 0x684), 0xcf, 1, 0);
+
+    const char* text90 = std_str_cstr(static_cast<uint8_t*>(self) + 0x90);
+    ext_006A5F50(static_cast<uint8_t*>(self) + 0x664, text90);
+
+    const uint32_t combo72c = lift_field<uint32_t>(self, 0x72c);
+    send_msg(combo72c, 0x14b, 0, 0);
+
+    const char* s0 = cstr_to_ptr(reinterpret_cast<void*>(0x00acaf80));
+    send_msg(combo72c, 0x143, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s0)));
+
+    const char* s1 = cstr_to_ptr(reinterpret_cast<void*>(0x00acaf84));
+    send_msg(combo72c, 0x143, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s1)));
+
+    const char* s2 = cstr_to_ptr(reinterpret_cast<void*>(0x00acaf88));
+    send_msg(combo72c, 0x143, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s2)));
+
+    const uint32_t obj78b = lift_field<uint32_t>(self, 0x78);
+    const uint32_t idx = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(obj78b)), 0xb4);
+    send_msg(combo72c, 0x14e, idx, 0);
+
+    if (arg1 != 0) {
+        ext_00418960(self);
+    }
+    if (arg2 != 0) {
+        ext_00418A60(self);
+    }
+}
+} // namespace lift_00418BE0
