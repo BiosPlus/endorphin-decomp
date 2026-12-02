@@ -6083,3 +6083,172 @@ void __thiscall fn_004DCE50(void* self, void* arg0, void* arg1, void* arg2, void
     (void)mem_00925134;
 }
 } // namespace lift_004DCE50
+
+// [0x004DD7A0]
+namespace lift_004DD7A0 {
+// @name Unknown::cloneNodeHierarchy_004DD7A0
+// @class Unknown
+// @summary Refreshes this object's cached transform block from a source record, then resolves an RTTI-checked attachment node, copies its transform, walks a sibling chain, and clones the node hierarchy into this object.
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x1A4 uint8_t field_0x1a4
+// @field Unknown +0x1EC uint32_t field_0x1ec
+// @field Unknown +0x1F0 uint32_t field_0x1f0
+// @field Unknown +0x1F8 uint8_t field_0x1f8
+// @field Unknown +0x1F9 uint8_t field_0x1f9
+// @field Unknown +0x1FA uint8_t field_0x1fa
+// @field Unknown +0x1FB uint8_t field_0x1fb
+// @field Unknown +0x1FC uint8_t field_0x1fc
+// @field Unknown +0x200 uint32_t field_0x200
+// @field Unknown +0x204 uint32_t field_0x204
+// @field Unknown +0x20C uint32_t field_0x20c
+// @field Unknown +0x211 uint8_t field_0x211
+// @field Unknown +0x214 uint32_t field_0x214
+
+// Global referenced by the sibling-transform query.
+extern uint32_t mem_00B40640;
+// MSVCP80 basic_string destructor, called through its IAT slot.
+extern uint32_t mem_00924FF4;
+
+extern void ext_004DA090(void* self);                                                   // flushAndResetFloats
+extern uint8_t ext_004D3C10(void* self);                                                // sub_004D3C10 (returns al)
+extern void* ext_004D40E0(void* self, void* ret);                                       // IndexedStringElementOrFallback
+extern void* ext_004D4060(void* self, void* out);                                       // Owner::getElementOrDefault
+extern void* ext_0059DD00(void* self, void* arg1, const void* arg2);                    // DispatchOrDynamicCastByKey
+extern void* ext_0059DCD0(void* self, void* arg1);                                      // sub_0059DCD0
+extern void* ext_00586140(void* self, void* arg);                                       // sub_00586140
+extern void* ext_006A6E9E(void* a0, void* a1, uint32_t a2, uint32_t a3, int32_t a4);    // thunk_MSVCR80___RTDynamicCast
+extern void* ext_00451AF0(void* self, const void* arg);                                 // sub_00451AF0 (returns eax)
+extern void ext_0067E880(void* self);                                                   // RigidTransform::invert
+extern void ext_0067E990(void* self, void* arg);                                        // sub_0067E990
+extern void* ext_004875A0(const void* self, void* out, const void* rhs);                // Matrix4x4::multiply
+extern void ext_004DCE50(void* self, void* p0, void* p1, int32_t p2, void* p3, void* p4, uint32_t p5); // buildNodeHierarchy
+
+using VtCall0_t = void*(__thiscall*)(void* self);
+using VtCall1_t = void*(__thiscall*)(void* self, uint32_t a);
+using VtCall2_t = void*(__thiscall*)(void* self, uint32_t a, uint32_t b);
+using StrDtor_t = void(__thiscall*)(void* self);
+
+static inline uint32_t u32(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+static inline void* gp(uint32_t a) { return reinterpret_cast<void*>(static_cast<uintptr_t>(a)); }
+
+template <class T>
+static inline T& F(void* base, uintptr_t off) {
+    return *reinterpret_cast<T*>(static_cast<uint8_t*>(base) + off);
+}
+
+static inline void strDtor(void* s) {
+    reinterpret_cast<StrDtor_t>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+static inline void copy64(void* dst, const void* src) {
+    std::memcpy(dst, src, 0x40);
+}
+
+void fn_004DD7A0(void* self, void* src, int32_t a2, int32_t a3, int32_t a4) {
+    ext_004DA090(self);
+
+    F<uint32_t>(self, 0x1EC) = F<uint32_t>(src, 0x340);
+    F<uint32_t>(self, 0x1F0) = F<uint32_t>(src, 0x344);
+    F<uint8_t>(self, 0x1F8) = F<uint8_t>(src, 0x194);
+    F<uint8_t>(self, 0x1F9) = F<uint8_t>(src, 0x195);
+
+    const uint8_t al = ext_004D3C10(src);
+    F<uint8_t>(self, 0x1FC) = al;
+    F<uint8_t>(self, 0x1FA) = F<uint8_t>(src, 0x196);
+    F<uint8_t>(self, 0x1FB) = F<uint8_t>(src, 0x197);
+    F<uint32_t>(self, 0x200) = F<uint32_t>(src, 0x394);
+    F<uint32_t>(self, 0x20C) = u32(static_cast<uint8_t*>(src) + 0x330);
+
+    if (a2 == 0 && a3 == a2) {
+        // Nothing to clone; fall through to epilogue.
+        return;
+    }
+
+    int32_t esi = a2;
+    uint32_t result14 = 0;
+    void* edi = nullptr;
+    bool haveResult = false;
+
+    if (esi != 0) {
+        alignas(8) uint8_t str54[32];
+        alignas(8) uint8_t str1c[32];
+        void* elem = ext_004D40E0(src, str54);
+        void* strPtr = ext_004D4060(src, str1c);
+        (void)elem;
+        edi = ext_0059DD00(gp(static_cast<uint32_t>(esi)), strPtr, str54);
+        result14 = u32(edi);
+        strDtor(str1c);
+        strDtor(str54);
+
+        if (edi != nullptr) {
+            // Obtain the attachment via a virtual call on src+0x19C, then RTTI-check it.
+            void* srcSub = static_cast<uint8_t*>(src) + 0x19C;
+            void* vt = *reinterpret_cast<void**>(srcSub);
+            void* fn = *reinterpret_cast<void**>(static_cast<uint8_t*>(vt) + 0x24);
+            void* vres = reinterpret_cast<VtCall2_t>(fn)(srcSub, 0, 0xA2E2BC);
+            F<uint32_t>(self, 0x214) = static_cast<uint32_t>(esi);
+            void* node = ext_00586140(edi, vres);
+            void* rt = ext_006A6E9E(node, vres, 0xA2E2BC, 0xA30138, 0);
+            if (rt != nullptr) {
+                uint8_t* r = static_cast<uint8_t*>(rt);
+                void* mat = ext_00451AF0(gp(static_cast<uint32_t>(esi)), r + 0x170);
+                if (mat != nullptr) {
+                    uint8_t* m = static_cast<uint8_t*>(mat);
+                    void* vt4 = *reinterpret_cast<void**>(m + 0x4);
+                    void* fn8 = *reinterpret_cast<void**>(static_cast<uint8_t*>(vt4) + 0x8);
+                    void* cur = reinterpret_cast<VtCall1_t>(fn8)(m + 0x4, F<uint32_t>(self, 0x204));
+                    copy64(static_cast<uint8_t*>(self) + 0x1A4, cur);
+                    ext_0067E880(static_cast<uint8_t*>(self) + 0x1A4);
+
+                    void* gl = gp(mem_00B40640);
+                    void* vt5 = *reinterpret_cast<void**>(static_cast<uint8_t*>(*reinterpret_cast<void**>(r + 0x4)) + 0xC);
+                    (void)vt5;
+                    void* holder = *reinterpret_cast<void**>(r + 0x4);
+                    void* fnc = *reinterpret_cast<void**>(static_cast<uint8_t*>(*reinterpret_cast<void**>(holder)) + 0xC);
+                    void* sib = reinterpret_cast<VtCall1_t>(fnc)(static_cast<uint8_t*>(r) + 0x4, u32(gl));
+                    ext_0067E990(static_cast<uint8_t*>(self) + 0x1A4, sib);
+
+                    // Walk sibling chain through the 0x20C / 0x190 links.
+                    uint8_t* cursor = static_cast<uint8_t*>(mat);
+                    void* link = F<void*>(cursor, 0x20C);
+                    if (link != nullptr) {
+                        const uint32_t limit = static_cast<uint32_t>(a3) + 0x160;
+                        while (link != gp(limit)) {
+                            uint8_t* lk = static_cast<uint8_t*>(link);
+                            void* vt6 = *reinterpret_cast<void**>(lk + 0x4);
+                            void* fn9 = *reinterpret_cast<void**>(static_cast<uint8_t*>(vt6) + 0x8);
+                            void* elemT = reinterpret_cast<VtCall1_t>(fn9)(lk + 0x4, F<uint32_t>(self, 0x204));
+                            uint8_t tmp70[0x40];
+                            copy64(tmp70, elemT);
+                            ext_0067E880(tmp70);
+                            uint8_t tmp78[0x40];
+                            void* mres = ext_004875A0(static_cast<uint8_t*>(self) + 0x1A4, tmp78, tmp70);
+                            copy64(static_cast<uint8_t*>(self) + 0x1A4, mres);
+                            link = F<void*>(link, 0x190);
+                            if (link == nullptr) break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Final stage: either the RTTI/attachment path produced a second result, or fall through to a3.
+    esi = a3;
+    if (edi != nullptr && a4 != 0) {
+        alignas(8) uint8_t str38[32];
+        void* name = ext_004D4060(src, str38);
+        edi = ext_0059DCD0(gp(static_cast<uint32_t>(a4)), name);
+        strDtor(str38);
+    } else {
+        edi = nullptr;
+    }
+
+    ext_004DCE50(self, static_cast<uint8_t*>(self) + 0x10,
+                 static_cast<uint8_t*>(src) + 0x19C, a4,
+                 gp(static_cast<uint32_t>(esi)), edi,
+                 result14);
+    F<uint8_t>(self, 0x211) = 0;
+    (void)haveResult;
+}
+} // namespace lift_004DD7A0
