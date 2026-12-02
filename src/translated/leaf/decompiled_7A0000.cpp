@@ -6926,3 +6926,49 @@ void fn_007A8C00(uint32_t* root_ptr, void** out_ptr) {
     }
 }
 } // namespace lift_007A8C00
+
+// [0x007AC8D0]
+namespace lift_007AC8D0 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007AC690(uint32_t* arg0, uint8_t* arg1);
+extern void ext_007AC840(uint32_t* p, uint8_t* rec);
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B61218;
+
+// @name validateChunkTagAndRefresh_007AC8D0
+// @summary Validates a 3DS chunk handle (tag 0x4D4D or 0xC23D) and, depending on gate globals, refreshes its 0xB00A/0xB009 chunks and 0xB008 entry from rec.
+// @field Chunk3DS +0x00 uint32_t tag
+void fn_007AC8D0(uint32_t* p, uint8_t* rec) {
+    if (p == nullptr || rec == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t* chunk = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(*p));
+    if (*p == 0) {
+        ext_007AA510(5);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+        chunk = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(*p));
+    }
+
+    uint32_t tag = *chunk;
+    if (tag != 0x4D4D && tag != 0xC23D) {
+        ext_007AA510(6);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007AC690(p, rec);
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    ext_007AC840(p, rec + 8);
+}
+} // namespace lift_007AC8D0

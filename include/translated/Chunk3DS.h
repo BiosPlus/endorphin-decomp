@@ -11,6 +11,7 @@ struct Chunk3DS_Fields {
     // +0x0   uint32_t                 chunkId  (evidence: 0x007B93E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 field_0x00  (evidence: 0x007B2D20) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 id  (evidence: 0x007B3380) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 tag  (evidence: 0x007AC8D0) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x007B2D20) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 size  (evidence: 0x007B3380) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 field_0x08  (evidence: 0x007B2D20)
