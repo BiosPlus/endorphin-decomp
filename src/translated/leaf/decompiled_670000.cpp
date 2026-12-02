@@ -12085,3 +12085,36 @@ uint32_t fn_0067ED10(void* self, void* /*unused*/, void* arg0) {
     return val;
 }
 } // namespace lift_0067ED10
+
+// [0x0067AEF0] sub_0067AEF0 (56 bytes)
+namespace lift_0067AEF0 {
+extern void* mem_00925134;
+extern void* mem_0092428C;
+
+// @name Unknown_ResetEventAtIndex
+// @class Unknown
+// @summary If index >= 0, resets the event HANDLE at element `index` of the handle array held at this+0x0C (out-of-range index calls the CRT invalid-parameter handler).
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown_0x0C_Container +0x04 void** field_0x04
+// @field Unknown_0x0C_Container +0x08 void** field_0x08
+void __thiscall fn_0067AEF0(void* self, int32_t index) {
+    if (index < 0) {
+        return;
+    }
+
+    void* container = lift_field<void*>(self, 0x0C);
+    void** begin = lift_field<void**>(container, 0x04);
+    void** end = lift_field<void**>(container, 0x08);
+
+    const int32_t byteSpan = static_cast<int32_t>(reinterpret_cast<uintptr_t>(end) - reinterpret_cast<uintptr_t>(begin));
+    const int32_t count = byteSpan >> 2;
+    if (begin == nullptr || static_cast<uint32_t>(index) >= static_cast<uint32_t>(count)) {
+        using InvalidParamFn = void(__cdecl*)();
+        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+    }
+
+    void* handle = lift_field<void**>(container, 0x04)[index];
+    using ResetEventFn = int32_t(__stdcall*)(void*);
+    (void)reinterpret_cast<ResetEventFn>(mem_0092428C)(handle);
+}
+} // namespace lift_0067AEF0
