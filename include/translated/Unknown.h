@@ -766,6 +766,7 @@ struct Unknown_Fields {
     // +0x8   uint8_t*                 entriesEnd  (evidence: 0x0050C7D0, 0x0051ED10, 0x00689A10, 0x0068BDF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t*                 entries_end  (evidence: 0x00526E40) // CONFLICT: multiple definitions at +0x8
     // +0x8   BYTE                     entry_buf  (evidence: 0x004C2290) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t                  errorReporter  (evidence: 0x00730AC0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t field_0x08 (container, ext_00476360)  (evidence: 0x004CE420) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t field_0x08 (subobject; passed by address to ext_00476360)  (evidence: 0x00496DF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (sub-object passed to ext_00476360)  (evidence: 0x0050E1D0) // CONFLICT: multiple definitions at +0x8
@@ -3628,6 +3629,7 @@ struct Unknown_Fields {
     // +0xAC  std::uint32_t            subobj_0xAC_vfptr  (evidence: 0x0044D190) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobject  (evidence: 0x0072DBB0, 0x0073AA20, 0x0075B350, 0x0075B430, 0x0075E200, 0x0075F4A0, 0x00760070, 0x00778060, 0x00779200) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32                   subobjectPtr  (evidence: 0x007415F0) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    subobject_0xAC  (evidence: 0x00730AC0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    writer  (evidence: 0x00776810, 0x00776CE0, 0x00778800, 0x00778930, 0x0077D0D0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    writerBase  (evidence: 0x0075C4F0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint8_t*                 writerContainer  (evidence: 0x007785B0) // CONFLICT: multiple definitions at +0xAC

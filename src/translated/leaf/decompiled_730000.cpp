@@ -7768,3 +7768,86 @@ bool __thiscall fn_00730040(void* self, void* arg1, void* arg2) {
     return true;
 }
 } // namespace lift_00730040
+
+// [0x00730AC0]
+namespace lift_00730AC0 {
+bool __thiscall ext_00726770(void* self, uint32_t key);
+void* __thiscall ext_00722E20(void* self);
+void* __thiscall ext_006B9D10(void* self);
+const char* __thiscall ext_00726A40(void* self);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+void __thiscall ext_00726840(void* self);
+int32_t __thiscall ext_006E7460(void* self);
+int32_t __thiscall ext_00726610(void* self, const char* path);
+uint8_t __thiscall ext_00723490(void* self, int32_t path, uint32_t a2, uint32_t a3, uint32_t a4);
+uint8_t __thiscall ext_00730CE0(void* self, void* src, uint32_t arg1, uint32_t arg2);
+uint8_t __thiscall ext_00723920(void* self);
+int32_t __thiscall ext_00728D40(void* self);
+uint32_t __thiscall ext_00728D50(void* self);
+void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+void __thiscall ext_006B9D70(void* self);
+void __thiscall ext_00722F80(void* self);
+uint8_t __thiscall ext_00731550(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name Unknown::importSceneWithFallback_00730AC0
+// @class Unknown
+// @summary Imports scene items from a resolved file or fallback subobject, reporting errors and applying time-shift range on success.
+// @field Unknown +0x08 uint8_t errorReporter
+// @field Unknown +0xAC void* subobject_0xAC
+extern uint8_t __thiscall fn_00730AC0(void* self, uint32_t arg1, uint32_t arg2) {
+    void* pAC = lift_field<void*>(self, 0xAC);
+    uint8_t result = 0;
+
+    if (ext_00726770(static_cast<uint8_t*>(pAC) + 4, 0x00AAD2B4u)) {
+        alignas(16) uint8_t obj[0xF4C];
+        alignas(4) uint8_t s1[0x4C];
+        alignas(4) uint8_t s2[0x4C];
+
+        ext_00722E20(obj);
+        ext_006B9D10(s1);
+        ext_006B9D10(s2);
+
+        const char* str1 = ext_00726A40(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+        ext_006B9EC0(s1, str1);
+        ext_00726840(static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+
+        int32_t val1 = ext_006E7460(s1);
+        int32_t resolved = ext_00726610(
+            static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4,
+            reinterpret_cast<const char*>(static_cast<uintptr_t>(val1))
+        );
+        ext_006B9EC0(s2, reinterpret_cast<const char*>(static_cast<uintptr_t>(resolved)));
+
+        int32_t val2 = ext_006E7460(s2);
+        if (ext_00723490(obj, val2, 0, 1, 0)) {
+            result = ext_00730CE0(self, obj, arg1, arg2);
+            ext_00723920(obj);
+        } else {
+            void* pAC2 = lift_field<void*>(self, 0xAC);
+            if (lift_field<uint8_t>(pAC2, 0x18) != 0) {
+                void* src = pAC2 ? (static_cast<uint8_t*>(pAC2) + 4) : nullptr;
+                result = ext_00730CE0(self, src, arg1, arg2);
+            } else {
+                int32_t err = ext_00728D40(obj);
+                uint32_t code = (err == 0) ? 0u : ((err == 3) ? 3u : 7u);
+                uint32_t msg = ext_00728D50(obj);
+                ext_006E7410(static_cast<uint8_t*>(self) + 8, code, msg);
+                result = 0;
+            }
+        }
+
+        ext_006B9D70(s2);
+        ext_006B9D70(s1);
+        ext_00722F80(obj);
+    } else {
+        void* pAC2 = lift_field<void*>(self, 0xAC);
+        void* src = pAC2 ? (static_cast<uint8_t*>(pAC2) + 4) : nullptr;
+        result = ext_00730CE0(self, src, arg1, arg2);
+    }
+
+    if (result != 0) {
+        return ext_00731550(self, arg1, arg2);
+    }
+    return result;
+}
+} // namespace lift_00730AC0
