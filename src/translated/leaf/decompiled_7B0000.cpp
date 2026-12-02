@@ -13926,3 +13926,39 @@ void fn_007B8E60(uint32_t* root_ptr) {
     }
 }
 } // namespace lift_007B8E60
+
+// [0x007B2A10]
+namespace lift_007B2A10 {
+extern void ext_007A9950(void* self);
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name Unknown::Count3dsNodesByType
+// @class Unknown
+// @summary Builds the 3DS object table and counts entries whose node type matches the given value.
+// @field Unknown +0x10 void* objectTable
+uint32_t fn_007B2A10(void* self, uint32_t nodeType) {
+    uint32_t count = 0;
+    ext_007A9950(self);
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return 0;
+    }
+
+    uint8_t* table = lift_field<uint8_t*>(self, 0x10);
+    uint32_t n = *reinterpret_cast<uint32_t*>(table);
+    if (n > 0) {
+        uint8_t* entries = *reinterpret_cast<uint8_t**>(table + 4);
+        uint8_t* ptr = entries + 4;
+        for (uint32_t i = 0; i < n; ++i) {
+            uint32_t* node = *reinterpret_cast<uint32_t**>(ptr);
+            if (*node == nodeType) {
+                ++count;
+            }
+            ptr += 8;
+        }
+    }
+
+    return count;
+}
+} // namespace lift_007B2A10
