@@ -11929,3 +11929,62 @@ extern void __fastcall fn_005A3620(void* self, void* /*edx*/, uint32_t arg1) {
     ext_00675050(subobj, nullptr, arg);
 }
 } // namespace lift_005A3620
+
+// [0x005A1640]
+namespace lift_005A1640 {
+extern void (*mem_00925134)();
+void __thiscall ext_005A12B0(void* self, uint32_t arg0);
+void __thiscall ext_005A1150(void* self, int32_t arg1, uint32_t arg2);
+void __thiscall ext_005A1600(void* self);
+void __thiscall ext_005B67C0(void* self, float value);
+void __thiscall ext_00673C20(void* iter);
+void __thiscall ext_00587110(void* self);
+void __thiscall ext_00675050(void* self, void* arg);
+
+// @name Unknown::resetAndTeardown_005A1640
+// @class Unknown
+// @summary Resets state and traverses/tears down child nodes if enabled at +0x5EC.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x598 void* field_0x598
+// @field Unknown +0x59C uint8_t* field_0x59C
+// @field Unknown +0x5EC uint32_t field_0x5EC
+// @field Unknown +0x5F0 uint32_t field_0x5F0
+// @field Unknown +0x5FC void* field_0x5FC
+void __thiscall fn_005A1640(void* self, uint32_t arg0) {
+    auto* base = static_cast<uint8_t*>(self);
+    if (lift_field<uint32_t>(base, 0x5EC) == 0) {
+        return;
+    }
+
+    ext_005A12B0(self, arg0);
+    int32_t state = (lift_field<uint32_t>(base, 0x5F0) != 0) ? 3 : 0;
+    ext_005A1150(self, state, arg0);
+    ext_005A1600(self);
+
+    void* container = base + 0x598;
+    void* head = lift_field<void*>(base, 0x59C);
+    struct TreeIter {
+        void* container;
+        void* node;
+    } it{container, *static_cast<void**>(head)};
+
+    while (true) {
+        if (it.container == nullptr || it.container != container) {
+            mem_00925134();
+        }
+        if (it.node == head) {
+            break;
+        }
+        if (it.container == nullptr || it.node != lift_field<void*>(static_cast<uint8_t*>(it.container), 0x4) && false) {
+            mem_00925134();
+        }
+        void* obj = lift_field<void*>(static_cast<uint8_t*>(it.node), 0x28);
+        ext_005B67C0(obj, 0.1f);
+        ext_00673C20(&it);
+    }
+
+    void* sub = base + 0x4;
+    ext_00587110(sub);
+    ext_00675050(lift_field<void*>(base, 0x5FC), sub);
+}
+} // namespace lift_005A1640
