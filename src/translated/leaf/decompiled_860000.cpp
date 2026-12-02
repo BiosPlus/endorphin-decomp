@@ -8192,3 +8192,65 @@ int32_t fn_00863B40(uint16_t a1, uint16_t a2, uint32_t a3, uint8_t a4) {
     return static_cast<int32_t>(mem_00BC6389);
 }
 } // namespace lift_00863B40
+
+// [0x0086C840]
+namespace lift_0086C840 {
+// @name ec_gf2_sign_random_k_0086C840
+// @summary Generates an EC signature pair (r, s) over GF(2^158) using a fresh random nonce k; writes r to sig[0..4] and s to sig[5..9].
+// @field EcGf2Curve +0x2a uint8_t[40] base_point
+// @field EcGf2Curve +0x52 uint32_t[5] order
+
+extern void ext_0086C210(const uint8_t* src, int count, uint32_t* dst);
+extern void ext_0086F8A0(uint32_t* out);
+extern void ext_0086F050(const uint32_t* src, uint32_t* dst);
+extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder);
+extern void ext_0086F0A0(const uint32_t* src, uint32_t* dst);
+extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve);
+extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086FC60(const uint32_t* a, const uint32_t* modulus, uint32_t* out);
+
+void __cdecl fn_0086C840(const uint8_t* msg, int msg_len, const uint8_t* curve, const uint32_t* priv_key, uint32_t* sig) {
+    uint32_t work[20];          // general 20-limb scratch (asm: frame +0x000)
+    uint32_t k_dwords[5];       // random nonce k, 5 dwords (asm: +0x050)
+    uint32_t k_mod_n_packed[5]; // packed (k mod n) (asm: +0x064)
+    uint8_t kG_pt[40];          // point k*G (asm: +0x078)
+    uint32_t ord_limbs[20];     // order limbs (asm: +0x190)
+    uint32_t k_limbs[20];       // k as 20 limbs (asm: +0x1e0)
+    uint32_t k_mod_n[20];       // k mod n (asm: +0x230)
+    uint32_t ord2_limbs[20];    // order limbs, second unpack (asm: +0x0a0)
+    uint32_t kG_x_limbs[20];    // limbs of kG x-coordinate (asm: +0x280)
+    uint32_t q2[20];            // quotient scratch (asm: +0x140)
+    uint32_t r2[20];            // remainder scratch, r mod n (asm: +0x0f0)
+    uint32_t msg_limbs[20];     // message limbs (asm: +0x320)
+    uint32_t priv_limbs[20];    // private key limbs (asm: +0x2d0)
+    uint32_t q1[20];           // quotient scratch (asm: +0x460)
+    uint32_t rem3[20];          // remainder scratch (asm: +0x370)
+    uint32_t inv[20];           // modular inverse (asm: +0x3c0)
+    uint32_t rem4[20];          // remainder for s (asm: +0x410)
+
+    const uint32_t* order_src = reinterpret_cast<const uint32_t*>(curve + 0x52);
+
+    ext_0086C210(msg, msg_len, msg_limbs);
+    ext_0086F8A0(k_dwords);
+    ext_0086F050(k_dwords, k_limbs);
+    ext_0086F050(order_src, ord_limbs);
+    ext_0086F240(k_limbs, ord_limbs, q1, k_mod_n);
+    ext_0086F0A0(k_mod_n, k_mod_n_packed);
+    ext_0086EE60(k_mod_n_packed, curve + 0x2a, kG_pt, curve);
+    ext_0086F050(order_src, ord2_limbs);
+    ext_0086F050(reinterpret_cast<const uint32_t*>(kG_pt), kG_x_limbs);
+    ext_0086F240(kG_x_limbs, ord2_limbs, q2, r2);
+    ext_0086F0A0(r2, sig);
+
+    ext_0086F050(priv_key, priv_limbs);
+    ext_0086F1A0(priv_limbs, r2, work);
+    ext_0086F120(work, msg_limbs, work);
+    ext_0086F240(work, ord2_limbs, q2, rem3);
+    ext_0086F050(k_mod_n_packed, work);
+    ext_0086FC60(work, ord2_limbs, inv);
+    ext_0086F1A0(inv, rem3, work);
+    ext_0086F240(work, ord2_limbs, q2, rem4);
+    ext_0086F0A0(rem4, sig + 5);
+}
+} // namespace lift_0086C840

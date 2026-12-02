@@ -8,7 +8,7 @@
 // Recovered field layout for EcGf2Curve:
 namespace lifted_layout {
 struct EcGf2Curve_Fields {
-    // +0x2A  uint8_t[40]              base_point  (evidence: 0x0086C2D0)
-    // +0x52  uint32_t[5]              order  (evidence: 0x0086C2D0)
+    // +0x2A  uint8_t[40]              base_point  (evidence: 0x0086C2D0, 0x0086C840)
+    // +0x52  uint32_t[5]              order  (evidence: 0x0086C2D0, 0x0086C840)
 };
 } // namespace lifted_layout
