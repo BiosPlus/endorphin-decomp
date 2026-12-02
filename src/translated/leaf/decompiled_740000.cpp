@@ -6613,3 +6613,24 @@ uint8_t __thiscall fn_00743CF0(void* self, void* ctx, void* arg2) {
     return ok;
 }
 } // namespace lift_00743CD0
+
+// [0x00742710]
+namespace lift_00742710 {
+// @name initFormattedInt64Buffer
+// @summary Initializes a 64-bit integer buffer with clamped bounds and formats it via sub_00720EA0.
+
+
+extern void __stdcall ext_006E5150(int64_t* p, int64_t* q);
+extern int64_t* __cdecl ext_00722020(int64_t* out, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern int32_t __cdecl ext_00720EA0(void* buf, uint32_t a1, uint32_t a2, uint32_t a3, int64_t val, int64_t bound, int64_t extra);
+
+void __stdcall fn_00742710(void* buf, int32_t flag) {
+    int64_t min_val = static_cast<int64_t>(0x8000000000000001ULL);
+    int64_t max_val = 0x7FFFFFFFFFFFFFFFLL;
+    ext_006E5150(&max_val, &min_val);
+
+    int64_t tmp = 0;
+    int64_t* res = ext_00722020(&tmp, 0, 0, 1, 0);
+    ext_00720EA0(buf, 0, 0, 0x10, min_val, max_val, *res);
+}
+} // namespace lift_00742710
