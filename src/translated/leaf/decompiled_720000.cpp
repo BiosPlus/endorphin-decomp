@@ -10627,3 +10627,40 @@ extern void __cdecl fn_00720D80(void* self, double* dst, void* arg2, void* arg3,
     }
 }
 } // namespace lift_00720D80
+
+// [0x00722040]
+namespace lift_00722040 {
+// @name dispatchNodeExport
+// @summary Dispatches node export/validation using one of two stack-allocated helper objects based on mem_00AACAD8.
+
+
+extern uint32_t mem_00AACAD8;
+
+extern void* __thiscall ext_00786270(void* self);
+extern void __thiscall ext_00785450(void* self, void* arg);
+extern void __thiscall ext_00785480(void* self, void* arg);
+extern uint8_t __thiscall ext_00786300(void* self, void* node, uint32_t flag);
+extern void __thiscall ext_007862F0(void* self);
+extern void* __thiscall ext_007877E0(void* self);
+extern void __thiscall ext_00787870(void* self, void* node, uint32_t flag);
+extern void __thiscall ext_00787860(void* self);
+
+extern void __cdecl fn_00722040(void* arg0, uint64_t arg1, uint64_t arg2) {
+    uint32_t mode = mem_00AACAD8;
+    if (mode == 1) {
+        uint8_t obj[0x80];
+        ext_007877E0(obj);
+        ext_00785450(obj, &arg1);
+        ext_00785480(obj + 4, &arg2);
+        ext_00787870(obj + 8, arg0, 1);
+        ext_00787860(obj);
+    } else if (mode == 2) {
+        uint8_t obj[0x88];
+        ext_00786270(obj);
+        ext_00785450(obj, &arg1);
+        ext_00785480(obj + 4, &arg2);
+        ext_00786300(obj + 8, arg0, 1);
+        ext_007862F0(obj);
+    }
+}
+} // namespace lift_00722040
