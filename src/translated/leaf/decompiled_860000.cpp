@@ -8648,3 +8648,119 @@ int32_t fn_00861760(uint16_t a1, uint16_t a2, uint16_t a3, uint8_t a4, uint8_t* 
     return code;
 }
 } // namespace lift_00861760
+
+// [0x00862FA0] sub_00862FA0 (863 bytes)
+namespace lift_00862FA0 {
+// @name initAndSendNetHaspRequests
+// @summary Initializes NetHASP transports and default port, optionally broadcasts a request, sends a request to each registered NetHASP record (discovering IPX servers first), then maps the status word to an error code.
+// @field NetHASPEntry +0x00 uint32_t field_0x00
+// @field NetHASPEntry +0x04 uint32_t field_0x04
+// @field NetHASPEntry +0x08 uint32_t field_0x08
+// @field NetHASPEntry +0x0C uint8_t field_0x0C
+
+extern int32_t ext_00860670(void);
+extern void ext_0085E470(uint32_t key, uint16_t value);
+extern int32_t ext_008638A0(uint16_t arg1, uint16_t arg2, uint16_t arg3, uint8_t arg4);
+extern int32_t ext_00863640(const uint8_t* arg1, uint16_t arg2, uint16_t arg3, uint16_t arg4, uint8_t arg5);
+extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+extern int32_t ext_00863380(void);
+
+extern uint16_t mem_00AB98A8;
+extern uint32_t mem_00AB98EC;
+extern uint32_t mem_00AB98AC;
+extern uint32_t mem_00AB9880;
+extern uint32_t mem_00AB98FC;
+extern uint16_t mem_00AB9F28;
+extern uint32_t mem_00AB9F2C;
+extern uint32_t mem_00AB98A4;
+extern uint32_t mem_00AB98F8;
+extern int32_t mem_00AB9F38;
+extern uint8_t mem_00AB9F40[];   // NetHASPEntry[], 13-byte stride
+extern uint32_t mem_00AB9914;
+extern uint32_t mem_00AB9904;
+extern void* mem_00BC70F8;       // IAT slot: 16-bit byte-order import
+
+int32_t fn_00862FA0(uint16_t arg1, uint16_t arg2, uint32_t arg3, uint32_t arg4) {
+    static constexpr uint32_t kCodeForStatus[30] = {
+        // UNVERIFIED: jump table at 0x00863300 is unreadable; index->code
+        // mapping is inferred from case-block layout (codes in address order).
+        0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 0x88, 0x89, 0x8A,
+        0x8B, 0x8C, 0x8D, 0x8E, 0x94, 0x98, 0x99, 0x9B, 0x9C, 0x9E,
+        0x9F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F,
+    };
+    using ImportU16 = uint16_t (*)(uint16_t);
+
+    mem_00AB98A8 = 0;
+    mem_00AB98EC = 0;
+    mem_00AB98AC = 0;
+
+    if (ext_00860670() == 0) {
+        return -270;
+    }
+
+    if (mem_00AB9880 != 0 && mem_00AB98FC != 0) {
+        uint16_t port = mem_00AB9F28;
+        if (port == 0) {
+            port = 0x1DB;
+        }
+        mem_00AB9F28 = port;
+        if (mem_00AB9F2C != 0) {
+            ext_0085E470(0x0100007Fu, mem_00AB9F28);
+            ext_0085E470(0xFFFFFFFFu, mem_00AB9F28);
+        }
+        if (ext_008638A0(arg1, arg2, static_cast<uint16_t>(arg3), static_cast<uint8_t>(arg4)) == 0) {
+            mem_00AB98EC = 0;
+            return 0;
+        }
+    }
+
+    if (mem_00AB98A4 != 0 && mem_00AB98F8 != 0) {
+        uint8_t buf[13];
+
+        for (int32_t i = 0; i < mem_00AB9F38; ++i) {
+            std::memcpy(buf, mem_00AB9F40 + static_cast<size_t>(i) * 13, 13);
+            if (ext_00863640(buf, arg1, arg2, static_cast<uint16_t>(arg3), static_cast<uint8_t>(arg4)) == 0) {
+                mem_00AB98EC = 0;
+                return 0;
+            }
+        }
+
+        if (mem_00AB9914 != 0) {
+            ext_0085D510(buf, 0, 13);
+            buf[0] = 1;
+            uint16_t w = reinterpret_cast<ImportU16>(mem_00BC70F8)(0x7483);
+            std::memcpy(buf + 11, &w, 2);
+            buf[5] = 0xFF;
+            buf[6] = 0xFF;
+            buf[7] = 0xFF;
+            buf[8] = 0xFF;
+            buf[9] = 0xFF;
+            buf[10] = 0xFF;
+            if (ext_00863640(buf, arg1, arg2, static_cast<uint16_t>(arg3), static_cast<uint8_t>(arg4)) == 0) {
+                mem_00AB98EC = 0;
+                return 0;
+            }
+        }
+
+        if (mem_00AB9904 != 0) {
+            int32_t oldCount = mem_00AB9F38;
+            ext_00863380();
+            for (int32_t i = oldCount; i < mem_00AB9F38; ++i) {
+                std::memcpy(buf, mem_00AB9F40 + static_cast<size_t>(i) * 13, 13);
+                if (ext_00863640(buf, arg1, arg2, static_cast<uint16_t>(arg3), static_cast<uint8_t>(arg4)) == 0) {
+                    mem_00AB98EC = 0;
+                    return 0;
+                }
+            }
+        }
+    }
+
+    uint32_t idx = static_cast<uint32_t>(mem_00AB98A8) - 1u;
+    if (idx > 0x1D) {
+        mem_00AB98EC = 0x0F;
+        return -1;
+    }
+    mem_00AB98EC = kCodeForStatus[idx];
+    return -1;
+}
+} // namespace lift_00862FA0
