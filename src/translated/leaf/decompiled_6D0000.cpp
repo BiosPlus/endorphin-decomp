@@ -10312,3 +10312,38 @@ extern bool __thiscall fn_006DAE30(
     return true;
 }
 } // namespace lift_006DAE30
+
+// [0x006DADA0]
+namespace lift_006DADA0 {
+// @name TimeValue::decomposeTimecodeFirst
+// @summary Calls TimeValue::decomposeTimecode with six local 64-bit output slots and returns the last slot (out6) as the 64-bit result.
+// @field none (this function does not dereference self; the self pointer is passed through ecx to the callee)
+
+// Known callee 0x006DAE30: TimeValue::decomposeTimecode (thiscall, self in ecx, 6 int64_t* outs + int32_t mode; callee pops 28 bytes)
+extern bool __thiscall ext_006DAE30(void* self,
+                                    int64_t* out1,
+                                    int64_t* out2,
+                                    int64_t* out3,
+                                    int64_t* out4,
+                                    int64_t* out5,
+                                    int64_t* out6,
+                                    int32_t mode);
+
+int64_t fn_006DADA0(int32_t mode) {
+    // Six 8-byte output slots (0x30 bytes of local frame in the original).
+    int64_t out[6] = {0, 0, 0, 0, 0, 0};
+
+    // The original does not set ecx before the thiscall; self is unknown here.
+    // Pass a zeroed dummy so the callee never dereferences an arbitrary pointer.
+    int64_t self_dummy = 0;
+
+    // Original push order puts out6 at the frame base (L) and out1 at L+40,
+    // with mode pushed first (highest address): out1..out6 map to out[0]..out[5] reversed.
+    ext_006DAE30(&self_dummy,
+                 &out[5], &out[4], &out[3], &out[2], &out[1], &out[0],
+                 mode);
+
+    // Original reads [esp] / [esp+4] after the call: the frame base slot, i.e. out6.
+    return out[0];
+}
+} // namespace lift_006DADA0
