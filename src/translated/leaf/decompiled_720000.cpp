@@ -9902,3 +9902,169 @@ bool fn_0072DC80(void* self, void* other) {
     return false;
 }
 } // namespace lift_0072DC80
+
+// [0x00729A60]
+namespace lift_00729A60 {
+// @name Unknown::buildGridMeshUVs
+// @class Unknown
+// @summary Builds a grid mesh of quad faces (split into triangles) with UV coordinates, supporting optional horizontal/vertical wrapping and winding flip.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x1c void* field_0x1c
+// @field Unknown +0x34 void* field_0x34
+
+
+    uint32_t __thiscall ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+    int32_t __fastcall ext_006FC930(void* self);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    void* __thiscall ext_006FDF70(void* self, uint32_t index, void* val);
+    void __fastcall ext_006FC9D0(void* self, int edx_unused, int32_t value);
+    void* __thiscall ext_0077FAB0(void* self);
+    void __thiscall ext_0077FAF0(void* self, double u, double v);
+    void* __thiscall ext_0077FAC0(void* self, void* arg1);
+    void* __thiscall ext_006D89C0(void* self);
+    int32_t __thiscall ext_006D89D0(void* self, double u, double v);
+    void __thiscall ext_006D7ED0(void* self, int32_t arg1, int32_t arg2, int32_t arg3);
+    void __thiscall ext_006D80B0(void* self, int32_t arg1, int32_t arg2);
+    void __thiscall ext_006D80A0(void* self);
+
+    extern double mem_0092A270;
+
+static int32_t add_uv(void* uvTable, double* uvPair, double u, double v) {
+    ext_0077FAF0(uvPair, u, v);
+    double tmp[2];
+    ext_0077FAC0(tmp, uvPair);
+    void* sub = ext_006D89C0(uvTable);
+    return ext_006D89D0(sub, tmp[0], tmp[1]);
+}
+
+static void emit_tri(void* self, int32_t v0, int32_t uv0, int32_t v1, int32_t uv1, int32_t v2, int32_t uv2) {
+    ext_006D7ED0(self, -1, -1, -1);
+    ext_006D80B0(self, v0, uv0);
+    ext_006D80B0(self, v1, uv1);
+    ext_006D80B0(self, v2, uv2);
+    ext_006D80A0(self);
+}
+
+static void emit_quad(void* self, void* uvTable, double* uvPair,
+                      double u0, double u1, double v0, double v1,
+                      int32_t idx00, int32_t idx10, int32_t idx11, int32_t idx01,
+                      uint8_t flip) {
+    int32_t uv00 = add_uv(uvTable, uvPair, u0, v0);
+    int32_t uv10 = add_uv(uvTable, uvPair, u1, v0);
+    int32_t uv11 = add_uv(uvTable, uvPair, u1, v1);
+    int32_t uv01 = add_uv(uvTable, uvPair, u0, v1);
+
+    if (flip) {
+        emit_tri(self, idx00, uv00, idx10, uv10, idx11, uv11);
+        emit_tri(self, idx11, uv11, idx01, uv01, idx00, uv00);
+    } else {
+        emit_tri(self, idx00, uv00, idx11, uv11, idx10, uv10);
+        emit_tri(self, idx11, uv11, idx00, uv00, idx01, uv01);
+    }
+}
+
+void __stdcall fn_00729A60(void* self, void* arg1, int32_t countX, int32_t countY, uint8_t flip) {
+    bool wrapU = (lift_field<int32_t>(arg1, 0x08) == 1);
+    bool wrapV = (lift_field<int32_t>(arg1, 0x0c) == 1);
+
+    uint32_t existing = ext_006FDF90(self, 0, 5);
+    void* uvTable = nullptr;
+    if (existing != 0) {
+        uvTable = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006FC930(reinterpret_cast<void*>(static_cast<uintptr_t>(existing)))));
+    }
+    if (uvTable == nullptr) {
+        uvTable = ext_006A5C62(0x38);
+        if (uvTable != nullptr) {
+            lift_field<uint32_t>(uvTable, 0x00) = 0;
+            lift_field<uint32_t>(uvTable, 0x04) = 0;
+            ext_006D2130(static_cast<char*>(uvTable) + 0x08, 0x10, 0x10);
+            lift_field<void*>(uvTable, 0x1c) = static_cast<char*>(uvTable) + 0x18;
+            ext_006D2130(static_cast<char*>(uvTable) + 0x20, 0x10, 4);
+            lift_field<void*>(uvTable, 0x34) = static_cast<char*>(uvTable) + 0x30;
+        }
+        void* entry = ext_006FDF70(self, 0, uvTable);
+        ext_006FC9D0(entry, 0, static_cast<int32_t>(reinterpret_cast<uintptr_t>(uvTable)));
+    }
+
+    lift_field<uint32_t>(uvTable, 0x00) = 2;
+    lift_field<uint32_t>(uvTable, 0x04) = 2;
+
+    double uvPair[2];
+    ext_0077FAB0(uvPair);
+
+    double y = 0.0;
+    int32_t stride = (countY - 1) * countX;
+    int32_t baseIdx = 0;
+    double denomY = static_cast<double>(countY + (wrapV ? 0 : -1));
+    double denomX = static_cast<double>(countX + (wrapU ? 0 : -1));
+
+    for (int32_t j = 0; j < countY - 1; ++j) {
+        double v0 = y / denomY;
+        double v1 = (y + mem_0092A270) / denomY;
+        double x = 0.0;
+        int32_t nextRowIdx = baseIdx + countX;
+
+        for (int32_t i = 0; i < countX - 1; ++i) {
+            double u0 = x / denomX;
+            double xNext = x + mem_0092A270;
+            double u1 = xNext / denomX;
+
+            emit_quad(self, uvTable, uvPair, u0, u1, v0, v1,
+                      baseIdx, baseIdx + 1, nextRowIdx + 1, nextRowIdx, flip);
+
+            baseIdx++;
+            nextRowIdx++;
+            x = xNext;
+        }
+
+        if (wrapU) {
+            double u0 = x / denomX;
+            double u1 = (x + mem_0092A270) / denomX;
+            int32_t wrapCol0 = baseIdx + 1 - countX;
+            int32_t wrapCol1 = nextRowIdx + 1 - countX;
+
+            emit_quad(self, uvTable, uvPair, u0, u1, v0, v1,
+                      baseIdx, wrapCol0, wrapCol1, nextRowIdx, flip);
+        }
+
+        y += mem_0092A270;
+        baseIdx++;
+    }
+
+    if (wrapV) {
+        double v0 = y / denomY;
+        double v1 = (y + mem_0092A270) / denomY;
+        double x = 0.0;
+
+        for (int32_t i = 0; i < countX - 1; ++i) {
+            double u0 = x / denomX;
+            double xNext = x + mem_0092A270;
+            double u1 = xNext / denomX;
+            int32_t wrapRow0 = baseIdx - stride;
+            int32_t wrapRow1 = wrapRow0 + 1;
+
+            emit_quad(self, uvTable, uvPair, u0, u1, v0, v1,
+                      baseIdx, baseIdx + 1, wrapRow1, wrapRow0, flip);
+
+            baseIdx++;
+            x = xNext;
+        }
+
+        if (wrapU) {
+            double u0 = x / denomX;
+            double u1 = (x + mem_0092A270) / denomX;
+            int32_t wrapCol = baseIdx + 1 - countX;
+            int32_t wrapRow = baseIdx - stride;
+
+            emit_quad(self, uvTable, uvPair, u0, u1, v0, v1,
+                      baseIdx, wrapCol, 0, wrapRow, flip);
+        }
+    }
+
+    ext_006D80A0(self);
+}
+} // namespace lift_00729A60
