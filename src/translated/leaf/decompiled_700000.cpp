@@ -11854,3 +11854,187 @@ extern void __thiscall fn_0070E160(void* self, int32_t index, void* target_holde
     ext_006B9D70(local_0c);
 }
 } // namespace lift_0070E160
+
+// [0x0070D0B0]
+namespace lift_0070D0B0 {
+// @name Unknown::registerItem_0070D0B0
+// @class Unknown
+// @summary Validates and registers an item and its trimmed name into parallel arrays, updates child triggers/palette colors, and binds container.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0c void* field_0x0c
+// @field Unknown +0x58 int32_t field_0x58
+// @field Unknown +0x68 void** field_0x68
+// @field Unknown +0x70 int32_t field_0x70
+// @field Unknown +0x80 void** field_0x80
+// @field Unknown +0x150 uint8_t field_0x150
+
+
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+void* __thiscall ext_006BAAF0(void* self, void* out, uint32_t mode);
+void __thiscall ext_006B9D70(void* self);
+uint8_t __thiscall ext_006B9950(void* self);
+int32_t __thiscall ext_006E7460(void* self);
+int32_t __thiscall ext_006BA660(const char* const* self, const char* other);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+void* __thiscall ext_006E7440(void* self, uint32_t index);
+void __thiscall ext_0070E2F0(void* self, void* arg);
+int32_t __thiscall ext_006DC550(void* self);
+uint32_t __thiscall ext_006DC510(void* self, int32_t index);
+uint8_t __thiscall ext_0070D470(void* self, void* target, int32_t index);
+void __thiscall ext_006FE0D0(void* self, void* container);
+
+int32_t __thiscall fn_0070D0B0(void* self, void* item, const char* name) {
+    uint8_t str1[0x4c];
+    uint8_t str2[0x4c];
+    ext_006B9D10(str1);
+
+    if (item == nullptr) {
+        ext_006E7440(&lift_field<uint8_t>(self, 0x150), 1);
+        ext_006B9D70(str1);
+        return -1;
+    }
+
+    int32_t itemCount = lift_field<int32_t>(self, 0x58);
+    if (itemCount > 0) {
+        void** items = lift_field<void**>(self, 0x68);
+        for (int32_t i = 0; i < itemCount; ++i) {
+            if (items[i] == item) {
+                if (i != -1) {
+                    ext_006E7440(&lift_field<uint8_t>(self, 0x150), 6);
+                    ext_006B9D70(str1);
+                    return -1;
+                }
+                break;
+            }
+        }
+    }
+
+    ext_006B9EC0(str1, name);
+    ext_006BAAF0(str1, str2, 2);
+    ext_006B9D70(str2);
+
+    if (ext_006B9950(str1) != 0) {
+        ext_006E7440(&lift_field<uint8_t>(self, 0x150), 7);
+        ext_006B9D70(str1);
+        return -1;
+    }
+
+    int32_t nameCount = lift_field<int32_t>(self, 0x70);
+    if (nameCount > 0) {
+        void** names = lift_field<void**>(self, 0x80);
+        for (int32_t i = 0; i < nameCount; ++i) {
+            const char* s = reinterpret_cast<const char*>(static_cast<intptr_t>(ext_006E7460(str1)));
+            if (ext_006BA660(reinterpret_cast<const char* const*>(names[i]), s) == 0) {
+                ext_006E7440(&lift_field<uint8_t>(self, 0x150), 8);
+                ext_006B9D70(str1);
+                return -1;
+            }
+        }
+    }
+
+    void* itemTmp = item;
+    int32_t idx = ext_006D2170(&lift_field<uint8_t>(self, 0x58), lift_field<int32_t>(self, 0x58), &itemTmp);
+
+    void* nameCopy = ext_006A5C62(0x4c);
+    if (nameCopy != nullptr) {
+        nameCopy = ext_006B9D20(nameCopy, str1);
+    }
+    ext_006D2170(&lift_field<uint8_t>(self, 0x70), lift_field<int32_t>(self, 0x70), &nameCopy);
+
+    void* child = lift_field<void*>(self, 0x04);
+    if (child != nullptr) {
+        ext_0070E2F0(self, str1);
+        void* curChild = lift_field<void*>(self, 0x04);
+        int32_t count = ext_006DC550(curChild);
+        for (int32_t i = 0; i < count; ++i) {
+            uint32_t elem = ext_006DC510(lift_field<void*>(self, 0x04), i);
+            ext_0070D470(self, reinterpret_cast<void*>(static_cast<uintptr_t>(elem)), idx);
+            count = ext_006DC550(lift_field<void*>(self, 0x04));
+        }
+    }
+
+    ext_006FE0D0(item, lift_field<void*>(self, 0x0c));
+    ext_006B9D70(str1);
+    return idx;
+}
+} // namespace lift_0070D0B0
+
+// [0x0070D8E0]
+namespace lift_0070D8E0 {
+struct Str4c { uint8_t data[0x4C]; };
+void* __thiscall ext_006B9D10(void* self);
+int32_t __fastcall ext_006C9360(void* self);
+int32_t __thiscall ext_0070CF50(void* self, int32_t index);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void* __thiscall ext_0070DB50(void* self, void* out, Str4c src);
+void* __thiscall ext_006B9E60(void* self, void* arg);
+void __thiscall ext_006B9D70(void* self);
+int32_t __fastcall ext_006E7460(void* self);
+void* __thiscall ext_0070DAA0(void* self, void* out, int32_t n);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+void __thiscall ext_006E40C0(void* self, void* arg1, int32_t arg2);
+
+// @name Unknown::mergeShapeEntry_0070D8E0
+// @class Unknown
+// @summary Resolves a shape entry name in the manager from arg0, falling back to a formatted index name, and merges/removes duplicate entries.
+void __thiscall fn_0070D8E0(void* self, void* arg0, int32_t arg1) {
+    uint8_t str1[0x4C];
+    uint8_t str2[0x4C];
+    ext_006B9D10(str1);
+    ext_006B9D10(str2);
+
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C9360(arg0)));
+
+    typedef int32_t(__thiscall * VSlot0Fn)(void*);
+    int32_t type = reinterpret_cast<VSlot0Fn>((*reinterpret_cast<void***>(self))[0])(self);
+    if (type != 4) {
+        int32_t entry = ext_0070CF50(self, arg1);
+        uint8_t tmpArg[0x4C];
+        ext_006B9D80(tmpArg, reinterpret_cast<const char*>(static_cast<uintptr_t>(entry)));
+        Str4c src;
+        std::memcpy(&src, tmpArg, sizeof(src));
+
+        uint8_t tmpStr[0x4C];
+        void* res = ext_0070DB50(self, tmpStr, src);
+        ext_006B9E60(str1, res);
+        ext_006B9D70(tmpStr);
+
+        typedef int32_t(__thiscall * FindFn)(void*, int32_t);
+        int32_t s1 = ext_006E7460(str1);
+        int32_t idx = reinterpret_cast<FindFn>((*reinterpret_cast<void***>(mgr))[0x28 / 4])(mgr, s1);
+
+        if (idx == -1) {
+            void* res2 = ext_0070DAA0(self, tmpStr, arg1);
+            ext_006B9E60(str1, res2);
+            ext_006B9D70(tmpStr);
+
+            s1 = ext_006E7460(str1);
+            idx = reinterpret_cast<FindFn>((*reinterpret_cast<void***>(mgr))[0x28 / 4])(mgr, s1);
+        }
+
+        if (idx != -1) {
+            typedef void*(__thiscall * GetFn)(void*, int32_t);
+            void* obj1 = reinterpret_cast<GetFn>((*reinterpret_cast<void***>(mgr))[0x18 / 4])(mgr, idx);
+
+            int32_t entry2 = ext_0070CF50(self, arg1);
+            ext_006B9EC0(str2, reinterpret_cast<const char*>(static_cast<uintptr_t>(entry2)));
+
+            int32_t s2 = ext_006E7460(str2);
+            int32_t idx2 = reinterpret_cast<FindFn>((*reinterpret_cast<void***>(mgr))[0x28 / 4])(mgr, s2);
+            if (idx2 != -1 && idx2 != idx) {
+                void* obj2 = reinterpret_cast<GetFn>((*reinterpret_cast<void***>(mgr))[0x18 / 4])(mgr, idx2);
+                ext_006E40C0(obj2, obj1, 1);
+
+                typedef void(__thiscall * RemoveFn)(void*, int32_t);
+                reinterpret_cast<RemoveFn>((*reinterpret_cast<void***>(mgr))[0x10 / 4])(mgr, idx);
+            }
+        }
+    }
+
+    ext_006B9D70(str2);
+    ext_006B9D70(str1);
+}
+} // namespace lift_0070D8E0
