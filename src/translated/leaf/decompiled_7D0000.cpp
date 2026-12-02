@@ -8799,3 +8799,68 @@ void fn_007D3EA0(void* self, const void* src, void* rows, void* objs) {
     ext_007CDC00(self, 6);
 }
 } // namespace lift_007D3EA0
+
+// [0x007D5FF0] sub_007D5FF0 (185 bytes)
+namespace lift_007D5FF0 {
+// Known callee 0x006A6EC0: cdecl, one stack argument (byte size), caller cleans up; return value unused.
+extern void ext_006A6EC0(uint32_t size);
+// Known callee 0x007D5DA0: setFpuPrecision (Sets the x87 FPU precision control bits while preserving exception masks and clearing exceptions.)
+extern uint32_t ext_007D5DA0(uint32_t precision);
+// Known callee 0x007D5F50: Unknown::advanceRangeLocked_007D5F50 (Under self's critical section, pops the next (begin,end) pair from a cursor-indexed table into a selected output slot and returns whether begin != end.)
+extern uint32_t ext_007D5F50(void* self, uint32_t slot);
+// Known callee 0x007F0370: solveIslandConstraints_007F0370 (Iterates over constraint islands, initializes QP solver workspaces, solves each island, and copies results back.)
+extern void ext_007F0370(void* islands, void* output);
+// Known callee 0x007F0290: cdecl, one stack argument (taken from self+0x0C); return value unused.
+extern void ext_007F0290(void* arg);
+
+// IAT slots the original asm calls through (call ebx = [0x924274], call dword ptr [0x924260]).
+// mem_00924274 -> KERNEL32!WaitForSingleObject, mem_00924260 -> KERNEL32!SetEvent.
+extern void* mem_00924274;
+extern void* mem_00924260;
+// mem_00AA7E40 is the /GS stack cookie loaded in the prolog/epilog (xor with ebp); portable C++ has no equivalent.
+extern int mem_00AA7E40;
+
+// @name Unknown::workerLoop_007D5FF0
+// @class Unknown
+// @summary Worker-thread loop: allocates a scratch buffer, then forever waits on the work handle and dispatches on the state word (0 = solve islands, 1 = run callback), signalling the done event after each pass.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 int32_t field_0x10
+// @field Unknown +0x18 int32_t field_0x18
+// @field Unknown +0x2C void* field_0x2C
+// @field Unknown +0x30 void** field_0x30
+void fn_007D5FF0(void* self, void* arg) {
+    (void)&mem_00AA7E40;
+    using WaitFn = uint32_t(__stdcall*)(void*, uint32_t);
+    using SetEventFn = int(__stdcall*)(void*);
+
+    const uint32_t blocks = static_cast<uint32_t>(lift_field<int32_t>(self, 0x18)) + 1u;
+    ext_006A6EC0(blocks << 12);
+    ext_007D5DA0(0);
+
+    const WaitFn waitForSingleObject = reinterpret_cast<WaitFn>(mem_00924274);
+    const SetEventFn setEvent = reinterpret_cast<SetEventFn>(mem_00924260);
+
+    for (;;) {
+        waitForSingleObject(lift_field<void*>(self, 0x2C), 0xFFFFFFFFu);
+
+        const int32_t state = lift_field<int32_t>(self, 0x10);
+        if (state == 0) {
+            if (ext_007D5F50(self, 0) != 0) {
+                do {
+                    ext_007F0370(lift_field<void*>(self, 0x08), arg);
+                } while (ext_007D5F50(self, 0) != 0);
+            }
+        } else if (state == 1) {
+            if (ext_007D5F50(self, 1) != 0) {
+                do {
+                    ext_007F0290(lift_field<void*>(self, 0x0C));
+                } while (ext_007D5F50(self, 1) != 0);
+            }
+        }
+
+        void** doneEvent = lift_field<void**>(self, 0x30);
+        setEvent(*doneEvent);
+    }
+}
+} // namespace lift_007D5FF0
