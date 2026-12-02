@@ -9467,3 +9467,43 @@ extern uint8_t __thiscall fn_00786300(void* self, void* node, uint32_t /*unused*
     return 0;
 }
 } // namespace lift_00786300
+
+// [0x00785E70]
+namespace lift_00785E70 {
+extern void* __fastcall ext_006CA020(void* self, int edx, int n);
+extern uint32_t __fastcall ext_006C9C30(void* self);
+extern uint8_t __fastcall ext_006D02D0(void* self, int edx, int n);
+extern float __fastcall ext_006C9E80(void* self);
+extern uint32_t mem_00925284;
+extern uint32_t mem_00B609B0;
+extern uint32_t mem_00B609B8;
+extern uint32_t mem_00B609BC;
+
+// @name checkNeighborhoodRange
+// @summary Checks whether an entry and its [index-2, index+2] neighborhood within [minIndex, maxIndex] have values in [minVal, maxVal].
+uint8_t __cdecl fn_00785E70(void* self, int index, int minIndex, int maxIndex, float minVal, float maxVal) {
+    (void)mem_00925284;
+    (void)mem_00B609B0;
+    (void)mem_00B609B8;
+    (void)mem_00B609BC;
+    void* entry = ext_006CA020(self, 0, index);
+    if (ext_006C9C30(entry) & 0x8u) {
+        if (!ext_006D02D0(self, 0, index)) {
+            return 0;
+        }
+    }
+
+    int end = index - 2;
+    for (int i = index + 2; i >= end; --i) {
+        if (i <= maxIndex && i >= minIndex) {
+            void* cur = ext_006CA020(self, 0, i);
+            float val = ext_006C9E80(cur);
+            if (!(val >= minVal && val <= maxVal)) {
+                return 0;
+            }
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_00785E70
