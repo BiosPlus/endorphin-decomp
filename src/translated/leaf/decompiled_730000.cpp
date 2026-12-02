@@ -8052,3 +8052,220 @@ uint8_t __thiscall fn_00730830(void* self, void* arg1) {
     return result;
 }
 } // namespace lift_00730830
+
+// [0x00730220]
+namespace lift_00730220 {
+// @name Unknown::dispatchLoadByType_00730220
+// @class Unknown
+// @summary Dispatches loading and registration of scene, node, camera, texture, deformer, FBX, material, and animation objects by type string.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB8 uint8_t field_0xB8
+
+
+    extern const char mem_00AAD3A8[];
+    extern const char mem_00AAD264[];
+    extern const char mem_00AAD40C[];
+    extern const char mem_00AAD404[];
+    extern const char mem_00AAD20C[];
+    extern const char mem_00AABEF8[];
+    extern const char mem_00AA87B0[];
+    extern const char mem_00AA8788[];
+    extern const char mem_00AAD3FC[];
+    extern const char mem_00AAD3EC[];
+    extern const char mem_00AAD100[];
+    extern const char mem_00AAD0F4[];
+    extern const char mem_00AA96F8[];
+    extern const char mem_00AAD21C[];
+    extern const char mem_00AAA374[];
+    extern const char mem_00AAB8C0[];
+    extern const char mem_00AACD0C[];
+
+uint8_t __thiscall ext_006BA7C0(const void* self, const char* other);
+int32_t __thiscall ext_0072F8D0(void* self, void* arg);
+void __thiscall ext_006BC7C0(void* self, int32_t value);
+int32_t __thiscall ext_006E7460(void* self);
+void* __thiscall ext_006D3560(void* self, int32_t arg1);
+const char* __thiscall ext_006BADB0(void* self);
+void __thiscall ext_00782D90(void* self, const char* key, void* value);
+bool __thiscall ext_00736CB0(void* self, void* target);
+void __thiscall ext_0079C220(void* self, const char* key, uint32_t value);
+void* __thiscall ext_006D37E0(void* self, int32_t arg);
+uint8_t __thiscall ext_0073EF50(void* self, void* target);
+void* __thiscall ext_006D3900(void* self, int32_t arg);
+void __thiscall ext_0073E150(void* self, void* target);
+void* __thiscall ext_006D39B0(void* self, int32_t arg);
+uint8_t __thiscall ext_0073F420(void* self, void* arg0);
+void* __thiscall ext_006D3B90(void* self, int32_t arg1, int32_t arg2);
+void __thiscall ext_00740470(void* self, void* target);
+int32_t __thiscall ext_006BC430(void* self, void* item);
+int32_t __thiscall ext_006BC630(void* self, int32_t arg1);
+void* __thiscall ext_006BC610(void* self, int32_t index);
+uint8_t __thiscall ext_00734EE0(void* self, void* arg1);
+void __thiscall ext_006BC6F0(void* self, int32_t index);
+void* __thiscall ext_006D3A60(void* self, int32_t arg1, uint8_t arg2);
+bool __thiscall ext_00735140(void* self, void* dstContainer, uint8_t flagOverride);
+bool __thiscall ext_006BC760(void* self, void* value);
+void* __thiscall ext_006D3CB0(void* self, int32_t arg);
+uint8_t __thiscall ext_00736D80(void* self, void* arg0);
+uint8_t __thiscall ext_006BC3B0(void* self, void* target);
+int32_t __thiscall ext_006BC460(void* self, int32_t arg1);
+void* __thiscall ext_006BC440(void* self, int32_t index);
+void __thiscall ext_00732F10(void* self, void* arg0, void** arg1);
+int32_t __thiscall ext_006BC540(void* self, int32_t arg1);
+void* __thiscall ext_006BC520(void* self, int32_t index);
+uint32_t __thiscall ext_00726B40(void* self, const char* key, uint32_t defaultValue);
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+uint8_t __thiscall ext_0079CD60(void* self, void* list, void* factory);
+void __thiscall ext_00742E60(void* self, void* arg0);
+void __thiscall ext_006D2160(void* self);
+
+static void registerObjectEntry(void* self, void* obj) {
+    auto** vtable = *reinterpret_cast<void***>(obj);
+    using FnSlot0C = void*(__thiscall*)(void*);
+    void* inner = reinterpret_cast<FnSlot0C>(vtable[0x0C / 4])(obj);
+
+    auto** innerVtable = *reinterpret_cast<void***>(inner);
+    using FnSlot00 = uint32_t(__thiscall*)(void*, uint32_t, uint32_t);
+    uint32_t val = reinterpret_cast<FnSlot00>(innerVtable[0])(inner, 0, 0);
+
+    const char* key = ext_006BADB0(obj);
+    ext_0079C220(lift_field<void*>(self, 0xAC), key, val);
+}
+
+uint8_t __thiscall fn_00730220(void* self, void* arg0, void* arg1, void* arg2, void* arg3) {
+    if (ext_006BA7C0(arg1, mem_00AAD3A8)) {
+        int32_t res = ext_0072F8D0(self, arg2);
+        ext_006BC7C0(arg0, res);
+        return 1;
+    }
+
+    if (ext_006BA7C0(arg1, mem_00AAD264)) {
+        int32_t a3 = ext_006E7460(arg3);
+        void* obj = ext_006D3560(lift_field<void*>(self, 0x04), a3);
+        const char* key = ext_006BADB0(obj);
+        ext_00782D90(reinterpret_cast<uint8_t*>(self) + 0xB8, key, obj);
+        ext_00736CB0(self, obj);
+        registerObjectEntry(self, obj);
+        return 1;
+    }
+
+    if (ext_006BA7C0(arg1, mem_00AAD40C)) {
+        int32_t a3 = ext_006E7460(arg3);
+        void* obj = ext_006D37E0(lift_field<void*>(self, 0x04), a3);
+        ext_0073EF50(self, obj);
+        registerObjectEntry(self, obj);
+        return 1;
+    }
+
+    if (ext_006BA7C0(arg1, mem_00AAD404)) {
+        int32_t a3 = ext_006E7460(arg3);
+        void* obj = ext_006D3900(lift_field<void*>(self, 0x04), a3);
+        ext_0073E150(self, obj);
+        registerObjectEntry(self, obj);
+        return 1;
+    }
+
+    if (ext_006BA7C0(arg1, mem_00AAD20C)) {
+        int32_t a3 = ext_006E7460(arg3);
+        void* obj = ext_006D39B0(lift_field<void*>(self, 0x04), a3);
+        ext_0073F420(self, obj);
+        registerObjectEntry(self, obj);
+        return 1;
+    }
+
+    if (ext_006BA7C0(arg1, mem_00AABEF8)) {
+        if (ext_006BA7C0(arg2, mem_00AA87B0) || ext_006BA7C0(arg2, mem_00AA8788)) {
+            int32_t a2 = ext_006E7460(arg2);
+            int32_t a3 = ext_006E7460(arg3);
+            void* obj = ext_006D3B90(lift_field<void*>(self, 0x04), a3, a2);
+            ext_00740470(self, obj);
+            ext_006BC430(arg0, obj);
+            registerObjectEntry(self, obj);
+        }
+        return 1;
+    }
+
+    if (ext_006BA7C0(arg1, mem_00AAD3FC)) {
+        if (ext_006BA7C0(arg2, mem_00AAD3EC)) {
+            int32_t a3 = ext_006E7460(arg3);
+            int32_t idx = ext_006BC630(arg0, a3);
+            if (idx != -1) {
+                void* item = ext_006BC610(arg0, idx);
+                if (!ext_00734EE0(self, item)) {
+                    ext_006BC6F0(arg0, idx);
+                }
+            }
+        } else if (ext_006BA7C0(arg2, mem_00AAD100) || ext_006BA7C0(arg2, mem_00AAD0F4)) {
+            uint8_t flag = ext_006BA7C0(arg2, mem_00AAD100);
+            int32_t a3 = ext_006E7460(arg3);
+            void* sub = lift_field<void*>(self, 0x04);
+            void* obj = ext_006D3A60(sub, a3, flag);
+            if (!ext_00735140(self, obj, flag)) {
+                auto** vtable = *reinterpret_cast<void***>(sub);
+                using FnSlot90 = void(__thiscall*)(void*, void*);
+                reinterpret_cast<FnSlot90>(vtable[0x90 / 4])(sub, obj);
+            } else {
+                ext_006BC760(arg0, obj);
+            }
+        }
+        return 1;
+    }
+
+    if (ext_006BA7C0(arg1, mem_00AA96F8)) {
+        int32_t a3 = ext_006E7460(arg3);
+        void* obj = ext_006D3CB0(lift_field<void*>(self, 0x04), a3);
+        ext_00736D80(self, obj);
+        ext_006BC3B0(arg0, obj);
+        registerObjectEntry(self, obj);
+        return 1;
+    }
+
+    if (ext_006BA7C0(arg1, mem_00AAD21C)) {
+        if (ext_006BA7C0(arg2, mem_00AAA374)) {
+            int32_t a3 = ext_006E7460(arg3);
+            int32_t idx = ext_006BC460(arg0, a3);
+            if (idx != -1) {
+                void* obj = ext_006BC440(arg0, idx);
+                ext_00732F10(self, obj, &arg3);
+                registerObjectEntry(self, obj);
+            }
+        }
+        return 1;
+    }
+
+    if (ext_006BA7C0(arg1, mem_00AAB8C0)) {
+        if (ext_006BA7C0(arg2, mem_00AAB8C0)) {
+            int32_t a3 = ext_006E7460(arg3);
+            int32_t idx = ext_006BC540(arg0, a3);
+            if (idx != -1) {
+                void* obj = ext_006BC520(arg0, idx);
+                void* ac = lift_field<void*>(self, 0xAC);
+                ext_00726B40(reinterpret_cast<uint8_t*>(ac) + 4, mem_00AACD0C, 0x64);
+
+                uint8_t list[20];
+                ext_006D2130(list, 0x10, 4);
+
+                auto** vtable = *reinterpret_cast<void***>(obj);
+                using FnSlot0C = void*(__thiscall*)(void*);
+                void* factory = reinterpret_cast<FnSlot0C>(vtable[0x0C / 4])(obj);
+
+                ext_0079CD60(lift_field<void*>(self, 0xAC), list, factory);
+                ext_00742E60(self, obj);
+
+                void* inner = reinterpret_cast<FnSlot0C>(vtable[0x0C / 4])(obj);
+                auto** innerVtable = *reinterpret_cast<void***>(inner);
+                using FnSlot00 = uint32_t(__thiscall*)(void*, uint32_t, uint32_t);
+                uint32_t val = reinterpret_cast<FnSlot00>(innerVtable[0])(inner, 0, 0);
+
+                const char* key = reinterpret_cast<const char*>(ext_006E7460(arg3));
+                ext_0079C220(lift_field<void*>(self, 0xAC), key, val);
+                ext_006D2160(list);
+            }
+        }
+        return 1;
+    }
+
+    return 1;
+}
+} // namespace lift_00730220
