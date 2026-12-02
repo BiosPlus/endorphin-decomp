@@ -11159,3 +11159,65 @@ BOOL __thiscall fn_00467050(void* self, uint32_t flag) {
     }
 }
 } // namespace lift_00467050
+
+// [0x00466A30] sub_00466A30 (250 bytes)
+namespace lift_00466A30 {
+extern void* ext_006A5EDE(void);
+extern void __thiscall ext_006A60D6(void* self);
+extern void __thiscall ext_00466450(void* self);
+extern void __thiscall ext_004664A0(void* self);
+extern void __thiscall ext_00465F30(void* self, void* str);
+extern void __thiscall ext_00466900(void* self);
+extern void ext_00465940(void);
+extern void __thiscall ext_00466360(void* self);
+extern void __thiscall ext_00465ED0(void* self);
+extern void ext_00465B00(void);
+extern void __cdecl ext_00465DE0(void);
+extern void ext_00466240(void);
+extern void ext_0040BF20(void);
+extern void __thiscall ext_00465FB0(void* self, void* arg);
+
+// MSVCP80 imports (called through IAT slots)
+extern void* mem_00924FE4; // std::string::string(const char*)  (__thiscall)
+extern void* mem_00924FF4; // std::string::~string              (__thiscall)
+
+// @name loadDocumentWithProgress
+// @summary Initializes progress UI, loads the document from a path string, updates main frame and views, and returns TRUE; on exception resets progress state, logs the error, and returns FALSE.
+BOOL __thiscall fn_00466A30(void* self, const char* name) {
+    using StrCtorFn = void(__thiscall*)(void*, const char*);
+    using StrDtorFn = void(__thiscall*)(void*);
+
+    auto str_ctor = reinterpret_cast<StrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
+
+    void* app_ctx = ext_006A5EDE();
+    ext_006A60D6(lift_field<void*>(app_ctx, 0x04));
+
+    try {
+        ext_00466450(self);
+        ext_004664A0(self);
+
+        uint8_t str[0x1c];
+        str_ctor(str, name);
+        ext_00465F30(self, str);
+        str_dtor(str);
+
+        ext_00466900(self);
+        ext_00465940();
+        ext_00466360(self);
+        ext_00465ED0(self);
+        ext_00465B00();
+        ext_00465DE0();
+        ext_00466240();
+        ext_0040BF20();
+        return TRUE;
+    } catch (...) {
+        // The catch-path argument at [ebp-0x18] is written by the unwinder and
+        // is not recoverable from this function's disassembly; passed as null.
+        void* exc_arg = nullptr;
+        ext_00466360(self);
+        ext_00465FB0(self, exc_arg);
+        return FALSE;
+    }
+}
+} // namespace lift_00466A30
