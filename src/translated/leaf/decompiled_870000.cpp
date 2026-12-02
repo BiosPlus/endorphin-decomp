@@ -1845,3 +1845,23 @@ int __cdecl fn_00870040(
     }
 }
 } // namespace lift_00870040
+
+// [0x008725F0]
+namespace lift_008725F0 {
+// @name parseOrThrow_008725F0
+// @summary Calls ext_00872490(arg1, self); if null, throws via ext_00870E40(arg1, 0x10), then stores result at +0x78 and calls ext_00640240(self, result).
+// @field unknown +0x78 void* field_0x78
+
+void* ext_00872490(uint32_t arg1, void* self);
+void ext_00870E40(void* self, uint32_t arg1);
+void ext_00640240(void* self, void* arg);
+
+void fn_008725F0(void* self, uint32_t arg1) {
+    void* node = ext_00872490(arg1, self);
+    if (node == nullptr) {
+        ext_00870E40(reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)), 0x10u);
+    }
+    lift_field<void*>(self, 0x78) = node;
+    ext_00640240(self, node);
+}
+} // namespace lift_008725F0

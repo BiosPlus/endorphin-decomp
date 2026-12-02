@@ -120,6 +120,7 @@ struct unknown_Fields {
     // +0x68  int32_t                  field_0x68  (evidence: 0x006D03E0) // CONFLICT: multiple definitions at +0x68
     // +0x68  void*                    field_0x68  (evidence: 0x00441C10, 0x0044BA00) // CONFLICT: multiple definitions at +0x68
     // +0x78  AddCharacterDialog       field_0x78  (evidence: 0x004406C0) // CONFLICT: multiple definitions at +0x78
+    // +0x78  void*                    field_0x78  (evidence: 0x008725F0) // CONFLICT: multiple definitions at +0x78
     // +0x78  void**                   field_0x78  (evidence: 0x006D03E0) // CONFLICT: multiple definitions at +0x78
     // +0x7C  uint32_t                 field_0x7c  (evidence: 0x00448600)
     // +0x80  uint8_t                  field_0x80  (evidence: 0x00668FC0)
