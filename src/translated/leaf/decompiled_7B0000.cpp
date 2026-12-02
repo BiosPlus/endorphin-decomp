@@ -14263,3 +14263,41 @@ void fn_007B94E0(void* slot, uint32_t mode) {
     }
 }
 } // namespace lift_007B94E0
+
+// [0x007B8C10]
+namespace lift_007B8C10 {
+// @name parse3dsKeyframerChunk
+// @summary Searches for the 0xB000 keyframer chunk, parses matching child keyframe object nodes, and renumbers the keyframe list.
+// @field ChunkNode +0x00 uint32_t chunkId
+// @field ChunkNode +0x10 uint32_t nextSibling
+// @field ChunkNode +0x14 uint32_t firstChild
+
+
+extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern uint16_t ext_007B8B60(uint32_t chunkId);
+extern void ext_007B8C70(uint32_t node);
+extern void ext_007B8E30(void);
+extern const uint8_t mem_00999858;
+
+void fn_007B8C10(void* rootPtr) {
+    uint32_t found = 0;
+    ext_007B2D80(lift_field<uint32_t>(rootPtr, 0), 0xB000, &found);
+    if (!found) {
+        return;
+    }
+
+    void* foundPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(found));
+    uint32_t child = lift_field<uint32_t>(foundPtr, 0x14);
+    while (child) {
+        void* childPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(child));
+        uint16_t kind = ext_007B8B60(lift_field<uint32_t>(childPtr, 0x00));
+        int16_t expected = static_cast<int16_t>(static_cast<int8_t>(mem_00999858));
+        if (static_cast<int16_t>(kind) == expected) {
+            ext_007B8C70(child);
+        }
+        child = lift_field<uint32_t>(childPtr, 0x10);
+    }
+
+    ext_007B8E30();
+}
+} // namespace lift_007B8C10
