@@ -8794,3 +8794,94 @@ extern uint8_t __thiscall fn_00778410(void* self, void* obj, void* arg2, const v
     return 1;
 }
 } // namespace lift_00778410
+
+// [0x00772950]
+namespace lift_00772950 {
+// @name sub_00772950
+// @summary Exports node property/keyframe classification data to a file stream and optionally recurses into child nodes.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC void* file_stream
+// @field Unknown +0xFC uint8_t field_0xFC
+// @field Unknown +0xFE uint8_t field_0xFE
+
+
+struct QuadDouble {
+    double v[4];
+};
+
+extern uint32_t __thiscall ext_006C2ED0(void* self);
+extern int32_t __thiscall ext_006C3030(void* self);
+extern void* __thiscall ext_006D3D70(void* self);
+extern void __thiscall ext_007294F0(void* self, void* arg1);
+extern bool __thiscall ext_006D5090(void* self, uint32_t value);
+extern int32_t __thiscall ext_006FD980(void* self, int32_t arg1);
+extern void* __thiscall ext_006FDD40(void* self, int32_t arg1, int32_t arg2);
+extern void* __thiscall ext_0070C130(void* self, void* out);
+extern int32_t __thiscall ext_00773660(void* self, QuadDouble q);
+extern void __cdecl ext_006D80A0(void);
+extern void* __thiscall ext_006BADB0(void* self);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, int32_t index, int32_t flag);
+
+extern uint32_t mem_0092525C;
+
+void __thiscall fn_00772950(void* self, void* node, uint8_t recursive) {
+    if (static_cast<uint8_t>(ext_006C2ED0(node)) == 1 || lift_field<uint8_t>(self, 0xFE) == 1) {
+        void* esi = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C3030(node)));
+        int32_t edi = 0;
+
+        auto vcall0 = [](void* obj) -> int32_t {
+            using Fn = int32_t(__thiscall*)(void*);
+            return (*reinterpret_cast<Fn**>(obj))[0](obj);
+        };
+
+        int32_t kind = vcall0(esi);
+        if (kind == 5 || kind == 6 || (kind == 4 && lift_field<uint8_t>(self, 0xFC) == 1)) {
+            void* field04 = lift_field<void*>(self, 0x04);
+            void* obj = ext_006D3D70(field04);
+            ext_007294F0(obj, node);
+            esi = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C3030(node)));
+            ext_006D5090(lift_field<void*>(self, 0x04), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
+        }
+
+        if (vcall0(esi) == 4) {
+            int32_t count = ext_006FD980(esi, 0);
+            if (count > 0) {
+                void* item = ext_006FDD40(esi, count - 1, 0);
+                QuadDouble buf{};
+                void* quad = ext_0070C130(item, &buf);
+                QuadDouble arg{};
+                std::memcpy(&arg, quad, sizeof(QuadDouble));
+                edi = ext_00773660(self, arg);
+                ext_006D80A0();
+            }
+
+            using FprintfFn = int(__cdecl*)(void*, const char*, ...);
+            auto fprintf_fn = reinterpret_cast<FprintfFn>(static_cast<uintptr_t>(mem_0092525C));
+
+            fprintf_fn(lift_field<void*>(self, 0xAC), reinterpret_cast<const char*>(0x00AAEEA8));
+            fprintf_fn(lift_field<void*>(self, 0xAC), reinterpret_cast<const char*>(0x00AAED80));
+            fprintf_fn(lift_field<void*>(self, 0xAC), reinterpret_cast<const char*>(0x00AAEE94));
+
+            void* name = ext_006BADB0(node);
+            fprintf_fn(lift_field<void*>(self, 0xAC), reinterpret_cast<const char*>(0x00AAEEE4), name);
+            fprintf_fn(lift_field<void*>(self, 0xAC), reinterpret_cast<const char*>(0x00AAEE14));
+            fprintf_fn(lift_field<void*>(self, 0xAC), reinterpret_cast<const char*>(0x00AAED98));
+            fprintf_fn(lift_field<void*>(self, 0xAC), reinterpret_cast<const char*>(0x00AAEEDC));
+
+            int32_t val = (static_cast<uint8_t>(ext_006C2ED0(node)) == 1) ? edi : -edi;
+            fprintf_fn(lift_field<void*>(self, 0xAC), reinterpret_cast<const char*>(0x00AAED78), val);
+            fprintf_fn(lift_field<void*>(self, 0xAC), reinterpret_cast<const char*>(0x00AAEED4));
+            fprintf_fn(lift_field<void*>(self, 0xAC), reinterpret_cast<const char*>(0x00AAEDD4));
+        }
+    }
+
+    if (recursive != 0) {
+        int32_t n = ext_006C2860(node, 0);
+        for (int32_t i = 0; i < n; ++i) {
+            void* child = ext_006C28D0(node, i, 1);
+            fn_00772950(self, child, recursive);
+        }
+    }
+}
+} // namespace lift_00772950
