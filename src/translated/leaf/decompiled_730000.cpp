@@ -7144,3 +7144,424 @@ bool __thiscall fn_0073DCD0(void* self, void* target) {
     return true;
 }
 } // namespace lift_0073DCD0
+
+// [0x0073D5F0]
+namespace lift_0073D5F0 {
+// @name Unknown::loadSerializedData_0073D5F0
+// @class Unknown
+// @summary Deserializes table/grid dimensions, mode flags, 4-double cells, and row/column arrays from the +0xAC subobject into target, then runs post-load initialization.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0xAC void* field_0xAC
+// @field Target +0x1B0 int32_t field_0x1B0
+// @field Target +0x1B4 int32_t field_0x1B4
+// @field Target +0x1D8 uint32_t field_0x1D8
+
+extern uint32_t mem_009251D0;
+extern double mem_0098F3E0;
+
+uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+int32_t __thiscall ext_00726AE0(void* self);
+void __thiscall ext_00726840(void* self);
+void __thiscall ext_00717EA0(void* self, uint32_t a, uint32_t b);
+const char* __thiscall ext_00726A40(void* self);
+void* __fastcall ext_00728D30(void* self);
+void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+void* __thiscall ext_006E7440(void* self, uint32_t index);
+void __thiscall ext_006D7C80(void* self, uint32_t a, uint32_t b);
+void __thiscall ext_00717EC0(void* self, uint32_t a, uint32_t val1, uint32_t b, uint32_t val2);
+uint32_t __thiscall ext_00726900(void* self);
+int32_t __fastcall ext_006DEEC0(void* self);
+double __thiscall ext_00726BE0(void* self);
+uint32_t __thiscall ext_006D23F0(uint32_t self, uint32_t index);
+int32_t __fastcall ext_007180A0(void* self);
+int32_t __fastcall ext_007180B0(void* self);
+int32_t __fastcall ext_00718030(void* self);
+int32_t __fastcall ext_00718010(void* self);
+int32_t __fastcall ext_00718060(void* self);
+int32_t __fastcall ext_00718020(void* self);
+uint8_t __thiscall ext_0079D6D0(const void* self);
+void __thiscall ext_007097B0(void* self, void* target);
+bool __thiscall ext_00738C70(void* self, void* target);
+void __thiscall ext_00738CB0(void* self, void* target);
+uint8_t __thiscall ext_0073A1D0(void* self, void* target);
+bool __thiscall ext_0073A260(void* self, void* target);
+
+bool __thiscall fn_0073D5F0(void* self, void* target) {
+    bool ok = true;
+    void* ac = lift_field<void*>(self, 0xAC);
+    void* ac4 = static_cast<uint8_t*>(ac) + 4;
+
+    ext_00726B40(ac4, 0x00AAE328, 0);
+
+    if (ext_00726770(ac4, 0x00AAE31C)) {
+        uint32_t a = static_cast<uint32_t>(ext_00726AE0(ac4));
+        uint32_t b = static_cast<uint32_t>(ext_00726AE0(ac4));
+        ext_00726840(ac4);
+        ext_00717EA0(target, a, b);
+    }
+
+    uint32_t val1 = 0;
+    uint32_t val2 = 0;
+    if (ext_00726770(ac4, 0x00AAE314)) {
+        using stricmp_t = int(__cdecl*)(const char*, const char*);
+        auto stricmp_fn = reinterpret_cast<stricmp_t>(static_cast<uintptr_t>(mem_009251D0));
+        auto parseMode = [&](uint32_t& outVal) {
+            const char* s = ext_00726A40(ac4);
+            if (stricmp_fn(s, reinterpret_cast<const char*>(0x00AAE308)) == 0) {
+                outVal = 0;
+            } else if (stricmp_fn(s, reinterpret_cast<const char*>(0x00AAE300)) == 0) {
+                outVal = 1;
+            } else if (stricmp_fn(s, reinterpret_cast<const char*>(0x00AAE2F8)) == 0) {
+                outVal = 2;
+            } else {
+                ext_006E7410(ext_00728D30(ac4), 10, 0x00AAE2D0);
+                ext_006E7440(static_cast<uint8_t*>(self) + 8, 0);
+                ok = false;
+            }
+        };
+        parseMode(val1);
+        parseMode(val2);
+        ext_00726840(ac4);
+    }
+
+    if (ext_00726770(ac4, 0x00AAE2C0)) {
+        lift_field<uint32_t>(target, 0x1D8) = static_cast<uint32_t>(ext_00726AE0(ac4));
+        uint32_t a = static_cast<uint32_t>(ext_00726AE0(ac4));
+        uint32_t b = static_cast<uint32_t>(ext_00726AE0(ac4));
+        ext_006D7C80(target, a, b);
+        ext_00726840(ac4);
+    }
+
+    if (ext_00726770(ac4, 0x00AAE2B8)) {
+        uint32_t a = static_cast<uint32_t>(ext_00726AE0(ac4));
+        uint32_t b = static_cast<uint32_t>(ext_00726AE0(ac4));
+        ext_00726840(ac4);
+        ext_006D7C80(target, a, b);
+    }
+
+    if (ext_00726770(ac4, 0x00AAE2AC)) {
+        uint32_t a = static_cast<uint32_t>(ext_00726AE0(ac4));
+        uint32_t b = static_cast<uint32_t>(ext_00726AE0(ac4));
+        ext_00726840(ac4);
+        ext_00717EC0(target, a, val1, b, val2);
+    }
+
+    if (ext_00726770(ac4, 0x00AAE2A4)) {
+        int32_t count = lift_field<int32_t>(target, 0x1B4) * lift_field<int32_t>(target, 0x1B0);
+        if (ext_00726900(ac4) != static_cast<uint32_t>(count * 4)) {
+            ext_006E7410(ext_00728D30(ac4), 9, 0x00AAE26C);
+            ext_006E7440(static_cast<uint8_t*>(self) + 8, 1);
+            ok = false;
+        } else if (count > 0) {
+            for (int32_t i = 0; i < count; ++i) {
+                uint32_t base = static_cast<uint32_t>(ext_006DEEC0(target)) + static_cast<uint32_t>(i * 0x20);
+                for (uint32_t j = 0; j < 4; ++j) {
+                    double d = ext_00726BE0(ac4);
+                    *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(base, j))) = d;
+                }
+                if (*reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(base, 3))) <= mem_0098F3E0) {
+                    ext_006E7410(ext_00728D30(ac4), 10, 0x00AAE22C);
+                    ext_006E7440(static_cast<uint8_t*>(self) + 8, 2);
+                    ok = false;
+                }
+            }
+        }
+        ext_00726840(ac4);
+    }
+
+    auto readIntArray = [&](uint32_t key, int32_t count, int32_t* arr, uint32_t errStr, uint32_t errIdx) {
+        if (ext_00726770(ac4, key)) {
+            if (ext_00726900(ac4) != static_cast<uint32_t>(count)) {
+                ext_006E7410(ext_00728D30(ac4), 9, errStr);
+                ext_006E7440(static_cast<uint8_t*>(self) + 8, errIdx);
+                ok = false;
+            } else if (count > 0) {
+                for (int32_t i = 0; i < count; ++i) {
+                    arr[i] = ext_00726AE0(ac4);
+                }
+            }
+            ext_00726840(ac4);
+        }
+    };
+
+    readIntArray(0x00AAE21C, lift_field<int32_t>(target, 0x1B0),
+                 reinterpret_cast<int32_t*>(static_cast<intptr_t>(ext_007180A0(target))),
+                 0x00AAE1E4, 3);
+    readIntArray(0x00AAE1D4, lift_field<int32_t>(target, 0x1B4),
+                 reinterpret_cast<int32_t*>(static_cast<intptr_t>(ext_007180B0(target))),
+                 0x00AAE19C, 4);
+
+    auto readDoubleArray = [&](uint32_t key, int32_t count, double* arr, uint32_t errStr, uint32_t errIdx) {
+        if (ext_00726770(ac4, key)) {
+            if (ext_00726900(ac4) != static_cast<uint32_t>(count)) {
+                ext_006E7410(ext_00728D30(ac4), 9, errStr);
+                ext_006E7440(static_cast<uint8_t*>(self) + 8, errIdx);
+                ok = false;
+            } else if (count > 0) {
+                for (int32_t i = 0; i < count; ++i) {
+                    arr[i] = ext_00726BE0(ac4);
+                }
+            }
+            ext_00726840(ac4);
+        }
+    };
+
+    readDoubleArray(0x00AAE190, ext_00718030(target),
+                    reinterpret_cast<double*>(static_cast<intptr_t>(ext_00718010(target))),
+                    0x00AAE158, 5);
+    readDoubleArray(0x00AAE14C, ext_00718060(target),
+                    reinterpret_cast<double*>(static_cast<intptr_t>(ext_00718020(target))),
+                    0x00AAE114, 6);
+
+    if (ext_0079D6D0(ac) != 0) {
+        ext_007097B0(self, target);
+        ext_00738C70(self, target);
+    } else {
+        ext_00738CB0(self, target);
+        ext_0073A1D0(self, target);
+        ext_0073A260(self, target);
+    }
+
+    return ok;
+}
+} // namespace lift_0073D5F0
+
+// [0x00730CE0]
+namespace lift_00730CE0 {
+// @name Unknown::importSceneItems_00730CE0
+// @class Unknown
+// @summary Imports scene items across four keyed categories, updating progress and processing curves.
+// @field Unknown +0xac void* field_0xac
+// @field Unknown +0xb0 void* progressObj
+// @field Unknown +0xb4 void* field_0xb4
+
+
+struct StringBuf4C {
+    uint8_t data[0x4c];
+};
+
+extern void* __thiscall ext_006B9D10(void* self);
+extern void __thiscall ext_00784620(void* self, uint32_t arg);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern void __stdcall ext_00742540(void* self, void* arg1, void* container);
+extern uint32_t __cdecl ext_0071FC20(uint32_t value);
+extern int32_t __thiscall ext_007266C0(void* self, uint32_t key);
+extern void* __thiscall ext_006BA220(void* self, const char* str);
+extern void* __thiscall ext_006BA1C0(void* self, void* arg);
+extern const char* __thiscall ext_006E7460(void* self);
+extern int32_t __thiscall ext_007313F0(void* self);
+extern void __thiscall ext_006F9DB0(void* self, int32_t value);
+extern uint8_t __thiscall ext_00726770(void* self, uint32_t key);
+extern const char* __thiscall ext_00726A40(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern int32_t __thiscall ext_006BA660(void* self, const char* other);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __cdecl ext_006B9F80(void* out, void* a, void* b);
+extern uint8_t __thiscall ext_006BA780(void* self, void* other);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006BC370(void* self);
+extern void* __thiscall ext_006C2990(void* self, const char* name, uint32_t recursive, uint32_t useAltName);
+extern void* __thiscall ext_006BC380(void* self);
+extern void* __thiscall ext_006DC6A0(void* self, const char* name);
+extern uint8_t __thiscall ext_00726860(void* self);
+extern void* __thiscall ext_006DC480(void* self);
+extern int32_t __thiscall ext_006C9360(void* self);
+extern void __stdcall ext_00738C30(void* self, void* arg1, int32_t arg2);
+extern void* __thiscall ext_006C30A0(void* self);
+extern uint8_t __thiscall ext_0079D6D0(void* self);
+extern void __thiscall ext_0070D8A0(void* self, void* arg);
+extern uint8_t __thiscall ext_0072CF10(void* self, int32_t index);
+extern void __thiscall ext_007425F0(void* self, int32_t node, int32_t flag);
+extern void __thiscall ext_007268D0(void* self);
+extern void __thiscall ext_00726840(void* self);
+extern void* __thiscall ext_006B99C0(void* self);
+extern void* __thiscall ext_006E9460(void* self, const char* name);
+extern void* __thiscall ext_006E9030(void* self, StringBuf4C str);
+extern void* __thiscall ext_006E8E50(void* self, StringBuf4C str);
+extern void __thiscall ext_00784640(void* self);
+
+extern double mem_009334D8;
+
+static void updateProgress(void* self, int32_t& counter, int32_t totalCount) {
+    double totalDbl = static_cast<double>(totalCount);
+    float pct = static_cast<float>((static_cast<double>(counter) * mem_009334D8) / totalDbl);
+    counter++;
+    void* progressObj = lift_field<void*>(self, 0xb0);
+    using ProgressFn = void(__thiscall*)(void*, uint32_t, uint32_t, uint32_t, float);
+    (*reinterpret_cast<ProgressFn**>(progressObj))[0x8 / 4](progressObj, 0, 0, 0, pct);
+}
+
+static void processMatchedItem(void* self, void* arg1, void* item, uint8_t* str2, bool checkTypedAndCurve) {
+    if (item == nullptr) {
+        return;
+    }
+    ext_006DC6A0(item, ext_006E7460(str2));
+    using VSlot28 = void(__thiscall*)(void*, const char*);
+    (*reinterpret_cast<VSlot28**>(item))[0x28 / 4](item, ext_006E7460(str2));
+    if (ext_00726860(arg1) != 0) {
+        ext_00738C30(self, arg1, ext_006C9360(ext_006DC480(item)));
+        if (checkTypedAndCurve) {
+            if (ext_006C30A0(item) != nullptr && ext_0079D6D0(lift_field<void*>(self, 0xac)) != 0) {
+                void* entry = ext_006DC480(item);
+                ext_0070D8A0(ext_006C30A0(item), entry);
+            }
+        }
+        if (checkTypedAndCurve || true) {
+            // Note: second loop does not check 0xb4, only 1st, 3rd, 4th do.
+        }
+        ext_007268D0(arg1);
+    }
+    using VSlot2C = void(__thiscall*)(void*, uint32_t);
+    (*reinterpret_cast<VSlot2C**>(item))[0x2c / 4](item, 0);
+}
+
+uint8_t __thiscall fn_00730CE0(void* self, void* arg1, void* arg2, void* arg3) {
+    uint8_t str1[0x4c];
+    uint8_t str4[0x4c];
+    uint8_t container[0x14];
+    uint8_t str2[0x4c];
+    uint8_t str3[0x4c];
+
+    ext_006B9D10(str1);
+    ext_006B9D10(str4);
+    ext_00784620(container, 0x14);
+    ext_006B9D20(str2, static_cast<uint8_t*>(arg3) + 0x4c);
+    ext_00742540(self, arg1, container);
+    ext_0071FC20(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(container)));
+
+    int32_t counter = 0;
+    int32_t totalCount = ext_007266C0(arg1, 0xAAD264)
+                       + ext_007266C0(arg1, 0xAAD264)
+                       + ext_007266C0(arg1, 0xAAD264);
+
+    ext_006B9D10(str3);
+    ext_006BA220(str3, reinterpret_cast<const char*>(0xAAD42C));
+    ext_006BA1C0(str3, str2);
+
+    void* progressObj = lift_field<void*>(self, 0xb0);
+    using ProgressMsgFn = void(__thiscall*)(void*, uint32_t, const char*, uint32_t, uint32_t);
+    (*reinterpret_cast<ProgressMsgFn**>(progressObj))[0x8 / 4](progressObj, 0, ext_006E7460(str3), 0, 0);
+
+    ext_006F9DB0(arg3, ext_007313F0(self));
+
+    while (ext_00726770(arg1, 0xAAD264) != 0) {
+        updateProgress(self, counter, totalCount);
+        ext_006B9EC0(str1, ext_00726A40(arg1));
+
+        void* item = nullptr;
+        if (ext_006BA660(str1, reinterpret_cast<const char*>(0xAA873C)) != 0) {
+            uint8_t tempStrA[0x4c];
+            uint8_t tempStrB[0x4c];
+            uint8_t tempConcat[0x4c];
+            void* a = ext_006B9D80(tempStrA, reinterpret_cast<const char*>(0xAA873C));
+            void* b = ext_006B9D80(tempStrB, reinterpret_cast<const char*>(0xAA8704));
+            void* c = ext_006B9F80(tempConcat, b, a);
+            uint8_t eq = ext_006BA780(str1, c);
+            ext_006B9D70(tempConcat);
+            ext_006B9D70(tempStrB);
+            ext_006B9D70(tempStrA);
+
+            if (eq == 0) {
+                const char* s = ext_006E7460(str1);
+                item = ext_006C2990(ext_006BC370(arg3), s, 1, 0);
+            } else {
+                item = ext_006BC380(arg2);
+            }
+        } else {
+            item = ext_006BC380(arg2);
+        }
+
+        if (item != nullptr) {
+            ext_006DC6A0(item, ext_006E7460(str2));
+            using VSlot28 = void(__thiscall*)(void*, const char*);
+            (*reinterpret_cast<VSlot28**>(item))[0x28 / 4](item, ext_006E7460(str2));
+            if (ext_00726860(arg1) != 0) {
+                ext_00738C30(self, arg1, ext_006C9360(ext_006DC480(item)));
+                if (ext_006C30A0(item) != nullptr && ext_0079D6D0(lift_field<void*>(self, 0xac)) != 0) {
+                    void* entry = ext_006DC480(item);
+                    ext_0070D8A0(ext_006C30A0(item), entry);
+                }
+                if (ext_0072CF10(lift_field<void*>(self, 0xb4), 0xb) != 0) {
+                    ext_007425F0(self, ext_006C9360(ext_006DC480(item)), 0);
+                }
+                ext_007268D0(arg1);
+            }
+            using VSlot2C = void(__thiscall*)(void*, uint32_t);
+            (*reinterpret_cast<VSlot2C**>(item))[0x2c / 4](item, 0);
+        }
+        ext_00726840(arg1);
+    }
+
+    while (ext_00726770(arg1, 0xAA96F8) != 0) {
+        ext_006B9EC0(str1, ext_00726A40(arg1));
+        void* item = ext_006E9460(ext_006B99C0(arg2), ext_006E7460(str1));
+        if (item != nullptr) {
+            ext_006DC6A0(item, ext_006E7460(str2));
+            using VSlot28 = void(__thiscall*)(void*, const char*);
+            (*reinterpret_cast<VSlot28**>(item))[0x28 / 4](item, ext_006E7460(str2));
+            if (ext_00726860(arg1) != 0) {
+                ext_00738C30(self, arg1, ext_006C9360(ext_006DC480(item)));
+                ext_007268D0(arg1);
+            }
+            using VSlot2C = void(__thiscall*)(void*, uint32_t);
+            (*reinterpret_cast<VSlot2C**>(item))[0x2c / 4](item, 0);
+        }
+        ext_00726840(arg1);
+    }
+
+    while (ext_00726770(arg1, 0xAAD404) != 0) {
+        updateProgress(self, counter, totalCount);
+        ext_006B9EC0(str1, ext_00726A40(arg1));
+        StringBuf4C argStr;
+        ext_006B9D20(&argStr, str1);
+        void* item = ext_006E9030(ext_006B99C0(arg2), argStr);
+        if (item != nullptr) {
+            ext_006DC6A0(item, ext_006E7460(str2));
+            using VSlot28 = void(__thiscall*)(void*, const char*);
+            (*reinterpret_cast<VSlot28**>(item))[0x28 / 4](item, ext_006E7460(str2));
+            if (ext_00726860(arg1) != 0) {
+                ext_00738C30(self, arg1, ext_006C9360(ext_006DC480(item)));
+                if (ext_0072CF10(lift_field<void*>(self, 0xb4), 0xb) != 0) {
+                    ext_007425F0(self, ext_006C9360(ext_006DC480(item)), 0);
+                }
+                ext_007268D0(arg1);
+            }
+            using VSlot2C = void(__thiscall*)(void*, uint32_t);
+            (*reinterpret_cast<VSlot2C**>(item))[0x2c / 4](item, 0);
+        }
+        ext_00726840(arg1);
+    }
+
+    while (ext_00726770(arg1, 0xAAD40C) != 0) {
+        updateProgress(self, counter, totalCount);
+        ext_006B9EC0(str1, ext_00726A40(arg1));
+        StringBuf4C argStr;
+        ext_006B9D20(&argStr, str1);
+        void* item = ext_006E8E50(ext_006B99C0(arg2), argStr);
+        if (item != nullptr) {
+            ext_006DC6A0(item, ext_006E7460(str2));
+            using VSlot28 = void(__thiscall*)(void*, const char*);
+            (*reinterpret_cast<VSlot28**>(item))[0x28 / 4](item, ext_006E7460(str2));
+            if (ext_00726860(arg1) != 0) {
+                ext_00738C30(self, arg1, ext_006C9360(ext_006DC480(item)));
+                if (ext_0072CF10(lift_field<void*>(self, 0xb4), 0xb) != 0) {
+                    ext_007425F0(self, ext_006C9360(ext_006DC480(item)), 0);
+                }
+                ext_007268D0(arg1);
+            }
+            using VSlot2C = void(__thiscall*)(void*, uint32_t);
+            (*reinterpret_cast<VSlot2C**>(item))[0x2c / 4](item, 0);
+        }
+        ext_00726840(arg1);
+    }
+
+    ext_0071FC20(0);
+    ext_006B9D70(str3);
+    ext_006B9D70(str2);
+    ext_00784640(container);
+    ext_006B9D70(str4);
+    ext_006B9D70(str1);
+    return 1;
+}
+} // namespace lift_00730CE0

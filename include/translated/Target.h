@@ -70,8 +70,8 @@ struct Target_Fields {
     // +0x1A8 int32_t                  field_0x1A8  (evidence: 0x00760490) // CONFLICT: multiple definitions at +0x1A8
     // +0x1A8 void*                    field_0x1a8  (evidence: 0x004E27A0) // CONFLICT: multiple definitions at +0x1A8
     // +0x1AC int32_t                  field_0x1AC  (evidence: 0x00760490)
-    // +0x1B0 int32_t                  field_0x1B0  (evidence: 0x00760490)
-    // +0x1B4 int32_t                  field_0x1B4  (evidence: 0x00760490)
+    // +0x1B0 int32_t                  field_0x1B0  (evidence: 0x0073D5F0, 0x00760490)
+    // +0x1B4 int32_t                  field_0x1B4  (evidence: 0x0073D5F0, 0x00760490)
     // +0x1B8 int32_t                  field_0x1B8  (evidence: 0x00760490)
     // +0x1BC int32_t                  field_0x1BC  (evidence: 0x00760490)
     // +0x1C0 uint8_t                  field_0x1C0  (evidence: 0x00760490)
@@ -81,7 +81,8 @@ struct Target_Fields {
     // +0x1C4 int32_t                  count  (evidence: 0x0073C680)
     // +0x1D4 void**                   childrenBegin  (evidence: 0x00556020) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 uint8_t*                 items  (evidence: 0x0073C680) // CONFLICT: multiple definitions at +0x1D4
-    // +0x1D8 void**                   childrenEnd  (evidence: 0x00556020)
+    // +0x1D8 void**                   childrenEnd  (evidence: 0x00556020) // CONFLICT: multiple definitions at +0x1D8
+    // +0x1D8 uint32_t                 field_0x1D8  (evidence: 0x0073D5F0) // CONFLICT: multiple definitions at +0x1D8
     // +0x3D0 uint32_t                 field_0x3d0  (evidence: 0x004FAB30)
     // +0x40C uint8_t                  subTable2  (evidence: 0x007094E0, 0x00709630)
 };
