@@ -9943,3 +9943,32 @@ extern uint32_t fn_0080BA40(uint32_t a1, uint32_t a2) {
     return 0u;
 }
 } // namespace lift_0080BA40
+
+// [0x0080BD90] sub_0080BD90 (47 bytes)
+namespace lift_0080BD90 {
+// Known callee 0x00859E50: ResolveDwordThroughFlaggedIndirection (Returns the dword at p+0x00; if bit 0x04 of the byte at p+0x14 is set, returns the dword that value points to instead.)
+extern uint32_t ext_00859E50(uint32_t a1);
+// Known callee 0x008536D0: Ripemd160Context::update (Updates a 64-byte RIPEMD-160 hash context with input data, byte-swapping blocks when needed and invoking the compression function.)
+extern void ext_008536D0(uint8_t* ctx, uint32_t data, uint32_t len);
+
+// @name UpdateRipemd160FromFlaggedBuffer
+// @summary Resolves a base address from self+0x04 via ext_00859E50, adds self+0x08, and updates the RIPEMD-160 context at state+0x04 with self+0x0C bytes. Always returns 0.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+uint32_t fn_0080BD90(uint8_t* self, uint8_t* state) {
+    uint32_t len;
+    std::memcpy(&len, self + 0x0C, sizeof len);
+
+    uint32_t target;
+    std::memcpy(&target, self + 0x04, sizeof target);
+
+    uint32_t base = ext_00859E50(target);
+
+    uint32_t offset;
+    std::memcpy(&offset, self + 0x08, sizeof offset);
+
+    ext_008536D0(state + 0x04, base + offset, len);
+    return 0;
+}
+} // namespace lift_0080BD90
