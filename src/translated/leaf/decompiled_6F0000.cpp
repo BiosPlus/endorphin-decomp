@@ -8861,3 +8861,36 @@ uint8_t __thiscall fn_006F8E50(void* self, int32_t idx, const void* src) {
     return 1;
 }
 } // namespace lift_006F8E50
+
+// [0x006F8FF0]
+namespace lift_006F8FF0 {
+// @name Unknown::setSlot_006F8FF0
+// @class Unknown
+// @summary Sets or clears a slot in a 44x14 table at +0x3DCC and notifies ext_006C4DB0 / ext_006C4D70.
+// @field Unknown +0x00 int32_t field_0x00
+// @field Unknown +0x3DCC int32_t[44][14] field_0x3DCC
+
+extern void __stdcall ext_006C4DB0(int32_t a0, int32_t a1, int32_t a2, int32_t a3);
+extern void __stdcall ext_006C4D70(int32_t a0, int32_t a1, int32_t a2, int32_t a3);
+
+uint8_t __thiscall fn_006F8FF0(void* self, int32_t a1, int32_t a2, int32_t a3) {
+    if (a1 < 0 || a1 >= 0x2c || a3 < 1 || a3 >= 0xf) {
+        return 0;
+    }
+
+    int32_t idx = a3 - 1;
+    int32_t* slot = &lift_field<int32_t>(self, 0x3dcc + 4 * (idx + 14 * a1));
+    if (*slot != 0) {
+        ext_006C4DB0(lift_field<int32_t>(self, 0), 3, a1, idx);
+    }
+
+    if (a2 != 0) {
+        *slot = a2;
+        ext_006C4D70(lift_field<int32_t>(self, 0), 3, a1, idx);
+    } else {
+        *slot = 0;
+    }
+
+    return 1;
+}
+} // namespace lift_006F8FF0
