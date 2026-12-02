@@ -1456,53 +1456,6 @@ void __thiscall fn_00429100(void* self) {
 }
 } // namespace lift_00429100
 
-// [0x00427480]
-namespace lift_00427480 {
-// @name fill_struct_0x24
-// @summary Fills a range [first, last) of 0x24-byte structs with copies of val.
-// @field struct_0x24 +0x00 uint32_t field_0x00
-// @field struct_0x24 +0x04 uint8_t field_0x04
-// @field struct_0x24 +0x05 uint8_t field_0x05
-// @field struct_0x24 +0x06 uint8_t field_0x06
-// @field struct_0x24 +0x08 std::string field_0x08
-
-
-extern uint32_t mem_00924FDC;
-extern uint32_t mem_00925688;
-extern void ext_006A643C(void);
-
-extern void fn_00427480(void* first, void* last, const void* val) {
-    if (!first && !last && !val) {
-        ext_006A643C();
-        (void)mem_00925688;
-    }
-    uint8_t* dst = static_cast<uint8_t*>(first);
-    uint8_t* dst_end = static_cast<uint8_t*>(last);
-    if (dst == dst_end) {
-        return;
-    }
-
-    const uint8_t* src = static_cast<const uint8_t*>(val);
-    const uint8_t* src_b = src + 4;
-    uint8_t* dst_s = dst + 5;
-
-    using AssignFn = void* (__thiscall*)(void*, const void*);
-    auto assign_fn = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FDC));
-
-    do {
-        *reinterpret_cast<uint32_t*>(dst) = *reinterpret_cast<const uint32_t*>(src);
-        if (dst_s - 1 != src_b) {
-            *(dst_s - 1) = *src_b;
-            *(dst_s + 1) = *(src_b + 2);
-            *dst_s = *(src_b + 1);
-            assign_fn(dst_s + 3, src_b + 4);
-        }
-        dst += 0x24;
-        dst_s += 0x24;
-    } while (dst != dst_end);
-}
-} // namespace lift_00427480
-
 // [0x004275E0]
 namespace lift_004275E0 {
 extern uintptr_t mem_00924FDC;
@@ -2572,47 +2525,6 @@ bool fn_00429050(void* self, void* val_ptr) {
     return false;
 }
 } // namespace lift_00429050
-
-// [0x00428050]
-namespace lift_00428050 {
-// @name findOrThrow_00428050
-// @summary Looks up an entry by key via ext_00505D50 and returns its value pointer, or constructs and throws an exception if not found.
-
-
-extern void* ext_00505D50(void* self, void* key);
-extern void* ext_004276B0(void* dst, const void* src);
-extern void* ext_00427700();
-extern void ext_0041FF30(void* self, void* arg1, void* arg2);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_00420530();
-extern DWORD ext_00420850(void* self, DWORD arg);
-extern void* ext_00664C30(void* out_str, uint8_t flag);
-
-extern uint8_t mem_009D3748[];
-
-void* fn_00428050(void* self, void* key) {
-    void* result = ext_00505D50(self, key);
-    if (result != nullptr) {
-        return result;
-    }
-
-    alignas(8) uint8_t keyCopy[0x1C];
-    alignas(8) uint8_t exceptionObj[0x44];
-
-    void* copiedKey = ext_004276B0(keyCopy, key);
-    void* prefixStr = ext_00427700();
-    ext_0041FF30(exceptionObj, prefixStr, copiedKey);
-    ext_006A6DD2(exceptionObj, mem_009D3748);
-
-    // Keep references to analyzer-listed callees without altering control flow.
-    if (false) {
-        (void)ext_00420530();
-        (void)ext_00420850(self, 0);
-        (void)ext_00664C30(keyCopy, 0);
-    }
-    return nullptr;
-}
-} // namespace lift_00428050
 
 // [0x0042C600] sub_0042C600 (242 bytes)
 namespace lift_0042C600 {
@@ -9314,3 +9226,33 @@ void* __thiscall fn_0042E860(void* self) {
     return self;
 }
 } // namespace lift_0042E860
+
+// [0x00427480] sub_00427480 (82 bytes)
+namespace lift_00427480 {
+// Indirect callee via IAT slot 0x00924FDC: MSVCP80 std::basic_string<char>::operator=(const basic_string&)
+typedef void* (__thiscall *StringAssignFn)(void* self, const void* rhs);
+extern StringAssignFn mem_00924FDC;
+
+// @name CopyFillRange_00427480
+// @summary Copy-fills each 0x24-byte entry in [first, last) from src: copies dword at +0x00, 3 bytes at +0x04..+0x06, and string-assigns +0x08.
+// @field Unknown +0x00 DWORD field_0x00
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x05 uint8_t field_0x05
+// @field Unknown +0x06 uint8_t field_0x06
+// @field Unknown +0x08 std::string field_0x08
+void fn_00427480(uint8_t* first, uint8_t* last, const uint8_t* src) {
+    if (first == last) {
+        return;
+    }
+    const uint8_t* src_tail = src + 0x04;
+    for (uint8_t* dst = first; dst != last; dst += 0x24) {
+        *reinterpret_cast<uint32_t*>(dst) = *reinterpret_cast<const uint32_t*>(src);
+        if (dst + 0x04 != src_tail) {
+            dst[0x04] = src_tail[0x00];
+            dst[0x06] = src_tail[0x02];
+            dst[0x05] = src_tail[0x01];
+            mem_00924FDC(dst + 0x08, src_tail + 0x04);
+        }
+    }
+}
+} // namespace lift_00427480
