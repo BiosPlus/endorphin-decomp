@@ -2511,3 +2511,83 @@ bool __thiscall fn_00765AE0(void* self, const char* name, void* material, void* 
     return true;
 }
 } // namespace lift_00765AE0
+
+// [0x0076ABB0] sub_0076ABB0 (368 bytes)
+namespace lift_0076ABB0 {
+struct Block32 {
+    uint32_t w[8];
+};
+
+extern void ext_007A5E50(void** pObj);
+extern void* ext_006D2390(void* self, uint32_t arg1);
+extern void ext_0076AD20(uint32_t dst,
+                         uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                         uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+extern void* ext_0071CB00(void* self, void* out);
+extern void ext_007AAA90(void** ctx_ptr);
+extern void ext_007AAF80(void* bc, void* target);
+extern void ext_007AAB30(void* self);
+extern void ext_006D80A0();
+
+extern void* mem_009252D0;
+
+// @name Unknown::buildRenderState_0076ABB0
+// @class Unknown
+// @summary Builds a 0x38-byte render state from a name (up to 10 bytes), fills float fields from a forwarded block and quad, and returns the state.
+// @field Unknown +0xBC void* field_0xBC
+// @field RenderState +0x00 char field_0x00[10]
+// @field RenderState +0x04 float field_0x04
+// @field RenderState +0x08 float field_0x08
+// @field RenderState +0x0A uint8_t field_0x0A
+// @field RenderState +0x0C float field_0x0C
+// @field RenderState +0x10 float field_0x10
+// @field RenderState +0x14 float field_0x14
+void* fn_0076ABB0(void* self, uint32_t a0, Block32 block, const char* name) {
+    (void)a0;
+
+    void* state = nullptr;
+    ext_007A5E50(&state);
+    uint8_t* s = static_cast<uint8_t*>(state);
+    s[0x0A] = 0;
+
+    const size_t len = std::strlen(name);
+    if (len < 10) {
+        std::memcpy(s, name, len);
+    } else {
+        using StrncpyFn = char* (*)(char*, const char*, size_t);
+        auto strncpy_slot = reinterpret_cast<StrncpyFn>(mem_009252D0);
+        strncpy_slot(reinterpret_cast<char*>(s), name, 10);
+        s[0x0A] = 0;
+    }
+
+    uint32_t fwd[8] = {};
+    ext_006D2390(fwd, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&block)));
+
+    double vec[3] = {};
+    ext_0076AD20(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)),
+                 fwd[0], fwd[1], fwd[2], fwd[3],
+                 fwd[4], fwd[5], fwd[6], fwd[7]);
+
+    *reinterpret_cast<float*>(s + 0x0C) = static_cast<float>(vec[0]);
+    *reinterpret_cast<float*>(s + 0x10) = static_cast<float>(vec[1]);
+    *reinterpret_cast<float*>(s + 0x14) = static_cast<float>(vec[2]);
+
+    double quad[4] = {};
+    ext_0071CB00(self, quad);
+
+    uint8_t* target = static_cast<uint8_t*>(state);
+    *reinterpret_cast<float*>(target + 0x04) = static_cast<float>(quad[1]);
+    *reinterpret_cast<float*>(target + 0x08) = static_cast<float>(quad[2]);
+    *reinterpret_cast<float*>(target + 0x0C) = static_cast<float>(quad[3]);
+
+    void* ctx = nullptr;
+    ext_007AAA90(&ctx);
+
+    ext_007AAF80(*reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0xBC), state);
+
+    ext_007AAB30(&ctx);
+    ext_006D80A0();
+
+    return state;
+}
+} // namespace lift_0076ABB0
