@@ -1246,3 +1246,50 @@ uint32_t fn_008105C0(uint32_t a1, uint32_t a2, uint32_t a3) {
     return ext_00810550(a1, a2, (uint32_t)(uintptr_t)&a3, 0);
 }
 } // namespace lift_008105C0
+
+// [0x008105E0]
+namespace lift_008105E0 {
+extern uint32_t ext_00810550(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// @name ParseFormatAndDispatchDefault
+// @summary Wrapper that forwards (a1, a2, 0, a3) to ParseFormatAndDispatch (ext_00810550).
+uint32_t fn_008105E0(uint32_t a1, uint32_t a2, uint32_t a3) {
+    return ext_00810550(a1, a2, 0, a3);
+}
+} // namespace lift_008105E0
+
+// [0x00810730] sub_00810730 (160 bytes)
+namespace lift_00810730 {
+extern uint32_t ext_008596E0(uint32_t size);
+extern void* ext_00859740(void* dst, uint8_t value, uint32_t count);
+extern int32_t ext_0080DD00(int32_t mode, uint32_t fmt_arg, uint32_t params_arg, uint32_t va_arg_ptr, uint32_t args_ptr);
+extern int32_t ext_008107D0(void* scanner, uint32_t fmt, uint32_t specs);
+extern uint32_t ext_00859730(void* hMem);
+
+// @name ScanfWithScratchBuffer
+// @summary Allocates a 0x5A00 scratch buffer, builds a 0x20-byte scanner block, parses format and runs ScanfCore, frees the buffer and returns status.
+uint32_t fn_00810730(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6) {
+    uint32_t mem = ext_008596E0(0x5A00);
+    if (mem == 0) {
+        return (uint32_t)-1;
+    }
+
+    uint32_t blk[8];
+    ext_00859740(blk, 0, 0x20);
+    blk[0] = a3;
+    blk[2] = a1;
+    blk[6] = a2;
+    blk[7] = 0;
+
+    int32_t r = ext_0080DD00(2, a4, mem, a5, a6);
+    if (r >= 0) {
+        r = ext_008107D0(blk, a4, mem);
+        if (blk[7] != 0) {
+            r = (int32_t)blk[7];
+        }
+    }
+
+    ext_00859730((void*)(uintptr_t)mem);
+    return (uint32_t)r;
+}
+} // namespace lift_00810730
