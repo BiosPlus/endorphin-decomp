@@ -11256,3 +11256,50 @@ void __cdecl fn_007A4C40(void* scene, const void* mat) {
     }
 }
 } // namespace lift_007A4C40
+
+// [0x007A2580]
+namespace lift_007A2580 {
+extern void ext_007AA510(uint32_t idx);
+extern void* ext_007A9C80(void* self, uint32_t index, uint32_t type);
+extern void ext_007A2620(void* node, void* dst);
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B61218;
+
+// @name get3dsKeyframerNode_007A2580
+// @summary Validates a 3DS chunk handle (tag 0x4D4D or 0xC23D), looks up the N-th 0xB002 keyframer node, and parses it into dst.
+// @field Chunk3DS +0x00 uint32_t tag
+void fn_007A2580(uint32_t* p, uint32_t index, void* dst) {
+    if (p == nullptr || dst == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    if (*p == 0) {
+        ext_007AA510(5);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t* chunk = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(*p));
+    uint32_t tag = *chunk;
+    if (tag != 0x4D4D && tag != 0xC23D) {
+        ext_007AA510(6);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void* node = ext_007A9C80(p, index, 0xB002);
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    if (node != nullptr) {
+        ext_007A2620(node, dst);
+    }
+}
+} // namespace lift_007A2580
