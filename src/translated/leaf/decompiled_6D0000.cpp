@@ -10389,3 +10389,129 @@ extern int64_t __thiscall fn_006DABA0(void* self, uint8_t flag, int32_t mode) {
     return c4;
 }
 } // namespace lift_006DABA0
+
+// [0x006D9940]
+namespace lift_006D9940 {
+// @name TimeValue::formatString
+// @class TimeValue
+// @summary Formats the 64-bit time value into buf as a timecode string (style 0) or a frame count string (other styles), with inf/-inf and negative sign handling.
+// @field TimeValue +0x00 int64_t value
+
+extern int32_t __cdecl ext_006D98E0(void);
+extern bool __thiscall ext_006DAE30(void* self, int64_t* out1, int64_t* out2, int64_t* out3,
+                                    int64_t* out4, int64_t* out5, int64_t* out6, int32_t mode);
+extern int64_t __thiscall ext_006DABA0(void* self, uint8_t flag, int32_t mode);
+extern int64_t ext_006DADA0(int32_t mode);
+
+extern void* mem_00925218; // IAT MSVCR80!sprintf
+extern const char mem_00AA9394[];
+extern const char mem_00AA9388[];
+extern const char mem_00AA9378[];
+extern const char mem_00AA9368[];
+extern const char mem_00AA9358[];
+extern const char mem_00AA9340[];
+extern const char mem_00AA932C[];
+extern const char mem_00AA9318[];
+extern const char mem_00AA9304[];
+extern const char mem_00AA92E8[];
+extern const char mem_00AA92E4[];
+extern const char mem_00AA92DC[];
+extern const char mem_00AA92D4[];
+extern const char mem_00AA92CC[];
+extern const char mem_00AA92C4[];
+extern const char mem_00AA92B8[];
+extern const char mem_00AA92B0[];
+extern const char mem_00AA92A8[];
+extern const char mem_00AA929C[];
+extern const char mem_00AA9290[];
+extern const char mem_00AA9280[];
+extern const char mem_00AA9270[];
+
+typedef int(__cdecl* SprintfFn)(char*, const char*, ...);
+
+static inline int64_t absAdj(int64_t v) {
+    uint64_t s = static_cast<uint64_t>(v >> 63);
+    uint64_t r = (static_cast<uint64_t>(v) ^ s) - s;
+    if (r == 0x8000000000000000ULL) r -= 1;
+    return static_cast<int64_t>(r);
+}
+
+static inline void copyStr(char* dst, const char* src) {
+    size_t n = 0;
+    while (src[n]) ++n;
+    for (size_t i = 0; i <= n; ++i) dst[i] = src[i];
+}
+
+extern char* __thiscall fn_006D9940(void* self, char* buf, int32_t units, int32_t rateMode, int32_t style) {
+    SprintfFn sp = *reinterpret_cast<SprintfFn*>(&mem_00925218);
+    buf[0] = 0;
+    if (style == 2) style = ext_006D98E0();
+    const int64_t v = *reinterpret_cast<const int64_t*>(self);
+    const bool neg = v < 0;
+    const bool isPosInf = v == INT64_MAX;
+    const bool isNegInf = v <= INT64_MIN + 1;
+
+    if (style == 0) {
+        int64_t o1 = 0, o2 = 0, o3 = 0, o4 = 0, o5 = 0, o6 = 0;
+        if (ext_006DAE30(self, &o1, &o2, &o3, &o4, &o5, &o6, rateMode)) {
+            int32_t a = static_cast<int32_t>(o1), b = static_cast<int32_t>(o2);
+            int32_t c = static_cast<int32_t>(o3), d = static_cast<int32_t>(o4);
+            int32_t f = static_cast<int32_t>(o6);
+            switch (units) {
+            case 1: sp(buf, mem_00AA9394, a); break;
+            case 2: sp(buf, mem_00AA9388, a, b); break;
+            case 3: sp(buf, mem_00AA9378, a, b, c); break;
+            case 4:
+                if (isPosInf) copyStr(buf, mem_00AA9368);
+                else if (isNegInf) copyStr(buf, mem_00AA9358);
+                else if (o6 != 0) sp(buf, mem_00AA9340, a, b, c, d);
+                else sp(buf, mem_00AA932C, a, b, c, d);
+                break;
+            case 5:
+                if (isPosInf) copyStr(buf, mem_00AA9318);
+                else if (isNegInf) copyStr(buf, mem_00AA9304);
+                else sp(buf, mem_00AA92E8, a, b, c, d, f);
+                break;
+            default: buf[0] = 0; break;
+            }
+        }
+        if (buf != nullptr && neg) buf[0] = '-';
+        return buf;
+    }
+
+    switch (units) {
+    case 1: {
+        if (isPosInf || isNegInf) { copyStr(buf, mem_00AA92E4); return buf; }
+        int64_t fr = ext_006DABA0(self, 1, rateMode);
+        if (neg) sp(buf, mem_00AA92DC, absAdj(fr));
+        else sp(buf, mem_00AA92D4, fr);
+        return buf;
+    }
+    case 2: {
+        if (isPosInf) { copyStr(buf, mem_00AA92CC); return buf; }
+        if (isNegInf) { copyStr(buf, mem_00AA92C4); return buf; }
+        int64_t fr = ext_006DABA0(self, 1, rateMode);
+        int64_t comp = ext_006DADA0(rateMode);
+        if (comp != 0) {
+            if (neg) sp(buf, mem_00AA92B8, absAdj(fr));
+            else sp(buf, mem_00AA92B0, fr);
+        } else {
+            if (neg) sp(buf, mem_00AA92A8, absAdj(fr));
+            else sp(buf, mem_00AA92D4, fr);
+        }
+        return buf;
+    }
+    case 3: {
+        if (isPosInf) { copyStr(buf, mem_00AA929C); return buf; }
+        if (isNegInf) { copyStr(buf, mem_00AA9290); return buf; }
+        int64_t fr = ext_006DABA0(self, 1, rateMode);
+        int64_t comp = ext_006DADA0(rateMode);
+        if (neg) sp(buf, mem_00AA9280, absAdj(fr), comp);
+        else sp(buf, mem_00AA9270, fr, comp);
+        return buf;
+    }
+    default:
+        return buf;
+    }
+}
+} // namespace lift_006D9940

@@ -8,6 +8,7 @@
 // Recovered field layout for TimeValue:
 namespace lifted_layout {
 struct TimeValue_Fields {
-    // +0x0   int64_t                  ticks  (evidence: 0x006DABA0, 0x006DAE30)
+    // +0x0   int64_t                  ticks  (evidence: 0x006DABA0, 0x006DAE30) // CONFLICT: multiple definitions at +0x0
+    // +0x0   int64_t                  value  (evidence: 0x006D9940) // CONFLICT: multiple definitions at +0x0
 };
 } // namespace lifted_layout
