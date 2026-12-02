@@ -9856,3 +9856,63 @@ void __thiscall fn_00418CD0(void* self) {
     ext_00418BE0(self, 0x00, 0x01);
 }
 } // namespace lift_00418CD0
+
+// [0x00418CE0] sub_00418CE0 (254 bytes)
+namespace lift_00418CE0 {
+// Known callee 0x0040D9C0: sub_0040D9C0 (Auto-lifted identical-shape clone of 0x00415ED0 (InitWithDefaultMode).)
+void* __thiscall ext_0040D9C0(void* self);
+// Known callee 0x006A5FA4: thunk_MFC80_ord_2020 (IAT jump thunk forwarding to MFC80!ord_2020.)
+int32_t __thiscall ext_006A5FA4(void* self);
+// Known callee 0x0040D9E0: sub_0040D9E0 (Destructor tail-call: restores vtable mem_0092B50C and tail-calls base destructor sub_0040C1D0.)
+void __thiscall ext_0040D9E0(void* self);
+// Known callee 0x0040ABC0: getStringByIndex (Copies one of two member strings by index (0 or 1) into the output string, or constructs from a default C-string.)
+void* __thiscall ext_0040ABC0(void* self, void* out_str, uint32_t index);
+// Known callee 0x0040AB60: getStringByIndex (Copies one of two std::string fields by index (0 or 1) or constructs from a default C-string)
+uint32_t __thiscall ext_0040AB60(void* self, void* out_str, uint32_t index);
+// Known callee 0x00418BE0: Unknown::refreshComboState_00418BE0
+void __thiscall ext_00418BE0(void* self, uint8_t arg1, uint8_t arg2);
+// Known callee 0x004174F0: Unknown::refreshStateFlags_004174F0
+void __thiscall ext_004174F0(void* self);
+
+// MSVCP80 / IAT slots.
+extern void* (__thiscall* mem_00924FDC)(void* self, const void* src);  // MSVCP80 std::string::operator=(const string&)
+extern void (__thiscall* mem_00924FF4)(void* self);                    // MSVCP80 std::string::~string()
+
+// @name Unknown::loadStringsAndRefreshCombo_00418CE0
+// @class Unknown
+// @summary If the subobject at +0x74 reports ready (vtable slot +0x94), builds a guard object, assigns strings 1 and 0 into +0x90 and +0xac, refreshes the combo state with flags (1,1) and the state flags, and destroys the guard.
+// @field Unknown +0x74 void* field_0x74 // subobject; vtable slot +0x94 reports ready and gates the whole body
+// @field Unknown +0x90 uint8_t field_0x90[0x1c] // std::string (string assigned from index 0)
+// @field Unknown +0xac uint8_t field_0xac[0x1c] // std::string (string assigned from index 1)
+void __thiscall fn_00418CE0(void* self) {
+    uint8_t* self_b = static_cast<uint8_t*>(self);
+
+    void* sub = *reinterpret_cast<void**>(self_b + 0x74);
+    void** vtbl = *reinterpret_cast<void***>(sub);
+    uint8_t ready = reinterpret_cast<uint8_t (__thiscall*)(void*)>(vtbl[0x94 / 4])(sub);
+    if (ready == 0) {
+        return;
+    }
+
+    // Frame: the std::string temp sits at +0x4 and the guard object starts at +0x20.
+    alignas(8) uint8_t frame[0x35c];
+    void* temp = frame + 0x4;
+    void* guard = frame + 0x20;
+
+    ext_0040D9C0(guard);
+    int32_t ok = ext_006A5FA4(guard);
+    if (ok == 1) {
+        void* s0 = ext_0040ABC0(guard, temp, 1);
+        mem_00924FDC(self_b + 0xac, s0);
+        mem_00924FF4(temp);
+
+        void* s1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0040AB60(guard, temp, 0)));
+        mem_00924FDC(self_b + 0x90, s1);
+        mem_00924FF4(temp);
+
+        ext_00418BE0(self, 1, 1);
+        ext_004174F0(self);
+    }
+    ext_0040D9E0(guard);
+}
+} // namespace lift_00418CE0
