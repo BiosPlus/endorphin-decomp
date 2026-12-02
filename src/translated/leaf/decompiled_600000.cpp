@@ -9228,3 +9228,67 @@ void fn_00602810() {
     }
 }
 } // namespace lift_00602810
+
+// [0x0060AB90]
+namespace lift_0060AB90 {
+// @name insertionSortPtrs
+// @summary Insertion-sorts a pointer range [begin, end) by two std::string fields (+0x04, +0x20)
+// @field Item +0x04 std::string field_0x04
+// @field Item +0x20 std::string field_0x20
+
+using StringLessFn = uint8_t(__cdecl*)(const void* lhs, const void* rhs);
+using StringEqFn = uint8_t(__cdecl*)(const void* lhs, const void* rhs);
+
+extern uint32_t mem_00924EF4; // MSVCP80 std::operator< (basic_string<char>)
+extern uint32_t mem_00924FC4; // MSVCP80 std::operator== (basic_string<char>)
+extern void __cdecl ext_00609850(uint8_t** first, uint8_t** middle, uint8_t** last, uint32_t arg3, uint32_t arg4);
+
+static bool item_less(const uint8_t* lhs, const uint8_t* rhs) {
+    auto str_less = reinterpret_cast<StringLessFn>(static_cast<uintptr_t>(mem_00924EF4));
+    auto str_eq = reinterpret_cast<StringEqFn>(static_cast<uintptr_t>(mem_00924FC4));
+
+    const void* lhs_key1 = lhs + 0x04;
+    const void* rhs_key1 = rhs + 0x04;
+    if (str_less(lhs_key1, rhs_key1) != 0) {
+        return true;
+    }
+    if (str_eq(lhs_key1, rhs_key1) == 0) {
+        return false;
+    }
+    return str_less(lhs + 0x20, rhs + 0x20) != 0;
+}
+
+void __cdecl sub_0060AB90(uint8_t** begin, uint8_t** end) {
+    if (begin == end) {
+        return;
+    }
+    uint8_t** cur = begin + 1;
+    if (cur == end) {
+        return;
+    }
+
+    uint8_t** next_it = cur + 1;
+    do {
+        if (item_less(*cur, *begin)) {
+            if (begin != cur && cur != next_it) {
+                ext_00609850(begin, cur, next_it, 0, 0);
+            }
+        } else {
+            uint8_t** insert_pos = cur;
+            uint8_t** scan = cur;
+            while (true) {
+                --scan;
+                if (!item_less(*cur, *scan)) {
+                    break;
+                }
+                insert_pos = scan;
+            }
+            if (insert_pos != cur && cur != next_it) {
+                ext_00609850(insert_pos, cur, next_it, 0, 0);
+            }
+        }
+        ++next_it;
+        ++cur;
+    } while (cur != end);
+}
+} // namespace lift_0060AB90
