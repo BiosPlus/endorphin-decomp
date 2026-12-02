@@ -6643,3 +6643,137 @@ uint8_t fn_007EA220(
     return 1;
 }
 } // namespace lift_007EA220
+
+// [0x007EC400] sub_007EC400 (658 bytes)
+namespace lift_007EC400 {
+extern uint32_t ext_007C6F70(uint32_t arg0);
+extern float ext_007C6F30(void* self);
+extern uint32_t ext_007C7000(uint32_t self);
+extern float ext_007CB970(void* self);
+extern float ext_007CAFC0(void* self);
+extern void ext_007E48D0(float* self, const float* a, const float* b);
+extern uint8_t ext_007EA220(
+    float* out_depth,
+    float* out_normal,
+    float* out_sep,
+    float** out_points_cursor,
+    uint16_t* out_flags,
+    float margin,
+    float radius,
+    float halfHeight,
+    float s7,
+    float s8,
+    const float* P,
+    float scale);
+
+extern double mem_0092A280;
+
+// @name Unknown::intersectCylinderBoxContacts_007EC400
+// @class Unknown
+// @summary Runs cylinder-box SAT intersection, transforms the contact normal and qualifying contact points, and appends 40-byte contact records.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0c int32_t field_0x0c
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1c int32_t field_0x1c
+extern uint8_t fn_007EC400(void* self, void* dst)
+{
+    auto P = [](uint32_t v) -> void* { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); };
+
+    const uint32_t p0 = lift_field<uint32_t>(self, 0x00);
+    const uint32_t p4 = lift_field<uint32_t>(self, 0x04);
+
+    const float* a = static_cast<const float*>(P(ext_007C6F70(p0)));
+    const float* b = static_cast<const float*>(P(ext_007C6F70(p4)));
+
+    const double d1 = static_cast<double>(ext_007C6F30(P(p4)));
+    const float r2 = ext_007C6F30(P(p0));
+    const float margin = static_cast<float>(static_cast<double>(r2) + d1);
+
+    const uint32_t g1 = ext_007C7000(p0);
+    const uint32_t g2 = ext_007C7000(p4);
+    const uint32_t p0Head = lift_field<uint32_t>(P(p0), 0x00);
+
+    lift_field<int32_t>(dst, 0x1c) = 0;
+    lift_field<int32_t>(dst, 0x0c) = 0;
+
+    const float ta = ext_007CB970(P(g1));
+    const float tb = ext_007CAFC0(P(g1));
+    const float tc = ext_007CB970(P(g2));
+    const float td = ext_007CAFC0(P(g2));
+
+    float mtx[16];
+    ext_007E48D0(mtx, static_cast<const float*>(P(p0Head)), a);
+
+    float points[128 * 3];
+    float* pointsCursor = points;
+    float outDepth = 0.0f;
+    float outNormal[3] = {0.0f, 0.0f, 0.0f};
+    float outSep = 0.0f;
+    uint16_t outFlags = 0;
+
+    const float scale = lift_field<float>(b, 0xa0);
+    const uint8_t ok = ext_007EA220(
+        &outDepth,
+        outNormal,
+        &outSep,
+        &pointsCursor,
+        &outFlags,
+        margin,
+        ta,
+        tb,
+        tc,
+        td,
+        mtx,
+        scale);
+    if (!ok) {
+        return 0;
+    }
+
+    const float n0 = outNormal[0];
+    const float n1 = outNormal[1];
+    const float n2 = outNormal[2];
+
+    const float worldN0 = a[0] * n0 + a[4] * n1 + a[8] * n2;
+    const float worldN1 = a[1] * n0 + a[5] * n1 + a[9] * n2;
+    const float worldN2 = a[2] * n0 + a[6] * n1 + a[10] * n2;
+
+    lift_field<float>(dst, 0x10) = worldN0;
+    lift_field<float>(dst, 0x14) = worldN1;
+    lift_field<float>(dst, 0x18) = worldN2;
+
+    uint8_t* outPtr = static_cast<uint8_t*>(P(lift_field<uint32_t>(dst, 0x04)));
+    lift_field<int32_t>(dst, 0x0c) = 0;
+
+    if (pointsCursor != points) {
+        const double threshold = static_cast<double>(outDepth) * mem_0092A280;
+        for (const float* p = points; p != pointsCursor; p += 3) {
+            if (lift_field<int32_t>(dst, 0x0c) >= lift_field<int32_t>(dst, 0x08)) {
+                break;
+            }
+
+            const float d = (p[0] * n0 + p[1] * n1 + p[2] * n2) - outSep;
+            if (static_cast<double>(d) < threshold) {
+                lift_field<float>(outPtr, 0x00) = a[0] * p[0] + a[4] * p[1] + a[8] * p[2] + a[12];
+                lift_field<float>(outPtr, 0x04) = a[1] * p[0] + a[5] * p[1] + a[9] * p[2] + a[13];
+                lift_field<float>(outPtr, 0x08) = a[2] * p[0] + a[6] * p[1] + a[10] * p[2] + a[14];
+                lift_field<float>(outPtr, 0x0c) = lift_field<float>(dst, 0x10);
+                lift_field<float>(outPtr, 0x10) = lift_field<float>(dst, 0x14);
+                lift_field<float>(outPtr, 0x14) = lift_field<float>(dst, 0x18);
+                lift_field<float>(outPtr, 0x18) = d;
+                lift_field<uint16_t>(outPtr, 0x1c) = outFlags;
+
+                lift_field<int32_t>(dst, 0x0c) += 1;
+                outPtr += 0x28;
+            }
+        }
+    }
+
+    const uint8_t hasContacts = (lift_field<int32_t>(dst, 0x0c) > 0) ? 1 : 0;
+    lift_field<int32_t>(dst, 0x1c) = hasContacts;
+    return hasContacts;
+}
+} // namespace lift_007EC400
