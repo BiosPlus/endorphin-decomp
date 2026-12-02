@@ -10638,3 +10638,19 @@ extern void* __thiscall fn_006D4200(void* self) {
     return ext_0072B2F0(obj, self);
 }
 } // namespace lift_006D4200
+
+// [0x006DDD50] sub_006DDD50 (95 bytes)
+namespace lift_006DDD50 {
+extern void* ext_006A5C62(size_t size);
+extern void* ext_006DDDB0(void* self, void* src);
+
+// @name alloc_and_ctor_006DDD50
+// @summary Allocates a 0xa0-byte object and constructs it from src; returns the object, or NULL if allocation fails.
+void* fn_006DDD50(void* src) {
+    void* obj = ext_006A5C62(0xa0);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_006DDDB0(obj, src);
+}
+} // namespace lift_006DDD50
