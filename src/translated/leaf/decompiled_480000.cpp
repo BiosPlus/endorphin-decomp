@@ -10431,3 +10431,73 @@ void fn_00483450(void* self, uint32_t arg0) {
     ext_0059A140(vec, out, vec_addr, begin, arg0_addr);
 }
 } // namespace lift_00483450
+
+// [0x0048B200] sub_0048B200 (147 bytes)
+namespace lift_0048B200 {
+extern int mem_00925134;
+
+// @name PtrVec::dispatchDynamicCast
+// @class PtrVec
+// @summary Walks a PtrVec of object pointers; dynamic_casts each one, calls ext_005A6300 on hits, and recurses into the sub-range at element+0x7C.
+// @field PtrVec +0x04 uint32_t begin
+// @field PtrVec +0x08 uint32_t end
+
+namespace {
+
+// The target is a 32-bit image: addresses are carried as uint32_t and converted here.
+inline void* ptrOf(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Mirrors `call dword ptr [0x925134]` (MSVCR80!_invalid_parameter_noinfo).
+inline void invalid_parameter() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)))();
+}
+
+}  // namespace
+
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* __cdecl ext_006A6E9E(void* inptr, int vfDelta, void* srcType, void* targetType, int isReference);
+extern void __thiscall ext_005A6300(void* self, void** item);
+
+void fn_0048B200(void* ctx, void* range) {
+    // Pre-loop validation: begin must not exceed end.
+    if (lift_field<uint32_t>(range, 0x04) > lift_field<uint32_t>(range, 0x08)) {
+        invalid_parameter();
+    }
+
+    uint32_t it = lift_field<uint32_t>(range, 0x04);
+    for (;;) {
+        // Loop top: re-validate begin <= end, then stop when it == end.
+        if (lift_field<uint32_t>(range, 0x04) > lift_field<uint32_t>(range, 0x08)) {
+            invalid_parameter();
+        }
+        if (it == lift_field<uint32_t>(range, 0x08)) {
+            return;
+        }
+        if (it >= lift_field<uint32_t>(range, 0x08)) {
+            invalid_parameter();
+        }
+
+        // dynamic_cast the element to the type pair at 0x00A2E2BC -> 0x00A2FBBC.
+        uint32_t obj = lift_field<uint32_t>(ptrOf(it), 0);
+        void* hit = ext_006A6E9E(ptrOf(obj), 0, ptrOf(0x00A2E2BC), ptrOf(0x00A2FBBC), 0);
+        if (hit != nullptr) {
+            ext_005A6300(ctx, &hit);
+        }
+
+        if (it >= lift_field<uint32_t>(range, 0x08)) {
+            invalid_parameter();
+        }
+
+        // Recurse into the sub-range stored at element + 0x7C.
+        uint32_t sub_obj = lift_field<uint32_t>(ptrOf(it), 0);
+        fn_0048B200(ctx, ptrOf(sub_obj + 0x7C));
+
+        if (it >= lift_field<uint32_t>(range, 0x08)) {
+            invalid_parameter();
+        }
+        it += 4;
+    }
+}
+} // namespace lift_0048B200
