@@ -8,6 +8,6 @@
 // Recovered field layout for Chunk3dsRoot:
 namespace lifted_layout {
 struct Chunk3dsRoot_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x007A8FA0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007A8FA0, 0x007AAF80)
 };
 } // namespace lifted_layout

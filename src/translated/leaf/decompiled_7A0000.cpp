@@ -5439,3 +5439,157 @@ void fn_007A8FA0(void* arg1, void* arg2) {
     lift_field<uint32_t>(lift_field<void*>(arg1, 0x0C), 0x08) = lift_field<uint32_t>(esi, 0x2C);
 }
 } // namespace lift_007A8FA0
+
+// [0x007AAF80]
+namespace lift_007AAF80 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B2D80(void* node, uint32_t key, void** out);
+extern void ext_007B2CA0(void** slot, uint32_t value);
+extern void ext_007B2E50(void* list, void* node);
+extern void ext_007B2EF0(void* list, uint32_t key, void** out);
+extern void* ext_007B3380(uint32_t size);
+extern char* ext_007B2480(const char* src);
+extern void* ext_007B3CB0(void** slot, uint32_t value);
+extern void ext_007B2E20(void* self, void* value);
+extern void ext_007B2D20(void* chunk);
+extern void ext_007B2C20(void** slot);
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B5D2C0;
+
+// Reports a diagnostic index, then returns whether the gate byte allows the
+// rest of the routine to run.
+static bool report_and_gate(uint32_t idx) {
+    ext_007AA510(idx);
+    return mem_00B61219 != 0;
+}
+
+static inline uint32_t u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Copies three DWORDs from rec+off..rec+off+8 into chunk+0..chunk+8.
+static void fill_triplet(void* chunk, const void* rec, ptrdiff_t off) {
+    lift_field<uint32_t>(chunk, 0) = lift_field<uint32_t>(rec, off);
+    lift_field<uint32_t>(chunk, 4) = lift_field<uint32_t>(rec, off + 4);
+    lift_field<uint32_t>(chunk, 8) = lift_field<uint32_t>(rec, off + 8);
+}
+
+// @name load3dsChunkRecord
+// @summary Validates a 3DS chunk-record cell and inserts the chunk entries built from the source record into the chunk trees (keys 0x3D3D..0x2100), then allocates and fills the 0x1C-byte chunk slots.
+// @field Chunk3dsCell +0x00 void* field_0x00
+// @field Chunk3dsRoot +0x00 uint32_t field_0x00
+// @field Chunk3dsSource +0x00 void* field_0x00
+// @field Chunk3dsSource +0x04 uint32_t field_0x04
+// @field Chunk3dsSource +0x08 uint32_t field_0x08
+// @field Chunk3dsSource +0x0c uint32_t field_0x0c
+// @field Chunk3dsSource +0x10 uint32_t field_0x10
+// @field Chunk3dsSource +0x14 uint32_t field_0x14
+// @field Chunk3dsSource +0x18 uint32_t field_0x18
+// @field Chunk3dsSource +0x1c uint32_t field_0x1c
+// @field Chunk3dsSource +0x20 uint32_t field_0x20
+// @field Chunk3dsSource +0x24 uint32_t field_0x24
+// @field Chunk3dsSource +0x28 uint32_t field_0x28
+// @field Chunk3dsSource +0x2c uint32_t field_0x2c
+// @field Chunk3dsSource +0x30 uint32_t field_0x30
+// @field Chunk3dsSource +0x34 uint32_t field_0x34
+// @field Chunk3dsSource +0x38 uint32_t field_0x38
+// @field Chunk3dsSlot +0x00 uint32_t field_0x00
+// @field Chunk3dsSlot +0x04 uint32_t field_0x04
+// @field Chunk3dsSlot +0x08 uint32_t field_0x08
+// @field Chunk3dsData +0x00 void* field_0x00
+// @field Chunk3dsAux +0x00 uint32_t field_0x00
+void fn_007AAF80(void* arg1, void* arg2) {
+    void* const cell = arg1;   // edi: root cell
+    void* const rec = arg2;    // esi: source record
+
+    if (cell == nullptr || rec == nullptr) {
+        if (!report_and_gate(2)) return;
+    }
+    if (lift_field<void*>(cell, 0) == nullptr) {
+        if (!report_and_gate(5)) return;
+    }
+
+    void* const root = lift_field<void*>(cell, 0);
+    if (lift_field<uint32_t>(root, 0) != 0x4d4d &&
+        lift_field<uint32_t>(root, 0) != 0xc23d) {
+        if (!report_and_gate(6)) return;
+    }
+
+    void* s1 = nullptr;
+    ext_007B2D80(root, 0x3d3d, &s1);
+    if (s1 == nullptr) {
+        ext_007B2CA0(&s1, 0x3d3d);
+        ext_007B2E50(root, s1);
+    }
+
+    void* s2 = nullptr;
+    ext_007B2EF0(s1, 0x1100, &s2);
+    void* const data = ext_007B3380(u32(s2));
+    void* const name_src = lift_field<void*>(rec, 0);
+    lift_field<void*>(data, 0) = ext_007B2480(
+        name_src != nullptr ? static_cast<const char*>(name_src)
+                            : reinterpret_cast<const char*>(&mem_00B5D2C0));
+
+    void* s3 = nullptr;
+    ext_007B2EF0(s1, 0x1200, &s3);
+    void* chunk = ext_007B3CB0(&s2, 0x10);
+    fill_triplet(chunk, rec, 0x04);
+    ext_007B2E20(s3, s2);
+    chunk = ext_007B3CB0(&s2, 0x13);
+    fill_triplet(chunk, rec, 0x04);
+    ext_007B2E20(s3, s2);
+
+    ext_007B2EF0(s1, 0x1300, &s3);
+    void* const aux = ext_007B3380(u32(s3));
+    lift_field<uint32_t>(aux, 0) = lift_field<uint32_t>(rec, 0x10);
+
+    chunk = ext_007B3CB0(&s2, 0x10);
+    fill_triplet(chunk, rec, 0x14);
+    ext_007B2E20(s3, s2);
+    chunk = ext_007B3CB0(&s2, 0x13);
+    fill_triplet(chunk, rec, 0x14);
+    ext_007B2E20(s3, s2);
+
+    chunk = ext_007B3CB0(&s2, 0x10);
+    fill_triplet(chunk, rec, 0x20);
+    ext_007B2E20(s3, s2);
+    chunk = ext_007B3CB0(&s2, 0x13);
+    fill_triplet(chunk, rec, 0x20);
+    ext_007B2E20(s3, s2);
+
+    chunk = ext_007B3CB0(&s2, 0x10);
+    fill_triplet(chunk, rec, 0x2c);
+    ext_007B2E20(s3, s2);
+    chunk = ext_007B3CB0(&s2, 0x13);
+    fill_triplet(chunk, rec, 0x2c);
+    ext_007B2E20(s3, s2);
+
+    ext_007B2D80(s1, 0x1101, &s2);
+    if (s2 == nullptr) {
+        ext_007B2D80(s1, 0x1201, &s2);
+    }
+    if (s2 == nullptr) {
+        ext_007B2D80(s1, 0x1301, &s2);
+    }
+    if (s2 != nullptr) {
+        ext_007B2D20(s2);
+    }
+
+    const uint32_t sel = lift_field<uint32_t>(rec, 0x38);
+    if (sel == 0) return;
+    if (s2 == nullptr) {
+        ext_007B2C20(&s2);
+        lift_field<uint32_t>(s2, 0) = 0x1101;
+        ext_007B2E50(s1, s2);
+    }
+    if (sel > 3) return;
+
+    // Jump table at 0x007AB2DC: case 0..3 in order.
+    switch (sel) {
+        case 0: lift_field<uint32_t>(s2, 0) = 0x1101; break;
+        case 1: lift_field<uint32_t>(s2, 0) = 0x1201; break;
+        case 2: lift_field<uint32_t>(s2, 0) = 0x1301; break;
+        default: lift_field<uint32_t>(s2, 0) = 0; break;
+    }
+}
+} // namespace lift_007AAF80

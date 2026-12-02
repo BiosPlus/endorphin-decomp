@@ -8,16 +8,22 @@
 // Recovered field layout for Chunk3dsSource:
 namespace lifted_layout {
 struct Chunk3dsSource_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x007A8FA0)
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x007A8FA0)
-    // +0xC   uint32_t                 field_0x0c  (evidence: 0x007A8FA0)
-    // +0x10  uint16_t                 field_0x10  (evidence: 0x007A8FA0)
-    // +0x14  uint32_t                 field_0x14  (evidence: 0x007A8FA0)
-    // +0x18  uint32_t                 field_0x18  (evidence: 0x007A8FA0)
-    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x007A8FA0)
-    // +0x20  uint32_t                 field_0x20  (evidence: 0x007A8FA0)
-    // +0x24  uint32_t                 field_0x24  (evidence: 0x007A8FA0)
-    // +0x28  uint32_t                 field_0x28  (evidence: 0x007A8FA0)
-    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x007A8FA0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007A8FA0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x007AAF80) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x007AAF80)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x007A8FA0, 0x007AAF80)
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x007A8FA0, 0x007AAF80)
+    // +0x10  uint16_t                 field_0x10  (evidence: 0x007A8FA0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x007AAF80) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x007A8FA0, 0x007AAF80)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x007A8FA0, 0x007AAF80)
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x007A8FA0, 0x007AAF80)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x007A8FA0, 0x007AAF80)
+    // +0x24  uint32_t                 field_0x24  (evidence: 0x007A8FA0, 0x007AAF80)
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x007A8FA0, 0x007AAF80)
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x007A8FA0, 0x007AAF80)
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x007AAF80)
+    // +0x34  uint32_t                 field_0x34  (evidence: 0x007AAF80)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x007AAF80)
 };
 } // namespace lifted_layout

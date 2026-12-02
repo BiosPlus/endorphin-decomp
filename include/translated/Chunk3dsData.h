@@ -8,7 +8,8 @@
 // Recovered field layout for Chunk3dsData:
 namespace lifted_layout {
 struct Chunk3dsData_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x007A8FA0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x007A8FA0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x007AAF80) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x007A8FA0)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x007A8FA0)
 };
