@@ -5928,3 +5928,24 @@ void fn_0077FEF0(void* self, uint32_t index, uint32_t value) {
     lift_field<uint32_t>(table, static_cast<ptrdiff_t>(index << 4)) = value;
 }
 } // namespace lift_0077FEF0
+
+// [0x0077FDB0] sub_0077FDB0 (112 bytes)
+namespace lift_0077FDB0 {
+// @name ParameterCacheHolder::init
+// @class ParameterCacheHolder
+// @summary Allocates an 8-byte ParameterCache, populates it via ParameterCache::populate, stores it at +0x00, and returns self.
+// @field ParameterCacheHolder +0x00 void* cache
+
+extern void* ext_006A5C62(size_t size);
+extern void* ext_007801D0(void* self);
+
+void* fn_0077FDB0(void* self) {
+    void* cache = ext_006A5C62(0x8);
+    if (cache != nullptr) {
+        *reinterpret_cast<void**>(self) = ext_007801D0(cache);
+    } else {
+        *reinterpret_cast<void**>(self) = nullptr;
+    }
+    return self;
+}
+} // namespace lift_0077FDB0
