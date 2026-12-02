@@ -6644,3 +6644,61 @@ extern void __fastcall fn_006C1670(void* self) {
     ext_00705450(self);
 }
 } // namespace lift_006C1670
+
+// [0x006C5A50]
+namespace lift_006C5A50 {
+extern const double mem_0092A270;
+
+// @name transformInverseMultiply
+// @summary Computes out = inverse(a) * b for 4x3 affine double matrices (with 0x20 row stride)
+void __cdecl sub_006C5A50(uint8_t* out, const uint8_t* a, const uint8_t* b) {
+    const double one = mem_0092A270;
+
+    auto read_d = [](const uint8_t* p, size_t off) -> double {
+        return *reinterpret_cast<const double*>(p + off);
+    };
+    auto write_d = [](uint8_t* p, size_t off, double v) {
+        *reinterpret_cast<double*>(p + off) = v;
+    };
+
+    double a00 = read_d(a, 0x00), a01 = read_d(a, 0x08), a02 = read_d(a, 0x10);
+    double a10 = read_d(a, 0x20), a11 = read_d(a, 0x28), a12 = read_d(a, 0x30);
+    double a20 = read_d(a, 0x40), a21 = read_d(a, 0x48), a22 = read_d(a, 0x50);
+    double ax  = read_d(a, 0x60), ay  = read_d(a, 0x68), az  = read_d(a, 0x70);
+
+    double s0 = one / (a00 * a00 + a01 * a01 + a02 * a02);
+    double s1 = one / (a10 * a10 + a11 * a11 + a12 * a12);
+    double s2 = one / (a20 * a20 + a21 * a21 + a22 * a22);
+
+    // Inverse 3x3 (transposed and scaled by inverse squared row norms)
+    double i00 = a00 * s0, i01 = a10 * s1, i02 = a20 * s2;
+    double i10 = a01 * s0, i11 = a11 * s1, i12 = a21 * s2;
+    double i20 = a02 * s0, i21 = a12 * s1, i22 = a22 * s2;
+
+    double b00 = read_d(b, 0x00), b01 = read_d(b, 0x08), b02 = read_d(b, 0x10);
+    double b10 = read_d(b, 0x20), b11 = read_d(b, 0x28), b12 = read_d(b, 0x30);
+    double b20 = read_d(b, 0x40), b21 = read_d(b, 0x48), b22 = read_d(b, 0x50);
+    double bx  = read_d(b, 0x60), by  = read_d(b, 0x68), bz  = read_d(b, 0x70);
+
+    double r00 = i00 * b00 + i01 * b10 + i02 * b20;
+    double r01 = i10 * b00 + i11 * b10 + i12 * b20;
+    double r02 = i20 * b00 + i21 * b10 + i22 * b20;
+
+    double r10 = i00 * b01 + i01 * b11 + i02 * b21;
+    double r11 = i10 * b01 + i11 * b11 + i12 * b21;
+    double r12 = i20 * b01 + i21 * b11 + i22 * b21;
+
+    double r20 = i00 * b02 + i01 * b12 + i02 * b22;
+    double r21 = i10 * b02 + i11 * b12 + i12 * b22;
+    double r22 = i20 * b02 + i21 * b12 + i22 * b22;
+
+    double rx = (i00 * bx + i01 * by + i02 * bz) - (i00 * ax + i01 * ay + i02 * az);
+    double ry = (i10 * bx + i11 * by + i12 * bz) - (i10 * ax + i11 * ay + i12 * az);
+    double rz = (i20 * bx + i21 * by + i22 * bz) - (i20 * ax + i21 * ay + i22 * az);
+
+    write_d(out, 0x00, r00); write_d(out, 0x08, r10); write_d(out, 0x10, r20);
+    write_d(out, 0x20, r01); write_d(out, 0x28, r11); write_d(out, 0x30, r21);
+    write_d(out, 0x40, r02); write_d(out, 0x48, r12); write_d(out, 0x50, r22);
+    write_d(out, 0x60, rx);  write_d(out, 0x68, ry);  write_d(out, 0x70, rz);
+}
+} // namespace lift_006C5A50
