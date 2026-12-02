@@ -6699,3 +6699,347 @@ void __thiscall fn_00523760(void* self, uint32_t count) {
     }
 }
 } // namespace lift_00523760
+
+// [0x0052B1A0]
+namespace lift_0052B1A0 {
+// @name ColorPalette::initDefaultColors_0052B1A0
+// @class ColorPalette
+// @summary Clears the color map and populates it with 80 default named RGBA color entries.
+// @field ColorPalette +0x04 void* colorMapWrapper
+// @field ColorPalette +0x08 void* colorMap
+// @field ColorPalette +0x0C void* mapHead
+// @field ColorPalette +0x10 uint32_t mapSize
+
+
+void __thiscall ext_0052AC70(void* self, void* arg);
+void* __thiscall ext_0052ADB0(void* self, void* key, const void* val);
+void* __thiscall ext_00532870(void* self, float r, float g, float b, float a, uint8_t flag, const void* desc);
+void __thiscall ext_00532770(void* self);
+
+extern void* mem_00924FE4;
+extern void* mem_00924FF4;
+
+extern const float mem_0092C8BC;
+extern const float mem_0092C8C8;
+extern const float mem_00932478;
+extern const float mem_0093247C;
+extern const float mem_009324A4;
+extern const float mem_0093F8EC;
+extern const float mem_00940634;
+extern const float mem_00940690;
+extern const float mem_00940694;
+extern const float mem_00953754;
+extern const float mem_00953758;
+extern const float mem_00953774;
+extern const float mem_00953778;
+extern const float mem_0095377C;
+extern const float mem_0095378C;
+extern const float mem_00953790;
+extern const float mem_00953794;
+extern const float mem_00953798;
+extern const float mem_0095379C;
+extern const float mem_009537A0;
+extern const float mem_009537A4;
+extern const float mem_009537A8;
+extern const float mem_009537AC;
+extern const float mem_009537B0;
+extern const float mem_009537B4;
+extern const float mem_009537B8;
+extern const float mem_009537BC;
+extern const float mem_009537C0;
+extern const float mem_009537C4;
+extern const float mem_009537C8;
+extern const float mem_009537CC;
+extern const float mem_009537D0;
+extern const float mem_009537D4;
+extern const float mem_009537D8;
+extern const float mem_009537DC;
+extern const float mem_009537E0;
+extern const float mem_009537E4;
+extern const float mem_009537E8;
+extern const float mem_009537EC;
+extern const float mem_00953804;
+extern const float mem_00953808;
+extern const float mem_00953820;
+extern const float mem_00953824;
+extern const float mem_00953828;
+extern const float mem_0095382C;
+extern const float mem_00953830;
+extern const float mem_00953834;
+extern const float mem_00953838;
+extern const float mem_0095383C;
+extern const float mem_00953840;
+extern const float mem_00953844;
+extern const float mem_00953848;
+extern const float mem_0095384C;
+extern const float mem_00953850;
+extern const float mem_00953854;
+extern const float mem_00953858;
+extern const float mem_0095385C;
+extern const float mem_00953860;
+extern const float mem_00953864;
+extern const float mem_00953868;
+extern const float mem_00953880;
+extern const float mem_00953884;
+extern const float mem_00953888;
+extern const float mem_0095388C;
+extern const float mem_00953890;
+extern const float mem_00953894;
+extern const float mem_00953898;
+extern const float mem_0095389C;
+extern const float mem_009538A8;
+extern const float mem_009538AC;
+extern const float mem_009538B0;
+extern const float mem_009538B4;
+extern const float mem_009538B8;
+extern const float mem_009538BC;
+extern const float mem_009538C0;
+extern const float mem_009538C4;
+extern const float mem_009538C8;
+extern const float mem_009538CC;
+extern const float mem_009538D0;
+extern const float mem_009538D4;
+extern const float mem_009538D8;
+extern const float mem_009538DC;
+extern const float mem_009538E0;
+extern const float mem_009538E4;
+extern const float mem_009538E8;
+extern const float mem_009538EC;
+extern const float mem_009538F0;
+extern const float mem_009538F4;
+extern const float mem_009538F8;
+extern const float mem_009538FC;
+extern const float mem_00953900;
+extern const float mem_00953904;
+extern const float mem_00953908;
+extern const float mem_00953920;
+extern const float mem_00953924;
+extern const float mem_00953928;
+
+extern const char mem_00928B5D[];
+extern const char mem_00928C00[];
+extern const char mem_00928C50[];
+extern const char mem_00928CE0[];
+extern const char mem_00928CE8[];
+extern const char mem_00928CF8[];
+extern const char mem_00928D04[];
+extern const char mem_00928D10[];
+extern const char mem_00928D18[];
+extern const char mem_00928D28[];
+extern const char mem_00928D30[];
+extern const char mem_00928D38[];
+extern const char mem_00928D44[];
+extern const char mem_00928D50[];
+extern const char mem_00928D5C[];
+extern const char mem_00928D70[];
+extern const char mem_00928D84[];
+extern const char mem_00928D94[];
+extern const char mem_0092F980[];
+extern const char mem_0092F994[];
+extern const char mem_0092F9AC[];
+extern const char mem_0092F9BC[];
+extern const char mem_0092F9C8[];
+extern const char mem_009328E8[];
+extern const char mem_009328F8[];
+extern const char mem_00934378[];
+extern const char mem_0093439C[];
+extern const char mem_009343D4[];
+extern const char mem_009343FC[];
+extern const char mem_00934424[];
+extern const char mem_00934448[];
+extern const char mem_00934474[];
+extern const char mem_009344A8[];
+extern const char mem_009344CC[];
+extern const char mem_009344F0[];
+extern const char mem_00934528[];
+extern const char mem_0093455C[];
+extern const char mem_0093458C[];
+extern const char mem_009345B4[];
+extern const char mem_009345D8[];
+extern const char mem_00934608[];
+extern const char mem_00934638[];
+extern const char mem_00934678[];
+extern const char mem_009346B8[];
+extern const char mem_009347B4[];
+extern const char mem_009347E4[];
+extern const char mem_00934804[];
+extern const char mem_0093481C[];
+extern const char mem_00934860[];
+extern const char mem_00934884[];
+extern const char mem_009348D8[];
+extern const char mem_00934904[];
+extern const char mem_009349BC[];
+extern const char mem_009349D8[];
+extern const char mem_009349FC[];
+extern const char mem_00934A70[];
+extern const char mem_00934A98[];
+extern const char mem_00934AB4[];
+extern const char mem_00934AE0[];
+extern const char mem_00934B0C[];
+extern const char mem_00934B38[];
+extern const char mem_00934B60[];
+extern const char mem_00937F08[];
+extern const char mem_00937F18[];
+extern const char mem_00953728[];
+extern const char mem_00953730[];
+extern const char mem_00953738[];
+extern const char mem_0095373C[];
+extern const char mem_00953744[];
+extern const char mem_0095374C[];
+extern const char mem_0095375C[];
+extern const char mem_00953764[];
+extern const char mem_0095376C[];
+extern const char mem_00953780[];
+extern const char mem_009537F0[];
+extern const char mem_0095380C[];
+extern const char mem_0095386C[];
+extern const char mem_00953878[];
+extern const char mem_009538A0[];
+extern const char mem_0095390C[];
+extern const char mem_00953918[];
+
+namespace {
+
+using StringCtorFn = void* (__thiscall*)(void* self, const char* s);
+using StringDtorFn = void (__thiscall*)(void* self);
+
+struct MsvcStdString {
+    alignas(4) uint8_t storage[0x1C];
+};
+
+struct ColorEntry {
+    alignas(4) uint8_t storage[0x38];
+};
+
+struct DefaultColorDef {
+    const char* desc;
+    const char* key;
+    float r;
+    float g;
+    float b;
+    float a;
+    uint8_t flag;
+};
+
+void insertDefaultColor(void* mapWrapper, const DefaultColorDef& def) {
+    auto strCtor = reinterpret_cast<StringCtorFn>(mem_00924FE4);
+    auto strDtor = reinterpret_cast<StringDtorFn>(mem_00924FF4);
+
+    MsvcStdString descStr;
+    MsvcStdString keyStr;
+    ColorEntry entry;
+
+    strCtor(&descStr, def.desc);
+    strCtor(&keyStr, def.key);
+    void* built = ext_00532870(&entry, def.r, def.g, def.b, def.a, def.flag, &descStr);
+    ext_0052ADB0(mapWrapper, &keyStr, built);
+    ext_00532770(&entry);
+    strDtor(&keyStr);
+    strDtor(&descStr);
+}
+
+} // namespace
+
+extern void __thiscall fn_0052B1A0(void* self) {
+    void* mapTree = static_cast<uint8_t*>(self) + 0x08;
+    void* head = lift_field<void*>(self, 0x0C);
+    void* root = lift_field<void*>(head, 0x04);
+    ext_0052AC70(mapTree, root);
+
+    head = lift_field<void*>(mapTree, 0x04);
+    lift_field<void*>(head, 0x04) = head;
+    head = lift_field<void*>(mapTree, 0x04);
+    lift_field<uint32_t>(mapTree, 0x08) = 0;
+    lift_field<void*>(head, 0x00) = head;
+    head = lift_field<void*>(mapTree, 0x04);
+    lift_field<void*>(head, 0x08) = head;
+
+    void* mapWrapper = static_cast<uint8_t*>(self) + 0x04;
+    const DefaultColorDef kDefaults[] = {
+        {mem_00928B5D, mem_00934378, 1.0f, 0.0f, 0.0f, 1.0f, 1},
+        {mem_00928B5D, mem_00928CF8, mem_00940690, mem_00940690, mem_00940690, 1.0f, 1},
+        {mem_00928B5D, mem_00928CE8, mem_009324A4, mem_009324A4, mem_009324A4, 1.0f, 1},
+        {mem_00928B5D, mem_00928D04, mem_009324A4, mem_009324A4, mem_009324A4, mem_0093247C, 1},
+        {mem_00928B5D, mem_00934424, mem_00953920, mem_00953924, mem_00953928, 1.0f, 1},
+        {mem_00928B5D, mem_00953918, mem_00940634, mem_00940634, mem_00940634, 1.0f, 1},
+        {mem_00928B5D, mem_0095390C, mem_00940690, mem_0092C8BC, mem_00940690, 1.0f, 1},
+        {mem_00928B5D, mem_00934B60, mem_00953900, mem_00953904, mem_00953908, 1.0f, 0},
+        {mem_00928B5D, mem_00928CE0, mem_0092C8C8, mem_0092C8C8, mem_0092C8C8, 1.0f, 1},
+        {mem_00928B5D, mem_00928D28, mem_0092C8C8, mem_009324A4, mem_009324A4, 1.0f, 1},
+        {mem_00928B5D, mem_00928D44, mem_0093247C, 0.0f, 0.0f, mem_0093247C, 1},
+        {mem_00928B5D, mem_0093439C, 1.0f, mem_00940634, 0.0f, 1.0f, 1},
+        {mem_00928B5D, mem_00934B38, mem_009538F4, mem_009538F8, mem_009538FC, 1.0f, 1},
+        {mem_00928B5D, mem_00934A70, mem_00932478, mem_00932478, mem_00932478, 1.0f, 1},
+        {mem_00928B5D, mem_00928D50, mem_00940690, mem_00940690, mem_00940690, mem_0092C8C8, 1},
+        {mem_00928B5D, mem_009343FC, mem_009538EC, mem_009538EC, mem_009538F0, mem_00940634, 1},
+        {mem_00928B5D, mem_009343D4, mem_009538E4, mem_009538E4, mem_009538E8, mem_00940634, 1},
+        {mem_00928B5D, mem_00934AE0, 0.0f, mem_009538DC, mem_009538E0, 1.0f, 1},
+        {mem_00928B5D, mem_00934A98, mem_009538D0, mem_009538D4, mem_009538D8, 1.0f, 1},
+        {mem_00928B5D, mem_009349FC, 1.0f, 1.0f, 0.0f, 1.0f, 1},
+        {mem_00928B5D, mem_009349D8, mem_009538CC, mem_009538CC, mem_009538CC, 1.0f, 1},
+        {mem_00928B5D, mem_00928D10, mem_00953908, mem_00953908, mem_00953908, 1.0f, 1},
+        {mem_00928B5D, mem_009349BC, mem_0092C8BC, 0.0f, 0.0f, 1.0f, 1},
+        {mem_00928B5D, mem_00934B0C, mem_0093247C, mem_0093247C, mem_0093247C, mem_0093247C, 1},
+        {mem_00928B5D, mem_0093481C, mem_009538C0, mem_009538C4, mem_009538C8, 1.0f, 1},
+        {mem_00928B5D, mem_00934904, mem_009538B4, mem_009538B8, mem_009538BC, 1.0f, 1},
+        {mem_00928B5D, mem_009348D8, mem_009538A8, mem_009538AC, mem_009538B0, 1.0f, 1},
+        {mem_00928B5D, mem_009538A0, 1.0f, 0.0f, 1.0f, mem_00940694, 0},
+        {mem_00928B5D, mem_00928D84, mem_00953894, mem_00953898, mem_0095389C, mem_00932478, 1},
+        {mem_00928B5D, mem_00928D70, mem_0095388C, mem_0093247C, mem_00953890, 1.0f, 1},
+        {mem_00928B5D, mem_00928D5C, mem_00953880, mem_00953884, mem_00953888, 1.0f, 1},
+        {mem_00928B5D, mem_00928D94, mem_00953894, mem_00953898, mem_0095389C, 1.0f, 1},
+        {mem_00928B5D, mem_00953878, 0.0f, 1.0f, 1.0f, mem_00940694, 0},
+        {mem_00928B5D, mem_0095386C, mem_00940634, mem_00940634, mem_0093F8EC, mem_00940694, 1},
+        {mem_00928B5D, mem_00934AB4, mem_00953860, mem_00953864, mem_00953868, 1.0f, 1},
+        {mem_00928B5D, mem_00934860, mem_00953854, mem_00953858, mem_0095385C, 1.0f, 1},
+        {mem_00928B5D, mem_00928C50, mem_00953854, mem_0095384C, mem_00953850, 1.0f, 1},
+        {mem_00928B5D, mem_00934884, mem_00953840, mem_00953844, mem_00953848, 1.0f, 1},
+        {mem_00928B5D, mem_00934804, mem_0095383C, mem_00953924, mem_00953924, 1.0f, 1},
+        {mem_00928B5D, mem_00928D30, mem_00953830, mem_00953834, mem_00953838, 1.0f, 1},
+        {mem_00928B5D, mem_009347B4, mem_00953820, mem_00953824, mem_00953828, mem_0095382C, 1},
+        {mem_00928B5D, mem_009347E4, mem_00953894, mem_00953898, mem_0095389C, 1.0f, 1},
+        {mem_00928B5D, mem_0095380C, mem_00953804, mem_00953808, 1.0f, 1.0f, 0},
+        {mem_00928B5D, mem_009537F0, mem_00953804, mem_00953808, 1.0f, 1.0f, 0},
+        {mem_00928B5D, mem_00928D38, mem_00953900, 0.0f, 0.0f, mem_0093247C, 1},
+        {mem_00928B5D, mem_00928C00, mem_00953820, mem_00953824, mem_00953828, mem_0095382C, 1},
+        {mem_00928B5D, mem_00934528, 1.0f, 1.0f, 1.0f, mem_00940690, 1},
+        {mem_00928B5D, mem_009345B4, mem_009537E4, mem_009537E8, mem_009537EC, 1.0f, 1},
+        {mem_00928B5D, mem_0093458C, mem_009537E0, mem_009537E0, mem_009537E0, mem_009538DC, 1},
+        {mem_00928B5D, mem_00928D18, 1.0f, mem_00953924, mem_009537DC, mem_0093247C, 1},
+        {mem_00928B5D, mem_00934448, 1.0f, 1.0f, 1.0f, 1.0f, 1},
+        {mem_00928B5D, mem_0093455C, mem_00932478, mem_00932478, mem_00932478, mem_009537D8, 1},
+        {mem_00928B5D, mem_009346B8, mem_009537D0, mem_00932478, mem_009537D4, mem_00953844, 1},
+        {mem_00928B5D, mem_009345D8, mem_009537C4, mem_009537C8, mem_009537CC, 1.0f, 1},
+        {mem_00928B5D, mem_00937F08, mem_009537BC, mem_009537C0, mem_009538D0, 1.0f, 1},
+        {mem_00928B5D, mem_009344F0, mem_009537B0, mem_009537B4, mem_009537B8, mem_0092C8C8, 1},
+        {mem_00928B5D, mem_00934608, mem_009537A4, mem_009537A8, mem_009537AC, 0.0f, 1},
+        {mem_00928B5D, mem_009344CC, mem_00953798, mem_0095379C, mem_009537A0, mem_009324A4, 1},
+        {mem_00928B5D, mem_00934678, mem_00953790, mem_00953794, mem_0095389C, 1.0f, 1},
+        {mem_00928B5D, mem_00934474, 0.0f, 0.0f, 0.0f, 1.0f, 1},
+        {mem_00928B5D, mem_00934638, 1.0f, mem_00940694, mem_0093F8EC, 1.0f, 1},
+        {mem_00928B5D, mem_009344A8, mem_0095378C, mem_0095378C, mem_0095378C, 1.0f, 1},
+        {mem_00928B5D, mem_00953780, 0.0f, mem_0093F8EC, mem_0093F8EC, 1.0f, 1},
+        {mem_00928B5D, mem_00937F18, 1.0f, 1.0f, mem_0095377C, 1.0f, 1},
+        {mem_00928B5D, mem_009328E8, mem_009537D0, mem_00932478, mem_00953844, 1.0f, 1},
+        {mem_00928B5D, mem_009328F8, mem_0095378C, mem_0095378C, mem_0095378C, 1.0f, 1},
+        {mem_00928B5D, mem_0092F9AC, mem_009537D0, mem_00932478, mem_00953844, 1.0f, 1},
+        {mem_00928B5D, mem_0092F9C8, mem_00953774, mem_00953778, mem_0095384C, 1.0f, 1},
+        {mem_00928B5D, mem_0092F994, mem_00953790, mem_00953794, mem_0095389C, 1.0f, 1},
+        {mem_00928B5D, mem_0092F980, 0.0f, 0.0f, 0.0f, 1.0f, 1},
+        {mem_00928B5D, mem_0092F9BC, mem_0095378C, mem_0095378C, mem_0095378C, 1.0f, 1},
+        {mem_00928B5D, mem_0095376C, 0.0f, 0.0f, 0.0f, 1.0f, 0},
+        {mem_00928B5D, mem_00953764, 0.0f, 0.0f, 1.0f, 1.0f, 0},
+        {mem_00928B5D, mem_0095375C, mem_00953754, mem_00953758, 0.0f, 1.0f, 0},
+        {mem_00928B5D, mem_0095374C, 0.0f, 1.0f, 1.0f, 1.0f, 0},
+        {mem_00928B5D, mem_00953744, 1.0f, 0.0f, 0.0f, 1.0f, 0},
+        {mem_00928B5D, mem_0095373C, 1.0f, 0.0f, 1.0f, 1.0f, 0},
+        {mem_00928B5D, mem_00953738, 1.0f, 0.0f, 0.0f, 1.0f, 0},
+        {mem_00928B5D, mem_00953730, 1.0f, 1.0f, 1.0f, 1.0f, 0},
+        {mem_00928B5D, mem_00953728, 1.0f, 1.0f, 0.0f, 1.0f, 0},
+    };
+
+    for (const auto& def : kDefaults) {
+        insertDefaultColor(mapWrapper, def);
+    }
+}
+} // namespace lift_0052B1A0
