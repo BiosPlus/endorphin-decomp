@@ -12068,3 +12068,960 @@ void* fn_007B1980(
     return nullptr;
 }
 } // namespace lift_007B1980
+
+// [0x007BFF40]
+namespace lift_007BFF40 {
+// @name inflate
+// @summary zlib inflate() decompression state machine (zlib/gzip/raw streams)
+// @field z_stream +0x00 uint8_t* next_in
+// @field z_stream +0x04 uint32_t avail_in
+// @field z_stream +0x08 uint32_t total_in
+// @field z_stream +0x0C uint8_t* next_out
+// @field z_stream +0x10 uint32_t avail_out
+// @field z_stream +0x14 uint32_t total_out
+// @field z_stream +0x18 const char* msg
+// @field z_stream +0x1C void* state
+// @field z_stream +0x2C int32_t data_type
+// @field z_stream +0x30 uint32_t adler
+// @field inflate_state +0x00 int32_t mode
+// @field inflate_state +0x04 int32_t last
+// @field inflate_state +0x08 int32_t wrap
+// @field inflate_state +0x0C int32_t havedict
+// @field inflate_state +0x10 int32_t flags
+// @field inflate_state +0x14 uint32_t check
+// @field inflate_state +0x18 uint32_t total
+// @field inflate_state +0x1C uint32_t wbits
+// @field inflate_state +0x20 uint32_t wsize
+// @field inflate_state +0x24 uint32_t whave
+// @field inflate_state +0x28 uint32_t write
+// @field inflate_state +0x2C uint8_t* window
+// @field inflate_state +0x30 uint32_t hold
+// @field inflate_state +0x34 uint32_t bits
+// @field inflate_state +0x38 uint32_t length
+// @field inflate_state +0x3C uint32_t offset
+// @field inflate_state +0x40 uint32_t extra
+// @field inflate_state +0x44 const uint32_t* lencode
+// @field inflate_state +0x48 const uint32_t* distcode
+// @field inflate_state +0x4C uint32_t lenbits
+// @field inflate_state +0x50 uint32_t distbits
+// @field inflate_state +0x54 uint32_t ncode
+// @field inflate_state +0x58 uint32_t nlen
+// @field inflate_state +0x5C uint32_t ndist
+// @field inflate_state +0x60 uint32_t have
+// @field inflate_state +0x64 uint32_t* next
+// @field inflate_state +0x68 uint16_t lens[320]
+// @field inflate_state +0x2E8 uint16_t work[288]
+// @field inflate_state +0x528 uint32_t codes[]
+
+uint32_t __cdecl ext_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len);
+uint32_t __cdecl ext_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len);
+void __cdecl ext_007C1450(void* state);
+int32_t __cdecl ext_007C3320(int32_t type, const uint16_t* lens, uint32_t codes,
+                             uint32_t** table, uint32_t* bits, uint16_t* work);
+void __cdecl ext_007C2E80(uint8_t* strm, uint32_t start);
+int32_t __cdecl ext_007C1480(void* strm, uint32_t out);
+
+extern const uint16_t mem_0099A4D8[19];
+extern const char mem_00AB27D0[];
+extern const char mem_00AB27BC[];
+extern const char mem_00AB27A4[];
+extern const char mem_00AB2788[];
+extern const char mem_00AB2774[];
+extern const char mem_00AB2760[];
+extern const char mem_00AB2740[];
+extern const char mem_00AB271C[];
+extern const char mem_00AB2700[];
+extern const char mem_00AB26E4[];
+extern const char mem_00AB26C8[];
+extern const char mem_00AB26B0[];
+extern const char mem_00AB2694[];
+extern const char mem_00AB267C[];
+extern const char mem_00AB265C[];
+extern const char mem_00AB2644[];
+extern const char mem_00AB262C[];
+
+namespace {
+
+constexpr int32_t MODE_HEAD     = 0x00;
+constexpr int32_t MODE_FLAGS    = 0x01;
+constexpr int32_t MODE_TIME     = 0x02;
+constexpr int32_t MODE_OS       = 0x03;
+constexpr int32_t MODE_EXLEN    = 0x04;
+constexpr int32_t MODE_EXTRA    = 0x05;
+constexpr int32_t MODE_NAME     = 0x06;
+constexpr int32_t MODE_COMMENT  = 0x07;
+constexpr int32_t MODE_HCRC     = 0x08;
+constexpr int32_t MODE_DICTID   = 0x09;
+constexpr int32_t MODE_DICT     = 0x0A;
+constexpr int32_t MODE_TYPE     = 0x0B;
+constexpr int32_t MODE_TYPEDO   = 0x0C;
+constexpr int32_t MODE_STORED   = 0x0D;
+constexpr int32_t MODE_COPY     = 0x0E;
+constexpr int32_t MODE_TABLE    = 0x0F;
+constexpr int32_t MODE_LENLENS  = 0x10;
+constexpr int32_t MODE_CODELENS = 0x11;
+constexpr int32_t MODE_LEN      = 0x12;
+constexpr int32_t MODE_LENEXT   = 0x13;
+constexpr int32_t MODE_DIST     = 0x14;
+constexpr int32_t MODE_DISTEXT  = 0x15;
+constexpr int32_t MODE_MATCH    = 0x16;
+constexpr int32_t MODE_LIT      = 0x17;
+constexpr int32_t MODE_CHECK    = 0x18;
+constexpr int32_t MODE_LENGTH   = 0x19;
+constexpr int32_t MODE_DONE     = 0x1A;
+constexpr int32_t MODE_BAD      = 0x1B;
+constexpr int32_t MODE_MEM      = 0x1C;
+
+struct ZlibCode {
+    uint8_t op;
+    uint8_t bits;
+    uint16_t val;
+};
+
+inline ZlibCode unpack_code(uint32_t raw) {
+    ZlibCode c;
+    c.op = static_cast<uint8_t>(raw & 0xFFu);
+    c.bits = static_cast<uint8_t>((raw >> 8) & 0xFFu);
+    c.val = static_cast<uint16_t>((raw >> 16) & 0xFFFFu);
+    return c;
+}
+
+inline uint32_t reverse32(uint32_t q) {
+    return ((q >> 24) & 0xFFu) |
+           ((q >> 8) & 0xFF00u) |
+           ((q & 0xFF00u) << 8) |
+           ((q & 0xFFu) << 24);
+}
+
+} // namespace
+
+int32_t __cdecl sub_007BFF40(uint8_t* strm, int32_t flush) {
+    if (!strm) {
+        return -2;
+    }
+    uint8_t* state = lift_field<uint8_t*>(strm, 0x1C);
+    if (!state) {
+        return -2;
+    }
+    if (!lift_field<uint8_t*>(strm, 0x0C)) {
+        return -2;
+    }
+    if (!lift_field<uint8_t*>(strm, 0x00) && lift_field<uint32_t>(strm, 0x04) != 0) {
+        return -2;
+    }
+
+    if (lift_field<int32_t>(state, 0x00) == MODE_TYPE) {
+        lift_field<int32_t>(state, 0x00) = MODE_TYPEDO;
+    }
+
+    uint8_t* put = lift_field<uint8_t*>(strm, 0x0C);
+    uint32_t left = lift_field<uint32_t>(strm, 0x10);
+    const uint8_t* next = lift_field<const uint8_t*>(strm, 0x00);
+    uint32_t have = lift_field<uint32_t>(strm, 0x04);
+    uint32_t hold = lift_field<uint32_t>(state, 0x30);
+    uint32_t bits = lift_field<uint32_t>(state, 0x34);
+
+    uint32_t in = have;
+    uint32_t out = left;
+    int32_t ret = 0;
+
+    uint8_t hbuf[4];
+
+    for (;;) {
+        int32_t mode = lift_field<int32_t>(state, 0x00);
+        switch (mode) {
+        case MODE_HEAD:
+            if (lift_field<int32_t>(state, 0x08) == 0) {
+                lift_field<int32_t>(state, 0x00) = MODE_TYPEDO;
+                break;
+            }
+            while (bits < 16) {
+                if (have == 0) goto inf_leave;
+                have--;
+                hold += static_cast<uint32_t>(*next++) << bits;
+                bits += 8;
+            }
+            if ((lift_field<int32_t>(state, 0x08) & 2) && hold == 0x8B1Fu) {
+                lift_field<uint32_t>(state, 0x14) = ext_007C38C0(0, nullptr, 0);
+                hbuf[0] = 0x1F;
+                hbuf[1] = 0x8B;
+                lift_field<uint32_t>(state, 0x14) = ext_007C38C0(lift_field<uint32_t>(state, 0x14), hbuf, 2);
+                hold = 0;
+                bits = 0;
+                lift_field<int32_t>(state, 0x00) = MODE_FLAGS;
+                break;
+            }
+            lift_field<int32_t>(state, 0x10) = 0;
+            if (!(lift_field<int32_t>(state, 0x08) & 1) ||
+                ((((hold & 0xFFu) << 8) + (hold >> 8)) % 31u) != 0) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB27A4;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            if ((hold & 0x0Fu) != 8u) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB27D0;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            hold >>= 4;
+            bits -= 4;
+            if ((hold & 0x0Fu) + 8u > lift_field<uint32_t>(state, 0x1C)) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB27BC;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            {
+                uint32_t adler = ext_007C3790(0, nullptr, 0);
+                lift_field<uint32_t>(state, 0x14) = adler;
+                lift_field<uint32_t>(strm, 0x30) = adler;
+            }
+            lift_field<int32_t>(state, 0x00) = (hold & 0x200u) ? MODE_DICTID : MODE_TYPE;
+            hold = 0;
+            bits = 0;
+            break;
+
+        case MODE_FLAGS:
+            while (bits < 16) {
+                if (have == 0) goto inf_leave;
+                have--;
+                hold += static_cast<uint32_t>(*next++) << bits;
+                bits += 8;
+            }
+            lift_field<int32_t>(state, 0x10) = static_cast<int32_t>(hold);
+            if ((hold & 0xFFu) != 8u) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB27D0;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            if (hold & 0xE000u) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB2788;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            if (hold & 0x0200u) {
+                hbuf[0] = static_cast<uint8_t>(hold & 0xFFu);
+                hbuf[1] = static_cast<uint8_t>((hold >> 8) & 0xFFu);
+                lift_field<uint32_t>(state, 0x14) = ext_007C38C0(lift_field<uint32_t>(state, 0x14), hbuf, 2);
+            }
+            hold = 0;
+            bits = 0;
+            lift_field<int32_t>(state, 0x00) = MODE_TIME;
+            // fallthrough
+
+        case MODE_TIME:
+            while (bits < 32) {
+                if (have == 0) goto inf_leave;
+                have--;
+                hold += static_cast<uint32_t>(*next++) << bits;
+                bits += 8;
+            }
+            if (lift_field<int32_t>(state, 0x10) & 0x0200) {
+                hbuf[0] = static_cast<uint8_t>(hold & 0xFFu);
+                hbuf[1] = static_cast<uint8_t>((hold >> 8) & 0xFFu);
+                hbuf[2] = static_cast<uint8_t>((hold >> 16) & 0xFFu);
+                hbuf[3] = static_cast<uint8_t>((hold >> 24) & 0xFFu);
+                lift_field<uint32_t>(state, 0x14) = ext_007C38C0(lift_field<uint32_t>(state, 0x14), hbuf, 4);
+            }
+            hold = 0;
+            bits = 0;
+            lift_field<int32_t>(state, 0x00) = MODE_OS;
+            // fallthrough
+
+        case MODE_OS:
+            while (bits < 16) {
+                if (have == 0) goto inf_leave;
+                have--;
+                hold += static_cast<uint32_t>(*next++) << bits;
+                bits += 8;
+            }
+            if (lift_field<int32_t>(state, 0x10) & 0x0200) {
+                hbuf[0] = static_cast<uint8_t>(hold & 0xFFu);
+                hbuf[1] = static_cast<uint8_t>((hold >> 8) & 0xFFu);
+                lift_field<uint32_t>(state, 0x14) = ext_007C38C0(lift_field<uint32_t>(state, 0x14), hbuf, 2);
+            }
+            hold = 0;
+            bits = 0;
+            lift_field<int32_t>(state, 0x00) = MODE_EXLEN;
+            // fallthrough
+
+        case MODE_EXLEN:
+            if (lift_field<int32_t>(state, 0x10) & 0x0400) {
+                while (bits < 16) {
+                    if (have == 0) goto inf_leave;
+                    have--;
+                    hold += static_cast<uint32_t>(*next++) << bits;
+                    bits += 8;
+                }
+                lift_field<uint32_t>(state, 0x38) = hold;
+                if (lift_field<int32_t>(state, 0x10) & 0x0200) {
+                    hbuf[0] = static_cast<uint8_t>(hold & 0xFFu);
+                    hbuf[1] = static_cast<uint8_t>((hold >> 8) & 0xFFu);
+                    lift_field<uint32_t>(state, 0x14) = ext_007C38C0(lift_field<uint32_t>(state, 0x14), hbuf, 2);
+                }
+                hold = 0;
+                bits = 0;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_EXTRA;
+            // fallthrough
+
+        case MODE_EXTRA:
+            if (lift_field<int32_t>(state, 0x10) & 0x0400) {
+                uint32_t copy = lift_field<uint32_t>(state, 0x38);
+                if (copy > have) copy = have;
+                if (copy) {
+                    if (lift_field<int32_t>(state, 0x10) & 0x0200) {
+                        lift_field<uint32_t>(state, 0x14) = ext_007C38C0(lift_field<uint32_t>(state, 0x14), next, copy);
+                    }
+                    have -= copy;
+                    next += copy;
+                    lift_field<uint32_t>(state, 0x38) -= copy;
+                }
+                if (lift_field<uint32_t>(state, 0x38)) goto inf_leave;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_NAME;
+            // fallthrough
+
+        case MODE_NAME:
+            if (lift_field<int32_t>(state, 0x10) & 0x0800) {
+                if (have == 0) goto inf_leave;
+                uint32_t copy = 0;
+                uint32_t len = 0;
+                do {
+                    len = next[copy++];
+                } while (len && copy < have);
+                if (lift_field<int32_t>(state, 0x10) & 0x2000) {
+                    lift_field<uint32_t>(state, 0x14) = ext_007C38C0(lift_field<uint32_t>(state, 0x14), next, copy);
+                }
+                have -= copy;
+                next += copy;
+                if (len) goto inf_leave;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_COMMENT;
+            // fallthrough
+
+        case MODE_COMMENT:
+            if (lift_field<int32_t>(state, 0x10) & 0x1000) {
+                if (have == 0) goto inf_leave;
+                uint32_t copy = 0;
+                uint32_t len = 0;
+                do {
+                    len = next[copy++];
+                } while (len && copy < have);
+                if (lift_field<int32_t>(state, 0x10) & 0x2000) {
+                    lift_field<uint32_t>(state, 0x14) = ext_007C38C0(lift_field<uint32_t>(state, 0x14), next, copy);
+                }
+                have -= copy;
+                next += copy;
+                if (len) goto inf_leave;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_HCRC;
+            // fallthrough
+
+        case MODE_HCRC:
+            if (lift_field<int32_t>(state, 0x10) & 0x0200) {
+                while (bits < 16) {
+                    if (have == 0) goto inf_leave;
+                    have--;
+                    hold += static_cast<uint32_t>(*next++) << bits;
+                    bits += 8;
+                }
+                if (hold != (lift_field<uint32_t>(state, 0x14) & 0xFFFFu)) {
+                    lift_field<const char*>(strm, 0x18) = mem_00AB2774;
+                    lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                    break;
+                }
+                hold = 0;
+                bits = 0;
+            }
+            {
+                uint32_t crc = ext_007C38C0(0, nullptr, 0);
+                lift_field<uint32_t>(state, 0x14) = crc;
+                lift_field<uint32_t>(strm, 0x30) = crc;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_TYPE;
+            break;
+
+        case MODE_DICTID:
+            while (bits < 32) {
+                if (have == 0) goto inf_leave;
+                have--;
+                hold += static_cast<uint32_t>(*next++) << bits;
+                bits += 8;
+            }
+            {
+                uint32_t rev = reverse32(hold);
+                lift_field<uint32_t>(state, 0x14) = rev;
+                lift_field<uint32_t>(strm, 0x30) = rev;
+            }
+            hold = 0;
+            bits = 0;
+            lift_field<int32_t>(state, 0x00) = MODE_DICT;
+            // fallthrough
+
+        case MODE_DICT:
+            if (lift_field<int32_t>(state, 0x0C) == 0) {
+                lift_field<uint8_t*>(strm, 0x0C) = put;
+                lift_field<uint32_t>(strm, 0x10) = left;
+                lift_field<const uint8_t*>(strm, 0x00) = next;
+                lift_field<uint32_t>(strm, 0x04) = have;
+                lift_field<uint32_t>(state, 0x30) = hold;
+                lift_field<uint32_t>(state, 0x34) = bits;
+                return 2;
+            }
+            {
+                uint32_t adler = ext_007C3790(0, nullptr, 0);
+                lift_field<uint32_t>(state, 0x14) = adler;
+                lift_field<uint32_t>(strm, 0x30) = adler;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_TYPE;
+            // fallthrough
+
+        case MODE_TYPE:
+            if (flush == 5) goto inf_leave;
+            // fallthrough
+
+        case MODE_TYPEDO:
+            if (lift_field<int32_t>(state, 0x04)) {
+                hold >>= (bits & 7u);
+                bits -= (bits & 7u);
+                lift_field<int32_t>(state, 0x00) = MODE_CHECK;
+                break;
+            }
+            while (bits < 3) {
+                if (have == 0) goto inf_leave;
+                have--;
+                hold += static_cast<uint32_t>(*next++) << bits;
+                bits += 8;
+            }
+            lift_field<int32_t>(state, 0x04) = static_cast<int32_t>(hold & 1u);
+            hold >>= 1;
+            bits -= 1;
+            switch (hold & 3u) {
+            case 0:
+                lift_field<int32_t>(state, 0x00) = MODE_STORED;
+                break;
+            case 1:
+                ext_007C1450(state);
+                lift_field<int32_t>(state, 0x00) = MODE_LEN;
+                break;
+            case 2:
+                lift_field<int32_t>(state, 0x00) = MODE_TABLE;
+                break;
+            case 3:
+                lift_field<const char*>(strm, 0x18) = mem_00AB2760;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            hold >>= 2;
+            bits -= 2;
+            break;
+
+        case MODE_STORED:
+            hold >>= (bits & 7u);
+            bits -= (bits & 7u);
+            while (bits < 32) {
+                if (have == 0) goto inf_leave;
+                have--;
+                hold += static_cast<uint32_t>(*next++) << bits;
+                bits += 8;
+            }
+            if ((hold & 0xFFFFu) != ((~hold) >> 16)) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB2740;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            lift_field<uint32_t>(state, 0x38) = hold & 0xFFFFu;
+            hold = 0;
+            bits = 0;
+            lift_field<int32_t>(state, 0x00) = MODE_COPY;
+            // fallthrough
+
+        case MODE_COPY: {
+            uint32_t copy = lift_field<uint32_t>(state, 0x38);
+            if (copy) {
+                if (copy > have) copy = have;
+                if (copy > left) copy = left;
+                if (copy == 0) goto inf_leave;
+                std::memcpy(put, next, copy);
+                have -= copy;
+                next += copy;
+                left -= copy;
+                put += copy;
+                lift_field<uint32_t>(state, 0x38) -= copy;
+                break;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_TYPE;
+            break;
+        }
+
+        case MODE_TABLE:
+            while (bits < 14) {
+                if (have == 0) goto inf_leave;
+                have--;
+                hold += static_cast<uint32_t>(*next++) << bits;
+                bits += 8;
+            }
+            lift_field<uint32_t>(state, 0x58) = (hold & 0x1Fu) + 257u;
+            hold >>= 5;
+            lift_field<uint32_t>(state, 0x5C) = (hold & 0x1Fu) + 1u;
+            hold >>= 5;
+            lift_field<uint32_t>(state, 0x54) = (hold & 0x0Fu) + 4u;
+            hold >>= 4;
+            bits -= 14;
+            if (lift_field<uint32_t>(state, 0x58) > 286u || lift_field<uint32_t>(state, 0x5C) > 30u) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB271C;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            lift_field<uint32_t>(state, 0x60) = 0;
+            lift_field<int32_t>(state, 0x00) = MODE_LENLENS;
+            // fallthrough
+
+        case MODE_LENLENS: {
+            uint16_t* lens = reinterpret_cast<uint16_t*>(state + 0x68);
+            while (lift_field<uint32_t>(state, 0x60) < lift_field<uint32_t>(state, 0x54)) {
+                while (bits < 3) {
+                    if (have == 0) goto inf_leave;
+                    have--;
+                    hold += static_cast<uint32_t>(*next++) << bits;
+                    bits += 8;
+                }
+                uint32_t idx = lift_field<uint32_t>(state, 0x60);
+                lens[mem_0099A4D8[idx]] = static_cast<uint16_t>(hold & 7u);
+                hold >>= 3;
+                bits -= 3;
+                lift_field<uint32_t>(state, 0x60) = idx + 1;
+            }
+            while (lift_field<uint32_t>(state, 0x60) < 19u) {
+                uint32_t idx = lift_field<uint32_t>(state, 0x60);
+                lens[mem_0099A4D8[idx]] = 0;
+                lift_field<uint32_t>(state, 0x60) = idx + 1;
+            }
+            uint32_t* codes = reinterpret_cast<uint32_t*>(state + 0x528);
+            lift_field<uint32_t*>(state, 0x64) = codes;
+            lift_field<const uint32_t*>(state, 0x44) = codes;
+            lift_field<uint32_t>(state, 0x4C) = 7;
+            ret = ext_007C3320(0, lens, 19,
+                               &lift_field<uint32_t*>(state, 0x64),
+                               &lift_field<uint32_t>(state, 0x4C),
+                               reinterpret_cast<uint16_t*>(state + 0x2E8));
+            if (ret) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB2700;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            lift_field<uint32_t>(state, 0x60) = 0;
+            lift_field<int32_t>(state, 0x00) = MODE_CODELENS;
+            // fallthrough
+        }
+
+        case MODE_CODELENS: {
+            uint16_t* lens = reinterpret_cast<uint16_t*>(state + 0x68);
+            while (lift_field<uint32_t>(state, 0x60) <
+                   lift_field<uint32_t>(state, 0x58) + lift_field<uint32_t>(state, 0x5C)) {
+                uint32_t mask = (1u << lift_field<uint32_t>(state, 0x4C)) - 1u;
+                const uint32_t* lencode = lift_field<const uint32_t*>(state, 0x44);
+                ZlibCode cur;
+                for (;;) {
+                    cur = unpack_code(lencode[hold & mask]);
+                    if (cur.bits <= bits) break;
+                    if (have == 0) goto inf_leave;
+                    have--;
+                    hold += static_cast<uint32_t>(*next++) << bits;
+                    bits += 8;
+                }
+                if (cur.val < 16u) {
+                    while (bits < cur.bits) {
+                        if (have == 0) goto inf_leave;
+                        have--;
+                        hold += static_cast<uint32_t>(*next++) << bits;
+                        bits += 8;
+                    }
+                    hold >>= cur.bits;
+                    bits -= cur.bits;
+                    uint32_t idx = lift_field<uint32_t>(state, 0x60);
+                    lens[idx] = cur.val;
+                    lift_field<uint32_t>(state, 0x60) = idx + 1;
+                } else {
+                    uint32_t len = 0;
+                    uint32_t copy = 0;
+                    if (cur.val == 16u) {
+                        while (bits < static_cast<uint32_t>(cur.bits) + 2u) {
+                            if (have == 0) goto inf_leave;
+                            have--;
+                            hold += static_cast<uint32_t>(*next++) << bits;
+                            bits += 8;
+                        }
+                        hold >>= cur.bits;
+                        bits -= cur.bits;
+                        uint32_t idx = lift_field<uint32_t>(state, 0x60);
+                        if (idx == 0) {
+                            lift_field<const char*>(strm, 0x18) = mem_00AB26E4;
+                            lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                            break;
+                        }
+                        len = lens[idx - 1];
+                        copy = 3u + (hold & 3u);
+                        hold >>= 2;
+                        bits -= 2;
+                    } else if (cur.val == 17u) {
+                        while (bits < static_cast<uint32_t>(cur.bits) + 3u) {
+                            if (have == 0) goto inf_leave;
+                            have--;
+                            hold += static_cast<uint32_t>(*next++) << bits;
+                            bits += 8;
+                        }
+                        hold >>= cur.bits;
+                        bits -= cur.bits;
+                        len = 0;
+                        copy = 3u + (hold & 7u);
+                        hold >>= 3;
+                        bits -= 3;
+                    } else {
+                        while (bits < static_cast<uint32_t>(cur.bits) + 7u) {
+                            if (have == 0) goto inf_leave;
+                            have--;
+                            hold += static_cast<uint32_t>(*next++) << bits;
+                            bits += 8;
+                        }
+                        hold >>= cur.bits;
+                        bits -= cur.bits;
+                        len = 0;
+                        copy = 11u + (hold & 127u);
+                        hold >>= 7;
+                        bits -= 7;
+                    }
+                    if (lift_field<uint32_t>(state, 0x60) + copy >
+                        lift_field<uint32_t>(state, 0x58) + lift_field<uint32_t>(state, 0x5C)) {
+                        lift_field<const char*>(strm, 0x18) = mem_00AB26E4;
+                        lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                        break;
+                    }
+                    while (copy--) {
+                        uint32_t idx = lift_field<uint32_t>(state, 0x60);
+                        lens[idx] = static_cast<uint16_t>(len);
+                        lift_field<uint32_t>(state, 0x60) = idx + 1;
+                    }
+                }
+            }
+            uint32_t* codes = reinterpret_cast<uint32_t*>(state + 0x528);
+            lift_field<uint32_t*>(state, 0x64) = codes;
+            lift_field<const uint32_t*>(state, 0x44) = codes;
+            lift_field<uint32_t>(state, 0x4C) = 9;
+            ret = ext_007C3320(1, lens, lift_field<uint32_t>(state, 0x58),
+                               &lift_field<uint32_t*>(state, 0x64),
+                               &lift_field<uint32_t>(state, 0x4C),
+                               reinterpret_cast<uint16_t*>(state + 0x2E8));
+            if (ret) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB26C8;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            lift_field<const uint32_t*>(state, 0x48) = lift_field<uint32_t*>(state, 0x64);
+            lift_field<uint32_t>(state, 0x50) = 6;
+            ret = ext_007C3320(2, lens + lift_field<uint32_t>(state, 0x58),
+                               lift_field<uint32_t>(state, 0x5C),
+                               &lift_field<uint32_t*>(state, 0x64),
+                               &lift_field<uint32_t>(state, 0x50),
+                               reinterpret_cast<uint16_t*>(state + 0x2E8));
+            if (ret) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB26B0;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_LEN;
+            // fallthrough
+        }
+
+        case MODE_LEN: {
+            if (have >= 6 && left >= 258) {
+                lift_field<uint8_t*>(strm, 0x0C) = put;
+                lift_field<uint32_t>(strm, 0x10) = left;
+                lift_field<const uint8_t*>(strm, 0x00) = next;
+                lift_field<uint32_t>(strm, 0x04) = have;
+                lift_field<uint32_t>(state, 0x30) = hold;
+                lift_field<uint32_t>(state, 0x34) = bits;
+                ext_007C2E80(strm, out);
+                put = lift_field<uint8_t*>(strm, 0x0C);
+                left = lift_field<uint32_t>(strm, 0x10);
+                next = lift_field<const uint8_t*>(strm, 0x00);
+                have = lift_field<uint32_t>(strm, 0x04);
+                hold = lift_field<uint32_t>(state, 0x30);
+                bits = lift_field<uint32_t>(state, 0x34);
+                break;
+            }
+            uint32_t mask = (1u << lift_field<uint32_t>(state, 0x4C)) - 1u;
+            const uint32_t* lencode = lift_field<const uint32_t*>(state, 0x44);
+            ZlibCode cur;
+            for (;;) {
+                cur = unpack_code(lencode[hold & mask]);
+                if (cur.bits <= bits) break;
+                if (have == 0) goto inf_leave;
+                have--;
+                hold += static_cast<uint32_t>(*next++) << bits;
+                bits += 8;
+            }
+            if (cur.op && (cur.op & 0xF0u) == 0) {
+                ZlibCode last_code = cur;
+                for (;;) {
+                    uint32_t sub_idx = last_code.val +
+                        ((hold & ((1u << (last_code.bits + last_code.op)) - 1u)) >> last_code.bits);
+                    cur = unpack_code(lencode[sub_idx]);
+                    if (static_cast<uint32_t>(last_code.bits) + cur.bits <= bits) break;
+                    if (have == 0) goto inf_leave;
+                    have--;
+                    hold += static_cast<uint32_t>(*next++) << bits;
+                    bits += 8;
+                }
+                hold >>= last_code.bits;
+                bits -= last_code.bits;
+            }
+            hold >>= cur.bits;
+            bits -= cur.bits;
+            lift_field<uint32_t>(state, 0x38) = cur.val;
+            if (cur.op == 0) {
+                lift_field<int32_t>(state, 0x00) = MODE_LIT;
+                break;
+            }
+            if (cur.op & 32u) {
+                lift_field<int32_t>(state, 0x00) = MODE_TYPE;
+                break;
+            }
+            if (cur.op & 64u) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB2694;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            lift_field<uint32_t>(state, 0x40) = cur.op & 15u;
+            lift_field<int32_t>(state, 0x00) = MODE_LENEXT;
+            // fallthrough
+        }
+
+        case MODE_LENEXT: {
+            uint32_t extra = lift_field<uint32_t>(state, 0x40);
+            if (extra) {
+                while (bits < extra) {
+                    if (have == 0) goto inf_leave;
+                    have--;
+                    hold += static_cast<uint32_t>(*next++) << bits;
+                    bits += 8;
+                }
+                lift_field<uint32_t>(state, 0x38) += hold & ((1u << extra) - 1u);
+                hold >>= extra;
+                bits -= extra;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_DIST;
+            // fallthrough
+        }
+
+        case MODE_DIST: {
+            uint32_t mask = (1u << lift_field<uint32_t>(state, 0x50)) - 1u;
+            const uint32_t* distcode = lift_field<const uint32_t*>(state, 0x48);
+            ZlibCode cur;
+            for (;;) {
+                cur = unpack_code(distcode[hold & mask]);
+                if (cur.bits <= bits) break;
+                if (have == 0) goto inf_leave;
+                have--;
+                hold += static_cast<uint32_t>(*next++) << bits;
+                bits += 8;
+            }
+            if ((cur.op & 0xF0u) == 0) {
+                ZlibCode last_code = cur;
+                for (;;) {
+                    uint32_t sub_idx = last_code.val +
+                        ((hold & ((1u << (last_code.bits + last_code.op)) - 1u)) >> last_code.bits);
+                    cur = unpack_code(distcode[sub_idx]);
+                    if (static_cast<uint32_t>(last_code.bits) + cur.bits <= bits) break;
+                    if (have == 0) goto inf_leave;
+                    have--;
+                    hold += static_cast<uint32_t>(*next++) << bits;
+                    bits += 8;
+                }
+                hold >>= last_code.bits;
+                bits -= last_code.bits;
+            }
+            hold >>= cur.bits;
+            bits -= cur.bits;
+            if (cur.op & 64u) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB267C;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            lift_field<uint32_t>(state, 0x3C) = cur.val;
+            lift_field<uint32_t>(state, 0x40) = cur.op & 15u;
+            lift_field<int32_t>(state, 0x00) = MODE_DISTEXT;
+            // fallthrough
+        }
+
+        case MODE_DISTEXT: {
+            uint32_t extra = lift_field<uint32_t>(state, 0x40);
+            if (extra) {
+                while (bits < extra) {
+                    if (have == 0) goto inf_leave;
+                    have--;
+                    hold += static_cast<uint32_t>(*next++) << bits;
+                    bits += 8;
+                }
+                lift_field<uint32_t>(state, 0x3C) += hold & ((1u << extra) - 1u);
+                hold >>= extra;
+                bits -= extra;
+            }
+            if (lift_field<uint32_t>(state, 0x3C) >
+                lift_field<uint32_t>(state, 0x24) + out - left) {
+                lift_field<const char*>(strm, 0x18) = mem_00AB265C;
+                lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                break;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_MATCH;
+            // fallthrough
+        }
+
+        case MODE_MATCH: {
+            if (left == 0) goto inf_leave;
+            uint32_t copy = out - left;
+            uint32_t offset = lift_field<uint32_t>(state, 0x3C);
+            const uint8_t* from;
+            if (offset > copy) {
+                copy = offset - copy;
+                uint32_t write = lift_field<uint32_t>(state, 0x28);
+                uint8_t* window = lift_field<uint8_t*>(state, 0x2C);
+                if (copy > write) {
+                    copy -= write;
+                    from = window + (lift_field<uint32_t>(state, 0x20) - copy);
+                } else {
+                    from = window + (write - copy);
+                }
+                if (copy > lift_field<uint32_t>(state, 0x38)) {
+                    copy = lift_field<uint32_t>(state, 0x38);
+                }
+            } else {
+                from = put - offset;
+                copy = lift_field<uint32_t>(state, 0x38);
+            }
+            if (copy > left) copy = left;
+            left -= copy;
+            lift_field<uint32_t>(state, 0x38) -= copy;
+            do {
+                *put++ = *from++;
+            } while (--copy);
+            if (lift_field<uint32_t>(state, 0x38) == 0) {
+                lift_field<int32_t>(state, 0x00) = MODE_LEN;
+            }
+            break;
+        }
+
+        case MODE_LIT:
+            if (left == 0) goto inf_leave;
+            *put++ = static_cast<uint8_t>(lift_field<uint32_t>(state, 0x38));
+            left--;
+            lift_field<int32_t>(state, 0x00) = MODE_LEN;
+            break;
+
+        case MODE_CHECK:
+            if (lift_field<int32_t>(state, 0x08)) {
+                while (bits < 32) {
+                    if (have == 0) goto inf_leave;
+                    have--;
+                    hold += static_cast<uint32_t>(*next++) << bits;
+                    bits += 8;
+                }
+                out -= left;
+                lift_field<uint32_t>(strm, 0x14) += out;
+                lift_field<uint32_t>(state, 0x18) += out;
+                if (out) {
+                    uint32_t chk = lift_field<int32_t>(state, 0x10)
+                        ? ext_007C38C0(lift_field<uint32_t>(state, 0x14), put - out, out)
+                        : ext_007C3790(lift_field<uint32_t>(state, 0x14), put - out, out);
+                    lift_field<uint32_t>(state, 0x14) = chk;
+                    lift_field<uint32_t>(strm, 0x30) = chk;
+                }
+                out = left;
+                uint32_t expected = lift_field<int32_t>(state, 0x10) ? hold : reverse32(hold);
+                if (expected != lift_field<uint32_t>(state, 0x14)) {
+                    lift_field<const char*>(strm, 0x18) = mem_00AB2644;
+                    lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                    break;
+                }
+                hold = 0;
+                bits = 0;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_LENGTH;
+            // fallthrough
+
+        case MODE_LENGTH:
+            if (lift_field<int32_t>(state, 0x08) && lift_field<int32_t>(state, 0x10)) {
+                while (bits < 32) {
+                    if (have == 0) goto inf_leave;
+                    have--;
+                    hold += static_cast<uint32_t>(*next++) << bits;
+                    bits += 8;
+                }
+                if (hold != lift_field<uint32_t>(state, 0x18)) {
+                    lift_field<const char*>(strm, 0x18) = mem_00AB262C;
+                    lift_field<int32_t>(state, 0x00) = MODE_BAD;
+                    break;
+                }
+                hold = 0;
+                bits = 0;
+            }
+            lift_field<int32_t>(state, 0x00) = MODE_DONE;
+            // fallthrough
+
+        case MODE_DONE:
+            ret = 1;
+            goto inf_leave;
+
+        case MODE_BAD:
+            ret = -3;
+            goto inf_leave;
+
+        case MODE_MEM:
+            return -4;
+
+        default:
+            return -2;
+        }
+    }
+
+inf_leave:
+    lift_field<uint8_t*>(strm, 0x0C) = put;
+    lift_field<uint32_t>(strm, 0x10) = left;
+    lift_field<const uint8_t*>(strm, 0x00) = next;
+    lift_field<uint32_t>(strm, 0x04) = have;
+    lift_field<uint32_t>(state, 0x30) = hold;
+    lift_field<uint32_t>(state, 0x34) = bits;
+
+    if (lift_field<uint32_t>(state, 0x20) != 0 ||
+        (lift_field<int32_t>(state, 0x00) < MODE_CHECK && out != lift_field<uint32_t>(strm, 0x10))) {
+        if (ext_007C1480(strm, out)) {
+            lift_field<int32_t>(state, 0x00) = MODE_MEM;
+            return -4;
+        }
+    }
+
+    in -= lift_field<uint32_t>(strm, 0x04);
+    out -= lift_field<uint32_t>(strm, 0x10);
+    lift_field<uint32_t>(strm, 0x08) += in;
+    lift_field<uint32_t>(strm, 0x14) += out;
+    lift_field<uint32_t>(state, 0x18) += out;
+
+    if (lift_field<int32_t>(state, 0x08) && out) {
+        uint32_t chk = lift_field<int32_t>(state, 0x10)
+            ? ext_007C38C0(lift_field<uint32_t>(state, 0x14), lift_field<uint8_t*>(strm, 0x0C) - out, out)
+            : ext_007C3790(lift_field<uint32_t>(state, 0x14), lift_field<uint8_t*>(strm, 0x0C) - out, out);
+        lift_field<uint32_t>(state, 0x14) = chk;
+        lift_field<uint32_t>(strm, 0x30) = chk;
+    }
+
+    lift_field<int32_t>(strm, 0x2C) =
+        static_cast<int32_t>(lift_field<uint32_t>(state, 0x34)) +
+        (lift_field<int32_t>(state, 0x04) ? 64 : 0) +
+        (lift_field<int32_t>(state, 0x00) == MODE_TYPE ? 128 : 0);
+
+    if (((in == 0 && out == 0) || flush == 4) && ret == 0) {
+        ret = -5;
+    }
+    return ret;
+}
+} // namespace lift_007BFF40
