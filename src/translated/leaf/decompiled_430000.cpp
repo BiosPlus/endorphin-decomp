@@ -15273,3 +15273,36 @@ void __thiscall fn_00430780(void* self, void* arg) {
     }
 }
 } // namespace lift_00430780
+
+// [0x0043E140]
+namespace lift_0043E140 {
+extern void ext_0043E090(void* self, int arg);
+extern void ext_00419F20(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern const double mem_0092BD70;
+
+// @name drawVerticalMarkerLine_0043E140
+// @summary Converts a double coordinate to pixel x, notifies virtual range, and draws a vertical styled line if enabled.
+// @field <unknown> +0xdc uint32_t field_0xdc
+// @field <unknown> +0xf8 int field_0xf8
+// @field <unknown> +0x110 double field_0x110
+// @field <unknown> +0x118 double field_0x118
+// @field <unknown> +0x120 double field_0x120
+// @field <unknown> +0x178 uint8_t field_0x178
+// @field <unknown> +0x17c uint32_t field_0x17c
+// @field <unknown> +0x180 uint32_t field_0x180
+// @field <unknown> +0x1b4 uint8_t field_0x1b4
+void sub_0043E140(uint8_t* obj, int a1, double x)
+{
+    double t = x + mem_0092BD70;
+    int ix = (int)(t < 0 ? t - 0.5 : t + 0.5);
+    double v = ((double)ix - *(double*)(obj + 0x110)) * *(double*)(obj + 0x120) + *(double*)(obj + 0x118) + mem_0092BD70;
+    int iy = (int)v;
+    ext_0043E090(obj, (int)t);
+    if (*(uint8_t*)(obj + 0x178) != 0) {
+        int p1[2] = { iy, 0 };
+        int p2[2] = { iy, *(int*)(obj + 0xf8) };
+        ext_00419F20(obj + 0x1b4, (uint32_t)a1, (uint32_t)(uintptr_t)p1, (uint32_t)(uintptr_t)p2,
+                     *(uint32_t*)(obj + 0xdc), *(uint32_t*)(obj + 0x17c), *(uint32_t*)(obj + 0x180));
+    }
+}
+} // namespace lift_0043E140
