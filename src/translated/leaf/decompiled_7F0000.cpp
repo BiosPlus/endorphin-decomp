@@ -7997,3 +7997,131 @@ void sub_007FB560(const void* pair, float dt, void* outResult) {
     }
 }
 } // namespace lift_007FB560
+
+// [0x007FCAB0]
+namespace lift_007FCAB0 {
+extern float mem_00AB2CB8;
+extern double mem_00958CC8;
+
+const float* __cdecl ext_007C6FA0(const void* body);
+const float* __cdecl ext_007C6FC0(const void* body);
+const float* __cdecl ext_007C6F70(const void* body);
+const void* __cdecl ext_007C7000(const void* body);
+const float* __cdecl ext_007CA8D0(const void* shape);
+float __cdecl ext_007E4740(const float* vec3);
+int32_t __cdecl ext_006A6DE0(double val);
+void __cdecl ext_007FC4E0(const float* src, float* dst);
+void __cdecl ext_007D5170(float* outQuat, const float* mat);
+int32_t __cdecl ext_007F88F0(const float* halfExtentsA, const float* matA, const float* linVelA,
+                             const float* halfExtentsB, const float* matB, const float* linVelB,
+                             float dt, float* outHitT, int32_t* outAxis);
+void __cdecl ext_007FC3D0(const float* angVel, const float* quat, float* outDq);
+double __cdecl ext_006A7250(double val);
+void __cdecl ext_007FC2D0(const float* quat, float* mat);
+
+// @name testSweptObbObbSubstepped
+// @summary Performs sub-stepped swept OBB-vs-OBB continuous collision detection over [0, dt] using angular velocity to determine substep count.
+// @field CollisionPair +0x00 void* bodyA
+// @field CollisionPair +0x04 void* bodyB
+// @field SweepResult +0x00 void* pair
+// @field SweepResult +0x04 float toi
+int32_t __cdecl fn_007FCAB0(void* pair, float dt, void* outResult) {
+    lift_field<void*>(outResult, 0x00) = pair;
+    lift_field<float>(outResult, 0x04) = dt;
+
+    void* bodyA = lift_field<void*>(pair, 0x00);
+    void* bodyB = lift_field<void*>(pair, 0x04);
+
+    const float* linVelA = ext_007C6FA0(bodyA);
+    const float* linVelB = ext_007C6FA0(bodyB);
+    const float* angVelA = ext_007C6FC0(bodyA);
+    const float* angVelB = ext_007C6FC0(bodyB);
+
+    if (!linVelA || !linVelB || !angVelA || !angVelB) {
+        return 0;
+    }
+
+    const float* transformA = ext_007C6F70(bodyA);
+    const float* transformB = ext_007C6F70(bodyB);
+    const void* shapeA = ext_007C7000(bodyA);
+    const void* shapeB = ext_007C7000(bodyB);
+    const float* halfExtentsA = ext_007CA8D0(shapeA);
+    const float* halfExtentsB = ext_007CA8D0(shapeB);
+
+    float angSpeedB = ext_007E4740(angVelB);
+    float angSpeedA = ext_007E4740(angVelA);
+    double dtDouble = static_cast<double>(dt);
+    int32_t numSteps = ext_006A6DE0((static_cast<double>(angSpeedA + angSpeedB) * dtDouble) /
+                                    static_cast<double>(mem_00AB2CB8)) +
+                       1;
+    float stepDt = static_cast<float>(dtDouble / static_cast<double>(numSteps));
+
+    float matA[16];
+    float matB[16];
+    ext_007FC4E0(transformA, matA);
+    ext_007FC4E0(transformB, matB);
+
+    float quatA[4];
+    float quatB[4];
+    ext_007D5170(quatA, matA);
+    ext_007D5170(quatB, matB);
+
+    for (int32_t step = 0; step < numSteps; ++step) {
+        float hitT = 0.0f;
+        int32_t hitAxis = 0;
+        if (ext_007F88F0(halfExtentsA, matA, linVelA, halfExtentsB, matB, linVelB, stepDt, &hitT,
+                         &hitAxis) != 0) {
+            float toi = static_cast<float>(
+                static_cast<double>(static_cast<float>(step) * stepDt + hitT) + mem_00958CC8);
+            lift_field<float>(outResult, 0x04) = toi;
+            return 1;
+        }
+
+        if (step < numSteps - 1) {
+            float dqA[4];
+            float dqB[4];
+            ext_007FC3D0(angVelA, quatA, dqA);
+            ext_007FC3D0(angVelB, quatB, dqB);
+
+            double stepDtDouble = static_cast<double>(stepDt);
+            for (int i = 0; i < 4; ++i) {
+                quatA[i] = static_cast<float>(static_cast<double>(dqA[i]) * stepDtDouble +
+                                              static_cast<double>(quatA[i]));
+                quatB[i] = static_cast<float>(static_cast<double>(dqB[i]) * stepDtDouble +
+                                              static_cast<double>(quatB[i]));
+            }
+
+            float lenSqA = quatA[0] * quatA[0] + quatA[1] * quatA[1] + quatA[2] * quatA[2] +
+                           quatA[3] * quatA[3];
+            float lenSqB = quatB[0] * quatB[0] + quatB[1] * quatB[1] + quatB[2] * quatB[2] +
+                           quatB[3] * quatB[3];
+
+            float invLenA = 1.0f / static_cast<float>(ext_006A7250(static_cast<double>(lenSqA)));
+            float invLenB = 1.0f / static_cast<float>(ext_006A7250(static_cast<double>(lenSqB)));
+
+            for (int i = 0; i < 4; ++i) {
+                quatA[i] *= invLenA;
+                quatB[i] *= invLenB;
+            }
+
+            ext_007FC2D0(quatA, matA);
+            ext_007FC2D0(quatB, matB);
+
+            matA[12] = static_cast<float>(static_cast<double>(linVelA[0]) * stepDtDouble +
+                                          static_cast<double>(matA[12]));
+            matB[12] = static_cast<float>(static_cast<double>(linVelB[0]) * stepDtDouble +
+                                          static_cast<double>(matB[12]));
+            matA[13] = static_cast<float>(static_cast<double>(linVelA[1]) * stepDtDouble +
+                                          static_cast<double>(matA[13]));
+            matB[13] = static_cast<float>(static_cast<double>(linVelB[1]) * stepDtDouble +
+                                          static_cast<double>(matB[13]));
+            matA[14] = static_cast<float>(static_cast<double>(linVelA[2]) * stepDtDouble +
+                                          static_cast<double>(matA[14]));
+            matB[14] = static_cast<float>(static_cast<double>(linVelB[2]) * stepDtDouble +
+                                          static_cast<double>(matB[14]));
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_007FCAB0
