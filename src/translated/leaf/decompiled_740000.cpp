@@ -4078,3 +4078,265 @@ uint8_t fn_0074D430(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_0074D430
+
+// [0x007476B0]
+namespace lift_007476B0 {
+// @name sub_007476B0
+// @summary Binds and creates scene/animation nodes from named channel arrays and adjusts translation offsets.
+// @field Unknown +0x04 void* field_0x4
+// @field Unknown +0xaf uint8_t field_0xaf
+// @field Unknown +0xb0 uint8_t field_0xb0
+// @field Unknown +0xb1 uint8_t field_0xb1
+// @field Unknown +0xb5 uint8_t field_0xb5
+// @field Unknown +0xc8 double field_0xc8
+// @field Unknown +0xdc uint32_t field_0xdc
+// @field Unknown +0xf0 const char** field_0xf0
+// @field Unknown +0x108 void** field_0x108
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x124 const char** field_0x124
+// @field Unknown +0x13c void** field_0x13c
+// @field Unknown +0x16c uint32_t field_0x16c
+// @field Unknown +0x180 const char** field_0x180
+// @field Unknown +0x198 void** field_0x198
+// @field Unknown +0x1b0 void** field_0x1b0
+// @field Unknown +0x1b8 uint32_t field_0x1b8
+// @field Unknown +0x1cc const char** field_0x1cc
+// @field Unknown +0x1d4 uint32_t field_0x1d4
+// @field Unknown +0x1e8 const char** field_0x1e8
+// @field Unknown +0x200 void** field_0x200
+// @field Unknown +0x218 void** field_0x218
+// @field Unknown +0x230 void** field_0x230
+// @field Unknown +0x248 void** field_0x248
+// @field Unknown +0x250 uint32_t field_0x250
+// @field Unknown +0x264 const char** field_0x264
+// @field Unknown +0x26c uint32_t field_0x26c
+// @field Unknown +0x280 const char** field_0x280
+// @field Unknown +0x288 uint32_t field_0x288
+// @field Unknown +0x29c const char** field_0x29c
+// @field Unknown +0x2b4 void** field_0x2b4
+// @field Unknown +0x2cc void** field_0x2cc
+// @field Unknown +0x2e4 void** field_0x2e4
+// @field Unknown +0x2fc void** field_0x2fc
+
+
+    void* __thiscall ext_00714570(void* ecx);
+    void __thiscall ext_006D2370(void* ecx);
+    void* __thiscall ext_006B9D10(void* ecx);
+    void* __thiscall ext_006D3560(void* self, void* arg1);
+    int32_t __fastcall ext_006DEEC0(void* self);
+    int32_t __fastcall ext_006D7A90(void* self);
+    uint32_t __thiscall ext_006D23F0(uint32_t self, uint32_t index);
+    void* __thiscall ext_006C2F50(void* self, void* newChild);
+    int32_t __thiscall ext_006FD480(void* self, int32_t arg1);
+    void __fastcall ext_006C2F10(void* self, int edx_unused, int32_t value);
+    void* __thiscall ext_006B9EC0(void* self, const char* s);
+    void* __thiscall ext_006BA220(void* ecx, const char* str);
+    int32_t __fastcall ext_006E7460(void* self);
+    void ext_006B9D70(void);
+    void __cdecl ext_006D80A0(void);
+    extern int (*mem_00925218)(char*, const char*, ...);
+
+static void format_channel_name(char* buf, const char* name) {
+    if (name[0x34] != '\0') {
+        mem_00925218(buf, reinterpret_cast<const char*>(0x00AAE630), name, name + 0x34);
+    } else {
+        mem_00925218(buf, reinterpret_cast<const char*>(0x00AAE62C), name);
+    }
+}
+
+extern bool __thiscall fn_007476B0(void* self) {
+    uint8_t obj1[0x80];
+    uint8_t obj2[0x80];
+    uint8_t obj3[0x20];
+    uint8_t strObj[0x4C];
+    char buf[32];
+
+    ext_00714570(obj1);
+    ext_00714570(obj2);
+    ext_006D2370(obj3);
+    ext_006B9D10(strObj);
+
+    void* mgr = lift_field<void*>(self, 0x04);
+
+    // Loop 1: 0x110
+    uint32_t count1 = lift_field<uint32_t>(self, 0x110);
+    for (uint32_t i = 0; i < count1; ++i) {
+        void** out1 = lift_field<void**>(self, 0x13C);
+        out1[i] = nullptr;
+
+        const char* targetName = lift_field<const char**>(self, 0x124)[i];
+
+        if (lift_field<uint8_t>(self, 0xAF) != 0) {
+            uint32_t searchCount = lift_field<uint32_t>(self, 0xDC);
+            const char** searchNames = lift_field<const char**>(self, 0xF0);
+            uint32_t j = 0;
+            while (j < searchCount && std::strcmp(targetName, searchNames[j]) != 0) {
+                ++j;
+            }
+            if (j < searchCount) {
+                format_channel_name(buf, targetName);
+                void* item = lift_field<void**>(self, 0x108)[j];
+                if (item != nullptr) {
+                    void* node = ext_006D3560(mgr, buf);
+                    out1[i] = node;
+
+                    uint32_t baseAddr = static_cast<uint32_t>(ext_006DEEC0(item));
+                    int32_t numKeys = ext_006D7A90(item);
+                    for (int32_t k = 0; k < numKeys; ++k) {
+                        double dx = static_cast<double>(lift_field<float>(targetName, 0x28));
+                        double dz = static_cast<double>(lift_field<float>(targetName, 0x30));
+                        double dy = static_cast<double>(-lift_field<float>(targetName, 0x2C));
+
+                        if (lift_field<uint8_t>(self, 0xB5) == 0) {
+                            double scale = lift_field<double>(self, 0xC8);
+                            dx *= scale;
+                            dz *= scale;
+                            dy *= scale;
+                        }
+
+                        *reinterpret_cast<double*>(ext_006D23F0(baseAddr, 0)) -= dx;
+                        *reinterpret_cast<double*>(ext_006D23F0(baseAddr, 1)) -= dz;
+                        *reinterpret_cast<double*>(ext_006D23F0(baseAddr, 2)) -= dy;
+
+                        baseAddr += 0x20;
+                    }
+
+                    ext_006C2F50(out1[i], item);
+                    if (ext_006FD480(item, 0) > 0) {
+                        ext_006C2F10(out1[i], 0, 4);
+                    }
+                }
+            }
+        }
+
+        if (out1[i] == nullptr) {
+            format_channel_name(buf, targetName);
+            out1[i] = ext_006D3560(mgr, buf);
+        }
+    }
+
+    // Loop 2: 0x1B8
+    uint32_t count2 = lift_field<uint32_t>(self, 0x1B8);
+    for (uint32_t i = 0; i < count2; ++i) {
+        void** out2 = lift_field<void**>(self, 0x1B0);
+        out2[i] = nullptr;
+
+        const char* name = lift_field<const char**>(self, 0x1CC)[i];
+
+        if (lift_field<uint8_t>(self, 0xB0) != 0) {
+            uint32_t searchCount = lift_field<uint32_t>(self, 0x16C);
+            const char** searchNames = lift_field<const char**>(self, 0x180);
+            uint32_t j = 0;
+            while (j < searchCount && std::strcmp(name, searchNames[j]) != 0) {
+                ++j;
+            }
+            if (j < searchCount) {
+                mem_00925218(buf, reinterpret_cast<const char*>(0x00AAE62C), name);
+                void* item = lift_field<void**>(self, 0x198)[j];
+                if (item != nullptr) {
+                    out2[i] = ext_006D3560(mgr, buf);
+                    ext_006C2F50(out2[i], item);
+                }
+            }
+        }
+
+        if (out2[i] == nullptr) {
+            mem_00925218(buf, reinterpret_cast<const char*>(0x00AAE62C), name);
+            out2[i] = ext_006D3560(mgr, buf);
+        }
+    }
+
+    // Loop 3: 0x250
+    uint32_t count3 = lift_field<uint32_t>(self, 0x250);
+    for (uint32_t i = 0; i < count3; ++i) {
+        void** out3a = lift_field<void**>(self, 0x230);
+        void** out3b = lift_field<void**>(self, 0x248);
+        out3a[i] = nullptr;
+        out3b[i] = nullptr;
+
+        const char* name = lift_field<const char**>(self, 0x264)[i];
+
+        if (lift_field<uint8_t>(self, 0xB0) != 0) {
+            uint32_t searchCount = lift_field<uint32_t>(self, 0x1D4);
+            const char** searchNames = lift_field<const char**>(self, 0x1E8);
+            uint32_t j = 0;
+            while (j < searchCount && std::strcmp(name, searchNames[j]) != 0) {
+                ++j;
+            }
+            if (j < searchCount) {
+                mem_00925218(buf, reinterpret_cast<const char*>(0x00AAE62C), name);
+                void* itemA = lift_field<void**>(self, 0x200)[j];
+                if (itemA != nullptr) {
+                    void* itemB = lift_field<void**>(self, 0x218)[j];
+                    out3a[i] = ext_006D3560(mgr, buf);
+                    ext_006C2F50(out3a[i], itemA);
+
+                    ext_006B9EC0(strObj, buf);
+                    ext_006BA220(strObj, reinterpret_cast<const char*>(0x00AAE624));
+                    out3b[i] = ext_006D3560(mgr, reinterpret_cast<void*>(ext_006E7460(strObj)));
+                    ext_006C2F50(out3b[i], itemB);
+                }
+            }
+        }
+
+        if (out3a[i] == nullptr) {
+            mem_00925218(buf, reinterpret_cast<const char*>(0x00AAE62C), name);
+            out3a[i] = ext_006D3560(mgr, buf);
+
+            ext_006B9EC0(strObj, buf);
+            ext_006BA220(strObj, reinterpret_cast<const char*>(0x00AAE624));
+            out3b[i] = ext_006D3560(mgr, reinterpret_cast<void*>(ext_006E7460(strObj)));
+        }
+    }
+
+    // Loop 4: 0x288
+    uint32_t count4 = lift_field<uint32_t>(self, 0x288);
+    for (uint32_t i = 0; i < count4; ++i) {
+        void** out4a = lift_field<void**>(self, 0x2E4);
+        void** out4b = lift_field<void**>(self, 0x2FC);
+        out4a[i] = nullptr;
+        out4b[i] = nullptr;
+
+        const char* name = lift_field<const char**>(self, 0x29C)[i];
+
+        if (lift_field<uint8_t>(self, 0xB1) != 0) {
+            uint32_t searchCount = lift_field<uint32_t>(self, 0x26C);
+            const char** searchNames = lift_field<const char**>(self, 0x280);
+            uint32_t j = 0;
+            while (j < searchCount && std::strcmp(name, searchNames[j]) != 0) {
+                ++j;
+            }
+            if (j < searchCount) {
+                mem_00925218(buf, reinterpret_cast<const char*>(0x00AAE62C), name);
+                void* itemA = lift_field<void**>(self, 0x2B4)[j];
+                if (itemA != nullptr) {
+                    void* itemB = lift_field<void**>(self, 0x2CC)[j];
+                    out4a[i] = ext_006D3560(mgr, buf);
+                    ext_006C2F50(out4a[i], itemA);
+
+                    ext_006B9EC0(strObj, buf);
+                    ext_006BA220(strObj, reinterpret_cast<const char*>(0x00AAE624));
+                    out4b[i] = ext_006D3560(mgr, reinterpret_cast<void*>(ext_006E7460(strObj)));
+                    ext_006C2F50(out4b[i], itemB);
+                }
+            }
+        }
+
+        if (out4a[i] == nullptr) {
+            mem_00925218(buf, reinterpret_cast<const char*>(0x00AAE62C), name);
+            out4a[i] = ext_006D3560(mgr, buf);
+
+            ext_006B9EC0(strObj, buf);
+            ext_006BA220(strObj, reinterpret_cast<const char*>(0x00AAE624));
+            out4b[i] = ext_006D3560(mgr, reinterpret_cast<void*>(ext_006E7460(strObj)));
+        }
+    }
+
+    ext_006B9D70();
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D80A0();
+
+    return true;
+}
+} // namespace lift_007476B0
