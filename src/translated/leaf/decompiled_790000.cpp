@@ -7211,3 +7211,195 @@ uint32_t fn_007995B0(void* self, uint32_t key, const void* valp) {
     return finish();
 }
 } // namespace lift_007995B0
+
+// [0x00795350]
+namespace lift_00795350 {
+// @name Unknown::evaluateWrappedPatchGrid_00795350
+// @class Unknown
+// @summary Expands control points x3, then walks a wrapping 4x4 window over the grid (with knot-multiplicity steps) calling vtable +0x68 evaluate and +0x6c emit per patch; updates output dims
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c uint32_t field_0x2c
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4c uint32_t field_0x4c
+// @field Unknown +0x244 uint32_t field_0x244
+// @field Unknown +0x250 uint32_t field_0x250
+// @field Unknown +0x254 uint32_t field_0x254
+// @field Unknown +0x258 uint32_t field_0x258
+// @field Unknown +0x26c uint32_t field_0x26c
+// @field Unknown +0x270 uint32_t field_0x270
+// @field Unknown +0x278 uint32_t field_0x278
+// @field Unknown +0x27c uint32_t field_0x27c
+
+void __thiscall sub_00795350(void* self, uint32_t arg0) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    using Fn68 = void(__thiscall*)(void*, uint32_t, uint32_t*, uint32_t, uint32_t, uint32_t*, uint8_t*, uint8_t*);
+    using Fn6C = void(__thiscall*)(void*, uint32_t, uint8_t*, uint8_t*, uint32_t);
+
+    uint32_t callIdx = 0;  // L5c
+
+    // Replicate each 8-byte source point three times into the work buffer.
+    {
+        uint32_t n = lift_field<uint32_t>(s, 0x48) * lift_field<uint32_t>(s, 0x4c);
+        uint32_t* src = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(s, 0x250)));
+        uint32_t* dst = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(s, 0x254)));
+        do {
+            uint32_t a = src[0], b = src[1];
+            dst[0] = a; dst[1] = b;
+            dst[2] = a; dst[3] = b;
+            dst[4] = a; dst[5] = b;
+            src += 2;
+            dst += 6;
+        } while (--n != 0);
+    }
+
+    uint32_t L58 = lift_field<uint32_t>(s, 0x258);
+    uint32_t L68 = lift_field<uint32_t>(s, 0x18);
+    if (lift_field<uint32_t>(s, 0x08) != 1) L68++;
+    uint32_t L70 = lift_field<uint32_t>(s, 0x1c);
+    if (lift_field<uint32_t>(s, 0x0c) != 1) L70 = lift_field<uint32_t>(s, 0x1c) + 1;
+    uint32_t L48 = lift_field<uint32_t>(s, 0x244);
+    uint32_t L84 = lift_field<uint32_t>(s, 0x270);
+    uint32_t L78 = lift_field<uint32_t>(s, 0x26c);
+    uint32_t L44 = 0;
+    uint32_t L40 = lift_field<uint32_t>(s, 0x48) * 3;
+    uint32_t rowBytes = L40 * 8;
+
+    uint8_t* base = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(s, 0x254)));
+    // g: 4x4 window, row-major (row r = g[4r..4r+3])
+    uint8_t* g[16];
+    for (int r = 0; r < 4; ++r) {
+        uint8_t* rb = base + rowBytes * r;
+        g[4 * r + 0] = rb;
+        g[4 * r + 1] = rb + 0x18;
+        g[4 * r + 2] = rb + 0x30;
+        g[4 * r + 3] = rb + 0x48;
+    }
+    uint32_t L74 = lift_field<uint32_t>(s, 0x4c) * L40 * 8;
+    uint8_t* L7c = base + L74;
+
+    uint32_t ptrs[16];
+    uint32_t vals[32];
+    uint8_t buf3c8[0x74];
+    uint8_t buf388[0x40];
+
+    auto emit = [&]() {
+        for (int i = 0; i < 16; ++i) {
+            ptrs[i] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(g[i]));
+            const uint32_t* p = reinterpret_cast<const uint32_t*>(g[i]);
+            vals[2 * i] = p[0];
+            vals[2 * i + 1] = p[1];
+        }
+        uint32_t* vt = *reinterpret_cast<uint32_t**>(s);
+        reinterpret_cast<Fn68>(static_cast<uintptr_t>(vt[0x68 / 4]))(
+            self, lift_field<uint32_t>(s, 0x254), ptrs, 3, L48, vals, buf3c8, buf388);
+        uint32_t idx = callIdx++;
+        vt = *reinterpret_cast<uint32_t**>(s);
+        reinterpret_cast<Fn6C>(static_cast<uintptr_t>(vt[0x6c / 4]))(self, arg0, buf3c8, buf388, idx);
+    };
+    auto addAll = [&](uint32_t d) { for (int i = 0; i < 16; ++i) g[i] += d; };
+    auto subAll = [&](uint32_t d) { for (int i = 0; i < 16; ++i) g[i] -= d; };
+    auto subRow = [&](int r, uint32_t d) { for (int c = 0; c < 4; ++c) g[4 * r + c] -= d; };
+    auto addCol = [&](int c, uint32_t d) { for (int r = 0; r < 4; ++r) g[4 * r + c] += d; };
+    auto subCol = [&](int c, uint32_t d) { for (int r = 0; r < 4; ++r) g[4 * r + c] -= d; };
+
+    // Wrap columns horizontally; returns accumulated step.
+    auto colStep = [&](uint8_t* L60) {
+        if (g[3] >= L60) { subCol(3, rowBytes); L44 |= 1; }
+        if (g[2] >= L60) { subCol(2, rowBytes); L44 |= 2; }
+        if (g[1] >= L60) { subCol(1, rowBytes); L44 |= 4; }
+    };
+    auto unwrapCols = [&]() {
+        switch (L44) {
+        case 7: addCol(1, rowBytes); [[fallthrough]];
+        case 3: addCol(2, rowBytes); [[fallthrough]];
+        case 1: addCol(3, rowBytes); break;
+        default: break;
+        }
+    };
+
+    uint32_t L6c = L84;
+    do {
+        {
+            uint32_t idx = lift_field<uint32_t>(s, 0x270) - L6c;
+            uint32_t* tab = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(s, 0x27c)));
+            uint32_t d = tab[idx] * L40 * 8;
+            addAll(d);
+        }
+        if (g[12] >= L7c) subRow(3, L74);
+        if (g[8] >= L7c) subRow(2, L74);
+        if (g[4] >= L7c) subRow(1, L74);
+
+        // First column-row pass
+        {
+            uint8_t* L60 = g[0] + rowBytes;
+            uint32_t L64 = 0;
+            uint32_t L50 = L78;
+            do {
+                uint32_t* tab = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(s, 0x278)));
+                uint32_t L54 = tab[lift_field<uint32_t>(s, 0x26c) - L50];
+                addAll(L54 * 8);
+                L64 += L54;
+                colStep(L60);
+                emit();
+                L48 += 0x80;
+                L58 += 0x18;
+                uint32_t cnt = (L50 > 1) ? lift_field<uint32_t>(s, 0x18) : L68;
+                cnt--;
+                if (cnt != 0) {
+                    L58 += cnt * 24;
+                    do {
+                        emit();
+                        L48 += 0x80;
+                    } while (--cnt != 0);
+                }
+            } while (--L50 != 0);
+            subAll(L64 * 8);
+            unwrapCols();
+        }
+
+        uint32_t rows = lift_field<uint32_t>(s, 0x1c);
+        L44 = 0;
+        if (L6c == 1) rows = L70;
+        rows--;
+        if (rows != 0) {
+            uint32_t L80 = rows;
+            do {
+                uint8_t* L60 = g[0] + rowBytes;
+                uint32_t L64 = 0;
+                uint32_t L50 = L78;
+                do {
+                    uint32_t* tab = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(s, 0x278)));
+                    uint32_t L54 = tab[lift_field<uint32_t>(s, 0x26c) - L50];
+                    addAll(L54 * 8);
+                    L64 += L54;
+                    colStep(L60);
+                    emit();
+                    L48 += 0x80;
+                    L58 += 0x18;
+                    uint32_t cnt = lift_field<uint32_t>(s, 0x18);
+                    if (L50 == 1) cnt = L68;
+                    cnt--;
+                    if (cnt != 0) {
+                        L58 += cnt * 24;
+                        do {
+                            emit();
+                            L48 += 0x80;
+                        } while (--cnt != 0);
+                    }
+                } while (--L50 != 0);
+                subAll(L64 * 8);
+                unwrapCols();
+                L44 = 0;
+            } while (--L80 != 0);
+        }
+    } while (--L6c != 0);
+
+    (void)L58;
+    lift_field<uint32_t>(s, 0x2c) = (L84 - 1) * lift_field<uint32_t>(s, 0x1c) + L70;
+    lift_field<uint32_t>(s, 0x28) = (L78 - 1) * lift_field<uint32_t>(s, 0x18) + L68;
+}
+} // namespace lift_00795350
