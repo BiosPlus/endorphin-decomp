@@ -187815,3 +187815,47 @@ void* fn_005BAB60(void* self, void* arg2) {
     return reinterpret_cast<ThiscallPtr2>(vtable_slot(target, 0xB0))(target, self, arg2);
 }
 } // namespace lift_005BAB60
+
+// [0x005FED10] ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{80, {flat}}, 1>::vfunc_44 (170 bytes)
+namespace lift_005FED10 {
+// @name ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{80, {flat}}, 1>::vfunc_44
+// @class ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{80, {flat}}, 1>
+// @summary Reads a float from this->field_0x00 and, via a temp, assigns it into this, then dispatches this->field_0x04->vfunc_44(this, out); throws if field_0x00 is null.
+// @field ExprParser::ReadMethodType<Sensor> +0x00 void* field_0x00
+// @field ExprParser::ReadMethodType<Sensor> +0x04 void* field_0x04
+
+extern float ext_005FCB30(void* self);
+extern void ext_00672080(void* self, float value);
+extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0046C3C0(void* self);
+extern void ext_006A6DD2(void* exception_object, const void* throw_info);
+extern int mem_009DEC1C;
+
+void fn_005FED10(void* self, void* out) {
+    void* src = lift_field<void*>(self, 0x00);
+    if (src == nullptr) {
+        alignas(8) uint8_t exc[16] = {};
+        ext_0046C3C0(exc);
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        return;
+    }
+
+    float value = ext_005FCB30(src);
+
+    alignas(8) uint8_t temp[8] = {};
+    ext_00672080(temp, value);
+    ext_0041CF50(self, temp);
+
+    void* temp_obj = lift_field<void*>(temp, 0x04);
+    if (temp_obj != nullptr) {
+        void* vtbl = lift_field<void*>(temp_obj, 0x00);
+        void* release_fn = lift_field<void*>(vtbl, 0x78);
+        reinterpret_cast<void (*)(void*, void*)>(release_fn)(temp_obj, temp);
+    }
+
+    void* obj = lift_field<void*>(self, 0x04);
+    void* vtbl = lift_field<void*>(obj, 0x00);
+    void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
+    reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
+}
+} // namespace lift_005FED10
