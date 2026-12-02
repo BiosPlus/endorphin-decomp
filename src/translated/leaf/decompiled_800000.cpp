@@ -9044,3 +9044,275 @@ L_80A3F5: {
     return esi;
 }
 } // namespace lift_00809E90
+
+// [0x00808320] sub_00808320 (2064 bytes)
+namespace lift_00808320 {
+// Known callee 0x00809580: BitStreamCtx::queryDeviceInfo
+extern uint32_t ext_00809580(void* ctx, uint32_t* out1, uint32_t* out2, uint32_t* out4, uint32_t* out5,
+                                 uint32_t* out3b, uint32_t* out3a, uint32_t* out6, uint32_t* out7, uint32_t* out8);
+// Known callee 0x0080A800: logFormattedToTlsBuffer
+extern void ext_0080A800(uint32_t fmt, uint32_t arg1);
+// Known callee 0x00809A50: BitStreamCtx::readWpbtHeaderCached
+extern uint32_t ext_00809A50(void* cache, void* ctx, uint32_t* outSize, uint32_t* outData, uint32_t* outCount,
+                                 void* outHeader);
+// Known callee 0x0080B530: sub_0080B530_forwardAllocZeroFlags
+extern uint32_t ext_0080B530(uint32_t size);
+// Known callee 0x0080A750: appendToTlsBuffer
+extern void ext_0080A750(uint32_t str);
+// Known callee 0x0080B570: MemsetWrapper_0080B570 (dst, value, count)
+extern uint32_t ext_0080B570(uint32_t dst, uint32_t value, uint32_t count);
+// Known callee 0x0080ACF0: CriticalSectionDispatch_0080ACF0
+extern uint32_t ext_0080ACF0(uint32_t op, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+// Known callee 0x0080B560: GlobalFreeThunk_0080B560
+extern uint32_t ext_0080B560(uint32_t hMem);
+// Known callee 0x0080B060: mapIdToCode_0080B060
+extern uint32_t ext_0080B060(uint32_t arg);
+// Known callee 0x0080B670: sub_0080B670 (called with (base) or (base, fmt[, value]); result is an offset)
+extern uint32_t ext_0080B670(uint32_t a, ...);
+// Known callee 0x0080B5D0: sub_0080B5D0 (memcpy-forward shape)
+extern uint32_t ext_0080B5D0(uint32_t dst, uint32_t src, uint32_t n);
+// Known callee 0x0080F7F0: FormatToBuffer (sprintf-style, variadic)
+extern void ext_0080F7F0(uint32_t buf, uint32_t fmt, ...);
+// Known callee 0x00808B30: classic_get_local_licparms
+extern uint32_t ext_00808B30(void* ctx, uint32_t prognum_in, uint32_t use_tm, uint32_t* out_val, int64_t* out_time);
+// Known callee 0x0080B610: sub_0080B610 (LocalBlockResizeThunk shape)
+extern uint32_t ext_0080B610(uint32_t handle, uint32_t size);
+// Known callee 0x0080B680: strcat_wrapper
+extern uint32_t ext_0080B680(uint32_t dst_addr, uint32_t src_addr);
+
+// @name BitStreamCtx::buildDeviceReport_00808320
+// @class BitStreamCtx
+// @summary Queries device info, reads the cached WPBT header and formats a multi-line device/licence report into a 0x2000-byte buffer published through *outp; returns 0 on success or a status code.
+// @field BitStreamCtx +0x10 uint16_t field_0x10
+// @field BitStreamCtx +0x12 uint32_t field_0x12
+// @field BitStreamCtx +0x16 uint16_t field_0x16
+// @field BitStreamCtx +0x18 uint16_t field_0x18
+// @field BitStreamCtx +0x1C uint16_t field_0x1c
+// @field BitStreamCtx +0x1E uint16_t field_0x1e
+// @field BitStreamCtx +0x3E uint16_t field_0x3e
+// @field BitStreamCtx +0x4C uint16_t field_0x4c
+// @field BitStreamCtx +0x82 uint16_t field_0x82
+
+static uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// Helper: formats at the end of the buffer at `base` (length probe + format).
+static void appendFmt(uint32_t base, uint32_t fmt) {
+    uint32_t n = ext_0080B670(base, fmt);
+    ext_0080F7F0(base + n, fmt);
+}
+
+// Helper: same as appendFmt, with one extra value argument.
+static void appendFmtV(uint32_t base, uint32_t fmt, uint32_t v) {
+    uint32_t n = ext_0080B670(base, fmt, v);
+    ext_0080F7F0(base + n, fmt, v);
+}
+
+// Common epilogue: appends the trailer, releases the scratch buffer.
+static void tailAppend(uint32_t base, uint32_t buf, uint32_t fmt) {
+    appendFmt(base, fmt);
+    appendFmt(base, 0x00AB51BC);
+    ext_0080B560(buf);
+}
+
+uint32_t fn_00808320(uint8_t* ctx, uint32_t flags, uint32_t mode, uint32_t* outp) {
+    uint32_t out1 = addr32(ctx);
+    uint32_t out2 = 0, out5 = 0, out3b = 0, out3a = 0;
+    uint32_t out6 = 1, out7 = 1, out8 = 1;
+    uint32_t zz = 0;
+
+    uint32_t r = ext_00809580(ctx, &out1, &out2, nullptr, &out5, &out3b, &out3a, &out6, &out7, &out8);
+    if (r != 0) {
+        ext_0080A800(0x00AB4AC4, r);
+        return r;
+    }
+
+    uint32_t outSize = 0, outData = 0, outCount = 0;
+    uint32_t r2 = ext_00809A50(ctx, nullptr, &outSize, &outData, &outCount, nullptr);
+    if (r2 == 0) {
+        outSize -= 0x10;
+    } else if (r2 != 0x258) {
+        ext_0080A800(0x00AB4B04, r2);
+        return r2;
+    }
+    if (out3a != 0) {
+        zz = outCount * 4;
+        out3a = outSize - zz;
+    }
+
+    uint32_t buf = ext_0080B530(0x2000);
+    if (buf == 0) {
+        ext_0080A750(0x00AB4B4C);
+        return 3;
+    }
+
+    const bool isMode2 = lift_field<uint16_t>(ctx, 0x1c) == 2;
+    int64_t t64 = 0;
+    char tmp[0x10] = {};
+
+    if (isMode2) {
+        ext_0080B570(buf, 0, 0x2000);
+        lift_field<uint16_t>(ctx, 0x10) = 0;
+        lift_field<uint16_t>(ctx, 0x82) = 0x1fff;
+        lift_field<uint16_t>(ctx, 0x16) = 0x0400;
+        lift_field<uint16_t>(ctx, 0x3e) = 1;
+        lift_field<uint32_t>(ctx, 0x12) = buf;
+        lift_field<uint16_t>(ctx, 0x18) = 0x0184;
+        uint32_t res = ext_0080ACF0(1, addr32(ctx), buf, 0);
+        uint16_t bp = static_cast<uint16_t>(res);
+        lift_field<uint16_t>(ctx, 0x3e) = 0;
+        lift_field<uint16_t>(ctx, 0x16) = 0;
+        if (bp != 0) {
+            ext_0080A800(0x00AB4B88, res & 0xffff);
+            ext_0080B560(buf);
+            return ext_0080B060(res);
+        }
+
+        // Copy the leading text up to '(' into tmp, then trim a trailing ')'.
+        uint8_t* b = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(buf));
+        uint32_t n = 0;
+        if (b[0] != 0x28) {
+            uint8_t cl = b[0];
+            do {
+                tmp[n] = static_cast<char>(cl);
+                cl = b[n + 1];
+                ++n;
+            } while (cl != 0x28);
+        }
+        tmp[n] = 0;
+        uint32_t p = buf + n + 1;
+        uint32_t a = ext_0080B670(p);
+        ext_0080B5D0(buf, p, a + 1);
+        uint32_t bb = ext_0080B670(buf);
+        uint8_t last = b[bb - 1];
+        if (last == 0x29) {
+            uint32_t c = ext_0080B670(buf);
+            b[c - 1] = 0;
+        }
+
+        if (out7 == 0) {
+            out7 = 0xffff;
+        }
+    } else {
+        uint16_t cx = lift_field<uint16_t>(ctx, 0x4c);
+        uint32_t ax = lift_field<uint16_t>(ctx, 0x1e);
+        if (cx & 0x100) {
+            ext_0080F7F0(buf, 0x00AB4BD8, ax);
+        } else if (cx & 0x2) {
+            ext_0080F7F0(buf, 0x00AB4C20, ax);
+        } else {
+            ext_0080F7F0(buf, 0x00AB4C68, ax);
+        }
+        out6 = 0;
+        out7 = 0;
+        out8 = 0x3E6;
+        uint32_t res = ext_00808B30(ctx, flags, out3b, &out8, &t64);
+        if (res != 0) {
+            ext_0080A800(0x00AB4CB4, res);
+            ext_0080B560(buf);
+            return res;
+        }
+    }
+
+    // L808521: allocate the output block and publish it through *outp.
+    uint32_t r3 = ext_0080B530(0xffff);
+    *outp = r3;
+    if (r3 == 0) {
+        ext_0080B560(buf);
+        ext_0080A800(0x00AB4CFC, 0xffff);
+        return 3;
+    }
+
+    ext_0080B610(r3, 0x00AB4D30);
+    uint32_t base = *outp;
+    appendFmt(base, 0x00AB4D5C);
+
+    if (mode != 0) {
+        appendFmt(base, 0x00AB4EC8);
+        appendFmt(base, 0x00AB4ED8);
+        if ((mode & 0xff) & 8) {
+            appendFmt(base, 0x00AB4EE8);
+        }
+        if (out1 & 0x20) {
+            appendFmt(base, 0x00AB4EF8);
+        }
+        if (out1 & 0x10) {
+            appendFmt(base, 0x00AB4F04);
+        }
+        if (out1 & 0x01) {
+            appendFmt(base, 0x00AB4F10);
+        }
+        if (out1 & 0x40) {
+            appendFmt(base, 0x00AB4F24);
+        }
+        if (out1 & 0x80) {
+            appendFmt(base, 0x00AB4F34);
+        }
+        appendFmt(base, 0x00AB4F44);
+        appendFmt(base, 0x00AB4F54);
+        appendFmtV(base, 0x00AB4F60, outData);
+        uint32_t hi = static_cast<uint32_t>(static_cast<uint64_t>(t64) >> 32);
+        if (hi == 0xffff) {
+            appendFmt(base, 0x00AB4F7C);
+        } else {
+            appendFmtV(base, 0x00AB4FA8, hi);
+        }
+
+        if (out3a != 0) {
+            appendFmt(base, 0x00AB5048);
+            appendFmtV(base, 0x00AB5064, 0x00AB505C);
+            appendFmtV(base, 0x00AB507C, 0xFFF0);
+            appendFmtV(base, 0x00AB5098, out3a);
+            appendFmt(base, 0x00AB50B0);
+        }
+        if (zz != 0) {
+            appendFmt(base, 0x00AB50C4);
+            appendFmtV(base, 0x00AB50E0, 0x00AB50D8);
+            appendFmtV(base, 0x00AB50F8, 0xFFF2);
+            appendFmtV(base, 0x00AB5114, zz);
+            appendFmt(base, 0x00AB512C);
+        }
+
+        appendFmt(base, 0x00AB5140);
+        if (isMode2) {
+            appendFmtV(base, 0x00AB514C, addr32(tmp));
+        } else {
+            ext_0080B680(base, buf);
+        }
+        tailAppend(base, buf, 0x00AB51AC);
+        return 0;
+    }
+
+    // mode == 0
+    appendFmt(base, 0x00AB4D6C);
+    appendFmtV(base, 0x00AB4D7C, flags);
+    if (out5 != 0) {
+        if (out7 != 0xffff) {
+            appendFmtV(base, 0x00AB4DC4, out7);
+        } else {
+            appendFmt(base, 0x00AB4D9C);
+        }
+        appendFmtV(base, 0x00AB4DE4, out6);
+    }
+
+    uint32_t lo = static_cast<uint32_t>(t64);
+    uint32_t hi = static_cast<uint32_t>(static_cast<uint64_t>(t64) >> 32);
+    if (out3b != 0 && (flags & 0xff) <= 8) {
+        if (lo == 0 && hi == 0) {
+            appendFmt(base, 0x00AB4E0C);
+        } else {
+            appendFmtV(base, 0x00AB4E3C, lo);
+        }
+        tailAppend(base, buf, 0x00AB4EB8);
+        return 0;
+    }
+    if (out8 == 0xffff) {
+        appendFmt(base, 0x00AB4E68);
+    } else {
+        appendFmtV(base, 0x00AB4E94, out8);
+    }
+    tailAppend(base, buf, 0x00AB4EB8);
+    return 0;
+}
+} // namespace lift_00808320

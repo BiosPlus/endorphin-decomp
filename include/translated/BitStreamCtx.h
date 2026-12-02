@@ -11,26 +11,26 @@ struct BitStreamCtx_Fields {
     // +0x6   uint16_t                 field_0x06  (evidence: 0x00806330)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00806330)
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x00806330)
-    // +0x10  uint16_t                 field_0x10  (evidence: 0x00806330, 0x00809580, 0x00809C50) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint16_t                 field_0x10  (evidence: 0x00806330, 0x00808320, 0x00809580, 0x00809C50) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint16_t                 width  (evidence: 0x008070E0, 0x00809480, 0x0080A480) // CONFLICT: multiple definitions at +0x10
-    // +0x12  uint32_t                 field_0x12  (evidence: 0x00806330, 0x00809580) // CONFLICT: multiple definitions at +0x12
+    // +0x12  uint32_t                 field_0x12  (evidence: 0x00806330, 0x00808320, 0x00809580) // CONFLICT: multiple definitions at +0x12
     // +0x12  uint32_t                 param  (evidence: 0x008070E0, 0x00809480, 0x0080A480) // CONFLICT: multiple definitions at +0x12
     // +0x16  uint16_t                 byteCount  (evidence: 0x008070E0, 0x00809480, 0x0080A480) // CONFLICT: multiple definitions at +0x16
-    // +0x16  uint16_t                 field_0x16  (evidence: 0x00806330, 0x00809580) // CONFLICT: multiple definitions at +0x16
-    // +0x18  uint16_t                 field_0x18  (evidence: 0x00806330, 0x00809580, 0x00809C50) // CONFLICT: multiple definitions at +0x18
+    // +0x16  uint16_t                 field_0x16  (evidence: 0x00806330, 0x00808320, 0x00809580) // CONFLICT: multiple definitions at +0x16
+    // +0x18  uint16_t                 field_0x18  (evidence: 0x00806330, 0x00808320, 0x00809580, 0x00809C50) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint16_t                 mode  (evidence: 0x008070E0, 0x00809480, 0x0080A480) // CONFLICT: multiple definitions at +0x18
     // +0x1A  uint16_t                 result  (evidence: 0x008070E0)
-    // +0x1C  uint16_t                 field_0x1c  (evidence: 0x00806330, 0x00809580)
-    // +0x1E  uint16_t                 field_0x1e  (evidence: 0x00806330)
+    // +0x1C  uint16_t                 field_0x1c  (evidence: 0x00806330, 0x00808320, 0x00809580)
+    // +0x1E  uint16_t                 field_0x1e  (evidence: 0x00806330, 0x00808320)
     // +0x3E  uint16_t                 extraBits  (evidence: 0x008070E0, 0x00809480, 0x0080A480) // CONFLICT: multiple definitions at +0x3E
-    // +0x3E  uint16_t                 field_0x3e  (evidence: 0x00806330, 0x00809580, 0x00809C50) // CONFLICT: multiple definitions at +0x3E
-    // +0x4C  uint16_t                 field_0x4c  (evidence: 0x00806330) // CONFLICT: multiple definitions at +0x4C
+    // +0x3E  uint16_t                 field_0x3e  (evidence: 0x00806330, 0x00808320, 0x00809580, 0x00809C50) // CONFLICT: multiple definitions at +0x3E
+    // +0x4C  uint16_t                 field_0x4c  (evidence: 0x00806330, 0x00808320) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  uint8_t                  field_0x4c  (evidence: 0x00809580) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  uint16_t                 flags  (evidence: 0x00808D90) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  uint8_t                  flags  (evidence: 0x00806AB0, 0x00806E30) // CONFLICT: multiple definitions at +0x4C
     // +0x52  uint8_t                  field_0x52  (evidence: 0x00806330)
     // +0x55  uint8_t                  field_0x55  (evidence: 0x00806330, 0x00809C50)
-    // +0x82  uint16_t                 field_0x82  (evidence: 0x00809580)
+    // +0x82  uint16_t                 field_0x82  (evidence: 0x00808320, 0x00809580)
     // +0x84  uint16_t                 field_0x84  (evidence: 0x00809580)
 };
 } // namespace lifted_layout
