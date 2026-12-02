@@ -11548,3 +11548,131 @@ extern void __thiscall fn_006DD040(void* self, void* a1, void* a2) {
     }
 }
 } // namespace lift_006DD040
+
+// [0x006DCC00]
+namespace lift_006DCC00 {
+// @name BindAndSyncNodeProperty
+// @summary Binds a property object to target hierarchy nodes, creating missing nodes/channels and synchronizing values.
+
+
+extern uint8_t __thiscall ext_00710910(void* self, void* desc);
+extern bool __thiscall ext_006E6DE0(void* self, uint32_t which);
+extern void ext_00711CF0(void* self, uint32_t mask, uint8_t flag);
+extern int32_t __fastcall ext_006DC550(void* self);
+extern uint32_t __fastcall ext_006E7000(void* self);
+extern void* __thiscall ext_006E6E60(void* self, void* out);
+extern int32_t __thiscall ext_006BA7C0(const char* const* self, const char* other);
+extern uint32_t __thiscall ext_006DC510(void* self, int32_t index);
+extern int32_t __fastcall ext_006C9360(void* self);
+extern void* __thiscall ext_006DE7C0(void* self, char* path);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void ext_006B9D70(void);
+extern void* __thiscall ext_006DE9D0(void* self, uint32_t key, uint8_t createValue);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern void __thiscall ext_006DD1D0(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_006DD300(void* propObj, void* target);
+
+extern const char mem_00AA88EC[];
+extern char mem_00AA8CAC[];
+extern const char mem_00AA88DC[];
+extern char mem_00AA8C9C[];
+extern const char mem_00AA88D0[];
+extern char mem_00AA8C98[];
+extern uint32_t mem_00AA93B0[];
+extern uint32_t mem_00AA93BC[];
+
+void __thiscall fn_006DCC00(void* self, void* arg0) {
+    if (!arg0) {
+        return;
+    }
+
+    using VFunc0C = void* (__thiscall*)(void*);
+    void* v0 = (*(VFunc0C*)(*(uint8_t**)self + 0x0C))(self);
+    ext_00710910(v0, arg0);
+
+    if (!ext_006E6DE0(arg0, 1)) {
+        return;
+    }
+
+    void* obj0 = *(void**)arg0;
+    if (obj0) {
+        ext_00711CF0(obj0, 8, 1);
+    }
+
+    int32_t count = ext_006DC550(self);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t idx = 0; idx < count; ++idx) {
+        uint32_t t1 = ext_006E7000(arg0);
+        uint32_t t2 = ext_006E7000(arg0);
+        bool isVec3 = (t1 == 5) || (t2 == 3);
+
+        uint8_t strBuf[0x4C];
+        ext_006E6E60(arg0, strBuf);
+
+        void* node = nullptr;
+        if (ext_006BA7C0((const char* const*)strBuf, mem_00AA88EC)) {
+            void* elem = (void*)(uintptr_t)ext_006DC510(self, idx);
+            void* root = (void*)(uintptr_t)ext_006C9360(elem);
+            node = ext_006DE7C0(root, mem_00AA8CAC);
+        } else if (ext_006BA7C0((const char* const*)strBuf, mem_00AA88DC)) {
+            void* elem = (void*)(uintptr_t)ext_006DC510(self, idx);
+            void* root = (void*)(uintptr_t)ext_006C9360(elem);
+            node = ext_006DE7C0(root, mem_00AA8C9C);
+        } else if (ext_006BA7C0((const char* const*)strBuf, mem_00AA88D0)) {
+            void* elem = (void*)(uintptr_t)ext_006DC510(self, idx);
+            void* root = (void*)(uintptr_t)ext_006C9360(elem);
+            node = ext_006DE7C0(root, mem_00AA8C98);
+        } else {
+            void* elem = (void*)(uintptr_t)ext_006DC510(self, idx);
+            void* root = (void*)(uintptr_t)ext_006C9360(elem);
+
+            uint8_t tmp1[0x4C];
+            void* p1 = ext_006E6E60(arg0, tmp1);
+            char* path = (char*)(uintptr_t)ext_006E7460(p1);
+            node = ext_006DE7C0(root, path);
+            ext_006B9D70();
+
+            if (!node) {
+                uint8_t tmp2[0x4C];
+                void* p2 = ext_006E6E60(arg0, tmp2);
+                uint32_t key = (uint32_t)ext_006E7460(p2);
+                node = ext_006DE9D0(root, key, isVec3 ? 0 : 1);
+                ext_006B9D70();
+
+                if (idx == 0 && *(void**)arg0 != nullptr) {
+                    if (isVec3) {
+                        using GetChildFn = void* (__thiscall*)(void*, int32_t);
+                        int32_t ch = 0;
+                        for (uint32_t* p = mem_00AA93B0; p < mem_00AA93BC; ++p, ++ch) {
+                            void* child = (*(GetChildFn*)(*(uint8_t**)node + 0x18))(node, ch);
+                            if (!child) {
+                                ext_006DE9D0(node, *p, 1);
+                                child = (*(GetChildFn*)(*(uint8_t**)node + 0x18))(node, ch);
+                            }
+                            int32_t val = ext_006DEEC0(child);
+                            if (val) {
+                                ext_006DD1D0(self, (uint32_t)(uintptr_t)*(void**)arg0, (uint32_t)ch, (uint32_t)val);
+                            }
+                        }
+                    } else {
+                        int32_t val = ext_006DEEC0(node);
+                        if (val) {
+                            ext_006DD1D0(self, (uint32_t)(uintptr_t)*(void**)arg0, 0, (uint32_t)val);
+                        }
+                    }
+                }
+            }
+        }
+
+        if (node) {
+            ext_006DD300(node, arg0);
+        }
+
+        ext_006B9D70();
+        count = ext_006DC550(self);
+    }
+}
+} // namespace lift_006DCC00
