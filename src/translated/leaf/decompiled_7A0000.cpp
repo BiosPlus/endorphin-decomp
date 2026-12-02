@@ -6972,3 +6972,42 @@ void fn_007AC8D0(uint32_t* p, uint8_t* rec) {
     ext_007AC840(p, rec + 8);
 }
 } // namespace lift_007AC8D0
+
+// [0x007A7390]
+namespace lift_007A7390 {
+extern void ext_007A9360(uint32_t self);
+extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name countEntriesWithKey4100
+// @class Scene3ds
+// @summary Loads scene objects via ext_007A9360, gates on mem_00B61218/mem_00B61219, then counts entries in the list at +0x8 whose key 0x4100 lookup finds a node.
+// @field Scene3ds +0x08 uint32_t list
+uint32_t sub_007A7390(uint32_t self)
+{
+    uint32_t count = 0;
+    ext_007A9360(self);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return 0;
+    }
+    uint32_t list = *(uint32_t*)(self + 0x8);
+    if (list == 0) {
+        return 0;
+    }
+    uint32_t i = 0;
+    if (*(uint32_t*)list != 0) {
+        do {
+            uint32_t arr = *(uint32_t*)(list + 4);
+            uint32_t out;
+            ext_007B2D80(*(uint32_t*)(arr + 8 * i + 4), 0x4100, &out);
+            if (out != 0) {
+                count++;
+            }
+            list = *(uint32_t*)(self + 0x8);
+            i++;
+        } while (i < *(uint32_t*)list);
+    }
+    return count;
+}
+} // namespace lift_007A7390
