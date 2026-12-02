@@ -9099,3 +9099,52 @@ void __thiscall fn_0071CF00(void* self, void* arg1) {
     }
 }
 } // namespace lift_0071CF00
+
+// [0x0071B500]
+namespace lift_0071B500 {
+// @name sub_0071B500
+// @summary Sets two clamped double parameters on the inner object based on mode, updates via ext_0071B110, and stores mode at +0x380
+// @field Self +0x0C void* field_0x0c
+// @field Inner +0x380 uint32_t field_0x380
+// @field Inner +0x518 double field_0x518
+// @field Inner +0x5A0 double field_0x5a0
+
+
+extern void __thiscall ext_0071B110(void* self, uint32_t arg0);
+extern double mem_00993868;
+extern double mem_0092A270;
+
+extern void __thiscall sub_0071B500(void* self, uint32_t mode, double a, double b) {
+    uint8_t* inner = lift_field<uint8_t*>(self, 0x0C);
+    const double min_small = mem_00993868; // 0.001
+    const double min_one = mem_0092A270;   // 1.0
+
+    switch (mode) {
+    case 0:
+        lift_field<double>(inner, 0x518) = a;
+        lift_field<double>(inner, 0x5A0) = b;
+        break;
+    case 1:
+        lift_field<double>(inner, 0x518) = (a > min_small) ? a : min_small;
+        lift_field<double>(inner, 0x5A0) = 1.0;
+        break;
+    case 2:
+        lift_field<double>(inner, 0x518) = (a > min_one) ? a : min_one;
+        lift_field<double>(inner, 0x5A0) = (b > min_one) ? b : min_one;
+        break;
+    case 3:
+        lift_field<double>(inner, 0x518) = (a > min_one) ? a : min_one;
+        lift_field<double>(inner, 0x5A0) = (b > min_small) ? b : min_small;
+        break;
+    case 4:
+        lift_field<double>(inner, 0x518) = (a > min_small) ? a : min_small;
+        lift_field<double>(inner, 0x5A0) = (b > min_one) ? b : min_one;
+        break;
+    default:
+        break;
+    }
+
+    ext_0071B110(self, 0);
+    lift_field<uint32_t>(lift_field<uint8_t*>(self, 0x0C), 0x380) = mode;
+}
+} // namespace lift_0071B500

@@ -17,6 +17,9 @@ struct Inner_Fields {
     // +0x58  std::string              field_0x58  (evidence: 0x00567300) // CONFLICT: multiple definitions at +0x58
     // +0x270 uint8_t                  field_0x270  (evidence: 0x00700940)
     // +0x2F8 double                   field_0x2F8  (evidence: 0x0071C1B0)
+    // +0x380 uint32_t                 field_0x380  (evidence: 0x0071B500)
+    // +0x518 double                   field_0x518  (evidence: 0x0071B500)
+    // +0x5A0 double                   field_0x5a0  (evidence: 0x0071B500)
     // +0xB90 double                   field_0xB90  (evidence: 0x0071C1B0)
     // +0xC18 double                   field_0xC18  (evidence: 0x0071C1B0)
 };
