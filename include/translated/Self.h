@@ -127,7 +127,7 @@ struct Self_Fields {
     // +0xC   uint32_t*                field_0x0c  (evidence: 0x007BC1D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t                  field_0x0c  (evidence: 0x00799040) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t[0x5c]            field_0x0c  (evidence: 0x0051FBB0) // CONFLICT: multiple definitions at +0xC
-    // +0xC   void*                    field_0x0c  (evidence: 0x006D9170, 0x0071B500) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0c  (evidence: 0x00609730, 0x006D9170, 0x0071B500) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t*                 field_0xc  (evidence: 0x00692BA0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0xc  (evidence: 0x006ADD30, 0x0071A970) // CONFLICT: multiple definitions at +0xC
     // +0xC   BYTE field_0x0C (address taken only, passed to ext_0065E350; not dereferenced here)  (evidence: 0x00497320) // CONFLICT: multiple definitions at +0xC

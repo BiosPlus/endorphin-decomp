@@ -1074,29 +1074,6 @@ void* __thiscall sub_0060BBA0(void* self, const void* other) {
 }
 } // namespace lift_0060BBA0
 
-// [0x00609730] sub_00609730 (14 bytes)
-namespace lift_00609730 {
-// Callee 0x00602F20 (sub_00602F20, auto-lifted clone of 0x00602F00). The asm reaches it only
-// through the vtable slot at +0x24, so it is recorded here as the known dispatch target and not called directly.
-extern void ext_00602F20();
-
-// @name ThunkForwardToEmbeddedVfunc24
-// @class ExprParser::ReadMethodType<NMData::DisabledCollisionPairList, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::DisabledCollisionPairList::getCharacterName(void) const, 0}, 1>
-// @summary Thunk: loads the subobject at self+0x0C, calls its secondary vtable slot at +0x24 with this adjusted to subobject+4, and returns that result.
-// @field UnknownClass +0x0C void* field_0x0C
-// @field UnknownSubobject +0x04 void* field_0x04
-void* fn_00609730(void* self) {
-    using VFn = void* (*)(void*);
-    [[maybe_unused]] void* const knownSlot24Target = reinterpret_cast<void*>(&ext_00602F20);  // address only, never called
-
-    void* inner = lift_field<void*>(self, 0x0C);                         // mov ecx, [self+0x0C]
-    void* vptr = lift_field<void*>(inner, 0x04);                         // mov eax, [inner+0x04]
-    VFn target = reinterpret_cast<VFn>(lift_field<void*>(vptr, 0x24));   // mov edx, [vptr+0x24]
-    void* adjusted = static_cast<uint8_t*>(inner) + 0x04;                // add ecx, 4
-    return target(adjusted);                                             // jmp edx
-}
-} // namespace lift_00609730
-
 // [0x0060A4F0] sub_0060A4F0 (33 bytes)
 namespace lift_0060A4F0 {
 // Known callee 0x00609A10: GetOnceInitString_00609A10 (One-time guarded initializer for the global at 0x00B4789C; on first call builds it via ext_0066AD10 from the string at 0x00A948B0 and registers its teardown at 0x0091E800 via ext_006A6C87; later calls only return its address.)
@@ -6972,64 +6949,6 @@ void* fn_0060F190(void* self, void* out, const void* value) {
 } // namespace lift_00505C00
 } // namespace lift_0060F190
 
-// [0x0060B0F0] sub_0060B0F0 (238 bytes)
-namespace lift_0060B0F0 {
-// @name introsortLoop
-// @summary Auto-lifted identical-shape clone of 0x005192B0 (introsortLoop_005192B0).
-namespace lift_005192B0 {
-// Result of unguarded partition: out[0] = first part end, out[1] = second part start.
-struct UnguardedPartitionResult {
-    uint32_t* first;
-    uint32_t* second;
-};
-
-// Known callee 0x00518D70: sub_00518D70 (Auto-lifted identical-shape clone of 0x00518B00 (unguardedPartition).)
-extern UnguardedPartitionResult* ext_0060A770(UnguardedPartitionResult* out, uint32_t* first, uint32_t* last, void* pred);
-// Callee 0x00518F30: final insertion-sort pass over [first, last).
-extern void ext_0060AB90(uint32_t* first, uint32_t* last, uint32_t pred);
-// Callee 0x00519020: heap-build step used by the depth-exhausted path (5 args, last two are 0).
-extern void ext_0060A600(uint32_t* first, uint32_t* last, uint32_t pred, uint32_t extra0, uint32_t extra1);
-// Known callee 0x005190B0: sub_005190B0 (Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).)
-extern void ext_0060AF10(uint32_t* first, uint32_t* last, uint32_t pred);
-extern void ext_005192B0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
-
-// @name introsortLoop
-// @summary Introsort driver over a uint32_t range: partitions while the range is larger than 32 elements (recursing on the smaller side), falls back to heap sort when depth is exhausted, and finishes with insertion sort.
-void fn_0060B0F0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) {
-    while (last - first > 32) {
-        if (depth <= 0) {
-            if ((last - first) * static_cast<ptrdiff_t>(sizeof(uint32_t)) > 4) {
-                ext_0060A600(first, last, pred, 0, 0);
-            }
-            ext_0060AF10(first, last, pred);
-            return;
-        }
-
-        UnguardedPartitionResult mid{};
-        ext_0060A770(&mid, first, last, reinterpret_cast<void*>(static_cast<uintptr_t>(pred)));
-
-        // depth = depth/2 + (depth/2)/2 (truncating signed division, as in the original).
-        int32_t newDepth = depth / 2;
-        newDepth += newDepth / 2;
-
-        const ptrdiff_t leftSize = mid.first - first;
-        const ptrdiff_t rightSize = last - mid.second;
-        if (leftSize >= rightSize) {
-            ext_005192B0(mid.second, last, newDepth, pred);
-            last = mid.first;
-        } else {
-            ext_005192B0(first, mid.first, newDepth, pred);
-            first = mid.second;
-        }
-    }
-
-    if (last - first > 1) {
-        ext_0060AB90(first, last, pred);
-    }
-}
-} // namespace lift_005192B0
-} // namespace lift_0060B0F0
-
 // [0x0060D470] sub_0060D470 (87 bytes)
 namespace lift_0060D470 {
 // Known callee 0x0060B990: CopyCtor_0060B990 (Copy constructor setting vtable 0x009720F4, copying two std::string fields, and zeroing fields at +0x3c and +0x40.)
@@ -9268,3 +9187,20 @@ void fn_00609850(int32_t* first, int32_t* mid, int32_t* last) {
     }
 }
 } // namespace lift_00609850
+
+// [0x00609730]
+namespace lift_00609730 {
+// @name sub_00609730_virtual_thunk
+// @summary Tail-calls vtable slot +0x24 on sub-object at this+0x0c (adjusted by +0x04)
+// @field Self +0x0c void* field_0x0c
+
+
+void __thiscall sub_00609730(void* self) {
+    uint8_t* obj = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x0c);
+    uint8_t* adjusted = obj + 0x04;
+    uint8_t* vtable = *reinterpret_cast<uint8_t**>(adjusted);
+    using Fn = void(__thiscall*)(void*);
+    Fn fn = *reinterpret_cast<Fn*>(vtable + 0x24);
+    fn(adjusted);
+}
+} // namespace lift_00609730
