@@ -8,7 +8,7 @@
 // Recovered field layout for ASFLoader:
 namespace lifted_layout {
 struct ASFLoader_Fields {
-    // +0x0   void*                    field_0x00  (evidence: 0x0056A550)
+    // +0x0   void*                    field_0x00  (evidence: 0x0056A550, 0x0056B3F0)
     // +0x4   std::string              token  (evidence: 0x0056A550)
 };
 } // namespace lifted_layout

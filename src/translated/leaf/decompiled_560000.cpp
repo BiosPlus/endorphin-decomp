@@ -8881,3 +8881,73 @@ extern void __thiscall fn_005605A0(void* self) {
     }
 }
 } // namespace lift_005605A0
+
+// [0x0056B3F0]
+namespace lift_0056B3F0 {
+// @name ASFLoader::loadFile_0056B3F0
+// @class ASFLoader
+// @summary Open an ASF file, reset state, run the section parsers in order, set the loaded flag on success, and throw if the file cannot be opened.
+// @field ASFLoader +0x00 void* field_0x00
+
+void ext_0056B360(void* self);
+bool ext_00566E10(void* self, void* stream);
+bool ext_00566EB0(void* self, void* stream);
+bool ext_00568620(void* self, void* stream);
+uint8_t ext_00566F70(void* self, void* stream);
+bool ext_0056A1E0(void* self, void* stream);
+bool ext_0056A550(void* self, void* stream);
+bool ext_00568EA0(void* self, void* stream);
+bool ext_00569070(void* self, void* stream);
+void* ext_00403560(void* self, const void* src);
+void ext_006A6DD2(void);
+
+extern const char mem_00959054[];
+extern const char mem_00941F08[];
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_009250C4;
+extern uint32_t mem_009250DC;
+extern uint32_t mem_009250C8;
+extern uint32_t mem_009250CC;
+extern uint32_t mem_00924FCC;
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FF4;
+
+bool fn_0056B3F0(void* self, const std::string* filename) {
+    (void)mem_00924FF0;
+    (void)mem_009250C4;
+    (void)mem_009250DC;
+    (void)mem_009250C8;
+    (void)mem_009250CC;
+    (void)mem_00924FCC;
+    (void)mem_00924ECC;
+    (void)mem_00924FF4;
+
+    std::ifstream ifs(filename->c_str(), std::ios::in);
+    if (!ifs) {
+        std::string msg = std::string(mem_00959054) + *filename + mem_00941F08;
+        uint8_t exc[0x28]{};
+        ext_00403560(exc, &msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x9570DCu;
+        ext_006A6DD2();
+        return false;
+    }
+
+    ext_0056B360(*static_cast<void**>(self));
+    if (!ext_00566E10(self, &ifs) ||
+        !ext_00566EB0(self, &ifs) ||
+        !ext_00568620(self, &ifs) ||
+        ext_00566F70(self, &ifs) == 0 ||
+        !ext_0056A1E0(self, &ifs) ||
+        !ext_0056A550(self, &ifs) ||
+        !ext_00568EA0(self, &ifs) ||
+        !ext_00569070(self, &ifs)) {
+        ifs.close();
+        return false;
+    }
+
+    ifs.close();
+    uint8_t* sub = static_cast<uint8_t*>(*static_cast<void**>(self));
+    sub[0x84] = 1;
+    return true;
+}
+} // namespace lift_0056B3F0
