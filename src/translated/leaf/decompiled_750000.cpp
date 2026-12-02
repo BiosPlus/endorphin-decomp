@@ -8313,3 +8313,227 @@ uint8_t __thiscall fn_00750110(void* self, void* arg0) {
     }
 }
 } // namespace lift_00750110
+
+// [0x007558D0]
+namespace lift_007558D0 {
+// @name FbxExporter::exportScene_007558D0
+// @class FbxExporter
+// @summary Exports a scene by validating options and writer state, running asset/scene/rig/camera serialization passes, and finalizing the output.
+// @field FbxExporter +0x08 uint8_t errorState_0x08
+// @field FbxExporter +0xAC void* writerWrapper_0xAC
+// @field FbxExporter +0xB0 void* progressReporter_0xB0
+// @field FbxExporter +0xB4 void* exportOptions_0xB4
+// @field FbxExporter +0xBC uint32_t visitedCount_0xBC
+// @field FbxExporter +0xC0 int32_t totalNodeCount_0xC0
+
+
+extern uint32_t mem_00B60288;
+extern uint32_t mem_00B61278;
+
+extern void __thiscall ext_0072CBF0(void* self);
+extern void* ext_0079D7A0(void);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+extern void __thiscall ext_0072CEF0(void* self, int32_t index, uint8_t value);
+extern void* __thiscall ext_006BC370(void* self);
+extern void __thiscall ext_007639F0(void* self, void* arg);
+extern uint8_t __thiscall ext_0072CF10(void* self, int32_t index);
+extern void __thiscall ext_0075A890(void* self, void* arg1, uint8_t flag, uint32_t* out_flag);
+extern int32_t __thiscall ext_00728D40(void* self);
+extern void __thiscall ext_00757010(void* self, void* arg);
+extern void __thiscall ext_00763AF0(void* self, void* arg);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void __thiscall ext_00756F80(void* self, void* arg);
+extern void __thiscall ext_0077D910(void* self);
+extern void __thiscall ext_00756420(void* self, void* arg);
+extern void __thiscall ext_00763E40(void* self);
+extern void __thiscall ext_007577E0(void* self, void* arg);
+extern void __thiscall ext_00732CB0(void* self, void* arg);
+extern void __thiscall ext_00757EC0(void* self, void* arg);
+extern void __thiscall ext_00763EA0(void* self, void* arg);
+extern void __thiscall ext_00759EC0(void* self, void* arg);
+extern void __thiscall ext_00757150(void* self, void* arg);
+extern void __thiscall ext_0075A0B0(void* self, void* arg);
+extern uint8_t __thiscall ext_00725940(void* self);
+extern void __thiscall ext_00755D70(void* self, void* arg, uint32_t flag);
+extern void __thiscall ext_00763A70(void* self, void* node);
+extern void __thiscall ext_0072CD20(void* self);
+
+template <typename Ret, typename... Args>
+static inline Ret vcall_slot(void* obj, size_t byte_offset, Args... args) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    using Fn = Ret(__thiscall*)(void*, Args...);
+    return reinterpret_cast<Fn>(vtbl[byte_offset / sizeof(void*)])(obj, args...);
+}
+
+static inline bool has_writer_error(void* self) {
+    void* writer_wrapper = lift_field<void*>(self, 0xAC);
+    return ext_00728D40(reinterpret_cast<uint8_t*>(writer_wrapper) + 4) > -1;
+}
+
+extern uint8_t __thiscall fn_007558D0(void* self, void* arg1, void* arg2, void* arg3) {
+    uint8_t local_options[0x1D0];
+    ext_0072CBF0(local_options);
+
+    uint8_t ok = 1;
+    lift_field<void*>(self, 0xB4) = nullptr;
+    void* saved_ac = nullptr;
+    uint32_t media_flag = 0;
+    int32_t progress_steps = 1;
+
+    vcall_slot<void>(ext_0079D7A0(), 0x48);
+
+    bool valid_options = false;
+    if (arg2 != nullptr) {
+        if (vcall_slot<uint8_t>(arg2, 0x14, mem_00B60288) != 0 ||
+            vcall_slot<uint8_t>(arg2, 0x14, mem_00B61278) != 0) {
+            valid_options = true;
+        }
+    }
+
+    if (!valid_options) {
+        ext_006E7440(reinterpret_cast<uint8_t*>(self) + 8, 4);
+        ok = 0;
+    } else {
+        if (vcall_slot<uint8_t>(arg2, 0x14, mem_00B61278) != 0) {
+            static const int32_t indices[] = {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 12};
+            for (int32_t idx : indices) {
+                ext_0072CEF0(local_options, idx, idx == 7 ? 1 : 0);
+            }
+            lift_field<void*>(self, 0xB4) = local_options;
+        } else {
+            lift_field<void*>(self, 0xB4) = arg2;
+        }
+
+        bool has_writer = false;
+        if (arg3 != nullptr) {
+            saved_ac = lift_field<void*>(self, 0xAC);
+            lift_field<void*>(self, 0xAC) = arg3;
+            has_writer = true;
+        } else if (lift_field<void*>(self, 0xAC) != nullptr) {
+            has_writer = true;
+        } else {
+            ext_006E7440(reinterpret_cast<uint8_t*>(self) + 8, 2);
+            ok = 0;
+        }
+
+        if (has_writer) {
+            void* opts = lift_field<void*>(self, 0xB4);
+            int32_t count = lift_field<int32_t>(opts, 0xF0);
+            if (count > 0) {
+                uint8_t** entries = lift_field<uint8_t**>(opts, 0x100);
+                for (int32_t i = 0; i < count; ++i) {
+                    if (entries[i][0xE4] != 0) {
+                        ++progress_steps;
+                    }
+                }
+            }
+        }
+    }
+
+    vcall_slot<void>(ext_0079D7A0(), 0x60, progress_steps);
+    ext_007639F0(self, ext_006BC370(arg1));
+
+    if (ok != 0) {
+        bool err = false;
+        if (ext_0072CF10(lift_field<void*>(self, 0xB4), 2) != 0) {
+            uint8_t c_flag = ext_0072CF10(lift_field<void*>(self, 0xB4), 0xC);
+            ext_0075A890(self, arg1, c_flag, &media_flag);
+            if (has_writer_error(self)) {
+                err = true;
+            }
+        }
+        if (!err) {
+            ext_00757010(self, arg1);
+            if (has_writer_error(self)) {
+                err = true;
+            }
+        }
+        if (!err) {
+            ext_00763AF0(self, arg1);
+            void* progress = lift_field<void*>(self, 0xB0);
+            vcall_slot<void>(progress, 0x8, 0, reinterpret_cast<void*>(0x00AAE894), 0, 0);
+            lift_field<uint32_t>(self, 0xBC) = 0;
+            lift_field<int32_t>(self, 0xC0) = ext_006C2860(ext_006BC370(arg1), 1);
+            ext_00756F80(self, ext_006BC370(arg1));
+            vcall_slot<void>(ext_0079D7A0(), 0x64, 0, 0);
+            if (has_writer_error(self)) {
+                err = true;
+            }
+        }
+        if (!err) {
+            ext_0077D910(self);
+            if (has_writer_error(self)) {
+                err = true;
+            }
+        }
+        if (!err && ext_0072CF10(lift_field<void*>(self, 0xB4), 7) != 0) {
+            ext_00756420(self, arg1);
+            if (has_writer_error(self)) {
+                err = true;
+            }
+        }
+        if (err) {
+            ext_006E7440(reinterpret_cast<uint8_t*>(self) + 8, 3);
+            ok = 0;
+        }
+    }
+
+    ext_00763E40(self);
+
+    if (ok != 0) {
+        bool err2 = false;
+        if (ext_0072CF10(lift_field<void*>(self, 0xB4), 6) != 0) {
+            ext_007577E0(self, arg1);
+            if (has_writer_error(self)) {
+                err2 = true;
+            }
+        }
+        if (!err2 && ext_0072CF10(lift_field<void*>(self, 0xB4), 8) != 0) {
+            ext_00732CB0(self, arg1);
+            ext_00732CB0(self, arg1);
+            ext_00757EC0(self, arg1);
+            if (has_writer_error(self)) {
+                err2 = true;
+            }
+        }
+        if (!err2) {
+            ext_00763EA0(self, arg1);
+            if (has_writer_error(self)) {
+                err2 = true;
+            }
+        }
+        if (!err2 && ext_0072CF10(lift_field<void*>(self, 0xB4), 8) != 0) {
+            ext_00759EC0(self, arg1);
+            if (has_writer_error(self)) {
+                err2 = true;
+            }
+        }
+        if (!err2 && ext_0072CF10(lift_field<void*>(self, 0xB4), 9) != 0) {
+            ext_00757150(self, arg1);
+            ext_0075A0B0(self, arg1);
+            if (has_writer_error(self)) {
+                err2 = true;
+            }
+        }
+        if (err2) {
+            ext_006E7440(reinterpret_cast<uint8_t*>(self) + 8, 3);
+            ok = 0;
+        }
+    }
+
+    if (arg3 != nullptr) {
+        lift_field<void*>(self, 0xAC) = saved_ac;
+    } else {
+        ext_00725940(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+        ext_00755D70(self, arg1, media_flag);
+    }
+
+    lift_field<void*>(self, 0xB4) = nullptr;
+    ext_00763A70(self, ext_006BC370(arg1));
+    vcall_slot<void>(ext_0079D7A0(), 0x68);
+    vcall_slot<void>(ext_0079D7A0(), 0x4C);
+    ext_0072CD20(local_options);
+
+    return ok;
+}
+} // namespace lift_007558D0
