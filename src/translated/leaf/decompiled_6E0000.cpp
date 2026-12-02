@@ -8292,3 +8292,145 @@ extern void* __thiscall fn_006E3870(void* self, void* out, uint32_t a2, uint32_t
     return out_ptr;
 }
 } // namespace lift_006E3870
+
+// [0x006E4240]
+namespace lift_006E4240 {
+// @name Node::copyTimeRange
+// @class Node
+// @summary Copies or interpolates node data (quaternions, Euler angles, or generic channels) over a time range from another node.
+// @field Node +0x54 int32_t nodeType
+
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern void __thiscall ext_006CECF0(void* self, int32_t other, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern double* __thiscall ext_006DF100(void* self, double* out, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void __thiscall ext_006E41C0(void* self, void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, double arg5, double arg6, uint32_t arg7, uint32_t arg8);
+extern double __fastcall ext_006CAEF0(void* self, uint32_t unused, int64_t target, int32_t* outIndex);
+extern uint8_t __thiscall ext_006E47B0(void* self, double* out3, double* inA3, double* inB3);
+extern void __thiscall ext_006CF320(void* self, int32_t other, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, float f1, float f2, uint32_t b1, uint32_t b2, uint32_t a5, uint32_t a6);
+
+extern double mem_0092A278;
+
+extern void __thiscall fn_006E4240(
+    void* self,
+    void* arg0,
+    uint32_t a1,
+    uint32_t a2,
+    uint32_t a3,
+    uint32_t a4,
+    uint32_t a5,
+    uint32_t a6)
+{
+    int32_t nodeType = lift_field<int32_t>(self, 0x54);
+
+    if (nodeType != 4 && nodeType != 2) {
+        if (ext_006DEEC0(self) != 0 && ext_006DEEC0(arg0) != 0) {
+            ext_006CECF0(
+                reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DEEC0(self))),
+                ext_006DEEC0(arg0),
+                a1, a2, a3, a4, a5, a6);
+        }
+
+        using GetCountFn = int32_t(__thiscall*)(void*);
+        using GetChildFn = void*(__thiscall*)(void*, int32_t);
+        auto selfVtbl = *reinterpret_cast<void***>(self);
+        auto arg0Vtbl = *reinterpret_cast<void***>(arg0);
+
+        int32_t selfCount = reinterpret_cast<GetCountFn>(selfVtbl[0x14 / 4])(self);
+        int32_t arg0Count = reinterpret_cast<GetCountFn>(arg0Vtbl[0x14 / 4])(arg0);
+        if (reinterpret_cast<GetCountFn>(selfVtbl[0x14 / 4])(self) != arg0Count) {
+            return;
+        }
+        for (int32_t i = 0; i < selfCount; ++i) {
+            void* selfChild = reinterpret_cast<GetChildFn>(selfVtbl[0x18 / 4])(self, i);
+            void* arg0Child = reinterpret_cast<GetChildFn>(arg0Vtbl[0x18 / 4])(arg0, i);
+            fn_006E4240(selfChild, arg0Child, a1, a2, a3, a4, a5, a6);
+        }
+        return;
+    }
+
+    if (nodeType == 4) {
+        double q0[4] = {0.0, 0.0, 0.0, 1.0};
+        double q1[4] = {0.0, 0.0, 0.0, 1.0};
+        ext_006DF100(self, q0, a1, a2, 0);
+        ext_006DF100(self, q1, a3, a4, 0);
+
+        double norm0 = std::sqrt(q0[0] * q0[0] + q0[1] * q0[1] + q0[2] * q0[2] + q0[3] * q0[3]);
+        double norm1 = std::sqrt(q1[0] * q1[0] + q1[1] * q1[1] + q1[2] * q1[2] + q1[3] * q1[3]);
+
+        using GetCountFn = int32_t(__thiscall*)(void*);
+        auto selfVtbl = *reinterpret_cast<void***>(self);
+        auto arg0Vtbl = *reinterpret_cast<void***>(arg0);
+        int32_t arg0Count = reinterpret_cast<GetCountFn>(arg0Vtbl[0x14 / 4])(arg0);
+        int32_t selfCount = reinterpret_cast<GetCountFn>(selfVtbl[0x14 / 4])(self);
+        if (selfCount != arg0Count) {
+            return;
+        }
+        ext_006E41C0(self, arg0, a1, a2, a3, a4, norm0, norm1, a5, a6);
+        return;
+    }
+
+    if (nodeType == 2) {
+        using GetChildFn = void*(__thiscall*)(void*, int32_t);
+        auto selfVtbl = *reinterpret_cast<void***>(self);
+        auto arg0Vtbl = *reinterpret_cast<void***>(arg0);
+
+        int64_t targetTime = static_cast<int64_t>(a1) | (static_cast<int64_t>(a2) << 32);
+
+        void* ch2 = reinterpret_cast<GetChildFn>(selfVtbl[0x18 / 4])(self, 2);
+        double idx = ext_006CAEF0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DEEC0(ch2))), 0, targetTime, nullptr);
+
+        void* ch1 = reinterpret_cast<GetChildFn>(selfVtbl[0x18 / 4])(self, 1);
+        double idx1 = ext_006CAEF0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DEEC0(ch1))), 0, targetTime, nullptr);
+        if (idx1 < idx) {
+            idx = idx1;
+        }
+
+        void* ch0 = reinterpret_cast<GetChildFn>(selfVtbl[0x18 / 4])(self, 0);
+        double idx0 = ext_006CAEF0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DEEC0(ch0))), 0, targetTime, nullptr);
+        if (idx0 < idx) {
+            idx = idx0;
+        }
+
+        double selfStart[3] = {0.0, 0.0, 0.0};
+        double selfEnd[3] = {0.0, 0.0, 0.0};
+        double arg0Start[3] = {0.0, 0.0, 0.0};
+        double arg0End[3] = {0.0, 0.0, 0.0};
+
+        ext_006DF100(self, selfStart, a1, a2, 0);
+        ext_006DF100(self, selfEnd, a3, a4, 0);
+        ext_006DF100(arg0, arg0Start, a1, a2, 0);
+        ext_006DF100(arg0, arg0End, a3, a4, 0);
+
+        double offStart[3] = {0.0, 0.0, 0.0};
+        double offEnd[3] = {0.0, 0.0, 0.0};
+        uint8_t flipStart = 0;
+        if (idx > mem_0092A278) {
+            flipStart = ext_006E47B0(self, offStart, arg0Start, selfStart);
+            arg0End[0] += offStart[0];
+            if (flipStart) {
+                arg0End[1] = offStart[1] - arg0End[1];
+            } else {
+                arg0End[1] += offStart[1];
+            }
+            arg0End[2] += offStart[2];
+        }
+
+        uint8_t flipEnd = ext_006E47B0(self, offEnd, selfEnd, arg0End);
+
+        for (int32_t i = 0; i < 3; ++i) {
+            void* selfChild = reinterpret_cast<GetChildFn>(selfVtbl[0x18 / 4])(self, i);
+            void* arg0Child = reinterpret_cast<GetChildFn>(arg0Vtbl[0x18 / 4])(arg0, i);
+            uint32_t b1 = (i == 1) ? static_cast<uint32_t>(flipStart) : 0u;
+            uint32_t b2 = (i == 1) ? static_cast<uint32_t>(flipEnd) : 0u;
+            ext_006CF320(
+                reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DEEC0(selfChild))),
+                ext_006DEEC0(arg0Child),
+                a1, a2, a3, a4,
+                static_cast<float>(offStart[i]),
+                static_cast<float>(offEnd[i]),
+                b1, b2,
+                a5, a6);
+        }
+    }
+}
+} // namespace lift_006E4240
