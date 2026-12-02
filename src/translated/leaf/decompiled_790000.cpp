@@ -6756,3 +6756,458 @@ uint32_t fn_0079A290(uint32_t a1, uint32_t a2, uint32_t a3) {
     }
 }
 } // namespace lift_0079A290
+
+// [0x007995B0] sub_007995B0 (2770 bytes)
+namespace lift_007995B0 {
+extern void* ext_007AF8B0(void* self, uint32_t key);
+extern void* ext_007AF5E0(void* self, uint32_t key);
+extern void ext_00798650();
+extern void ext_00798670();
+extern void ext_00798690();
+extern void ext_00798F60(void* slot, const char* str);
+extern void ext_007AF620(uint32_t a1, uint32_t a2, uint32_t a3);
+extern void ext_00798FB0(void* slot, const void* src, uint32_t count);
+extern int32_t ext_0079A1C0(void* obj, const void* src_desc, int32_t* out_count);
+extern void ext_00798FD0(void* slot, const void* src, uint32_t count);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern uint32_t ext_0079A230(const void* record, int32_t maxLen, const void* buf);
+extern void* ext_00798F90(void* dst, const void* src, size_t n);
+extern void ext_00798F10(void* slot, const void* src, uint32_t size);
+extern int mem_0079A084;
+extern int mem_0079A0EC;
+extern int mem_0079A118;
+extern int mem_0079A16C;
+extern int mem_0079A194;
+extern int mem_0079A1A4;
+extern int mem_0092A278;
+extern int mem_00AAFA78;
+extern int mem_00AAFAA8;
+extern int mem_00AAFAC0;
+extern int mem_00AAFAF0;
+extern int mem_00AAFAF8;
+extern int mem_00AAFB10;
+extern int mem_00AAFB28;
+extern int mem_00AAFB44;
+extern int mem_00AAFB70;
+extern int mem_00AAFB98;
+extern int mem_00B5D2C0;
+
+// 32-bit guest address of a global (the original pushes these as immediates).
+static inline uint32_t A(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+
+// @name TIFFVSetField_Dispatch
+// @summary Tag-dispatch core of libtiff-style field setter: validates a value for (obj, tag), stores it into the directory record, sets the field-present bit and dirty flag, or reports a bad value and returns 0.
+// @field TIFFVSetField_Dispatch +0x00 uint32_t field_0x00
+// @field TIFFVSetField_Dispatch +0x0c uint32_t field_0x0c
+// @field TIFFVSetField_Dispatch +0x10 uint32_t field_0x10
+// @field TIFFVSetField_Dispatch +0x18 uint32_t field_0x18
+// @field TIFFVSetField_Dispatch +0x1c uint32_t field_0x1c
+// @field TIFFVSetField_Dispatch +0x24 uint32_t field_0x24
+// @field TIFFVSetField_Dispatch +0x28 uint16_t field_0x28
+// @field TIFFVSetField_Dispatch +0x2a uint16_t field_0x2a
+// @field TIFFVSetField_Dispatch +0x2c uint16_t field_0x2c
+// @field TIFFVSetField_Dispatch +0x2e uint16_t field_0x2e
+// @field TIFFVSetField_Dispatch +0x30 uint16_t field_0x30
+// @field TIFFVSetField_Dispatch +0x32 uint16_t field_0x32
+// @field TIFFVSetField_Dispatch +0x34 uint16_t field_0x34
+// @field TIFFVSetField_Dispatch +0x36 uint16_t field_0x36
+// @field TIFFVSetField_Dispatch +0x38 uint32_t field_0x38
+// @field TIFFVSetField_Dispatch +0x3c uint16_t field_0x3c
+// @field TIFFVSetField_Dispatch +0x3e uint16_t field_0x3e
+// @field TIFFVSetField_Dispatch +0x40 double field_0x40
+// @field TIFFVSetField_Dispatch +0x48 double field_0x48
+// @field TIFFVSetField_Dispatch +0x50 float field_0x50
+// @field TIFFVSetField_Dispatch +0x54 float field_0x54
+// @field TIFFVSetField_Dispatch +0x58 uint16_t field_0x58
+// @field TIFFVSetField_Dispatch +0x5a uint16_t field_0x5a
+// @field TIFFVSetField_Dispatch +0x5c float field_0x5c
+// @field TIFFVSetField_Dispatch +0x60 float field_0x60
+// @field TIFFVSetField_Dispatch +0x64 uint16_t field_0x64
+// @field TIFFVSetField_Dispatch +0x66 uint16_t field_0x66
+// @field TIFFVSetField_Dispatch +0x68 uint32_t field_0x68
+// @field TIFFVSetField_Dispatch +0x6c uint32_t field_0x6c
+// @field TIFFVSetField_Dispatch +0x70 uint32_t field_0x70
+// @field TIFFVSetField_Dispatch +0x74 uint16_t field_0x74
+// @field TIFFVSetField_Dispatch +0x76 uint16_t field_0x76
+// @field TIFFVSetField_Dispatch +0x78 uint16_t field_0x78
+// @field TIFFVSetField_Dispatch +0x88 uint32_t field_0x88
+// @field TIFFVSetField_Dispatch +0x8c uint32_t field_0x8c
+// @field TIFFVSetField_Dispatch +0x98 uint32_t field_0x98
+// @field TIFFVSetField_Dispatch +0x9c uint32_t field_0x9c
+// @field TIFFVSetField_Dispatch +0xa0 uint32_t field_0xa0
+// @field TIFFVSetField_Dispatch +0xa8 uint32_t field_0xa8
+// @field TIFFVSetField_Dispatch +0xac uint32_t field_0xac
+// @field TIFFVSetField_Dispatch +0xc8 uint32_t field_0xc8
+// @field TIFFVSetField_Dispatch +0xcc uint16_t field_0xcc
+// @field TIFFVSetField_Dispatch +0xce uint16_t field_0xce
+// @field TIFFVSetField_Dispatch +0xd0 uint16_t field_0xd0
+// @field TIFFVSetField_Dispatch +0xd4 uint32_t field_0xd4
+// @field TIFFVSetField_Dispatch +0xd8 uint32_t field_0xd8
+// @field TIFFVSetField_Dispatch +0xdc uint32_t field_0xdc
+// @field TIFFVSetField_Dispatch +0xe0 uint32_t field_0xe0
+// @field TIFFVSetField_Dispatch +0xec uint16_t field_0xec
+// @field TIFFVSetField_Dispatch +0xee uint16_t field_0xee
+// @field TIFFVSetField_Dispatch +0xf0 uint16_t field_0xf0
+// @field TIFFVSetField_Dispatch +0xf2 uint16_t field_0xf2
+// @field TIFFVSetField_Dispatch +0xfc uint32_t field_0xfc
+// @field TIFFVSetField_Dispatch +0x104 uint32_t field_0x104
+// @field TIFFVSetField_Dispatch +0x10c uint32_t field_0x10c
+// @field TIFFVSetField_Dispatch +0x114 uint32_t field_0x114
+// @field TIFFVSetField_Dispatch +0x118 uint32_t field_0x118
+// @field TIFFVSetField_Dispatch +0x11c uint32_t field_0x11c
+// @field TIFFVSetField_Dispatch +0x120 uint32_t field_0x120
+// @field TIFFVSetField_Dispatch +0x124 uint32_t field_0x124
+// @field TIFFVSetField_Dispatch +0x128 float field_0x128
+// @field TIFFVSetField_Dispatch +0x12c uint32_t field_0x12c
+// @field TIFFVSetField_Dispatch +0x130 uint32_t field_0x130
+// @field TIFFVSetField_Dispatch +0x210 uint32_t field_0x210
+// @field TIFFVSetField_Dispatch +0x1c0 uint32_t field_0x1c0
+uint32_t fn_007995B0(void* self, uint32_t key, const void* valp) {
+    (void)&mem_0079A0EC;
+    (void)&mem_0079A084;
+    (void)&mem_0079A118;
+    (void)&mem_0079A16C;
+    (void)&mem_0079A194;
+    (void)&mem_0079A1A4;
+    (void)&mem_0092A278;
+
+    uint32_t result = 1;                          // [esp+0x14]
+    uint8_t* const obj = static_cast<uint8_t*>(self);
+    uint8_t* const esi = obj + 0x18;
+    uint32_t local10 = 0;                          // [esp+0x10]
+    const uint32_t v32 = lift_field<uint32_t>(valp, 0);
+    const uint16_t v16 = lift_field<uint16_t>(valp, 0);
+
+    // Bit-set / dirty tail (0x7996D2 .. 0x799713).
+    auto finish = [&]() -> uint32_t {
+        if (result != 0) {
+            void* rec = ext_007AF5E0(self, key);
+            const uint32_t idx = static_cast<uint32_t>(lift_field<uint16_t>(rec, 0x0c)) >> 5;
+            uint8_t* bits = obj + 0x18 + 4 * idx;
+            rec = ext_007AF5E0(self, key);
+            const uint8_t cl = static_cast<uint8_t>(lift_field<uint8_t>(rec, 0x0c) & 0x1f);
+            lift_field<uint32_t>(bits, 0) |= (1u << cl);
+            lift_field<uint8_t>(obj, 0x0c) |= 0x08;
+        }
+        return result;
+    };
+    // Error / bad-value exit (0x799DD3, 0x799E22, 0x799FE2): report and return 0.
+    auto bad_value = [&](uint32_t fmt, uint32_t value) -> uint32_t {
+        void* rec = ext_007AF5E0(self, key);
+        const uint32_t name = lift_field<uint32_t>(rec, 0x10);
+        ext_0079B140(lift_field<uint32_t>(obj, 0), fmt, value, name, 0);
+        return 0;
+    };
+    // Simple store helpers mirroring the handler blocks.
+    auto st_dword = [&](uintptr_t off) { lift_field<uint32_t>(esi, static_cast<ptrdiff_t>(off)) = v32; };
+    auto st_word = [&](uintptr_t off) { lift_field<uint16_t>(esi, static_cast<ptrdiff_t>(off)) = v16; };
+    auto st_str = [&](uintptr_t off) {
+        ext_00798F60(esi + off, reinterpret_cast<const char*>(static_cast<uintptr_t>(v32)));
+    };
+    auto st_double = [&](uintptr_t off) { lift_field<double>(esi, static_cast<ptrdiff_t>(off)) = lift_field<double>(valp, 0); };
+    auto st_float = [&](uintptr_t off) {
+        lift_field<float>(esi, static_cast<ptrdiff_t>(off)) = static_cast<float>(lift_field<double>(valp, 0));
+    };
+    // Range-checked word stores [lo, hi] with the error path on violation.
+    auto st_word_range = [&](int32_t lo, int32_t hi, uintptr_t off) -> bool {
+        const int32_t v = static_cast<int32_t>(v32);
+        local10 = v32;
+        if (v < lo || v > hi) {
+            return false;
+        }
+        lift_field<uint16_t>(esi, static_cast<ptrdiff_t>(off)) = static_cast<uint16_t>(v);
+        return true;
+    };
+
+    // Dispatch on key.  Keys 0x12D and 0x211+ and the 0x131.. range follow the
+    // original control flow (see the cmp/ja/je chain at 0x7995C4..0x7995D7).
+    if (key == 0x12d) {
+        // TRANSFERFUNCTION: one or three channel tables of (1 << bitspersample) entries.
+        const uint32_t spp = lift_field<uint16_t>(esi, 0x36);
+        const uint32_t ex = lift_field<uint16_t>(esi, 0x78);
+        const int32_t nch = (static_cast<int32_t>(spp - ex) <= 1) ? 1 : 3;
+        local10 = static_cast<uint32_t>(nch);
+        const uint8_t bps = lift_field<uint8_t>(esi, 0x28);
+        const uint32_t count = 1u << bps;
+        for (int32_t i = 0; i < nch; ++i) {
+            ext_00798FB0(esi + 0xe0 + 4 * i,
+                         reinterpret_cast<const void*>(static_cast<uintptr_t>(lift_field<uint32_t>(valp, 4 * i))),
+                         count);
+        }
+        return finish();
+    }
+
+    if (key > 0x12d) {
+        // Upper key range (0x131..0x155 table, 0x211, 0x212..0x214, 0x80e3.., 0x8216..).
+        if (key == 0x211) {
+            ext_00798FD0(esi + 0xc8, valp, 3);
+            return finish();
+        }
+        if (key == 0x212) {
+            st_word(0xcc);
+            lift_field<uint16_t>(esi, 0xce) = lift_field<uint16_t>(valp, 2);
+            return finish();
+        }
+        if (key == 0x213) {
+            st_word(0xd0);
+            return finish();
+        }
+        if (key == 0x214) {
+            ext_00798FD0(esi + 0xdc, valp, 6);
+            return finish();
+        }
+        if (key == 0x80e3) {
+            lift_field<uint16_t>(esi, 0x78) = static_cast<uint16_t>(v32 != 0);
+            if (v32 != 0) {
+                ext_00798FB0(esi + 0x7c, valp, 0);
+            }
+            return finish();
+        }
+        if (key == 0x80e4) {
+            // Sub-switch on value 0..3 selecting a photometric-style code.
+            if (v32 > 3) {
+                return bad_value(A(&mem_00AAFAC0), v32);
+            }
+            lift_field<uint16_t>(esi, 0x2a) = static_cast<uint16_t>(v32);
+            return finish();
+        }
+        if (key == 0x80e5) {
+            lift_field<uint32_t>(esi, 0x14) = v32;
+            return finish();
+        }
+        if (key == 0x8214) {
+            lift_field<uint32_t>(esi, 0x118) = v32;
+            return finish();
+        }
+        if (key == 0x8215) {
+            lift_field<uint32_t>(esi, 0x11c) = v32;
+            return finish();
+        }
+        if (key == 0x8216) {
+            ext_00798F60(esi + 0x120, reinterpret_cast<const char*>(static_cast<uintptr_t>(v32)));
+            return finish();
+        }
+        if (key == 0x8298) {
+            ext_00798F60(esi + 0xa8, reinterpret_cast<const char*>(static_cast<uintptr_t>(v32)));
+            return finish();
+        }
+        if (key == 0x8773) {
+            ext_00798F10(esi + 0x104, valp, v32);
+            return finish();
+        }
+        if (key == 0x83bb) {
+            ext_00798FD0(esi + 0x114, valp, v32);
+            return finish();
+        }
+        if (key == 0x8649) {
+            ext_00798F10(esi + 0x10c, valp, v32);
+            return finish();
+        }
+        if (key == 0x923f) {
+            const double dv = lift_field<double>(valp, 0);
+            lift_field<double>(esi, 0x80) = dv;
+            return finish();
+        }
+        if (key >= 0x8217 && key <= 0x821a) {
+            switch (key) {
+            case 0x8217: ext_00798F60(esi + 0x124, reinterpret_cast<const char*>(static_cast<uintptr_t>(v32))); break;
+            case 0x8218: lift_field<float>(esi, 0x128) = static_cast<float>(lift_field<double>(valp, 0)); break;
+            case 0x8219: ext_00798FD0(esi + 0x12c, valp, 0x10); break;
+            default:     ext_00798FD0(esi + 0x130, valp, 0x10); break;
+            }
+            return finish();
+        }
+        // Remaining 0x131..0x155 table keys: TIFF tags 305..341.
+        if (key >= 0x131 && key <= 0x155) {
+            const uint8_t bps = lift_field<uint8_t>(esi, 0x28);
+            switch (key) {
+            case 0x131: st_str(0x8c); break;              // SOFTWARE (305)
+            case 0x132: st_str(0x90); break;              // DATETIME (306)
+            case 0x13b: st_str(0x94); break;              // ARTIST (315)
+            case 0x13c: st_str(0xa4); break;              // HOSTCOMPUTER (316)
+            case 0x13d: st_word(0xee); break;             // PREDICTOR (317)
+            case 0x13e: st_double(0x40); break;           // WHITEPOINT (318)
+            case 0x13f: st_double(0x48); break;           // PRIMARYCHROMATICITIES (319)
+            case 0x140: {                                 // COLORMAP (320): three arrays of 1<<bps
+                const uint32_t count = 1u << bps;
+                ext_00798FB0(esi + 0x68, reinterpret_cast<const void*>(static_cast<uintptr_t>(lift_field<uint32_t>(valp, 0))), count);
+                ext_00798FB0(esi + 0x6c, reinterpret_cast<const void*>(static_cast<uintptr_t>(lift_field<uint32_t>(valp, 4))), count);
+                ext_00798FB0(esi + 0x70, reinterpret_cast<const void*>(static_cast<uintptr_t>(lift_field<uint32_t>(valp, 8))), count);
+                break;
+            }
+            case 0x141: {                                 // HALFTONEHINTS (321)
+                int32_t out = 0;
+                if (ext_0079A1C0(esi, valp, &out) == 0) {
+                    return bad_value(A(&mem_00AAFB10), local10);
+                }
+                break;
+            }
+            case 0x142: {                                 // TILEWIDTH (322)
+                if ((v32 & 0x0f) != 0) {
+                    if (lift_field<uint32_t>(obj, 0x08) != 0) {
+                        return bad_value(A(&mem_00AAFB70), v32);
+                    }
+                    ext_007AF620(lift_field<uint32_t>(obj, 0), v32, A(&mem_00AAFB70));
+                }
+                lift_field<uint32_t>(esi, 0x18) = v32;
+                lift_field<uint8_t>(obj, 0x0c) |= 0x04;
+                break;
+            }
+            case 0x143: {                                 // TILELENGTH (323)
+                if ((v32 & 0x0f) != 0) {
+                    if (lift_field<uint32_t>(obj, 0x08) != 0) {
+                        return bad_value(A(&mem_00AAFB44), v32);
+                    }
+                    ext_007AF620(lift_field<uint32_t>(obj, 0), v32, A(&mem_00AAFB44));
+                }
+                lift_field<uint32_t>(esi, 0x1c) = v32;
+                lift_field<uint8_t>(obj, 0x0c) |= 0x04;
+                break;
+            }
+            case 0x144: {                                 // TILEOFFSETS (324)
+                if (lift_field<uint8_t>(obj, 0x0c) & 0x20) {
+                    return bad_value(A(&mem_00AAFB28), 0);
+                }
+                ext_00798FD0(esi + 0xc4, valp, v32);
+                break;
+            }
+            case 0x145: ext_00798FD0(esi + 0xd4, valp, 2); break;   // TILEBYTECOUNTS (325)
+            case 0x14c: lift_field<uint16_t>(esi, 0xec) = v16; break;   // INKSET (332)
+            case 0x14d: {                                 // INKNAMES (333): measured string table
+                const uint32_t n = static_cast<uint32_t>(ext_0079A230(obj, static_cast<int32_t>(v32), reinterpret_cast<const void*>(static_cast<uintptr_t>(lift_field<uint32_t>(valp, 4)))));
+                result = (static_cast<int32_t>(n) > 0) ? 1u : 0u;
+                if (result != 0) {
+                    ext_00798F90(esi + 0xf8, reinterpret_cast<const void*>(static_cast<uintptr_t>(lift_field<uint32_t>(valp, 4))), n);
+                    lift_field<uint32_t>(esi, 0xf4) = n;
+                }
+                break;
+            }
+            case 0x14e: lift_field<uint16_t>(esi, 0xee) = v16; break;   // NUMBEROFINKS (334)
+            case 0x150: lift_field<uint16_t>(esi, 0xf0) = v16; lift_field<uint16_t>(esi, 0xf2) = lift_field<uint16_t>(valp, 2); break; // DOTRANGE (336)
+            case 0x151: ext_00798F60(esi + 0xfc, reinterpret_cast<const char*>(static_cast<uintptr_t>(v32))); break; // TARGETPRINTER (337)
+            case 0x152: ext_00798FD0(esi + 0xc8, valp, 3); break;       // EXTRASAMPLES (338)
+            case 0x153: {                                 // SAMPLEFORMAT (339): sub-switch 0..3
+                if (v32 > 3) {
+                    return bad_value(A(&mem_00AAFAA8), v32);
+                }
+                lift_field<uint16_t>(esi, 0x2a) = static_cast<uint16_t>(v32);
+                break;
+            }
+            case 0x154: st_double(0x40); break;           // SMINSAMPLEVALUE (340)
+            case 0x155: st_double(0x48); break;           // SMAXSAMPLEVALUE (341)
+            default: break;
+            }
+            return finish();
+        }
+        // Unknown key above 0x211: error path.
+        return bad_value(A(&mem_00AAFAF0), key);
+    }
+
+    // Key range 254..297 (0xFE..0x129) and the default path.
+    switch (key) {
+    case 254: st_dword(0x24); break;                                  // SUBFILETYPE
+    case 255: if (!st_word_range(1, 3, 0x58)) return bad_value(A(&mem_00AAFB98), v32); break; // OSUBFILETYPE
+    case 256: st_dword(0x0c); break;                                  // IMAGEWIDTH
+    case 257: st_dword(0x10); break;                                  // IMAGELENGTH
+    case 258: {                                                       // BITSPERSAMPLE
+        st_word(0x28);
+        const uint8_t flags = lift_field<uint8_t>(obj, 0x0c);
+        if (flags & 0x80) {
+            if (v16 == 0x10) {
+                lift_field<uint32_t>(obj, 0x210) = 0x00798650u;
+            } else if (v16 == 0x20) {
+                lift_field<uint32_t>(obj, 0x210) = 0x00798670u;
+            } else if (v16 == 0x40) {
+                lift_field<uint32_t>(obj, 0x210) = 0x00798690u;
+            }
+        }
+        break;
+    }
+    case 259: {                                                       // COMPRESSION
+        const uint32_t v = static_cast<uint32_t>(v16);
+        local10 = v;
+        if (lift_field<uint8_t>(esi, 0) & 0x80) {
+            if (lift_field<uint16_t>(esi, 0x2c) == v16) {
+                return finish();
+            }
+            using CodecCb = void (*)(void*);
+            const uintptr_t cb = static_cast<uintptr_t>(lift_field<uint32_t>(obj, 0x1c0));
+            reinterpret_cast<CodecCb>(cb)(self);
+            lift_field<uint8_t>(obj, 0x0c) &= 0xdf;
+        }
+        result = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_007AF8B0(self, v)));
+        if (result == 0) {
+            return 0;
+        }
+        lift_field<uint16_t>(esi, 0x2c) = v16;
+        break;
+    }
+    case 262: st_word(0x2e); break;                                   // PHOTOMETRIC
+    case 263: st_word(0x30); break;                                   // THRESHHOLDING
+    case 264: st_word(0x3c); break;                                   // CELLWIDTH
+    case 265: st_word(0x3e); break;                                   // CELLLENGTH
+    case 266:                                                         // FILLORDER (1..2)
+        if (!st_word_range(1, 2, 0x32)) return bad_value(A(&mem_00AAFB98), v32);
+        break;
+    case 269: st_str(0x88); break;                                    // DOCUMENTNAME
+    case 270: st_str(0x98); break;                                    // IMAGEDESCRIPTION
+    case 271: st_str(0x9c); break;                                    // MAKE
+    case 272: st_str(0xa0); break;                                    // MODEL
+    case 274:                                                         // ORIENTATION (1..8)
+        if (!st_word_range(1, 8, 0x34)) return bad_value(A(&mem_00AAFB98), v32);
+        break;
+    case 277:                                                         // SAMPLESPERPIXEL
+        local10 = v32;
+        if (v32 == 0) {
+            return bad_value(A(&mem_00AAFB98), v32);
+        }
+        lift_field<uint16_t>(esi, 0x36) = static_cast<uint16_t>(v32);
+        break;
+    case 278: {                                                       // ROWSPERSTRIP
+        if (v32 == 0) {
+            return bad_value(A(&mem_00AAFAF8), v32);
+        }
+        lift_field<uint32_t>(esi, 0x38) = v32;
+        if (!(lift_field<uint8_t>(esi, 0) & 0x04)) {
+            lift_field<uint32_t>(esi, 0x1c) = v32;
+            lift_field<uint32_t>(esi, 0x18) = lift_field<uint32_t>(esi, 0x0c);
+        }
+        break;
+    }
+    case 280: st_word(0x3c); break;                                   // MINSAMPLEVALUE
+    case 281: st_word(0x3e); break;                                   // MAXSAMPLEVALUE
+    case 282: st_float(0x50); break;                                  // XRESOLUTION
+    case 283: st_float(0x54); break;                                  // YRESOLUTION
+    case 284:                                                         // PLANARCONFIG (1..2)
+        if (!st_word_range(1, 2, 0x5a)) return bad_value(A(&mem_00AAFB98), v32);
+        break;
+    case 285: st_str(0xac); break;                                    // PAGENAME
+    case 286: st_float(0x5c); break;                                  // XPOSITION
+    case 287: st_float(0x60); break;                                  // YPOSITION
+    case 290:                                                         // GRAYRESPONSEUNIT (0..6)
+        if (!st_word_range(0, 6, 0x2a)) return bad_value(A(&mem_00AAFB98), v32);
+        break;
+    case 292: st_dword(0x10); break;                                  // T4OPTIONS
+    case 293: st_dword(0x0c); break;                                  // T6OPTIONS
+    case 296:                                                         // RESOLUTIONUNIT
+        lift_field<uint16_t>(esi, 0x2a) = v16;
+        break;
+    case 297:                                                         // PAGENUMBER (two words)
+        lift_field<uint16_t>(esi, 0x64) = v16;
+        lift_field<uint16_t>(esi, 0x66) = lift_field<uint16_t>(valp, 2);
+        break;
+    default: {
+        // 0x799FE2: unknown tag. Prefix is "pseduo-" for keys > 0xFFFF, else a static blank.
+        const uint32_t prefix = (key > 0xffff) ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAFAF0))
+                                               : static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B5D2C0));
+        void* rec = ext_007AF5E0(self, key);
+        const uint32_t name = lift_field<uint32_t>(rec, 0x10);
+        ext_0079B140(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAFA78)),
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAFAC0)),
+                     lift_field<uint32_t>(obj, 0), prefix, name);
+        return 0;
+    }
+    }
+    return finish();
+}
+} // namespace lift_007995B0
