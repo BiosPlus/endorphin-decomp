@@ -4340,3 +4340,162 @@ extern bool __thiscall fn_007476B0(void* self) {
     return true;
 }
 } // namespace lift_007476B0
+
+// [0x0074D850]
+namespace lift_0074D850 {
+// @name ObjLoader::loadMaterial
+// @class ObjLoader
+// @summary Searches loaded MTL files for a named material and parses its properties and diffuse texture.
+// @field ObjLoader +0x04 void* sceneManager
+// @field ObjLoader +0x15c int32_t mtlFileCount
+// @field ObjLoader +0x16c FILE** mtlFiles
+
+
+void* ext_006A5C62(uint32_t size);
+void ext_006A5C5C(void* ptr);
+void* __thiscall ext_006D37E0(void* self, const char* name);
+char* ext_006FFD60(char* buf, int n, void* stream);
+void* __thiscall ext_0077FB70(void* self, double r, double g, double b, double a);
+void __thiscall ext_0070C010(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+void __cdecl ext_006D80A0(void);
+void __thiscall ext_0070C0E0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+void __thiscall ext_0070C1B0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+void __thiscall ext_0070C380(void* self, double val);
+void __thiscall ext_0070C350(void* self, double val);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void* __thiscall ext_006BAAF0(void* self, void* out, uint32_t mode);
+void* __thiscall ext_006D3900(void* self, const char* name);
+int32_t __thiscall ext_006E7460(void* self);
+bool __thiscall ext_00702360(void* self, const char* s);
+void __thiscall ext_006B9D70(void* self);
+
+extern uint32_t mem_00AAE638;
+extern uint8_t mem_00B5D2C0;
+extern void* mem_0092518C;
+extern void* mem_00925188;
+extern void* mem_0092521C;
+extern double mem_009939D8;
+
+static void passColorTo(void (__thiscall *fn)(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t),
+                        void* target, double r, double g, double b) {
+    uint32_t col[8];
+    ext_0077FB70(col, r, g, b, 1.0);
+    fn(target, col[0], col[1], col[2], col[3], col[4], col[5], col[6], col[7]);
+    ext_006D80A0();
+}
+
+bool __thiscall fn_0074D850(void* self, const char* name, void** outMaterial, void** outTexture) {
+    using RewindFn = void (*)(void*);
+    using FscanfFn = int (*)(void*, const char*, ...);
+    using SscanfFn = int (*)(const char*, const char*, ...);
+
+    auto rewind_fn = reinterpret_cast<RewindFn>(mem_0092518C);
+    auto fscanf_fn = reinterpret_cast<FscanfFn>(mem_00925188);
+    auto sscanf_fn = reinterpret_cast<SscanfFn>(mem_0092521C);
+
+    int32_t mtlFileCount = lift_field<int32_t>(self, 0x15c);
+    char* lineBuf = static_cast<char*>(ext_006A5C62(mem_00AAE638));
+    char token[32] = {};
+    token[0] = static_cast<char>(mem_00B5D2C0);
+    char* matName = static_cast<char*>(ext_006A5C62(mem_00AAE638));
+
+    *outMaterial = ext_006D37E0(lift_field<void*>(self, 0x4), name);
+    *outTexture = nullptr;
+
+    void* foundFile = nullptr;
+    bool found = false;
+    void** mtlFiles = lift_field<void**>(self, 0x16c);
+
+    for (int32_t i = 0; i < mtlFileCount && !found; ++i) {
+        void* fp = mtlFiles[i];
+        rewind_fn(fp);
+        token[0] = '\0';
+        fscanf_fn(fp, reinterpret_cast<const char*>(0x00AAE72C), token);
+        ext_006FFD60(lineBuf, static_cast<int>(mem_00AAE638), fp);
+
+        while ((lift_field<uint8_t>(fp, 0xc) & 0x10) == 0) {
+            if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE7E0)) == 0) {
+                sscanf_fn(lineBuf, reinterpret_cast<const char*>(0x00AAE62C), matName);
+                if (std::strcmp(matName, name) == 0) {
+                    foundFile = fp;
+                    found = true;
+                    break;
+                }
+            }
+            token[0] = '\0';
+            fscanf_fn(fp, reinterpret_cast<const char*>(0x00AAE72C), token);
+            ext_006FFD60(lineBuf, static_cast<int>(mem_00AAE638), fp);
+        }
+    }
+
+    if (!found) {
+        ext_006A5C5C(lineBuf);
+        ext_006A5C5C(matName);
+        return false;
+    }
+
+    token[0] = '\0';
+    fscanf_fn(foundFile, reinterpret_cast<const char*>(0x00AAE72C), token);
+    ext_006FFD60(lineBuf, static_cast<int>(mem_00AAE638), foundFile);
+
+    double d0 = 0.0;
+    double d1 = 0.0;
+    double d2 = 0.0;
+    int32_t illum = 2;
+
+    while (std::strcmp(token, reinterpret_cast<const char*>(&mem_00B5D2C0)) != 0) {
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE7E0)) == 0) {
+            break;
+        }
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE7DC)) == 0) {
+            if (sscanf_fn(lineBuf, reinterpret_cast<const char*>(0x00AAE700), &d0, &d1, &d2) == 3) {
+                passColorTo(ext_0070C010, *outMaterial, d0, d1, d2);
+            }
+        } else if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE7D8)) == 0) {
+            if (sscanf_fn(lineBuf, reinterpret_cast<const char*>(0x00AAE700), &d0, &d1, &d2) == 3) {
+                passColorTo(ext_0070C0E0, *outMaterial, d0, d1, d2);
+            }
+        } else if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE7D4)) == 0) {
+            if (sscanf_fn(lineBuf, reinterpret_cast<const char*>(0x00AAE700), &d0, &d1, &d2) == 3) {
+                passColorTo(ext_0070C1B0, *outMaterial, d0, d1, d2);
+            }
+        } else if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE7CC)) == 0) {
+            sscanf_fn(lineBuf, reinterpret_cast<const char*>(0x00AA86A4), &illum);
+        } else if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE7C8)) == 0) {
+            if (sscanf_fn(lineBuf, reinterpret_cast<const char*>(0x00AAE640), &d0) == 1) {
+                ext_0070C380(*outMaterial, d0 * mem_009939D8);
+            }
+        } else if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE7C4)) == 0 ||
+                   std::strcmp(token, reinterpret_cast<const char*>(0x00AAE7C0)) == 0) {
+            if (sscanf_fn(lineBuf, reinterpret_cast<const char*>(0x00AAE640), &d0) == 1) {
+                ext_0070C350(*outMaterial, d0);
+            }
+        } else if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE7BC)) == 0) {
+            // Ignored token
+        } else if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE7B4)) == 0) {
+            uint8_t strRaw[64];
+            uint8_t strTrimmed[64];
+            ext_006B9D80(strRaw, lineBuf);
+            ext_006BAAF0(strRaw, strTrimmed, 2);
+            void* tex = ext_006D3900(lift_field<void*>(self, 0x4), name);
+            *outTexture = tex;
+            const char* texName = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(strTrimmed)));
+            ext_00702360(tex, texName);
+            ext_006B9D70(strTrimmed);
+            ext_006B9D70(strRaw);
+        }
+
+        token[0] = '\0';
+        fscanf_fn(foundFile, reinterpret_cast<const char*>(0x00AAE72C), token);
+        ext_006FFD60(lineBuf, static_cast<int>(mem_00AAE638), foundFile);
+    }
+
+    if (illum < 2) {
+        ext_0070C380(*outMaterial, 0.0);
+    }
+
+    ext_006A5C5C(lineBuf);
+    ext_006A5C5C(matName);
+    return true;
+}
+} // namespace lift_0074D850
