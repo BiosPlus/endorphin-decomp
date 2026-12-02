@@ -6702,3 +6702,173 @@ void __cdecl sub_006C5A50(uint8_t* out, const uint8_t* a, const uint8_t* b) {
     write_d(out, 0x60, rx);  write_d(out, 0x68, ry);  write_d(out, 0x70, rz);
 }
 } // namespace lift_006C5A50
+
+// [0x006C6350]
+namespace lift_006C6350 {
+// @name SyncAndResetSimulationState
+// @summary Synchronizes simulation state at +0xF0 with subobject at +0x4C8, resetting transform/state buffers when non-zero.
+// @field Unknown +0xF0 void* field_0xF0
+// @field Unknown +0x4C8 void* field_0x4C8
+
+
+    void* __thiscall ext_007873F0(void* self, const void* src);
+    uint32_t* __stdcall ext_006D23B0(uint32_t* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+    void __cdecl ext_006D80A0(void);
+    uint8_t __fastcall ext_00714980(void* self);
+    uint8_t __fastcall ext_007149B0(void* self);
+    uint8_t __fastcall ext_007149D0(void* self);
+    void __stdcall ext_00714880(const uint8_t* src, uint8_t* dst0, uint8_t* dst1, uint8_t* dst2);
+    void __stdcall ext_007148C0(void* self, uint8_t* out0, uint8_t* out1, uint8_t* out2);
+    void* __thiscall ext_00714920(void* self, void* arg);
+    void* __fastcall ext_006D2A30(void* self);
+    void* __thiscall ext_00714950(void* self, void* arg);
+    void __thiscall ext_006D2370(void* self);
+    void __fastcall ext_00714970(void* self, int edx_unused, uint8_t value);
+    void __stdcall ext_00714860(void* self, uint8_t a0, uint8_t a1, uint8_t a2);
+    void __stdcall ext_007148A0(void* self, uint8_t a0, uint8_t a1, uint8_t a2);
+    void* __thiscall ext_00714910(void* self, void* arg1);
+    void* __thiscall ext_00714940(void* self, void* arg1);
+    void __stdcall ext_00714990(void* self, uint8_t value);
+    void __fastcall ext_007149C0(void* self, int edx_unused, uint8_t value);
+
+static bool Vec3NearValue(const uint8_t* base, size_t offset, double target, double eps) {
+    const double* v = reinterpret_cast<const double*>(base + offset);
+    return std::fabs(v[0] - target) <= eps &&
+           std::fabs(v[1] - target) <= eps &&
+           std::fabs(v[2] - target) <= eps;
+}
+
+static bool Vec3Matches(const uint8_t* base, size_t offset, const double* other, double eps) {
+    const double* v = reinterpret_cast<const double*>(base + offset);
+    return std::fabs(v[0] - other[0]) <= eps &&
+           std::fabs(v[1] - other[1]) <= eps &&
+           std::fabs(v[2] - other[2]) <= eps;
+}
+
+static bool CheckChannelMatches(uint8_t* chan, const uint8_t* pF0,
+                                size_t offB1_0, size_t offB1_1, size_t offB1_2,
+                                size_t offB2_0, size_t offB2_1, size_t offB2_2,
+                                size_t offVec1, size_t offVec2, double eps) {
+    uint8_t b0 = 0, b1 = 0, b2 = 0;
+    ext_00714880(chan, &b0, &b1, &b2);
+    if (b0 != pF0[offB1_0] || b1 != pF0[offB1_1] || b2 != pF0[offB1_2]) {
+        return false;
+    }
+    ext_007148C0(chan, &b0, &b1, &b2);
+    if (b0 != pF0[offB2_0] || b1 != pF0[offB2_1] || b2 != pF0[offB2_2]) {
+        return false;
+    }
+    double tmp1[3], tmp2[3];
+    uint8_t buf1[24], buf2[24];
+    void* p1 = ext_006D2A30(ext_00714920(chan, buf1));
+    std::memcpy(tmp1, p1, sizeof(tmp1));
+    ext_006D80A0();
+
+    void* p2 = ext_006D2A30(ext_00714950(chan, buf2));
+    std::memcpy(tmp2, p2, sizeof(tmp2));
+    ext_006D80A0();
+
+    return Vec3Matches(pF0, offVec1, tmp1, eps) &&
+           Vec3Matches(pF0, offVec2, tmp2, eps);
+}
+
+static void UpdateChannel(uint8_t* chan, const uint8_t* pF0, uint8_t* tmpVec,
+                          size_t offB1_0, size_t offB1_1, size_t offB1_2,
+                          size_t offB2_0, size_t offB2_1, size_t offB2_2,
+                          size_t offVec1, size_t offVec2) {
+    ext_00714860(chan, pF0[offB1_0], pF0[offB1_1], pF0[offB1_2]);
+    ext_007148A0(chan, pF0[offB2_0], pF0[offB2_1], pF0[offB2_2]);
+    ext_007873F0(tmpVec, pF0 + offVec1);
+    ext_00714910(chan, tmpVec);
+    ext_007873F0(tmpVec, pF0 + offVec2);
+    ext_00714940(chan, tmpVec);
+}
+
+extern void __fastcall fn_006C6350(void* self) {
+    constexpr double kEps = 1e-6;
+    constexpr double kOne = 1.0;
+
+    uint8_t* pSelf = static_cast<uint8_t*>(self);
+    uint8_t* pF0 = lift_field<uint8_t*>(pSelf, 0xF0);
+
+    bool allZero =
+        Vec3NearValue(pF0, 0x1E8, 0.0, kEps) &&
+        Vec3NearValue(pF0, 0x288, 0.0, kEps) &&
+        Vec3NearValue(pF0, 0x328, 0.0, kEps) &&
+        Vec3NearValue(pF0, 0x3C8, 0.0, kEps) &&
+        Vec3NearValue(pF0, 0x468, 0.0, kEps) &&
+        Vec3NearValue(pF0, 0x508, 0.0, kEps) &&
+        Vec3NearValue(pF0, 0xC38, 0.0, kEps) &&
+        Vec3NearValue(pF0, 0xCD8, 0.0, kEps) &&
+        Vec3NearValue(pF0, 0x1988, 0.0, kEps) &&
+        Vec3NearValue(pF0, 0x1A28, 0.0, kEps) &&
+        Vec3NearValue(pF0, 0x1AC8, kOne, kEps) &&
+        lift_field<uint32_t>(pF0, 0xAA0) == 0;
+
+    if (!allZero) {
+        ext_007873F0(pF0 + 0x1D18, pF0 + 0x1E8);
+        ext_007873F0(pF0 + 0x1D38, pF0 + 0x288);
+        ext_007873F0(pF0 + 0x1D58, pF0 + 0x328);
+        ext_007873F0(pF0 + 0x1D78, pF0 + 0xC38);
+        ext_007873F0(pF0 + 0x1D98, pF0 + 0xCD8);
+        ext_007873F0(pF0 + 0x1DB8, pF0 + 0x3C8);
+        ext_007873F0(pF0 + 0x1DD8, pF0 + 0x468);
+        ext_007873F0(pF0 + 0x1DF8, pF0 + 0x508);
+        ext_007873F0(pF0 + 0x1E18, pF0 + 0x1988);
+        ext_007873F0(pF0 + 0x1E38, pF0 + 0x1A28);
+        ext_007873F0(pF0 + 0x1E58, pF0 + 0x1AC8);
+
+        lift_field<uint32_t>(pF0, 0x1E78) = lift_field<uint32_t>(pF0, 0xAA0);
+        lift_field<uint8_t>(pF0, 0x1E7C) = lift_field<uint8_t>(pF0, 0xB28);
+        lift_field<uint32_t>(pF0, 0x1F04) = 0;
+        lift_field<uint8_t>(pF0, 0x1F00) = 0;
+
+        uint8_t* edi = pF0 + 0x1F08;
+        uint32_t tmp1[8];
+        uint32_t tmp2[8];
+        ext_006D23B0(tmp1, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000);
+        ext_006D23B0(tmp2, 0, 0x3FF00000, 0, 0x3FF00000, 0, 0x3FF00000, 0, 0x3FF00000);
+
+        ext_007873F0(edi + 0x00, ext_007873F0(edi + 0x20, ext_007873F0(edi + 0x60, tmp1)));
+        ext_007873F0(edi + 0x80, ext_007873F0(edi + 0xA0, ext_007873F0(edi + 0xC0, tmp1)));
+        ext_007873F0(edi + 0xE0, ext_007873F0(edi + 0x40, tmp1));
+
+        lift_field<uint32_t>(edi, 0x160) = 0;
+        lift_field<uint8_t>(edi, 0x164) = 0;
+
+        ext_007873F0(edi + 0x100, ext_007873F0(edi + 0x120, tmp1));
+        ext_007873F0(edi + 0x140, tmp2);
+
+        lift_field<uint8_t>(edi, 0x1E8) = 0;
+        lift_field<uint32_t>(edi, 0x1EC) = 1;
+
+        ext_006D80A0();
+        ext_006D80A0();
+    }
+
+    uint8_t* p4C8 = lift_field<uint8_t*>(pSelf, 0x4C8);
+    bool inSync =
+        ext_00714980(p4C8) == lift_field<uint8_t>(pF0, 0x5A8) &&
+        ext_007149B0(p4C8) == lift_field<uint8_t>(pF0, 0xD78) &&
+        ext_007149D0(p4C8) == lift_field<uint8_t>(pF0, 0x1490) &&
+        CheckChannelMatches(p4C8, pF0, 0x770, 0x7F8, 0x880, 0x908, 0x990, 0xA18, 0x630, 0x6D0, kEps) &&
+        CheckChannelMatches(p4C8 + 0x48, pF0, 0x10D8, 0x1160, 0x11E8, 0x1270, 0x12F8, 0x1380, 0xE00, 0xEA0, kEps) &&
+        CheckChannelMatches(p4C8 + 0x90, pF0, 0x1658, 0x16E0, 0x1768, 0x17F0, 0x1878, 0x1900, 0x1518, 0x15B8, kEps);
+
+    if (!inSync) {
+        uint8_t tmpVec[32];
+        ext_006D2370(tmpVec);
+
+        ext_00714970(p4C8, 0, lift_field<uint8_t>(pF0, 0x5A8));
+        UpdateChannel(p4C8, pF0, tmpVec, 0x770, 0x7F8, 0x880, 0x908, 0x990, 0xA18, 0x630, 0x6D0);
+
+        ext_00714990(p4C8, lift_field<uint8_t>(pF0, 0xD78));
+        UpdateChannel(p4C8 + 0x48, pF0, tmpVec, 0x10D8, 0x1160, 0x11E8, 0x1270, 0x12F8, 0x1380, 0xE00, 0xEA0);
+
+        ext_007149C0(p4C8, 0, lift_field<uint8_t>(pF0, 0x1490));
+        UpdateChannel(p4C8 + 0x90, pF0, tmpVec, 0x1658, 0x16E0, 0x1768, 0x17F0, 0x1878, 0x1900, 0x1518, 0x15B8);
+
+        ext_006D80A0();
+    }
+}
+} // namespace lift_006C6350
