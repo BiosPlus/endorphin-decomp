@@ -8842,3 +8842,65 @@ void fn_0071B6F0(void* self, double v) {
     ext_0071B110();
 }
 } // namespace lift_0071B6F0
+
+// [0x0071F480]
+namespace lift_0071F480 {
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void __cdecl ext_0071F2A0(int32_t idx, void* node0, void* node1, int64_t a2, int32_t a3, int32_t a4);
+
+// @name fn_0071F480
+// @summary Recursively processes matching tree nodes or invokes ext_0071F2A0 on leaf node items.
+extern void __cdecl fn_0071F480(void* obj0, void* obj1, int64_t a2, int32_t a3, int32_t a4) {
+    if (!obj0 || !obj1 || a2 <= 0) {
+        return;
+    }
+
+    using GetCountFn = int32_t(__thiscall*)(void*);
+    using GetChildFn = void*(__thiscall*)(void*, int32_t);
+
+    auto get_count = [](void* obj) -> int32_t {
+        void** vtable = *reinterpret_cast<void***>(obj);
+        return reinterpret_cast<GetCountFn>(vtable[0x14 / 4])(obj);
+    };
+
+    auto get_child = [](void* obj, int32_t idx) -> void* {
+        void** vtable = *reinterpret_cast<void***>(obj);
+        return reinterpret_cast<GetChildFn>(vtable[0x18 / 4])(obj, idx);
+    };
+
+    if (get_count(obj0) != get_count(obj1)) {
+        return;
+    }
+
+    void* node0 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006DEEC0(obj0))));
+    if (!node0) {
+        if (get_count(obj0) <= 0) {
+            return;
+        }
+        int32_t i = 0;
+        do {
+            void* child1 = get_child(obj1, i);
+            void* child0 = get_child(obj0, i);
+            fn_0071F480(child0, child1, a2, a3, a4);
+            i++;
+        } while (i < get_count(obj0));
+        return;
+    }
+
+    void* node1 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006DEEC0(obj1))));
+    if (!node1) {
+        return;
+    }
+
+    if (ext_006CA6A0(node0) <= 0) {
+        return;
+    }
+
+    int32_t i = 0;
+    do {
+        ext_0071F2A0(i, node0, node1, a2, a3, a4);
+        i++;
+    } while (i < ext_006CA6A0(node0));
+}
+} // namespace lift_0071F480
