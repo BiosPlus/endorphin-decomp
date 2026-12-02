@@ -13825,3 +13825,22 @@ uint8_t __thiscall fn_004319D0(void* self, void* outPath, void* outExt) {
     return result;
 }
 } // namespace lift_004319D0
+
+// [0x004303A0] sub_004303A0 (15 bytes)
+namespace lift_004303A0 {
+// Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
+extern int32_t ext_00468180(void);
+// Known callee 0x0046BEC0: dispatchSelectedAnimationField_0046BEC0 (Looks up the active state object and, if its selection fields are valid, forwards arg0 to ext_0046B010 with mode 1 or 0 depending on ext_004925D0; otherwise returns without action.)
+extern void ext_0046BEC0(void* self, void* arg0);
+
+// @name Unknown::invokeSelectedAnimationField_004303A0
+// @class Unknown
+// @summary Pushes 1, calls ext_00468180 to fetch an int32, then calls ext_0046BEC0 with that value as this and the pushed 1 as its stack argument.
+void fn_004303A0(void) {
+    // push 1 is left on the stack across the cdecl call to ext_00468180 and
+    // is consumed as arg0 by the thiscall callee ext_0046BEC0.
+    const int32_t self_value = ext_00468180();
+    ext_0046BEC0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(self_value))),
+                 reinterpret_cast<void*>(static_cast<uintptr_t>(1u)));
+}
+} // namespace lift_004303A0
