@@ -12433,3 +12433,123 @@ bool fn_0055F4E0(void* self) {
     return true;
 }
 } // namespace lift_0055F4E0
+
+// [0x0055EAD0] sub_0055EAD0 (2032 bytes)
+namespace lift_0055EAD0 {
+// Known callees, typed from their call sites in the original asm.
+// Known callee 0x006D36F0: Unknown::appendCountedValue_006D36F0
+extern int32_t ext_006D36F0(void* self);
+// Known callee 0x006D7970: Unknown::ResetSubobjectAndSetCount
+extern void ext_006D7970(void* self, uint32_t n);
+// Known callee 0x006D7990: Unknown::getOrCreateEntryAndSetCount_006D7990
+extern void ext_006D7990(void* self, int32_t n);
+// Known callee 0x006DEEC0: sub_006DEEC0 (getter for int32_t at +0x38)
+extern int32_t ext_006DEEC0(void* self);
+// Known callee 0x006D23F0: Unknown::GetAddressAt8 (returns this + 8 * index)
+extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
+// Known callee 0x006D7ED0: Unknown::insertAndUpdateChildren_006D7ED0 (called with three stack args)
+extern void ext_006D7ED0(void* self, int32_t a, int32_t b, int32_t c);
+// Known callee 0x006D80B0: Unknown::appendArgAndBumpTail_006D80B0
+extern void ext_006D80B0(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x006D80A0: sub_006D80A0 (empty)
+extern void ext_006D80A0(void* self);
+// Known callee 0x006C2F50: Unknown::SetChild0158
+extern void* ext_006C2F50(void* self, void* newChild);
+// Known callee 0x006C2F10: sub_006C2F10 (setter for +0x15C)
+extern void ext_006C2F10(void* self, int32_t value);
+// MSVCR80!_invalid_parameter_noinfo IAT slot.
+extern int mem_00925134;
+
+namespace {
+
+inline uint32_t addrOf(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+inline void* ptrOf(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+inline uint32_t wordAt(uint32_t base, uint32_t off) {
+    return *static_cast<const uint32_t*>(ptrOf(base + off));
+}
+
+// MSVCR80!_invalid_parameter_noinfo, called through its IAT slot as in the original.
+void invalidParam() {
+    using Fn = void (*)();
+    (*reinterpret_cast<Fn*>(&mem_00925134))();
+}
+
+// One block of the component copy. Takes float component k of 12-byte record
+// `record` of the array described by arg1 (begin at +4, end at +8), stores it
+// as a double in the 8-byte slot ext_006D23F0 returns for (child + destOff, k).
+// `limit` is the element-count threshold the original checks (count must exceed it).
+void copyComponent(uint32_t arg1, uint32_t child, uint32_t k, uint32_t record,
+                   uint32_t destOff, uint32_t limit) {
+    uint32_t begin = wordAt(arg1, 4);
+    uint32_t end = wordAt(arg1, 8);
+    int32_t count = static_cast<int32_t>(end - begin) / 12;
+    if (begin == 0 || !(static_cast<uint32_t>(count) > limit)) {
+        invalidParam();
+    }
+    float v = *static_cast<const float*>(ptrOf(begin + 12 * record + 4 * k));
+    uint32_t dst = ext_006D23F0(child + destOff, k);
+    *static_cast<double*>(ptrOf(dst)) = static_cast<double>(v);
+}
+
+} // namespace
+
+// @name Unknown::buildVec3ChildAndAttach_0055EAD0
+// @class Unknown
+// @summary Gets a handle from self+0x46C, runs the 0x18-count setup and child lookup, copies the x/y/z floats of the 12-byte records in arg1's array into the child's double slots (0x00..0x2E0), appends indices 0..23 six times through the child's arrays, then attaches the handle to arg2 via SetChild0158 and sets arg2's +0x15C flag to 1.
+// @field Unknown +0x46C DWORD field_0x46c (owner object; its handle drives the child build)
+void fn_0055EAD0(void* self, void* arg1, void* arg2) {
+    uint32_t owner = wordAt(addrOf(self), 0x46c);
+    int32_t h = ext_006D36F0(ptrOf(owner));
+    void* hp = ptrOf(static_cast<uint32_t>(h));
+
+    ext_006D7970(hp, 0x18);
+    ext_006D7990(hp, 0);
+    uint32_t child = static_cast<uint32_t>(ext_006DEEC0(hp));
+    uint32_t a1 = addrOf(arg1);
+
+    for (uint32_t k = 0; k < 3; ++k) {
+        copyComponent(a1, child, k, 0, 0x000, 0);
+        copyComponent(a1, child, k, 1, 0x020, 1);
+        copyComponent(a1, child, k, 2, 0x040, 2);
+        copyComponent(a1, child, k, 3, 0x060, 3);
+        copyComponent(a1, child, k, 1, 0x080, 1);
+        copyComponent(a1, child, k, 5, 0x0a0, 5);
+        copyComponent(a1, child, k, 6, 0x0c0, 6);
+        copyComponent(a1, child, k, 2, 0x0e0, 2);
+        copyComponent(a1, child, k, 5, 0x100, 5);
+        copyComponent(a1, child, k, 4, 0x120, 4);
+        copyComponent(a1, child, k, 7, 0x140, 7);
+        copyComponent(a1, child, k, 6, 0x160, 6);
+        copyComponent(a1, child, k, 4, 0x180, 4);
+        copyComponent(a1, child, k, 0, 0x1a0, 0);
+        copyComponent(a1, child, k, 3, 0x1c0, 3);
+        copyComponent(a1, child, k, 7, 0x1e0, 7);
+        copyComponent(a1, child, k, 3, 0x200, 3);
+        copyComponent(a1, child, k, 2, 0x220, 2);
+        copyComponent(a1, child, k, 6, 0x240, 6);
+        copyComponent(a1, child, k, 7, 0x260, 7);
+        copyComponent(a1, child, k, 1, 0x280, 1);
+        copyComponent(a1, child, k, 0, 0x2a0, 0);
+        copyComponent(a1, child, k, 4, 0x2c0, 4);
+        copyComponent(a1, child, k, 5, 0x2e0, 5);
+    }
+
+    // Six passes over the identity index table 0..23, four per pass.
+    for (int j = 0; j < 6; ++j) {
+        ext_006D7ED0(hp, -1, -1, -1);
+        for (int m = 0; m < 4; ++m) {
+            ext_006D80B0(hp, j * 4 + m, -1);
+        }
+        ext_006D80A0(hp);
+    }
+
+    ext_006C2F50(arg2, hp);
+    ext_006C2F10(arg2, 1);
+}
+} // namespace lift_0055EAD0

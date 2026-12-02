@@ -6176,6 +6176,7 @@ struct Unknown_Fields {
     // +0x464 uint8_t flag_0x464 (set to 1)  (evidence: 0x00532DD0) // CONFLICT: multiple definitions at +0x464
     // +0x464 uint32_t                 field_0x464  (evidence: 0x00406DC0, 0x005584C0, 0x00558C10) // CONFLICT: multiple definitions at +0x464
     // +0x468 uint32_t                 field_0x468  (evidence: 0x00558C10)
+    // +0x46C DWORD field_0x46c (owner object; its handle drives the child build)  (evidence: 0x0055EAD0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C float                    field_0x46C  (evidence: 0x00583DD0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C std::string              field_0x46C  (evidence: 0x005702F0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C uint32_t                 field_0x46C  (evidence: 0x004030F0, 0x005609D0) // CONFLICT: multiple definitions at +0x46C
