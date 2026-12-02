@@ -9256,3 +9256,30 @@ void fn_00427480(uint8_t* first, uint8_t* last, const uint8_t* src) {
     }
 }
 } // namespace lift_00427480
+
+// [0x00428050]
+namespace lift_00428050 {
+extern void* __thiscall ext_00505D50(void* self, const void* key);
+extern void* __cdecl ext_004276B0(void* dst, const void* src);
+extern void* __cdecl ext_00427700();
+extern void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, const void* pThrowInfo);
+extern char mem_009D3748[];
+
+// @name LookupStringKeyOrThrow_00428050
+// @summary Looks up a string key via ext_00505D50 and throws an exception if not found.
+void* __thiscall fn_00428050(void* self, const void* key) {
+    void* result = ext_00505D50(self, key);
+    if (result != nullptr) {
+        return result;
+    }
+
+    uint8_t str_buf[0x1C];
+    uint8_t exc_buf[0x40];
+    void* copied_str = ext_004276B0(str_buf, key);
+    void* global_str = ext_00427700();
+    ext_0041FF30(exc_buf, global_str, copied_str);
+    ext_006A6DD2(exc_buf, mem_009D3748);
+    return nullptr;
+}
+} // namespace lift_00428050
