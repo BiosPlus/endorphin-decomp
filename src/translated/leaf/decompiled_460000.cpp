@@ -10893,3 +10893,97 @@ extern void __cdecl fn_00465DE0(void) {
     ext_00440690(reinterpret_cast<void*>(static_cast<uintptr_t>(self)));
 }
 } // namespace lift_00465DE0
+
+// [0x00466D30] sub_00466D30 (281 bytes)
+namespace lift_00466D30 {
+// Known callee 0x00663C00: getFileExtension
+extern void* __cdecl ext_00663C00(void* dest, const char* path);
+// Known callee 0x00664ED0: upperCopyStringRange
+extern void* __cdecl ext_00664ED0(void* self);
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+// Known callee 0x00468180: sub_00468180
+extern int32_t __cdecl ext_00468180(void);
+// Known callee 0x00468660: sub_00468660
+extern void* __thiscall ext_00468660(void* self);
+// Known callee 0x004026E0: std_vector_string_Tidy
+extern void __thiscall ext_004026E0(void* this_ptr);
+// Known callee 0x00439250: ExportSceneOrAnimation
+extern void __thiscall ext_00439250(void* self, const void* key, const void* ext, uint32_t a3, uint32_t a4, uint32_t a5);
+
+// MSVCP80 operator!=(const std::string&, const char*) IAT slot
+extern void* mem_00924FC8;
+// MSVCP80 std::string::c_str() IAT slot
+extern void* mem_00924FF0;
+// MSVCP80 std::string::operator=(const std::string&) IAT slot
+extern void* mem_00924FDC;
+// MSVCP80 operator==(const std::string&, const std::string&) IAT slot
+extern void* mem_00924FC4;
+// MSVCP80 std::string::~basic_string() IAT slot
+extern void* mem_00924FF4;
+
+// .rdata string literal compared against the std::string argument and extension
+extern const char mem_00928B5D[];
+// Global std::string compared against the upper-cased file extension
+extern const unsigned char mem_00B59208[];
+// Global exporter/scene manager pointer
+extern void* mem_00ACDB40;
+
+struct StringVectorRaw {
+    void* begin;
+    void* end;
+    void* capacity;
+};
+
+// @name ExportOrDispatchByExtension
+// @summary Extracts and upper-cases the file extension of the input path string; if it matches mem_00B59208, dispatches via vtable slot +0x24 on the object from ext_00468660, otherwise exports via ext_00439250.
+
+void __thiscall fn_00466D30(void* self, const void* str, uint32_t arg2) {
+    (void)self;
+
+    using NotEqualFn = bool(__cdecl*)(const void* lhs, const char* rhs);
+    NotEqualFn notEqual = reinterpret_cast<NotEqualFn>(*reinterpret_cast<void* const*>(&mem_00924FC8));
+    if (!notEqual(str, mem_00928B5D)) {
+        return;
+    }
+
+    using CStrFn = const char*(__thiscall*)(const void* self);
+    CStrFn cStr = reinterpret_cast<CStrFn>(*reinterpret_cast<void* const*>(&mem_00924FF0));
+    const char* pathCStr = cStr(str);
+
+    alignas(8) unsigned char ext[0x1C] = {};
+    ext_00663C00(ext, pathCStr);
+    void* upperExt = ext_00664ED0(ext);
+
+    using AssignFn = void*(__thiscall*)(void* self, const void* rhs);
+    AssignFn assignStr = reinterpret_cast<AssignFn>(*reinterpret_cast<void* const*>(&mem_00924FDC));
+    assignStr(ext, upperExt);
+
+    if (notEqual(ext, mem_00928B5D)) {
+        using EqualStrFn = bool(__cdecl*)(const void* lhs, const void* rhs);
+        EqualStrFn equalStr = reinterpret_cast<EqualStrFn>(*reinterpret_cast<void* const*>(&mem_00924FC4));
+        if (equalStr(ext, mem_00B59208)) {
+            StringVectorRaw vec{nullptr, nullptr, nullptr};
+            ext_0040ECB0(&vec, str);
+
+            int32_t gval = ext_00468180();
+            void* obj = ext_00468660(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(gval))));
+
+            void* vtable = *reinterpret_cast<void**>(obj);
+            void* slot = *reinterpret_cast<void**>(static_cast<char*>(vtable) + 0x24);
+            alignas(8) unsigned char tmp[0x1C] = {};
+            using VirtualFn = void(__thiscall*)(void* self, void* ret, uint32_t a1, uint32_t a2, uint32_t a3);
+            reinterpret_cast<VirtualFn>(slot)(obj, tmp, arg2, 0u, 0u);
+
+            ext_004026E0(&vec);
+        } else {
+            void* mgr = *reinterpret_cast<void* const*>(&mem_00ACDB40);
+            ext_00439250(mgr, str, ext, 0u, 0u, 1u);
+        }
+    }
+
+    using DtorFn = void(__thiscall*)(void* self);
+    DtorFn dtor = reinterpret_cast<DtorFn>(*reinterpret_cast<void* const*>(&mem_00924FF4));
+    dtor(ext);
+}
+} // namespace lift_00466D30
