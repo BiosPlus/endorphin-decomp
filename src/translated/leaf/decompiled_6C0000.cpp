@@ -6872,3 +6872,22 @@ extern void __fastcall fn_006C6350(void* self) {
     }
 }
 } // namespace lift_006C6350
+
+// [0x006C91E0]
+namespace lift_006C91E0 {
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern void* __thiscall ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
+extern uint32_t __thiscall ext_006DE1A0(void* self, uint32_t arg0);
+
+// @name Unknown::copyCtor_006C91E0
+// @class Unknown
+// @summary Copy-constructs base/sub-objects at +0x00 and +0x50 and clones field +0x4C from obj.
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x50 uint8_t field_0x50
+void* __thiscall fn_006C91E0(void* self, void* obj) {
+    ext_006B9D20(self, obj);
+    ext_006E73B0(&lift_field<uint8_t>(self, 0x50), 0x00AA8CCCu, 1u);
+    lift_field<uint32_t>(self, 0x4C) = ext_006DE1A0(lift_field<void*>(obj, 0x4C), 0u);
+    return self;
+}
+} // namespace lift_006C91E0
