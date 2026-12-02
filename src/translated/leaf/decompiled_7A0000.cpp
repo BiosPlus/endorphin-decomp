@@ -6312,3 +6312,89 @@ float fn_007A4B70(uint32_t a1, uint32_t a2) {
     return *static_cast<const float*>(chunk);
 }
 } // namespace lift_007A4B70
+
+// [0x007A95F0]
+namespace lift_007A95F0 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B3120(void* self);
+extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+extern void ext_007B3060(uint32_t** out, uint32_t count);
+extern void* ext_007B3CF0(uint32_t chunk);
+extern char* ext_007B2480(const char* src);
+
+extern uint8_t mem_00B61219;
+extern uint32_t mem_00998071;
+
+// @name Parse3dsMaterials
+// @summary Counts 0xAFFF material chunks in a 3DS tree (0x3D3D or 0x3DAA) and populates an Array8 of (name, 0xA000 chunk) pairs.
+// @field Unknown +0x00 uint32_t root_chunk
+// @field Unknown +0x05 uint8_t dirty_flag
+// @field Unknown +0x0C uint32_t* material_array
+void fn_007A95F0(void* self) {
+    uint32_t node = 0;
+    uint32_t root_chunk = 0;
+    uint32_t name_chunk = 0;
+    uint32_t count = 0;
+
+    if (!self) {
+        ext_007AA510(2);
+        if (!mem_00B61219) {
+            return;
+        }
+    }
+
+    if (lift_field<uint8_t>(self, 0x5) == 0) {
+        return;
+    }
+
+    lift_field<uint8_t>(self, 0x5) = static_cast<uint8_t>(mem_00998071);
+    uint32_t** array_ptr = reinterpret_cast<uint32_t**>(static_cast<uint8_t*>(self) + 0xC);
+    ext_007B3120(array_ptr);
+
+    ext_007B2D80(lift_field<uint32_t>(self, 0x0), 0x3D3D, &root_chunk);
+    if (!root_chunk) {
+        ext_007B2D80(lift_field<uint32_t>(self, 0x0), 0x3DAA, &root_chunk);
+    }
+
+    if (root_chunk) {
+        ext_007B2D80(root_chunk, 0xAFFF, &node);
+        while (node) {
+            count++;
+            ext_007B2DF0(lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), 0x10), 0xAFFF, &node);
+        }
+    }
+
+    ext_007B3060(array_ptr, count);
+    if (!root_chunk) {
+        return;
+    }
+
+    ext_007B2D80(root_chunk, 0xAFFF, &node);
+    if (!node) {
+        return;
+    }
+
+    uint32_t offset = 0;
+    while (node) {
+        ext_007B2D80(node, 0xA000, &name_chunk);
+        ext_007B3CF0(name_chunk);
+
+        void* node_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(node));
+        uint32_t* header = *array_ptr;
+        uint8_t* entries = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(header[1]));
+        *reinterpret_cast<uint32_t*>(entries + offset + 4) = name_chunk;
+
+        void* data_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(node_ptr, 0xC)));
+        const char* mat_name = *reinterpret_cast<const char**>(data_ptr);
+        char* dup_name = ext_007B2480(mat_name);
+
+        header = *array_ptr;
+        entries = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(header[1]));
+        *reinterpret_cast<uint32_t*>(entries + offset) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dup_name));
+
+        ext_007B2DF0(lift_field<uint32_t>(node_ptr, 0x10), 0xAFFF, &node);
+        offset += 8;
+    }
+}
+} // namespace lift_007A95F0
