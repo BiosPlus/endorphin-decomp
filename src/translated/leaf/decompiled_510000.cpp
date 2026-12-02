@@ -6579,3 +6579,59 @@ void fn_0051E2C0(void* self) {
     }
 }
 } // namespace lift_0051E2C0
+
+// [0x0051EE90]
+namespace lift_0051EE90 {
+extern void ext_0067FA00();
+void* fn_0067FA00(void* self);
+
+extern void ext_00680C10();
+void* fn_00680C10(void* self, const void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6);
+
+extern uint8_t ext_basic_string_empty(const void* self);                 // mem_00924FEC
+extern void* ext_basic_string_ctor_cstr(void* self, const void* str);    // mem_00924FE4
+extern void ext_basic_string_dtor(void* self);                           // mem_00924FF4
+
+extern int mem_00924FEC;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+extern int mem_0092F10C;
+
+// @name Unknown::initWithConfig_0051EE90
+// @class Unknown
+// @summary Initializes two embedded sub-objects at +0x00 and +0x5C, stores arg1 at +0xBC, and configures both via fn_00680C10 using fields from arg1.
+// @field Unknown +0x00 uint8_t sub_0x00[0x5C]
+// @field Unknown +0x5C uint8_t sub_0x5C[0x5C]
+// @field Unknown +0xB8 uint32_t field_0xB8
+// @field Unknown +0xBC void* field_0xBC
+void* fn_0051EE90(void* self, void* arg1, uint32_t arg2) {
+    (void)&ext_0067FA00;
+    (void)&ext_00680C10;
+    (void)&mem_00924FEC;
+    (void)&mem_00924FE4;
+    (void)&mem_00924FF4;
+    (void)&mem_0092F10C;
+
+    fn_0067FA00(self);
+    void* sub2 = static_cast<uint8_t*>(self) + 0x5C;
+    fn_0067FA00(sub2);
+
+    lift_field<uint32_t>(self, 0xB8) = 0;
+    lift_field<void*>(self, 0xBC) = arg1;
+
+    const void* str_4c = static_cast<const uint8_t*>(arg1) + 0x4C;
+    if (ext_basic_string_empty(str_4c)) {
+        alignas(8) uint8_t tmp_str[0x1C];
+        ext_basic_string_ctor_cstr(tmp_str, &mem_0092F10C);
+        fn_00680C10(self, tmp_str, 0, 0, 0, 0, 1);
+        ext_basic_string_dtor(tmp_str);
+    } else {
+        fn_00680C10(self, str_4c, arg2, 0, 0, 0, 1);
+    }
+
+    const void* str_68 = static_cast<const uint8_t*>(arg1) + 0x68;
+    fn_00680C10(sub2, str_68, arg2, 1, 1, 0, 1);
+
+    return self;
+}
+} // namespace lift_0051EE90
