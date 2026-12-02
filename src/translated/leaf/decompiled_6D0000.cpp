@@ -11025,3 +11025,136 @@ uint8_t __thiscall fn_006D6250(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
     return ok;
 }
 } // namespace lift_006D6250
+
+// [0x006DC8E0]
+namespace lift_006DC8E0 {
+// @name Unknown::applyNodeByMappedName_006DC8E0
+// @class Unknown
+// @summary Resolves a mapped name from arg and applies it to matching nodes in two hierarchies of self.
+
+
+extern void* __thiscall ext_006E6E60(void* self, void* out);
+extern void* ext_006DD6C0(void* dst, void* src);
+extern bool __thiscall ext_006E6DE0(void* self, uint32_t which);
+extern void* __thiscall ext_006DC480(void* self);
+extern void* __thiscall ext_006C9360(void* self);
+extern void* __thiscall ext_006E7460(void* self);
+extern void* __thiscall ext_006DE7C0(void* self, void* path);
+extern void ext_006DD300(void* node, void* arg);
+extern void* __thiscall ext_006DC460(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern void __thiscall fn_006DC8E0(void* self, void* arg) {
+    uint8_t temp[0x4c];
+    uint8_t local_str[0x4c];
+
+    ext_006E6E60(arg, temp);
+    ext_006DD6C0(local_str, temp);
+
+    if (arg != nullptr && ext_006E6DE0(arg, 1)) {
+        void* entry = ext_006DC480(self);
+        if (entry != nullptr && ext_006C9360(entry) != nullptr) {
+            void* path1 = ext_006E7460(local_str);
+            void* entry1 = ext_006DC480(self);
+            void* node1 = ext_006C9360(entry1);
+            void* found1 = ext_006DE7C0(node1, path1);
+            if (found1 != nullptr) {
+                ext_006DD300(found1, arg);
+            }
+
+            void* path2 = ext_006E7460(local_str);
+            void* entry2 = ext_006DC460(self);
+            void* node2 = ext_006C9360(entry2);
+            void* found2 = ext_006DE7C0(node2, path2);
+            if (found2 != nullptr) {
+                ext_006DD300(found2, arg);
+            }
+        }
+    }
+
+    ext_006B9D70(local_str);
+}
+} // namespace lift_006DC8E0
+
+// [0x006DD300]
+namespace lift_006DD300 {
+// @name syncNodeValueFromTarget
+// @summary Synchronizes scalar or 3D vector property values from a target node into child property nodes.
+
+extern uint32_t __fastcall ext_006E7000(void* self);
+extern void __thiscall ext_006E6C30(void* self, double* outX, double* outY, double* outZ);
+extern void* __cdecl ext_006DDC90(void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* __cdecl ext_006CA0E0();
+extern uint32_t __thiscall ext_006DEED0(void* self, void* newValue, uint8_t releaseOld);
+extern void* __fastcall ext_006DEEC0(void* self);
+extern uint32_t __thiscall ext_006D0370(void* self, uint8_t flag);
+extern uint32_t __fastcall ext_006CD330(void* self, void* edx, uint32_t value);
+extern void __fastcall ext_006D03D0(void* self);
+extern void __thiscall ext_006E6AD0(void* self, double* out);
+
+extern uint32_t mem_00AA8CA8;
+extern uint32_t mem_00AA8CA4;
+extern uint32_t mem_00AA8CA0;
+
+static void updatePropertyChannel(void* propObj, double val) {
+    ext_006D0370(propObj, 0);
+    float fval = static_cast<float>(val);
+    ext_006CD330(propObj, nullptr, std::bit_cast<uint32_t>(fval));
+    ext_006D03D0(propObj);
+    ext_006D0370(propObj, 1);
+}
+
+static void* getOrCreateChannelProp(void* parent, int32_t index, void* nameConst) {
+    using GetCountFn = int32_t(__thiscall*)(void*);
+    using AddChildFn = void(__thiscall*)(void*, void*);
+    using GetChildFn = void*(__thiscall*)(void*, int32_t);
+
+    void** vtable = *reinterpret_cast<void***>(parent);
+    int32_t count = reinterpret_cast<GetCountFn>(vtable[0x14 / 4])(parent);
+    void* child = nullptr;
+    void* propObj = nullptr;
+
+    if (count < index + 1) {
+        child = ext_006DDC90(nameConst, 0, 0, 0);
+        propObj = ext_006CA0E0();
+        ext_006DEED0(child, propObj, 0);
+        vtable = *reinterpret_cast<void***>(parent);
+        reinterpret_cast<AddChildFn>(vtable[0x08 / 4])(parent, child);
+    } else {
+        child = reinterpret_cast<GetChildFn>(vtable[0x18 / 4])(parent, index);
+        propObj = ext_006DEEC0(child);
+        if (!propObj) {
+            propObj = ext_006CA0E0();
+            ext_006DEED0(child, propObj, 0);
+        }
+    }
+    return propObj;
+}
+
+extern void __cdecl fn_006DD300(void* target) {
+    uint32_t t1 = ext_006E7000(target);
+    bool is5 = (t1 == 5);
+    uint32_t t2 = ext_006E7000(target);
+    bool is3 = (t2 == 3);
+
+    if (is5 || is3) {
+        double vals[3] = {0.0, 0.0, 0.0};
+        ext_006E6C30(target, &vals[0], &vals[1], &vals[2]);
+
+        void* nameConsts[3] = {&mem_00AA8CA8, &mem_00AA8CA4, &mem_00AA8CA0};
+        for (int32_t i = 0; i < 3; ++i) {
+            void* propObj = getOrCreateChannelProp(target, i, nameConsts[i]);
+            updatePropertyChannel(propObj, vals[i]);
+        }
+    } else {
+        double val = 0.0;
+        ext_006E6AD0(target, &val);
+        void* propObj = ext_006DEEC0(target);
+        if (!propObj) {
+            propObj = ext_006CA0E0();
+            ext_006DEED0(target, propObj, 0);
+        }
+        updatePropertyChannel(propObj, val);
+    }
+}
+} // namespace lift_006DD300
