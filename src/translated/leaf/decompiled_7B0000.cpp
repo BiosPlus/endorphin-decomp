@@ -13962,3 +13962,28 @@ uint32_t fn_007B2A10(void* self, uint32_t nodeType) {
     return count;
 }
 } // namespace lift_007B2A10
+
+// [0x007BD7A0]
+namespace lift_007BD7A0 {
+// @name sub_007BD7A0
+// @summary Copies two 32-bit fields into a sub-object, invokes ext_007C19A0 on an interior pointer, and returns 1 if it returned 0.
+// @field Arg0 +0x1CC uint8_t* field_0x1CC
+// @field Arg0 +0x1D8 uint32_t field_0x1D8
+// @field Arg0 +0x1DC uint32_t field_0x1DC
+// @field SubObj +0x3C uint32_t field_0x3C
+// @field SubObj +0x40 uint32_t field_0x40
+
+
+extern int32_t __cdecl ext_007C19A0(void* arg0);
+
+extern int32_t __cdecl sub_007BD7A0(void* arg0) {
+    uint8_t* base = static_cast<uint8_t*>(arg0);
+    uint8_t* sub = lift_field<uint8_t*>(base, 0x1CC);
+
+    lift_field<uint32_t>(sub, 0x3C) = lift_field<uint32_t>(base, 0x1D8);
+    lift_field<uint32_t>(sub, 0x40) = lift_field<uint32_t>(base, 0x1DC);
+
+    int32_t res = ext_007C19A0(sub + 0x30);
+    return (res == 0) ? 1 : 0;
+}
+} // namespace lift_007BD7A0

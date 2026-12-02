@@ -8,7 +8,7 @@
 // Recovered field layout for SubObj:
 namespace lifted_layout {
 struct SubObj_Fields {
-    // +0x20  uint32_t                 field_0x20  (evidence: 0x007CCA00)
-    // +0x7CC uint8_t                  field_0x7CC  (evidence: 0x00704DA0)
+    // +0x3C  uint32_t                 field_0x3C  (evidence: 0x007BD7A0)
+    // +0x40  uint32_t                 field_0x40  (evidence: 0x007BD7A0)
 };
 } // namespace lifted_layout
