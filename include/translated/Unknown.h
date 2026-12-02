@@ -2821,6 +2821,7 @@ struct Unknown_Fields {
     // +0x5C  uint8_t                  unitConverter  (evidence: 0x005757F0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  char[?]                  unitScaleContext  (evidence: 0x005788D0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint8_t[0x14]            unitScaleContext  (evidence: 0x00555D70) // CONFLICT: multiple definitions at +0x5C
+    // +0x5C  uint8_t[1]               unitScaleContext  (evidence: 0x00561CE0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint32_t                 vec5_cap  (evidence: 0x0065F100) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  uint32_t*                vec_end  (evidence: 0x0042ECC0) // CONFLICT: multiple definitions at +0x5C
     // +0x5C  float field_0x5c (item; z of scale vector)  (evidence: 0x0056BA90) // CONFLICT: multiple definitions at +0x5C
@@ -6435,6 +6436,7 @@ struct Unknown_Fields {
     // +0x474 uint32_t                 field_0x474  (evidence: 0x004030F0, 0x00403180, 0x0055F6B0, 0x0055F750, 0x005700F0, 0x00570230) // CONFLICT: multiple definitions at +0x474
     // +0x474 void*                    field_0x474  (evidence: 0x005609D0) // CONFLICT: multiple definitions at +0x474
     // +0x474 uint8_t                  str_0x474  (evidence: 0x005A9970) // CONFLICT: multiple definitions at +0x474
+    // +0x474 uint32_t*                timestampPair  (evidence: 0x00561CE0) // CONFLICT: multiple definitions at +0x474
     // +0x478 int32_t                  field_0x478  (evidence: 0x0055FAF0, 0x00560B10) // CONFLICT: multiple definitions at +0x478
     // +0x478 std::string              field_0x478  (evidence: 0x00564F10, 0x00566BF0) // CONFLICT: multiple definitions at +0x478
     // +0x478 uint32_t                 field_0x478  (evidence: 0x00463970, 0x0055E750, 0x005609D0, 0x005700F0, 0x00570230) // CONFLICT: multiple definitions at +0x478

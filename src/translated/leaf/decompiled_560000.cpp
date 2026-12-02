@@ -10537,3 +10537,83 @@ extern void __fastcall fn_005614E0(void* self, int edx_unused, float* out_pos, v
     }
 }
 } // namespace lift_005614E0
+
+// [0x00561CE0]
+namespace lift_00561CE0 {
+// @name Unknown::accumulateTransformChain_00561CE0
+// @class Unknown
+// @summary Recursively accumulates an object's sampled transform (rotation and scaled position) into a 4x4 matrix until reaching a stop object name.
+// @field Unknown +0x5C uint8_t[1] unitScaleContext
+// @field Unknown +0x474 uint32_t* timestampPair
+
+extern uintptr_t mem_00924FF0;
+extern uintptr_t mem_00924FF4;
+
+void* __thiscall ext_006C2720(void* arg);
+void* __thiscall ext_0055DC60(void* self, void* out, void* obj);
+void* __thiscall ext_006DC480(void* self);
+void __thiscall ext_005614E0(void* self, float* rotOut, void* obj, void* entry, uint32_t tsLo, uint32_t tsHi);
+void __thiscall ext_0055E1A0(void* self, void* entry, int val1, int val2);
+void* __thiscall ext_006C9370(void* entry, uint32_t tsLo, uint32_t tsHi, int flag);
+void* __thiscall ext_006C9390(void* entry, uint32_t tsLo, uint32_t tsHi, int flag);
+void* __thiscall ext_006C93B0(void* entry, uint32_t tsLo, uint32_t tsHi, int flag);
+float __thiscall ext_006CD350(void* channel);
+float* __thiscall ext_00554EB0(void* unitCtx, float* out, float x, float y, float z);
+void __thiscall ext_0067E410(void* self, int32_t orderBits, const float* angles);
+void __thiscall ext_0067E820(float* self, const float* rhs);
+
+bool __thiscall fn_00561CE0(void* self, void* objArg, float* outMatrix, const char* stopName) {
+    void* obj = ext_006C2720(objArg);
+    if (!obj) {
+        return true;
+    }
+
+    uint8_t name[28] = {};
+    ext_0055DC60(self, name, obj);
+
+    auto cstr_fn = reinterpret_cast<const char* (__thiscall*)(void*)>(mem_00924FF0);
+    auto dtor_fn = reinterpret_cast<void (__thiscall*)(void*)>(mem_00924FF4);
+
+    if (stopName && std::strcmp(cstr_fn(name), stopName) == 0) {
+        dtor_fn(name);
+        return true;
+    }
+
+    void* entry = ext_006DC480(obj);
+    float rot[3] = {0.0f, 0.0f, 0.0f};
+    uint32_t* ts = lift_field<uint32_t*>(self, 0x474);
+    ext_005614E0(self, rot, obj, entry, ts[0], ts[1]);
+
+    ext_0055E1A0(self, entry, 8, 8);
+
+    ts = lift_field<uint32_t*>(self, 0x474);
+    float posX = ext_006CD350(ext_006C9370(entry, ts[0], ts[1], 0));
+    ts = lift_field<uint32_t*>(self, 0x474);
+    float posY = ext_006CD350(ext_006C9390(entry, ts[0], ts[1], 0));
+    ts = lift_field<uint32_t*>(self, 0x474);
+    float posZ = ext_006CD350(ext_006C93B0(entry, ts[0], ts[1], 0));
+
+    float scaledPos[3];
+    float* scaled = ext_00554EB0(static_cast<uint8_t*>(self) + 0x5C, scaledPos, posX, posY, posZ);
+    posX = scaled[0];
+    posY = scaled[1];
+    posZ = scaled[2];
+
+    float mat[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+    ext_0067E410(mat, 0, rot);
+    mat[12] = posX;
+    mat[13] = posY;
+    mat[14] = posZ;
+    mat[15] = 1.0f;
+
+    ext_0067E820(outMatrix, mat);
+    fn_00561CE0(self, obj, outMatrix, nullptr);
+    dtor_fn(name);
+    return true;
+}
+} // namespace lift_00561CE0
