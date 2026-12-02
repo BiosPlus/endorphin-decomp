@@ -11158,3 +11158,50 @@ extern void __cdecl fn_006DD300(void* target) {
     }
 }
 } // namespace lift_006DD300
+
+// [0x006D02D0]
+namespace lift_006D02D0 {
+extern void* __thiscall ext_006CA6B0(void* self, void* dst, int32_t index);
+extern uint32_t __thiscall ext_006C9C30(void* self);
+extern uint32_t __thiscall ext_006C9CD0(void* self);
+extern float __thiscall ext_006CBDB0(void* self, int32_t index);
+extern float __thiscall ext_006CC600(void* self, int32_t index);
+extern bool __thiscall ext_006CC6B0(void* self, int32_t index);
+extern bool __thiscall ext_006CC6F0(void* self, int32_t index);
+
+extern double mem_0092A278;
+
+// @name CheckItemZeroAndFlags
+// @summary Checks whether an item at index has flags 0x08 and 0x100, zero values from ext_006CBDB0 and ext_006CC600, and false from ext_006CC6B0 and ext_006CC6F0.
+bool __thiscall fn_006D02D0(void* self, int32_t index) {
+    uint8_t buf1[40];
+    void* p1 = ext_006CA6B0(self, buf1, index);
+    if ((ext_006C9C30(p1) & 0x8u) == 0) {
+        return false;
+    }
+
+    uint8_t buf2[40];
+    void* p2 = ext_006CA6B0(self, buf2, index);
+    if ((ext_006C9CD0(p2) & 0x100u) == 0) {
+        return false;
+    }
+
+    if (static_cast<double>(ext_006CBDB0(self, index)) != mem_0092A278) {
+        return false;
+    }
+
+    if (static_cast<double>(ext_006CC600(self, index)) != mem_0092A278) {
+        return false;
+    }
+
+    if (ext_006CC6B0(self, index)) {
+        return false;
+    }
+
+    if (ext_006CC6F0(self, index)) {
+        return false;
+    }
+
+    return true;
+}
+} // namespace lift_006D02D0
