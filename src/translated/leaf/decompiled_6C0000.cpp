@@ -9211,3 +9211,191 @@ extern int __thiscall fn_006CE0C0(
     return 0;
 }
 } // namespace lift_006CE0C0
+
+// [0x006CFD30]
+namespace lift_006CFD30 {
+// @name KeyframeTrack::CopyAndScaleTimeRange
+// @class KeyframeTrack
+// @summary Copies and linearly scales keyframes from a source track over a time range, updating tangents and notifying listeners.
+// @field KeyframeTrack +0x48 int32_t field_0x48
+// @field KeyframeTrack +0x4C int32_t field_0x4C
+
+
+extern int32_t __thiscall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern int64_t* __thiscall ext_006C9F00(void* self, void* out);
+extern int64_t* __thiscall ext_006DBE10(void* self, void* tmp, void* arg);
+extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex);
+extern double __thiscall ext_006CDB40(void* self, int64_t target, int32_t* outIndex);
+extern double __thiscall ext_006CDDB0(void* self, int64_t target, int32_t* outIndex);
+extern int64_t* __thiscall ext_006DBDF0(void* self, void* tmp, void* dst);
+extern uint8_t __thiscall ext_006CEBB0(void* self, int64_t t1, int64_t t2);
+extern int32_t __thiscall ext_006CABD0(void* self, int64_t time, void* entry, int32_t* outIdx);
+extern float __thiscall ext_006C9E80(void* self);
+extern void __thiscall ext_00789BA0(void* self, float value);
+extern void __thiscall ext_006CB8E0(void* self, int32_t index, float value);
+extern uint32_t __thiscall ext_006C9CD0(void* self);
+extern void __thiscall ext_006CC310(void* self, int32_t index, float value);
+extern float __thiscall ext_006CE020(void* self, int64_t time, int32_t* outIdx);
+extern void __thiscall ext_006CE0C0(void* self, int32_t* outIdx, uint32_t type, uint32_t flags, uint32_t arg4, uint32_t arg5, int64_t arg6, uint32_t arg7);
+extern float __thiscall ext_006C9F70(void* self);
+extern uint32_t __thiscall ext_006CE080(void* self, int64_t time, double value);
+extern double __thiscall ext_006CB190(void* self, int32_t idx);
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+extern double __thiscall ext_006CBF00(void* self, int32_t idx);
+extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
+extern uint32_t __thiscall ext_006CA520(void* self);
+
+extern float mem_00993860;
+
+extern void __thiscall fn_006CFD30(
+    void* self,
+    void* srcTrack,
+    int64_t tStart,
+    int64_t tEnd,
+    float scaleStart,
+    float scaleEnd,
+    uint8_t flag24,
+    uint8_t flag28)
+{
+    constexpr int64_t kMinSentinel = static_cast<int64_t>(0x8000000000000001ULL);
+    constexpr int64_t kMaxSentinel = 0x7FFFFFFFFFFFFFFFLL;
+
+    int64_t tmp = 0;
+    if (tStart == kMinSentinel && ext_006CA6A0(srcTrack) != 0) {
+        ext_006C9F00(ext_006CA020(srcTrack, 0), &tmp);
+    }
+
+    if (tEnd == kMaxSentinel && ext_006CA6A0(srcTrack) != 0) {
+        int32_t count = ext_006CA6A0(srcTrack);
+        ext_006C9F00(ext_006CA020(srcTrack, count - 1), &tmp);
+    }
+
+    int32_t idxStart = 0;
+    int32_t srcIdxStart = 0;
+    int32_t srcIdxEnd = 0;
+    int64_t one = 1;
+    int64_t* tStartMinus1 = ext_006DBE10(&tStart, &tmp, &one);
+    ext_006CAEF0(srcTrack, *tStartMinus1, &srcIdxStart);
+    ext_006CAEF0(srcTrack, tEnd, &srcIdxEnd);
+
+    if (srcIdxEnd >= ext_006CA6A0(srcTrack)) {
+        srcIdxEnd = ext_006CA6A0(srcTrack) - 1;
+    }
+
+    if (flag24 == 0) {
+        tStart = *ext_006C9F00(ext_006CA020(srcTrack, srcIdxStart), &tmp);
+        tEnd = *ext_006C9F00(ext_006CA020(srcTrack, srcIdxEnd), &tmp);
+    }
+
+    ext_006CAEF0(self, tStart, &idxStart);
+    float derivStart = static_cast<float>(ext_006CDB40(self, tStart, nullptr));
+    float derivEnd = static_cast<float>(ext_006CDDB0(self, tEnd, nullptr));
+
+    int64_t one2 = 1;
+    int64_t* tEndPlus1 = ext_006DBDF0(&tEnd, &tmp, &one2);
+    ext_006CEBB0(self, tStart, *tEndPlus1);
+
+    if (srcIdxStart != -1) {
+        lift_field<int32_t>(self, 0x48) = -1;
+        lift_field<int32_t>(self, 0x4C) = 0x7FFFFFFF;
+
+        int32_t idx = 0;
+        ext_006CA020(srcTrack, 0);
+        double fracIdx = ext_006CAEF0(srcTrack, tStart, nullptr);
+        int32_t i = static_cast<int32_t>(std::ceil(fracIdx));
+        srcIdxStart = i;
+
+        for (;;) {
+            void* entry = ext_006CA020(srcTrack, i);
+            int64_t tmp38 = 0;
+            int64_t entryTime = *ext_006C9F00(entry, &tmp38);
+            if (entryTime > tEnd) {
+                srcIdxEnd = i;
+                break;
+            }
+            if (i >= ext_006CA6A0(srcTrack)) {
+                srcIdxEnd = i;
+                break;
+            }
+
+            entry = ext_006CA020(srcTrack, i);
+            int64_t tmp40 = 0;
+            int64_t entryTime2 = *ext_006C9F00(entry, &tmp40);
+            float t = static_cast<float>(static_cast<double>(entryTime2 - tStart) /
+                                         static_cast<double>(static_cast<int32_t>(tEnd - tStart)));
+
+            int64_t tmp48 = 0;
+            int64_t insTime = *ext_006C9F00(entry, &tmp48);
+            int32_t insertedIdx = ext_006CABD0(self, insTime, entry, &idx);
+            void* dstEntry = ext_006CA020(self, insertedIdx);
+            float val = ext_006C9E80(dstEntry);
+            float scaled = val * ((mem_00993860 - t) * scaleStart + t * scaleEnd);
+            ext_00789BA0(dstEntry, scaled);
+            ++i;
+        }
+
+        if (tStart != kMinSentinel) {
+            int64_t tmp48 = 0;
+            int64_t kTime = *ext_006C9F00(ext_006CA020(self, idxStart), &tmp48);
+            if (kTime < tStart) {
+                ext_006CB8E0(self, idxStart + 1, derivStart);
+            } else {
+                ext_006CB8E0(self, idxStart, derivStart);
+            }
+        }
+
+        if (tEnd != kMaxSentinel) {
+            uint32_t flags1 = ext_006C9CD0(ext_006CA020(self, idx));
+            uint32_t flags2 = ext_006C9CD0(ext_006CA020(self, idx));
+            if ((flags1 & 0x400) != 0 || (flags2 & 0x100) != 0) {
+                ext_006CC310(self, idx, derivEnd);
+            }
+        }
+    } else if (flag28 != 0) {
+        int32_t idx24 = 0;
+        int64_t tmp48 = 0;
+        if (tStart != kMinSentinel) {
+            int64_t oneA = 1;
+            int64_t* tStartMinus1A = ext_006DBE10(&tStart, &tmp48, &oneA);
+            ext_006CE020(self, *tStartMinus1A, &idx24);
+            ext_006CE0C0(self, &idx24, 8, 0x400, 0, 1, kMaxSentinel, 0);
+            idxStart = idx24;
+        }
+
+        if (tEnd != kMaxSentinel) {
+            int64_t oneB = 1;
+            int64_t* tEndPlus1B = ext_006DBDF0(&tEnd, &tmp48, &oneB);
+            ext_006CE020(self, *tEndPlus1B, &idx24);
+            ext_006CE0C0(self, &idx24, 8, 0x400, 0, 1, kMaxSentinel, 0);
+        }
+
+        double v = static_cast<double>(ext_006C9F70(srcTrack));
+        ext_006CE080(self, tStart, v);
+        ext_006CE0C0(self, &idxStart, 8, 0x400, 0, 1, kMaxSentinel, 0);
+
+        idx24 = idxStart;
+        ext_006CE080(self, tEnd, v);
+        ext_006CE0C0(self, &idx24, 8, 0x400, 0, 1, kMaxSentinel, 0);
+
+        if (tStart != kMinSentinel) {
+            float tang = static_cast<float>(ext_006CB190(srcTrack, srcIdxStart));
+            if (idxStart - 1 >= 0) {
+                ext_006C9DF0(ext_006CA020(self, idxStart - 1), 1, tang);
+            }
+            ext_006C9DF0(ext_006CA020(self, idxStart), 0, tang);
+        }
+
+        if (tEnd != kMaxSentinel) {
+            float tang = static_cast<float>(ext_006CBF00(srcTrack, srcIdxEnd));
+            ext_006C9DF0(ext_006CA020(self, idx24), 0, tang);
+            if (idx24 - 1 >= 0) {
+                ext_006C9DF0(ext_006CA020(self, idx24 - 1), 1, tang);
+            }
+        }
+    }
+
+    ext_006D03E0(self, 0x10, -1);
+    ext_006CA520(self);
+}
+} // namespace lift_006CFD30
