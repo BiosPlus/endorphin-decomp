@@ -8475,3 +8475,94 @@ void __thiscall fn_00596FC0(void* self) {
     }
 }
 } // namespace lift_00596FC0
+
+// [0x00597470]
+namespace lift_00597470 {
+// @name Unknown::dispatchPendingKeysAndUpdateRanges_00597470
+// @class Unknown
+// @summary Dispatches keys from each pending element (+4 vtable 0x24) to +0x26C via sub_0047A7F0, runs sub_0051E3D0 over the 0x168-stride object range at +0x2AC..+0x2B0, and calls vtable slot 0x150(-1) on each element of the vector at +0x26C+0x30.
+// @field Unknown +0x23c uint32_t pending_begin
+// @field Unknown +0x240 uint32_t pending_end
+// @field Unknown +0x26c PointerVector* pointer_vector
+// @field PointerVector +0x34 uint32_t begin
+// @field PointerVector +0x38 uint32_t end
+// @field Unknown +0x2ac uint32_t object_range_begin
+// @field Unknown +0x2b0 uint32_t object_range_end
+
+extern void __thiscall ext_0047A7F0(void* self, void* unused, const void* key);
+extern void* __thiscall ext_0051E3D0(void* self);
+
+extern void (*mem_00925134)(void);
+
+void __thiscall fn_00597470(void* self) {
+    // Pending pointer vector at +0x238: begin +0x23c, end +0x240.
+    uint32_t cur = lift_field<uint32_t>(self, 0x23c);
+    if (cur > lift_field<uint32_t>(self, 0x240)) {
+        mem_00925134();
+    }
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(self, 0x240);
+        if (lift_field<uint32_t>(self, 0x23c) > end) {
+            mem_00925134();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= lift_field<uint32_t>(self, 0x240)) {
+            mem_00925134();
+        }
+        uint8_t* elem = *reinterpret_cast<uint8_t**>(static_cast<uintptr_t>(cur));
+        void* pv = lift_field<void*>(self, 0x26c);
+        void* sub = elem + 4;
+        using GetKeyFn = const void*(__thiscall*)(void*);
+        auto get_key = (*reinterpret_cast<GetKeyFn**>(sub))[0x24 / sizeof(void*)];
+        const void* key = get_key(sub);
+        ext_0047A7F0(pv, nullptr, key);
+        if (cur >= lift_field<uint32_t>(self, 0x240)) {
+            mem_00925134();
+        }
+        cur += 4;
+    }
+
+    // Object range at +0x2AC..+0x2B0, stride 0x168.
+    uint32_t range_end = lift_field<uint32_t>(self, 0x2b0);
+    if (lift_field<uint32_t>(self, 0x2ac) > range_end) {
+        mem_00925134();
+    }
+    uint32_t obj = lift_field<uint32_t>(self, 0x2ac);
+    if (obj > lift_field<uint32_t>(self, 0x2b0)) {
+        mem_00925134();
+    }
+    while (obj != range_end) {
+        ext_0051E3D0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
+        obj += 0x168;
+    }
+
+    // Vector at +0x26C + 0x30: begin +0x34, end +0x38.
+    void* pv = lift_field<void*>(self, 0x26c);
+    uint32_t vec_cur = lift_field<uint32_t>(pv, 0x34);
+    if (vec_cur > lift_field<uint32_t>(pv, 0x38)) {
+        mem_00925134();
+    }
+    for (;;) {
+        uint32_t vec_end = lift_field<uint32_t>(pv, 0x38);
+        if (lift_field<uint32_t>(pv, 0x34) > vec_end) {
+            mem_00925134();
+        }
+        if (vec_cur == vec_end) {
+            break;
+        }
+        if (vec_cur >= lift_field<uint32_t>(pv, 0x38)) {
+            mem_00925134();
+        }
+        void* item = *reinterpret_cast<void**>(static_cast<uintptr_t>(vec_cur));
+        using Slot150Fn = void(__thiscall*)(void*, int32_t);
+        auto slot150 = (*reinterpret_cast<Slot150Fn**>(item))[0x150 / sizeof(void*)];
+        slot150(item, -1);
+        if (vec_cur >= lift_field<uint32_t>(pv, 0x38)) {
+            mem_00925134();
+        }
+        vec_cur += 4;
+    }
+}
+} // namespace lift_00597470
