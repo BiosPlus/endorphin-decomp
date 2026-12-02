@@ -10049,3 +10049,62 @@ void* __thiscall fn_004754D0(void* self) {
     return esi;
 }
 } // namespace lift_004754D0
+
+// [0x00472E30] sub_00472E30 (122 bytes)
+namespace lift_00472E30 {
+// Known callee 0x00597250: Unknown::notifyPendingAndDispatchRanges_00597250 (Bumps field_0xf0, calls sub_0059F400 on each pointer in the pending vector at +0x238, dispatches sub_006750B0 on +0x274, runs ext_0051EAC0 over the 0x168-stride object range at +0x2AC..+0x2B0, then calls vtable slots 0x154 and 0x150 on each element of the vector at +0x26C with the result of ext_00596330, and tail-calls ext_00642680 on +0xF8.)
+extern void ext_00597250(void* self);
+// Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
+extern void ext_00472350(void* self);
+// Known callee 0x005304A0: Unknown::SetByteAt1D8 (Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.)
+extern void ext_005304A0(void* self);
+
+// @name Object::tickAndReleaseAtCount_00472E30
+// @class Object
+// @summary Runs the embedded notify/tick calls, bumps a counter at +0x108, and once the counter reaches the threshold at +0x174 releases the timer and forwards a derived byte to a sub-object; returns true (skip) when the threshold is unset or not yet reached.
+// @field Object +0x30 void* field_0x30
+// @field Object +0x60 void* field_0x60
+// @field Object +0xcc void* field_0xcc
+// @field Object +0x108 int32_t field_0x108
+// @field Object +0x174 int32_t field_0x174
+// @field Object +0x220 void* field_0x220
+bool fn_00472E30(void* self) {
+    // Sub-object pointer at +0xcc is passed as `this` to the notify/dispatch routine.
+    ext_00597250(lift_field<void*>(self, 0xcc));
+
+    // Embedded object at +0x220: call vtable slot 0 with this = &obj220.
+    void* obj220 = static_cast<uint8_t*>(self) + 0x220;
+    void* vt220 = lift_field<void*>(obj220, 0);
+    reinterpret_cast<void (*)(void*)>(lift_field<void*>(vt220, 0))(obj220);
+
+    // Embedded object at +0x60: call vtable slot at byte offset 0x8 with this = &obj60.
+    void* obj60 = static_cast<uint8_t*>(self) + 0x60;
+    void* vt60 = lift_field<void*>(obj60, 0);
+    reinterpret_cast<void (*)(void*)>(lift_field<void*>(vt60, 0x8))(obj60);
+
+    // Counter at +0x108 is incremented, then compared (signed) against the threshold at +0x174.
+    int32_t& counter = lift_field<int32_t>(self, 0x108);
+    counter += 1;
+    const int32_t threshold = lift_field<int32_t>(self, 0x174);
+    if (threshold == 0 || counter < threshold) {
+        return true;
+    }
+
+    ext_00472350(self);
+
+    // Pointer at +0x30: vtable slot at byte offset 0xb4 is queried first (no args).
+    void* obj30 = lift_field<void*>(self, 0x30);
+    void* vt30 = lift_field<void*>(obj30, 0);
+    void* query_fn = lift_field<void*>(vt30, 0xb4);
+    const uint32_t query = reinterpret_cast<uint32_t (*)(void*)>(query_fn)(obj30);
+    if (query == 0) {
+        return false;
+    }
+
+    // Same slot called again with one stack argument of 0; its result becomes `this`
+    // for the byte store.
+    void* result = reinterpret_cast<void* (*)(void*, uint32_t)>(query_fn)(obj30, 0u);
+    ext_005304A0(result);
+    return false;
+}
+} // namespace lift_00472E30
