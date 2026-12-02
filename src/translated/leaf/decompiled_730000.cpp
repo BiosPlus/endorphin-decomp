@@ -4945,3 +4945,213 @@ bool __thiscall fn_00737120(void* self, void* arg0) {
     return true;
 }
 } // namespace lift_00737120
+
+// [0x0073F7E0]
+namespace lift_0073F7E0 {
+// @name Unknown::readNodeData_0073F7E0
+// @class Unknown
+// @summary Parses node properties, transforms, and optional sub-transforms from a reader into a target object.
+// @field Unknown +0xAC void* reader
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint8_t field_0x0C
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0xAC uint8_t field_0xAC
+// @field Unknown +0xF8 uint8_t field_0xF8
+// @field Unknown +0x148 double[3] pos1
+// @field Unknown +0x168 double[3] rot1
+// @field Unknown +0x188 double[3] scale1
+// @field Unknown +0x1A8 double[3] pos2
+// @field Unknown +0x1C8 double[3] rot2
+// @field Unknown +0x1E8 double[3] scale2
+// @field Unknown +0x208 double[3] pos3
+// @field Unknown +0x228 double[3] rot3
+// @field Unknown +0x248 double[3] scale3
+// @field Unknown +0x2D0 uint8_t field_0x2D0
+// @field Unknown +0x2E0 uint32_t* field_0x2E0
+// @field Unknown +0x2E8 uint8_t field_0x2E8
+// @field Unknown +0x2F8 double* field_0x2F8
+
+
+extern int (__cdecl *mem_009251D0)(const char*, const char*);
+
+extern void __thiscall ext_006D2370(void* self);
+extern const char* __thiscall ext_00726A40(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern bool __thiscall ext_00726860(void* self);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern void __thiscall ext_00726840(void* self);
+extern uint32_t __thiscall ext_00726900(void* self);
+extern void __thiscall ext_006D2300(void* self, uint32_t n);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern double __thiscall ext_00726BE0(void* self);
+extern void* __thiscall ext_00714570(void* self);
+extern void __thiscall ext_00726DB0(void* self, uint32_t key, void* dst, const void* src, uint32_t count);
+extern void __thiscall ext_0070EED0(void* self, void* src);
+extern void __thiscall ext_0070EFA0(void* self, void* src);
+extern void __cdecl ext_006D80A0(void* self);
+extern void __thiscall ext_00787430(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern uint32_t __thiscall ext_0070ECB0(void* self, uint32_t arg);
+extern uint32_t __thiscall ext_0070EC90(void* self, uint32_t arg);
+extern uint32_t __thiscall ext_0070ECD0(void* self, uint32_t arg);
+extern void __cdecl ext_006C4440(void* out, const void* angles);
+extern void* __cdecl ext_006C81A0(void* dst, const void* src, const void* scale);
+extern void __cdecl ext_006C3FB0(double* out, const double* a, const double* b);
+extern void __thiscall ext_0070F070(void* self, void* src);
+extern void __cdecl ext_006C4340(void* out, double angleX, double angleY, double angleZ);
+extern void __thiscall ext_007268D0(void* self);
+extern void __thiscall ext_0070F140(void* self, void* src);
+
+static void buildAffineMatrixVec(double* mat, const double* pos, const double* rot, const double* scale) {
+    mat[3] = 0.0;
+    mat[7] = 0.0;
+    mat[11] = 0.0;
+    mat[15] = 1.0;
+    ext_006C4440(mat, rot);
+    ext_006C81A0(mat, mat, scale);
+    mat[12] = pos[0];
+    mat[13] = pos[1];
+    mat[14] = pos[2];
+}
+
+static void buildAffineMatrixAngles(double* mat, const double* pos, const double* rot, const double* scale) {
+    mat[3] = 0.0;
+    mat[7] = 0.0;
+    mat[11] = 0.0;
+    mat[15] = 1.0;
+    ext_006C4340(mat, rot[0], rot[1], rot[2]);
+    ext_006C81A0(mat, mat, scale);
+    mat[12] = pos[0];
+    mat[13] = pos[1];
+    mat[14] = pos[2];
+}
+
+extern bool __thiscall fn_0073F7E0(void* self, void* dst) {
+    uint8_t v_358[32];
+    ext_006D2370(v_358);
+
+    lift_field<uint32_t>(dst, 0x08) = 0;
+    void* reader = lift_field<uint8_t*>(self, 0xAC) + 4;
+
+    uint8_t* dstBytes = static_cast<uint8_t*>(dst);
+    ext_006B9EC0(dstBytes + 0x0C, ext_00726A40(reader));
+    if (!ext_00726860(reader)) {
+        ext_006D80A0(v_358);
+        return true;
+    }
+
+    lift_field<uint32_t>(dst, 0x58) = 0;
+    if (ext_00726770(reader, 0x00AAE528)) {
+        const char* s = ext_00726A40(reader);
+        if (mem_009251D0(s, reinterpret_cast<const char*>(0x00AABB6C)) == 0) {
+            lift_field<uint32_t>(dst, 0x58) = 1;
+        } else if (mem_009251D0(s, reinterpret_cast<const char*>(0x00AAE520)) == 0) {
+            lift_field<uint32_t>(dst, 0x58) = 2;
+        }
+        ext_00726840(reader);
+    }
+
+    if (ext_00726770(reader, 0x00AAD39C)) {
+        ext_006B9EC0(dstBytes + 0xAC, ext_00726A40(reader));
+        ext_006B9EC0(dstBytes + 0xF8, ext_00726A40(reader));
+        ext_00726840(reader);
+    }
+
+    uint32_t count = 0;
+    if (ext_00726770(reader, 0x00AAE518)) {
+        count = ext_00726900(reader);
+        ext_006D2300(dstBytes + 0x2D0, count);
+        ext_006D2300(dstBytes + 0x2E8, count);
+        uint32_t* arr = lift_field<uint32_t*>(dst, 0x2E0);
+        for (int32_t i = 0; i < static_cast<int32_t>(count); ++i) {
+            arr[i] = static_cast<uint32_t>(ext_00726AE0(reader));
+        }
+        ext_00726840(reader);
+    }
+
+    if (ext_00726770(reader, 0x00AAE510)) {
+        double* arr = lift_field<double*>(dst, 0x2F8);
+        for (int32_t i = 0; i < static_cast<int32_t>(count); ++i) {
+            arr[i] = ext_00726BE0(reader);
+        }
+        ext_00726840(reader);
+    }
+
+    double mat1[16];
+    ext_00714570(mat1);
+    ext_00726DB0(reader, 0x00AA8CB8, mat1, nullptr, 16);
+    ext_0070EED0(dst, mat1);
+
+    if (ext_00726770(reader, 0x00AAE500)) {
+        double mat2[16];
+        ext_00714570(mat2);
+        for (int i = 0; i < 16; ++i) {
+            mat2[i] = ext_00726BE0(reader);
+        }
+        ext_0070EFA0(dst, mat2);
+        ext_00726840(reader);
+        ext_006D80A0(mat2);
+    } else {
+        uint32_t tmp8[8];
+        ext_006D2370(tmp8);
+        ext_00787430(tmp8, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000);
+        ext_0070ECB0(dst, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp8)));
+        ext_00787430(tmp8, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000);
+        ext_0070EC90(dst, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp8)));
+        ext_00787430(tmp8, 0, 0x3FF00000, 0, 0x3FF00000, 0, 0x3FF00000, 0, 0x3FF00000);
+        ext_0070ECD0(dst, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp8)));
+        ext_006D80A0(tmp8);
+    }
+
+    double matA[16];
+    double matB[16];
+    buildAffineMatrixVec(matA, &lift_field<double>(dst, 0x148), &lift_field<double>(dst, 0x168), &lift_field<double>(dst, 0x188));
+    buildAffineMatrixVec(matB, &lift_field<double>(dst, 0x1A8), &lift_field<double>(dst, 0x1C8), &lift_field<double>(dst, 0x1E8));
+    ext_006C3FB0(matA, matB, matA);
+    ext_0070EED0(dst, matA);
+
+    ext_006B9EC0(dstBytes + 0x60, reinterpret_cast<const char*>(0x00B5D2C0));
+    if (ext_00726770(reader, 0x00AAE4F0)) {
+        ext_006B9EC0(dstBytes + 0x60, ext_00726A40(reader));
+        if (ext_00726860(reader)) {
+            if (ext_00726770(reader, 0x00AA8CB8)) {
+                double mat3[16];
+                ext_00714570(mat3);
+                for (int i = 0; i < 16; ++i) {
+                    mat3[i] = ext_00726BE0(reader);
+                }
+                ext_0070F070(dst, mat3);
+
+                double mat4[16];
+                double mat5[16];
+                buildAffineMatrixAngles(mat4, &lift_field<double>(dst, 0x208), &lift_field<double>(dst, 0x228), &lift_field<double>(dst, 0x248));
+                buildAffineMatrixAngles(mat5, &lift_field<double>(dst, 0x1A8), &lift_field<double>(dst, 0x1C8), &lift_field<double>(dst, 0x1E8));
+                ext_006C3FB0(mat4, mat5, mat4);
+                ext_0070F070(dst, mat4);
+
+                ext_00726840(reader);
+                ext_006D80A0(mat3);
+            }
+            ext_007268D0(reader);
+        }
+    }
+
+    if (ext_00726770(reader, 0x00AAE4E0)) {
+        double mat6[16];
+        ext_00714570(mat6);
+        for (int i = 0; i < 16; ++i) {
+            mat6[i] = ext_00726BE0(reader);
+        }
+        ext_0070F140(dst, mat6);
+        ext_00726840(reader);
+        ext_006D80A0(mat6);
+    }
+
+    lift_field<uint32_t>(dst, 0x5C) = 0;
+    ext_007268D0(reader);
+    ext_006D80A0(mat1);
+    ext_006D80A0(v_358);
+    return true;
+}
+} // namespace lift_0073F7E0
