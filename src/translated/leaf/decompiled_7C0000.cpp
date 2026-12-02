@@ -10896,3 +10896,209 @@ uint32_t __cdecl fn_007C2450(void* s, int32_t flush) {
     return (flush == 4) ? 3 : 1;
 }
 } // namespace lift_007C2450
+
+// [0x007C2A00]
+namespace lift_007C2A00 {
+extern void __cdecl ext_007C22B0(void* self);
+extern uint32_t __cdecl ext_007C27C0(void* s, uint32_t cur_match);
+extern uint32_t __cdecl ext_007C2930(void* self, uint32_t arg1);
+extern void __cdecl ext_007C3F60(void* s, uint8_t* buf, uint32_t stored_len, uint32_t eof);
+extern void __cdecl ext_007C1F90(void* self);
+
+extern const uint8_t mem_0099CF58[];
+extern const uint8_t mem_0099CD58[];
+extern const uint8_t mem_0099CE58[];
+
+// @name DeflateState::deflate_slow
+// @class DeflateState
+// @summary Compresses input using the slow (lazy-match) zlib deflate strategy, emitting literals and matches until input is exhausted or flushed.
+// @field DeflateState +0x00 void* strm
+// @field DeflateState +0x24 uint32_t w_size
+// @field DeflateState +0x2C uint32_t w_mask
+// @field DeflateState +0x30 uint8_t* window
+// @field DeflateState +0x38 uint16_t* prev
+// @field DeflateState +0x3C uint16_t* head
+// @field DeflateState +0x40 uint32_t ins_h
+// @field DeflateState +0x4C uint32_t hash_mask
+// @field DeflateState +0x50 uint32_t hash_shift
+// @field DeflateState +0x54 int32_t block_start
+// @field DeflateState +0x58 uint32_t match_length
+// @field DeflateState +0x5C uint32_t prev_match
+// @field DeflateState +0x60 uint32_t match_available
+// @field DeflateState +0x64 uint32_t strstart
+// @field DeflateState +0x68 uint32_t match_start
+// @field DeflateState +0x6C uint32_t lookahead
+// @field DeflateState +0x70 uint32_t prev_length
+// @field DeflateState +0x78 uint32_t max_lazy_match
+// @field DeflateState +0x80 int32_t strategy
+// @field DeflateState +0x8C uint16_t[] dyn_ltree_freq
+// @field DeflateState +0x490 uint16_t[] dyn_ltree_len_freq
+// @field DeflateState +0x980 uint16_t[] dyn_dtree_freq
+// @field DeflateState +0x1690 uint8_t* l_buf
+// @field DeflateState +0x1694 uint32_t lit_bufsize
+// @field DeflateState +0x1698 uint32_t last_lit
+// @field DeflateState +0x169C uint16_t* d_buf
+uint32_t __cdecl fn_007C2A00(void* s, int32_t flush) {
+    uint32_t hash_head = 0;
+
+    auto update_hash = [&](uint32_t strstart) -> uint32_t {
+        uint32_t ins_h = lift_field<uint32_t>(s, 0x40);
+        uint32_t hash_shift = lift_field<uint32_t>(s, 0x50);
+        uint32_t hash_mask = lift_field<uint32_t>(s, 0x4C);
+        uint32_t w_mask = lift_field<uint32_t>(s, 0x2C);
+        uint8_t* window = lift_field<uint8_t*>(s, 0x30);
+        uint16_t* head = lift_field<uint16_t*>(s, 0x3C);
+        uint16_t* prev = lift_field<uint16_t*>(s, 0x38);
+
+        ins_h = ((ins_h << hash_shift) ^ window[strstart + 2]) & hash_mask;
+        lift_field<uint32_t>(s, 0x40) = ins_h;
+        prev[strstart & w_mask] = head[ins_h];
+        uint32_t hh = prev[strstart & w_mask];
+        head[ins_h] = static_cast<uint16_t>(strstart);
+        return hh;
+    };
+
+    auto flush_block = [&](uint32_t eof) {
+        int32_t block_start = lift_field<int32_t>(s, 0x54);
+        uint8_t* buf = (block_start >= 0) ? (lift_field<uint8_t*>(s, 0x30) + block_start) : nullptr;
+        uint32_t strstart = lift_field<uint32_t>(s, 0x64);
+        ext_007C3F60(s, buf, strstart - static_cast<uint32_t>(block_start), eof);
+        lift_field<int32_t>(s, 0x54) = static_cast<int32_t>(strstart);
+        void* strm = lift_field<void*>(s, 0x00);
+        ext_007C1F90(strm);
+    };
+
+    while (true) {
+        uint32_t lookahead = lift_field<uint32_t>(s, 0x6C);
+        if (lookahead < 0x106) {
+            ext_007C22B0(s);
+            lookahead = lift_field<uint32_t>(s, 0x6C);
+            if (lookahead < 0x106 && flush == 0) {
+                return 0;
+            }
+            if (lookahead == 0) {
+                break;
+            }
+        }
+
+        if (lookahead >= 3) {
+            hash_head = update_hash(lift_field<uint32_t>(s, 0x64));
+        }
+
+        uint32_t prev_length = lift_field<uint32_t>(s, 0x58);
+        uint32_t prev_match = lift_field<uint32_t>(s, 0x68);
+        lift_field<uint32_t>(s, 0x70) = prev_length;
+        lift_field<uint32_t>(s, 0x5C) = prev_match;
+        lift_field<uint32_t>(s, 0x58) = 2;
+
+        if (hash_head != 0 && prev_length < lift_field<uint32_t>(s, 0x78)) {
+            uint32_t strstart = lift_field<uint32_t>(s, 0x64);
+            uint32_t max_dist = lift_field<uint32_t>(s, 0x24) - 0x106;
+            if (strstart - hash_head <= max_dist) {
+                int32_t strategy = lift_field<int32_t>(s, 0x80);
+                if (strategy < 2) {
+                    lift_field<uint32_t>(s, 0x58) = ext_007C27C0(s, hash_head);
+                } else if (strategy == 3 && (strstart - hash_head) == 1) {
+                    lift_field<uint32_t>(s, 0x58) = ext_007C2930(s, hash_head);
+                }
+
+                uint32_t match_length = lift_field<uint32_t>(s, 0x58);
+                if (match_length <= 5) {
+                    if (strategy == 1 || (match_length == 3 && (lift_field<uint32_t>(s, 0x64) - lift_field<uint32_t>(s, 0x68)) > 0x1000)) {
+                        lift_field<uint32_t>(s, 0x58) = 2;
+                    }
+                }
+            }
+        }
+
+        prev_length = lift_field<uint32_t>(s, 0x70);
+        if (prev_length >= 3 && lift_field<uint32_t>(s, 0x58) <= prev_length) {
+            uint32_t strstart = lift_field<uint32_t>(s, 0x64);
+            uint32_t max_insert = strstart + lift_field<uint32_t>(s, 0x6C) - 3;
+            uint16_t dist = static_cast<uint16_t>(strstart - 1 - lift_field<uint32_t>(s, 0x5C));
+            uint8_t lc = static_cast<uint8_t>(prev_length - 3);
+
+            uint32_t last_lit = lift_field<uint32_t>(s, 0x1698);
+            lift_field<uint16_t*>(s, 0x169C)[last_lit] = dist;
+            lift_field<uint8_t*>(s, 0x1690)[last_lit] = lc;
+            lift_field<uint32_t>(s, 0x1698) = last_lit + 1;
+
+            uint16_t d = static_cast<uint16_t>(dist - 1);
+            uint16_t* dyn_ltree_len_freq = reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(s) + 0x490);
+            dyn_ltree_len_freq[2 * mem_0099CF58[lc]]++;
+
+            uint16_t* dyn_dtree_freq = reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(s) + 0x980);
+            uint32_t d_code = (d < 0x100) ? mem_0099CD58[d] : mem_0099CE58[d >> 7];
+            dyn_dtree_freq[2 * d_code]++;
+
+            bool bflush = (lift_field<uint32_t>(s, 0x1698) == lift_field<uint32_t>(s, 0x1694) - 1);
+
+            lift_field<uint32_t>(s, 0x6C) -= (prev_length - 1);
+            lift_field<uint32_t>(s, 0x70) = prev_length - 2;
+            do {
+                uint32_t ss = lift_field<uint32_t>(s, 0x64) + 1;
+                lift_field<uint32_t>(s, 0x64) = ss;
+                if (ss <= max_insert) {
+                    hash_head = update_hash(ss);
+                }
+                lift_field<uint32_t>(s, 0x70)--;
+            } while (lift_field<uint32_t>(s, 0x70) != 0);
+
+            lift_field<uint32_t>(s, 0x60) = 0;
+            lift_field<uint32_t>(s, 0x58) = 2;
+            lift_field<uint32_t>(s, 0x64)++;
+
+            if (bflush) {
+                flush_block(0);
+                void* strm = lift_field<void*>(s, 0x00);
+                if (lift_field<uint32_t>(strm, 0x10) == 0) {
+                    return 0;
+                }
+            }
+        } else if (lift_field<uint32_t>(s, 0x60) != 0) {
+            uint8_t ch = lift_field<uint8_t*>(s, 0x30)[lift_field<uint32_t>(s, 0x64) - 1];
+            uint32_t last_lit = lift_field<uint32_t>(s, 0x1698);
+            lift_field<uint16_t*>(s, 0x169C)[last_lit] = 0;
+            lift_field<uint8_t*>(s, 0x1690)[last_lit] = ch;
+            lift_field<uint32_t>(s, 0x1698) = last_lit + 1;
+
+            uint16_t* dyn_ltree_freq = reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(s) + 0x8C);
+            dyn_ltree_freq[2 * ch]++;
+
+            if (lift_field<uint32_t>(s, 0x1698) == lift_field<uint32_t>(s, 0x1694) - 1) {
+                flush_block(0);
+            }
+
+            lift_field<uint32_t>(s, 0x64)++;
+            lift_field<uint32_t>(s, 0x6C)--;
+            void* strm = lift_field<void*>(s, 0x00);
+            if (lift_field<uint32_t>(strm, 0x10) == 0) {
+                return 0;
+            }
+        } else {
+            lift_field<uint32_t>(s, 0x60) = 1;
+            lift_field<uint32_t>(s, 0x64)++;
+            lift_field<uint32_t>(s, 0x6C)--;
+        }
+    }
+
+    if (lift_field<uint32_t>(s, 0x60) != 0) {
+        uint8_t ch = lift_field<uint8_t*>(s, 0x30)[lift_field<uint32_t>(s, 0x64) - 1];
+        uint32_t last_lit = lift_field<uint32_t>(s, 0x1698);
+        lift_field<uint16_t*>(s, 0x169C)[last_lit] = 0;
+        lift_field<uint8_t*>(s, 0x1690)[last_lit] = ch;
+        lift_field<uint32_t>(s, 0x1698) = last_lit + 1;
+
+        uint16_t* dyn_ltree_freq = reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(s) + 0x8C);
+        dyn_ltree_freq[2 * ch]++;
+        lift_field<uint32_t>(s, 0x60) = 0;
+    }
+
+    flush_block((flush == 4) ? 1 : 0);
+    void* strm = lift_field<void*>(s, 0x00);
+    if (lift_field<uint32_t>(strm, 0x10) == 0) {
+        return (flush == 4) ? 2 : 0;
+    }
+    return (flush == 4) ? 3 : 1;
+}
+} // namespace lift_007C2A00
