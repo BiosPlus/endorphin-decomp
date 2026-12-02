@@ -6279,3 +6279,36 @@ uint32_t __cdecl fn_007AF940(void* ctx) {
     return 1;
 }
 } // namespace lift_007AF940
+
+// [0x007A4B70] sub_007A4B70 (112 bytes)
+namespace lift_007A4B70 {
+// Known callee 0x007B2D80: sub_007B2D80 (Searches the key tree rooted at root for key and stores the matching node address (0 if not found) into *out; with out==NULL it first reports idx 2 via ext_007AA510 and only proceeds if mem_00B61219 is set.)
+extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+// Known callee 0x007B3CF0: read3dsChunkData (Reads and parses the payload of a 3DS chunk from the active stream into a newly allocated buffer based on its chunk tag.)
+extern void* ext_007B3CF0(void* chunk);
+extern float mem_0093F8F0;
+extern float mem_00993838;
+
+// @name getScaledTreeValue_007A4B70
+// @summary Looks up key 0x30 in the tree at root; if found, returns its int16 value scaled by 0.01, otherwise looks up key 0x31 and returns the float stored at that node (or 0.0f if neither exists).
+float fn_007A4B70(uint32_t a1, uint32_t a2) {
+    const uint32_t root = a1;
+
+    // Key 0x30: result written into a1 (the original argument slot).
+    ext_007B2D80(root, 0x30, &a1);
+    if (a1 != 0) {
+        void* chunk = ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(a1)));
+        const int16_t v = *static_cast<const int16_t*>(chunk);
+        a1 = static_cast<uint32_t>(static_cast<int32_t>(v));
+        return static_cast<float>(static_cast<int32_t>(a1)) * mem_0093F8F0;
+    }
+
+    // Key 0x31: result written into a2.
+    ext_007B2D80(root, 0x31, &a2);
+    if (a2 == 0) {
+        return mem_00993838;
+    }
+    void* chunk = ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(a2)));
+    return *static_cast<const float*>(chunk);
+}
+} // namespace lift_007A4B70
