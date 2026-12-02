@@ -5181,6 +5181,7 @@ struct Unknown_Fields {
     // +0x1D4 void**                   field_0x1d4  (evidence: 0x005ECCA0) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 void**                   itemsBegin  (evidence: 0x005EB9E0) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 void* field_0x1d4 (arg p; begin pointer of a vector of element pointers)  (evidence: 0x0056BA90) // CONFLICT: multiple definitions at +0x1D4
+    // +0x1D4 uint32_t                 rangeBegin  (evidence: 0x005601D0) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 void*                    rangeBegin  (evidence: 0x005EBB60) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 void*                    runTable  (evidence: 0x00760070) // CONFLICT: multiple definitions at +0x1D4
     // +0x1D4 uint32_t field_0x1D4 (state, zeroed)  (evidence: 0x00717CD0) // CONFLICT: multiple definitions at +0x1D4
@@ -5204,6 +5205,7 @@ struct Unknown_Fields {
     // +0x1D8 uint32_t                 globalHandle  (evidence: 0x0079B5B0) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 int32_t                  hour  (evidence: 0x00724850) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 void**                   itemsEnd  (evidence: 0x005EB9E0) // CONFLICT: multiple definitions at +0x1D8
+    // +0x1D8 uint32_t                 rangeEnd  (evidence: 0x005601D0) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 void*                    rangeEnd  (evidence: 0x005EBB60) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D8 void* field_0x1d8 (arg p; end pointer of the same vector)  (evidence: 0x0056BA90) // CONFLICT: multiple definitions at +0x1D8
     // +0x1D9 uint8_t                  field_0x1D9  (evidence: 0x0055E750, 0x005609D0, 0x005796E0, 0x0057AB30) // CONFLICT: multiple definitions at +0x1D9

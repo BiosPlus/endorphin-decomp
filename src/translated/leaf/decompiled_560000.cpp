@@ -8489,3 +8489,51 @@ bool __thiscall fn_0056FAA0(void* self, void* stream) {
     return ok;
 }
 } // namespace lift_0056FAA0
+
+// [0x005601D0] sub_005601D0 (139 bytes)
+namespace lift_005601D0 {
+// Known callee 0x0055FAF0: Unknown::exportNode_0055FAF0 (Exports a node, its child/geometry data, and transform keys to the target scene/object.)
+// Called with ecx = ctx, stack args (element, arg, 0, extra).
+extern void __thiscall ext_0055FAF0(void* self, uint32_t element, uint32_t arg, uint32_t zero, uint32_t extra);
+// IAT slot for MSVCR80!_invalid_parameter_noinfo (called on bounds-check failure paths).
+extern int mem_00925134;
+// IAT slot for MSVCP80 std::basic_string<char>::~basic_string (called with ecx = &local string).
+extern int mem_00924FF4;
+
+// Entry is a loop head mid-fragment: esi = container, ebx = cursor, ebp = export context, edi = arg.
+// @name Unknown::exportRange_005601D0
+// @class Unknown
+// @summary Iterates the uint32 element range [+0x1d4, +0x1d8) of the container from cursor, calling exportNode_0055FAF0 for each element, with bounds checks that abort via _invalid_parameter_noinfo.
+// @field Unknown +0x1d4 uint32_t rangeBegin
+// @field Unknown +0x1d8 uint32_t rangeEnd
+bool fn_005601D0(void* self, uint32_t cur, void* ctx, uint32_t arg, uint32_t extra) {
+    auto invalidParameterNoinfo = []() {
+        reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+        std::abort();
+    };
+
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(self, 0x1d8);
+        if (lift_field<uint32_t>(self, 0x1d4) > end) {
+            invalidParameterNoinfo();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= lift_field<uint32_t>(self, 0x1d8)) {
+            invalidParameterNoinfo();
+        }
+        uint32_t element = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(cur)), 0);
+        ext_0055FAF0(ctx, element, arg, 0, extra);
+        if (cur >= lift_field<uint32_t>(self, 0x1d8)) {
+            invalidParameterNoinfo();
+        }
+        cur += 4;
+    }
+
+    // Local std::string destructor (epilogue).
+    alignas(8) uint8_t localString[0x20] = {};
+    reinterpret_cast<void (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(localString);
+    return true;
+}
+} // namespace lift_005601D0
