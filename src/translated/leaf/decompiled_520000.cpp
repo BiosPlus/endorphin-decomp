@@ -7242,3 +7242,70 @@ void __thiscall fn_00520650(void* self, void* arg1, std::uint32_t arg2) {
     }
 }
 } // namespace lift_00520650
+
+// [0x00520910]
+namespace lift_00520910 {
+// @name Unknown::rebuildAndResolveEntries_00520910
+// @class Unknown
+// @summary Rebuilds and resolves 0xC0-byte entry vectors, recursively updates 0x168-byte children, and links back-pointers.
+// @field Unknown +0x120 uint8_t[16] field_0x120
+// @field Unknown +0x130 uint8_t[16] field_0x130
+// @field Unknown +0x144 uint8_t* field_0x144
+// @field Unknown +0x148 uint8_t* field_0x148
+// @field Unknown +0x150 void* field_0x150
+// @field Unknown +0x154 uint8_t* field_0x154
+
+
+void __thiscall ext_00520650(void* self, void* arg1, void* arg2);
+uint32_t* __cdecl ext_0051E6B0(uint32_t* out, void* unused1, uint8_t* first, void* unused2, uint8_t* last, void* ctx);
+void __thiscall ext_0051DDB0(void* self);
+extern void (*mem_00925134)();
+
+void __thiscall fn_00520910(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* src = lift_field<uint8_t*>(base, 0x154);
+
+    uint8_t* vec120 = base + 0x120;
+    ext_00520650(self, src + 0xC4, vec120);
+
+    uint8_t* vec130 = base + 0x130;
+    ext_00520650(self, src + 0xD0, vec130);
+
+    void* ctx = lift_field<void*>(base, 0x150);
+    if (ctx != nullptr) {
+        uint8_t* first = lift_field<uint8_t*>(vec120, 0x4);
+        uint8_t* last = lift_field<uint8_t*>(vec120, 0x8);
+        if (first > last) {
+            mem_00925134();
+        }
+        uint32_t tmp = 0;
+        ext_0051E6B0(&tmp, vec120, first, vec120, last, ctx);
+    }
+
+    {
+        uint8_t* first = lift_field<uint8_t*>(vec130, 0x4);
+        uint8_t* last = lift_field<uint8_t*>(vec130, 0x8);
+        uint32_t tmp = 0;
+        ext_0051E6B0(&tmp, vec130, first, vec130, last, self);
+    }
+
+    uint8_t* child = lift_field<uint8_t*>(base, 0x144);
+    uint8_t* child_end = lift_field<uint8_t*>(base, 0x148);
+    while (child != child_end) {
+        fn_00520910(child);
+        child += 0x168;
+    }
+
+    for (uint8_t* it = lift_field<uint8_t*>(vec130, 0x4);
+         it != lift_field<uint8_t*>(vec130, 0x8);
+         it += 0xC0) {
+        ext_0051DDB0(it);
+    }
+
+    for (uint8_t* it = lift_field<uint8_t*>(vec120, 0x4);
+         it != lift_field<uint8_t*>(vec120, 0x8);
+         it += 0xC0) {
+        ext_0051DDB0(it);
+    }
+}
+} // namespace lift_00520910
