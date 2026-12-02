@@ -8209,3 +8209,107 @@ uint8_t __thiscall fn_00756420(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_00756420
+
+// [0x00750110]
+namespace lift_00750110 {
+// @name ObjLoader::parseGroup_00750110
+// @class ObjLoader
+// @summary Parses a DXF/OBJ group block (polylines, 3DFACEs, faces, materials/objects) until an end-of-block token.
+// @field ObjLoader +0x04 void* field_0x04
+// @field ObjLoader +0x104 uint8_t field_0x104
+
+
+    void* ext_006A5C62(uint32_t size);
+    void ext_006A5C5C(void* ptr);
+    uint8_t __thiscall ext_007515F0(void* self, uint32_t* outFlag, char* buf);
+    void* __thiscall ext_006E62C0(void* self, const char* s);
+    void* __thiscall ext_006E6340(void* self);
+    void* __thiscall ext_006D3560(void* self, void* arg1);
+    void* __thiscall ext_00753720(void* self);
+    void* __thiscall ext_006C2F50(void* self, void* newChild);
+    uint8_t __thiscall ext_006C27E0(void* self, void* other);
+    void __thiscall ext_006DE460(void* self);
+    void* __thiscall ext_007527C0(void* self);
+    void* __thiscall ext_007516A0(void* self);
+    void __thiscall ext_006C2F10(void* self, int32_t value);
+    uint8_t __thiscall ext_00750EA0(void* self, void* arg0);
+
+static bool attachOrRemoveNode(void* self, void* arg0, const char* tag, void* (*parseMesh)(void*), bool setFlag1) {
+    uint8_t temp[0x98];
+    ext_006E62C0(temp, tag);
+
+    void* subObj = reinterpret_cast<uint8_t*>(self) + 0x104;
+    void** vt = *reinterpret_cast<void***>(subObj);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[2])(subObj, temp);
+
+    void* key = ext_006E6340(temp);
+    void* mgr = lift_field<void*>(self, 0x04);
+    void* node = ext_006D3560(mgr, key);
+    if (!node) {
+        ext_006DE460(temp);
+        return false;
+    }
+
+    void* mesh = parseMesh(self);
+    if (mesh) {
+        if (setFlag1) {
+            ext_006C2F10(node, 1);
+        }
+        ext_006C2F50(node, mesh);
+        ext_006C27E0(arg0, node);
+    } else {
+        void** mgrVt = *reinterpret_cast<void***>(mgr);
+        reinterpret_cast<void(__thiscall*)(void*, void*, uint32_t)>(mgrVt[0x74 / 4])(mgr, node, 1);
+    }
+
+    ext_006DE460(temp);
+    return true;
+}
+
+uint8_t __thiscall fn_00750110(void* self, void* arg0) {
+    uint32_t flag = 0;
+    char* buf = static_cast<char*>(ext_006A5C62(0x4D8));
+
+    if (!ext_007515F0(self, &flag, buf)) {
+        return 0;
+    }
+
+    for (;;) {
+        if (flag == 0) {
+            if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE85C)) == 0) {
+                if (!attachOrRemoveNode(self, arg0, reinterpret_cast<const char*>(0x00AAE85C),
+                                        [](void* s) { return ext_00753720(s); }, false)) {
+                    ext_006A5C5C(buf);
+                    return 0;
+                }
+            } else if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE854)) == 0) {
+                if (!attachOrRemoveNode(self, arg0, reinterpret_cast<const char*>(0x00AAE854),
+                                        [](void* s) { return ext_007527C0(s); }, false)) {
+                    ext_006A5C5C(buf);
+                    return 0;
+                }
+            } else if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE84C)) == 0) {
+                if (!attachOrRemoveNode(self, arg0, reinterpret_cast<const char*>(0x00AAE84C),
+                                        [](void* s) { return ext_007516A0(s); }, true)) {
+                    ext_006A5C5C(buf);
+                    return 0;
+                }
+            } else if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE844)) == 0) {
+                ext_00750EA0(self, arg0);
+            }
+
+            if (flag == 0) {
+                if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE834)) == 0 ||
+                    std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE83C)) == 0) {
+                    ext_006A5C5C(buf);
+                    return 1;
+                }
+            }
+        }
+
+        if (!ext_007515F0(self, &flag, buf)) {
+            return 0;
+        }
+    }
+}
+} // namespace lift_00750110
