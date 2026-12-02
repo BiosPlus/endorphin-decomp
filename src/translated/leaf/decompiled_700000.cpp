@@ -11336,3 +11336,26 @@ extern void __fastcall fn_0070D430(void* self, void* /*edx*/, int32_t a1)
     }
 }
 } // namespace lift_0070D430
+
+// [0x0070E3D0]
+namespace lift_0070E3D0 {
+// @name Unknown::rebuildAndCopy_0070E3D0
+// @class Unknown
+// @summary Forwards arg and this+0x8 to ext_006FE010, copies entries via ext_0070E410, updates via ext_0070E490, calls ext_0070E3B0 with arg as flags, and returns this.
+// @field Unknown +0x08 void* field_0x08
+
+
+extern void __thiscall ext_006FE010(void* self, void* arg1, void* arg2);
+extern void __thiscall ext_0070E410(void* self, void* arg);
+extern void __thiscall ext_0070E490(void* self, void* arg);
+extern void* __fastcall ext_0070E3B0(void* self, int edx_unused, unsigned int flags);
+
+void* __thiscall fn_0070E3D0(void* self, void* arg) {
+    void* field_0x08 = lift_field<void*>(self, 0x8);
+    ext_006FE010(self, arg, field_0x08);
+    ext_0070E410(self, arg);
+    ext_0070E490(self, arg);
+    ext_0070E3B0(self, 0, static_cast<unsigned int>(reinterpret_cast<uintptr_t>(arg)));
+    return self;
+}
+} // namespace lift_0070E3D0
