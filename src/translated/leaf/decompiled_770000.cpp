@@ -8289,3 +8289,92 @@ uint8_t __stdcall fn_007709E0(void* a0, void* a1, void* a2, void* a3, void* a4, 
     return 1;
 }
 } // namespace lift_007709E0
+
+// [0x00778200]
+namespace lift_00778200 {
+// @name Unknown::serializeNode_00778200
+// @class Unknown
+// @summary Dispatches serialization of a node's child object based on its vtable type ID and a capability byte.
+// @field Unknown +0xB4 void* field_0xB4
+
+
+extern int32_t __fastcall ext_006C3030(void* self);
+extern uint8_t __fastcall ext_0072CF10(void* self, int edx_unused, int index);
+extern bool __thiscall ext_007790E0(void* self, void* arg);
+extern bool __thiscall ext_0077A840(void* self, void* arg);
+extern bool __thiscall ext_0077A880(void* self, void* other);
+extern bool __thiscall ext_0077AE10(void* self, void* other);
+extern void* __fastcall ext_006C3040(void* self);
+extern uint8_t __thiscall ext_00778B20(void* self, void* arg);
+extern void* __thiscall ext_00778D50(void* self, void* arg);
+extern uint8_t __thiscall ext_00778D60(void* self, void* arg);
+extern bool __thiscall ext_00779200(void* self, uint32_t arg);
+extern uint8_t __thiscall ext_0077CA70(void* self, void* arg);
+
+using VtableSlot0Fn = int32_t(__thiscall*)(void*);
+
+extern uint8_t __thiscall fn_00778200(void* self, void* arg) {
+    if (ext_006C3030(arg) == 0) {
+        ext_00778B20(self, nullptr);
+        return 1;
+    }
+
+    bool allow_geometry = ext_0072CF10(lift_field<void*>(self, 0xB4), 0, 0) != 0;
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg))));
+    void** vtable = *reinterpret_cast<void***>(obj);
+    int32_t kind = reinterpret_cast<VtableSlot0Fn>(vtable[0])(obj);
+
+    switch (kind) {
+        case 1:
+            ext_00778B20(self, ext_006C3040(arg));
+            break;
+        case 2:
+            ext_00778D50(self, arg);
+            break;
+        case 3:
+            ext_0077CA70(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            break;
+        case 4:
+            if (allow_geometry) {
+                ext_007790E0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            } else {
+                ext_00778B20(self, nullptr);
+            }
+            break;
+        case 5:
+            if (allow_geometry) {
+                ext_0077A840(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            } else {
+                ext_00778B20(self, nullptr);
+            }
+            break;
+        case 6:
+            if (allow_geometry) {
+                ext_0077A880(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            } else {
+                ext_00778B20(self, nullptr);
+            }
+            break;
+        case 7:
+            if (allow_geometry) {
+                ext_0077AE10(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            } else {
+                ext_00778B20(self, nullptr);
+            }
+            break;
+        case 8:
+            ext_00778D60(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C3030(arg)))));
+            break;
+        case 9:
+            ext_00779200(self, static_cast<uint32_t>(ext_006C3030(arg)));
+            break;
+        default:
+            if (!allow_geometry) {
+                ext_00778B20(self, nullptr);
+            }
+            break;
+    }
+
+    return 1;
+}
+} // namespace lift_00778200
