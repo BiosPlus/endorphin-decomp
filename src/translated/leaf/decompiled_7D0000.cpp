@@ -9266,3 +9266,101 @@ extern void __cdecl sub_007D7A50(
         lift_field<uint32_t>(data, 0xA4), lift_field<uint32_t>(data, 0xA0));
 }
 } // namespace lift_007D7A50
+
+// [0x007D63A0]
+namespace lift_007D63A0 {
+// @name sub_007D63A0
+// @summary Validates and pops or updates a staged stack frame of items
+// @field Unknown +0x08 int32_t* field_0x08
+// @field Unknown +0x0C int32_t field_0x0C
+// @field Unknown +0x14 int32_t* field_0x14
+// @field Unknown +0x18 int32_t* field_0x18
+// @field Unknown +0x1C int32_t* field_0x1C
+// @field Unknown +0x20 int32_t field_0x20
+// @field Unknown +0x28 int32_t* field_0x28
+// @field Unknown +0x2C int32_t field_0x2C
+// @field Unknown +0x34 int32_t field_0x34
+// @field Unknown +0x38 int32_t field_0x38
+// @field Unknown +0x3C int32_t field_0x3C
+
+
+extern int32_t ext_007C6AA0(int32_t item, void* param);
+extern void ext_007C66A0(int32_t item);
+extern void ext_007C6790(int32_t item);
+extern void ext_007C67D0(int32_t item);
+extern void ext_007F0EE0(void* self, void* param);
+
+void sub_007D63A0(void* self_ptr, void* param_ptr) {
+    uint8_t* self = static_cast<uint8_t*>(self_ptr);
+    uint8_t* param = static_cast<uint8_t*>(param_ptr);
+
+    int32_t edi = lift_field<int32_t>(self, 0x2C) - 1;
+    int32_t ebp = 0;
+
+    if (lift_field<int32_t>(param, 0x00) != 0) {
+        int32_t* starts = lift_field<int32_t*>(self, 0x18);
+        int32_t* counts = lift_field<int32_t*>(self, 0x1C);
+        int32_t ebx = starts[edi];
+        int32_t end = ebx + counts[edi];
+
+        while (ebx < end) {
+            if (ebp != 0) {
+                int32_t* tri = lift_field<int32_t*>(self, 0x28);
+                if (tri[edi * 3] > lift_field<int32_t>(param, 0x18)) {
+                    ext_007F0EE0(self, param);
+                }
+                return;
+            }
+            int32_t* items = lift_field<int32_t*>(self, 0x14);
+            if (ext_007C6AA0(items[ebx], param) != 0) {
+                ebp = 1;
+            }
+            starts = lift_field<int32_t*>(self, 0x18);
+            counts = lift_field<int32_t*>(self, 0x1C);
+            end = starts[edi] + counts[edi];
+            ebx += 1;
+        }
+
+        if (ebp != 0) {
+            int32_t* tri = lift_field<int32_t*>(self, 0x28);
+            if (tri[edi * 3] > lift_field<int32_t>(param, 0x18)) {
+                ext_007F0EE0(self, param);
+            }
+            return;
+        }
+
+        starts = lift_field<int32_t*>(self, 0x18);
+        counts = lift_field<int32_t*>(self, 0x1C);
+        ebp = starts[edi];
+        end = ebp + counts[edi];
+        while (ebp < end) {
+            int32_t* items = lift_field<int32_t*>(self, 0x14);
+            int32_t item = items[ebp];
+            ext_007C66A0(item);
+            ext_007C6790(item);
+            ext_007C67D0(item);
+            starts = lift_field<int32_t*>(self, 0x18);
+            counts = lift_field<int32_t*>(self, 0x1C);
+            end = starts[edi] + counts[edi];
+            ebp += 1;
+        }
+
+        lift_field<int32_t>(self, 0x2C) -= 1;
+        counts = lift_field<int32_t*>(self, 0x1C);
+        lift_field<int32_t>(self, 0x20) -= counts[edi];
+        int32_t* arr08 = lift_field<int32_t*>(self, 0x08);
+        lift_field<int32_t>(self, 0x0C) -= arr08[edi];
+        int32_t* tri = lift_field<int32_t*>(self, 0x28);
+        int32_t idx = edi * 3;
+        lift_field<int32_t>(self, 0x34) -= tri[idx];
+        lift_field<int32_t>(self, 0x3C) -= tri[idx + 2];
+        lift_field<int32_t>(self, 0x38) -= tri[idx + 1];
+        return;
+    }
+
+    int32_t* tri = lift_field<int32_t*>(self, 0x28);
+    if (tri[edi * 3] > lift_field<int32_t>(param, 0x18)) {
+        ext_007F0EE0(self, param);
+    }
+}
+} // namespace lift_007D63A0
