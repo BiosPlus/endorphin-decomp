@@ -6484,3 +6484,81 @@ void __thiscall fn_00734B50(void* self, void* target) {
     ext_006B9D70(str1);
 }
 } // namespace lift_00734B50
+
+// [0x007338E0]
+namespace lift_007338E0 {
+// @name Unknown::readTransformEntry_007338E0
+// @class Unknown
+// @summary Reads a transform entry's name, parent/target, and 9 transform doubles from the stream at +0xAC and stores it via setEntry_006F75B0.
+// @field Unknown +0xAC void* field_0xac
+
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006EA6D0(void* self);
+extern uint8_t __thiscall ext_0079D6D0(const void* self);
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void* __cdecl ext_006D57D0(void* out, const char* prefix, const char* src);
+extern uint32_t __thiscall ext_00736C90(void* self, uint32_t key);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern double __thiscall ext_00726C20(void* self, uint32_t key, double dflt);
+extern uint32_t __thiscall ext_006D23F0(void* self, uint32_t index);
+extern void __thiscall ext_006F75B0(void* self, int32_t index, void* entry, uint32_t flag);
+extern void __thiscall ext_006D80A0(void* self);
+
+static void readVec3FromStream(void* stream, void* vec, const uint32_t keys[3], double dflt) {
+    for (uint32_t i = 0; i < 3; ++i) {
+        double val = ext_00726C20(stream, keys[i], dflt);
+        uint32_t dstAddr = ext_006D23F0(vec, i);
+        *reinterpret_cast<double*>(static_cast<uintptr_t>(dstAddr)) = val;
+    }
+}
+
+extern void __thiscall fn_007338E0(void* self, void* obj, int32_t index) {
+    uint8_t str0[0x4C];
+    uint8_t entry[0xB8];
+    uint8_t tmpStr[0x4C];
+
+    ext_006B9D10(str0);
+    ext_006EA6D0(entry);
+
+    void* streamObj = lift_field<void*>(self, 0xAC);
+    if (ext_0079D6D0(streamObj) != 0) {
+        void* stream = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        uint32_t key1 = ext_00726AA0(stream, 0x00AAD728u, 0x00B5D2C0u);
+        ext_006B9EC0(str0, reinterpret_cast<const char*>(static_cast<uintptr_t>(key1)));
+        if (ext_006B9950(str0) == 0) {
+            int32_t s = ext_006E7460(str0);
+            ext_006D57D0(tmpStr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AA8704u)), reinterpret_cast<const char*>(static_cast<uintptr_t>(s)));
+            int32_t tmpVal = ext_006E7460(tmpStr);
+            lift_field<uint32_t>(entry, 0x00) = ext_00736C90(self, static_cast<uint32_t>(tmpVal));
+            ext_006B9D70(tmpStr);
+        }
+    }
+
+    void* stream = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    uint32_t key2 = ext_00726AA0(stream, 0x00AAD720u, 0x00B5D2C0u);
+    ext_006B9EC0(str0, reinterpret_cast<const char*>(static_cast<uintptr_t>(key2)));
+    if (ext_006B9950(str0) == 0) {
+        ext_006B9E60(entry + 0x04, str0);
+    }
+
+    static const uint32_t keys0[3] = { 0x00AAD714u, 0x00AAD708u, 0x00AAD6FCu };
+    static const uint32_t keys1[3] = { 0x00AAD6F0u, 0x00AAD6E4u, 0x00AAD6D8u };
+    static const uint32_t keys2[3] = { 0x00AAD6CCu, 0x00AAD6C0u, 0x00AAD6B4u };
+
+    readVec3FromStream(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4, entry + 0x50, keys0, 0.0);
+    readVec3FromStream(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4, entry + 0x70, keys1, 0.0);
+    readVec3FromStream(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4, entry + 0x90, keys2, 1.0);
+
+    ext_006F75B0(obj, index, entry, 1);
+
+    ext_006D80A0(entry + 0x90);
+    ext_006D80A0(entry + 0x70);
+    ext_006D80A0(entry + 0x50);
+    ext_006B9D70(entry + 0x04);
+    ext_006B9D70(str0);
+}
+} // namespace lift_007338E0
