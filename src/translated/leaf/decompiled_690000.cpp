@@ -9404,3 +9404,41 @@ void* __thiscall fn_00697CD0(void* self) {
     return self;
 }
 } // namespace lift_00697CD0
+
+// [0x00697E70] sub_00697E70 (109 bytes)
+namespace lift_00697E70 {
+extern int ext_007C19A0(void* strm);
+// Known callee 0x007C1B00: deflate (Compresses input data into zlib or gzip format according to the flush mode and stream state.)
+extern int ext_007C1B00(void* strm, int flush);
+
+// @name ZlibDeflateWrapper::deflateWithOutParams
+// @class ZlibDeflateWrapper
+// @summary Points the z_stream at this->+0x00 to the caller's in/out buffers, runs ext_007C19A0 precheck then one deflate(Z_FINISH) step; returns 0 and writes total_out to *availOutIo on Z_STREAM_END, -5 on avail_out mismatch or Z_OK, else the deflate result.
+// @field ZlibDeflateWrapper +0x00 z_stream* stream
+int fn_00697E70(void* self, void* nextIn, uint32_t availIn, void* nextOut, uint32_t* availOutIo) {
+    void* strm = lift_field<void*>(self, 0x00);
+
+    lift_field<void*>(strm, 0x00) = nextIn;          // strm->next_in
+    lift_field<uint32_t>(strm, 0x04) = availIn;      // strm->avail_in
+    lift_field<void*>(strm, 0x0C) = nextOut;         // strm->next_out
+    lift_field<uint32_t>(strm, 0x10) = *availOutIo;  // strm->avail_out
+    if (lift_field<uint32_t>(strm, 0x10) != *availOutIo) {
+        return -5;
+    }
+
+    int pre = ext_007C19A0(strm);
+    if (pre != 0) {
+        return pre;
+    }
+
+    int rc = ext_007C1B00(strm, 4);                  // deflate(strm, Z_FINISH)
+    if (rc == 1) {                                   // Z_STREAM_END
+        *availOutIo = lift_field<uint32_t>(strm, 0x14); // total_out
+        return 0;
+    }
+    if (rc != 0) {
+        return rc;
+    }
+    return -5;
+}
+} // namespace lift_00697E70
