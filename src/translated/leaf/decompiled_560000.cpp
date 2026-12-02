@@ -10777,3 +10777,74 @@ void __thiscall fn_005694F0(void* self, void* first, void* last) {
     ext_005693E0(first, last, self, last);
 }
 } // namespace lift_005694F0
+
+// [0x0056B360] sub_0056B360 (135 bytes)
+namespace lift_0056B360 {
+extern void ext_0056B0C0(void* self); // Vector::Vector_eraseTailChecked
+extern void ext_0056AFE0(void* self); // Vector::Vector_eraseTailChecked
+extern uint32_t ext_00406510(void* self, void** out, uint32_t a2, uint32_t first, uint32_t a4, uint32_t last); // copyStringRangeTruncate
+
+extern float mem_00959050;            // .rdata float 1.1f (0x3F8CCCCD)
+extern void (*mem_00924EA8)(void* self); // MSVCP80!std::string::clear
+extern int mem_00925134;              // MSVCR80!_invalid_parameter_noinfo
+
+static inline void invalidParameterIf(bool bad) {
+    if (bad) {
+        (void)&mem_00925134;
+        std::abort();
+    }
+}
+
+static inline uint8_t* at(void* base, ptrdiff_t offset) {
+    return static_cast<uint8_t*>(base) + offset;
+}
+
+static inline uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name resetStateAndClearContainers_0056B360
+// @summary Resets float/zero fields (+0x00, +0x24..+0x38, +0x84), clears two vectors (+0x04, +0x14), two std::strings (+0x3c, +0x58), and a std::string vector (+0x74).
+// @field Unknown +0x00 float field_0x00
+// @field Unknown +0x04 uint8_t vector_0x04
+// @field Unknown +0x14 uint8_t vector_0x14
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2c float field_0x2c
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3c uint8_t string_0x3c
+// @field Unknown +0x58 uint8_t string_0x58
+// @field Unknown +0x74 uint8_t stringVector_0x74
+// @field Unknown +0x78 uint32_t stringVectorBegin_0x78
+// @field Unknown +0x7c uint32_t stringVectorEnd_0x7c
+// @field Unknown +0x84 uint8_t field_0x84
+void fn_0056B360(void* self) {
+    lift_field<float>(self, 0x00) = mem_00959050;
+    lift_field<float>(self, 0x28) = 1.0f;
+    lift_field<float>(self, 0x2c) = 1.0f;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<float>(self, 0x24) = 1.0f;
+    lift_field<uint32_t>(self, 0x34) = 0;
+    lift_field<uint32_t>(self, 0x38) = 0;
+
+    ext_0056B0C0(at(self, 0x14));
+    ext_0056AFE0(at(self, 0x04));
+
+    mem_00924EA8(at(self, 0x58));
+    mem_00924EA8(at(self, 0x3c));
+
+    void* vec = at(self, 0x74);
+    const uint32_t end = lift_field<uint32_t>(self, 0x7c);
+    invalidParameterIf(lift_field<uint32_t>(self, 0x78) > end);
+
+    const uint32_t begin = lift_field<uint32_t>(vec, 0x04);
+    invalidParameterIf(begin > lift_field<uint32_t>(vec, 0x08));
+
+    void* out[2];
+    ext_00406510(vec, out, addr32(vec), begin, addr32(vec), end);
+
+    lift_field<uint8_t>(self, 0x84) = 0;
+}
+} // namespace lift_0056B360
