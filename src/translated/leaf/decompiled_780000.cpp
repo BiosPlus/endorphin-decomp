@@ -8661,3 +8661,228 @@ void* __thiscall fn_0078BA20(void* self, const uint32_t* a1, uint32_t a2, void* 
     return self;
 }
 } // namespace lift_0078BA20
+
+// [0x0078FFA0]
+namespace lift_0078FFA0 {
+// @name sub_0078FFA0
+// @class Unknown
+// @summary Evaluates a 4x4 bicubic/tensor-product patch grid over control points and invokes vtable callbacks +0x68 and +0x6c
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1c uint32_t field_0x1c
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x2c uint32_t field_0x2c
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4c uint32_t field_0x4c
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x244 uint32_t field_0x244
+
+
+void __thiscall sub_0078FFA0(void* self, uint32_t arg0) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint32_t* vtable = *reinterpret_cast<uint32_t**>(s);
+    using Fn68 = void(__thiscall*)(void*, uint32_t, uint32_t*, uint32_t, uint32_t, uint32_t, uint32_t*, uint32_t*);
+    using Fn6C = void(__thiscall*)(void*, uint32_t, uint32_t*, uint32_t*, uint32_t);
+    Fn68 fn68 = reinterpret_cast<Fn68>(vtable[0x68 / 4]);
+    Fn6C fn6c = reinterpret_cast<Fn6C>(vtable[0x6c / 4]);
+
+    uint32_t ebp = 0;
+    uint32_t f20 = lift_field<uint32_t>(s, 0x20);
+    uint32_t f18 = lift_field<uint32_t>(s, 0x18);
+    uint32_t stride_u_full = f18 * f20;
+    uint32_t f48 = lift_field<uint32_t>(s, 0x48);
+    uint32_t f24 = lift_field<uint32_t>(s, 0x24);
+    uint32_t f1c = lift_field<uint32_t>(s, 0x1c);
+    uint32_t ebx = lift_field<uint32_t>(s, 0x50);
+
+    uint32_t f48_x4 = f48 << 2;
+    uint32_t stride_v_full = f1c * f24;
+    uint32_t stride_u_p1 = stride_u_full + 1;
+    uint32_t edi_step_v = stride_u_p1 << 4;
+
+    uint32_t row_stride = f48_x4 * 8;
+    uint32_t p[16];
+    p[0] = ebx;
+    p[1] = ebx + 0x20;
+    p[2] = ebx + 0x40;
+    p[3] = ebx + 0x60;
+
+    uint32_t r1 = row_stride + ebx;
+    p[4] = r1;
+    p[5] = r1 + 0x20;
+    p[6] = r1 + 0x40;
+    p[7] = r1 + 0x60;
+
+    uint32_t r2 = r1 + row_stride;
+    p[8] = r2;
+    p[9] = r2 + 0x20;
+    p[10] = r2 + 0x40;
+    p[11] = r2 + 0x60;
+
+    uint32_t r3 = r2 + row_stride;
+    p[12] = r3;
+    p[13] = r3 + 0x20;
+    p[14] = r3 + 0x40;
+    p[15] = r3 + 0x60;
+
+    uint32_t total_size = (lift_field<uint32_t>(s, 0x4c) * f48_x4) << 3;
+    uint32_t end_ptr = total_size + ebx;
+
+    uint32_t u_blocks, u_tail;
+    uint32_t f10 = lift_field<uint32_t>(s, 0x10);
+    if (lift_field<uint32_t>(s, 0x08) == 1) {
+        u_blocks = (f48 - f10) / f20 + f10;
+        u_tail = stride_u_full;
+    } else {
+        u_blocks = (f48 - f10) / f20 + 1;
+        u_tail = stride_u_p1;
+    }
+
+    uint32_t v_blocks, v_tail;
+    uint32_t f14 = lift_field<uint32_t>(s, 0x14);
+    uint32_t f4c = lift_field<uint32_t>(s, 0x4c);
+    if (lift_field<uint32_t>(s, 0x0c) == 1) {
+        v_blocks = (f4c - f14) / f24 + f14;
+        v_tail = stride_v_full;
+    } else {
+        v_blocks = (f4c - f14) / f24 + 1;
+        v_tail = stride_v_full + 1;
+    }
+
+    uint32_t u_step_bytes = f20 << 2;
+    uint32_t u_rewind = u_step_bytes * u_blocks;
+    uint32_t v_advance = f24 * f48_x4;
+
+    uint32_t wrap_flags = 0;
+    uint32_t v_rem = v_blocks;
+
+    uint32_t arr_1a0[16];
+    uint32_t arr_1e0[16];
+
+    auto emit_row = [&](uint32_t& base_p, uint32_t& edi, uint32_t u_cnt_init) {
+        uint32_t row0_end = row_stride + base_p;
+        uint32_t u_rem = u_cnt_init;
+        do {
+            if (p[3] >= row0_end) {
+                p[3] -= row_stride;
+                p[7] -= row_stride;
+                p[11] -= row_stride;
+                p[15] -= row_stride;
+                wrap_flags |= 1;
+            }
+            if (p[2] >= row0_end) {
+                p[2] -= row_stride;
+                p[6] -= row_stride;
+                p[10] -= row_stride;
+                p[14] -= row_stride;
+                wrap_flags |= 2;
+            }
+            if (p[1] >= row0_end) {
+                p[1] -= row_stride;
+                p[5] -= row_stride;
+                p[9] -= row_stride;
+                p[13] -= row_stride;
+                wrap_flags |= 4;
+            }
+
+            uint32_t sub_u = (u_rem == 1) ? u_tail : stride_u_full;
+            uint32_t sub_u_rem = sub_u;
+            uint32_t edi_rewind_cnt = 0;
+            do {
+                uint32_t grid[16] = {
+                    base_p, p[1], p[2], p[3],
+                    p[4],   p[5], p[6], p[7],
+                    p[8],   p[9], p[10], p[11],
+                    p[12],  p[13], p[14], p[15]
+                };
+                fn68(s, base_p, grid, 4, edi, 0, arr_1e0, arr_1a0);
+                fn6c(s, arg0, arr_1e0, arr_1a0, ebp);
+                ebp++;
+                edi += 0x80;
+                if (edi_rewind_cnt == 0 && sub_u_rem > 1) {
+                    edi_rewind_cnt = sub_u_rem << 4;
+                }
+                sub_u_rem--;
+            } while (sub_u_rem != 0);
+
+            if (edi_rewind_cnt != 0) {
+                edi -= edi_rewind_cnt * 8;
+            }
+
+            uint32_t adv = u_step_bytes * 8;
+            base_p += adv;
+            for (int i = 1; i < 16; ++i) {
+                p[i] += adv;
+            }
+            p[0] = base_p;
+            u_rem--;
+        } while (u_rem != 0);
+
+        uint32_t rew = u_rewind * 8;
+        base_p -= rew;
+        for (int i = 1; i < 16; ++i) {
+            p[i] -= rew;
+        }
+        p[0] = base_p;
+
+        if (wrap_flags == 7) {
+            p[1] += row_stride; p[5] += row_stride; p[9] += row_stride; p[13] += row_stride;
+            p[2] += row_stride; p[6] += row_stride; p[10] += row_stride; p[14] += row_stride;
+            p[3] += row_stride; p[7] += row_stride; p[11] += row_stride; p[15] += row_stride;
+        } else if (wrap_flags == 3) {
+            p[2] += row_stride; p[6] += row_stride; p[10] += row_stride; p[14] += row_stride;
+            p[3] += row_stride; p[7] += row_stride; p[11] += row_stride; p[15] += row_stride;
+        } else if (wrap_flags == 1) {
+            p[3] += row_stride; p[7] += row_stride; p[11] += row_stride; p[15] += row_stride;
+        }
+        wrap_flags = 0;
+    };
+
+    do {
+        if (p[12] >= end_ptr) {
+            p[12] -= total_size;
+            p[13] -= total_size;
+            p[14] -= total_size;
+            p[15] -= total_size;
+        }
+        if (p[8] >= end_ptr) {
+            p[8] -= total_size;
+            p[9] -= total_size;
+            p[10] -= total_size;
+            p[11] -= total_size;
+        }
+        if (p[4] >= end_ptr) {
+            p[4] -= total_size;
+            p[5] -= total_size;
+            p[6] -= total_size;
+            p[7] -= total_size;
+        }
+
+        uint32_t edi = lift_field<uint32_t>(s, 0x244);
+        uint32_t sub_v = (v_rem == 1) ? v_tail : stride_v_full;
+        uint32_t base_p = ebx;
+
+        for (uint32_t sv = 0; sv < sub_v; ++sv) {
+            emit_row(base_p, edi, u_blocks);
+            edi += edi_step_v * 8;
+        }
+
+        ebx = base_p;
+        uint32_t v_adv_bytes = v_advance * 8;
+        ebx += v_adv_bytes;
+        for (int i = 1; i < 16; ++i) {
+            p[i] += v_adv_bytes;
+        }
+        p[0] = ebx;
+        v_rem--;
+    } while (v_rem != 0);
+
+    lift_field<uint32_t>(s, 0x2c) = (v_blocks - 1) * stride_v_full + v_tail;
+    lift_field<uint32_t>(s, 0x28) = (u_blocks - 1) * stride_u_full + u_tail;
+}
+} // namespace lift_0078FFA0
