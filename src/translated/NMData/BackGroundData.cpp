@@ -445,9 +445,6 @@ namespace lift_005A1AA0 {
 extern int __thiscall ext_0059E060(void* self);
 extern void __thiscall ext_005E09D0(void* self);
 extern void __thiscall ext_00673C20(void* self);
-extern void __thiscall ext_0058A200(void* self);
-extern int32_t __cdecl ext_00594000(void);
-extern int __thiscall ext_005946C0(void* self);
 extern void (__cdecl* mem_00925134)(void);
 extern uint32_t mem_00924FF4;
 
@@ -457,9 +454,6 @@ struct IterPair {
 };
 
 void __thiscall fn_005A1AA0(void* self) {
-    (void)ext_0058A200;
-    (void)ext_00594000;
-    (void)ext_005946C0;
     (void)mem_00924FF4;
     if (static_cast<uint8_t>(ext_0059E060(static_cast<char*>(self) - 4)) == 0) {
         return;

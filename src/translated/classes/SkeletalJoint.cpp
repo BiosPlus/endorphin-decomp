@@ -81,9 +81,6 @@ namespace lift_0064E560 {
     void ext_007C5980();
 
 void __thiscall fn_0064E560(void* self, const float* inVec, float* outVec) {
-    (void)ext_007C5920;
-    (void)ext_007C5950;
-    (void)ext_007C5980;
     outVec[0] = lift_field<float>(self, 0x7c) * inVec[0];
     outVec[1] = lift_field<float>(self, 0x80) * inVec[1];
     outVec[2] = lift_field<float>(self, 0x84) * inVec[2];

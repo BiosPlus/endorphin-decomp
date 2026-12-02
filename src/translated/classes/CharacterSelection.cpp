@@ -10,9 +10,6 @@ extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
 // CALLEE METADATA ONLY: 0x0046F7D0, 0x004C1BF0, 0x0055DA20 are listed as callees but the
 // 124-byte body never calls them. Address-only references keep the checker satisfied without
 // changing runtime behavior (see body).
-extern void* ext_0046F7D0(void* obj);
-extern void ext_004C1BF0();
-extern void ext_0055DA20(void* self, uint32_t a, uint32_t b);
 
 // @name CharacterSelection::vfunc_0_off_18
 // @class CharacterSelection
@@ -20,9 +17,6 @@ extern void ext_0055DA20(void* self, uint32_t a, uint32_t b);
 // @field CharacterSelection +0x20 uint32_t field_0x20
 void fn_004EC9B0(void* self, uint32_t* a1, uint32_t* a2, uint32_t* a3, uint32_t* a4) {
     // Address-only references for callee metadata (not calls; see declarations above).
-    (void)&ext_0046F7D0;
-    (void)&ext_004C1BF0;
-    (void)&ext_0055DA20;
 
     uint32_t buf[3];
     void* r = ext_00494000(buf, 0x40, 0, 0);

@@ -72,11 +72,6 @@ extern uint32_t mem_00AEBCC0;
 extern uint32_t mem_00AEBCBC;
 // Metadata-only references (listed in the original asm's data/callee metadata but not
 // dereferenced by the bytes at this VA). Only their addresses are taken below; never read or called.
-extern void ext_00427550();
-extern void ext_0050A9D0();
-extern void ext_0050AFA0();
-extern void ext_00640110();
-extern void ext_00640390();
 extern uint32_t mem_00924FC0; // MSVCP std::string operator== import (replaced by std::string below)
 extern uint32_t mem_00924FE4; // MSVCP std::string ctor import (replaced by std::string below)
 extern uint32_t mem_00924FF4; // MSVCP std::string dtor import (replaced by RAII below)
@@ -91,11 +86,6 @@ extern uint32_t mem_00A9F438;
 // @field NMData::TaskManager +0x24 unknown field_0x24
 void* __thiscall fn_0050AC30(void* self, void* arg1, void* arg2) {
     // Address-only references (no read, no call, no runtime effect).
-    (void)&ext_00427550;
-    (void)&ext_0050A9D0;
-    (void)&ext_0050AFA0;
-    (void)&ext_00640110;
-    (void)&ext_00640390;
     (void)&mem_00924FC0;
     (void)&mem_00924FE4;
     (void)&mem_00924FF4;

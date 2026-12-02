@@ -2281,7 +2281,6 @@ extern void* ext_0077FB40(void* self);
 // Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
 extern void ext_006D80A0();
 // Known callee 0x0070BD10: sub_0070BD10 (Auto-lifted identical-shape clone of 0x0070BBD0 (Unknown::FillTripleFromChains).) Declared only; not called in this function's disassembly.
-extern void ext_0070BD10();
 
 // @name MaterialExporter::FillQuadThenCopyToOut_0070C130
 // @class MaterialExporter
@@ -2294,7 +2293,6 @@ void* fn_0070C130(void* self, void* out) {
     ext_006D80A0();
     // Metadata lists callee 0x0070BD10, but the disassembly never calls it.
     // Only the address is taken, so runtime behavior is unchanged.
-    (void)&ext_0070BD10;
     return out;
 }
 } // namespace lift_0070C130
@@ -2922,13 +2920,11 @@ namespace lift_00705790 {
 // Known callee 0x006FA350: sub_006FA350 (Returns self when the first stack argument is 0, 2, or 0xDE1947F3; otherwise returns nullptr. Callee takes two stack args (ret 8); the second is unused.)
 extern void* ext_006FA350(void* self, DWORD arg0, DWORD arg1);
 // Known callee 0x006B9960: metadata-only reference (not called by this function's asm).
-extern void ext_006B9960();
 
 // @name (none; free function)::returnSelfIfMagicOrForward_00705790
 // @class (none; free function)
 // @summary Returns self when arg0 equals 0x98ABD146; otherwise forwards (arg0, arg1) to ext_006FA350 with the same self and returns its result.
 void* fn_00705790(void* ecx, DWORD arg0, DWORD arg1) {
-    (void)&ext_006B9960;
     if (arg0 == 0x98ABD146u) {
         return ecx;
     }
@@ -3443,11 +3439,6 @@ extern void* __thiscall fn_0070BC20(void* self, const double* values) {
     void* h2 = ext_006C9850(base, static_cast<float>(values[2]));
     void* ret = ext_006CD330(h2);
 
-    (void)&ext_006B9D80;
-    (void)&ext_006C9870;
-    (void)&ext_006C9890;
-    (void)&ext_006C98B0;
-    (void)&ext_00706AF0;
 
     return ret;
 }
@@ -3485,11 +3476,6 @@ extern void* __thiscall fn_0070BB80(void* self, const double* values) {
     void* h2 = ext_006C97F0(base, static_cast<float>(values[2]));
     void* ret = ext_006CD330(h2);
 
-    (void)&ext_006B9D80;
-    (void)&ext_006C9870;
-    (void)&ext_006C9890;
-    (void)&ext_006C98B0;
-    (void)&ext_00706AF0;
 
     return ret;
 }
@@ -3528,11 +3514,6 @@ extern void* __thiscall fn_0070BD60(void* self, const double* values) {
     void* h2 = ext_006C9790(base, static_cast<float>(values[2]));
     void* ret = ext_006CD330(h2);
 
-    (void)&ext_006B9D80;
-    (void)&ext_006C9870;
-    (void)&ext_006C9890;
-    (void)&ext_006C98B0;
-    (void)&ext_00706AF0;
 
     return ret;
 }
@@ -4617,14 +4598,12 @@ extern void __thiscall ext_00710F80(void* target, uint32_t mask, uint32_t flag);
 extern void __thiscall ext_00711DC0(void* self, uint32_t value);
 extern void __thiscall ext_006FB650(void* self, uint32_t arg1, uint32_t arg2);
 // Metadata-only callee 0x006F9B20 (returns constant 0x9); not called by the bytes at 0x0070A030.
-extern int32_t __cdecl ext_006F9B20(void);
 
 // @name initAndNotify
 // @summary Constructor-style init: sets vtable 0x994D90, stores arg6 at +0x78, configures subobjects via ext_ calls, optionally calls ext_006FB650, dispatches vtable slot 0xE0 on arg1 with self, and returns self.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x78 uint32_t field_0x78
 void* fn_0070A030(void* self, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6) {
-    (void)&ext_006F9B20; // address-only reference, no call emitted
     ext_007111D0(self);
     lift_field<uint32_t>(self, 0x00) = 0x994D90;
     lift_field<uint32_t>(self, 0x78) = arg6;

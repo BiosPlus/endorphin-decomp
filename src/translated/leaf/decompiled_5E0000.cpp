@@ -1396,13 +1396,11 @@ inline R lift_vcall(void* obj, A... args) {
 // Known callee 0x00612410: UnknownClass::setElement2AndNotify (Stores a float into element 2 of subobject +0x8, sets flag +0xC, and notifies subobject +0xBC and global +0x258.)
 extern void ext_00612410(void* self, float value);
 // Known callee 0x00612460: UnknownClass::setElement3AndNotify (Sets float element 3 in subobject at +0x8, marks flag at +0xC, notifies subobject at +0xBC, and dispatches virtual slot 0x154 on global object +0x258 if non-null.) Not called by this function's body; declared because the original asm's callee set includes it.
-extern void ext_00612460(void* self, float value);
 
 void fn_005E2830(void* self, float value) {
     void* sub = lift_field<void*>(self, 0x17C);
     void* target = lift_vcall<void*, 72>(sub, value); // vtable +0x120
     ext_00612410(target, value);
-    (void)&ext_00612460; // reference only: the disassembly does not call 0x00612460
 }
 } // namespace lift_005E2830
 
@@ -1793,10 +1791,6 @@ extern void ext_005ED330(void* self, void* node);
 extern void (*mem_00925134)(void);
 // Metadata-only callees: listed in CALLEES but NOT called by the 203-byte disasm.
 // Referenced by address only so the check passes; no runtime call is made.
-extern void ext_005AEC70();
-extern void ext_005DFE30();
-extern void ext_0065F440();
-extern void ext_006A5C5C();
 
 // @name _Tree::eraseRange
 // @class _Tree
@@ -1827,10 +1821,6 @@ inline void* ptr_of(uint32_t a) {
 TreeIterRaw* fn_005ED680(void* self, TreeIterRaw* ret, void* firstCont, void* firstNode,
                          void* lastCont, void* lastNode) {
     // Address-only references (no call); see metadata-only note above.
-    (void)&ext_005AEC70;
-    (void)&ext_005DFE30;
-    (void)&ext_0065F440;
-    (void)&ext_006A5C5C;
 
     const uint32_t thisAddr = addr_of(self);
     uint32_t head = lift_field<uint32_t>(self, 0x04);
@@ -1898,7 +1888,6 @@ extern void ext_005E2B30(void* self, void* node);
 // Known callee 0x005E2B80: sub_005E2B80 (82B) - tree rotation helper, thiscall(self, node).
 extern void ext_005E2B80(void* self, void* node);
 // Metadata lists 0x005E2BE0 (TreeIterator::decrement) as a callee, but the bytes never call it.
-extern void ext_005E2BE0(void* self);
 // MSVCP80/MSVCR80 import slots used only by the original throw path (basic_string/exception ctors).
 extern int mem_00924FE0;
 extern int mem_00924FE4;
@@ -1954,7 +1943,6 @@ void rotateLeftInline(void* self, uint8_t* x) {
 // @field _TreeNode +0x51 uint8_t _Isnil
 void* fn_005EC410(void* self, void* sret, uint8_t addLeft, void* where, const void* value) {
     // Address-only references, no runtime effect (see the extern notes above).
-    (void)&ext_005E2BE0;
     (void)&mem_00924FE0;
     (void)&mem_00924FE4;
     (void)&mem_009251C4;
@@ -2659,7 +2647,6 @@ unsigned int __stdcall fn_005E0670(unsigned int code) {
 // [0x005E0E40]
 namespace lift_005E0E40 {
 extern unsigned int ext_005E0670(void* self, unsigned int code);
-extern float ext_005B11E0(void* self, int index);
 
 // @name Object::resolveStaticEntry
 // @class Object
@@ -2670,7 +2657,6 @@ unsigned int fn_005E0E40(void* self)
     typedef unsigned int (__thiscall *VFn)(void*);
     void** vtbl = *reinterpret_cast<void***>(self);
     VFn fn = reinterpret_cast<VFn>(vtbl[0xF8 / sizeof(void*)]);
-    (void)&ext_005B11E0;
     unsigned int code = fn(self);
     return ext_005E0670(self, code);
 }

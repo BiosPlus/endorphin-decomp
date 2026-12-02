@@ -12,7 +12,6 @@ extern void __fastcall ext_0040C300(void* self);
 // Known callee 0x006A5FC8: thunk_MFC80_ord_4580 (IAT jump thunk forwarding to MFC80!ord_4580.)
 extern void __fastcall ext_006A5FC8(void* self);
 // Listed in CALLEES/RDATA metadata but never called or read by the bytes; address-only reference, no runtime effect.
-extern void __fastcall ext_0040F230(void* self);
 extern int mem_0093A0C8;
 
 // @name CharacterDialog::vfunc_84
@@ -20,7 +19,6 @@ extern int mem_0093A0C8;
 // @summary Runs the dialog's MFC thunk, notify/clear helper, and two virtual hooks (slots 89 and 91), then returns 0.
 // @field CharacterDialog +0x00 void* vtable
 int __fastcall fn_0040DA50(void* self) {
-    (void)&ext_0040F230;  // metadata-only reference; the original never calls this
     (void)&mem_0093A0C8;  // metadata-only reference; the original never reads this
     ext_006A5FC8(self);
     ext_0040C300(self);

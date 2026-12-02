@@ -262,7 +262,6 @@ bool fn_0066B290(void* self) {
 namespace lift_0066B320 {
 // Callee 0x006720E0 (sub_006720E0, 43 bytes): receives self in ecx, then two stack args.
 extern void ext_006720E0(void* self, const void* arg0, DWORD arg1);
-extern void ext_0041CE40();
 
 // @name ExprParser::StringType::vfunc_23
 // @class ExprParser::StringType
@@ -271,7 +270,6 @@ extern void ext_0041CE40();
 // Note: rec (stack arg 1) is not known to be StringType; the +0x2C read is on that argument.
 void* fn_0066B320(void* self, void* rec, DWORD unused1, DWORD unused2, DWORD unused3) {
     // Metadata-only reference (no call emitted; 0x0041CE40 is not called in the bytes).
-    (void)&ext_0041CE40;
     const uint8_t* src = reinterpret_cast<const uint8_t*>(rec);
     ext_006720E0(self, src + 0x2C, 0);
     return self;
@@ -361,7 +359,6 @@ static auto& mem_00924FF4 = *reinterpret_cast<void (**)(void*)>(static_cast<uint
 static const char* const lit_0092B4A0 = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092B4A0u));
 
 void* __stdcall fn_0066B350(void* out_str, void* value) {
-    (void)&ext_006720E0;  // address only; not called by the original bytes
 
     alignas(4) uint8_t fetched[28];
     void* src = ext_0041CEB0(value, fetched);

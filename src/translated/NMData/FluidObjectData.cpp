@@ -383,10 +383,6 @@ extern void* __thiscall ext_00640110(void* self, uint32_t arg);
 extern void __thiscall ext_00427550(void* self, const char* name);
 extern void __cdecl ext_00640A80(void* node, uint32_t flag);
 extern void __thiscall ext_005B44B0(void* self, void* node);
-extern void ext_005BF510(void);
-extern void ext_005BF570(void);
-extern void ext_005CC5C0(void);
-extern void ext_006A5C62(void);
 
 // @name NMData::FluidObjectData::vfunc_22
 // @class NMData::FluidObjectData
@@ -417,10 +413,6 @@ void* __thiscall fn_005C46F0(void* self, void* arg1) {
         ext_005B44B0(obj, node);
     }
 
-    (void)&ext_005BF510;
-    (void)&ext_005BF570;
-    (void)&ext_005CC5C0;
-    (void)&ext_006A5C62;
 
     return node;
 }

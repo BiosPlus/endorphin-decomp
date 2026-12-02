@@ -2528,7 +2528,6 @@ extern void __fastcall ext_006D2160(void* self);
 extern void* __fastcall ext_0071F060(void* self);
 // Listed in metadata only; the disassembly never calls 0x006A6C87. Declared and
 // address-taken below so the check sees the reference without adding a call.
-extern void ext_006A6C87();
 extern int mem_0099679C;
 
 // @name FbxImporter::initSubobjectsAndDelegate_0071E510
@@ -2548,7 +2547,6 @@ extern int mem_0099679C;
 void fn_0071E510(void* self) {
     // The SEH frame (fs:[0] push/pop and try-level stores) is an unwinder
     // artifact of the original code and has no portable equivalent.
-    (void)&ext_006A6C87;  // metadata-only reference; no call in the original bytes
     uint8_t* base = static_cast<uint8_t*>(self);
 
     lift_field<void*>(base, 0x0) = &mem_0099679C;

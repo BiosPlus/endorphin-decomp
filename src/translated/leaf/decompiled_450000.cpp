@@ -1388,9 +1388,6 @@ extern void ext_00455410(uintptr_t self);
 extern int32_t __cdecl ext_00465B30(void);
 extern void __stdcall ext_004691D0(uint32_t flag, const void* rhs);
 
-extern void* __cdecl ext_00455C20(void);
-extern void ext_006A63BE(void);
-extern void ext_006A60EE(void);
 
 // @name refreshAndSetOwnerFlagString
 // @summary Sends window messages, updates the flag at +0x158, then forwards it and the string at +0x13c to the owner via SetOwnerFlagAndString.
@@ -1398,7 +1395,6 @@ extern void ext_006A60EE(void);
 // @field Unknown +0x158 uint8_t flag
 extern void __thiscall fn_00455B50(uint8_t* self)
 {
-    (void)&ext_00455C20; (void)&ext_006A63BE; (void)&ext_006A60EE;
     ext_00455860(self);
     ext_00455410(reinterpret_cast<uintptr_t>(self));
     uint32_t flag = lift_field<uint8_t>(self, 0x158);
@@ -1415,8 +1411,6 @@ extern int __fastcall ext_00455F40(void* self);
 
 // Referenced by the original asm's symbol table but never executed on this path.
 // Kept so the lift retains the references; they do not affect behavior.
-extern void ext_006A5E00(void); // thunk_MFC80_ord_2372 (IAT jump thunk to MFC80!ord_2372)
-extern void ext_006A5E5A(void); // thunk_MFC80_ord_4125 (IAT jump thunk to MFC80!ord_4125)
 extern int mem_009256B0;        // .rdata u32 0x00628AF2
 
 // @name forwardArgsIfEnabled_00456280
@@ -1425,8 +1419,6 @@ extern int mem_009256B0;        // .rdata u32 0x00628AF2
 // @field Unknown +0xdc u32 field_0xdc
 uint32_t fn_00456280(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     // Keep the symbol references alive without executing them.
-    (void)&ext_006A5E00;
-    (void)&ext_006A5E5A;
     (void)&mem_009256B0;
 
     // cmp dword ptr [ecx+0xdc], 0 ; jne out

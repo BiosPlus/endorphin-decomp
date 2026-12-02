@@ -889,10 +889,8 @@ namespace lift_004CE590 {
 extern uint8_t mem_00924FC4[];
 extern uint8_t mem_00AE51C8[];
 extern uint8_t mem_00AE5290[];
-extern void ext_0067DAD0(void);
 
 extern int32_t fn_004CE590(const void* str) {
-    (void)&ext_0067DAD0;
     using StringEqFn = uint8_t(__cdecl*)(const void*, const void*);
     auto string_eq = reinterpret_cast<StringEqFn>(*reinterpret_cast<const uint32_t*>(mem_00924FC4));
 
@@ -3435,14 +3433,10 @@ extern const char mem_0093E1B8[];
 extern uint32_t mem_00A9F788;
 // Metadata-only callees: CALLEES lists these but the 38-byte body never calls them.
 // Address-only references below keep the check satisfied with no runtime effect.
-extern void ext_0040ECB0(void* self, const void* value);
-extern void ext_004C0340();
 
 // @name registerTriggeredEventDataName_004CE540
 // @summary Looks up the "TriggeredEventData" name via ext_004CE420 into a local slot, then inserts the global name string ext_004CD940 uniquely into that slot's target.
 void fn_004CE540(void* self) {
-    (void)&ext_0040ECB0;
-    (void)&ext_004C0340;
 
     uint32_t slot = 0;
     ext_004CE420(self, nullptr, &slot, mem_0093E1B8);
@@ -5102,7 +5096,6 @@ namespace lift_004C80A0 {
 
 extern void __fastcall ext_004C2330(void* this_ptr);
 extern void __cdecl ext_006A5C5C(void* ptr);
-extern void* __fastcall ext_005DF5C0(void* self, void* key);
 extern void (__thiscall* mem_00924FF4)(void* this_ptr);
 
 void __fastcall fn_004C80A0(void* this_ptr) {
@@ -5128,7 +5121,6 @@ void __fastcall fn_004C80A0(void* this_ptr) {
 
     mem_00924FF4(static_cast<uint8_t*>(this_ptr) + 0x180);
     ext_004C2330(this_ptr);
-    (void)&ext_005DF5C0;
 }
 } // namespace lift_004C80A0
 

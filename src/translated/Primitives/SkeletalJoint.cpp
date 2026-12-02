@@ -38,7 +38,6 @@ namespace lift_0053D0D0 {
 // Known callee 0x0053CB60: Primitives::Hinge::vfunc_28 (Draws the hinge's line-segment marker and, when flag 0x20000 is set, its quad outline, then draws two attached sub-objects via vtable slot 0x58 inside a GL attribute/matrix push-pop.)
 extern void ext_0053CB60(void* self);
 // Known callee 0x0053DC50: Primitives::Hinge::vfunc_25 (Initializes Hinge primitive flags, scaled dimensions, and registers resource at +0xbc.) Listed as a callee; not invoked by this function's disassembly.
-extern void ext_0053DC50(void* self, uint32_t arg1, void* arg2, uint32_t arg3);
 // Known callee 0x0063E02A: thunk_GLU32_gluCylinder (IAT jump thunk forwarding to GLU32!gluCylinder.)
 extern void ext_0063E02A(void* quadric, double base, double top, double height, uint32_t slices, uint32_t stacks);
 
@@ -74,7 +73,6 @@ void fn_0053D0D0(void* self, uint32_t arg1) {
 
     (void)arg1;
     // 0x0053DC50 is listed in the callee metadata but not invoked by these bytes; address only, no call.
-    (void)&ext_0053DC50;
     ext_0053CB60(self);
 
     if ((lift_field<uint32_t>(self, 0x1C) & 0x20000u) == 0) {

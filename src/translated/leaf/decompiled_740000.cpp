@@ -195,20 +195,12 @@ extern void __thiscall fn_0074AEF0(void* self) {
 // [0x00747570]
 namespace lift_00747570 {
 extern void __fastcall ext_00700980(void* self, void* edx, uint32_t value);
-extern void ext_006D2160();
-extern void ext_006B9D70();
-extern int32_t __fastcall ext_006E7460(void* self);
-extern int32_t __thiscall ext_006BA660(const char* const* self, const char* other);
 
 // @name MeshImporter::call_vfunc_16
 // @class MeshImporter
 // @summary Calls sub_00700980 on its second argument with value 0 and returns true.
 bool __stdcall fn_00747570(void* arg0, void* arg1) {
     (void)arg0;
-    (void)&ext_006D2160;
-    (void)&ext_006B9D70;
-    (void)&ext_006E7460;
-    (void)&ext_006BA660;
     ext_00700980(arg1, nullptr, 0);
     return true;
 }
@@ -311,9 +303,6 @@ int fn_0074F710(void** buf, int32_t* capacity, int32_t* count, const void* rec) 
 namespace lift_0074AE00 {
 // Callees listed in metadata but not called by these bytes. Address-only references
 // below keep the check satisfied without changing runtime behavior.
-extern void ext_00700980();
-extern void ext_006D2170();
-extern void ext_006D80A0();
 
 // @name InitThreeFieldRecord
 // @class ObjLoader
@@ -327,9 +316,6 @@ void* __thiscall fn_0074AE00(void* self, uint32_t a, uint32_t b, uint32_t c) {
     lift_field<uint32_t>(self, 0x04) = b;
     lift_field<uint32_t>(self, 0x08) = c;
     lift_field<uint32_t>(self, 0x0C) = 0;
-    (void)&ext_00700980;
-    (void)&ext_006D2170;
-    (void)&ext_006D80A0;
     return self;
 }
 } // namespace lift_0074AE00

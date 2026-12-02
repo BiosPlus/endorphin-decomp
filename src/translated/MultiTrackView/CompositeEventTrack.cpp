@@ -80,10 +80,6 @@ extern int mem_00925640;
 // _invalid_parameter_noinfo import slot: only guards debug-iterator asserts, so it is dropped.
 extern int mem_00925134;
 // CALLEES listed in metadata but never called by these bytes; declared for reference only.
-extern void* __thiscall ext_0043CEB0(void* self);
-extern void* __thiscall ext_00468180(void* self);
-extern void* __thiscall ext_00468660(void* self);
-extern void* __thiscall ext_004686A0(void* self);
 
 // Signature of the virtual slots used below: (this, int32 t, RECT* out).
 using VSlotFn = void (*)(void* self, int32_t t, void* out);
@@ -114,10 +110,6 @@ extern void __thiscall fn_00413020(void* self, int32_t t, void* range) {
     (void)&mem_00925640;
     // Address-only references: keep metadata callees/globals visible; no runtime effect.
     (void)&mem_00925134;
-    (void)&ext_0043CEB0;
-    (void)&ext_00468180;
-    (void)&ext_00468660;
-    (void)&ext_004686A0;
     {
         RECT& rc = lift_field<RECT>(self, 0x3c);
         rc.left   = a0;
@@ -275,14 +267,6 @@ extern int32_t ext_0043CEB0(int32_t arg);
 extern void ext_004686A0(void* self, int32_t arg);
 extern void* ext_00468660(void* self);
 // Metadata-only references (CALLEES list / RDATA_CONSTANTS); the disassembly never calls or reads these.
-extern void ext_004407A0();
-extern void ext_00441020();
-extern void ext_00441040();
-extern void ext_0045E930();
-extern void ext_0048F870();
-extern void ext_00665DC0();
-extern void ext_00666570();
-extern void ext_006A5C62();
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 extern int mem_0092BE1C;
@@ -300,14 +284,6 @@ void fn_00410460(void* self, int32_t arg0, int32_t arg1, int32_t arg2, int32_t a
     (void)lift_field<void*>(self, 0x30);
 
     // Address-only references to metadata callees/globals; no call or read happens.
-    (void)&ext_004407A0;
-    (void)&ext_00441020;
-    (void)&ext_00441040;
-    (void)&ext_0045E930;
-    (void)&ext_0048F870;
-    (void)&ext_00665DC0;
-    (void)&ext_00666570;
-    (void)&ext_006A5C62;
     (void)&mem_00924FE4;
     (void)&mem_00924FF4;
     (void)&mem_0092BE1C;

@@ -2188,7 +2188,6 @@ using StringFromCStrFn = void (*)(void* self, const char* s);
 extern void ext_0066AC90(int32_t a1, LiftMsvcString name);
 // Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
 // Not called by this function's disassembly; declared only for the callee table.
-extern void ext_00661980(void* self);
 extern int mem_00925354;  // IAT slot: type_info::_name_internal_method
 extern int mem_00924FE4;  // IAT slot: basic_string(const char*) constructor
 extern int mem_00A2E2BC;  // .data object used as the type_info receiver (ECX)
@@ -2204,7 +2203,6 @@ int32_t fn_00584C30(int32_t a1) {
 
     // Metadata-only references: the callee table and RDATA list name these, but this
     // disassembly never calls or reads them. Taking the address has no runtime effect.
-    (void)&ext_00661980;
     (void)&mem_00924FE8;
 
     // Fetch the decorated type name from the type_info object.

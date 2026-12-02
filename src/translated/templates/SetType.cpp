@@ -368,8 +368,6 @@ void* __stdcall fn_00500030(void* arg1, uint32_t arg2, void* arg3, uint32_t arg4
 namespace lift_004BBD10 {
 extern unsigned int* ext_004BB160(void* self, void* out, unsigned int key);
 extern void (*mem_00925134)();
-extern void* ext_004BA920(void*, unsigned int);
-extern void ext_00493D90();
 
 // @name Properties::SetType::vfunc_12
 // @class Properties::SetType
@@ -380,7 +378,6 @@ extern void ext_00493D90();
 // @field Node +0x00 void* owner
 // @field Node +0x04 unsigned int field_0x04
 int fn_004BBD10(void** arg1, unsigned int key) {
-    (void)&ext_004BA920; (void)&ext_00493D90;
     unsigned int* cont = (unsigned int*)*arg1;
     unsigned int ref = cont[2];
     if (!(cont[1] <= ref)) mem_00925134();
@@ -400,8 +397,6 @@ namespace lift_004BBD60 {
 namespace lift_004BBD10 {
 extern unsigned int* ext_004BB230(void* self, void* out, unsigned int key);
 extern void (*mem_00925134)();
-extern void* ext_004BA920(void*, unsigned int);
-extern void ext_00493D90();
 
 // @name Properties::SetType::vfunc_12
 // @class Properties::SetType
@@ -412,7 +407,6 @@ extern void ext_00493D90();
 // @field Node +0x00 void* owner
 // @field Node +0x04 unsigned int field_0x04
 int fn_004BBD60(void** arg1, unsigned int key) {
-    (void)&ext_004BA920; (void)&ext_00493D90;
     unsigned int* cont = (unsigned int*)*arg1;
     unsigned int ref = cont[2];
     if (!(cont[1] <= ref)) mem_00925134();

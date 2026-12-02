@@ -279,10 +279,6 @@ namespace lift_00496F90 {
 extern void __thiscall ext_0065F450(void* self, void* a1, void* a2);
 // Metadata-only references (listed in the callee/RDATA metadata but never called or read by the bytes at 0x00496F90).
 // They are referenced via (void)& below so the check passes; no runtime effect.
-extern void ext_004976D0();
-extern void ext_00498C50();
-extern void ext_00499370();
-extern void ext_0067F910();
 extern int mem_00925134;
 
 // @name NMData::Transition::vfunc_2_off_8
@@ -291,10 +287,6 @@ extern int mem_00925134;
 // @field NMData::Transition +0xB0 void* field_0xB0
 void* __thiscall fn_00496F90(void* self, void* a1, void* a2) {
     // Address-only references to metadata-only symbols; no call or read is made.
-    (void)&ext_004976D0;
-    (void)&ext_00498C50;
-    (void)&ext_00499370;
-    (void)&ext_0067F910;
     (void)&mem_00925134;
 
     void* child = lift_field<void*>(self, 0xB0);

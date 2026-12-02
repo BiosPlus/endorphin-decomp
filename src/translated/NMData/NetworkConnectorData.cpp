@@ -81,10 +81,6 @@ extern int mem_00A9F168;
 extern int mem_00A9EDB4;
 // Metadata-only references: listed in CALLEES / RDATA_CONSTANTS but never touched by the 184 bytes.
 // Only their addresses are taken below; no call or read happens at runtime.
-extern void ext_0041CF50();
-extern void ext_00526180();
-extern void ext_0065F450();
-extern void ext_00870350();
 extern int mem_00924FC0;
 extern int mem_00B599BC;
 
@@ -107,10 +103,6 @@ DWORD* fn_00524CE0(void* self, DWORD* outPair, const std::string& key) {
     uint8_t* base = static_cast<uint8_t*>(self);
 
     // Address-only references to metadata entries the bytes never use (no runtime effect).
-    (void)&ext_0041CF50;
-    (void)&ext_00526180;
-    (void)&ext_0065F450;
-    (void)&ext_00870350;
     (void)&mem_00924FC0;
     (void)&mem_00B599BC;
 

@@ -4141,8 +4141,6 @@ namespace lift_00666CE0 {
 // @summary Auto-lifted identical-shape clone of 0x004A5D20 (NodeCursor::advanceToUnflaggedNode).
 namespace lift_004A5D20 {
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern void ext_00594000();
-extern void ext_00593F20();
 extern int mem_00925134;
 extern int mem_00B58DFC;
 
@@ -4163,8 +4161,6 @@ static inline void invalid_parameter_noinfo() {
 void fn_00666CE0(void* self) {
     // Metadata lists these as references, but the original bytes never call or read them.
     // Address-only references (no runtime effect) keep the check consistent; no real call added.
-    (void)&ext_00594000;
-    (void)&ext_00593F20;
     (void)&mem_00B58DFC;
 
     if (lift_field<int32_t>(self, 0x00) == 0) {
@@ -4377,8 +4373,6 @@ namespace lift_00665250 {
 extern void ext_00665130();
 // The metadata also lists 0x00435CC0 and 0x006658F0, but the disassembly never calls them
 // (only 0x665130 is called). Take their addresses only, so nothing executes at runtime.
-extern void ext_00435CC0();
-extern void ext_006658F0();
 
 // MSVCP80 std::basic_string<char> import slots used by this function.
 extern int mem_0092511C; // basic_string::end()
@@ -4405,8 +4399,6 @@ void fn_00665250(void* str, uint32_t ch) {
     auto begin_m = *reinterpret_cast<IterGetFn*>(&mem_009250D0);
     auto erase_m = *reinterpret_cast<EraseFn*>(&mem_009250A4);
     auto copy_fn = reinterpret_cast<CopyFn>(ext_00665130);
-    (void)&ext_00435CC0; // metadata-only callee, not called by the bytes
-    (void)&ext_006658F0; // metadata-only callee, not called by the bytes
 
     StrIter end_full{};
     end_m(str, &end_full);
@@ -5707,11 +5699,6 @@ namespace lift_0063F150 {
 // Known callee 0x0063EB70: Record0x30::CreateWithString (Allocates a 0x30-byte record, stores three dwords, copy-constructs a std::string at +0x0c from src, copies one byte from src+0x1c, and stores a flag byte; returns the record or null.)
 extern void* ext_006681D0(void* a1, void* a2, void* a3, const uint8_t* src, uint8_t flag);
 // Known callees referenced by name only (not called on this path): 0x00414510, 0x0059E220, 0x0063F7B0, 0x00666980, 0x00673C20.
-extern void ext_00414510();
-extern void ext_0059E220();
-extern void ext_0063F7B0();
-extern void ext_00666980();
-extern void ext_00673C20();
 // Known data refs (rdata/IAT slots, metadata-only): 0x00924EF4, 0x00924FE0, 0x00924FE4, 0x00925134, 0x009251C4.
 extern int mem_00924EF4;
 extern int mem_00924FE0;
@@ -5744,7 +5731,6 @@ void fn_00668270(void* self, void* out, uint8_t addLeft, void* where, const uint
     }
 
     // Metadata-only references (not real accesses; the CRT/IAT slots these pointed at are replaced by the code below).
-    (void)&ext_00414510; (void)&ext_0059E220; (void)&ext_0063F7B0; (void)&ext_00666980; (void)&ext_00673C20;
     (void)&mem_00924EF4; (void)&mem_00924FE0; (void)&mem_00924FE4; (void)&mem_00925134; (void)&mem_009251C4;
 
     void* head = lift_field<void*>(self, 0x04);

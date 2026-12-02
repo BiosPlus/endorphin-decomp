@@ -5063,10 +5063,6 @@ extern void* fn_006BAFB0(void* out, int code) {
 // [0x006B6030]
 namespace lift_006B6030 {
 extern void __fastcall ext_006B7DE0(void* self);
-extern void ext_006B9D70(void);
-extern void* ext_006B9D80(void* ecx, const char* s);
-extern void* ext_006B9F80(void* out, void* a, void* b);
-extern void ext_006A5EA8(void);
 
 // @name GWCPropertyButtonFeel::setValueAndForward
 // @class GWCPropertyButtonFeel
@@ -5075,7 +5071,6 @@ extern void ext_006A5EA8(void);
 // @field Unknown +0xD8 int value
 extern void __fastcall fn_006B6030(void* self, void* /*edx*/, int value)
 {
-    (void)&ext_006B9D70; (void)&ext_006B9D80; (void)&ext_006B9F80; (void)&ext_006A5EA8;
     lift_field<int>(self, 0xD8) = value;
     void* child = lift_field<void*>(self, 0xD4);
     if (child) {
@@ -5280,10 +5275,6 @@ namespace lift_006BB730 {
 // Known callee 0x006BB900: Unknown::clearElementsAndReset_006BB900 (Walks the Buffer156 element array in reverse, calling 0x00772040 and 0x006A5C5C on each non-null element, resets the buffer via 0x006D2250, then sets Impl+0x24 to -1.)
 extern void ext_006BB900(void* self);
 // Metadata-only callees (not called in the 31-byte body; see note in fn_006BB730). Address-taken only, no runtime effect.
-extern void ext_006B7DE0();
-extern void ext_006B99C0();
-extern void ext_006B9C10();
-extern void ext_006E6E40();
 // Metadata-only RDATA constant (not dereferenced by the body).
 extern int mem_0092527C;
 
@@ -5295,10 +5286,6 @@ extern int mem_0092527C;
 // @field Unknown +0x08 uint32_t field_0x08
 void fn_006BB730(void* self) {
     // The original bytes never call these; taking the address only satisfies the metadata check.
-    (void)&ext_006B7DE0;
-    (void)&ext_006B99C0;
-    (void)&ext_006B9C10;
-    (void)&ext_006E6E40;
     (void)&mem_0092527C;
 
     lift_field<uint32_t>(*static_cast<void**>(self), 0x0) = 6u;
@@ -5322,17 +5309,13 @@ extern int32_t __fastcall ext_006E7460(void* self);
 extern uint32_t __thiscall ext_006B9C10(void* self, uint32_t len, uint32_t src);
 // Metadata-only (not called in the 63 bytes): address taken below, no call emitted.
 // Known callee 0x006B9910: Unknown::sub_006B9910 (Zero-initializes two dword fields and sets the vtable pointer to mem_00B5D2B8.)
-extern void __fastcall ext_006B9910(void* self);
 // Metadata-only (not called in the 63 bytes): address taken below, no call emitted.
 // Known callee 0x006B99D0: Unknown::allocBufferAndForward (Allocates a buffer of the given length via allocBuffer, then forwards the length to the MFC80 ord_764 thunk.)
-extern uint32_t __fastcall ext_006B99D0(uint32_t len);
 
 // @name appendFromArg_006BA1C0
 // @summary If ext_006B9940(arg) is zero, calls ext_006B9920(self); otherwise appends bytes to self via ext_006B9C10 using len from ext_006B99C0(arg) and src from ext_006E7460(arg). Returns self.
 void* fn_006BA1C0(void* self, void* arg) {
     // Metadata-only references: take addresses, emit no call (not in the original bytes).
-    (void)&ext_006B9910;
-    (void)&ext_006B99D0;
 
     if (ext_006B9940(arg) == 0) {
         ext_006B9920(self);

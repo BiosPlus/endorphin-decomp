@@ -157,10 +157,6 @@ extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg
 extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
 // Listed in CALLEES metadata but NOT called by the 87-byte disassembly (metadata mismatch).
 // Referenced by address only, so no call is made and behavior is unchanged.
-extern DWORD* ext_004C3410(void* self, DWORD* out, DWORD key);
-extern void ext_004CFDC0(uint8_t* out, uint32_t value);
-extern void ext_004CFDE0(DWORD* out, DWORD value);
-extern void ext_00671F30(uint32_t* out);
 
 // @name NMData::IncarnationEventData::vfunc_0_off_154
 // @class NMData::IncarnationEventData
@@ -169,10 +165,6 @@ extern void ext_00671F30(uint32_t* out);
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
 void fn_004CE860(uint32_t* out, uint32_t* out2) {
-    (void)&ext_004C3410;
-    (void)&ext_004CFDC0;
-    (void)&ext_004CFDE0;
-    (void)&ext_00671F30;
 
     uint32_t tmp[3] = {0, 0, 0};
     uint32_t* src = static_cast<uint32_t*>(ext_00494000(tmp, 0x40, 0, 0));
@@ -203,14 +195,12 @@ extern void ext_004CFDE0(DWORD* out, DWORD value);
 extern void ext_00671F30(uint32_t* out);
 // Listed in CALLEES metadata (NMData::SeverEventData::vfunc_14) but NOT called by the 105-byte body.
 // Taking its address only; it does not run and does not change behavior.
-extern void* __thiscall ext_004C2070(void* self, void* arg1, uint32_t arg2);
 
 // @name NMData::IncarnationEventData::vfunc_15
 // @class NMData::IncarnationEventData
 // @summary Dispatches on a 32-bit key: 0x2EC stores self via ext_004CFDC0, 0x317 stores self via ext_004CFDE0 when self+0x180 == 4 (else zeroes out via ext_00671F30), any other key forwards to DesiredPoseEventData::vfunc_15; always returns out.
 // @field NMData::IncarnationEventData +0x180 uint32_t field_0x180
 DWORD* __thiscall fn_004CFE20(void* self, DWORD* out, DWORD key) {
-    (void)&ext_004C2070;  // metadata-only callee; not called by this function
 
     const DWORD selfValue = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));
 
@@ -366,8 +356,6 @@ extern void* __thiscall ext_00640110(void* self, const void* key);
 extern void __thiscall ext_00427550(void* self, const char* name);
 extern void __cdecl ext_00640BC0(void* node, float value);
 extern void __thiscall ext_004C1DE0(void* self, void* arg);
-extern void ext_0047A7F0();
-extern void ext_004CE950();
 
 void* __thiscall fn_004CE740(void* self, void* arg) {
     void* node = ext_00640110(arg, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F898)));
@@ -382,8 +370,6 @@ void* __thiscall fn_004CE740(void* self, void* arg) {
     ext_00640BC0(momentum_node, momentum_scale);
 
     ext_004C1DE0(self, arg);
-    (void)ext_0047A7F0;
-    (void)ext_004CE950;
     (void)mem_00AE29D0;
     return arg;
 }

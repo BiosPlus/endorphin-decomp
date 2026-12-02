@@ -583,7 +583,6 @@ extern void __fastcall ext_00712580(void* self);
 // Callee 0x00705450: sub_00705450 (384B)
 extern void __fastcall ext_00705450(void* self);
 // Callee 0x006FC3A0: sub_006FC3A0 (460B) -- referenced in metadata only; not called by this function's asm.
-extern void __fastcall ext_006FC3A0(void* self);
 // RDATA/global references from metadata; not accessed by the asm, kept as address-only references.
 extern int mem_00B5EB60;
 extern int mem_00B5EB78;
@@ -600,7 +599,6 @@ void fn_0070FE20(void* self) {
     ext_00712580(static_cast<char*>(self) + 0xE8);
     ext_00705450(self);
     // Address-only references (no access) so metadata-listed symbols are present.
-    (void)&ext_006FC3A0;
     (void)&mem_00B5EB60;
     (void)&mem_00B5EB78;
     (void)&mem_00B5EBA0;

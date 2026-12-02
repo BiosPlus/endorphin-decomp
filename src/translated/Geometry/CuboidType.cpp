@@ -161,8 +161,6 @@ extern float ext_005B11E0(void* self, int32_t index);
 // rdata constant 0x00993828: double 0.5
 extern const double mem_00993828;
 // Listed in metadata but not referenced by the disassembly (see (void)& below).
-extern void ext_00539AA0();
-extern void ext_00539FB0();
 extern const char mem_00925134[];
 
 // @name Geometry::CuboidType::vfunc_4
@@ -171,8 +169,6 @@ extern const char mem_00925134[];
 float __stdcall fn_005B12B0(float* a1, void* a2, const float* a3) {
     // Metadata-only references: the original bytes never call/read these. Taking the
     // address has no runtime effect; it only satisfies liftwork's metadata check.
-    (void)&ext_00539AA0;
-    (void)&ext_00539FB0;
     (void)&mem_00925134;
 
     for (int32_t i = 0; i < 3; ++i) {

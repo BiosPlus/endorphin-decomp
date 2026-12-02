@@ -146,11 +146,6 @@ extern int mem_00B40640;
 extern int mem_0093A444;
 // Metadata-only references: listed as callees/data for this function but not called or
 // dereferenced by the 223-byte body (checked against the disassembly). Address-only, no code.
-extern void ext_00528BB0();
-extern void ext_00528BD0();
-extern void ext_00528C70();
-extern void ext_00584C00();
-extern void ext_005ECF40();
 
 // @name NMData::HingeData::vfunc_61
 // @class NMData::HingeData
@@ -158,11 +153,6 @@ extern void ext_005ECF40();
 // @field NMData::HingeData +0x04 void* transform_interface_vptr
 // @field NMData::HingeData +0x17C void* field_0x17c
 extern float __thiscall fn_005E1970(void* self, int32_t index) {
-    (void)&ext_00528BB0;
-    (void)&ext_00528BD0;
-    (void)&ext_00528C70;
-    (void)&ext_00584C00;
-    (void)&ext_005ECF40;
     (void)&mem_0093A444;
 
     if (index >= 1) {
@@ -236,13 +226,6 @@ extern int mem_00B40640; // (global) listed in metadata; not referenced by the b
 
 // Callees listed in metadata but never called by the 123 bytes at 0x005ED550 (decoded: only
 // 0x005ECF40, 0x00528BD0, 0x00584C00, 0x00528BB0, 0x00528C70 are called). Address-only references below; no calls.
-extern void ext_00466910();
-extern void ext_00466F00();
-extern void ext_0053B470();
-extern void ext_00586D00();
-extern void ext_00661B10();
-extern void ext_00662120();
-extern void ext_0067E6C0();
 
 // @name NMData::HingeData::vfunc_14_off_C
 // @class NMData::HingeData
@@ -253,13 +236,6 @@ uint8_t fn_005ED550(void* self, uint32_t unusedArg0, uint32_t flags) {
     (void)&mem_0093A444;
     // Metadata-only references (see note above); taking the address has no runtime effect.
     (void)&mem_00B40640;
-    (void)&ext_00466910;
-    (void)&ext_00466F00;
-    (void)&ext_0053B470;
-    (void)&ext_00586D00;
-    (void)&ext_00661B10;
-    (void)&ext_00662120;
-    (void)&ext_0067E6C0;
 
     const uint8_t gate = ext_005ECF40(self, reinterpret_cast<void*>(&mem_0093A444), flags);
     if (gate == 0) {
@@ -429,12 +405,6 @@ extern uint32_t mem_00A8F2B8;
 extern uint32_t mem_00A9EE64;
 extern uint32_t __thiscall ext_0048EF80(void* self, uint32_t ret_iter, uint32_t first_proxy, uint32_t first_ptr, uint32_t last_proxy, uint32_t last_ptr);
 extern void __thiscall ext_00412690(void* self, uint32_t arg1);
-extern void ext_005A2F70(void);
-extern void ext_005A3500(void);
-extern void ext_005A7320(void);
-extern void ext_005DF5C0(void);
-extern void* __thiscall ext_0060C570(void* self);
-extern void ext_006A5C62(void);
 
 struct HingeAxisEntry {
     uint32_t index;
@@ -469,12 +439,6 @@ void __thiscall fn_005EECA0(void* self) {
         ext_00412690(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&entry)));
     }
 
-    (void)ext_005A2F70;
-    (void)ext_005A3500;
-    (void)ext_005A7320;
-    (void)ext_005DF5C0;
-    (void)ext_0060C570;
-    (void)ext_006A5C62;
     (void)mem_00924ECC;
     (void)mem_00924FDC;
     (void)mem_00924FE0;

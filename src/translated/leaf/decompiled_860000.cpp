@@ -976,12 +976,8 @@ namespace lift_0086AF30 {
 // @summary Copies count 32-bit dwords from src to dst.
 
 
-extern uint32_t ext_008599F0(const void* s);
-extern void* __cdecl ext_0086CCC0(void* self);
 
 extern void __cdecl fn_0086AF30(uint32_t* dst, const uint32_t* src, uint32_t count) {
-    (void)&ext_008599F0;
-    (void)&ext_0086CCC0;
     while (count != 0) {
         *dst++ = *src++;
         --count;
@@ -996,16 +992,12 @@ namespace lift_00864F30 {
 
 
 extern uint32_t mem_00AB98EC;
-extern uint32_t ext_008596E0(uint32_t size);
-extern void* ext_00859780(void* dst, const void* src, size_t n);
 
 uint32_t fn_00864F30(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint16_t* outRecord) {
     (void)arg1;
     (void)arg2;
     (void)arg3;
     (void)arg4;
-    (void)ext_008596E0;
-    (void)ext_00859780;
 
     outRecord[0] = 0x00CF;
     outRecord[1] = 0;
@@ -1062,7 +1054,6 @@ extern uint16_t sub_0086BF40(const uint8_t* obj) {
 
 // [0x0086B1C0]
 namespace lift_0086B1C0 {
-extern void* ext_0085D560(uint32_t size);
 extern uint32_t mem_00924248;
 extern uint32_t mem_00924210;
 extern uint32_t mem_00BC70E0;
@@ -1081,7 +1072,7 @@ extern uint32_t mem_00BC6578;
 void sub_0086B1C0(uint32_t* p)
 {
     // References kept from the original symbol map; not used by this routine's logic.
-    (void)&ext_0085D560; (void)&mem_00924248; (void)&mem_00924210; (void)&mem_00BC70E0;
+    (void)&mem_00924248; (void)&mem_00924210; (void)&mem_00BC70E0;
     (void)&mem_00BC70BC; (void)&mem_00BC70F4; (void)&mem_00BC6410; (void)&mem_00BC6578;
     uint32_t carry = p[0] & 1u;
     p[0] >>= 1;

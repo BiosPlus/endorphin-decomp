@@ -494,10 +494,6 @@ void __thiscall fn_004DCA50(void* this_ptr, void* arg1) {
     ext_004D9480(this_ptr, str2, lift_field<void*>(this_ptr, 0x168));
     reinterpret_cast<str_dtor_t>(mem_00924FF4)(str2);
 
-    (void)ext_004026E0;
-    (void)ext_004C28C0;
-    (void)ext_004DA180;
-    (void)ext_004DB070;
     (void)mem_00925134;
 }
 } // namespace lift_004DCA50
@@ -542,17 +538,11 @@ extern void ext_00640A80(void* node, uint8_t flag);
 extern void ext_00640BC0(void* node, float value);
 extern void ext_00640A50(void* node, int32_t value);
 extern void ext_004C1DE0(void* self, void* out);
-extern uintptr_t ext_00493E40(void* self);
-extern void ext_004DC370();
-extern void ext_00528B90(void* self, void* peer);
 
 void* fn_004D4310(void* self, void* out) {
     (void)mem_00924FF0;
     (void)mem_00924FF4;
     (void)mem_00B40640;
-    (void)ext_00493E40;
-    (void)ext_004DC370;
-    (void)ext_00528B90;
     ext_004D3E40(self);
 
     {
@@ -799,25 +789,6 @@ extern void* __thiscall ext_00594640(void* self, uint32_t key);
 extern void __thiscall ext_00673C20(void* self);
 
 // Trailing declarations placed before the next [0xVA] marker in src/NMData/RigEventData.cpp:
-extern void ext_004275E0();
-extern void ext_00427640();
-extern void ext_0046C0A0();
-extern void ext_0047A4A0();
-extern void ext_004C24C0();
-extern void ext_004D3940();
-extern void ext_004D4060();
-extern void ext_004D4190();
-extern void ext_004D42A0();
-extern void ext_004D8C30();
-extern void ext_004D8D70();
-extern void ext_004DA180();
-extern void ext_004DA510();
-extern void ext_004DB940();
-extern void ext_004EE590();
-extern void ext_0053F5F0();
-extern void ext_00586300();
-extern void ext_00587920();
-extern void ext_0063EFE0();
 
 extern void* const mem_00924FE0; // MSVCP80 basic_string(const basic_string&) copy ctor
 extern void* const mem_00924FEC; // MSVCP80 basic_string::empty
@@ -861,25 +832,6 @@ static inline void* ptr_of(uint32_t a) {
 // @field NMData::RigEventData +0x174 uint32_t field_0x174
 extern void __thiscall fn_004DA5D0(void* self, void* arg) {
     // Trailing declarations from the next function's header in src/NMData/RigEventData.cpp:
-    (void)&ext_004275E0;
-    (void)&ext_00427640;
-    (void)&ext_0046C0A0;
-    (void)&ext_0047A4A0;
-    (void)&ext_004C24C0;
-    (void)&ext_004D3940;
-    (void)&ext_004D4060;
-    (void)&ext_004D4190;
-    (void)&ext_004D42A0;
-    (void)&ext_004D8C30;
-    (void)&ext_004D8D70;
-    (void)&ext_004DA180;
-    (void)&ext_004DA510;
-    (void)&ext_004DB940;
-    (void)&ext_004EE590;
-    (void)&ext_0053F5F0;
-    (void)&ext_00586300;
-    (void)&ext_00587920;
-    (void)&ext_0063EFE0;
     (void)&mem_00924FCC;
     (void)&mem_00924FD4;
     (void)&mem_00924FDC;

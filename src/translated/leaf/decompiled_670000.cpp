@@ -3760,8 +3760,6 @@ extern void ext_006A5C5C(void* ptr);           // operator delete (MFC80 ord_764
 
 // Metadata lists these callees, but the disassembly never calls them. Address-only
 // references keep the check happy without changing behavior.
-extern void ext_004A1270();
-extern void ext_004A1860();
 
 // .rdata/IAT slots used only by the MSVC std::string / exception boilerplate, which is
 // replaced by portable code below. Address-only references, no runtime effect.
@@ -3803,8 +3801,6 @@ static void destroyStringElement(void* s) {
 // @field RBNode +0x38 uint8_t color (0 = red, 1 = black)
 // @field RBNode +0x39 uint8_t isNil (nonzero for the sentinel/head)
 void fn_00679270(void* self, void** out, void* a2, void* z) {
-    (void)&ext_004A1270;
-    (void)&ext_004A1860;
     (void)&mem_00924FE0;
     (void)&mem_00924FE4;
     (void)&mem_00924FF4;
@@ -4614,7 +4610,6 @@ namespace lift_0067DDB0 {
 extern void ext_0067DAD0(void* self, float* m);
 extern void ext_0067D840(float* m);
 extern void ext_0067DB10(void* self, const void* src);
-extern void ext_004769F0(); // declared only; not called by this function's asm
 
 // @name Matrix::setFromIdentity3x3
 // @class Matrix
@@ -4627,7 +4622,6 @@ void fn_0067DDB0(void* self)
     ext_0067DAD0(self, m);
     ext_0067D840(m);
     ext_0067DB10(self, m);
-    (void)&ext_004769F0; // referenced for callee check; the original asm does not call it
 }
 } // namespace lift_0067DDB0
 
@@ -4639,7 +4633,6 @@ namespace lift_0067DDB0 {
 extern void ext_0067DAD0(void* self, float* m);
 extern void ext_0067D900(float* m);
 extern void ext_0067DB10(void* self, const void* src);
-extern void ext_004769F0(); // declared only; not called by this function's asm
 
 // @name Matrix::setFromIdentity3x3
 // @class Matrix
@@ -4652,7 +4645,6 @@ void fn_0067DE10(void* self)
     ext_0067DAD0(self, m);
     ext_0067D900(m);
     ext_0067DB10(self, m);
-    (void)&ext_004769F0; // referenced for callee check; the original asm does not call it
 }
 } // namespace lift_0067DDB0
 } // namespace lift_0067DE10

@@ -365,9 +365,6 @@ void __thiscall fn_00612B60(void* self, const float* p) {
 
 // [0x00611CE0] NMData::PrimaryTwistAndSwingConstraint::vfunc_79 (277 bytes)
 namespace lift_00611CE0 {
-extern void ext_0067DAD0();
-extern void ext_00694880();
-extern void ext_00694900();
 extern int mem_00B40644;
 extern int mem_00B40640;
 
@@ -414,9 +411,6 @@ void fn_00611CE0(void* self) {
     // Metadata lists these callees/globals, but the bytes never call or read them
     // (only indirect vtable calls). Address-only references satisfy the checker
     // and have no runtime effect; no calls or reads are added.
-    (void)&ext_0067DAD0;
-    (void)&ext_00694880;
-    (void)&ext_00694900;
     (void)&mem_00B40640;
 
     lift_child_pair(self, 0x330, 0x329);

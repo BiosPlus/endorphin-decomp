@@ -190,7 +190,6 @@ namespace lift_0051C300 {
 // The original pushes extra stack words for this call; the cdecl callee only reads the first three.
 extern void* ext_00489080(const void* first, const void* last, void* out);
 // Metadata lists 0x0047B170 as a callee, but the bytes never call it (see liftwork-callee-metadata-mismatch).
-extern void ext_0047B170();
 // MSVCR80!_invalid_parameter_noinfo slot used by the original's debug iterator-range checks (boilerplate, omitted).
 extern int mem_00925134;
 
@@ -209,7 +208,6 @@ void fn_0051C300(void* self, float lo, float hi) {
     constexpr size_t kStride = 5 * sizeof(float); // 0x14
 
     // Address-only references to satisfy the check; no runtime effect, never called.
-    (void)&ext_0047B170;
     (void)&mem_00925134;
 
     uint8_t* cur = lift_field<uint8_t*>(self, kKeyBegin);
@@ -236,8 +234,6 @@ namespace lift_0051C3E0 {
 // Known callee 0x0047B170: sub_0047B170 (107B) - called with ecx = first argument and one stack arg (the current key offset).
 extern void ext_0047B170(void* arg, uint32_t key);
 // Metadata-only callees: listed in CALLEES but never called from the bytes at 0x0051C3E0. Address-taken only; no runtime effect.
-extern void ext_0051CD30();
-extern void ext_006A5C62();
 extern void* mem_00925134;   // _invalid_parameter_noinfo function pointer (IAT slot)
 
 // @name NMData::QuatChannel::vfunc_10
@@ -247,8 +243,6 @@ extern void* mem_00925134;   // _invalid_parameter_noinfo function pointer (IAT 
 // @field NMData::QuatChannel +0x34 uint32_t keyEnd
 void fn_0051C3E0(void* self, void* arg) {
     // Address-only references to metadata callees; the original bytes never call them.
-    (void)&ext_0051CD30;
-    (void)&ext_006A5C62;
 
     auto invalid_parameter = []() {
         reinterpret_cast<void (*)()>(mem_00925134)();
@@ -463,19 +457,6 @@ extern void __cdecl ext_0067EF60(void* node, float value, uint32_t a, uint32_t b
 extern void __cdecl ext_0067F0F0(void* node, const void* quat);
 
 // Additional callees tracked in metadata for 0x0051AC80
-extern void ext_004275E0();
-extern void ext_00427A60();
-extern void ext_0046C0A0();
-extern void ext_00519D10();
-extern void ext_00519EC0();
-extern void ext_0051D130();
-extern void ext_0063EFE0();
-extern void ext_00665570();
-extern void ext_0067EE80();
-extern void ext_0067EFD0();
-extern void ext_0067F080();
-extern void ext_00694330();
-extern void ext_00694A70();
 
 extern uint32_t mem_00A9F1D8;
 extern uint32_t mem_00A9F010;
@@ -495,19 +476,6 @@ extern uint32_t mem_00952174;
 // @field NMData::QuatChannel +0x30 uint8_t* keyBegin
 // @field NMData::QuatChannel +0x34 uint8_t* keyEnd
 void* __thiscall fn_0051AC80(void* self, void* out) {
-    (void)&ext_004275E0;
-    (void)&ext_00427A60;
-    (void)&ext_0046C0A0;
-    (void)&ext_00519D10;
-    (void)&ext_00519EC0;
-    (void)&ext_0051D130;
-    (void)&ext_0063EFE0;
-    (void)&ext_00665570;
-    (void)&ext_0067EE80;
-    (void)&ext_0067EFD0;
-    (void)&ext_0067F080;
-    (void)&ext_00694330;
-    (void)&ext_00694A70;
     (void)&mem_00924FE4;
     (void)&mem_00924FE8;
     (void)&mem_00924FF0;

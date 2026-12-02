@@ -606,9 +606,6 @@ void fn_008716C0(void* self, void* arg) {
 namespace lift_008709B0 {
 extern void __thiscall ext_0058F200(void* self);
 extern void __thiscall ext_00870650(void* self, uint32_t arg);
-extern void ext_0049E2F0();
-extern void ext_00671F30();
-extern void ext_00685900();
 extern uint32_t mem_00924FE8;
 
 // @name NMData::Marker::Marker
@@ -634,7 +631,6 @@ void* __thiscall fn_008709B0(void* self, uint32_t arg) {
     reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE8))(p + 0x154);
     lift_field<uint32_t>(p, 0x174) = 0;
     ext_00870650(self, arg);
-    (void)&ext_0049E2F0; (void)&ext_00671F30; (void)&ext_00685900;
     return self;
 }
 } // namespace lift_008709B0
@@ -646,9 +642,6 @@ namespace lift_00870AD0 {
 namespace lift_008709B0 {
 extern void __thiscall ext_0058F200(void* self);
 extern void __thiscall ext_008707F0(void* self, uint32_t arg);
-extern void ext_0049E2F0();
-extern void ext_00671F30();
-extern void ext_00685900();
 extern uint32_t mem_00924FE8;
 
 // @name NMData::Marker::Marker
@@ -674,7 +667,6 @@ void* __thiscall fn_00870AD0(void* self, uint32_t arg) {
     reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE8))(p + 0x154);
     lift_field<uint32_t>(p, 0x174) = 0;
     ext_008707F0(self, arg);
-    (void)&ext_0049E2F0; (void)&ext_00671F30; (void)&ext_00685900;
     return self;
 }
 } // namespace lift_008709B0

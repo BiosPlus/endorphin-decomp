@@ -31,9 +31,7 @@ extern uint32_t ext_00524CE0(void* self, uint32_t arg);
 // Known callee 0x0055DA20: initDwordPair (stores two stack-passed DWORDs into object at ECX).
 extern void ext_0055DA20(void* self, uint32_t a, void* b);
 // Known callee 0x005049B0: Unknown::GetElementPtr (metadata only in this function; not called).
-extern void* ext_005049B0(void* self, uint32_t idx);
 // Known callee 0x006A725C: thunk_MSVCR80__CIexp (metadata only in this function; not called).
-extern void ext_006A725C(void);
 
 // IAT slot for MSVCP80 std::operator==(const std::string&, const char*).
 extern void* mem_00924FC0;
@@ -47,8 +45,6 @@ extern int mem_00925134;
 // @class ThreeLayerNet
 // @summary Compares arg2 against a constant string; on match lazily caches sub_00522580 and stores the cached value into arg2 + object at self+0xDC, else forwards arg1 to NetworkConnectorData::vfunc_13. Returns arg2 on match, arg1 otherwise.
 void* fn_005227C0(void* self, uint32_t arg1, void* arg2) {
-    (void)&ext_005049B0;
-    (void)&ext_006A725C;
     (void)&mem_00925134;
 
     using MatchFn = bool (*)(const void* str, const char* lit);

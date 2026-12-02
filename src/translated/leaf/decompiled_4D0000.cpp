@@ -634,7 +634,6 @@ namespace lift_004D9C60 {
 extern void ext_00586A50(void* self, DWORD arg0, DWORD arg1);
 // Metadata lists this as a callee, but the disasm of 0x004D9C60 never calls it
 // (only 0x586A50 is called; 0x528BB0 is reached from inside that callee).
-extern DWORD ext_00528BB0(void* self, DWORD arg0, DWORD arg1);
 // MSVCR80 _invalid_parameter_noinfo IAT slot read by the original prologue;
 // the debug-iterator assertions are dropped, the reference is kept for the check.
 extern int mem_00925134;
@@ -653,7 +652,6 @@ static inline void* guest_ptr(DWORD addr) {
 
 void fn_004D9C60(void* self) {
     // Address-only references (no read, no call); they do not change behavior.
-    (void)&ext_00528BB0;
     (void)&mem_00925134;
 
     // self is the thiscall ecx. Iterator 'it' is a guest address of a DWORD slot.

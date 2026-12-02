@@ -309,12 +309,6 @@ namespace lift_0048DE90 {
     extern uint32_t mem_00A9F9C4;
 
 void __thiscall fn_0048DE90(void* self) {
-    (void)&ext_004275E0;
-    (void)&ext_004C24C0;
-    (void)&ext_004E9BD0;
-    (void)&ext_0063EFE0;
-    (void)&ext_0063F530;
-    (void)&ext_0067EE80;
     (void)&mem_00A9F1A4;
     (void)&mem_00A9F1A8;
     (void)&mem_00A9F9C4;
@@ -375,9 +369,6 @@ void* __thiscall fn_004869D0(void* self, void* xmlNode) {
     void* node2 = ext_00640390(xmlNode, mem_00A9F1A8, 0);
     ext_004E9CB0(static_cast<uint8_t*>(self) + 0x224, node2);
 
-    (void)&ext_0048BC80;
-    (void)&ext_0048DDA0;
-    (void)&ext_00660A50;
 
     return xmlNode;
 }

@@ -51,7 +51,6 @@ extern uint32_t __thiscall ext_006DC510(void* self, int32_t index, uint32_t a, u
 // Known callee 0x006C9930: sub_006C9930. Caller passes one value in ECX and returns a byte in AL.
 extern uint8_t __fastcall ext_006C9930(uint32_t value);
 // Listed in metadata but not invoked by the disassembly (address-only reference in body).
-extern void ext_0077FB70();
 
 // @name FbxExporter::testElementsFromIndex1_006DCBB0
 // @class FbxExporter
@@ -60,7 +59,6 @@ extern void ext_0077FB70();
 // @field Unknown +0xC8 uint32_t elementsPtr (read via ext_006DC510)
 uint8_t __thiscall fn_006DCBB0(void* self, uint32_t a, uint32_t b, uint32_t c) {
     // Listed callee 0x0077FB70 is not invoked in the disassembly; reference its address only.
-    (void)&ext_0077FB70;
     uint8_t result = 0;
     int32_t index = 1;
     if (ext_006DC550(self) > index) {

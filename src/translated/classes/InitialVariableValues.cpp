@@ -117,7 +117,6 @@ extern void* ext_005049B0(void* self, uint32_t idx);      // GetElementPtr, this
 extern DWORD ext_00527660(void);                          // sub_00527660, cdecl, returns DWORD
 extern void* ext_0055DA20(void* self, DWORD a, DWORD b);  // initDwordPair, thiscall + 2 stack args
 extern void  ext_00661650(void* self, void* elem);        // thiscall + 1 stack arg
-extern void* ext_0066A820(void* self, const char* fmt, ...);  // Unknown::appendFormat (not called here)
 
 // Data / import-slot globals.
 extern DWORD mem_00A9F3B4;  // const char* literal used by first compare
@@ -141,7 +140,6 @@ void* fn_00527740(void* self, void* a1, void* a2) {
     auto cstr_of = [](DWORD v) { return reinterpret_cast<const char*>(static_cast<uintptr_t>(v)); };
 
     // Metadata-only references (not accessed by the 201-byte body).
-    (void)&ext_0066A820;
     (void)&mem_00924FF0;
 
     uint8_t* const obj = static_cast<uint8_t*>(self);

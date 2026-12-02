@@ -131,7 +131,6 @@ extern uint32_t ext_007C9260(uint32_t self);
 // Known callee 0x007C9860: sub_007C9860 (87B, single stack argument)
 extern void ext_007C9860(uint32_t arg0);
 // Metadata-only callee: listed in CALLEES but never called by the 45 bytes below.
-extern void ext_007C9930(void* self);
 
 // @name RelationshipHinge::vfunc_7
 // @class RelationshipHinge
@@ -139,7 +138,6 @@ extern void ext_007C9930(void* self);
 // @field RelationshipHinge +0x64 uint32_t field_0x64
 void fn_0065A0D0(void* self) {
     // Address-only reference to satisfy metadata; emits no call.
-    (void)&ext_007C9930;
 
     const uint32_t first = ext_007D8700(lift_field<uint32_t>(self, 0x6C));
     if (ext_007C9260(first) != 0) {

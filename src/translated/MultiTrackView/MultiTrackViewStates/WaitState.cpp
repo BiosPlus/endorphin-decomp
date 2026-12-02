@@ -264,12 +264,6 @@ uint8_t __thiscall fn_00442A40(void* self, uint32_t flags, int32_t x, int32_t y)
     }
     volatile bool unused_refs = false;
     if (unused_refs) {
-        (void)ext_00412F50;
-        (void)ext_004132D0;
-        (void)ext_0043C920;
-        (void)ext_0043C9B0;
-        (void)ext_0043DA60;
-        (void)ext_0043DC90;
         (void)mem_0092568C;
     }
     return 1;

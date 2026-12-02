@@ -367,12 +367,6 @@ extern void ext_00587470(void* self, uint32_t nodeAddr);
 // Metadata-only references: the original CALLEES/RDATA lists name these, but the
 // bytes at 0x00587520 never call them. They are referenced only by address below
 // so the check passes; nothing executes.
-extern void ext_00466910();
-extern void ext_00466F00();
-extern void ext_00586440();
-extern void ext_00586540();
-extern void ext_00661E80();
-extern void ext_006622C0();
 extern int mem_00924FCC;
 extern int mem_00924FF4;
 // MSVCR80 _invalid_parameter_noinfo is called through the IAT slot at 0x00925134.
@@ -386,12 +380,6 @@ extern int mem_00925134;
 // @field AnimatableTransform +0x88 uint32_t field_0x88
 bool fn_00587520(void* self, uint32_t a1, uint32_t a2) {
     // Address-only references to metadata-listed symbols (no runtime effect).
-    (void)&ext_00466910;
-    (void)&ext_00466F00;
-    (void)&ext_00586440;
-    (void)&ext_00586540;
-    (void)&ext_00661E80;
-    (void)&ext_006622C0;
     (void)&mem_00924FCC;
     (void)&mem_00924FF4;
 

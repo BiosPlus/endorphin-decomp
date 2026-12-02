@@ -301,19 +301,6 @@ namespace lift_005F17B0 {
 
 extern void* __cdecl ext_006A5C62(uint32_t size);
 extern void __thiscall ext_005EEEF0(void* self);
-extern void ext_00412690();
-extern void ext_004275E0();
-extern void ext_00427640();
-extern void ext_00427A60();
-extern void ext_0053F5F0();
-extern void ext_0058F630();
-extern void ext_005A35D0();
-extern void ext_005ED750();
-extern void ext_005EE9A0();
-extern void ext_005F28D0();
-extern void ext_0063EFE0();
-extern void ext_0063F530();
-extern void ext_0067EFD0();
 
 extern uint32_t mem_00B40640;
 extern uint32_t mem_00924EAC;
@@ -371,10 +358,6 @@ extern void* __thiscall fn_005F17B0(uint8_t* self_off_c)
         reinterpret_cast<uint32_t*>(lift_field<uintptr_t>(edi_off4, 0x0))[0x20 / 4]);
     lift_field<uint8_t>(esi, 0x148) = vfunc_20(edi_off4);
 
-    (void)ext_00412690; (void)ext_004275E0; (void)ext_00427640; (void)ext_00427A60;
-    (void)ext_0053F5F0; (void)ext_0058F630; (void)ext_005A35D0; (void)ext_005ED750;
-    (void)ext_005EE9A0; (void)ext_005F28D0; (void)ext_0063EFE0; (void)ext_0063F530;
-    (void)ext_0067EFD0;
     (void)mem_00924EAC; (void)mem_00924FC0; (void)mem_00924FDC; (void)mem_00924FE8;
     (void)mem_00924FEC; (void)mem_00924FF4; (void)mem_0092500C; (void)mem_00925134;
     (void)mem_00A9EDA8; (void)mem_00A9F5D0; (void)mem_00A9F738; (void)mem_00A9F7F4;

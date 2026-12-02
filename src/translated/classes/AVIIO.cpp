@@ -44,9 +44,6 @@ extern float   ext_00661A30(void* self);
 extern int32_t ext_006A6DE0(double value);
 extern void    ext_00553080(void* self, int32_t value);
 extern void    ext_00403420(void* self, int32_t value);
-extern void    ext_0047B170(void* self, const float* value);
-extern void    ext_0056B670(void);
-extern void    ext_006A6E92(void);
 extern int     mem_0092520C;
 extern int     mem_009575A8;
 extern int     mem_00993828;
@@ -63,9 +60,6 @@ extern int     mem_00993828;
 void fn_00402300(void* self, int32_t arg1) {
     // Metadata-only references (not executed): the check expects these symbols
     // to be named in the body; taking their address has no runtime effect.
-    (void)&ext_0047B170;
-    (void)&ext_0056B670;
-    (void)&ext_006A6E92;
     (void)&mem_0092520C;
     (void)&mem_009575A8;
     (void)&mem_00993828;

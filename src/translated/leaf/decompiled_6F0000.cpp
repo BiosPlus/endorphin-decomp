@@ -1781,14 +1781,12 @@ void fn_006F0160(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x006F6B40]
 namespace lift_006F6B40 {
-extern void ext_006A5C5C(void);
 extern const char* ext_00782CB0(DWORD selector);
 
 // @name GetRigidNameThunk
 // @summary Forwards the selector argument to GetRigidName and returns its label string.
 extern const char* __stdcall sub_006F6B40(DWORD selector)
 {
-    (void)&ext_006A5C5C; // listed callee; not invoked on this path
     return ext_00782CB0(selector);
 }
 } // namespace lift_006F6B40
@@ -1819,14 +1817,8 @@ namespace lift_006F9DC0 {
 // @field Unknown +0x0C uint8_t field_0x0C
 
 
-extern void* __thiscall ext_006FBC50(void*);
-extern void* __thiscall ext_006B9D10(void*);
-extern void* __thiscall ext_006F8AC0(void*);
 
 void* __thiscall fn_006F9DC0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint8_t arg4) {
-    (void)ext_006FBC50;
-    (void)ext_006B9D10;
-    (void)ext_006F8AC0;
     lift_field<uint32_t>(self, 0x00) = arg1;
     lift_field<uint32_t>(self, 0x04) = arg2;
     lift_field<uint32_t>(self, 0x08) = arg3;
@@ -2389,15 +2381,11 @@ namespace lift_006F6E40 {
 // @summary Forwards its single stack argument to ext_00782CD0 and returns that result unchanged.
 
 extern uint32_t __cdecl ext_00782CD0(uint32_t selector);
-extern void __cdecl ext_006F9E60(void);
-extern void __thiscall ext_00711DA0(void* self, uint32_t value);
 extern char mem_00B5E438;
 
 extern uint32_t __stdcall fn_006F6E40(uint32_t arg0) {
     // Metadata-only references (not executed): the check lists these, but the
     // original bytes never call/read them. Address-of only, no runtime effect.
-    (void)&ext_006F9E60;
-    (void)&ext_00711DA0;
     (void)&mem_00B5E438;
 
     return ext_00782CD0(arg0);
@@ -2429,15 +2417,11 @@ namespace lift_006F6E40 {
 // @summary Forwards its single stack argument to ext_00782CD0 and returns that result unchanged.
 
 extern uint32_t __cdecl ext_00782C00(uint32_t selector);
-extern void __cdecl ext_006F9E60(void);
-extern void __thiscall ext_00711DA0(void* self, uint32_t value);
 extern char mem_00B5E438;
 
 extern uint32_t __stdcall fn_006F6900(uint32_t arg0) {
     // Metadata-only references (not executed): the check lists these, but the
     // original bytes never call/read them. Address-of only, no runtime effect.
-    (void)&ext_006F9E60;
-    (void)&ext_00711DA0;
     (void)&mem_00B5E438;
 
     return ext_00782C00(arg0);
@@ -2454,15 +2438,11 @@ namespace lift_006F6E40 {
 // @summary Forwards its single stack argument to ext_00782CD0 and returns that result unchanged.
 
 extern uint32_t __cdecl ext_00782C80(uint32_t selector);
-extern void __cdecl ext_006F9E60(void);
-extern void __thiscall ext_00711DA0(void* self, uint32_t value);
 extern char mem_00B5E438;
 
 extern uint32_t __stdcall fn_006F6940(uint32_t arg0) {
     // Metadata-only references (not executed): the check lists these, but the
     // original bytes never call/read them. Address-of only, no runtime effect.
-    (void)&ext_006F9E60;
-    (void)&ext_00711DA0;
     (void)&mem_00B5E438;
 
     return ext_00782C80(arg0);
@@ -2479,15 +2459,11 @@ namespace lift_006F6E40 {
 // @summary Forwards its single stack argument to ext_00782CD0 and returns that result unchanged.
 
 extern uint32_t __cdecl ext_00782C40(uint32_t selector);
-extern void __cdecl ext_006F9E60(void);
-extern void __thiscall ext_00711DA0(void* self, uint32_t value);
 extern char mem_00B5E438;
 
 extern uint32_t __stdcall fn_006F69B0(uint32_t arg0) {
     // Metadata-only references (not executed): the check lists these, but the
     // original bytes never call/read them. Address-of only, no runtime effect.
-    (void)&ext_006F9E60;
-    (void)&ext_00711DA0;
     (void)&mem_00B5E438;
 
     return ext_00782C40(arg0);
@@ -2617,10 +2593,7 @@ void* fn_006F8AD0(void* self, void* arg) {
 // [0x006FA350] sub_006FA350 (32 bytes)
 namespace lift_006FA350 {
 // Known callee 0x006B9950: sub_006B0050 (Stores address of mem_00991168 into field at offset +0x0.)
-extern void ext_006B9950();
 // Known callee 0x006F8AD0: Unknown::copyHeaderAndForward_006F8AD0 (Copies the leading dword of the source record into this object's first field, then forwards the source pointer advanced by 4 to conditionalAllocAndCopy on the subobject at +0x04. Returns this.)
-extern void ext_006F8AD0();
-extern void ext_00782C40();
 
 // @name matchSupportedInterface
 // @class (none; free function)
@@ -2628,9 +2601,6 @@ extern void ext_00782C40();
 void* fn_006FA350(void* self, DWORD arg0, DWORD arg1) {
     // Metadata-only references: the original bytes never call these callees
     // (verified: only je/cmp/setne/ret). Taking the address has no runtime effect.
-    (void)&ext_006B9950;
-    (void)&ext_006F8AD0;
-    (void)&ext_00782C40;
     (void)arg1;
     if (arg0 == 0u || arg0 == 2u || arg0 == 0xDE1947F3u) {
         return self;
@@ -2843,19 +2813,11 @@ extern uint16_t* (*mem_0092515C)(uint16_t* dst, const uint16_t* src);
 extern uint16_t* (*mem_00925158)(uint16_t* str, const uint16_t* delim);
 // Listed in CALLEES metadata but never called by the 143 bytes at 0x006FF7E0.
 // Address-only references satisfy the checker; no runtime effect.
-extern void ext_007831E0();
-extern void ext_00783270();
-extern void ext_007833B0();
-extern void ext_007833F0();
 
 // @name CopyNthU16Token
 // @summary Zeroes out[0]; if maxIndex is below the non-delimiter run count of src (ext_006FF760), copies the maxIndex-th wcstok token of src (split on list) into out via a temporary heap copy; always returns 0.
 // @field unknown +0x00 uint16_t out[0]
 uint8_t fn_006FF7E0(uint16_t* out, int maxIndex, const uint16_t* src, const uint16_t* list) {
-    (void)&ext_007831E0;
-    (void)&ext_00783270;
-    (void)&ext_007833B0;
-    (void)&ext_007833F0;
     if (out == nullptr) {
         return 0;
     }

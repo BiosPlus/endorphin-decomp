@@ -174,9 +174,6 @@ extern int mem_00924FF4;
 extern int mem_00925134;
 // Callees/globals listed in metadata but not referenced by the 251-byte body.
 // Address-only references (no call, no read) per project convention.
-extern void ext_00427550();
-extern void ext_004C1DE0();
-extern void ext_00640110();
 extern int mem_00924FF0;
 extern int mem_00A9F96C;
 
@@ -198,9 +195,6 @@ static inline void* as_ptr(uint32_t value) {
 void __thiscall fn_004C8340(void* self) {
     // Metadata-only address references (no call/read at runtime): the check lists these
     // callees/globals, but this body never calls or reads them.
-    (void)&ext_00427550;
-    (void)&ext_004C1DE0;
-    (void)&ext_00640110;
     (void)&mem_00924FF0;
     (void)&mem_00A9F96C;
 

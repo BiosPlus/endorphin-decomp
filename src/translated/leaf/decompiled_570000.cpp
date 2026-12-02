@@ -3558,10 +3558,7 @@ extern void __thiscall ext_006244E0(void* self, void* node);
 // Known callee 0x00570380: readUntilNewline (Reads one char at a time from the istream until '\n' is consumed (returns true) or the stream fails (returns false).)
 extern bool __stdcall ext_00570380(void* stream);
 // Known callee 0x00570700: readSectionUntilMarker (Reads lines from stream into this+0x46c, skipping '#' comment lines via ext_00570380, until a line equals marker; returns false on stream failure.)
-extern bool __thiscall ext_00570700(void* self, void* marker, void* stream);
-extern void __thiscall ext_00570BB0(void* self);
 // Known callee 0x00665010: StringBeginEndDispatch (Takes begin() and end() iterators of the std::string at self, packs them into a pair, calls 0x00664D40 with the string twice, and returns self.)
-extern void* __thiscall ext_00665010(void* self);
 
 // .rdata / IAT references from the original asm. The portable body throws std::length_error
 // directly and uses no IAT calls, so these are only address-taken (no runtime effect).
@@ -3625,10 +3622,6 @@ void rotateLeftInline(void* self, void* x) {
 // @field TreeNode +0x2D uint8_t isNil
 void fn_00576B50(void* self, void* out, bool addLeft, void* where, const void* value) {
     // Metadata-only references (see comment above the mem_ block); no runtime effect.
-    (void)&ext_00570380;
-    (void)&ext_00570700;
-    (void)&ext_00570BB0;
-    (void)&ext_00665010;
     (void)&mem_00924FC0; (void)&mem_00924FC8; (void)&mem_00924FDC; (void)&mem_00924FE0;
     (void)&mem_00924FE4; (void)&mem_00924FF4; (void)&mem_009250DC; (void)&mem_009250EC;
     (void)&mem_009251C4; (void)&mem_00A9F608;

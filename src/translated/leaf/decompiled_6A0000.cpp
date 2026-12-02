@@ -716,16 +716,10 @@ namespace lift_006AD290 {
 
 
 extern void (__thiscall *mem_009242FC)(void* self);
-extern void ext_006A5EA8(void);
-extern void ext_006AD0D0(void);
-extern void ext_006A8980(void);
 extern uint32_t mem_00925688;
 extern uint32_t mem_009256BC;
 
 extern void* __thiscall fn_006AD290(void* self) {
-    (void)ext_006A5EA8;
-    (void)ext_006AD0D0;
-    (void)ext_006A8980;
     (void)mem_00925688;
     (void)mem_009256BC;
     uint8_t* p = static_cast<uint8_t*>(self);

@@ -78,7 +78,6 @@ extern void* __fastcall fn_00532200(void* self, int edx_unused, void*** obj) {
 
 // [0x005321B0]
 namespace lift_005321B0 {
-extern void __stdcall ext_0067DAD0(float x, float y, float z);
 extern void (__stdcall *mem_009253D0)(float, float, float);
 
 // @name HasConstantTMPtr::vfunc_13
@@ -90,7 +89,6 @@ extern void __fastcall fn_005321B0(void* self) {
     float x = lift_field<float>(tm, 0x30);
     float y = lift_field<float>(tm, 0x34);
     float z = lift_field<float>(tm, 0x38);
-    (void)&ext_0067DAD0;
     mem_009253D0(x, y, z);
 }
 } // namespace lift_005321B0

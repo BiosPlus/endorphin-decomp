@@ -304,7 +304,6 @@ extern void* ext_0048EF80(void* self, void* ret_iter, void* first_proxy, uint32_
 extern void ext_005EEB90(void* self, int32_t index);
 // Known callee 0x005851B0: AnimatableTransform::vfunc_14_off_C. Listed as a callee of this function, but no
 // direct call to it appears in the bytes; it is probably the vtable dispatch target at slot +0xF0 (not verified).
-extern uint8_t ext_005851B0(void* self, uint32_t arg1, uint32_t arg2);
 
 // @name NMData::FixedPathJointData::vfunc_67
 // @class NMData::FixedPathJointData
@@ -328,7 +327,6 @@ void fn_005EEDB0(void* self) {
     ext_0048EF80(vec, ret_iter, vec, first, vec, last);
 
     // Callee 0x005851B0 is listed for this function but has no direct call in the bytes; reference only, no call.
-    (void)&ext_005851B0;
 
     // Loop: for (i = 0; i < vfunc_60(); ++i) ext_005EEB90(self, i);
     // The count is re-fetched through the vtable on every iteration, as in the original.
@@ -743,7 +741,6 @@ extern void __thiscall ext_005EB5A0(void* self, void* arg);
 extern void* __thiscall ext_0048EF80(void* self, void* ret_iter, void* first_proxy, uint32_t first_ptr,
                                          void* last_proxy, uint32_t last_ptr);
 // Known callee 0x005EEB90 (sub_005EEB90, 38B). Listed as a callee but has no direct call in the bytes; metadata-only reference.
-extern void __thiscall ext_005EEB90(void* self, int32_t index);
 // Global dword at 0x00A9EF14 (holds 0x00986F54). Its value is passed through as a stack argument, not dereferenced.
 extern void* mem_00A9EF14;
 // IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo. Metadata-only reference; not a real access.
@@ -754,8 +751,6 @@ extern int mem_00925134;
 // @summary Passes the global value at mem_00A9EF14 and arg1 through ext_006404E0, forwards that result to NMData::RelationshipData::vfunc_22 on this, and returns arg1.
 void* __thiscall fn_005EBF70(void* self, void* arg1) {
     // Metadata-only references to listed callees (no direct call in the original bytes).
-    (void)&ext_0048EF80;
-    (void)&ext_005EEB90;
     (void)&mem_00925134;
 
     void* g = mem_00A9EF14;
@@ -861,8 +856,6 @@ void __thiscall fn_005E4710(void* self, uint32_t target_state, void* arg2) {
 namespace lift_005ECF40 {
 // Known callee 0x005851B0: AnimatableTransform::vfunc_14_off_C (Checks if field_0x5c is nonzero and if arg2 contains the bit flag for vfunc_0x2C().)
 extern uint8_t ext_005851B0(void* self, uint32_t arg1, uint32_t arg2);
-extern void ext_005E4990();
-extern void ext_005EBCF0();
 extern char mem_0093A444[];
 extern int mem_00925134;
 
@@ -882,8 +875,6 @@ static inline R vcall(void* obj, size_t slot, Args... args) {
 uint8_t fn_005ECF40(void* self, uint32_t arg1, uint32_t arg2) {
     (void)arg1;
     // Metadata-only address references: CALLEES/RDATA list these, but the bytes never call or read them.
-    (void)&ext_005E4990;
-    (void)&ext_005EBCF0;
     (void)&mem_00925134;
 
     // Base-class call: result is the function's return value.
@@ -1183,8 +1174,6 @@ void ext_006404E0();
 extern uint32_t mem_00A9EF14;
 
 uint32_t __thiscall fn_005EE290(void* self, uint32_t arg) {
-    (void)ext_005EB5A0;
-    (void)ext_006404E0;
     (void)mem_00A9EF14;
     ext_005ED960(self);
     ext_005EBDD0(self, arg);
@@ -1196,8 +1185,6 @@ uint32_t __thiscall fn_005EE290(void* self, uint32_t arg) {
 namespace lift_005ECD10 {
 extern void __thiscall ext_005EBCF0(void* self, const float* val);
 extern void __thiscall ext_005E4990(void* self, const float* val);
-extern void ext_00586D00();
-extern void ext_0067DDB0();
 extern uint8_t mem_00B40640[];
 
 // @name NMData::FixedPathJointData::vfunc_37
@@ -1205,8 +1192,6 @@ extern uint8_t mem_00B40640[];
 // @summary Forwards a float value by pointer to ext_005EBCF0 and ext_005E4990.
 void __thiscall fn_005ECD10(void* self, const float* arg)
 {
-    (void)ext_00586D00;
-    (void)ext_0067DDB0;
     (void)mem_00B40640;
     float val = *arg;
     ext_005EBCF0(self, &val);
@@ -1254,9 +1239,6 @@ void* __thiscall fn_005E24F0(void* self, void* arg0, void* arg1) {
         }
     }
 
-    (void)&ext_005EBDD0;
-    (void)&ext_005ED960;
-    (void)&ext_005EDA00;
     return arg0;
 }
 } // namespace lift_005E24F0

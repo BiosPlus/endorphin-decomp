@@ -2957,9 +2957,6 @@ extern uint32_t* ext_00621740(uint8_t* self, uint32_t* out_iter, uint32_t first_
 extern int mem_00925134; // IAT slot holding _invalid_parameter_noinfo
 // Listed in callee metadata but never called by the 98-byte body (only 0x406510 and 0x621740 are called).
 // Address-only references below keep the check satisfied without adding behavior.
-extern void ext_00648480();
-extern void ext_00673C20();
-extern void ext_0067DAD0();
 
 static inline uint32_t as_u32(const void* p) {
     return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
@@ -2975,9 +2972,6 @@ static inline uint32_t as_u32(const void* p) {
 void fn_00621AC0(void* self) {
     // Original loads the invalid-parameter handler pointer from the IAT at entry.
     const uint32_t invalid_param_handler = static_cast<uint32_t>(mem_00925134);
-    (void)&ext_00648480;
-    (void)&ext_00673C20;
-    (void)&ext_0067DAD0;
 
     uint32_t sret_a[2] = {0, 0};
     uint32_t out_iter[2] = {0, 0};
@@ -4655,7 +4649,6 @@ inline uint32_t dword_of(const void* p) {
 void* fn_00625A30(void* self, void* outIter, bool addLeft, void* where, const uint32_t* src) {
     auto rotateLeft = reinterpret_cast<void (__thiscall*)(void*, void*)>(ext_00624F50);
     auto rotateRight = reinterpret_cast<void (__thiscall*)(void*, void*)>(ext_00624C90);
-    (void)&ext_00624D30;  // metadata-only reference; the asm never calls 0x00624D30
 
     // if (_Mysize >= 0x15555554) throw length_error("map/set<T> too long");
     // The SEH frame and try-level bookkeeping are omitted. The temporary string
@@ -5314,8 +5307,6 @@ void fn_00620AC0() {
     // Metadata-only: CALLEES lists ext_00610480 and ext_0062D010, but the bytes at
     // 0x00620AC0 never call them (rel32 targets decoded: 0x66AD10, 0x6202B0, 0x6798D0,
     // 0x6790C0, 0x620860, 0x6204D0, 0x43A910). Taking the address has no runtime effect.
-    (void)&ext_00610480;
-    (void)&ext_0062D010;
 }
 } // namespace lift_00620AC0
 
@@ -6225,8 +6216,6 @@ extern void* ext_006A6E9E(void* inPtr, ptrdiff_t vfDelta,
 extern int mem_00924FE4;   // std::basic_string<char>::basic_string(const char*)
 extern int mem_00924FD0;   // std::operator+(const char-string&, const char-string&) (sret)
 extern int mem_00924FEC;   // RDATA constant listed in metadata; not read by the disassembly
-extern void ext_0041A920();   // listed in callee metadata; not called by the disassembly
-extern void ext_00624800();   // listed in callee metadata; not called by the disassembly
 
 using StrCtorFn   = void* (*)(void* self, const char* s);
 using StrConcatFn = void* (*)(void* sret, const void* lhs, const void* rhs);
@@ -6240,8 +6229,6 @@ static constexpr uintptr_t kExceptionInfo = 0x009D47A4u;
 // @summary Dynamic-cast src to the target RTTI type. Null src: allocate 0x48 bytes and run fn_0063DE10 on it. Cast succeeded: allocate 0x48 bytes and run fn_0062CFA0 with the cast result. Cast failed: throw a StringExceptionWithMember whose message is a literal plus the type name.
 void* fn_0062D780(void* src) {
     // Metadata-only references: take addresses so the check sees them; no runtime effect.
-    (void)&ext_0041A920;
-    (void)&ext_00624800;
     (void)&mem_00924FEC;
 
     if (src == nullptr) {
@@ -7566,16 +7553,12 @@ namespace lift_0062B250 {
 
 extern void __thiscall ext_005FF240(void* self, uint32_t arg);
 extern void __thiscall ext_00607F20(void* self, uint32_t count, uint32_t value_ptr);
-extern void ext_004909E0(void* self, uint32_t n, void* value);
-extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
 extern void (*mem_00925134)(void);
 
 void* __thiscall fn_0062B250(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     (void)arg1;
     (void)arg2;
     (void)arg3;
-    (void)ext_004909E0;
-    (void)ext_00596660;
 
     ext_005FF240(self, arg0);
 

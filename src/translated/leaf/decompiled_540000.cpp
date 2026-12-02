@@ -1233,13 +1233,11 @@ bool __stdcall fn_00540D20(const std::string* str) {
 // [0x0054F2C0]
 namespace lift_0054F2C0 {
 extern void ext_0054F1E0(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-extern void ext_0054F170();
 
 // @name initArrayElement
 // @class std_vector_104B
 // @summary Initializes an element in an array of 0x68-byte structs via ext_0054F1E0 and returns its pointer.
 uint32_t __stdcall sub_0054F2C0(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
-    (void)&ext_0054F170;
     ext_0054F1E0(arg1, arg2, arg3, 0, arg3, 0);
     return arg1 + arg2 * 0x68;
 }
@@ -2065,9 +2063,7 @@ void fn_00547AF0(void* self, const float* a, int flag) {
 namespace lift_00547D10 {
 // Known callee 0x005D0350: Unknown::accumulateClampAndDispatch_005D0350 (Returns early if flag +0x1F1 is set; otherwise refreshes the 4-float vector at +0x274, adds scale times the vtable-slot-5 result of the embedded object to +0x1F4 (clamped to a minimum of 0.1), then dispatches the local vector copy through ext_005CFEC0.)
 // Known callee 0x00547E50: Unknown::initOrCopyBlock (If the pointer at +0xa0 is set, forward to InitTimerFloor on it; otherwise copy the 56-byte block at +0x30 into +0x68 and tail-call the object's vtable slot 0x44.)
-extern void __thiscall ext_00547E50(void* self);
 // Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
-extern void __thiscall ext_00673C20(void* self);
 extern void __thiscall ext_005D0350(void* self, float scale);
 extern const double mem_0092C508;  // 0.1 (double)
 extern const float mem_0093F8EC;   // 0.1f (u32 0x3DCCCCCD)
@@ -2083,8 +2079,6 @@ extern const char mem_00925134[];  // .rdata string "P{b" (metadata only, not ac
 void __thiscall fn_00547D10(void* self, float scale) {
     // Metadata-only references: these callees/globals are listed for this address but the
     // bytes at 0x00547D10 never call or read them. Taking the address changes nothing at runtime.
-    (void)&ext_00547E50;
-    (void)&ext_00673C20;
     (void)&mem_00925134;
 
     void* child = lift_field<void*>(self, 0xA0);
@@ -3169,7 +3163,6 @@ extern void ext_00547AF0(void* self, const float* a, int flag);
 // Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
 extern void ext_00673C20(void* self);
 // Known callee 0x00480010 is listed in metadata but never called by these bytes; reference only, no call.
-extern bool ext_00480010(const float* self);
 // Import slot for MSVCR80!_invalid_parameter_noinfo (debug iterator asserts, omitted); reference only.
 extern int mem_00925134;
 
@@ -3182,7 +3175,6 @@ extern int mem_00925134;
 // @field Unknown +0x110 void* field_0x110
 // @field Unknown +0x13d uint8_t field_0x13d
 void fn_00541730(void* self, const float* a, const int* flagp) {
-    (void)&ext_00480010;
     (void)&mem_00925134;
 
     auto* base = static_cast<unsigned char*>(self);

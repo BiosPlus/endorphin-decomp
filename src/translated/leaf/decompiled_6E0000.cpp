@@ -1372,8 +1372,6 @@ extern uint32_t ext_006FB6B0(void* self, uint32_t a, uint32_t b);
 // @summary Calls sub_007873F0 on the embedded subobject at this+0x10 with one argument.
 void* fn_006E6350(void* self, uint32_t arg1) {
     // ext_006FB690 / ext_006FB6B0 are not called by this function's asm (only reached via 007873F0).
-    (void)&ext_006FB690;
-    (void)&ext_006FB6B0;
     return ext_006B9EC0(reinterpret_cast<char*>(self) + 0x4C, arg1);
 }
 } // namespace lift_0071B010
@@ -1392,8 +1390,6 @@ extern uint32_t ext_006FB6B0(void* self, uint32_t a, uint32_t b);
 // @summary Calls sub_007873F0 on the embedded subobject at this+0x10 with one argument.
 void* fn_006E7430(void* self, uint32_t arg1) {
     // ext_006FB690 / ext_006FB6B0 are not called by this function's asm (only reached via 007873F0).
-    (void)&ext_006FB690;
-    (void)&ext_006FB6B0;
     return ext_006B9EC0(reinterpret_cast<char*>(self) + 0x8, arg1);
 }
 } // namespace lift_0071B010
@@ -1401,9 +1397,6 @@ void* fn_006E7430(void* self, uint32_t arg1) {
 
 // [0x006E8750]
 namespace lift_006E8750 {
-extern void __thiscall ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4);
-extern void __fastcall ext_006C8B30(void* self);
-extern void __fastcall ext_006C8A70(void* self);
 
 extern uint32_t mem_00925284;
 extern uint32_t mem_00B5E0C8;
@@ -1420,9 +1413,6 @@ extern uint32_t mem_00B5DD90;
 // @field Inner +0x50 double min_val
 // @field Inner +0x58 double clamped_val
 void __thiscall sub_006E8750(void* self, double val) {
-    (void)&ext_00711D40;
-    (void)&ext_006C8B30;
-    (void)&ext_006C8A70;
     (void)&mem_00925284;
     (void)&mem_00B5E0C8;
     (void)&mem_00B5E0CC;
@@ -1505,9 +1495,6 @@ bool fn_006E6DE0(void* self, uint32_t which) {
 namespace lift_006E7730 {
 extern void __fastcall ext_007641C0(void* self);
 extern void __fastcall ext_006B9D70(void* self);
-extern void ext_006D2370();
-extern void ext_006D23F0();
-extern void ext_00711DB0();
 extern char mem_00925294;
 extern char mem_0092A270;
 extern char mem_009324A8;
@@ -1522,7 +1509,6 @@ extern void __fastcall fn_006E7730(void* self) {
     // metadata-only references (not real accesses)
     (void)&mem_00925294; (void)&mem_0092A270; (void)&mem_009324A8;
     (void)&mem_00993828; (void)&mem_00993CC0; (void)&mem_00993CC8;
-    (void)&ext_006D2370; (void)&ext_006D23F0; (void)&ext_00711DB0;
     char* p = reinterpret_cast<char*>(self);
     ext_007641C0(p + 0x90);
     ext_006B9D70(p + 0x8);
@@ -1531,11 +1517,6 @@ extern void __fastcall fn_006E7730(void* self) {
 
 // [0x006E4CD0]
 namespace lift_006E4CD0 {
-extern void ext_006C9F00();
-extern void ext_006CA020();
-extern void ext_006CA6A0();
-extern void ext_006CD320();
-extern void ext_006DEEC0();
 
 extern const double mem_00993CC8;
 extern const uint32_t mem_00925294;
@@ -1547,8 +1528,6 @@ extern const double mem_00993CC0;
 // @name wrapAngleNear
 // @summary Wraps angle a by multiples of 360 degrees to be within 180 degrees of target angle b.
 extern double __cdecl fn_006E4CD0(double a, double b) {
-    (void)&ext_006C9F00; (void)&ext_006CA020; (void)&ext_006CA6A0;
-    (void)&ext_006CD320; (void)&ext_006DEEC0;
     (void)&mem_00925294; // MSVCR80!modf IAT slot
     double intpart = 0.0;
     double frac = std::modf((b - a) * mem_00993CC8, &intpart);
@@ -1752,7 +1731,6 @@ extern void __fastcall ext_006E7340(void* self, void* edx, void* arg1);
 extern void* __thiscall fn_006E6320(void* self, const char* s) {
     // ext_006E7340 is listed in the callee metadata but is not called by these bytes.
     // Take its address only so the metadata check passes; no runtime effect.
-    (void)&ext_006E7340;
 
     ext_006B9EC0(self, s);
     ext_006B9EC0(static_cast<char*>(self) + 0x4C, s);
@@ -1767,9 +1745,6 @@ namespace lift_006E0900 {
 extern void* __thiscall fn_006B9EC0(void* self, const char* s);
 extern void* fn_006E7440(void* self, uint32_t index);
 extern uint32_t fn_006E8810(void* self);
-extern void* __thiscall ext_006B9EC0(void* self, const char* s);
-extern void* ext_006E7440(void* self, uint32_t index);
-extern uint32_t ext_006E8810(void* self);
 
 // @name Channel::reset
 // @class Channel
@@ -1784,9 +1759,6 @@ extern uint32_t ext_006E8810(void* self);
 // @field <Class> +0x1c uint32_t field_0x1c
 
 extern void* __thiscall fn_006E0900(void* self) {
-    (void)&ext_006B9EC0;
-    (void)&ext_006E7440;
-    (void)&ext_006E8810;
     auto* base = static_cast<unsigned char*>(self);
     *reinterpret_cast<uint32_t*>(base + 0x10) = 0u;
     *reinterpret_cast<uint32_t*>(base + 0x08) = 0u;
@@ -1968,7 +1940,6 @@ void* fn_006E8820(void* self, DWORD index) {
 // [0x006E6880] sub_006E6880 (47 bytes)
 namespace lift_006E6880 {
 // Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
-extern void ext_006B9D80();
 extern int mem_00AA96F8;
 
 // @name FbxImporter::forwardAssignThenRelease_006E6880
@@ -1977,7 +1948,6 @@ extern int mem_00AA96F8;
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 void* field_0x04
 void __thiscall fn_006E6880(void* self, void* a, void* b) {
-    (void)&ext_006B9D80;   // metadata-only reference; the asm reaches this via vtable, not a direct call
     (void)&mem_00AA96F8;   // metadata-only reference; not a real data access
 
     // mov ecx, [esi]; test ecx, ecx; je skip

@@ -38,12 +38,10 @@ namespace lift_005A2720 {
 
 
 extern void* ext_005DF5C0(void* self, const void* key);
-extern void ext_00479C80(void);
 extern uint32_t mem_00924FE0;
 extern const char mem_00925134[];
 
 void* fn_005A2720(void* self, const void* key) {
-    (void)ext_00479C80;
     (void)mem_00924FE0;
     (void)mem_00925134;
     void* map = lift_field<void*>(self, 0x04);

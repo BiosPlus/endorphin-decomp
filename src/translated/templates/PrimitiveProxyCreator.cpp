@@ -13,9 +13,7 @@ namespace lift_004B4C30 {
 
 
 extern void* ext_00403560(void* self, const void* src);
-extern void* ext_00498F90();
 extern void* ext_0049CFF0();
-extern void* ext_004BA270();
 extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
 extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
 
@@ -28,8 +26,6 @@ struct ValuePtrResult {
 
 void* __thiscall fn_004B4C30(void* /*self*/, ValuePtrResult* out, void* obj) {
     (void)mem_00924FE4;
-    (void)ext_00498F90;
-    (void)ext_004BA270;
     void* cast = ext_006A6E9E(
         obj,
         0,

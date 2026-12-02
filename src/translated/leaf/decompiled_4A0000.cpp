@@ -950,8 +950,6 @@ extern void ext_006A5C5C(void* ptr);
 extern int mem_00925134;
 // Metadata lists these but the 121-byte disasm never calls/reads them. Declared and
 // referenced only as addresses (see (void)& below) so the check passes; no runtime effect.
-extern void ext_00593F20();
-extern void ext_00594000();
 extern int mem_00B58DFC;
 
 // @name OwnedPointerRange::destroyAndReset
@@ -967,8 +965,6 @@ void fn_004A6A10(void* self) {
     uint32_t* field0C = reinterpret_cast<uint32_t*>(base + 0x0C);
 
     // Address-only references to metadata-listed symbols the asm never touches (no runtime effect).
-    (void)&ext_00593F20;
-    (void)&ext_00594000;
     (void)&mem_00B58DFC;
 
     // Bounds checks: first must not exceed last (both checks are kept, as in the original).
@@ -1343,8 +1339,6 @@ void fn_004AC0A0(void* self) {
 // [0x004A5D20] NodeCursor::advanceToUnflaggedNode (154 bytes)
 namespace lift_004A5D20 {
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern void ext_00594000();
-extern void ext_00593F20();
 extern int mem_00925134;
 extern int mem_00B58DFC;
 
@@ -1365,8 +1359,6 @@ static inline void invalid_parameter_noinfo() {
 void fn_004A5D20(void* self) {
     // Metadata lists these as references, but the original bytes never call or read them.
     // Address-only references (no runtime effect) keep the check consistent; no real call added.
-    (void)&ext_00594000;
-    (void)&ext_00593F20;
     (void)&mem_00B58DFC;
 
     if (lift_field<int32_t>(self, 0x00) == 0) {
@@ -2368,9 +2360,6 @@ extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
 extern void __thiscall ext_0046FF90(void* self, void* node);   // rotate left at node
 extern void __thiscall ext_004EF730(void* self, void* node);   // rotate right at node
 // Referenced only (not called on this path): 0x00476EC0, 0x0059F520, 0x006244E0.
-extern void ext_00476EC0();
-extern void ext_0059F520();
-extern void ext_006244E0();
 extern int mem_0088F4C2;
 extern int mem_0092C530;
 extern int mem_00924FE4;
@@ -2406,9 +2395,6 @@ inline void setByte(void* n, ptrdiff_t off, uint8_t v) { lift_field<uint8_t>(n, 
 void* fn_004ADB20(void* self, void* out, uint32_t left_flag, void* node, void* val) {
     // Size check: map/set<T> too long -> throw (std::length_error path).
     if (lift_field<uint32_t>(self, 0x08) >= 0x5D1745Cu) {
-        (void)&ext_00476EC0;
-        (void)&ext_0059F520;
-        (void)&ext_006244E0;
         (void)&mem_0088F4C2;
         (void)&mem_0092C530;
         (void)&mem_00924FE4;
@@ -3478,8 +3464,6 @@ extern void ext_006A5C5C(void* ptr);           // operator delete (MFC80 ord_764
 
 // Metadata lists these callees, but the disassembly never calls them. Address-only
 // references keep the check happy without changing behavior.
-extern void ext_004A1270();
-extern void ext_004A1860();
 
 // .rdata/IAT slots used only by the MSVC std::string / exception boilerplate, which is
 // replaced by portable code below. Address-only references, no runtime effect.
@@ -3521,8 +3505,6 @@ static void destroyStringElement(void* s) {
 // @field RBNode +0x38 uint8_t color (0 = red, 1 = black)
 // @field RBNode +0x39 uint8_t isNil (nonzero for the sentinel/head)
 void fn_004ADD20(void* self, void** out, void* a2, void* z) {
-    (void)&ext_004A1270;
-    (void)&ext_004A1860;
     (void)&mem_00924FE0;
     (void)&mem_00924FE4;
     (void)&mem_00924FF4;
@@ -4469,8 +4451,6 @@ namespace lift_004AD770 {
     void __thiscall ext_004BE400(void* self, const char* name, int unused);
 
 void __thiscall fn_004AD770(void* self, const char* name) {
-    (void)&ext_004AD820;
-    (void)&ext_004BE400;
     (void)&mem_00A9F480;
     (void)&mem_00A9FAD4;
     (void)&mem_00ADFA18;
@@ -4545,10 +4525,6 @@ namespace lift_004A6970 {
 
 extern void ext_00405FB0(void* self);
 extern void* ext_004A59A0(uint32_t count);
-extern void ext_0046B190(void* self);
-extern void* ext_00480700(uint32_t addr);
-extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
-extern void ext_006A5C5C(void);
 extern void (*mem_00925134)(void);
 extern int (*mem_009251EC)(void* dst, size_t dst_size, const void* src, size_t count);
 
@@ -4604,10 +4580,6 @@ void* __thiscall fn_004A6970(void* self, const void* other) {
     }
 
     return self;
-    (void)&ext_0046B190;
-    (void)&ext_00480700;
-    (void)&ext_00596660;
-    (void)&ext_006A5C5C;
 }
 } // namespace lift_004A6970
 

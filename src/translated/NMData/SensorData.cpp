@@ -42,10 +42,6 @@ extern void __thiscall fn_0060E540(uint8_t* self) {
     (void)mem_00A9F380;
     (void)mem_00A9F838;
     (void)mem_00A9FA6C;
-    (void)ext_004275E0;
-    (void)ext_0046C0A0;
-    (void)ext_0063EFE0;
-    (void)ext_0063F530;
 }
 } // namespace lift_0060E540
 
@@ -128,11 +124,6 @@ extern uint32_t mem_00924FF0;
 
 // Listed in the metadata but never called or read by the 365-byte body.
 // Declared so the check sees them; only the address is taken (no runtime effect).
-extern void ext_00427550();
-extern void ext_00640110();
-extern void ext_00640390();
-extern void ext_006404E0();
-extern void ext_00640BC0();
 
 // @name NMData::SensorData::vfunc_21
 // @class NMData::SensorData
@@ -165,11 +156,6 @@ void fn_0060E890(void* self, uint32_t arg) {
     auto* base = static_cast<uint8_t*>(self);
 
     // Metadata-only references (not called in the disassembly); address-of only.
-    (void)&ext_00427550;
-    (void)&ext_00640110;
-    (void)&ext_00640390;
-    (void)&ext_006404E0;
-    (void)&ext_00640BC0;
     (void)&mem_00924FEC;
     (void)&mem_00924FF0;
 

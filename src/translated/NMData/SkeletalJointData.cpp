@@ -319,9 +319,7 @@ extern void ext_005ECAF0(void* dst, DWORD value);
 // 0x005E24F0: NMData::FixedPathJointData::vfunc_2 (thiscall: self in ECX, two stack args)
 extern void ext_005E24F0(void* self, void* a, void* b);
 // 0x00588330: AnimatableTransform::vfunc_40 (not invoked by this function; referenced for metadata only)
-extern void ext_00588330();
 // 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (not invoked by this function; referenced for metadata only)
-extern void ext_006A6E9E();
 
 // IAT slot holding std::operator==(const std::string&, const char*) (cdecl).
 extern void* mem_00924FC0;
@@ -350,8 +348,6 @@ using StringEqFn = bool (*)(const void* str, const char* lit);
 // (No fields of *this are accessed directly; `this` is only passed by value to the helpers.)
 void* fn_005ED030(void* self, void* dst, const void* name) {
     // Reference-only (no code emitted).
-    (void)&ext_00588330;
-    (void)&ext_006A6E9E;
     (void)&mem_00A2E2BC;
     (void)&mem_00A8F318;
 
@@ -618,12 +614,6 @@ extern uint32_t mem_00A9EE64;
 extern void __thiscall ext_005B5780(void* self, int32_t arg);
 extern void __cdecl ext_006A6C87(void* fn);
 extern void __thiscall ext_005E0380(void* self, void* arg);
-extern void ext_005A2F70(void);
-extern void ext_005A3500(void);
-extern void ext_005A7320(void);
-extern void ext_005DF5C0(void);
-extern void* ext_006267B0(void* self);
-extern void ext_006A5C62(void);
 
 void* __thiscall fn_005E22C0(void* self) {
     if ((mem_00B45D6C & 1) == 0) {
@@ -635,12 +625,6 @@ void* __thiscall fn_005E22C0(void* self) {
     ext_005E0380(self, mem_00B45D20);
     mem_00B45D64 = lift_field<uint8_t>(self, 0x178);
 
-    (void)ext_005A2F70;
-    (void)ext_005A3500;
-    (void)ext_005A7320;
-    (void)ext_005DF5C0;
-    (void)ext_006267B0;
-    (void)ext_006A5C62;
     (void)mem_00924ECC;
     (void)mem_00924FDC;
     (void)mem_00924FE0;
@@ -676,11 +660,6 @@ extern void* __thiscall ext_00640110(void* self, uint32_t key);
 extern void* __thiscall ext_006404E0(void* self, uint32_t key);
 extern void __cdecl ext_00640A80(void* node, uint8_t flag);
 extern void __cdecl ext_0067F040(void* node, void* vec4);
-extern void __cdecl ext_004275E0(void* dst, void* obj);
-extern float __thiscall ext_005B11E0(void* self, int32_t index);
-extern void* __thiscall ext_005E0770(void* self, void* arg);
-extern void* __thiscall ext_005F2970(void* self, void* arg);
-extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name);
 
 extern uint32_t mem_00A9F280;
 extern uint32_t mem_00A9F65C;
@@ -750,11 +729,6 @@ void* __thiscall fn_005EC0A0(void* self, void* arg0) {
         }
     }
 
-    (void)ext_004275E0;
-    (void)ext_005B11E0;
-    (void)ext_005E0770;
-    (void)ext_005F2970;
-    (void)ext_0063EFE0;
     (void)mem_00924FE8;
 
     return arg0;

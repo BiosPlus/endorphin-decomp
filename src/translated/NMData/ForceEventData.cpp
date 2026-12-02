@@ -517,8 +517,6 @@ void fn_004C4F30(void* self, uint32_t a1, uint32_t a2, float a3) {
 namespace lift_004C5390 {
 extern void ext_00480430(void* self);
 extern void ext_004C5010(void* self);
-extern void ext_004C2330();
-extern void ext_006A5C5C();
 extern int mem_00B40640;
 
 // @name NMData::ForceEventData::vfunc_5_off_C
@@ -532,8 +530,6 @@ void fn_004C5390(void* self, const float* arg) {
     // Metadata-only references (no call emitted): CALLEES lists these, but the
     // bytes at 0x004C5390..0x004C53D4 never call them. Taking the address keeps
     // the check satisfied without changing behavior.
-    (void)&ext_004C2330;
-    (void)&ext_006A5C5C;
 
     uint8_t* obj = static_cast<uint8_t*>(self) - 8;
 

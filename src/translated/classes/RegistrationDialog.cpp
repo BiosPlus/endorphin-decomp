@@ -57,9 +57,7 @@ extern void ext_006A5F4A(void* self, void* arg0);
 // Known callee 0x006A5FB0: thunk_MFC80_ord_4735 (IAT jump thunk forwarding to MFC80!ord_4735.)
 extern void ext_006A5FB0(void* self);
 // Listed in CALLEES but never called by the bytes; declared for address-take only.
-extern void ext_0040F230(void);
 // Listed in CALLEES but never called by the bytes; declared for address-take only.
-extern void ext_006A6244(void);
 
 extern int mem_009242F0; // MFC80!ord_304  (CString ctor from LPCSTR)
 extern int mem_00924300; // MFC80!ord_876  (CString -> const char*)
@@ -123,8 +121,6 @@ void fn_004498A0(void* self) {
     // Metadata-only references: the CALLEES/RDATA lists name these, but the
     // bytes at 0x004498A0..0x004499A0 never call or read them. Address-take
     // only, no runtime effect; keeps liftwork check's cross-reference happy.
-    (void)&ext_0040F230;
-    (void)&ext_006A6244;
     (void)&mem_0093A0C8;
 }
 } // namespace lift_004498A0

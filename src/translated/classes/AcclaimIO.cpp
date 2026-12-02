@@ -329,6 +329,5 @@ void fn_00584510(void* self, uint32_t arg) {
 
     // Metadata lists ext_005557A0 as a callee, but no `call` in the original bytes reaches it
     // (decoded rel32 targets: 0x558A10, 0x559180, 0x5576F0). Only take its address so nothing executes.
-    (void)&ext_005557A0;
 }
 } // namespace lift_00584510

@@ -216,16 +216,10 @@ extern void __thiscall ext_005B1AB0(void* self, float* vec4);
 // OglRenderer::vfunc_118: thiscall, ecx = this+0x154, no stack args; result returned in eax.
 extern uint32_t __thiscall ext_005B11F0(void* self);
 // Known callees listed in the metadata only (not called by this function's asm; referenced for metadata only).
-extern void ext_0058F650();
-extern void ext_005B44B0();
-extern void ext_006404E0();
 // Data referenced by the original asm's surrounding metadata only (not accessed here).
 extern const uint32_t mem_00A9EF74;
 
 void __thiscall fn_00620040(uint8_t* self, const float* arg1) {
-    (void)&ext_0058F650;
-    (void)&ext_005B44B0;
-    (void)&ext_006404E0;
     (void)&mem_00A9EF74;
 
     const float x = *arg1;

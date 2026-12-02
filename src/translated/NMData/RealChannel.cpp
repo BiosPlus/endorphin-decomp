@@ -435,14 +435,6 @@ namespace lift_0051AAB0 {
 extern void* __thiscall ext_00519FA0(void* self, void* out);
 extern void* __thiscall ext_006404E0(void* self, uint32_t tag);
 extern void __cdecl ext_0067EF60(void* node, float value, uint32_t arg3, uint32_t arg4);
-extern void ext_004275E0();
-extern void ext_00427A60();
-extern void ext_0046C0A0();
-extern void ext_00519EC0();
-extern void ext_0063EFE0();
-extern void ext_00665570();
-extern void ext_0067EE80();
-extern void ext_006A5C5C();
 
 extern uint32_t mem_00A9ED90;
 extern uint32_t mem_00A9F010;
@@ -467,14 +459,6 @@ extern int mem_009525C0;
 // @field NMData::RealChannel +0x34 float* end
 void* __thiscall fn_0051AAB0(void* self, void* out) {
     // Metadata-only references reported by liftwork for adjacent/shared range
-    (void)ext_004275E0;
-    (void)ext_00427A60;
-    (void)ext_0046C0A0;
-    (void)ext_00519EC0;
-    (void)ext_0063EFE0;
-    (void)ext_00665570;
-    (void)ext_0067EE80;
-    (void)ext_006A5C5C;
     (void)&mem_00924FE4;
     (void)&mem_00924FE8;
     (void)&mem_00924FF0;
@@ -528,9 +512,6 @@ extern void __cdecl ext_004275E0(void* dst, void* obj);
 extern void __cdecl ext_00665570(void* src_str, void* delim_str, void* out_vec);
 extern void __thiscall ext_00427A60(void* iter);
 extern float __cdecl ext_0067EE80(void* item, uint32_t arg1, uint32_t arg2);
-extern void ext_00492A50(void);
-extern void ext_0051A780(void);
-extern void ext_0051C820(void);
 extern void ext_006A5C5C(void);
 
 extern const char* mem_009525C0; // "values"
@@ -555,9 +536,6 @@ static bool is_sentinel_item(const void* p) {
 }
 
 void __thiscall fn_0051BF50(void* self, void* owner, float timeStep) {
-    (void)ext_00492A50;
-    (void)ext_0051A780;
-    (void)ext_0051C820;
     (void)ext_006A5C5C;
     (void)mem_00924FE4;
     (void)mem_00924FE8;

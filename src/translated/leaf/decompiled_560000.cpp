@@ -1342,8 +1342,6 @@ extern void ext_006A5C5C(void* ptr);
 extern int mem_00925134;
 // Metadata lists these but the 121-byte disasm never calls/reads them. Declared and
 // referenced only as addresses (see (void)& below) so the check passes; no runtime effect.
-extern void ext_00593F20();
-extern void ext_00594000();
 extern int mem_00B58DFC;
 
 // @name OwnedPointerRange::destroyAndReset
@@ -1359,8 +1357,6 @@ void fn_0056AF60(void* self) {
     uint32_t* field0C = reinterpret_cast<uint32_t*>(base + 0x0C);
 
     // Address-only references to metadata-listed symbols the asm never touches (no runtime effect).
-    (void)&ext_00593F20;
-    (void)&ext_00594000;
     (void)&mem_00B58DFC;
 
     // Bounds checks: first must not exceed last (both checks are kept, as in the original).
@@ -1451,8 +1447,6 @@ extern void ext_006A5C5C(void* ptr);
 extern int mem_00925134;
 // Metadata lists these but the 121-byte disasm never calls/reads them. Declared and
 // referenced only as addresses (see (void)& below) so the check passes; no runtime effect.
-extern void ext_00593F20();
-extern void ext_00594000();
 extern int mem_00B58DFC;
 
 // @name OwnedPointerRange::destroyAndReset
@@ -1468,8 +1462,6 @@ void fn_0056B040(void* self) {
     uint32_t* field0C = reinterpret_cast<uint32_t*>(base + 0x0C);
 
     // Address-only references to metadata-listed symbols the asm never touches (no runtime effect).
-    (void)&ext_00593F20;
-    (void)&ext_00594000;
     (void)&mem_00B58DFC;
 
     // Bounds checks: first must not exceed last (both checks are kept, as in the original).
@@ -1788,9 +1780,6 @@ extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
 extern void __thiscall ext_0046FF90(void* self, void* node);   // rotate left at node
 extern void __thiscall ext_004EF730(void* self, void* node);   // rotate right at node
 // Referenced only (not called on this path): 0x00476EC0, 0x0059F520, 0x006244E0.
-extern void ext_00476EC0();
-extern void ext_0059F520();
-extern void ext_006244E0();
 extern int mem_0088F4C2;
 extern int mem_0092C530;
 extern int mem_00924FE4;
@@ -1826,9 +1815,6 @@ inline void setByte(void* n, ptrdiff_t off, uint8_t v) { lift_field<uint8_t>(n, 
 void* fn_0056EE50(void* self, void* out, uint32_t left_flag, void* node, void* val) {
     // Size check: map/set<T> too long -> throw (std::length_error path).
     if (lift_field<uint32_t>(self, 0x08) >= 0x5D1745Cu) {
-        (void)&ext_00476EC0;
-        (void)&ext_0059F520;
-        (void)&ext_006244E0;
         (void)&mem_0088F4C2;
         (void)&mem_0092C530;
         (void)&mem_00924FE4;
@@ -2433,11 +2419,6 @@ extern void* __cdecl ext_006A5C62(uint32_t size);
 extern void __thiscall ext_0058F200(void* this_ptr);
 extern void __thiscall ext_00587920(void* this_ptr, void* obj, int32_t flag);
 extern void __thiscall ext_00563740(void* this_ptr, void* target, void* src_obj);
-extern bool __stdcall ext_005631F0(void* model);
-extern void ext_00563220(void);
-extern int32_t __thiscall ext_00563280(void* self, uint32_t arg1, uint32_t arg2);
-extern void ext_007C5616(void);
-extern void ext_007C561C(void);
 
 // @name CreateAndInitObject_005651B0
 // @class XSIImporter
@@ -2458,11 +2439,6 @@ void* __thiscall fn_005651B0(void* this_ptr, void* arg1, void* arg2) {
 
     ext_00587920(arg1, obj, 1);
     ext_00563740(this_ptr, obj, arg2);
-    (void)&ext_005631F0;
-    (void)&ext_00563220;
-    (void)&ext_00563280;
-    (void)&ext_007C5616;
-    (void)&ext_007C561C;
     return obj;
 }
 } // namespace lift_005651B0
@@ -2682,7 +2658,6 @@ extern void ext_0056B040(void* self);
 // Known callee 0x0056AF60: sub_0056AF60 (Auto-lifted identical-shape clone of 0x004A6A10 (OwnedPointerRange::destroyAndReset).)
 extern void ext_0056AF60(void* self);
 // Known callee 0x0056B360: Unknown::resetState (Resets float/integer fields, clears two std::strings, truncates a vector/string range, and clears a flag byte.)
-extern void ext_0056B360(void* self);
 // MSVCP80 IAT slot [0x924FF4] = basic_string<char>::~basic_string
 extern void* mem_00924FF4;
 extern int mem_00924FE8;
@@ -2699,7 +2674,6 @@ void fn_0056B2E0(void* self) {
     using DtorFn = void (*)(void*);
     // Metadata-only references: 0x924FE8 (.rdata constant) and 0x56B360 (resetState) are not accessed on this path.
     (void)&mem_00924FE8;
-    (void)&ext_0056B360;
     uint8_t* base = static_cast<uint8_t*>(self);
 
     // Vector of strings at +0x74: destroy elements, free buffer, null pointers.
@@ -3704,11 +3678,8 @@ extern void ext_0056B120(void* dst, void* src);
 // Known callee 0x0056B190: sub_0056B190 (Auto-lifted identical-shape clone of 0x00508210 (Vector_copyAssign).)
 extern void ext_0056B190(void* dst, void* src);
 // Known callee 0x007C563A: thunk_XSIFtk-3.6.2.1_?GetJointCount@CSLIKRoot@@QAEHXZ (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?GetJointCount@CSLIKRoot@@QAEHXZ.)
-extern void ext_007C563A();
 // Known callee 0x007C5640: thunk_XSIFtk-3.6.2.1_?GetEffector@CSLIKRoot@@QAEPAVCSLModel@@XZ (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?GetEffector@CSLIKRoot@@QAEPAVCSLModel@@XZ.)
-extern void ext_007C5640();
 // Known callee 0x007C5646: thunk_XSIFtk-3.6.2.1_?GetJointList@CSLIKRoot@@QAEPAPAVCSLModel@@XZ (IAT jump thunk forwarding to XSIFtk-3.6.2.1!?GetJointList@CSLIKRoot@@QAEPAPAVCSLModel@@XZ.)
-extern void ext_007C5646();
 // MSVCP80 basic_string copy-constructor IAT slot (0x00924FE0). Metadata only:
 // the portable lift uses placement-new std::string instead of calling through the slot.
 extern int mem_00924FE0;
@@ -3738,9 +3709,6 @@ void fn_0056B200(void* self, void* src) {
     (void)&mem_00924FE0;
     // Metadata-only references: these IAT thunks are listed as callees but the
     // 222-byte body never calls them. Address-taking only; emits no call.
-    (void)&ext_007C563A;
-    (void)&ext_007C5640;
-    (void)&ext_007C5646;
 
     auto* dst = static_cast<unsigned char*>(self);
     auto* s   = static_cast<unsigned char*>(src);
@@ -3845,7 +3813,6 @@ using MsvcStringCopyCtorFn = void (__thiscall*)(void* self, const void* src);
 void* fn_0056A000(void* self, const void* src) {
     // ext_006A729B is listed in callee metadata but the bytes never call it;
     // take the address only so nothing changes at runtime.
-    (void)&ext_006A729B;
 
     ext_00569C80(self, src);
 

@@ -1180,13 +1180,11 @@ extern uint32_t mem_00924FE0;
 
 extern void* ext_0066AD10(void* out_str, uintptr_t arg);
 extern int ext_006A6C87(void* func);
-extern void* ext_004B4A40();
 
 // @name InitOnceGlobalString_004B74E0
 // @class Container
 // @summary One-time guarded initializer for the global object at 0x00AE161C; registers its teardown via ext_006A6C87 and returns the global's address.
 void* fn_004B74E0() {
-    (void)ext_004B4A40;
     (void)mem_00924FE0;
     if ((mem_00AE1638 & 1u) == 0u) {
         mem_00AE1638 |= 1u;
@@ -1919,15 +1917,11 @@ extern void __fastcall ext_0065F440(void* self);
 
 // Metadata-only references (not called in the disassembly). Address-taken
 // only, so there is no runtime effect; see RDATA/CALLEES metadata mismatch.
-extern void __fastcall ext_0053F5F0(int* out);
-extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name);
 extern const uint32_t mem_00A9F9B0;
 extern const uint32_t mem_00A9F608;
 
 extern void __fastcall fn_004BEB50(void* self) {
     // Metadata-only references: take addresses, never call or read.
-    (void)&ext_0053F5F0;
-    (void)&ext_0063EFE0;
     (void)&mem_00A9F9B0;
     (void)&mem_00A9F608;
 
@@ -1966,7 +1960,6 @@ extern uint32_t mem_00A9F838;
 void fn_004B7060(void* self, void* lookup) {
     // Metadata-only references: the original bytes never call ext_004275E0 or read these
     // globals. Taking the address has no runtime effect and satisfies the liftwork check.
-    (void)&ext_004275E0;
     (void)&mem_00A9F6F8;
     (void)&mem_00A9F7BC;
     (void)&mem_00A9F7C0;
@@ -2329,7 +2322,6 @@ int32_t __thiscall fn_004B53E0(void* self, const uint32_t* target_ptr) {
     }
 
     *it = 0;
-    (void)ext_004BBB00;
     ext_004B5180(self, &out_iter, self, it);
     return index;
 }
@@ -4830,7 +4822,6 @@ extern void* ext_00435D00(void* stream);
 extern void* ext_004B7540();
 // Listed in metadata as a callee of 0x004BA670, but the disassembly contains no call to 0x0052F540.
 // Only the address is taken below (no call), so behavior is unchanged; see the body.
-extern uint32_t ext_0052F540(uint32_t index);
 // Import slots (MSVCP80 IAT entries holding code addresses; read through the slot address below).
 extern int mem_00924E4C; // basic_ostringstream<char>::basic_ostringstream(openmode) (thiscall)
 extern int mem_00924E94; // std::operator<<(basic_ostream&, const basic_string&) (cdecl)
@@ -4848,7 +4839,6 @@ void* fn_004BA670(void* self, void* dst) {
     using DtorFn      = void(__thiscall*)(void* stream);
 
     // Address-only reference: not called in the original bytes; no runtime effect.
-    (void)&ext_0052F540;
 
     // MSVC std::basic_ostringstream<char> storage (size inferred from the frame layout).
     alignas(8) unsigned char oss[0x88];
@@ -5226,7 +5216,6 @@ extern void ext_004BE140(void* self, const char* a1);
 extern void ext_004BE1F0(void* self, const char* a1);
 extern void ext_004BE2A0(void* this_ptr, uint32_t arg0);
 extern void ext_004BE350(void* self, uint32_t arg0);
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 
 extern uint32_t mem_00A9F688;
 extern uint32_t mem_00A9FA80;
@@ -5245,7 +5234,6 @@ void fn_004BE620(uint8_t* arg)
     ext_004BE1F0(&local, reinterpret_cast<const char*>(0x00944268));
     ext_004BE2A0(&local, mem_00A9FA80);
     ext_004BE350(&local, mem_00A9FA84);
-    (void)ext_00475960;
     (void)mem_00924FE4;
     (void)mem_00924FF4;
 }
@@ -5711,9 +5699,6 @@ extern void ext_004B7030(float* out);
 // Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
 extern void ext_00661980(void* self);
 // Not called directly by this function's bytes; referenced only by address (metadata, no call).
-extern void ext_00528BB0();
-extern void ext_00528C70();
-extern void ext_00584C00();
 extern int mem_00944240;
 extern int mem_0094423C;
 extern int mem_00944238;
@@ -5757,9 +5742,6 @@ extern int mem_00944238;
 // @field Unknown +0x83 BYTE field_0x83
 // @field Unknown +0x84 BYTE field_0x84
 void* fn_004BC800(void* self) {
-    (void)&ext_00528BB0;
-    (void)&ext_00528C70;
-    (void)&ext_00584C00;
 
     ext_00661980(self);
 
@@ -5882,11 +5864,8 @@ extern uint32_t ext_00528BB0(void* self, uint32_t arg0, uint32_t arg1);
 // Known callee 0x00528C70: setFlagOnPointedObject (If the pointer at self+0x04 is non-null, sets the byte at (that pointer)+0x04 to 1.)
 extern void ext_00528C70(void* self);
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void ext_004275E0(void* dst, void* obj);
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t ext_0063EFE0(void* self, const char* name);
 // Known callee 0x0067EE80: Unknown::lookupFloatByName_0067EE80 (Looks up a named item; on a sentinel hit it parses a float via parseFloatFromString, otherwise it hex-parses the item's string and returns the bits as a float.)
-extern float ext_0067EE80(void* self, const char* name);
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (called through the slot when a range assertion fails).
 extern void* mem_00925134;
 extern int mem_00A9F838;
@@ -5925,9 +5904,6 @@ void fn_004B0DD0(void* range) {
     (void)&mem_00A9F4B4;
     (void)&mem_00A9F994;
     (void)&mem_00A9F4E8;
-    (void)&ext_004275E0;
-    (void)&ext_0063EFE0;
-    (void)&ext_0067EE80;
 
     auto invalid_param = []() { (*reinterpret_cast<void (**)()>(&mem_00925134))(); };
     auto range_begin = [&]() -> uint8_t* { return lift_field<uint8_t*>(range, 0x04); };

@@ -937,12 +937,8 @@ namespace lift_0085A110 {
 // @summary Invalidates or decrements a stored index when an element at a given index is removed.
 
 
-extern uint64_t ext_0085BBC0(uint64_t val, uint32_t shift);
-extern uint64_t ext_00868690(uint32_t lo, uint32_t hi, uint32_t n);
 
 void sub_0085A110(uint32_t removed_index, uint32_t* stored_index) {
-    (void)&ext_0085BBC0;
-    (void)&ext_00868690;
     uint32_t val = *stored_index;
     if (val == 0xFFFFFFFFu) {
         return;
@@ -1097,7 +1093,6 @@ void* fn_0085BF70(void* src) {
     lift_field<uint32_t>(obj, 0x08) = ext_0085BC20(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target)));
     lift_field<uint32_t>(obj, 0x14) |= 0x6;
     lift_field<uint32_t>(obj, 0x10) = 0;
-    (void)ext_00859DD0;
     return obj;
 }
 } // namespace lift_0085BF70
@@ -1402,7 +1397,6 @@ extern uint32_t ext_0085BC20(uint32_t self_ptr);
 // Known callee 0x00859DD0: Unknown::ReadNextByteOrSentinel (Returns the byte at the cursor and advances it, or 0xFF00 when the cursor is at or past the buffer length. If flag bit 2 is set, the buffer header is reached through the pointer at +0x00.)
 extern uint32_t ext_00859DD0(void* self);
 // Known callee 0x0085D530: copyBytesForward. Not called by the disassembly; referenced by address only (see note in body).
-extern void ext_0085D530();
 // RDATA constant 0x00ABA454 (u32 0). Not referenced by the disassembly; address-only reference (see note in body).
 extern int mem_00ABA454;
 
@@ -1412,7 +1406,6 @@ extern int mem_00ABA454;
 
 uint32_t fn_0085BDA0(void* self, uint32_t count, int32_t* out) {
     // Metadata-only references: take addresses so the check sees them; no runtime effect.
-    (void)&ext_0085D530;
     (void)&mem_00ABA454;
 
     const uint32_t before = ext_0085BC20(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
@@ -2581,16 +2574,10 @@ namespace lift_008598C0 {
 // Callee metadata listed for this VA, but the 32-byte asm contains no call
 // instructions. These are address-only references (no call emitted) so the
 // checker's callee list is satisfied without changing behavior.
-extern void ext_0085A310();
-extern void ext_00859780();
-extern void ext_008596E0();
 
 // @name strcpyUnrolled_008598C0
 // @summary Byte-wise NUL-terminated string copy from src to dst (including terminator); returns dst.
 void* fn_008598C0(void* dst, const void* src) {
-    (void)&ext_0085A310;
-    (void)&ext_00859780;
-    (void)&ext_008596E0;
     uint8_t* d = static_cast<uint8_t*>(dst);
     const uint8_t* s = static_cast<const uint8_t*>(src);
     for (;;) {

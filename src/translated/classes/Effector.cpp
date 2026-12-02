@@ -63,7 +63,6 @@ extern void* ext_006A6E9E(void* obj, std::ptrdiff_t vfdelta, const void* srcType
                               const void* dstType, int isReference);
 
 // Known callee 0x00603230: ClampedRateDispatch (not called from this function's disassembly; kept for reference.)
-extern void ext_00603230();
 
 namespace {
 // Raw 32-bit slot at byte offset `off` of `base`. Copies are bitwise, so the
@@ -88,7 +87,6 @@ inline std::uint32_t& slot32(void* base, std::size_t off) {
 // @field Effector +0x58 float field_0x58
 // @field Effector +0x5C uint32_t field_0x5c
 void fn_00603020(void* self, void* src) {
-    (void)&ext_00603230; // metadata-only reference; the original asm does not call this
     void* s = ext_006A6E9E(src, 0, &mem_00A93768, &mem_00A93790, 1);
 
     slot32(self, 0x34) = slot32(s, 0x44);
@@ -132,7 +130,6 @@ inline void** vtable_of(void* obj) {
 }
 
 std::uint32_t fn_00603720(void* self) {
-    (void)&ext_00603130; // metadata-only reference; the original asm does not call this
     ext_00603230(self);
 
     // vtbl[0x34 / 4] on self yields the branch selector.

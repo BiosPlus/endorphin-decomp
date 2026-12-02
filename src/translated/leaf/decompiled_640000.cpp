@@ -2425,7 +2425,6 @@ extern uint8_t ext_0064B890(void* self, float value);
 extern void ext_0067DB10(void* self, const void* src);
 // Known callee 0x006497C0: Mat3::mulVec3. Not called by this function's disassembly;
 // declared only so the metadata-listed callee resolves. Never invoked (see below).
-extern float* ext_006497C0(void* self, float* out, const float* in);
 
 // @name buildPaddedRotationMatrix
 // @summary Initialises a local packed 3x3 identity, runs it through two helpers with the float argument, copies it into the padded 4-stride matrix at self, and returns the helper's bool result.
@@ -2442,7 +2441,6 @@ uint8_t fn_0064B900(void* self, float value) {
     ext_0067DB10(self, mat);
     // Address-only reference to satisfy the metadata-listed callee 0x006497C0.
     // Takes the address only; no call is made, so runtime behaviour is unchanged.
-    (void)&ext_006497C0;
     return result;
 }
 } // namespace lift_0064B900

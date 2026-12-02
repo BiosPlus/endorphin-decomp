@@ -3332,9 +3332,6 @@ extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
 extern void __thiscall ext_00486D80(void* self, void* node);   // rotate left at node
 extern void __thiscall ext_00486DD0(void* self, void* node);   // rotate right at node
 // Referenced only (not called on this path): 0x00476EC0, 0x0059F520, 0x006244E0.
-extern void ext_00476EC0();
-extern void ext_0059F520();
-extern void ext_006244E0();
 extern int mem_0088F4C2;
 extern int mem_0092C530;
 extern int mem_00924FE4;
@@ -3370,9 +3367,6 @@ inline void setByte(void* n, ptrdiff_t off, uint8_t v) { lift_field<uint8_t>(n, 
 void* fn_005A0000(void* self, void* out, uint32_t left_flag, void* node, void* val) {
     // Size check: map/set<T> too long -> throw (std::length_error path).
     if (lift_field<uint32_t>(self, 0x08) >= 0x2C8590Au) {
-        (void)&ext_00476EC0;
-        (void)&ext_0059F520;
-        (void)&ext_006244E0;
         (void)&mem_0088F4C2;
         (void)&mem_0092C530;
         (void)&mem_00924FE4;
@@ -3497,9 +3491,6 @@ extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
 extern void __thiscall ext_005ACFC0(void* self, void* node);   // rotate left at node
 extern void __thiscall ext_005AC860(void* self, void* node);   // rotate right at node
 // Referenced only (not called on this path): 0x00476EC0, 0x0059F520, 0x006244E0.
-extern void ext_00476EC0();
-extern void ext_0059F520();
-extern void ext_006244E0();
 extern int mem_0088F4C2;
 extern int mem_0092C530;
 extern int mem_00924FE4;
@@ -3535,9 +3526,6 @@ inline void setByte(void* n, ptrdiff_t off, uint8_t v) { lift_field<uint8_t>(n, 
 void* fn_005AD1F0(void* self, void* out, uint32_t left_flag, void* node, void* val) {
     // Size check: map/set<T> too long -> throw (std::length_error path).
     if (lift_field<uint32_t>(self, 0x08) >= 0x9249248u) {
-        (void)&ext_00476EC0;
-        (void)&ext_0059F520;
-        (void)&ext_006244E0;
         (void)&mem_0088F4C2;
         (void)&mem_0092C530;
         (void)&mem_00924FE4;
@@ -3915,12 +3903,8 @@ void fn_005AC0E0(void* self, const char* a1) {
 // [0x005AC930] sub_005AC930 (132 bytes)
 namespace lift_005AC930 {
 // Known callee 0x005A0810: sub_005A0810 (Auto-lifted identical-shape clone of 0x0042C0D0 (TreeMap::insertUnique).)
-extern void ext_005A0810();
 // Known callee 0x004F9EA0: initStaticObjectOnce_004F9EA0 (One-time initializer for the static object at mem_00AEA594 guarded by bit0 of mem_00AEA5B0; on first call sets the guard, runs ext_00662610 on the object, registers the cleanup via ext_006A6C87, and returns the object's address. The MSVC SEH frame setup/teardown is compiler bookkeeping and is not modeled.)
-extern void ext_004F9EA0();
-extern void ext_004142E0();
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (called through the slot value).
 extern void* mem_00925134;
 extern void* mem_00924FE0;
@@ -3937,10 +3921,6 @@ extern void* mem_00924FF4;
 // @field TreeNode +0x29 uint8_t field_0x29
 void fn_005AC930(void* self) {
     // Metadata-only references (not called from this body).
-    (void)&ext_005A0810;
-    (void)&ext_004F9EA0;
-    (void)&ext_004142E0;
-    (void)&ext_006A6DD2;
     (void)&mem_00924FE0;
     (void)&mem_00924FF4;
 

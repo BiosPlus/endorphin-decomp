@@ -1256,7 +1256,6 @@ extern int mem_00924FE8;
 // @summary Sorts three slots holding StringPairKey object pointers ascending in place (3-element sorting network: a/b, b/c, a/b) using StringPairKey::operator<.
 void fn_0060A340(uint32_t* a, uint32_t* b, uint32_t* c) {
     // Metadata-only references: the original asm never calls ext_00661980 or reads mem_00924FE8.
-    (void)&ext_00661980;
     (void)&mem_00924FE8;
 
     // Each slot is a dword holding an object pointer; swap the pointers when out of order.
@@ -1293,7 +1292,6 @@ extern void __fastcall fn_006096D0(void* self) {
 namespace lift_0060CCC0 {
 extern __thiscall void* ext_0060C570(void* self);
 extern void ext_0060BDF0(void* self);
-extern void ext_00661980(void* self);
 
 // @name constructDerivedEffector
 // @summary Runs the base constructor ext_0060C570, stamps vtable 0x009721BC, calls ext_0060BDF0, sets float at +0x5C to 0 and dword at +0x60 to 20, returns this.
@@ -1301,7 +1299,6 @@ extern void ext_00661980(void* self);
 // @field Unknown +0x5C float field_0x5C
 // @field Unknown +0x60 uint32_t field_0x60
 __thiscall void* fn_0060CCC0(void* self) {
-    (void)&ext_00661980;  // SEH unwind handler callee (metadata only)
     ext_0060C570(self);
     lift_field<uint32_t>(self, 0x00) = 0x009721BCu;
     ext_0060BDF0(self);
@@ -1437,8 +1434,6 @@ void fn_0060B2B0(void* self) {
 
     // Metadata-only references (address taken, never called or read).
     // The original bytes do not call ext_0060BDF0/ext_0060C570 or read these rdata globals.
-    (void)&ext_0060BDF0;
-    (void)&ext_0060C570;
     (void)&mem_00924FD4;
     (void)&mem_00924FE8;
     (void)&mem_009518E0;
@@ -6914,7 +6909,6 @@ void* fn_0060EB30(void* self) {
     // lists ext_00609850 as a callee, but this path never calls or loads them.
     (void)&mem_00924EF4;
     (void)&mem_00924FC4;
-    (void)&ext_00609850;
     if ((mem_00B485B0 & 1) == 0) {
         mem_00B485B0 |= 1;
         ext_0066AD10(&mem_00B48594, 0x00A9500Cu);
@@ -7332,8 +7326,6 @@ struct Str28 { unsigned char b[28]; };
 extern void* ext_00609110();
 extern void ext_00609170(Str28 s, int flag);
 extern void ext_00609270(Str28 s, int flag);
-extern void* ext_00402800(void* self, void* src);   // ArrayBlock::assignFrom
-extern void* __thiscall ext_0060B990(void* self, const void* other); // CopyCtor_0060B990
 extern int mem_00924FE4; // basic_string::basic_string(const char*) import pointer
 extern int mem_008A87A8;
 extern int mem_009723F4;
@@ -7344,7 +7336,6 @@ typedef void(__thiscall* StrCtorFn)(void* self, const char* s);
 // @summary Initializes static object, then registers two named keys built from string literals at 0x9719d8 and 0x9719cc.
 void sub_00609370() {
     ext_00609110();
-    (void)ext_00402800; (void)ext_0060B990;
     StrCtorFn ctor = *(StrCtorFn*)&mem_00924FE4;
 
     Str28 a;
@@ -7522,9 +7513,7 @@ extern void* __thiscall ext_0063EFE0(void* self, const char* name);
 // Known callee 0x0060DE00: sub_0060DE00 (Auto-lifted identical-shape clone of 0x004C98C0 (findAndInvokeFactory_004C98C0).)
 extern void* ext_0060DE00(void* key, void* arg2, uint8_t throwIfNotFound);
 // Known callee 0x00405FB0: throwErrorFromLiteral. Not called by these bytes (metadata mismatch); address taken only below.
-extern void ext_00405FB0(void* self);
 // Known callee 0x004A59A0: allocate_u32_array. Not called by these bytes (metadata mismatch); address taken only below.
-extern void* ext_004A59A0(uint32_t count);
 extern uint32_t mem_00A9FA6C;
 extern uint32_t mem_00924FEC;
 extern uint32_t mem_00924FD4;
@@ -7553,8 +7542,6 @@ void* fn_0060E4A0(void* self) {
     } key;
 
     // Address-only reference to a callee listed in metadata but not called by these bytes (no runtime effect).
-    (void)&ext_00405FB0;
-    (void)&ext_004A59A0;
 
     const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA6C));
     void* item = ext_0063EFE0(self, name);
@@ -7997,18 +7984,6 @@ extern int mem_00924FF4;
 // 165-byte body never calls or reads them (only 0x67A670, 0x475960 and the
 // IAT slots are used). They are referenced solely via address-of so nothing
 // executes at runtime; see the report for the metadata mismatch.
-extern void ext_00608620();
-extern void ext_006086D0();
-extern void ext_00608780();
-extern void ext_00608830();
-extern void ext_006088E0();
-extern void ext_00608F10();
-extern void ext_00608F90();
-extern void ext_00609010();
-extern void ext_00609090();
-extern void ext_00609450();
-extern void ext_0063CDF0();
-extern void ext_006798D0();
 extern int mem_00A9EF24;
 extern int mem_00A9EF5C;
 extern int mem_00A9EF60;
@@ -8018,10 +7993,6 @@ extern int mem_00A9EF60;
 // @field Unknown +0x00 void* sortedVector
 void fn_0060B6A0(void* self, const char* a1) {
     // Address-only references (no runtime effect); see declarations above.
-    (void)&ext_00608620; (void)&ext_006086D0; (void)&ext_00608780;
-    (void)&ext_00608830; (void)&ext_006088E0; (void)&ext_00608F10;
-    (void)&ext_00608F90; (void)&ext_00609010; (void)&ext_00609090;
-    (void)&ext_00609450; (void)&ext_0063CDF0; (void)&ext_006798D0;
     (void)&mem_00A9EF24; (void)&mem_00A9EF5C; (void)&mem_00A9EF60;
 
     // Function-local static guard: on first use, run the static's init
@@ -8135,9 +8106,6 @@ namespace lift_006032B0 {
 // Known callee 0x00603130: Unknown::blendVirtualSamplesWithEpsilon_00603130
 extern void ext_00603130(void* self, float t);
 // Metadata-only callees: not called by the 55-byte body (only 0x00603130 is). Address-only refs below, no runtime effect.
-extern void ext_004765B0();
-extern void ext_0060B8D0();
-extern void ext_006A6DD2();
 
 // @name ExprParser::WriteMethodType<Effector, float, &public: void __thiscall Effector::setDesiredVelocity(float)>::scaledDeltaFromVirtualSample_006032B0
 // @class ExprParser::WriteMethodType<Effector, float, &public: void __thiscall Effector::setDesiredVelocity(float)>
@@ -8148,9 +8116,6 @@ extern void ext_006A6DD2();
 // @field Unknown +0x4C float field_0x4c
 void fn_006032B0(void* self, float x) {
     // Address-only references to metadata callees; the asm never calls them.
-    (void)&ext_004765B0;
-    (void)&ext_0060B8D0;
-    (void)&ext_006A6DD2;
 
     void* const target = lift_field<void*>(self, 0x04);
     const float divisor = lift_field<float>(self, 0x4C);
@@ -8403,10 +8368,6 @@ extern void ext_006A5C5C(uint32_t p);
 // Known callee 0x0060ED60: Unknown::dtor_0060ED60 (destroys three embedded std::string members, then base cleanup).
 extern void ext_0060ED60(void* self);
 // Metadata-only callees (not called by the bytes at 0x0060FBE0); referenced by address only below.
-extern void ext_00487A30();
-extern void ext_0049AD90();
-extern void ext_0060C070();
-extern void ext_0060C530();
 // Metadata-only rdata globals (not read by the bytes at 0x0060FBE0); referenced by address only below.
 extern int mem_00972364;
 extern int mem_00972344;
@@ -8424,10 +8385,6 @@ extern int mem_009722B4;
 void fn_0060FBE0(void* self) {
     // Address-only references to metadata-listed symbols that the disassembly never touches.
     // These take the address only, so there is no runtime effect.
-    (void)&ext_00487A30;
-    (void)&ext_0049AD90;
-    (void)&ext_0060C070;
-    (void)&ext_0060C530;
     (void)&mem_00972364;
     (void)&mem_00972344;
     (void)&mem_00972324;

@@ -622,9 +622,7 @@ namespace lift_00536E50 {
 // Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
 extern void ext_0065C640(void* self);
 // Known callee 0x00532DD0: ForwardOptionalArgAndSetFlag_00532DD0 (If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x460; then always set the byte at this+0x464 to 1.)
-extern void ext_00532DD0(void* self, void* arg);
 // Known callee 0x00532DB0: sub_00532DB0 (Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).)
-extern void ext_00532DB0(void* self, void* arg);
 // IAT slot for OPENGL32!wglMakeCurrent (call dword ptr [0x9253e0]).
 extern void* mem_009253E0;
 
@@ -649,8 +647,6 @@ void fn_00536E50(void* self) {
     }
 
     // Metadata-only callee references (not called by this function's asm).
-    (void)&ext_00532DD0;
-    (void)&ext_00532DB0;
 }
 } // namespace lift_00536E50
 

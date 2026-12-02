@@ -4156,7 +4156,6 @@ void* __thiscall ext_00505D50(void* self, void* key);
 // @field Container +0x4 void* field_0x4
 uint32_t __thiscall fn_004289D0(void* self, const uint8_t* entry, uint32_t unused) {
     (void)unused;
-    (void)&ext_00505D50;
     if (!ext_00427DE0(self, entry)) return 2;
     if (!ext_00427270(self, entry)) return 1;
     uint8_t* dst = ext_00427FE0(reinterpret_cast<uint8_t*>(self) + 4, &entry);

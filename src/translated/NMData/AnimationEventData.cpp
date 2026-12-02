@@ -319,8 +319,6 @@ extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg
 extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag);
 // Listed in metadata CALLEES but never called by the disassembly (decoded rel32 targets are only
 // 0x494000 and 0x4940E0). Address-only reference below keeps check happy without changing behavior.
-extern void* ext_004C3410(void* self, uint32_t* out, uint32_t key);
-extern uint32_t* ext_004E1B30(uint32_t* dst, uint32_t value);
 
 // @name NMData::AnimationEventData::vfunc_0_off_154
 // @class NMData::AnimationEventData
@@ -329,8 +327,6 @@ extern uint32_t* ext_004E1B30(uint32_t* dst, uint32_t value);
 extern void __thiscall fn_004DE1E0(void* self, uint32_t* dst_a, uint32_t* dst_b,
                                        uint32_t* status_a, uint32_t* status_b) {
     uint32_t scratch[3];
-    (void)&ext_004C3410; // metadata-only callee; address reference, no call
-    (void)&ext_004E1B30; // metadata-only callee; address reference, no call
 
     // First record: copy the triple returned by setDwordTriple into dst_a, toggle two masks.
     uint32_t* r = static_cast<uint32_t*>(ext_00494000(scratch, 0x20, 0, 0));
@@ -386,12 +382,8 @@ namespace lift_004BFC20 {
 
 extern void* mem_00AE29D0;
 extern void __thiscall ext_0047D7C0(void* self, void* arg);
-extern int32_t __cdecl ext_00594000(void);
-extern void __cdecl ext_00599F10(void);
 
 extern uint8_t __thiscall fn_004BFC20(void* self, uint32_t /*unused*/) {
-    (void)&ext_00594000;
-    (void)&ext_00599F10;
     void* obj = static_cast<uint8_t*>(self) - 0xC;
     ext_0047D7C0(mem_00AE29D0, obj);
     return 1;
@@ -408,8 +400,6 @@ extern void* mem_00AE29D0;
 // CRT _invalid_parameter_noinfo import slot (only used by the omitted range asserts).
 extern void* mem_00925134;
 // Metadata-listed callees that the disassembly never calls; referenced by address only below.
-extern void ext_004DE160();
-extern void ext_00661F70();
 
 // @name NMData::AnimationEventData::vfunc_15
 // @class NMData::AnimationEventData
@@ -422,8 +412,6 @@ void* __thiscall fn_004E1C50(void* self, void* out, uint32_t key) {
     // Address-only references (no runtime effect): the disassembly does not call these callees
     // or read this slot; the metadata lists them anyway.
     (void)&mem_00925134;
-    (void)&ext_004DE160;
-    (void)&ext_00661F70;
 
     const uint32_t selfVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
 
@@ -456,16 +444,12 @@ extern const char mem_009443C8[];
 extern void* (__cdecl* mem_00924FCC)(void*, const char*, const void*);
 extern uint8_t mem_00AE29D0[];
 
-extern void ext_0047C480();
-extern void ext_004C1AF0();
 
 // @name NMData::AnimationEventData::vfunc_3
 // @class NMData::AnimationEventData
 // @summary Prepends "Events." to the event name string at +0x14
 // @field NMData::AnimationEventData +0x14 void* field_0x14
 void* __thiscall fn_004BF800(void* self, void* out_str) {
-    (void)ext_0047C480;
-    (void)ext_004C1AF0;
     (void)mem_00AE29D0;
     mem_00924FCC(out_str, mem_009443C8, static_cast<const char*>(self) + 0x14);
     return out_str;
@@ -510,12 +494,8 @@ namespace lift_004E1A00 {
 
 extern uint32_t mem_00925134;
 extern void __thiscall ext_004DE330(void* self, const void* src);
-extern void ext_00479550();
-extern void __thiscall ext_00481BD0(void* self, uint32_t value);
 
 void __thiscall fn_004E1A00(void* self, void* arg0) {
-    (void)ext_00479550;
-    (void)ext_00481BD0;
     uint8_t* esi = reinterpret_cast<uint8_t*>(self);
     void* target = lift_field<void*>(esi, 0x9F4);
     if (!target) {
@@ -563,7 +543,6 @@ extern void* __fastcall ext_00493EE0(void* ecx);
 // Known callee 0x0047C480: sub_0047C480 (867B), tail-called with ecx = global object and one stack arg
 extern void __thiscall ext_0047C480(void* self, int32_t arg);
 // Known callee 0x004DE330: Unknown::CopyRecordAndForward (not called by these bytes; metadata-only reference)
-extern void __thiscall ext_004DE330(void* self, const void* src);
 extern void* mem_00AE29D0;
 // .rdata string "P{b" (not dereferenced by these bytes; metadata-only reference)
 extern const char mem_00925134[];
@@ -577,7 +556,6 @@ extern const char mem_00925134[];
 // @field NMData::AnimationEventData +0x9A0 int32_t field_0x9a0
 extern void __thiscall fn_004E1D60(void* self, const int32_t* range) {
     // Address-only references to satisfy liftwork metadata; no call or read happens at runtime.
-    (void)&ext_004DE330;
     (void)&mem_00925134;
 
     if (lift_field<int32_t>(self, 0x160) == range[1]) {
@@ -602,7 +580,6 @@ namespace lift_004E7040 {
 extern void* ext_006A5C62(uint32_t size);                  // thunk_MFC80_ord_762 (operator new)
 extern void* ext_004E6BF0(void* obj, void* base);          // sub_004E6BF0 (thiscall: ecx=obj, arg=base)
 extern void  ext_004E4E40(void* obj);                      // sub_004E4E40 (thiscall: ecx=obj)
-extern void  ext_004C2790();                               // sub_004C2790 (metadata-only, see below)
 extern const int mem_00924FE0;                             // .rdata u32 0x0062916E (metadata-only)
 extern const int mem_00924FF4;                             // .rdata u32 0x00628FF0 (metadata-only)
 
@@ -613,7 +590,6 @@ extern const int mem_00924FF4;                             // .rdata u32 0x00628
 void* fn_004E7040(void* self) {
     // Metadata-only references: listed for the check but never accessed by the bytes.
     // Taking the address has no runtime effect and makes no call.
-    (void)&ext_004C2790;
     (void)&mem_00924FE0;
     (void)&mem_00924FF4;
 
@@ -635,10 +611,6 @@ extern int32_t __thiscall ext_004DE160(void* self);
 // Callee 0x00661F70: thiscall with one stack arg (cleaned by callee); operates on the subobject at this+0x740.
 extern void __thiscall ext_00661F70(void* self, int32_t count);
 // Metadata-only callees: listed for this address but not called by the bytes at 0x004E1A70.
-extern void ext_0047C480();
-extern void ext_00493EE0();
-extern void ext_004C1B20();
-extern void ext_004E1AD0();
 // MSVCR80 import slot used by the original for _invalid_parameter_noinfo (replaced by std::abort below).
 extern int mem_00925134;
 
@@ -652,10 +624,6 @@ extern void __thiscall fn_004E1A70(void* self, void* arg) {
     char* real = static_cast<char*>(self) - 0x184;
 
     // Metadata-only references (no runtime effect; take addresses only).
-    (void)&ext_0047C480;
-    (void)&ext_00493EE0;
-    (void)&ext_004C1B20;
-    (void)&ext_004E1AD0;
     (void)&mem_00925134;
 
     // Original: cmp dword ptr [edi-0x174], 0 ; je exit   (edi-0x174 == real+0x10)
@@ -813,8 +781,6 @@ extern void __thiscall fn_004C1F90(void* self, void* arg1, uint32_t arg2, uint32
     ext_0049AD90(&lhs_17c, &lhs_17c, &rhs_17c, reinterpret_cast<const char*>(0x00944E18));
 
     ext_004C1B50(&dummy_ctx, reinterpret_cast<const char*>(self) + 0x16C, reinterpret_cast<const char*>(arg1) + 0x16C, reinterpret_cast<const char*>(0x00944E08));
-    (void)ext_004C2070;
-    (void)ext_00661650;
 }
 } // namespace lift_004C1F90
 
@@ -898,23 +864,9 @@ namespace lift_004E3570 {
 // @field NMData::AnimationEventData +0x9C4 uint32_t field_0x9c4
 
 extern void __thiscall ext_0041A920(void* self, const void* elem);
-extern void ext_004E35B0(void);
-extern void ext_004E3AB0(void);
-extern void ext_004E5990(void);
-extern void ext_004E5AE0(void);
-extern int32_t __cdecl ext_00594000(void);
-extern void ext_006622D0(void);
-extern void ext_006A5C5C(void);
 extern void (__cdecl* mem_00925134)(void);
 
 void __thiscall fn_004E3570(void* self, uint32_t arg) {
-    (void)&ext_004E35B0;
-    (void)&ext_004E3AB0;
-    (void)&ext_004E5990;
-    (void)&ext_004E5AE0;
-    (void)&ext_00594000;
-    (void)&ext_006622D0;
-    (void)&ext_006A5C5C;
 
     uint8_t* container = static_cast<uint8_t*>(self) + 0x9B0;
     ext_0041A920(container, &arg);
@@ -1085,11 +1037,6 @@ extern void (__thiscall ext_004E5AE0)(void*);
 extern int32_t (__cdecl ext_00594000)(void);
 extern void (__thiscall ext_006622D0)(void*, void*);
 extern void (*mem_00925134)(void);
-extern void ext_004769F0(void);
-extern void ext_00486CB0(void);
-extern void ext_0049AD90(void);
-extern void ext_004C1B50(void);
-extern void ext_0058D800(void);
 
 void __thiscall fn_004E7280(void* self) {
     void* obj1 = lift_field<void*>(self, 0xb74);
@@ -1132,11 +1079,6 @@ void __thiscall fn_004E7280(void* self) {
     lift_field<int32_t>(self, 0x9c8) = 0x7fffffff;
     lift_field<int32_t>(self, 0x9cc) = 0x7fffffff;
 
-    (void)ext_004769F0;
-    (void)ext_00486CB0;
-    (void)ext_0049AD90;
-    (void)ext_004C1B50;
-    (void)ext_0058D800;
 }
 } // namespace lift_004E7280
 
@@ -1250,20 +1192,6 @@ extern void __thiscall ext_0040ECB0(void* self, const void* value);
 extern void __thiscall ext_004C28C0(void* self, void* vec);
 extern void __thiscall ext_00673C20(void* iter);
 extern void __cdecl ext_006A5C5C(void* ptr);
-extern void ext_0048BC80();
-extern void ext_004DE180();
-extern void ext_004E35B0();
-extern void ext_004E3A30();
-extern void ext_004E3F20();
-extern void ext_004E4690();
-extern void ext_004E5AE0();
-extern void ext_004E5C40();
-extern void ext_004E5D50();
-extern void ext_00594000();
-extern void ext_00594070();
-extern void ext_00660A50();
-extern void ext_00662400();
-extern void ext_006A5C62();
 extern uintptr_t mem_00924FF4;
 extern uintptr_t mem_00925134;
 
@@ -1340,20 +1268,6 @@ void fn_004D30E0(void* self) {
     }
 
     // Callees recorded in liftwork metadata for this entry (not directly called in 0x004D30E0..0x004D323E).
-    (void)&ext_0048BC80;
-    (void)&ext_004DE180;
-    (void)&ext_004E35B0;
-    (void)&ext_004E3A30;
-    (void)&ext_004E3F20;
-    (void)&ext_004E4690;
-    (void)&ext_004E5AE0;
-    (void)&ext_004E5C40;
-    (void)&ext_004E5D50;
-    (void)&ext_00594000;
-    (void)&ext_00594070;
-    (void)&ext_00660A50;
-    (void)&ext_00662400;
-    (void)&ext_006A5C62;
 }
 } // namespace lift_004D30E0
 
@@ -1383,31 +1297,11 @@ extern void __thiscall ext_004E27A0(void* self, float weight, float time);
 extern void __thiscall ext_004E2FE0(void* self);
 extern void __thiscall ext_004E4350(void* self, void* owner, uint32_t arg);
 
-extern void ext_00493E40(void);
-extern void ext_00493E70(void);
-extern void ext_004DE020(void);
-extern void ext_004E1DC0(void);
-extern void ext_004E3660(void);
-extern void ext_00528B90(void);
-extern int32_t __cdecl ext_00594000(void);
-extern void ext_00596660(void);
-extern void ext_00662420(void);
-extern void ext_006A6E9E(void);
 
 extern uint32_t mem_00B40640;
 extern void (__cdecl* mem_00925134)(void);
 
 void __thiscall fn_004E4550(void* self, int32_t frame) {
-    (void)&ext_00493E40;
-    (void)&ext_00493E70;
-    (void)&ext_004DE020;
-    (void)&ext_004E1DC0;
-    (void)&ext_004E3660;
-    (void)&ext_00528B90;
-    (void)&ext_00594000;
-    (void)&ext_00596660;
-    (void)&ext_00662420;
-    (void)&ext_006A6E9E;
     (void)&mem_00925134;
 
     if (lift_field<uint8_t>(self, 0x17C) == 0) {

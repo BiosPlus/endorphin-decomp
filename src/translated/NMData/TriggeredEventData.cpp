@@ -6,14 +6,6 @@
 namespace lift_004BFBA0 {
 // Callees and globals listed in the metadata but never touched by the 42 bytes of asm.
 // They are referenced only by address below (no call, no read), so nothing changes at runtime.
-extern void ext_00427550();
-extern void ext_0058F650();
-extern void ext_0063F8D0();
-extern void ext_00640110();
-extern void ext_00640270();
-extern void ext_006404E0();
-extern void ext_00640A50();
-extern void ext_00640A80();
 extern int mem_00924FE4;
 extern int mem_00924FF0;
 extern int mem_00924FF4;
@@ -35,8 +27,6 @@ typedef void (*VCall0)(void* self);
 // @field NMData::TriggeredEventData +0x16C void* field_0x16C (address of this+0x18 passed to callback; not dereferenced here)
 void fn_004BFBA0(void* self, void* arg) {
     // Address-only references to metadata-listed callees/globals (see note above).
-    (void)&ext_00427550; (void)&ext_0058F650; (void)&ext_0063F8D0; (void)&ext_00640110;
-    (void)&ext_00640270; (void)&ext_006404E0; (void)&ext_00640A50; (void)&ext_00640A80;
     (void)&mem_00924FE4; (void)&mem_00924FF0; (void)&mem_00924FF4; (void)&mem_00925134;
     (void)&mem_00A9F140; (void)&mem_00A9F144; (void)&mem_00A9F554; (void)&mem_00A9F604;
     (void)&mem_00A9F610; (void)&mem_00A9F9B8;
@@ -181,15 +171,6 @@ extern void __thiscall ext_00427550(void* nodeRef, const char* value);
 extern void* __thiscall ext_006404E0(void* xmlNode, uint32_t key);
 extern void __thiscall ext_0063F8D0(void* xmlNode);
 extern void __thiscall ext_00640270(void* xmlNode, void* strObj);
-extern void ext_004275E0();
-extern void ext_00427640();
-extern void ext_0047A4A0();
-extern void ext_0047A880();
-extern void ext_0049F540();
-extern void ext_0053F5F0();
-extern void ext_0058F630();
-extern void ext_0063EFE0();
-extern void ext_0063F530();
 
 extern uint32_t mem_00A9F9B8;
 extern uint32_t mem_00A9F610;
@@ -221,15 +202,6 @@ extern int mem_00924FDC;
 void* __thiscall fn_004C1DE0(void* self, void* xmlNode) {
     // Metadata-only address references (no call/read at runtime): listed in metadata
     // from adjacent chunk, not referenced by the 432-byte body at 0x004C1DE0.
-    (void)&ext_004275E0;
-    (void)&ext_00427640;
-    (void)&ext_0047A4A0;
-    (void)&ext_0047A880;
-    (void)&ext_0049F540;
-    (void)&ext_0053F5F0;
-    (void)&ext_0058F630;
-    (void)&ext_0063EFE0;
-    (void)&ext_0063F530;
     (void)&mem_00924FD0;
     (void)&mem_00924FDC;
     (void)&mem_00924FE8;

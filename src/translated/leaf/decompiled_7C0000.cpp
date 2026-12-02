@@ -2675,7 +2675,6 @@ int32_t sub_007C2010(void* arg)
 
 // [0x007CB3B0] sub_007CB3B0 (177 bytes)
 namespace lift_007CB3B0 {
-extern void ext_007C8730();
 extern double mem_0099D6C0;
 extern double mem_00993CA0;
 extern double mem_00993828;
@@ -2687,7 +2686,6 @@ extern char mem_00AB28BC[];
 // @field Shape +0x10 float dimX
 // @field Shape +0x14 float dimY
 int fn_007CB3B0(void* shape, float* identity4x4, float* inertia3x3, float* outValue) {
-    (void)&ext_007C8730;
     (void)mem_00AB28BC;
     const char* s = (const char*)shape;
     float x = *(const float*)(s + 0x10);

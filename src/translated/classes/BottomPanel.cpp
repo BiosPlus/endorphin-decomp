@@ -41,8 +41,6 @@ extern uint32_t mem_00925654;
 extern uint32_t mem_00925694;
 
 void __thiscall fn_00407750(void* self, uint32_t arg1, uint32_t arg2) {
-    (void)ext_006A5E00;
-    (void)ext_006A600A;
     (void)mem_00925650;
     (void)mem_00925654;
     (void)mem_00925694;

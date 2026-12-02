@@ -266,15 +266,6 @@ extern int mem_00924FF4; // basic_string destructor
 
 // Metadata-listed callees/globals that the 154-byte body never calls or reads.
 // They are referenced only by taking their address (see the (void)& lines below); nothing executes.
-extern void ext_00480920();
-extern void ext_00493E00();
-extern void ext_00493E40();
-extern void ext_00493E50();
-extern void ext_00493E70();
-extern void ext_00528B90();
-extern void ext_00528BB0();
-extern void ext_00548190();
-extern void ext_005CFE10();
 extern int mem_00B40640;
 
 // Thiscall function pointer types for the MSVCP80 std::basic_string<char> members.
@@ -290,15 +281,6 @@ using StringDtorFn     = void(__thiscall*)(void* self);
 // @field NMData::CameraData +0x158 uint32_t field_0x158
 void fn_005DDA40(void* self, const void* arg1) {
     // Address-only references to metadata-listed symbols; no call or read happens here.
-    (void)&ext_00480920;
-    (void)&ext_00493E00;
-    (void)&ext_00493E40;
-    (void)&ext_00493E50;
-    (void)&ext_00493E70;
-    (void)&ext_00528B90;
-    (void)&ext_00528BB0;
-    (void)&ext_00548190;
-    (void)&ext_005CFE10;
     (void)&mem_00B40640;
 
     bool had_handle = false;

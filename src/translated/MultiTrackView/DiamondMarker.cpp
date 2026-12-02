@@ -223,12 +223,6 @@ extern void ext_0041A830();     // sub_0041A830 (thiscall, 2 stack args)
 extern void ext_0066A180();     // sub_0066A180 (thiscall)
 extern void ext_006A61A8();     // thunk_MFC80_ord_5640 (thiscall, 1 stack arg)
 extern void ext_006A610C();     // thunk_MFC80_ord_5641 (thiscall, 1 stack arg)
-extern void ext_00493D90();     // metadata-only callee (address taken, never called)
-extern void ext_00669E40();     // metadata-only callee (address taken, never called)
-extern void ext_0066A310();     // metadata-only callee (address taken, never called)
-extern void ext_006A5FF2();     // metadata-only callee (address taken, never called)
-extern void ext_006A6148();     // metadata-only callee (address taken, never called)
-extern void ext_006A61AE();     // metadata-only callee (address taken, never called)
 
 // @name MultiTrackView::DiamondMarker::vfunc_2
 // @class MultiTrackView::DiamondMarker
@@ -246,12 +240,6 @@ void* fn_00441220(void* self, RECT* rect, void* dc, void* src) {
 
     // Metadata lists these callees, but the bytes never call them. Only take the
     // address so nothing runs; no call is added.
-    (void)&ext_00493D90;
-    (void)&ext_00669E40;
-    (void)&ext_0066A310;
-    (void)&ext_006A5FF2;
-    (void)&ext_006A6148;
-    (void)&ext_006A61AE;
 
     // Source record: x at +0x00, y at +0x04, extent at +0x0C.
     const int32_t x = lift_field<int32_t>(src, 0x00);

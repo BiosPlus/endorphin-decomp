@@ -4588,8 +4588,6 @@ extern void ext_0045E770(void* self, void* out, void* pair);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
 extern void ext_006A6DD2(void* exc, const void* info);
 // Metadata-only thunks (listed in CALLEES, absent from the asm bytes).
-extern void ext_006A610C();
-extern void ext_006A6148();
 // .data slot holding the guest address of the throw message literal (0x0092D4EC).
 extern int mem_00A2EDD4;
 // IAT slot for MSVCP80 basic_string(const char*) ctor.
@@ -4618,8 +4616,6 @@ uint32_t __thiscall fn_0041A5A0(void* self, uint32_t key, uint32_t value) {
     ext_0045E770(self, &out, pair);
     // Original returns the value argument (eax = edi).
     // Metadata-only callees (not called in the asm bytes): address-take only, no call emitted.
-    (void)&ext_006A610C;
-    (void)&ext_006A6148;
     return value;
 }
 } // namespace lift_0041A5A0
@@ -4638,8 +4634,6 @@ extern void ext_0045E770(void* self, void* out, void* pair);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
 extern void ext_006A6DD2(void* exc, const void* info);
 // Metadata-only thunks (listed in CALLEES, absent from the asm bytes).
-extern void ext_006A610C();
-extern void ext_006A6148();
 // .data slot holding the guest address of the throw message literal (0x0092D4EC).
 extern int mem_00A2EDD8;
 // IAT slot for MSVCP80 basic_string(const char*) ctor.
@@ -4668,8 +4662,6 @@ uint32_t __thiscall fn_0041A650(void* self, uint32_t key, uint32_t value) {
     ext_0045E770(self, &out, pair);
     // Original returns the value argument (eax = edi).
     // Metadata-only callees (not called in the asm bytes): address-take only, no call emitted.
-    (void)&ext_006A610C;
-    (void)&ext_006A6148;
     return value;
 }
 } // namespace lift_0041A5A0
@@ -5885,7 +5877,6 @@ extern void ext_0041A920(void* self, const uint32_t* valuePtr);
 // Known callee 0x0059A140: sub_0059A140 (range-insert helper; args: out, pos=vector base, count=new end pointer, value pointer)
 extern void ext_0059A140(void* self, void* out, void* pos, void* newEnd, const uint32_t* valuePtr);
 // Listed as a callee in metadata, but the original bytes never call 0x0041AE00; referenced by address only.
-extern void ext_0041AE00();
 // Data referenced by the original asm's MSVC debug-check slot (_invalid_parameter_noinfo) and an unused rdata constant.
 extern int mem_00925134;
 extern int mem_00924084;
@@ -5897,7 +5888,6 @@ extern int mem_00924084;
 // @field Unknown +0x0C void* field_0xc
 bool fn_00413750(void* self, uint32_t value, uint32_t count) {
     // Address-only references to metadata-listed symbols the bytes do not touch; no runtime effect.
-    (void)&ext_0041AE00;
     (void)&mem_00925134;
     (void)&mem_00924084;
 
@@ -6122,8 +6112,6 @@ namespace lift_0041BE00 {
 
 extern void __thiscall ext_006A5F38(void* self);
 extern void __thiscall ext_006A61D2(void* self);
-extern void ext_006A6304(void);
-extern void ext_006A630A(void);
 extern uint32_t mem_00924204;
 extern uint32_t mem_009242F0;
 extern uint32_t mem_009242F4;
@@ -6155,8 +6143,6 @@ void __thiscall fn_0041BE00(void* self) {
 
     ext_006A61D2(self);
 
-    (void)&ext_006A6304;
-    (void)&ext_006A630A;
     (void)&mem_00924204;
     (void)&mem_009242F0;
     (void)&mem_009242F4;

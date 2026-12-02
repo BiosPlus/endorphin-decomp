@@ -2611,9 +2611,6 @@ namespace lift_00473C70 {
 // Known callee 0x004727D0 (lifted): Unknown::createCopyRecord
 extern void* __stdcall ext_004727D0(uint32_t a1, uint32_t a2, uint32_t a3, const void* src, uint8_t a5);
 // Metadata-only callees (listed in CALLEES, never called by the disassembly; address taken only)
-extern void ext_0046FF90();
-extern void ext_00475A40();
-extern void ext_004EF730();
 // Metadata-only RDATA/IAT slots of the replaced throw path (address taken only)
 extern int mem_00924FE0;
 extern int mem_00924FE4;
@@ -2653,9 +2650,6 @@ inline uint8_t& isnil(void* n) { return lift_field<uint8_t>(n, 0x45); }
 // @field StringMapNode +0x45 uint8_t isNil
 void* fn_00473C70(void* self, void* out, uint8_t insertLeft, void* hint, const void* value) {
     // Metadata-only references (no runtime effect).
-    (void)&ext_0046FF90;
-    (void)&ext_00475A40;
-    (void)&ext_004EF730;
     (void)&mem_00924FE0;
     (void)&mem_00924FE4;
     (void)&mem_009251C4;
@@ -2958,10 +2952,6 @@ void* insert_fallback(void* self, void* out, const void* value) {
 // @field StringMapNode +0x45 uint8_t isNil
 void* fn_00474A00(void* self, void* out, void* hint_tree, void* hint_node, const void* value) {
     // Metadata-only callees (listed in CALLEES, never called by the disassembly; address taken only)
-    (void)&ext_00475E50;
-    (void)&ext_00476050;
-    (void)&ext_00666C00;
-    (void)&ext_00667030;
 
     void* head = lift_field<void*>(self, 0x04);
 
@@ -3041,8 +3031,6 @@ extern void ext_00470090(void* self);
 // Known callee 0x00473C70: StringMapTree::insertNode_00473C70 (thiscall: out slot, insertLeft, hint, value; returns pointer to {tree, node})
 extern void* ext_00473C70(void* self, void* out, uint8_t insertLeft, void* hint, const void* value);
 // Metadata-only callees (listed in CALLEES, never called by the disassembly; address taken only)
-extern void ext_00475E50();
-extern void ext_00666C00();
 // MSVCP80 std::string operator< import slot (cdecl); the slot's value is the function pointer
 extern void* mem_00924EF4;
 
@@ -3098,8 +3086,6 @@ void* duplicate(void* self, void* out, void* pos) {
 // @field StringMapNode +0x45 uint8_t isNil
 void* fn_00474540(void* self, void* out, const void* key) {
     // Metadata-only references (no runtime effect).
-    (void)&ext_00475E50;
-    (void)&ext_00666C00;
 
     void* head = lift_field<void*>(self, 0x04);
     void* node = head;
@@ -3142,9 +3128,6 @@ extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
 extern void __thiscall ext_0046FF90(void* self, void* node);   // rotate left at node
 extern void __thiscall ext_004EF730(void* self, void* node);   // rotate right at node
 // Referenced only (not called on this path): 0x00476EC0, 0x0059F520, 0x006244E0.
-extern void ext_00476EC0();
-extern void ext_0059F520();
-extern void ext_006244E0();
 extern int mem_0088F4C2;
 extern int mem_0092C530;
 extern int mem_00924FE4;
@@ -3180,9 +3163,6 @@ inline void setByte(void* n, ptrdiff_t off, uint8_t v) { lift_field<uint8_t>(n, 
 void* fn_00475E50(void* self, void* out, uint32_t left_flag, void* node, void* val) {
     // Size check: map/set<T> too long -> throw (std::length_error path).
     if (lift_field<uint32_t>(self, 0x08) >= 0x5D1745Cu) {
-        (void)&ext_00476EC0;
-        (void)&ext_0059F520;
-        (void)&ext_006244E0;
         (void)&mem_0088F4C2;
         (void)&mem_0092C530;
         (void)&mem_00924FE4;
@@ -3513,12 +3493,6 @@ extern void ext_00476EC0(void* self, void* node);
 // Known callee 0x006244E0: rotate-right helper (thiscall; this = tree, arg = pivot node)
 extern void ext_006244E0(void* self, void* node);
 // Metadata-only callees: listed by liftwork but not called by these bytes. Address is taken only (see metadata note below).
-extern void ext_00414510();
-extern void ext_00470090();
-extern void ext_00470120();
-extern void ext_00473C70();
-extern void ext_00474540();
-extern void ext_00666980();
 // Throw-path IAT slots and rdata (MSVCP80/MSVCR80 std::length_error construction). Replaced by a native C++ throw;
 // the slots are only referenced by address for the checker.
 extern int mem_00924EF4;
@@ -3575,12 +3549,6 @@ void rotateLeftInline(void* tree, void* g) {
 // @field StringMapNode +0x2D uint8_t isNil
 void* fn_00478210(void* self, void* out, uint8_t insertLeft, void* hint, const void* value) {
     // Address-only references (no runtime effect): metadata lists these, the bytes never call or read them here.
-    (void)&ext_00414510;
-    (void)&ext_00470090;
-    (void)&ext_00470120;
-    (void)&ext_00473C70;
-    (void)&ext_00474540;
-    (void)&ext_00666980;
     (void)&mem_00924EF4;
 
     if (lift_field<uint32_t>(self, 0x08) >= 0x07FFFFFEu) {
@@ -3982,10 +3950,6 @@ extern void ext_00478D00(uint32_t* first, uint32_t* last);
 
 // Metadata-only references (listed in the original metadata, never called or read
 // by these bytes). Address-only, so there is no runtime effect.
-extern void ext_0046FAD0();
-extern void ext_0046FB20();
-extern void ext_00472780();
-extern void ext_00474A00();
 extern int mem_00924EF4;
 extern int mem_00924FE8;
 extern int mem_00924FF4;
@@ -3994,10 +3958,6 @@ extern int mem_00925134;
 // @name introsortInt32Range_0047AC10
 // @summary Introsort of an int32 range [first,last): partitions around a median pivot via sub_00478760, recurses into the smaller side, heap-sorts when the depth budget is exhausted, and insertion-sorts ranges of 32 or fewer elements.
 void fn_0047AC10(int32_t* first, int32_t* last, int depth) {
-    (void)&ext_0046FAD0;
-    (void)&ext_0046FB20;
-    (void)&ext_00472780;
-    (void)&ext_00474A00;
     (void)&mem_00924EF4;
     (void)&mem_00924FE8;
     (void)&mem_00924FF4;
@@ -5484,10 +5444,6 @@ extern void* mem_009251EC;
 // Metadata-only references (the CALLEES / RDATA lists name these, but the
 // bytes at 0x00477BB0 never call or read them). Taking the address has no
 // runtime effect; no fake calls are added so differential behaviour matches.
-extern void ext_0065C640();
-extern void ext_0065C650();
-extern void ext_0065D570();
-extern void ext_006620E0();
 extern int mem_00925134;
 
 // @name insertionSortFloatRange
@@ -5495,10 +5451,6 @@ extern int mem_00925134;
 void fn_00477BB0(float* begin, float* end) {
     using MemmoveSFn = int (*)(void* dst, size_t dst_size, const void* src, size_t count);
 
-    (void)&ext_0065C640;
-    (void)&ext_0065C650;
-    (void)&ext_0065D570;
-    (void)&ext_006620E0;
     (void)&mem_00925134;
 
     if (begin == end) {
@@ -5642,8 +5594,6 @@ extern void* ext_004775A0(void* out, void* first, void* last, void* dst_containe
 
 // Metadata lists these callees, but the original bytes never call them. Only the
 // address is taken below so the check sees the reference; no runtime call is made.
-extern void ext_004765B0();
-extern void ext_00476660();
 
 // MSVCP80 std::string copy-ctor / dtor, read from their IAT slots (thiscall).
 extern void* mem_00924FE0;
@@ -5657,8 +5607,6 @@ void* fn_00478470(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, vo
     // a2 and a4 are present in the caller's argument block but unused by the original.
     (void)a2;
     (void)a4;
-    (void)&ext_004765B0;
-    (void)&ext_00476660;
 
     StdString28 pattern{};
     (*reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0))(&pattern, &a8);
@@ -5869,11 +5817,6 @@ extern void* ext_00474A00(void* self, void* out, void* tree, void* hint, void* v
 // Known callee 0x0046FAD0: sub_0046FAD0 (Destroys two std::string members at +0x1c and +0x00)
 extern void ext_0046FAD0(void* self);
 // Metadata-only callees (listed for this function but never called in its asm).
-extern void* ext_00472730(void* self, const void* key);
-extern void ext_004757F0(void* self);
-extern void* ext_00475900(void* self, void* src);
-extern void* ext_00476150(void* self, void* out_iter, void* hint_tree, void* hint_node, void* val);
-extern void ext_00672D10(void* self);
 
 // MSVCR80 / MSVCP80 import slots (IAT). Read the slot value and call through it.
 extern void* mem_00925134;  // _invalid_parameter_noinfo
@@ -5894,11 +5837,6 @@ using StringDtorFn = void (*)(void* self);
 // @field StringMapTree +0x04 void* head
 void* fn_00474F00(void* self, const void* key) {
     // Metadata-only references: not called by this function's asm; no runtime effect.
-    (void)&ext_00472730;
-    (void)&ext_004757F0;
-    (void)&ext_00475900;
-    (void)&ext_00476150;
-    (void)&ext_00672D10;
 
     void* node = ext_00472780(self, key);  // lower bound of key
 

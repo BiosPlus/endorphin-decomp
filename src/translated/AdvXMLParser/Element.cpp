@@ -4,7 +4,6 @@
 // [0x0063E3C0] AdvXMLParser::Element::vfunc_3 (23 bytes)
 namespace lift_0063E3C0 {
 extern int ext_004701E0(void* self, int arg);
-extern void ext_00641F80();
 extern int mem_00924FE8;
 extern int mem_00925134;
 extern int mem_00924FD8;
@@ -18,7 +17,6 @@ int fn_0063E3C0(void* self, int arg) {
     // Address-only references to the original asm's callee/rdata set.
     // The 23-byte body does not read or call these; they are kept for the
     // dependency check and have no runtime effect.
-    (void)&ext_00641F80;
     (void)&mem_00924FE8;
     (void)&mem_00925134;
     (void)&mem_00924FD8;
@@ -49,10 +47,6 @@ extern int mem_00924ED0;
 
 // Callees named in the metadata but never called by this function's bytes; kept as
 // address-only references (no runtime effect), matching the sibling lifts.
-extern void ext_00640930(void* self);
-extern void ext_00640CB0(void* ecx);
-extern void ext_00640CD0(void* self);
-extern void ext_00640EE0(void* self, void* arg);
 
 namespace {
 
@@ -75,10 +69,6 @@ using ChildVfn2   = void* (*)(void* self, void* sret);
 // @field AdvXMLParser::Element +0x2C void** childrenEnd
 // @field AdvXMLParser::Element +0x4C uint8_t field_0x4C
 void* fn_0063EEF0(void* self, void* ret) {
-    (void)&ext_00640930;  // metadata-only reference; the bytes never call this
-    (void)&ext_00640CB0;  // metadata-only reference; the bytes never call this
-    (void)&ext_00640CD0;  // metadata-only reference; the bytes never call this
-    (void)&ext_00640EE0;  // metadata-only reference; the bytes never call this
     (void)&mem_00924EC0;  // metadata-only reference; not accessed by the bytes
     (void)&mem_00924ED0;  // metadata-only reference; not accessed by the bytes
 

@@ -542,17 +542,6 @@ extern uint32_t ext_00599F10(uint32_t value);
 extern void* ext_0043DCF0(void* self, uint32_t key);
 extern void ext_0043F8B0(void* self, void* node);
 extern void ext_0045EA60(void* self, uint32_t item);
-extern void ext_0041C9A0();
-extern void ext_00442990();
-extern void ext_00442B60();
-extern void ext_00442B80();
-extern void ext_00442BB0();
-extern void ext_00442BD0();
-extern void ext_00442C40();
-extern void ext_004436B0();
-extern void ext_00443700();
-extern void ext_00443960();
-extern void ext_006A5C62();
 extern int mem_00925134;
 extern int mem_00925688;
 
@@ -566,9 +555,6 @@ void fn_0045ECA0(void* self, uint32_t arg) {
     (void)&mem_00925134; // CRT _invalid_parameter_noinfo pointer; only used by debug-bounds asserts, dropped
     // Metadata-only references: these callees are listed for this address but the
     // bytes never call them. Taking the address changes nothing at runtime.
-    (void)&ext_0041C9A0; (void)&ext_00442990; (void)&ext_00442B60; (void)&ext_00442B80;
-    (void)&ext_00442BB0; (void)&ext_00442BD0; (void)&ext_00442C40; (void)&ext_004436B0;
-    (void)&ext_00443700; (void)&ext_00443960; (void)&ext_006A5C62;
 
     // Converts a 32-bit address value read from guest-layout memory to a pointer.
     auto as_ptr = [](uint32_t v) -> void* {

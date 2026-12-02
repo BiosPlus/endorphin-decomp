@@ -84,10 +84,6 @@ void __thiscall CameraTool_vfunc_33(CameraTool* self) {
 // [0x00543D70]
 namespace lift_00543D70 {
 extern void ext_00543C00(void* self);
-extern void ext_00427640();
-extern void ext_0046C0A0();
-extern void ext_0063EFE0();
-extern void ext_0063F530();
 extern uint32_t mem_00925424; // glIsEnabled
 extern uint32_t mem_00925438; // glDisable
 extern uint32_t mem_00925414; // glPushMatrix
@@ -111,7 +107,6 @@ extern void __attribute__((thiscall)) fn_00543D70(uint8_t* self, int msg, int ar
     typedef void(__stdcall * MultFn)(void*);
     typedef void(__thiscall * VFn)(void*, int);
 
-    (void)&ext_00427640; (void)&ext_0046C0A0; (void)&ext_0063EFE0; (void)&ext_0063F530;
     (void)&mem_00A9F0E0; (void)&mem_00A9F80C; (void)&mem_00A9F874;
     (void)&mem_00A9F978; (void)&mem_00A9FADC; (void)&mem_00A9FAF0;
 

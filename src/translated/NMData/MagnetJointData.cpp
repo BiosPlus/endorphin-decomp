@@ -131,10 +131,6 @@ extern uint8_t mem_00B45E54;   // cached byte copied from this->field_0x178
 
 // Metadata-only references: listed in CALLEES / RDATA_CONSTANTS but never called or read
 // by the 128-byte disassembly. Taking the address has no runtime effect.
-extern void ext_0053F5F0(int* out);
-extern void ext_00587920();
-extern void ext_005F2970();
-extern void ext_0063EFE0(uint8_t* self, const char* name);
 extern uint32_t mem_00924ECC;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
@@ -145,10 +141,6 @@ extern uint32_t mem_00924FF4;
 // @field NMData::MagnetJointData +0x178 uint8_t field_0x178
 void* fn_005E2AB0(void* self) {
     // Address-only references to metadata-listed symbols (no call / no read).
-    (void)&ext_0053F5F0;
-    (void)&ext_00587920;
-    (void)&ext_005F2970;
-    (void)&ext_0063EFE0;
     (void)&mem_00924ECC;
     (void)&mem_00924FE4;
     (void)&mem_00924FF4;

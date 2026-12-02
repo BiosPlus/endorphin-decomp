@@ -1973,15 +1973,11 @@ namespace lift_005B6D20 {
 
 extern void __thiscall ext_006951A0(void* self, float a1);
 extern void __thiscall ext_00647FB0(void* self, float* m);
-extern void __thiscall ext_005CE8C0(void* self);
-extern void __thiscall ext_00694480(void* self);
 extern int mem_00B40640;
 
 extern void __thiscall fn_005B6D20(void* self, float a1) {
     // Metadata-only references: these targets are listed for this function but
     // the disassembly never calls them. Taking the address does not change behavior.
-    (void)&ext_005CE8C0;
-    (void)&ext_00694480;
     (void)&mem_00B40640;  // metadata-only reference from original asm; not a real access
     char* base = static_cast<char*>(self);
     if (*reinterpret_cast<void**>(base + 0x158) == nullptr) {
@@ -2014,15 +2010,11 @@ namespace lift_005B6D20 {
 
 extern void __thiscall ext_006951E0(void* self, float a1);
 extern void __thiscall ext_00647FB0(void* self, float* m);
-extern void __thiscall ext_005CE8C0(void* self);
-extern void __thiscall ext_00694480(void* self);
 extern int mem_00B40640;
 
 extern void __thiscall fn_005B6D90(void* self, float a1) {
     // Metadata-only references: these targets are listed for this function but
     // the disassembly never calls them. Taking the address does not change behavior.
-    (void)&ext_005CE8C0;
-    (void)&ext_00694480;
     (void)&mem_00B40640;  // metadata-only reference from original asm; not a real access
     char* base = static_cast<char*>(self);
     if (*reinterpret_cast<void**>(base + 0x158) == nullptr) {
@@ -2056,15 +2048,11 @@ namespace lift_005B6D20 {
 
 extern void __thiscall ext_00694C10(void* self, float a1);
 extern void __thiscall ext_00647FB0(void* self, float* m);
-extern void __thiscall ext_005CE8C0(void* self);
-extern void __thiscall ext_00694480(void* self);
 extern int mem_00B40640;
 
 extern void __thiscall fn_005B6E00(void* self, float a1) {
     // Metadata-only references: these targets are listed for this function but
     // the disassembly never calls them. Taking the address does not change behavior.
-    (void)&ext_005CE8C0;
-    (void)&ext_00694480;
     (void)&mem_00B40640;  // metadata-only reference from original asm; not a real access
     char* base = static_cast<char*>(self);
     if (*reinterpret_cast<void**>(base + 0x158) == nullptr) {

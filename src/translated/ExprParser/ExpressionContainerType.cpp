@@ -451,9 +451,5 @@ void __stdcall fn_00699260(void* a, void* b) {
     }
 
     // Metadata-listed callees not invoked in the 0x00699260 disassembly (address-only, no runtime effect)
-    (void)&ext_006992E0;
-    (void)&ext_00699720;
-    (void)&ext_0069A7B0;
-    (void)&ext_006A5C62;
 }
 } // namespace lift_00699260

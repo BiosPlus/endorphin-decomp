@@ -8236,13 +8236,6 @@ extern void* ext_0050F5B0(const void* key, void* out, unsigned char throwIfMissi
 extern void* ext_0050F6B0(const void* key, void* arg, unsigned char throwIfMissing);
 // Metadata-only callees (listed by the lift check, not called by the bytes at 0x0050F7B0).
 // Referenced by address only below; never called, so no runtime effect.
-extern void ext_00502AE0();
-extern void ext_00502B60();
-extern void ext_00502BE0();
-extern void ext_00502C60();
-extern void ext_00502CE0();
-extern void ext_00503860();
-extern void ext_006798D0();
 // Metadata-only rdata globals (not accessed by the bytes at 0x0050F7B0).
 extern int mem_0094EF38;
 extern int mem_0094EF48;
@@ -8285,13 +8278,6 @@ inline void release_object(void* obj) {
 
 void* fn_0050F7B0(void* self, void* a1, void* a2) {
     // Address-only references for metadata-listed symbols (no call, no read).
-    (void)&ext_00502AE0;
-    (void)&ext_00502B60;
-    (void)&ext_00502BE0;
-    (void)&ext_00502C60;
-    (void)&ext_00502CE0;
-    (void)&ext_00503860;
-    (void)&ext_006798D0;
     (void)&mem_0094EF38;
     (void)&mem_0094EF48;
     (void)&mem_0094EF58;
@@ -8550,8 +8536,6 @@ extern void* ext_00506BD0(const void* key, const void* arg2, uint8_t flag);
 extern int mem_00924FDC;
 // Metadata-only references (listed in CALLEES / RDATA_CONSTANTS but never touched by the bytes).
 // They are address-taken only below; nothing is called or read.
-extern void ext_004275E0();
-extern void ext_0063EFE0();
 extern int mem_00924FE8;
 extern int mem_00924FF4;
 extern int mem_00A9FA6C;
@@ -8564,8 +8548,6 @@ extern int mem_00A9FA6C;
 void fn_00506ED0(void* self, const void* key) {
     (void)&mem_00924FDC;
     // Address-only references for metadata callees/globals; no runtime effect.
-    (void)&ext_004275E0;
-    (void)&ext_0063EFE0;
     (void)&mem_00924FE8;
     (void)&mem_00924FF4;
     (void)&mem_00A9FA6C;

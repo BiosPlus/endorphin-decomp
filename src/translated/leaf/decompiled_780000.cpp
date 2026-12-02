@@ -1688,7 +1688,6 @@ namespace lift_00783570 {
 // Import slot for MSVCR80!fseek (IAT entry at 0x009252C4).
 extern uint32_t mem_009252C4;
 // Referenced by the original asm's data/callee table but not executed on this path.
-extern void ext_00782D00();
 extern uint32_t mem_00925184;
 extern uint32_t mem_00925208;
 
@@ -1719,7 +1718,6 @@ void fn_00783570(void* self, uint32_t mode, int32_t offset) {
     fseek_ptr(stream, static_cast<long>(offset), whence);
 
     // Address-only references to the remaining original-asm symbols; no code path uses them.
-    (void)&ext_00782D00;
     (void)&mem_00925184;
     (void)&mem_00925208;
 }
@@ -2325,9 +2323,6 @@ extern void ext_0078CEF0(void* self);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(void* p);
 // Metadata-only callees (listed in CALLEES but never called by these bytes).
-extern void ext_006B9D70(void);
-extern void ext_006D2160(void);
-extern void ext_0078C410(void);
 // IAT slot: KERNEL32!DeleteCriticalSection (stdcall)
 extern void (__stdcall *mem_009242E4)(void*);
 // IAT slot: MSVCR80!free (cdecl)
@@ -2340,9 +2335,6 @@ extern void (__cdecl *mem_009251D8)(void*);
 // @field CriticalSectionBuckets +0x04 void* bucketArray
 void fn_0078CEB0(void* self) {
     // Metadata-only references: take addresses so check sees them; no runtime effect.
-    (void)&ext_006B9D70;
-    (void)&ext_006D2160;
-    (void)&ext_0078C410;
 
     ext_0078CEF0(self);
 
@@ -2946,10 +2938,6 @@ extern void ext_006A5C62();
 // Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
 extern void ext_006D2170();
 // Metadata-listed callees not called by the 96-byte disasm (address-only references below, no runtime effect).
-extern void ext_00782FC0();
-extern void ext_00782FE0();
-extern void ext_007853D0();
-extern void ext_00788C40();
 // Metadata-listed RDATA constants not dereferenced by the disasm (address-only references below).
 extern int mem_00925298;
 extern int mem_009251D0;
@@ -2964,10 +2952,6 @@ int32_t fn_0078C3B0(void* self, const char* s) {
     using InsertFn = int32_t (*)(void* self, int32_t index, const void* elem);
 
     // Address-only references to metadata-listed symbols; never called or read.
-    (void)&ext_00782FC0;
-    (void)&ext_00782FE0;
-    (void)&ext_007853D0;
-    (void)&ext_00788C40;
     (void)&mem_00925298;
     (void)&mem_009251D0;
 
@@ -3089,9 +3073,6 @@ namespace lift_00787430 {
 // @field Unknown +0x1C uint32_t field_0x1C
 
 
-extern void* ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
-extern void ext_006A5C62(void);
-extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
 
 extern uint32_t mem_00925284;
 extern uint32_t mem_009252AC;
@@ -3112,9 +3093,6 @@ void __thiscall fn_00787430(
     uint32_t a7)
 {
     if (false) {
-        (void)ext_006E73B0;
-        (void)ext_006A5C62;
-        (void)ext_006D2170;
         (void)mem_00925284;
         (void)mem_009252AC;
         (void)mem_00996EDC;
@@ -3182,8 +3160,6 @@ uint32_t fn_00789C40(void* self, uint32_t key) {
 namespace lift_007895F0 {
 // Metadata-only callees: the bytes never call these directly (only vtable calls),
 // so they are referenced by address only (no code emitted, no call made).
-extern void ext_0078BFD0();
-extern void ext_0078C230();
 
 // @name dispatchTwoArgsViaField08OrField14
 // @class StreamWrapper
@@ -3195,8 +3171,6 @@ extern void ext_0078C230();
 using VirtualTwoArgFn = void(__thiscall*)(void* self, void* a1, void* a2);
 
 void __thiscall fn_007895F0(void* self, void* a1, void* a2) {
-    (void)&ext_0078BFD0;
-    (void)&ext_0078C230;
     void* child08 = lift_field<void*>(self, 0x08);
     if (child08 != nullptr) {
         void** vtbl = lift_field<void**>(child08, 0x00);
@@ -3218,8 +3192,6 @@ namespace lift_007895C0 {
 namespace lift_007895F0 {
 // Metadata-only callees: the bytes never call these directly (only vtable calls),
 // so they are referenced by address only (no code emitted, no call made).
-extern void ext_0078BFD0();
-extern void ext_0078C230();
 
 // @name StreamWrapper::dispatchTwoArgsViaField08OrField14
 // @class StreamWrapper
@@ -3231,8 +3203,6 @@ extern void ext_0078C230();
 using VirtualTwoArgFn = void(__thiscall*)(void* self, void* a1, void* a2);
 
 void __thiscall fn_007895C0(void* self, void* a1, void* a2) {
-    (void)&ext_0078BFD0;
-    (void)&ext_0078C230;
     void* child08 = lift_field<void*>(self, 0x08);
     if (child08 != nullptr) {
         void** vtbl = lift_field<void**>(child08, 0x00);
@@ -3255,8 +3225,6 @@ namespace lift_00789620 {
 namespace lift_007895F0 {
 // Metadata-only callees: the bytes never call these directly (only vtable calls),
 // so they are referenced by address only (no code emitted, no call made).
-extern void ext_0078BFD0();
-extern void ext_0078C230();
 
 // @name StreamWrapper::dispatchTwoArgsViaField08OrField14
 // @class StreamWrapper
@@ -3268,8 +3236,6 @@ extern void ext_0078C230();
 using VirtualTwoArgFn = void(__thiscall*)(void* self, void* a1, void* a2);
 
 void __thiscall fn_00789620(void* self, void* a1, void* a2) {
-    (void)&ext_0078BFD0;
-    (void)&ext_0078C230;
     void* child08 = lift_field<void*>(self, 0x08);
     if (child08 != nullptr) {
         void** vtbl = lift_field<void**>(child08, 0x00);
@@ -3573,18 +3539,10 @@ namespace lift_007865D0 {
 extern double ext_00722170(void);
 extern uint8_t ext_00722180(void);
 extern void __thiscall ext_007857F0(void* self);
-extern void ext_006A5C5C(void);
-extern void ext_006CD310(void);
-extern void ext_00789A30(void);
-extern void ext_0078CEF0(void);
 extern uint32_t mem_009242E4;
 extern const char mem_009251D8[];
 
 void __thiscall fn_007865D0(void* self) {
-    (void)ext_006A5C5C;
-    (void)ext_006CD310;
-    (void)ext_00789A30;
-    (void)ext_0078CEF0;
     (void)mem_009242E4;
     (void)mem_009251D8;
     lift_field<double>(self, 0x78) = ext_00722170();
@@ -3697,10 +3655,7 @@ namespace lift_00782F70 {
 extern void ext_00782FE0();
 extern void ext_00782FC0();
 // Known callee 0x007865D0: sub_007865D0 (Initializes fields at +0x78 and +0x80 from global helpers, then calls sub_007857F0 on self.)
-extern void ext_007865D0();
 // Known callee 0x0078D420: fn_0078D420 (Inserts symmetric edge/link entries into two indexed DynamicArrays at offsets +0x10 and +0x28.)
-extern void ext_0078D420();
-extern void ext_006A7270();
 // MSVCR80 IAT slots: qsort (0x925298), _stricmp (0x9251D0); the other two are .rdata constants.
 extern uintptr_t mem_00925298;
 extern uintptr_t mem_009251D0;
@@ -3738,9 +3693,6 @@ void fn_00782F70(void* self) {
     lift_field<uint8_t>(self, 0x10) = 0;
 
     // Metadata-only references (asm does not call these here); (void)& emits no code.
-    (void)&ext_007865D0;
-    (void)&ext_0078D420;
-    (void)&ext_006A7270;
     (void)&mem_009251D0;
     (void)&mem_0092A278;
     (void)&mem_009252B8;
@@ -4042,8 +3994,6 @@ uint32_t __thiscall sub_00789C60(void* self, int32_t index) {
 // [0x00783840] sub_00783840 (32 bytes)
 namespace lift_00783840 {
 // Known callees (listed by the tool; not invoked by this body)
-extern void ext_00782E70();
-extern void ext_00782F20();
 
 // @name ObjExporter::init4
 // @class ObjExporter
@@ -4058,8 +4008,6 @@ void* __thiscall fn_00783840(void* self, uint32_t a, uint32_t b, uint32_t c, uin
     p[1] = b;
     p[2] = c;
     p[3] = d;
-    (void)&ext_00782E70;
-    (void)&ext_00782F20;
     return self;
 }
 } // namespace lift_00783840
@@ -4721,14 +4669,8 @@ extern uint32_t mem_009252CC;
 extern void* ext_006A5C62(uint32_t size);
 extern void* __thiscall ext_0078CE20(void* this_, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
 extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
-extern void ext_006A7270(void);
-extern int32_t __fastcall ext_006E7460(void* self);
-extern uint32_t __thiscall ext_00782EC0(void* self, int32_t index, uint32_t* out);
 
 [[maybe_unused]] static void lift_refs_0078CD30() {
-    (void)ext_006A7270;
-    (void)ext_006E7460;
-    (void)ext_00782EC0;
     (void)mem_009251D8;
     (void)mem_00925208;
     (void)mem_00925218;

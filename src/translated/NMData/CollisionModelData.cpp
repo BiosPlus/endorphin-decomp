@@ -292,9 +292,6 @@ void* __stdcall fn_005C3180(void* self) {
 namespace lift_005C37E0 {
 extern void __fastcall ext_005B1B60(void* self, void* edx, const void* src);
 
-extern void __fastcall ext_00648470(void* self);
-extern void __fastcall ext_00648790(void* self);
-extern void ext_006A5C5C(void);
 
 // @name NMData::CollisionModelData::vfunc_5_off_C
 // @class NMData::CollisionModelData
@@ -303,7 +300,6 @@ extern void ext_006A5C5C(void);
 // @field NMData::CollisionModelData +0x150 void* field_0x150
 extern void __fastcall fn_005C37E0(void* self, void* edx, const float* src)
 {
-    (void)&ext_00648470; (void)&ext_00648790; (void)&ext_006A5C5C;
     char* base = (char*)self;
     void* sub = *(void**)(base + 0x150);
     if (!sub) return;
@@ -624,7 +620,6 @@ extern void ext_00528B90(void* self, void* peer);
 extern void* ext_005B5AF0(void* a);
 // Metadata-only: listed in CALLEES/RDATA but never referenced by the original bytes.
 // Address-of only below, so nothing executes or reads at runtime.
-extern void ext_005BF400();
 extern int mem_00924FDC;
 extern int mem_00924FF4;
 
@@ -639,7 +634,6 @@ void* fn_005C84C0(void* self, void* arg) {
     typedef void* (*VSlotFn)(void* thisPtr, void* a);
 
     // Metadata-only references (see declarations above); address-of only, no runtime effect.
-    (void)&ext_005BF400;
     (void)&mem_00924FDC;
     (void)&mem_00924FF4;
 

@@ -2299,8 +2299,6 @@ extern void __stdcall ext_006A6D5C(void* base, uint32_t elemSize, uint32_t count
 // Known callee 0x0079BA90: sub_0079BA90 (Destructor tail-call: restores vtable mem_00997530 and tail-calls base destructor sub_00705450.)
 extern void __fastcall ext_0079BA90(void* self);
 // CALLEES metadata lists these but the 111B body never calls them; address-only refs below (no runtime effect).
-extern void ext_007AF800();
-extern void ext_007AF8F0();
 extern int mem_009251D8;
 
 // @name ConstructWithCallbackTable
@@ -2316,8 +2314,6 @@ void fn_007AA880(void* self) {
                  0x006B9D70u);                                    // table of 18 x 0x4C with ctor 0x6B9D70
     ext_0079BA90(self);                                           // base destructor tail-call
     // Metadata-only references (not real accesses; the asm never touches these).
-    (void)&ext_007AF800;
-    (void)&ext_007AF8F0;
     (void)&mem_009251D8;
 }
 } // namespace lift_007AA880

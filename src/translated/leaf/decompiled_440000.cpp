@@ -1947,15 +1947,9 @@ namespace lift_0044C0D0 {
 
 
 extern void ext_006A5EA8(void);
-extern void ext_006A663A(void);
-extern void ext_006A60D0(void);
-extern void ext_006A5E00(void);
 extern uint32_t mem_00925650;
 
 extern void __thiscall fn_0044C0D0(void* self) {
-    (void)&ext_006A663A;
-    (void)&ext_006A60D0;
-    (void)&ext_006A5E00;
     (void)mem_00925650;
 
     void* obj = lift_field<void*>(self, 0x64);
@@ -4083,9 +4077,6 @@ void __thiscall fn_0044B080(void* self) {
 namespace lift_004481F0 {
 extern void __thiscall ext_006A5FC2(void* self, uint32_t id, uint32_t parent);
 extern void __thiscall ext_006A5C6E(void* self);
-extern int32_t __cdecl ext_00465B30(void);
-extern void ext_004691A0(void* self, uint32_t arg);
-extern void __thiscall ext_0046A320(void* self, uint32_t arg0);
 
 // @name UnknownDialog_ctor_004481F0
 // @class UnknownDialog
@@ -4104,9 +4095,6 @@ void* __thiscall fn_004481F0(void* self, uint32_t parent) {
     *reinterpret_cast<uint32_t*>(p + 0x78) = 0x9331d4;
     ext_006A5C6E(p + 0xcc);
     *reinterpret_cast<uint32_t*>(p + 0xcc) = 0x929b6c;
-    (void)&ext_00465B30;
-    (void)&ext_004691A0;
-    (void)&ext_0046A320;
     return self;
 }
 } // namespace lift_004481F0

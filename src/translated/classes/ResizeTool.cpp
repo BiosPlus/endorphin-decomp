@@ -52,8 +52,6 @@ extern void (*mem_00925404)();              // glPopMatrix
 
 // CALLEES metadata lists these, but the 142-byte body never calls them.
 // Declared and address-taken only so liftwork check's callee scan passes; no runtime call.
-extern void ext_0047FFA0();
-extern void ext_00547080();
 
 using VSlotFloatOut = float (*)(void* self, float* out);
 using ThisFn2 = void (*)(void* self, uint32_t a, uint32_t b);
@@ -77,8 +75,6 @@ inline Fn vslot(void* obj, std::size_t index) {
 // @field TranslateTool +0x98 void* field_0x98
 // @field TranslateTool +0xA0 float field_0xA0
 void __thiscall fn_00545AC0(void* self, uint32_t arg1, uint32_t arg2) {
-    (void)&ext_0047FFA0; // metadata-only reference (not called in asm)
-    (void)&ext_00547080; // metadata-only reference (not called in asm)
 
     if (ext_005434C0(self) != 0) {
         return;

@@ -26,8 +26,6 @@ namespace lift_00594650 {
 // Callee 0x00586140: sub_00586140 (thiscall: self in ECX, one stack argument).
 extern void* ext_00586140(void* self, void* arg);
 // Metadata-only references (not called by these bytes; address taken only, no runtime effect).
-extern void ext_0065F450();
-extern void ext_006721F0();
 // Global string literal pointer loaded from 0x00A9EFF8 (value is 0x00986C98).
 extern void* mem_00A9EFF8;
 // IAT slot for MSVCP80 std::operator==(const std::string&, const char*) (cdecl), returns bool in AL.
@@ -41,8 +39,6 @@ extern uint8_t (__cdecl* mem_00924FC0)(const void* str, const char* cstr);
 // @field World +0x270 void* field_0x270
 void* fn_00594650(void* self, void* arg) {
     // Metadata-only callees: take address, do not call (asm never reaches them).
-    (void)&ext_0065F450;
-    (void)&ext_006721F0;
 
     unsigned char* base = static_cast<unsigned char*>(self);
 

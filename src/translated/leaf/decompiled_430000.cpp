@@ -3367,7 +3367,6 @@ namespace lift_0043C980 {
 // Thiscall: ECX = self, returns the object pointer in EAX.
 extern void ext_004407B0();
 // Known callee 0x00430F9E: sub_00430F9E (2-byte "pop esi / ret" tail; not reached from this function's disassembly).
-extern void ext_00430F9E();
 extern int mem_00924EA0;
 extern int mem_00924E9C;
 
@@ -3377,7 +3376,6 @@ extern int mem_00924E9C;
 int32_t __stdcall fn_0043C980(void* self, uint32_t a2, uint32_t a3, uint32_t a4) {
     // The original asm never reads these; their addresses are kept only as
     // data/callee dependencies (no access), as in the other lifts.
-    (void)&ext_00430F9E;
     (void)&mem_00924EA0;
     (void)&mem_00924E9C;
 
@@ -7214,8 +7212,6 @@ extern char mem_00925134[];
 extern void sub_0043BFF0(void* self, uint32_t value) {
     // Callee metadata lists ext_0043D870 / ext_0043F820, but the bytes never call them.
     // Taking the address only keeps the check satisfied; no runtime effect.
-    (void)&ext_0043D870;
-    (void)&ext_0043F820;
 
     ext_0043BCA0(self, value);
 
@@ -7380,12 +7376,6 @@ namespace lift_0043B420 {
 extern int32_t ext_00412D70(void* self, uint32_t value);
 
 // Metadata-listed callees that the bytes at 0x0043B420 do not call (declared only, see address references below).
-extern void ext_00430370(void);
-extern void ext_00465B30(void);
-extern void ext_0046F880(void);
-extern void ext_0046F890(void);
-extern void ext_0046F8A0(void);
-extern void ext_0046F8B0(void);
 
 // @name MultiTrackView::MarkerTrack::childOkAndNotIndexed
 // @class MultiTrackView::MarkerTrack
@@ -7393,12 +7383,6 @@ extern void ext_0046F8B0(void);
 // @field Unknown +0x10 void* field_0x10
 uint8_t fn_0043B420(void* self) {
     // Metadata-only references: address taken, never called (the original bytes do not call these).
-    (void)&ext_00430370;
-    (void)&ext_00465B30;
-    (void)&ext_0046F880;
-    (void)&ext_0046F890;
-    (void)&ext_0046F8A0;
-    (void)&ext_0046F8B0;
 
     // Child pointer at self+0x10 (guest 32-bit address, dereferenced as in other leaf lifts).
     const uint32_t child_addr = lift_field<uint32_t>(self, 0x10);

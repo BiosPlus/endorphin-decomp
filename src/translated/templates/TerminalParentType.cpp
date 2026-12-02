@@ -76,10 +76,8 @@ namespace lift_004FDF50 {
 // @summary Delegates to vfunc_15 of *arg2 with (arg1, arg3) and returns arg1.
 
 
-extern void* ext_00695E20(void* self, uint32_t ecx_in);
 
 void* __stdcall fn_004FDF50(void* arg1, void** arg2, void* arg3) {
-    (void)&ext_00695E20;
     void* obj = *arg2;
     void** vtable = *reinterpret_cast<void***>(obj);
     using vfunc_t = void(__thiscall*)(void*, void*, void*);

@@ -1010,17 +1010,11 @@ namespace lift_0079EAC0 {
 extern uint8_t mem_00B61150;
 extern uint32_t mem_00B6114C;
 extern uint32_t mem_00925184;
-extern void __cdecl ext_0079B140(uint32_t, uint32_t, uint32_t);
-extern uint32_t __cdecl ext_007AF580(uint32_t, uint32_t, uint32_t);
-extern int32_t __cdecl ext_0079EBE0(void);
 
 // @name lookupEntryByByteIndex
 // @summary Returns the 32-bit entry at index (a1 & 0xFF) from mem_00B6114C if (a1 & 0xFF) < mem_00B61150, otherwise 0.
 
 extern uint32_t __cdecl fn_0079EAC0(uint32_t a1) {
-    (void)ext_0079B140;
-    (void)ext_007AF580;
-    (void)ext_0079EBE0;
     (void)mem_00925184;
     uint8_t idx = static_cast<uint8_t>(a1 & 0xFFu);
     if (idx >= mem_00B61150) {
@@ -1160,12 +1154,10 @@ extern uint32_t* mem_00B6114C;
 extern uint32_t mem_009977EC;
 extern uint32_t mem_00997749;
 extern void __cdecl ext_0079EBB0(uint32_t entry);
-extern uint32_t __cdecl ext_0079EAC0(uint32_t a1);
 
 extern void __cdecl fn_0079EA90(uint32_t a1) {
     (void)mem_009977EC;
     (void)mem_00997749;
-    (void)ext_0079EAC0;
 
     uint8_t idx = static_cast<uint8_t>(a1);
     if (idx > mem_00B61150) {
@@ -1251,8 +1243,6 @@ void sub_0079B070(const char* prefix, const char* fmt, void* args) {
 // [0x00798F60]
 namespace lift_00798F60 {
 extern void ext_00798F10(uint32_t* slot, const void* src, uint32_t size);
-extern void ext_006C33C0(void* self, uint32_t index, uint32_t* out);
-extern uint32_t ext_00714AE0(void* self);
 
 // @name ReplaceGlobalString
 // @summary Replaces the global block in *slot with a copy of the NUL-terminated string str (strlen(str)+1 bytes).
@@ -1260,8 +1250,6 @@ extern void fn_00798F60(uint32_t* slot, const char* str)
 {
     // Metadata lists 0x006C33C0 / 0x00714AE0 as callees, but the asm never
     // calls them; address-only references with no runtime effect.
-    (void)&ext_006C33C0;
-    (void)&ext_00714AE0;
 
     uint32_t len = (uint32_t)std::strlen(str) + 1;
     ext_00798F10(slot, str, len);

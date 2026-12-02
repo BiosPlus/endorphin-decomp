@@ -327,9 +327,6 @@ void* __thiscall fn_00699E90(void* self, void* xml_node) {
     }
 
     // Keep expected callee/global metadata references from liftwork's function record
-    (void)&ext_004275C0; (void)&ext_00427A60; (void)&ext_004E3D30; (void)&ext_0053F5F0;
-    (void)&ext_0063EFE0; (void)&ext_00671100; (void)&ext_00671490; (void)&ext_0067FAB0;
-    (void)&ext_006824E0; (void)&ext_0069ABD0;
     (void)&mem_00924FC0; (void)&mem_00924FDC; (void)&mem_00924FE8; (void)&mem_00924FF4;
     (void)&mem_009251E4; (void)&mem_00AA2400; (void)&mem_00B599BC;
 

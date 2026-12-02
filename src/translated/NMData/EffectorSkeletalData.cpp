@@ -424,8 +424,6 @@ extern void* __thiscall ext_006404E0(void* self, uint32_t key);
 // Known callee 0x00640A80: ResetChildNameFromBool (Resets the child object's name to "true" or "false" depending on the boolean argument.)
 extern void __cdecl ext_00640A80(void* node, uint8_t flag);
 extern void __cdecl ext_0067EF60(void* obj, float value, uint32_t a, uint32_t b);
-extern void ext_006301E0();
-extern void ext_005A0FF0();
 
 extern uint32_t mem_00A9EE64;
 extern uint32_t mem_00A9FA6C;
@@ -464,8 +462,6 @@ extern const char* mem_00A97F70[];
 // @field NMData::EffectorSkeletalData +0x9C float field_0x9c
 // @field NMData::EffectorSkeletalData +0xA0 float field_0xa0
 void* __thiscall fn_00626B00(void* self, void* arg1) {
-    (void)&ext_006301E0;
-    (void)&ext_005A0FF0;
 
     void* node = ext_006404E0(arg1, mem_00A9EE64);
     ext_0060BAD0(self, node);

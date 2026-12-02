@@ -1881,7 +1881,6 @@ namespace lift_00711DA0 {
 // Known callee 0x0071E680: sub_0071E680 (Returns pointer to subobject/field at offset +0x40.)
 extern void* __fastcall ext_0071E680(void* self);
 // Known callee 0x00711CF0: SetOrClearFlags78 (listed by the original asm metadata; not called in this function's body)
-extern void ext_00711CF0();
 // .rdata constants referenced by the original metadata (not read in this function's body)
 extern int mem_009251D8;
 extern int mem_00925208;
@@ -1891,7 +1890,6 @@ extern int mem_00925208;
 // @field <Unknown> +0x28 uint32_t field_0x28
 extern void __thiscall fn_00711DA0(void* self, uint32_t value) {
     // Reference-only: the original asm metadata lists these; taking the address has no effect.
-    (void)&ext_00711CF0;
     (void)&mem_009251D8;
     (void)&mem_00925208;
 
@@ -1940,8 +1938,6 @@ extern uint32_t ext_006FB6B0(void* self, uint32_t a, uint32_t b);
 // @summary Calls sub_007873F0 on the embedded subobject at this+0x10 with one argument.
 void* fn_0071B010(void* self, uint32_t arg1) {
     // ext_006FB690 / ext_006FB6B0 are not called by this function's asm (only reached via 007873F0).
-    (void)&ext_006FB690;
-    (void)&ext_006FB6B0;
     return ext_007873F0(reinterpret_cast<char*>(self) + 0x10, arg1);
 }
 } // namespace lift_0071B010
@@ -1960,8 +1956,6 @@ extern uint32_t ext_006FB6B0(void* self, uint32_t a, uint32_t b);
 // @summary Calls sub_007873F0 on the embedded subobject at this+0x10 with one argument.
 void* fn_00714910(void* self, uint32_t arg1) {
     // ext_006FB690 / ext_006FB6B0 are not called by this function's asm (only reached via 007873F0).
-    (void)&ext_006FB690;
-    (void)&ext_006FB6B0;
     return ext_007873F0(reinterpret_cast<char*>(self) + 0x8, arg1);
 }
 } // namespace lift_0071B010
@@ -1981,8 +1975,6 @@ extern uint32_t ext_006FB6B0(void* self, uint32_t a, uint32_t b);
 // @summary Calls sub_007873F0 on the embedded subobject at this+0x10 with one argument.
 void* fn_00714940(void* self, uint32_t arg1) {
     // ext_006FB690 / ext_006FB6B0 are not called by this function's asm (only reached via 007873F0).
-    (void)&ext_006FB690;
-    (void)&ext_006FB6B0;
     return ext_007873F0(reinterpret_cast<char*>(self) + 0x28, arg1);
 }
 } // namespace lift_0071B010
@@ -2002,8 +1994,6 @@ extern uint32_t ext_006FB6B0(void* self, uint32_t a, uint32_t b);
 // @summary Calls sub_007873F0 on the embedded subobject at this+0x10 with one argument.
 void* fn_0071B040(void* self, uint32_t arg1) {
     // ext_006FB690 / ext_006FB6B0 are not called by this function's asm (only reached via 007873F0).
-    (void)&ext_006FB690;
-    (void)&ext_006FB6B0;
     return ext_007873F0(reinterpret_cast<char*>(self) + 0x30, arg1);
 }
 } // namespace lift_0071B010
@@ -2023,8 +2013,6 @@ extern uint32_t ext_006FB6B0(void* self, uint32_t a, uint32_t b);
 // @summary Calls sub_007873F0 on the embedded subobject at this+0x10 with one argument.
 void* fn_0071C320(void* self, uint32_t arg1) {
     // ext_006FB690 / ext_006FB6B0 are not called by this function's asm (only reached via 007873F0).
-    (void)&ext_006FB690;
-    (void)&ext_006FB6B0;
     return ext_006B9EC0(reinterpret_cast<char*>(self) + 0x50, arg1);
 }
 } // namespace lift_0071B010
@@ -4071,7 +4059,6 @@ extern void ext_006C3210();
 void fn_00714990(Unknown* self, uint8_t value) {
     // Metadata lists ext_006C3210 as a callee, but the bytes never call it.
     // Take the address only so the check sees the reference; no runtime effect.
-    (void)&ext_006C3210;
     lift_field<uint8_t>(self, 0xdd) = value;
     Unknown* child = lift_field<Unknown*>(self, 0xd8);
     if (child != nullptr) {
@@ -4339,9 +4326,6 @@ uint8_t fn_00710B70(void* slot) {
     // Metadata-only references: address taken, never called or read. ext_006A5C62 / ext_00713020 /
     // ext_00782D00 / mem_00B5FA68 do not appear in the 0x00710B70 bytes; mem_00925284 / mem_00B5F210 /
     // mem_00B5F218 / mem_00B5F21C are used by the 0x00710BB0 / 0x00710BE0 entries in this blob, not this one.
-    (void)&ext_006A5C62;
-    (void)&ext_00713020;
-    (void)&ext_00782D00;
     (void)&mem_00B5FA68;
     (void)&mem_00925284;
     (void)&mem_00B5F210;

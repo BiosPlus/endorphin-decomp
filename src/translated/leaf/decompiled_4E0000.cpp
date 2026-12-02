@@ -3846,7 +3846,6 @@ extern void ext_0050ED40(void* self, uint32_t count);
 // Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
 extern void ext_0041A920(void* self, void* valuePtr);
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void ext_006A6E9E();
 extern void* mem_00925134;
 
 // @name SelectionBuffer::assignNonNullPlus4_004E8AB0
@@ -3855,7 +3854,6 @@ extern void* mem_00925134;
 // @field Unknown +0x04 uint32_t begin
 // @field Unknown +0x08 uint32_t end
 void fn_004E8AB0(void* src, void* self) {
-    (void)&ext_006A6E9E; // metadata-only: IAT thunk not called in this function
 
     // _invalid_parameter_noinfo through the IAT slot (CRT check; execution continues if it returns)
     auto invalid_parameter = []() {

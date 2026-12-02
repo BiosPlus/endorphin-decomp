@@ -122,8 +122,6 @@ extern void* __thiscall ext_0046E780(void* self, void* a1, void* a2, void* a3);
 // Callee 0x00593F90 (102B): thiscall, three stack args, returns a pointer to the result object.
 extern void* __thiscall ext_00593F90(void* self, void* a1, void* a2, void* a3);
 // Listed in the callee metadata but not called by the disassembled bytes; only the address is taken below.
-extern void ext_004EDE30();
-extern void ext_006720A0();
 // Import slot 0x00924FF4 holding the std::string destructor entry point.
 extern uint32_t mem_00924FF4;
 
@@ -136,8 +134,6 @@ void* __thiscall fn_00594AA0(void* self, void* arg0, void* out, void* a, void* b
     (void)self;
     (void)arg0;
     // Address-only references: metadata lists these callees, but the bytes never call them.
-    (void)&ext_004EDE30;
-    (void)&ext_006720A0;
 
     using VFunc70 = void* (__thiscall*)(void* self, void* a1, void* a2);
     using VFunc78 = void (__thiscall*)(void* self, void* a1);

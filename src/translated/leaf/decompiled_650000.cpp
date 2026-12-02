@@ -1800,12 +1800,10 @@ namespace lift_00519100 {
 
 
 extern void ext_0050F970(void* self);
-extern void ext_0050FE00();
 extern const double mem_009520D8;
 extern const double mem_00993828;
 
 void* fn_00519100(void* self) {
-    (void)&ext_0050FE00;
     ext_0050F970(self);
 
     lift_field<uint32_t>(self, 0x00) = 0x00950A9Cu;
@@ -5188,8 +5186,6 @@ void* fn_0065F310(void* self, uint8_t init, const void* src) {
     }
 
     ext_0065C650(lock);
-    (void)ext_00596660;
-    (void)ext_007C6FF0;
     (void)mem_00925134;
     (void)mem_009251EC;
     return block;

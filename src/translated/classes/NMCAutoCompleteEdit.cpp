@@ -6,11 +6,6 @@ namespace lift_006B8470 {
 // Callees and globals listed for this VA. The 42-byte body reaches none of them
 // directly (it only does an indirect vtable call), so they are kept as no-op
 // address references for the reference-coverage check.
-extern void ext_006A5C68();
-extern void ext_006A5CE0();
-extern void ext_006A5E00();
-extern void ext_006A5FF2();
-extern void ext_006B87B0();
 extern int mem_00925650;
 extern int mem_00924100;
 extern int mem_00925694;
@@ -21,11 +16,6 @@ extern int mem_00925694;
 // @field NMCAutoCompleteEdit +0x54 DWORD field_0x54
 // @field NMCAutoCompleteEdit +0x58 void* subobject
 void fn_006B8470(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
-    (void)&ext_006A5C68;
-    (void)&ext_006A5CE0;
-    (void)&ext_006A5E00;
-    (void)&ext_006A5FF2;
-    (void)&ext_006B87B0;
     (void)&mem_00925650;
     (void)&mem_00924100;
     (void)&mem_00925694;

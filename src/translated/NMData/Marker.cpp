@@ -93,11 +93,6 @@ extern const char mem_0092AB70[];
 extern const char* mem_00B41AFC;
 
 // Callees named in the original metadata (not invoked by this function's own code; kept as address references).
-extern void ext_004275E0();
-extern void ext_0058F630();
-extern void ext_0063EFE0();
-extern void ext_0063F530();
-extern void ext_0067B930();
 // Data refs named in the original metadata (RDATA/IAT/global slots; address references only).
 extern int mem_00924ECC;
 extern int mem_00924FD0;
@@ -116,7 +111,6 @@ extern int mem_00B40640;
 // @field NMData::Marker +0x00 void* vptr
 // @field NMData::Marker +0x174 void* field_0x174
 std::string* __thiscall fn_008704D0(void* self, std::string* out) {
-    (void)&ext_004275E0; (void)&ext_0058F630; (void)&ext_0063EFE0; (void)&ext_0063F530; (void)&ext_0067B930;
     (void)&mem_00924ECC; (void)&mem_00924FD0; (void)&mem_00924FD8; (void)&mem_00924FE4; (void)&mem_00924FF4;
     (void)&mem_00A9F1B0; (void)&mem_00A9F3B8; (void)&mem_00A9F744; (void)&mem_00A9F7F4; (void)&mem_00B40640;
 
@@ -310,9 +304,6 @@ void* __thiscall fn_00870B70(void* self) {
 namespace lift_00870C20 {
 extern void ext_005BE710(void*, void*);
 extern void ext_005A2340(void);
-extern void ext_00587EE0(void);
-extern void ext_005881D0(void);
-extern void ext_006A5C62(void);
 
 extern void* mem_00924FDC;
 extern void* mem_00924FE0;
@@ -354,9 +345,6 @@ uint8_t __thiscall fn_00870C20(void* self, void* arg0) {
         str_copy,
         base_self);
 
-    (void)ext_00587EE0;
-    (void)ext_005881D0;
-    (void)ext_006A5C62;
     (void)mem_00B40640;
 
     return 1;
@@ -383,14 +371,10 @@ extern void* __thiscall ext_006404E0(void* self, uint32_t arg);
 extern void __thiscall ext_0058F650(void* self, void* node);
 extern void* __thiscall ext_00640110(void* self, uint32_t arg);
 extern void __thiscall ext_00427550(void* self, const char* name);
-extern void ext_005A2340();
-extern void ext_005BE710();
 
 void* __thiscall fn_00870460(void* self, void* arg1) {
     (void)mem_00924FDC;
     (void)mem_00924FE0;
-    (void)ext_005A2340;
-    (void)ext_005BE710;
 
     void* node = ext_006404E0(arg1, mem_00A9F064);
     ext_0058F650(self, node);

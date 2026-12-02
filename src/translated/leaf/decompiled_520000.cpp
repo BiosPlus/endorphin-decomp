@@ -1714,7 +1714,6 @@ void* fn_0052FFD0(void) {
 namespace lift_00524A60 {
 extern void (*mem_00925134)(void);
 extern void ext_006A5C62(void);
-extern void* ext_0053B240(void* self);
 
 // @name ExprParser::ReadMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getInitialValue(void) const, 0>::getDoubleAsFloat_00524A60
 // @class ExprParser::ReadMethodType<NMData::VariableValue, float, &public: float __thiscall NMData::VariableValue::getInitialValue(void) const, 0>
@@ -1724,7 +1723,6 @@ extern void* ext_0053B240(void* self);
 float __fastcall fn_00524A60(void* self)
 {
     (void)&mem_00925134;
-    (void)&ext_0053B240;
     char* container = lift_field<char*>(self, 0x04);
     if (!container) return 0.0f;
 
@@ -3746,8 +3744,6 @@ extern int mem_00928B5D;
 
 // Metadata-only references: listed in CALLEES / RDATA_CONSTANTS but not called or read in the disasm.
 // Declared, and referenced only by address below (no runtime effect).
-extern void ext_00521C50();
-extern void ext_00521FF0();
 extern int mem_00952780;
 
 // @name ConstructLiteralStringAndCall_00521FD0
@@ -3757,8 +3753,6 @@ void fn_00521FD0() {
     alignas(8) unsigned char frame[0x24];
 
     // Metadata-only references (see note above); address-of only, no call or read.
-    (void)&ext_00521C50;
-    (void)&ext_00521FF0;
     (void)&mem_00952780;
 
     // mov [esp+0x20], esp  (saves frame address into the frame slot at +0x20)
@@ -3819,13 +3813,11 @@ namespace lift_00520740 {
 // @summary Auto-lifted identical-shape clone of 0x00491890 (computeIndexedElementPtr).
 namespace lift_00491890 {
 extern void __cdecl ext_00520500(void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
-extern void ext_0065E350();
 
 // @name ElementVector::computeIndexedElementPtr
 // @class ElementVector
 // @summary Calls sub_004917B0 with the three args (plus ecx and a zeroed flag byte), then returns base + index * 0x7c.
 extern void* __fastcall fn_00520740(uint32_t ecx, void* /*edx*/, void* base, uint32_t index, uint32_t arg3) {
-    (void)&ext_0065E350;
     uint32_t flag = ecx & 0xFFFFFF00u;
     ext_00520500(base, index, arg3, ecx, arg3, flag);
     return static_cast<uint8_t*>(base) + index * 0x168;
@@ -4158,13 +4150,9 @@ extern void* ext_00524610(void* self, uint32_t arg1, uint32_t arg2);
 // Known callee 0x00527E40: sub_00527E40 (__thiscall, four stack args, callee-cleaned)
 extern uint32_t ext_00527E40(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
 // Metadata-only refs (not called or read in this function's asm; no code emitted)
-extern void ext_0048AC00();
-extern void ext_0048AC80();
 extern int mem_00924FDC;
 
 uint32_t fn_00527F60(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
-    (void)&ext_0048AC00;
-    (void)&ext_0048AC80;
     (void)&mem_00924FDC;
     void* obj = ext_006A5C62(0x28);
     uintptr_t result = 0;

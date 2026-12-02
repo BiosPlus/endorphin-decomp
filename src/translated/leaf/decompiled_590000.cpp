@@ -1522,7 +1522,6 @@ void* __cdecl fn_0059FDE0(void* first_cont, void* first_node, void* last_cont, v
 
 // [0x00596660] sub_00596660 (92 bytes)
 namespace lift_00596660 {
-extern void ext_0059DE60();
 extern int mem_00925134;
 extern int mem_009251EC;
 
@@ -1557,7 +1556,6 @@ void fn_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int
     lift_field<void*>(out, 0) = a2;
     lift_field<void*>(out, sizeof(void*)) = first;
 
-    (void)&ext_0059DE60; // callee listed in metadata; not called by the disassembly
 }
 } // namespace lift_00596660
 

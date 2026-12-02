@@ -2516,9 +2516,6 @@ extern void ext_0067B7F0(void* row);
 // Known callee 0x0067DB10: copyPacked3x3ToPaddedMatrix (Copies a packed 3x3 float matrix (36 bytes) from src into a 4-float-stride matrix at self (rows at +0x00, +0x10, +0x20), leaving the padding slots untouched.)
 extern void ext_0067DB10(void* self, const void* src);
 // Metadata-only callees (not called by the bytes; address taken below).
-extern void ext_00468180();
-extern void ext_00469570();
-extern void ext_006657F0();
 
 // @name initIdentity3x3IntoPadded
 // @summary Builds a local 3x3 float identity matrix on the stack, runs sub_0067DAD0 and sub_0067B7F0 over it (once on the whole block and once per row), then copies it into the padded matrix at this via copyPacked3x3ToPaddedMatrix.
@@ -2536,9 +2533,6 @@ void fn_00480430(void* self) {
 
     // Metadata lists these callees, but the disassembly never calls them (verified by decoding
     // the rel32 targets). Take the address only so the check sees the reference; no runtime call.
-    (void)&ext_00468180;
-    (void)&ext_00469570;
-    (void)&ext_006657F0;
 }
 } // namespace lift_00480430
 
@@ -4675,7 +4669,6 @@ namespace lift_0048BC80 {
 extern void* __thiscall ext_00596660(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
 extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
 extern void __thiscall ext_0041A920(void* self, void** value);
-extern void __thiscall ext_00484E90(void* self, uint32_t value);
 extern void(__cdecl* mem_00925134)(void);
 extern int mem_00B40640;
 
@@ -4685,7 +4678,6 @@ extern int mem_00B40640;
 // @field Vector +0x08 void* last
 void __thiscall fn_0048BC80(void* self, void* src, void* out, void* arg) {
     (void)&mem_00B40640;
-    (void)&ext_00484E90; // metadata-only: reached via ext_0041A920, not called directly here
     uint8_t* outv = reinterpret_cast<uint8_t*>(out);
     uint8_t* last = *reinterpret_cast<uint8_t**>(outv + 0x8);
     if (*reinterpret_cast<uint8_t**>(outv + 0x4) > last) {
@@ -4889,9 +4881,6 @@ extern void ext_0048C960(void* self);
 // Known callee 0x0051CD30: sub_0051CD30 (164B) - thiscall(this=element+4, arg=src+4), copies the sub-object.
 extern void ext_0051CD30(void* self, void* arg);
 // Metadata-only callees: listed in CALLEES but never called by the 153-byte body. Referenced by address only.
-extern void ext_00665810();
-extern void ext_00678DE0();
-extern void ext_006A5C5C();
 
 // @name constructSubObjectArray
 // @summary Initializes count 0x68-byte elements starting at self: each non-null element gets src[0] stored at +0x00 and its +0x04 sub-object built from src+4; on exception the already-built elements are released and the exception is rethrown.
@@ -4924,9 +4913,6 @@ void fn_0048C9E0(void* self, uint32_t count, void* src, void* ctx) {
     (void)ctx;
 
     // Address-only references to metadata-only callees; emits no code and makes no call.
-    (void)&ext_00665810;
-    (void)&ext_00678DE0;
-    (void)&ext_006A5C5C;
 }
 } // namespace lift_0048C9E0
 
@@ -5059,8 +5045,6 @@ namespace lift_004806E0 {
 // Known callee 0x004A57F0: descriptiveName_004A57F0 (storeArgToFields204And210) (Stores the single stack argument into two DWORD fields of self (+0x204 and +0x210); callee pops 4 bytes.)
 extern void ext_004A57F0(void* self, int edx_unused, DWORD value);
 // Listed by metadata but never called by these bytes; referenced by address only below.
-extern void ext_004898F0();
-extern void ext_0048D260();
 // RDATA string listed by metadata but not read by these bytes.
 extern int mem_00925134;
 
@@ -5078,8 +5062,6 @@ void fn_004806E0(void* self, DWORD value) {
     void* next = lift_field<void*>(self, 0x3B4);
     ext_004A57F0(next, 0, value);
     // Address-only references (no call, no read): satisfy metadata-listed symbols.
-    (void)&ext_004898F0;
-    (void)&ext_0048D260;
     (void)&mem_00925134;
 }
 } // namespace lift_004806E0

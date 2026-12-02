@@ -341,19 +341,6 @@ namespace lift_005607E0 {
 extern int __thiscall ext_0041CD60(void* self);
 extern void __thiscall ext_0047B170(void* self, const float* val);
 extern void (*mem_00925134)(void);
-extern void ext_00403560(void);
-extern void ext_0055E180(void);
-extern void ext_0055E490(void);
-extern void ext_0055F2C0(void);
-extern void ext_00562A80(void);
-extern void ext_00662120(void);
-extern void ext_00663B30(void);
-extern void ext_006A6DD2(void);
-extern void ext_006BC800(void);
-extern void ext_006BC970(void);
-extern void ext_006D2130(void);
-extern void ext_006D2160(void);
-extern void ext_006E7460(void);
 extern uint32_t mem_00924FD0;
 extern uint32_t mem_00924FE0;
 extern uint32_t mem_00924FE4;
@@ -363,10 +350,6 @@ extern uint32_t mem_00B37F40;
 
 extern int __thiscall fn_005607E0(void* self, void* outRates, float unusedArg) {
     (void)unusedArg;
-    (void)&ext_00403560; (void)&ext_0055E180; (void)&ext_0055E490; (void)&ext_0055F2C0;
-    (void)&ext_00562A80; (void)&ext_00662120; (void)&ext_00663B30; (void)&ext_006A6DD2;
-    (void)&ext_006BC800; (void)&ext_006BC970; (void)&ext_006D2130; (void)&ext_006D2160;
-    (void)&ext_006E7460;
     (void)&mem_00924FD0; (void)&mem_00924FE0; (void)&mem_00924FE4;
     (void)&mem_00924FF0; (void)&mem_00924FF4; (void)&mem_00B37F40;
 

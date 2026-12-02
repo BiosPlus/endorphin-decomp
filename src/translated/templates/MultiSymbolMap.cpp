@@ -70,14 +70,10 @@ namespace lift_005A2CF0 {
 
 
 extern void* ext_005DF5C0(void* self, const void* key);
-extern void ext_0040ECB0(void* self, const void* value);
-extern void ext_00673C20(void* self);
 extern uint32_t mem_00924FE0;
 extern uint32_t mem_00925134;
 
 void* __thiscall fn_005A2CF0(void* self, const void* key) {
-    (void)ext_0040ECB0;
-    (void)ext_00673C20;
     (void)mem_00924FE0;
     (void)mem_00925134;
 

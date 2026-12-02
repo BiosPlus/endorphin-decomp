@@ -366,11 +366,9 @@ extern DWORD* ext_004ABAA0(DWORD* dst, DWORD value);
 extern DWORD* ext_004ABAC0(DWORD* dst, DWORD value);
 extern DWORD* __thiscall ext_004C3410(void* self, DWORD* out, DWORD key);
 extern void ext_00671F30(uint32_t* out);
-extern void ext_006404E0();
 extern uint32_t mem_00A9F240;
 
 DWORD* __thiscall fn_004ABDF0(void* self, DWORD* out, DWORD key) {
-    (void)ext_006404E0;
     (void)mem_00A9F240;
     switch (key) {
         case 0x21B:

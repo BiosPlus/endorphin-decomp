@@ -1489,14 +1489,12 @@ extern void __thiscall ext_006A60D6(void* self);
 
 // Known callee 0x0040B930: sub_0040B930 (Reads window text from control at +0x360 into std::string at +0x340)
 // Listed as a callee by the lift tool but NOT called in the 0x0040BF00 disassembly; reference kept for the checker only.
-extern void __thiscall ext_0040B930(void* self);
 
 // @name MultiTrackView::CompositeEventTrack::callChildAndReturnSelf
 // @class MultiTrackView::CompositeEventTrack
 // @summary Calls ext_006A5EDE to obtain an object pointer, forwards its +4 sub-object pointer as `this` to ext_006A60D6, and returns the original self.
 void* __thiscall fn_0040BF00(void* self) {
     // Reference only (address taken, never called): keeps the 0x0040B930 callee accounted for.
-    (void)&ext_0040B930;
     void* obj = ext_006A5EDE();
     uint32_t child = lift_field<uint32_t>(obj, 4);
     ext_006A60D6(reinterpret_cast<void*>(static_cast<uintptr_t>(child)));
@@ -3805,7 +3803,6 @@ extern void __thiscall ext_0040FD40(void* self, int arg);
 extern void __thiscall ext_0040FD50(void* self, int arg);
 extern void __thiscall ext_006A7BC0(void* self, int arg);
 // Known callee 0x004090C0: sub_004090C0 (Returns 1 if the int at self+0xF4 equals 0xE81C or 0xE81D, otherwise 0.)
-extern void ext_004090C0();
 extern int mem_0093A0C4;
 extern int mem_0093A0CC;
 extern int mem_0093A0C8;
@@ -3821,7 +3818,6 @@ void fn_0040B7B0(void* self) {
 
     // Metadata-only reference: 0x004090C0 is not called by these bytes. Taking the
     // address emits no code and makes no call (see project note on callee metadata).
-    (void)&ext_004090C0;
 
     // Subobject A at self+0x3b4; its first dword is the vtable pointer.
     void* const sub_a = &lift_field<uint8_t>(self, 0x3b4);

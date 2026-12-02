@@ -1288,7 +1288,6 @@ namespace lift_00468770 {
 // Known callee 0x0046FE70: sub_0046FE70 (Auto-lifted identical-shape clone of 0x005355B0 (OglRenderer::vfunc_71).)
 extern uint8_t ext_0046FE70(void* self);
 // Known callee 0x0044B150: sub_0044B150 (Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).)
-extern void ext_0044B150();
 extern int mem_00ACDB40;
 
 // @name ForwardIfFlagSet
@@ -1297,7 +1296,6 @@ extern int mem_00ACDB40;
 // @field Unknown +0x14 void* field_0x14
 uint8_t fn_00468770(void* self) {
     // Referenced only to keep the link-time dependency explicit; never called here.
-    (void)&ext_0044B150;
     (void)&mem_00ACDB40;
     if (lift_field<uint8_t>(self, 0x10) != 0) {
         void* target = lift_field<void*>(self, 0x14);
@@ -1315,7 +1313,6 @@ namespace lift_00468770 {
 // Known callee 0x0046FE70: sub_0046FE70 (Auto-lifted identical-shape clone of 0x005355B0 (OglRenderer::vfunc_71).)
 extern uint8_t ext_0046FE50(void* self);
 // Known callee 0x0044B150: sub_0044B150 (Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).)
-extern void ext_0044B150();
 extern int mem_00ACDB40;
 
 // @name ForwardIfFlagSet
@@ -1324,7 +1321,6 @@ extern int mem_00ACDB40;
 // @field Unknown +0x14 void* field_0x14
 uint8_t fn_00468750(void* self) {
     // Referenced only to keep the link-time dependency explicit; never called here.
-    (void)&ext_0044B150;
     (void)&mem_00ACDB40;
     if (lift_field<uint8_t>(self, 0x10) != 0) {
         void* target = lift_field<void*>(self, 0x14);
@@ -1339,7 +1335,6 @@ uint8_t fn_00468750(void* self) {
 namespace lift_00464780 {
 extern int32_t __cdecl ext_004658C0(void);
 extern void ext_00467380(void* self);
-extern void ext_00467390(void* self);
 
 // @name setMode8AndDispatch
 // @summary Sets field 0xB4 to 8, then calls ext_00467380 with the global int32 from ext_004658C0 as the object.
@@ -1347,7 +1342,6 @@ extern void ext_00467390(void* self);
 void fn_00464780(void* self) {
     *reinterpret_cast<int32_t*>(static_cast<char*>(self) + 0xB4) = 8;
     int32_t v = ext_004658C0();
-    (void)&ext_00467390;
     ext_00467380(reinterpret_cast<void*>(static_cast<intptr_t>(v)));
 }
 } // namespace lift_00464780
@@ -1376,12 +1370,10 @@ void fn_004647A0(void* self) {
 // [0x0046F7D0]
 namespace lift_0046F7D0 {
 extern void ext_00661620(void* self);
-extern void ext_0046F8A0();
 
 // @name initAndReturnObject
 // @summary Initializes an object via ext_00661620 and returns it.
 void* sub_0046F7D0(void* obj) {
-    (void)ext_0046F8A0;
     ext_00661620(obj);
     return obj;
 }
@@ -1645,7 +1637,6 @@ void __thiscall sub_004629E0(void* self, void* arg1, uint32_t arg2) {
 // [0x0046C490]
 namespace lift_0046C490 {
 extern int32_t ext_006A6DE0(double val);
-extern void ext_006A5E5A(void);
 
 using fn_c_str_t = const char* (__thiscall*)(const void*);
 using fn_atof_t = double (__cdecl*)(const char*);
@@ -1658,7 +1649,6 @@ extern double mem_00993828;
 // @name parseRoundedIntFromString
 // @summary Parses a std::string to a float via atof, rounds away from zero by 0.5, and converts to int.
 extern int32_t fn_0046C490(const void* str) {
-    (void)ext_006A5E5A;
     (void)mem_00925690;
     const char* cstr = mem_00924FF0(str);
     float val = static_cast<float>(mem_009251F0(cstr));
@@ -1694,8 +1684,6 @@ struct LiftPoint {
 };
 
 void __thiscall fn_00460540(void* self, const LiftPoint* pt) {
-    (void)&ext_0065C640;
-    (void)&ext_0065C650;
     LiftRect rect{};
     void* hWnd = lift_field<void*>(self, 0x20);
     mem_00925690(hWnd, &rect);
@@ -1749,15 +1737,11 @@ void* fn_0046FB20(void* self, const void* a, const void* b) {
 namespace lift_004646B0 {
 extern uint32_t mem_009255F4;
 extern uint32_t mem_009256E4;
-extern BOOLEAN __fastcall ext_0067ADE0(void* self);
-extern void __thiscall ext_0067AE70(void* self, int32_t index);
 
 // @name isAltMouseButtonPressed
 // @class VMCActionApp
 // @summary Returns 1 if Alt (async) and any mouse button (left, middle, or right) are pressed, else 0.
 int32_t fn_004646B0() {
-    (void)ext_0067ADE0;
-    (void)ext_0067AE70;
     using GetKeyStateFn = int16_t(__stdcall*)(int32_t);
     auto getKeyState = reinterpret_cast<GetKeyStateFn>(mem_009255F4);
     auto getAsyncKeyState = reinterpret_cast<GetKeyStateFn>(mem_009256E4);
@@ -1813,8 +1797,6 @@ extern void __fastcall ext_0065F440(void* self);
 // MSVCP80!std::basic_string<char>::~basic_string (thiscall; string object in ECX).
 extern void(__thiscall* mem_00924FF4)(void* self);
 // Referenced in the original asm's callee/RDATA tables but never called or read by this body; kept as metadata-only references.
-extern void ext_0043C670();
-extern void ext_006A5E66();
 extern const uint32_t mem_00925688;
 extern const uint32_t mem_0092568C;
 
@@ -1832,8 +1814,6 @@ extern void __fastcall fn_0046C120(void* self) {
     ext_0065F440(obj + 0x04);
 
     // Metadata-only references (not real accesses): the original asm lists these in its callee/RDATA tables.
-    (void)&ext_0043C670;
-    (void)&ext_006A5E66;
     (void)&mem_00925688;
     (void)&mem_0092568C;
 }
@@ -1877,7 +1857,6 @@ void __thiscall fn_00463D00(void* self, void* arg1) {
     (void)mem_00924FF0;
     (void)mem_00924FF4;
     (void)mem_009251F0;
-    (void)ext_004275C0;
     void (*invalid_param)(void) = mem_00925134;
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* vec = base + 0x414;
@@ -1948,8 +1927,6 @@ namespace lift_004647D0 {
 // Callees and data referenced by the original asm. The ext_ callees below are
 // NOT invoked here (the asm never calls them); they are listed as address-only
 // references so liftwork's metadata check is satisfied without changing behavior.
-extern void ext_0043CB70();
-extern void ext_00678D70();
 extern int mem_00924FE4;  // MSVCP80 std::string ctor import slot (replaced by std::string below)
 extern int mem_00924FF0;  // MSVCP80 std::string::c_str import slot
 extern int mem_00924FF4;  // MSVCP80 std::string dtor import slot
@@ -1962,8 +1939,6 @@ void fn_004647D0(std::string* target) {
     using ShellExecuteA_t = void*(__stdcall*)(void*, const char*, const char*, const char*, const char*, int);
 
     // Metadata-only address references (no runtime effect).
-    (void)&ext_0043CB70;
-    (void)&ext_00678D70;
     (void)&mem_00924FE4;
     (void)&mem_00924FF0;
     (void)&mem_00924FF4;
@@ -2809,7 +2784,6 @@ extern TreeIter* __thiscall fn_0046A810(void* self, TreeIter* ret, void* firstCo
 // [0x0046A970]
 namespace lift_0046A970 {
 extern void ext_006A6DD2(void);
-extern void __thiscall ext_0046A8E0(void* this_);
 extern void* __stdcall ext_0046A490(void* larg, void* parent, void* rarg, const void* val, int color);
 extern void __thiscall ext_0046A370(void* this_, void* node);
 extern void __thiscall ext_00475060(void* this_, void* node);
@@ -2840,7 +2814,6 @@ struct Node {
 
 extern void** __thiscall fn_0046A970(void* this_, void** ret, bool addLeft, void* whereP, const void* val) {
     uint8_t* self = (uint8_t*)this_;
-    (void)&ext_0046A8E0; // listed callee, but not called in this function's bytes
     if (lift_field<uint32_t>(self, 0x8) >= 0x3FFFFFFEu) {
         (void)&mem_0088F4C2; (void)&mem_0092C530; (void)&mem_00924FE4;
         (void)&mem_009251C4; (void)&mem_00928ECC; (void)&mem_00924FE0;
@@ -2963,7 +2936,6 @@ namespace lift_00468F90 {
 // Known callee 0x004AF4D0: sub_004AF4D0 (151B). Called with this = self->+0x2c, then two stack args (self->+0x60, arg).
 extern void ext_004AF4D0(uint32_t self, uint32_t a1, uint32_t a2);
 // Metadata lists 0x006A5C5C (IAT thunk to MFC80!ord_764), but the bytes never call it. Address-only reference below.
-extern void ext_006A5C5C();
 
 // @name forwardFieldsToSub004AF4D0
 // @summary Forwards the this-relative fields +0x2c (as this) and +0x60 plus its stack argument to sub_004AF4D0.
@@ -2973,7 +2945,6 @@ void fn_00468F90(void* self, uint32_t arg) {
     const uint32_t thisForCallee = lift_field<uint32_t>(self, 0x2c);
     const uint32_t firstStackArg = lift_field<uint32_t>(self, 0x60);
     ext_004AF4D0(thisForCallee, firstStackArg, arg);
-    (void)&ext_006A5C5C; // Address-only reference to satisfy metadata; no runtime call.
 }
 } // namespace lift_00468F90
 
@@ -2985,7 +2956,6 @@ namespace lift_00468F90 {
 // Known callee 0x004AF4D0: sub_004AF4D0 (151B). Called with this = self->+0x2c, then two stack args (self->+0x60, arg).
 extern void ext_004AF390(uint32_t self, uint32_t a1, uint32_t a2);
 // Metadata lists 0x006A5C5C (IAT thunk to MFC80!ord_764), but the bytes never call it. Address-only reference below.
-extern void ext_006A5C5C();
 
 // @name MultiTrackView::TriggeredEventView::forwardFieldsToSub004AF4D0
 // @class MultiTrackView::TriggeredEventView
@@ -2996,7 +2966,6 @@ void fn_00468F50(void* self, uint32_t arg) {
     const uint32_t thisForCallee = lift_field<uint32_t>(self, 0x2c);
     const uint32_t firstStackArg = lift_field<uint32_t>(self, 0x60);
     ext_004AF390(thisForCallee, firstStackArg, arg);
-    (void)&ext_006A5C5C; // Address-only reference to satisfy metadata; no runtime call.
 }
 } // namespace lift_00468F90
 } // namespace lift_00468F50
@@ -3009,7 +2978,6 @@ namespace lift_00468F90 {
 // Known callee 0x004AF4D0: sub_004AF4D0 (151B). Called with this = self->+0x2c, then two stack args (self->+0x60, arg).
 extern void ext_004AF430(uint32_t self, uint32_t a1, uint32_t a2);
 // Metadata lists 0x006A5C5C (IAT thunk to MFC80!ord_764), but the bytes never call it. Address-only reference below.
-extern void ext_006A5C5C();
 
 // @name forwardFieldsToSub004AF4D0
 // @summary Forwards the this-relative fields +0x2c (as this) and +0x60 plus its stack argument to sub_004AF4D0.
@@ -3019,7 +2987,6 @@ void fn_00468F70(void* self, uint32_t arg) {
     const uint32_t thisForCallee = lift_field<uint32_t>(self, 0x2c);
     const uint32_t firstStackArg = lift_field<uint32_t>(self, 0x60);
     ext_004AF430(thisForCallee, firstStackArg, arg);
-    (void)&ext_006A5C5C; // Address-only reference to satisfy metadata; no runtime call.
 }
 } // namespace lift_00468F90
 } // namespace lift_00468F70
@@ -3110,9 +3077,7 @@ extern int32_t __cdecl ext_00594000(void);
 // Known callee 0x00493EA0: tailCallVirtualSlot1C8OfHolderObject (Loads the object pointer stored at *self, and if non-null tail-calls its vtable slot at +0x1C8 with that object as this; returns null otherwise.)
 extern void* ext_00493EA0(void* self);
 // Known callee 0x00493EC0: forwardToChildVSlot115 (metadata-only, not called here)
-extern void ext_00493EC0(void* self);
 // Known callee 0x00440690: sub_00440690 (25B, metadata-only, not called here)
-extern void ext_00440690(void);
 // Known callee 0x0043C8F0: sub_0043C8F0 (8B), takes its object in ECX (thiscall-style).
 extern void __thiscall ext_0043C8F0(void* self);
 extern int mem_00ACDB40;
@@ -3134,8 +3099,6 @@ void fn_00465DC0(void) {
 
     // Metadata-only references: listed in CALLEES but never called by these 32 bytes.
     // Only the address is taken, so no code is emitted and no call is made.
-    (void)&ext_00493EC0;
-    (void)&ext_00440690;
 }
 } // namespace lift_00465DC0
 
@@ -3153,17 +3116,6 @@ extern void ext_006A5C5C(void* p);             // operator delete thunk (MFC80 o
 // Callee/global references listed in the metadata but not reached by the
 // bytes shown (the exception path is replaced by std::logic_error below).
 // They are only address-taken in fn_0046A550 via (void)&X; -- no runtime effect.
-extern void ext_00679C60(void);
-extern void ext_006A6844(void);
-extern void ext_006A684A(void);
-extern void ext_006A6850(void);
-extern void ext_006A6856(void);
-extern void ext_006A685C(void);
-extern void ext_006A6862(void);
-extern void ext_006A6868(void);
-extern void ext_006A686E(void);
-extern void ext_006A6874(void);
-extern void ext_006A687A(void);
 extern int mem_009242F0;
 extern int mem_009242F4;
 extern int mem_009242FC;
@@ -3210,17 +3162,6 @@ inline void* root_of(void* self)  { return parent_of(lift_field<void*>(self, 0x0
 // @field TreeNode +0x11 uint8_t isnil
 void fn_0046A550(void* self, void* out, void* it, void* z) {
     // Address-only references (no reads/calls) for metadata-listed symbols.
-    (void)&ext_00679C60;
-    (void)&ext_006A6844;
-    (void)&ext_006A684A;
-    (void)&ext_006A6850;
-    (void)&ext_006A6856;
-    (void)&ext_006A685C;
-    (void)&ext_006A6862;
-    (void)&ext_006A6868;
-    (void)&ext_006A686E;
-    (void)&ext_006A6874;
-    (void)&ext_006A687A;
     (void)&mem_009242F0;
     (void)&mem_009242F4;
     (void)&mem_009242FC;
@@ -3893,13 +3834,11 @@ void* fn_00467030(void* self, DWORD src) {
 namespace lift_0046F810 {
 extern void ext_0067AFB0(void* self);
 extern void __thiscall ext_0067AE00(void* self, uint32_t mode);
-extern void ext_00661620();
 
 // @name startWorkerThreadLowestPriority_0046F810
 // @summary Starts the worker thread at +0x128 and sets its priority to lowest (mode 2).
 // @field Unknown +0x128 uint8_t[] field_0x128
 void __thiscall sub_0046F810(void* self) {
-    (void)&ext_00661620;
     void* thread_ctrl = static_cast<uint8_t*>(self) + 0x128;
     ext_0067AFB0(thread_ctrl);
     ext_0067AE00(thread_ctrl, 2);
@@ -4029,9 +3968,7 @@ extern void ext_006A5F68();
 // Known callee 0x006A6B08: thunk_MFC80_ord_3056 (IAT jump thunk forwarding to MFC80!ord_3056.)
 extern void ext_006A6B08();
 // Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
-extern void ext_006A5C6E();
 // Known callee 0x006A5FC2: thunk_MFC80_ord_354 (IAT jump thunk forwarding to MFC80!ord_354.)
-extern void ext_006A5FC2();
 
 // Call signatures for the MFC80 thunks (MSVC thiscall: this in ECX, args on stack).
 using ThisCall7Fn = void(__thiscall*)(void*, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD);
@@ -4051,8 +3988,6 @@ void* __thiscall fn_00467F60(void* self, DWORD a1, DWORD a2, DWORD a3,
     reinterpret_cast<ThisCall7Fn>(ext_006A5F68)(self, a1, a2, a3, a4, a5, a6, a7);
 
     // Keep metadata-only references to callees listed for this VA but not called in the disasm.
-    (void)&ext_006A5C6E;
-    (void)&ext_006A5FC2;
 
     // Install vtable pointer.
     lift_field<DWORD>(self, 0x00) = 0x939DDC;
@@ -4673,7 +4608,6 @@ void __thiscall fn_004684D0(void* self, void* obj) {
 
     // CALLEES metadata lists ext_00678DE0, but the original bytes never call 0x00678DE0
     // (only 0x00586850 directly, plus vtable calls). Take the address only; no runtime effect.
-    (void)&ext_00678DE0;
 
     void** vt = *reinterpret_cast<void***>(self);
     reinterpret_cast<void(__thiscall*)(void*)>(vt[0])(self);
@@ -4743,10 +4677,6 @@ extern void ext_006A5F6E(void* self);
 
 // Metadata-only references: listed as callees/globals by the check but never
 // touched by the 220 bytes of code. Address-only, no runtime effect.
-extern void ext_00419940(void* self, uint32_t arg);
-extern BOOL ext_004199B0(void* self, LPCSTR title);
-extern void ext_006A5F4A(void);
-extern void ext_006A5F50(void);
 extern int mem_009242F4;
 extern int mem_009242FC;
 extern int mem_00924300;
@@ -4755,10 +4685,6 @@ extern int mem_00924494;
 using VirtualSlot1Fn = void(__thiscall*)(void* self, int flag);
 
 void fn_00460B70(void* self) {
-    (void)&ext_00419940;
-    (void)&ext_004199B0;
-    (void)&ext_006A5F4A;
-    (void)&ext_006A5F50;
     (void)&mem_009242F4;
     (void)&mem_009242FC;
     (void)&mem_00924300;
@@ -5047,7 +4973,6 @@ void fn_00462730(void* self) {
     }
 
     reinterpret_cast<DtorCStringFn>(static_cast<uintptr_t>(mem_009242F4))(cstr);
-    (void)&ext_00473790;
 }
 } // namespace lift_00462730
 

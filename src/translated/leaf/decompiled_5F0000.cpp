@@ -4121,7 +4121,6 @@ extern void ext_006A6DD2(void* exc, const void* throw_info);
 // IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.
 extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
 // Known callee 0x005FBDB0: registerTypedObjectCreator_005FBDB0 (metadata-only; not called by this function's bytes.)
-extern void ext_005FBDB0();
 
 // IAT slots (MSVCP80): std::string(const char*) ctor and std::operator+ on strings.
 extern int mem_00924FE4;
@@ -4144,7 +4143,6 @@ extern int mem_00A9F150;
 // @summary Dynamic-casts p to the target RTTI type and constructs a 0x318-byte object from the cast result (throws a StringExceptionWithMember naming the source type if the cast fails); with null p it constructs a default object instead.
 void* fn_005F1390(void* p) {
     // Metadata-only references: take addresses, emit no code.
-    (void)&ext_005FBDB0;
     (void)&mem_00A9F944;
     (void)&mem_00A9FA6C;
     (void)&mem_00A9EDD0;

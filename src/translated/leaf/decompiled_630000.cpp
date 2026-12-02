@@ -970,7 +970,6 @@ void* fn_0063DE10(void* self) {
 // [0x00630540] sub_00630540 (25 bytes)
 namespace lift_00630540 {
 extern void* __fastcall ext_00693F40(void* self, int edx_unused, void* arg);
-extern uint32_t __fastcall ext_0062CD30(uint32_t this_ptr);
 
 // @name ExprParser::ReadMethodType<EffectorSkeletal, NM::Vector4 const &, &public: class NM::Vector4 const & __thiscall EffectorSkeletal::getDesiredQuat(void) const, 0>::call_call_fromVector
 // @class ExprParser::ReadMethodType<EffectorSkeletal, NM::Vector4 const &, &public: class NM::Vector4 const & __thiscall EffectorSkeletal::getDesiredQuat(void) const, 0>
@@ -978,7 +977,6 @@ extern uint32_t __fastcall ext_0062CD30(uint32_t this_ptr);
 // @field Object +0x90 uint8_t field_0x90
 // @field Object +0x15c uint8_t field_0x15c
 extern void* __fastcall fn_00630540(void* self) {
-    (void)&ext_0062CD30;
     char* base = reinterpret_cast<char*>(self);
     void* sub = base + 0x15c;
     ext_00693F40(sub, 0, base + 0x90);
@@ -988,8 +986,6 @@ extern void* __fastcall fn_00630540(void* self) {
 
 // [0x00630510]
 namespace lift_00630510 {
-extern int32_t __cdecl ext_00594000(void);
-extern void __fastcall ext_00594070(void* self);
 
 // @name setPositionAndFlag
 // @class ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredTwistAndSwingVelocity(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredTwistAndSwingVelocityRaw(class NM::Vector3 const &)>
@@ -1000,8 +996,6 @@ extern void __fastcall ext_00594070(void* self);
 // @field Self +0xF6 uint8_t field_0xf6
 
 extern void __thiscall fn_00630510(void* self, const float* vec) {
-    (void)ext_00594000;
-    (void)ext_00594070;
     lift_field<float>(self, 0xB4) = vec[0];
     lift_field<float>(self, 0xB8) = vec[1];
     lift_field<float>(self, 0xBC) = vec[2];
@@ -1020,7 +1014,6 @@ void __fastcall ext_0063E970(void* self);
 void __fastcall ext_0063E0F0(void* self);
 
 extern void __fastcall fn_0063EA80(void* self) {
-    (void)ext_0063E0F0; // SEH unwind handler at 0x008AED18
     mem_00924FF4(static_cast<uint8_t*>(self) + 0x04);
     ext_0063E970(self);
 }
@@ -2076,11 +2069,6 @@ namespace lift_0063F150 {
 // Known callee 0x0063EB70: Record0x30::CreateWithString (Allocates a 0x30-byte record, stores three dwords, copy-constructs a std::string at +0x0c from src, copies one byte from src+0x1c, and stores a flag byte; returns the record or null.)
 extern void* ext_0063EB70(void* a1, void* a2, void* a3, const uint8_t* src, uint8_t flag);
 // Known callees referenced by name only (not called on this path): 0x00414510, 0x0059E220, 0x0063F7B0, 0x00666980, 0x00673C20.
-extern void ext_00414510();
-extern void ext_0059E220();
-extern void ext_0063F7B0();
-extern void ext_00666980();
-extern void ext_00673C20();
 // Known data refs (rdata/IAT slots, metadata-only): 0x00924EF4, 0x00924FE0, 0x00924FE4, 0x00925134, 0x009251C4.
 extern int mem_00924EF4;
 extern int mem_00924FE0;
@@ -2113,7 +2101,6 @@ void fn_0063F150(void* self, void* out, uint8_t addLeft, void* where, const uint
     }
 
     // Metadata-only references (not real accesses; the CRT/IAT slots these pointed at are replaced by the code below).
-    (void)&ext_00414510; (void)&ext_0059E220; (void)&ext_0063F7B0; (void)&ext_00666980; (void)&ext_00673C20;
     (void)&mem_00924EF4; (void)&mem_00924FE0; (void)&mem_00924FE4; (void)&mem_00925134; (void)&mem_009251C4;
 
     void* head = lift_field<void*>(self, 0x04);
@@ -3984,7 +3971,6 @@ extern void* mem_00924FC0;
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 // The disassembly never calls it; it is referenced only by address (no runtime effect) so
 // liftwork check's callee metadata is satisfied without adding a call.
-extern void ext_006A5C5C();
 
 namespace {
 
@@ -4010,7 +3996,6 @@ inline void invalid_parameter() {
 // @field Unknown +0x28 uint32_t entries_begin
 // @field Unknown +0x2C uint32_t entries_end
 bool fn_0063EC90(void* self, const char* name, void* arg, void* iter) {
-    (void)&ext_006A5C5C;
 
     const uint32_t ebp = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)) + 0x24;
     const uint32_t esi = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(iter));
@@ -4219,8 +4204,6 @@ void fn_0063DF00(void* self) {
     // Metadata-only references (no runtime effect): the original asm never calls
     // ext_00630480/ext_006946C0, and mem_00925134 is only the CRT
     // _invalid_parameter_noinfo IAT slot used by bounds-check boilerplate, which is dropped.
-    (void)&ext_00630480;
-    (void)&ext_006946C0;
     (void)&mem_00925134;
 
     lift_field<float>(self, 0x38) = 0.0f;

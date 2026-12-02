@@ -9,10 +9,6 @@ extern uint32_t ext_006B4440(void* self);
 // Known callee 0x006AD940: sub_006AD940 (4B, fastcall-style, returns a value in eax)
 extern uint32_t ext_006AD940(void* self);
 // Known callees listed in metadata but not called by the disassembly bytes (address-only refs below).
-extern void ext_006A5EDE(void);
-extern void ext_006A63D6(void);
-extern void ext_006ACE20(void);
-extern void ext_006B2D70(void);
 // IAT slot for USER32!SendMessageA
 extern void* mem_00925694;
 // Global message id used by the SendMessageA call
@@ -31,10 +27,6 @@ extern uint32_t mem_0092571C;
 void fn_006AD810(void* self, void* edx, uint8_t value) {
     (void)edx;
     // Address-only references to metadata entries the bytes never call/read; no runtime effect.
-    (void)&ext_006A5EDE;
-    (void)&ext_006A63D6;
-    (void)&ext_006ACE20;
-    (void)&ext_006B2D70;
     (void)&mem_00925628;
     (void)&mem_00925704;
     (void)&mem_0092571C;
@@ -78,7 +70,6 @@ extern void ext_006A5EDE();
 // Caller pushes three dwords (0x2af8, 0xc, 0x2af8) and uses the returned eax as an HINSTANCE.
 extern void* ext_006A63D6(DWORD a, DWORD b, DWORD c);
 // Metadata-only reference; not called in this function's disassembly.
-extern void ext_006ACFB0();
 
 // USER32 imports are reached through their IAT slots (mem_ holds the resolved pointer).
 extern int mem_00925628; // USER32!PtInRect
@@ -102,7 +93,6 @@ inline Fn iat_slot(int slot) {
 // @field GWCHotLinkItem +0x54 DWORD field_0x54
 BOOL fn_006B2EE0(void* self, POINT* pt) {
     // Metadata-only references (keep check's callee/global coverage; no code effect).
-    (void)&ext_006ACFB0;
     (void)&mem_00924248;
     (void)&mem_00925618;
     (void)&mem_00925688;

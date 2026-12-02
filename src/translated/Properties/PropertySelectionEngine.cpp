@@ -7,10 +7,6 @@ namespace lift_004AEE40 {
 extern void ext_00678100(void* self, DWORD value);
 // Listed in CALLEES metadata but NOT called by the 28 bytes at 0x004AEE40 (decoded: only e8 at 0x004AEE4C targets 0x678100).
 // Address-only references below satisfy the check; they generate no call.
-extern void ext_00661650();
-extern void ext_00493D90();
-extern void ext_004AEFF0(void* self);
-extern void ext_004AF570(void* self, DWORD value);
 
 // @name Properties::PropertySelectionEngine::vfunc_2
 // @class Properties::PropertySelectionEngine
@@ -18,10 +14,6 @@ extern void ext_004AF570(void* self, DWORD value);
 // @field Properties::PropertySelectionEngine +0x08 void* field_0x08
 // @field Properties::PropertySelectionEngine +0x0C void* field_0x0C
 void fn_004AEE40(void* self, DWORD value) {
-    (void)&ext_00661650;
-    (void)&ext_00493D90;
-    (void)&ext_004AEFF0;
-    (void)&ext_004AF570;
     ext_00678100(lift_field<void*>(self, 0x08), value);
     lift_field<DWORD>(lift_field<void*>(self, 0x0C), 0x4C) = value;
 }

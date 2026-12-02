@@ -1129,7 +1129,6 @@ void fn_00802E10(void* self, int32_t* a1, int32_t* a2, int32_t* a3,
 namespace lift_008044A0 {
 // Known callee 0x007E46B0: Vec3::normalize. The 133-byte body never calls it
 // (no E8 rel32 in the disassembly); the reference below only takes its address.
-extern void ext_007E46B0();
 
 // @name buildSymmetricDotMatrix
 // @summary For each bit j set in (+0x1BC | +0x1C4), dots 3-float record j with record at index +0x1C0 and mirror-stores the result into a symmetric 4x4 float matrix at +0x78.
@@ -1141,7 +1140,6 @@ extern void ext_007E46B0();
 // @field Unknown +0x1C0 int32_t rowIndex
 // @field Unknown +0x1C4 int32_t maskLoB
 void fn_008044A0(void* self) {
-    (void)&ext_007E46B0; // metadata-only reference; no runtime effect
     const int32_t mask = lift_field<int32_t>(self, 0x1BC) | lift_field<int32_t>(self, 0x1C4);
     if (mask < 1) {
         return;
@@ -1220,17 +1218,11 @@ void fn_00803BB0(const void* src, void* out) {
 namespace lift_00802320 {
 // Callees listed in metadata but not invoked by this function's bytes.
 // Only their addresses are taken below so the metadata check passes; no call is made.
-extern uint8_t ext_007C6F20(void* self);
-extern void* ext_007C89F0(void* self, int32_t a, int32_t b);
-extern void ext_007F56E0();
 
 // @name MaskedRangeCompare
 // @summary Ands a bitmask over arrays a1..a4 for up to a6 entries; a1[i]==0 selects ~a4[i], else a4[i] & ~(a2[i]^a3[i]); returns the surviving mask.
 uint32_t fn_00802320(uint32_t* a1, uint32_t* a2, uint32_t* a3, uint32_t* a4, int32_t a5, int32_t a6) {
     // Initial mask: low (a5+1) bits set, computed as arithmetic sar of 0x7fffffff by (30 - a5) & 31.
-    (void)&ext_007C6F20;
-    (void)&ext_007C89F0;
-    (void)&ext_007F56E0;
 
     const uint32_t sh =(30u - static_cast<uint32_t>(a5)) & 31u;
     uint32_t mask = static_cast<uint32_t>(static_cast<int32_t>(0x7fffffffu) >> sh);
@@ -1414,16 +1406,12 @@ extern BOOL ext_0080FB20(void* self, uint8_t value);
 // Metadata lists these as callees/globals, but the bytes at 0x0080FB10..0x0080FB1F
 // only call 0x0080FB20 and touch no globals. Address-only references below are
 // no-ops at runtime; they exist only to satisfy liftwork check's metadata.
-extern void ext_0080DC60();
-extern void ext_0080FC70();
 extern int mem_00B83EB8;
 
 // @name GrowableBlock::AppendZeroByte
 // @class GrowableBlock
 // @summary Appends a zero byte to the growable block by forwarding to AppendByte(self, 0) and returning its result.
 BOOL fn_0080FB10(void* self) {
-    (void)&ext_0080DC60;
-    (void)&ext_0080FC70;
     (void)&mem_00B83EB8;
     return ext_0080FB20(self, 0);
 }

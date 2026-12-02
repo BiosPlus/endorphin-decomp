@@ -78,7 +78,6 @@ void fn_00640F50(void* self, void* arg) {
 // [0x0063EE20] AdvXMLParser::Attribute::vfunc_1 (205 bytes)
 namespace lift_0063EE20 {
 // Known callee 0x00641E90: trimWhitespace. Not called by these bytes; referenced only as metadata.
-extern void ext_00641E90();
 
 // MSVCP80 / MSVCR80 IAT slots (called through the slot value, see fn body).
 extern void* mem_00924FE8;  // std::string::basic_string()           (ctor)
@@ -107,7 +106,6 @@ using ChildVfn1   = void* (*)(void* self, void* sret);
 }  // namespace
 
 void* fn_0063EE20(void* self, void* ret) {
-    (void)&ext_00641E90;  // metadata-only reference; the bytes never call trimWhitespace
 
     // Construct the return string in the sret slot.
     (*reinterpret_cast<StrCtorFn*>(&mem_00924FE8))(ret);

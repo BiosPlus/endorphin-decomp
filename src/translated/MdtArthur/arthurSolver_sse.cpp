@@ -284,9 +284,6 @@ void __stdcall fn_007F4330(
 
 // [0x007F3BA0]
 namespace lift_007F3BA0 {
-extern void ext_007F2F80();
-extern void ext_007F3F00();
-extern void ext_007F4160();
 
 // @name MdtArthur::arthurSolver_sse::vfunc_0
 // @class MdtArthur::arthurSolver_sse
@@ -345,9 +342,6 @@ void __stdcall MdtArthur_arthurSolver_sse_vfunc_0(
     float arg_d0)
 {
     (void)arg2;
-    (void)ext_007F2F80;
-    (void)ext_007F3F00;
-    (void)ext_007F4160;
     (void)arg_struct_04; (void)arg_struct_08; (void)arg_struct_0c;
     (void)arg_struct_10; (void)arg_struct_14; (void)arg_struct_18; (void)arg_struct_1c;
     (void)arg_struct_20; (void)arg_struct_24; (void)arg_struct_2c; (void)arg_struct_30;

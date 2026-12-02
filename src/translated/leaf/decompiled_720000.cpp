@@ -2173,18 +2173,12 @@ extern uint32_t ext_00789C60(void* self, int32_t index);
 extern int mem_00B5D2C0;
 // Metadata lists these callees, but the 31-byte body never calls them (only 0x00789C60 is decoded).
 // Declared and address-taken below so the check passes; no runtime effect.
-extern void ext_006A5C62(void);
-extern void* ext_006B9D20(void* self, void* obj);
-extern void ext_00782D00(void* self, uint32_t arg);
 
 // @name FbxImporter::getPendingStringArrayDwordOrGlobal
 // @class FbxImporter
 // @summary If the object at +0x250 is non-null, returns the indexed first dword of that object via ext_00789C60; otherwise returns the address of mem_00B5D2C0.
 // @field Unknown +0x250 void* field_0x250
 uint32_t fn_007266F0(void* self, int32_t index) {
-    (void)&ext_006A5C62;
-    (void)&ext_006B9D20;
-    (void)&ext_00782D00;
     void* pending = lift_field<void*>(self, 0x250);
     if (pending == nullptr) {
         return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B5D2C0));
@@ -2197,11 +2191,8 @@ uint32_t fn_007266F0(void* self, int32_t index) {
 namespace lift_00725A90 {
 // Metadata-only references (not in the disassembly; address-taken below, no runtime effect).
 // Known callee 0x00789C60: Unknown::getPendingStringArrayFirstDword
-extern void ext_00789C60();
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764
-extern void ext_006A5C5C();
 // Known callee 0x006B9D70: sub_006B9D70
-extern void ext_006B9D70();
 // RDATA global 0x00B5D2C0 (not accessed by the disassembly)
 extern int mem_00B5D2C0;
 
@@ -2209,9 +2200,6 @@ extern int mem_00B5D2C0;
 // @summary Splits a signed 32-bit value into quotient by 1,000,000, hundreds digit of (value % 1000), and (value % 100), writing each through an out-pointer.
 void fn_00725A90(int32_t value, int32_t* out_quotient_1e6, int32_t* out_hundreds_of_mod1000, int32_t* out_mod100) {
     // Address-only references to satisfy metadata checks; no calls or reads.
-    (void)&ext_00789C60;
-    (void)&ext_006A5C5C;
-    (void)&ext_006B9D70;
     (void)&mem_00B5D2C0;
 
     *out_quotient_1e6 = value / 1000000;

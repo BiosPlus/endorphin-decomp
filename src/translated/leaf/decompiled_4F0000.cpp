@@ -2383,8 +2383,6 @@ extern void __thiscall ext_0050ED40(void* self, uint32_t count);
 extern void __thiscall ext_00596660(void* self, void* out, void* a2, int32_t* first, void* a4, int32_t* last);
 extern void* ext_006A6E9E(void* ptr, int32_t vfDelta, uint32_t srcType, uint32_t targetType, int32_t isReference);
 
-extern void __thiscall ext_004F1010(void* self, uint32_t a1, uint8_t insertLeft, void* where, void* result);
-extern void __thiscall ext_00666C00(void* self);
 
 static inline void bad_param() {
     reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
@@ -2393,8 +2391,6 @@ static inline void bad_param() {
 void __cdecl fn_004FBE90(void* src, void* dst) {
     (void)&mem_00924EF4;
     // Metadata-only: check lists these callees but the original bytes never call them.
-    (void)&ext_004F1010;
-    (void)&ext_00666C00;
 
     uint32_t dEnd = lift_field<uint32_t>(dst, 8);
     if (lift_field<uint32_t>(dst, 4) > dEnd) bad_param();
@@ -2437,9 +2433,6 @@ extern void ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, ui
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 extern void* ext_006A5C62(uint32_t size);
 // Metadata-only references (not called by this function's asm).
-extern void* ext_004F04A0(void* self);
-extern void* ext_006775F0(void* self, uint32_t a1, uint32_t a2);
-extern void ext_00678100();
 extern int mem_00925134;
 
 // @name ensureItemCount_004F0D90
@@ -2450,9 +2443,6 @@ extern int mem_00925134;
 void fn_004F0D90(void* self, uint32_t limit) {
     uint8_t* const obj = static_cast<uint8_t*>(self);
     uint8_t* const vec = obj + 0x24C;
-    (void)&ext_004F04A0;
-    (void)&ext_006775F0;
-    (void)&ext_00678100;
 
     for (;;) {
         // size = (end - begin) / 4 when begin != 0, else 0.

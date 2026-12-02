@@ -176,10 +176,7 @@ namespace lift_0049ABE0 {
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference);
 // Known callee 0x0046F7D0: initAndReturnObject (Initializes an object via ext_00661620 and returns it.)
-extern void ext_0046F7D0();
-extern void ext_0049D360();
 // Known callee 0x0055DA20: initDwordPair (Stores two stack-passed DWORDs into the object at ECX and returns that object pointer (callee pops 8 bytes).)
-extern void ext_0055DA20();
 
 // Type descriptors referenced by address (GuiControllerClient -> StateMachineEditor::StateMachineEditorClient).
 extern int mem_00A303F4;
@@ -190,9 +187,6 @@ extern int mem_00A30418;
 // @summary Adjustor method on GuiBaseElement (+0x8): dynamic_casts arg2 from GuiControllerClient to StateMachineEditor::StateMachineEditorClient and, if non-null, invokes its vtable slot 10 (+0x28) with (arg1, this - 0x8).
 void __thiscall fn_0049ABE0(void* self, void* arg1, void* arg2) {
     // Adjacent forward declarations attributed to this span by src/ scanner; not invoked by 0x0049ABE0.
-    (void)&ext_0046F7D0;
-    (void)&ext_0049D360;
-    (void)&ext_0055DA20;
 
     void* target = ext_006A6E9E(arg2, 0, &mem_00A303F4, &mem_00A30418, 0);
     if (target != nullptr) {
@@ -209,7 +203,6 @@ namespace lift_0049E860 {
 extern uint32_t __thiscall ext_0049E2F0(void* self, uint32_t target_str);
 extern void* __thiscall ext_0041CF00(void* self, void* src);
 extern void __cdecl ext_00671F30(uint32_t* out);
-extern void* __thiscall ext_00414D30(void* self, float x0, float y0, float x1, float y1);
 extern int mem_00925134;
 
 // @name NMData::State::lookupValue
@@ -219,7 +212,6 @@ extern int mem_00925134;
 // @field NMData::State +0x11C void* overrideObj
 void* __thiscall fn_0049E860(void* self, void* out, void* unused) {
     (void)unused;
-    (void)&ext_00414D30;
     (void)&mem_00925134;
     char* base = (char*)self;
     void* override_obj = *(void**)(base + 0x11C);
@@ -331,11 +323,6 @@ extern void* ext_0049BEE0(void* out, void* sentinel, void* key, void* sentinel2,
 // Known callee 0x0049F0C0: searches a sentinel-terminated list for the first node matching arg; returns node+8 or nullptr.
 extern void* __thiscall ext_0049F0C0(void* self, uint32_t arg);
 // Metadata lists these as callees, but the 252 bytes never call them; only address is taken below.
-extern void ext_00499130();
-extern void ext_0049D390();
-extern void ext_0049E440();
-extern void ext_0049FB70();
-extern void ext_00671F30();
 // Import slot for _invalid_parameter_noinfo (MSVC iterator-debug guard); the asm reads it, the portable body omits the guard.
 extern int mem_00925134;
 
@@ -346,11 +333,6 @@ extern int mem_00925134;
 // @field NMData::State +0xD8 void* field_0xD8
 void* __thiscall fn_0049F140(void* self, uint32_t arg) {
     // Address-only references: no runtime effect, they only satisfy the metadata cross-check.
-    (void)&ext_00499130;
-    (void)&ext_0049D390;
-    (void)&ext_0049E440;
-    (void)&ext_0049FB70;
-    (void)&ext_00671F30;
     (void)&mem_00925134;
 
     // Adjusted base: the state object is embedded 8 bytes into its owner.
@@ -498,7 +480,6 @@ int32_t __thiscall fn_0049CD30(const void* self, const void* point) {
 // [0x008702F0]
 namespace lift_008702F0 {
 extern void __fastcall ext_006829A0(void* self);
-extern void ext_004A14D0();
 
 // @name NMData::State::vfunc_1_off_18
 // @class NMData::State
@@ -506,7 +487,6 @@ extern void ext_004A14D0();
 void __thiscall fn_008702F0(void* self, void* arg1, void* arg2) {
     (void)self;
     (void)arg2;
-    (void)&ext_004A14D0;
     ext_006829A0(arg1);
 }
 } // namespace lift_008702F0
@@ -516,7 +496,6 @@ namespace lift_0049AFD0 {
 // Known callee 0x0049ACB0: descriptiveName: allFourFloatsInUnitRange (Returns true if all four float components at p[0..3] lie in [0.0, 1.0]; NaN fails.)
 extern bool ext_0049ACB0(const float* p);
 // Listed in the original callee metadata (sub_00498B60); not called in this function's disasm.
-extern void ext_00498B60();
 extern int mem_0094B858;
 
 // @name NMData::State::vfunc_26_off_8
@@ -529,7 +508,6 @@ extern int mem_0094B858;
 void fn_0049AFD0(void* self, const float* p, uint32_t arg2) {
     (void)arg2;  // second stack argument (ret 8) is not used by the original code
     // Metadata callee 0x00498B60 is not called by these bytes; address-only reference, no runtime effect.
-    (void)&ext_00498B60;
 
     const float x1 = lift_field<float>(self, 0xE0);
     const float y1 = lift_field<float>(self, 0xE4);
@@ -564,7 +542,6 @@ extern void ext_0049FB70(void* out, void* base, uint32_t prop_id);
 extern void* ext_00499130(void* out, uint32_t value);
 extern void* ext_0049E440(void* self, uint32_t arg2);
 extern void* ext_0049D390(void* dst, uint32_t value);
-extern float* ext_0049CE90(float* self, float* out, float* other);
 
 // @name NMData::State::getProperty_004A0150
 // @class NMData::State
@@ -576,7 +553,6 @@ extern float* ext_0049CE90(float* self, float* out, float* other);
 // @field NMData::State +0x7C uint8_t field_0x7C
 // @field NMData::State +0x98 uint8_t field_0x98
 void* __thiscall fn_004A0150(void* self, void* out, uint32_t prop_id) {
-    (void)&ext_0049CE90;
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     if (base[0x54] != 0) {
         if (prop_id == 0x2d4 || prop_id == 0x257) {

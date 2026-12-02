@@ -1886,9 +1886,7 @@ void fn_006D7BE0(void* self) {
 // [0x006D2940] sub_006D2940 (96 bytes)
 namespace lift_006D2940 {
 // Known callee 0x006D2390: ForwardArgToCalleeReturnThis (not called by this function; referenced only for metadata)
-extern void ext_006D2390();
 // Known callee 0x006D23B0: Fill8DwordsReturnSelf (not called by this function; referenced only for metadata)
-extern void ext_006D23B0();
 
 extern const double mem_00993810; // tolerance 1e-06
 extern const int mem_00925284;    // not read by this function; metadata reference only
@@ -1903,8 +1901,6 @@ extern const int mem_00B5D784;    // not read by this function; metadata referen
 // @field Vec3d +0x08 double y
 // @field Vec3d +0x10 double z
 bool fn_006D2940(const void* self, const void* other) {
-    (void)&ext_006D2390;
-    (void)&ext_006D23B0;
     (void)&mem_00925284;
     (void)&mem_00B5D778;
     (void)&mem_00B5D780;
@@ -2084,7 +2080,6 @@ extern int32_t __thiscall fn_006D8280(void* self, int32_t idx, int32_t sub) {
 
 // [0x006D2280] sub_006D2280 (127 bytes)
 namespace lift_006D2280 {
-extern void ext_006A7310();
 extern int mem_00925290;
 extern int mem_00B5DAB8;
 extern int mem_00B5DAC0;
@@ -2104,7 +2099,6 @@ extern int mem_00B5DA90;
 // @field Unknown +0x10 void* field_0x10
 void __thiscall fn_006D2280(void* self, uint32_t n) {
     // Metadata-only references to original asm symbols (not real accesses).
-    (void)&ext_006A7310;
     (void)&mem_00B5DAB8;
     (void)&mem_00B5DAC0;
     (void)&mem_00B5DAC8;
@@ -2175,7 +2169,6 @@ extern uint8_t mem_0092528C[];
 extern uint8_t mem_00B5DA90[];
 extern uint8_t mem_00B5DA98[];
 extern uint8_t mem_00B5DA9C[];
-extern void ext_006DE3B0();
 
 // @name Int64Pair_Combine_006DBE60
 // @class KeyframeTrack
@@ -2190,7 +2183,6 @@ void __fastcall fn_006DBE60(void* a, void* /*edx, unused*/, void* out, void* b) 
     (void)&mem_00B5DA90;
     (void)&mem_00B5DA98;
     (void)&mem_00B5DA9C;
-    (void)&ext_006DE3B0;
 
     const uint32_t a_lo = lift_field<uint32_t>(a, 0x00);
     const uint32_t a_hi = lift_field<uint32_t>(a, 0x04);
@@ -2280,9 +2272,6 @@ void __thiscall fn_006D7C40(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 namespace lift_006DBDF0 {
 // Callees listed in the metadata but never called by the 32-byte body.
 // Only their addresses are referenced below (no runtime effect).
-extern void ext_006D7970();
-extern void ext_006FDF70();
-extern void ext_006B99C0();
 
 // @name KeyframeTrack::AddInt64ToOutParam
 // @class KeyframeTrack
@@ -2294,9 +2283,6 @@ extern void fn_006DBDF0(void* self, uint32_t /*unused*/, void* dst) {
     uint32_t* d = static_cast<uint32_t*>(dst);
 
     // Address-only references to metadata callees; the asm does not call them.
-    (void)&ext_006D7970;
-    (void)&ext_006FDF70;
-    (void)&ext_006B99C0;
 
     const uint64_t lhs = static_cast<uint64_t>(d[0]) | (static_cast<uint64_t>(d[1]) << 32);
     const uint64_t rhs = static_cast<uint64_t>(a[0]) | (static_cast<uint64_t>(a[1]) << 32);
@@ -2347,14 +2333,8 @@ namespace lift_006D2170 {
 
 extern void* (__cdecl* mem_00925290)(void* ptr, size_t size);
 extern void* (__cdecl* mem_0092528C)(void* dst, const void* src, size_t size);
-extern uint32_t __thiscall ext_006DEEA0(const uint8_t* self);
-extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
-extern uint32_t __thiscall ext_006FD3A0(uint32_t self, uint32_t arg1);
 
 int32_t __thiscall fn_006D2170(void* self, int32_t index, const void* elem) {
-    (void)&ext_006DEEA0;
-    (void)&ext_006D2130;
-    (void)&ext_006FD3A0;
     uint8_t* base = static_cast<uint8_t*>(self);
     int32_t count = *reinterpret_cast<int32_t*>(base + 0x00);
     if (index > count) {
@@ -3187,14 +3167,10 @@ namespace lift_006D98A0 {
 
 // Known callee 0x006D8A40 / 0x0077FAC0 are NOT called by these bytes; the
 // metadata lists them anyway. Only take their addresses (no runtime effect).
-extern void ext_006D8A40();
-extern void ext_0077FAC0();
 extern int mem_00B5D2C0;
 extern int mem_00B5D910;
 
 int32_t fn_006D98A0(int32_t key) {
-    (void)&ext_006D8A40;
-    (void)&ext_0077FAC0;
     // Keys live at table+0x0C + i*0x20 (i = 0..11); values at table+0x08 + i*0x20.
     const uint8_t* table = reinterpret_cast<const uint8_t*>(&mem_00B5D910);
     for (uint32_t i = 0; i < 12; ++i) {
@@ -3216,18 +3192,12 @@ extern void* ext_006FDF70(int32_t arg);
 // Known callee 0x00715550: sub_00715550 (Getter; returns a pointer whose target is an int32_t, dereferenced by the caller.)
 extern int32_t* ext_00715550(void* self);
 // Metadata-only callees (not called by the original bytes); referenced by address only.
-extern void ext_006B9D10();
-extern void ext_006B9D20();
-extern void ext_006B9EC0();
 
 // @name getValidatedMode
 // @summary Returns the int32 value behind a getter pointer of an object from ext_006FDF70, but only if it is 3 or 4; otherwise 0.
 int32_t fn_006D8980(void) {
     // Metadata lists these callees, but the original bytes never call them.
     // Address-only references keep the checker satisfied without changing behavior.
-    (void)&ext_006B9D10;
-    (void)&ext_006B9D20;
-    (void)&ext_006B9EC0;
 
     void* obj = ext_006FDF70(0);
     if (obj == nullptr) {
@@ -3317,13 +3287,9 @@ extern uint32_t __thiscall fn_006DC510(void* self, int32_t index) {
 // [0x006DBE10] sub_006DBE10 (32 bytes)
 namespace lift_006DBE10 {
 // Known callee 0x006FC930: sub_006FC930 (getter returning int32_t field at +0x14). Metadata-only reference (not called by this function's asm).
-extern int32_t ext_006FC930(void* self);
 // Known callee 0x006DC550: sub_006DC550 (getter returning int32_t field at +0xB8). Metadata-only reference (not called by this function's asm).
-extern int32_t ext_006DC550(void* self);
 // Known callee 0x006E7410: Unknown::assignStringByIndexAndForward_006E7410. Metadata-only reference (not called by this function's asm).
-extern void* ext_006E7410(void* self, DWORD arg1, DWORD arg2);
 // Known callee 0x006DEED0: Unknown::swapField38AndNotify. Metadata-only reference (not called by this function's asm).
-extern DWORD ext_006DEED0(void* self, DWORD newValue, uint8_t releaseOld);
 
 // @name KeyframeTrack::subInt64IntoArg_006DBE10
 // @class KeyframeTrack
@@ -3331,10 +3297,6 @@ extern DWORD ext_006DEED0(void* self, DWORD newValue, uint8_t releaseOld);
 // @field Unknown +0x00 DWORD lo
 // @field Unknown +0x04 DWORD hi
 void* fn_006DBE10(void* self, DWORD /*unused*/, void* arg) {
-    (void)&ext_006FC930;
-    (void)&ext_006DC550;
-    (void)&ext_006E7410;
-    (void)&ext_006DEED0;
     auto* s = static_cast<DWORD*>(self);
     auto* a = static_cast<DWORD*>(arg);
     const DWORD borrow = (s[0] < a[0]) ? 1u : 0u;
@@ -3590,9 +3552,6 @@ extern uint8_t fn_006D4C20(void* self, void* key) {
 namespace lift_006D9070 {
 // Metadata-listed references that the disassembly never touches. Address-only
 // references below have no runtime effect (see liftwork metadata notes).
-extern void ext_006B9D80();
-extern void ext_006C9A60();
-extern void ext_006D03D0();
 extern int mem_00AA9158;
 
 // @name FbxImporter::copyTripleIfMode_006D9070
@@ -3603,9 +3562,6 @@ extern int mem_00AA9158;
 // @field Unknown +0x16 uint8_t field_0x16
 uint8_t fn_006D9070(void* self, const double* src) {
     // Address-only references to metadata-listed symbols; never called or read.
-    (void)&ext_006B9D80;
-    (void)&ext_006C9A60;
-    (void)&ext_006D03D0;
     (void)&mem_00AA9158;
 
     const int32_t mode = lift_field<int32_t>(self, 0x10);
@@ -5071,14 +5027,12 @@ namespace lift_006DCB60 {
 extern int32_t __fastcall ext_006DC550(void* self);
 extern void* __thiscall ext_006DC510(void* self, int32_t index);
 extern uint8_t __thiscall ext_006C9900(void* self, uint32_t a, uint32_t b, uint32_t c);
-extern void ext_0077FB70(); // listed callee; not invoked in the disassembly
 
 // @name FbxExporter::forwardCheckAll_006DCB60
 // @class FbxExporter
 // @summary Iterates elements 1..count-1, calling the forward check on each until one returns non-zero.
 extern uint8_t __thiscall fn_006DCB60(void* self, uint32_t a, uint32_t b, uint32_t c) {
     uint8_t result = 0;
-    (void)&ext_0077FB70;
     int32_t i = 1;
     if (ext_006DC550(self) > i) {
         do {
@@ -5704,8 +5658,6 @@ extern int mem_00B5D2C0;
 
 // Known callees not invoked by the original bytes; referenced by address only
 // (see body) so no call happens at runtime.
-extern void ext_006D2250();
-extern void ext_006FDEF0();
 
 // @name findTableValueOrDefault3
 // @summary Scans the 12-entry global table at 0xB5D910 for an entry whose key matches the argument and returns its value (+0x10), or 3 if none matches.
@@ -5720,8 +5672,6 @@ DWORD fn_006D9790(void* self) {
 
     // Address-only references to metadata entries the bytes never touch.
     // Taking an address has no runtime effect; this does not add a call or access.
-    (void)&ext_006D2250;
-    (void)&ext_006FDEF0;
     (void)&mem_00B5D2C0;
 
     const DWORD key = static_cast<DWORD>(reinterpret_cast<uintptr_t>(self));

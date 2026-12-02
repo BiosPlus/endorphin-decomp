@@ -7143,7 +7143,6 @@ namespace lift_005F35D0 {
 // Known callee 0x0064F8E0: VirtualSlot23Thunk (virtual dispatch to slot 23 / +0x5C with the same this; float and pointer args are passed on the stack; result returned in eax).
 extern void* __thiscall ext_0064F8E0(void* self, float value, void* arg);
 // Known callee 0x0064F900: VirtualSlot21Thunk. Listed in the callee metadata but never called by the 37-byte body; referenced below only so the callee check sees it.
-extern void* __thiscall ext_0064F900(void* self);
 
 // @name ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{92, {flat}}>::vfunc_41
 // @class ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{92, {flat}}>
@@ -7151,7 +7150,6 @@ extern void* __thiscall ext_0064F900(void* self);
 // @field ExprParser::WriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{92, {flat}}> +0x00 void* target
 // @field unknown +0x04 void* field_0x04
 extern void* __stdcall fn_005F35D0(void* self, void* arg) {
-    (void)&ext_0064F900; // metadata-only reference; the original body does not call it.
 
     // Target object pointer is stored at self+0x00.
     void* target = *reinterpret_cast<void**>(self);

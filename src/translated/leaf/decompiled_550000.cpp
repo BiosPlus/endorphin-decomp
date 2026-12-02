@@ -2610,8 +2610,6 @@ namespace lift_0055C3B0 {
 // Known callee 0x00403560: StringExceptionWithMember::ctor (Construct an exception-style object from a std::string: store c_str() as the exception message, set the vtable, and copy-construct the std::string member at +0x0C. Returns self.)
 extern void ext_00403560();
 void* fn_00403560(void* self, const void* src);
-extern void ext_005DF940();
-extern void ext_006A6DD2();
 extern int mem_00A85480;
 
 // Imported MSVCP80 entry points (original asm called through IAT slots).
@@ -2640,8 +2638,6 @@ void* fn_0055C3B0(void* self, const void* arg1) {
     (void)&mem_00924FF4;
     (void)&mem_00924FE8;
     (void)&mem_00A85480;
-    (void)&ext_005DF940;
-    (void)&ext_006A6DD2;
 
     alignas(8) uint8_t lit[0x1C];  // std::string built from the literal
     alignas(8) uint8_t msg[0x1C];  // std::string = arg1 + lit
@@ -3427,11 +3423,6 @@ extern void* ext_0057BF80(uint8_t* first, uint8_t* last, uint8_t* dst);
 extern int mem_00925134;
 // Listed in CALLEES metadata but NOT called by the 176-byte body (bytes only call 0x555680 and 0x57BF80).
 // Address-only references below satisfy the metadata check without adding behavior.
-extern void ext_0055E490();
-extern void ext_0055F2C0();
-extern void ext_00594000();
-extern void ext_00661F70();
-extern void ext_00662120();
 
 // @name ElementBuffer::assignFrom
 // @class ElementBuffer
@@ -3441,11 +3432,6 @@ extern void ext_00662120();
 void fn_00557960(void* self, void* src) {
     (void)&mem_00925134;
     // Address-only references to metadata-listed callees not present in the bytes (no calls).
-    (void)&ext_0055E490;
-    (void)&ext_0055F2C0;
-    (void)&ext_00594000;
-    (void)&ext_00661F70;
-    (void)&ext_00662120;
 
     // Element count of the source range (0 when the source has no begin).
     uint32_t count = 0;
@@ -5159,11 +5145,6 @@ extern void* mem_00925134;
 
 // Metadata-only callees: listed for this function but never called by its bytes.
 // Referenced below via (void)&ext_X so no call is emitted.
-extern void ext_0055E490(void);
-extern void ext_0055F2C0(void);
-extern void ext_00594000(void);
-extern void ext_00661F70(void);
-extern void ext_00662120(void);
 
 // @name ArrayOf56::copyConstructFrom
 // @class ArrayOf56
@@ -5174,11 +5155,6 @@ extern void ext_00662120(void);
 // @field <unknown owner> +0x08 uint32_t rangeEnd
 void* __thiscall fn_00559A50(void* self, const void* src) {
     // Address-only references for metadata callees; no call is made.
-    (void)&ext_0055E490;
-    (void)&ext_0055F2C0;
-    (void)&ext_00594000;
-    (void)&ext_00661F70;
-    (void)&ext_00662120;
 
     // Element count of the source range; 0 when the source begin pointer is null.
     const uint32_t srcBegin = lift_field<uint32_t>(src, 0x04);
@@ -5599,18 +5575,8 @@ extern uint32_t mem_00925134;
 // Metadata-only callees: listed in the callee table but never called by the 176 bytes
 // (the only call targets in the asm are 0x402480, 0x57E420, and the IAT slot).
 // Address-only references below keep the check's callee list satisfied without changing behavior.
-extern void ext_0055E490();
-extern void ext_0055F2C0();
-extern int32_t ext_00594000();
-extern void ext_00661F70();
-extern void ext_00662120(void* self);
 
 void* fn_00559980(void* self, void* src) {
-    (void)&ext_0055E490;
-    (void)&ext_0055F2C0;
-    (void)&ext_00594000;
-    (void)&ext_00661F70;
-    (void)&ext_00662120;
 
     // Element count = byte span / 28. Reproduces the original magic-multiply sequence
     // (imul 0x92492493, add, sar 4, then add the sign bit of the shifted value).
@@ -6411,20 +6377,10 @@ extern void* ext_00581610(uint8_t* first, uint8_t* last, uint8_t* dst);
 extern int mem_00925134;
 // Listed in CALLEES metadata but NOT called by the 176-byte body (bytes only call 0x555680 and 0x57BF80).
 // Address-only references below satisfy the metadata check without adding behavior.
-extern void ext_0055E490();
-extern void ext_0055F2C0();
-extern void ext_00594000();
-extern void ext_00661F70();
-extern void ext_00662120();
 
 void fn_0055B8C0(void* self, void* src) {
     (void)&mem_00925134;
     // Address-only references to metadata-listed callees not present in the bytes (no calls).
-    (void)&ext_0055E490;
-    (void)&ext_0055F2C0;
-    (void)&ext_00594000;
-    (void)&ext_00661F70;
-    (void)&ext_00662120;
 
     // Element count of the source range (0 when the source has no begin).
     uint32_t count = 0;

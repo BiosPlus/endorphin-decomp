@@ -3,9 +3,6 @@
 
 // [0x006990C0]
 namespace lift_006990C0 {
-extern void ext_00671F30();
-extern void ext_006992E0();
-extern void ext_006993A0();
 extern void (__thiscall* mem_00924FE8)(void* self);
 
 // @name ExprParser::ObjectType::getSubObjectString
@@ -25,9 +22,6 @@ void* __thiscall fn_006990C0(void* self, void* out_str, uint32_t arg2) {
         mem_00924FE8(out_str);
     }
     // Metadata-listed callees not directly invoked in the 0x006990C0 disassembly
-    (void)&ext_00671F30;
-    (void)&ext_006992E0;
-    (void)&ext_006993A0;
     return out_str;
 }
 } // namespace lift_006990C0

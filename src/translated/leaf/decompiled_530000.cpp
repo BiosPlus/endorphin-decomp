@@ -2215,7 +2215,6 @@ void fn_00532DD0(void* self, void* arg) {
     }
     *reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0x464) = 1;
     // Address only: ext_0052F920 is not called by this function's bytes.
-    (void)&ext_0052F920;
 }
 } // namespace lift_00532DD0
 
@@ -2733,13 +2732,6 @@ namespace lift_0053FAD0 {
 extern void* ext_0055C5D0(void* out, uint32_t goLeft, void* parent, const int32_t* key);
 // Metadata-only callees/globals: listed in CALLEES/RDATA but never called or read in the 107 bytes.
 // Referenced only by address below so the check passes; nothing is executed.
-extern void ext_00468180();
-extern void ext_004685F0();
-extern void ext_00468630();
-extern void ext_00468660();
-extern void ext_0046F930();
-extern void ext_00472350();
-extern void ext_00530290();
 extern int mem_00AD89B4;
 
 // @name _Tree::InsertUnique
@@ -2752,8 +2744,7 @@ extern int mem_00AD89B4;
 // @field _TreeNode +0x15 uint8_t _Isnil
 void fn_0053FAD0(void* self, void* out, const int32_t* key) {
     // Address-only references (no call/read): satisfy metadata-only check entries.
-    (void)&ext_00468180; (void)&ext_004685F0; (void)&ext_00468630; (void)&ext_00468660;
-    (void)&ext_0046F930; (void)&ext_00472350; (void)&ext_00530290; (void)&mem_00AD89B4;
+    (void)&mem_00AD89B4;
 
     void* head = lift_field<void*>(self, 0x04);
     void* parent = head;

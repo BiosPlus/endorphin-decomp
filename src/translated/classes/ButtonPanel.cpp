@@ -15,9 +15,6 @@ namespace lift_00455C30 {
 // @field ButtonPanel +0xB0 int32_t m_szFloat_cy
 
 
-extern void ext_006A5EC0(void);
-extern void ext_006A5EDE(void);
-extern void ext_006A6328(void);
 
 extern uint32_t mem_009256AC;
 extern char mem_00936EFC[];
@@ -39,9 +36,6 @@ extern uint32_t __thiscall fn_00455C30(
     uint32_t arg6)
 {
     (void)arg4;
-    (void)&ext_006A5EC0;
-    (void)&ext_006A5EDE;
-    (void)&ext_006A6328;
     (void)&mem_009256AC;
     (void)mem_00936EFC;
     (void)mem_00936F08;

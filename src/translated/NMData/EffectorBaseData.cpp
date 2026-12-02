@@ -32,9 +32,7 @@ void* fn_0060C040(void* self, void* arg1, uint32_t arg2) {
 // [0x0060BB50] NMData::EffectorBaseData::vfunc_19 (22 bytes)
 namespace lift_0060BB50 {
 // Known callee 0x004275E0: assignVirtualString (not called by this function; referenced for metadata only)
-extern void ext_004275E0();
 // Known callee 0x0063EFE0: sub_0063EFE0 (not called by this function; referenced for metadata only)
-extern void ext_0063EFE0();
 // MSVCP80 std::basic_string<char>::clear is imported through this IAT slot.
 extern int mem_00924EA8;
 // Data referenced by the original asm's surrounding metadata only (not accessed here).
@@ -47,8 +45,6 @@ extern int mem_00A9F748;
 // @field NMData::EffectorBaseData +0x04 std::string field_0x04
 // @field NMData::EffectorBaseData +0x20 std::string field_0x20
 void fn_0060BB50(void* self) {
-    (void)&ext_004275E0;
-    (void)&ext_0063EFE0;
     (void)&mem_00A9F838;
     (void)&mem_00A9F748;
 
@@ -67,7 +63,6 @@ void fn_0060BB50(void* self) {
 namespace lift_0060BA80 {
 extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name);
 extern void __cdecl ext_004275E0(void* dst, void* obj);
-extern void ext_00486CB0(const void* arg1, const void* arg2, const char* arg3);
 
 extern const char* mem_00A9F838;
 extern const char* mem_00A9F748;
@@ -91,7 +86,6 @@ void __thiscall fn_0060BA80(uint8_t* self, uint8_t* arg1) {
     uint32_t joint_obj = ext_0063EFE0(arg1, mem_00A9F748);
     ext_004275E0(self + 0x20, reinterpret_cast<void*>(static_cast<uintptr_t>(joint_obj)));
 
-    (void)ext_00486CB0;
     (void)mem_0093F7BC;
     (void)mem_009722A8;
 }

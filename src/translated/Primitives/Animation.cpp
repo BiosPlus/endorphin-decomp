@@ -328,8 +328,6 @@ void fn_0053AE20(void* self, uint32_t mask, uint8_t flag) {
 
 // [0x0053A8E0]
 namespace lift_0053A8E0 {
-extern void __thiscall ext_0053A5E0(void* self, uint32_t arg);
-extern void __thiscall ext_0053AD70(void* self);
 
 // @name Primitives::Animation::queryFlagState
 // @class Primitives::Animation
@@ -338,8 +336,6 @@ extern void __thiscall ext_0053AD70(void* self);
 uint32_t __thiscall fn_0053A8E0(void* self, uint32_t mode) {
     uint8_t lo = (uint8_t)lift_field<uint32_t>(self, 0x1C);
     // Callees listed by metadata are not invoked by this asm; referenced only.
-    (void)&ext_0053A5E0;
-    (void)&ext_0053AD70;
     if (mode == 0) return (lo & 0x8) != 0x8 ? 1u : 0u;
     if (mode == 1) return (lo & 0x8) == 0x8 ? 1u : 0u;
     if (mode == 2) return (lo & 0x18) == 0x18 ? 1u : 0u;
@@ -381,7 +377,6 @@ extern uint32_t __thiscall ext_00661C90(void* self, uint32_t index);
 // Helper 0x0053B130: sub_0053B130 (thiscall, 3 stack args: mask, table ptr, flags)
 extern void __thiscall ext_0053B130(void* self, uint32_t mask, const void* tbl, uint32_t flags);
 // Listed in CALLEES metadata for 0x0053ACF0 but the bytes never call it; address-only reference, no call.
-extern void ext_0053ACF0();
 extern int mem_00AEE8A8;
 extern int mem_00AEED24;
 extern int mem_009253CC;
@@ -428,7 +423,6 @@ inline Fn vslot(void* obj, ptrdiff_t off) {
 // @field Primitives::Animation +0x34 uint32_t field_0x34
 // @field Primitives::Animation +0x38 void* field_0x38
 void fn_0053B320(void* self, uint32_t mask) {
-    (void)&ext_0053ACF0;  // metadata-only reference; the original asm does not call it
     uint32_t id = lift_field<uint32_t>(self, 0x30);
     uint32_t flags = lift_field<uint32_t>(self, 0x1C);
     if (id != 0x7FFFFFFFu) {

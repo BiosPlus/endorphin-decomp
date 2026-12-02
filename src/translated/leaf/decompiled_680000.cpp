@@ -2376,7 +2376,6 @@ namespace lift_00688C50 {
 // @field StringRecordVector +0x08 uint8_t* end
 
 extern void* ext_00687E50(const void* first, const void* last, void* dest);
-extern uint8_t* ext_00687EB0(uint8_t* first, uint8_t* last, uint8_t* dest);
 extern void (__cdecl *mem_00925134)();
 extern void (__thiscall *mem_00924FF4)(void* this_ptr);
 
@@ -2393,7 +2392,6 @@ StringRecordIter* __thiscall fn_00688C50(
     void* last_container,
     uint8_t* last_ptr)
 {
-    (void)ext_00687EB0;
     if (!first_container || first_container != last_container) {
         mem_00925134();
     }
@@ -3748,14 +3746,10 @@ extern const char mem_00000000[];
 extern uint32_t mem_00A9F450;
 // Metadata-only callees: CALLEES lists these but the 38-byte body never calls them.
 // Address-only references below keep the check satisfied with no runtime effect.
-extern void ext_0040ECB0(void* self, const void* value);
-extern void ext_004C0340();
 
 // @name registerTriggeredEventDataName
 // @summary Looks up the "TriggeredEventData" name via ext_004CE420 into a local slot, then inserts the global name string ext_004CD940 uniquely into that slot's target.
 void fn_0068F790(void* self) {
-    (void)&ext_0040ECB0;
-    (void)&ext_004C0340;
 
     uint32_t slot = 0;
     ext_0068F700(self, nullptr, &slot, mem_00000000);

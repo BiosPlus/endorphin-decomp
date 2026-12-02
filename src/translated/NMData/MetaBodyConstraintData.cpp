@@ -218,8 +218,6 @@ extern uint32_t __thiscall ext_00599E70(void* self);
 // Known callee 0x004C2760: thiscall with one stack argument (result unused)
 extern void __thiscall ext_004C2760(void* self, uint32_t arg);
 // Metadata-only callees (see note in fn body)
-extern void ext_004CC720();
-extern void ext_004CC9E0();
 // IAT slot for MSVCP80 std::basic_string<char> destructor; call target is the slot's value
 extern void* mem_00924FF4;
 
@@ -271,8 +269,6 @@ extern void __thiscall fn_004CD0D0(void* self) {
 
     // Metadata lists 0x004CC720 / 0x004CC9E0 as callees, but the disassembly never calls them.
     // Only take their addresses so nothing changes at runtime.
-    (void)&ext_004CC720;
-    (void)&ext_004CC9E0;
 }
 } // namespace lift_004CD0D0
 

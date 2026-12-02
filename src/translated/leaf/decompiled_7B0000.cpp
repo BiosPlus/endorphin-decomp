@@ -2341,7 +2341,6 @@ void fn_007B2C20(void** slot) {
 // [0x007BB140] sub_007BB140 (143 bytes)
 namespace lift_007BB140 {
 // Known callee 0x007AA510: sub_007AA510 (metadata reference only; not called by this function's asm).
-extern void ext_007AA510();
 // Data references from original asm metadata (not dereferenced by this function's code path).
 extern int mem_00925208;
 extern int mem_009252B4;
@@ -2355,7 +2354,6 @@ extern int mem_00B61219;
 //   mem_009252B4 (IAT slot for MSVCR80!rand)   -> replaced by std::rand() (same CRT function).
 // Original rdata constants are inlined as literals (15.742, 0.00024283, 1/ln2, 12, 64, 1/32768, 0.5).
 int32_t fn_007BB140(double x, uint32_t y) {
-    (void)&ext_007AA510;
     (void)&mem_00925208;
     (void)&mem_009252B4;
     (void)&mem_00B61219;

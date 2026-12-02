@@ -1648,8 +1648,6 @@ extern void ext_0049DBA0(void* out, DWORD first, void* begin, DWORD unused, void
 extern int mem_00925134;
 extern int mem_00924FDC;
 extern int mem_00ADCB28;
-extern void ext_0049ED70();
-extern void ext_004A2510();
 
 // @name NMData::State::findListValueByKey
 // @class NMData::State
@@ -1670,8 +1668,6 @@ void* fn_0049F040(void* self, DWORD key) {
     // Metadata-only references (not dereferenced or called by the disassembly). Address-of only, no runtime effect.
     (void)&mem_00924FDC;
     (void)&mem_00ADCB28;
-    (void)&ext_0049ED70;
-    (void)&ext_004A2510;
 
     auto* const list = static_cast<uint8_t*>(self) + 0xdc;        // esi
     const DWORD head = static_cast<DWORD>(reinterpret_cast<uintptr_t>(list));
@@ -3844,13 +3840,11 @@ void fn_00496E80(void* self) {
 // [0x00491890]
 namespace lift_00491890 {
 extern void __cdecl ext_004917B0(void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
-extern void ext_0065E350();
 
 // @name computeIndexedElementPtr
 // @class Vector124
 // @summary Calls sub_004917B0 with the three args (plus ecx and a zeroed flag byte), then returns base + index * 0x7c.
 extern void* __fastcall fn_00491890(uint32_t ecx, void* /*edx*/, void* base, uint32_t index, uint32_t arg3) {
-    (void)&ext_0065E350;
     uint32_t flag = ecx & 0xFFFFFF00u;
     ext_004917B0(base, index, arg3, ecx, arg3, flag);
     return static_cast<uint8_t*>(base) + index * 0x7c;

@@ -529,13 +529,11 @@ namespace lift_005DC930 {
 
 extern void ext_005D9F30(void* self);
 extern void ext_006A5C5C(void* ptr);
-extern float ext_005B11E0(void* self, int32_t index);
 extern double mem_00955AD8;
 extern double mem_00965CE0;
 extern double mem_00993828;
 
 void fn_005DC930(void* self) {
-    (void)ext_005B11E0;
     (void)mem_00955AD8;
     (void)mem_00965CE0;
     (void)mem_00993828;
@@ -775,7 +773,6 @@ extern void* __fastcall ext_00493EE0(void* self);
 // Metadata lists 0x005DA150 (sub_005DC420, member forwarding thunk) as a callee, but the bytes
 // never call it (all four direct calls decode to 0x594000/0x493EE0/0x65C640/0x65C650).
 // Address-only reference so the check passes; no runtime effect.
-extern void __fastcall ext_005DA150(void* self);
 
 // @name ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getOverscanRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setOverscanRatio(float), 0}>::storeFloatAndDispatchUnderLock
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getOverscanRatio(void) const, 0}, float, {public: void __thiscall NMData::CameraData::setOverscanRatio(float), 0}>
@@ -783,7 +780,6 @@ extern void __fastcall ext_005DA150(void* self);
 // @field Unknown +0x1f1 uint8_t field_0x1f1
 // @field Unknown +0x204 float field_0x204
 void __thiscall fn_005D0240(void* self, float value) {
-    (void)&ext_005DA150; // address only; not called by this function's bytes
 
     // cmp byte [ebx+0x1f1], 0 ; jne epilogue
     if (lift_field<uint8_t>(self, 0x1f1) != 0) {
@@ -1583,14 +1579,6 @@ extern void* ext_0066AD10(void* out_str, uint8_t flag);
 extern void ext_006A6C87(void* fn);
 
 // Metadata-only callee references (CALLEES list; not called by these bytes, address taken only).
-extern void ext_004275E0();
-extern void ext_00427640();
-extern void ext_0046C0A0();
-extern void ext_004974E0();
-extern void ext_004B7060();
-extern void ext_0053F5F0();
-extern void ext_0063EFE0();
-extern void ext_0063F530();
 
 extern int mem_00B45B74;
 extern int mem_00B45B58;
@@ -1612,9 +1600,6 @@ extern int mem_00B53B30;
 // @summary Lazily constructs the function-local static object at mem_00B45B58 exactly once (guarded by bit 0 of mem_00B45B74), registers its destructor, and returns its address.
 void* fn_005DF210() {
     // Address-only references to metadata callees/globals. No runtime effect.
-    (void)&ext_004275E0; (void)&ext_00427640; (void)&ext_0046C0A0;
-    (void)&ext_004974E0; (void)&ext_004B7060; (void)&ext_0053F5F0;
-    (void)&ext_0063EFE0; (void)&ext_0063F530;
     (void)&mem_00A9F148; (void)&mem_00A9F238; (void)&mem_00A9F644;
     (void)&mem_00A9F684; (void)&mem_00A9F688; (void)&mem_00A9FA20;
     (void)&mem_00B53A34; (void)&mem_00B53A70; (void)&mem_00B53AB0;
@@ -1926,9 +1911,6 @@ namespace lift_005DC480 {
 // Known callee 0x00552940: sub_00552940 (thiscall, no args)
 extern void ext_00552940();
 // Known callees listed for this function (not directly used in the 66-byte body)
-extern void ext_005DF720();
-extern void ext_005DF840();
-extern void ext_006A5C5C();
 // IAT slot holding MSVCR80!_invalid_parameter_noinfo
 extern uint32_t mem_00925134;
 
@@ -1938,7 +1920,6 @@ extern uint32_t mem_00925134;
 // @field Unknown +0x04 void* target
 void fn_005DC480(void* self) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    (void)&ext_005DF720; (void)&ext_005DF840; (void)&ext_006A5C5C;
     uint8_t* target = *reinterpret_cast<uint8_t**>(base + 0x4);
     if (target == nullptr) {
         reinterpret_cast<void(__thiscall*)(void*)>(&ext_00552940)(self);
