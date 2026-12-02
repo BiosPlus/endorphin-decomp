@@ -8,6 +8,7 @@
 // Recovered field layout for ZlibDeflateWrapper:
 namespace lifted_layout {
 struct ZlibDeflateWrapper_Fields {
-    // +0x0   z_stream*                stream  (evidence: 0x00697E70)
+    // +0x0   z_stream                 field_0x00  (evidence: 0x00697F40) // CONFLICT: multiple definitions at +0x0
+    // +0x0   z_stream*                stream  (evidence: 0x00697E70) // CONFLICT: multiple definitions at +0x0
 };
 } // namespace lifted_layout

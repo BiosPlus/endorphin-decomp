@@ -9442,3 +9442,56 @@ int fn_00697E70(void* self, void* nextIn, uint32_t availIn, void* nextOut, uint3
     return -5;
 }
 } // namespace lift_00697E70
+
+// [0x00697F40]
+namespace lift_00697F40 {
+// @name ZlibDeflateWrapper::compressStringWithHeader
+// @class ZlibDeflateWrapper
+// @summary Compresses an input std::string into an output std::string, appends the 4-byte uncompressed size, resizes with extraSize, and returns the compressed+header length.
+// @field ZlibDeflateWrapper +0x00 z_stream field_0x00
+
+
+int ext_00697E70(void* self, const void* nextIn, uint32_t availIn, void* nextOut, uint32_t* availOutIo);
+void* ext_00403560(void* self, const void* src);
+void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+
+extern uint32_t mem_00924EAC;
+extern uint32_t mem_00925058;
+extern uint32_t mem_0092500C;
+extern uint32_t mem_00924FFC;
+extern uint32_t mem_00924FE4;
+extern const char mem_0098FA48[];
+extern uint8_t mem_009D47A4[];
+
+typedef uint32_t (__thiscall* StringSizeFn)(const void* self);
+typedef void (__thiscall* StringResizeFn)(void* self, uint32_t newSize);
+typedef char* (__thiscall* StringIndexFn)(void* self, uint32_t idx);
+typedef const char* (__thiscall* StringConstIndexFn)(const void* self, uint32_t idx);
+typedef void* (__thiscall* StringCtorCStrFn)(void* self, const char* s);
+
+uint32_t __thiscall fn_00697F40(void* self, const void* inStr, void* outStr, uint32_t extraSize) {
+    uint32_t inSize = ((StringSizeFn)mem_00924EAC)(inStr);
+    uint32_t allocSize = static_cast<uint32_t>(static_cast<double>(inSize) * 1.011 + 12.0 + 4.0);
+
+    ((StringResizeFn)mem_00925058)(outStr, allocSize);
+
+    uint32_t outLen = allocSize;
+    char* outPtr = ((StringIndexFn)mem_0092500C)(outStr, 0);
+    const char* inPtr = ((StringConstIndexFn)mem_00924FFC)(inStr, 0);
+
+    if (ext_00697E70(self, inPtr, inSize, outPtr, &outLen) != 0) {
+        uint8_t msgBuf[32];
+        uint8_t exBuf[48];
+        ((StringCtorCStrFn)mem_00924FE4)(msgBuf, mem_0098FA48);
+        ext_00403560(exBuf, msgBuf);
+        ext_006A6DD2(exBuf, mem_009D47A4);
+    }
+
+    char* tailPtr = ((StringIndexFn)mem_0092500C)(outStr, outLen);
+    *reinterpret_cast<uint32_t*>(tailPtr) = inSize;
+
+    uint32_t totalLen = outLen + 4;
+    ((StringResizeFn)mem_00925058)(outStr, totalLen + extraSize);
+    return totalLen;
+}
+} // namespace lift_00697F40
