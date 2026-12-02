@@ -11645,3 +11645,301 @@ bool __thiscall fn_00573EB0(void* self, void* arg1, void* arg2) {
     return true;
 }
 } // namespace lift_00573EB0
+
+// [0x0057C040]
+namespace lift_0057C040 {
+extern void* ext_00435D00(void* os, const char* str);
+extern void* ext_00696E10(void* self);
+
+extern float mem_00955998;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00925218;
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924E98;
+extern uint32_t mem_00924FEC;
+extern double mem_0092A270;
+extern double mem_00958CC8;
+extern uint32_t mem_00925010;
+extern uint32_t mem_00924E5C;
+extern uint32_t mem_00925134;
+
+using ostream_str_fn = void*(__cdecl*)(void* os, void* str);
+using ostream_manip_fn = void*(__thiscall*)(void* os, void* manip);
+using ostream_float_fn = void*(__thiscall*)(void* os, float val);
+using ostream_int_fn = void*(__thiscall*)(void* os, int val);
+using string_empty_fn = bool(__thiscall*)(void* str);
+using sprintf_fn = int(__cdecl*)(char* buf, const char* fmt, ...);
+
+static void print_endl(void* os) {
+    auto fn = reinterpret_cast<ostream_manip_fn>(mem_00924E98);
+    fn(os, reinterpret_cast<void*>(mem_00924E90));
+}
+
+static void* print_str(void* os, void* str) {
+    auto fn = reinterpret_cast<ostream_str_fn>(mem_00924E94);
+    return fn(os, str);
+}
+
+static void* print_float(void* os, float val) {
+    auto fn = reinterpret_cast<ostream_float_fn>(mem_00925010);
+    return fn(os, val);
+}
+
+static void* print_int(void* os, int val) {
+    auto fn = reinterpret_cast<ostream_int_fn>(mem_00924E5C);
+    return fn(os, val);
+}
+
+static bool is_str_empty(void* str) {
+    auto fn = reinterpret_cast<string_empty_fn>(mem_00924FEC);
+    return fn(str);
+}
+
+// @name SceneWriter::writeHeader
+// @class SceneWriter
+// @summary Serializes scene metadata, settings, and object/joint/attribute lists to an output stream.
+// @field SceneWriter +0x00 uint8_t* field_0x00
+void __thiscall fn_0057C040(void* self, void* os) {
+    uint8_t* data = *reinterpret_cast<uint8_t**>(self);
+    float version = *reinterpret_cast<float*>(data);
+
+    if (version >= mem_00955998) {
+        char buf[32];
+        auto sp = reinterpret_cast<sprintf_fn>(mem_00925218);
+        sp(buf, reinterpret_cast<const char*>(0x00958C6C), static_cast<double>(version));
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959C18));
+        s = ext_00435D00(s, buf);
+        print_endl(s);
+
+        if (!is_str_empty(data + 0x20)) {
+            s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959C10));
+            s = print_str(s, data + 0x20);
+            print_endl(s);
+        }
+
+        s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959BEC));
+        s = print_str(s, data + 0x04);
+        s = ext_00435D00(s, reinterpret_cast<const char*>(0x00959BFC));
+        print_endl(s);
+    }
+
+    int32_t mode = *reinterpret_cast<int32_t*>(data + 0xE0);
+    if (mode == 0) {
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959BD8));
+        print_endl(s);
+    } else if (mode == 1) {
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959BBC));
+        print_endl(s);
+    }
+
+    data = *reinterpret_cast<uint8_t**>(self);
+    if (*reinterpret_cast<float*>(data) >= mem_00955998) {
+        if (data[0x56] != 0 || data[0x54] != 0 || data[0x55] != 0) {
+            void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959BB4));
+            print_endl(s);
+        }
+
+        data = *reinterpret_cast<uint8_t**>(self);
+        if (data[0x56] == 1) {
+            ext_00435D00(os, reinterpret_cast<const char*>(0x00958CF8));
+            int32_t v50 = *reinterpret_cast<int32_t*>(data + 0x50);
+            if (v50 == 0) {
+                ext_00435D00(os, reinterpret_cast<const char*>(0x00958CD4));
+            } else if (v50 == 1) {
+                ext_00435D00(os, reinterpret_cast<const char*>(0x00958CD0));
+            }
+            data = *reinterpret_cast<uint8_t**>(self);
+            float f3c = *reinterpret_cast<float*>(data + 0x3C);
+            if (static_cast<double>(std::fabs(f3c)) - mem_0092A270 > mem_00958CC8) {
+                void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x0092AB74));
+                s = print_float(s, f3c);
+                print_endl(s);
+            } else {
+                print_endl(os);
+            }
+        }
+
+        data = *reinterpret_cast<uint8_t**>(self);
+        if (data[0x54] == 1) {
+            ext_00435D00(os, reinterpret_cast<const char*>(0x00958CEC));
+            int32_t v4c = *reinterpret_cast<int32_t*>(data + 0x4C);
+            const char* str = nullptr;
+            switch (v4c) {
+                case 0: str = reinterpret_cast<const char*>(0x0093F8FC); break;
+                case 1: str = reinterpret_cast<const char*>(0x00958CBC); break;
+                case 2: str = reinterpret_cast<const char*>(0x00958CC0); break;
+                case 3: str = reinterpret_cast<const char*>(0x00958CB8); break;
+                case 4: str = reinterpret_cast<const char*>(0x00958CB4); break;
+                case 5: str = reinterpret_cast<const char*>(0x00958CB0); break;
+                default: break;
+            }
+            if (str) {
+                ext_00435D00(os, str);
+            }
+            data = *reinterpret_cast<uint8_t**>(self);
+            float f44 = *reinterpret_cast<float*>(data + 0x44);
+            if (static_cast<double>(std::fabs(f44)) - mem_0092A270 > mem_00958CC8) {
+                void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x0092AB74));
+                s = print_float(s, f44);
+                print_endl(s);
+            } else {
+                print_endl(os);
+            }
+        }
+
+        data = *reinterpret_cast<uint8_t**>(self);
+        if (data[0x55] == 1) {
+            ext_00435D00(os, reinterpret_cast<const char*>(0x00958CE0));
+            int32_t v48 = *reinterpret_cast<int32_t*>(data + 0x48);
+            const char* str = nullptr;
+            switch (v48) {
+                case 0: str = reinterpret_cast<const char*>(0x00958CDC); break;
+                case 1: str = reinterpret_cast<const char*>(0x00958CD8); break;
+                case 2: str = reinterpret_cast<const char*>(0x00958CAC); break;
+                default: break;
+            }
+            if (str) {
+                ext_00435D00(os, str);
+            }
+            data = *reinterpret_cast<uint8_t**>(self);
+            float f40 = *reinterpret_cast<float*>(data + 0x40);
+            if (static_cast<double>(std::fabs(f40)) - mem_0092A270 > mem_00958CC8) {
+                void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x0092AB74));
+                s = print_float(s, f40);
+                print_endl(s);
+            } else {
+                print_endl(os);
+            }
+        }
+    } else {
+        if (data[0x55] == 1) {
+            if (*reinterpret_cast<int32_t*>(data + 0x48) == 0) {
+                void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959BA8));
+                print_endl(s);
+            } else {
+                void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959B9C));
+                print_endl(s);
+            }
+        }
+    }
+
+    data = *reinterpret_cast<uint8_t**>(self);
+    if (*reinterpret_cast<float*>(data) < mem_00955998) {
+        return;
+    }
+
+    if (data[0x68] != 0) {
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959B88));
+        s = print_int(s, *reinterpret_cast<int32_t*>(data + 0x5C));
+        print_endl(s);
+    }
+
+    data = *reinterpret_cast<uint8_t**>(self);
+    if (data[0x81] != 0) {
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959B78));
+        s = print_int(s, *reinterpret_cast<int32_t*>(data + 0x6C));
+        print_endl(s);
+
+        data = *reinterpret_cast<uint8_t**>(self);
+        if (data[0x80] != 0) {
+            void* ver = ext_00696E10(data + 0x6C);
+            s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959B6C));
+            s = print_str(s, ver);
+            print_endl(s);
+        }
+    }
+
+    data = *reinterpret_cast<uint8_t**>(self);
+    if (data[0x69] != 0) {
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959B5C));
+        s = print_int(s, *reinterpret_cast<int32_t*>(data + 0x60));
+        data = *reinterpret_cast<uint8_t**>(self);
+        if (data[0x6A] != 0) {
+            s = ext_00435D00(os, reinterpret_cast<const char*>(0x009357B8));
+            s = print_int(s, *reinterpret_cast<int32_t*>(data + 0x64));
+        }
+        print_endl(os);
+    }
+
+    (void)mem_00925134;
+
+    data = *reinterpret_cast<uint8_t**>(self);
+    uint8_t* it1 = *reinterpret_cast<uint8_t**>(data + 0x88);
+    uint8_t* end1 = *reinterpret_cast<uint8_t**>(data + 0x8C);
+    for (; it1 != end1; it1 += 0x14) {
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959B48));
+        print_float(s, *reinterpret_cast<float*>(it1));
+        uint8_t* sit = *reinterpret_cast<uint8_t**>(it1 + 0x08);
+        uint8_t* send = *reinterpret_cast<uint8_t**>(it1 + 0x0C);
+        for (; sit != send; sit += 0x1C) {
+            s = ext_00435D00(os, reinterpret_cast<const char*>(0x0092AB78));
+            print_str(s, sit);
+        }
+        print_endl(os);
+    }
+
+    data = *reinterpret_cast<uint8_t**>(self);
+    uint8_t* it2 = *reinterpret_cast<uint8_t**>(data + 0x98);
+    uint8_t* end2 = *reinterpret_cast<uint8_t**>(data + 0x9C);
+    for (; it2 != end2; it2 += 0x38) {
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959B28));
+        s = print_float(s, *reinterpret_cast<float*>(it2));
+        s = ext_00435D00(s, reinterpret_cast<const char*>(0x0092AB78));
+        s = print_float(s, *reinterpret_cast<float*>(it2 + 0x04));
+        s = ext_00435D00(s, reinterpret_cast<const char*>(0x0092AB78));
+        print_float(s, *reinterpret_cast<float*>(it2 + 0x08));
+        uint8_t* sit = *reinterpret_cast<uint8_t**>(it2 + 0x10);
+        uint8_t* send = *reinterpret_cast<uint8_t**>(it2 + 0x14);
+        for (; sit != send; sit += 0x1C) {
+            s = ext_00435D00(os, reinterpret_cast<const char*>(0x0092AB78));
+            print_str(s, sit);
+        }
+        print_endl(os);
+    }
+
+    data = *reinterpret_cast<uint8_t**>(self);
+    uint8_t* it3 = *reinterpret_cast<uint8_t**>(data + 0xA8);
+    uint8_t* end3 = *reinterpret_cast<uint8_t**>(data + 0xAC);
+    for (; it3 != end3; it3 += 0x38) {
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959B0C));
+        s = print_float(s, *reinterpret_cast<float*>(it3));
+        s = ext_00435D00(s, reinterpret_cast<const char*>(0x0092AB78));
+        s = print_float(s, *reinterpret_cast<float*>(it3 + 0x04));
+        s = ext_00435D00(s, reinterpret_cast<const char*>(0x0092AB78));
+        print_float(s, *reinterpret_cast<float*>(it3 + 0x08));
+        uint8_t* sit = *reinterpret_cast<uint8_t**>(it3 + 0x2C);
+        uint8_t* send = *reinterpret_cast<uint8_t**>(it3 + 0x30);
+        for (; sit != send; sit += 0x1C) {
+            s = ext_00435D00(os, reinterpret_cast<const char*>(0x0092AB78));
+            print_str(s, sit);
+        }
+        print_endl(os);
+    }
+
+    data = *reinterpret_cast<uint8_t**>(self);
+    uint8_t* it4 = *reinterpret_cast<uint8_t**>(data + 0xB8);
+    uint8_t* end4 = *reinterpret_cast<uint8_t**>(data + 0xBC);
+    for (; it4 != end4; it4 += 0x38) {
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959AFC));
+        s = print_str(s, it4);
+        s = ext_00435D00(s, reinterpret_cast<const char*>(0x0092AB78));
+        s = print_str(s, it4 + 0x1C);
+        print_endl(s);
+    }
+
+    data = *reinterpret_cast<uint8_t**>(self);
+    if (!is_str_empty(data + 0xC4)) {
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959AF4));
+        s = print_str(s, data + 0xC4);
+        print_endl(s);
+    }
+
+    data = *reinterpret_cast<uint8_t**>(self);
+    if (*reinterpret_cast<float*>(data) >= mem_00955998) {
+        void* s = ext_00435D00(os, reinterpret_cast<const char*>(0x00959AEC));
+        print_endl(s);
+    } else {
+        print_endl(os);
+    }
+}
+} // namespace lift_0057C040
