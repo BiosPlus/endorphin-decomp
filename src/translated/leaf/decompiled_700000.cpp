@@ -11706,3 +11706,77 @@ void __thiscall fn_00700BB0(void* self, void* arg0) {
     }
 }
 } // namespace lift_00700BB0
+
+// [0x0070D470]
+namespace lift_0070D470 {
+// @name Unknown::assignIndexedPaletteColor
+// @class Unknown
+// @summary Looks up a string by index, finds or creates an entry in target+0x4C, and assigns one of 20 RGB float triplets to entry+0x38.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 int32_t field_0x04
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x4C void* field_0x4C
+
+
+extern void* __thiscall ext_006B9D10(void* self);
+extern const char* __thiscall ext_0070CF50(void* self, int32_t index);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern uint32_t __thiscall ext_006B99C0(void* self);
+extern uint32_t __thiscall ext_006E7460(void* self);
+extern void* __thiscall ext_006C9360(void* self);
+extern void* __thiscall ext_006DE9D0(void* self, uint32_t key, uint8_t createValue);
+extern void* __thiscall ext_006DEEC0(void* self);
+extern void __thiscall ext_006CA2D0(void* self, const uint32_t* src);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern uint8_t __thiscall fn_0070D470(void* self, void* target, int32_t index) {
+    uint8_t localStr[0x50];
+    ext_006B9D10(localStr);
+
+    const char* str = ext_0070CF50(self, index);
+    ext_006B9EC0(localStr, str);
+
+    static const uint32_t kPalette[20 * 3] = {
+        0x3f800000u, 0x00000000u, 0x00000000u,
+        0x00000000u, 0x3f800000u, 0x00000000u,
+        0x00000000u, 0x00000000u, 0x3f800000u,
+        0x3f800000u, 0x3f800000u, 0x00000000u,
+        0x00000000u, 0x3f800000u, 0x3f800000u,
+        0x3f800000u, 0x00000000u, 0x3f800000u,
+        0x3ef0a3d7u, 0x00000000u, 0x00000000u,
+        0x3e99999au, 0x3f1c28f6u, 0x00000000u,
+        0x3f028f5cu, 0x3f400000u, 0x3f800000u,
+        0x3f800000u, 0x3efae148u, 0x00000000u,
+        0x3f11eb85u, 0x00000000u, 0x3f800000u,
+        0x3f800000u, 0x3f47ae14u, 0x3f800000u,
+        0x00000000u, 0x3eb33333u, 0x00000000u,
+        0x3f800000u, 0x3f7ae148u, 0x3f1c28f6u,
+        0x3f266666u, 0x3efae148u, 0x3e9eb852u,
+        0x3f4ccccdu, 0x3f4ccccdu, 0x3f4ccccdu,
+        0x3f47ae14u, 0x3f800000u, 0x3f1c28f6u,
+        0x3f800000u, 0x3f5c28f6u, 0x3f3ae148u,
+        0x3ebd70a4u, 0x00000000u, 0x3ebd70a4u,
+        0x3f266666u, 0x3f266666u, 0x00000000u,
+    };
+
+    if (ext_006B99C0(localStr) == 0) {
+        ext_006B9D70(localStr);
+        return 0;
+    }
+
+    uint32_t key = ext_006E7460(localStr);
+    void* mapObj = ext_006C9360(target);
+    void* entry = ext_006DE9D0(mapObj, key, 1);
+    if (!entry) {
+        ext_006B9D70(localStr);
+        return 0;
+    }
+
+    int32_t paletteIdx = index % 20;
+    void* subObj = ext_006DEEC0(entry);
+    ext_006CA2D0(subObj, &kPalette[paletteIdx * 3]);
+
+    ext_006B9D70(localStr);
+    return 1;
+}
+} // namespace lift_0070D470
