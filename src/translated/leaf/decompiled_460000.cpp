@@ -10471,3 +10471,301 @@ void* fn_00468CC0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2, uint3
     return event;
 }
 } // namespace lift_00468CC0
+
+// [0x0046B1F0]
+namespace lift_0046B1F0 {
+// @name AppContext::ctor_0046B1F0
+// @class AppContext
+// @summary Initializes the main application context, allocating sub-managers, scene/document objects, and loading configuration tables.
+// @field AppContext +0x00 uint32_t vptr_0
+// @field AppContext +0x04 uint32_t vptr_4
+// @field AppContext +0x08 uint32_t vptr_8
+// @field AppContext +0x0c uint32_t vptr_c
+// @field AppContext +0x10 uint8_t field_0x10
+// @field AppContext +0x11 uint8_t field_0x11
+// @field AppContext +0x14 void* field_0x14
+// @field AppContext +0x18 void* field_0x18
+// @field AppContext +0x1c void* field_0x1c
+// @field AppContext +0x20 void* field_0x20
+// @field AppContext +0x24 void* field_0x24
+// @field AppContext +0x28 void* field_0x28
+// @field AppContext +0x2c void* field_0x2c
+// @field AppContext +0x30 void* field_0x30
+// @field AppContext +0x34 void* field_0x34
+// @field AppContext +0x38 void* field_0x38
+// @field AppContext +0x3c uint32_t field_0x3c
+// @field AppContext +0x40 uint32_t field_0x40[4]
+// @field AppContext +0x50 uint32_t field_0x50[4]
+// @field AppContext +0x60 uint32_t field_0x60
+
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void* __thiscall ext_004B6AD0(void* self, void* arg1);
+extern void* __thiscall ext_00665EE0(void* self);
+extern void __thiscall ext_00666360(void* self);
+extern void __thiscall ext_004B69A0(void* self, uint32_t n, uint32_t value);
+extern void __thiscall ext_0046B120(void* self, uint32_t index);
+extern void* __thiscall ext_004754D0(void* self);
+extern void __thiscall ext_004758A0(void* self, void* arg);
+extern void* __cdecl ext_006690D0();
+extern int __thiscall ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3);
+extern void* __thiscall ext_004AEAC0(void* self);
+extern void __thiscall ext_004AEB60(void* self);
+extern void __thiscall ext_004AE5C0(void* self, const void* pathStr, uint8_t checkFlag);
+extern void* __thiscall ext_004919B0(void* self, uint32_t arg0);
+extern void* __thiscall ext_004B5820(void* self);
+extern void __thiscall ext_0048FB20(void* self, void* value);
+extern void __thiscall ext_004758C0(void* self, void* arg);
+extern void __thiscall ext_004758E0(void* self, void* arg);
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_004AF600(void* self, void* owner);
+extern void __thiscall ext_004AED20(void* self, void* arg1, void* arg2);
+extern void __thiscall ext_004805A0(void* self, uint32_t arg);
+extern void __thiscall ext_005A6300(void* self, const uint32_t* target);
+extern void __thiscall ext_0046AF00(void* self);
+extern void* __thiscall ext_004A98D0(void* self);
+extern void __cdecl ext_00662F50(const void* arg0);
+
+extern void* mem_00AD7CD8;
+extern void* mem_00ADF358;
+extern void* mem_00924FCC;
+extern void* mem_00924FE4;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+
+namespace {
+
+inline void* init_small_obj(uint32_t vptr, void* extra_ptr = nullptr, bool has_extra = false) {
+    uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(has_extra ? 0x28 : 0x24));
+    if (!obj) return nullptr;
+    *reinterpret_cast<uint32_t*>(obj + 0x00) = vptr;
+    *reinterpret_cast<uint32_t*>(obj + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(obj + 0x0c) = 0;
+    *reinterpret_cast<uint32_t*>(obj + 0x10) = 0;
+    *reinterpret_cast<uint32_t*>(obj + 0x18) = 0;
+    *reinterpret_cast<uint32_t*>(obj + 0x1c) = 0;
+    *reinterpret_cast<uint32_t*>(obj + 0x20) = 0;
+    if (has_extra) {
+        *reinterpret_cast<void**>(obj + 0x24) = extra_ptr;
+    }
+    return obj;
+}
+
+inline void vcall_dtor(void* obj, uint32_t slot = 0) {
+    if (!obj) return;
+    auto vtbl = *reinterpret_cast<uintptr_t**>(obj);
+    using fn_t = void(__thiscall*)(void*, uint32_t);
+    reinterpret_cast<fn_t>(vtbl[slot])(obj, 1);
+}
+
+} // namespace
+
+void* __thiscall fn_0046B1F0(void* self) {
+    try {
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(s + 0x00) = 0x93a5e4;
+    *reinterpret_cast<uint32_t*>(s + 0x04) = 0x93a5dc;
+    *reinterpret_cast<uint32_t*>(s + 0x08) = 0x93a5d4;
+    *reinterpret_cast<uint32_t*>(s + 0x0c) = 0x93a5cc;
+
+    *reinterpret_cast<uint32_t*>(s + 0x14) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x18) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x1c) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x20) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x24) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x28) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x2c) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x30) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x34) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x38) = 0;
+
+    uint8_t* vec40 = s + 0x40;
+    *reinterpret_cast<uint32_t*>(vec40 + 0x04) = 0;
+    *reinterpret_cast<uint32_t*>(vec40 + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(vec40 + 0x0c) = 0;
+
+    *reinterpret_cast<uint32_t*>(s + 0x54) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x58) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x5c) = 0;
+
+    *(s + 0x11) = 0;
+    mem_00AD7CD8 = self;
+    *(s + 0x10) = 0;
+    *reinterpret_cast<uint32_t*>(s + 0x3c) = 1;
+
+    // +0x18
+    void* mem18 = ext_006A5C62(0x30);
+    void* new18 = mem18 ? ext_004B6AD0(mem18, self) : nullptr;
+    void* old18 = *reinterpret_cast<void**>(s + 0x18);
+    if (new18 != old18 && old18) vcall_dtor(old18);
+    *reinterpret_cast<void**>(s + 0x18) = new18;
+
+    // +0x38
+    void* mem38 = ext_006A5C62(0x38);
+    void* new38 = mem38 ? ext_00665EE0(mem38) : nullptr;
+    void* old38 = *reinterpret_cast<void**>(s + 0x38);
+    if (new38 != old38 && old38) {
+        ext_00666360(old38);
+        ext_006A5C5C(old38);
+    }
+    *reinterpret_cast<void**>(s + 0x38) = new38;
+
+    ext_004B69A0(s + 0x50, 9, 0);
+    ext_0046B120(vec40, 9);
+
+    void** arr50 = *reinterpret_cast<void***>(s + 0x54);
+    void** arr40 = *reinterpret_cast<void***>(vec40 + 0x04);
+    for (int i = 0; i < 9; ++i) {
+        arr50[i] = nullptr;
+        arr40[i] = nullptr;
+    }
+
+    arr40 = *reinterpret_cast<void***>(vec40 + 0x04);
+    arr40[1] = init_small_obj(0x93a608);
+    arr40[2] = init_small_obj(0x93a61c);
+    arr40[3] = init_small_obj(0x93a630);
+    arr40[4] = init_small_obj(0x93a5f4, s ? (s + 8) : nullptr, true);
+    arr40[5] = init_small_obj(0x93a644);
+
+    arr50 = *reinterpret_cast<void***>(s + 0x54);
+    for (int i = 0; i < 9; ++i) {
+        arr50[i] = arr40[i];
+    }
+
+    arr50[6] = init_small_obj(0x93a658);
+    arr50[7] = init_small_obj(0x93a66c);
+
+    // +0x14
+    void* mem14 = ext_006A5C62(0x298);
+    void* new14 = mem14 ? ext_004754D0(mem14) : nullptr;
+    void* old14 = *reinterpret_cast<void**>(s + 0x14);
+    if (new14 != old14 && old14) vcall_dtor(old14);
+    *reinterpret_cast<void**>(s + 0x14) = new14;
+    ext_004758A0(new14, s ? (s + 4) : nullptr);
+    arr50[8] = static_cast<uint8_t*>(new14) + 0xa8;
+
+    // +0x34
+    uint8_t* mem34 = static_cast<uint8_t*>(ext_006A5C62(0x74));
+    if (mem34) {
+        *reinterpret_cast<uint32_t*>(mem34 + 0x00) = 0x93a680;
+        for (uint32_t off = 0x08; off <= 0x70; off += 0x10) {
+            *reinterpret_cast<uint32_t*>(mem34 + off + 0x00) = 0;
+            *reinterpret_cast<uint32_t*>(mem34 + off + 0x04) = 0;
+            *reinterpret_cast<uint32_t*>(mem34 + off + 0x08) = 0;
+        }
+    }
+    void* old34 = *reinterpret_cast<void**>(s + 0x34);
+    if (mem34 != old34 && old34) vcall_dtor(old34);
+    *reinterpret_cast<void**>(s + 0x34) = mem34;
+
+    {
+        std::string s1(reinterpret_cast<const char*>(0x93a6fc));
+        std::string s2(reinterpret_cast<const char*>(0x93a6f8));
+        std::string res;
+        void* g = ext_006690D0();
+        ext_00669AD0(g, &res, &s2, &s1);
+        auto vtbl = *reinterpret_cast<uintptr_t**>(mem34);
+        using fn_t = void(__thiscall*)(void*, const char*, uint32_t);
+        reinterpret_cast<fn_t>(vtbl[8])(mem34, res.c_str(), 0);
+    }
+
+    // +0x30
+    void* mem30 = ext_006A5C62(0x20);
+    void* new30 = mem30 ? ext_004AEAC0(mem30) : nullptr;
+    void* old30 = *reinterpret_cast<void**>(s + 0x30);
+    if (new30 != old30 && old30) {
+        ext_004AEB60(old30);
+        ext_006A5C5C(old30);
+    }
+    *reinterpret_cast<void**>(s + 0x30) = new30;
+
+    {
+        std::string s1(reinterpret_cast<const char*>(0x93a6dc));
+        std::string s2(reinterpret_cast<const char*>(0x93a6c8));
+        std::string res;
+        void* g = ext_006690D0();
+        ext_00669AD0(g, &res, &s1, &s2);
+        ext_004AE5C0(new30, &res, 1);
+    }
+    mem_00ADF358 = new30;
+
+    // +0x28
+    void* mem28 = ext_006A5C62(0x68);
+    void* new28 = mem28 ? ext_004919B0(mem28, 0) : nullptr;
+    void* old28 = *reinterpret_cast<void**>(s + 0x28);
+    if (new28 != old28 && old28) {
+        vcall_dtor(static_cast<uint8_t*>(old28) + 0x10);
+    }
+    *reinterpret_cast<void**>(s + 0x28) = new28;
+
+    // +0x24
+    void* mem24 = ext_006A5C62(0x38);
+    void* new24 = mem24 ? ext_004B5820(mem24) : nullptr;
+    void* old24 = *reinterpret_cast<void**>(s + 0x24);
+    if (new24 != old24 && old24) vcall_dtor(old24);
+    *reinterpret_cast<void**>(s + 0x24) = new24;
+
+    ext_0048FB20(new28, new24);
+    ext_004758C0(new14, new28 ? (static_cast<uint8_t*>(new28) + 8) : nullptr);
+    ext_004758E0(new14, new28 ? (static_cast<uint8_t*>(new28) + 0xc) : nullptr);
+
+    int32_t g_val = ext_00594000();
+    uint8_t* g_ptr = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(g_val));
+    uint8_t* edi = *reinterpret_cast<uint8_t**>(g_ptr + 0x26c);
+    uint32_t ebx_val = *reinterpret_cast<uint32_t*>(edi + 0x58);
+    *reinterpret_cast<uint32_t*>(arr50) = ebx_val;
+    *reinterpret_cast<uint32_t*>(s + 0x60) = ebx_val;
+
+    // +0x2c
+    void* mem2c = ext_006A5C62(0x10);
+    uint8_t* sub14_34 = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(new14) + 0x34);
+    void* new2c = mem2c ? ext_004AF600(mem2c, sub14_34 + 8) : nullptr;
+    void* old2c = *reinterpret_cast<void**>(s + 0x2c);
+    if (new2c != old2c && old2c) vcall_dtor(old2c, 1);
+    *reinterpret_cast<void**>(s + 0x2c) = new2c;
+    ext_004AED20(new2c, mem34, new38);
+
+    ext_004805A0(sub14_34, *reinterpret_cast<uint32_t*>(s + 0x60));
+    uint32_t elem = new14 ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(new14) + 8)) : 0;
+    ext_005A6300(sub14_34 + 0x22c, &elem);
+    uint8_t* sub2c_8 = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(new2c) + 8);
+    *reinterpret_cast<void**>(sub2c_8 + 0x70) = sub14_34 + 8;
+
+    *(s + 0x10) = 1;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(new14) + 0x38) = self;
+    ext_0046AF00(self);
+
+    // +0x20
+    void* mem20 = ext_006A5C62(0x18);
+    void* new20 = mem20 ? ext_004A98D0(mem20) : nullptr;
+    void* old20 = *reinterpret_cast<void**>(s + 0x20);
+    if (new20 != old20 && old20) vcall_dtor(old20);
+    *reinterpret_cast<void**>(s + 0x20) = new20;
+
+    {
+        std::string s1(reinterpret_cast<const char*>(0x93a578));
+        std::string s2(reinterpret_cast<const char*>(0x93a568));
+        std::string res;
+        void* g = ext_006690D0();
+        ext_00669AD0(g, &res, &s2, &s1);
+        auto vtbl = *reinterpret_cast<uintptr_t**>(new20);
+        using fn_t = void(__thiscall*)(void*, const char*, uint32_t);
+        reinterpret_cast<fn_t>(vtbl[8])(new20, res.c_str(), 0);
+    }
+
+    return self;
+    } catch (const std::exception& e) {
+        (void)mem_00924FCC;
+        (void)mem_00924FE4;
+        (void)mem_00924FF0;
+        (void)mem_00924FF4;
+        (void)mem_00925134;
+        std::string msg = std::string(reinterpret_cast<const char*>(0x93a6a8)) + e.what();
+        ext_00662F50(&msg);
+        return self;
+    }
+}
+} // namespace lift_0046B1F0
