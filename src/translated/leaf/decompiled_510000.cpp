@@ -6711,3 +6711,53 @@ void* fn_0051E5B0(void* self, void* src) {
     return self;
 }
 } // namespace lift_0051E5B0
+
+// [0x0051F8C0]
+namespace lift_0051F8C0 {
+// @name UnknownClass::UnknownClass
+// @class UnknownClass
+// @summary Copy-constructs an object with a vtable at +0x00, scalar fields, three 0x5C-byte records, three vector/range members, two u32s, and a 36-byte-element vector; returns this.
+// @field UnknownClass +0x00 uint32_t vtable
+// @field UnknownClass +0x04 uint32_t field_0x04
+// @field UnknownClass +0x08 uint8_t field_0x08
+// @field UnknownClass +0x09 uint8_t field_0x09
+// @field UnknownClass +0x0c uint8_t field_0x0c[92]
+// @field UnknownClass +0x68 uint8_t field_0x68[92]
+// @field UnknownClass +0xc4 uint8_t field_0xc4[92]
+// @field UnknownClass +0x120 uint8_t field_0x120[16]
+// @field UnknownClass +0x130 uint8_t field_0x130[16]
+// @field UnknownClass +0x140 uint8_t field_0x140[16]
+// @field UnknownClass +0x150 uint32_t field_0x150
+// @field UnknownClass +0x154 uint32_t field_0x154
+// @field UnknownClass +0x158 uint8_t field_0x158[16]
+
+
+extern void* ext_00490BC0(void* self, const void* src);
+extern void* ext_0051F730(void* self, const void* other);
+extern void* ext_0051E5B0(void* self, void* src);
+extern void* ext_0049FD50(void* self, const void* in);
+
+void* fn_0051F8C0(void* self, const void* src) {
+    lift_field<uint32_t>(self, 0x00) = 0x0095269Cu;
+    lift_field<uint32_t>(self, 0x04) = lift_field<const uint32_t>(src, 0x04);
+    lift_field<uint8_t>(self, 0x08) = lift_field<const uint8_t>(src, 0x08);
+    lift_field<uint8_t>(self, 0x09) = lift_field<const uint8_t>(src, 0x09);
+
+    auto* dst_bytes = static_cast<uint8_t*>(self);
+    auto* src_bytes = static_cast<uint8_t*>(const_cast<void*>(src));
+
+    ext_00490BC0(dst_bytes + 0x0c, src_bytes + 0x0c);
+    ext_00490BC0(dst_bytes + 0x68, src_bytes + 0x68);
+    ext_00490BC0(dst_bytes + 0xc4, src_bytes + 0xc4);
+    ext_0051F730(dst_bytes + 0x120, src_bytes + 0x120);
+    ext_0051F730(dst_bytes + 0x130, src_bytes + 0x130);
+    ext_0051E5B0(dst_bytes + 0x140, src_bytes + 0x140);
+
+    lift_field<uint32_t>(self, 0x150) = lift_field<const uint32_t>(src, 0x150);
+    lift_field<uint32_t>(self, 0x154) = lift_field<const uint32_t>(src, 0x154);
+
+    ext_0049FD50(dst_bytes + 0x158, src_bytes + 0x158);
+
+    return self;
+}
+} // namespace lift_0051F8C0
