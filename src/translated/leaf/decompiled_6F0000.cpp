@@ -9219,3 +9219,108 @@ extern void __thiscall fn_006F9150(void* self, void* arg1) {
     ext_006B9D70(slot80 + 4);
 }
 } // namespace lift_006F9150
+
+// [0x006F6E50]
+namespace lift_006F6E50 {
+// @name Unknown::onConnectionEvent_006F6E50
+// @class Unknown
+// @summary Handles connection events for slot/channel objects, updating entry table or forwarding to base handler.
+// @field Unknown +0x6688 void* field_0x6688
+// @field Unknown +0x6718 void* field_0x6718
+// @field Unknown +0x67a8 void* field_0x67a8
+// @field Unknown +0x6838 void* field_0x6838
+// @field Unknown +0x68c8 void* field_0x68c8
+// @field Unknown +0x6958 void* field_0x6958
+
+
+template <typename Ret, typename... Args>
+static inline Ret vcall(void* obj, size_t offset, Args... args) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    using Fn = Ret(__thiscall*)(void*, Args...);
+    return reinterpret_cast<Fn>(vtbl[offset / sizeof(void*)])(obj, args...);
+}
+
+extern uint32_t mem_00B5F220;
+extern uint32_t mem_00B5F060;
+
+void __thiscall ext_006F9150(void* self, uint32_t arg1);
+void* __thiscall ext_006EA6D0(void* self);
+void* __thiscall ext_006EA7C0(void* self, void* arg);
+void __thiscall ext_006F75B0(void* self, int32_t idx, void* entry, uint32_t notify);
+void __cdecl ext_006D80A0(void);
+void ext_006B9D70(void);
+uint8_t __thiscall ext_00707A90(void* self, uint32_t a1, uint32_t a2, void* a3, uint32_t a4, void* a5, uint32_t a6, uint32_t a7);
+
+extern uint8_t __thiscall fn_006F6E50(
+    void* self,
+    uint32_t a1,
+    uint32_t a2,
+    void* a3,
+    uint32_t a4,
+    void* a5,
+    uint32_t a6,
+    uint32_t a7) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    if (a3 == nullptr || vcall<uint8_t>(a3, 0x14, mem_00B5F220) == 0) {
+        return ext_00707A90(self, a1, a2, a3, a4, a5, a6, a7);
+    }
+
+    if (a3 == base + 0x6688 ||
+        a3 == base + 0x6718 ||
+        a3 == base + 0x67a8 ||
+        a3 == base + 0x6838) {
+        return ext_00707A90(self, a1, a2, a3, a4, a5, a6, a7);
+    }
+
+    if (a3 == base + 0x68c8) {
+        if (a2 != 4) {
+            return ext_00707A90(self, a1, a2, a3, a4, a5, a6, a7);
+        }
+        void* target = nullptr;
+        if (a5 != nullptr && vcall<uint8_t>(a5, 0x14, mem_00B5F060) != 0) {
+            target = a5;
+        }
+        uint32_t val = vcall<uint32_t>(target, 0x12c);
+        uint8_t* inner = lift_field<uint8_t*>(self, 0x6958);
+        void* sub = *reinterpret_cast<void**>(inner + 0x8ae8);
+        ext_006F9150(sub, val);
+        return 0;
+    }
+
+    int32_t idx = lift_field<int32_t>(a3, 0x0c);
+    uint8_t entry[0xb8];
+    ext_006EA6D0(entry);
+
+    if (idx >= 0 && idx < 0xbf) {
+        uint8_t* inner = lift_field<uint8_t*>(self, 0x6958);
+        void* src_entry = inner + 0x1a0 + static_cast<size_t>(idx) * 184;
+        ext_006EA7C0(entry, src_entry);
+    }
+
+    bool handled = false;
+    if (a2 == 4) {
+        void* target = nullptr;
+        if (a5 != nullptr && vcall<uint8_t>(a5, 0x14, mem_00B5F060) != 0) {
+            target = a5;
+        }
+        uint32_t val = vcall<uint32_t>(target, 0x12c);
+        *reinterpret_cast<uint32_t*>(entry) = val;
+        ext_006F75B0(lift_field<void*>(self, 0x6958), idx, entry, 0);
+        handled = true;
+    } else if (a2 == 6) {
+        *reinterpret_cast<uint32_t*>(entry) = 0;
+        ext_006F75B0(lift_field<void*>(self, 0x6958), idx, entry, 0);
+        handled = true;
+    }
+
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006D80A0();
+    ext_006B9D70();
+
+    if (handled) {
+        return 0;
+    }
+    return ext_00707A90(self, a1, a2, a3, a4, a5, a6, a7);
+}
+} // namespace lift_006F6E50
