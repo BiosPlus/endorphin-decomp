@@ -2,6 +2,7 @@
 #include "lift_compat.h"
 #include <cstring>
 #include <cstdint>
+#include <cstddef>
 
 // [0x00736C90] sub_00736C90 (32 bytes)
 namespace lift_00736C90 {
@@ -5155,3 +5156,269 @@ extern bool __thiscall fn_0073F7E0(void* self, void* dst) {
     return true;
 }
 } // namespace lift_0073F7E0
+
+// [0x0073E150]
+namespace lift_0073E150 {
+// @name Unknown::loadCameraOrObjectProperties_0073E150
+// @class Unknown
+// @summary Loads camera/object properties from the +0xAC reader into the target object, branching on reader flag +0xF88.
+// @field Unknown +0xAC void* reader
+
+
+extern uint8_t __thiscall ext_0079D6D0(const void* self);
+extern const char* __thiscall ext_00726A40(void* self);
+extern void __thiscall ext_006BAC80(void* self, const char* arg1);
+extern bool __thiscall ext_00726860(void* self);
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern uint32_t __thiscall ext_00703B60(void* self, uint32_t arg);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern void __thiscall ext_006D2370(void* self);
+extern double __thiscall ext_00726BE0(void* self);
+extern uint32_t __thiscall ext_006D23F0(void* self, uint32_t index);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_007027F0(void* self, void* point);
+extern void __thiscall ext_006D80A0(void* self);
+extern void __thiscall ext_007028A0(void* self, void* point);
+extern void __thiscall ext_00702950(void* self, void* point);
+extern void __thiscall ext_00702AF0(void* self, double value);
+extern void* __thiscall ext_00783840(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+extern uint32_t __thiscall ext_00703B80(void* self, void* arg);
+extern uint32_t __thiscall ext_00703BB0(void* self, void* arg);
+extern void __thiscall ext_00702410(void* self, int32_t value);
+extern int32_t __thiscall ext_00726AE0(void* self);
+extern void __thiscall ext_00702430(void* self, int32_t a, int32_t b, int32_t c, int32_t d);
+extern void __thiscall ext_007024A0(void* self, uint32_t mode);
+extern void __thiscall ext_007025C0(void* self, uint32_t mode);
+extern void __thiscall ext_007023E0(void* self, uint32_t flag);
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern void __thiscall ext_00702620(void* self, uint32_t arg);
+extern void __thiscall ext_00702660(void* self, uint32_t mode);
+extern void __thiscall ext_00702750(void* self, uint32_t a, uint32_t b);
+extern void __thiscall ext_007027A0(void* self, uint32_t a);
+extern void __thiscall ext_007268D0(void* self);
+extern bool __thiscall ext_00702360(void* self, const char* s);
+extern bool __thiscall ext_007023A0(void* self, const char* s);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern uint8_t __thiscall ext_0079CD60(void* self, void* list, void* factory);
+extern void __thiscall ext_006DC9E0(void* self);
+extern void __thiscall ext_00742E60(void* self, void* arg0);
+extern void __thiscall ext_006D2160(void* self);
+
+extern uint32_t mem_00B5D2C0;
+extern uint32_t mem_00AAD214;
+extern uint32_t mem_00AA8D90;
+extern uint32_t mem_00AA8D9C;
+extern uint32_t mem_00AA8DA8;
+extern uint32_t mem_00AADC6C;
+extern uint32_t mem_00AAE4BC;
+extern uint32_t mem_00AAE4AC;
+extern uint32_t mem_00AAE494;
+extern char mem_00AAB920[];
+extern char mem_00AAE484[];
+extern char mem_00AAE478[];
+extern uint32_t mem_00AAE46C;
+extern uint32_t mem_00AAE454;
+extern char mem_00AAE44C[];
+extern char mem_00AABBB4[];
+extern char mem_00AABBA8[];
+extern char mem_00AABB8C[];
+extern char mem_00AABB84[];
+extern char mem_00AABBC0[];
+extern char mem_00AABB9C[];
+extern uint32_t mem_00AAE42C;
+extern char mem_00AA8CA8[];
+extern char mem_00AA8CA4[];
+extern char mem_00AA8CA0[];
+extern uint32_t mem_00AAE424;
+extern uint32_t mem_00AAE414;
+extern uint32_t mem_00AAE408;
+extern char mem_00AAE3FC[];
+extern char mem_00AAE3F0[];
+extern char mem_00AAE3E4[];
+extern char mem_00AAE3CC[];
+extern char mem_00AAE3B8[];
+extern char mem_00AAE3A8[];
+extern uint32_t mem_00AAE3A0;
+extern uint32_t mem_00AAE398;
+extern uint32_t mem_00AADC7C;
+extern uint32_t mem_00AAE38C;
+extern uint32_t mem_00AAD2B4;
+extern uint32_t mem_00AAD8A8;
+
+extern double mem_0092A278;
+extern double mem_0092A270;
+
+static inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+static int32_t mapStringOption(const char* s, const char* const* options, size_t count) {
+    if (!s) {
+        return 0;
+    }
+    for (size_t i = 0; i < count; ++i) {
+        if (std::strcmp(s, options[i]) == 0) {
+            return static_cast<int32_t>(i);
+        }
+    }
+    return 0;
+}
+
+static void readTripleAndSubmit(
+    void* r4,
+    void* target,
+    const void* key,
+    bool readThird,
+    double defaultThird,
+    void (__thiscall* submitFn)(void*, void*)) {
+    if (!ext_00726770(r4, addr_of(key))) {
+        return;
+    }
+    uint8_t buf[24];
+    ext_006D2370(buf);
+    *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(buf, 0))) = ext_00726BE0(r4);
+    *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(buf, 1))) = ext_00726BE0(r4);
+    double z = readThird ? ext_00726BE0(r4) : defaultThird;
+    *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(buf, 2))) = z;
+    ext_00726840(r4);
+    submitFn(target, buf);
+    ext_006D80A0(buf);
+}
+
+static void readPairAndSubmit(
+    void* r4,
+    void* target,
+    const void* key,
+    uint32_t (__thiscall* submitFn)(void*, void*)) {
+    if (!ext_00726770(r4, addr_of(key))) {
+        return;
+    }
+    double d0 = ext_00726BE0(r4);
+    double d1 = ext_00726BE0(r4);
+    uint32_t u[4];
+    std::memcpy(&u[0], &d0, sizeof(double));
+    std::memcpy(&u[2], &d1, sizeof(double));
+    uint8_t tmp[16];
+    ext_00783840(tmp, u[0], u[1], u[2], u[3]);
+    submitFn(target, tmp);
+    ext_00726840(r4);
+    ext_006D80A0(tmp);
+}
+
+static void readFourIntsAndSubmit(void* r4, void* target) {
+    if (!ext_00726770(r4, addr_of(&mem_00AAE46C))) {
+        return;
+    }
+    int32_t a = ext_00726AE0(r4);
+    int32_t b = ext_00726AE0(r4);
+    int32_t c = ext_00726AE0(r4);
+    int32_t d = ext_00726AE0(r4);
+    ext_00702430(target, d, c, b, a);
+    ext_00726840(r4);
+}
+
+static int32_t readMode1(void* r4) {
+    const char* s = reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(ext_00726AA0(r4, addr_of(&mem_00AAE494), addr_of(&mem_00B5D2C0))));
+    const char* const opts[] = { mem_00AAB920, mem_00AAE484, mem_00AAE478 };
+    return mapStringOption(s, opts, 3);
+}
+
+uint8_t __thiscall sub_0073E150(void* self, void* target) {
+    void* reader = lift_field<void*>(self, 0xAC);
+    void* r4 = static_cast<uint8_t*>(reader) + 4;
+
+    if (ext_0079D6D0(reader) != 0) {
+        ext_006BAC80(target, ext_00726A40(r4));
+        if (!ext_00726860(r4)) {
+            return 1;
+        }
+        ext_00703B60(target, ext_00726AA0(r4, addr_of(&mem_00AAD214), addr_of(&mem_00B5D2C0)));
+
+        readTripleAndSubmit(r4, target, &mem_00AA8D90, false, 0.0, ext_007027F0);
+        readTripleAndSubmit(r4, target, &mem_00AA8D9C, true, 0.0, ext_007028A0);
+        readTripleAndSubmit(r4, target, &mem_00AA8DA8, false, 1.0, ext_00702950);
+
+        if (ext_00726770(r4, addr_of(&mem_00AADC6C))) {
+            double val = ext_00726BE0(r4);
+            ext_00726840(r4);
+            if (val < mem_0092A278) {
+                val = 0.0;
+            } else if (val > mem_0092A270) {
+                val = 1.0;
+            }
+            ext_00702AF0(target, val);
+        }
+
+        readPairAndSubmit(r4, target, &mem_00AAE4BC, ext_00703B80);
+        readPairAndSubmit(r4, target, &mem_00AAE4AC, ext_00703BB0);
+
+        ext_00702410(target, readMode1(r4));
+        readFourIntsAndSubmit(r4, target);
+
+        const char* s2 = reinterpret_cast<const char*>(
+            static_cast<uintptr_t>(ext_00726AA0(r4, addr_of(&mem_00AAE454), addr_of(&mem_00B5D2C0))));
+        const char* const opts2[] = {
+            mem_00AAB920, mem_00AAE44C, mem_00AABBB4, mem_00AABBA8,
+            mem_00AABB8C, mem_00AABB84, mem_00AABBC0, mem_00AABB9C
+        };
+        ext_007024A0(target, static_cast<uint32_t>(mapStringOption(s2, opts2, 8)));
+
+        const char* s3 = reinterpret_cast<const char*>(
+            static_cast<uintptr_t>(ext_00726AA0(r4, addr_of(&mem_00AAE42C), addr_of(&mem_00B5D2C0))));
+        const char* const opts3[] = { mem_00AA8CA8, mem_00AA8CA4, mem_00AA8CA0 };
+        ext_007025C0(target, static_cast<uint32_t>(mapStringOption(s3, opts3, 3)));
+
+        uint8_t bflag = 0;
+        if (ext_00726770(r4, addr_of(&mem_00AAE424))) {
+            bflag = (ext_00726AE0(r4) != 0) ? 1 : 0;
+            ext_00726840(r4);
+        }
+        ext_007023E0(target, static_cast<uint32_t>(bflag));
+
+        ext_00702620(target, ext_00726B40(r4, addr_of(&mem_00AAE414), 0));
+
+        const char* s4 = reinterpret_cast<const char*>(
+            static_cast<uintptr_t>(ext_00726AA0(r4, addr_of(&mem_00AAE408), addr_of(&mem_00B5D2C0))));
+        const char* const opts4[] = {
+            mem_00AAE3FC, mem_00AAE3F0, mem_00AAE3E4,
+            mem_00AAE3CC, mem_00AAE3B8, mem_00AAE3A8
+        };
+        ext_00702660(target, static_cast<uint32_t>(mapStringOption(s4, opts4, 6)));
+
+        uint32_t p1 = ext_00726B40(r4, addr_of(&mem_00AAE3A0), 0);
+        uint32_t p0 = ext_00726B40(r4, addr_of(&mem_00AAE398), 0);
+        ext_00702750(target, p0, p1);
+        ext_007027A0(target, ext_00726B40(r4, addr_of(&mem_00AADC7C), 0));
+        ext_007268D0(r4);
+        return 1;
+    }
+
+    ext_006BAC80(target, reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(ext_00726AA0(r4, addr_of(&mem_00AAE38C), addr_of(&mem_00B5D2C0)))));
+    ext_00702360(target, reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(ext_00726AA0(r4, addr_of(&mem_00AAD2B4), addr_of(&mem_00B5D2C0)))));
+    ext_007023A0(target, reinterpret_cast<const char*>(
+        static_cast<uintptr_t>(ext_00726AA0(r4, addr_of(&mem_00AAD8A8), addr_of(&mem_00B5D2C0)))));
+    ext_00703B60(target, ext_00726AA0(r4, addr_of(&mem_00AAD214), addr_of(&mem_00B5D2C0)));
+
+    uint8_t list[24];
+    ext_006D2130(list, 16, 4);
+    using VfnList = void (__thiscall*)(void*, void*);
+    using VfnFactory = void* (__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(target);
+    reinterpret_cast<VfnList>(vtable[0x10 / 4])(target, list);
+    void* factory = reinterpret_cast<VfnFactory>(vtable[0x0C / 4])(target);
+    ext_0079CD60(reader, list, factory);
+    ext_006DC9E0(target);
+    ext_00742E60(self, target);
+
+    readPairAndSubmit(r4, target, &mem_00AAE4BC, ext_00703B80);
+    readPairAndSubmit(r4, target, &mem_00AAE4AC, ext_00703BB0);
+
+    ext_00702410(target, readMode1(r4));
+    readFourIntsAndSubmit(r4, target);
+    ext_006D2160(list);
+    return 1;
+}
+} // namespace lift_0073E150

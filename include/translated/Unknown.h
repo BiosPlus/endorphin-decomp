@@ -3553,7 +3553,7 @@ struct Unknown_Fields {
     // +0xAC  float                    paramAC  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t                 pending_subobject  (evidence: 0x007555B0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    pending_subobject  (evidence: 0x0072DAD0, 0x00774E10) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  void*                    reader  (evidence: 0x0073F7E0) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    reader  (evidence: 0x0073E150, 0x0073F7E0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    readerHolder  (evidence: 0x00735300) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  uint32_t field_0xac (read from the sub-object at self+0x158, not from self)  (evidence: 0x005B6FE0, 0x005B7040) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    serializer  (evidence: 0x00778B20) // CONFLICT: multiple definitions at +0xAC
