@@ -7174,3 +7174,28 @@ extern bool __thiscall fn_0077CFB0(void* self, void* arg) {
     return true;
 }
 } // namespace lift_0077CFB0
+
+// [0x00777FF0] sub_00777FF0 (64 bytes)
+namespace lift_00777FF0 {
+extern bool __thiscall ext_00778030(void* self, void* arg);
+extern uint8_t __thiscall ext_00778380(void* self, void* arg);
+extern bool __thiscall ext_0075B430(void* self, void* arg);
+extern bool __thiscall ext_00778060(void* self, void* arg);
+extern bool __thiscall ext_00778160(void* self, void* arg);
+extern void __thiscall ext_00778200(void* self, void* arg);
+
+// @name Unknown::serializeSection_00777FF0
+// @class Unknown
+// @summary Forwards one stack argument to six sibling serialization/initialization helpers on the same object, then returns true.
+// @field Unknown +0x00 void* self (implicit this; no fields accessed directly)
+bool __thiscall fn_00777FF0(void* self, void* arg)
+{
+    ext_00778030(self, arg);
+    ext_00778380(self, arg);
+    ext_0075B430(self, arg);
+    ext_00778060(self, arg);
+    ext_00778160(self, arg);
+    ext_00778200(self, arg);
+    return true;
+}
+} // namespace lift_00777FF0
