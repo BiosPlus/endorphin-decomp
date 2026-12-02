@@ -7704,3 +7704,67 @@ void __thiscall fn_00732F10(void* self, void* arg0, uint32_t* arg1) {
     }
 }
 } // namespace lift_00732F10
+
+// [0x00730040]
+namespace lift_00730040 {
+// @name sub_00730040
+// @summary Iterates over entries in arg2, queries subobject at +0xAC+4, and dispatches pairs of strings to sub_00730220.
+// @field Unknown +0xAC void* field_0xAC
+
+
+bool __thiscall ext_00726770(void* self, uint32_t key);
+bool __thiscall ext_00726860(void* self);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+int32_t __fastcall ext_006E7460(void* self);
+const char* __thiscall ext_00726A40(void* self);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void __thiscall ext_00730220(void* self, void* arg1, void* obj1, void* str2, void* str1);
+void __thiscall ext_007268D0(void* self);
+void __thiscall ext_00726840(void* self);
+void __thiscall ext_006B9D70(void* self);
+
+bool __thiscall fn_00730040(void* self, void* arg1, void* arg2) {
+    uint8_t* subobj = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    if (!ext_00726770(subobj, 0x00AAD3E4)) {
+        return true;
+    }
+
+    if (!ext_00726860(subobj)) {
+        ext_00726840(subobj);
+        return true;
+    }
+
+    int32_t count = *static_cast<int32_t*>(arg2);
+    if (count > 0) {
+        void** items = lift_field<void**>(arg2, 0x10);
+        for (int32_t i = 0; i < count; ++i) {
+            uint8_t obj1[0x4C];
+            ext_006B9D20(obj1, items[i]);
+
+            while (ext_00726770(subobj, static_cast<uint32_t>(ext_006E7460(obj1)))) {
+                uint8_t str1[0x4C];
+                uint8_t str2[0x4C];
+                const char* s1 = ext_00726A40(subobj);
+                ext_006B9D80(str1, s1);
+                const char* s2 = ext_00726A40(subobj);
+                ext_006B9D80(str2, s2);
+
+                if (ext_00726860(subobj)) {
+                    ext_00730220(self, arg1, obj1, str2, str1);
+                    ext_007268D0(subobj);
+                }
+
+                ext_00726840(subobj);
+                ext_006B9D70(str2);
+                ext_006B9D70(str1);
+            }
+
+            ext_006B9D70(obj1);
+        }
+    }
+
+    ext_007268D0(subobj);
+    ext_00726840(subobj);
+    return true;
+}
+} // namespace lift_00730040
