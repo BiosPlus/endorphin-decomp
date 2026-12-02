@@ -7728,3 +7728,67 @@ void __thiscall fn_004B6180(void* self, const void* arg0) {
     lift_field<uint8_t>(self, 0x00) = 1;
 }
 } // namespace lift_004B6180
+
+// [0x004B62E0]
+namespace lift_004B62E0 {
+extern void* ext_006A5C62(size_t size);
+extern void* ext_004B0F50(void* self);
+extern void ext_004B6180(void* self, const void* arg0);
+extern void ext_0059A140(void* self, void* out, void* vec, void* pos, void* value);
+
+// MSVCR80!_invalid_parameter_noinfo IAT slot (bounds asserts in the original; omitted).
+extern int mem_00925134;
+// MSVCP80!std::operator==<char> IAT slot.
+extern bool (*mem_00924FC4)(const void* lhs, const void* rhs);
+
+// @name Unknown::findOrAddEntry_004B62E0
+// @class Unknown
+// @summary Searches the pointer vector at self+0x08 for an entry whose string at +0x04 matches arg0; if not found, allocates and initializes a 0x24-byte entry, copies self+0x18 flag to entry+0x02, appends it to the vector, and notifies self+0x04 via vtable[0].
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C void** vec_begin
+// @field Unknown +0x10 void** vec_end
+// @field Unknown +0x14 void** vec_cap
+// @field Unknown +0x18 uint8_t field_0x18
+void fn_004B62E0(void* self, const void* arg0) {
+    // Original bounds checks call _invalid_parameter_noinfo on failure only.
+    (void)&mem_00925134;
+
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x08;
+    void** it = lift_field<void**>(vec, 0x04);
+    void** end = lift_field<void**>(vec, 0x08);
+
+    while (it != end) {
+        uint8_t* elem = static_cast<uint8_t*>(*it);
+        if (mem_00924FC4(elem + 0x04, arg0)) {
+            return;
+        }
+        ++it;
+    }
+
+    uint8_t* node = static_cast<uint8_t*>(ext_006A5C62(0x24));
+    if (node != nullptr) {
+        node = static_cast<uint8_t*>(ext_004B0F50(node));
+    }
+
+    ext_004B6180(node, arg0);
+    lift_field<uint8_t>(node, 0x02) = lift_field<uint8_t>(self, 0x18);
+
+    uintptr_t vbegin = lift_field<uintptr_t>(vec, 0x04);
+    uintptr_t vend = lift_field<uintptr_t>(vec, 0x08);
+    uintptr_t vcap = lift_field<uintptr_t>(vec, 0x0C);
+
+    if (vbegin != 0 && ((vend - vbegin) >> 2) < ((vcap - vbegin) >> 2)) {
+        *reinterpret_cast<void**>(vend) = node;
+        lift_field<uintptr_t>(vec, 0x08) = vend + sizeof(void*);
+    } else {
+        void* out = nullptr;
+        void* node_ptr = node;
+        ext_0059A140(vec, &out, vec, reinterpret_cast<void*>(vend), &node_ptr);
+    }
+
+    uint8_t* sub = static_cast<uint8_t*>(self) + 0x04;
+    void* vtbl = lift_field<void*>(sub, 0x00);
+    auto on_added = reinterpret_cast<void (*)(void*, void*, int)>(lift_field<void*>(vtbl, 0x00));
+    on_added(sub, node, 0);
+}
+} // namespace lift_004B62E0
