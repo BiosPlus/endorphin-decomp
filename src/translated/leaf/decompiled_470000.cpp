@@ -9825,3 +9825,65 @@ void __thiscall fn_00474640(void* self) {
     *reinterpret_cast<void**>(b + 0x1CC) = self;
 }
 } // namespace lift_00474640
+
+// [0x0047D720]
+namespace lift_0047D720 {
+extern void ext_0047C9A0(void* self, uint32_t key);
+extern void ext_00673C20(void* self);
+extern const uint32_t mem_009849C0;
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo; called through the slot.
+extern void (* const mem_00925134)();
+
+// @name Unknown::addEventsForList_0047D720
+// @class Unknown
+// @summary If field +0x538 is below the mem_009849C0 limit, add an event for +0x24 on self, then for each node in the list rooted at +0x1c add an event for the node's +0x28 key, advancing via ext_00673C20.
+// @field Unknown +0x1c void* field_0x1c
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0x538 int32_t field_0x538
+void fn_0047D720(void* self) {
+    auto* base = static_cast<unsigned char*>(self);
+
+    const int32_t limit = static_cast<int32_t>(mem_009849C0);
+    if (*reinterpret_cast<const int32_t*>(base + 0x538) >= limit) {
+        return;
+    }
+
+    ext_0047C9A0(self, *reinterpret_cast<const uint32_t*>(base + 0x24));
+
+    void* const container = base + 0x18;
+    void* const sentinel = *reinterpret_cast<void* const*>(base + 0x1c);
+
+    struct Cursor {
+        void* a;
+        void* b;
+    };
+
+    void* iter = container;
+    void* node = *reinterpret_cast<void* const*>(sentinel);
+
+    for (;;) {
+        if (iter == nullptr || iter != container) {
+            mem_00925134();
+        }
+        if (node == sentinel) {
+            return;
+        }
+        if (iter == nullptr) {
+            mem_00925134();
+        }
+        if (node == *reinterpret_cast<void* const*>(static_cast<unsigned char*>(iter) + 0x4)) {
+            mem_00925134();
+        }
+
+        const uint32_t key =
+            *reinterpret_cast<const uint32_t*>(static_cast<unsigned char*>(node) + 0x28);
+        ext_0047C9A0(container, key);
+
+        Cursor cur{node, nullptr};
+        ext_00673C20(&cur);
+        iter = cur.a;
+        node = cur.b;
+    }
+}
+} // namespace lift_0047D720
