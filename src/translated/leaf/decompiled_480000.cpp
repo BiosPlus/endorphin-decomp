@@ -10369,3 +10369,146 @@ void __cdecl fn_00481A60(void** begin, void** end) {
     } while (esi != end);
 }
 } // namespace lift_00481A60
+
+// [0x0048D610]
+namespace lift_0048D610 {
+// @name AnimationExporter::exportPose
+// @class AnimationExporter
+// @summary Clears the exporter, initializes frame/time state, and exports bone/joint poses into QuatChannels.
+// @field AnimationExporter +0x04 void* channelsBegin
+// @field AnimationExporter +0x08 void* channelsEnd
+// @field AnimationExporter +0x10 uint8_t subobject_0x10
+// @field AnimationExporter +0x6c uint32_t field_0x6c
+// @field AnimationExporter +0x70 float field_0x70
+// @field AnimationExporter +0x74 float field_0x74
+
+extern void __thiscall ext_0048D350(void* self);
+extern void __thiscall ext_00680C10(void* self, void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern int32_t __cdecl ext_00594000(void);
+extern double __fastcall ext_00594070(void* self);
+extern void* __thiscall ext_0048BC10(void* self, const void* key);
+extern void __thiscall ext_0067E820(float* self, const float* rhs);
+extern float* __thiscall ext_004875A0(const void* self);
+extern void __thiscall ext_0067E990(float* self, const float* rhs);
+extern void __thiscall ext_0051C730(void* self, const void* name);
+extern void __thiscall ext_0051D130(void* self, float arg1, const float* arg2);
+extern bool __thiscall ext_0048D510(void* this_ptr, int32_t* key_ptr, const void* src, uint8_t throw_if_exists);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void __thiscall ext_00519CE0(void* self);
+extern void __thiscall ext_00673C20(void* self);
+extern void __thiscall ext_00519CF0(void* self);
+
+extern uint32_t mem_00B40640;
+extern void (*mem_00925134)(void);
+
+namespace {
+struct TreeCursor {
+    void* container;
+    uint8_t* node;
+};
+} // namespace
+
+void __thiscall fn_0048D610(void* self, void* arg1, void* arg2) {
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    uint8_t* arg1_bytes = static_cast<uint8_t*>(arg1);
+
+    ext_0048D350(self);
+    ext_00680C10(self_bytes + 0x10, arg1_bytes + 0x180, 0, 0, 0, 0, 1);
+
+    int32_t g = ext_00594000();
+    lift_field<float>(self, 0x74) = static_cast<float>(ext_00594070(reinterpret_cast<void*>(static_cast<uintptr_t>(g))));
+    lift_field<float>(self, 0x70) = 0.0f;
+
+    uint8_t* arg1_sub = lift_field<uint8_t*>(arg1, 0x168);
+    lift_field<uint32_t>(self, 0x6c) = lift_field<uint32_t>(arg1_sub, 0x5ec);
+
+    void** vec_begin = lift_field<void**>(arg2, 0x4);
+    void** vec_end = lift_field<void**>(arg2, 0x8);
+    if (vec_begin > vec_end) {
+        mem_00925134();
+    }
+
+    for (void** it = vec_begin; it != vec_end; ++it) {
+        void* obj = *it;
+        using IsSkippedFn = bool(__thiscall*)(void*);
+        IsSkippedFn is_skipped = reinterpret_cast<IsSkippedFn>(lift_field<void**>(obj, 0)[0x70 / 4]);
+        if (is_skipped(obj)) {
+            continue;
+        }
+
+        uint8_t* map_base = lift_field<uint8_t*>(arg1, 0x168) + 0x55c;
+        uint8_t* head = lift_field<uint8_t*>(map_base, 0x4);
+        TreeCursor cursor{map_base, lift_field<uint8_t*>(head, 0x0)};
+
+        while (cursor.node != lift_field<uint8_t*>(map_base, 0x4)) {
+            uint32_t target_id = lift_field<uint32_t>(obj, 0x234);
+            void* key_obj = lift_field<void*>(lift_field<void*>(cursor.node, 0x28), 0x40);
+
+            if (lift_field<uint32_t>(key_obj, 0x4) == target_id) {
+                using GetNameFn = const void*(__thiscall*)(void*);
+                GetNameFn get_name = reinterpret_cast<GetNameFn>(lift_field<void**>(obj, 0)[0x24 / 4]);
+                const void* name = get_name(obj);
+
+                void* found_mat = ext_0048BC10(arg1_bytes + 0x1b0, name);
+                if (found_mat != nullptr) {
+                    float matA[16];
+                    std::memcpy(matA, found_mat, sizeof(matA));
+
+                    void* sub180 = lift_field<void*>(obj, 0x180);
+                    if (sub180 != nullptr) {
+                        uint8_t* sub180_p4 = static_cast<uint8_t*>(sub180) + 4;
+                        using GetMatFn = const float*(__thiscall*)(void*, uint32_t);
+                        GetMatFn get_mat = reinterpret_cast<GetMatFn>(lift_field<void**>(sub180_p4, 0)[0xc / 4]);
+                        const float* tmp_mat = get_mat(sub180_p4, mem_00B40640);
+                        std::memcpy(matA, tmp_mat, sizeof(matA));
+                        ext_0067E820(matA, static_cast<const float*>(found_mat));
+                    }
+
+                    uint8_t* obj_p4 = static_cast<uint8_t*>(obj) + 4;
+                    using GetSubFn = void*(__thiscall*)(void*);
+                    GetSubFn get_sub = reinterpret_cast<GetSubFn>(lift_field<void**>(obj_p4, 0)[0x2c / 4]);
+                    void* v_sub = get_sub(obj_p4);
+
+                    uint8_t* sub17c_p4 = lift_field<uint8_t*>(obj, 0x17c) + 4;
+                    float matB[16];
+                    using GetMat3Fn = const void*(__thiscall*)(void*, uint32_t, float*, void*);
+                    GetMat3Fn get_mat3 = reinterpret_cast<GetMat3Fn>(lift_field<void**>(sub17c_p4, 0)[0xc / 4]);
+                    const void* mat_res = get_mat3(sub17c_p4, mem_00B40640, matB, v_sub);
+                    const float* mul_res = ext_004875A0(mat_res);
+                    ext_0067E990(matA, mul_res);
+
+                    float quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    const void* name2 = get_name(obj);
+                    uint8_t channel[0x40];
+                    ext_0051C730(channel, name2);
+
+                    using ExtractQuatFn = void(__thiscall*)(void*, float*, float*);
+                    ExtractQuatFn extract_quat = reinterpret_cast<ExtractQuatFn>(lift_field<void**>(key_obj, 0)[0x7c / 4]);
+                    extract_quat(key_obj, quat, matA);
+
+                    float time_val = lift_field<float>(arg1, 0x220);
+                    ext_0051D130(channel, time_val, quat);
+                    ext_0048D510(self, reinterpret_cast<int32_t*>(cursor.node + 0x28), channel, 1);
+
+                    void* ch_buf = lift_field<void*>(channel, 0x30);
+                    if (ch_buf != nullptr) {
+                        ext_006A5C5C(ch_buf);
+                    }
+                    lift_field<uint32_t>(channel, 0x30) = 0;
+                    lift_field<uint32_t>(channel, 0x34) = 0;
+                    lift_field<uint32_t>(channel, 0x38) = 0;
+                    ext_00519CE0(channel);
+                }
+            }
+            ext_00673C20(&cursor);
+        }
+    }
+
+    uint8_t* ch_it = lift_field<uint8_t*>(self, 0x4);
+    uint8_t* ch_end = lift_field<uint8_t*>(self, 0x8);
+    while (ch_it != ch_end) {
+        ext_00519CF0(ch_it + 4);
+        ch_it += 0x68;
+    }
+}
+} // namespace lift_0048D610
