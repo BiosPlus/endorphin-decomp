@@ -7565,3 +7565,142 @@ uint8_t __thiscall fn_00730CE0(void* self, void* arg1, void* arg2, void* arg3) {
     return 1;
 }
 } // namespace lift_00730CE0
+
+// [0x00732F10]
+namespace lift_00732F10 {
+// @name Unknown::loadSerializedData_00732F10
+// @class Unknown
+// @summary Loads serialized properties, mode, transform entries, indexed entries, parameters, and config from the +0xAC subobject into the target object.
+// @field Unknown +0xAC void* field_0xAC
+
+    uint8_t __thiscall ext_0079D6D0(const void* ecx);
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    uint8_t __thiscall ext_0079CD60(void* self, void* list, void* factory);
+    void __thiscall ext_006D2160(void* self);
+    void __thiscall ext_00742E60(void* self, void* arg0);
+    uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+    uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+    int32_t __thiscall ext_006F7550(void* self);
+    void __thiscall ext_006F74E0(void* self, uint32_t mode, uint32_t target);
+    bool __thiscall ext_00726770(void* self, uint32_t key);
+    bool __thiscall ext_00726860(void* self);
+    void __thiscall ext_007338E0(void* self, void* arg0, uint32_t code);
+    void __thiscall ext_007268D0(void* self);
+    void __thiscall ext_00726840(void* self);
+    void __thiscall ext_007336A0(void* self, void* arg0, uint32_t index);
+    int32_t __thiscall ext_006F76F0(void* self);
+    void __thiscall ext_00733C80(void* self, uint32_t paramTable);
+    int32_t __thiscall ext_006F76E0(void* self);
+    void __thiscall ext_00733FE0(void* self, uint32_t target);
+
+static void processTransformKey(void* self, void* sub, void* arg0, uint32_t key, uint32_t code) {
+    if (ext_00726770(sub, key)) {
+        if (ext_00726860(sub)) {
+            ext_007338E0(self, arg0, code);
+            ext_007268D0(sub);
+        }
+        ext_00726840(sub);
+    }
+}
+
+static void processIndexedKey(void* self, void* sub, void* arg0, uint32_t key, uint32_t index) {
+    if (ext_00726770(sub, key)) {
+        if (ext_00726860(sub)) {
+            ext_007336A0(self, arg0, index);
+            ext_007268D0(sub);
+        }
+        ext_00726840(sub);
+    }
+}
+
+void __thiscall fn_00732F10(void* self, void* arg0, uint32_t* arg1) {
+    void* cfg = lift_field<void*>(self, 0xAC);
+
+    if (!ext_0079D6D0(cfg)) {
+        uint8_t list[20];
+        ext_006D2130(list, 0x10, 4);
+
+        auto** vtable = *reinterpret_cast<void***>(arg0);
+        using FnSlot10 = void(__thiscall*)(void*, void*);
+        using FnSlot0C = void*(__thiscall*)(void*);
+        reinterpret_cast<FnSlot10>(vtable[0x10 / 4])(arg0, list);
+        void* factory = reinterpret_cast<FnSlot0C>(vtable[0x0C / 4])(arg0);
+
+        ext_0079CD60(lift_field<void*>(self, 0xAC), list, factory);
+        ext_006D2160(list);
+    }
+
+    ext_00742E60(self, arg0);
+
+    auto get_sub = [self]() -> void* {
+        return reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    ext_00726B40(get_sub(), 0xAAD69C, 0);
+    ext_00726B40(get_sub(), 0xAAD690, 0);
+    ext_00726B40(get_sub(), 0xAAD684, 0);
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+        ext_00726AA0(get_sub(), 0xAAD564, 0xB5D2C0);
+        int32_t curMode = ext_006F7550(arg0);
+        uint32_t mode = ext_00726B40(get_sub(), 0xAAD674, static_cast<uint32_t>(curMode));
+        if (mode == 0) {
+            *arg1 = ext_00726B40(get_sub(), 0xAAD668, static_cast<uint32_t>(-1));
+        } else if (mode == 1) {
+            *arg1 = ext_00726B40(get_sub(), 0xAAD658, static_cast<uint32_t>(-1));
+        }
+        ext_006F74E0(arg0, mode, 0);
+    }
+
+    struct KeyCode { uint32_t key; uint32_t code; };
+    static constexpr KeyCode kTransformKeys[] = {
+        { 0xAAD64C, 0x43 },
+        { 0xAAD640, 0x44 },
+        { 0xAAD634, 0x45 },
+        { 0xAAD624, 0x58 },
+        { 0xAAD614, 0x59 },
+    };
+    for (const auto& entry : kTransformKeys) {
+        processTransformKey(self, get_sub(), arg0, entry.key, entry.code);
+    }
+
+    static constexpr KeyCode kIndexedKeys[] = {
+        { 0xAAD60C, 0 },
+        { 0xAAD600, 1 },
+        { 0xAAD5F8, 2 },
+        { 0xAAD5F0, 9 },
+        { 0xAAD5E8, 3 },
+        { 0xAAD5E0, 4 },
+        { 0xAAD5D4, 5 },
+        { 0xAAD5C8, 6 },
+        { 0xAAD5BC, 10 },
+        { 0xAAD5B0, 11 },
+        { 0xAAD5A8, 7 },
+    };
+    for (const auto& entry : kIndexedKeys) {
+        processIndexedKey(self, get_sub(), arg0, entry.key, entry.code);
+    }
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+        processIndexedKey(self, get_sub(), arg0, 0xAAD598, 8);
+
+        if (ext_00726770(get_sub(), 0xAAD58C)) {
+            if (ext_00726860(get_sub())) {
+                int32_t paramTable = ext_006F76F0(arg0);
+                ext_00733C80(self, static_cast<uint32_t>(paramTable));
+                ext_007268D0(get_sub());
+            }
+            ext_00726840(get_sub());
+        }
+
+        if (ext_00726770(get_sub(), 0xAAD580) || ext_00726770(get_sub(), 0xAAD570)) {
+            if (ext_00726860(get_sub())) {
+                int32_t cfgTarget = ext_006F76E0(arg0);
+                ext_00733FE0(self, static_cast<uint32_t>(cfgTarget));
+                ext_007268D0(get_sub());
+            }
+            ext_00726840(get_sub());
+        }
+    }
+}
+} // namespace lift_00732F10
