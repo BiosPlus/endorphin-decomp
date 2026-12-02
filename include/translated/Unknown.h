@@ -3551,7 +3551,7 @@ struct Unknown_Fields {
     // +0xAC  std::string              str_0xAC  (evidence: 0x00417990) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  FILE*                    stream  (evidence: 0x007643C0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    stream  (evidence: 0x0074D270) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  void*                    streamWrapper  (evidence: 0x0077F020) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    streamWrapper  (evidence: 0x0077D960, 0x0077F020) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobj  (evidence: 0x00737050) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobjHolder  (evidence: 0x00755D70, 0x007752E0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  std::uint32_t            subobj_0xAC_vfptr  (evidence: 0x0044D190) // CONFLICT: multiple definitions at +0xAC
@@ -3628,6 +3628,7 @@ struct Unknown_Fields {
     // +0xB4  uint32_t                 field_0xb4  (evidence: 0x0043CCB0, 0x004E7F30, 0x00612CA0) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  uint8_t                  field_0xb4  (evidence: 0x0068AE30, 0x007642D0, 0x00764740) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  void*                    field_0xb4  (evidence: 0x004012F0, 0x007643C0, 0x0077ED20) // CONFLICT: multiple definitions at +0xB4
+    // +0xB4  void*                    flagsObj  (evidence: 0x0077D960) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  uint32_t                 hMemB4  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  void*                    member  (evidence: 0x006C1B10, 0x006F3160, 0x00701DF0, 0x00704B00, 0x00704D60, 0x0070AF30, 0x0072B7F0, 0x0079C3F0) // CONFLICT: multiple definitions at +0xB4
     // +0xB4  int32_t                  mode  (evidence: 0x00464780, 0x004647A0) // CONFLICT: multiple definitions at +0xB4

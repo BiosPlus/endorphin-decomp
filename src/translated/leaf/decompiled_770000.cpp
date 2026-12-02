@@ -5676,3 +5676,171 @@ int fn_00773660(double A, double B, double C, double D) {
     return code;
 }
 } // namespace lift_00773660
+
+// [0x0077D960]
+namespace lift_0077D960 {
+// @name writeObjectDefinitions
+// @summary Writes the FBX Object Definitions section header, version, total count, and per-type object counts.
+// @field Unknown +0xAC void* streamWrapper
+// @field Unknown +0xB4 void* flagsObj
+
+
+void __thiscall ext_007287E0(void* self, const void* text);
+void __thiscall ext_007275F0(void* self, const void* text);
+void __thiscall ext_00728410(void* self);
+int32_t __thiscall ext_006B99C0(void* self);
+int32_t __thiscall ext_006E9420(void* self);
+int32_t __thiscall ext_006BC7E0(void* self);
+uint8_t __thiscall ext_0072CF10(void* self, int32_t index);
+int32_t __thiscall ext_006D55F0(void* self);
+int32_t __thiscall ext_006C9FD0(void* self);
+int32_t __thiscall ext_006C9360(void* self);
+int32_t __thiscall ext_006E9610(void* self, int32_t type);
+int32_t __thiscall ext_006BC7B0(void* self);
+int32_t __thiscall ext_006BC730(void* self);
+int32_t __thiscall ext_006BC600(void* self);
+int32_t __thiscall ext_00715550(void* self);
+int32_t __thiscall ext_006CA6A0(void* self);
+void __thiscall ext_00727C80(void* self, int32_t val);
+void __thiscall ext_007283B0(void* self);
+void __thiscall ext_007279A0(void* self, const void* text);
+void __thiscall ext_007284D0(void* self);
+
+extern const uint8_t mem_00B5D2C0[];
+extern const uint8_t mem_00AAEFE0[];
+extern const uint8_t mem_00AAEF3C[];
+extern const uint8_t mem_00AAD3CC[];
+extern const uint8_t mem_00AACD0C[];
+extern const uint8_t mem_00AAD48C[];
+extern const uint8_t mem_00AAD3D8[];
+extern const uint8_t mem_00AAD264[];
+extern const uint8_t mem_00AA96F8[];
+extern const uint8_t mem_00AAB8C0[];
+extern const uint8_t mem_00AAD40C[];
+extern const uint8_t mem_00AAD404[];
+extern const uint8_t mem_00AAD20C[];
+extern const uint8_t mem_00AAD3A8[];
+extern const uint8_t mem_00AABEF8[];
+extern const uint8_t mem_00AAD3FC[];
+extern const uint8_t mem_00AAD21C[];
+
+static inline void* getWriter(void* self) {
+    return static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+}
+
+static void writeObjectTypeEntry(void* self, const void* typeName, int32_t count) {
+    ext_007275F0(getWriter(self), mem_00AAD3D8);
+    ext_007279A0(getWriter(self), typeName);
+    ext_00728410(getWriter(self));
+    void* writer = getWriter(self);
+    ext_007275F0(writer, mem_00AAD48C);
+    ext_00727C80(writer, count);
+    ext_007283B0(writer);
+    ext_007284D0(getWriter(self));
+    ext_007283B0(getWriter(self));
+}
+
+extern void __thiscall fn_0077D960(void* self, void* arg0) {
+    ext_007287E0(getWriter(self), mem_00B5D2C0);
+    ext_007287E0(getWriter(self), mem_00AAEFE0);
+    ext_007287E0(getWriter(self), mem_00AAEF3C);
+    ext_007287E0(getWriter(self), mem_00B5D2C0);
+    ext_007275F0(getWriter(self), mem_00AAD3CC);
+    ext_00728410(getWriter(self));
+
+    int32_t baseModelCount = ext_006B99C0(reinterpret_cast<void*>(ext_006B99C0(arg0))) - 1;
+    int32_t totalCount = ext_006E9420(reinterpret_cast<void*>(ext_006B99C0(arg0))) + baseModelCount;
+    ext_006BC7E0(arg0);
+    ext_006BC7E0(arg0);
+
+    int32_t modelCount = baseModelCount + 8;
+    totalCount += 8;
+
+    void* flagsObj = lift_field<void*>(self, 0xB4);
+    if (ext_0072CF10(flagsObj, 1)) {
+        totalCount += ext_006D55F0(reinterpret_cast<void*>(ext_006B99C0(arg0)));
+    }
+    if (ext_0072CF10(flagsObj, 2)) {
+        totalCount += ext_006C9FD0(reinterpret_cast<void*>(ext_006B99C0(arg0)));
+    }
+    if (ext_0072CF10(flagsObj, 3)) {
+        totalCount += ext_006C9360(reinterpret_cast<void*>(ext_006B99C0(arg0)));
+    }
+    if (ext_0072CF10(flagsObj, 4)) {
+        totalCount += ext_006E9610(reinterpret_cast<void*>(ext_006B99C0(arg0)), 0);
+    }
+    if (ext_006BC7B0(arg0) != 0) {
+        totalCount += 1;
+    }
+    totalCount += ext_006BC730(arg0);
+    if (ext_0072CF10(flagsObj, 8)) {
+        totalCount += ext_006BC600(arg0);
+    }
+    if (ext_0072CF10(flagsObj, 8)) {
+        totalCount += ext_00715550(arg0);
+        totalCount += ext_006CA6A0(arg0);
+    }
+
+    void* writer = getWriter(self);
+    ext_007275F0(writer, mem_00AACD0C);
+    ext_00727C80(writer, 0x64);
+    ext_007283B0(writer);
+
+    writer = getWriter(self);
+    ext_007275F0(writer, mem_00AAD48C);
+    ext_00727C80(writer, totalCount);
+    ext_007283B0(writer);
+
+    if (modelCount > 0) {
+        writeObjectTypeEntry(self, mem_00AAD264, modelCount);
+    }
+    if (ext_006E9420(reinterpret_cast<void*>(ext_006B99C0(arg0))) != 0) {
+        int32_t cnt = ext_006E9420(reinterpret_cast<void*>(ext_006B99C0(arg0)));
+        writeObjectTypeEntry(self, mem_00AA96F8, cnt);
+    }
+    if (ext_0072CF10(lift_field<void*>(self, 0xB4), 1)) {
+        if (ext_006D55F0(reinterpret_cast<void*>(ext_006B99C0(arg0))) != 0) {
+            int32_t cnt = ext_006D55F0(reinterpret_cast<void*>(ext_006B99C0(arg0)));
+            writeObjectTypeEntry(self, mem_00AAD40C, cnt);
+        }
+    }
+    if (ext_0072CF10(lift_field<void*>(self, 0xB4), 2)) {
+        if (ext_006C9FD0(reinterpret_cast<void*>(ext_006B99C0(arg0))) != 0) {
+            int32_t cnt = ext_006C9FD0(reinterpret_cast<void*>(ext_006B99C0(arg0)));
+            writeObjectTypeEntry(self, mem_00AAD404, cnt);
+        }
+    }
+    if (ext_0072CF10(lift_field<void*>(self, 0xB4), 3)) {
+        if (ext_006C9360(reinterpret_cast<void*>(ext_006B99C0(arg0))) != 0) {
+            int32_t cnt = ext_006C9360(reinterpret_cast<void*>(ext_006B99C0(arg0)));
+            writeObjectTypeEntry(self, mem_00AAD20C, cnt);
+        }
+    }
+    if (ext_006BC7B0(arg0) != 0) {
+        writeObjectTypeEntry(self, mem_00AAD3A8, 1);
+    }
+    if (ext_0072CF10(lift_field<void*>(self, 0xB4), 4)) {
+        if (ext_006E9610(reinterpret_cast<void*>(ext_006B99C0(arg0)), 0) != 0) {
+            int32_t cnt = ext_006E9610(reinterpret_cast<void*>(ext_006B99C0(arg0)), 0);
+            writeObjectTypeEntry(self, mem_00AABEF8, cnt);
+        }
+    }
+    if ((ext_0072CF10(lift_field<void*>(self, 0xB4), 8) && ext_006BC600(arg0) != 0) ||
+        ext_006BC730(arg0) != 0) {
+        int32_t v1 = ext_006BC730(arg0);
+        int32_t v2 = ext_0072CF10(lift_field<void*>(self, 0xB4), 8) ? ext_006BC600(arg0) : 0;
+        writeObjectTypeEntry(self, mem_00AAD3FC, v2 + v1);
+    }
+    if (ext_0072CF10(lift_field<void*>(self, 0xB4), 8) && ext_006CA6A0(arg0) > 0) {
+        int32_t cnt = ext_006CA6A0(arg0);
+        writeObjectTypeEntry(self, mem_00AAB8C0, cnt);
+    }
+    if (ext_0072CF10(lift_field<void*>(self, 0xB4), 8) && ext_00715550(arg0) > 0) {
+        int32_t cnt = ext_00715550(arg0);
+        writeObjectTypeEntry(self, mem_00AAD21C, cnt);
+    }
+
+    ext_007284D0(getWriter(self));
+    ext_007283B0(getWriter(self));
+}
+} // namespace lift_0077D960
