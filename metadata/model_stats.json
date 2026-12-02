@@ -4,6 +4,7 @@
     "in_scope_matched_bytes": 4190214,
     "ai_matched_funcs": 21366,
     "auto_solve_funcs": 4422,
+    "auto_solve_bytes": 94860,
     "pure_cpp_matched_funcs": 2830,
     "leaderboard": [
       {

@@ -98,18 +98,19 @@ This project was completed in two phases using a multi-model AI pipeline alongsi
 - **Total In-Scope Matched:** `25,788 / 25,788` (**100.00%**, `4,190,214` bytes) — `21,366` by AI models, `4,422` by deterministic `auto_solve`.
 - **RTTI Classes Extracted:** `2,352` total (`2,281` in-scope application/engine classes, `71` MFC/ATL/std).
 
-| Model | Matched Functions | Matched Bytes | Share of AI Matches |
+| Model / Script | Matched Functions | Matched Bytes | Share of Total |
 | :--- | ---: | ---: | ---: |
-| `claude-haiku-5.5@low` | 9,238 | 1,963,664 | 43.24% |
-| `claude-haiku-5.5@medium` | 7,031 | 682,491 | 32.91% |
-| `gemini-4-hydrogen@low` | 2,190 | 716,589 | 10.25% |
-| `gemini-3.8-flash@low` | 1,886 | 496,648 | 8.83% |
-| `gemini-3.8-flash@high` | 447 | 63,301 | 2.09% |
-| `claude-sonnet-5.5@low` | 390 | 93,207 | 1.83% |
-| `gemini-4-hydrogen@medium` | 108 | 62,583 | 0.51% |
-| `claude-sonnet-5.5@medium` | 37 | 7,278 | 0.17% |
-| `gemini-3.8-flash@medium` | 24 | 4,976 | 0.11% |
-| `claude-sonnet-5.5@high` | 10 | 2,324 | 0.05% |
+| `claude-haiku-5.5@low` | 9,238 | 1,963,664 | 35.82% |
+| `claude-haiku-5.5@medium` | 7,031 | 682,491 | 27.26% |
+| `script:auto_solve` *(deterministic)* | 4,422 | 94,860 | 17.15% |
+| `gemini-4-hydrogen@low` | 2,190 | 716,589 | 8.49% |
+| `gemini-3.8-flash@low` | 1,886 | 496,648 | 7.31% |
+| `gemini-3.8-flash@high` | 447 | 63,301 | 1.73% |
+| `claude-sonnet-5.5@low` | 390 | 93,207 | 1.51% |
+| `gemini-4-hydrogen@medium` | 108 | 62,583 | 0.42% |
+| `claude-sonnet-5.5@medium` | 37 | 7,278 | 0.14% |
+| `gemini-3.8-flash@medium` | 24 | 4,976 | 0.09% |
+| `claude-sonnet-5.5@high` | 10 | 2,324 | 0.04% |
 | `claude-opus-5.5@low` | 2 | 444 | 0.01% |
 | `gemini-4-neon@medium` | 1 | 1,790 | 0.00% |
 | `claude-opus-5.5@medium` | 1 | 49 | 0.00% |
