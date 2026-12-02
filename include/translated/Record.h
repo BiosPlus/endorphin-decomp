@@ -25,6 +25,7 @@ struct Record_Fields {
     // +0x4   uint16_t                 field_0x04  (evidence: 0x007AF8F0, 0x0086EFD0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00492C60) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              name  (evidence: 0x005A7D20) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    stream  (evidence: 0x0080BA60) // CONFLICT: multiple definitions at +0x4
     // +0x6   uint16_t                 field_0x06  (evidence: 0x0086EFD0)
     // +0x8   uint32_t                 data_size  (evidence: 0x00859F60) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    field_0x08  (evidence: 0x005554B0) // CONFLICT: multiple definitions at +0x8
@@ -32,11 +33,13 @@ struct Record_Fields {
     // +0x8   float                    field_0x08  (evidence: 0x0057DC00, 0x007DC600) // CONFLICT: multiple definitions at +0x8
     // +0x8   int32_t                  field_0x08  (evidence: 0x0074F7A0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00492C60) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 offset  (evidence: 0x0080BA60) // CONFLICT: multiple definitions at +0x8
     // +0xC   FLOAT                    field_0x0C  (evidence: 0x00555100) // CONFLICT: multiple definitions at +0xC
     // +0xC   std::string              field_0x0C  (evidence: 0x005554B0, 0x0057DC00) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    field_0x0c  (evidence: 0x007DC600) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x00492C60) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 flag  (evidence: 0x00859F60) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 length  (evidence: 0x0080BA60) // CONFLICT: multiple definitions at +0xC
     // +0x10  DWORD                    field_0x10  (evidence: 0x00555100) // CONFLICT: multiple definitions at +0x10
     // +0x10  float                    field_0x10  (evidence: 0x00492C60, 0x007DC600) // CONFLICT: multiple definitions at +0x10
     // +0x14  DWORD                    field_0x14  (evidence: 0x00555100) // CONFLICT: multiple definitions at +0x14
@@ -49,12 +52,14 @@ struct Record_Fields {
     // +0x1C  float                    field_0x1c  (evidence: 0x00492C60, 0x007DC600) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  std::string              field_0x1c  (evidence: 0x00621040, 0x00622B40) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00699BD0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void*                    next_sibling  (evidence: 0x0080BA60) // CONFLICT: multiple definitions at +0x1C
     // +0x1D  BYTE                     field_0x1D  (evidence: 0x00555100)
     // +0x1E  BYTE                     field_0x1E  (evidence: 0x00555100)
     // +0x20  float                    field_0x20  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              field_0x20  (evidence: 0x004060F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 field_0x20  (evidence: 0x00699BD0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  field_0x20  (evidence: 0x00492C60) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    first_child  (evidence: 0x0080BA60) // CONFLICT: multiple definitions at +0x20
     // +0x21  uint8_t                  field_0x21  (evidence: 0x00492C60)
     // +0x24  void*                    field_0x24  (evidence: 0x00699BD0)
     // +0x28  uint32_t                 children_first  (evidence: 0x005A7D20) // CONFLICT: multiple definitions at +0x28

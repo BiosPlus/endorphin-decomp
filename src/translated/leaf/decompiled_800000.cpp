@@ -9972,3 +9972,122 @@ uint32_t fn_0080BD90(uint8_t* self, uint8_t* state) {
     return 0;
 }
 } // namespace lift_0080BD90
+
+// [0x0080BA60]
+namespace lift_0080BA60 {
+extern void* ext_00859DA0();
+extern uint32_t ext_00859D40(void* stream, void* self);
+extern uint32_t ext_00859330(void* self);
+extern uint32_t ext_00859D30(void* self);
+extern void ext_00853680(uint8_t* ctx);
+extern void ext_008536D0(void* ctx, uint32_t data, uint32_t len);
+extern void ext_00859A90(void* node);
+extern void ext_00853840(uint8_t* digest, void* ctx);
+extern uint32_t ext_00859E00(void* ctx, uint32_t offset, uint32_t mode);
+extern uint32_t ext_00859DD0(void* self);
+extern int32_t ext_008529D0(uint8_t* ctx, uint8_t mode, int32_t keyBits, const uint8_t* key);
+extern int32_t ext_00852AD0(void* dst, uint8_t tag, const void* src);
+extern uint32_t ext_00859E50(void* self);
+extern int32_t ext_00853410(const uint8_t* modeAndIv, const uint8_t* ctx, const uint8_t* in, int32_t len, uint8_t* out);
+
+// @name hashRecordChainToSha1AndUpdate
+// @summary Serializes a record and its +0x20/+0x1C sibling chain, hashes with SHA-1, optionally copies the SHA-1 context, and updates hashCtx with the 20-byte digest.
+// @field Record +0x04 void* stream
+// @field Record +0x08 uint32_t offset
+// @field Record +0x0C uint32_t length
+// @field Record +0x1C void* next_sibling
+// @field Record +0x20 void* first_child
+extern void fn_0080BA60(void* node, void* hashCtx, void* outSha1Ctx) {
+    void* stream = ext_00859DA0();
+    ext_00859D40(stream, node);
+
+    void* cur = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 0x20);
+    while (cur != nullptr) {
+        ext_00859D40(stream, cur);
+        cur = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(cur) + 0x1C);
+    }
+
+    uint32_t data = ext_00859330(stream);
+    uint32_t len = ext_00859D30(stream);
+
+    uint8_t sha1Ctx[0x5C];
+    ext_00853680(sha1Ctx);
+    len = ext_00859D30(stream);
+    ext_008536D0(sha1Ctx, data, len);
+    ext_00859A90(stream);
+
+    if (outSha1Ctx != nullptr) {
+        std::memcpy(outSha1Ctx, sha1Ctx, 0x5C);
+    }
+
+    uint8_t digest[0x14];
+    ext_00853840(digest, sha1Ctx);
+    ext_008536D0(hashCtx, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(digest)), 0x14);
+}
+
+extern uint32_t fn_0080BB10(void* rec, void* out) {
+    uint8_t* recBytes = reinterpret_cast<uint8_t*>(rec);
+    uint8_t* outBytes = reinterpret_cast<uint8_t*>(out);
+    fn_0080BA60(rec, outBytes + 0x04, nullptr);
+
+    void* stream = *reinterpret_cast<void**>(recBytes + 0x04);
+    uint32_t offset = *reinterpret_cast<uint32_t*>(recBytes + 0x08);
+    ext_00859E00(stream, offset, 2);
+
+    uint32_t* dst = *reinterpret_cast<uint32_t**>(outBytes);
+    *dst = 0;
+    uint32_t count = *reinterpret_cast<uint32_t*>(recBytes + 0x0C);
+    for (uint32_t i = 0; i < count; ++i) {
+        uint32_t b = ext_00859DD0(*reinterpret_cast<void**>(recBytes + 0x04));
+        *dst = (*dst << 8) | b;
+    }
+    return 0;
+}
+
+extern uint32_t fn_0080BB80(void* rec, void* out) {
+    uint8_t* recBytes = reinterpret_cast<uint8_t*>(rec);
+    uint8_t* outBytes = reinterpret_cast<uint8_t*>(out);
+    fn_0080BA60(rec, outBytes + 0x04, outBytes + 0x60);
+
+    void* stream = *reinterpret_cast<void**>(recBytes + 0x04);
+    uint32_t offset = *reinterpret_cast<uint32_t*>(recBytes + 0x08);
+    ext_00859E00(stream, offset, 2);
+
+    uint32_t* dst = reinterpret_cast<uint32_t*>(*reinterpret_cast<uint8_t**>(outBytes) + 0x04);
+    *dst = 0;
+    uint32_t count = *reinterpret_cast<uint32_t*>(recBytes + 0x0C);
+    for (uint32_t i = 0; i < count; ++i) {
+        uint32_t b = ext_00859DD0(*reinterpret_cast<void**>(recBytes + 0x04));
+        *dst = (*dst << 8) | b;
+    }
+    return 0;
+}
+
+extern uint32_t fn_0080BBF0(void* rec, void* out) {
+    uint8_t* recBytes = reinterpret_cast<uint8_t*>(rec);
+    uint8_t* outBytes = reinterpret_cast<uint8_t*>(out);
+    fn_0080BA60(rec, outBytes + 0x04, nullptr);
+
+    uint8_t digest[0x14];
+    ext_00853840(digest, outBytes + 0x60);
+
+    uint8_t aesCtx[0x100];
+    ext_008529D0(aesCtx, 1, 0x80, digest);
+
+    uint8_t modeAndIv[0x14];
+    ext_00852AD0(modeAndIv, 2, nullptr);
+
+    uint32_t ptr = ext_00859E50(*reinterpret_cast<void**>(recBytes + 0x04));
+    ptr += *reinterpret_cast<uint32_t*>(recBytes + 0x08);
+    int32_t len = *reinterpret_cast<int32_t*>(recBytes + 0x0C);
+
+    uint8_t decrypted[0x20];
+    std::memset(decrypted, 0xFA, sizeof(decrypted));
+    ext_00853410(modeAndIv, aesCtx, reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(ptr)), len, decrypted);
+
+    uint8_t* target = *reinterpret_cast<uint8_t**>(outBytes);
+    *reinterpret_cast<uint16_t*>(target + 0x08) = static_cast<uint16_t>(decrypted[0] | (decrypted[2] << 8));
+    *reinterpret_cast<uint16_t*>(target + 0x0A) = static_cast<uint16_t>(decrypted[3] | (decrypted[5] << 8));
+    return 0;
+}
+} // namespace lift_0080BA60
