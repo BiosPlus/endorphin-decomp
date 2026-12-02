@@ -6634,3 +6634,46 @@ void __stdcall fn_00742710(void* buf, int32_t flag) {
     ext_00720EA0(buf, 0, 0, 0x10, min_val, max_val, *res);
 }
 } // namespace lift_00742710
+
+// [0x00742DD0] sub_00742DD0 (144 bytes)
+namespace lift_00742DD0 {
+extern bool ext_00726770(void* self, uint32_t key);
+extern bool ext_00726860(void* self);
+extern uint8_t ext_0072CF10(void* self, int index);
+extern int32_t ext_00734C90(void* self, void* dst);
+extern void ext_00734FA0(void* self, void* dst);
+extern int32_t ext_0072FA60(void* self);
+extern void ext_006BC7C0(void* self, int32_t value);
+extern void ext_007268D0(void* self);
+extern void ext_00726840(void* self);
+
+extern int mem_00AAD2D8;
+
+static inline void* subobject_plus4(void* self) {
+    uint32_t p = lift_field<uint32_t>(self, 0xAC) + 4u;
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(p));
+}
+
+// @name Unknown::loadSceneObjects_00742DD0
+// @class Unknown
+// @summary Looks up key 0x00AAD2D8 in the +0xAC subobject; if refreshed, loads scene objects into arg, sets scene info, and cleans up.
+// @field Unknown +0xAC uint32_t field_0xAC
+// @field Unknown +0xB4 uint32_t field_0xB4
+void fn_00742DD0(void* self, void* arg) {
+    uint32_t key = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD2D8));
+    if (!ext_00726770(subobject_plus4(self), key)) {
+        return;
+    }
+    if (ext_00726860(subobject_plus4(self))) {
+        void* field_b4 = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xB4)));
+        uint8_t flag = ext_0072CF10(field_b4, 8);
+        if (!flag || ext_00734C90(self, arg) != 1) {
+            ext_00734FA0(self, arg);
+        }
+        int32_t info = ext_0072FA60(self);
+        ext_006BC7C0(arg, info);
+        ext_007268D0(subobject_plus4(self));
+    }
+    ext_00726840(subobject_plus4(self));
+}
+} // namespace lift_00742DD0
