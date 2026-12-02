@@ -13,6 +13,11 @@ target_compile_options(endorphin_flags INTERFACE
     -Werror
     -Wno-unused
     -Wno-attributes
+    # Lifted x86 code type-puns raw buffers/globals and uses 32-bit x86 stack/IAT
+    # layouts that trigger optimizer-only aliasing and bounds warnings on 64-bit.
+    -fno-strict-aliasing
+    -Wno-array-bounds
+    -Wno-stringop-overflow
 )
 target_include_directories(endorphin_flags INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/include/translated
