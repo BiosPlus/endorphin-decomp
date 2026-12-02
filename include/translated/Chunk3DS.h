@@ -8,6 +8,7 @@
 // Recovered field layout for Chunk3DS:
 namespace lifted_layout {
 struct Chunk3DS_Fields {
+    // +0x0   uint32_t                 chunkId  (evidence: 0x007B93E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 field_0x00  (evidence: 0x007B2D20) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 id  (evidence: 0x007B3380) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x007B2D20) // CONFLICT: multiple definitions at +0x4
