@@ -7499,3 +7499,121 @@ extern void* __cdecl fn_006E61B0(void* arg1, void* arg2, void* arg3) {
     return result;
 }
 } // namespace lift_006E61B0
+
+// [0x006E4D30]
+namespace lift_006E4D30 {
+// @name Unknown::unwrapEulerAngles
+// @class Unknown
+// @summary Evaluates previous keyframe Euler angles and unwraps/adjusts input angles (including 180-degree flip and gimbal-lock) to minimize discontinuity.
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x60 uint32_t eulerOrder
+
+
+extern int64_t* __fastcall ext_006E5230(void* self, DWORD /*unused*/, int64_t* out, int64_t target, const uint8_t* flags);
+extern double* __thiscall ext_006DF100(void* self, double* out, uint32_t a2, uint32_t a3, uint32_t a4);
+extern double __cdecl ext_006E4CD0(double a, double b);
+extern void ext_006A73CC(void);
+extern const int32_t mem_00996D70[];
+
+static const double mem_00993C78 = 180.0;
+static const double mem_00993CC8 = 0.002777777777777778;
+static double (*const mem_00925294)(double, double*) = &std::modf;
+static const double mem_00993828 = 0.5;
+static const double mem_0092A270 = 1.0;
+static const double mem_009324A8 = -0.5;
+static const double mem_00993CC0 = 360.0;
+static const double mem_00993C68 = 90.0;
+static const double mem_00993810 = 1e-06;
+static const double mem_00993CB8 = 270.0;
+
+extern void __thiscall fn_006E4D30(void* self, double* out, const double* in, int64_t target) {
+    if (lift_field<uint32_t>(self, 0x38) != 0) {
+        return;
+    }
+
+    using Vfn5 = uint32_t(__thiscall*)(void*);
+    Vfn5 vfn5 = *reinterpret_cast<Vfn5*>(*reinterpret_cast<uint8_t**>(self) + 0x14);
+    if (vfn5(self) != 3) {
+        return;
+    }
+
+    int64_t prev_ts = 0;
+    ext_006E5230(self, 0, &prev_ts, target, nullptr);
+
+    double prev_vals[3] = {};
+    if (static_cast<uint64_t>(prev_ts) != 0x8000000000000001ULL) {
+        ext_006DF100(self, prev_vals, static_cast<uint32_t>(prev_ts), static_cast<uint32_t>(static_cast<uint64_t>(prev_ts) >> 32), 0);
+    }
+
+    uint32_t order_idx = lift_field<uint32_t>(self, 0x60);
+    if (order_idx == 0xC) {
+        out[0] = in[0];
+        out[1] = in[1];
+        out[2] = in[2];
+        return;
+    }
+
+    const int32_t* order = &mem_00996D70[order_idx * 3];
+    int32_t i0 = order[0];
+    int32_t i1 = order[1];
+    int32_t i2 = order[2];
+
+    double b0 = prev_vals[i0];
+    double b1 = prev_vals[i1];
+    double b2 = prev_vals[i2];
+
+    double in0 = in[i0];
+    double in1 = in[i1];
+    double in2 = in[i2];
+
+    double alt_in0 = in0 + mem_00993C78;
+    double alt_in1 = mem_00993C78 - in1;
+    double alt_in2 = in2 + mem_00993C78;
+
+    double intpart = 0.0;
+    double frac = mem_00925294((b0 - in0) * mem_00993CC8, &intpart);
+    if (frac > mem_00993828) {
+        intpart += mem_0092A270;
+    } else if (frac < mem_009324A8) {
+        intpart -= mem_0092A270;
+    }
+    double a0 = in0 + intpart * mem_00993CC0;
+
+    double a1 = ext_006E4CD0(in1, b1);
+    double a2 = ext_006E4CD0(in2, b2);
+    double alt0 = ext_006E4CD0(alt_in0, b0);
+    double alt1 = ext_006E4CD0(alt_in1, b1);
+    double alt2 = ext_006E4CD0(alt_in2, b2);
+
+    double d0 = a0 - b0;
+    double d1 = a1 - b1;
+    double d2 = a2 - b2;
+    double dist_a = d0 * d0 + d1 * d1 + d2 * d2;
+
+    double e0 = alt0 - b0;
+    double e1 = alt1 - b1;
+    double e2 = alt2 - b2;
+    double dist_alt = e0 * e0 + e1 * e1 + e2 * e2;
+
+    if (dist_alt <= dist_a) {
+        out[i0] = alt0;
+        out[i1] = alt1;
+        out[i2] = alt2;
+    } else {
+        out[i0] = a0;
+        out[i1] = a1;
+        out[i2] = a2;
+    }
+
+    double y = std::fmod(std::fmod(out[i1], mem_00993CC0) + mem_00993CC0, mem_00993CC0);
+    if (std::fabs(y - mem_00993C68) <= mem_00993810) {
+        double avg = ((b2 - out[i2]) + (b0 - out[i0])) * mem_00993828;
+        out[i0] += avg;
+        out[i2] += avg;
+    } else if (std::fabs(y - mem_00993CB8) <= mem_00993810) {
+        double avg = (-(b2 - out[i2]) + (b0 - out[i0])) * mem_00993828;
+        out[i0] += avg;
+        out[i2] -= avg;
+    }
+}
+} // namespace lift_006E4D30
