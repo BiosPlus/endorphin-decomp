@@ -1865,3 +1865,26 @@ void fn_008725F0(void* self, uint32_t arg1) {
     ext_00640240(self, node);
 }
 } // namespace lift_008725F0
+
+// [0x00872490]
+namespace lift_00872490 {
+// @name parseElement
+// @summary Parses an XML element by reading its opening tag and, if not self-closing, its body.
+
+extern void __cdecl ext_0088D648();
+extern void* __cdecl ext_008722F0(void* cursor, uint8_t* out_self_closing, uint32_t parent);
+extern void __thiscall ext_00872070(void* self, void* cursor);
+
+void* __cdecl fn_00872490(void* cursor, uint32_t parent) {
+    (void)&ext_0088D648;
+    uint8_t self_closing = 0;
+    void* elem = ext_008722F0(cursor, &self_closing, parent);
+    if (!elem) {
+        return nullptr;
+    }
+    if (!self_closing) {
+        ext_00872070(elem, cursor);
+    }
+    return elem;
+}
+} // namespace lift_00872490
