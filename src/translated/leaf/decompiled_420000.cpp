@@ -9258,3 +9258,60 @@ void fn_00429430(void* self) {
     insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F140u)), 0xDDu);
 }
 } // namespace lift_00429430
+
+// [0x0042E860]
+namespace lift_0042E860 {
+extern void* __thiscall ext_00427AE0(void* self);
+extern void __thiscall ext_00426FD0(void* self);
+extern void ext_00429430();
+extern void __thiscall ext_0042C840(void* self);
+extern bool __thiscall ext_00428130(void* self, const void* name);
+
+extern void (__thiscall *mem_00924FE8)(void* self);
+
+// @name KeyMappingManager::KeyMappingManager_0042E860
+// @class KeyMappingManager
+// @summary Constructs the key-mapping manager, initializes its sentinel tree node, default string, key names, bindings, and accelerator table.
+// @field KeyMappingManager +0x00 uint32_t vftable
+// @field KeyMappingManager +0x08 uint32_t field_0x08
+// @field KeyMappingManager +0x0C uint32_t field_0x0C
+// @field KeyMappingManager +0x10 uint32_t field_0x10
+// @field KeyMappingManager +0x18 uint32_t field_0x18
+// @field KeyMappingManager +0x1C uint32_t field_0x1C
+// @field KeyMappingManager +0x20 uint32_t field_0x20
+// @field KeyMappingManager +0x24 uint32_t subobj_vftable
+// @field KeyMappingManager +0x2C void* tree_head
+// @field KeyMappingManager +0x30 uint32_t tree_size
+// @field KeyMappingManager +0x34 uint8_t default_str
+void* __thiscall fn_0042E860(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<uint32_t*>(base + 0x00) = 0x0092F338;
+    *reinterpret_cast<uint32_t*>(base + 0x08) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x0C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x10) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x18) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x1C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x20) = 0;
+
+    *reinterpret_cast<uint32_t*>(base + 0x24) = 0x0092F330;
+    void* tree_subobj = base + 0x28;
+    void* head = ext_00427AE0(tree_subobj);
+    uint8_t* head_bytes = static_cast<uint8_t*>(head);
+    *reinterpret_cast<void**>(base + 0x2C) = head;
+    *reinterpret_cast<uint8_t*>(head_bytes + 0x59) = 1;
+    *reinterpret_cast<void**>(head_bytes + 0x04) = head;
+    *reinterpret_cast<void**>(head_bytes + 0x00) = head;
+    *reinterpret_cast<void**>(head_bytes + 0x08) = head;
+    *reinterpret_cast<uint32_t*>(base + 0x30) = 0;
+
+    mem_00924FE8(base + 0x34);
+
+    ext_00426FD0(self);
+    ext_00429430();
+    ext_0042C840(self);
+    ext_00428130(self, reinterpret_cast<const void*>(0x00ACDAB0));
+
+    return self;
+}
+} // namespace lift_0042E860
