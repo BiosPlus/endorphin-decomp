@@ -10402,3 +10402,111 @@ void* __thiscall fn_00728DF0(void* self, void* src) {
     return mesh;
 }
 } // namespace lift_00728DF0
+
+// [0x00729730]
+namespace lift_00729730 {
+// @name sub_00729730
+// @summary Clones an object into a new entry from self[0], optionally transposing its 2D 32-byte element grid and remapping indexed entries.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x1A8 int32_t field_0x1a8
+// @field Unknown +0x1AC int32_t field_0x1ac
+// @field Unknown +0x1B0 int32_t field_0x1b0
+// @field Unknown +0x1B4 int32_t field_0x1b4
+// @field Unknown +0x1B8 int32_t field_0x1b8
+// @field Unknown +0x1BC int32_t field_0x1bc
+// @field Unknown +0x1C0 int32_t field_0x1c0
+// @field Unknown +0x1C4 int32_t field_0x1c4
+// @field Unknown +0x1C8 int32_t field_0x1c8
+// @field Unknown +0x1CC int32_t field_0x1cc
+// @field Unknown +0x1D0 int32_t field_0x1d0
+// @field Unknown +0x1D4 int32_t field_0x1d4
+
+    int32_t __fastcall ext_006D3750(void* self);
+    void* __thiscall ext_00718100(void* self, void* other);
+    int32_t __fastcall ext_00718020(void* self);
+    int32_t __fastcall ext_00718010(void* self);
+    int32_t __fastcall ext_007180B0(void* self);
+    int32_t __fastcall ext_007180A0(void* self);
+    int32_t __fastcall ext_006DEEC0(void* self);
+    void __thiscall ext_007873F0(void* self, const void* src);
+    int32_t __fastcall ext_006CD320(void* self);
+    uint32_t __thiscall ext_0070CE90(void* self, int32_t index);
+    int32_t __fastcall ext_0070F2D0(void* self);
+    int32_t __fastcall ext_0070F330(void* self);
+
+    extern void* (__cdecl* mem_0092522C)(size_t num, size_t size);
+    extern void (__cdecl* mem_009251D8)(void* ptr);
+
+void* __thiscall fn_00729730(void* self, void* src, uint8_t transpose_grid, uint8_t remap_indices) {
+    if (!src) {
+        return nullptr;
+    }
+
+    void* target_list = lift_field<void*>(self, 0x0);
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006D3750(target_list))));
+    ext_00718100(obj, src);
+
+    if (!transpose_grid && !remap_indices) {
+        return obj;
+    }
+
+    int32_t dim_y = lift_field<int32_t>(obj, 0x1b4);
+    int32_t dim_x = lift_field<int32_t>(obj, 0x1b0);
+
+    if (transpose_grid) {
+        int32_t f1a8 = lift_field<int32_t>(obj, 0x1a8);
+        int32_t f1ac = lift_field<int32_t>(obj, 0x1ac);
+        int32_t f1b8 = lift_field<int32_t>(obj, 0x1b8);
+        int32_t f1bc = lift_field<int32_t>(obj, 0x1bc);
+        int32_t f1c0 = lift_field<int32_t>(obj, 0x1c0);
+        int32_t f1c4 = lift_field<int32_t>(obj, 0x1c4);
+        int32_t f1cc = ext_00718020(obj);
+        int32_t f1c8 = ext_00718010(obj);
+        int32_t f1d4 = ext_007180B0(obj);
+        int32_t f1d0 = ext_007180A0(obj);
+        uint8_t* buf = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006DEEC0(obj))));
+
+        lift_field<int32_t>(obj, 0x1b4) = dim_y;
+        lift_field<int32_t>(obj, 0x1ac) = f1a8;
+        lift_field<int32_t>(obj, 0x1b8) = f1bc;
+        lift_field<int32_t>(obj, 0x1bc) = f1b8;
+        lift_field<int32_t>(obj, 0x1c0) = f1c4;
+        lift_field<int32_t>(obj, 0x1c4) = f1c0;
+        lift_field<int32_t>(obj, 0x1c8) = f1cc;
+        lift_field<int32_t>(obj, 0x1a8) = f1ac;
+        lift_field<int32_t>(obj, 0x1b0) = dim_x;
+        lift_field<int32_t>(obj, 0x1cc) = f1c8;
+        lift_field<int32_t>(obj, 0x1d0) = f1d4;
+        lift_field<int32_t>(obj, 0x1d4) = f1d0;
+
+        size_t total_elems = static_cast<size_t>(dim_y * dim_x);
+        uint8_t* tmp = static_cast<uint8_t*>(mem_0092522C(total_elems, 0x20));
+        std::memcpy(tmp, buf, total_elems * 0x20);
+
+        for (int32_t j = 0; j < dim_x; ++j) {
+            for (int32_t i = 0; i < dim_y; ++i) {
+                ext_007873F0(buf + (j * dim_y + i) * 0x20, tmp + (i * dim_x + j) * 0x20);
+            }
+        }
+
+        mem_009251D8(tmp);
+    }
+
+    if (remap_indices) {
+        int32_t entry_count = ext_006CD320(obj);
+        for (int32_t k = 0; k < entry_count; ++k) {
+            void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0070CE90(obj, k)));
+            int32_t idx_count = ext_0070F2D0(entry);
+            int32_t* indices = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_0070F330(entry))));
+            for (int32_t m = 0; m < idx_count; ++m) {
+                int32_t val = indices[m];
+                int32_t q = val / dim_x;
+                int32_t r = val - q * dim_x;
+                indices[m] = r * dim_y + q;
+            }
+        }
+    }
+
+    return obj;
+}
+} // namespace lift_00729730
