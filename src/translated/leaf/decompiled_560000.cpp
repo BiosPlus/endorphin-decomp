@@ -8992,3 +8992,27 @@ void __thiscall fn_00565B20(void* self, void* target, void* src_obj) {
     ext_00565B60(self, target, src_obj);
 }
 } // namespace lift_00565B20
+
+// [0x00565F90] sub_00565F90 (84 bytes)
+namespace lift_00565F90 {
+// @name ProcessModelChildren
+// @summary Iterates over a CSLModel's children and calls ext_00565F00 on each child for which CheckAgainstTwoArgs returns false.
+
+
+extern void** __thiscall ext_007C5616(void* self);
+extern int __thiscall ext_007C561C(void* self);
+extern BOOL __thiscall ext_00563280(void* self, DWORD arg1, DWORD arg2);
+extern void __thiscall ext_00565F00(void* self, void* child);
+
+void __thiscall fn_00565F90(void* self, void* model) {
+    void** children = ext_007C5616(model);
+    int count = ext_007C561C(model);
+    for (int i = 0; i < count; ++i) {
+        void* child = children[i];
+        if (!ext_00563280(self, static_cast<DWORD>(reinterpret_cast<uintptr_t>(model)),
+                          static_cast<DWORD>(reinterpret_cast<uintptr_t>(child)))) {
+            ext_00565F00(self, child);
+        }
+    }
+}
+} // namespace lift_00565F90
