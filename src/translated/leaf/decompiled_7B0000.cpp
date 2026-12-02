@@ -11062,3 +11062,343 @@ void fn_007B93E0(void* slot, uint32_t mode) {
     }
 }
 } // namespace lift_007B93E0
+
+// [0x007B6210]
+namespace lift_007B6210 {
+extern char* ext_007B2480(const char* src);
+extern void* (*mem_00925208)(size_t);
+extern void* (*mem_0092522C)(size_t, size_t);
+
+namespace {
+
+void* alloc_copy(const void* src, size_t size) {
+    void* dst = mem_00925208(size);
+    std::memcpy(dst, src, size);
+    return dst;
+}
+
+char* dup_cstr(const char* s) {
+    size_t len = std::strlen(s) + 1;
+    char* copy = static_cast<char*>(mem_00925208(len));
+    std::memcpy(copy, s, len);
+    return copy;
+}
+
+void* alloc_copy_with_u16_array(const void* src_data, size_t elem_size, bool use_calloc) {
+    uint8_t* p = static_cast<uint8_t*>(alloc_copy(src_data, 8));
+    uint16_t count = *reinterpret_cast<const uint16_t*>(src_data);
+    void* arr = use_calloc ? mem_0092522C(count, elem_size) : mem_00925208(static_cast<size_t>(count) * elem_size);
+    const void* src_arr = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(src_data) + 4);
+    std::memcpy(arr, src_arr, static_cast<size_t>(count) * elem_size);
+    *reinterpret_cast<void**>(p + 4) = arr;
+    return p;
+}
+
+void* alloc_copy_mesh_arrays(const void* src_data, size_t second_elem_size) {
+    uint8_t* p = static_cast<uint8_t*>(alloc_copy(src_data, 0x18));
+    uint32_t count = *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(src_data) + 0xc);
+    size_t first_bytes = static_cast<size_t>(count) * 28;
+    void* first = mem_00925208(first_bytes);
+    const void* src_first = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(src_data) + 0x10);
+    std::memcpy(first, src_first, first_bytes);
+    *reinterpret_cast<void**>(p + 0x10) = first;
+
+    size_t second_bytes = static_cast<size_t>(count) * second_elem_size;
+    void* second = mem_00925208(second_bytes);
+    const void* src_second = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(src_data) + 0x14);
+    std::memcpy(second, src_second, second_bytes);
+    *reinterpret_cast<void**>(p + 0x14) = second;
+    return p;
+}
+
+}  // namespace
+
+// @name CloneChunkData
+// @summary Deep-copies chunk payload data from a source chunk node to a destination chunk node based on chunk tag ID.
+// @field Chunk +0x00 uint32_t tag
+// @field Chunk +0x04 uint32_t size
+// @field Chunk +0x0c void* data
+void fn_007B6210(void* src_ptr, void* dst_ptr) {
+    const void* src_data = lift_field<const void*>(src_ptr, 0x0c);
+    if (!src_data) {
+        return;
+    }
+    if (lift_field<void*>(dst_ptr, 0x0c) != nullptr) {
+        return;
+    }
+
+    uint32_t tag = lift_field<uint32_t>(src_ptr, 0x00);
+    void* out_data = nullptr;
+
+    switch (tag) {
+        case 0x0002:
+        case 0x1300:
+        case 0xa35a:
+        case 0xa35c:
+        case 0xb009:
+        case 0xb015:
+        case 0x0031:
+        case 0x0100:
+        case 0x1400:
+        case 0x1410:
+        case 0x1420:
+        case 0x1440:
+        case 0x1450:
+        case 0x1460:
+        case 0x3d3e:
+        case 0x4656:
+        case 0x4657:
+        case 0x4658:
+        case 0x4659:
+        case 0x465a:
+        case 0x465b:
+        case 0xa087:
+        case 0xa353:
+        case 0xa354:
+        case 0xa356:
+        case 0xa358:
+            out_data = alloc_copy(src_data, 4);
+            break;
+
+        case 0x0012:
+            out_data = alloc_copy(src_data, 0x0c);
+            break;
+
+        case 0x0013:
+        case 0xa360:
+        case 0xa364:
+        case 0x0014:
+        case 0xa362:
+        case 0xa366:
+            out_data = alloc_copy(src_data, 3);
+            break;
+
+        case 0x0015:
+        case 0x1500:
+        case 0x4600:
+        case 0x4641:
+        case 0xa310:
+        case 0xb013:
+            out_data = alloc_copy(src_data, 0x0c);
+            break;
+
+        case 0x0032:
+        case 0x1430:
+        case 0xa100:
+        case 0xa252:
+        case 0xa351:
+        case 0xb030:
+            out_data = alloc_copy(src_data, 2);
+            break;
+
+        case 0x1100:
+        case 0x3080:
+        case 0x4181:
+        case 0x4653:
+        case 0x80f0:
+        case 0xa000:
+        case 0xa300: {
+            char** p = static_cast<char**>(mem_00925208(4));
+            p[0] = dup_cstr(*static_cast<const char* const*>(src_data));
+            out_data = p;
+            break;
+        }
+
+        case 0x2200:
+        case 0x2300:
+        case 0x2302:
+        case 0x3010:
+        case 0x3020:
+        case 0x3030:
+        case 0x3040:
+        case 0x3050:
+        case 0x3060:
+            out_data = alloc_copy(src_data, 0x10);
+            break;
+
+        case 0x3070:
+            out_data = alloc_copy(src_data, 0x1c);
+            break;
+
+        case 0x4000:
+        case 0x4654: {
+            char** p = static_cast<char**>(mem_00925208(4));
+            p[0] = ext_007B2480(*static_cast<const char* const*>(src_data));
+            out_data = p;
+            break;
+        }
+
+        case 0x4110:
+            out_data = alloc_copy_with_u16_array(src_data, 0x0c, true);
+            break;
+
+        case 0x4111:
+            out_data = alloc_copy_with_u16_array(src_data, 0x02, true);
+            break;
+
+        case 0x4120:
+            out_data = alloc_copy_with_u16_array(src_data, 0x08, true);
+            break;
+
+        case 0x4130: {
+            uint8_t* p = static_cast<uint8_t*>(alloc_copy(src_data, 0x0c));
+            uint16_t count = *reinterpret_cast<const uint16_t*>(static_cast<const uint8_t*>(src_data) + 4);
+            size_t arr_bytes = static_cast<size_t>(count) * 2;
+            void* arr = mem_00925208(arr_bytes);
+            const void* src_arr = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(src_data) + 8);
+            std::memcpy(arr, src_arr, arr_bytes);
+            *reinterpret_cast<void**>(p + 8) = arr;
+            *reinterpret_cast<char**>(p) = dup_cstr(*static_cast<const char* const*>(src_data));
+            out_data = p;
+            break;
+        }
+
+        case 0x4140:
+            out_data = alloc_copy_with_u16_array(src_data, 0x08, false);
+            break;
+
+        case 0x4150:
+            out_data = alloc_copy_with_u16_array(src_data, 0x04, false);
+            break;
+
+        case 0x4160:
+            out_data = alloc_copy(src_data, 0x30);
+            break;
+
+        case 0x4165:
+            out_data = alloc_copy(src_data, 1);
+            break;
+
+        case 0x4170:
+            out_data = alloc_copy(src_data, 0x58);
+            break;
+
+        case 0x4182:
+        case 0xa320:
+        case 0xa321:
+        case 0xa322:
+        case 0xa324:
+        case 0xa325:
+        case 0xa326:
+        case 0xa328:
+        case 0xa32a:
+        case 0xa32c:
+        case 0xa32e:
+        case 0xa330:
+        case 0xa332:
+        case 0xa334:
+        case 0xa336:
+        case 0xa338: {
+            uint8_t* p = static_cast<uint8_t*>(alloc_copy(src_data, 8));
+            uint32_t len = *reinterpret_cast<const uint32_t*>(src_data);
+            void* buf = mem_00925208(len);
+            const void* src_buf = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(src_data) + 4);
+            std::memcpy(buf, src_buf, len);
+            *reinterpret_cast<void**>(p + 4) = buf;
+            out_data = p;
+            break;
+        }
+
+        case 0x4190: {
+            char** p = static_cast<char**>(alloc_copy(src_data, 0x18));
+            const char* const* src_strs = static_cast<const char* const*>(src_data);
+            for (int i = 0; i < 6; ++i) {
+                p[i] = dup_cstr(src_strs[i]);
+            }
+            out_data = p;
+            break;
+        }
+
+        case 0x4610:
+            out_data = alloc_copy(src_data, 0x14);
+            break;
+
+        case 0x4700:
+            out_data = alloc_copy(src_data, 0x20);
+            break;
+
+        case 0x4720:
+        case 0x7020:
+        case 0xb008:
+            out_data = alloc_copy(src_data, 8);
+            break;
+
+        case 0x7001:
+            out_data = alloc_copy(src_data, 0x0e);
+            break;
+
+        case 0x7011:
+        case 0x7012: {
+            uint8_t* p = static_cast<uint8_t*>(alloc_copy(src_data, 0x2c));
+            const char* s = *reinterpret_cast<const char* const*>(static_cast<const uint8_t*>(src_data) + 0x28);
+            *reinterpret_cast<char**>(p + 0x28) = dup_cstr(s);
+            out_data = p;
+            break;
+        }
+
+        case 0xb00a: {
+            uint8_t* p = static_cast<uint8_t*>(alloc_copy(src_data, 0x0c));
+            const char* s = *reinterpret_cast<const char* const*>(static_cast<const uint8_t*>(src_data) + 4);
+            *reinterpret_cast<char**>(p + 4) = dup_cstr(s);
+            out_data = p;
+            break;
+        }
+
+        case 0xb010: {
+            uint8_t* p = static_cast<uint8_t*>(alloc_copy(src_data, 0x0c));
+            const char* s = *reinterpret_cast<const char* const*>(src_data);
+            *reinterpret_cast<char**>(p) = dup_cstr(s);
+            out_data = p;
+            break;
+        }
+
+        case 0xb014:
+            out_data = alloc_copy(src_data, 0x18);
+            break;
+
+        case 0xb020:
+        case 0xb022:
+        case 0xb025:
+            out_data = alloc_copy_mesh_arrays(src_data, 12);
+            break;
+
+        case 0xb021:
+            out_data = alloc_copy_mesh_arrays(src_data, 16);
+            break;
+
+        case 0xb023:
+        case 0xb024:
+        case 0xb027:
+        case 0xb028:
+            out_data = alloc_copy_mesh_arrays(src_data, 4);
+            break;
+
+        case 0xb026:
+            out_data = alloc_copy_mesh_arrays(src_data, 13);
+            break;
+
+        case 0xb029: {
+            uint8_t* p = static_cast<uint8_t*>(alloc_copy(src_data, 0x14));
+            uint32_t count = *reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(src_data) + 0x0c);
+            size_t arr_bytes = static_cast<size_t>(count) * 28;
+            void* arr = mem_00925208(arr_bytes);
+            const void* src_arr = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(src_data) + 0x10);
+            std::memcpy(arr, src_arr, arr_bytes);
+            *reinterpret_cast<void**>(p + 0x10) = arr;
+            out_data = p;
+            break;
+        }
+
+        default: {
+            uint32_t size = lift_field<uint32_t>(src_ptr, 0x04);
+            if (size <= 6) {
+                return;
+            }
+            out_data = alloc_copy(src_data, size - 6);
+            break;
+        }
+    }
+
+    lift_field<void*>(dst_ptr, 0x0c) = out_data;
+}
+} // namespace lift_007B6210

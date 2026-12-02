@@ -10,11 +10,11 @@ namespace lifted_layout {
 struct Chunk_Fields {
     // +0x0   uint32_t                 id  (evidence: 0x007B7130) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  tag  (evidence: 0x007A9E90) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 tag  (evidence: 0x007B82E0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 tag  (evidence: 0x007B6210, 0x007B82E0) // CONFLICT: multiple definitions at +0x0
     // +0x4   int32_t                  size  (evidence: 0x007B82E0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   uint32_t                 size  (evidence: 0x007A9CE0, 0x007A9E90) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 size  (evidence: 0x007A9CE0, 0x007A9E90, 0x007B6210) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 offset  (evidence: 0x007A9CE0, 0x007A9E90)
-    // +0xC   void*                    data  (evidence: 0x007B7130)
+    // +0xC   void*                    data  (evidence: 0x007B6210, 0x007B7130)
     // +0x18  uint8_t                  field_0x18  (evidence: 0x007A9CE0, 0x007A9E90)
 };
 } // namespace lifted_layout
