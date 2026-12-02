@@ -8378,3 +8378,269 @@ extern uint8_t __thiscall fn_00778200(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_00778200
+
+// [0x00772B90]
+namespace lift_00772B90 {
+// @name Unknown::exportNodeGeometry_00772B90
+// @class Unknown
+// @summary Exports a scene node's mesh geometry (vertices and faces) to an open FILE* via fprintf, optionally recursing into child nodes.
+// @field Unknown +0xAC void* outputFile
+// @field Unknown +0xFD uint8_t applySkinning
+// @field Unknown +0xFE uint8_t forceExport
+
+
+struct Quad4d {
+    double v[4];
+};
+
+extern uint32_t __fastcall ext_006C2ED0(void* self);
+extern int32_t __fastcall ext_006C3030(void* self);
+extern int32_t __fastcall ext_006D7A90(void* self);
+extern int32_t __fastcall ext_006D81F0(void* self);
+extern int32_t __thiscall ext_006FD980(void* self, int32_t arg1);
+extern int32_t __fastcall ext_006D86C0(void* self);
+extern int32_t __fastcall ext_006D8680(void* self);
+extern void* __thiscall ext_006C3640(void* self, void* out, uint32_t index, uint8_t force);
+extern void* __thiscall ext_006C3710(void* self, void* out, uint32_t index, uint8_t force);
+extern void* __thiscall ext_006C3C60(void* self, void* out, uint32_t index, uint8_t force);
+extern void* __thiscall ext_00715EB0(void* self, const void* translation, const void* eulerDegrees, const void* scale);
+extern int32_t __fastcall ext_006BADB0(void* self);
+extern void* __thiscall ext_006FDD40(void* self, int32_t index, int32_t arg2);
+extern void* __thiscall ext_0070C130(void* self, void* out);
+extern int32_t __thiscall ext_00773660(void* self, Quad4d q);
+extern void __fastcall ext_006D80A0(void* self);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern int32_t __fastcall ext_0070CF00(void* self);
+extern void __stdcall ext_00766040(void* self, void* node, void* mesh, int32_t arg3);
+extern int32_t __fastcall ext_006CD320(void* self);
+extern void __thiscall ext_00773E10(void* self, void* mat, void* mesh, int32_t arg3);
+extern void* __thiscall ext_006D2390(void* self, int32_t arg1);
+extern void* __thiscall ext_007177C0(void* self, void* dst, const void* in);
+extern double __thiscall ext_0077FAE0(void* self, int32_t index);
+extern int32_t __thiscall ext_006D8210(void* self, int32_t index);
+extern int32_t __thiscall ext_006D8240(void* self, int32_t index, int32_t sub);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, int32_t index, int32_t flag);
+
+extern uintptr_t mem_0092525C;
+
+typedef int (__cdecl* fprintf_fn)(void*, const char*, ...);
+
+extern void __thiscall fn_00772B90(void* self, void* node, uint8_t recursive) {
+    if (static_cast<uint8_t>(ext_006C2ED0(node)) == 1 || lift_field<uint8_t>(self, 0xFE) == 1) {
+        void* mesh = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C3030(node)));
+        int32_t v20 = 0;
+
+        using vfunc0_t = int32_t (__thiscall*)(void*);
+        vfunc0_t vfunc0 = (*reinterpret_cast<vfunc0_t**>(mesh))[0];
+        if (vfunc0(mesh) == 4) {
+            int32_t vertCount = ext_006D7A90(mesh);
+            int32_t faceCount = ext_006D81F0(mesh);
+            int32_t idxArrPtr = ext_006FD980(mesh, 0);
+            int32_t matMode = ext_006D86C0(mesh);
+            int32_t v1c = ext_006D8680(mesh);
+            (void)v1c;
+            int32_t v30 = 0;
+
+            uint8_t vecA[0x20];
+            uint8_t vecB[0x20];
+            uint8_t vecC[0x20];
+            uint8_t mat[0x80];
+
+            ext_006C3640(node, vecA, 0, 0);
+            ext_006C3710(node, vecB, 0, 0);
+            ext_006C3C60(node, vecC, 0, 0);
+            ext_00715EB0(mat, vecA, vecB, vecC);
+
+            fprintf_fn fp_print = reinterpret_cast<fprintf_fn>(mem_0092525C);
+            auto get_fp = [&]() -> void* {
+                return lift_field<void*>(self, 0xAC);
+            };
+
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEA8));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF30));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF28));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEE4), ext_006BADB0(node));
+
+            if (v20 > 0) {
+                void* obj = ext_006FDD40(mesh, v20 - 1, 0);
+                Quad4d quad54;
+                ext_0070C130(obj, &quad54);
+                int32_t res = ext_00773660(self, quad54);
+                v20 = res;
+                ext_006D80A0(&quad54);
+                fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEDC));
+                fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), res);
+            }
+
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF20));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE0C));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE54));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE4C));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE44));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE4C));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE3C));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE4C));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE14));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEDCC));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF18));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), v20);
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEDB0));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), v30);
+
+            int32_t v10 = ext_006DEEC0(mesh);
+            if (lift_field<uint8_t>(self, 0xFD) != 0) {
+                if (ext_0070CF00(mesh) != 0) {
+                    ext_00766040(self, node, mesh, v10);
+                }
+                if (ext_006CD320(mesh) != 0) {
+                    ext_00773E10(self, mat, mesh, v10);
+                }
+            }
+
+            if (vertCount > 0) {
+                int32_t curVert = v10;
+                int32_t curIdxPtr = idxArrPtr;
+                for (int32_t i = 0; i < vertCount; ++i) {
+                    uint8_t vec54[0x20];
+                    uint8_t vec34[0x20];
+                    ext_006D2390(vec54, curVert);
+                    ext_007177C0(mat, vec34, vec54);
+
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEA8));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF10));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF28));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEE4), ext_006BADB0(node));
+
+                    if (matMode == 1) {
+                        void* obj = ext_006FDD40(mesh, *reinterpret_cast<int32_t*>(static_cast<uintptr_t>(curIdxPtr)), 0);
+                        if (obj) {
+                            Quad4d quad74;
+                            ext_0070C130(obj, &quad74);
+                            int32_t res = ext_00773660(self, quad74);
+                            ext_006D80A0(&quad74);
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEDC));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), res);
+                        }
+                    }
+
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE54));
+                    double d0 = ext_0077FAE0(vec34, 0);
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF08), d0);
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE44));
+                    double d2 = ext_0077FAE0(vec34, 2);
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF08), -d2);
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE3C));
+                    double d1 = ext_0077FAE0(vec34, 1);
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF08), d1);
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE14));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF00));
+
+                    ext_006D80A0(vec34);
+                    ext_006D80A0(vec54);
+
+                    curVert += 0x20;
+                    curIdxPtr += 4;
+                }
+            }
+
+            if (faceCount > 0) {
+                int32_t curIdxPtr = idxArrPtr;
+                for (int32_t fi = 0; fi < faceCount; ++fi) {
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEA8));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF10));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF28));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEE4), ext_006BADB0(node));
+
+                    if (matMode == 3) {
+                        void* obj = ext_006FDD40(mesh, *reinterpret_cast<int32_t*>(static_cast<uintptr_t>(curIdxPtr)), 0);
+                        if (obj) {
+                            Quad4d quad74;
+                            ext_0070C130(obj, &quad74);
+                            int32_t res = ext_00773660(self, quad74);
+                            ext_006D80A0(&quad74);
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEDC));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), res);
+                        }
+                    } else if (v20 > 0) {
+                        fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEDC));
+                        fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), v20);
+                    }
+
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE54));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE4C));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE44));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE4C));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE3C));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE4C));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE14));
+                    fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEF8));
+
+                    int32_t nVerts = ext_006D8210(mesh, fi);
+                    if (nVerts <= 4) {
+                        int32_t k = nVerts - 1;
+                        int32_t idx = 0x47;
+                        while (k >= 0) {
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEF0), idx);
+                            int32_t v = ext_006D8240(mesh, fi, k);
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), v + 1);
+                            --k;
+                            ++idx;
+                        }
+                    } else {
+                        fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF18));
+                        fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), ext_006D8240(mesh, fi, 2) + 1);
+                        fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEDB0));
+                        fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), ext_006D8240(mesh, fi, 1) + 1);
+                        fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEDA0));
+                        fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), ext_006D8240(mesh, fi, 0) + 1);
+
+                        for (int32_t k = 1; k <= nVerts - 3; ++k) {
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEA8));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF10));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF28));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEE4), ext_006BADB0(node));
+                            if (v20 > 0) {
+                                fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEDC));
+                                fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEF0), k);
+                            }
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE54));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE4C));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE44));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE4C));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE3C));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE4C));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEE14));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEF8));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEF18));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), ext_006D8240(mesh, fi, k + 2) + 1);
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEDB0));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), ext_006D8240(mesh, fi, k + 1) + 1);
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEDA0));
+                            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAED78), ext_006D8240(mesh, fi, 0) + 1);
+                        }
+                    }
+
+                    curIdxPtr += 4;
+                }
+            }
+
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEA8));
+            fp_print(get_fp(), reinterpret_cast<const char*>(0x00AAEEE8));
+
+            ext_006D80A0(mat);
+            ext_006D80A0(vecC);
+            ext_006D80A0(vecB);
+            ext_006D80A0(vecA);
+        }
+    }
+
+    if (recursive != 0) {
+        int32_t count = ext_006C2860(node, 0);
+        for (int32_t i = 0; i < count; ++i) {
+            void* child = ext_006C28D0(node, i, 1);
+            fn_00772B90(self, child, 1);
+        }
+    }
+}
+} // namespace lift_00772B90
