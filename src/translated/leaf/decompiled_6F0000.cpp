@@ -1965,33 +1965,6 @@ extern bool __fastcall sub_006FAA40(void* self, void* /*edx*/, int arg0, int arg
 }
 } // namespace lift_006FAA40
 
-// [0x006F8700]
-namespace lift_006F8700 {
-extern uint32_t mem_00925284; // pointer to MSVCR80 _HUGE (double)
-extern uint32_t mem_00B5E260;
-extern uint32_t mem_00B5E264;
-
-// @name initGlobalHugePositive
-// @summary Static initializer: copies the CRT _HUGE double into the global at 0x00B5E260
-void sub_006F8700() {
-    const uint32_t* huge = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
-    uint32_t lo = huge[0];
-    uint32_t hi = huge[1];
-    mem_00B5E260 = lo;
-    mem_00B5E264 = hi;
-}
-
-extern double mem_00B5E258;
-
-// [0x006F8730]
-// @name initGlobalHugeNegative
-// @summary Static initializer: stores -_HUGE into the global double at 0x00B5E258
-void sub_006F8730() {
-    const double* huge = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
-    mem_00B5E258 = -*huge;
-}
-} // namespace lift_006F8700
-
 // [0x006FB550]
 namespace lift_006FB550 {
 // @name EntryArray::findLastByKey
@@ -9276,3 +9249,37 @@ extern uint8_t __thiscall fn_006F6E50(
     return ext_00707A90(self, a1, a2, a3, a4, a5, a6, a7);
 }
 } // namespace lift_006F6E50
+
+// [0x006F8700]
+namespace lift_006F8700 {
+// @name initHugeConstants_006F8700
+// @summary Copies the two dwords of _HUGE into mem_00B5E260/64 and stores -(_HUGE double) into mem_00B5E258.
+// @field none
+
+
+extern uint32_t mem_00925284;   // .rdata pointer to MSVCR80!_HUGE
+extern uint32_t mem_00B5E260;
+extern uint32_t mem_00B5E264;
+extern double   mem_00B5E258;
+
+static inline const uint8_t* huge_ptr() {
+    return reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(mem_00925284));
+}
+
+// 0x006F8700 -> 0x006F8710: copy the two dwords of _HUGE into mem_00B5E260 / mem_00B5E264
+void fn_006F8700() {
+    const uint8_t* p = huge_ptr();
+    uint32_t lo, hi;
+    std::memcpy(&lo, p, 4);
+    std::memcpy(&hi, p + 4, 4);
+    mem_00B5E260 = lo;
+    mem_00B5E264 = hi;
+}
+
+// 0x006F8730 -> 0x006F8740: mem_00B5E258 = -(*(double*)_HUGE)
+void fn_006F8730() {
+    double v;
+    std::memcpy(&v, huge_ptr(), sizeof v);
+    mem_00B5E258 = -v;
+}
+} // namespace lift_006F8700
