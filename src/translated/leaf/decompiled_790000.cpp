@@ -7755,3 +7755,108 @@ void* fn_0079AE50(const char* filename, const char* mode) {
     return ext_0079AC80(static_cast<int32_t>(handle), filename, mode);
 }
 } // namespace lift_0079AE50
+
+// [0x00796780]
+namespace lift_00796780 {
+// @name precomputeBSplineBasisAndDeriv
+// @summary Precomputes B-spline basis function values and first derivatives across non-empty knot spans.
+// @field +0x08 uint32_t mode
+// @field +0x10 uint32_t degree
+// @field +0x18 uint32_t stepsPerSpan
+// @field +0x48 uint32_t controlPointCount
+// @field +0x228 uint32_t tableElementCount
+// @field +0x234 double* basisTable
+// @field +0x23c double* derivTable
+// @field +0x264 const double* knots
+// @field +0x26c uint32_t spanCount
+// @field +0x278 uint32_t* spanOffsets
+
+
+extern void ext_006A5C5C(void* ptr);
+extern void* ext_006A5C62(uint32_t size);
+extern uint32_t __stdcall ext_00796740(const double* base, uint32_t limit, uint32_t start);
+extern double ext_00796B60(double t, int32_t i, uint32_t k, const double* knots);
+extern double ext_00796C60(double t, int32_t i, uint32_t k, const double* knots);
+
+extern const double mem_00997100;
+
+void __fastcall sub_00796780(void* self) {
+    void* old_basis = lift_field<void*>(self, 0x234);
+    if (old_basis) {
+        ext_006A5C5C(old_basis);
+    }
+    void* old_deriv = lift_field<void*>(self, 0x23c);
+    if (old_deriv) {
+        ext_006A5C5C(old_deriv);
+    }
+    void* old_spans = lift_field<void*>(self, 0x278);
+    if (old_spans) {
+        ext_006A5C5C(old_spans);
+    }
+
+    uint32_t mode = lift_field<uint32_t>(self, 0x08);
+    uint32_t n = lift_field<uint32_t>(self, 0x48);
+    uint32_t k = lift_field<uint32_t>(self, 0x10);
+    const double* knots = lift_field<const double*>(self, 0x264);
+    uint32_t steps_per_span = lift_field<uint32_t>(self, 0x18);
+
+    uint32_t span_count = 0;
+    uint32_t elem_count = 0;
+    if (mode != 1) {
+        span_count = ext_00796740(knots, n + k, k);
+        lift_field<uint32_t>(self, 0x26c) = span_count;
+        elem_count = span_count * steps_per_span * 4 + 4;
+    } else {
+        span_count = ext_00796740(knots, n + 2 * k - 1, k);
+        lift_field<uint32_t>(self, 0x26c) = span_count;
+        elem_count = (span_count * steps_per_span) << 2;
+    }
+    lift_field<uint32_t>(self, 0x228) = elem_count;
+
+    double* basis = static_cast<double*>(ext_006A5C62(elem_count << 3));
+    lift_field<double*>(self, 0x234) = basis;
+    double* deriv = static_cast<double*>(ext_006A5C62(elem_count << 3));
+    lift_field<double*>(self, 0x23c) = deriv;
+    uint32_t* span_offsets = static_cast<uint32_t*>(ext_006A5C62(span_count << 2));
+    lift_field<uint32_t*>(self, 0x278) = span_offsets;
+
+    uint32_t rem_spans = span_count;
+    uint32_t i = 0;
+    while (rem_spans != 0) {
+        uint32_t span_idx = span_count - rem_spans;
+        span_offsets[span_idx] = (rem_spans == span_count) ? 0u : 3u;
+
+        while (knots[i + k] - knots[i + k - 1] < mem_00997100) {
+            span_offsets[span_idx] += 3;
+            i++;
+        }
+
+        double t = knots[i + k - 1];
+        double dt = (knots[i + k] - t) / (static_cast<double>(static_cast<int32_t>(steps_per_span)) + mem_00997100);
+        uint32_t steps = steps_per_span;
+        if (rem_spans == 1 && mode != rem_spans) {
+            steps++;
+        }
+
+        for (uint32_t s = 0; s < steps; s++) {
+            int32_t idx = static_cast<int32_t>(i);
+            basis[0] = ext_00796B60(t, idx, k, knots);
+            basis[1] = ext_00796B60(t, idx + 1, k, knots);
+            basis[2] = ext_00796B60(t, idx + 2, k, knots);
+            basis[3] = ext_00796B60(t, idx + 3, k, knots);
+
+            deriv[0] = ext_00796C60(t, idx, k, knots);
+            deriv[1] = ext_00796C60(t, idx + 1, k, knots);
+            deriv[2] = ext_00796C60(t, idx + 2, k, knots);
+            deriv[3] = ext_00796C60(t, idx + 3, k, knots);
+
+            basis += 4;
+            deriv += 4;
+            t += dt;
+        }
+
+        i++;
+        rem_spans--;
+    }
+}
+} // namespace lift_00796780
