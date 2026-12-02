@@ -6541,3 +6541,41 @@ extern void __thiscall fn_0051E360(void* self) {
     }
 }
 } // namespace lift_0051E360
+
+// [0x0051E2C0] sub_0051E2C0 (150 bytes)
+namespace lift_0051E2C0 {
+extern void ext_00680C10(void* self, void* arg1, void* arg2, int arg3, int arg4, int arg5, int arg6);
+extern void (*mem_00925134)();
+
+// @name Unknown::bindSubobjectsAndRecurse
+// @class Unknown
+// @summary Binds three embedded subobjects (+0x0c, +0x68, +0xc4) to target offsets (+0x70, +0x8c, +0xa8) of field_0x154, then recursively processes child elements in [+0x144, +0x148) with stride 0x168.
+// @field Unknown +0x0c uint8_t[0x5c] field_0x0c
+// @field Unknown +0x68 uint8_t[0x5c] field_0x68
+// @field Unknown +0xc4 uint8_t[0x5c] field_0xc4
+// @field Unknown +0x144 uint8_t* field_0x144
+// @field Unknown +0x148 uint8_t* field_0x148
+// @field Unknown +0x154 uint8_t* field_0x154
+void fn_0051E2C0(void* self) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+    uint8_t* edi = lift_field<uint8_t*>(esi, 0x154);
+
+    ext_00680C10(esi + 0x0c, edi + 0x70, esi, 1, 1, 0, 1);
+    ext_00680C10(esi + 0x68, edi + 0x8c, esi, 1, 1, 0, 1);
+    ext_00680C10(esi + 0xc4, edi + 0xa8, esi, 1, 1, 0, 1);
+
+    uint8_t* end = lift_field<uint8_t*>(esi, 0x148);
+    if (lift_field<uint8_t*>(esi, 0x144) > end) {
+        mem_00925134();
+    }
+
+    uint8_t* begin = lift_field<uint8_t*>(esi, 0x144);
+    if (begin > lift_field<uint8_t*>(esi, 0x148)) {
+        mem_00925134();
+    }
+
+    for (uint8_t* cur = begin; cur != end; cur += 0x168) {
+        fn_0051E2C0(cur);
+    }
+}
+} // namespace lift_0051E2C0
