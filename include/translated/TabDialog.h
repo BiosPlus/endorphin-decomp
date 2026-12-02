@@ -8,6 +8,7 @@
 // Recovered field layout for TabDialog:
 namespace lifted_layout {
 struct TabDialog_Fields {
+    // +0x20  void*                    m_hWnd  (evidence: 0x00453620)
     // +0xAC  uint8_t                  m_ctrl1  (evidence: 0x0044F780)
     // +0x100 uint8_t                  m_tab0Ctrl0  (evidence: 0x0044F780)
     // +0x190 HWND                     hwndTab  (evidence: 0x004067E0)
