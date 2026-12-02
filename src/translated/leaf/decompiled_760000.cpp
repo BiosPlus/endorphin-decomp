@@ -5557,3 +5557,101 @@ extern void* __thiscall fn_0076C1F0(void* self, void* arg0) {
     return mesh;
 }
 } // namespace lift_0076C1F0
+
+// [0x00766920]
+namespace lift_00766920 {
+// @name Export3DS::exportScene
+// @class Export3DS
+// @summary Prepares and exports a 3DS scene, configuring ambient color, scale, chunk records, and frame timing.
+// @field Export3DS +0xb2 uint8_t hasAmbientColor
+// @field Export3DS +0xb5 uint8_t hasCustomScale
+// @field Export3DS +0xbc void* sceneHandle
+// @field Export3DS +0xc0 void* sceneSettings
+// @field Export3DS +0xc8 double customScale
+// @field Export3DS +0x138 void* exportTarget
+// @field Export3DS +0x2f8 TimeValue startTime
+
+
+extern uint8_t __thiscall ext_00766B00(void* self, void* arg0);
+extern void* __fastcall ext_006BC370(void* self);
+extern void __thiscall ext_00766E90(void* self, void* arg0);
+extern void* __thiscall ext_0077FB40(void* self);
+extern int32_t __fastcall ext_006BC7D0(void* self);
+extern void* __thiscall ext_006E85D0(void* self, void* dst);
+extern void* __thiscall ext_0077FD70(void* self, const double* src);
+extern void __cdecl ext_006D80A0(void);
+extern void __cdecl ext_007A8FA0(void* sceneHandle, void* sceneSettings);
+extern void __cdecl ext_007AC610(uint32_t* cell);
+extern int64_t __thiscall ext_006DABA0(void* self, uint8_t flag, int32_t mode);
+extern void __cdecl ext_007AC8D0(void* sceneHandle, uint8_t* rec);
+extern void __cdecl ext_007AC670(void** slot);
+extern uint8_t __thiscall ext_00771AF0(void* self);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern uint8_t __thiscall fn_00766920(void* self, void* arg0, void* arg1) {
+    lift_field<void*>(self, 0x138) = arg1;
+
+    uint8_t ok = ext_00766B00(self, arg0);
+    if (ok != 1) {
+        return ok;
+    }
+
+    void* sub = ext_006BC370(lift_field<void*>(self, 0x138));
+    ext_00766E90(self, sub);
+
+    if (lift_field<uint8_t>(self, 0xb2) != 0) {
+        double color[4];
+        ext_0077FB40(color);
+
+        uint32_t tmp_buf[8];
+        int32_t obj = ext_006BC7D0(arg1);
+        void* blk = ext_006E85D0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), tmp_buf);
+        ext_0077FD70(color, static_cast<const double*>(blk));
+        ext_006D80A0();
+
+        void* settings = lift_field<void*>(self, 0xc0);
+        lift_field<float>(settings, 0x18) = static_cast<float>(color[0]);
+        lift_field<float>(settings, 0x1c) = static_cast<float>(color[1]);
+        lift_field<float>(settings, 0x20) = static_cast<float>(color[2]);
+        ext_006D80A0();
+    } else {
+        void* settings = lift_field<void*>(self, 0xc0);
+        lift_field<uint32_t>(settings, 0x18) = 0;
+        lift_field<uint32_t>(settings, 0x1c) = 0;
+        lift_field<uint32_t>(settings, 0x20) = 0;
+    }
+
+    void* settings = lift_field<void*>(self, 0xc0);
+    if (lift_field<uint8_t>(self, 0xb5) != 0) {
+        lift_field<float>(settings, 0x00) = static_cast<float>(lift_field<double>(self, 0xc8));
+    } else {
+        lift_field<uint32_t>(settings, 0x00) = 0x3f800000u;
+    }
+
+    lift_field<uint16_t>(settings, 0x10) = 0x1f4;
+    lift_field<uint32_t>(settings, 0x0c) = 0x40400000u;
+    lift_field<uint32_t>(settings, 0x14) = 0x40400000u;
+    lift_field<uint32_t>(settings, 0x04) = 0;
+
+    ext_007A8FA0(lift_field<void*>(self, 0xbc), lift_field<void*>(self, 0xc0));
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return 0;
+    }
+
+    uint32_t slot_ptr = 0;
+    ext_007AC610(&slot_ptr);
+
+    int64_t frame = ext_006DABA0(static_cast<uint8_t*>(self) + 0x2f8, 1, 0);
+    *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(slot_ptr)) = static_cast<uint32_t>(frame);
+
+    ext_007AC8D0(lift_field<void*>(self, 0xbc), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(slot_ptr)));
+
+    void* p_slot = reinterpret_cast<void*>(static_cast<uintptr_t>(slot_ptr));
+    ext_007AC670(&p_slot);
+
+    return ext_00771AF0(self);
+}
+} // namespace lift_00766920

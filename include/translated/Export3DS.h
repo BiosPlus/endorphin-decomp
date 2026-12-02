@@ -16,18 +16,25 @@ struct Export3DS_Fields {
     // +0xAF  uint8_t                  field_0xAF  (evidence: 0x00766B00)
     // +0xB0  uint8_t                  field_0xB0  (evidence: 0x00766B00)
     // +0xB1  uint8_t                  field_0xB1  (evidence: 0x00766B00)
-    // +0xB2  uint8_t                  field_0xB2  (evidence: 0x00766B00)
+    // +0xB2  uint8_t                  field_0xB2  (evidence: 0x00766B00) // CONFLICT: multiple definitions at +0xB2
+    // +0xB2  uint8_t                  hasAmbientColor  (evidence: 0x00766920) // CONFLICT: multiple definitions at +0xB2
     // +0xB3  uint8_t                  field_0xB3  (evidence: 0x00766B00)
     // +0xB4  uint8_t                  field_0xB4  (evidence: 0x00766B00)
-    // +0xB5  uint8_t                  field_0xB5  (evidence: 0x00766B00)
-    // +0xBC  void*                    field_0xBC  (evidence: 0x00766B00)
-    // +0xC0  void*                    field_0xC0  (evidence: 0x00766B00)
-    // +0xC8  uint32_t                 field_0xC8  (evidence: 0x00766B00)
+    // +0xB5  uint8_t                  field_0xB5  (evidence: 0x00766B00) // CONFLICT: multiple definitions at +0xB5
+    // +0xB5  uint8_t                  hasCustomScale  (evidence: 0x00766920) // CONFLICT: multiple definitions at +0xB5
+    // +0xBC  void*                    field_0xBC  (evidence: 0x00766B00) // CONFLICT: multiple definitions at +0xBC
+    // +0xBC  void*                    sceneHandle  (evidence: 0x00766920) // CONFLICT: multiple definitions at +0xBC
+    // +0xC0  void*                    field_0xC0  (evidence: 0x00766B00) // CONFLICT: multiple definitions at +0xC0
+    // +0xC0  void*                    sceneSettings  (evidence: 0x00766920) // CONFLICT: multiple definitions at +0xC0
+    // +0xC8  double                   customScale  (evidence: 0x00766920) // CONFLICT: multiple definitions at +0xC8
+    // +0xC8  uint32_t                 field_0xC8  (evidence: 0x00766B00) // CONFLICT: multiple definitions at +0xC8
     // +0xCC  uint32_t                 field_0xCC  (evidence: 0x00766B00)
-    // +0x138 void*                    field_0x138  (evidence: 0x00766B00)
+    // +0x138 void*                    exportTarget  (evidence: 0x00766920) // CONFLICT: multiple definitions at +0x138
+    // +0x138 void*                    field_0x138  (evidence: 0x00766B00) // CONFLICT: multiple definitions at +0x138
     // +0x13C void*                    field_0x13C  (evidence: 0x00766B00)
     // +0x2F0 uint64_t                 field_0x2F0  (evidence: 0x00766B00)
-    // +0x2F8 uint64_t                 field_0x2F8  (evidence: 0x00766B00)
+    // +0x2F8 uint64_t                 field_0x2F8  (evidence: 0x00766B00) // CONFLICT: multiple definitions at +0x2F8
+    // +0x2F8 TimeValue                startTime  (evidence: 0x00766920) // CONFLICT: multiple definitions at +0x2F8
     // +0x300 uint8_t                  field_0x300  (evidence: 0x00766B00)
 };
 } // namespace lifted_layout
