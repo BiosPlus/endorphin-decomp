@@ -8,6 +8,7 @@
 // Recovered field layout for TextureVideoClip:
 namespace lifted_layout {
 struct TextureVideoClip_Fields {
+    // +0x0   uint32_t                 vtable  (evidence: 0x00702010)
     // +0xF0  int32_t                  field_0xf0  (evidence: 0x007039C0)
     // +0xF4  int32_t                  field_0xf4  (evidence: 0x007039C0)
     // +0xF8  int32_t                  field_0xf8  (evidence: 0x007039C0)
@@ -17,9 +18,15 @@ struct TextureVideoClip_Fields {
     // +0x108 int32_t                  field_0x108  (evidence: 0x007039C0)
     // +0x10C int32_t                  field_0x10c  (evidence: 0x007039C0)
     // +0x110 int32_t                  field_0x110  (evidence: 0x007039C0)
-    // +0x1F8 uint8_t                  field_0x1f8  (evidence: 0x007039C0)
-    // +0x248 uint8_t                  field_0x248  (evidence: 0x007039C0)
-    // +0x258 uint8_t                  field_0x258  (evidence: 0x007039C0)
-    // +0x268 void*                    field_0x268  (evidence: 0x007039C0)
+    // +0x114 void*                    field_0x114  (evidence: 0x00702010)
+    // +0x160 void*                    field_0x160  (evidence: 0x00702010)
+    // +0x1AC void*                    field_0x1AC  (evidence: 0x00702010)
+    // +0x1F8 void*                    field_0x1F8  (evidence: 0x00702010) // CONFLICT: multiple definitions at +0x1F8
+    // +0x1F8 uint8_t                  field_0x1f8  (evidence: 0x007039C0) // CONFLICT: multiple definitions at +0x1F8
+    // +0x248 uint8_t                  field_0x248  (evidence: 0x007039C0) // CONFLICT: multiple definitions at +0x248
+    // +0x248 void*                    field_0x248  (evidence: 0x00702010) // CONFLICT: multiple definitions at +0x248
+    // +0x258 uint8_t                  field_0x258  (evidence: 0x007039C0) // CONFLICT: multiple definitions at +0x258
+    // +0x258 void*                    field_0x258  (evidence: 0x00702010) // CONFLICT: multiple definitions at +0x258
+    // +0x268 void*                    field_0x268  (evidence: 0x00702010, 0x007039C0)
 };
 } // namespace lifted_layout
