@@ -9714,3 +9714,65 @@ void __thiscall fn_00418A60(void* self) {
     cstr_dtor(&cstr_buf);
 }
 } // namespace lift_00418A60
+
+// [0x00418960]
+namespace lift_00418960 {
+// Known callee 0x00558220: Unknown::refreshFilteredFileList_00558220 (__thiscall(self=this+0x74, filter=this+0xac); returns vector ptr: begin at +4, end at +8; elements are 0x1C-byte std::string).
+extern void* __thiscall ext_00558220(void* self, void* filter);
+
+extern uint32_t mem_00925694; // USER32!SendMessageA
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00924FF0; // MSVCP80!basic_string::c_str
+extern uint32_t mem_00924FC4; // MSVCP80!operator==(const basic_string&, const basic_string&)
+
+// @name populateFilteredFileCombo
+// @summary Refills combo +0x780 with the entries of the list refreshed by 0x00558220 (this+0x74, filter this+0xac), then selects the entry equal to *(this+0x78)+0xd8 (defaulting to index 0).
+// @field Self +0x74 void* field_0x74
+// @field Self +0x78 void* field_0x78
+// @field Self +0xac uint8_t field_0xac
+// @field Self +0x780 uint32_t field_0x780
+void __thiscall fn_00418960(void* self) {
+    using SendMessageFn = int32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    using CStrFn = const char*(__thiscall*)(void* self);
+    using StrEqFn = bool(__cdecl*)(const void* lhs, const void* rhs);
+    using InvalidParamFn = void(__cdecl*)();
+
+    auto send_msg = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
+    auto c_str = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    auto str_eq = reinterpret_cast<StrEqFn>(static_cast<uintptr_t>(mem_00924FC4));
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+
+    // Refresh the list and reset the combo (CB_RESETCONTENT).
+    void* vec = ext_00558220(lift_field<void*>(self, 0x74), static_cast<uint8_t*>(self) + 0xac);
+    const uint32_t combo = lift_field<uint32_t>(self, 0x780);
+    send_msg(combo, 0x14B, 0, 0);
+
+    uint8_t* const begin = lift_field<uint8_t*>(vec, 0x4);
+    uint8_t* const end = lift_field<uint8_t*>(vec, 0x8);
+    if (!(begin <= end)) {
+        invalid_param();
+    }
+
+    // Default selection: the string at *(this+0x78)+0xd8 (CB_SETCURSEL uses the matched index).
+    uint8_t* const wanted = lift_field<uint8_t*>(self, 0x78) + 0xD8;
+
+    uint32_t selected = 0;
+    uint32_t index = 0;
+    for (uint8_t* cur = begin; cur != end; cur += 0x1C, ++index) {
+        if (!(cur < end)) {
+            invalid_param();
+        }
+        const char* text = c_str(cur);
+        send_msg(combo, 0x143, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(text))); // CB_ADDSTRING
+
+        if (!(cur < end)) {
+            invalid_param();
+        }
+        if (str_eq(cur, wanted)) {
+            selected = index;
+        }
+    }
+
+    send_msg(combo, 0x14E, 0, selected); // CB_SETCURSEL
+}
+} // namespace lift_00418960
