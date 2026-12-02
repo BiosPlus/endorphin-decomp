@@ -9843,3 +9843,16 @@ void __thiscall fn_00418BE0(void* self, uint8_t arg1, uint8_t arg2) {
     }
 }
 } // namespace lift_00418BE0
+
+// [0x00418CD0]
+namespace lift_00418CD0 {
+// @name Unknown::refreshComboState_00418CD0
+// @class Unknown
+// @summary Calls refreshComboState_00418BE0 with arg1=0 and arg2=1 (refresh without file-combo repopulate, with entry-list repopulate).
+
+extern void __thiscall ext_00418BE0(void* self, uint8_t arg1, uint8_t arg2);
+
+void __thiscall fn_00418CD0(void* self) {
+    ext_00418BE0(self, 0x00, 0x01);
+}
+} // namespace lift_00418CD0
