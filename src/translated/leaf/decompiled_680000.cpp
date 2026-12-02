@@ -12340,3 +12340,42 @@ void sub_0068F7C0() {
     mem_00B5BCBC = 0x01u;
 }
 } // namespace lift_0068F7C0
+
+// [0x00680F90] sub_00680F90 (135 bytes)
+namespace lift_00680F90 {
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00B599BC;
+extern void ext_00680C10(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6);
+
+// @name InitWithStringAndFields
+// @summary Initializes std::string at +0x00, zeroes fields +0x28..+0x54, sets +0x58 from mem_00B599BC, calls ext_00680C10, and returns self.
+// @field  +0x28 uint32_t field_0x28
+// @field  +0x2c uint32_t field_0x2c
+// @field  +0x30 uint32_t field_0x30
+// @field  +0x38 uint32_t field_0x38
+// @field  +0x3c uint32_t field_0x3c
+// @field  +0x40 uint32_t field_0x40
+// @field  +0x48 uint32_t field_0x48
+// @field  +0x4c uint32_t field_0x4c
+// @field  +0x50 uint32_t field_0x50
+// @field  +0x54 uint32_t field_0x54
+// @field  +0x58 uint32_t field_0x58
+void* fn_00680F90(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FE8))(self);
+
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<uint32_t>(self, 0x2c) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+    lift_field<uint32_t>(self, 0x38) = 0;
+    lift_field<uint32_t>(self, 0x3c) = 0;
+    lift_field<uint32_t>(self, 0x40) = 0;
+    lift_field<uint32_t>(self, 0x48) = 0;
+    lift_field<uint32_t>(self, 0x4c) = 0;
+    lift_field<uint32_t>(self, 0x50) = 0;
+    lift_field<uint32_t>(self, 0x54) = 0;
+    lift_field<uint32_t>(self, 0x58) = mem_00B599BC;
+
+    ext_00680C10(self, arg1, arg2, arg3, 0, arg4, 1);
+    return self;
+}
+} // namespace lift_00680F90
