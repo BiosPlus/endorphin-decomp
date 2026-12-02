@@ -7040,3 +7040,223 @@ extern void* __thiscall fn_0076CED0(void* self, void* arg0) {
     return result;
 }
 } // namespace lift_0076CED0
+
+// [0x00766E90]
+namespace lift_00766E90 {
+// @name Scene3ds::exportNode
+// @class Scene3ds
+// @summary Recursively exports a scene node (mesh, light, camera, or dummy) and its animation tracks into 3DS chunks.
+// @field Scene3ds +0x04 void* field_0x04
+// @field Scene3ds +0xAC uint8_t field_0xAC
+// @field Scene3ds +0xAF uint8_t exportMeshes
+// @field Scene3ds +0xB0 uint8_t exportLights
+// @field Scene3ds +0xB1 uint8_t exportCameras
+// @field Scene3ds +0xB4 uint8_t exportDummies
+// @field Scene3ds +0xBC void* scene3ds
+// @field Scene3ds +0xC8 double field_0xC8
+
+
+struct Vec32 {
+    uint8_t data[32];
+};
+
+    void __thiscall ext_006D2370(void* self);
+    void* __thiscall ext_006DC480(void* self);
+    void* __thiscall ext_006C9360(void* self);
+    void __thiscall ext_006DEF30(void* self, int32_t* t_ch, int32_t* r_ch, int32_t* s_ch);
+    double __thiscall ext_006CE020(void* self, uint32_t arg0, uint32_t arg1, int32_t* arg2);
+    void* __thiscall ext_006D23F0(void* self, int32_t index);
+    void* __thiscall ext_006C3250(void* self, void* out_vec);
+    void* __thiscall ext_006C32C0(void* self, void* out_vec);
+    void* __thiscall ext_006C3330(void* self, void* out_vec);
+    void* __thiscall ext_006C3030(void* self);
+    void* __thiscall ext_006D3D70(void* self);
+    uint8_t __thiscall ext_007294F0(void* self, void* arg);
+    bool __thiscall ext_006D5090(void* self, uint32_t value);
+    const char* __thiscall ext_006BADB0(void* self);
+    void* __thiscall ext_006D2390(void* self, void* src);
+    void* __thiscall ext_00767610(void* self, void* srcObj, Vec32 v0, Vec32 v1, Vec32 v2, const char* name);
+    void __cdecl ext_007A7C90(void* scene, void* mesh);
+    void __cdecl ext_007ACAC0(void** pMesh);
+    void* __thiscall ext_0076B1E0(void* self, void* node);
+    void __cdecl ext_007A2BE0(void* scene, void* clip);
+    void __cdecl ext_007A24A0(void** pClip);
+    int32_t __thiscall ext_00700970(void* self);
+    void* __thiscall ext_0076A8C0(void* self, void* target, Vec32 v0, const char* name);
+    void __cdecl ext_007A6EC0(void* scene, void* light);
+    void __cdecl ext_007A65C0(void** pLight);
+    void* __thiscall ext_0076C1F0(void* self, void* node);
+    void __cdecl ext_007A1C80(void* scene, void* m);
+    void __cdecl ext_007A1940(void** pM);
+    void* __thiscall ext_0076AA20(void* self, void* target, Vec32 v0, Vec32 v1, const char* name);
+    void* __thiscall ext_0076CED0(void* self, void* node);
+    void __cdecl ext_007A12F0(void* scene, void* m);
+    void __cdecl ext_007A0C40(void** pM);
+    void* __thiscall ext_0076ABB0(void* self, void* target, Vec32 v0, const char* name);
+    void __cdecl ext_007A6010(void* scene, void* cam);
+    void __cdecl ext_007A5EF0(void** pCam);
+    void* __thiscall ext_0076EBB0(void* self, void* node);
+    void __cdecl ext_007A01F0(void* scene, void* camAnim);
+    void __cdecl ext_0079FCC0(void** pCamAnim);
+    void __thiscall ext_006D80A0(void* self);
+    int32_t __thiscall ext_006C2720(void* self);
+    int32_t __thiscall ext_006C2860(void* self, int32_t recursive);
+    void* __thiscall ext_006C28D0(void* self, int32_t index);
+
+    extern uint8_t mem_00996C78[];
+    extern int (__cdecl* mem_009252A0)(const char*, const char*, size_t);
+
+static inline Vec32 copy_vec32(Vec32* src) {
+    Vec32 dst;
+    ext_006D2390(&dst, src);
+    return dst;
+}
+
+static void sample_channels_or_fallback(void* node, int32_t ch[3], Vec32* out_vec,
+                                        void* (__thiscall* fallback)(void*, void*)) {
+    if (ch[0] != 0 && ch[1] != 0 && ch[2] != 0) {
+        int32_t neg1 = -1;
+        for (int32_t i = 0; i < 3; ++i) {
+            double val = ext_006CE020((void*)(uintptr_t)ch[i], 0, 0, &neg1);
+            *(double*)ext_006D23F0(out_vec, i) = val;
+        }
+    } else {
+        fallback(node, out_vec);
+    }
+}
+
+void __thiscall fn_00766E90(void* self, void* node) {
+    Vec32 v0, v1, v2;
+    ext_006D2370(&v0);
+    ext_006D2370(&v1);
+    ext_006D2370(&v2);
+
+    int32_t t_ch[3] = {0, 0, 0};
+    int32_t r_ch[3] = {0, 0, 0};
+    int32_t s_ch[3] = {0, 0, 0};
+
+    void* entry = ext_006DC480(node);
+    void* sub = ext_006C9360(entry);
+    ext_006DEF30(sub, t_ch, r_ch, s_ch);
+
+    sample_channels_or_fallback(node, t_ch, &v0, ext_006C3250);
+    sample_channels_or_fallback(node, r_ch, &v1, ext_006C32C0);
+    sample_channels_or_fallback(node, s_ch, &v2, ext_006C3330);
+
+    void* obj = ext_006C3030(node);
+    int32_t obj_type = 0;
+    if (obj != nullptr) {
+        typedef int32_t (__thiscall* GetTypeFn)(void*);
+        GetTypeFn get_type = (*(GetTypeFn**)obj)[0];
+        obj_type = get_type(obj);
+    }
+
+    if (obj != nullptr && (obj_type == 4 || obj_type == 6 || obj_type == 5)) {
+        if (lift_field<uint8_t>(self, 0xAF) != 0) {
+            uint8_t saved_ac = lift_field<uint8_t>(self, 0xAC);
+            if (obj_type != 4) {
+                lift_field<uint8_t>(self, 0xAC) = 0;
+                void* tmp = ext_006D3D70(lift_field<void*>(self, 0x04));
+                ext_007294F0(tmp, node);
+                ext_006D5090(lift_field<void*>(self, 0x04), (uint32_t)(uintptr_t)tmp);
+            }
+
+            const char* name = ext_006BADB0(node);
+            void* mesh = ext_00767610(self, obj, copy_vec32(&v0), copy_vec32(&v1), copy_vec32(&v2), name);
+            if (mesh != nullptr) {
+                ext_007A7C90(lift_field<void*>(self, 0xBC), mesh);
+                ext_007ACAC0(&mesh);
+            }
+
+            void* clip = ext_0076B1E0(self, node);
+            if (clip != nullptr) {
+                ext_007A2BE0(lift_field<void*>(self, 0xBC), clip);
+                ext_007A24A0(&clip);
+            }
+
+            lift_field<uint8_t>(self, 0xAC) = saved_ac;
+        }
+    } else if (obj != nullptr && obj_type == 9) {
+        if (lift_field<uint8_t>(self, 0xB0) != 0) {
+            int32_t sub_type = ext_00700970(obj);
+            if (sub_type == 0) {
+                const char* name = ext_006BADB0(node);
+                void* light = ext_0076A8C0(self, obj, copy_vec32(&v0), name);
+                if (light != nullptr) {
+                    ext_007A6EC0(lift_field<void*>(self, 0xBC), light);
+                    ext_007A65C0(&light);
+                }
+                void* m = ext_0076C1F0(self, node);
+                if (m != nullptr) {
+                    ext_007A1C80(lift_field<void*>(self, 0xBC), m);
+                    ext_007A1940(&m);
+                }
+            } else if (sub_type == 2) {
+                const char* name = ext_006BADB0(node);
+                void* light = ext_0076AA20(self, obj, copy_vec32(&v0), copy_vec32(&v1), name);
+                if (light != nullptr) {
+                    ext_007A6EC0(lift_field<void*>(self, 0xBC), light);
+                    ext_007A65C0(&light);
+                }
+                void* m = ext_0076CED0(self, node);
+                if (m != nullptr) {
+                    ext_007A12F0(lift_field<void*>(self, 0xBC), m);
+                    ext_007A0C40(&m);
+                }
+            }
+        }
+    } else if (obj != nullptr && obj_type == 7) {
+        if (lift_field<uint8_t>(self, 0xB1) != 0) {
+            const char* name = ext_006BADB0(node);
+            void* cam = ext_0076ABB0(self, obj, copy_vec32(&v0), name);
+            if (cam != nullptr) {
+                ext_007A6010(lift_field<void*>(self, 0xBC), cam);
+                ext_007A5EF0(&cam);
+            }
+            void* cam_anim = ext_0076EBB0(self, node);
+            if (cam_anim != nullptr) {
+                ext_007A01F0(lift_field<void*>(self, 0xBC), cam_anim);
+                ext_0079FCC0(&cam_anim);
+            }
+        }
+    } else {
+        if (mem_009252A0(ext_006BADB0(node), (const char*)0x00AAECB0, 7) == 0) {
+            Vec32 v3;
+            ext_006D2370(&v3);
+            ext_006C3330(node, &v3);
+            double d = *(double*)ext_006D23F0(&v3, 0);
+            lift_field<double>(self, 0xC8) = d * *(double*)mem_00996C78;
+            ext_006D80A0(&v3);
+        }
+
+        if (ext_006C2720(node) != 0 || lift_field<uint8_t>(self, 0xB4) != 0) {
+            if (mem_009252A0(ext_006BADB0(node), (const char*)0x00AAECB0, 7) != 0) {
+                uint8_t* dummy = (uint8_t*)ext_0076B1E0(self, node);
+                std::strcpy((char*)dummy, (const char*)0x00AA9098);
+                std::strcpy((char*)(dummy + 0x34), ext_006BADB0(node));
+                *(uint32_t*)(dummy + 0x40) = 0xBF000000;
+                *(uint32_t*)(dummy + 0x44) = 0xBF000000;
+                *(uint32_t*)(dummy + 0x48) = 0xBF000000;
+                *(uint32_t*)(dummy + 0x4C) = 0x3F000000;
+                *(uint32_t*)(dummy + 0x50) = 0x3F000000;
+                *(uint32_t*)(dummy + 0x54) = 0x3F000000;
+                if (dummy != nullptr) {
+                    void* p = dummy;
+                    ext_007A2BE0(lift_field<void*>(self, 0xBC), p);
+                    ext_007A24A0(&p);
+                }
+            }
+        }
+    }
+
+    int32_t count = ext_006C2860(node, 0);
+    for (int32_t i = 0; i < count; ++i) {
+        void* child = ext_006C28D0(node, i);
+        fn_00766E90(self, child);
+    }
+
+    ext_006D80A0(&v2);
+    ext_006D80A0(&v1);
+    ext_006D80A0(&v0);
+}
+} // namespace lift_00766E90
