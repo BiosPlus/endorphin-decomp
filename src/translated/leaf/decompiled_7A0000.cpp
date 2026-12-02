@@ -7437,3 +7437,103 @@ void* sub_007A9BE0(void* self, uint32_t /*unused*/, const char* name, uint32_t t
     return nullptr;
 }
 } // namespace lift_007A9BE0
+
+// [0x007AA030]
+namespace lift_007AA030 {
+// @name write3dsChunkTree
+// @summary Recursively reads, writes, patches sizes for, and optionally frees a 3DS chunk and its children on the target stream.
+// @field Chunk3ds +0x00 uint32_t tag
+// @field Chunk3ds +0x04 uint32_t size
+// @field Chunk3ds +0x10 void* nextSibling
+// @field Chunk3ds +0x14 void* firstChild
+// @field Chunk3ds +0x18 uint8_t sourceStreamIdx
+// @field Chunk3ds +0x19 uint8_t targetStreamIdx
+
+
+    extern uint8_t mem_00B61218;
+    extern uint8_t mem_00B61219;
+
+    void __cdecl ext_007AA510(uint32_t idx);
+    void __cdecl ext_0079EA90(uint32_t streamIdx);
+    int32_t __cdecl ext_0079EEC0(void);
+    void __cdecl ext_007B3CF0(void* chunk);
+    void __cdecl ext_0079EED0(int32_t offset);
+    void __cdecl ext_007B7CE0(uint16_t tag, uint32_t size);
+    void __cdecl ext_007B52A0(void* chunk);
+    void __cdecl ext_007B7D40(int32_t startPos, int32_t endPos);
+    void* __cdecl ext_0079EAC0(uint32_t streamIdx);
+    void __cdecl ext_007B7130(void* chunk);
+
+static inline bool has3dsStreamError() {
+    return mem_00B61218 != 0 && mem_00B61219 == 0;
+}
+
+extern void __cdecl fn_007AA030(void* chunk, uint32_t streamIdx) {
+    if (!chunk) {
+        ext_007AA510(2);
+        return;
+    }
+
+    uint32_t tag = lift_field<uint32_t>(chunk, 0x00);
+    if (tag == 0x80F0 || tag == 0) {
+        return;
+    }
+
+    ext_0079EA90(streamIdx);
+    lift_field<uint8_t>(chunk, 0x19) = static_cast<uint8_t>(streamIdx);
+    int32_t startPos = ext_0079EEC0();
+    ext_007B3CF0(chunk);
+    if (has3dsStreamError()) {
+        return;
+    }
+
+    ext_0079EA90(streamIdx);
+    ext_0079EED0(startPos);
+    if (has3dsStreamError()) {
+        return;
+    }
+
+    ext_007B7CE0(
+        static_cast<uint16_t>(lift_field<uint32_t>(chunk, 0x00)),
+        lift_field<uint32_t>(chunk, 0x04)
+    );
+    if (has3dsStreamError()) {
+        return;
+    }
+
+    ext_007B52A0(chunk);
+    if (has3dsStreamError()) {
+        return;
+    }
+
+    void* child = lift_field<void*>(chunk, 0x14);
+    while (child != nullptr) {
+        fn_007AA030(child, streamIdx);
+        if (has3dsStreamError()) {
+            return;
+        }
+        child = lift_field<void*>(child, 0x10);
+    }
+
+    ext_0079EA90(streamIdx);
+    int32_t endPos = ext_0079EEC0();
+    uint32_t writtenSize = static_cast<uint32_t>(endPos - startPos);
+    if (writtenSize != lift_field<uint32_t>(chunk, 0x04)) {
+        ext_007B7D40(startPos, endPos);
+        lift_field<uint32_t>(chunk, 0x04) = writtenSize;
+    }
+
+    void* streamEntry = ext_0079EAC0(streamIdx);
+    if (lift_field<uint32_t>(streamEntry, 0x08) == 3) {
+        lift_field<uint8_t>(chunk, 0x18) = static_cast<uint8_t>(streamIdx);
+    }
+
+    if (has3dsStreamError()) {
+        return;
+    }
+
+    if (ext_0079EAC0(static_cast<uint32_t>(lift_field<uint8_t>(chunk, 0x18))) != nullptr) {
+        ext_007B7130(chunk);
+    }
+}
+} // namespace lift_007AA030
