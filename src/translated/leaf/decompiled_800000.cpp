@@ -8419,3 +8419,356 @@ uint32_t fn_0080C4F0(const uint8_t* data, uint32_t* outp) {
     return 0;
 }
 } // namespace lift_0080C4F0
+
+// [0x00808D90] sub_00808D90 (1776 bytes)
+namespace lift_00808D90 {
+// String literals and globals referenced by the original asm.
+extern char mem_00AB533C, mem_00AB5364, mem_00AB53A0, mem_00AB53E8, mem_00AB5414;
+extern char mem_00AB5440, mem_00AB546C, mem_00AB54A0, mem_00AB54D4, mem_00AB5500;
+extern char mem_00AB551C, mem_00AB5548, mem_00AB5574, mem_00AB55A0, mem_00AB7A60;
+extern char mem_00AB86F0;
+
+// Known callee 0x0080A750: appendToTlsBuffer (Appends a string to the per-thread buffer.)
+extern void ext_0080A750(const void* msg);
+// Known callee 0x0080A800: logFormattedToTlsBuffer (Appends formatted output to the per-thread TLS buffer.)
+extern void ext_0080A800(const void* fmt, uint32_t arg);
+// Known callee 0x00809580: BitStreamCtx::queryDeviceInfo (Queries device/stream capabilities into optional output pointers.)
+extern uint32_t ext_00809580(uint8_t* ctx, uint32_t* o1, uint32_t* o2, uint32_t* o4, uint32_t* o5,
+                                 uint32_t* o3b, uint32_t* o3a, uint32_t* o6, uint32_t* o7, uint32_t* o8);
+// Known callee 0x00809A50: BitStreamCtx::readWpbtHeaderCached (Reads and caches the WPBT header/footer.)
+extern uint32_t ext_00809A50(uint8_t* a1, uint8_t* a2, uint32_t* size, void** data, uint32_t* count, void* hdr);
+// Known callee 0x0080B530: sub_0080B530_forwardAllocZeroFlags (allocates `size` bytes, zeroed.)
+extern void* ext_0080B530(uint32_t size);
+// Known callee 0x00806940: classic_read_dispatch (Dispatches a classic-file read by fileid.)
+extern uint32_t ext_00806940(uint8_t* ctx, uint32_t a2, uint32_t fileId, uint32_t a4, uint32_t len,
+                                 void* buf, uint32_t mode);
+// Known callee 0x0080B560: GlobalFreeThunk_0080B560 (frees its pointer argument.)
+extern void ext_0080B560(void* p);
+// Known callee 0x00809480: BitStreamCtx::setup (Validates a 0xFFF1 request and configures bit-count fields.)
+extern uint32_t ext_00809480(uint8_t* ctx, uint32_t tag, uint32_t width, uint32_t bits, void* buf, uint32_t param);
+// Known callee 0x00809540: GlobalAllocZeroWrapper (passes its pointer argument through to ext_008596E0.)
+extern uint32_t ext_00809540(void* out);
+// Known callee 0x0080B570: MemsetWrapper_0080B570 (memset semantics, returns dst.)
+extern void* ext_0080B570(void* dst, uint32_t value, uint32_t count);
+// Known callee 0x0080ADB0: SystemTime_GetUnixSeconds (Stores Unix seconds through the out pointer; 0 on success.)
+extern uint32_t ext_0080ADB0(uint64_t* out);
+// Known callee 0x00807330: classicGetRtc (Reads the real-time clock from a classic HASP key.)
+extern uint32_t ext_00807330(uint8_t* ctx, int64_t* out);
+// Known callee 0x0080C4F0: loadDstStreamHeader_0080C4F0 (Validates a !DST header and loads its tables into *outp.)
+extern uint32_t ext_0080C4F0(const void* global, void** outp);
+// Known callee 0x0080DB30: buildAndWalkRecordTree_0080DB30 (walks records, reports root and item count.)
+extern uint32_t ext_0080DB30(void* a1, void* a2, void** outRoot, uint32_t* outCount);
+// Known callee 0x0080C690: sub_0080C690 (GlobalFree-style release of a handle.)
+extern void ext_0080C690(void* h);
+// Known callee 0x008529D0: initAesContext (Initializes an AES context with mode, key size and key bytes.)
+extern int32_t ext_008529D0(void* ctx, uint32_t mode, int32_t keyBits, const void* key);
+// Known callee 0x00852AD0: init_tagged_vec4 (Validates a 1..3 tag byte and writes it to dst[0]; copies or zeroes 16 bytes at dst+1.)
+extern int32_t ext_00852AD0(void* dst, uint8_t tag, const void* src);
+// Known callee 0x00852EA0: aesEncryptPadded (AES ECB/CBC encryption with PKCS#7 padding.)
+extern int32_t ext_00852EA0(const void* modeIv, const void* ctx, const void* in, uint32_t len, void* out);
+// Known callee 0x00857490: CallGlobalObjectSlot10IfSet
+extern void ext_00857490(void* arg);
+// Known callee 0x008574D0: rsaPublicEncrypt (RSA PKCS#1 v1.5 type-2 padding and modular exponentiation.)
+extern int32_t ext_008574D0(uint8_t* outBuf, uint32_t* outLen, const uint8_t* inBuf, uint32_t inLen,
+                                const uint8_t* key, void* rng);
+// Known callee 0x00857470: dispatchThroughGlobalObjectSlot0C
+extern void ext_00857470(void* arg);
+// Known callee 0x0080B3F0: BuildHaspC2vXml_0080B3F0 (Base64-encodes into a HASP c2v XML envelope.)
+extern uint32_t ext_0080B3F0(const void* in, uint32_t len, void* outBuf);
+// Known callee 0x0080CA10: GlobalFreeForwarder (frees its pointer argument, returns it unchanged.)
+extern void* ext_0080CA10(void* h);
+
+namespace {
+// Record entry passed to the walk helpers: { type, size, pointer }.
+struct WalkEntry {
+    uint32_t type;
+    uint32_t size;
+    void*    ptr;
+};
+
+// Stage block handed to buildAndWalkRecordTree (first walk).
+struct Stage1 {
+    uint32_t  out2;
+    uint32_t  out5;
+    void*     hdr;
+    uint32_t  rtcLo;
+    uint32_t  rc;
+    uint32_t* countPtr;
+};
+
+// Stage block handed to buildAndWalkRecordTree (second walk).
+struct Stage2 {
+    uint32_t tag;
+    uint32_t timeLo;
+    uint32_t out1;
+    uint32_t mode;
+    uint32_t zero14;
+    uint32_t outLen;
+    void*    buf;
+    Stage1*  s1;
+};
+}  // namespace
+
+// @name buildC2vEnvelope_00808D90
+// @class BitStreamCtx
+// @summary Gathers device/WPBT/classic records, AES- and RSA-encrypts them, and Base64-encodes a HASP c2v XML envelope into outBuf.
+// @field BitStreamCtx +0x4C uint16_t flags
+extern uint32_t fn_00808D90(uint8_t* ctx, char** outBuf, const uint8_t* arg3) {
+    uint32_t esi = 0;
+    uint32_t ebx = 0;
+    uint32_t flag40 = 1;
+    uint32_t out1 = 0, out2 = 0, out3a = 0, out3b = 0, out5 = 0;
+    uint32_t wSize = 0, nCount = 0;
+    void*    dataPtr = nullptr;
+    void*    hAlloc = nullptr;
+    void*    rootA = nullptr;
+    void*    rootB = nullptr;
+    void*    ptr18 = nullptr;
+    void*    ptr1c = nullptr;
+    void*    ptr24 = nullptr;
+    void*    buf512 = nullptr;
+    void*    bufE = nullptr;
+    uint32_t f38 = 0;
+    uint32_t cntA = 0, cntB = 0;
+    uint32_t outLen = 0;
+    uint32_t countSlot = 0;
+    uint32_t cnt = 0;
+    uint32_t flags = 0;
+    uint32_t mode = 0;
+    uint32_t rc = 0;
+    uint64_t tm = 0;
+    int64_t  rtc = 0;
+    int32_t  r = 0;
+    int32_t  rsaRet = 0;
+    int32_t  encRet = 0;
+    uint8_t  oE4[0x10] = {};
+    uint8_t  tagVec[0x18] = {};
+    uint8_t  rngBuf[0x28] = {};
+    alignas(8) uint8_t aesBuf[0x100] = {};
+    Stage1   s1{};
+    Stage2   s2{};
+    WalkEntry ent[3] = {};
+    void*    entriesBase = nullptr;
+    (void)encRet;
+    (void)entriesBase;
+
+    ext_0080A750(&mem_00AB533C);
+    esi = ext_00809580(ctx, &out1, &out2, nullptr, &out5, &out3b, &out3a, nullptr, nullptr, nullptr);
+    if (esi != 0) {
+        ext_0080A800(&mem_00AB5364, esi);
+        return esi;
+    }
+
+    esi = ext_00809A50(ctx, nullptr, &wSize, reinterpret_cast<void**>(&dataPtr), &nCount, nullptr);
+    if (esi == 0) {
+        wSize -= 0x10;
+    } else if (esi == 0x258) {
+        flag40 = 0;
+    } else {
+        ext_0080A800(&mem_00AB53A0, esi);
+        return esi;
+    }
+
+    if (out3a != 0) {
+        ebx = nCount << 2;
+        out3a = wSize - ebx;
+    }
+    if (out3a == 0) goto L808FDC;
+
+    ptr18 = ext_0080B530(out3a + 8);
+    if (ptr18 == nullptr) return 3;
+    esi = ext_00806940(ctx, 0, 0xfff0, 0, out3a, ptr18, 1);
+    if (esi != 0) {
+        ext_0080B560(ptr18);
+        return esi;
+    }
+    if (ebx != 0) {
+        ptr1c = ext_0080B530(ebx + 8);
+        if (ptr1c == nullptr) return 3;
+        esi = ext_00806940(ctx, 0, 0xfff2, 0, ebx, ptr1c, 1);
+        if (esi != 0) {
+            ext_0080B560(ptr18);
+            ext_0080B560(ptr1c);
+            return esi;
+        }
+    }
+
+    // 808F49
+    if (out3b == 0) goto L808FDC;
+
+    f38 = 0x10;
+    ptr24 = ext_0080B530(0x10);
+    if (ptr24 == nullptr) {
+        ext_0080B560(ptr1c);
+        ext_0080B560(ptr18);
+        return 3;
+    }
+    esi = ext_00809480(ctx, 0xfff1, 0, 0x10, ptr24, 1);
+    if (esi != 0) {
+        ext_0080B560(ptr18);
+        ext_0080B560(ptr1c);
+        ext_0080B560(ptr24);
+        return esi;
+    }
+
+L808FDC:
+    ext_00809540(oE4);
+    buf512 = ext_0080B530(0x200);
+    if (buf512 == nullptr) {
+        esi = 3;
+        ext_0080A800(&mem_00AB53E8, 3);
+        goto L809414;
+    }
+
+    outLen = 0x200;
+    ext_0080B570(&s2, 0, sizeof(s2));
+    ext_0080B570(&s1, 0, sizeof(s1));
+
+    s2.tag = 0x637476;
+    if (ext_0080ADB0(&tm) == 0) {
+        s2.timeLo = static_cast<uint32_t>(tm);
+    }
+    s2.out1 = out1;
+
+    // Mode from ctx flags: bit8 -> 3, else bit1 -> 1, else 2.
+    flags = lift_field<uint16_t>(ctx, 0x4c);
+    mode = (flags & 0x100) ? 3u : ((flags & 0x2) ? 1u : 2u);
+    s2.mode = mode;
+
+    s1.out5 = out5;
+    s1.out2 = out2;
+    if (flag40 != 0) {
+        s1.hdr = dataPtr;
+    }
+
+    rc = ext_00807330(ctx, &rtc);
+    if (rc != 0xc) {
+        s1.rc = rc;
+        s1.rtcLo = static_cast<uint32_t>(rtc);
+    }
+    s1.countPtr = &countSlot;
+    s2.buf = buf512;
+    s2.s1 = &s1;
+
+    cnt = 0;
+    if (ebx != 0) {
+        ent[cnt] = {0xfff2, ebx, ptr1c};
+        cnt++;
+    }
+    if (out3a != 0) {
+        ent[cnt] = {0xfff0, out3a, ptr18};
+        cnt++;
+    }
+    if (f38 != 0) {
+        ent[cnt] = {0xfff1, f38, ptr24};
+        cnt++;
+    }
+    countSlot = cnt;
+    entriesBase = ent;
+
+    hAlloc = nullptr;
+    esi = ext_0080C4F0(&mem_00AB86F0, &hAlloc);
+    if (esi != 0) {
+        esi = 0x2bb;
+        ext_0080A800(&mem_00AB5414, esi);
+        goto L809407;
+    }
+
+    r = ext_0080DB30(&s1, hAlloc, &rootA, &cntA);
+    if (r != 0) {
+        ext_0080C690(hAlloc);
+        esi = 0x2bb;
+        ext_0080A800(&mem_00AB5440, esi);
+        goto L809407;
+    }
+    ext_0080C690(hAlloc);
+
+    r = ext_008529D0(aesBuf, 0, 0x80, oE4);
+    if (r < 0) {
+        esi = 0x2bb;
+        ext_0080A800(&mem_00AB546C, static_cast<uint32_t>(r));
+        goto L809407;
+    }
+
+    r = ext_00852AD0(tagVec, 2, nullptr);
+    if (r < 0) {
+        esi = 0x2bb;
+        ext_0080A800(&mem_00AB54A0, static_cast<uint32_t>(r));
+        goto L809407;
+    }
+
+    {
+        uint32_t x = cntA + 0x10;
+        uint32_t sz = (x & 0xFFFFFF00u) | (x & 0xF0u);  // and al, -0x10
+        bufE = ext_0080B530(sz);
+    }
+    if (bufE == nullptr) {
+        esi = 3;
+        ext_0080A800(&mem_00AB54D4, 3);
+        goto L8093FA;
+    }
+
+    encRet = ext_00852EA0(tagVec, aesBuf + 8, rootA, cntA, bufE);
+    ext_00857490(rngBuf);
+
+    rsaRet = ext_008574D0(buf512 != nullptr ? static_cast<uint8_t*>(buf512) : nullptr,
+                          &outLen, oE4, 0x10, arg3, rngBuf);
+    ext_00857470(rngBuf);
+    if (rsaRet != 0) {
+        ext_0080A800(&mem_00AB5500, static_cast<uint32_t>(rsaRet));
+        esi = 0x16;
+        ext_0080A800(&mem_00AB551C, esi);
+        goto L8093FA;
+    }
+
+    // 809347: second DST container
+    s2.outLen = outLen;
+    hAlloc = nullptr;
+    esi = ext_0080C4F0(&mem_00AB7A60, &hAlloc);
+    if (esi != 0) {
+        esi = 0x2bb;
+        ext_0080A800(&mem_00AB5548, esi);
+        goto L8093FA;
+    }
+
+    r = ext_0080DB30(&s2, hAlloc, &rootB, &cntB);
+    if (r != 0) {
+        ext_0080C690(hAlloc);
+        esi = 0x2bb;
+        ext_0080A800(&mem_00AB5574, esi);
+        goto L8093FA;
+    }
+    ext_0080C690(hAlloc);
+
+    esi = ext_0080B3F0(rootB, cntB, outBuf);
+    if (esi != 0) {
+        ext_0080A750(&mem_00AB55A0);
+    }
+
+L8093FA:
+    if (bufE != nullptr) {
+        ext_0080B560(bufE);
+    }
+
+L809407:
+    ext_0080B560(buf512);
+
+L809414:
+    if (rootA != nullptr) {
+        ext_0080CA10(rootA);
+    }
+    if (rootB != nullptr) {
+        ext_0080CA10(rootB);
+    }
+    if (ptr18 != nullptr) {
+        ext_0080B560(ptr18);
+    }
+    if (ptr24 != nullptr) {
+        ext_0080B560(ptr24);
+    }
+    if (ptr1c != nullptr) {
+        ext_0080B560(ptr1c);
+    }
+    return esi;
+}
+} // namespace lift_00808D90

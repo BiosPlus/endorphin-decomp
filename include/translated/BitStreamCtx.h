@@ -26,6 +26,7 @@ struct BitStreamCtx_Fields {
     // +0x3E  uint16_t                 field_0x3e  (evidence: 0x00806330, 0x00809580, 0x00809C50) // CONFLICT: multiple definitions at +0x3E
     // +0x4C  uint16_t                 field_0x4c  (evidence: 0x00806330) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  uint8_t                  field_0x4c  (evidence: 0x00809580) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  uint16_t                 flags  (evidence: 0x00808D90) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  uint8_t                  flags  (evidence: 0x00806AB0, 0x00806E30) // CONFLICT: multiple definitions at +0x4C
     // +0x52  uint8_t                  field_0x52  (evidence: 0x00806330)
     // +0x55  uint8_t                  field_0x55  (evidence: 0x00806330, 0x00809C50)
