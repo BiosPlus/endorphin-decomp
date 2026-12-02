@@ -7592,3 +7592,131 @@ void __cdecl fn_00592E60(void* self) {
     }
 }
 } // namespace lift_00592E60
+
+// [0x0059A660] sub_0059A660 (624 bytes)
+namespace lift_0059A660 {
+// Known callee 0x005DF5C0: TreeMap::findValue (Looks up a string key in the tree map and returns the associated pointer value or null.)
+extern void* ext_005DF5C0(void* self, const std::string& key);
+// Known callee 0x00479550: Unknown::removeChild_00479550 (Finds a child pointer in the vector at this+0x30, notifies it and related owners, then erases it.)
+extern void ext_00479550(void* self, void* child);
+// Known callee 0x00517510: CallSlot3OnEachEntryThenDispatch (Forwards its argument to CallSlot3OnEachEntry (0x005170D0) on this, then calls 0x00678D70 on this with flag 1.)
+extern void ext_00517510(void* self, void* arg);
+// Known callee 0x005864C0: Unknown::visitChildrenGated_005864C0 (If the object embedded at +0x04 reports true via vtable slot 7, forward arg to the object embedded at +0x08 (vtable slot 4), then recurse into every element of the pointer vector at +0x80..+0x84 with the same arg.)
+extern void ext_005864C0(void* self, uint32_t arg);
+// Known callee 0x00599060: sub_00599060 (Auto-lifted identical-shape clone of 0x00427FE0 (checkBoundedIndexOrThrow_00427FE0).) stdcall; return value unused here.
+extern uint32_t __stdcall ext_00599060(void* arg);
+// Known callee 0x00599E40: Unknown::eraseIfFound_00599E40 (If the embedded tree at this+0x248 reports key present via its vtable slot 0, erase it via eraseRequired.)
+extern void ext_00599E40(void* self, const void* key);
+// Known callee 0x00587470: Unknown::detachNodeAndResetDepth_00587470 (Removes a node pointer from the range at self+0x7C, resets the node's depth and sibling index, then erases it from the pointer vector at self+0x6C if present.)
+extern void ext_00587470(void* self, uint32_t nodeAddr);
+// Known callee 0x005990D0: TreeMap::eraseAndDeleteOrThrow (Looks up key (throws std::out_of_range-style exception if absent), deletes the node's owned value via its virtual deleting destructor, then erases the node.)
+extern void ext_005990D0(void* self, const std::string& key);
+// Known callee 0x0059A040: sub_0059A040 (Auto-lifted identical-shape clone of 0x005990D0 (TreeMap::eraseAndDeleteOrThrow).)
+extern void ext_0059A040(void* self, const std::string& key);
+// Callee 0x006AD940 (sub_006AD940, 4B): thiscall, object in ECX, one stack argument, returns a 32-bit value in EAX.
+extern uint32_t ext_006AD940(void* self, uint32_t arg);
+// Known callee 0x00493720: Unknown::handleSourceMatch (Matches an argument against field_0x08 and dispatches to selectSourceAndReset or resetStateAndUpdateDisplay based on field_0x00.)
+// The asm loads ECX from the return of ext_006AD940 and pushes nothing, so only ECX is passed here.
+extern void ext_00493720(void* self);
+// Known callee 0x00599F80: Unknown::findEraseFound_00599F80 (Finds an element via range search; throws if found position equals end, otherwise erases the found slot.)
+extern void ext_00599F80(void* self, const uint32_t* slot);
+
+// MSVC runtime import slots used by the original (MSVCP80 string ctor/dtor, _invalid_parameter_noinfo, memmove_s).
+// Metadata-only references: the C++ below uses std::string and std::memmove directly.
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+extern int mem_00925134;
+extern int mem_009251EC;
+
+// @name Unknown::eraseKeyedEntry_0059A660
+// @class Unknown
+// @summary Looks up key in the map at +0x26C+0x18; if found, unlinks matching children from the vector at +0x26C+0x34, notifies the owner at +0x2DC, forwards to the callbacks, erases the value from the vector at +0x23C, erases the key from both maps, and dispatches on the resolved node. Returns true when the key was found.
+// @field Unknown +0x23C uint32_t field_0x23C
+// @field Unknown +0x240 uint32_t field_0x240
+// @field Unknown +0x26C uint32_t field_0x26C
+// @field Unknown +0x2CC uint8_t field_0x2CC
+// @field Unknown +0x2DC uint32_t field_0x2DC
+bool __thiscall fn_0059A660(void* self, const std::string& key) {
+    (void)&mem_00924FE0;
+    (void)&mem_00924FF4;
+    (void)&mem_00925134;
+    (void)&mem_009251EC;
+
+    // Values are 32-bit guest addresses converted to host pointers.
+    const uint32_t inner = lift_field<uint32_t>(self, 0x26C);
+    void* const innerPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(inner));
+
+    void* const found = ext_005DF5C0(static_cast<uint8_t*>(innerPtr) + 0x18, key);
+    if (found == nullptr) {
+        return false;
+    }
+    const uint32_t foundAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(found));
+
+    // Unlink every child of `inner` (vector at +0x34..+0x38) whose +0x168 field equals found,
+    // restarting the scan after each removal.
+    for (bool again = true; again;) {
+        again = false;
+        const uint32_t begin = lift_field<uint32_t>(innerPtr, 0x34);
+        const uint32_t end = lift_field<uint32_t>(innerPtr, 0x38);
+        for (uint32_t it = begin; it != end; it += 4) {
+            const uint32_t child = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(it)), 0);
+            void* const childPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(child));
+            if (lift_field<uint32_t>(childPtr, 0x168) == foundAddr) {
+                ext_00479550(innerPtr, childPtr);
+                again = true;
+                break;
+            }
+        }
+    }
+
+    // Notify the owner at +0x2DC, if present.
+    const uint32_t owner = lift_field<uint32_t>(self, 0x2DC);
+    if (owner != 0) {
+        ext_00517510(reinterpret_cast<void*>(static_cast<uintptr_t>(owner)), found);
+    }
+
+    // Forward to the sub-object at found+4 with arg = inner+8 (or 0 when inner is null).
+    const uint32_t innerNow = lift_field<uint32_t>(self, 0x26C);
+    const uint32_t callbackArg = (innerNow != 0) ? innerNow + 0x8 : 0;
+    ext_005864C0(reinterpret_cast<void*>(static_cast<uintptr_t>(foundAddr + 4)), callbackArg);
+
+    uint32_t foundSlot = foundAddr;
+    ext_00599060(&foundSlot);
+
+    ext_00599E40(self, &key);
+
+    ext_00587470(self, foundAddr + 4);
+
+    // Erase `found` from the pointer vector at +0x23C..+0x240 if present.
+    const uint32_t vecBegin = lift_field<uint32_t>(self, 0x23C);
+    const uint32_t vecEnd = lift_field<uint32_t>(self, 0x240);
+    uint32_t pos = vecBegin;
+    while (pos != vecEnd &&
+           lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(pos)), 0) != foundAddr) {
+        pos += 4;
+    }
+    // Shift the tail down over `pos` (no-op when pos == end), then drop one slot.
+    // As in the original, the end pointer is decremented even when the value was not found.
+    const int32_t tailBytes = static_cast<int32_t>(vecEnd - (pos + 4));
+    if (tailBytes > 0) {
+        std::memmove(reinterpret_cast<void*>(static_cast<uintptr_t>(pos)),
+                     reinterpret_cast<void*>(static_cast<uintptr_t>(pos + 4)),
+                     static_cast<size_t>(tailBytes));
+    }
+    lift_field<uint32_t>(self, 0x240) = vecEnd - 4;
+
+    // Remove the key from the two string-keyed maps, owned by the inner object.
+    ext_005990D0(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x26C) + 0x524)), key);
+    ext_0059A040(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x26C) + 0x18)), key);
+
+    // Resolve the node through the inner object and dispatch on it.
+    const uint32_t innerFinal = lift_field<uint32_t>(self, 0x26C);
+    const uint32_t resolved = ext_006AD940(reinterpret_cast<void*>(static_cast<uintptr_t>(innerFinal)), foundAddr);
+    ext_00493720(reinterpret_cast<void*>(static_cast<uintptr_t>(resolved)));
+
+    // Erase the found slot from the container embedded at +0x2CC.
+    ext_00599F80(static_cast<uint8_t*>(self) + 0x2CC, &foundSlot);
+
+    return true;
+}
+} // namespace lift_0059A660
