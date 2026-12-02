@@ -10558,3 +10558,297 @@ void __thiscall fn_004037C0(void* self, const void* dirPath) {
     strDtor(strDir);
 }
 } // namespace lift_004037C0
+
+// [0x00409810] sub_00409810 (4282 bytes)
+namespace lift_00409810 {
+// Known callee 0x004094D0: Unknown::releaseObjectVector
+extern void ext_004094D0(void* self);
+// Known callee 0x00430370: CheckFieldAt60IsZero
+extern uint8_t ext_00430370(void);
+// Known callee 0x00409640: Unknown::createControl_00409640
+extern void ext_00409640(void* self, uint32_t style, uint32_t controlId, uint32_t param2,
+                             uint32_t param3, uint32_t param4, uint32_t param5, uint32_t param6,
+                             void* labelStr);
+// Known callee 0x00409730: Unknown::createAndRegisterObject
+extern void ext_00409730(void* self);
+// Known callee 0x00430380: isGlobalObjectField60Is1
+extern uint8_t ext_00430380(void);
+// Known callee 0x00409120: Unknown::updateIndexPairs_00409120
+extern void ext_00409120(void* self);
+// Known callee 0x004091D0: Unknown::walkItemPairs_004091D0
+extern void ext_004091D0(void* self);
+
+// Global object pointer loaded into ecx before the 0x430370/0x430380 checks (callee ignores it).
+extern int mem_00ACDB40;
+// MSVCP80 std::basic_string<char> IAT slots (ctor from const char*, dtor).
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+// USER32!UpdateWindow IAT slot.
+extern uint32_t mem_0092568C;
+
+namespace {
+using StringCStrCtorFn = void(__thiscall*)(void* self, const char* cstr);
+using StringDtorFn = void(__thiscall*)(void* self);
+using UpdateWindowFn = int(__stdcall*)(uint32_t hwnd);
+
+// MSVC std::string object is 0x1C bytes.
+constexpr size_t kStringObjSize = 0x1C;
+
+inline void StrFromLiteral(void* obj, uint32_t literalVA) {
+    auto fn = reinterpret_cast<StringCStrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    fn(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(literalVA)));
+}
+
+inline void StrDtor(void* obj) {
+    auto fn = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    fn(obj);
+}
+} // namespace
+
+// @name Unknown::buildControls_00409810
+// @class Unknown
+// @summary Runs the global-flag-selected batch of ~52 child-control creations (each with a std::string label from rdata), refreshes index pairs and item walk, then calls UpdateWindow on the stored window handle. The original SEH frame (fs:[0] handler chain, scope table at mem_00874234) is dropped in portable form.
+// @field Unknown +0x20 HWND hwnd
+
+void fn_00409810(void* self) {
+    uint8_t label[kStringObjSize];
+
+    ext_004094D0(self);
+
+    (void)&mem_00ACDB40;
+    if (ext_00430370()) {
+        StrFromLiteral(label, 0x0092AB40u);
+        ext_00409640(self, 0x1002u, 0x8024u, 0x286u, 0x287u, 0x288u, 0x289u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AB34u);
+        ext_00409640(self, 0x1002u, 0xE103u, 0x290u, 0x291u, 0x292u, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AB2Cu);
+        ext_00409640(self, 0x1002u, 0x123u, 0x293u, 0x294u, 0x295u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AB24u);
+        ext_00409640(self, 0x1002u, 0x85u, 0x296u, 0x297u, 0x298u, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AB1Cu);
+        ext_00409640(self, 0x1002u, 0xE12Bu, 0x81B8u, 0x81B9u, 0x81BAu, 0u, 0x81BBu, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AB14u);
+        ext_00409640(self, 0x1002u, 0xE12Cu, 0x81BCu, 0x81BDu, 0x81BEu, 0u, 0x81BFu, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AB0Cu);
+        ext_00409640(self, 0x1002u, 0x8026u, 0x299u, 0x29Au, 0x29Bu, 0x29Cu, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AB04u);
+        ext_00409640(self, 0x1002u, 0x8027u, 0x29Du, 0x29Eu, 0x29Fu, 0x2A0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AAFCu);
+        ext_00409640(self, 0x1002u, 0x809Au, 0x2A1u, 0x2A2u, 0x2A3u, 0x2A4u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AAF0u);
+        ext_00409640(self, 0x1002u, 0x8108u, 0x2A5u, 0x2A6u, 0x2A7u, 0x2A8u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AAE4u);
+        ext_00409640(self, 0x1002u, 0x8105u, 0x2A9u, 0x2AAu, 0x2ABu, 0x2ACu, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AAD8u);
+        ext_00409640(self, 0u, 0x151u, 0x2ADu, 0x2AEu, 0x2AFu, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AAC8u);
+        ext_00409640(self, 0u, 0x810Eu, 0x2B0u, 0x2B1u, 0x2B2u, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AAB0u);
+        ext_00409640(self, 0u, 0x15Du, 0x2B3u, 0x2B4u, 0x2B5u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AA90u);
+        ext_00409640(self, 0u, 0x15Cu, 0x2B6u, 0x2B7u, 0x2B8u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AA70u);
+        ext_00409640(self, 0u, 0x15Eu, 0x2B9u, 0x2BAu, 0x2BBu, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AA54u);
+        ext_00409640(self, 0u, 0x15Fu, 0x2BCu, 0x2BDu, 0x2BEu, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AA38u);
+        ext_00409640(self, 0u, 0x164u, 0x2BFu, 0x2C0u, 0x2C1u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AA14u);
+        ext_00409640(self, 0u, 0x166u, 0x2C2u, 0x2C3u, 0x2C4u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A9F0u);
+        ext_00409640(self, 0u, 0x165u, 0x2C5u, 0x2C6u, 0x2C7u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A9D0u);
+        ext_00409640(self, 0u, 0x167u, 0x2C8u, 0x2C9u, 0x2CAu, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092A9B8u);
+        ext_00409640(self, 0u, 0x101u, 0x2CBu, 0x2CCu, 0x2CDu, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A9A0u);
+        ext_00409640(self, 0u, 0x153u, 0x2CEu, 0x2CFu, 0x2D0u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A98Cu);
+        ext_00409640(self, 0u, 0x8035u, 0x2D1u, 0x2D2u, 0x2D3u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A978u);
+        ext_00409640(self, 0u, 0x158u, 0x2D4u, 0x2D5u, 0x2D6u, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092A95Cu);
+        ext_00409640(self, 0u, 0x8191u, 0x2D7u, 0x2D8u, 0x2D9u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A94Cu);
+        ext_00409640(self, 0x1002u, 0x8111u, 0x2DEu, 0x2DFu, 0x2E0u, 0x2E1u, 0u, label);
+        StrDtor(label);
+    } else if (ext_00430380()) {
+        StrFromLiteral(label, 0x0092AB40u);
+        ext_00409640(self, 0x1002u, 0x8024u, 0x286u, 0x287u, 0x288u, 0x289u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092A93Cu);
+        ext_00409640(self, 0x1002u, 0xE103u, 0x290u, 0x291u, 0x292u, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092A91Cu);
+        ext_00409640(self, 0x1000u, 0x8165u, 0x2E2u, 0x2E3u, 0x2E4u, 0x2E5u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A8FCu);
+        ext_00409640(self, 0x1000u, 0x8166u, 0x2E6u, 0x2E7u, 0x2E8u, 0x2E9u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AB1Cu);
+        ext_00409640(self, 0x1002u, 0xE12Bu, 0x81B8u, 0x81B9u, 0x81BAu, 0u, 0x81BBu, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AB14u);
+        ext_00409640(self, 0x1002u, 0xE12Cu, 0x81BCu, 0x81BDu, 0x81BEu, 0u, 0x81BFu, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AB0Cu);
+        ext_00409640(self, 0x1002u, 0x8026u, 0x299u, 0x29Au, 0x29Bu, 0x29Cu, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AB04u);
+        ext_00409640(self, 0x1002u, 0x8027u, 0x29Du, 0x29Eu, 0x29Fu, 0x2A0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AAFCu);
+        ext_00409640(self, 0x1002u, 0x809Au, 0x2A1u, 0x2A2u, 0x2A3u, 0x2A4u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AAF0u);
+        ext_00409640(self, 0x1002u, 0x8108u, 0x2A5u, 0x2A6u, 0x2A7u, 0x2A8u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AAE4u);
+        ext_00409640(self, 0x1002u, 0x8105u, 0x2A9u, 0x2AAu, 0x2ABu, 0x2ACu, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AAD8u);
+        ext_00409640(self, 0u, 0x151u, 0x2ADu, 0x2AEu, 0x2AFu, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092AA38u);
+        ext_00409640(self, 0u, 0x164u, 0x2BFu, 0x2C0u, 0x2C1u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092AA14u);
+        ext_00409640(self, 0u, 0x166u, 0x2C2u, 0x2C3u, 0x2C4u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A9F0u);
+        ext_00409640(self, 0u, 0x165u, 0x2C5u, 0x2C6u, 0x2C7u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A9D0u);
+        ext_00409640(self, 0u, 0x167u, 0x2C8u, 0x2C9u, 0x2CAu, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092A8E4u);
+        ext_00409640(self, 0u, 0x82AEu, 0x351u, 0x34Fu, 0x350u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A8C4u);
+        ext_00409640(self, 0u, 0x82B0u, 0x34Bu, 0x349u, 0x34Au, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A8A4u);
+        ext_00409640(self, 0u, 0x82B1u, 0x34Eu, 0x34Cu, 0x34Du, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A888u);
+        ext_00409640(self, 0u, 0x82B5u, 0x348u, 0x346u, 0x347u, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092A870u);
+        ext_00409640(self, 0x1002u, 0x81CAu, 0x81AFu, 0x81B0u, 0x81B1u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A858u);
+        ext_00409640(self, 0x1002u, 0x81CBu, 0x81ACu, 0x81ADu, 0x81AEu, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A838u);
+        ext_00409640(self, 0x1002u, 0x81CCu, 0x81C7u, 0x81C8u, 0x81C9u, 0u, 0u, label);
+        StrDtor(label);
+
+        StrFromLiteral(label, 0x0092A818u);
+        ext_00409640(self, 0x1002u, 0x81CDu, 0x81C4u, 0x81C5u, 0x81C6u, 0u, 0u, label);
+        StrDtor(label);
+        ext_00409730(self);
+
+        StrFromLiteral(label, 0x0092A95Cu);
+        ext_00409640(self, 0u, 0x8191u, 0x2D7u, 0x2D8u, 0x2D9u, 0u, 0u, label);
+        StrDtor(label);
+    }
+
+    ext_00409120(self);
+    ext_004091D0(self);
+
+    uint32_t hwnd = lift_field<uint32_t>(self, 0x20);
+    reinterpret_cast<UpdateWindowFn>(static_cast<uintptr_t>(mem_0092568C))(hwnd);
+}
+} // namespace lift_00409810
