@@ -6252,3 +6252,40 @@ void fn_004DD7A0(void* self, void* src, int32_t a2, int32_t a3, int32_t a4) {
     (void)haveResult;
 }
 } // namespace lift_004DD7A0
+
+// [0x004DDA90]
+namespace lift_004DDA90 {
+extern void* __thiscall ext_006A5C62(size_t size);
+extern void __thiscall ext_004D9DF0(void* self, uint32_t arg1, uint32_t arg2, uint8_t arg3);
+extern void __thiscall ext_004DA2B0(void* self);
+extern void __cdecl ext_006A5C5C(void* p);
+extern void __thiscall ext_004DD7A0(void* newObj, void* owner, uint32_t arg1, uint32_t arg2);
+
+// @name Unknown::replaceOwnedAndClone_004DDA90
+// @class Unknown
+// @summary Allocates and initializes a 0x218-byte object, destroys and frees the previously owned object at +0x18c, stores the new one there, then clones the node hierarchy into it.
+// @field Unknown +0x18c void* ownedObject
+// @field Unknown +0x438 uint8_t flag
+void __thiscall fn_004DDA90(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    // Allocate the new 0x218-byte object (operator new).
+    void* newObj = ext_006A5C62(0x218);
+
+    // Initialize it if allocation succeeded; result becomes the new owned pointer.
+    void* newOwned = nullptr;
+    if (newObj != nullptr) {
+        ext_004D9DF0(newObj, arg3, arg4, lift_field<uint8_t>(self, 0x438));
+        newOwned = newObj;
+    }
+
+    // Destroy and free the previously owned object if it differs and is non-null.
+    void* oldOwned = lift_field<void*>(self, 0x18c);
+    if (newOwned != oldOwned && oldOwned != nullptr) {
+        ext_004DA2B0(oldOwned);
+        ext_006A5C5C(oldOwned);
+    }
+
+    // Store the new owned pointer, then clone the hierarchy into it.
+    lift_field<void*>(self, 0x18c) = newOwned;
+    ext_004DD7A0(newOwned, self, arg1, arg2);
+}
+} // namespace lift_004DDA90
