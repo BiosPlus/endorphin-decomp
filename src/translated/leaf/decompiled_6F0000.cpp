@@ -8894,3 +8894,63 @@ uint8_t __thiscall fn_006F8FF0(void* self, int32_t a1, int32_t a2, int32_t a3) {
     return 1;
 }
 } // namespace lift_006F8FF0
+
+// [0x006F75B0]
+namespace lift_006F75B0 {
+// @name Unknown::setEntry_006F75B0
+// @class Unknown
+// @summary Copies a 184-byte entry at +0x1A0[idx] (0 <= idx < 191), updates listeners, and optionally notifies +0x250[idx].
+// @field Unknown +0x1A0 uint8_t[35144] field_0x1A0
+// @field Unknown +0x250 void* field_0x250
+
+
+extern void __thiscall ext_006C4DB0(void* self, void* a0, int32_t a1, int32_t a2, int32_t a3);
+extern void* __thiscall ext_006EA7C0(void* self, const void* arg);
+extern void __thiscall ext_006C4D70(void* self, void* a0, int32_t a1, int32_t a2, int32_t a3);
+
+namespace {
+
+template <typename Ret, typename... Args>
+Ret vcall(void* obj, size_t offset, Args... args) {
+    auto** vtbl = *reinterpret_cast<void***>(obj);
+    auto fn = reinterpret_cast<Ret(__thiscall*)(void*, Args...)>(vtbl[offset / sizeof(void*)]);
+    return fn(obj, args...);
+}
+
+} // namespace
+
+uint8_t __thiscall fn_006F75B0(void* self, int32_t idx, const void* src, uint8_t notify) {
+    if (idx < 0 || idx >= 0xBF) {
+        return 0;
+    }
+
+    uint8_t* entry_base = reinterpret_cast<uint8_t*>(self) + static_cast<size_t>(idx) * 184;
+    uint8_t* slot = entry_base + 0x1A0;
+    void* prev_owner = *reinterpret_cast<void**>(slot);
+    if (prev_owner != nullptr) {
+        ext_006C4DB0(prev_owner, self, 0, idx, 0);
+    }
+
+    ext_006EA7C0(slot, src);
+
+    void* new_owner = *reinterpret_cast<void* const*>(src);
+    if (new_owner != nullptr) {
+        ext_006C4D70(new_owner, self, 0, idx, 0);
+    }
+
+    if (notify != 0) {
+        void* target = *reinterpret_cast<void**>(entry_base + 0x250);
+        if (target != nullptr) {
+            void* owner = *reinterpret_cast<void* const*>(src);
+            if (owner != nullptr && vcall<void*>(owner, 0x0C) != nullptr) {
+                void* val = vcall<void*>(*reinterpret_cast<void* const*>(src), 0x0C);
+                vcall<void>(*reinterpret_cast<void**>(entry_base + 0x250), 0xB8, int32_t{0}, val);
+            } else {
+                vcall<void>(target, 0xC8);
+            }
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_006F75B0
