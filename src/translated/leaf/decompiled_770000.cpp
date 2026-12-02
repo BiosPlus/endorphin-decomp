@@ -7199,3 +7199,165 @@ bool __thiscall fn_00777FF0(void* self, void* arg)
     return true;
 }
 } // namespace lift_00777FF0
+
+// [0x0077CB10] sub_0077CB10 (80 bytes)
+namespace lift_0077CB10 {
+// Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
+extern int32_t __fastcall ext_006B99C0(void* self);
+// Known callee 0x006C9FD0: sub_006C9FD0 (Getter returning int32_t field at offset +0x34.)
+extern int32_t __fastcall ext_006C9FD0(void* self);
+// Known callee 0x006E9000: Unknown::getTableEntryFirstWord_006E9000
+extern uint32_t __thiscall ext_006E9000(void* self, int32_t index);
+// Known callee 0x0077CB60: Unknown::serializeObject_0077CB60
+extern uint8_t __thiscall ext_0077CB60(void* self, void* arg);
+
+// @name serializeObjectsFromSource
+// @summary For each of N entries reported by the source object, fetches the entry's first DWORD and serializes the object on self, returning 1.
+// (no direct field accesses in this function; all data is reached through the callees above)
+
+static inline void* as_ptr(uintptr_t v) {
+    return reinterpret_cast<void*>(v);
+}
+
+// Calling convention: self in ECX, arg on stack, callee cleans 4 bytes (ret 4).
+uint8_t __thiscall fn_0077CB10(void* self, void* arg) {
+    const int32_t src_id = ext_006B99C0(arg);
+    const int32_t count = ext_006C9FD0(as_ptr(static_cast<uintptr_t>(static_cast<uint32_t>(src_id))));
+
+    for (int32_t i = 0; i < count; ++i) {
+        const int32_t src_id2 = ext_006B99C0(arg);
+        const uint32_t value = ext_006E9000(as_ptr(static_cast<uintptr_t>(static_cast<uint32_t>(src_id2))), i);
+        ext_0077CB60(self, as_ptr(static_cast<uintptr_t>(value)));
+    }
+
+    return 1;
+}
+} // namespace lift_0077CB10
+
+// [0x0077D240]
+namespace lift_0077D240 {
+int32_t __fastcall ext_006B99C0(void* self);
+int32_t __fastcall ext_006C9360(void* self);
+uint8_t __fastcall ext_0072CF10(void* self, int edx_unused, int index);
+void* __cdecl ext_006A5C62(uint32_t size);
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_006E91E0(void* self, uint32_t index);
+void __thiscall ext_007275F0(void* self, const void* str);
+void* __fastcall ext_006BADB0(void* self);
+void __thiscall ext_007279A0(void* self, int32_t val);
+int32_t __fastcall ext_006E7460(void* self);
+void __thiscall ext_006B9D70(void* self);
+void __thiscall ext_00728410(void* self);
+const char* __thiscall ext_00704EB0(void* self);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+void __thiscall ext_0077D4D0(void* self, void* item, void* elem, uint8_t* flagPtr, void* newStr);
+void __thiscall ext_007284D0(void* self);
+void __thiscall ext_007283B0(void* self);
+void* __thiscall ext_006D59B0(void* self, uint32_t index);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+int32_t __cdecl ext_00783700(void* arg0);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_006D2250(void* self);
+void __thiscall ext_006D2160(void* self);
+
+// @name AssetExporter::exportAssets_0077D240
+// @class AssetExporter
+// @summary Exports all assets from the given container to the archive stream and removes temporary files flagged during export.
+// @field AssetExporter +0xAC void* field_0xAC
+// @field AssetExporter +0xB4 void* field_0xB4
+extern uint8_t __thiscall fn_0077D240(void* self, void* arg0) {
+    int32_t count = ext_006C9360(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(arg0))));
+    if (count == 0) {
+        return 1;
+    }
+
+    void* objB4 = lift_field<void*>(self, 0xB4);
+    if (ext_0072CF10(objB4, 0, 12) != 0) {
+        void* objAC = lift_field<void*>(self, 0xAC);
+        (void)lift_field<uint8_t>(objAC, 0x19);
+    }
+
+    uint8_t* flags = static_cast<uint8_t*>(ext_006A5C62(static_cast<uint32_t>(count)));
+    uint8_t arr[0x18]{};
+    ext_006D2130(arr, 16, 4);
+
+    uint8_t strTmp[0x4C]{};
+    ext_006B9D10(strTmp);
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* listObj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(arg0)));
+        void* item = ext_006E91E0(listObj, static_cast<uint32_t>(i));
+
+        void* stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_007275F0(stream, reinterpret_cast<const void*>(0x00AAD20C));
+
+        void* namePtr = ext_006BADB0(item);
+        stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_007279A0(stream, static_cast<int32_t>(reinterpret_cast<uintptr_t>(namePtr)));
+
+        uint8_t strOut[0x4C]{};
+        void** vtable = *reinterpret_cast<void***>(item);
+        using VSlot18Fn = void* (__thiscall*)(void*, void*);
+        void* retStr = reinterpret_cast<VSlot18Fn>(vtable[0x18 / 4])(item, strOut);
+        int32_t val = ext_006E7460(retStr);
+
+        stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_007279A0(stream, val);
+
+        ext_006B9D70(strOut);
+
+        stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_00728410(stream);
+
+        void* newStr = ext_006A5C62(0x4C);
+        if (newStr != nullptr) {
+            const char* s = ext_00704EB0(item);
+            newStr = ext_006B9D80(newStr, s);
+        }
+
+        int32_t insertIdx = lift_field<int32_t>(arr, 0x00);
+        ext_006D2170(arr, insertIdx, &newStr);
+
+        void** arrData = lift_field<void**>(arr, 0x10);
+        void* elem = arrData[i];
+        ext_0077D4D0(self, item, elem, &flags[i], newStr);
+
+        stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_007284D0(stream);
+
+        stream = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_007283B0(stream);
+    }
+
+    for (int32_t j = 0; j < count; ++j) {
+        if (flags[j] != 0) {
+            void** pElem = static_cast<void**>(ext_006D59B0(arr, static_cast<uint32_t>(j)));
+            uint8_t strCopy[0x4C]{};
+            ext_006B9D20(strCopy, *pElem);
+            ext_00783700(strCopy);
+        }
+    }
+
+    ext_006A5C5C(flags);
+
+    int32_t arrCount = lift_field<int32_t>(arr, 0x00);
+    if (arrCount != 0) {
+        void** arrData = lift_field<void**>(arr, 0x10);
+        for (int32_t k = arrCount - 1; k >= 0; --k) {
+            void* elem = arrData[k];
+            if (elem != nullptr) {
+                ext_006B9D70(elem);
+                ext_006A5C5C(elem);
+            }
+        }
+    }
+
+    ext_006D2250(arr);
+    ext_006B9D70(strTmp);
+    ext_006D2160(arr);
+
+    return 1;
+}
+} // namespace lift_0077D240
