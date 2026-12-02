@@ -8175,3 +8175,117 @@ bool __thiscall fn_0077A880(void* self, void* other) {
     return true;
 }
 } // namespace lift_0077A880
+
+// [0x007713B0]
+namespace lift_007713B0 {
+// @name SampleCurvePoints
+// @summary Samples 3D points from three curves using an int64 selector and initializes output entries.
+// @field Entry +0x00 uint32_t index
+// @field Entry +0x04 uint16_t type
+// @field Entry +0x08 uint32_t field_0x08
+// @field Entry +0x0C uint32_t field_0x0C
+// @field Entry +0x10 uint32_t field_0x10
+// @field Entry +0x14 uint32_t field_0x14
+// @field Entry +0x18 uint32_t field_0x18
+
+
+extern void __thiscall ext_006C9F60(void* self);
+extern void __thiscall ext_006DAB00(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7);
+extern double __thiscall ext_006CD350(void* self, int32_t lo, int32_t hi, int32_t a3);
+
+bool __stdcall fn_007713B0(void* entries, void* points, void* curveX, void* curveY, void* curveZ, uint32_t count) {
+    uint8_t tmp0[0x28] = {};
+    uint8_t tmp1[0x28] = {};
+    uint8_t tmp2[0x28] = {};
+    ext_006C9F60(tmp0);
+    ext_006C9F60(tmp1);
+    ext_006C9F60(tmp2);
+
+    int64_t selector = 0;
+
+    uint8_t* entry = static_cast<uint8_t*>(entries);
+    uint8_t* point = static_cast<uint8_t*>(points);
+
+    for (uint32_t i = 0; i < count; ++i) {
+        ext_006DAB00(&selector, 0, 0, 0, static_cast<int32_t>(i), 0, 0, 6);
+
+        int32_t lo = static_cast<int32_t>(static_cast<uint64_t>(selector) & 0xFFFFFFFFu);
+        int32_t hi = static_cast<int32_t>(static_cast<uint64_t>(selector) >> 32);
+
+        double x = ext_006CD350(curveX, lo, hi, 0);
+        double y = ext_006CD350(curveY, lo, hi, 0);
+        double z = ext_006CD350(curveZ, lo, hi, 0);
+
+        *reinterpret_cast<uint32_t*>(entry + 0x00) = i;
+        *reinterpret_cast<uint16_t*>(entry + 0x04) = 7;
+        *reinterpret_cast<uint32_t*>(entry + 0x08) = 0;
+        *reinterpret_cast<uint32_t*>(entry + 0x0C) = 0;
+        *reinterpret_cast<uint32_t*>(entry + 0x10) = 0;
+        *reinterpret_cast<uint32_t*>(entry + 0x14) = 0;
+        *reinterpret_cast<uint32_t*>(entry + 0x18) = 0;
+
+        *reinterpret_cast<float*>(point + 0x00) = static_cast<float>(x);
+        *reinterpret_cast<float*>(point + 0x04) = static_cast<float>(y);
+        *reinterpret_cast<float*>(point + 0x08) = static_cast<float>(z);
+
+        entry += 0x1C;
+        point += 0x0C;
+    }
+
+    return true;
+}
+} // namespace lift_007713B0
+
+// [0x007709E0]
+namespace lift_007709E0 {
+// @name SampleVector3Array
+// @summary Samples three curves/channels over an index range into a 28-byte record array and a 12-byte Vec3 float array.
+
+
+extern void __thiscall ext_006C9F60(void* self);
+extern void __thiscall ext_006DAB00(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7);
+extern double __thiscall ext_006CD350(void* self, int64_t a1, int32_t a2);
+
+uint8_t __stdcall fn_007709E0(void* a0, void* a1, void* a2, void* a3, void* a4, uint32_t count) {
+    int64_t val64 = 0;
+    uint8_t obj1[0x28] = {};
+    uint8_t obj2[0x28] = {};
+    uint8_t obj3[0x28] = {};
+
+    ext_006C9F60(obj1);
+    ext_006C9F60(obj2);
+    ext_006C9F60(obj3);
+
+    if (count == 0) {
+        return 1;
+    }
+
+    uint8_t* rec = static_cast<uint8_t*>(a0);
+    float* vec = static_cast<float*>(a1);
+
+    for (uint32_t i = 0; i < count; ++i) {
+        ext_006DAB00(&val64, 0, 0, 0, static_cast<int32_t>(i), 0, 0, 6);
+
+        double d0 = ext_006CD350(a2, val64, 0);
+        double d1 = ext_006CD350(a3, val64, 0);
+        double d2 = ext_006CD350(a4, val64, 0);
+
+        *reinterpret_cast<uint32_t*>(rec + 0x00) = i;
+        *reinterpret_cast<uint16_t*>(rec + 0x04) = 7;
+        *reinterpret_cast<uint32_t*>(rec + 0x08) = 0;
+        *reinterpret_cast<uint32_t*>(rec + 0x0C) = 0;
+        *reinterpret_cast<uint32_t*>(rec + 0x10) = 0;
+        *reinterpret_cast<uint32_t*>(rec + 0x14) = 0;
+        *reinterpret_cast<uint32_t*>(rec + 0x18) = 0;
+
+        vec[0] = static_cast<float>(d0);
+        vec[1] = static_cast<float>(-d2);
+        vec[2] = static_cast<float>(d1);
+
+        rec += 0x1C;
+        vec += 3;
+    }
+
+    return 1;
+}
+} // namespace lift_007709E0
