@@ -7671,3 +7671,96 @@ extern uint8_t __thiscall fn_00748590(void* self) {
     return 1;
 }
 } // namespace lift_00748590
+
+// [0x007486D0]
+namespace lift_007486D0 {
+// @name Unknown::DispatchChannelRecords_007486D0
+// @class Unknown
+// @summary Iterates over channel/target pairs, initializes named items, dispatches vec3/scalar records, forwards scaled float value, and cleans up.
+// @field Unknown +0x1E8 void** field_0x1E8
+// @field Unknown +0x230 void** field_0x230
+// @field Unknown +0x248 void** field_0x248
+// @field Unknown +0x250 uint32_t field_0x250
+// @field Unknown +0x264 uint8_t** field_0x264
+
+
+extern double mem_009334D8;
+
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+int32_t __thiscall ext_006E7460(void* self);
+void* __thiscall ext_006DC6A0(void* self, int32_t name);
+void __thiscall ext_00748A00(void* self, void* target, uint32_t a, uint32_t b, uint32_t c);
+uint8_t __thiscall ext_00749EB0(void* self, void* target, uint32_t a, uint32_t b, uint32_t c);
+uint8_t __thiscall ext_0074A300(void* self, void* target, uint32_t a, uint32_t b, uint32_t c);
+void* __thiscall ext_006C31E0(void* self);
+void __thiscall ext_00700AC0(void* self, double value);
+void __thiscall ext_006B9D70(void* self);
+
+extern uint8_t __thiscall fn_007486D0(void* self) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+    uint8_t local_str[0x40]{};
+    ext_006B9D10(local_str);
+    ext_006B9EC0(local_str, reinterpret_cast<const char*>(0x00AAE5DC));
+
+    uint32_t count = *reinterpret_cast<uint32_t*>(esi + 0x250);
+    for (uint32_t edi = 0; edi < count; ++edi) {
+        void** arr_230 = *reinterpret_cast<void***>(esi + 0x230);
+        uint8_t** arr_264 = *reinterpret_cast<uint8_t***>(esi + 0x264);
+        void* item_230 = arr_230[edi];
+        uint8_t* ebx = arr_264[edi];
+
+        ext_006DC6A0(item_230, ext_006E7460(local_str));
+
+        item_230 = (*reinterpret_cast<void***>(esi + 0x230))[edi];
+        auto** vtbl_230 = *reinterpret_cast<void***>(item_230);
+        using VFn28 = void(__thiscall*)(void*, int32_t);
+        reinterpret_cast<VFn28>(vtbl_230[0x28 / 4])(item_230, ext_006E7460(local_str));
+
+        ext_00748A00(
+            esi,
+            (*reinterpret_cast<void***>(esi + 0x230))[edi],
+            *reinterpret_cast<uint32_t*>(ebx + 0x28),
+            *reinterpret_cast<uint32_t*>(ebx + 0x30),
+            *reinterpret_cast<uint32_t*>(ebx + 0x34));
+
+        ext_00749EB0(
+            esi,
+            (*reinterpret_cast<void***>(esi + 0x230))[edi],
+            *reinterpret_cast<uint32_t*>(ebx + 0x38),
+            *reinterpret_cast<uint32_t*>(ebx + 0x40),
+            *reinterpret_cast<uint32_t*>(ebx + 0x44));
+
+        ext_0074A300(
+            esi,
+            (*reinterpret_cast<void***>(esi + 0x230))[edi],
+            *reinterpret_cast<uint32_t*>(ebx + 0x48),
+            *reinterpret_cast<uint32_t*>(ebx + 0x50),
+            *reinterpret_cast<uint32_t*>(ebx + 0x54));
+
+        uint8_t** arr_1e8 = *reinterpret_cast<uint8_t***>(esi + 0x1E8);
+        double val = static_cast<double>(*reinterpret_cast<float*>(arr_1e8[edi] + 0x24)) * mem_009334D8;
+        void* child = ext_006C31E0((*reinterpret_cast<void***>(esi + 0x230))[edi]);
+        ext_00700AC0(child, val);
+
+        void* item_248 = (*reinterpret_cast<void***>(esi + 0x248))[edi];
+        ext_006DC6A0(item_248, ext_006E7460(local_str));
+
+        item_248 = (*reinterpret_cast<void***>(esi + 0x248))[edi];
+        auto** vtbl_248 = *reinterpret_cast<void***>(item_248);
+        reinterpret_cast<VFn28>(vtbl_248[0x28 / 4])(item_248, ext_006E7460(local_str));
+
+        ext_00748A00(
+            esi,
+            (*reinterpret_cast<void***>(esi + 0x248))[edi],
+            *reinterpret_cast<uint32_t*>(ebx + 0x90),
+            *reinterpret_cast<uint32_t*>(ebx + 0x98),
+            *reinterpret_cast<uint32_t*>(ebx + 0x9C));
+
+        count = *reinterpret_cast<uint32_t*>(esi + 0x250);
+    }
+
+    ext_006B9D70(local_str);
+    return 1;
+}
+} // namespace lift_007486D0
