@@ -8864,3 +8864,107 @@ void fn_007D5FF0(void* self, void* arg) {
     }
 }
 } // namespace lift_007D5FF0
+
+// [0x007D60B0] sub_007D60B0 (360 bytes)
+namespace lift_007D60B0 {
+// Known callee 0x007D5870: sub_007D5870 (105B, signature not yet recovered)
+extern void ext_007D5870(uint32_t a, uint32_t b, const char* c);
+// Known callee 0x007D5DA0: setFpuPrecision (Sets the x87 FPU precision control bits while preserving exception masks and clearing exceptions.)
+extern uint32_t ext_007D5DA0(uint32_t precision);
+// Known callee 0x007F0860: ProbeCpuTopologyAndAffinity (Probes Intel logical CPU count and affinity masks; writes the logical count to logicalCount and the processor-count byte (divided by logical count) to packageCount; returns a status code (0 not Intel/zero count, 1 ok, 2 single logical CPU, 3 no affinity-bit success, 4 affinity mask mismatch).)
+extern uint8_t ext_007F0860(uint8_t* logicalCount, uint8_t* packageCount);
+// Known callee 0x007D5FF0: Unknown::workerLoop_007D5FF0 (Worker-thread loop: allocates a scratch buffer, then forever waits on the work handle and dispatches on the state word (0 = solve islands, 1 = run callback), signalling the done event after each pass.)
+extern void ext_007D5FF0(void* self, void* arg);
+
+extern int mem_0099DED0;   // .rdata "Solver Multithreader already enabled"
+extern void* mem_009241A8; // IAT KERNEL32!CreateEventW
+extern void* mem_009241A4; // IAT KERNEL32!CreateThread
+extern void* mem_009241C0; // IAT KERNEL32!InitializeCriticalSection
+
+using CreateEventWFn = void* (__stdcall*)(void*, int32_t, int32_t, const void*);
+using CreateThreadFn = void* (__stdcall*)(void*, uint32_t, void*, void*, uint32_t, uint32_t*);
+using InitCriticalSectionFn = void(__stdcall*)(void*);
+
+// @name SolverMultithreader::enableMultithreading
+// @class SolverMultithreader
+// @summary If already enabled, warns and returns the worker count; otherwise probes CPU topology, clamps the worker count to 8, and on first enable creates per-worker events/threads and the critical section. Returns the worker count.
+// @field SolverMultithreader +0x294 uint32_t enabled
+// @field SolverMultithreader +0x298 int32_t lastWorkerIndex
+// @field SolverMultithreader +0x29C int32_t workerCount
+// @field SolverMultithreader +0x2A0 uint32_t cpuTopologyOk
+// @field SolverMultithreader +0x564 uint32_t state
+// @field SolverMultithreader +0x56C void* workerThreads (array, 4-byte stride; element 0 shown)
+// @field SolverMultithreader +0x58C void* workerDoneEvents (array, 4-byte stride; element 0 shown)
+// @field SolverMultithreader +0x5AC uint8_t workerLock (CRITICAL_SECTION, address only)
+// @field SolverMultithreader +0x5F0 uint32_t field_0x5F0
+// Per-worker context blocks (56-byte stride) start at +0x2A4; their fields are not
+// listed separately since they are addressed through a loop index.
+uint32_t fn_007D60B0(void* self, uint32_t flag) {
+    char* base = static_cast<char*>(self);
+
+    if (lift_field<uint32_t>(self, 0x294) != 0) {
+        ext_007D5870(0, lift_field<uint32_t>(self, 0x5F0),
+                     reinterpret_cast<const char*>(&mem_0099DED0));
+        ext_007D5DA0(0);
+        return lift_field<uint32_t>(self, 0x29C);
+    }
+
+    uint8_t logicalCount = 0;   // [esp+0x0b]
+    uint8_t packageCount = 0;   // [esp+0x10] (self-arg slot in asm; scratch here)
+    uint8_t status = ext_007F0860(&logicalCount, &packageCount);
+
+    int32_t count;
+    if (flag == 1 && status == 1) {
+        count = static_cast<int32_t>(packageCount) * static_cast<int32_t>(logicalCount);
+        lift_field<uint32_t>(self, 0x2A0) = 1;
+    } else {
+        count = static_cast<int32_t>(packageCount);
+        lift_field<uint32_t>(self, 0x2A0) = 0;
+    }
+    lift_field<int32_t>(self, 0x29C) = count;
+
+    if (lift_field<int32_t>(self, 0x29C) > 8) {
+        lift_field<int32_t>(self, 0x29C) = 8;
+    }
+
+    count = lift_field<int32_t>(self, 0x29C);
+    int32_t lastIndex = count - 1;
+    lift_field<int32_t>(self, 0x298) = lastIndex;
+    lift_field<uint32_t>(self, 0x564) = 2;
+
+    if (lastIndex != 0) {
+        if (count > 0) {
+            for (int32_t i = 0; i < count; ++i) {
+                // esi = self+0x2D4+56i (asm), edi = self+0x58C+4i (asm)
+                CreateEventWFn createEvent = *reinterpret_cast<CreateEventWFn*>(&mem_009241A8);
+                void* ev1 = createEvent(nullptr, 0, 0, nullptr);
+                lift_field<void*>(self, 0x2D0 + 56 * i) = ev1;                       // [esi-4]
+                lift_field<void*>(self, 0x2D4 + 56 * i) = base + 0x58C + 4 * i;      // [esi] = edi
+
+                void* ev2 = createEvent(nullptr, 0, 0, nullptr);
+                lift_field<void*>(self, 0x58C + 4 * i) = ev2;                        // [edi] = eax
+
+                lift_field<void*>(self, 0x2D8 + 56 * i) = base + 0x5AC;             // [esi+4]
+                lift_field<void*>(self, 0x2A4 + 56 * i) = base + 0x568;             // [esi-0x30]
+                lift_field<void*>(self, 0x2A8 + 56 * i) = base + 0x464;             // [esi-0x2C]
+                lift_field<uint32_t>(self, 0x2BC + 56 * i) = 0;                      // [esi-0x18]
+
+                CreateThreadFn createThread = *reinterpret_cast<CreateThreadFn*>(&mem_009241A4);
+                void* thread = createThread(nullptr, 0,
+                                            reinterpret_cast<void*>(&ext_007D5FF0),
+                                            base + 0x2A4 + 56 * i,
+                                            0, nullptr);
+                lift_field<void*>(self, 0x56C + 4 * i) = thread;                     // [edi-0x20]
+            }
+        }
+        // 007D61ED: initialise the critical section and mark enabled.
+        InitCriticalSectionFn initCs = *reinterpret_cast<InitCriticalSectionFn*>(&mem_009241C0);
+        initCs(base + 0x5AC);
+        lift_field<uint32_t>(self, 0x294) = 1;
+    }
+
+    // 007D6204
+    ext_007D5DA0(0);
+    return lift_field<uint32_t>(self, 0x29C);
+}
+} // namespace lift_007D60B0
