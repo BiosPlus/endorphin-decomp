@@ -8266,3 +8266,217 @@ void __thiscall fn_00424DF0(void* self) {
     ext_0040D9E0(guard);
 }
 } // namespace lift_00424DF0
+
+// [0x00426A00] sub_00426A00 (1483 bytes)
+namespace lift_00426A00 {
+// Callees (lifted names where known; ext_ only for unlifted targets).
+extern void ext_006A6460(void* self, uint32_t a1, uint32_t a2, void* a3, void* a4);
+extern void ext_006A3BB0(const void* in_str, void* out_str, void* license_ctx);
+extern uint32_t ext_00665570(uint32_t a1, uint32_t a2, uint32_t a3, void* self);
+extern void ext_004026E0(void* this_ptr);
+extern void ext_00426980(void* a1, void* a2);
+extern void ext_007E5230(void* self);
+extern void ext_006781F0(void* self, uint32_t a2);
+extern void ext_006A5E60(uint32_t a, uint32_t b, uint32_t c);
+extern void ext_00449A30(void* self, uint32_t arg);
+extern int ext_006A5FA4(void);
+extern void ext_004499D0(void* this_ptr, void* out_str1, void* out_str2);
+extern void* ext_00664C60(void* out, const void* src);
+extern void ext_00449B40(void* self);
+extern void ext_00493D90(void* self);
+extern void ext_006A3A30(const void* in_str, void* out_str, void* key_src, int32_t len);
+extern void ext_006A645A(void* self, uint32_t a1, uint32_t a2, const char* a3, uint32_t a4);
+
+// IAT slots (MSVCP80 / MSVCR80 imports); each slot is read and called through its address.
+extern int mem_00924FE8;
+extern int mem_0093A070;
+extern int mem_0093A068;
+extern int mem_00924EB0;
+extern int mem_00924FE4;
+extern int mem_00925134;
+extern int mem_00924EB8;
+extern int mem_00924FF4;
+extern int mem_00924FD4;
+extern int mem_00924FC4;
+extern int mem_00924FDC;
+extern int mem_00924FE0;
+extern int mem_00924EB4;
+extern int mem_00924EBC;
+extern int mem_00924FF0;
+
+// @name Unknown::validateLicenseStringAndInit
+// @class Unknown
+// @summary Builds a license string from two globals, decrypts/encrypts it through the MFC80 helpers, compares the result against a derived MD5 hex string, and on success copies the result into self and tears down temporaries (returns false on the failure path).
+// @field Unknown +0x00 MsvcString field_0x00
+bool fn_00426A00(void* self) {
+    // Stack frame of the original function; offsets mirror the asm's [esp+X] (body-relative).
+    alignas(16) uint8_t f[0x400] = {};
+    auto at = [&](uint32_t off) -> void* { return f + off; };
+    auto addr = [&](uint32_t off) -> uint32_t {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(f + off));
+    };
+    auto u32 = [&](uint32_t off) -> uint32_t& { return lift_field<uint32_t>(f, off); };
+    auto imm_ptr = [](uint32_t v) -> void* { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); };
+    auto imm_cstr = [](uint32_t v) -> const char* {
+        return reinterpret_cast<const char*>(static_cast<uintptr_t>(v));
+    };
+    auto cptr = [](uint32_t v) -> const void* {
+        return reinterpret_cast<const void*>(static_cast<uintptr_t>(v));
+    };
+    const uint32_t kMfcObj = 0x00AD6BC8u;
+
+    // Helper function-pointer types for slot-called MSVCP80 members (thiscall, callee-cleaned).
+    using FnThis = void (*)(void*);
+    using FnThisCStr = void (*)(void*, const char*);
+    using FnAssignN = void* (*)(void*, const char*, uint32_t);
+    using FnThisPtr = void* (*)(void*, const void*);
+    using FnCStr = const char* (*)(void*);
+    using FnNe = bool (*)(const void*, const void*);
+    using FnNoArg = void (*)();
+
+    auto ctor = [&](void* s) { (*reinterpret_cast<FnThis*>(&mem_00924FE8))(s); };
+    auto ctor_cstr = [&](void* s, const char* c) { (*reinterpret_cast<FnThisCStr*>(&mem_00924FE4))(s, c); };
+    auto dtor = [&](void* s) { (*reinterpret_cast<FnThis*>(&mem_00924FF4))(s); };
+    auto assign_n = [&](void* s, const char* p, uint32_t n) {
+        (*reinterpret_cast<FnAssignN*>(&mem_00924EB0))(s, p, n);
+    };
+    auto assign_s = [&](void* s, const void* rhs) { (*reinterpret_cast<FnThisPtr*>(&mem_00924EB8))(s, rhs); };
+    auto assign_cstr = [&](void* s, const char* c) { (*reinterpret_cast<FnThisCStr*>(&mem_00924FD4))(s, c); };
+    auto copy_assign = [&](void* s, const void* rhs) { (*reinterpret_cast<FnThisPtr*>(&mem_00924FDC))(s, rhs); };
+    auto copy_ctor = [&](void* s, const void* rhs) { (*reinterpret_cast<FnThisPtr*>(&mem_00924FE0))(s, rhs); };
+    auto c_str = [&](void* s) -> const char* { return (*reinterpret_cast<FnCStr*>(&mem_00924FF0))(s); };
+    auto append_cstr = [&](void* s, const char* c) { (*reinterpret_cast<FnThisCStr*>(&mem_00924EB4))(s, c); };
+    auto append_s = [&](void* s, const void* rhs) { (*reinterpret_cast<FnThisPtr*>(&mem_00924EBC))(s, rhs); };
+    auto str_ne = [&](const void* a, const void* b) -> bool {
+        return (*reinterpret_cast<FnNe*>(&mem_00924FC4))(a, b);
+    };
+    auto invalid_param = [&]() { (*reinterpret_cast<FnNoArg*>(&mem_00925134))(); };
+
+    bool bl = false;          // bl: set after the first pass; selects the extra MFC80 call
+    bool flag_3f0 = false;    // byte [esp+0x3f0]: set once the first string assign has run
+    uint32_t eax = 0;
+    uint32_t esi = 0;
+    uint32_t ebx = 0;
+
+    // Temporaries.
+    ctor(at(0xc4));
+    ctor(at(0x70));
+    ctor(at(0x38));
+
+    {
+        const uint32_t p1 = static_cast<uint32_t>(mem_0093A070);
+        const uint32_t p2 = static_cast<uint32_t>(mem_0093A068);
+        ext_006A6460(imm_ptr(kMfcObj), p2, p1, at(0x34), at(0x14));
+    }
+    if (u32(0x14) == 0) goto L426BB0;
+
+    ctor(at(0x54));
+    assign_n(at(0x54), reinterpret_cast<const char*>(static_cast<uintptr_t>(u32(0x34))), u32(0x14));
+    flag_3f0 = true;
+    ext_006A3BB0(at(0x54), at(0xc4), imm_ptr(0x00B590E8u));
+    ctor_cstr(at(0xa8), imm_cstr(0x0092B4A8u));
+    u32(0x1c) = 0;
+    u32(0x20) = 0;
+    u32(0x24) = 0;
+    ext_00665570(addr(0xc4), addr(0xa8), addr(0x18), at(0xc4));
+
+    eax = u32(0x28);
+    esi = u32(0x2c);
+    ebx = eax;
+    if (eax > esi) {
+        invalid_param();
+        esi = u32(0x20);
+        eax = u32(0x1c);
+    }
+    if (eax == 0) goto L426B76;
+    // Element count = (end - begin) / 28 (signed); skip when <= 1 (unsigned compare, as in asm).
+    if (static_cast<uint32_t>(static_cast<int32_t>(esi - eax) / 28) <= 1) goto L426B76;
+    if (!(ebx < esi)) invalid_param();
+    assign_s(at(0x70), cptr(ebx));
+    if (!(ebx < u32(0x20))) invalid_param();
+    esi = ebx + 0x1c;
+    if (!(esi < u32(0x20))) invalid_param();
+    assign_s(at(0x38), cptr(esi));
+
+L426B76:
+    ext_004026E0(at(0x18));
+    dtor(at(0xa8));
+    dtor(at(0x54));
+
+L426BB0:
+    if (flag_3f0) assign_cstr(at(0x38), imm_cstr(0x00928B5Du));
+
+    ctor(at(0x8c));
+    bl = false;
+    ctor(at(0x18));
+    ext_00426980(at(0x70), at(0x8c));
+    ext_007E5230(at(0x13));
+    ext_006781F0(at(0x13), addr(0x8c));
+
+    if (str_ne(at(0x18), at(0x38))) goto L426DDB;
+
+L426C50:
+    if (bl) ext_006A5E60(0x0092EEA4u, 0u, 0u);
+    ext_00449A30(at(0xfc), 0);
+    if (ext_006A5FA4() != 1) goto L426F2D;
+    ext_004499D0(at(0xfc), at(0x70), at(0x38));
+    {
+        void* out = ext_00664C60(at(0x54), at(0x70));
+        copy_assign(at(0x70), out);
+    }
+    dtor(at(0x54));
+    {
+        void* out = ext_00664C60(at(0xe0), at(0x38));
+        copy_assign(at(0x38), out);
+    }
+    dtor(at(0xe0));
+
+    bl = true;
+    ext_00449B40(at(0xfc));
+    ext_00493D90(at(0x13));
+    dtor(at(0x18));
+    dtor(at(0x8c));
+    ctor(at(0x8c));
+    ctor(at(0x18));
+    ext_00426980(at(0x70), at(0x8c));
+    ext_007E5230(at(0x13));
+    ext_006781F0(at(0x13), addr(0x8c));
+
+    if (!str_ne(at(0x18), at(0x38))) goto L426C50;
+
+L426DDB:
+    copy_assign(self, at(0x38));
+    copy_ctor(at(0x54), at(0x70));
+    append_cstr(at(0x54), imm_cstr(0x0092B4A8u));
+    append_s(at(0x54), at(0x38));
+    ctor(at(0xa8));
+    ext_006A3A30(at(0x54), at(0xa8), imm_ptr(0x00B590E8u), 0);
+    {
+        const uint32_t count = u32(0xcc);
+        const uint32_t p1 = static_cast<uint32_t>(mem_0093A070);
+        const uint32_t p2 = static_cast<uint32_t>(mem_0093A068);
+        const char* s = c_str(at(0xa8));
+        ext_006A645A(imm_ptr(kMfcObj), p2, p1, s, count);
+    }
+    if (bl) ext_006A5E60(0x0092EE6Cu, 0x40u, 0u);
+    dtor(at(0xa8));
+    dtor(at(0x54));
+    ext_00493D90(at(0x13));
+    dtor(at(0x18));
+    dtor(at(0x8c));
+    dtor(at(0x38));
+    dtor(at(0x70));
+    dtor(at(0xc4));
+    return true;
+
+L426F2D:
+    ext_00449B40(at(0xfc));
+    ext_00493D90(at(0x13));
+    dtor(at(0x18));
+    dtor(at(0x8c));
+    dtor(at(0x38));
+    dtor(at(0x70));
+    dtor(at(0xc4));
+    return false;
+}
+} // namespace lift_00426A00
