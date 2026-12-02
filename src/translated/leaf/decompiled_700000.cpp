@@ -11317,3 +11317,22 @@ extern void* __thiscall fn_0070FEC0(void* self, const char* arg0, int32_t arg1, 
     return esi;
 }
 } // namespace lift_0070FEC0
+
+// [0x0070D430]
+namespace lift_0070D430 {
+extern void __stdcall ext_00732CB0(int32_t a1);
+extern int32_t __fastcall ext_0070CF00(void* self);
+extern void __thiscall ext_0070D470(void* self, int32_t a1, int32_t index);
+
+// @name Unknown::processItems_0070D430
+// @class Unknown
+// @summary Calls ext_00732CB0 on arg, then iterates from 0 to count (from ext_0070CF00) calling ext_0070D470.
+extern void __fastcall fn_0070D430(void* self, void* /*edx*/, int32_t a1)
+{
+    ext_00732CB0(a1);
+    int32_t count = ext_0070CF00(self);
+    for (int32_t i = 0; i < count; ++i) {
+        ext_0070D470(self, a1, i);
+    }
+}
+} // namespace lift_0070D430
