@@ -10051,3 +10051,196 @@ void __thiscall fn_0056D3B0(void* self, void* srcNode) {
     ext_0056D170(self, srcNode, dstNode);
 }
 } // namespace lift_0056D3B0
+
+// [0x005619C0]
+namespace lift_005619C0 {
+// @name Unknown::exportKeyframesRange_005619C0
+// @class Unknown
+// @summary Exports transform keyframes across the configured frame range for the active character or all scene characters.
+// @field Unknown +0x16c int32_t startFrame
+// @field Unknown +0x170 int32_t endFrame
+// @field Unknown +0x1b8 uint8_t exportBody
+// @field Unknown +0x1b9 uint8_t exportRoot
+// @field Unknown +0x1ba uint8_t exportAllCharacters
+// @field Unknown +0x1f8 uint8_t[28] filePathStr
+// @field Unknown +0x214 uint8_t hasFilePath
+// @field Unknown +0x414 uint8_t* characterObj
+// @field Unknown +0x420 uint8_t* timelineCursor
+// @field Unknown +0x424 void* progressCallback
+// @field Unknown +0x470 void* statusTarget
+// @field Unknown +0x498 uint8_t[28] statusTextStr
+// @field Unknown +0x4b4 int32_t exportedFrameCount
+// @field Unknown +0x4bc uint8_t* rootObj
+
+
+extern void __fastcall ext_006BC370(void* self);
+extern void __fastcall ext_0055DE80(void* self);
+extern uint8_t __fastcall ext_00553760(void* self);
+extern int32_t __cdecl ext_006629B0(void* strPtr);
+extern void* __fastcall ext_00584BD0(void* self);
+extern void* __thiscall ext_0055DF80(void* self, const void* nameStr);
+extern void* __thiscall ext_0055DF20(void* self);
+extern void* __thiscall ext_0055E050(void* self, const void* nameStr);
+extern void __thiscall ext_00661F70(void* self, int32_t targetKey);
+extern int32_t __cdecl ext_00594000(void);
+extern bool __thiscall ext_00561350(void* self, void* arg1, void* arg2, uint8_t arg3);
+extern void __fastcall ext_00673C20(void* iter);
+extern bool __fastcall ext_00661E80(void* self);
+extern uint8_t __thiscall ext_006BC800(void* self, const char* s);
+
+extern void* mem_00924FD8;
+extern void* mem_00924FE0;
+extern void* mem_00924FE4;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+extern void* mem_00925134;
+
+namespace {
+
+using StrCopyCtorFn = void (__thiscall*)(void*, const void*);
+using StrCStrCtorFn = void (__thiscall*)(void*, const char*);
+using StrAppendFn = void* (__thiscall*)(void*, const void*);
+using StrDtorFn = void (__thiscall*)(void*);
+using StrCStrFn = const char* (__thiscall*)(const void*);
+using InvalidParamFn = void (__cdecl*)();
+using Vfn0Fn = void (__thiscall*)(void*);
+using Vfn2Fn = void (__thiscall*)(void*, int32_t, int32_t);
+using VfnRetPtrFn = void* (__thiscall*)(void*);
+
+struct CheckedListIter {
+    uint32_t* container;
+    uint32_t* node;
+};
+
+struct StdStringBuf {
+    uint8_t data[28];
+};
+
+} // namespace
+
+void __thiscall fn_005619C0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_006BC370(*reinterpret_cast<void**>(base + 0x470));
+
+    uint8_t* objBase = *reinterpret_cast<uint8_t**>(base + 0x414) + 0x160;
+    ext_0055DE80(self);
+
+    if (ext_00553760(self) != 0) {
+        void* var_14 = nullptr;
+        void* var_18 = nullptr;
+
+        if (base[0x214] != 0 && ext_006629B0(base + 0x1F8) != 0) {
+            void* strPtr = ext_00584BD0(objBase);
+            StdStringBuf tmpStr;
+            reinterpret_cast<StrCopyCtorFn>(mem_00924FE0)(&tmpStr, strPtr);
+            var_18 = ext_0055DF80(self, &tmpStr);
+            reinterpret_cast<StrDtorFn>(mem_00924FF4)(&tmpStr);
+        } else {
+            ext_0055DF20(self);
+            StdStringBuf tmpStr;
+            reinterpret_cast<StrCStrCtorFn>(mem_00924FE4)(&tmpStr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00958934)));
+            var_14 = ext_0055E050(self, &tmpStr);
+            reinterpret_cast<StrDtorFn>(mem_00924FF4)(&tmpStr);
+        }
+
+        void* cb = *reinterpret_cast<void**>(base + 0x424);
+        if (cb != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(cb);
+            reinterpret_cast<Vfn2Fn>(vtbl[2])(
+                cb,
+                *reinterpret_cast<int32_t*>(base + 0x16C),
+                *reinterpret_cast<int32_t*>(base + 0x170));
+        }
+
+        ext_00661F70(*reinterpret_cast<void**>(base + 0x420), *reinterpret_cast<int32_t*>(base + 0x16C) + 1);
+        *reinterpret_cast<int32_t*>(base + 0x4B4) = 0;
+
+        do {
+            void* cb2 = *reinterpret_cast<void**>(base + 0x424);
+            if (cb2 != nullptr) {
+                void** vtbl = *reinterpret_cast<void***>(cb2);
+                reinterpret_cast<Vfn0Fn>(vtbl[0])(cb2);
+            }
+
+            if (base[0x1BA] != 0) {
+                uint8_t* globalObj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+                uint8_t* listPtr = *reinterpret_cast<uint8_t**>(globalObj + 0x26C) + 0x18;
+                uint32_t* head = *reinterpret_cast<uint32_t**>(listPtr + 0x4);
+                CheckedListIter iter;
+                iter.container = reinterpret_cast<uint32_t*>(listPtr);
+                iter.node = *reinterpret_cast<uint32_t**>(head);
+
+                while (true) {
+                    if (iter.container == nullptr || iter.container != reinterpret_cast<uint32_t*>(listPtr)) {
+                        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+                    }
+                    uint32_t* listHead = *reinterpret_cast<uint32_t**>(listPtr + 0x4);
+                    if (iter.node == listHead) {
+                        break;
+                    }
+                    if (iter.container == nullptr) {
+                        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+                    }
+                    if (iter.node == *reinterpret_cast<uint32_t**>(iter.container + 1)) {
+                        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+                    }
+
+                    uint8_t* entryObj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(iter.node[10]));
+                    uint8_t* partA = entryObj + 0x160;
+                    void** vtblA = *reinterpret_cast<void***>(partA);
+                    void* strA = reinterpret_cast<VfnRetPtrFn>(vtblA[9])(partA);
+                    StdStringBuf combined;
+                    reinterpret_cast<StrCopyCtorFn>(mem_00924FE0)(&combined, strA);
+
+                    if (iter.node == *reinterpret_cast<uint32_t**>(iter.container + 1)) {
+                        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+                    }
+                    entryObj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(iter.node[10]));
+                    uint8_t* partB = entryObj + 0x4;
+                    void** vtblB = *reinterpret_cast<void***>(partB);
+                    void* strB = reinterpret_cast<VfnRetPtrFn>(vtblB[9])(partB);
+                    reinterpret_cast<StrAppendFn>(mem_00924FD8)(&combined, strB);
+
+                    if (iter.node == *reinterpret_cast<uint32_t**>(iter.container + 1)) {
+                        reinterpret_cast<InvalidParamFn>(mem_00925134)();
+                    }
+                    uint8_t* target = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(iter.node[10])) + 0x160;
+                    void* found = ext_0055E050(self, &combined);
+                    ext_00561350(self, target, found, 1);
+                    reinterpret_cast<StrDtorFn>(mem_00924FF4)(&combined);
+                    ext_00673C20(&iter);
+                }
+
+                uint8_t* rootTarget = *reinterpret_cast<uint8_t**>(base + 0x4BC) + 0x160;
+                ext_00561350(self, rootTarget, var_14, 0);
+            } else {
+                if (base[0x1B8] != 0) {
+                    ext_00561350(self, objBase, var_18, 1);
+                }
+                if (base[0x1B9] != 0) {
+                    uint8_t* rootTarget = *reinterpret_cast<uint8_t**>(base + 0x4BC) + 0x160;
+                    ext_00561350(self, rootTarget, var_14, 0);
+                }
+            }
+
+            *reinterpret_cast<int32_t*>(base + 0x4B4) += 1;
+            uint32_t* cursorIter = reinterpret_cast<uint32_t*>(*reinterpret_cast<uint8_t**>(base + 0x420) + 0x8);
+            if (cursorIter[0] == 0) {
+                reinterpret_cast<InvalidParamFn>(mem_00925134)();
+            }
+            uint32_t* cursorContainer = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cursorIter[0]));
+            uint32_t* cursorNode = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cursorIter[1]));
+            if (cursorNode == reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cursorContainer[1]))) {
+                reinterpret_cast<InvalidParamFn>(mem_00925134)();
+            }
+            int32_t nextFrame = static_cast<int32_t>(cursorNode[2]);
+            if (nextFrame >= *reinterpret_cast<int32_t*>(base + 0x170) + 1) {
+                break;
+            }
+        } while (ext_00661E80(*reinterpret_cast<void**>(base + 0x420)));
+    }
+
+    const char* statusCStr = reinterpret_cast<StrCStrFn>(mem_00924FF0)(base + 0x498);
+    ext_006BC800(*reinterpret_cast<void**>(base + 0x470), statusCStr);
+}
+} // namespace lift_005619C0
