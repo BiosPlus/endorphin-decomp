@@ -8691,3 +8691,43 @@ uint32_t __cdecl fn_007C8AC0(void* broadphase, void* item, uint32_t a2, uint32_t
     return 1u;
 }
 } // namespace lift_007C8AC0
+
+// [0x007CCE40] sub_007CCE40 (123 bytes)
+namespace lift_007CCE40 {
+// Known callee 0x007DD000: initPairMinusOne_007DD000 (Sets the first dword of the target to -1 and the second dword to 0.)
+extern void ext_007DD000(void* target);
+// Known callee 0x007DFDB0: sub_007DFDB0 (Auto-lifted identical-shape clone of 0x007D4AE0 (setFlag30_007D4AE0).)
+extern void ext_007DFDB0(void* self);
+// Known callee 0x007C8BB0: forwardBucketMapFromOwner_007C8BB0 (Forwards the bucket map stored at +0x2C of the owner to fillValuesFromBucketCursor with the caller's cursor and output buffer; tail-calls it.)
+extern uint32_t ext_007C8BB0(void* self, void* cur, void* out);
+// Known callee 0x007CD110: MstHandleCollisions (Processes collision cells, updates contact pairs and contact data, and manages pair tree registration.)
+extern void ext_007CD110(void* arg0, void* arg1, void* arg2, void* arg3);
+// Unlifted callee 0x007D5870 (105B); signature inferred from call site.
+extern void ext_007D5870(uint32_t flag, uint32_t value, const char* tag, uint32_t count);
+
+// @name processCollisionBuckets_007CCE40
+// @class Unknown
+// @summary Initializes a pair, repeatedly fills and processes collision buckets from self+0x18 while the fill call returns nonzero, then reports the pass count via ext_007D5870 when more than one pass ran.
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x5F0 uint32_t field_0x5F0 (read from arg3, not self)
+void fn_007CCE40(void* self, void* arg2, void* arg3) {
+    uint32_t pair[2];
+    ext_007DD000(pair);
+
+    uint32_t iterations = 0;
+    uint32_t r = 0;
+    do {
+        ext_007DFDB0(lift_field<void*>(self, 0x18));
+        r = ext_007C8BB0(arg2, pair, lift_field<void*>(self, 0x18));
+        ext_007CD110(lift_field<void*>(self, 0x18), arg2, arg3, self);
+        ++iterations;
+    } while (r != 0);
+
+    if (iterations > 1) {
+        uint32_t value = lift_field<uint32_t>(arg3, 0x5F0);
+        ext_007D5870(r, value,
+                     reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0099DD74u)),
+                     iterations);
+    }
+}
+} // namespace lift_007CCE40
