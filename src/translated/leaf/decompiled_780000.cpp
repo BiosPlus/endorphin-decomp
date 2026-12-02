@@ -9881,3 +9881,450 @@ extern uint8_t __thiscall fn_007865F0(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_007865F0
+
+// [0x00787870]
+namespace lift_00787870 {
+// @name Unknown::subdivideRotationCurves_00787870
+// @class Unknown
+// @summary Subdivides rotation curve keyframes on a node when angular step exceeds threshold, then applies the resampled curves.
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1C
+// @field Unknown +0x20 uint8_t errorReporter
+// @field Unknown +0x78 uint8_t resampleFlag
+
+
+void* __thiscall ext_006DE7C0(void* self, const char* path);
+int32_t __thiscall ext_006DEEC0(void* self);
+int32_t __thiscall ext_006CA6A0(void* self);
+void* __thiscall ext_006E7440(void* self, uint32_t index);
+void* __thiscall ext_007AE190(void* self);
+uint8_t __thiscall ext_007AE280(void* self, void* const* arr, int32_t n);
+void __thiscall ext_00785450(void* self, void* arg);
+void __thiscall ext_00785480(void* self, void* arg);
+uint8_t __thiscall ext_007AE420(void* self, void** items, int32_t count);
+void __thiscall ext_007AE1F0(void* self);
+int32_t __thiscall ext_007854A0(void* self, void* obj);
+int32_t __thiscall ext_00785550(void* self, void* obj);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006CA140(void* self);
+void __thiscall ext_006CE720(void* self, void* src, uint32_t flag);
+void* __thiscall ext_006CA020(void* self, int32_t n);
+float __thiscall ext_006C9E80(void* self);
+void __thiscall ext_006CA500(void* self, int32_t n);
+uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+double __thiscall ext_006DADE0(void* self);
+void __cdecl ext_006C4440(void* out, const void* angles);
+void* __cdecl ext_006E0050(void* out, double value, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
+void __cdecl ext_006D2810(void* out_ptr, const void* quat_ptr);
+void __cdecl ext_006E0390(double* out, double a0, double a1, double a2, uint32_t flags);
+void __cdecl ext_006E3A50(double* out, double* angles, double* target, const void* order);
+void __cdecl ext_006C7BC0(double* out, const double* a, const double* b);
+void* __cdecl ext_006E00F0(void* out_quat, const void* in_mat);
+void __cdecl ext_006C8200(double* out, const double* a, const double* b);
+double* __cdecl ext_006C4220(double* out, const double* m);
+double __cdecl ext_006DFFF0(const void* v);
+void __cdecl ext_006E00C0(void* out, const void* src, double scale);
+double __cdecl ext_006A73BA(double x);
+void __cdecl ext_006E0090(void* dst, const void* src);
+double* __cdecl ext_006E0810(double* out, const double* q1, const double* q2);
+void __thiscall ext_006E0920(void* self);
+void __cdecl ext_006E0940(double* dst, const double* q);
+double* __cdecl ext_006E01F0(double* out, const double* mat, uint32_t flags);
+void __thiscall ext_006DAE00(void* self, double scale);
+void __thiscall ext_006C9AB0(void* self, uint32_t a1, uint32_t a2, int32_t a3, uint32_t a4, uint32_t a5, float a6, float a7, uint32_t a8, float a9, float a10, float a11, float a12);
+void* __thiscall ext_006DE1C0(void* self, uint8_t arg1, uint8_t arg2, uint8_t arg3, int32_t arg4);
+uint32_t __thiscall ext_006CA540(void* self, uint32_t value);
+uint32_t __thiscall ext_006DEED0(void* self, uint32_t newValue, uint8_t releaseOld);
+void __thiscall ext_006E4240(void* self, void* arg0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+void* __thiscall ext_006DDF00(void* self, const char* arg1, const char* arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+void __thiscall ext_006DEBA0(void* self, uint32_t arg1, uint32_t arg2);
+int32_t __thiscall ext_006DE4B0(void* self, void* child);
+void __thiscall ext_006DE060(void* self);
+
+extern double mem_00993C98;
+extern double mem_0092A278;
+extern double mem_00996F98;
+extern double mem_00996F90;
+extern double mem_00993828;
+extern double mem_0092A270;
+extern double mem_00993C90;
+extern double mem_00993C88;
+extern double mem_0093F7B0;
+extern double mem_00993C80;
+extern double mem_009937F8;
+
+extern uint32_t mem_00AAC084;
+extern uint32_t mem_00996D70[];
+extern char mem_00AA8CA8[];
+extern char mem_00AA8CA4[];
+extern char mem_00AA8CA0[];
+extern char mem_00AA8C9C[];
+extern char mem_00AAF560[];
+extern char mem_00AAF594[];
+extern char mem_00AAF5B8[];
+
+static void initIdentityMat44(double* m) {
+    std::memset(m, 0, 16 * sizeof(double));
+    m[0] = 1.0;
+    m[5] = 1.0;
+    m[10] = 1.0;
+    m[15] = 1.0;
+}
+
+static void eulerToMat44Special12(double* mat, const double* angles) {
+    double r0 = angles[0] * mem_00993C98;
+    double r1 = angles[1] * mem_00993C98;
+    double r2 = angles[2] * mem_00993C98;
+    double c0 = std::cos(r0), s0 = std::sin(r0);
+    double c1 = std::cos(r1), s1 = std::sin(r1);
+    double c2 = std::cos(r2), s2 = std::sin(r2);
+
+    uint8_t quat[32];
+    uint32_t u1[2], u2[2], u3[2];
+    double d1 = s2 * c0 + c2 * s1 * s0;
+    double d2 = s2 * s0 - c2 * s1 * c0;
+    double d3 = c2 * c1 * c0;
+    std::memcpy(u1, &d1, 8);
+    std::memcpy(u2, &d2, 8);
+    std::memcpy(u3, &d3, 8);
+    ext_006E0050(quat, s0 * (c2 * c1), u1[0], u1[1], u2[0], u2[1], u3[0], u3[1]);
+    ext_006D2810(mat, quat);
+}
+
+static void anglesToMat44(double* mat, const double* angles, uint32_t rotOrder) {
+    if (rotOrder == 0) {
+        ext_006C4440(mat, angles);
+    } else if (rotOrder == 12) {
+        eulerToMat44Special12(mat, angles);
+    } else {
+        uint32_t i0 = mem_00996D70[rotOrder * 3 + 0];
+        uint32_t i1 = mem_00996D70[rotOrder * 3 + 1];
+        uint32_t i2 = mem_00996D70[rotOrder * 3 + 2];
+        ext_006E0390(mat, angles[i0], angles[i1], angles[i2], rotOrder);
+    }
+}
+
+uint8_t __thiscall fn_00787870(void* self, void* arg0, uint32_t /*arg1*/) {
+    using Vcall14 = int32_t(__thiscall*)(void*);
+    auto vfn14 = (*reinterpret_cast<Vcall14**>(arg0))[0x14 / 4];
+    if (vfn14(arg0) != 3) {
+        ext_006E7410(static_cast<uint8_t*>(self) + 0x20, 2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAF560)));
+        return 0;
+    }
+
+    if (lift_field<uint32_t>(arg0, 0x54) != 2) {
+        ext_006E7410(static_cast<uint8_t*>(self) + 0x20, 3, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAF594)));
+        return 0;
+    }
+
+    void* arr[3];
+    arr[0] = reinterpret_cast<void*>(ext_006DEEC0(ext_006DE7C0(arg0, mem_00AA8CA8)));
+    arr[1] = reinterpret_cast<void*>(ext_006DEEC0(ext_006DE7C0(arg0, mem_00AA8CA4)));
+    arr[2] = reinterpret_cast<void*>(ext_006DEEC0(ext_006DE7C0(arg0, mem_00AA8CA0)));
+
+    uint32_t rotOrder = lift_field<uint32_t>(arg0, 0x60);
+    int32_t count = ext_006CA6A0(arr[0]);
+    if (count == 0) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x20, 0);
+        return 0;
+    }
+
+    if (lift_field<uint8_t>(self, 0x78) != 0) {
+        uint8_t resampler[0xE0];
+        ext_007AE190(resampler);
+        if (ext_007AE280(resampler, arr, 3) != 0) {
+            ext_00785450(resampler, static_cast<uint8_t*>(self) + 0x10);
+            ext_00785480(resampler, static_cast<uint8_t*>(self) + 0x18);
+            ext_007AE420(resampler, arr, 3);
+        }
+        ext_007AE1F0(resampler);
+    }
+
+    int32_t cap = count;
+    double mat1[16];
+    double mat0[16];
+    double relMat[16];
+    double tmpMat[16];
+    initIdentityMat44(mat0);
+    initIdentityMat44(mat1);
+    initIdentityMat44(relMat);
+    initIdentityMat44(tmpMat);
+
+    int32_t idx0 = ext_007854A0(self, arr[0]);
+    int32_t endIdx = ext_00785550(self, arr[0]);
+
+    void* newCurves[3];
+    for (int i = 0; i < 3; ++i) {
+        void* mem = ext_006A5C62(0x98);
+        newCurves[i] = mem ? ext_006CA140(mem) : nullptr;
+        ext_006CE720(newCurves[i], arr[i], 0);
+    }
+
+    double prevAngles[3];
+    void* entry0[3];
+    for (int i = 0; i < 3; ++i) {
+        void* e = ext_006CA020(arr[i], idx0);
+        entry0[i] = e;
+        prevAngles[i] = static_cast<double>(ext_006C9E80(e));
+        ext_006CA500(newCurves[i], cap);
+        void* dst = ext_006CA020(newCurves[i], idx0);
+        lift_field<uint32_t>(dst, 0x00) = lift_field<uint32_t>(e, 0x00);
+        lift_field<uint32_t>(dst, 0x08) = lift_field<uint32_t>(e, 0x08);
+        lift_field<uint32_t>(dst, 0x0C) = lift_field<uint32_t>(e, 0x0C);
+        lift_field<uint32_t>(dst, 0x10) = lift_field<uint32_t>(e, 0x10);
+        std::memcpy(static_cast<uint8_t*>(dst) + 0x14, static_cast<uint8_t*>(e) + 0x14, 16);
+    }
+
+    uint32_t pair0[2];
+    double t0 = ext_006DADE0(ext_006C9F00(entry0[0], pair0));
+
+    int32_t outIdx = idx0 + 1;
+    int32_t idx1 = idx0 + 1;
+
+    while (idx1 < endIdx && idx1 < count) {
+        double angles[3];
+        void* srcEntries[3];
+        void* dstEntries[3];
+        for (int i = 0; i < 3; ++i) {
+            srcEntries[i] = ext_006CA020(arr[i], idx1);
+            dstEntries[i] = ext_006CA020(newCurves[i], outIdx);
+            angles[i] = static_cast<double>(ext_006C9E80(srcEntries[i]));
+        }
+
+        uint32_t pair1[2];
+        double t1 = ext_006DADE0(ext_006C9F00(srcEntries[0], pair1));
+
+        while (true) {
+            anglesToMat44(mat1, angles, rotOrder);
+            if (rotOrder != 12) {
+                ext_006E3A50(angles, angles, prevAngles, &mem_00996D70[rotOrder * 3]);
+            }
+
+            double sqNorm = mem_0092A278;
+            for (int i = 0; i < 3; ++i) {
+                double d = angles[i] - prevAngles[i];
+                sqNorm += d * d;
+            }
+
+            if (sqNorm <= mem_00996F98 || (t1 - t0) <= mem_00996F90) {
+                break;
+            }
+
+            anglesToMat44(mat0, prevAngles, rotOrder);
+            ext_006C7BC0(relMat, mat1, mat0);
+
+            double qRel[4];
+            ext_006E00F0(qRel, relMat);
+
+            double alpha = mem_00993828;
+            double tMid = 0.0;
+            double midAngles[3] = {0.0, 0.0, 0.0};
+
+            while (true) {
+                double oneMinusAlpha = mem_0092A270 - alpha;
+                tMid = oneMinusAlpha * t0 + alpha * t1;
+
+                double qScaled[4];
+                qScaled[0] = qRel[0] * alpha;
+                qScaled[1] = qRel[1] * alpha;
+                qScaled[2] = qRel[2] * alpha;
+                qScaled[3] = qRel[3] * alpha + oneMinusAlpha;
+
+                ext_006D2810(relMat, qScaled);
+                ext_006C8200(relMat, mat0, relMat);
+
+                midAngles[0] = 0.0;
+                midAngles[1] = 0.0;
+                midAngles[2] = 0.0;
+
+                if (rotOrder == 0) {
+                    ext_006C4220(midAngles, relMat);
+                } else if (rotOrder == 12) {
+                    if (relMat[0] > mem_00993C90) {
+                        uint32_t u1[2], u2[2], u3[2];
+                        double d1 = relMat[2];
+                        double d2 = -relMat[4];
+                        double d3 = 0.0;
+                        std::memcpy(u1, &d1, 8);
+                        std::memcpy(u2, &d2, 8);
+                        std::memcpy(u3, &d3, 8);
+                        double qTmp[4];
+                        ext_006E0050(qTmp, relMat[0] + mem_0092A270, u1[0], u1[1], u2[0], u2[1], u3[0], u3[1]);
+                        double invLen = mem_0092A270 / ext_006DFFF0(qTmp);
+                        ext_006E00C0(qTmp, qTmp, invLen);
+
+                        double prod = qTmp[2] * qTmp[2] * qTmp[1] * qTmp[1];
+                        double factor = 1.0;
+                        if (prod <= mem_00993C88) {
+                            factor = std::sqrt(((mem_0092A270 - std::sqrt(mem_0092A270 - prod * mem_0093F7B0)) * mem_00993828) / prod);
+                        }
+                        midAngles[2] = ext_006A73BA(factor * qTmp[2]) * mem_00993C80;
+                        midAngles[1] = ext_006A73BA(factor * qTmp[1]) * mem_00993C80;
+
+                        double qMat[4];
+                        ext_006E00F0(qMat, relMat);
+                        ext_006E0090(qTmp, qTmp);
+                        ext_006E0810(qMat, qTmp, qMat);
+                        double invMatLen = mem_0092A270 / ext_006DFFF0(qMat);
+                        ext_006E00C0(qMat, qMat, invMatLen);
+
+                        double yAxis[3];
+                        ext_006E0920(yAxis);
+                        yAxis[2] = 1.0;
+                        ext_006E0940(yAxis, qMat);
+                        midAngles[0] = std::atan2(yAxis[1], yAxis[0]) * mem_009937F8;
+                    } else {
+                        midAngles[0] = 180.0;
+                        midAngles[1] = 180.0;
+                        midAngles[2] = 180.0;
+                    }
+                } else {
+                    double tmpEuler[3];
+                    ext_006E0920(tmpEuler);
+                    ext_006E01F0(tmpEuler, relMat, rotOrder);
+                    midAngles[mem_00996D70[rotOrder * 3 + 0]] = tmpEuler[0];
+                    midAngles[mem_00996D70[rotOrder * 3 + 1]] = tmpEuler[1];
+                    midAngles[mem_00996D70[rotOrder * 3 + 2]] = tmpEuler[2];
+                }
+
+                if (rotOrder != 12) {
+                    ext_006E3A50(midAngles, midAngles, prevAngles, &mem_00996D70[rotOrder * 3]);
+                }
+
+                double midSqNorm = mem_0092A278;
+                for (int i = 0; i < 3; ++i) {
+                    double d = midAngles[i] - prevAngles[i];
+                    midSqNorm += d * d;
+                }
+
+                if (midSqNorm <= mem_00996F98 || (tMid - t0) <= mem_00996F90) {
+                    break;
+                }
+                alpha *= mem_00993828;
+            }
+
+            t0 = tMid;
+            outIdx++;
+            if (cap <= outIdx) {
+                cap += 250;
+                for (int i = 0; i < 3; ++i) {
+                    ext_006CA500(newCurves[i], cap);
+                }
+            }
+
+            uint32_t tsPair[2] = {0, 0};
+            for (int i = 0; i < 3; ++i) {
+                ext_006DAE00(tsPair, tMid);
+                ext_006C9AB0(
+                    dstEntries[i],
+                    tsPair[0], tsPair[1],
+                    static_cast<float>(midAngles[i]),
+                    8, 0x100,
+                    0.0f, 0.0f, 0,
+                    0.33333334f, 0.33333334f, 0.0f, 0.0f
+                );
+                dstEntries[i] = ext_006CA020(newCurves[i], outIdx);
+            }
+            std::memcpy(prevAngles, midAngles, sizeof(prevAngles));
+        }
+
+        for (int i = 0; i < 3; ++i) {
+            uint32_t tsBuf[2];
+            uint32_t* p = ext_006C9F00(srcEntries[i], tsBuf);
+            ext_006C9AB0(
+                dstEntries[i],
+                p[0], p[1],
+                static_cast<float>(angles[i]),
+                8, 0x100,
+                0.0f, 0.0f, 0,
+                0.33333334f, 0.33333334f, 0.0f, 0.0f
+            );
+        }
+
+        std::memcpy(prevAngles, angles, sizeof(prevAngles));
+        t0 = t1;
+        idx1++;
+        outIdx++;
+        if (cap <= outIdx) {
+            cap += 250;
+            for (int i = 0; i < 3; ++i) {
+                ext_006CA500(newCurves[i], cap);
+            }
+        }
+    }
+
+    void* cloned = ext_006DE1C0(arg0, 0, 0, 0, -1);
+    for (int i = 0; i < 3; ++i) {
+        ext_006CA540(newCurves[i], static_cast<uint32_t>(outIdx));
+        using Vcall18 = void*(__thiscall*)(void*, int32_t, void*, uint32_t);
+        auto vfn18 = (*reinterpret_cast<Vcall18**>(cloned))[0x18 / 4];
+        void* slot = vfn18(cloned, i, newCurves[i], 0);
+        ext_006DEED0(slot, 0, 0);
+    }
+
+    ext_006E4240(
+        arg0,
+        cloned,
+        lift_field<uint32_t>(self, 0x10),
+        lift_field<uint32_t>(self, 0x14),
+        lift_field<uint32_t>(self, 0x18),
+        lift_field<uint32_t>(self, 0x1C),
+        0,
+        1
+    );
+
+    if (cloned) {
+        using Dtor = void(__thiscall*)(void*, uint32_t);
+        auto dtor = (*reinterpret_cast<Dtor**>(cloned))[0];
+        dtor(cloned, 1);
+    }
+
+    return 1;
+}
+
+uint8_t __thiscall fn_00788A20(void* self, uint32_t* curves, uint32_t count) {
+    if (count != 3) {
+        ext_006E7410(static_cast<uint8_t*>(self) + 0x20, 2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AAF5B8)));
+        return 0;
+    }
+
+    uint8_t rootNode[0xA0];
+    uint8_t child0[0xA0];
+    uint8_t child1[0xA0];
+    uint8_t child2[0xA0];
+
+    ext_006DDF00(rootNode, mem_00AA8C9C, mem_00AA8C9C, 0, 0, 0);
+    ext_006DEBA0(rootNode, 2, 0);
+
+    uint32_t v = mem_00AAC084;
+    ext_006DDF00(child0, mem_00AA8CA8, mem_00AA8CA8, v, 0, 0);
+    ext_006DDF00(child1, mem_00AA8CA4, mem_00AA8CA4, mem_00AAC084, 0, 0);
+    ext_006DDF00(child2, mem_00AA8CA0, mem_00AA8CA0, mem_00AAC084, 0, 0);
+
+    ext_006DE4B0(rootNode, child0);
+    ext_006DE4B0(rootNode, child1);
+    ext_006DE4B0(rootNode, child2);
+
+    ext_006DEED0(child0, curves[0], 0);
+    ext_006DEED0(child1, curves[1], 0);
+    ext_006DEED0(child2, curves[2], 0);
+
+    using Vcall18 = uint8_t(__thiscall*)(void*, void*, uint32_t);
+    auto vfn18 = (*reinterpret_cast<Vcall18**>(self))[0x18 / 4];
+    uint8_t res = vfn18(self, rootNode, 1);
+
+    ext_006DEED0(child0, 0, 0);
+    ext_006DEED0(child1, 0, 0);
+    ext_006DEED0(child2, 0, 0);
+
+    ext_006DE060(child2);
+    ext_006DE060(child1);
+    ext_006DE060(child0);
+    ext_006DE060(rootNode);
+
+    return res;
+}
+} // namespace lift_00787870
