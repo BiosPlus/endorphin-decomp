@@ -12052,3 +12052,184 @@ uint8_t __thiscall fn_006735D0(void* self, void* arg0, int32_t arg1, int32_t arg
     return ok;
 }
 } // namespace lift_006735D0
+
+// [0x00673130]
+namespace lift_00673130 {
+// @name sub_00673130
+// @summary Parses or processes a string/file using a temporary context object, using static scratch vectors when not re-entrant or stack-allocated vectors when re-entrant.
+// @field Self +0x04 uint32_t field_0x04
+// @field Self +0x14 uint32_t field_0x14
+// @field Self +0x24 uint32_t field_0x24
+
+
+void ext_006A6C87(uint32_t);
+void __thiscall ext_00672F20(void* self, void* arg0, void* dst);
+void* __thiscall ext_0069C220(
+    void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3,
+    uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8,
+    uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12, uint32_t arg13,
+    uint32_t arg14);
+uint8_t __thiscall ext_0069F040(void* self);
+void __thiscall ext_0069B920(void* self);
+void __thiscall ext_006246B0(void* self);
+void ext_0048A120(uint32_t begin, uint32_t end, void* vec);
+void ext_006A5C5C(uint32_t ptr);
+
+extern uint8_t mem_00B59D28;
+extern uint32_t mem_00B59D24;
+extern uint32_t mem_00B59D14;
+extern uint32_t mem_00B59D18;
+extern uint32_t mem_00B59D1C;
+extern uint32_t mem_00B59D20;
+extern uint32_t mem_00B59D04;
+extern uint32_t mem_00B59D08;
+extern uint32_t mem_00B59D0C;
+extern uint32_t mem_00B59D10;
+extern uint32_t mem_00B59CF4;
+extern uint32_t mem_00B59CF8;
+extern uint32_t mem_00B59CFC;
+extern uint32_t mem_00B59D00;
+extern uint32_t mem_00B59CE4;
+extern uint32_t mem_00B59CE8;
+extern uint32_t mem_00B59CEC;
+extern uint32_t mem_00B59CF0;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+extern uint32_t mem_00924FA0;
+
+uint8_t __thiscall fn_00673130(void* self, void* arg0, void* arg1) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    uint8_t local_obj[0xB8] = {};
+
+    using c_str_fn_t = const char* (__thiscall*)(void*);
+    c_str_fn_t c_str_fn = reinterpret_cast<c_str_fn_t>(static_cast<uintptr_t>(mem_00924FF0));
+
+    try {
+        if (mem_00B59D28 == 0) {
+        mem_00B59D28 = 1;
+
+        if ((mem_00B59D24 & 0x1) == 0) {
+            mem_00B59D24 |= 0x1;
+            mem_00B59D18 = 0;
+            mem_00B59D1C = 0;
+            mem_00B59D20 = 0;
+            ext_006A6C87(0x00921930);
+        }
+        if ((mem_00B59D24 & 0x2) == 0) {
+            mem_00B59D24 |= 0x2;
+            mem_00B59D08 = 0;
+            mem_00B59D0C = 0;
+            mem_00B59D10 = 0;
+            ext_006A6C87(0x009218F0);
+        }
+        if ((mem_00B59D24 & 0x4) == 0) {
+            mem_00B59D24 |= 0x4;
+            mem_00B59CF8 = 0;
+            mem_00B59CFC = 0;
+            mem_00B59D00 = 0;
+            ext_006A6C87(0x00921970);
+        }
+        if ((mem_00B59D24 & 0x8) == 0) {
+            mem_00B59D24 |= 0x8;
+            mem_00B59CE8 = 0;
+            mem_00B59CEC = 0;
+            mem_00B59CF0 = 0;
+            ext_006A6C87(0x009218E0);
+        }
+
+        if (arg1 != nullptr) {
+            ext_00672F20(s, arg1, &mem_00B59CE4);
+        }
+
+        const char* str = c_str_fn(arg0);
+        ext_0069C220(
+            local_obj,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B59D14)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str)),
+            0,
+            1,
+            1,
+            0,
+            0,
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B59D04)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B59CF4)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0x4)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0x14)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B59CE4)),
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0x24)),
+            0);
+
+        uint8_t res = ext_0069F040(local_obj);
+        ext_0069B920(local_obj);
+        mem_00B59D28 = 0;
+        return res;
+    }
+
+    uint32_t local_vec1[4] = {};
+    uint32_t local_vec2[4] = {};
+    uint32_t local_vec3[4] = {};
+    uint32_t local_vec4[4] = {};
+
+    if (arg1 != nullptr) {
+        ext_00672F20(s, arg1, local_vec4);
+    }
+
+    const char* str = c_str_fn(arg0);
+    ext_0069C220(
+        local_obj,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_vec1)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str)),
+        0,
+        1,
+        1,
+        0,
+        0,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_vec2)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_vec3)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0x4)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0x14)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_vec4)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0x24)),
+        0);
+
+    uint8_t res = ext_0069F040(local_obj);
+    ext_0069B920(local_obj);
+    ext_006246B0(local_vec4);
+
+    if (local_vec3[1] != 0) {
+        ext_0048A120(local_vec3[1], local_vec3[2], local_vec3);
+        ext_006A5C5C(local_vec3[1]);
+    }
+    local_vec3[1] = 0;
+    local_vec3[2] = 0;
+    local_vec3[3] = 0;
+
+    if (local_vec2[1] != 0) {
+        ext_006A5C5C(local_vec2[1]);
+    }
+    local_vec2[1] = 0;
+    local_vec2[2] = 0;
+    local_vec2[3] = 0;
+
+    if (local_vec1[1] != 0) {
+        ext_006A5C5C(local_vec1[1]);
+    }
+
+    return res;
+    } catch (...) {
+        if (arg1 != nullptr) {
+            using ostream_str_fn_t = void* (*)(void*, const void*);
+            using ostream_endl_fn_t = void* (__thiscall*)(void*, uint32_t);
+            ostream_str_fn_t ostream_str = reinterpret_cast<ostream_str_fn_t>(static_cast<uintptr_t>(mem_00924E94));
+            ostream_endl_fn_t ostream_endl = reinterpret_cast<ostream_endl_fn_t>(static_cast<uintptr_t>(mem_00924E98));
+            void* os = ostream_str(&mem_00924FA0, static_cast<const uint8_t*>(arg1) + 0xC);
+            ostream_endl(os, mem_00924E90);
+        }
+        return 0;
+    }
+}
+} // namespace lift_00673130
