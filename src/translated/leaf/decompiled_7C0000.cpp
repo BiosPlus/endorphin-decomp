@@ -9013,3 +9013,354 @@ void fn_007C7A70(void* listPtr, void* owner, int32_t startIdx, int32_t endIdx, f
     ext_007D6360(byte_off(owner, 0x19C), solverBuf);
 }
 } // namespace lift_007C7A70
+
+// [0x007CEA00]
+namespace lift_007CEA00 {
+// @name ContactConstraint::buildJacobians
+// @class ContactConstraint
+// @summary Builds linear and angular Jacobian rows, bounds, and RHS values for a list of contact points.
+// @field ContactConstraint +0x00 float normalX
+// @field ContactConstraint +0x04 float normalY
+// @field ContactConstraint +0x08 float normalZ
+// @field ContactConstraint +0x40 void* field_0x40
+// @field ContactConstraint +0x94 void* bodyA
+// @field ContactConstraint +0x98 void* bodyB
+// @field ContactConstraint +0xb4 int32_t bodyAIndex
+// @field ContactConstraint +0xb8 int32_t bodyBIndex
+// @field ContactConstraint +0x160 int32_t batchFlag
+// @field ContactConstraint +0x164 int32_t contactCount
+// @field ContactConstraint +0x168 uint8_t* firstContact
+
+
+    float ext_007E46B0(float* vec);
+    void ext_007C6150(void* self, float* out);
+    void ext_007D84A0(void* contact, void* bodyA, void* bodyB, float* out);
+    void ext_007CE490(int32_t row, void* buf, const void* src);
+    float ext_007C7690(uintptr_t a1);
+    void ext_007CE900(const float* eax_vec, void* ecx_this, int32_t edx_offset, const float* edi_vec, const float* arg1, int32_t arg2, int32_t arg3);
+    void ext_007CD690(const float* esi, float* edi, float* ebx);
+    void ext_007CDC00(void* self_ptr, uint32_t count);
+
+    extern double mem_00993868;
+    extern double mem_00993840;
+    extern double mem_0092A270;
+    extern uint32_t mem_0099D148;
+    extern float mem_00968ED8;
+    extern double mem_0099DE28;
+    extern float mem_0099DE24;
+    extern double mem_0092C180;
+
+static inline float* bufArray(void* buf, int32_t ptrOff, int32_t baseOff, int32_t row) {
+    float* base = lift_field<float*>(buf, ptrOff);
+    int32_t idx = lift_field<int32_t>(buf, baseOff) + row;
+    return &base[idx];
+}
+
+void fn_007CEA00(void* buf, void* src) {
+    uint8_t* srcBytes = static_cast<uint8_t*>(src);
+    int32_t contactCount = lift_field<int32_t>(srcBytes, 0x164);
+    void* bodyA = lift_field<void*>(srcBytes, 0x94);
+    void* bodyB = lift_field<void*>(srcBytes, 0x98);
+
+    float avgDir[3] = {0.0f, 0.0f, 0.0f};
+    float scale = 0.0f;
+
+    if (contactCount != 0) {
+        uint8_t* c = lift_field<uint8_t*>(srcBytes, 0x168);
+        while (c != nullptr) {
+            avgDir[0] += lift_field<float>(c, 0x4c);
+            avgDir[1] += lift_field<float>(c, 0x50);
+            avgDir[2] += lift_field<float>(c, 0x54);
+            c = lift_field<uint8_t*>(c, 0x5c);
+        }
+        float len = ext_007E46B0(avgDir);
+        if (static_cast<double>(len) <= mem_00993868) {
+            avgDir[0] = 0.0f;
+            avgDir[1] = 0.0f;
+            avgDir[2] = 0.0f;
+        }
+        float dot = lift_field<float>(srcBytes, 0x0) * avgDir[0]
+                  + lift_field<float>(srcBytes, 0x4) * avgDir[1]
+                  + lift_field<float>(srcBytes, 0x8) * avgDir[2];
+        scale = dot / static_cast<float>(contactCount);
+    }
+
+    float posA[3] = {0.0f, 0.0f, 0.0f};
+    float posB[3] = {0.0f, 0.0f, 0.0f};
+    if (bodyA != nullptr) {
+        ext_007C6150(bodyA, posA);
+    }
+    if (bodyB != nullptr) {
+        ext_007C6150(bodyB, posB);
+    }
+
+    uint8_t* contact = lift_field<uint8_t*>(srcBytes, 0x168);
+    int32_t row = 0;
+
+    while (contact != nullptr) {
+        if (lift_field<int32_t>(srcBytes, 0x160) == 0) {
+            row = 0;
+        }
+
+        int32_t type84 = lift_field<int32_t>(contact, 0x84);
+        int32_t flags = lift_field<int32_t>(contact, 0x90);
+        int32_t frictionMode = 0;
+        if (type84 == 1) {
+            frictionMode = 1;
+        } else if (type84 == 2) {
+            frictionMode = 2;
+        }
+
+        if (lift_field<int32_t>(contact, 0x88) == 1) {
+            lift_field<float>(contact, 0xa4) = lift_field<float>(contact, 0xa8) * scale;
+        }
+        if (lift_field<int32_t>(contact, 0x8c) == 1) {
+            lift_field<float>(contact, 0xb0) = lift_field<float>(contact, 0xb4) * scale;
+        }
+
+        float frictionScale = 1.0f;
+        float rA[3] = {0.0f, 0.0f, 0.0f};
+        float rB[3] = {0.0f, 0.0f, 0.0f};
+        if (bodyA != nullptr) {
+            rA[0] = lift_field<float>(contact, 0x40) - posA[0];
+            rA[1] = lift_field<float>(contact, 0x44) - posA[1];
+            rA[2] = lift_field<float>(contact, 0x48) - posA[2];
+        }
+        if (bodyB != nullptr) {
+            rB[0] = lift_field<float>(contact, 0x40) - posB[0];
+            rB[1] = lift_field<float>(contact, 0x44) - posB[1];
+            rB[2] = lift_field<float>(contact, 0x48) - posB[2];
+        }
+
+        float relVel[3] = {0.0f, 0.0f, 0.0f};
+        ext_007D84A0(contact, bodyA, bodyB, relVel);
+
+        int32_t pairIdx = lift_field<int32_t>(buf, 0x5c);
+        int32_t* pairTable = lift_field<int32_t*>(buf, 0x58);
+        pairTable[2 * pairIdx] = lift_field<int32_t>(srcBytes, 0xb4);
+        pairTable[2 * pairIdx + 1] = lift_field<int32_t>(srcBytes, 0xb8);
+
+        float normalRelVel = lift_field<float>(contact, 0x4c) * relVel[0]
+                           + lift_field<float>(contact, 0x50) * relVel[1]
+                           + lift_field<float>(contact, 0x54) * relVel[2];
+
+        ext_007CE490(row, buf, src);
+
+        float rhs = 0.0f;
+        if ((flags & 0x2) != 0) {
+            if (normalRelVel < -lift_field<float>(contact, 0x98)) {
+                rhs = -lift_field<float>(contact, 0x94) * normalRelVel;
+            }
+        }
+
+        int32_t flag100 = flags & 0x100;
+        if (flag100 != 0) {
+            float extraDot = lift_field<float>(contact, 0x78) * lift_field<float>(contact, 0x4c)
+                           + lift_field<float>(contact, 0x7c) * lift_field<float>(contact, 0x50)
+                           + lift_field<float>(contact, 0x80) * lift_field<float>(contact, 0x54);
+            if (lift_field<int32_t>(srcBytes, 0xb8) == -1) {
+                rhs += extraDot;
+            } else {
+                rhs -= extraDot;
+            }
+        }
+
+        if (type84 == 3) {
+            float tangent1[3];
+            tangent1[0] = relVel[0] - lift_field<float>(contact, 0x4c) * normalRelVel;
+            tangent1[1] = relVel[1] - lift_field<float>(contact, 0x50) * normalRelVel;
+            tangent1[2] = relVel[2] - lift_field<float>(contact, 0x54) * normalRelVel;
+
+            float normalVec[3] = {
+                lift_field<float>(contact, 0x4c),
+                lift_field<float>(contact, 0x50),
+                lift_field<float>(contact, 0x54)
+            };
+
+            float t1Len = ext_007E46B0(tangent1);
+            float thresh = ext_007C7690(lift_field<uintptr_t>(srcBytes, 0x40)) * static_cast<float>(mem_00993840);
+            if (t1Len > thresh) {
+                float c4 = lift_field<float>(contact, 0xc4);
+                float denom = std::sqrt(static_cast<float>(static_cast<double>(c4) * static_cast<double>(c4) + mem_0092A270));
+                (void)denom;
+                normalVec[0] -= c4 * tangent1[0];
+                normalVec[1] -= c4 * tangent1[1];
+                normalVec[2] -= c4 * tangent1[2];
+                ext_007E46B0(normalVec);
+            }
+
+            ext_007CE900(normalVec, buf, row, rA, rB, static_cast<int32_t>(reinterpret_cast<uintptr_t>(bodyA)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(bodyB)));
+            *bufArray(buf, 0x28, 0x2c, row) = -lift_field<float>(contact, 0x58) * 1.0f;
+            *bufArray(buf, 0x34, 0x38, row) = 0.0f;
+            *bufArray(buf, 0x40, 0x44, row) = *reinterpret_cast<float*>(&mem_0099D148);
+            *bufArray(buf, 0x1c, 0x20, row) = rhs;
+        } else {
+            const float* nPtr = reinterpret_cast<const float*>(contact + 0x4c);
+            ext_007CE900(nPtr, buf, row, rA, rB, static_cast<int32_t>(reinterpret_cast<uintptr_t>(bodyA)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(bodyB)));
+            *bufArray(buf, 0x28, 0x2c, row) = -lift_field<float>(contact, 0x58);
+            float lo = 0.0f;
+            if ((flags & 0x8) != 0) {
+                lo = -lift_field<float>(contact, 0xa0);
+            }
+            *bufArray(buf, 0x34, 0x38, row) = lo;
+            *bufArray(buf, 0x40, 0x44, row) = *reinterpret_cast<float*>(&mem_0099D148);
+            *bufArray(buf, 0x1c, 0x20, row) = rhs;
+        }
+
+        if ((flags & 0x4) != 0) {
+            float* f4c = bufArray(buf, 0x4c, 0x50, row);
+            *f4c = lift_field<float>(contact, 0x9c);
+            if (*f4c < 0.0f) {
+                *f4c = 0.0f;
+            }
+        }
+
+        row += 1;
+
+        float tDir1[3] = {0.0f, 0.0f, 0.0f};
+        float tDir2[3] = {0.0f, 0.0f, 0.0f};
+
+        if (frictionMode != 0) {
+            int32_t flag1 = flags & 0x1;
+            const float* nVec = reinterpret_cast<const float*>(contact + 0x4c);
+            if (flag1 != 0) {
+                tDir1[0] = lift_field<float>(contact, 0x6c);
+                tDir1[1] = lift_field<float>(contact, 0x70);
+                tDir1[2] = lift_field<float>(contact, 0x74);
+                float d = nVec[0] * tDir1[0] + nVec[1] * tDir1[1] + nVec[2] * tDir1[2];
+                tDir1[0] -= d * nVec[0];
+                tDir1[1] -= d * nVec[1];
+                tDir1[2] -= d * nVec[2];
+            } else {
+                tDir1[0] = relVel[0] - normalRelVel * nVec[0];
+                tDir1[1] = relVel[1] - normalRelVel * nVec[1];
+                tDir1[2] = relVel[2] - normalRelVel * nVec[2];
+            }
+
+            float tLen = ext_007E46B0(tDir1);
+            bool smallTangent = (tLen <= mem_00968ED8);
+
+            if (frictionMode == 1 && smallTangent) {
+                // Skip friction row 1 and 2
+                if (lift_field<int32_t>(srcBytes, 0x160) == 0) {
+                    ext_007CDC00(buf, static_cast<uint32_t>(row));
+                }
+                contact = lift_field<uint8_t*>(contact, 0x5c);
+                continue;
+            }
+
+            if (frictionMode != 1 && smallTangent) {
+                ext_007CD690(nVec, tDir1, tDir2);
+            } else {
+                tDir2[0] = tDir1[1] * nVec[2] - tDir1[2] * nVec[1];
+                tDir2[1] = tDir1[2] * nVec[0] - tDir1[0] * nVec[2];
+                tDir2[2] = tDir1[0] * nVec[1] - tDir1[1] * nVec[0];
+
+                if (flag1 == 0) {
+                    double c = mem_0099DE28;
+                    float a[3] = {
+                        static_cast<float>(c * tDir2[0]),
+                        static_cast<float>(c * tDir2[1]),
+                        static_cast<float>(c * tDir2[2])
+                    };
+                    float b[3] = {
+                        static_cast<float>(c * tDir1[0]),
+                        static_cast<float>(c * tDir1[1]),
+                        static_cast<float>(c * tDir1[2])
+                    };
+                    tDir1[0] = a[0] + b[0];
+                    tDir1[1] = a[1] + b[1];
+                    tDir1[2] = a[2] + b[2];
+                    tDir2[0] = a[0] - b[0];
+                    tDir2[1] = a[1] - b[1];
+                    tDir2[2] = a[2] - b[2];
+                    frictionScale = mem_0099DE24;
+                }
+            }
+
+            ext_007CE490(row, buf, src);
+            ext_007CE900(tDir1, buf, row, rA, rB, static_cast<int32_t>(reinterpret_cast<uintptr_t>(bodyA)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(bodyB)));
+
+            if ((flags & 0x10) != 0) {
+                float* f4c = bufArray(buf, 0x4c, 0x50, row);
+                *f4c = lift_field<float>(contact, 0xac);
+                if (*f4c < 0.0f) {
+                    *f4c = 0.0f;
+                }
+            }
+
+            if ((flags & 0x40) != 0) {
+                *bufArray(buf, 0x1c, 0x20, row) = lift_field<float>(contact, 0xbc);
+            }
+
+            if (flag100 != 0) {
+                float* rhsPtr = bufArray(buf, 0x1c, 0x20, row);
+                float extraDot = lift_field<float>(contact, 0x78) * tDir1[0]
+                               + lift_field<float>(contact, 0x7c) * tDir1[1]
+                               + lift_field<float>(contact, 0x80) * tDir1[2];
+                if (lift_field<int32_t>(srcBytes, 0xb8) == -1) {
+                    *rhsPtr += extraDot;
+                } else if (lift_field<int32_t>(srcBytes, 0xb4) == -1) {
+                    *rhsPtr -= extraDot;
+                }
+                lift_field<float>(contact, 0xbc) = *rhsPtr;
+            }
+
+            int32_t mode88 = lift_field<int32_t>(contact, 0x88);
+            float hi1 = (mode88 == 0 || mode88 == 1)
+                      ? lift_field<float>(contact, 0xa4) * frictionScale
+                      : static_cast<float>(mem_0092C180);
+            *bufArray(buf, 0x40, 0x44, row) = hi1;
+            *bufArray(buf, 0x34, 0x38, row) = -hi1;
+            row += 1;
+        }
+
+        if (frictionMode == 2) {
+            ext_007CE490(row, buf, src);
+            ext_007CE900(tDir2, buf, row, rA, rB, static_cast<int32_t>(reinterpret_cast<uintptr_t>(bodyA)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(bodyB)));
+
+            if ((flags & 0x20) != 0) {
+                float* f4c = bufArray(buf, 0x4c, 0x50, row);
+                *f4c = lift_field<float>(contact, 0xb8);
+                if (*f4c < 0.0f) {
+                    *f4c = 0.0f;
+                }
+            }
+
+            if ((flags & 0x80) != 0) {
+                *bufArray(buf, 0x1c, 0x20, row) = lift_field<float>(contact, 0xc0);
+            }
+
+            if (flag100 != 0) {
+                float* rhsPtr = bufArray(buf, 0x1c, 0x20, row);
+                float extraDot = lift_field<float>(contact, 0x78) * tDir2[0]
+                               + lift_field<float>(contact, 0x7c) * tDir2[1]
+                               + lift_field<float>(contact, 0x80) * tDir2[2];
+                if (lift_field<int32_t>(srcBytes, 0xb8) == -1) {
+                    *rhsPtr += extraDot;
+                } else if (lift_field<int32_t>(srcBytes, 0xb4) == -1) {
+                    *rhsPtr -= extraDot;
+                }
+                lift_field<float>(contact, 0xbc) = *rhsPtr;
+            }
+
+            int32_t mode8c = lift_field<int32_t>(contact, 0x8c);
+            float hi2 = (mode8c == 0 || mode8c == 1)
+                      ? lift_field<float>(contact, 0xb0) * frictionScale
+                      : static_cast<float>(mem_0092C180);
+            *bufArray(buf, 0x40, 0x44, row) = hi2;
+            *bufArray(buf, 0x34, 0x38, row) = -hi2;
+            row += 1;
+        }
+
+        if (lift_field<int32_t>(srcBytes, 0x160) == 0) {
+            ext_007CDC00(buf, static_cast<uint32_t>(row));
+        }
+        contact = lift_field<uint8_t*>(contact, 0x5c);
+    }
+
+    if (lift_field<int32_t>(srcBytes, 0x160) != 0) {
+        ext_007CDC00(buf, static_cast<uint32_t>(row));
+    }
+}
+} // namespace lift_007CEA00
