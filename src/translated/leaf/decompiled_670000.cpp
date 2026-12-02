@@ -11876,3 +11876,96 @@ void __cdecl fn_00672AD0(void** begin, void** end) {
     } while (edi != end);
 }
 } // namespace lift_00672AD0
+
+// [0x006734B0] sub_006734B0 (287 bytes)
+namespace lift_006734B0 {
+extern bool ext_00673050(void* self, const void* name, const uint32_t* key, bool throwOnDup);
+extern uint32_t __cdecl ext_00686E60(void* arg0);
+extern void ext_0059A140(void* self, void* out, void* a2, void* a3, void* a4);
+extern void ext_00673130(void* self, void* arg0, uint32_t arg1);
+extern int mem_00925134;
+
+namespace lift_006734B0 {
+namespace {
+
+void InvalidParameter() {
+    auto handler = *reinterpret_cast<void (**)()>(&mem_00925134);
+    handler();
+}
+
+void CheckRange(const void* first, const void* last) {
+    if (reinterpret_cast<uintptr_t>(first) > reinterpret_cast<uintptr_t>(last)) {
+        InvalidParameter();
+    }
+}
+
+void CheckDereferenceable(const void* cur, const void* end) {
+    if (reinterpret_cast<uintptr_t>(cur) >= reinterpret_cast<uintptr_t>(end)) {
+        InvalidParameter();
+    }
+}
+
+} // namespace
+} // namespace lift_006734B0
+
+// @name sub_006734B0
+// @summary Iterates elements of the vector at arg0+0x1C (stride 0x2C), inserts each into self+0x04 with its index, maps its +0x20 virtual +0x30 result via ext_00686E60 into self+0x14, and finishes with ext_00673130(self, arg0+0x2C, 0).
+// @field Self +0x04 uint32_t field_0x04
+// @field Self +0x14 uint32_t field_0x14
+void fn_006734B0(void* self, void* arg0) {
+    using namespace lift_006734B0;
+
+    uint8_t* vec1 = reinterpret_cast<uint8_t*>(arg0) + 0x1C;
+    uint8_t* cur = lift_field<uint8_t*>(vec1, 0x04);
+    CheckRange(cur, lift_field<void*>(vec1, 0x08));
+
+    uint8_t* vec2 = reinterpret_cast<uint8_t*>(self) + 0x14;
+
+    while (true) {
+        void* end = lift_field<void*>(vec1, 0x08);
+        CheckRange(lift_field<void*>(vec1, 0x04), end);
+        if (cur == end) {
+            break;
+        }
+
+        uint8_t* vec2_begin = lift_field<uint8_t*>(vec2, 0x04);
+        uint32_t index = 0;
+        if (vec2_begin != nullptr) {
+            uint8_t* vec2_end = lift_field<uint8_t*>(vec2, 0x08);
+            index = static_cast<uint32_t>(static_cast<int32_t>(vec2_end - vec2_begin) >> 2);
+        }
+
+        CheckDereferenceable(cur, lift_field<void*>(vec1, 0x08));
+        ext_00673050(reinterpret_cast<uint8_t*>(self) + 0x04, cur, &index, true);
+
+        CheckDereferenceable(cur, lift_field<void*>(vec1, 0x08));
+        void* obj = lift_field<void*>(cur, 0x20);
+        void** vtable = *reinterpret_cast<void***>(obj);
+        auto vfn = reinterpret_cast<void* (__thiscall*)(void*)>(vtable[0x30 / 4]);
+        void* vres = vfn(obj);
+        uint32_t val = ext_00686E60(vres);
+
+        uint8_t* begin = lift_field<uint8_t*>(vec2, 0x04);
+        int32_t size = 0;
+        if (begin != nullptr) {
+            size = static_cast<int32_t>(lift_field<uint8_t*>(vec2, 0x08) - begin) >> 2;
+        }
+        if (begin != nullptr &&
+            static_cast<uint32_t>(size) < static_cast<uint32_t>(static_cast<int32_t>(lift_field<uint8_t*>(vec2, 0x0C) - begin) >> 2)) {
+            uint8_t* vec2_end = lift_field<uint8_t*>(vec2, 0x08);
+            *reinterpret_cast<uint32_t*>(vec2_end) = val;
+            lift_field<uint8_t*>(vec2, 0x08) = vec2_end + 4;
+        } else {
+            uint8_t* vec2_end = lift_field<uint8_t*>(vec2, 0x08);
+            CheckRange(begin, vec2_end);
+            uint32_t out_iter[3] = {};
+            ext_0059A140(vec2, out_iter, vec2, vec2_end, &val);
+        }
+
+        CheckDereferenceable(cur, lift_field<void*>(vec1, 0x08));
+        cur += 0x2C;
+    }
+
+    ext_00673130(self, reinterpret_cast<uint8_t*>(arg0) + 0x2C, 0);
+}
+} // namespace lift_006734B0
