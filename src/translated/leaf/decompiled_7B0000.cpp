@@ -14417,3 +14417,31 @@ void fn_007B9620(void* slot, uint32_t mode) {
     ext_007B94E0(slot, mode);
 }
 } // namespace lift_007B9620
+
+// [0x007B8AE0]
+namespace lift_007B8AE0 {
+// @name process3dsKeyframerAndNames
+// @summary Processes 3DS keyframer chunks and resolves object names for a scene root, reporting error 2 if null.
+
+
+extern uint8_t mem_00B61219;
+void ext_007AA510(uint32_t idx);
+void ext_007B8BA0();
+void ext_007B8C10(void* rootPtr);
+void ext_007B8E60(void* rootPtr);
+void ext_007B8BB0();
+
+void fn_007B8AE0(void* rootPtr) {
+    if (!rootPtr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007B8BA0();
+    ext_007B8C10(rootPtr);
+    ext_007B8E60(rootPtr);
+    ext_007B8BB0();
+}
+} // namespace lift_007B8AE0
