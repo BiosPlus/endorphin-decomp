@@ -7456,3 +7456,50 @@ uint32_t __stdcall sub_00750940(uint32_t arg0, uint32_t arg1) {
     return ext_007509E0(arg0, arg1, params, 1);
 }
 } // namespace lift_00750940
+
+// [0x0075D230]
+namespace lift_0075D230 {
+// @name sub_0075D230
+// @summary Iterates over items from arg1's container and registers each with sub_006E57B0.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern int32_t __fastcall ext_006DC460(void* self);
+extern int32_t __fastcall ext_006C9360(void* self);
+extern uint8_t __fastcall ext_0079D6D0(const void* self);
+extern void __fastcall ext_006E57B0(void* self);
+
+uint8_t __thiscall fn_0075D230(void* self, void* arg1) {
+    auto get_count = [](void* target) -> int32_t {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DC460(target)));
+        void* list = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C9360(obj)));
+        void** vtable = *reinterpret_cast<void***>(list);
+        using GetCountFn = int32_t(__thiscall*)(void*);
+        return reinterpret_cast<GetCountFn>(vtable[0x14 / sizeof(void*)])(list);
+    };
+
+    int32_t i = 0;
+    if (get_count(arg1) <= 0) {
+        return 1;
+    }
+
+    do {
+        void* field_ac = lift_field<void*>(self, 0xAC);
+        void* param_ptr = field_ac ? static_cast<void*>(static_cast<uint8_t*>(field_ac) + 4) : nullptr;
+
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DC460(arg1)));
+        void* list = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C9360(obj)));
+
+        uint8_t flag = ext_0079D6D0(lift_field<const void*>(self, 0xAC));
+        void** vtable = *reinterpret_cast<void***>(list);
+        using GetItemFn = void*(__thiscall*)(void*, int32_t, void*, int32_t, int32_t, int32_t, uintptr_t, int32_t, uint32_t);
+        void* item = reinterpret_cast<GetItemFn>(vtable[0x18 / sizeof(void*)])(
+            list, i, param_ptr, 1, 1, 1, 0x00AA9470u, 1, static_cast<uint32_t>(flag));
+        ext_006E57B0(item);
+
+        ++i;
+    } while (i < get_count(arg1));
+
+    return 1;
+}
+} // namespace lift_0075D230
