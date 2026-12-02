@@ -50,6 +50,7 @@ float fn_0058F600(float value) {
 } // namespace lift_0058F590
 } // namespace lift_0058F600
 #include <istream>
+#include <fstream>
 
 // [0x0058F620] sub_0058F620 (16 bytes)
 namespace lift_0058F620 {
@@ -8306,3 +8307,61 @@ bool __thiscall fn_00580100(void* self, std::istream* stream) {
     return !tok->empty();
 }
 } // namespace lift_00580100
+
+// [0x005828C0]
+namespace lift_005828C0 {
+// @name Unknown::loadFile_005828C0
+// @class Unknown
+// @summary Open a file, reset state, parse sectioned stream and sub-data, set loaded flag on success, or throw on open failure.
+// @field Unknown +0x00 void* field_0x00
+
+void ext_00581D90(void* self);
+bool ext_00580100(void* self, void* stream);
+bool ext_00582860(void* self, void* stream);
+void* ext_00403560(void* self, const void* src);
+void ext_006A6DD2(void);
+
+extern const char mem_0095A05C[];
+extern const char mem_00941F08[];
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_009250C4;
+extern uint32_t mem_009250DC;
+extern uint32_t mem_009250C8;
+extern uint32_t mem_009250CC;
+extern uint32_t mem_00924FCC;
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FF4;
+
+bool fn_005828C0(void* self, const std::string* filename) {
+    (void)mem_00924FF0;
+    (void)mem_009250C4;
+    (void)mem_009250DC;
+    (void)mem_009250C8;
+    (void)mem_009250CC;
+    (void)mem_00924FCC;
+    (void)mem_00924ECC;
+    (void)mem_00924FF4;
+
+    std::ifstream ifs(filename->c_str(), std::ios::in);
+    if (!ifs) {
+        std::string msg = std::string(mem_0095A05C) + *filename + mem_00941F08;
+        uint8_t exc[0x28]{};
+        ext_00403560(exc, &msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x9570DCu;
+        ext_006A6DD2();
+        return false;
+    }
+
+    void* inner = *static_cast<void**>(self);
+    ext_00581D90(inner);
+
+    if (!ext_00580100(self, &ifs) || !ext_00582860(self, &ifs)) {
+        ifs.close();
+        return false;
+    }
+
+    ifs.close();
+    *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(*static_cast<void**>(self)) + 0xF4) = 1;
+    return true;
+}
+} // namespace lift_005828C0
