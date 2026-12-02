@@ -9,6 +9,9 @@
 namespace lifted_layout {
 struct KeyNode_Fields {
     // +0x0   int32_t                  key  (evidence: 0x0085D190)
+    // +0x4   void*                    stream  (evidence: 0x0080BDC0)
+    // +0x8   uint32_t                 offset  (evidence: 0x0080BDC0)
+    // +0xC   uint32_t                 length  (evidence: 0x0080BDC0)
     // +0x14  void*                    firstChild  (evidence: 0x0085D190)
     // +0x18  void*                    nextSibling  (evidence: 0x0085D190)
 };

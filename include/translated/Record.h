@@ -62,6 +62,7 @@ struct Record_Fields {
     // +0x20  uint32_t                 field_0x20  (evidence: 0x00699BD0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  field_0x20  (evidence: 0x00492C60) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    first_child  (evidence: 0x0080BA60) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    nodeChain  (evidence: 0x0080BDC0) // CONFLICT: multiple definitions at +0x20
     // +0x21  uint8_t                  field_0x21  (evidence: 0x00492C60)
     // +0x24  void*                    field_0x24  (evidence: 0x00699BD0)
     // +0x28  uint32_t                 children_first  (evidence: 0x005A7D20) // CONFLICT: multiple definitions at +0x28
