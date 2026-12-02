@@ -7347,3 +7347,53 @@ void* fn_007A9C80(void* self, uint32_t index, uint32_t type) {
     return nullptr;
 }
 } // namespace lift_007A9C80
+
+// [0x007A5F80]
+namespace lift_007A5F80 {
+extern uint8_t mem_00B61219;
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A9360(void* self);
+extern void ext_007B2D80(void* root, uint32_t key, void** out);
+extern void ext_007A62F0(void* chunk, void** outCamera);
+
+// @name Scene3ds::GetCamera
+// @class Scene3ds
+// @summary Finds the index-th object with a 0x4700 camera chunk in the 3DS scene and parses it into outCamera.
+// @field Scene3ds +0x08 void* objectsArray
+void fn_007A5F80(void* self, uint32_t index, void** outCamera) {
+    if (self == nullptr || outCamera == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007A9360(self);
+
+    void* objectsArray = lift_field<void*>(self, 0x08);
+    uint32_t count = *reinterpret_cast<uint32_t*>(objectsArray);
+    uint32_t camIndex = 0;
+
+    for (uint32_t i = 0; i < count; ++i) {
+        uint8_t* entries = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(objectsArray) + 0x04);
+        void* objChunk = *reinterpret_cast<void**>(entries + i * 8 + 0x04);
+
+        void* foundNode = nullptr;
+        ext_007B2D80(objChunk, 0x4700, &foundNode);
+
+        if (foundNode != nullptr) {
+            if (camIndex == index) {
+                void* curObjectsArray = lift_field<void*>(self, 0x08);
+                uint8_t* curEntries = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(curObjectsArray) + 0x04);
+                void* curObjChunk = *reinterpret_cast<void**>(curEntries + i * 8 + 0x04);
+                ext_007A62F0(curObjChunk, outCamera);
+            }
+            ++camIndex;
+        }
+
+        objectsArray = lift_field<void*>(self, 0x08);
+        count = *reinterpret_cast<uint32_t*>(objectsArray);
+    }
+}
+} // namespace lift_007A5F80
