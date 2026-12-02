@@ -22,6 +22,7 @@ void fn_008113C4(void* self) {
     (void)kFlagTable_008113C4;
 }
 } // namespace lift_008113C4
+#include <cstdarg>
 
 // [0x008110F0] sub_008110F0 (32 bytes)
 namespace lift_008110F0 {
@@ -1293,3 +1294,18 @@ uint32_t fn_00810730(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_
     return (uint32_t)r;
 }
 } // namespace lift_00810730
+
+// [0x00810520]
+namespace lift_00810520 {
+extern uint32_t ext_00810550(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// @name FormatAndDispatchV
+// @summary Variadic wrapper that packs trailing arguments into a va_list and forwards to ParseFormatAndDispatch (0x00810550) with a null fourth argument.
+uint32_t fn_00810520(uint32_t a1, uint32_t a2, ...) {
+    va_list ap;
+    va_start(ap, a2);
+    uint32_t result = ext_00810550(a1, a2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ap)), 0);
+    va_end(ap);
+    return result;
+}
+} // namespace lift_00810520
