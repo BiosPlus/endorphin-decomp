@@ -12003,3 +12003,63 @@ void __thiscall fn_00661330(void* self, const void* prefix_str, void* out_vec, u
     ext_00660870(out, tmp_iter, out, new_end, out, end);
 }
 } // namespace lift_00661330
+
+// [0x006633B0] sub_006633B0 (192 bytes)
+namespace lift_006633B0 {
+extern void ext_006632B0(const char* path, void* out_str);
+extern bool ext_006630C0(void* self);
+extern void ext_006A3BB0(const void* src, void* dst, const void* key);
+extern void* ext_00697EE0();
+extern void __thiscall ext_00698060(void* self, const void* src, void* dst);
+extern void ext_006A3E10(const char* filename, void* out, const void* prefix_or_key);
+
+extern int mem_00924FE8; // MSVCP80 std::string::basic_string()
+extern int mem_00924EAC; // MSVCP80 std::string::size()
+extern int mem_00925058; // MSVCP80 std::string::resize(size_t)
+extern int mem_00924FF4; // MSVCP80 std::string::~basic_string()
+extern int mem_00B590E8; // 32-byte XOR-derived key / prefix
+
+namespace {
+
+constexpr size_t kStdStringSize = 0x1C;
+
+using StdStringDefaultCtor = void(__thiscall*)(void* self);
+using StdStringDtor = void(__thiscall*)(void* self);
+using StdStringSize = uint32_t(__thiscall*)(const void* self);
+using StdStringResize = void(__thiscall*)(void* self, uint32_t new_size);
+
+struct MsvcStringGuard {
+    void* ptr;
+    StdStringDtor dtor;
+    ~MsvcStringGuard() { dtor(ptr); }
+};
+
+}  // namespace
+
+// @name readAndDecryptCompressedLicenseFile
+// @summary Reads a file into out_str; if it ends with the 16-byte key, strips it, decrypts, and zlib-inflates, otherwise falls back to readAndDecryptLicenseFile.
+void fn_006633B0(const char* filename, void* out_str) {
+    alignas(8) uint8_t temp_str[kStdStringSize];
+    auto ctor = reinterpret_cast<StdStringDefaultCtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE8)));
+    ctor(temp_str);
+    auto dtor = reinterpret_cast<StdStringDtor>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FF4)));
+    MsvcStringGuard guard{temp_str, dtor};
+
+    ext_006632B0(filename, out_str);
+
+    auto str_size = reinterpret_cast<StdStringSize>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924EAC)));
+    (void)str_size(out_str);
+
+    if (ext_006630C0(out_str)) {
+        uint32_t sz = str_size(out_str);
+        auto str_resize = reinterpret_cast<StdStringResize>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925058)));
+        str_resize(out_str, sz - 0x10);
+
+        ext_006A3BB0(out_str, temp_str, &mem_00B590E8);
+        void* zlib_wrapper = ext_00697EE0();
+        ext_00698060(zlib_wrapper, temp_str, out_str);
+    } else {
+        ext_006A3E10(filename, out_str, &mem_00B590E8);
+    }
+}
+} // namespace lift_006633B0
