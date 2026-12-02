@@ -13844,3 +13844,262 @@ void fn_004303A0(void) {
                  reinterpret_cast<void*>(static_cast<uintptr_t>(1u)));
 }
 } // namespace lift_004303A0
+
+// [0x00438000] sub_00438000 (1483 bytes)
+namespace lift_00438000 {
+// Callees (MFC80 IAT thunks and sibling lifted functions).
+extern int32_t ext_006A65DA(void* self, uint32_t arg);                 // thunk_MFC80_ord_4299
+extern void* ext_006A5EDE();                                           // thunk_MFC80_ord_1084 (AfxGetApp)
+extern void* ext_006A63D6(uint32_t a, uint32_t b, uint32_t c);         // thunk_MFC80_ord_1063
+extern void ext_006A616C(void* self, void* menu);                      // thunk_MFC80_ord_1283
+extern void ext_006A65D4(void* self, uint32_t arg);                    // thunk_MFC80_ord_2145
+extern bool ext_00437230(void* self, void* a1, uint32_t a2, uint32_t a3,
+                             uint32_t a4, uint32_t a5, uint32_t a6);       // Owner::AttachNewBlock
+extern void ext_006A65CE(void* self, uint32_t arg);                    // thunk_MFC80_ord_2144
+extern void ext_006A650E(void* self, void* a, uint32_t b, uint32_t c); // thunk_MFC80_ord_2003
+extern void ext_006A5E72(void* self, uint32_t arg);                    // thunk_MFC80_ord_6090
+extern void ext_006A63B2(void* self, uint32_t a, uint32_t b,
+                             uint32_t c, uint32_t d);                      // thunk_MFC80_ord_5733
+extern void ext_0041DBC0(void* self, void* arg1, void* arg2);          // Unknown::recreateSubobjects_0041DBC0
+extern void* ext_00465B30();                                           // get_global_field_0x58
+extern void* ext_006A5C62(uint32_t arg);                               // thunk_MFC80_ord_762
+extern void* ext_004609F0(void* self, uint32_t arg1);                  // Unknown::ctor_004609F0
+extern void* ext_00401100(void* self);                                 // Unknown::ctor_00401100
+extern void ext_004013C0(void* self);                                  // Unknown::layoutAndSetChildFonts
+extern void ext_00437DC0(void* self, uint32_t arg);                    // sub_00437DC0
+extern int32_t ext_006A6532(void* ecx, uint32_t a, uint32_t b, uint32_t c); // thunk_MFC80_ord_3109
+extern void ext_00662F20();                                            // sub_00662F20
+extern void* ext_0041B3D0(void* self, uint32_t arg);                   // Unknown::initBrushedSubobjects_0041B3D0
+extern void ext_00430EB0(void* self, void* newValue);                  // AssignReleasingOld
+extern void ext_006A60D0(void* self);                                  // thunk_MFC80_ord_5833
+
+// Import / data slots (IAT entries and rdata values).
+extern int mem_0092565C;   // USER32!LoadIconA
+extern int mem_00925694;   // USER32!SendMessageA
+extern int mem_009256EC;   // USER32!LoadMenuA
+extern int mem_009256F4;   // USER32!SetMenu
+extern int mem_0093A078;   // data: pointer value
+extern int mem_0093A068;   // data: pointer value
+extern int mem_00925700;   // USER32!SetForegroundWindow
+extern int mem_00925664;   // USER32!SetTimer
+extern int mem_009242FC;   // MFC80!ord_310
+extern int mem_00924648;   // MFC80!ord_4035
+extern int mem_00924300;   // MFC80!ord_876
+extern int mem_009242F8;   // MFC80!ord_784
+extern int mem_009242F4;   // MFC80!ord_578
+
+using FnLoadIcon     = HICON (*)(HINSTANCE, LPCSTR);
+using FnLoadMenu     = HMENU (*)(HINSTANCE, LPCSTR);
+using FnSendMessage  = LRESULT (*)(HWND, UINT, WPARAM, LPARAM);
+using FnSetMenu      = BOOL (*)(HWND, HMENU);
+using FnSetForeground = BOOL (*)(HWND);
+using FnSetTimer     = uintptr_t (*)(HWND, uintptr_t, uint32_t, uintptr_t);
+using FnThis0        = void (*)(void*);
+using FnThis1        = void (*)(void*, uint32_t);
+using FnThisRet      = void* (*)(void*);
+using FnThisPtr      = void (*)(void*, void*);
+using VCallDs        = int32_t (*)(void*, void*, uint32_t, uint32_t, uint32_t);
+using VCallPtr       = void (*)(void*, void*);
+using VCallU32Ptr    = void (*)(void*, uint32_t, void*);
+using VCallU32U32    = void (*)(void*, uint32_t, uint32_t);
+using VCallPtrU32U32 = void (*)(void*, void*, uint32_t, uint32_t);
+
+// Reads an import slot / data word through its address (IAT indirect call).
+template <typename Fn>
+inline Fn iat(const int& slot) {
+    return *reinterpret_cast<const Fn*>(&slot);
+}
+
+// Loads a function pointer from a vtable slot of `obj`.
+template <typename Fn>
+inline Fn vslot(void* obj, ptrdiff_t off) {
+    void* vt = lift_field<void*>(obj, 0);
+    return *reinterpret_cast<const Fn*>(reinterpret_cast<const uint8_t*>(vt) + off);
+}
+
+inline LPCSTR IntRes(uintptr_t id) { return reinterpret_cast<LPCSTR>(id); }
+
+// @name Unknown::initMainWindowControls_00438000
+// @class Unknown
+// @summary Sets the window icons and menu, creates the child controls (via MFC thunks and sub_00437230), then starts a timer and loads the string resources; returns 0 on success, -1 on failure.
+// @field Unknown +0x20 HWND hwnd
+// @field Unknown +0x104 void* field_0x104
+// @field Unknown +0x10C void* field_0x10C
+// @field Unknown +0x110 void* field_0x110
+// @field Unknown +0x114 void* field_0x114
+// @field Unknown +0x11C void* field_0x11C
+// @field Unknown +0x120 void* field_0x120
+// @field Unknown +0x124 void* field_0x124
+// @field Unknown +0x144 void* field_0x144
+// @field Unknown +0x150 void* field_0x150
+// @field Unknown +0x158 void* field_0x158
+// @field Unknown +0x160 uint32_t field_0x160
+// @field Unknown +0x164 uint32_t field_0x164
+// @field Unknown +0x1AC void* menuHandle
+// @field Unknown +0xC4 uint8_t field_0xC4
+// @field Unknown +0xDC void* field_0xDC
+// @field Unknown +0xE0 void* field_0xE0
+int32_t fn_00438000(void* self, uint32_t arg) {
+    // SEH frame setup/teardown (fs:[0] push/restore) is MSVC boilerplate and omitted.
+    // The MSVC EH state write at [esp+0x30] is likewise omitted.
+
+    if (ext_006A65DA(self, arg) == -1) {
+        return -1;
+    }
+
+    // Load big (0xFC) and small (0xFD) icons from AfxGetApp()->m_hInstance.
+    HINSTANCE hinst = lift_field<void*>(ext_006A5EDE(), 0x8);
+    HICON bigIcon = iat<FnLoadIcon>(mem_0092565C)(hinst, IntRes(0xFC));
+    hinst = lift_field<void*>(ext_006A5EDE(), 0x8);
+    HICON smallIcon = iat<FnLoadIcon>(mem_0092565C)(hinst, IntRes(0xFD));
+
+    HWND hwnd = lift_field<HWND>(self, 0x20);
+    iat<FnSendMessage>(mem_00925694)(hwnd, 0x80, 1, reinterpret_cast<LPARAM>(bigIcon));
+    iat<FnSendMessage>(mem_00925694)(hwnd, 0x80, 0, reinterpret_cast<LPARAM>(smallIcon));
+
+    // Menu 0x81 and menu 0xE6 via ord_1063 + LoadMenuA, handed to the embedded objects at +0x1A8 / +0x1B0.
+    void* r1 = ext_006A63D6(0x81, 4, 0x81);
+    HMENU menu1 = iat<FnLoadMenu>(mem_009256EC)(reinterpret_cast<HINSTANCE>(r1), IntRes(0x81));
+    ext_006A616C(static_cast<uint8_t*>(self) + 0x1A8, menu1);
+
+    void* r2 = ext_006A63D6(0xE6, 4, 0xE6);
+    HMENU menu2 = iat<FnLoadMenu>(mem_009256EC)(reinterpret_cast<HINSTANCE>(r2), IntRes(0xE6));
+    ext_006A616C(static_cast<uint8_t*>(self) + 0x1B0, menu2);
+
+    // Menu handle stored at self+0x1AC (the +4 word of the embedded object at +0x1A8).
+    void* menu = lift_field<void*>(self, 0x1AC);
+    iat<FnSetMenu>(mem_009256F4)(hwnd, menu);
+
+    // Virtual slot 0x170 on the object at +0xDC.
+    void* dc = lift_field<void*>(self, 0xDC);
+    int32_t ok = vslot<VCallDs>(dc, 0x170)(dc, self, 0xDB, 0x50008200u, 0xE812u);
+    if (ok == 0) {
+        return -1;
+    }
+
+    ext_006A65D4(self, 0xF000);
+    void* e0 = lift_field<void*>(self, 0xE0);
+    ext_00437230(self, e0, 0x92FD6C, 0xE813, 0x4100, 0, 1);
+    ext_006A65CE(lift_field<void*>(self, 0xE0), 0xF000);
+    ext_006A650E(self, lift_field<void*>(self, 0xE0), 0xE81B, 0);
+
+    void* o104 = lift_field<void*>(self, 0x104);
+    ext_00437230(self, o104, 0x92FD64, 0xE80A, 0x1400, 0, 1);
+    ext_006A65CE(lift_field<void*>(self, 0x104), 0xF000);
+    ext_006A5E72(lift_field<void*>(self, 0x104), 0);
+    ext_006A650E(self, lift_field<void*>(self, 0x104), 0xE81E, 0);
+
+    void* o11c = lift_field<void*>(self, 0x11C);
+    ext_00437230(self, o11c, 0x92FD54, 0xE811, 0x1400, 0, 1);
+    ext_006A65CE(lift_field<void*>(self, 0x11C), 0x5000);
+    ext_006A650E(self, lift_field<void*>(self, 0x11C), 0xE81D, 0);
+
+    // Clear style bits on the control at +0x11C: ((style & ~0xF) | 0x20).
+    {
+        void* c = lift_field<void*>(self, 0x11C);
+        uint32_t style = lift_field<uint32_t>(c, 0x94);
+        style = (style & ~0xFu) | 0x20u;
+        lift_field<uint32_t>(c, 0x94) = style;
+        ext_006A63B2(lift_field<void*>(self, 0x11C), 0xF, 0xF, 0xF, 0xF);
+    }
+
+    // Layout call on the object at +0x120, using the layout block at esp+0x14.
+    void* o120 = lift_field<void*>(self, 0x120);
+    uint32_t layoutBuf[4] = {0, 0, 0, 0};
+    ext_0041DBC0(o120, o11c, layoutBuf);
+    void* wnd = ext_00465B30();
+    void* o2c = lift_field<void*>(wnd, 0x2C);
+    vslot<VCallPtr>(o2c, 0x8)(o2c, lift_field<void*>(self, 0x120));
+
+    ext_00437230(self, lift_field<void*>(self, 0x114), 0x92FD48, 0xE816, 0x8200, 0, 1);
+    ext_006A65CE(lift_field<void*>(self, 0x114), 0x5000);
+    ext_006A5E72(lift_field<void*>(self, 0x114), 0);
+    ext_006A650E(self, lift_field<void*>(self, 0x114), 0xE81E, 0);
+
+    ext_00437230(self, lift_field<void*>(self, 0x10C), 0x92FD38, 0xE815, 0x8200, 0, 1);
+    ext_006A65CE(lift_field<void*>(self, 0x10C), 0xA000);
+    ext_006A650E(self, lift_field<void*>(self, 0x10C), 0xE81E, 0);
+
+    // Optional sub-object at +0x110: create a new one if the factory returns non-null.
+    void* f1 = ext_006A5C62(0x284);
+    void* newObj = nullptr;
+    if (f1 != nullptr) {
+        newObj = ext_004609F0(f1, 0);
+    }
+    void* old110 = lift_field<void*>(self, 0x110);
+    if (newObj != old110 && old110 != nullptr) {
+        vslot<FnThis1>(old110, 0x4)(old110, 1); // Release-style
+    }
+    lift_field<void*>(self, 0x110) = newObj;
+    vslot<VCallU32Ptr>(newObj, 0x13C)(newObj, 0x173, self);
+
+    // Optional sub-object at +0x144.
+    void* f2 = ext_006A5C62(0x174);
+    void* newObj2 = nullptr;
+    if (f2 != nullptr) {
+        newObj2 = ext_00401100(f2);
+    }
+    void* old144 = lift_field<void*>(self, 0x144);
+    if (newObj2 != old144 && old144 != nullptr) {
+        vslot<FnThis1>(old144, 0x4)(old144, 1); // Release-style
+    }
+    lift_field<void*>(self, 0x144) = newObj2;
+    vslot<VCallPtrU32U32>(newObj2, 0x13C)(newObj2, self, 0x80C80000u, 0x80u);
+    ext_004013C0(lift_field<void*>(self, 0x144));
+
+    ext_00437230(self, lift_field<void*>(self, 0x150), 0x92FD20, 0xE819, 0x1400, 0, 1);
+    ext_006A65CE(lift_field<void*>(self, 0x150), 0x5000);
+    ext_006A5E72(lift_field<void*>(self, 0x150), 0);
+    ext_006A63B2(lift_field<void*>(self, 0x150), 0xF, 0xF, 0xF, 0xF);
+    ext_006A650E(self, lift_field<void*>(self, 0x150), 0xE81F, 0);
+
+    ext_00437230(self, lift_field<void*>(self, 0x158), 0x92FD14, 0xE81A, 0x1400, 0, 1);
+    ext_006A65CE(lift_field<void*>(self, 0x158), 0xF000);
+    ext_006A5E72(lift_field<void*>(self, 0x158), 0);
+    ext_006A63B2(lift_field<void*>(self, 0x158), 0xF, 0xF, 0xF, 0xF);
+    ext_006A650E(self, lift_field<void*>(self, 0x158), 0xE81F, 0);
+
+    ext_00437DC0(self, 0);
+
+    // Global config pair -> ord_3109; if it returns nonzero, run the foreground / timer path.
+    uint32_t g1 = static_cast<uint32_t>(mem_0093A078);
+    uint32_t g2 = static_cast<uint32_t>(mem_0093A068);
+    if (ext_006A6532(reinterpret_cast<void*>(0xAD6BC8u), g2, g1, 1) != 0) {
+        ext_00662F20();
+        void* o124 = lift_field<void*>(self, 0x124);
+        if (o124 != nullptr) {
+            iat<FnSetForeground>(mem_00925700)(lift_field<HWND>(o124, 0x20));
+        } else {
+            void* f3 = ext_006A5C62(0x208);
+            void* newObj3 = nullptr;
+            if (f3 != nullptr) {
+                newObj3 = ext_0041B3D0(f3, 0);
+            }
+            ext_00430EB0(static_cast<uint8_t*>(self) + 0x124, newObj3);
+            void* o124b = lift_field<void*>(self, 0x124);
+            vslot<VCallU32U32>(o124b, 0x13C)(o124b, 0x320, 0);
+            lift_field<uint8_t>(lift_field<void*>(self, 0x124), 0x11C) = 1;
+            ext_006A5E72(lift_field<void*>(self, 0x124), 5);
+        }
+        ext_006A60D0(lift_field<void*>(self, 0x124));
+    }
+
+    // Timers: SetTimer(hwnd, 1, 0x21, 0) and SetTimer(hwnd, 2, 0xEA60, 0).
+    HWND hwnd2 = lift_field<HWND>(self, 0x20);
+    uintptr_t t1 = iat<FnSetTimer>(mem_00925664)(hwnd2, 1, 0x21, 0);
+    lift_field<uintptr_t>(self, 0x160) = t1;
+    uintptr_t t2 = iat<FnSetTimer>(mem_00925664)(hwnd2, 2, 0xEA60, 0);
+    lift_field<uintptr_t>(self, 0x164) = t2;
+
+    // Load two CString resources (ord_310 ctor, ord_4035 LoadString(0xE003), ord_876 GetString, ord_784 set, ord_578 dtor).
+    uint32_t cs1 = 0;
+    uint32_t cs2 = 0;
+    iat<FnThis0>(mem_009242FC)(&cs1);
+    iat<FnThis1>(mem_00924648)(&cs2, 0xE003);
+    void* str = iat<FnThisRet>(mem_00924300)(&cs1);
+    iat<FnThisPtr>(mem_009242F8)(static_cast<uint8_t*>(self) + 0xC4, str);
+    iat<FnThis0>(mem_009242F4)(&cs1);
+
+    return 0;
+}
+} // namespace lift_00438000
