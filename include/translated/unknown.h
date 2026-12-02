@@ -137,6 +137,7 @@ struct unknown_Fields {
     // +0xDC  uint32_t                 field_0xdc  (evidence: 0x00448600)
     // +0xE0  void*                    field_0xe0  (evidence: 0x0044A900) // CONFLICT: multiple definitions at +0xE0
     // +0xE0  void* field_0xE0 (list head->next, used as iterator end sentinel)  (evidence: 0x0049DFA0) // CONFLICT: multiple definitions at +0xE0
+    // +0xE8  uint32_t                 field_0xE8  (evidence: 0x006DCB40)
     // +0xF0  uint32_t                 field_0xf0  (evidence: 0x0044A900)
     // +0xF4  uint8_t                  field_0xf4  (evidence: 0x0044A900)
     // +0xFC  void*                    field_0xfc  (evidence: 0x006D66A0)

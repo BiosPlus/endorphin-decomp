@@ -10515,3 +10515,18 @@ extern char* __thiscall fn_006D9940(void* self, char* buf, int32_t units, int32_
     }
 }
 } // namespace lift_006D9940
+
+// [0x006DCB40]
+namespace lift_006DCB40 {
+// @name sub_006DCB40
+// @summary Calls sub_006DC6A0 with mem_00AA8CB0 and zeroes field_0xE8.
+// @field unknown +0xE8 uint32_t field_0xE8
+
+extern uint8_t mem_00AA8CB0[];
+extern void __thiscall ext_006DC6A0(void* self, const void* arg);
+
+void __thiscall sub_006DCB40(void* self) {
+    ext_006DC6A0(self, mem_00AA8CB0);
+    lift_field<uint32_t>(self, 0xE8) = 0;
+}
+} // namespace lift_006DCB40
