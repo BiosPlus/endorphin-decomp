@@ -9495,3 +9495,37 @@ uint32_t __thiscall fn_00697F40(void* self, const void* inStr, void* outStr, uin
     return totalLen;
 }
 } // namespace lift_00697F40
+
+// [0x00699720]
+namespace lift_00699720 {
+extern uint32_t ext_00660280();
+extern void* __thiscall ext_006609B0(void* self, void* arg1);
+extern void __thiscall ext_006601E0(void* self);
+extern void __thiscall ext_00680C10(void* self, void* out, uint32_t arg1, uint32_t arg2, uint32_t arg3, void* arg4, uint32_t arg5);
+
+extern uint32_t mem_00B5A0B8;
+extern int mem_00924FDC; // MSVCP80 std::basic_string<char>::operator=(const std::basic_string<char>&)
+
+using StringAssignFn = void*(__thiscall*)(void* self, const void* src);
+
+// @name call00680C10WithOptionalGuardAndCopyString
+// @summary Ensures a guard object via ext_006609B0/ext_006601E0 if ext_00660280 returns 0, invokes ext_00680C10 on self+0x28, and optionally copies the resulting string to arg2.
+// @field Unknown +0x28 uint8_t[0x1C] field_0x28
+void __thiscall fn_00699720(void* self, uint32_t arg1, void* arg2) {
+    void* field28 = reinterpret_cast<uint8_t*>(self) + 0x28;
+
+    if (ext_00660280() == 0) {
+        alignas(4) uint8_t guard[0xC];
+        ext_006609B0(guard, self);
+        ext_00680C10(field28, field28, arg1, 1, 1, self, 1);
+        ext_006601E0(guard);
+    } else {
+        ext_00680C10(field28, field28, arg1, 1, 1, self, 1);
+    }
+
+    if (arg2 != nullptr && mem_00B5A0B8 != 0) {
+        auto assign = *reinterpret_cast<StringAssignFn*>(&mem_00924FDC);
+        assign(arg2, field28);
+    }
+}
+} // namespace lift_00699720
