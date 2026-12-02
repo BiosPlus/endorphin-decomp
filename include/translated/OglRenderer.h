@@ -46,6 +46,7 @@ struct OglRenderer_Fields {
     // +0x1C  uint8_t                  field_0x1C  (evidence: 0x00541260) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00537380) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void*                    hWnd  (evidence: 0x00537430) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  void*                    hwnd  (evidence: 0x00532F60) // CONFLICT: multiple definitions at +0x1C
     // +0x20  float                    field_0x20  (evidence: 0x00533FE0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    hInstance  (evidence: 0x00537430) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t[12]              string_pair_vector  (evidence: 0x0068A990) // CONFLICT: multiple definitions at +0x20
@@ -87,6 +88,7 @@ struct OglRenderer_Fields {
     // +0x48  int32_t                  field_0x48  (evidence: 0x0054D0D0) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint32_t                 field_0x48  (evidence: 0x00537380, 0x0068AE30) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint8_t                  field_0x48  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x48
+    // +0x48  TimerHandle              timer_handle  (evidence: 0x00532F60) // CONFLICT: multiple definitions at +0x48
     // +0x4C  int32_t                  field_0x4c  (evidence: 0x0054D0D0)
     // +0x50  float                    field_0x50  (evidence: 0x0054D0D0) // CONFLICT: multiple definitions at +0x50
     // +0x50  uint8_t                  field_0x50  (evidence: 0x0068AE30) // CONFLICT: multiple definitions at +0x50
