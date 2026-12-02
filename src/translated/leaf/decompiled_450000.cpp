@@ -8904,3 +8904,67 @@ void __thiscall sub_004510E0(void* self) {
     ext_0044E600(self, width, height);
 }
 } // namespace lift_004510E0
+
+// [0x00453620]
+namespace lift_00453620 {
+// @name TabDialog::refreshDialog
+// @class TabDialog
+// @summary Refreshes all dialog sub-elements, control states, layout, and updates the window.
+// @field TabDialog +0x20 void* m_hWnd
+
+
+void __thiscall ext_0044CF30(void* self);
+void __thiscall ext_0044E190(void* self);
+void __thiscall ext_0044D8E0(void* self);
+void __thiscall ext_00451BE0(void* self, uint8_t flag);
+void __thiscall ext_00452120(void* self);
+void __thiscall ext_00452580(void* self);
+void __thiscall ext_00450B00(void* self);
+void __thiscall ext_0044F780(void* self);
+void __thiscall ext_00452830(void* self);
+void __thiscall ext_004510E0(void* self);
+extern void (__stdcall *mem_0092568C)(void* hWnd);
+
+void __thiscall fn_00453620(void* self) {
+    ext_0044CF30(self);
+    ext_0044E190(self);
+    ext_0044D8E0(self);
+    ext_00451BE0(self, 1);
+    ext_00452120(self);
+    ext_00452580(self);
+    ext_00450B00(self);
+    ext_0044F780(self);
+    ext_00452830(self);
+    ext_004510E0(self);
+    void* hWnd = lift_field<void*>(self, 0x20);
+    mem_0092568C(hWnd);
+}
+} // namespace lift_00453620
+
+// [0x00453680]
+namespace lift_00453680 {
+// @name refreshDialogAndUpdateWindow
+// @summary Refreshes list boxes, selection fields, tab visibility, control enable states, and layout, then calls UpdateWindow on the dialog HWND.
+// @field Self +0x20 void* m_hWnd
+
+extern void __thiscall ext_00451BE0(void* self, uint8_t flag);
+extern void __thiscall ext_00452120(void* self);
+extern void __thiscall ext_00452580(void* self);
+extern void __thiscall ext_00450B00(void* self);
+extern void __thiscall ext_0044F780(void* self);
+extern void __thiscall ext_00452830(void* self);
+extern void __thiscall ext_004510E0(void* self);
+extern int32_t (__stdcall *mem_0092568C)(void* hWnd);
+
+void __thiscall fn_00453680(void* self) {
+    ext_00451BE0(self, 1);
+    ext_00452120(self);
+    ext_00452580(self);
+    ext_00450B00(self);
+    ext_0044F780(self);
+    ext_00452830(self);
+    ext_004510E0(self);
+    void* hWnd = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(self) + 0x20);
+    mem_0092568C(hWnd);
+}
+} // namespace lift_00453680

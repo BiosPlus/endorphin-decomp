@@ -217,6 +217,7 @@ struct Self_Fields {
     // +0x20  uint8_t*                 items_end  (evidence: 0x0048FC70) // CONFLICT: multiple definitions at +0x20
     // +0x20  HWND                     m_hWnd  (evidence: 0x0044ABD0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uintptr_t                m_hWnd  (evidence: 0x00430FA0) // CONFLICT: multiple definitions at +0x20
+    // +0x20  void*                    m_hWnd  (evidence: 0x00453680) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 map2_size  (evidence: 0x005B0CA0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    tree_base  (evidence: 0x005A71E0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t*                vecEnd  (evidence: 0x0065B3C0) // CONFLICT: multiple definitions at +0x20
