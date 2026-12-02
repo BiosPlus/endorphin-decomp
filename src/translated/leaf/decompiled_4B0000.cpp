@@ -7141,3 +7141,91 @@ void* __thiscall fn_004BAC60(void* self, void* xmlNode) {
     return xmlNode;
 }
 } // namespace lift_004BAC60
+
+// [0x004BF830] sub_004BF830 (815 bytes)
+namespace lift_004BF830 {
+// @name createAnimationEventData_004BF830
+// @summary Factory: switches on kind (0..8), allocates the matching AnimationEventData-derived node, constructs it, and returns it; returns null for kind > 8 or allocation failure.
+
+// Allocator (MFC80 ord_762 thunk, operator new)
+extern void* ext_006A5C62(uint32_t size);
+// Constructors of AnimationEventData-derived nodes
+extern void* ext_004AC5A0(void* self, const void* a1, uint32_t a2, uint32_t a3, uint32_t a4, const void* a5);
+extern void* ext_004CD3C0(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+extern void* ext_0048D960(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern void* ext_004E6630(void* self, const void* p1, uint32_t p2, uint32_t p3, uint32_t p4);
+extern void* ext_004DAB80(void* self, const void* p1, uint32_t p2, uint32_t p3, uint32_t p4);
+extern void* ext_004D2E10(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern void* ext_004C68B0(void* self, const void* str_arg, uint32_t arg2, uint32_t arg3);
+extern void* ext_004C9420(void* self, const void* arg0, const void* arg1, uint32_t arg2, uint32_t arg3);
+extern void* ext_004CFA90(void* self, const void* str_arg, uint32_t arg1);
+
+// IAT slots (MSVCP80) and data referenced by the original asm
+extern int mem_00924FF0;   // IAT slot: basic_string::c_str
+extern int mem_00924FE4;   // IAT slot: basic_string(const char*) ctor
+extern int mem_00924FF4;   // IAT slot: basic_string dtor
+extern int mem_00ADF3CC;   // static std::string object whose c_str() is the 0-kind extra argument
+extern int mem_00928C34;   // .rdata string literal passed to basic_string ctor
+
+using CStrFn    = const char* (*)(void* self);
+using StrCtorFn = void* (*)(void* self, const char* s);
+using StrDtorFn = void (*)(void* self);
+
+void* fn_004BF830(const void* a0, uint32_t kind, uint32_t a2, uint32_t a3, uint32_t a4) {
+    switch (kind) {
+    case 0: {
+        void* obj = ext_006A5C62(0x3e8);
+        if (!obj) return nullptr;
+        const char* cs = (*reinterpret_cast<CStrFn*>(&mem_00924FF0))(reinterpret_cast<void*>(&mem_00ADF3CC));
+        return ext_004AC5A0(obj, a0, a2, a3, a4, cs);
+    }
+    case 1: {
+        void* obj = ext_006A5C62(0x1a4);
+        if (!obj) return nullptr;
+        return ext_004CD3C0(obj, a0, 2, a2, a3, a4);
+    }
+    case 2: {
+        void* obj = ext_006A5C62(0x238);
+        if (!obj) return nullptr;
+        return ext_0048D960(obj, a0, a2, a3, a4);
+    }
+    case 3: {
+        void* obj = ext_006A5C62(0xb7c);
+        if (!obj) return nullptr;
+        return ext_004E6630(obj, a0, a2, a3, a4);
+    }
+    case 4: {
+        void* obj = ext_006A5C62(0x464);
+        if (!obj) return nullptr;
+        return ext_004DAB80(obj, a0, a2, a3, a4);
+    }
+    case 5: {
+        void* obj = ext_006A5C62(0x32c);
+        if (!obj) return nullptr;
+        return ext_004D2E10(obj, a0, a2, a3, a4);
+    }
+    case 6: {
+        void* obj = ext_006A5C62(0x18c);
+        if (!obj) return nullptr;
+        return ext_004C68B0(obj, a0, a2, a4);
+    }
+    case 7: {
+        void* obj = ext_006A5C62(0x1a0);
+        if (!obj) return nullptr;
+        // Local std::string temporary (MSVC x86 layout, 0x1C bytes).
+        alignas(8) unsigned char tmp[0x1C];
+        (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(tmp, reinterpret_cast<const char*>(&mem_00928C34));
+        void* r = ext_004C9420(obj, a0, tmp, a2, a4);
+        (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp);
+        return r;
+    }
+    case 8: {
+        void* obj = ext_006A5C62(0x190);
+        if (!obj) return nullptr;
+        return ext_004CFA90(obj, a0, a2);
+    }
+    default:
+        return nullptr;
+    }
+}
+} // namespace lift_004BF830
