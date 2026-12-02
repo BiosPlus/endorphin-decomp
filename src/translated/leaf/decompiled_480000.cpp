@@ -165,6 +165,7 @@ DWORD* __thiscall fn_004820D0(void* self, const DWORD* first, const DWORD* last,
 }
 } // namespace lift_0044C4D0
 } // namespace lift_004820D0
+#include <vector>
 
 // [0x0048A9C0] sub_0048A9C0 (41 bytes)
 namespace lift_0048A9C0 {
@@ -10027,3 +10028,250 @@ void __thiscall fn_0048ABD0(void* self, float arg) {
     }
 }
 } // namespace lift_0048ABD0
+
+// [0x00483D20]
+namespace lift_00483D20 {
+// @name sub_00483D20
+// @summary Collects target nodes, updates elements if unlocked, dispatches selection, and validates scene limits.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x10 uint8_t field_0x10
+
+
+extern uint32_t mem_0093BED4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00925130;
+extern uint32_t mem_00924FF4;
+
+uint8_t* __cdecl ext_00594000(void);
+void* __thiscall ext_005DF5C0(void* self, std::string key);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_005C0E70(void* self);
+void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
+void __thiscall ext_005A3540(void* self, void* arg);
+void* __thiscall ext_004E9B30(void* self);
+void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+void __thiscall ext_005A6300(void* self, const uint32_t* target);
+void* __cdecl ext_006A6E9E(void* ptr, uint32_t vfDelta, void* srcType, void* dstType, uint32_t isRef);
+void* __thiscall ext_006AD940(void* self);
+bool __thiscall ext_00492540(void* self);
+uint8_t __thiscall ext_00492590(void* self);
+void __thiscall ext_0059A140(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+void __cdecl ext_00483750(void* srcVec, void* self);
+void* __thiscall ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+void __thiscall ext_004B07E0(void* self, const void* a1, uint32_t a2, uint32_t a3, void* a4, uint32_t a5);
+void __cdecl ext_006A5C5C(void* ptr);
+int32_t __thiscall ext_005963F0(void* self);
+int32_t __thiscall ext_005940C0(void* self);
+void __cdecl ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+int32_t __thiscall ext_00598D10(void* self);
+int32_t __thiscall ext_005940D0(void* self);
+
+namespace {
+
+struct MsvcVec {
+    uint32_t proxy;
+    uint32_t* begin;
+    uint32_t* end;
+    uint32_t* cap;
+};
+
+void push_unique(MsvcVec& vec, void* ptr) {
+    if (ptr != nullptr) {
+        uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr));
+        ext_005A6300(&vec, &val);
+    }
+}
+
+void push_back_vec(MsvcVec& vec, void* ptr) {
+    uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr));
+    if (vec.begin != nullptr && vec.end < vec.cap) {
+        *vec.end = val;
+        vec.end += 1;
+    } else {
+        uint8_t out[16]{};
+        ext_0059A140(&vec, out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec.end)), 0, val);
+    }
+}
+
+} // namespace
+
+void __thiscall fn_00483D20(void* self, void* arg0, uint8_t arg1) {
+    (void)mem_00925134;
+    (void)mem_00924FE4;
+    (void)mem_00924FE0;
+    (void)mem_00924FDC;
+    (void)mem_00924FF0;
+    (void)mem_00925130;
+    (void)mem_00924FF4;
+    uint8_t* self_bytes = static_cast<uint8_t*>(self);
+    bool modified = false;
+
+    uint8_t* global_0 = ext_00594000();
+    uint32_t* g_begin = *reinterpret_cast<uint32_t**>(global_0 + 0x23c);
+    uint8_t* root = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*g_begin));
+    uint8_t* global_1 = ext_00594000();
+
+    std::string key(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_0093BED4)));
+    void* found = ext_005DF5C0(root + 0x598, key);
+    if (found == nullptr) {
+        void* mem = ext_006A5C62(0x220);
+        uint8_t* new_obj = mem ? static_cast<uint8_t*>(ext_005C0E70(mem)) : nullptr;
+        using VFunc5C = void(__thiscall*)(void*, std::string*);
+        std::string tmp_str;
+        (*reinterpret_cast<VFunc5C**>(new_obj))[0x5c / 4](new_obj, &tmp_str);
+        *reinterpret_cast<void**>(new_obj + 0x20c) = root + 0x160;
+        *reinterpret_cast<std::string*>(root + 0x314) = tmp_str;
+        *reinterpret_cast<void**>(root + 0x38c) = new_obj;
+        ext_00587920(root + 0x160, new_obj, 0);
+        ext_005A3540(root, new_obj);
+        found = new_obj;
+    }
+
+    uint8_t* sub10 = self_bytes + 0x10;
+    using VFuncPtr = MsvcVec*(__thiscall*)(void*);
+    MsvcVec** vtbl10 = *reinterpret_cast<MsvcVec***>(sub10);
+    MsvcVec* v14 = reinterpret_cast<VFuncPtr>(vtbl10[0x14 / 4])(sub10);
+    MsvcVec* v24 = reinterpret_cast<VFuncPtr>(vtbl10[0x24 / 4])(sub10);
+    MsvcVec* v_4e = static_cast<MsvcVec*>(ext_004E9B30(sub10));
+    MsvcVec* v20 = reinterpret_cast<VFuncPtr>(vtbl10[0x20 / 4])(sub10);
+    MsvcVec* v18 = reinterpret_cast<VFuncPtr>(vtbl10[0x18 / 4])(sub10);
+
+    MsvcVec vec28{};
+    void* dummy_out = nullptr;
+    ext_00596660(&vec28, &dummy_out, nullptr, reinterpret_cast<int32_t*>(vec28.begin), nullptr, reinterpret_cast<int32_t*>(vec28.end));
+
+    for (uint32_t* it = v14->begin; it != v14->end; ++it) {
+        push_unique(vec28, reinterpret_cast<void*>(static_cast<uintptr_t>(*it)));
+    }
+    for (uint32_t* it = v24->begin; it != v24->end; ++it) {
+        uint8_t* elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+        if (elem) {
+            push_unique(vec28, *reinterpret_cast<void**>(elem + 0x164));
+        }
+    }
+    for (uint32_t* it = v_4e->begin; it != v_4e->end; ++it) {
+        uint8_t* elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+        if (elem) {
+            push_unique(vec28, *reinterpret_cast<void**>(elem + 0x164));
+        }
+    }
+    for (uint32_t* it = v20->begin; it != v20->end; ++it) {
+        uint8_t* elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+        if (elem) {
+            void* casted = ext_006A6E9E(*reinterpret_cast<void**>(elem + 0x94), 0, reinterpret_cast<void*>(0x00a2e2bc), reinterpret_cast<void*>(0x00a2fb78), 0);
+            push_unique(vec28, casted);
+        }
+    }
+    for (uint32_t* it = v18->begin; it != v18->end; ++it) {
+        uint8_t* elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+        if (elem) {
+            uint8_t* target = *reinterpret_cast<uint8_t**>(elem + 0x18c);
+            if (target) {
+                std::string* name = reinterpret_cast<std::string*>(elem + 0x1b4);
+                void* res = ext_005DF5C0(target + 0x598, *name);
+                push_unique(vec28, res);
+            }
+        }
+    }
+
+    if (vec28.begin == nullptr || vec28.begin == vec28.end) {
+        uint8_t* g = ext_00594000();
+        void* obj = ext_006AD940(*reinterpret_cast<void**>(g + 0x26c));
+        if (ext_00492540(obj)) {
+            push_unique(vec28, found);
+        }
+    }
+
+    MsvcVec vec40{};
+    if (vec28.begin != nullptr && vec28.begin != vec28.end) {
+        MsvcVec* arg_vec = static_cast<MsvcVec*>(arg0);
+        for (uint32_t* it = arg_vec->begin; it != arg_vec->end; ++it) {
+            void* item_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(*it));
+            using VFunc44 = uint8_t*(__thiscall*)(void*);
+            uint8_t* ebp = (*reinterpret_cast<VFunc44**>(item_ptr))[0x44 / 4](item_ptr);
+
+            using VFuncBool = uint8_t(__thiscall*)(void*);
+            uint8_t b_cc = (*reinterpret_cast<VFuncBool**>(ebp))[0xcc / 4](ebp);
+            uint8_t b_d0 = (*reinterpret_cast<VFuncBool**>(ebp))[0xd0 / 4](ebp);
+
+            if (!b_cc && !b_d0) {
+                uint8_t* g = ext_00594000();
+                void* obj = ext_006AD940(*reinterpret_cast<void**>(g + 0x26c));
+                if (!ext_00492590(obj)) {
+                    using VFunc34 = uint8_t(__thiscall*)(void*, void*);
+                    (*reinterpret_cast<VFunc34**>(ebp + 0xc))[0x34 / 4](ebp + 0xc, found);
+                    push_back_vec(vec40, ebp);
+                }
+            } else {
+                for (uint32_t* vit = vec28.begin; vit != vec28.end; ++vit) {
+                    void* target_item = reinterpret_cast<void*>(static_cast<uintptr_t>(*vit));
+                    if (target_item != nullptr) {
+                        using VFunc34 = uint8_t(__thiscall*)(void*, void*);
+                        if ((*reinterpret_cast<VFunc34**>(ebp + 0xc))[0x34 / 4](ebp + 0xc, found)) {
+                            if (target_item == found) {
+                                push_back_vec(vec40, ebp);
+                            } else {
+                                using VFunc40 = void*(__thiscall*)(void*, void*);
+                                void* res = (*reinterpret_cast<VFunc40**>(ebp + 0xc))[0x40 / 4](ebp + 0xc, target_item);
+                                push_back_vec(vec40, res);
+                            }
+                        }
+                        ebp = (*reinterpret_cast<VFunc44**>(item_ptr))[0x44 / 4](item_ptr);
+                    }
+                }
+            }
+            modified = true;
+        }
+    }
+
+    if (modified) {
+        if (arg1 != 0) {
+            using VFunc00 = void(__thiscall*)(void*);
+            (*reinterpret_cast<VFunc00**>(self_bytes))[0](self_bytes);
+        }
+        void* field_04 = *reinterpret_cast<void**>(self_bytes + 0x4);
+        if (field_04 != nullptr) {
+            using VFunc04 = void(__thiscall*)(void*);
+            (*reinterpret_cast<VFunc04**>(field_04))[1](field_04);
+        }
+        if (arg1 != 0) {
+            MsvcVec vec5c{};
+            ext_00483750(&vec40, &vec5c);
+            uint32_t tmp1[3]{};
+            uint32_t tmp2[3]{};
+            ext_00494000(tmp1, static_cast<uint32_t>(-1), 0, 0);
+            ext_00494000(tmp2, static_cast<uint32_t>(-1), 0, 0);
+            ext_004B07E0(self_bytes + 0x8, &vec5c, 0, 0, tmp2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp1)));
+            if (vec5c.begin != nullptr) {
+                ext_006A5C5C(vec5c.begin);
+            }
+        }
+    }
+
+    if (ext_005963F0(global_1) > ext_005940C0(global_1)) {
+        using VFuncF8 = void(__thiscall*)(void*);
+        (*reinterpret_cast<VFuncF8**>(self_bytes))[0xf8 / 4](self_bytes);
+        std::string msg(reinterpret_cast<const char*>(0x0093c5c8));
+        ext_006A6DD2(&msg, reinterpret_cast<void*>(0x009d47a4));
+    }
+
+    if (ext_00598D10(global_1) > ext_005940D0(global_1)) {
+        using VFuncF8 = void(__thiscall*)(void*);
+        (*reinterpret_cast<VFuncF8**>(self_bytes))[0xf8 / 4](self_bytes);
+        std::string msg(reinterpret_cast<const char*>(0x0093c590));
+        ext_006A6DD2(&msg, reinterpret_cast<void*>(0x009d47a4));
+    }
+
+    if (vec40.begin != nullptr) {
+        ext_006A5C5C(vec40.begin);
+    }
+    if (vec28.begin != nullptr) {
+        ext_006A5C5C(vec28.begin);
+    }
+}
+} // namespace lift_00483D20
