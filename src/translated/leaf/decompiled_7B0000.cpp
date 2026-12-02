@@ -14120,3 +14120,64 @@ uint32_t __cdecl fn_007B29C0(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32
     return 0;
 }
 } // namespace lift_007B29C0
+
+// [0x007B8C70]
+namespace lift_007B8C70 {
+// @name parse3dsKeyframeObjectNode
+// @summary Allocates a keyframe list node and populates it from 0xB010, 0xB030, and optional 0xB011 (for 0xB002) 3DS chunks.
+
+extern void ext_007B8D80(void** out);
+extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern void* ext_007B3CF0(uint32_t node);
+extern char* ext_007B2480(const char* src);
+extern uint16_t ext_007B8DD0(uint32_t root);
+extern void ext_007B7110(uint32_t node);
+
+void fn_007B8C70(uint32_t root) {
+    void* node = nullptr;
+    ext_007B8D80(&node);
+    if (!node) {
+        return;
+    }
+
+    uint32_t foundNode = 0;
+    ext_007B2D80(root, 0xB010, &foundNode);
+    if (!foundNode) {
+        return;
+    }
+
+    void* chunkData = ext_007B3CF0(foundNode);
+    if (!chunkData) {
+        return;
+    }
+
+    const char* name = *reinterpret_cast<const char**>(chunkData);
+    lift_field<char*>(node, 0x08) = ext_007B2480(name);
+
+    uint16_t tag = ext_007B8DD0(root);
+    *reinterpret_cast<uint16_t*>(node) = tag;
+
+    uint32_t rootType = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(root));
+    lift_field<uint32_t>(node, 0x04) = rootType;
+    lift_field<uint16_t>(node, 0x10) = lift_field<uint16_t>(chunkData, 0x08);
+    lift_field<uint32_t>(node, 0x14) = 0;
+    lift_field<char*>(node, 0x0C) = nullptr;
+
+    if (rootType == 0xB002) {
+        uint32_t dummyNode = 0;
+        ext_007B2D80(root, 0xB011, &dummyNode);
+        if (dummyNode) {
+            void* dummyData = ext_007B3CF0(dummyNode);
+            if (dummyData) {
+                const char* dummyName = *reinterpret_cast<const char**>(dummyData);
+                if (dummyName) {
+                    lift_field<char*>(node, 0x0C) = ext_007B2480(dummyName);
+                    ext_007B7110(dummyNode);
+                }
+            }
+        }
+    }
+
+    ext_007B7110(foundNode);
+}
+} // namespace lift_007B8C70
