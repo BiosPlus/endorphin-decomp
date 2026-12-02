@@ -7442,3 +7442,17 @@ extern bool __thiscall fn_00757010(void* self, void* arg) {
     return true;
 }
 } // namespace lift_00757010
+
+// [0x00750940]
+namespace lift_00750940 {
+// @name initDefaultTransformAndCall
+// @summary Initializes a 7-double local array (0,0,0,1,1,1,0) and forwards it with flag 1 to ext_007509E0.
+
+
+extern uint32_t __stdcall ext_007509E0(uint32_t arg0, uint32_t arg1, double* params, uint32_t flag);
+
+uint32_t __stdcall sub_00750940(uint32_t arg0, uint32_t arg1) {
+    double params[7] = {0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0};
+    return ext_007509E0(arg0, arg1, params, 1);
+}
+} // namespace lift_00750940
