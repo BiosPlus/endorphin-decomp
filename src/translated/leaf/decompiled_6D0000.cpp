@@ -12690,3 +12690,32 @@ void* __thiscall fn_006D4140(void* self) {
     return fn_006D7AE0(obj, self);
 }
 } // namespace lift_006D4140
+
+// [0x006DE4B0]
+namespace lift_006DE4B0 {
+// @name AppendChild_006DE4B0
+// @summary Notifies child via vtable+0x2C if flag 0x08 is clear, appends it to array at +0x20, and returns the new index.
+// @field Unknown +0x20 DynamicArray field_0x20
+
+
+extern uint32_t __fastcall ext_006DEEA0(void* self);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern uint32_t __fastcall ext_006DE3B0(void* self);
+extern int32_t (__cdecl* mem_009251D0)(const char*, const char*);
+
+int32_t __thiscall fn_006DE4B0(void* self, void* item) {
+    (void)ext_006DE3B0;
+    (void)mem_009251D0;
+    uint8_t* base = static_cast<uint8_t*>(self);
+    if (ext_006DEEA0(self) == 0) {
+        void** vtable = *reinterpret_cast<void***>(item);
+        using NotifyFn = void(__thiscall*)(void*, void*);
+        reinterpret_cast<NotifyFn>(vtable[0x2C / sizeof(void*)])(item, self);
+    }
+
+    void* array = base + 0x20;
+    int32_t count = *reinterpret_cast<int32_t*>(array);
+    ext_006D2170(array, count, &item);
+    return *reinterpret_cast<int32_t*>(array) - 1;
+}
+} // namespace lift_006DE4B0
