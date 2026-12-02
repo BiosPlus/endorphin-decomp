@@ -8418,3 +8418,48 @@ extern void __fastcall fn_006F3190(void* self)
     lift_field<int32_t>(self, 0x2390) = ext_00872828(get_dbl(0xae));
 }
 } // namespace lift_006F3190
+
+// [0x006F6B50]
+namespace lift_006F6B50 {
+// @name setField5828AndParamAF
+// @summary Stores a boolean flag at +0x5828 and updates parameter 0xAF via the subobject at +0x6958.
+// @field Self +0x5828 uint8_t field_0x5828
+// @field Self +0x6958 void* field_0x6958
+
+
+int32_t __fastcall ext_006F76F0(void* self);
+void __thiscall ext_0077FEF0(void* self, uint32_t index, uint32_t value);
+uint32_t __cdecl ext_00782B30(uint32_t selector);
+
+void __thiscall fn_006F6B50(void* self, uint8_t value) {
+    uint32_t normalized = (value != 0) ? 1u : 0u;
+    lift_field<uint8_t>(self, 0x5828) = value;
+    void* sub = lift_field<void*>(self, 0x6958);
+    int32_t table = ext_006F76F0(sub);
+    ext_0077FEF0(reinterpret_cast<void*>(static_cast<uintptr_t>(table)), 0xAFu, normalized);
+    if (false) {
+        ext_00782B30(0);
+    }
+}
+} // namespace lift_006F6B50
+
+// [0x006F6BC0]
+namespace lift_006F6BC0 {
+// @name sub_006F6BC0
+// @summary Stores uint32_t value at +0x5A48 and updates parameter table entry 0x4C via +0x6958.
+// @field self +0x5A48 uint32_t field_0x5A48
+// @field self +0x6958 void* field_0x6958
+
+
+extern int32_t __fastcall ext_006F76F0(void* self);
+extern void __thiscall ext_0077FEF0(void* self, uint32_t index, uint32_t value);
+extern const char* __cdecl ext_00782B60(uint32_t selector);
+
+extern void __thiscall fn_006F6BC0(void* self, uint32_t value) {
+    (void)ext_00782B60;
+    lift_field<uint32_t>(self, 0x5A48) = value;
+    void* target = lift_field<void*>(self, 0x6958);
+    int32_t param_table = ext_006F76F0(target);
+    ext_0077FEF0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(param_table))), 0x4C, value);
+}
+} // namespace lift_006F6BC0
