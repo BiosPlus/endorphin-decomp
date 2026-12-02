@@ -10150,3 +10150,225 @@ int32_t sub_0080BCC0(void* input, void* record) {
     return 0;
 }
 } // namespace lift_0080BCC0
+
+// [0x0080BDC0]
+namespace lift_0080BDC0 {
+// @name parseRsa1PublicKey
+// @summary Hashes a record chain and parses an RSA1 public key blob into the output key structure.
+// @field Record +0x20 void* nodeChain
+// @field KeyNode +0x04 void* stream
+// @field KeyNode +0x08 uint32_t offset
+// @field KeyNode +0x0C uint32_t length
+// @field KeyContext +0x00 uint8_t* outKey
+// @field KeyContext +0x04 uint8_t hashCtx
+
+extern void* ext_00859E70(void* head, uint32_t key);
+extern void ext_0080BA60(void* node, void* hashCtx, void* outSha1Ctx);
+extern uint32_t ext_00859E50(void* self);
+extern uint32_t ext_00859E00(void* ctx, uint32_t offset, uint32_t mode);
+extern uint32_t ext_00859DD0(void* self);
+
+extern const uint8_t mem_00AB5E3C[];
+
+extern uint32_t fn_0080BDC0(void* record, void* keyCtx) {
+    void* chain = lift_field<void*>(record, 0x20);
+    if (!chain) {
+        return 2;
+    }
+
+    void* node = ext_00859E70(chain, 0x80000001u);
+    if (!node) {
+        return 2;
+    }
+
+    ext_0080BA60(record, static_cast<uint8_t*>(keyCtx) + 0x4, nullptr);
+
+    void* stream = lift_field<void*>(node, 0x4);
+    uint32_t offset = lift_field<uint32_t>(node, 0x8);
+    uint32_t base = ext_00859E50(stream);
+
+    uint32_t magic = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(base + offset));
+    uint32_t expectedMagic = *reinterpret_cast<const uint32_t*>(mem_00AB5E3C);
+    if (magic != expectedMagic) {
+        return 2;
+    }
+
+    base = ext_00859E50(stream);
+    offset = lift_field<uint32_t>(node, 0x8);
+    uint32_t bitLen = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(base + offset + 4));
+    uint32_t nodeLen = lift_field<uint32_t>(node, 0xC);
+    uint32_t byteLen = (bitLen + 7u) >> 3;
+    if (byteLen + 0xCu != nodeLen) {
+        return 2;
+    }
+
+    uint8_t* outKey = lift_field<uint8_t*>(keyCtx, 0x0);
+    std::memset(outKey + 0xC, 0, 0x202);
+    *reinterpret_cast<uint16_t*>(outKey + 0xC) = static_cast<uint16_t>(bitLen);
+
+    ext_00859E00(stream, offset + 8u, 2u);
+
+    for (uint32_t i = 1; i <= 4u; ++i) {
+        uint8_t b = static_cast<uint8_t>(ext_00859DD0(stream));
+        outKey[0x20E - i] = b;
+    }
+
+    for (uint32_t i = 1; i <= byteLen; ++i) {
+        uint8_t b = static_cast<uint8_t>(ext_00859DD0(stream));
+        outKey[0x10E - i] = b;
+    }
+
+    return 0;
+}
+} // namespace lift_0080BDC0
+
+// [0x00807E50]
+namespace lift_00807E50 {
+extern void __cdecl ext_00853680(uint8_t* ctx);
+extern void __cdecl ext_008536D0(uint8_t* ctx, const uint8_t* data, uint32_t len);
+extern void __cdecl ext_00853840(uint8_t* digest, uint8_t* ctx);
+extern void* __cdecl ext_0080B590(void* dst, const void* src, size_t n);
+extern uint32_t __cdecl ext_008078D0(void* self, uint32_t flag, uint32_t mode, void* value, uint32_t code);
+extern int __cdecl ext_008529D0(uint8_t* ctx, uint8_t mode, int32_t keyBits, const uint8_t* key);
+extern void __cdecl ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern int32_t __cdecl ext_00852AD0(void* dst, uint8_t tag, const void* src);
+extern void* __cdecl ext_0080B570(void* dst, uint32_t value, uint32_t count);
+extern int32_t __cdecl ext_008530B0(void* cipher, void* key, const uint8_t* input, int32_t inputLen, uint8_t* outBuffer);
+extern int32_t __cdecl ext_00852B30(void* cipher, void* key, const uint8_t* input, int32_t inputLen, uint8_t* outBuffer);
+
+// @name rekeyAesCtsBuffer
+// @summary Decrypts an AES-CBC/CTS buffer with a mode-1 derived key, hashes the plaintext, and re-encrypts with a mode-2 derived key if nonzero status is returned.
+uint32_t fn_00807E50(void* self, uint8_t* buf, uint32_t bufLen) {
+    uint32_t payloadLen = bufLen - 0x10;
+    uint32_t remBytes = payloadLen & 0xF;
+    uint32_t numBlocks = payloadLen >> 4;
+
+    uint8_t sha1Ctx[0x5C];
+    uint8_t sha1Digest[20];
+    uint8_t origHeader[16];
+    uint8_t ivBlock[16];
+    uint8_t derived1[0x20];
+    uint8_t derived2[0x30];
+    uint8_t cipher[0x18];
+    uint8_t aesKey[0x140];
+    uint8_t temp0[16];
+    uint8_t temp10[16];
+
+    ext_00853680(sha1Ctx);
+    ext_008536D0(sha1Ctx, buf + 0x10, payloadLen);
+    ext_00853840(sha1Digest, sha1Ctx);
+
+    ext_0080B590(origHeader, buf, 0x10);
+    ext_0080B590(derived1, sha1Digest, 0x10);
+    ext_0080B590(derived1 + 0x10, sha1Digest, 0x10);
+
+    uint32_t status = ext_008078D0(self, 1, 1, derived1, 0x20);
+    if (status != 0) {
+        return status;
+    }
+
+    int err = ext_008529D0(aesKey, 1, 0x80, derived1);
+    if (err < 0) {
+        ext_0080A800(0x00AB490Cu, static_cast<uint32_t>(err));
+        return 0x2BB;
+    }
+
+    int32_t err32 = ext_00852AD0(cipher, 2, nullptr);
+    if (err32 < 0) {
+        ext_0080A800(0x00AB4940u, static_cast<uint32_t>(err32));
+        return 0x2BB;
+    }
+
+    if (numBlocks > 1) {
+        ext_0080B590(ivBlock, buf + (numBlocks << 4) - 0x10, 0x10);
+    } else {
+        ext_0080B570(ivBlock, 0, 0x10);
+    }
+
+    if (numBlocks != 0) {
+        err32 = ext_008530B0(cipher, aesKey, buf + 0x10, static_cast<int32_t>(numBlocks << 7), buf + 0x10);
+        if (err32 < 0) {
+            ext_0080A800(0x00AB4978u, static_cast<uint32_t>(err32));
+            return 0x2BB;
+        }
+    }
+
+    if (remBytes != 0) {
+        uint8_t* lastFull = buf + (numBlocks << 4);
+        for (uint32_t i = 0; i < 0x10; ++i) {
+            lastFull[i] ^= ivBlock[i];
+        }
+        for (uint32_t i = 0; i < remBytes; ++i) {
+            lastFull[i] ^= lastFull[i + 0x10];
+        }
+        ext_0080B590(temp0, lastFull + 0x10, remBytes);
+        ext_0080B590(temp0 + remBytes, lastFull + remBytes, 0x10 - remBytes);
+
+        err32 = ext_008530B0(cipher, aesKey, temp0, 0x80, temp10);
+        if (err32 < 0) {
+            ext_0080A800(0x00AB49B0u, static_cast<uint32_t>(err32));
+            return 0x2BB;
+        }
+
+        for (uint32_t i = 0; i < 0x10; ++i) {
+            temp10[i] ^= ivBlock[i];
+        }
+        ext_0080B590(lastFull + 0x10, lastFull, remBytes);
+        ext_0080B590(lastFull, temp10, 0x10);
+    }
+
+    ext_00853680(sha1Ctx);
+    ext_008536D0(sha1Ctx, buf + 0x10, payloadLen);
+    ext_00853840(sha1Digest, sha1Ctx);
+
+    ext_0080B590(derived2, sha1Digest, 0x10);
+    ext_0080B590(derived2 + 0x10, sha1Digest, 0x10);
+    ext_0080B590(derived2 + 0x20, sha1Digest, 0x10);
+
+    status = ext_008078D0(self, 1, 2, derived2, 0x30);
+    if (status == 0) {
+        ext_0080B590(buf, origHeader, 0x10);
+        return 0;
+    }
+
+    err = ext_008529D0(aesKey, 0, 0x80, derived2 + 0x10);
+    if (err < 0) {
+        ext_0080A800(0x00AB49E8u, static_cast<uint32_t>(err));
+        return 0x2BB;
+    }
+
+    err32 = ext_00852AD0(cipher, 2, nullptr);
+    if (err32 < 0) {
+        ext_0080A800(0x00AB4A1Cu, static_cast<uint32_t>(err32));
+        return 0x2BB;
+    }
+
+    if (numBlocks != 0) {
+        err32 = ext_00852B30(cipher, aesKey, buf + 0x10, static_cast<int32_t>(numBlocks << 7), buf + 0x10);
+        if (err32 < 0) {
+            ext_0080A800(0x00AB4A54u, static_cast<uint32_t>(err32));
+            return 0x2BB;
+        }
+    }
+
+    if (remBytes != 0) {
+        uint8_t* lastFull = buf + (numBlocks << 4);
+        ext_0080B590(temp0, lastFull, 0x10);
+        for (uint32_t i = 0; i < remBytes; ++i) {
+            temp0[i] ^= lastFull[i + 0x10];
+        }
+
+        err32 = ext_00852B30(cipher, aesKey, temp0, 0x80, temp0);
+        if (err32 < 0) {
+            ext_0080A800(0x00AB4A8Cu, static_cast<uint32_t>(err32));
+            return 0x2BB;
+        }
+
+        ext_0080B590(lastFull + 0x10, lastFull, remBytes);
+        ext_0080B590(lastFull, temp0, 0x10);
+    }
+
+    ext_0080B590(buf, derived2, 0x10);
+    return status;
+}
+} // namespace lift_00807E50
