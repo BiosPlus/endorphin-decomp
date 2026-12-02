@@ -4145,6 +4145,7 @@ struct Unknown_Fields {
     // +0xF0  void*                    owner  (evidence: 0x0072B990) // CONFLICT: multiple definitions at +0xF0
     // +0xF0  void*                    subObject  (evidence: 0x006C78D0) // CONFLICT: multiple definitions at +0xF0
     // +0xF0  void*                    subobject  (evidence: 0x00704EB0) // CONFLICT: multiple definitions at +0xF0
+    // +0xF0  void*                    table  (evidence: 0x006C3640) // CONFLICT: multiple definitions at +0xF0
     // +0xF0  void*                    tablePtr  (evidence: 0x006C33F0) // CONFLICT: multiple definitions at +0xF0
     // +0xF1  uint8_t                  field_0xF1  (evidence: 0x0072D520)
     // +0xF2  uint8_t[6]               field_0xF2  (evidence: 0x00867CA0)

@@ -7260,3 +7260,31 @@ void* fn_006C3710(void* self, void* out_raw, uint32_t index, uint8_t force) {
     return out_raw;
 }
 } // namespace lift_006C3710
+
+// [0x006C3640]
+namespace lift_006C3640 {
+// @name Unknown::getEntryData_006C3640
+// @class Unknown
+// @summary Fetches an entry from the 0x1f0-byte stride table at +0xf0 (via ext_006C35D0), copies 24 bytes from +0x1e80+0x60..+0x74, and forwards to ext_006D2390.
+// @field Unknown +0xf0 void* table
+
+
+extern void __thiscall ext_006D2370(void* self);
+extern void* __thiscall ext_006C35D0(void* self, uint32_t index, uint8_t force);
+extern void* __thiscall ext_006D2390(void* self, void* arg1);
+extern void __thiscall ext_006D80A0(void* self);
+
+extern void* __thiscall fn_006C3640(void* self, void* out, uint32_t index, uint8_t force) {
+    uint32_t temp[6];
+    ext_006D2370(temp);
+    ext_006C35D0(self, index, force);
+    uint8_t* base = lift_field<uint8_t*>(self, 0xf0);
+    uint8_t* entry = base + index * 0x1f0 + 0x1e80;
+    for (int i = 0; i < 6; ++i) {
+        temp[i] = lift_field<uint32_t>(entry, 0x60 + i * 4);
+    }
+    ext_006D2390(out, temp);
+    ext_006D80A0(temp);
+    return out;
+}
+} // namespace lift_006C3640
