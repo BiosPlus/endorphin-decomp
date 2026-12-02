@@ -8760,3 +8760,302 @@ void fn_00440690(void* self) {
     ext_004405B0(self);
 }
 } // namespace lift_00440690
+
+// [0x0044E600]
+namespace lift_0044E600 {
+// @name LayoutControls
+// @summary Lays out and resizes 27 child controls in a dialog or view based on client dimensions
+// @field CView +0xac CWnd field_0xac
+// @field CView +0xcc HWND field_0xcc
+// @field CView +0x1a8 CWnd field_0x1a8
+// @field CView +0x1c8 HWND field_0x1c8
+// @field CView +0x1fc CWnd field_0x1fc
+// @field CView +0x21c HWND field_0x21c
+// @field CView +0x250 CWnd field_0x250
+// @field CView +0x270 HWND field_0x270
+// @field CView +0x2a4 CWnd field_0x2a4
+// @field CView +0x2c4 HWND field_0x2c4
+// @field CView +0x2f8 CWnd field_0x2f8
+// @field CView +0x318 HWND field_0x318
+// @field CView +0x34c CWnd field_0x34c
+// @field CView +0x36c HWND field_0x36c
+// @field CView +0x3a0 CWnd field_0x3a0
+// @field CView +0x3c0 HWND field_0x3c0
+// @field CView +0x3f4 CWnd field_0x3f4
+// @field CView +0x414 HWND field_0x414
+// @field CView +0x448 CWnd field_0x448
+// @field CView +0x468 HWND field_0x468
+// @field CView +0x49c CWnd field_0x49c
+// @field CView +0x4bc HWND field_0x4bc
+// @field CView +0x4f0 CWnd field_0x4f0
+// @field CView +0x510 HWND field_0x510
+// @field CView +0x544 CWnd field_0x544
+// @field CView +0x564 HWND field_0x564
+// @field CView +0x748 CWnd field_0x748
+// @field CView +0x768 HWND field_0x768
+// @field CView +0x79c CWnd field_0x79c
+// @field CView +0x7bc HWND field_0x7bc
+// @field CView +0x810 CWnd field_0x810
+// @field CView +0x830 HWND field_0x830
+// @field CView +0x884 CWnd field_0x884
+// @field CView +0x8a4 HWND field_0x8a4
+// @field CView +0x8f8 CWnd field_0x8f8
+// @field CView +0x918 HWND field_0x918
+// @field CView +0x96c CWnd field_0x96c
+// @field CView +0x98c HWND field_0x98c
+// @field CView +0x9c0 CWnd field_0x9c0
+// @field CView +0x9e0 HWND field_0x9e0
+// @field CView +0xa14 CWnd field_0xa14
+// @field CView +0xa34 HWND field_0xa34
+// @field CView +0xa68 CWnd field_0xa68
+// @field CView +0xa88 HWND field_0xa88
+// @field CView +0xabc CWnd field_0xabc
+// @field CView +0xadc HWND field_0xadc
+// @field CView +0xb10 CWnd field_0xb10
+// @field CView +0xb30 HWND field_0xb30
+// @field CView +0xb64 CWnd field_0xb64
+// @field CView +0xb84 HWND field_0xb84
+// @field CView +0xbb8 CWnd field_0xbb8
+// @field CView +0xbd8 HWND field_0xbd8
+// @field CView +0xc0c CWnd field_0xc0c
+// @field CView +0xc2c HWND field_0xc2c
+
+
+struct LiftRect {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+using GetClientRectFn = int32_t(__stdcall*)(void* hwnd, LiftRect* rect);
+using SendMessageAFn = int32_t(__stdcall*)(void* hwnd, uint32_t msg, uint32_t wparam, uintptr_t lparam);
+using SetRectFn = int32_t(__stdcall*)(LiftRect* rect, int32_t left, int32_t top, int32_t right, int32_t bottom);
+using OffsetRectFn = int32_t(__stdcall*)(LiftRect* rect, int32_t dx, int32_t dy);
+
+int32_t ext_006A6DE0(double val);
+void __thiscall ext_006A5E5A(void* wnd, int32_t x, int32_t y, int32_t w, int32_t h, int32_t repaint);
+
+extern GetClientRectFn mem_0092566C;
+extern SendMessageAFn mem_00925694;
+extern SetRectFn mem_00925640;
+extern OffsetRectFn mem_0092564C;
+
+extern double mem_009357C0;
+extern double mem_00993CA0;
+extern double mem_00993828;
+
+static void move_cwnd(void* self, uint32_t wnd_offset, const LiftRect& r) {
+    ext_006A5E5A(
+        static_cast<uint8_t*>(self) + wnd_offset,
+        r.left,
+        r.top,
+        r.right - r.left,
+        r.bottom - r.top,
+        1);
+}
+
+void __thiscall fn_0044E600(void* self, int32_t cx, int32_t cy) {
+    auto get_client_rect = mem_0092566C;
+
+    LiftRect r_00cc; get_client_rect(lift_field<void*>(self, 0x00cc), &r_00cc);
+    LiftRect r_021c; get_client_rect(lift_field<void*>(self, 0x021c), &r_021c);
+    LiftRect r_0768; get_client_rect(lift_field<void*>(self, 0x0768), &r_0768);
+    LiftRect r_07bc; get_client_rect(lift_field<void*>(self, 0x07bc), &r_07bc);
+    LiftRect r_0830; get_client_rect(lift_field<void*>(self, 0x0830), &r_0830);
+    LiftRect r_08a4; get_client_rect(lift_field<void*>(self, 0x08a4), &r_08a4);
+    LiftRect r_0918; get_client_rect(lift_field<void*>(self, 0x0918), &r_0918);
+    LiftRect r_01c8; get_client_rect(lift_field<void*>(self, 0x01c8), &r_01c8);
+    LiftRect r_098c; get_client_rect(lift_field<void*>(self, 0x098c), &r_098c);
+    LiftRect r_0270; get_client_rect(lift_field<void*>(self, 0x0270), &r_0270);
+    LiftRect r_02c4; get_client_rect(lift_field<void*>(self, 0x02c4), &r_02c4);
+    LiftRect r_09e0; get_client_rect(lift_field<void*>(self, 0x09e0), &r_09e0);
+    LiftRect r_0318; get_client_rect(lift_field<void*>(self, 0x0318), &r_0318);
+    LiftRect r_036c; get_client_rect(lift_field<void*>(self, 0x036c), &r_036c);
+    LiftRect r_03c0; get_client_rect(lift_field<void*>(self, 0x03c0), &r_03c0);
+    LiftRect r_0414; get_client_rect(lift_field<void*>(self, 0x0414), &r_0414);
+    LiftRect r_0468; get_client_rect(lift_field<void*>(self, 0x0468), &r_0468);
+    LiftRect r_04bc; get_client_rect(lift_field<void*>(self, 0x04bc), &r_04bc);
+    LiftRect r_0510; get_client_rect(lift_field<void*>(self, 0x0510), &r_0510);
+    LiftRect r_0564; get_client_rect(lift_field<void*>(self, 0x0564), &r_0564);
+    LiftRect r_0a34; get_client_rect(lift_field<void*>(self, 0x0a34), &r_0a34);
+    LiftRect r_0a88; get_client_rect(lift_field<void*>(self, 0x0a88), &r_0a88);
+    LiftRect r_0adc; get_client_rect(lift_field<void*>(self, 0x0adc), &r_0adc);
+    LiftRect r_0b30; get_client_rect(lift_field<void*>(self, 0x0b30), &r_0b30);
+    LiftRect r_0b84; get_client_rect(lift_field<void*>(self, 0x0b84), &r_0b84);
+    LiftRect r_0bd8; get_client_rect(lift_field<void*>(self, 0x0bd8), &r_0bd8);
+    LiftRect r_0c2c; get_client_rect(lift_field<void*>(self, 0x0c2c), &r_0c2c);
+
+    r_0adc.bottom += 2;
+    r_0b84.bottom += 2;
+    r_0bd8.bottom += 2;
+    r_0a34.bottom += 2;
+    r_0a88.bottom += 2;
+    r_0b30.bottom += 2;
+
+    int32_t v_1dc = ext_006A6DE0(static_cast<double>(r_00cc.bottom - r_00cc.top) * mem_009357C0);
+
+    int32_t avail_h = (r_0c2c.top - r_0c2c.bottom)
+        - r_02c4.bottom - r_0adc.bottom - r_0a88.bottom - r_0a34.bottom
+        - r_0318.bottom - r_0270.bottom - r_01c8.bottom - r_07bc.bottom
+        - r_021c.bottom - r_00cc.bottom - v_1dc
+        + r_0318.top + r_02c4.top + r_0270.top + r_01c8.top + r_07bc.top
+        + r_021c.top + r_00cc.top + r_0adc.top + r_0a88.top + r_0a34.top
+        + cy - 0x5c;
+
+    int32_t col_w = ext_006A6DE0(static_cast<double>(cx - 0x14) * mem_00993CA0);
+    int32_t half_w = ext_006A6DE0(static_cast<double>(cx + 2 * (r_036c.left - r_036c.right) - 0x18) * mem_00993828);
+    int32_t v_1d8 = (r_02c4.left - r_02c4.right) + cx - 0x10;
+    int32_t lb_min_h = (r_0b30.bottom - r_0b30.top) * 3;
+
+    LiftRect item_rect_1;
+    mem_00925694(lift_field<void*>(self, 0x0768), 0x198, 0, reinterpret_cast<uintptr_t>(&item_rect_1));
+    LiftRect item_rect_2;
+    mem_00925694(lift_field<void*>(self, 0x098c), 0x198, 0, reinterpret_cast<uintptr_t>(&item_rect_2));
+
+    int32_t item_h2 = item_rect_2.bottom - item_rect_2.top + 1;
+    int32_t item_h1 = item_rect_1.bottom - item_rect_1.top + 1;
+
+    int32_t cnt1 = mem_00925694(lift_field<void*>(self, 0x0768), 0x18b, 0, 0);
+    int32_t raw_h1 = cnt1 * item_h1;
+    int32_t h1 = (raw_h1 < lb_min_h) ? lb_min_h : raw_h1;
+
+    int32_t cnt2 = mem_00925694(lift_field<void*>(self, 0x098c), 0x18b, 0, 0);
+    int32_t raw_h2 = cnt2 * item_h2;
+    int32_t h2 = (raw_h2 < lb_min_h) ? lb_min_h : raw_h2;
+
+    int32_t out_h1 = h1;
+    int32_t out_h2 = h2;
+    int32_t total_lb_h = h1 + h2;
+    if (total_lb_h > 0) {
+        double scale = static_cast<double>(avail_h) / static_cast<double>(total_lb_h);
+        if (scale < 1.0) {
+            int32_t scaled1 = ext_006A6DE0(static_cast<double>(h1) * scale);
+            out_h1 = (scaled1 < lb_min_h) ? lb_min_h : scaled1;
+            if (h2 > 0) {
+                double rem = static_cast<double>(avail_h - out_h1);
+                if (rem / static_cast<double>(h2) < scale) {
+                    int32_t scaled2 = ext_006A6DE0(rem);
+                    out_h2 = (scaled2 < lb_min_h) ? lb_min_h : scaled2;
+                }
+            }
+        }
+    }
+
+    auto set_rect = mem_00925640;
+    set_rect(&r_00cc, 0, 0, col_w * 4 + 0xc, r_00cc.bottom - r_00cc.top);
+    set_rect(&r_021c, 0, 0, r_021c.right - r_021c.left, r_021c.bottom - r_021c.top);
+    set_rect(&r_0768, 0, 0, col_w * 4 + 0xc, out_h1);
+    set_rect(&r_07bc, 0, 0, col_w, r_07bc.bottom - r_07bc.top);
+    set_rect(&r_0830, 0, 0, col_w, r_0830.bottom - r_0830.top);
+    set_rect(&r_08a4, 0, 0, col_w, r_08a4.bottom - r_08a4.top);
+    set_rect(&r_0918, 0, 0, col_w, r_0918.bottom - r_0918.top);
+    set_rect(&r_01c8, 0, 0, r_01c8.right - r_01c8.left, r_01c8.bottom - r_01c8.top);
+    set_rect(&r_098c, 0, 0, col_w * 4 + 0xc, out_h2);
+    set_rect(&r_0270, 0, 0, r_0270.right - r_0270.left, r_0270.bottom - r_0270.top);
+    set_rect(&r_02c4, 0, 0, r_02c4.right - r_02c4.left, r_02c4.bottom - r_02c4.top);
+    set_rect(&r_09e0, 0, 0, v_1d8, r_09e0.bottom - r_09e0.top);
+    set_rect(&r_0318, 0, 0, r_0318.right - r_0318.left, r_0318.bottom - r_0318.top);
+    set_rect(&r_036c, 0, 0, r_036c.right - r_036c.left, r_036c.bottom - r_036c.top);
+    set_rect(&r_03c0, 0, 0, r_03c0.right - r_03c0.left, r_03c0.bottom - r_03c0.top);
+    set_rect(&r_0414, 0, 0, r_0414.right - r_0414.left, r_0414.bottom - r_0414.top);
+    set_rect(&r_0468, 0, 0, r_0468.right - r_0468.left, r_0468.bottom - r_0468.top);
+    set_rect(&r_04bc, 0, 0, r_04bc.right - r_04bc.left, r_04bc.bottom - r_04bc.top);
+    set_rect(&r_0510, 0, 0, r_0510.right - r_0510.left, r_0510.bottom - r_0510.top);
+    set_rect(&r_0564, 0, 0, r_0564.right - r_0564.left, r_0564.bottom - r_0564.top);
+    set_rect(&r_0a34, 0, 0, half_w, r_0a34.bottom - r_0a34.top);
+    set_rect(&r_0a88, 0, 0, half_w, r_0a88.bottom - r_0a88.top);
+    set_rect(&r_0adc, 0, 0, half_w, r_0adc.bottom - r_0adc.top);
+    set_rect(&r_0b30, 0, 0, half_w, r_0b30.bottom - r_0b30.top);
+    set_rect(&r_0b84, 0, 0, half_w, r_0b84.bottom - r_0b84.top);
+    set_rect(&r_0bd8, 0, 0, half_w, r_0bd8.bottom - r_0bd8.top);
+    set_rect(&r_0c2c, 0, 0, col_w * 4 + 0xc, r_0c2c.bottom - r_0c2c.top);
+
+    auto offset_rect = mem_0092564C;
+    offset_rect(&r_00cc, 4, 0);
+    offset_rect(&r_021c, 4, 0);
+    offset_rect(&r_0768, 4, 0);
+    offset_rect(&r_07bc, 4, 0);
+    offset_rect(&r_0830, col_w + 8, 0);
+    offset_rect(&r_08a4, col_w * 2 + 0xc, 0);
+    offset_rect(&r_0918, col_w * 3 + 0x10, 0);
+    offset_rect(&r_01c8, 4, 0);
+    offset_rect(&r_098c, 4, 0);
+    offset_rect(&r_0270, 4, 0);
+    offset_rect(&r_02c4, 4, 0);
+    offset_rect(&r_09e0, (r_02c4.right - r_02c4.left) + 8, 0);
+    offset_rect(&r_0318, 4, 0);
+    offset_rect(&r_036c, 4, 0);
+    offset_rect(&r_03c0, 4, 0);
+    offset_rect(&r_0414, 4, 0);
+
+    int32_t w_036c = r_036c.right - r_036c.left;
+    offset_rect(&r_0a34, w_036c + 8, 0);
+    offset_rect(&r_0a88, w_036c + 8, 0);
+    offset_rect(&r_0adc, w_036c + 8, 0);
+    offset_rect(&r_0468, w_036c + half_w + 0x10, 0);
+    offset_rect(&r_04bc, w_036c + half_w + 0x10, 0);
+    offset_rect(&r_0510, w_036c + half_w + 0x10, 0);
+    offset_rect(&r_0564, w_036c + half_w + 0x10, 0);
+    offset_rect(&r_0b30, half_w + 2 * w_036c + 0x14, 0);
+    offset_rect(&r_0b84, half_w + 2 * w_036c + 0x14, 0);
+    offset_rect(&r_0bd8, half_w + 2 * w_036c + 0x14, 0);
+    offset_rect(&r_0c2c, 4, 0);
+
+    offset_rect(&r_00cc, 0, v_1dc);
+    offset_rect(&r_021c, 0, r_00cc.bottom + 8);
+    offset_rect(&r_0768, 0, r_021c.bottom + 4);
+    offset_rect(&r_07bc, 0, r_0768.bottom + 4);
+    offset_rect(&r_0830, 0, r_0768.bottom + 4);
+    offset_rect(&r_0918, 0, r_0768.bottom + 4);
+    offset_rect(&r_08a4, 0, r_0768.bottom + 4);
+    offset_rect(&r_01c8, 0, r_07bc.bottom + 8);
+    offset_rect(&r_098c, 0, r_01c8.bottom + 4);
+    offset_rect(&r_0270, 0, r_098c.bottom + 8);
+    offset_rect(&r_02c4, 0, r_0270.bottom + 0xc);
+    offset_rect(&r_09e0, 0, r_0270.bottom + 8);
+    offset_rect(&r_0318, 0, r_09e0.bottom + 8);
+    offset_rect(&r_0468, 0, r_09e0.bottom + 8);
+    offset_rect(&r_036c, 0, r_0318.bottom + 0xc);
+    offset_rect(&r_0a34, 0, r_0318.bottom + 8);
+    offset_rect(&r_04bc, 0, r_0318.bottom + 0xc);
+    offset_rect(&r_0b30, 0, r_0318.bottom + 8);
+    offset_rect(&r_03c0, 0, r_0a34.bottom + 8);
+    offset_rect(&r_0a88, 0, r_0a34.bottom + 4);
+    offset_rect(&r_0510, 0, r_0a34.bottom + 8);
+    offset_rect(&r_0b84, 0, r_0a34.bottom + 4);
+    offset_rect(&r_0414, 0, r_0a88.bottom + 8);
+    offset_rect(&r_0adc, 0, r_0a88.bottom + 4);
+    offset_rect(&r_0564, 0, r_0a88.bottom + 8);
+    offset_rect(&r_0bd8, 0, r_0a88.bottom + 4);
+    offset_rect(&r_0c2c, 0, r_0adc.bottom + 0xc);
+
+    move_cwnd(self, 0x00ac, r_00cc);
+    move_cwnd(self, 0x01fc, r_021c);
+    move_cwnd(self, 0x0748, r_0768);
+    move_cwnd(self, 0x079c, r_07bc);
+    move_cwnd(self, 0x0810, r_0830);
+    move_cwnd(self, 0x0884, r_08a4);
+    move_cwnd(self, 0x08f8, r_0918);
+    move_cwnd(self, 0x01a8, r_01c8);
+    move_cwnd(self, 0x096c, r_098c);
+    move_cwnd(self, 0x0250, r_0270);
+    move_cwnd(self, 0x02a4, r_02c4);
+    move_cwnd(self, 0x09c0, r_09e0);
+    move_cwnd(self, 0x02f8, r_0318);
+    move_cwnd(self, 0x034c, r_036c);
+    move_cwnd(self, 0x03a0, r_03c0);
+    move_cwnd(self, 0x03f4, r_0414);
+    move_cwnd(self, 0x0448, r_0468);
+    move_cwnd(self, 0x049c, r_04bc);
+    move_cwnd(self, 0x04f0, r_0510);
+    move_cwnd(self, 0x0544, r_0564);
+    move_cwnd(self, 0x0a14, r_0a34);
+    move_cwnd(self, 0x0a68, r_0a88);
+    move_cwnd(self, 0x0abc, r_0adc);
+    move_cwnd(self, 0x0b10, r_0b30);
+    move_cwnd(self, 0x0b64, r_0b84);
+    move_cwnd(self, 0x0bb8, r_0bd8);
+    move_cwnd(self, 0x0c0c, r_0c2c);
+}
+} // namespace lift_0044E600
