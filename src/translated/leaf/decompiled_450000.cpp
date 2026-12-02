@@ -9024,3 +9024,90 @@ void __thiscall sub_0045D1D0(void* self, void* target, uint32_t arg2) {
     }
 }
 } // namespace lift_0045D1D0
+
+// [0x0045CC30]
+namespace lift_0045CC30 {
+// @name CTreeCtrl::insertNodeRecursive
+// @class CTreeCtrl
+// @summary Inserts a node into the tree control if its vtable+0x78 predicate passes, then recursively inserts its children grouped by RTTI type.
+// @field Node +0x7c void* children_vec_begin (at +0x80) / children_vec_end (at +0x84)
+
+extern uint32_t __thiscall ext_0045B850(void* self, void* obj, uint32_t hParent, uint32_t hInsertAfter);
+extern uint32_t __thiscall ext_0045B720(void* self, void* obj, uint32_t arg1);
+extern uint32_t __thiscall ext_0045C8C0(void* self, void* obj, uint32_t nImage, uint32_t nSelectedImage, uint32_t hParent, uint32_t hInsertAfter);
+extern uint32_t __thiscall ext_006A643C(void* self);
+extern uint32_t __thiscall ext_00584C00(void* self);
+extern void __thiscall ext_0045C0C0(void* self, uint32_t hItem, uint8_t flag);
+extern void __thiscall ext_006A6442(void* self, uint32_t hItem, uint32_t mask, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, void* lParam);
+extern void* __cdecl ext_006A6E9E(void* src, uint32_t vfDelta, uint32_t srcType, uint32_t dstType, uint32_t isReference);
+extern uint8_t __thiscall ext_0045B6F0(void* self, void* obj);
+extern uint32_t __thiscall ext_0045CC30(void* self, void* obj, uint32_t hParent, uint32_t hInsertAfter);
+extern void __thiscall ext_0045D1D0(void* self, void* target, uint32_t hItem);
+extern void (*mem_00925134)(void);
+
+uint32_t __thiscall fn_0045CC30(void* self, void* obj, uint32_t hParent, uint32_t hInsertAfter) {
+    using PredFn = uint8_t(__thiscall*)(void*);
+    void** vtable = *reinterpret_cast<void***>(obj);
+    PredFn pred = reinterpret_cast<PredFn>(vtable[0x78 / 4]);
+    if (!pred(obj)) {
+        return 0;
+    }
+
+    uint32_t img1 = ext_0045B850(self, obj, hParent, hInsertAfter);
+    uint32_t img2 = ext_0045B720(self, obj, img1);
+    uint32_t hItem = ext_0045C8C0(self, obj, img2, img1, hParent, hInsertAfter);
+
+    if (ext_006A643C(self) & 0x100) {
+        uint8_t flag = static_cast<uint8_t>(ext_00584C00(obj));
+        ext_0045C0C0(self, hItem, flag);
+    }
+
+    ext_006A6442(self, hItem, 4, 0, 0, 0, 0, 0, obj);
+
+    void** vec_begin = lift_field<void**>(obj, 0x80);
+    void** vec_end = lift_field<void**>(obj, 0x84);
+    if (vec_begin > vec_end) {
+        mem_00925134();
+    }
+
+    for (void** it = vec_begin; it != vec_end; ++it) {
+        void* cast = ext_006A6E9E(*it, 0, 0xa2e2bc, 0xa2fb54, 0);
+        if (cast) {
+            cast = static_cast<char*>(cast) + 4;
+        }
+        if (ext_0045B6F0(self, cast)) {
+            ext_0045CC30(self, *it, hItem, 0xffff0002u);
+        }
+    }
+
+    for (void** it = vec_begin; it != vec_end; ++it) {
+        void* cast = ext_006A6E9E(*it, 0, 0xa2e2bc, 0xa2fb78, 0);
+        if (ext_0045B6F0(self, cast)) {
+            ext_0045CC30(self, *it, hItem, 0xffff0002u);
+        }
+    }
+
+    for (void** it = vec_begin; it != vec_end; ++it) {
+        void* ebp = ext_006A6E9E(*it, 0, 0xa2e2bc, 0xa2fbbc, 0);
+        void* c1 = ext_006A6E9E(*it, 0, 0xa2e2bc, 0xa30680, 0);
+        void* c2 = ext_006A6E9E(*it, 0, 0xa2e2bc, 0xa3065c, 0);
+        void* c3 = ext_006A6E9E(*it, 0, 0xa2e2bc, 0xa30634, 0);
+        if (ext_0045B6F0(self, ebp) && !c1 && !c2 && !c3) {
+            uint32_t childItem = ext_0045CC30(self, *it, hItem, 0xffff0002u);
+            ext_0045D1D0(self, ebp, childItem);
+        }
+    }
+
+    const uint32_t rtti_types[] = {0xa2fc0c, 0xa2fbe4, 0xa2fc50, 0xa2fc74};
+    for (uint32_t dst_type : rtti_types) {
+        for (void** it = vec_begin; it != vec_end; ++it) {
+            void* cast = ext_006A6E9E(*it, 0, 0xa2e2bc, dst_type, 0);
+            if (ext_0045B6F0(self, cast)) {
+                ext_0045CC30(self, *it, hItem, 0xffff0002u);
+            }
+        }
+    }
+
+    return hItem;
+}
+} // namespace lift_0045CC30

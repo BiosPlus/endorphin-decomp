@@ -220,6 +220,7 @@ struct Node_Fields {
     // +0x78  Node*                    childList  (evidence: 0x007DC600) // CONFLICT: multiple definitions at +0x78
     // +0x78  uint8_t*                 field_0x78  (evidence: 0x0065B6A0) // CONFLICT: multiple definitions at +0x78
     // +0x7C  void* children_begin (via +0x80)  (evidence: 0x00446430) // CONFLICT: multiple definitions at +0x7C
+    // +0x7C  void* children_vec_begin (at +0x80) / children_vec_end (at +0x84)  (evidence: 0x0045CC30) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint8_t[]                childrenVector  (evidence: 0x00587920) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  uint32_t                 children_begin  (evidence: 0x004461B0) // CONFLICT: multiple definitions at +0x7C
     // +0x7C  std_vector_ptr           children_vec  (evidence: 0x004465F0) // CONFLICT: multiple definitions at +0x7C
