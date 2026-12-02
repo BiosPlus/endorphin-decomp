@@ -9942,3 +9942,112 @@ void __thiscall fn_0056D170(uint8_t* self, uint8_t* srcNode, uint8_t* dstParent)
     }
 }
 } // namespace lift_0056D170
+
+// [0x0056D3B0]
+namespace lift_0056D3B0 {
+// @name NodeConverter::convertNode
+// @class NodeConverter
+// @summary Finds or creates a target node for srcNode, resets its children, sets its name/channel labels/transform, and recursively converts children.
+// @field NodeConverter +0x16c uint8_t unitConverter
+// @field NodeConverter +0x420 uint32_t frameIndex
+// @field NodeConverter +0x46c float field_0x46c
+// @field NodeConverter +0x480 uint8_t nodeVector
+
+
+extern void* __thiscall ext_00584BD0(void* self);
+extern uint32_t __thiscall ext_00567100(void* self, const void* key);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00569E60(void* self);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern uint32_t __thiscall ext_0056C730(void* self, void* srcNode, void* out);
+extern void __thiscall ext_0067DAD0(void* self, float* outMat3);
+extern void ext_00694B60(const float* mat, int order, float* out);
+extern float* __thiscall ext_00554D60(void* self, float* out, float x, float y, float z);
+extern float* __thiscall ext_00554DC0(void* self, float* out, float x, float y, float z);
+extern void __thiscall ext_0056D170(void* self, void* srcNode, void* dstParent);
+
+extern void (*mem_00925134)(void);
+extern float mem_00955998;
+extern void (__thiscall *mem_00924FDC)(void* dst, const void* src);
+extern void (__thiscall *mem_00924FD4)(void* dst, const char* src);
+extern const char mem_0093E1E4[];
+extern const char mem_009590F4[];
+
+void __thiscall fn_0056D3B0(void* self, void* srcNode) {
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    uint8_t* srcBytes = static_cast<uint8_t*>(srcNode);
+
+    void* namePtr = ext_00584BD0(srcNode);
+    uint32_t found = ext_00567100(selfBytes + 0x46c, namePtr);
+    uint8_t* dstNode = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(found));
+
+    if (dstNode == nullptr) {
+        void* mem = ext_006A5C62(0xA4);
+        if (mem != nullptr) {
+            dstNode = static_cast<uint8_t*>(ext_00569E60(mem));
+        } else {
+            dstNode = nullptr;
+        }
+        uint32_t tmpPtr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dstNode));
+        ext_0041A920(selfBytes + 0x480, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmpPtr)));
+    }
+
+    uint8_t* vec = dstNode + 0x24;
+    int32_t* endPtr = *reinterpret_cast<int32_t**>(dstNode + 0x2c);
+    if (*reinterpret_cast<int32_t**>(dstNode + 0x28) > endPtr) {
+        mem_00925134();
+    }
+    int32_t* beginPtr = *reinterpret_cast<int32_t**>(vec + 0x04);
+    if (beginPtr > *reinterpret_cast<int32_t**>(vec + 0x08)) {
+        mem_00925134();
+    }
+    void* outPair[2];
+    ext_00596660(vec, outPair, vec, beginPtr, vec, endPtr);
+
+    float threshold = mem_00955998;
+    float modeVal = *reinterpret_cast<float*>(selfBytes + 0x46c);
+    if (!(modeVal < threshold)) {
+        void* srcName = ext_00584BD0(srcNode);
+        mem_00924FDC(dstNode + 0x08, srcName);
+    } else {
+        mem_00924FD4(dstNode + 0x08, mem_0093E1E4);
+    }
+
+    mem_00924FD4(dstNode + 0x70, mem_009590F4);
+    ext_0056C730(self, srcNode, dstNode + 0x54);
+
+    uint32_t frameIdx = *reinterpret_cast<uint32_t*>(selfBytes + 0x420);
+    void* subObj = srcBytes + 0x04;
+    void** vtable = *reinterpret_cast<void***>(subObj);
+    using GetXformFn = void(__thiscall*)(void*, float*, uint32_t, uint32_t);
+    GetXformFn getXform = reinterpret_cast<GetXformFn>(vtable[4]);
+
+    float xform[16] = {};
+    getXform(subObj, xform, 1, frameIdx);
+
+    float mat3[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f
+    };
+    ext_0067DAD0(xform, mat3);
+
+    float euler[3] = {};
+    ext_00694B60(mat3, 0, euler);
+
+    float scaledRot[3] = {};
+    float* rotOut = ext_00554D60(selfBytes + 0x16c, scaledRot, euler[0], euler[1], euler[2]);
+    *reinterpret_cast<float*>(dstNode + 0x98) = rotOut[0];
+    *reinterpret_cast<float*>(dstNode + 0x9c) = rotOut[1];
+    *reinterpret_cast<float*>(dstNode + 0xa0) = rotOut[2];
+
+    float posBuf[3] = {};
+    float* posOut = ext_00554DC0(selfBytes + 0x16c, posBuf, xform[12], xform[13], xform[14]);
+    *reinterpret_cast<float*>(dstNode + 0x8c) = posOut[0];
+    *reinterpret_cast<float*>(dstNode + 0x90) = posOut[1];
+    *reinterpret_cast<float*>(dstNode + 0x94) = posOut[2];
+
+    ext_0056D170(self, srcNode, dstNode);
+}
+} // namespace lift_0056D3B0

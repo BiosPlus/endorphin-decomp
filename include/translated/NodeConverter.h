@@ -8,6 +8,10 @@
 // Recovered field layout for NodeConverter:
 namespace lifted_layout {
 struct NodeConverter_Fields {
-    // +0x420 uint32_t                 field_0x420  (evidence: 0x0056D170)
+    // +0x16C uint8_t                  unitConverter  (evidence: 0x0056D3B0)
+    // +0x420 uint32_t                 field_0x420  (evidence: 0x0056D170) // CONFLICT: multiple definitions at +0x420
+    // +0x420 uint32_t                 frameIndex  (evidence: 0x0056D3B0) // CONFLICT: multiple definitions at +0x420
+    // +0x46C float                    field_0x46c  (evidence: 0x0056D3B0)
+    // +0x480 uint8_t                  nodeVector  (evidence: 0x0056D3B0)
 };
 } // namespace lifted_layout
