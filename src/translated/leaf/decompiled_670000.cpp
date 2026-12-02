@@ -12069,3 +12069,19 @@ void __thiscall fn_0067AEB0(void* self, int32_t index) {
     (void)reinterpret_cast<SetEventFn>(mem_00924260)(handle);
 }
 } // namespace lift_0067AEB0
+
+// [0x0067ED10] sub_0067ED10 (35 bytes)
+namespace lift_0067ED10 {
+extern const char* (*mem_00924FFC)(void* str, void* /*unused*/, uint32_t index);
+extern uint32_t (*mem_0092530C)(const char* nptr, char** endptr, int base);
+
+// @name parseHexToField0_0067ED10
+// @summary Parses a hex string from arg0 via std::string::operator[](0) and strtoul(..., 16), storing the result at self+0x00.
+// @field Unknown +0x00 uint32_t field_0x00
+uint32_t fn_0067ED10(void* self, void* /*unused*/, void* arg0) {
+    const char* s = mem_00924FFC(arg0, nullptr, 0);
+    uint32_t val = mem_0092530C(s, nullptr, 16);
+    lift_field<uint32_t>(self, 0x00) = val;
+    return val;
+}
+} // namespace lift_0067ED10
