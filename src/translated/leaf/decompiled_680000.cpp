@@ -9446,3 +9446,182 @@ void fn_0068B7F0(uint32_t self, uint32_t arg) {
     ext_0068AE30(self, arg);
 }
 } // namespace lift_0068B7F0
+
+// [0x00680800] sub_00680800 (1036 bytes)
+namespace lift_00680800 {
+// Callees. Signatures follow the lifted prototypes; thiscall/fastcall receivers are passed as the first argument.
+extern void* ext_006A2D90(void* self, uint32_t arg1, const void* arg2, void* arg3);
+[[noreturn]] void ext_006A6DD2(void* exception, const void* throwInfo);
+extern uint32_t ext_0067F5A0(void* self);
+extern void* ext_004ECA40(void* self, uint32_t index, void* out);
+extern void* ext_004ECB40(void* self);
+extern void* ext_0041CF50(void* self, void* other);
+extern void ext_006A6C87(const void* registration);
+extern void ext_00481C50(void* self);
+extern void ext_00490B80(void* self);
+extern void ext_00680020(void* self);
+extern void ext_0048AFA0(void* self);
+extern void ext_00436F30(void* self);
+
+// Module globals. 0x925134 is an IAT slot holding MSVCR80!_invalid_parameter_noinfo.
+extern void* mem_00925134;
+extern uint8_t mem_00B5A194;
+extern uint8_t mem_00B5A15C;
+extern uint32_t mem_00B5A190;
+extern uint32_t mem_00B5A184;
+extern uint32_t mem_00B5A188;
+extern uint32_t mem_00B5A18C;
+extern uint32_t mem_00B5A174;
+extern uint32_t mem_00B5A178;
+extern uint32_t mem_00B5A17C;
+extern uint32_t mem_00B5A164;
+extern uint32_t mem_00B5A168;
+extern uint32_t mem_00B5A16C;
+extern uint32_t mem_00B5A150;
+extern uint32_t mem_00B5A154;
+extern uint32_t mem_00B5A158;
+extern uint32_t mem_00B5A140;
+extern uint32_t mem_00B5A144;
+extern uint32_t mem_00B5A148;
+extern uint32_t mem_00B5A130;
+extern uint32_t mem_00B5A134;
+extern uint32_t mem_00B5A138;
+
+// @name ExprParser::initStaticRegistries_00680800
+// @class ExprParser
+// @summary Validates the first element of a stride-8 element list (throwing ErrorException when the list is empty or the element tag is wrong), otherwise lazily registers static registries once per bit and evaluates them via ExprParser::execute.
+// @field ExprParser +0x1C uint32_t field_0x1c
+// @field ExprParser +0x28 uint32_t field_0x28
+// @field ExprParser +0x2C uint32_t field_0x2c
+// @field ExprParser +0x34 uint8_t field_0x34
+// @field ExprParser +0x54 uint8_t field_0x54
+
+static inline void* va(uintptr_t addr) {
+    return reinterpret_cast<void*>(addr);
+}
+
+static inline void* at(void* base, ptrdiff_t offset) {
+    return reinterpret_cast<uint8_t*>(base) + offset;
+}
+
+struct HandlePair {
+    void* first;
+    void* second;
+};
+
+// Builds ErrorException(5, self, self->field_0x1c) and throws it. Never returns.
+[[noreturn]] static void throwErrorException(void* self) {
+    alignas(8) uint8_t exception[0x10] = {};
+    ext_006A2D90(exception, 5, self, va(lift_field<uint32_t>(self, 0x1c)));
+    ext_006A6DD2(exception, va(0x00A1850C));
+}
+
+void fn_00680800(void* self) {
+    // The original SEH frame link, stack cookie and stack reservation are implicit in C++.
+    const uint32_t begin = lift_field<uint32_t>(self, 0x28);
+    const uint32_t end = lift_field<uint32_t>(self, 0x2c);
+    const int32_t count = static_cast<int32_t>(end - begin) >> 3;
+
+    if (begin == 0 || count == 0) {
+        throwErrorException(self);
+    }
+
+    if (count == 1) {
+        auto invalidParameter = reinterpret_cast<void (*)()>(mem_00925134);
+        // The original has two bounds checks that call the same handler; folded into one.
+        if (begin >= end) {
+            invalidParameter();
+        }
+        const uint32_t tag = ext_0067F5A0(va(begin));
+        if (tag != 0x11 || *static_cast<uint32_t*>(va(begin)) == 0x12) {
+            throwErrorException(self);
+        }
+
+        HandlePair pair{};
+        void* element = ext_004ECA40(at(self, 0x34), 0, &pair);
+        void* other = ext_004ECB40(element);
+        ext_0041CF50(at(self, 0x54), other);
+        if (pair.second != nullptr) {
+            using ReleaseFn = void (*)(void*, void*);
+            void* vtable = lift_field<void*>(pair.second, 0);
+            ReleaseFn release = lift_field<ReleaseFn>(vtable, 0x78);
+            release(pair.second, &pair);
+        }
+        return;
+    }
+
+    if (mem_00B5A194 == 0) {
+        mem_00B5A194 = 1;
+        if ((mem_00B5A190 & 0x1) == 0) {
+            mem_00B5A190 |= 0x1;
+            mem_00B5A184 = 0;
+            mem_00B5A188 = 0;
+            mem_00B5A18C = 0;
+            ext_006A6C87(va(0x00921BA0));
+        }
+        if ((mem_00B5A190 & 0x2) == 0) {
+            mem_00B5A190 |= 0x2;
+            mem_00B5A174 = 0;
+            mem_00B5A178 = 0;
+            mem_00B5A17C = 0;
+            ext_006A6C87(va(0x00921D10));
+        }
+        if ((mem_00B5A190 & 0x4) == 0) {
+            mem_00B5A190 |= 0x4;
+            mem_00B5A164 = 0;
+            mem_00B5A168 = 0;
+            mem_00B5A16C = 0;
+            ext_006A6C87(va(0x00921CC0));
+        }
+        ext_00481C50(va(0x00B5A180));
+        ext_00490B80(va(0x00B5A170));
+        ext_00490B80(va(0x00B5A160));
+        void* args[5] = {self, va(0x00B5A180), va(0x00B5A170), va(0x00B5A160), nullptr};
+        ext_00680020(args);
+        mem_00B5A194 = 0;
+        return;
+    }
+
+    if (mem_00B5A15C == 0) {
+        mem_00B5A15C = 1;
+        if ((mem_00B5A190 & 0x8) == 0) {
+            mem_00B5A190 |= 0x8;
+            mem_00B5A150 = 0;
+            mem_00B5A154 = 0;
+            mem_00B5A158 = 0;
+            ext_006A6C87(va(0x00921B60));
+        }
+        if ((mem_00B5A190 & 0x10) == 0) {
+            mem_00B5A190 |= 0x10;
+            mem_00B5A140 = 0;
+            mem_00B5A144 = 0;
+            mem_00B5A148 = 0;
+            ext_006A6C87(va(0x00921C70));
+        }
+        if ((mem_00B5A190 & 0x20) == 0) {
+            mem_00B5A190 |= 0x20;
+            mem_00B5A130 = 0;
+            mem_00B5A134 = 0;
+            mem_00B5A138 = 0;
+            ext_006A6C87(va(0x00921C20));
+        }
+        ext_00481C50(va(0x00B5A14C));
+        ext_00490B80(va(0x00B5A13C));
+        ext_00490B80(va(0x00B5A12C));
+        void* args[5] = {self, va(0x00B5A14C), va(0x00B5A13C), va(0x00B5A12C), nullptr};
+        ext_00680020(args);
+        mem_00B5A15C = 0;
+        return;
+    }
+
+    // Both once-guards already held: evaluate using three local 4-word objects.
+    uint32_t obj1[4] = {};
+    uint32_t obj2[4] = {};
+    uint32_t obj3[4] = {};
+    void* args[5] = {self, obj3, obj1, obj2, nullptr};
+    ext_00680020(args);
+    ext_0048AFA0(obj2);
+    ext_0048AFA0(obj1);
+    ext_00436F30(obj3);
+}
+} // namespace lift_00680800

@@ -22,13 +22,18 @@ struct ExprParser_Fields {
     // +0x18  uint32_t                 lookaheadKind  (evidence: 0x0067FD90) // CONFLICT: multiple definitions at +0x18
     // +0x1C  uint32_t                 currentTokenType  (evidence: 0x00680020) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  float                    field_0x1C  (evidence: 0x004B6CC0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00680800) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 lookaheadToken  (evidence: 0x0067FD90) // CONFLICT: multiple definitions at +0x1C
     // +0x20  float                    field_0x20  (evidence: 0x004B6CC0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 field_0x20  (evidence: 0x00680020) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    topOp  (evidence: 0x0067FD90) // CONFLICT: multiple definitions at +0x20
     // +0x24  float                    field_0x24  (evidence: 0x004B6CC0)
-    // +0x28  float                    field_0x28  (evidence: 0x004B6CC0)
-    // +0x2C  float                    field_0x2C  (evidence: 0x004B6CC0)
+    // +0x28  float                    field_0x28  (evidence: 0x004B6CC0) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t                 field_0x28  (evidence: 0x00680800) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  float                    field_0x2C  (evidence: 0x004B6CC0) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  uint32_t                 field_0x2c  (evidence: 0x00680800) // CONFLICT: multiple definitions at +0x2C
     // +0x30  float                    field_0x30  (evidence: 0x004B6CC0)
+    // +0x34  uint8_t                  field_0x34  (evidence: 0x00680800)
+    // +0x54  uint8_t                  field_0x54  (evidence: 0x00680800)
 };
 } // namespace lifted_layout
