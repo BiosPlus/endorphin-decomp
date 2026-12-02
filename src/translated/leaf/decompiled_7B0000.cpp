@@ -14445,3 +14445,29 @@ void fn_007B8AE0(void* rootPtr) {
     ext_007B8BB0();
 }
 } // namespace lift_007B8AE0
+
+// [0x007B8B20]
+namespace lift_007B8B20 {
+// @name process3dsKeyframeHierarchy
+// @summary Processes 3DS keyframe hierarchy for a scene root, reporting error 2 if null.
+
+
+extern uint8_t mem_00B61219;
+void ext_007AA510(uint32_t idx);
+void ext_007B8BA0();
+void ext_007B9070(void* rootPtr);
+void ext_007B8BB0();
+
+void fn_007B8B20(void* rootPtr) {
+    if (!rootPtr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007B8BA0();
+    ext_007B9070(rootPtr);
+    ext_007B8BB0();
+}
+} // namespace lift_007B8B20
