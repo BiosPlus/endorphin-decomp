@@ -11760,3 +11760,78 @@ extern void sub_007B52A0(void* arg) {
     }
 }
 } // namespace lift_007B52A0
+
+// [0x007B2F70]
+namespace lift_007B2F70 {
+// @name CloneChunkTree
+// @summary Recursively clones a chunk node tree, transferring or deep-copying payload data.
+// @field ChunkNode +0x00 uint32_t field_0x00
+// @field ChunkNode +0x04 uint32_t field_0x04
+// @field ChunkNode +0x08 uint32_t field_0x08
+// @field ChunkNode +0x0C void* payload
+// @field ChunkNode +0x10 void* next_sibling
+// @field ChunkNode +0x14 void* first_child
+// @field ChunkNode +0x18 uint8_t flags_0x18
+// @field ChunkNode +0x19 uint8_t flags_0x19
+
+    void ext_007AA510(uint32_t idx);
+    void ext_007B2C20(void** slot);
+    void ext_007B6210(void* src, void* dst);
+
+    extern uint8_t mem_00B61218;
+    extern uint8_t mem_00B61219;
+    extern uint8_t mem_009996FC;
+
+void fn_007B2F70(void* src, void** dst_slot) {
+    if (!src || !dst_slot) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    *dst_slot = nullptr;
+    ext_007B2C20(dst_slot);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    uint8_t* s = static_cast<uint8_t*>(src);
+    uint8_t* d = static_cast<uint8_t*>(*dst_slot);
+
+    lift_field<uint32_t>(d, 0x00) = lift_field<uint32_t>(s, 0x00);
+    lift_field<uint32_t>(d, 0x04) = lift_field<uint32_t>(s, 0x04);
+    lift_field<uint32_t>(d, 0x08) = lift_field<uint32_t>(s, 0x08);
+    lift_field<uint8_t>(d, 0x18) = lift_field<uint8_t>(s, 0x18);
+    lift_field<uint8_t>(d, 0x19) = lift_field<uint8_t>(s, 0x19);
+
+    uint32_t payload = lift_field<uint32_t>(s, 0x0C);
+    if (payload != 0) {
+        if (lift_field<uint8_t>(s, 0x18) != mem_009996FC) {
+            lift_field<uint32_t>(d, 0x0C) = payload;
+            lift_field<uint32_t>(s, 0x0C) = 0;
+        } else {
+            ext_007B6210(s, d);
+        }
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void* child = lift_field<void*>(s, 0x14);
+    if (!child) {
+        return;
+    }
+
+    void** cur_dst_slot = reinterpret_cast<void**>(static_cast<uint8_t*>(*dst_slot) + 0x14);
+    void* cur_src = child;
+    while (cur_src != nullptr) {
+        fn_007B2F70(cur_src, cur_dst_slot);
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+        cur_dst_slot = reinterpret_cast<void**>(static_cast<uint8_t*>(*cur_dst_slot) + 0x10);
+        cur_src = lift_field<void*>(cur_src, 0x10);
+    }
+}
+} // namespace lift_007B2F70
