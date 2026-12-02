@@ -11,11 +11,9 @@
 namespace lifted_layout {
 struct Properties_PointainerVectorType_PointainerWithUndo_UndoablePointainerVector_NMData_DisabledCollisionPair____Properties_GetPropertySource__Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x0060B1E0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   DWORD                    vtable  (evidence: 0x006098F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vtable  (evidence: 0x0060ACD0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vtbl  (evidence: 0x00609970) // CONFLICT: multiple definitions at +0x0
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x0060B1E0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   std::string              str0  (evidence: 0x006098F0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0060B1E0)
     // +0x8   void*                    fallbackPtr  (evidence: 0x0060ACD0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x00609970) // CONFLICT: multiple definitions at +0x8
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00609970) // CONFLICT: multiple definitions at +0x10
@@ -26,7 +24,6 @@ struct Properties_PointainerVectorType_PointainerWithUndo_UndoablePointainerVect
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00609970, 0x0060ACD0)
     // +0x20  int32_t                  count  (evidence: 0x0060ACD0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 field_0x20  (evidence: 0x00609970) // CONFLICT: multiple definitions at +0x20
-    // +0x20  std::string              str1  (evidence: 0x006098F0) // CONFLICT: multiple definitions at +0x20
     // +0x24  uint32_t                 field_0x24  (evidence: 0x00609970, 0x0060ACD0)
 };
 } // namespace lifted_layout

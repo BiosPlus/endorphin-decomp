@@ -25,7 +25,6 @@ struct void_Fields {
     // +0x64  uint32_t                 field_0x64  (evidence: 0x00519100)
     // +0x68  uint32_t                 field_0x68  (evidence: 0x00519100)
     // +0x6C  uint32_t                 field_0x6C  (evidence: 0x00519100)
-    // +0x98  int                      state  (evidence: 0x00455CD0)
     // +0x9C  float                    field_0x9c  (evidence: 0x00630390)
     // +0xA0  float                    field_0xa0  (evidence: 0x00630390)
     // +0xA4  float                    field_0xa4  (evidence: 0x00630390)

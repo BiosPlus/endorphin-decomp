@@ -35,7 +35,6 @@ struct FbxWriter_Fields {
     // +0x10  void*                    stream  (evidence: 0x00723BA0, 0x00724670, 0x007254A0, 0x00725840, 0x00725940) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    streamObj  (evidence: 0x00723060, 0x00723640) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    writer  (evidence: 0x00728260) // CONFLICT: multiple definitions at +0x10
-    // +0x14  void*                    field_0x14  (evidence: 0x0078CA30) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint8_t                  isVersion2000OrHigher  (evidence: 0x00723BA0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void**                   items  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    ownedObjectB  (evidence: 0x007892B0) // CONFLICT: multiple definitions at +0x14
@@ -54,14 +53,14 @@ struct FbxWriter_Fields {
     // +0x17  uint8_t                  flag_0x17  (evidence: 0x00723640) // CONFLICT: multiple definitions at +0x17
     // +0x17  uint8_t                  isEncrypted  (evidence: 0x00723BA0, 0x00724670) // CONFLICT: multiple definitions at +0x17
     // +0x18  uint8_t                  dirPathStr[0x4c]  (evidence: 0x00723060, 0x00723640) // CONFLICT: multiple definitions at +0x18
-    // +0x18  int32_t                  field_0x18  (evidence: 0x0078CA30, 0x0078CB90) // CONFLICT: multiple definitions at +0x18
+    // +0x18  int32_t                  field_0x18  (evidence: 0x0078CB90) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    field_0x18  (evidence: 0x0078C280) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 field_0x18[256]  (evidence: 0x00789940) // CONFLICT: multiple definitions at +0x18
     // +0x18  int32_t                  lastIndex  (evidence: 0x0078CAF0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    source  (evidence: 0x00789D20, 0x0078A8B0) // CONFLICT: multiple definitions at +0x18
     // +0x18  void*                    stream  (evidence: 0x0078A660) // CONFLICT: multiple definitions at +0x18
     // +0x1C  int32_t                  field_0x1C  (evidence: 0x0078C280) // CONFLICT: multiple definitions at +0x1C
-    // +0x1C  int32_t                  field_0x1c  (evidence: 0x0078A8B0, 0x0078CA30) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  int32_t                  field_0x1c  (evidence: 0x0078A8B0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 startOffset  (evidence: 0x0078A660) // CONFLICT: multiple definitions at +0x1C
     // +0x20  void*                    buffer  (evidence: 0x0078C2F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  DWORD                    field_0x20  (evidence: 0x0078C3B0) // CONFLICT: multiple definitions at +0x20

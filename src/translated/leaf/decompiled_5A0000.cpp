@@ -11934,3 +11934,21 @@ void __thiscall fn_005A1640(void* self, uint32_t arg0) {
     ext_00675050(lift_field<void*>(base, 0x5FC), sub);
 }
 } // namespace lift_005A1640
+
+// [0x005AA890] sub_005AA890 (54 bytes)
+namespace lift_005AA890 {
+// @name sub_005AA890
+// @summary Auto-lifted identical-shape clone of 0x005AA850 (SetVec3AndNotifyChild).
+void fn_005AA890(void* self, const float* src) {
+    lift_field<float>(self, 0x164) = src[0];
+    lift_field<float>(self, 0x168) = src[1];
+    lift_field<float>(self, 0x16C) = src[2];
+
+    void* child = lift_field<void*>(self, 0x190);
+    if (child != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(child);
+        using SlotFn = void(__thiscall*)(void*);
+        reinterpret_cast<SlotFn>(vtbl[0])(child);
+    }
+}
+} // namespace lift_005AA890

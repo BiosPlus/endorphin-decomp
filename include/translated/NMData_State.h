@@ -82,14 +82,14 @@ struct NMData_State_Fields {
     // +0xC8  void*                    list_end  (evidence: 0x0049F0C0) // CONFLICT: multiple definitions at +0xC8
     // +0xC8  uint8_t* field_0xC8 (circular list head sentinel; *field_0xC8 is the first node, node+0 is next)  (evidence: 0x0049E070) // CONFLICT: multiple definitions at +0xC8
     // +0xCC  uint32_t                 field_0xCC  (evidence: 0x0049FF90) // CONFLICT: multiple definitions at +0xCC
-    // +0xCC  void*                    field_0xCC  (evidence: 0x0049F140, 0x004A0350, 0x004A09E0) // CONFLICT: multiple definitions at +0xCC
+    // +0xCC  void*                    field_0xCC  (evidence: 0x0049F140, 0x004A09E0) // CONFLICT: multiple definitions at +0xCC
     // +0xD0  uint32_t                 field_0xD0  (evidence: 0x0049FF90) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  void                     field_0xd0  (evidence: 0x004A14D0) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  void*                    list_head  (evidence: 0x0049DBF0, 0x0049FCF0, 0x004A1A40) // CONFLICT: multiple definitions at +0xD0
     // +0xD4  uint32_t                 field_0xD4  (evidence: 0x0049FF90) // CONFLICT: multiple definitions at +0xD4
     // +0xD4  void*                    field_0xD4  (evidence: 0x004A09E0) // CONFLICT: multiple definitions at +0xD4
     // +0xD8  uint32_t                 field_0xD8  (evidence: 0x0049FF90) // CONFLICT: multiple definitions at +0xD8
-    // +0xD8  void*                    field_0xD8  (evidence: 0x0049F140, 0x004A0350, 0x004A09E0) // CONFLICT: multiple definitions at +0xD8
+    // +0xD8  void*                    field_0xD8  (evidence: 0x0049F140, 0x004A09E0) // CONFLICT: multiple definitions at +0xD8
     // +0xDC  uint32_t                 field_0xDC  (evidence: 0x0049FF90) // CONFLICT: multiple definitions at +0xDC
     // +0xDC  void*                    field_0xDC  (evidence: 0x004A1A40) // CONFLICT: multiple definitions at +0xDC
     // +0xDC  void*                    field_0xdc  (evidence: 0x004A14D0) // CONFLICT: multiple definitions at +0xDC

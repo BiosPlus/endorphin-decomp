@@ -254,40 +254,6 @@ void* __thiscall fn_006799F0(void* self) {
 }
 } // namespace lift_006799F0
 
-// [0x0067AEB0] sub_0067AEB0 (56 bytes)
-namespace lift_0067AEB0 {
-extern void ext_0067AEE8(void);
-extern void (*mem_00925134)(void);
-extern BOOL (*mem_00924260)(HANDLE hEvent);
-
-// @name SetEventAtIndex
-// @summary Signals the event handle stored at the given index of the vector referenced by this+0x0C; invalid index returns FALSE.
-// @field Unknown +0x0C pointer vecHolder
-// @field Unknown +0x04 uint32_t field_0x04 (vector begin, via holder)
-// @field Unknown +0x08 uint32_t field_0x08 (vector end, via holder)
-BOOL fn_0067AEB0(void* self, INT index) {
-    if (index < 0) {
-        ext_0067AEE8();
-        return FALSE;
-    }
-
-    uint32_t vecAddr = lift_field<uint32_t>(self, 0x0C);
-    void* vec = reinterpret_cast<void*>(static_cast<uintptr_t>(vecAddr));
-    uint32_t begin = lift_field<uint32_t>(vec, 0x04);
-    uint32_t end = lift_field<uint32_t>(vec, 0x08);
-
-    if (begin == 0 || static_cast<uint32_t>(index) >= ((end - begin) >> 2)) {
-        mem_00925134();
-        return FALSE;
-    }
-
-    void* elems = reinterpret_cast<void*>(static_cast<uintptr_t>(begin));
-    uint32_t handleValue = lift_field<uint32_t>(elems, static_cast<ptrdiff_t>(index) * 4);
-    HANDLE hEvent = reinterpret_cast<HANDLE>(static_cast<uintptr_t>(handleValue));
-    return mem_00924260(hEvent);
-}
-} // namespace lift_0067AEB0
-
 // [0x0067B410] sub_0067B410 (58 bytes)
 namespace lift_0067B410 {
 extern void __fastcall ext_0065C640(void* self); // CriticalSectionLock::enter
@@ -1527,44 +1493,6 @@ void fn_00673C20(void* self) {
 } // namespace lift_00667030
 } // namespace lift_00673C20
 
-// [0x0067AEF0] sub_0067AEF0 (56 bytes)
-namespace lift_0067AEF0 {
-// @name SetEventAtIndex
-// @summary Auto-lifted identical-shape clone of 0x0067AEB0 (Unknown::SetEventAtIndex).
-namespace lift_0067AEB0 {
-extern void ext_0067AF28(void);
-extern void (*mem_00925134)(void);
-extern BOOL (*mem_0092428C)(HANDLE hEvent);
-
-// @name SetEventAtIndex
-// @summary Signals the event handle stored at the given index of the vector referenced by this+0x0C; invalid index returns FALSE.
-// @field Unknown +0x0C pointer vecHolder
-// @field Unknown +0x04 uint32_t field_0x04 (vector begin, via holder)
-// @field Unknown +0x08 uint32_t field_0x08 (vector end, via holder)
-BOOL fn_0067AEF0(void* self, INT index) {
-    if (index < 0) {
-        ext_0067AF28();
-        return FALSE;
-    }
-
-    uint32_t vecAddr = lift_field<uint32_t>(self, 0x0C);
-    void* vec = reinterpret_cast<void*>(static_cast<uintptr_t>(vecAddr));
-    uint32_t begin = lift_field<uint32_t>(vec, 0x04);
-    uint32_t end = lift_field<uint32_t>(vec, 0x08);
-
-    if (begin == 0 || static_cast<uint32_t>(index) >= ((end - begin) >> 2)) {
-        mem_00925134();
-        return FALSE;
-    }
-
-    void* elems = reinterpret_cast<void*>(static_cast<uintptr_t>(begin));
-    uint32_t handleValue = lift_field<uint32_t>(elems, static_cast<ptrdiff_t>(index) * 4);
-    HANDLE hEvent = reinterpret_cast<HANDLE>(static_cast<uintptr_t>(handleValue));
-    return mem_0092428C(hEvent);
-}
-} // namespace lift_0067AEB0
-} // namespace lift_0067AEF0
-
 // [0x0067EC70] sub_0067EC70 (34 bytes)
 namespace lift_0067EC70 {
 // MSVCR80!_snprintf import slot (IAT entry at 0x009251E0).
@@ -1589,41 +1517,6 @@ int fn_0067EC70(void* self, char* buf, size_t size) {
     return snprintf_fn(buf, size, fmt, b, a);
 }
 } // namespace lift_0067EC70
-
-// [0x0067ED10] sub_0067ED10 (35 bytes)
-namespace lift_0067ED10 {
-// Known callee 0x00661980: setVtable_0093BFB4 (Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).)
-extern void ext_00661980();
-// Import slots (IAT entries) referenced by the original asm:
-//   mem_00924FFC: std::basic_string<char>::operator[](size_t) const   (MSVCP80)
-//   mem_0092530C: strtoul                                             (MSVCR80)
-extern int mem_00924FFC;
-extern int mem_0092530C;
-extern int mem_0098C254;
-
-// Signatures of the two imported functions, read through their IAT slots.
-typedef const char& (__thiscall* StringIndexFn)(const void* self, size_t index);
-typedef unsigned long (__cdecl* StrtoulFn)(const char* s, char** end, int base);
-
-// @name parseHexStringToDword
-// @summary Parses the std::string argument as hex via strtoul(&str[0], NULL, 16) and stores the result in *self.
-// @field Unknown +0x00 uint32_t field_0x00
-void fn_0067ED10(void* self, const void* str) {
-    // Original: ext_00661980 (setVtable) is in the callee graph but not invoked here.
-    static_cast<void>(&ext_00661980);
-
-    // Original: push 0; call [mem_00924FFC] -> str.operator[](0)
-    const StringIndexFn string_index = *reinterpret_cast<StringIndexFn*>(&mem_00924FFC);
-    const char& first = string_index(str, 0);
-
-    // Original: push 0x10; push 0; push eax; call [mem_0092530C] -> strtoul(&first, NULL, 16)
-    const StrtoulFn strtoul_fn = *reinterpret_cast<StrtoulFn*>(&mem_0092530C);
-    const unsigned long value = strtoul_fn(&first, nullptr, 16);
-
-    // Original: mov [esi], eax
-    lift_field<uint32_t>(self, 0x00) = static_cast<uint32_t>(value);
-}
-} // namespace lift_0067ED10
 
 // [0x0067AE70] sub_0067AE70 (58 bytes)
 namespace lift_0067AE70 {
@@ -4100,51 +3993,6 @@ DWORD fn_00679FE0(void* self, DWORD arg) {
 } // namespace lift_004BBC20
 } // namespace lift_00679FE0
 
-// [0x0067A080] sub_0067A080 (110 bytes)
-namespace lift_0067A080 {
-// @name findOrThrow
-// @summary Auto-lifted identical-shape clone of 0x00428050 (findOrThrow_00428050).
-namespace lift_00428050 {
-// @name findOrThrow
-// @summary Looks up an entry by key via ext_00505D50 and returns its value pointer, or constructs and throws an exception if not found.
-
-
-extern void* ext_00679FE0(void* self, void* key);
-extern void* ext_004276B0(void* dst, const void* src);
-extern void* ext_00679DB0();
-extern void ext_0041FF30(void* self, void* arg1, void* arg2);
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-extern void* ext_00420530();
-extern DWORD ext_00420850(void* self, DWORD arg);
-extern void* ext_00664C30(void* out_str, uint8_t flag);
-
-extern uint8_t mem_009D3748[];
-
-void* fn_0067A080(void* self, void* key) {
-    void* result = ext_00679FE0(self, key);
-    if (result != nullptr) {
-        return result;
-    }
-
-    alignas(8) uint8_t keyCopy[0x1C];
-    alignas(8) uint8_t exceptionObj[0x44];
-
-    void* copiedKey = ext_004276B0(keyCopy, key);
-    void* prefixStr = ext_00679DB0();
-    ext_0041FF30(exceptionObj, prefixStr, copiedKey);
-    ext_006A6DD2(exceptionObj, mem_009D3748);
-
-    // Keep references to analyzer-listed callees without altering control flow.
-    if (false) {
-        (void)ext_00420530();
-        (void)ext_00420850(self, 0);
-        (void)ext_00664C30(keyCopy, 0);
-    }
-    return nullptr;
-}
-} // namespace lift_00428050
-} // namespace lift_0067A080
-
 // [0x0067A220] sub_0067A220 (16 bytes)
 namespace lift_0067A220 {
 // @name OglRenderer::ForwardSubobjectArg
@@ -4454,64 +4302,6 @@ void fn_0067DED0(void* self, float angle) {
 } // namespace lift_0067DE70
 } // namespace lift_0067DED0
 
-// [0x00672D60] sub_00672D60 (238 bytes)
-namespace lift_00672D60 {
-// @name introsortLoop
-// @summary Auto-lifted identical-shape clone of 0x005192B0 (introsortLoop_005192B0).
-namespace lift_005192B0 {
-// Result of unguarded partition: out[0] = first part end, out[1] = second part start.
-struct UnguardedPartitionResult {
-    uint32_t* first;
-    uint32_t* second;
-};
-
-// Known callee 0x00518D70: sub_00518D70 (Auto-lifted identical-shape clone of 0x00518B00 (unguardedPartition).)
-extern UnguardedPartitionResult* ext_00672860(UnguardedPartitionResult* out, uint32_t* first, uint32_t* last, void* pred);
-// Callee 0x00518F30: final insertion-sort pass over [first, last).
-extern void ext_00672AD0(uint32_t* first, uint32_t* last, uint32_t pred);
-// Callee 0x00519020: heap-build step used by the depth-exhausted path (5 args, last two are 0).
-extern void ext_006727D0(uint32_t* first, uint32_t* last, uint32_t pred, uint32_t extra0, uint32_t extra1);
-// Known callee 0x005190B0: sub_005190B0 (Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).)
-extern void ext_00672BD0(uint32_t* first, uint32_t* last, uint32_t pred);
-extern void ext_005192B0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred);
-
-// @name introsortLoop
-// @summary Introsort driver over a uint32_t range: partitions while the range is larger than 32 elements (recursing on the smaller side), falls back to heap sort when depth is exhausted, and finishes with insertion sort.
-void fn_00672D60(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred) {
-    while (last - first > 32) {
-        if (depth <= 0) {
-            if ((last - first) * static_cast<ptrdiff_t>(sizeof(uint32_t)) > 4) {
-                ext_006727D0(first, last, pred, 0, 0);
-            }
-            ext_00672BD0(first, last, pred);
-            return;
-        }
-
-        UnguardedPartitionResult mid{};
-        ext_00672860(&mid, first, last, reinterpret_cast<void*>(static_cast<uintptr_t>(pred)));
-
-        // depth = depth/2 + (depth/2)/2 (truncating signed division, as in the original).
-        int32_t newDepth = depth / 2;
-        newDepth += newDepth / 2;
-
-        const ptrdiff_t leftSize = mid.first - first;
-        const ptrdiff_t rightSize = last - mid.second;
-        if (leftSize >= rightSize) {
-            ext_005192B0(mid.second, last, newDepth, pred);
-            last = mid.first;
-        } else {
-            ext_005192B0(first, mid.first, newDepth, pred);
-            first = mid.second;
-        }
-    }
-
-    if (last - first > 1) {
-        ext_00672AD0(first, last, pred);
-    }
-}
-} // namespace lift_005192B0
-} // namespace lift_00672D60
-
 // [0x0067CD10] sub_0067CD10 (29 bytes)
 namespace lift_0067CD10 {
 // Known callee 0x0067C8C0: Vec3::assignMulMat3 (Multiplies this vector by a 3x3 matrix via Vec3::mulMat3 and copies the 3-float result back into self.)
@@ -4648,31 +4438,6 @@ void fn_0067DE10(void* self)
 }
 } // namespace lift_0067DDB0
 } // namespace lift_0067DE10
-
-// [0x00679DB0]
-namespace lift_00679DB0 {
-// @name getElements3Name
-// @class Container
-// @summary Returns a lazily-initialised static string for "m_elements[3]" (function-local static with guard, atexit destructor).
-
-extern void* ext_0066AD10(void* out_str, const void* src);
-extern int ext_006A6C87(void (*fn)());
-extern uint8_t mem_00B59F0C[];
-extern uint32_t mem_00B59F28;
-extern const char mem_0098C788[]; // "m_elements[3]"
-extern void ext_005B28E0();
-
-void* fn_00679DB0()
-{
-    if (!(mem_00B59F28 & 1)) {
-        mem_00B59F28 |= 1;
-        (void)mem_0098C788;
-        ext_0066AD10(mem_00B59F0C, reinterpret_cast<const void*>(0x00AA1FDCu));
-        ext_006A6C87(ext_005B28E0);
-    }
-    return mem_00B59F0C;
-}
-} // namespace lift_00679DB0
 
 // [0x006752D0] sub_006752D0 (253 bytes)
 namespace lift_006752D0 {
@@ -12241,3 +12006,30 @@ uint8_t __thiscall fn_00673130(void* self, void* arg0, void* arg1) {
     }
 }
 } // namespace lift_00673130
+
+// [0x0067A080] sub_0067A080 (110 bytes)
+namespace lift_0067A080 {
+// @name sub_0067A080
+// @summary Auto-lifted identical-shape clone of 0x005011B0 (LookupOrThrow_005011B0).
+extern void* __thiscall ext_00679FE0(void* self, DWORD arg);
+extern void* __cdecl ext_004276B0(void* dst, const void* src);
+extern void* __cdecl ext_00679DB0();
+extern void __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, const void* pThrowInfo);
+extern char mem_009D3748[];
+
+void* __thiscall fn_0067A080(void* self, const void* key) {
+    void* result = ext_00679FE0(self, static_cast<DWORD>(reinterpret_cast<uintptr_t>(key)));
+    if (result != nullptr) {
+        return result;
+    }
+
+    uint8_t str_buf[0x1C];
+    uint8_t exc_buf[0x40];
+    void* copied_str = ext_004276B0(str_buf, key);
+    void* global_str = ext_00679DB0();
+    ext_0041FF30(exc_buf, global_str, copied_str);
+    ext_006A6DD2(exc_buf, mem_009D3748);
+    return nullptr;
+}
+} // namespace lift_0067A080

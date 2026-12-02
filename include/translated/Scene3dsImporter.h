@@ -13,8 +13,7 @@ struct Scene3dsImporter_Fields {
     // +0xB8  uint32_t                 field_0xB8  (evidence: 0x0074AD50)
     // +0xBC  void*                    scene3ds  (evidence: 0x0074AD50)
     // +0xC0  uint32_t                 cachedSlot  (evidence: 0x0074AD50)
-    // +0xF0  int32_t field_0xF0 (indexed array base; element stride 4, indices 1..17)  (evidence: 0x007AA8F0) // CONFLICT: multiple definitions at +0xF0
-    // +0xF0  uint32_t field_0xF0 (array, 0x12 dwords, stride 4)  (evidence: 0x007AA710) // CONFLICT: multiple definitions at +0xF0
+    // +0xF0  uint32_t field_0xF0 (array, 0x12 dwords, stride 4)  (evidence: 0x007AA710)
     // +0x138 uint8_t field_0x138 (array, 0x12 bytes, stride 1)  (evidence: 0x007AA710) // CONFLICT: multiple definitions at +0x138
     // +0x138 uint8_t                  field_0x138  (evidence: 0x007AA930) // CONFLICT: multiple definitions at +0x138
     // +0x14C int32_t field_0x14C (indexed array base; element stride 4, indices 1..17)  (evidence: 0x007AA950) // CONFLICT: multiple definitions at +0x14C

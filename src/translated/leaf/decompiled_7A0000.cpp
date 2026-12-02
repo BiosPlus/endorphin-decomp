@@ -11886,3 +11886,14 @@ extern uint8_t __thiscall fn_007AB510(void* self, void* track) {
     return ok;
 }
 } // namespace lift_007AB450
+
+// [0x007AA8F0] sub_007AA8F0 (32 bytes)
+namespace lift_007AA8F0 {
+// @name sub_007AA8F0
+// @summary Auto-lifted identical-shape clone of 0x007AA970 (Scene3dsImporter::SetIndexedDwordSlot194).
+void fn_007AA8F0(void* self, LONG index, DWORD value) {
+    if (index > 0 && index < 0x12) {
+        lift_field<DWORD>(self, 0xF0 + static_cast<ptrdiff_t>(index) * 4) = value;
+    }
+}
+} // namespace lift_007AA8F0

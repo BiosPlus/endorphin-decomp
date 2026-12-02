@@ -9,7 +9,7 @@
 namespace lifted_layout {
 struct _Tree_Fields {
     // +0x0   DWORD                    field_0x00  (evidence: 0x0042BE30, 0x004A8D00, 0x00572720) // CONFLICT: multiple definitions at +0x0
-    // +0x0   Unknown*                 field_0x00  (evidence: 0x004A68E0, 0x005978F0, 0x00667810) // CONFLICT: multiple definitions at +0x0
+    // +0x0   Unknown*                 field_0x00  (evidence: 0x00667810) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              field_0x00  (evidence: 0x005726C0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 field_0x00  (evidence: 0x0043A3F0, 0x0046AD60, 0x0046AE30, 0x004F09F0, 0x0052A370, 0x00597860, 0x00597D00, 0x005E4D90, 0x006670A0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x0048A0E0, 0x004A5920) // CONFLICT: multiple definitions at +0x0
@@ -39,13 +39,13 @@ struct _Tree_Fields {
     // +0x8   uint32_t field_0x08 (element count)  (evidence: 0x004F1010) // CONFLICT: multiple definitions at +0x8
     // +0x8   DWORD                    field_0x08  (evidence: 0x0042BE30, 0x004A8D00, 0x00572720) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0043A3F0, 0x0046AD60, 0x0046AE30, 0x004F09F0, 0x0052A370, 0x0052A450, 0x00596460, 0x00597860, 0x00597D00, 0x005E4D90, 0x0063F150, 0x00641150, 0x00641A40, 0x006670A0, 0x00667C70, 0x00668270) // CONFLICT: multiple definitions at +0x8
-    // +0x8   void*                    field_0x08  (evidence: 0x0048A0E0, 0x004A68E0, 0x005978F0, 0x00667810) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x0048A0E0, 0x00667810) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 size  (evidence: 0x0046A550, 0x0046A810, 0x0046A970, 0x0048AC80, 0x004A6350, 0x004A6AF0, 0x004AE420, 0x00597980, 0x00599210, 0x0059B3C0, 0x005A5690, 0x005AE4E0, 0x005AEC70, 0x005DF300, 0x006417A0, 0x00667490, 0x00668A90) // CONFLICT: multiple definitions at +0x8
     // +0xC   <unknown> field_0x0C (copy-initialized by ext_00666BA0)  (evidence: 0x006670A0) // CONFLICT: multiple definitions at +0xC
     // +0xC   BYTE                     field_0x0C  (evidence: 0x0042BE30) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD                    field_0x0C  (evidence: 0x004A8D00) // CONFLICT: multiple definitions at +0xC
     // +0xC   Unknown                  field_0x0C  (evidence: 0x00597D00) // CONFLICT: multiple definitions at +0xC
-    // +0xC   std::string              field_0x0C  (evidence: 0x0048A0E0, 0x004A68E0, 0x005978F0, 0x00667810) // CONFLICT: multiple definitions at +0xC
+    // +0xC   std::string              field_0x0C  (evidence: 0x0048A0E0, 0x00667810) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x005E4D90) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t                  field_0x0C  (evidence: 0x0052A370) // CONFLICT: multiple definitions at +0xC
     // +0xC   Unknown                  field_0x0c  (evidence: 0x00572720) // CONFLICT: multiple definitions at +0xC
@@ -56,7 +56,7 @@ struct _Tree_Fields {
     // +0x11  uint8_t                  field_0x11  (evidence: 0x0043A3F0, 0x0046AD60, 0x0046AE30)
     // +0x1C  <unknown> field_0x1C (copy-initialized by ext_00532900)  (evidence: 0x004A82D0, 0x0052A140, 0x00595C90, 0x00666BA0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void*                    field_0x1C  (evidence: 0x005726C0) // CONFLICT: multiple definitions at +0x1C
-    // +0x28  ObjectWithStrings        field_0x28  (evidence: 0x004A68E0, 0x005978F0, 0x00667810)
+    // +0x28  ObjectWithStrings        field_0x28  (evidence: 0x00667810)
     // +0x2C  uint32_t                 field_0x2c  (evidence: 0x00597860)
     // +0x31  uint8_t                  field_0x31  (evidence: 0x00597860)
     // +0x38  BYTE                     field_0x38  (evidence: 0x00572720) // CONFLICT: multiple definitions at +0x38
@@ -76,7 +76,7 @@ struct _Tree_Fields {
     // +0xB8  uint8_t                  field_0xB8  (evidence: 0x00597D00)
     // +0xB9  uint8_t                  field_0xB9  (evidence: 0x00597D00)
     // +0xC0  uint8_t                  field_0xC0  (evidence: 0x006670A0)
-    // +0xC1  BYTE                     field_0xC1  (evidence: 0x004A68E0, 0x005978F0, 0x00667810) // CONFLICT: multiple definitions at +0xC1
+    // +0xC1  BYTE                     field_0xC1  (evidence: 0x00667810) // CONFLICT: multiple definitions at +0xC1
     // +0xC1  uint8_t                  field_0xC1  (evidence: 0x006670A0) // CONFLICT: multiple definitions at +0xC1
 };
 } // namespace lifted_layout

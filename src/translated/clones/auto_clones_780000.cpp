@@ -183,28 +183,6 @@ void fn_006BBA40(void) {
 } // namespace lift_006BBA40
 } // namespace lift_00787560
 
-// [0x00780270] sub_00780270 (16 bytes)
-namespace lift_00780270 {
-// @name call_call_initObjectVtable
-// @summary Auto-lifted identical-shape clone of 0x007140F0 (sub_007140F0).
-namespace lift_007140F0 {
-// @name call_call_initObjectVtable
-// @summary Auto-lifted identical-shape clone of 0x00780270 (initGlobalArray_00B608A0).
-namespace lift_00780270 {
-// @name call_call_initObjectVtable
-// @summary Initializes global array at 0x00B608A0 with 0xB1 (177) elements.
-
-
-extern uint8_t mem_00B608A0;
-extern void* __thiscall ext_00780030(void* self_ptr, int32_t count);
-
-void* fn_00780270() {
-    return ext_00780030(&mem_00B608A0, 0xB1);
-}
-} // namespace lift_00780270
-} // namespace lift_007140F0
-} // namespace lift_00780270
-
 // [0x007844A0] sub_007844A0 (41 bytes)
 namespace lift_007844A0 {
 // @name initGlobalConstantWords
@@ -469,3 +447,19 @@ void fn_00787600(void) {
 }
 } // namespace lift_0070F8B0
 } // namespace lift_00787600
+
+// [0x00780270] sub_00780270 (16 bytes)
+namespace lift_00780270 {
+// @name sub_00780270
+// @summary Auto-lifted identical-shape clone of 0x0072B820 (initAssignCString_0072B820).
+// Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
+extern void* ext_00780030(void* ecx, const char* s);
+extern int mem_000000B1;
+extern int mem_00B608A0;
+
+void* fn_00780270() {
+    return ext_00780030(
+        reinterpret_cast<void*>(&mem_00B608A0),
+        reinterpret_cast<const char*>(&mem_000000B1));
+}
+} // namespace lift_00780270

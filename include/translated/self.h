@@ -58,17 +58,14 @@ struct self_Fields {
     // +0x14  uint8_t                  field_0x14  (evidence: 0x00514290) // CONFLICT: multiple definitions at +0x14
     // +0x18  float                    field_0x18  (evidence: 0x007CAC90) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint32_t                 field_0x18  (evidence: 0x00458A90, 0x004B6AD0, 0x0050D1E0) // CONFLICT: multiple definitions at +0x18
-    // +0x18  uint32_t                 vec_begin  (evidence: 0x00483450) // CONFLICT: multiple definitions at +0x18
     // +0x1C  uint32_t                 field_0x1C  (evidence: 0x00458A90, 0x004B6AD0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  int32_t                  field_0x1c  (evidence: 0x006FA430) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x0050D1E0) // CONFLICT: multiple definitions at +0x1C
-    // +0x1C  uint32_t                 vec_first  (evidence: 0x00483450) // CONFLICT: multiple definitions at +0x1C
     // +0x20  void**                   blockTable  (evidence: 0x006CA2F0) // CONFLICT: multiple definitions at +0x20
     // +0x20  std::string              field_0x20  (evidence: 0x004773D0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 field_0x20  (evidence: 0x00458A90, 0x0050D1E0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    field_0x20  (evidence: 0x00668C90) // CONFLICT: multiple definitions at +0x20
     // +0x20  float[3]                 row2  (evidence: 0x0067E110) // CONFLICT: multiple definitions at +0x20
-    // +0x20  uint32_t                 vec_last  (evidence: 0x00483450) // CONFLICT: multiple definitions at +0x20
     // +0x24  uint32_t                 count  (evidence: 0x006CA2F0) // CONFLICT: multiple definitions at +0x24
     // +0x24  int32_t*                 field_0x24  (evidence: 0x008037E0) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 field_0x24  (evidence: 0x00458A90, 0x00668C90) // CONFLICT: multiple definitions at +0x24

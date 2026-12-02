@@ -11,7 +11,5 @@
 namespace lifted_layout {
 struct ExprParser_ReadMethodType_NMData_VariableValue__float__refpublic__float___thiscall_NMData_VariableValue_getInitialValue(void)_const__0__Fields {
     // +0x0   void*                    field_0x00  (evidence: 0x005251A0)
-    // +0x4   void*                    container  (evidence: 0x00524A60)
-    // +0x8   uint32_t                 index  (evidence: 0x00524A60)
 };
 } // namespace lifted_layout

@@ -1876,3 +1876,21 @@ void fn_00485540(void* self, void* target) {
     ext_00531AE0(vec);
 }
 } // namespace lift_00485540
+
+// [0x004800C0] ToolEngine::vfunc_16 (11 bytes)
+namespace lift_004800C0 {
+extern float ext_004AFC60(uint32_t ecx, uint32_t index);
+
+// @name ToolEngine::vfunc_16
+// @class ToolEngine
+// @summary Auto-lifted identical-shape clone of 0x005478D0 (ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, 0>::readFloatAtIndex3).
+// @field ToolEngine +0x8 uint32_t field_0x08
+namespace lift_00611160 {
+// Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
+extern float ext_004AFC60(uint32_t ecx, uint32_t index);
+
+float fn_004800C0(uint32_t ecx) {
+    return ext_004AFC60(ecx + 0x8u, 0u);
+}
+} // namespace lift_00611160
+} // namespace lift_004800C0

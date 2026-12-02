@@ -27,7 +27,7 @@ struct NMData_FixedPathJointData_Fields {
     // +0x4   uint32_t                 vtable_0x04  (evidence: 0x005EFEE0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    vtable_0x04  (evidence: 0x005C8560) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 vtable_0x08  (evidence: 0x005EFEE0)
-    // +0xC   void*                    field_0x0C  (evidence: 0x005E09B0, 0x005E4990) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0C  (evidence: 0x005E4990) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0x0c  (evidence: 0x00585120) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint8_t field_0x0c (RenderObjectOwner/Updateable sub-object; address passed)  (evidence: 0x005EE760) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    subObject  (evidence: 0x005EBCF0) // CONFLICT: multiple definitions at +0xC

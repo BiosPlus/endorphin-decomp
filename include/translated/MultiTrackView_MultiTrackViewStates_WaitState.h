@@ -26,13 +26,5 @@ struct MultiTrackView_MultiTrackViewStates_WaitState_Fields {
     // +0x5C  void**                   field_0x5c  (evidence: 0x0043E090)
     // +0x84  void**                   vec_begin  (evidence: 0x0043DA60)
     // +0x88  void**                   vec_end  (evidence: 0x0043DA60)
-    // +0xDC  uint32_t                 field_0xdc  (evidence: 0x0043E140)
-    // +0x110 double                   field_0x110  (evidence: 0x0043E140)
-    // +0x118 double                   field_0x118  (evidence: 0x0043E140)
-    // +0x120 double                   field_0x120  (evidence: 0x0043E140)
-    // +0x178 uint8_t                  enabled  (evidence: 0x0043E140)
-    // +0x17C uint32_t                 field_0x17c  (evidence: 0x0043E140)
-    // +0x180 uint32_t                 field_0x180  (evidence: 0x0043E140)
-    // +0x1B4 uint8_t                  field_0x1b4  (evidence: 0x0043E140)
 };
 } // namespace lifted_layout

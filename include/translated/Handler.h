@@ -9,7 +9,7 @@
 namespace lifted_layout {
 struct Handler_Fields {
     // +0x0   void*                    callbackTarget  (evidence: 0x00462BA0, 0x00462BE0, 0x00462C80) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    field_0x00  (evidence: 0x00462860, 0x004629E0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    field_0x00  (evidence: 0x00462860) // CONFLICT: multiple definitions at +0x0
     // +0x4   void*                    subObject  (evidence: 0x00462BA0, 0x00462BE0, 0x00462C80)
 };
 } // namespace lifted_layout

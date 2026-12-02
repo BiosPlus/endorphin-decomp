@@ -73,7 +73,6 @@ struct Container_Fields {
     // +0x1C  int32_t*                 field_0x1c  (evidence: 0x007D70A0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t*                 field_0x1c  (evidence: 0x0054EFF0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void*                    tree2_head  (evidence: 0x00679770) // CONFLICT: multiple definitions at +0x1C
-    // +0x20  uint32_t                 child_count  (evidence: 0x006DE4B0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t*                 field_0x20  (evidence: 0x0054EFF0) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    hwnd  (evidence: 0x006A8760) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 tree2_size  (evidence: 0x00679770) // CONFLICT: multiple definitions at +0x20
@@ -89,7 +88,6 @@ struct Container_Fields {
     // +0x2C  uint32_t*                end  (evidence: 0x00503BC0, 0x00508BC0, 0x0050C4D0) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  uint8_t*                 field_0x2C  (evidence: 0x005771F0) // CONFLICT: multiple definitions at +0x2C
     // +0x30  void*                    bufA_cap  (evidence: 0x0041B140) // CONFLICT: multiple definitions at +0x30
-    // +0x30  void**                   child_data  (evidence: 0x006DE4B0) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    field_0x30  (evidence: 0x007841B0) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    vecA_vtbl_or_field_0x30  (evidence: 0x00493770) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    view  (evidence: 0x004111C0) // CONFLICT: multiple definitions at +0x30

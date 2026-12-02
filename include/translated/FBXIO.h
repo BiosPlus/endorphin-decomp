@@ -171,7 +171,7 @@ struct FBXIO_Fields {
     // +0xF8  uint32_t                 field_0xf8  (evidence: 0x006F9BE0) // CONFLICT: multiple definitions at +0xF8
     // +0xFC  void* field_0xFC (pointer to holder struct; owner class not established)  (evidence: 0x006D7380) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  DWORD                    field_0xFC  (evidence: 0x0074F850) // CONFLICT: multiple definitions at +0xFC
-    // +0xFC  uint32_t*                field_0xFC  (evidence: 0x006D74B0, 0x006D7500) // CONFLICT: multiple definitions at +0xFC
+    // +0xFC  uint32_t*                field_0xFC  (evidence: 0x006D74B0) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  void*                    field_0xFC  (evidence: 0x006D5F50, 0x006D5FD0, 0x006D6350, 0x006D6D10, 0x006D6FF0, 0x006D72B0) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  BYTE                     field_0xfc  (evidence: 0x00772050) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  uint32_t                 field_0xfc  (evidence: 0x006F9BE0) // CONFLICT: multiple definitions at +0xFC

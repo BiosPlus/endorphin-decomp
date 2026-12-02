@@ -34,7 +34,6 @@ struct NodeConverter_Fields {
     // +0x78  uint32_t                 field_0x78  (evidence: 0x0056B5D0)
     // +0x7C  uint32_t                 field_0x7C  (evidence: 0x0056B5D0)
     // +0x80  uint32_t                 field_0x80  (evidence: 0x0056B5D0)
-    // +0x168 Vec8Header               field_0x168  (evidence: 0x0056C730)
     // +0x16C uint8_t                  unitConverter  (evidence: 0x0056CE30, 0x0056D3B0)
     // +0x420 uint32_t                 field_0x420  (evidence: 0x0056D170) // CONFLICT: multiple definitions at +0x420
     // +0x420 uint32_t                 frameIndex  (evidence: 0x0056CE30, 0x0056D3B0) // CONFLICT: multiple definitions at +0x420

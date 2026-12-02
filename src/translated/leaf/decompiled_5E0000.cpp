@@ -1404,24 +1404,6 @@ void fn_005E2830(void* self, float value) {
 }
 } // namespace lift_005E2830
 
-// [0x005E29C0]
-namespace lift_005E29C0 {
-extern uint32_t mem_00925134;
-uintptr_t __thiscall ext_005E1350(void* self);
-void __thiscall ext_00612460(void* self, float value);
-
-// @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitRadiusForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitRadiusFromValuePtr(float), 0}>::forwardSetElement3ViaSubobject
-// @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitRadiusForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitRadiusFromValuePtr(float), 0}>
-// @summary Resolves an object via the subobject at +0x17C (virtual slot 0x128, 0x005E1350) and calls setElement3AndNotify on it with value.
-// @field UnknownClass +0x17C void* subobject
-void __thiscall fn_005E29C0(void* self, float value) {
-    (void)&mem_00925134;
-    void* sub = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x17C);
-    void* result = reinterpret_cast<void*>(ext_005E1350(sub));
-    ext_00612460(result, value);
-}
-} // namespace lift_005E29C0
-
 // [0x005ED330]
 namespace lift_005ED330 {
 // @name TreeEraseSubtree
@@ -1445,61 +1427,6 @@ void __thiscall fn_005ED330(void* self, void* node) {
     }
 }
 } // namespace lift_005ED330
-
-// [0x005E0BB0]
-namespace lift_005E0BB0 {
-extern void ext_0059F5C0(void);
-
-// @name Vec3::isNormalized
-// @class Vec3
-// @summary Checks whether a 3D vector's length is within tolerance of 1.0.
-// @field Vec3 +0x00 float x
-// @field Vec3 +0x04 float y
-// @field Vec3 +0x08 float z
-int __thiscall fn_005E0BB0(const void* self, float tol) {
-    if (false) {
-        ext_0059F5C0();
-    }
-    float x = lift_field<float>(self, 0x00);
-    float y = lift_field<float>(self, 0x04);
-    float z = lift_field<float>(self, 0x08);
-    float len = std::sqrt(x * x + y * y + z * z);
-    if (len >= 1.0f - tol && len <= 1.0f + tol) {
-        return 1;
-    }
-    return 0;
-}
-} // namespace lift_005E0BB0
-
-// [0x005E46B0]
-namespace lift_005E46B0 {
-extern uint32_t mem_00B45F0C;
-extern uint8_t mem_00B45EF0[];
-extern uint8_t mem_00B40640[];
-
-extern void* ext_0066AD10(void* out_str, const void* arg1);
-extern int ext_006A6C87(void* func);
-extern void ext_00401FD0(void* arg0);
-extern void ext_0047FFA0(const float* a, float* out, const float* b);
-extern void ext_004F9950(void* self, float* out);
-
-// @name getStaticString_005E46B0
-// @class Vector
-// @summary Lazily initializes static string at 0x00B45EF0 with 0x00A911C4 and registers atexit destructor 0x0091E480
-void* fn_005E46B0() {
-    if (false) {
-        ext_00401FD0(mem_00B40640);
-        ext_0047FFA0(nullptr, nullptr, nullptr);
-        ext_004F9950(nullptr, nullptr);
-    }
-    if ((mem_00B45F0C & 1u) == 0) {
-        mem_00B45F0C |= 1u;
-        ext_0066AD10(mem_00B45EF0, reinterpret_cast<const void*>(0x00A911C4));
-        ext_006A6C87(reinterpret_cast<void*>(0x0091E480));
-    }
-    return mem_00B45EF0;
-}
-} // namespace lift_005E46B0
 
 // [0x005ED2C0]
 namespace lift_005ED2C0 {
@@ -5478,3 +5405,23 @@ void __thiscall fn_005E2280(void* self, float value) {
     ext_005E1F70(self, vec);
 }
 } // namespace lift_005E2280
+
+// [0x005E29C0] sub_005E29C0 (34 bytes)
+namespace lift_005E29C0 {
+// @name sub_005E29C0
+// @summary Auto-lifted identical-shape clone of 0x005E27E0 (ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing1SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitSwing1SizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C).
+// Known callee 0x006123C0: UnknownClass::setElement1AndNotify
+extern void ext_00612460(uintptr_t self, float value);
+
+
+using VCall120Fn = uintptr_t (*)(uintptr_t self, float value);
+
+void fn_005E29C0(uintptr_t self, float value) {
+    uintptr_t sub = lift_field<uintptr_t>(reinterpret_cast<void*>(self), 0x17C);
+    uint32_t vtbl = lift_field<uint32_t>(reinterpret_cast<void*>(sub), 0x0);
+    uint32_t slotAddr = lift_field<uint32_t>(reinterpret_cast<void*>(vtbl), 0x128);
+    VCall120Fn slot = reinterpret_cast<VCall120Fn>(static_cast<uintptr_t>(slotAddr));
+    uintptr_t result = slot(sub, value);
+    ext_00612460(result, value);
+}
+} // namespace lift_005E29C0

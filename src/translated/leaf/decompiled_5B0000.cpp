@@ -51,6 +51,7 @@ void __thiscall fn_005B67C0(uint8_t* self, float value) {
 }
 } // namespace lift_005B67C0
 #include <sstream>
+#include <fstream>
 
 // [0x005B7000] sub_005B7000 (32 bytes)
 namespace lift_005B7000 {
@@ -5268,3 +5269,15 @@ void __thiscall fn_005B5E50(uint8_t* self, uint8_t* src) {
     str_dtor(str1);
 }
 } // namespace lift_005B5E50
+
+// [0x005B6970] sub_005B6970 (9 bytes)
+namespace lift_005B6970 {
+// @name sub_005B6970
+// @summary Auto-lifted identical-shape clone of 0x0058CFD0 (getSubobjectFloat_0058CFD0).
+extern void* ext_005B6930(void);
+
+float fn_005B6970(void) {
+    void* obj = ext_005B6930();
+    return lift_field<float>(obj, 0x4);
+}
+} // namespace lift_005B6970

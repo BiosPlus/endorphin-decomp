@@ -17,7 +17,7 @@ struct ExprParser_ExpressionContainerType_Fields {
     // +0x4   int32_t                  field_0x04  (evidence: 0x00699070) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::map<std::string,...> field_0x04  (evidence: 0x00598F40) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0069A7B0) // CONFLICT: multiple definitions at +0x4
-    // +0x4   void*                    field_0x04  (evidence: 0x0066C0B0, 0x00670CB0, 0x00670CD0, 0x0067A7D0, 0x0067A7D0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x00670CB0, 0x00670CD0, 0x0067A7D0, 0x0067A7D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void* field_0x04 (type of ext_006999B0 result unknown; +0x04 sub-object pointer used as this)  (evidence: 0x00670CF0, 0x00670D60) // CONFLICT: multiple definitions at +0x4
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x0069A7B0)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x0069A7B0)

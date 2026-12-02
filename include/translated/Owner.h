@@ -18,8 +18,7 @@ struct Owner_Fields {
     // +0x8   void*                    field_0x08  (evidence: 0x007DD040) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t field_0xc (guest address of function invoked with self as its single argument)  (evidence: 0x007C7310) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t node_pool_base (pointer to 8-byte node storage)  (evidence: 0x007F0B30) // CONFLICT: multiple definitions at +0xC
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x007DD040) // CONFLICT: multiple definitions at +0x10
-    // +0x10  void*                    field_0x10  (evidence: 0x00531B70) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x007DD040)
     // +0x14  uint32_t node_pool_count (number of nodes allocated so far)  (evidence: 0x007F0B30) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00668F50, 0x007DD040) // CONFLICT: multiple definitions at +0x14
     // +0x18  uint32_t                 field_0x18  (evidence: 0x0078AAF0)

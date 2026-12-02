@@ -143,9 +143,8 @@ struct ToolEngine_Fields {
     // +0x1FC uint8_t                  field_0x1FC  (evidence: 0x004A6BC0) // CONFLICT: multiple definitions at +0x1FC
     // +0x1FC uint8_t[0x0C]            field_0x1fc  (evidence: 0x004A7240) // CONFLICT: multiple definitions at +0x1FC
     // +0x1FC uint8_t                  subobj_0x1FC  (evidence: 0x004A7690) // CONFLICT: multiple definitions at +0x1FC
-    // +0x200 uint32_t                 field_0x200  (evidence: 0x004A5810)
     // +0x204 uint32_t                 field_0x204  (evidence: 0x004B01F0) // CONFLICT: multiple definitions at +0x204
-    // +0x204 void*                    field_0x204  (evidence: 0x004821F0, 0x004A5810) // CONFLICT: multiple definitions at +0x204
+    // +0x204 void*                    field_0x204  (evidence: 0x004821F0) // CONFLICT: multiple definitions at +0x204
     // +0x208 uint32_t                 field_0x208  (evidence: 0x004821F0, 0x004B01F0) // CONFLICT: multiple definitions at +0x208
     // +0x208 uint8_t                  field_0x208  (evidence: 0x004A6BC0, 0x004A7240) // CONFLICT: multiple definitions at +0x208
     // +0x208 uint8_t                  subobj_0x208  (evidence: 0x004A7690) // CONFLICT: multiple definitions at +0x208
@@ -193,7 +192,7 @@ struct ToolEngine_Fields {
     // +0x254 void*                    field_0x254  (evidence: 0x004821F0, 0x004A5E20, 0x004A7240, 0x004A8030, 0x004A81A0, 0x004A8330, 0x004A91B0) // CONFLICT: multiple definitions at +0x254
     // +0x258 int32_t                  field_0x258  (evidence: 0x004A5E20, 0x004A8330) // CONFLICT: multiple definitions at +0x258
     // +0x258 uint32_t                 field_0x258  (evidence: 0x004821F0, 0x004A5AF0, 0x004A7690, 0x004B01F0) // CONFLICT: multiple definitions at +0x258
-    // +0x258 void*                    field_0x258  (evidence: 0x004A5810, 0x004A91B0) // CONFLICT: multiple definitions at +0x258
+    // +0x258 void*                    field_0x258  (evidence: 0x004A91B0) // CONFLICT: multiple definitions at +0x258
     // +0x25C uint32_t                 field_0x25C  (evidence: 0x004821F0, 0x004B01F0) // CONFLICT: multiple definitions at +0x25C
     // +0x25C uint8_t                  field_0x25C  (evidence: 0x004A6BC0) // CONFLICT: multiple definitions at +0x25C
     // +0x25C void*                    field_0x25C  (evidence: 0x004A8330) // CONFLICT: multiple definitions at +0x25C

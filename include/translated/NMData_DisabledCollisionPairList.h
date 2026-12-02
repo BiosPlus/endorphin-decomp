@@ -13,9 +13,8 @@ struct NMData_DisabledCollisionPairList_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x0060B2B0)
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0060B2B0)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0060B2B0)
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x0060A640, 0x0060B320) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x0060A640) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t                  field_0x10  (evidence: 0x0060B2B0) // CONFLICT: multiple definitions at +0x10
-    // +0x14  uint32_t                 field_0x14  (evidence: 0x0060B320)
     // +0x18  uint8_t                  field_0x18  (evidence: 0x0060B550)
     // +0x20  uint32_t                 field_0x20  (evidence: 0x0060A640) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  field_0x20  (evidence: 0x0060B2B0) // CONFLICT: multiple definitions at +0x20
