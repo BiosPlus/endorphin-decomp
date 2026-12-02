@@ -268,6 +268,7 @@ struct Unknown_Fields {
     // +0x0   std::uint32_t            vfptr  (evidence: 0x0040C050, 0x00417990, 0x00422E20, 0x0044D190, 0x0044F9D0, 0x004545D0, 0x004555A0, 0x0045A8C0, 0x00531C80) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vfptr  (evidence: 0x0063F350, 0x0063F6B0, 0x0067A670, 0x006D8B10, 0x006F93E0, 0x00700210, 0x00701480, 0x00703FE0, 0x0070A620, 0x00713DC0, 0x00714ED0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vfptr  (evidence: 0x004030F0, 0x0040A910, 0x0040BE90, 0x0072B990) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void**                   vfptr  (evidence: 0x00711500) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    vfptr_primary  (evidence: 0x0041B480) // CONFLICT: multiple definitions at +0x0
     // +0x0   DWORD                    vftable  (evidence: 0x006828F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 vftable  (evidence: 0x0040D1F0, 0x00419C20, 0x00455EB0, 0x00458A00, 0x0045AD80, 0x0048E2E0, 0x004A6F10, 0x004B49A0, 0x004D3290, 0x00507380, 0x00547220, 0x005609D0, 0x005796E0, 0x00582AE0, 0x00584490, 0x00587C00, 0x0059B0E0, 0x006128F0, 0x0063FFF0, 0x006B6290, 0x006B8210, 0x006BA780) // CONFLICT: multiple definitions at +0x0

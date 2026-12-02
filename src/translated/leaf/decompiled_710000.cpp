@@ -8560,3 +8560,126 @@ void* __thiscall fn_00718620(void* self) {
     return self;
 }
 } // namespace lift_00718620
+
+// [0x00711500] sub_00711500 (1046 bytes)
+namespace lift_00711500 {
+uint32_t __fastcall ext_00711DB0(void* self);
+void* __thiscall ext_006B9DA0(void* self, int32_t value);
+const char* __thiscall ext_00711BE0(void* self, int32_t index);
+void* __thiscall ext_006B9DC0(void* self, uint32_t a, uint32_t b);
+void* __thiscall ext_006B9D10(void* self);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+void __thiscall ext_006B9D70(void* self);
+const char* __thiscall ext_006D9940(void* self, char* buf, int32_t style, int32_t arg2, int32_t arg3);
+const char* __thiscall ext_00706380(void* self);
+uint8_t __thiscall ext_00711A40(void* self);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+
+extern int(__cdecl* mem_00925218)(char* buf, const char* fmt, ...);
+extern const char mem_00AAC03C[];
+extern const char mem_00AAC040[];
+extern const char mem_00AAC050[];
+extern const char mem_00AAC05C[];
+extern const char mem_00AAC064[];
+extern const char mem_00AAC070[];
+extern const char mem_00AAC078[];
+
+// @name Unknown::formatPropertyValue_00711500
+// @class Unknown
+// @summary Formats the property value into an output string object based on its type code.
+// @field Unknown +0x00 void** vfptr
+void* __thiscall fn_00711500(void* self, void* out) {
+    uint32_t typeCode = ext_00711DB0(self);
+    void** vtable = *reinterpret_cast<void***>(self);
+
+    switch (typeCode) {
+        case 1: {
+            using GetBoolFn = int32_t(__thiscall*)(void*);
+            int32_t val = reinterpret_cast<GetBoolFn>(vtable[0x74 / 4])(self);
+            return ext_006B9D80(out, val ? mem_00AAC078 : mem_00AAC070);
+        }
+        case 2: {
+            using GetIntFn = int32_t(__thiscall*)(void*);
+            int32_t val = reinterpret_cast<GetIntFn>(vtable[0x74 / 4])(self);
+            ext_006B9DA0(out, val);
+            return out;
+        }
+        case 3: {
+            using GetIntFn = int32_t(__thiscall*)(void*);
+            int32_t val = reinterpret_cast<GetIntFn>(vtable[0x74 / 4])(self);
+            const char* str = ext_00711BE0(self, val);
+            return ext_006B9D80(out, str);
+        }
+        case 4: {
+            using GetDoubleFn = double(__thiscall*)(void*);
+            double val = reinterpret_cast<GetDoubleFn>(vtable[0x7C / 4])(self);
+            uint32_t parts[2];
+            std::memcpy(parts, &val, sizeof(val));
+            ext_006B9DC0(out, parts[0], parts[1]);
+            return out;
+        }
+        case 5: {
+            using GetValueFn = void(__thiscall*)(void*, void*, int32_t, int32_t, int32_t);
+            const char* str = nullptr;
+            reinterpret_cast<GetValueFn>(vtable[0x88 / 4])(self, &str, 0, 0, 0);
+            return ext_006B9D80(out, str);
+        }
+        case 6: {
+            using GetValueFn = void(__thiscall*)(void*, void*, int32_t, int32_t, int32_t);
+            uint8_t localObj[64];
+            ext_006B9D10(localObj);
+            reinterpret_cast<GetValueFn>(vtable[0x88 / 4])(self, localObj, 0, 0, 0);
+            ext_006B9D20(out, localObj);
+            ext_006B9D70(localObj);
+            return out;
+        }
+        case 7: {
+            using GetValueFn = void(__thiscall*)(void*, void*, int32_t, int32_t, int32_t);
+            int64_t timeVal = 0;
+            reinterpret_cast<GetValueFn>(vtable[0x88 / 4])(self, &timeVal, 0, 0, 0);
+            char buf[256];
+            const char* str = ext_006D9940(&timeVal, buf, 5, 0, 2);
+            return ext_006B9D80(out, str);
+        }
+        case 8: {
+            using GetValueFn = void(__thiscall*)(void*, void*, int32_t, int32_t, int32_t);
+            void* objPtr = nullptr;
+            reinterpret_cast<GetValueFn>(vtable[0x88 / 4])(self, &objPtr, 0, 0, 0);
+            if (objPtr != nullptr) {
+                return ext_006B9D80(out, ext_00706380(objPtr));
+            }
+            if (ext_00711A40(self) != 0) {
+                return ext_006B9D80(out, mem_00AAC064);
+            }
+            return ext_006B9D80(out, mem_00AAC05C);
+        }
+        case 9: {
+            using GetValueFn = void(__thiscall*)(void*, void*, int32_t, int32_t, int32_t);
+            double vec[4] = {0.0, 0.0, 0.0, 1.0};
+            reinterpret_cast<GetValueFn>(vtable[0x88 / 4])(self, vec, 0, 0, 0);
+            char buf[256];
+            mem_00925218(buf, mem_00AAC050, vec[0], vec[1], vec[2]);
+            return ext_006B9D80(out, buf);
+        }
+        case 10:
+        case 12: {
+            using GetValueFn = void(__thiscall*)(void*, void*, int32_t, int32_t, int32_t);
+            double vec[4] = {0.0, 0.0, 0.0, 1.0};
+            reinterpret_cast<GetValueFn>(vtable[0x88 / 4])(self, vec, 0, 0, 0);
+            char buf[256];
+            mem_00925218(buf, mem_00AAC040, vec[0], vec[1], vec[2], vec[3]);
+            return ext_006B9D80(out, buf);
+        }
+        case 11: {
+            using GetValueFn = void(__thiscall*)(void*, void*, int32_t, int32_t, int32_t);
+            double vec[4] = {0.0, 0.0, 0.0, 0.0};
+            reinterpret_cast<GetValueFn>(vtable[0x88 / 4])(self, vec, 0, 0, 0);
+            char buf[256];
+            mem_00925218(buf, mem_00AAC040, vec[0], vec[1], vec[2], vec[3]);
+            return ext_006B9D80(out, buf);
+        }
+        default:
+            return ext_006B9D80(out, mem_00AAC03C);
+    }
+}
+} // namespace lift_00711500
