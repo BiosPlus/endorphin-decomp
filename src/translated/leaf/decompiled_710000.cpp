@@ -9196,3 +9196,122 @@ extern void __cdecl fn_0071F570(
     }
 }
 } // namespace lift_0071F570
+
+// [0x0071F900]
+namespace lift_0071F900 {
+// @name sub_0071F900
+// @summary Recursively traverses two tree/node hierarchies or compares/processes their entries via sub_0071F5E0.
+// @field Node +0x14 int32_t(__thiscall*)(void*) vtable_getChildCount
+// @field Node +0x18 void*(__thiscall*)(void*, int32_t) vtable_getChild
+
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void __thiscall ext_006D2160(void* self);
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+extern void ext_0071F5E0(
+    uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+    void* a4, uint32_t a5, uint32_t a6, uint32_t a7,
+    uint32_t a8, uint32_t a9, uint32_t a10, uint32_t a11,
+    uint32_t a12, uint32_t a13, uint32_t a14, uint32_t a15,
+    uint32_t a16);
+
+static inline int32_t vcall_get_count(void* obj) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    auto fn = reinterpret_cast<int32_t(__thiscall*)(void*)>(vtbl[0x14 / 4]);
+    return fn(obj);
+}
+
+static inline void* vcall_get_child(void* obj, int32_t idx) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    auto fn = reinterpret_cast<void*(__thiscall*)(void*, int32_t)>(vtbl[0x18 / 4]);
+    return fn(obj, idx);
+}
+
+extern void fn_0071F900(
+    void* node1, void* node2,
+    uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5,
+    uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9,
+    uint32_t arg10, uint32_t arg11, uint32_t arg12)
+{
+    if (!node1 || !node2) {
+        return;
+    }
+
+    int32_t count1 = vcall_get_count(node1);
+    int32_t count2 = vcall_get_count(node2);
+    if (count1 != count2) {
+        return;
+    }
+
+    int32_t data1 = ext_006DEEC0(node1);
+    if (data1 == 0) {
+        int32_t n = vcall_get_count(node1);
+        for (int32_t i = 0; i < n; ++i) {
+            uint8_t arr1[0x18];
+            uint8_t arr2[0x18];
+            ext_006D2130(arr1, 0x10, 4);
+            *reinterpret_cast<void**>(arr1 + 0x14) = arr1 + 0x10;
+            ext_006D2130(arr2, 0x10, 4);
+            *reinterpret_cast<void**>(arr2 + 0x14) = arr2 + 0x10;
+
+            if (static_cast<uint8_t>(arg10 & 0xFF) == 1) {
+                int32_t m = vcall_get_count(node1);
+                for (int32_t j = 0; j < m; ++j) {
+                    void* c_j = vcall_get_child(node1, j);
+                    void* c_i = vcall_get_child(node1, i);
+                    if (c_j != c_i) {
+                        int32_t d1 = ext_006DEEC0(vcall_get_child(node1, j));
+                        int32_t d2 = ext_006DEEC0(vcall_get_child(node2, j));
+                        if (d1 != 0 && d2 != 0) {
+                            int32_t idx1 = *reinterpret_cast<int32_t*>(arr1);
+                            ext_006D2170(arr1, idx1, &d1);
+                            int32_t idx2 = *reinterpret_cast<int32_t*>(arr2);
+                            ext_006D2170(arr2, idx2, &d2);
+                        }
+                    }
+                }
+            }
+
+            void* child1 = vcall_get_child(node1, i);
+            void* child2 = vcall_get_child(node2, i);
+            fn_0071F900(
+                child1, child2,
+                arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10,
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arr1)),
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arr2)));
+
+            ext_006D2160(arr2);
+            ext_006D2160(arr1);
+        }
+    } else {
+        int32_t data2 = ext_006DEEC0(node2);
+        if (data2 == 0) {
+            return;
+        }
+        void* obj1 = reinterpret_cast<void*>(static_cast<uintptr_t>(data1));
+        int32_t count = ext_006CA6A0(obj1);
+        if (count <= 1) {
+            return;
+        }
+        for (int32_t j = 1; j < ext_006CA6A0(obj1); ++j) {
+            void* e_prev = ext_006CA020(obj1, j - 1);
+            void* e_curr = ext_006CA020(obj1, j);
+            if (e_prev && e_curr) {
+                uint32_t pair_curr[2];
+                uint32_t pair_prev[2];
+                uint32_t* p_curr = ext_006C9F00(e_curr, pair_curr);
+                uint32_t* p_prev = ext_006C9F00(e_prev, pair_prev);
+                ext_0071F5E0(
+                    p_prev[0], p_prev[1],
+                    p_curr[0], p_curr[1],
+                    obj1,
+                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node2)),
+                    arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12);
+            }
+        }
+    }
+}
+} // namespace lift_0071F900
