@@ -36,6 +36,7 @@ void fn_007F0B60(void* self) {
 } // namespace lift_007F0B60
 #include <xmmintrin.h>
 #include <bit>
+#include <utility>
 
 // [0x007F1480] sub_007F1480 (36 bytes)
 namespace lift_007F1480 {
@@ -6929,3 +6930,736 @@ uint32_t __cdecl sub_007FE040(uint32_t* pair, uint8_t* result) {
     return 1;
 }
 } // namespace lift_007FE040
+
+// [0x007F5A40] sub_007F5A40 (1985 bytes)
+namespace lift_007F5A40 {
+extern uint32_t ext_00803AE0(const void* v);
+extern int mem_00993840;
+extern int mem_00993828;
+extern int mem_0093F7B0;
+extern int mem_0092C510;
+extern int mem_00999B40;
+extern int mem_009548E0;
+extern int mem_00996628;
+extern int mem_0099EDD8;
+extern int mem_0099EDD0;
+extern int mem_0099EDC8;
+extern int mem_0099EDC0;
+extern int mem_0099EDB8;
+extern int mem_0099EDB0;
+
+namespace fp_007F5A40 {
+
+// x87 register stack. st(0) is the top; doubles model the x87 53-bit precision control.
+struct FP {
+    double s[16]{};
+    int n = 0;
+    void push(double v) { s[n++] = v; }
+    double pop() { return s[--n]; }
+    double& st(int i) { return s[n - 1 - i]; }
+    void fld_st(int i) { double v = st(i); push(v); }
+    void fxch(int i) { std::swap(st(0), st(i)); }
+};
+
+// Stack-frame bytes. `disp` is the esp displacement as written in the asm and `live` is the
+// number of 4-byte pushes live at that instruction, so the same physical slot always maps to
+// the same byte index.
+struct Frame {
+    unsigned char b[0x200]{};
+    static int at(int disp, int live) { return disp - 4 * live + 0x80; }
+    float f(int disp, int live) const { float v; std::memcpy(&v, b + at(disp, live), 4); return v; }
+    void setf(int disp, int live, float v) { std::memcpy(b + at(disp, live), &v, 4); }
+    double d(int disp, int live) const { double v; std::memcpy(&v, b + at(disp, live), 8); return v; }
+    void setd(int disp, int live, double v) { std::memcpy(b + at(disp, live), &v, 8); }
+    int32_t i(int disp, int live) const { int32_t v; std::memcpy(&v, b + at(disp, live), 4); return v; }
+    void seti(int disp, int live, int32_t v) { std::memcpy(b + at(disp, live), &v, 4); }
+};
+
+inline double rd_d(const void* p) { double v; std::memcpy(&v, p, 8); return v; }
+inline float rd_f(const unsigned char* base, std::ptrdiff_t off) {
+    float v; std::memcpy(&v, base + off, 4); return v;
+}
+inline int32_t rd_i(const unsigned char* base, std::ptrdiff_t off) {
+    int32_t v; std::memcpy(&v, base + off, 4); return v;
+}
+inline unsigned char* rd_p(const unsigned char* base, std::ptrdiff_t off) {
+    uint32_t v; std::memcpy(&v, base + off, 4);
+    return reinterpret_cast<unsigned char*>(static_cast<uintptr_t>(v));
+}
+
+} // namespace fp_007F5A40
+
+// @name SplineWeightAccumulate_007F5A40
+// @class SegmentTable
+// @summary Per-segment cubic weight accumulation into three output vectors (P, Q, R), selecting a component via ext_00803AE0 and normalizing by the 1/6..1/60 spline constants; returns the x87 top value.
+// @field SegmentTable +0x00 uint32_t field_0x00
+// @field SegmentTable +0x08 uint32_t field_0x08
+// @field SegmentTable +0x0c uint32_t field_0x0c
+// @field SegmentTable +0x10 uint32_t field_0x10
+// @field SegmentTable +0x1c int32_t field_0x1c
+float fn_007F5A40(void* s_, void* q_, void* p_, void* r_) {
+    using namespace fp_007F5A40;
+
+    FP x;
+    Frame fr;
+
+    const auto* s = static_cast<const unsigned char*>(s_);
+    float* const Qv = static_cast<float*>(q_);
+    float* const Pv = static_cast<float*>(p_);
+    float* const Rv = static_cast<float*>(r_);
+
+    const int32_t N = rd_i(s, 0x1c);
+    float* const C = reinterpret_cast<float*>(rd_p(s, 0x00));   // vec3 table
+    unsigned char* const V0 = rd_p(s, 0x08);                   // vec3 base (byte-offset by off)
+    const int32_t* const A = reinterpret_cast<const int32_t*>(rd_p(s, 0x0c));  // range starts
+    unsigned char* const B = rd_p(s, 0x10);                    // 20-byte entries
+
+    // Prologue: fldz, zero R/P/Q.
+    x.push(0.0);
+    for (int k = 0; k < 3; ++k) { Rv[k] = 0.0f; Pv[k] = 0.0f; Qv[k] = 0.0f; }
+
+    int32_t i = 0;
+    int32_t off = 0;
+    fr.setf(0x78, 3, static_cast<float>(x.pop()));
+    x.push(rd_d(&mem_00993840));  // 3.0
+    x.push(rd_d(&mem_00993828));  // 0.5
+
+    if (N > 0) {
+        x.pop();  // fstp st(0) (0.5)
+        off = 0;
+        do {
+            // ---- per-segment head (5aa0..5ad6), live = 3 ----
+            x.pop();  // fstp st(0)
+            const unsigned char* const V = V0 + off;   // esi
+            const int32_t k = A[i];
+            const int32_t nseg = A[i + 1] - A[i];
+            const int32_t m = rd_i(B, 20 * static_cast<std::ptrdiff_t>(k) + 4);
+            float* const Cm = C + 3 * m;
+
+            x.push(static_cast<double>(C[3 * m + 1]));
+            x.st(0) *= static_cast<double>(rd_f(V, 4));
+            x.push(static_cast<double>(Cm[0]));
+            x.st(0) *= static_cast<double>(rd_f(V, 0));
+            x.st(1) += x.st(0); x.pop();
+            x.push(static_cast<double>(Cm[2]));
+            x.st(0) *= static_cast<double>(rd_f(V, 8));
+            x.st(1) += x.st(0); x.pop();
+            // push esi (argument) -> live = 4 until add esp,4
+            fr.setf(0x18, 4, static_cast<float>(x.pop()));
+            x.push(static_cast<double>(fr.f(0x18, 4)));
+            x.st(0) = -x.st(0);
+            fr.setf(0x84, 4, static_cast<float>(x.pop()));
+
+            const uint32_t sh = ext_00803AE0(V);  // eax = return value, kept as k2
+
+            x.push(0.0);                                   // fldz
+            uint32_t d = 1u << (sh & 31u);                 // mov edx,1 ; shl edx,cl
+            fr.setf(0x28, 4, static_cast<float>(x.st(0)));
+            fr.setf(0x30, 4, static_cast<float>(x.st(0)));
+            fr.setf(0x20, 4, static_cast<float>(x.st(0)));
+            uint32_t e = 1u;                               // mov edi,1
+            fr.setf(0x50, 4, static_cast<float>(x.st(0)));
+            // add esp,4 -> live = 3
+            fr.setf(0x20, 3, static_cast<float>(x.st(0)));
+            d &= 3u;                                       // and edx,3
+            fr.setf(0x48, 3, static_cast<float>(x.st(0)));
+            fr.setf(0x38, 3, static_cast<float>(x.st(0)));
+            e = 1u << (d & 31u);                           // shl edi,cl
+            fr.setf(0x30, 3, static_cast<float>(x.st(0)));
+            fr.setf(0x18, 3, static_cast<float>(x.st(0)));
+            fr.setf(0x50, 3, static_cast<float>(x.pop())); // fstp [0x50] (pops the fldz)
+            x.push(rd_d(&mem_00993840));                   // fld 3.0
+            e &= 3u;                                       // and edi,3
+
+            if (nseg > 0) {
+                // ---- inner loop: one pass per entry of segment i ----
+                int32_t bo = 20 * k + 8;      // Bp (byte offset into B)
+                int32_t cnt = nseg;
+                bool first = true;
+                for (;;) {
+                    if (!first) x.pop();      // fstp st(0) at 5b81 (skipped on first entry)
+                    first = false;
+
+                    const int32_t m2 = rd_i(B, bo - 4);
+                    fr.seti(0x10, 3, 3 * m2);
+                    x.push(static_cast<double>(C[static_cast<uint32_t>(3 * m2) + d]));
+                    fr.setf(0x60, 3, static_cast<float>(x.pop()));
+                    x.push(static_cast<double>(C[static_cast<uint32_t>(fr.i(0x10, 3)) + e]));
+                    fr.setf(0x34, 3, static_cast<float>(x.pop()));
+                    const int32_t m3 = rd_i(B, bo);
+                    fr.seti(0x10, 3, 3 * m3);
+                    x.push(static_cast<double>(C[static_cast<uint32_t>(3 * m3) + d]));
+                    fr.setf(0x3c, 3, static_cast<float>(x.pop()));
+                    x.push(static_cast<double>(C[static_cast<uint32_t>(fr.i(0x10, 3)) + e]));
+                    fr.setf(0x10, 3, static_cast<float>(x.pop()));
+
+                    // fld [3c]; fld st0; fld [60]; fld st0; fsubp st2; fxch; fstp [40]
+                    x.push(static_cast<double>(fr.f(0x3c, 3)));
+                    x.fld_st(0);
+                    x.push(static_cast<double>(fr.f(0x60, 3)));
+                    x.fld_st(0);
+                    x.st(2) -= x.st(0); x.pop();
+                    x.fxch(1);
+                    fr.setf(0x40, 3, static_cast<float>(x.pop()));
+                    // fld [10]; fld st0; fld [34]; fld st0; fsubp st2; fxch; fstp [3c]
+                    x.push(static_cast<double>(fr.f(0x10, 3)));
+                    x.fld_st(0);
+                    x.push(static_cast<double>(fr.f(0x34, 3)));
+                    x.fld_st(0);
+                    x.st(2) -= x.st(0); x.pop();
+                    x.fxch(1);
+                    fr.setf(0x3c, 3, static_cast<float>(x.pop()));
+                    // fld st2; fmul st,st; fstp [10]
+                    x.fld_st(2);
+                    x.st(0) *= x.st(0);
+                    fr.setf(0x10, 3, static_cast<float>(x.pop()));
+                    // fld [10]; fld st0; fmul st,st4; fstp [7c]
+                    x.push(static_cast<double>(fr.f(0x10, 3)));
+                    x.fld_st(0);
+                    x.st(0) *= x.st(4);
+                    fr.setf(0x7c, 3, static_cast<float>(x.pop()));
+                    // fld st1; fmul st,st; fstp [54]
+                    x.fld_st(1);
+                    x.st(0) *= x.st(0);
+                    fr.setf(0x54, 3, static_cast<float>(x.pop()));
+                    // fld [54]; fmul st,st2; fstp [68]
+                    x.push(static_cast<double>(fr.f(0x54, 3)));
+                    x.st(0) *= x.st(2);
+                    fr.setf(0x68, 3, static_cast<float>(x.pop()));
+                    // fld st4; fmul st,st; fstp [8c]
+                    x.fld_st(4);
+                    x.st(0) *= x.st(0);
+                    fr.setf(0x8c, 3, static_cast<float>(x.pop()));
+                    // fld st2; fmul st,st; fstp [a0]
+                    x.fld_st(2);
+                    x.st(0) *= x.st(0);
+                    fr.setf(0xa0, 3, static_cast<float>(x.pop()));
+                    // fld [a0]; fmul st,st3; fstp [10]
+                    x.push(static_cast<double>(fr.f(0xa0, 3)));
+                    x.st(0) *= x.st(3);
+                    fr.setf(0x10, 3, static_cast<float>(x.pop()));
+                    // fld st4; fadd st,st4; fstp [90]
+                    x.fld_st(4);
+                    x.st(0) += x.st(4);
+                    fr.setf(0x90, 3, static_cast<float>(x.pop()));
+                    // fld [90]; fmul st,st5; fadd st,st1; fstp [98]
+                    x.push(static_cast<double>(fr.f(0x90, 3)));
+                    x.st(0) *= x.st(5);
+                    x.st(0) += x.st(1);
+                    fr.setf(0x98, 3, static_cast<float>(x.pop()));
+                    // fld [98]; fmul st,st5; fadd [7c]; fstp [28]
+                    x.push(static_cast<double>(fr.f(0x98, 3)));
+                    x.st(0) *= x.st(5);
+                    x.st(0) += static_cast<double>(fr.f(0x7c, 3));
+                    fr.setf(0x28, 3, static_cast<float>(x.pop()));
+                    // fld st2; fadd st,st2; fmul st,st3; fadd [54]; fstp [70]
+                    x.fld_st(2);
+                    x.st(0) += x.st(2);
+                    x.st(0) *= x.st(3);
+                    x.st(0) += static_cast<double>(fr.f(0x54, 3));
+                    fr.setf(0x70, 3, static_cast<float>(x.pop()));
+                    // fld [70]; fmul st,st3; fadd [68]; fstp [0c]
+                    x.push(static_cast<double>(fr.f(0x70, 3)));
+                    x.st(0) *= x.st(3);
+                    x.st(0) += static_cast<double>(fr.f(0x68, 3));
+                    fr.setf(0x0c, 3, static_cast<float>(x.pop()));
+                    // fld st4; fadd st0,st0; fmul st,st4; fst qword [60]
+                    x.fld_st(4);
+                    x.st(0) += x.st(0);
+                    x.st(0) *= x.st(4);
+                    fr.setd(0x60, 3, x.st(0));
+                    // fld [8c]; fmul st,st7; faddp st1; fadd st,st1; fstp [34]
+                    x.push(static_cast<double>(fr.f(0x8c, 3)));
+                    x.st(0) *= x.st(7);
+                    x.st(1) += x.st(0); x.pop();
+                    x.st(0) += x.st(1);
+                    fr.setf(0x34, 3, static_cast<float>(x.pop()));
+                    // fld [8c]; fadd qword [60]; fxch1; fmulp st6; faddp st5; fxch4; fstp [60]
+                    x.push(static_cast<double>(fr.f(0x8c, 3)));
+                    x.st(0) += fr.d(0x60, 3);
+                    x.fxch(1);
+                    x.st(6) *= x.st(0); x.pop();
+                    x.st(5) += x.st(0); x.pop();
+                    x.fxch(4);
+                    fr.setf(0x60, 3, static_cast<float>(x.pop()));
+                    // fld [90]; fld [3c]; fld st0; fmulp st2; fld [50]; faddp st2; fxch1; fstp [50]
+                    x.push(static_cast<double>(fr.f(0x90, 3)));
+                    x.push(static_cast<double>(fr.f(0x3c, 3)));
+                    x.fld_st(0);
+                    x.st(2) *= x.st(0); x.pop();
+                    x.push(static_cast<double>(fr.f(0x50, 3)));
+                    x.st(2) += x.st(0); x.pop();
+                    x.fxch(1);
+                    fr.setf(0x50, 3, static_cast<float>(x.pop()));
+                    // fld [98]; fmul st,st1; fadd [18]; fstp [18]
+                    x.push(static_cast<double>(fr.f(0x98, 3)));
+                    x.st(0) *= x.st(1);
+                    x.st(0) += static_cast<double>(fr.f(0x18, 3));
+                    fr.setf(0x18, 3, static_cast<float>(x.pop()));
+                    // fld [28]; fld st0; fmul st,st2; fadd [38]; fstp [38]
+                    x.push(static_cast<double>(fr.f(0x28, 3)));
+                    x.fld_st(0);
+                    x.st(0) *= x.st(2);
+                    x.st(0) += static_cast<double>(fr.f(0x38, 3));
+                    fr.setf(0x38, 3, static_cast<float>(x.pop()));
+                    // fld [7c]; fmul st,st4; fstp [28]
+                    x.push(static_cast<double>(fr.f(0x7c, 3)));
+                    x.st(0) *= x.st(4);
+                    fr.setf(0x28, 3, static_cast<float>(x.pop()));
+                    // fld st4; fmulp st1; fadd [28]; fstp [28]
+                    x.fld_st(4);
+                    x.st(1) *= x.st(0); x.pop();
+                    x.st(0) += static_cast<double>(fr.f(0x28, 3));
+                    fr.setf(0x28, 3, static_cast<float>(x.pop()));
+                    // fld [28]; fmul st,st1; fadd [4c]; fstp [4c]
+                    x.push(static_cast<double>(fr.f(0x28, 3)));
+                    x.st(0) *= x.st(1);
+                    x.st(0) += static_cast<double>(fr.f(0x4c, 3));
+                    fr.setf(0x4c, 3, static_cast<float>(x.pop()));
+                    // fld [70]; fld [40]; fld st0; fmulp st2; fld [30]; faddp st2; fxch1; fstp [30]
+                    x.push(static_cast<double>(fr.f(0x70, 3)));
+                    x.push(static_cast<double>(fr.f(0x40, 3)));
+                    x.fld_st(0);
+                    x.st(2) *= x.st(0); x.pop();
+                    x.push(static_cast<double>(fr.f(0x30, 3)));
+                    x.st(2) += x.st(0); x.pop();
+                    x.fxch(1);
+                    fr.setf(0x30, 3, static_cast<float>(x.pop()));
+                    // fld [0c]; fld st0; fmulp st2; fld [20]; faddp st2; fxch1; fstp [20]
+                    x.push(static_cast<double>(fr.f(0x0c, 3)));
+                    x.fld_st(0);
+                    x.st(2) *= x.st(0); x.pop();
+                    x.push(static_cast<double>(fr.f(0x20, 3)));
+                    x.st(2) += x.st(0); x.pop();
+                    x.fxch(1);
+                    fr.setf(0x20, 3, static_cast<float>(x.pop()));
+                    // fld [68]; fmul st,st6; fstp [0c]
+                    x.push(static_cast<double>(fr.f(0x68, 3)));
+                    x.st(0) *= x.st(6);
+                    fr.setf(0x0c, 3, static_cast<float>(x.pop()));
+                    // fld st2; fmulp st1; fadd [0c]; fstp [0c]
+                    x.fld_st(2);
+                    x.st(1) *= x.st(0); x.pop();
+                    x.st(0) += static_cast<double>(fr.f(0x0c, 3));
+                    fr.setf(0x0c, 3, static_cast<float>(x.pop()));
+                    // fld [0c]; fmul [40]; fadd [24]; fstp [24]
+                    x.push(static_cast<double>(fr.f(0x0c, 3)));
+                    x.st(0) *= static_cast<double>(fr.f(0x40, 3));
+                    x.st(0) += static_cast<double>(fr.f(0x24, 3));
+                    fr.setf(0x24, 3, static_cast<float>(x.pop()));
+                    // fld [34]; fmul st,st2; fld [60]; fmul st,st6; faddp st1; fmulp st1; fadd [48]; fstp [48]
+                    x.push(static_cast<double>(fr.f(0x34, 3)));
+                    x.st(0) *= x.st(2);
+                    x.push(static_cast<double>(fr.f(0x60, 3)));
+                    x.st(0) *= x.st(6);
+                    x.st(1) += x.st(0); x.pop();
+                    x.st(1) *= x.st(0); x.pop();
+                    x.st(0) += static_cast<double>(fr.f(0x48, 3));
+                    fr.setf(0x48, 3, static_cast<float>(x.pop()));
+                    // fld [8c]; fmul st,st3; fstp [0c]
+                    x.push(static_cast<double>(fr.f(0x8c, 3)));
+                    x.st(0) *= x.st(3);
+                    fr.setf(0x0c, 3, static_cast<float>(x.pop()));
+                    // fld [0c]; fld qword 4.0; fmul st1,st; fld [34]; (bo += 20; cnt -= 1)
+                    x.push(static_cast<double>(fr.f(0x0c, 3)));
+                    x.push(rd_d(&mem_0093F7B0));
+                    x.st(1) *= x.st(0);
+                    x.push(static_cast<double>(fr.f(0x34, 3)));
+                    bo += 20;
+                    cnt -= 1;
+                    // fmul st,st4; faddp st2; fxch1; fstp [0c]
+                    x.st(0) *= x.st(4);
+                    x.st(2) += x.st(0); x.pop();
+                    x.fxch(1);
+                    fr.setf(0x0c, 3, static_cast<float>(x.pop()));
+                    // fld [0c]; fmul st,st2; fld [60]; fmul st,st5; fld [7c]; fmul st,st3; faddp st1; fstp [0c]
+                    x.push(static_cast<double>(fr.f(0x0c, 3)));
+                    x.st(0) *= x.st(2);
+                    x.push(static_cast<double>(fr.f(0x60, 3)));
+                    x.st(0) *= x.st(5);
+                    x.push(static_cast<double>(fr.f(0x7c, 3)));
+                    x.st(0) *= x.st(3);
+                    x.st(1) += x.st(0); x.pop();
+                    fr.setf(0x0c, 3, static_cast<float>(x.pop()));
+                    // fld [0c]; fmul st,st6; faddp st1; fmul [3c]; fadd [1c]; fstp [1c]
+                    x.push(static_cast<double>(fr.f(0x0c, 3)));
+                    x.st(0) *= x.st(6);
+                    x.st(1) += x.st(0); x.pop();
+                    x.st(0) *= static_cast<double>(fr.f(0x3c, 3));
+                    x.st(0) += static_cast<double>(fr.f(0x1c, 3));
+                    fr.setf(0x1c, 3, static_cast<float>(x.pop()));
+                    // fld [a0]; fld 3.0; fmul st1,st; fld st6; fmulp st2; fld [10]; fmulp st3; fxch1; faddp st2
+                    x.push(static_cast<double>(fr.f(0xa0, 3)));
+                    x.push(rd_d(&mem_00993840));
+                    x.st(1) *= x.st(0);
+                    x.fld_st(6);
+                    x.st(2) *= x.st(0); x.pop();
+                    x.push(static_cast<double>(fr.f(0x10, 3)));
+                    x.st(3) *= x.st(0); x.pop();
+                    x.fxch(1);
+                    x.st(2) += x.st(0); x.pop();
+                    // fld st2; fadd st0,st0; fmul [54]; faddp st2; fld [68]; fld st0; faddp st3; fxch2; fstp [0c]
+                    x.fld_st(2);
+                    x.st(0) += x.st(0);
+                    x.st(0) *= static_cast<double>(fr.f(0x54, 3));
+                    x.st(2) += x.st(0); x.pop();
+                    x.push(static_cast<double>(fr.f(0x68, 3)));
+                    x.fld_st(0);
+                    x.st(3) += x.st(0); x.pop();
+                    x.fxch(2);
+                    fr.setf(0x0c, 3, static_cast<float>(x.pop()));
+                    // fld [0c]; fmulp st5
+                    x.push(static_cast<double>(fr.f(0x0c, 3)));
+                    x.st(5) *= x.st(0); x.pop();
+                    // fld [a0]; fld 2.0; fmul st1,st; fxch1; fmulp st7; fld [10]; faddp st7; fxch3;
+                    // fmul st,st1; fmul [54]; faddp st6; fxch1; fmul qword 4.0; faddp st5; fxch4; fstp [0c]
+                    x.push(static_cast<double>(fr.f(0xa0, 3)));
+                    x.push(rd_d(&mem_0092C510));
+                    x.st(1) *= x.st(0);
+                    x.fxch(1);
+                    x.st(7) *= x.st(0); x.pop();
+                    x.push(static_cast<double>(fr.f(0x10, 3)));
+                    x.st(7) += x.st(0); x.pop();
+                    x.fxch(3);
+                    x.st(0) *= x.st(1);
+                    x.st(0) *= static_cast<double>(fr.f(0x54, 3));
+                    x.st(6) += x.st(0); x.pop();
+                    x.fxch(1);
+                    x.st(0) *= rd_d(&mem_0093F7B0);
+                    x.st(5) += x.st(0); x.pop();
+                    x.fxch(4);
+                    fr.setf(0x0c, 3, static_cast<float>(x.pop()));
+                    // fld [0c]; fmulp st2; fxch2; faddp st1; fmul [40]; fadd [2c]; fstp [2c]
+                    x.push(static_cast<double>(fr.f(0x0c, 3)));
+                    x.st(2) *= x.st(0); x.pop();
+                    x.fxch(2);
+                    x.st(1) += x.st(0); x.pop();
+                    x.st(0) *= static_cast<double>(fr.f(0x40, 3));
+                    x.st(0) += static_cast<double>(fr.f(0x2c, 3));
+                    fr.setf(0x2c, 3, static_cast<float>(x.pop()));
+
+                    if (--cnt == 0) break;   // jne 5b81 (flags from sub [esp+0x14],1)
+                }
+                // 5e68: mov ebx,[ebp+8]; jmp 5e73
+            } else {
+                x.push(rd_d(&mem_0092C510));  // 5e6d: fld 2.0
+            }
+
+            // ---- per-segment tail (5e73..61a0), live = 3 ----
+            // fld [50]; fmul 0.5; fstp [50]
+            x.push(static_cast<double>(fr.f(0x50, 3)));
+            x.st(0) *= rd_d(&mem_00993828);
+            fr.setf(0x50, 3, static_cast<float>(x.pop()));
+            // fld [18]; fdiv 6; fstp [18]
+            x.push(static_cast<double>(fr.f(0x18, 3)));
+            x.st(0) /= rd_d(&mem_00999B40);
+            fr.setf(0x18, 3, static_cast<float>(x.pop()));
+            // fld [38]; fdiv 12; fstp [38]
+            x.push(static_cast<double>(fr.f(0x38, 3)));
+            x.st(0) /= rd_d(&mem_009548E0);
+            fr.setf(0x38, 3, static_cast<float>(x.pop()));
+            // fld [4c]; fdiv 20; fstp [4c]
+            x.push(static_cast<double>(fr.f(0x4c, 3)));
+            x.st(0) /= rd_d(&mem_00996628);
+            fr.setf(0x4c, 3, static_cast<float>(x.pop()));
+            // fld [30]; fdiv -6; fstp [30]
+            x.push(static_cast<double>(fr.f(0x30, 3)));
+            x.st(0) /= rd_d(&mem_0099EDD8);
+            fr.setf(0x30, 3, static_cast<float>(x.pop()));
+            // fld [20]; fdiv -12; fstp [20]
+            x.push(static_cast<double>(fr.f(0x20, 3)));
+            x.st(0) /= rd_d(&mem_0099EDD0);
+            fr.setf(0x20, 3, static_cast<float>(x.pop()));
+            // fld [24]; fdiv -20; fstp [24]
+            x.push(static_cast<double>(fr.f(0x24, 3)));
+            x.st(0) /= rd_d(&mem_0099EDC8);
+            fr.setf(0x24, 3, static_cast<float>(x.pop()));
+            // fld [48]; fdiv 24; fstp [48]
+            x.push(static_cast<double>(fr.f(0x48, 3)));
+            x.st(0) /= rd_d(&mem_0099EDC0);
+            fr.setf(0x48, 3, static_cast<float>(x.pop()));
+            // fld [1c]; fdiv 60; fstp [1c]
+            x.push(static_cast<double>(fr.f(0x1c, 3)));
+            x.st(0) /= rd_d(&mem_0099EDB8);
+            fr.setf(0x1c, 3, static_cast<float>(x.pop()));
+            // fld [2c]; fdiv -60; fstp [2c]
+            x.push(static_cast<double>(fr.f(0x2c, 3)));
+            x.st(0) /= rd_d(&mem_0099EDB0);
+            fr.setf(0x2c, 3, static_cast<float>(x.pop()));
+
+            // fld V[k2]; fld1; fdivrp st1 -> 1/V[k2]; fstp [0c]
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(sh))));
+            x.push(1.0);
+            x.st(1) = x.st(0) / x.st(1); x.pop();
+            fr.setf(0x0c, 3, static_cast<float>(x.pop()));
+            // fld [0c]; fld st0; fmul st0,st0; fstp [10]; fld [10]; fmul st,st1; fstp [14]
+            x.push(static_cast<double>(fr.f(0x0c, 3)));
+            x.fld_st(0);
+            x.st(0) *= x.st(0);
+            fr.setf(0x10, 3, static_cast<float>(x.pop()));
+            x.push(static_cast<double>(fr.f(0x10, 3)));
+            x.st(0) *= x.st(1);
+            fr.setf(0x14, 3, static_cast<float>(x.pop()));
+            // fld st0; fld [38]; fld st0; fmulp st2; fxch1; fstp [0c]
+            x.fld_st(0);
+            x.push(static_cast<double>(fr.f(0x38, 3)));
+            x.fld_st(0);
+            x.st(2) *= x.st(0); x.pop();
+            x.fxch(1);
+            fr.setf(0x0c, 3, static_cast<float>(x.pop()));
+            // fld st1; fmul [20]; fstp [28]
+            x.fld_st(1);
+            x.st(0) *= static_cast<double>(fr.f(0x20, 3));
+            fr.setf(0x28, 3, static_cast<float>(x.pop()));
+            // fld V[d]; fmul st,st3; fmul V[e]; fst qword [98]
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(d))));
+            x.st(0) *= x.st(3);
+            x.st(0) *= static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(e)));
+            fr.setd(0x98, 3, x.st(0));
+            // fld V[d]; fmul st0,st0; fld V[e]; fmul st0,st0; fst qword [a0]
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(d))));
+            x.st(0) *= x.st(0);
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(e))));
+            x.st(0) *= x.st(0);
+            fr.setd(0xa0, 3, x.st(0));
+            // fxch3; fmul st,st1; fld [48]; fmulp st3; faddp st2; fld [20]; fmul st,st3; faddp st2; fxch1; fstp qword [70]
+            x.fxch(3);
+            x.st(0) *= x.st(1);
+            x.push(static_cast<double>(fr.f(0x48, 3)));
+            x.st(3) *= x.st(0); x.pop();
+            x.st(2) += x.st(0); x.pop();
+            x.push(static_cast<double>(fr.f(0x20, 3)));
+            x.st(0) *= x.st(3);
+            x.st(2) += x.st(0); x.pop();
+            x.fxch(1);
+            fr.setd(0x70, 3, x.pop());
+            // fld V[e]; fmul [30]; fld V[d]; fmul [18]; faddp st1; fstp qword [90]
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(e))));
+            x.st(0) *= static_cast<double>(fr.f(0x30, 3));
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(d))));
+            x.st(0) *= static_cast<double>(fr.f(0x18, 3));
+            x.st(1) += x.st(0); x.pop();
+            fr.setd(0x90, 3, x.pop());
+            // fld [50]; fld [80]; fld st0; fmulp st2; fxch1; fst qword [40]
+            x.push(static_cast<double>(fr.f(0x50, 3)));
+            x.push(static_cast<double>(fr.f(0x80, 3)));
+            x.fld_st(0);
+            x.st(2) *= x.st(0); x.pop();
+            x.fxch(1);
+            fr.setd(0x40, 3, x.st(0));
+            // fld qword [90]; fmulp st6; faddp st5; fld st0; fmulp st5; fxch4; fadd qword [70]; fmul [14]; fstp [3c]
+            x.push(fr.d(0x90, 3));
+            x.st(6) *= x.st(0); x.pop();
+            x.st(5) += x.st(0); x.pop();
+            x.fld_st(0);
+            x.st(5) *= x.st(0); x.pop();
+            x.fxch(4);
+            x.st(0) += fr.d(0x70, 3);
+            x.st(0) *= static_cast<double>(fr.f(0x14, 3));
+            fr.setf(0x3c, 3, static_cast<float>(x.pop()));
+            // fld st2; fld [4c]; fld st0; fmulp st2; fxch1; fstp [60]
+            x.fld_st(2);
+            x.push(static_cast<double>(fr.f(0x4c, 3)));
+            x.fld_st(0);
+            x.st(2) *= x.st(0); x.pop();
+            x.fxch(1);
+            fr.setf(0x60, 3, static_cast<float>(x.pop()));
+            // fld st3; fmul [24]; fstp [34]
+            x.fld_st(3);
+            x.st(0) *= static_cast<double>(fr.f(0x24, 3));
+            fr.setf(0x34, 3, static_cast<float>(x.pop()));
+            // fxch4; fst qword [80]
+            x.fxch(4);
+            fr.setd(0x80, 3, x.st(0));
+            // fld V[d]; fmul st,st2; fmulp st5; fld st1; fmul st,st6; fmul V[e]; fmul [1c]; faddp st5
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(d))));
+            x.st(0) *= x.st(2);
+            x.st(5) *= x.st(0); x.pop();
+            x.fld_st(1);
+            x.st(0) *= x.st(6);
+            x.st(0) *= static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(e)));
+            x.st(0) *= static_cast<double>(fr.f(0x1c, 3));
+            x.st(5) += x.st(0); x.pop();
+            // fld V[d]; fmul st,st6; fmul st,st3; fmul [2c]; faddp st5
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(d))));
+            x.st(0) *= x.st(6);
+            x.st(0) *= x.st(3);
+            x.st(0) *= static_cast<double>(fr.f(0x2c, 3));
+            x.st(5) += x.st(0); x.pop();
+            // fld V[e]; fmulp st3; fld [24]; fmulp st3; fxch4; faddp st2
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(e))));
+            x.st(3) *= x.st(0); x.pop();
+            x.push(static_cast<double>(fr.f(0x24, 3)));
+            x.st(3) *= x.st(0); x.pop();
+            x.fxch(4);
+            x.st(2) += x.st(0); x.pop();
+            // fld st3; fmul st,st5; fmul qword [70]; faddp st2
+            x.fld_st(3);
+            x.st(0) *= x.st(5);
+            x.st(0) *= fr.d(0x70, 3);
+            x.st(2) += x.st(0); x.pop();
+            // fld qword [90]; fmul st,st5; fadd qword [40]; fld qword [80]; fmul st0,st0; fmulp st1; faddp st2
+            x.push(fr.d(0x90, 3));
+            x.st(0) *= x.st(5);
+            x.st(0) += fr.d(0x40, 3);
+            x.push(fr.d(0x80, 3));
+            x.st(0) *= x.st(0);
+            x.st(1) *= x.st(0); x.pop();
+            x.st(2) += x.st(0); x.pop();
+            // fld [14]; fld st0; fmul st,st4; fstp [80]
+            x.push(static_cast<double>(fr.f(0x14, 3)));
+            x.fld_st(0);
+            x.st(0) *= x.st(4);
+            fr.setf(0x80, 3, static_cast<float>(x.pop()));
+            // fld [80]; fchs; fmulp st3; fxch2; fstp [80]
+            x.push(static_cast<double>(fr.f(0x80, 3)));
+            x.st(0) = -x.st(0);
+            x.st(3) *= x.st(0); x.pop();
+            x.fxch(2);
+            fr.setf(0x80, 3, static_cast<float>(x.pop()));
+            // fld st2; fmul [1c]; fstp [70]
+            x.fld_st(2);
+            x.st(0) *= static_cast<double>(fr.f(0x1c, 3));
+            fr.setf(0x70, 3, static_cast<float>(x.pop()));
+            // fld [10]; fchs; fstp [14]
+            x.push(static_cast<double>(fr.f(0x10, 3)));
+            x.st(0) = -x.st(0);
+            fr.setf(0x14, 3, static_cast<float>(x.pop()));
+            // fld V[e]; fmul [24]; fld V[d]; fmul [2c]; faddp st1; fld [20]; fmul st,st5; faddp st1; fmul [14]; fstp [10]
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(e))));
+            x.st(0) *= static_cast<double>(fr.f(0x24, 3));
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(d))));
+            x.st(0) *= static_cast<double>(fr.f(0x2c, 3));
+            x.st(1) += x.st(0); x.pop();
+            x.push(static_cast<double>(fr.f(0x20, 3)));
+            x.st(0) *= x.st(5);
+            x.st(1) += x.st(0); x.pop();
+            x.st(0) *= static_cast<double>(fr.f(0x14, 3));
+            fr.setf(0x10, 3, static_cast<float>(x.pop()));
+            // fld V[e]; fmul [48]; fld V[d]; fmul [38]; faddp st1; fadd st0,st0
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(e))));
+            x.st(0) *= static_cast<double>(fr.f(0x48, 3));
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(d))));
+            x.st(0) *= static_cast<double>(fr.f(0x38, 3));
+            x.st(1) += x.st(0); x.pop();
+            x.st(0) += x.st(0);
+            // 609f..60cd (always executed)
+            x.push(static_cast<double>(fr.f(0x18, 3)));
+            x.st(0) *= x.st(5);
+            x.st(1) += x.st(0); x.pop();
+            x.st(4) *= x.st(0); x.pop();
+            x.st(0) *= static_cast<double>(fr.f(0x4c, 3));
+            x.push(static_cast<double>(fr.f(0x1c, 3)));
+            x.st(0) *= fr.d(0x98, 3);
+            x.st(1) += x.st(0); x.pop();
+            x.push(static_cast<double>(fr.f(0x2c, 3)));
+            x.st(0) *= fr.d(0xa0, 3);
+            x.st(1) += x.st(0); x.pop();
+            x.st(3) += x.st(0); x.pop();
+            x.st(2) *= x.st(0); x.pop();
+            x.fxch(1);
+            fr.setf(0x98, 3, static_cast<float>(x.pop()));
+            // test edx,edx ; jne 60dc
+            if (d == 0) {
+                x.st(0) *= static_cast<double>(fr.f(0x18, 3));   // fmul [18]
+            } else if (e == 0) {
+                // 60dc: test edi,edi ; jne 60e6 ; fmul [30]
+                x.st(0) *= static_cast<double>(fr.f(0x30, 3));
+            } else {
+                // 60e6: fstp st0 ; fld qword [40] ; fadd qword [90] ; fmul [14]
+                x.pop();
+                x.push(fr.d(0x40, 3));
+                x.st(0) += fr.d(0x90, 3);
+                x.st(0) *= static_cast<double>(fr.f(0x14, 3));
+            }
+
+            // 60f7 fstp [40]
+            fr.setf(0x40, 3, static_cast<float>(x.pop()));
+            // ---- per-segment scatter-add ----
+            // fld [40]; add off,12; fmul [V0]; fadd [78]; fstp [78]
+            x.push(static_cast<double>(fr.f(0x40, 3)));
+            off += 12;
+            x.st(0) *= static_cast<double>(rd_f(V, 0));
+            x.st(0) += static_cast<double>(fr.f(0x78, 3));
+            fr.setf(0x78, 3, static_cast<float>(x.pop()));
+            // Q[d] += V[d] * [0c]
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(d))));
+            x.st(0) *= static_cast<double>(fr.f(0x0c, 3));
+            x.st(0) += static_cast<double>(Qv[d]);
+            Qv[d] = static_cast<float>(x.pop());
+            // Q[e] += V[e] * [28]
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(e))));
+            x.st(0) *= static_cast<double>(fr.f(0x28, 3));
+            x.st(0) += static_cast<double>(Qv[e]);
+            Qv[e] = static_cast<float>(x.pop());
+            // Q[k2] += [3c] * V[k2]
+            x.push(static_cast<double>(fr.f(0x3c, 3)));
+            x.st(0) *= static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(sh)));
+            x.st(0) += static_cast<double>(Qv[sh]);
+            Qv[sh] = static_cast<float>(x.pop());
+            // P: fld [60]*V[d]; P[e]: fld V[e]*[34]; P[k2]: [80]*V[k2]
+            x.push(static_cast<double>(fr.f(0x60, 3)));
+            x.st(0) *= static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(d)));
+            x.st(0) += static_cast<double>(Pv[d]);
+            Pv[d] = static_cast<float>(x.pop());
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(e))));
+            x.st(0) *= static_cast<double>(fr.f(0x34, 3));
+            x.st(0) += static_cast<double>(Pv[e]);
+            Pv[e] = static_cast<float>(x.pop());
+            x.push(static_cast<double>(fr.f(0x80, 3)));
+            x.st(0) *= static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(sh)));
+            x.st(0) += static_cast<double>(Pv[sh]);
+            Pv[sh] = static_cast<float>(x.pop());
+            // R: [70]*V[d]; [10]*V[e]; [98]*V[k2]
+            x.push(static_cast<double>(fr.f(0x70, 3)));
+            x.st(0) *= static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(d)));
+            x.st(0) += static_cast<double>(Rv[d]);
+            Rv[d] = static_cast<float>(x.pop());
+            x.push(static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(e))));
+            x.st(0) *= static_cast<double>(fr.f(0x10, 3));
+            x.st(0) += static_cast<double>(Rv[e]);
+            Rv[e] = static_cast<float>(x.pop());
+            x.push(static_cast<double>(fr.f(0x98, 3)));  // fld dword [0x98]
+            x.st(0) *= static_cast<double>(rd_f(V, 4 * static_cast<std::ptrdiff_t>(sh)));
+            x.st(0) += static_cast<double>(Rv[sh]);
+            Rv[sh] = static_cast<float>(x.pop());
+
+            ++i;
+        } while (i < N);
+        // fall into the final section with 0.5 pushed (61a6)
+        x.push(rd_d(&mem_00993828));
+    }
+
+    // ---- final section (61b4..61f9), live = 0 ----
+    // Q *= st1 (0.5 or leftover), R-scaling uses P/Q/R as in asm.
+    x.push(static_cast<double>(Qv[0]));
+    x.st(0) *= x.st(1);
+    Qv[0] = static_cast<float>(x.pop());
+    x.push(static_cast<double>(Qv[1]));
+    x.st(0) *= x.st(1);
+    Qv[1] = static_cast<float>(x.pop());
+    x.push(static_cast<double>(Qv[2]));
+    x.st(0) *= x.st(1);
+    Qv[2] = static_cast<float>(x.pop());
+    x.push(static_cast<double>(Pv[0]));
+    x.st(0) /= x.st(2);
+    Pv[0] = static_cast<float>(x.pop());
+    x.push(static_cast<double>(Pv[1]));
+    x.st(0) /= x.st(2);
+    Pv[1] = static_cast<float>(x.pop());
+    x.push(static_cast<double>(Pv[2]));
+    x.st(2) = x.st(0) / x.st(2); x.pop();   // fdivrp st(2), st
+    x.fxch(1);
+    Pv[2] = static_cast<float>(x.pop());
+    x.push(static_cast<double>(Rv[0]));
+    x.st(0) *= x.st(1);
+    Rv[0] = static_cast<float>(x.pop());
+    x.push(static_cast<double>(Rv[1]));
+    x.st(0) *= x.st(1);
+    Rv[1] = static_cast<float>(x.pop());
+    Rv[2] = static_cast<float>(x.st(0) * static_cast<double>(Rv[2]));
+    x.pop();
+    x.push(static_cast<double>(fr.f(0x6c, 0)));
+    return static_cast<float>(x.st(0));
+}
+} // namespace lift_007F5A40
