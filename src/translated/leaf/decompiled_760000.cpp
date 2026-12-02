@@ -5311,3 +5311,249 @@ extern void __thiscall fn_007649B0(void* self, void* node, uint8_t recursive) {
     }
 }
 } // namespace lift_007649B0
+
+// [0x0076C1F0]
+namespace lift_0076C1F0 {
+// @name Unknown::buildMeshFromSource_0076C1F0
+// @class Unknown
+// @summary Samples position and rotation/attribute curves from a source object into a newly allocated mesh buffer.
+// @field Unknown +0x300 uint8_t field_0x300
+
+extern void __thiscall ext_006D2370(void* self);
+extern void* __thiscall ext_0077FB40(void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_006D2160(void* self);
+extern void __cdecl ext_006D80A0(void* self);
+extern void __thiscall ext_006D2300(void* self, uint32_t n);
+extern void* __thiscall ext_006DC480(void* self);
+extern void __thiscall ext_006C9340(void* self, int64_t* p, int64_t* q);
+extern int64_t __thiscall ext_006DABA0(void* self, uint8_t flag, int32_t mode);
+extern void* __thiscall ext_006C9370(void* self);
+extern void* __thiscall ext_006C9390(void* self);
+extern void* __thiscall ext_006C93B0(void* self);
+extern void* __thiscall ext_006C9490(void* self);
+extern void* __thiscall ext_006C94B0(void* self);
+extern void* __thiscall ext_006C94D0(void* self);
+extern int32_t __thiscall ext_006CA6A0(void* self);
+extern void __thiscall ext_006DA370(void* self, int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5);
+extern void* __thiscall ext_006C3250(void* self, void* out);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006CA140(void* self);
+extern void __thiscall ext_006CA500(void* self, int32_t n);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern double* __thiscall ext_006D23F0(void* self, uint32_t index);
+extern void __thiscall ext_006C9B70(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern uint32_t __thiscall ext_006CA540(void* self, uint32_t value);
+extern void* __thiscall ext_006C3030(void* self);
+extern double* __thiscall ext_00700990(void* self, double* out);
+extern void __cdecl ext_007A1670(void** pObjPtr, uint32_t count1, uint32_t count2);
+extern const char* __thiscall ext_006BADB0(void* self);
+extern void* __thiscall ext_006C2720(void* self);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __thiscall ext_006BA220(void* self, const char* s);
+extern const char* __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern uint8_t __thiscall ext_007709E0(void* self, void* a0, void* a1, void* a2, void* a3, void* a4, uint32_t count);
+extern bool __thiscall ext_007713B0(void* self, void* entries, void* points, void* curveX, void* curveY, void* curveZ, uint32_t count);
+
+extern uint32_t mem_009252D0;
+
+namespace {
+
+struct ArrayBuf {
+    uint32_t pad[4];
+    void* data;
+};
+
+static inline uint32_t float_to_u32(float f) {
+    uint32_t u = 0;
+    std::memcpy(&u, &f, sizeof(u));
+    return u;
+}
+
+static void* create_and_init_curve(uint32_t val_lo, uint32_t val_hi, double dval) {
+    void* mem = ext_006A5C62(0x98);
+    void* curve = mem ? ext_006CA140(mem) : nullptr;
+    ext_006CA500(curve, 1);
+    void* entry = ext_006CA020(curve, 0);
+    ext_006C9B70(entry, val_lo, val_hi, float_to_u32(static_cast<float>(dval)), 0, 0, 0);
+    ext_006CA540(curve, 1);
+    return curve;
+}
+
+static void delete_curve_if_owned(void** curves, uint8_t* owned, int idx) {
+    if (owned[idx] != 0 && curves[idx] != nullptr) {
+        using dtor_fn = void(__thiscall*)(void*, int);
+        auto vtbl = *reinterpret_cast<dtor_fn**>(curves[idx]);
+        vtbl[0](curves[idx], 1);
+    }
+}
+
+} // namespace
+
+extern void* __thiscall fn_0076C1F0(void* self, void* arg0) {
+    uint8_t obj_d4[0x28]{};
+    uint8_t obj_ac[0x28]{};
+    double obj_50[4]{};
+    ArrayBuf arr_38{};
+    ArrayBuf arr_20{};
+    ArrayBuf arr_8c{};
+    ArrayBuf arr_70{};
+
+    ext_006D2370(obj_d4);
+    ext_006D2370(obj_ac);
+    ext_0077FB40(obj_50);
+    ext_006D2130(&arr_38, 0x10, 4);
+    arr_38.data = nullptr; // populated by ext_006D2130? Wait: in asm, arr_38+0x10 is data ptr
+    void** ptr_38 = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(&arr_38) + 0x10);
+    ext_006D2130(&arr_20, 0x10, 4);
+    void** ptr_20 = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(&arr_20) + 0x10);
+    ext_006D2130(&arr_8c, 0x10, 1);
+    uint8_t* ptr_8c = reinterpret_cast<uint8_t*>(&arr_8c) + 0x10;
+    ext_006D2130(&arr_70, 0x10, 1);
+    uint8_t* ptr_70 = reinterpret_cast<uint8_t*>(&arr_70) + 0x10;
+
+    if (arg0 == nullptr) {
+        ext_006D2160(&arr_70);
+        ext_006D2160(&arr_8c);
+        ext_006D2160(&arr_20);
+        ext_006D2160(&arr_38);
+        ext_006D80A0(obj_50);
+        ext_006D80A0(obj_ac);
+        ext_006D80A0(obj_d4);
+        return nullptr;
+    }
+
+    ext_006D2300(&arr_38, 3);
+    ext_006D2300(&arr_8c, 3);
+    ext_006D2300(&arr_20, 3);
+    ext_006D2300(&arr_70, 3);
+
+    for (int i = 0; i < 3; ++i) {
+        ptr_8c[i] = 0;
+        ptr_70[i] = 0;
+    }
+
+    uint32_t count = 1;
+    uint64_t val64 = 0;
+
+    if (lift_field<uint8_t>(self, 0x300) != 0) {
+        int64_t t0 = 0;
+        int64_t t1 = 0;
+        ext_006C9340(ext_006DC480(arg0), &t0, &t1);
+        count = static_cast<uint32_t>(ext_006DABA0(&t1, 1, 6)) + 1;
+
+        ptr_38[0] = ext_006C9370(ext_006DC480(arg0));
+        ptr_38[1] = ext_006C9390(ext_006DC480(arg0));
+        ptr_38[2] = ext_006C93B0(ext_006DC480(arg0));
+
+        ptr_20[0] = ext_006C9490(ext_006DC480(arg0));
+        ptr_20[1] = ext_006C94B0(ext_006DC480(arg0));
+        ptr_20[2] = ext_006C94D0(ext_006DC480(arg0));
+
+        for (int i = 0; i < 3; ++i) {
+            if (ext_006CA6A0(ptr_38[i]) == 0) {
+                ext_006DA370(&val64, 0, 0, 0, 0, 0, 6);
+                ext_006C3250(arg0, obj_d4);
+                ptr_8c[i] = 1;
+                double* dptr = ext_006D23F0(obj_d4, static_cast<uint32_t>(i));
+                ptr_38[i] = create_and_init_curve(
+                    static_cast<uint32_t>(val64 & 0xFFFFFFFFu),
+                    static_cast<uint32_t>(val64 >> 32),
+                    *dptr);
+            }
+        }
+
+        for (int i = 0; i < 3; ++i) {
+            if (ext_006CA6A0(ptr_20[i]) == 0) {
+                ext_006DA370(&val64, 0, 0, 0, 0, 0, 6);
+                ext_00700990(ext_006C3030(arg0), obj_50);
+                double* dptr = ext_006D23F0(obj_ac, static_cast<uint32_t>(i));
+                *dptr = obj_50[i];
+                ptr_70[i] = 1;
+                ptr_20[i] = create_and_init_curve(
+                    static_cast<uint32_t>(val64 & 0xFFFFFFFFu),
+                    static_cast<uint32_t>(val64 >> 32),
+                    *dptr);
+            }
+        }
+    } else {
+        ext_006DA370(&val64, 0, 0, 0, 0, 0, 6);
+        ext_006C3250(arg0, obj_d4);
+        ext_00700990(ext_006C3030(arg0), obj_50);
+        for (int i = 0; i < 3; ++i) {
+            *ext_006D23F0(obj_ac, static_cast<uint32_t>(i)) = obj_50[i];
+        }
+        uint32_t lo = static_cast<uint32_t>(val64 & 0xFFFFFFFFu);
+        uint32_t hi = static_cast<uint32_t>(val64 >> 32);
+        for (int i = 0; i < 3; ++i) {
+            ptr_8c[i] = 1;
+            ptr_70[i] = 1;
+            ptr_38[i] = create_and_init_curve(lo, hi, *ext_006D23F0(obj_d4, static_cast<uint32_t>(i)));
+            ptr_20[i] = create_and_init_curve(lo, hi, *ext_006D23F0(obj_ac, static_cast<uint32_t>(i)));
+        }
+    }
+
+    void* mesh = nullptr;
+    ext_007A1670(&mesh, count, count);
+    char* mesh_bytes = reinterpret_cast<char*>(mesh);
+    mesh_bytes[0x0a] = 0;
+
+    const char* name0 = ext_006BADB0(arg0);
+    if (std::strlen(name0) < 0x0a) {
+        std::strcpy(mesh_bytes, name0);
+    } else {
+        auto strncpy_fn = reinterpret_cast<char*(__cdecl*)(char*, const char*, size_t)>(mem_009252D0);
+        strncpy_fn(mesh_bytes, name0, 0x0a);
+        mesh_bytes[0x0a] = 0;
+    }
+    mesh_bytes[0x1f] = 0;
+
+    void* sub = ext_006C3030(ext_006C2720(arg0));
+    bool use_direct = false;
+    if (sub != nullptr) {
+        using get_type_fn = int32_t(__thiscall*)(void*);
+        auto vtbl = *reinterpret_cast<get_type_fn**>(sub);
+        int32_t t = vtbl[0](sub);
+        use_direct = (t == 4 || t == 5 || t == 6 || t == 9 || t == 7);
+    }
+
+    if (use_direct) {
+        const char* name1 = ext_006BADB0(ext_006C2720(arg0));
+        if (std::strlen(name1) < 0x14) {
+            std::strcpy(mesh_bytes + 0x0b, name1);
+        } else {
+            auto strncpy_fn = reinterpret_cast<char*(__cdecl*)(char*, const char*, size_t)>(mem_009252D0);
+            strncpy_fn(mesh_bytes + 0x0b, name1, 0x14);
+            mesh_bytes[0x1f] = 0;
+        }
+    } else {
+        uint8_t str_f8[0x20]{};
+        ext_006B9D10(str_f8);
+        ext_006B9EC0(str_f8, reinterpret_cast<const char*>(0xaaed44));
+        ext_006BA220(str_f8, ext_006BADB0(ext_006C2720(arg0)));
+        std::strcpy(mesh_bytes + 0x0b, ext_006E7460(str_f8));
+        ext_006B9D70(str_f8);
+    }
+
+    ext_007709E0(self, lift_field<void*>(mesh, 0x30), lift_field<void*>(mesh, 0x34), ptr_38[0], ptr_38[1], ptr_38[2], count);
+    ext_007713B0(self, lift_field<void*>(mesh, 0x40), lift_field<void*>(mesh, 0x44), ptr_20[0], ptr_20[1], ptr_20[2], count);
+
+    if (lift_field<uint8_t>(self, 0x300) == 0) {
+        for (int i = 0; i < 3; ++i) {
+            delete_curve_if_owned(ptr_38, ptr_8c, i);
+            delete_curve_if_owned(ptr_20, ptr_70, i);
+        }
+    }
+
+    ext_006D2160(&arr_70);
+    ext_006D2160(&arr_8c);
+    ext_006D2160(&arr_20);
+    ext_006D2160(&arr_38);
+    ext_006D80A0(obj_50);
+    ext_006D80A0(obj_ac);
+    ext_006D80A0(obj_d4);
+    return mesh;
+}
+} // namespace lift_0076C1F0
