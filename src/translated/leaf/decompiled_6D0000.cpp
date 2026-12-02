@@ -11782,3 +11782,246 @@ void* __thiscall fn_006DE1C0(void* self, uint8_t arg1, uint8_t arg2, uint8_t arg
     return cloned;
 }
 } // namespace lift_006DE1C0
+
+// [0x006D04E0]
+namespace lift_006D04E0 {
+// @name KeyframeTrack::Serialize
+// @class KeyframeTrack
+// @summary Serializes keyframe track value, keyframes, pre/post extrapolation modes, and optional vec3 data to a stream.
+
+
+    float __thiscall ext_006C9F70(void* self);
+    void __thiscall ext_007275F0(void* self, const char* str);
+    void __thiscall ext_00727FE0(void* self, double val);
+    void __thiscall ext_007283B0(void* self);
+    int32_t __thiscall ext_006CA6A0(void* self);
+    void __thiscall ext_00727C80(void* self, int32_t val);
+    void* __thiscall ext_006CA060(void* self, int32_t idx);
+    uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+    void* __thiscall ext_006D2A30(void* self);
+    void __thiscall ext_007281B0(void* self, int64_t val);
+    float __thiscall ext_006C9E80(void* self);
+    uint32_t __thiscall ext_006C9C30(void* self);
+    void __thiscall ext_00727800(void* self, char val);
+    uint32_t __thiscall ext_006C9CC0(void* self);
+    uint32_t __thiscall ext_006C9CD0(void* self);
+    float __thiscall ext_006C9E60(void* self, uint32_t idx);
+    float __thiscall ext_006C9DC0(void* self, int32_t idx);
+    uint32_t __thiscall ext_006C9D20(void* self);
+    double __thiscall ext_006CB190(void* self, int32_t idx);
+    double __thiscall ext_006CBF00(void* self, int32_t idx);
+    int32_t __thiscall ext_006C9FA0(void* self);
+    int32_t __thiscall ext_006C9FD0(void* self);
+    void __thiscall ext_00728410(void* self);
+    void __thiscall ext_007284D0(void* self);
+    int32_t __thiscall ext_006DEEC0(void* self);
+    int32_t __thiscall ext_006BC600(void* self);
+    void* __thiscall ext_006D89C0(void* self);
+
+    extern uint32_t mem_00993838;
+
+static char map_tangent_flag_char(uint32_t flags) {
+    switch (flags) {
+        case 0x00000000: return 'n';
+        case 0x01000000: return 'r';
+        case 0x02000000: return 'l';
+        case 0x03000000: return 'a';
+        default: return 'n';
+    }
+}
+
+static char map_extrapolation_char(int32_t mode) {
+    switch (mode) {
+        case 1: return 'C';
+        case 2: return 'R';
+        case 3: return 'M';
+        case 4: return 'K';
+        default: return '0';
+    }
+}
+
+static void write_tangent_extras(void* stream, void* kf, char tag) {
+    ext_00727800(stream, tag);
+    uint32_t flags = ext_006C9D20(kf);
+    if (flags & 0x01000000) {
+        ext_00727FE0(stream, static_cast<double>(ext_006C9DC0(kf, 2)));
+    }
+    if (ext_006C9D20(kf) & 0x02000000) {
+        ext_00727FE0(stream, static_cast<double>(ext_006C9DC0(kf, 3)));
+    }
+}
+
+static void write_extrapolation_block(void* stream, const char* label, int32_t mode, int32_t count) {
+    ext_007275F0(stream, label);
+    ext_00728410(stream);
+    char ch = map_extrapolation_char(mode);
+    ext_007275F0(stream, reinterpret_cast<const char*>(0x00AA8E24));
+    ext_00727800(stream, ch);
+    ext_007283B0(stream);
+    int32_t out_count = (count == -1) ? -1 : count;
+    ext_007275F0(stream, reinterpret_cast<const char*>(0x00AA8E18));
+    ext_00727C80(stream, out_count);
+    ext_007283B0(stream);
+    ext_007284D0(stream);
+    ext_007283B0(stream);
+}
+
+int32_t __thiscall fn_006D04E0(void* self, void* stream, uint8_t skip_keys, uint8_t write_vec3, uint8_t use_alt_version) {
+    float val = ext_006C9F70(self);
+    ext_007275F0(stream, reinterpret_cast<const char*>(0x00AA8CB0));
+    ext_00727FE0(stream, static_cast<double>(val));
+    ext_007283B0(stream);
+
+    if (skip_keys != 0) {
+        return 0;
+    }
+
+    int32_t key_count = ext_006CA6A0(self);
+    if (key_count != 0) {
+        ext_007275F0(stream, reinterpret_cast<const char*>(0x00AA8E50));
+        ext_00727C80(stream, use_alt_version ? 0xFA2 : 0xFA4);
+        ext_007283B0(stream);
+
+        int32_t count = ext_006CA6A0(self);
+        ext_007275F0(stream, reinterpret_cast<const char*>(0x00AA8E44));
+        ext_00727C80(stream, count);
+        ext_007283B0(stream);
+
+        ext_007275F0(stream, reinterpret_cast<const char*>(0x00AA8E40));
+
+        float zero_ref = *reinterpret_cast<const float*>(&mem_00993838);
+
+        for (int32_t i = 0; i < ext_006CA6A0(self); ++i) {
+            void* kf = ext_006CA060(self, i);
+            int32_t total = ext_006CA6A0(self);
+            void* next_kf = (i < total - 1) ? ext_006CA060(self, i + 1) : nullptr;
+            void* prev_kf = (i - 1 >= 0) ? ext_006CA060(self, i - 1) : nullptr;
+
+            uint32_t pair_buf[2];
+            uint32_t* pair_ptr = ext_006C9F00(kf, pair_buf);
+            void* pair_obj = ext_006D2A30(pair_ptr);
+            int64_t time_val = *reinterpret_cast<const int64_t*>(pair_obj);
+            ext_007281B0(stream, time_val);
+
+            float kf_val = ext_006C9E80(kf);
+            ext_00727FE0(stream, static_cast<double>(kf_val));
+
+            uint32_t interp = ext_006C9C30(kf);
+            if (interp == 2) {
+                ext_00727800(stream, 'C');
+            } else if (interp == 4) {
+                ext_00727800(stream, 'L');
+            } else if (interp == 8) {
+                ext_00727800(stream, 'U');
+            }
+
+            if (use_alt_version == 0 && ext_006C9C30(kf) == 2) {
+                if (ext_006C9CC0(kf) == 0x100) {
+                    ext_00727800(stream, 'n');
+                } else {
+                    ext_00727800(stream, 's');
+                }
+            }
+
+            if (ext_006C9C30(kf) == 8) {
+                uint32_t sub_mode = ext_006C9CD0(kf);
+                if (sub_mode == 0x200) {
+                    ext_00727800(stream, 't');
+                    ext_00727FE0(stream, static_cast<double>(ext_006C9E60(kf, 0)));
+                    ext_00727FE0(stream, static_cast<double>(ext_006C9E60(kf, 1)));
+                    ext_00727FE0(stream, static_cast<double>(ext_006C9E60(kf, 2)));
+                } else if (sub_mode == 0x400 || sub_mode == 0xC00) {
+                    ext_00727800(stream, (sub_mode == 0x400) ? 's' : 'b');
+                    ext_00727FE0(stream, static_cast<double>(ext_006C9DC0(kf, 0)));
+                    ext_00727FE0(stream, static_cast<double>(ext_006C9DC0(kf, 1)));
+                    char tag = map_tangent_flag_char(ext_006C9D20(kf));
+                    write_tangent_extras(stream, kf, tag);
+                } else if (sub_mode == 0x100 || sub_mode == 0x900) {
+                    if (use_alt_version != 0) {
+                        bool is_zero = false;
+                        if (prev_kf != nullptr) {
+                            if (ext_006C9DC0(kf, 1) == zero_ref && ext_006C9DC0(kf, 0) == zero_ref) {
+                                is_zero = true;
+                            }
+                        } else {
+                            if (ext_006C9DC0(kf, 0) == zero_ref) {
+                                is_zero = true;
+                            }
+                        }
+
+                        if (is_zero) {
+                            if (next_kf != nullptr && ext_006C9C30(next_kf) == 8 && (ext_006C9CD0(next_kf) & 0x400)) {
+                                ext_00727800(stream, 'd');
+                                ext_00727FE0(stream, ext_006CB190(self, i + 1));
+                                char tag = map_tangent_flag_char(ext_006C9D20(kf));
+                                write_tangent_extras(stream, kf, tag);
+                            } else {
+                                ext_00727800(stream, 'a');
+                            }
+                        } else {
+                            if (ext_006C9CD0(kf) & 0x800) {
+                                ext_00727800(stream, 'b');
+                            } else {
+                                ext_00727800(stream, 's');
+                            }
+                            ext_00727FE0(stream, ext_006CBF00(self, i));
+                            if (next_kf != nullptr) {
+                                ext_00727FE0(stream, ext_006CB190(self, i + 1));
+                            } else {
+                                ext_00727FE0(stream, 0.0);
+                            }
+                            char tag = map_tangent_flag_char(ext_006C9D20(kf));
+                            write_tangent_extras(stream, kf, tag);
+                        }
+                    } else {
+                        if (ext_006C9DC0(kf, 0) == zero_ref && ext_006C9DC0(kf, 1) == zero_ref) {
+                            ext_00727800(stream, 'a');
+                        } else {
+                            ext_00727800(stream, (ext_006C9CD0(kf) == 0x100) ? 'p' : 'q');
+                            ext_00727FE0(stream, static_cast<double>(ext_006C9DC0(kf, 0)));
+                            ext_00727FE0(stream, static_cast<double>(ext_006C9DC0(kf, 1)));
+                            char tag = map_tangent_flag_char(ext_006C9D20(kf));
+                            write_tangent_extras(stream, kf, tag);
+                        }
+                    }
+                }
+            }
+        }
+
+        ext_007283B0(stream);
+
+        int32_t pre_mode = ext_006C9FA0(self);
+        if (pre_mode != 0 && (pre_mode != 1 || ext_006C9FD0(self) != 0)) {
+            write_extrapolation_block(
+                stream,
+                reinterpret_cast<const char*>(0x00AA8E2C),
+                ext_006C9FA0(self),
+                ext_006C9FD0(self)
+            );
+        }
+
+        int32_t post_mode = ext_006DEEC0(self);
+        if (post_mode != 0 && (post_mode != 1 || ext_006BC600(self) != 0)) {
+            write_extrapolation_block(
+                stream,
+                reinterpret_cast<const char*>(0x00AA8E04),
+                ext_006DEEC0(self),
+                ext_006BC600(self)
+            );
+        }
+    }
+
+    if (write_vec3 != 0) {
+        ext_007275F0(stream, reinterpret_cast<const char*>(0x00AA8CEC));
+        float* vec = reinterpret_cast<float*>(ext_006D89C0(self));
+        ext_00727FE0(stream, static_cast<double>(vec[0]));
+        vec = reinterpret_cast<float*>(ext_006D89C0(self));
+        ext_00727FE0(stream, static_cast<double>(vec[1]));
+        vec = reinterpret_cast<float*>(ext_006D89C0(self));
+        ext_00727FE0(stream, static_cast<double>(vec[2]));
+        ext_007283B0(stream);
+    }
+
+    return 0;
+}
+} // namespace lift_006D04E0
