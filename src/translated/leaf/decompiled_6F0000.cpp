@@ -8029,3 +8029,392 @@ extern void __fastcall fn_006F24E0(void* self) {
     ext_00705450(self);
 }
 } // namespace lift_006F24E0
+
+// [0x006F3190]
+namespace lift_006F3190 {
+extern int32_t __fastcall ext_006F76F0(void* self);
+extern double __stdcall ext_0077FFB0(void* self, uint32_t index, uint32_t unused);
+extern uint32_t __stdcall ext_0077FF70(void* self, uint32_t index);
+extern int32_t ext_00872828(double val);
+
+// @name Unknown::LoadParams_006F3190
+// @class Unknown
+// @summary Loads configuration parameters from field_0x6958 into member fields and sub-objects
+// @field Unknown +0x6958 void* field_0x6958
+// @field Unknown +0x2f8 double field_0x2f8
+// @field Unknown +0x380 int32_t field_0x380
+// @field Unknown +0x408 uint8_t field_0x408
+// @field Unknown +0x518 int32_t field_0x518
+// @field Unknown +0x628 int32_t field_0x628
+// @field Unknown +0x738 int32_t field_0x738
+// @field Unknown +0x848 int32_t field_0x848
+// @field Unknown +0x850 void* field_0x850
+// @field Unknown +0x958 uint8_t field_0x958
+// @field Unknown +0x960 void* field_0x960
+// @field Unknown +0x9e8 void* field_0x9e8
+// @field Unknown +0xa70 void* field_0xa70
+// @field Unknown +0xaf8 void* field_0xaf8
+// @field Unknown +0xb80 void* field_0xb80
+// @field Unknown +0xc08 void* field_0xc08
+// @field Unknown +0xc90 void* field_0xc90
+// @field Unknown +0xd18 void* field_0xd18
+// @field Unknown +0xda0 void* field_0xda0
+// @field Unknown +0xe28 void* field_0xe28
+// @field Unknown +0xeb0 void* field_0xeb0
+// @field Unknown +0xf38 void* field_0xf38
+// @field Unknown +0xfc0 void* field_0xfc0
+// @field Unknown +0x1048 void* field_0x1048
+// @field Unknown +0x10d0 void* field_0x10d0
+// @field Unknown +0x1158 void* field_0x1158
+// @field Unknown +0x11e0 void* field_0x11e0
+// @field Unknown +0x1268 void* field_0x1268
+// @field Unknown +0x12f0 void* field_0x12f0
+// @field Unknown +0x1378 void* field_0x1378
+// @field Unknown +0x1400 void* field_0x1400
+// @field Unknown +0x1488 void* field_0x1488
+// @field Unknown +0x1510 void* field_0x1510
+// @field Unknown +0x1598 void* field_0x1598
+// @field Unknown +0x1620 void* field_0x1620
+// @field Unknown +0x16a8 void* field_0x16a8
+// @field Unknown +0x1730 void* field_0x1730
+// @field Unknown +0x17b8 void* field_0x17b8
+// @field Unknown +0x1840 void* field_0x1840
+// @field Unknown +0x18c8 void* field_0x18c8
+// @field Unknown +0x1968 void* field_0x1968
+// @field Unknown +0x1a88 int32_t field_0x1a88
+// @field Unknown +0x1a90 void* field_0x1a90
+// @field Unknown +0x1b98 uint8_t field_0x1b98
+// @field Unknown +0x1ba0 void* field_0x1ba0
+// @field Unknown +0x1ca8 uint8_t field_0x1ca8
+// @field Unknown +0x1cb0 void* field_0x1cb0
+// @field Unknown +0x1db8 uint8_t field_0x1db8
+// @field Unknown +0x1dc0 void* field_0x1dc0
+// @field Unknown +0x1ec8 uint8_t field_0x1ec8
+// @field Unknown +0x1ed0 void* field_0x1ed0
+// @field Unknown +0x1fd8 uint8_t field_0x1fd8
+// @field Unknown +0x1fe0 void* field_0x1fe0
+// @field Unknown +0x20e8 uint8_t field_0x20e8
+// @field Unknown +0x20f0 void* field_0x20f0
+// @field Unknown +0x21f8 uint8_t field_0x21f8
+// @field Unknown +0x2200 void* field_0x2200
+// @field Unknown +0x2308 uint8_t field_0x2308
+// @field Unknown +0x2390 int32_t field_0x2390
+// @field Unknown +0x24a0 uint8_t field_0x24a0
+// @field Unknown +0x2528 int32_t field_0x2528
+// @field Unknown +0x25b0 double field_0x25b0
+// @field Unknown +0x2638 double field_0x2638
+// @field Unknown +0x26c0 double field_0x26c0
+// @field Unknown +0x2748 double field_0x2748
+// @field Unknown +0x27d0 double field_0x27d0
+// @field Unknown +0x2858 double field_0x2858
+// @field Unknown +0x28e0 double field_0x28e0
+// @field Unknown +0x2968 uint8_t field_0x2968
+// @field Unknown +0x29f0 int32_t field_0x29f0
+// @field Unknown +0x2a78 int32_t field_0x2a78
+// @field Unknown +0x2a80 void* field_0x2a80
+// @field Unknown +0x2b08 void* field_0x2b08
+// @field Unknown +0x2c10 uint8_t field_0x2c10
+// @field Unknown +0x2d20 int32_t field_0x2d20
+// @field Unknown +0x2da8 double field_0x2da8
+// @field Unknown +0x2e30 double field_0x2e30
+// @field Unknown +0x2eb8 double field_0x2eb8
+// @field Unknown +0x2f40 double field_0x2f40
+// @field Unknown +0x2fc8 double field_0x2fc8
+// @field Unknown +0x3050 double field_0x3050
+// @field Unknown +0x30d8 double field_0x30d8
+// @field Unknown +0x31e8 int32_t field_0x31e8
+// @field Unknown +0x3270 int32_t field_0x3270
+// @field Unknown +0x3278 void* field_0x3278
+// @field Unknown +0x3300 void* field_0x3300
+// @field Unknown +0x3408 double field_0x3408
+// @field Unknown +0x3490 double field_0x3490
+// @field Unknown +0x3518 double field_0x3518
+// @field Unknown +0x35a0 double field_0x35a0
+// @field Unknown +0x3628 double field_0x3628
+// @field Unknown +0x36b0 double field_0x36b0
+// @field Unknown +0x3738 double field_0x3738
+// @field Unknown +0x37c0 double field_0x37c0
+// @field Unknown +0x3848 double field_0x3848
+// @field Unknown +0x38d0 double field_0x38d0
+// @field Unknown +0x3958 double field_0x3958
+// @field Unknown +0x39e0 double field_0x39e0
+// @field Unknown +0x3a68 double field_0x3a68
+// @field Unknown +0x3af0 double field_0x3af0
+// @field Unknown +0x3b78 double field_0x3b78
+// @field Unknown +0x3c00 double field_0x3c00
+// @field Unknown +0x3c88 double field_0x3c88
+// @field Unknown +0x3d10 double field_0x3d10
+// @field Unknown +0x3d98 double field_0x3d98
+// @field Unknown +0x3e20 double field_0x3e20
+// @field Unknown +0x3ea8 double field_0x3ea8
+// @field Unknown +0x3f30 double field_0x3f30
+// @field Unknown +0x3fb8 double field_0x3fb8
+// @field Unknown +0x4040 double field_0x4040
+// @field Unknown +0x40c8 uint8_t field_0x40c8
+// @field Unknown +0x40d0 void* field_0x40d0
+// @field Unknown +0x4158 void* field_0x4158
+// @field Unknown +0x41e0 void* field_0x41e0
+// @field Unknown +0x4268 void* field_0x4268
+// @field Unknown +0x42f0 void* field_0x42f0
+// @field Unknown +0x4378 void* field_0x4378
+// @field Unknown +0x4400 void* field_0x4400
+// @field Unknown +0x4488 void* field_0x4488
+// @field Unknown +0x4510 void* field_0x4510
+// @field Unknown +0x4598 void* field_0x4598
+// @field Unknown +0x4620 void* field_0x4620
+// @field Unknown +0x46a8 void* field_0x46a8
+// @field Unknown +0x4730 void* field_0x4730
+// @field Unknown +0x47b8 void* field_0x47b8
+// @field Unknown +0x4840 void* field_0x4840
+// @field Unknown +0x48c8 void* field_0x48c8
+// @field Unknown +0x4950 void* field_0x4950
+// @field Unknown +0x49d8 void* field_0x49d8
+// @field Unknown +0x4a60 void* field_0x4a60
+// @field Unknown +0x4ae8 void* field_0x4ae8
+// @field Unknown +0x4b70 void* field_0x4b70
+// @field Unknown +0x4bf8 void* field_0x4bf8
+// @field Unknown +0x4c80 void* field_0x4c80
+// @field Unknown +0x4d08 void* field_0x4d08
+// @field Unknown +0x4d90 void* field_0x4d90
+// @field Unknown +0x4e18 void* field_0x4e18
+// @field Unknown +0x4ea0 void* field_0x4ea0
+// @field Unknown +0x4f28 void* field_0x4f28
+// @field Unknown +0x4fb0 void* field_0x4fb0
+// @field Unknown +0x5038 void* field_0x5038
+// @field Unknown +0x50c0 void* field_0x50c0
+// @field Unknown +0x5148 void* field_0x5148
+// @field Unknown +0x51d0 void* field_0x51d0
+// @field Unknown +0x5258 void* field_0x5258
+// @field Unknown +0x5368 void* field_0x5368
+// @field Unknown +0x5470 uint8_t field_0x5470
+// @field Unknown +0x5478 void* field_0x5478
+// @field Unknown +0x5580 uint8_t field_0x5580
+// @field Unknown +0x5690 uint8_t field_0x5690
+// @field Unknown +0x5718 uint8_t field_0x5718
+// @field Unknown +0x57a0 int32_t field_0x57a0
+// @field Unknown +0x58b0 uint8_t field_0x58b0
+// @field Unknown +0x58b8 void* field_0x58b8
+// @field Unknown +0x5940 void* field_0x5940
+// @field Unknown +0x59c8 void* field_0x59c8
+// @field Unknown +0x5a50 void* field_0x5a50
+// @field Unknown +0x5ad8 void* field_0x5ad8
+// @field Unknown +0x5b60 void* field_0x5b60
+// @field Unknown +0x5be8 void* field_0x5be8
+// @field Unknown +0x5c70 void* field_0x5c70
+// @field Unknown +0x5cf8 void* field_0x5cf8
+// @field Unknown +0x5d80 void* field_0x5d80
+// @field Unknown +0x5e08 void* field_0x5e08
+// @field Unknown +0x5e90 void* field_0x5e90
+// @field Unknown +0x5f18 void* field_0x5f18
+// @field Unknown +0x5fa0 void* field_0x5fa0
+// @field Unknown +0x6028 void* field_0x6028
+// @field Unknown +0x60b0 void* field_0x60b0
+// @field Unknown +0x6138 void* field_0x6138
+// @field Unknown +0x61c0 void* field_0x61c0
+// @field Unknown +0x6248 void* field_0x6248
+// @field Unknown +0x62d0 void* field_0x62d0
+// @field Unknown +0x6358 void* field_0x6358
+// @field Unknown +0x63e0 void* field_0x63e0
+// @field Unknown +0x6468 void* field_0x6468
+// @field Unknown +0x64f0 void* field_0x64f0
+// @field Unknown +0x6578 void* field_0x6578
+// @field Unknown +0x6600 void* field_0x6600
+extern void __fastcall fn_006F3190(void* self)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    void* src = *reinterpret_cast<void**>(base + 0x6958);
+    typedef void (__thiscall *SetParamFn)(void* obj, const void* val, int32_t a2, int32_t a3, int32_t a4);
+    auto get_dbl = [&](uint32_t idx) -> double {
+        return ext_0077FFB0(reinterpret_cast<void*>(ext_006F76F0(src)), idx, 0);
+    };
+    auto get_dw = [&](uint32_t idx) -> uint32_t {
+        return ext_0077FF70(reinterpret_cast<void*>(ext_006F76F0(src)), idx);
+    };
+    auto set_v8c = [&](uint32_t off, const void* val) {
+        void* obj = base + off;
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<SetParamFn>(vtbl[0x8c / 4])(obj, val, 0, 0, 0);
+    };
+    lift_field<double>(self, 0x2f8) = get_dbl(0x0);
+    lift_field<int32_t>(self, 0x380) = ext_00872828(get_dbl(0x1));
+    lift_field<uint8_t>(self, 0x408) = (get_dw(0x2) != 0) ? 1 : 0;
+    lift_field<int32_t>(self, 0x518) = get_dw(0x3);
+    lift_field<int32_t>(self, 0x628) = get_dw(0x4);
+    lift_field<int32_t>(self, 0x738) = get_dw(0x5);
+    lift_field<int32_t>(self, 0x848) = get_dw(0x6);
+    { double v = get_dbl(0x7); set_v8c(0x850, &v); }
+    lift_field<uint8_t>(self, 0x958) = (get_dw(0x8) != 0) ? 1 : 0;
+    { double v = get_dbl(0x9); set_v8c(0x960, &v); }
+    { double v = get_dbl(0xa); set_v8c(0x9e8, &v); }
+    { double v = get_dbl(0xb); set_v8c(0xa70, &v); }
+    { double v = get_dbl(0xc); set_v8c(0xaf8, &v); }
+    { double v = get_dbl(0x36); set_v8c(0x2a80, &v); }
+    { double v = get_dbl(0x41); set_v8c(0x3278, &v); }
+    { double v = get_dbl(0xad); set_v8c(0x2b08, &v); }
+    { double v = get_dbl(0xa9); set_v8c(0x3300, &v); }
+    { double v = get_dbl(0xd); set_v8c(0xb80, &v); }
+    { double v = get_dbl(0xe); set_v8c(0xc08, &v); }
+    { double v = get_dbl(0xf); set_v8c(0xc90, &v); }
+    { double v = get_dbl(0x10); set_v8c(0xd18, &v); }
+    { double v = get_dbl(0x11); set_v8c(0xda0, &v); }
+    { double v = get_dbl(0x12); set_v8c(0xe28, &v); }
+    { double v = get_dbl(0x13); set_v8c(0xeb0, &v); }
+    { double v = get_dbl(0x14); set_v8c(0xf38, &v); }
+    { double v = get_dbl(0x15); set_v8c(0xfc0, &v); }
+    { double v = get_dbl(0x16); set_v8c(0x1048, &v); }
+    { double v = get_dbl(0x18); set_v8c(0x1158, &v); }
+    { double v = get_dbl(0x17); set_v8c(0x10d0, &v); }
+    { double v = get_dbl(0x1a); set_v8c(0x1268, &v); }
+    { double v = get_dbl(0x19); set_v8c(0x11e0, &v); }
+    { double v = get_dbl(0x1c); set_v8c(0x1378, &v); }
+    { double v = get_dbl(0x1b); set_v8c(0x12f0, &v); }
+    { double v = get_dbl(0x1e); set_v8c(0x1488, &v); }
+    { double v = get_dbl(0x1d); set_v8c(0x1400, &v); }
+    { double v = get_dbl(0x1f); set_v8c(0x1510, &v); }
+    { double v = get_dbl(0x20); set_v8c(0x1598, &v); }
+    { double v = get_dbl(0x21); set_v8c(0x1620, &v); }
+    { double v = get_dbl(0x22); set_v8c(0x16a8, &v); }
+    { double v = get_dbl(0x23); set_v8c(0x1730, &v); }
+    { double v = get_dbl(0x24); set_v8c(0x17b8, &v); }
+    { double v = get_dbl(0x25); set_v8c(0x1840, &v); }
+    { double v[4] = { get_dbl(0x26), get_dbl(0x27), get_dbl(0x28), 1.0 }; set_v8c(0x18c8, v); }
+    { double v[4] = { get_dbl(0x29), get_dbl(0x2a), get_dbl(0x2b), 1.0 }; set_v8c(0x1968, v); }
+    { double v = get_dbl(0x43); set_v8c(0x1a90, &v); }
+    lift_field<uint8_t>(self, 0x1b98) = (get_dw(0x43) != 0) ? 1 : 0;
+    { double v = get_dbl(0x44); set_v8c(0x1ba0, &v); }
+    lift_field<uint8_t>(self, 0x1ca8) = (get_dw(0x44) != 0) ? 1 : 0;
+    { double v = get_dbl(0x45); set_v8c(0x1cb0, &v); }
+    lift_field<uint8_t>(self, 0x1db8) = (get_dw(0x45) != 0) ? 1 : 0;
+    { double v = get_dbl(0x46); set_v8c(0x1dc0, &v); }
+    lift_field<uint8_t>(self, 0x1ec8) = (get_dw(0x46) != 0) ? 1 : 0;
+    { double v = get_dbl(0x47); set_v8c(0x1ed0, &v); }
+    lift_field<uint8_t>(self, 0x1fd8) = (get_dw(0x47) != 0) ? 1 : 0;
+    { double v = get_dbl(0x48); set_v8c(0x1fe0, &v); }
+    lift_field<uint8_t>(self, 0x20e8) = (get_dw(0x48) != 0) ? 1 : 0;
+    { double v = get_dbl(0x49); set_v8c(0x20f0, &v); }
+    lift_field<uint8_t>(self, 0x21f8) = (get_dw(0x49) != 0) ? 1 : 0;
+    { double v = get_dbl(0x4a); set_v8c(0x2200, &v); }
+    lift_field<uint8_t>(self, 0x2308) = (get_dw(0x4a) != 0) ? 1 : 0;
+    lift_field<uint8_t>(self, 0x24a0) = (get_dw(0x34) != 0) ? 1 : 0;
+    lift_field<int32_t>(self, 0x1a88) = ext_00872828(get_dbl(0x42));
+    lift_field<int32_t>(self, 0x2528) = ext_00872828(get_dbl(0x35));
+    lift_field<double>(self, 0x25b0) = get_dbl(0x2d);
+    lift_field<double>(self, 0x2638) = get_dbl(0x2e);
+    lift_field<double>(self, 0x26c0) = get_dbl(0x2f);
+    lift_field<double>(self, 0x2748) = get_dbl(0x30);
+    lift_field<double>(self, 0x27d0) = get_dbl(0x31);
+    lift_field<double>(self, 0x2858) = get_dbl(0x32);
+    lift_field<double>(self, 0x28e0) = get_dbl(0x33);
+    lift_field<uint8_t>(self, 0x2c10) = (get_dw(0x37) != 0) ? 1 : 0;
+    lift_field<int32_t>(self, 0x2d20) = ext_00872828(get_dbl(0x40));
+    lift_field<double>(self, 0x2da8) = get_dbl(0x38);
+    lift_field<double>(self, 0x2e30) = get_dbl(0x39);
+    lift_field<double>(self, 0x2eb8) = get_dbl(0x3a);
+    lift_field<double>(self, 0x2f40) = get_dbl(0x3b);
+    lift_field<double>(self, 0x2fc8) = get_dbl(0x3c);
+    lift_field<double>(self, 0x3050) = get_dbl(0x3d);
+    lift_field<double>(self, 0x30d8) = get_dbl(0x3e);
+    lift_field<double>(self, 0x3408) = get_dbl(0x8d);
+    lift_field<double>(self, 0x3490) = get_dbl(0x8e);
+    lift_field<double>(self, 0x3518) = get_dbl(0x8f);
+    lift_field<double>(self, 0x35a0) = get_dbl(0x90);
+    lift_field<double>(self, 0x3628) = get_dbl(0x91);
+    lift_field<double>(self, 0x36b0) = get_dbl(0x92);
+    lift_field<double>(self, 0x3738) = get_dbl(0x93);
+    lift_field<double>(self, 0x37c0) = get_dbl(0x94);
+    lift_field<double>(self, 0x3848) = get_dbl(0x95);
+    lift_field<double>(self, 0x38d0) = get_dbl(0x96);
+    lift_field<double>(self, 0x3958) = get_dbl(0x97);
+    lift_field<double>(self, 0x39e0) = get_dbl(0x98);
+    lift_field<double>(self, 0x3a68) = get_dbl(0x99);
+    lift_field<double>(self, 0x3af0) = get_dbl(0x9a);
+    lift_field<double>(self, 0x3b78) = get_dbl(0x9b);
+    lift_field<double>(self, 0x3c00) = get_dbl(0x9c);
+    lift_field<double>(self, 0x3c88) = get_dbl(0x9d);
+    lift_field<double>(self, 0x3d10) = get_dbl(0x9e);
+    lift_field<double>(self, 0x3d98) = get_dbl(0x9f);
+    lift_field<double>(self, 0x3e20) = get_dbl(0xa0);
+    lift_field<double>(self, 0x3ea8) = get_dbl(0xa1);
+    lift_field<double>(self, 0x3f30) = get_dbl(0xa2);
+    lift_field<double>(self, 0x3fb8) = get_dbl(0xa3);
+    lift_field<double>(self, 0x4040) = get_dbl(0xa4);
+    lift_field<uint8_t>(self, 0x40c8) = (get_dw(0xa5) != 0) ? 1 : 0;
+    lift_field<uint8_t>(self, 0x2968) = (get_dw(0xab) != 0) ? 1 : 0;
+    lift_field<int32_t>(self, 0x29f0) = ext_00872828(get_dbl(0xaa));
+    lift_field<int32_t>(self, 0x2a78) = ext_00872828(get_dbl(0xac));
+    lift_field<int32_t>(self, 0x31e8) = ext_00872828(get_dbl(0xa6));
+    lift_field<int32_t>(self, 0x3270) = ext_00872828(get_dbl(0xa8));
+    { double v = get_dbl(0x59); set_v8c(0x40d0, &v); }
+    { double v = get_dbl(0x5a); set_v8c(0x4158, &v); }
+    { double v = get_dbl(0x5b); set_v8c(0x41e0, &v); }
+    { double v = get_dbl(0x5c); set_v8c(0x4268, &v); }
+    { double v = get_dbl(0x5d); set_v8c(0x42f0, &v); }
+    { double v = get_dbl(0x5e); set_v8c(0x4378, &v); }
+    { double v = get_dbl(0x5f); set_v8c(0x4400, &v); }
+    { double v = get_dbl(0x60); set_v8c(0x4488, &v); }
+    { double v = get_dbl(0x61); set_v8c(0x4510, &v); }
+    { double v = get_dbl(0x62); set_v8c(0x4598, &v); }
+    { double v = get_dbl(0x63); set_v8c(0x4620, &v); }
+    { double v = get_dbl(0x64); set_v8c(0x46a8, &v); }
+    { double v = get_dbl(0x65); set_v8c(0x4730, &v); }
+    { double v = get_dbl(0x66); set_v8c(0x47b8, &v); }
+    { double v = get_dbl(0x67); set_v8c(0x4840, &v); }
+    { double v = get_dbl(0x68); set_v8c(0x48c8, &v); }
+    { double v = get_dbl(0x69); set_v8c(0x4950, &v); }
+    { double v = get_dbl(0x6a); set_v8c(0x49d8, &v); }
+    { double v = get_dbl(0x6b); set_v8c(0x4a60, &v); }
+    { double v = get_dbl(0x6c); set_v8c(0x4ae8, &v); }
+    { double v = get_dbl(0x6d); set_v8c(0x4b70, &v); }
+    { double v = get_dbl(0x6e); set_v8c(0x4bf8, &v); }
+    { double v = get_dbl(0x6f); set_v8c(0x4c80, &v); }
+    { double v = get_dbl(0x70); set_v8c(0x4d08, &v); }
+    { double v = get_dbl(0x71); set_v8c(0x4d90, &v); }
+    { double v = get_dbl(0x72); set_v8c(0x4e18, &v); }
+    { double v = get_dbl(0x73); set_v8c(0x4ea0, &v); }
+    { double v = get_dbl(0x74); set_v8c(0x4f28, &v); }
+    { double v = get_dbl(0x75); set_v8c(0x4fb0, &v); }
+    { double v = get_dbl(0x76); set_v8c(0x5038, &v); }
+    { double v = get_dbl(0x77); set_v8c(0x50c0, &v); }
+    { double v = get_dbl(0x78); set_v8c(0x5148, &v); }
+    { double v = get_dbl(0x79); set_v8c(0x51d0, &v); }
+    { double v = get_dbl(0x7a); set_v8c(0x5258, &v); }
+    { double v = get_dbl(0x7b); set_v8c(0x5258, &v); }
+    { double v = get_dbl(0x7b); set_v8c(0x5258, &v); }
+    { double v = get_dbl(0x7b); set_v8c(0x5258, &v); }
+    { double v = get_dbl(0x7c); set_v8c(0x5368, &v); }
+    lift_field<uint8_t>(self, 0x5470) = (get_dw(0x7d) != 0) ? 1 : 0;
+    { double v = get_dbl(0x7f); set_v8c(0x5478, &v); }
+    lift_field<uint8_t>(self, 0x5580) = (get_dw(0x80) != 0) ? 1 : 0;
+    lift_field<uint8_t>(self, 0x5690) = (get_dw(0x82) != 0) ? 1 : 0;
+    lift_field<uint8_t>(self, 0x5718) = (get_dw(0x83) != 0) ? 1 : 0;
+    lift_field<int32_t>(self, 0x57a0) = ext_00872828(get_dbl(0x84));
+    lift_field<uint8_t>(self, 0x58b0) = (get_dw(0xb0) != 0) ? 1 : 0;
+    { double v = get_dbl(0x4b); set_v8c(0x58b8, &v); }
+    { double v = get_dbl(0x4c); set_v8c(0x5940, &v); }
+    { uint32_t v = get_dw(0x4c); set_v8c(0x59c8, &v); }
+    { double v = get_dbl(0x4d); set_v8c(0x5a50, &v); }
+    { uint32_t v = get_dw(0x4d); set_v8c(0x5ad8, &v); }
+    { double v = get_dbl(0x4e); set_v8c(0x5b60, &v); }
+    { uint32_t v = get_dw(0x4e); set_v8c(0x5be8, &v); }
+    { double v = get_dbl(0x4f); set_v8c(0x5c70, &v); }
+    { uint32_t v = get_dw(0x4f); set_v8c(0x5cf8, &v); }
+    { double v = get_dbl(0x50); set_v8c(0x5d80, &v); }
+    { uint32_t v = get_dw(0x50); set_v8c(0x5e08, &v); }
+    { double v = get_dbl(0x51); set_v8c(0x5e90, &v); }
+    { uint32_t v = get_dw(0x51); set_v8c(0x5f18, &v); }
+    { double v = get_dbl(0x52); set_v8c(0x5fa0, &v); }
+    { double v = get_dbl(0x53); set_v8c(0x6028, &v); }
+    { uint32_t v = get_dw(0x53); set_v8c(0x60b0, &v); }
+    { double v = get_dbl(0x54); set_v8c(0x6138, &v); }
+    { uint32_t v = get_dw(0x54); set_v8c(0x61c0, &v); }
+    { double v = get_dbl(0x55); set_v8c(0x6248, &v); }
+    { uint32_t v = get_dw(0x55); set_v8c(0x62d0, &v); }
+    { double v = get_dbl(0x56); set_v8c(0x6358, &v); }
+    { uint32_t v = get_dw(0x56); set_v8c(0x63e0, &v); }
+    { double v = get_dbl(0x57); set_v8c(0x6468, &v); }
+    { uint32_t v = get_dw(0x57); set_v8c(0x64f0, &v); }
+    { double v = get_dbl(0x58); set_v8c(0x6578, &v); }
+    { uint32_t v = get_dw(0x58); set_v8c(0x6600, &v); }
+    lift_field<int32_t>(self, 0x2390) = ext_00872828(get_dbl(0xae));
+}
+} // namespace lift_006F3190
