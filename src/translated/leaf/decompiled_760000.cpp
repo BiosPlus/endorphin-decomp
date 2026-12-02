@@ -3231,3 +3231,652 @@ bool fn_00760CD0(void* self, void* other) {
     return true;
 }
 } // namespace lift_00760CD0
+
+// [0x00769190] sub_00769190 (5936 bytes)
+namespace lift_00769190 {
+// @name Unknown::buildSceneNodeFromPaths_00769190
+// @class Unknown
+// @summary Builds a scene node from a path pair and lookup results, fills float transform fields from chain doubles, and copies path strings into fixed slots.
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1c float field_0x1c
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x24 float field_0x24
+// @field Unknown +0x28 float field_0x28
+// @field Unknown +0x2c float field_0x2c
+// @field Unknown +0x30 float field_0x30
+// @field Unknown +0x34 float field_0x34
+// @field Unknown +0x38 float field_0x38
+// @field Unknown +0x3c float field_0x3c
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x4c float field_0x4c
+// @field Unknown +0x5a uint8_t flag_0x5a
+// @field Unknown +0x64 char str_0x64[0x8]
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 int32_t state_0x78
+// @field Unknown +0x8c float field_0x8c
+// @field Unknown +0x90 float field_0x90
+// @field Unknown +0x94 float field_0x94
+// @field Unknown +0x98 float field_0x98
+// @field Unknown +0x9c float field_0x9c
+// @field Unknown +0x16c char str_0x16c[0x10]
+// @field Unknown +0x178 uint8_t flag_0x178
+// @field Unknown +0x17c float field_0x17c
+// @field Unknown +0x180 int32_t state_0x180
+// @field Unknown +0x194 float field_0x194
+// @field Unknown +0x198 float field_0x198
+// @field Unknown +0x19c float field_0x19c
+// @field Unknown +0x1a0 float field_0x1a0
+// @field Unknown +0x1a4 float field_0x1a4
+
+extern void* ext_006B9D10(void* self);
+extern int32_t ext_006FDD40(void* self, int32_t index, int32_t key);
+extern int32_t ext_006FD600(void* self, int32_t index, int32_t key);
+extern int32_t ext_007025B0(void* self);
+extern uint32_t ext_00702700(void* self);
+extern void* ext_00702200(void* self);
+extern bool ext_007718D0(void* self, const char* srcPath);
+extern uint16_t ext_007A3210(void** outObj);
+extern void* ext_0070C060(void* self, void* out);
+extern void* ext_0070C130(void* self, void* out);
+extern void* ext_0070C200(void* self, void* out);
+extern void* ext_0070C2D0(void* self, void* out);
+extern double ext_0070C370(void* self);
+extern double ext_0070C3A0(void* self);
+extern void ext_006D80A0();
+extern void* ext_006BADB0(void* self);
+extern void* ext_006BA220(void* self, const char* str);
+extern void* ext_006B9DA0(void* self, int32_t value);
+extern void* ext_006B9D80(void* self, const char* s);
+extern void* ext_006B9F80(void* out, void* a, void* b);
+extern void* ext_006B9E60(void* self, void* arg);
+extern void ext_006B9D70(void* self);
+extern int32_t ext_006B99C0(void* self);
+extern void* ext_006E7460(void* self);
+extern void ext_006D2370(void* self);
+extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
+extern void* ext_00714570(void* ecx);
+extern void ext_00787430(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+                             uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void* ext_006FE4B0(void* out, const char* path, char keepExt);
+extern double ext_00702D60(void* self);
+extern double ext_00702BE0(void* self);
+extern double ext_00702E60(void* self);
+extern double ext_00702EE0(void* self);
+extern double ext_00702C60(void* self);
+extern uint32_t ext_00702780(void* self);
+extern float ext_00702B40(void* self);
+extern uint32_t ext_007027C0(void* self);
+
+extern double mem_00993CA0;   // 0.25
+extern double mem_00993828;   // 0.5
+extern double mem_00991558;   // 1/3
+extern double mem_00993808;   // pi/180
+extern uint32_t mem_009252D0;  // IAT slot: MSVCR80!strncpy
+extern const char mem_00AAED38[];
+extern const char mem_00AAED30[];
+extern const char mem_00AAED1C[];
+extern const char mem_00AAED14[];
+extern const char mem_00AAED04[];
+extern const char mem_00AAECD0[];
+extern const char mem_00AAECB8[];
+extern const char mem_00AA8CAC[];
+
+// Frame model: every [ebp-X] slot lives in F at (0x6a0 - X), so object and
+// scratch offsets match the original stack frame.
+#define SLOT(X) (F + (0x6a0 - (X)))
+#define DSL(X) (*reinterpret_cast<double*>(SLOT(X)))
+#define USL(X) (*reinterpret_cast<uint32_t*>(SLOT(X)))
+#define PV(x) (reinterpret_cast<void*>(static_cast<uintptr_t>(x)))
+#define UV(p) (static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)))
+#define RF(off) (*reinterpret_cast<float*>(static_cast<unsigned char*>(R) + (off)))
+#define RU(off) (*reinterpret_cast<uint32_t*>(static_cast<unsigned char*>(R) + (off)))
+#define RB(off) (*reinterpret_cast<uint8_t*>(static_cast<unsigned char*>(R) + (off)))
+#define QD(p, off) (*reinterpret_cast<const double*>(static_cast<const unsigned char*>(p) + (off)))
+#define CSTR(p) (static_cast<const char*>(p))
+
+static void copy_cstr_bytes(void* dst, const void* src) {
+    std::memcpy(dst, src, std::strlen(static_cast<const char*>(src)) + 1);
+}
+
+struct RotOut {
+    double o0;  // -> +0x94 / +0x19c
+    double o1;  // -> +0x98 / +0x1a0
+    double od;  // -> +0x9c / +0x1a4
+};
+
+void* fn_00769190(void* ecx_self, void* arg1, void* arg2, void* arg3, void* arg4) {
+    unsigned char F[0x6a0];
+    void* R = nullptr;                      // [ebp-0x10]: out object (filled by ext_007A3210)
+    const uint32_t selfv = UV(ecx_self);    // [ebp-0x8c]
+    uint32_t p8 = UV(arg1);                 // [ebp+0x8]
+    uint32_t p12 = UV(arg2);                // [ebp+0xc]
+    uint32_t p16 = UV(arg3);                // [ebp+0x10]
+    const uint32_t p20 = UV(arg4);          // [ebp+0x14]
+    uint32_t ebx = UV(arg3);                // original a3
+    uint32_t esi = 0;
+    uint32_t edi = 0;
+    uint32_t eax = 0;
+    uint32_t old8 = 0;
+    int32_t g = 0;
+
+    // Rotation block shared by the d != 0 path (0x769D70 and 0x76A562).
+    // Fills t60 from the chain doubles, computes the trig frame, and returns
+    // the three outputs that the caller stores into R.
+    auto rot_block = [&](bool assoc_l562) -> RotOut {
+        ext_006D2370(SLOT(0x60));
+        ext_006D2370(SLOT(0x80));
+        ext_00714570(SLOT(0x118));
+        {
+            const double c1 = ext_00702C60(PV(ebx)) - mem_00993828;
+            DSL(0x28) = c1;
+            const double d1 = ext_00702EE0(PV(ebx));
+            const double xn = -(DSL(0x28) / d1);
+            const double r1v = ext_00702BE0(PV(ebx)) - mem_00993828;
+            DSL(0x28) = r1v;
+            const double d2 = ext_00702E60(PV(ebx));
+            const double yn = -(DSL(0x28) / d2);
+            const double vals[4] = {yn, xn, 0.0, 1.0};
+            uint32_t w[8];
+            std::memcpy(w, vals, sizeof(vals));
+            ext_00787430(SLOT(0x60), w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7]);
+        }
+        {
+            const double e = ext_00702D60(PV(ebx));
+            DSL(0x18) = -e;
+            *reinterpret_cast<double*>(PV(ext_006D23F0(UV(SLOT(0x80)), 2))) = DSL(0x18);
+        }
+        const double ang0 = DSL(0x80) * mem_00993808;
+        const double c0 = std::cos(ang0);
+        const double s0 = std::sin(ang0);
+        DSL(0x30) = c0;
+        DSL(0x40) = s0;
+        const double ang1 = DSL(0x78) * mem_00993808;
+        const double c1a = std::cos(ang1);
+        const double s1 = std::sin(ang1);
+        DSL(0x20) = c1a;
+        DSL(0x38) = s1;
+        const double ang2 = DSL(0x70) * mem_00993808;
+        const double c2 = std::cos(ang2);
+        const double s2 = std::sin(ang2);
+        DSL(0x18) = c2;
+
+        // Cross-term products (x87 sequence 0x769EB7..0x769F45).
+        const double a1 = s1 * s0;              // [ebp-0x98] stack value A1
+        const double t = s1 * c0;               // DSL(0x28)
+        DSL(0x28) = t;
+        const double v118 = c2 * c1a;
+        DSL(0x118) = v118;
+        const double v110 = s2 * c1a;
+        DSL(0x110) = v110;
+        const double v108 = -s1;
+        DSL(0x108) = v108;
+        const double vf8 = (a1 * c2) - (s2 * c0);
+        DSL(0xf8) = vf8;
+        const double vf0 = (a1 * s2) + (c2 * c0);
+        DSL(0xf0) = vf0;
+        const double ve8 = c1a * s0;
+        DSL(0xe8) = ve8;
+        const double vd8 = (t * c2) + (s2 * s0);
+        DSL(0xd8) = vd8;
+        const double vd0 = (t * s2) - (c2 * s0);
+        DSL(0xd0) = vd0;
+        const double vc8 = c1a * c0;
+        DSL(0xc8) = vc8;
+
+        // Transform of the 3-vector in t60 (old values used throughout).
+        const double q0 = DSL(0x60);
+        const double q1 = DSL(0x58);
+        const double q2 = DSL(0x50);
+        const double b8 = DSL(0xb8);
+        const double b0 = DSL(0xb0);
+        const double a8 = DSL(0xa8);
+        double x2;
+        if (!assoc_l562) {
+            x2 = ((q0 * v118 + q2 * vd8) + q1 * vf8) + b8;
+        } else {
+            x2 = (((q2 * vd8) + q1 * vf8) + q0 * v118) + b8;
+        }
+        const double y2 = ((q2 * vd0 + q1 * vf0) + v110 * q0) + b0;
+        const double z2 = ((q2 * vc8 + ve8 * q1) + v108 * q0) + a8;
+        DSL(0x60) = x2;
+        DSL(0x58) = y2;
+        DSL(0x50) = z2;
+
+        DSL(0x60) = DSL(0x60) - mem_00993828;
+        DSL(0x58) = DSL(0x58) - mem_00993828;
+        RotOut out{};
+        out.o0 = DSL(0x60);
+        out.o1 = -DSL(0x58);
+        out.od = -ext_00702D60(PV(ebx));
+        return out;
+    };
+
+    ext_006B9D10(SLOT(0x1b0));              // objA = InitAndReturnSelf
+
+    // --- first lookups (0x7691C7..0x7691FE) -------------------------------------
+    esi = static_cast<uint32_t>(ext_006FDD40(PV(p8), static_cast<int32_t>(p12), 0));
+    ebx = p16;
+    old8 = p8;
+    eax = static_cast<uint32_t>(ext_006FD600(PV(old8), static_cast<int32_t>(ebx), 0));
+    p8 = eax;
+    eax = static_cast<uint32_t>(ext_006FD600(PV(old8), static_cast<int32_t>(p20), 0));
+    edi = eax;
+    p16 = edi;
+    if (edi != 0) {
+        g = ext_007025B0(PV(edi));
+        const bool keep = (g == 6) && (ext_00702700(PV(edi)) == 0);
+        if (!keep) {
+            p16 = 0;
+            edi = 0;
+        }
+    }
+
+    // --- 0x769221: p8 path ----------------------------------------------------
+    if (p8 != 0) {
+        g = ext_007025B0(PV(p8));
+        bool keep8 = false;
+        if (g == 6) {
+            keep8 = (ext_00702700(PV(p8)) == 0);
+        }
+        if (!keep8) {
+            if (edi == 0) {
+                p8 = 0;
+                goto L2BB;
+            }
+            p8 = edi;
+        }
+        {
+            void* d = ext_00702200(PV(p8));
+            edi = UV(d);
+            if (std::strlen(CSTR(d)) == 0) {
+                p8 = 0;
+            } else {
+                ext_007718D0(PV(selfv), CSTR(ext_00702200(PV(p8))));
+            }
+            edi = p16;                      // 0x769283
+        }
+    }
+
+    // --- 0x769286: p16 path ---------------------------------------------------
+    if (edi != 0) {
+        void* d = ext_00702200(PV(edi));
+        edi = UV(d);
+        if (std::strlen(CSTR(d)) != 0) {
+            ext_007718D0(PV(selfv), CSTR(ext_00702200(PV(p16))));
+        } else {
+            p16 = 0;
+        }
+        edi = p16;
+    }
+
+L2BB:
+    ext_007A3210(&R);
+
+    // --- build block (esi = r1) -------------------------------------------------
+    if (esi != 0) {
+        void* r1 = PV(esi);
+        void* q = nullptr;
+
+        q = ext_0070C060(r1, SLOT(0x80));
+        RF(0x14) = static_cast<float>(QD(q, 0));
+        ext_006D80A0();
+        q = ext_0070C060(r1, SLOT(0x80));
+        RF(0x18) = static_cast<float>(QD(q, 8));
+        ext_006D80A0();
+        q = ext_0070C060(r1, SLOT(0x80));
+        RF(0x1c) = static_cast<float>(QD(q, 0x10));
+        ext_006D80A0();
+        q = ext_0070C130(r1, SLOT(0x80));
+        RF(0x20) = static_cast<float>(QD(q, 0));
+        ext_006D80A0();
+        q = ext_0070C130(r1, SLOT(0x80));
+        RF(0x24) = static_cast<float>(QD(q, 8));
+        ext_006D80A0();
+        q = ext_0070C130(r1, SLOT(0x80));
+        RF(0x28) = static_cast<float>(QD(q, 0x10));
+        ext_006D80A0();
+        q = ext_0070C200(r1, SLOT(0x80));
+        RF(0x2c) = static_cast<float>(QD(q, 0));
+        ext_006D80A0();
+        q = ext_0070C200(r1, SLOT(0x80));
+        RF(0x30) = static_cast<float>(QD(q, 8));
+        ext_006D80A0();
+        q = ext_0070C200(r1, SLOT(0x80));
+        RF(0x34) = static_cast<float>(QD(q, 0x10));
+        ext_006D80A0();
+
+        edi = UV(ext_0070C200(r1, SLOT(0x21c)));
+        USL(0x34) = UV(ext_0070C200(r1, SLOT(0x60)));
+        q = ext_0070C200(r1, SLOT(0x80));
+        {
+            double v = QD(q, 0x10);
+            v += QD(PV(USL(0x34)), 8);
+            v += QD(PV(edi), 0);
+            v *= mem_00993CA0;
+            RF(0x3c) = static_cast<float>(v);
+        }
+        ext_006D80A0();                     // &t80
+        ext_006D80A0();                     // &t60
+        ext_006D80A0();                     // &t21c
+
+        RF(0x38) = static_cast<float>(ext_0070C3A0(r1) * mem_00993828);
+        edi = UV(ext_0070C2D0(r1, SLOT(0x60)));
+        USL(0x34) = UV(ext_0070C2D0(r1, SLOT(0x80)));
+        eax = UV(ext_0070C2D0(r1, SLOT(0x21c)));
+        {
+            double v = QD(PV(edi), 0);
+            v += QD(PV(eax), 0);
+            v += QD(PV(USL(0x34)), 0);
+            v *= mem_00991558;
+            RF(0x4c) = static_cast<float>(v);
+        }
+        ext_006D80A0();                     // &t21c
+        ext_006D80A0();                     // &t80
+        ext_006D80A0();                     // &t60
+
+        RF(0x44) = static_cast<float>(1.0 - ext_0070C370(r1));
+        edi = p16;
+        RB(0x5a) = 1;
+    }
+
+    // --- 0x7694CC: p8 == 0 -> copy r1 string into R, then epilogue -------------
+    if (p8 == 0) {
+        void* d = ext_006BADB0(PV(esi));
+        if (std::strlen(CSTR(d)) < 15) {
+            copy_cstr_bytes(R, ext_006BADB0(PV(esi)));
+        } else {
+            using strncpy_fn = char* (*)(char*, const char*, size_t);
+            const strncpy_fn strncpy_slot = reinterpret_cast<strncpy_fn>(static_cast<uintptr_t>(mem_009252D0));
+            strncpy_slot(static_cast<char*>(R), CSTR(ext_006BADB0(PV(esi))), 15);
+            RB(0xf) = 0;
+        }
+        goto L88D;
+    }
+
+    // --- 0x76953A: p8 != 0 ----------------------------------------------------
+    if (edi == 0) {
+        // P1 (0x769542..0x769692)
+        esi = UV(ext_006B9DA0(SLOT(0x2b4), static_cast<int32_t>(ebx)));
+        edi = UV(ext_006B9D80(SLOT(0x268), mem_00AAED38));
+        USL(0x34) = UV(ext_006B9DA0(SLOT(0x398), static_cast<int32_t>(p12)));
+        p12 = UV(ext_006B9D80(SLOT(0x430), mem_00AAED30));
+        eax = UV(ext_006B9DA0(SLOT(0x300), static_cast<int32_t>(*reinterpret_cast<uint32_t*>(PV(selfv + 0xd0)))));
+        eax = UV(ext_006B9F80(SLOT(0x4c8), PV(eax), PV(p12)));
+        eax = UV(ext_006B9F80(SLOT(0x34c), PV(eax), PV(USL(0x34))));
+        eax = UV(ext_006B9F80(SLOT(0x164), PV(eax), PV(edi)));
+        eax = UV(ext_006B9F80(SLOT(0x1fc), PV(eax), PV(esi)));
+        ext_006B9E60(SLOT(0x1b0), PV(eax));
+        ext_006B9D70(SLOT(0x1fc));
+        ext_006B9D70(SLOT(0x164));
+        ext_006B9D70(SLOT(0x34c));
+        ext_006B9D70(SLOT(0x4c8));
+        ext_006B9D70(SLOT(0x300));
+        ext_006B9D70(SLOT(0x430));
+        ext_006B9D70(SLOT(0x398));
+        ext_006B9D70(SLOT(0x268));
+        ext_006B9D70(SLOT(0x2b4));
+    } else {
+        // P2 (0x769697..0x769870)
+        esi = UV(ext_006B9DA0(SLOT(0x3e4), static_cast<int32_t>(p20)));
+        edi = UV(ext_006B9D80(SLOT(0x5ac), mem_00AA8CAC));
+        USL(0x1c) = UV(ext_006B9DA0(SLOT(0x5f8), static_cast<int32_t>(ebx)));
+        USL(0x2c) = UV(ext_006B9D80(SLOT(0x560), mem_00AA8CAC));
+        USL(0x34) = UV(ext_006B9DA0(SLOT(0x164), static_cast<int32_t>(p12)));
+        p12 = UV(ext_006B9D80(SLOT(0x1fc), mem_00AAED30));
+        eax = UV(ext_006B9DA0(SLOT(0x34c), static_cast<int32_t>(*reinterpret_cast<uint32_t*>(PV(selfv + 0xd0)))));
+        eax = UV(ext_006B9F80(SLOT(0x4c8), PV(eax), PV(p12)));
+        eax = UV(ext_006B9F80(SLOT(0x300), PV(eax), PV(USL(0x34))));
+        eax = UV(ext_006B9F80(SLOT(0x430), PV(eax), PV(USL(0x2c))));
+        eax = UV(ext_006B9F80(SLOT(0x398), PV(eax), PV(USL(0x1c))));
+        eax = UV(ext_006B9F80(SLOT(0x268), PV(eax), PV(edi)));
+        eax = UV(ext_006B9F80(SLOT(0x2b4), PV(eax), PV(esi)));
+        ext_006B9E60(SLOT(0x1b0), PV(eax));
+        ext_006B9D70(SLOT(0x2b4));
+        ext_006B9D70(SLOT(0x268));
+        ext_006B9D70(SLOT(0x398));
+        ext_006B9D70(SLOT(0x430));
+        ext_006B9D70(SLOT(0x300));
+        ext_006B9D70(SLOT(0x4c8));
+        ext_006B9D70(SLOT(0x34c));
+        ext_006B9D70(SLOT(0x1fc));
+        ext_006B9D70(SLOT(0x164));
+        ext_006B9D70(SLOT(0x560));
+        ext_006B9D70(SLOT(0x5f8));
+        ext_006B9D70(SLOT(0x5ac));
+        ext_006B9D70(SLOT(0x3e4));
+    }
+
+    // --- 0x76987F: short copy of objA into R ------------------------------------
+    if (ext_006B99C0(SLOT(0x1b0)) < 15) {
+        copy_cstr_bytes(R, ext_006E7460(SLOT(0x1b0)));
+        RB(0xf) = 0;
+    }
+
+    // --- 0x7698C1: p8 string length ----------------------------------------------
+    if (std::strlen(CSTR(ext_00702200(PV(p8)))) < 12) {
+        ebx = p8;
+        copy_cstr_bytes(static_cast<unsigned char*>(R) + 0x64, ext_00702200(PV(ebx)));
+        goto L_CCB;
+    }
+
+    // --- 0x76990E: long path ----------------------------------------------------
+    ext_006B9D10(SLOT(0x164));
+    ext_006B9D10(SLOT(0x1fc));
+    edi = p8;
+    {
+        void* name = ext_006FE4B0(SLOT(0x3e4), CSTR(ext_00702200(PV(edi))), 1);
+        ext_006B9E60(SLOT(0x164), name);
+    }
+    ext_006B9D70(SLOT(0x3e4));
+    if (ext_006B99C0(SLOT(0x164)) > 12) {
+        // 0x76998D
+        esi = UV(ext_006B9D80(SLOT(0xe4), mem_00AAED1C));
+        edi = UV(ext_006B9D80(SLOT(0x514), CSTR(ext_00702200(PV(edi)))));
+        USL(0x14) = UV(ext_006B9D80(SLOT(0x47c), mem_00AAED14));
+        USL(0x34) = UV(ext_006B9D80(SLOT(0x644), CSTR(R)));
+        USL(0x2c) = UV(ext_006B9D80(SLOT(0x690), mem_00AAED04));
+        USL(0x1c) = UV(ext_006B9DA0(SLOT(0x34c), static_cast<int32_t>(ebx)));
+        p12 = UV(ext_006B9D80(SLOT(0x4c8), mem_00AAECD0));
+        eax = UV(ext_006B9D80(SLOT(0x300), mem_00AAECB8));
+        eax = UV(ext_006B9F80(SLOT(0x430), PV(eax), SLOT(0x164)));
+        eax = UV(ext_006B9F80(SLOT(0x398), PV(eax), PV(p12)));
+        eax = UV(ext_006B9F80(SLOT(0x268), PV(eax), PV(USL(0x1c))));
+        eax = UV(ext_006B9F80(SLOT(0x2b4), PV(eax), PV(USL(0x2c))));
+        eax = UV(ext_006B9F80(SLOT(0x560), PV(eax), PV(USL(0x34))));
+        eax = UV(ext_006B9F80(SLOT(0x5f8), PV(eax), PV(USL(0x14))));
+        eax = UV(ext_006B9F80(SLOT(0x5ac), PV(eax), PV(edi)));
+        eax = UV(ext_006B9F80(SLOT(0x3e4), PV(eax), PV(esi)));
+        ext_006B9E60(SLOT(0x1fc), PV(eax));
+        ext_006B9D70(SLOT(0x3e4));
+        ext_006B9D70(SLOT(0x5ac));
+        ext_006B9D70(SLOT(0x5f8));
+        ext_006B9D70(SLOT(0x560));
+        ext_006B9D70(SLOT(0x2b4));
+        ext_006B9D70(SLOT(0x268));
+        ext_006B9D70(SLOT(0x398));
+        ext_006B9D70(SLOT(0x430));
+        ext_006B9D70(SLOT(0x300));
+        ext_006B9D70(SLOT(0x4c8));
+        ext_006B9D70(SLOT(0x34c));
+        ext_006B9D70(SLOT(0x690));
+        ext_006B9D70(SLOT(0x644));
+        ext_006B9D70(SLOT(0x47c));
+        ext_006B9D70(SLOT(0x514));
+        ext_006B9D70(SLOT(0xe4));
+        ext_006BA220(PV(selfv + 0x60), CSTR(ext_006E7460(SLOT(0x1fc))));
+        // 0x769C21..0x769C64: concat(te4 <- t514, t47c), then cond-copy into t164
+        esi = UV(ext_006B9DA0(SLOT(0x47c), static_cast<int32_t>(ebx)));
+        eax = UV(ext_006B9D80(SLOT(0x514), mem_00AAED38));
+        eax = UV(ext_006B9F80(SLOT(0xe4), PV(eax), PV(esi)));
+        ext_006B9E60(SLOT(0x164), PV(eax));
+        ext_006B9D70(SLOT(0xe4));
+        ext_006B9D70(SLOT(0x514));
+        ext_006B9D70(SLOT(0x47c));
+    }
+
+    // --- 0x769C73 / 0x769977: copy t164 data into R+0x64 -------------------------
+    {
+        void* d = ext_006E7460(SLOT(0x164));
+        copy_cstr_bytes(static_cast<unsigned char*>(R) + 0x64, d);
+    }
+    RB(0x70) = 0;
+    ext_006B9D70(SLOT(0x1fc));
+    ext_006B9D70(SLOT(0x164));
+    ebx = p8;
+
+L_CCB:
+    ebx = p8;
+    RU(0x74) = 0x3f800000u;             // 1.0f
+    {
+        const double d = ext_00702D60(PV(ebx));
+        if (d == 0.0) {
+            // zero branch (0x769CEF..0x769D6B)
+            const double a = ext_00702BE0(PV(ebx));
+            DSL(0x28) = a;
+            const double b = ext_00702E60(PV(ebx));
+            DSL(0x28) = -(DSL(0x28) / b);
+            const double c = ext_00702E60(PV(ebx));
+            RF(0x94) = static_cast<float>(DSL(0x28) - (1.0 - 1.0 / c) * mem_00993828);
+            const double d2 = ext_00702C60(PV(ebx));
+            DSL(0x28) = d2;
+            const double d3 = ext_00702EE0(PV(ebx));
+            DSL(0x28) = -(DSL(0x28) / d3);
+            const double d4 = ext_00702EE0(PV(ebx));
+            RF(0x98) = static_cast<float>(-(DSL(0x28) - (1.0 - 1.0 / d4) * mem_00993828));
+        } else {
+            // R1 (0x769D70..0x76A052)
+            const RotOut t = rot_block(false);
+            RF(0x94) = static_cast<float>(t.o0);
+            RF(0x98) = static_cast<float>(t.o1);
+            RF(0x9c) = static_cast<float>(t.od);
+            ext_006D80A0();
+            ext_006D80A0();
+            ext_006D80A0();
+        }
+    }
+
+    // --- 0x76A057: join ----------------------------------------------------------
+    RF(0x8c) = static_cast<float>(ext_00702E60(PV(ebx)));
+    RF(0x90) = static_cast<float>(ext_00702EE0(PV(ebx)));
+    RU(0x78) = (ext_00702780(PV(ebx)) != 0) ? 2u : 1u;
+    ebx = p16;
+    if (ebx == 0) {
+        goto L88D;
+    }
+
+    // --- 0x76A0A3: p16 string length -------------------------------------------
+    {
+        void* dd = ext_00702200(PV(ebx));
+        edi = UV(dd);
+        if (std::strlen(CSTR(dd)) < 12) {
+            copy_cstr_bytes(static_cast<unsigned char*>(R) + 0x16c, ext_00702200(PV(ebx)));
+            goto L4A0;
+        }
+    }
+    // 0x76A0EF (len >= 12)
+    ext_006B9D10(SLOT(0x164));
+    ext_006B9D10(SLOT(0x1fc));
+    {
+        void* name = ext_006FE4B0(SLOT(0xe4), CSTR(ext_00702200(PV(ebx))), 1);
+        ext_006B9E60(SLOT(0x164), name);
+    }
+    ext_006B9D70(SLOT(0xe4));
+    if (ext_006B99C0(SLOT(0x164)) <= 12) {
+        goto L445;
+    }
+    // 0x76A159 (size > 12)
+    esi = UV(ext_006B9D80(SLOT(0x34c), mem_00AAED1C));
+    edi = UV(ext_006B9D80(SLOT(0x4c8), CSTR(ext_00702200(PV(ebx)))));
+    USL(0x1c) = UV(ext_006B9D80(SLOT(0x300), mem_00AAED14));
+    USL(0x14) = UV(ext_006B9D80(SLOT(0x430), CSTR(R)));
+    p16 = UV(ext_006B9D80(SLOT(0x398), mem_00AAED04));
+    p8 = UV(ext_006B9DA0(SLOT(0x268), static_cast<int32_t>(p20)));
+    p12 = UV(ext_006B9D80(SLOT(0x2b4), mem_00AAECD0));
+    eax = UV(ext_006B9D80(SLOT(0x560), mem_00AAECB8));
+    eax = UV(ext_006B9F80(SLOT(0x5f8), PV(eax), SLOT(0x164)));
+    eax = UV(ext_006B9F80(SLOT(0x5ac), PV(eax), PV(p12)));
+    eax = UV(ext_006B9F80(SLOT(0x3e4), PV(eax), PV(p8)));
+    eax = UV(ext_006B9F80(SLOT(0x690), PV(eax), PV(p16)));
+    eax = UV(ext_006B9F80(SLOT(0x644), PV(eax), PV(USL(0x14))));
+    eax = UV(ext_006B9F80(SLOT(0x47c), PV(eax), PV(USL(0x1c))));
+    eax = UV(ext_006B9F80(SLOT(0x514), PV(eax), PV(edi)));
+    eax = UV(ext_006B9F80(SLOT(0xe4), PV(eax), PV(esi)));
+    ext_006B9E60(SLOT(0x1fc), PV(eax));
+    ext_006B9D70(SLOT(0xe4));
+    ext_006B9D70(SLOT(0x514));
+    ext_006B9D70(SLOT(0x47c));
+    ext_006B9D70(SLOT(0x644));
+    ext_006B9D70(SLOT(0x690));
+    ext_006B9D70(SLOT(0x3e4));
+    ext_006B9D70(SLOT(0x5ac));
+    ext_006B9D70(SLOT(0x5f8));
+    ext_006B9D70(SLOT(0x560));
+    ext_006B9D70(SLOT(0x2b4));
+    ext_006B9D70(SLOT(0x268));
+    ext_006B9D70(SLOT(0x398));
+    ext_006B9D70(SLOT(0x430));
+    ext_006B9D70(SLOT(0x300));
+    ext_006B9D70(SLOT(0x4c8));
+    ext_006B9D70(SLOT(0x34c));
+    ext_006BA220(PV(selfv + 0x60), CSTR(ext_006E7460(SLOT(0x1fc))));
+    esi = UV(ext_006B9DA0(SLOT(0x47c), static_cast<int32_t>(p20)));
+    eax = UV(ext_006B9D80(SLOT(0x514), mem_00AAED38));
+    eax = UV(ext_006B9F80(SLOT(0xe4), PV(eax), PV(esi)));
+    ext_006B9E60(SLOT(0x164), PV(eax));
+    ext_006B9D70(SLOT(0xe4));
+    ext_006B9D70(SLOT(0x514));
+    ext_006B9D70(SLOT(0x47c));
+
+L445:
+    {
+        void* d = ext_006E7460(SLOT(0x164));
+        copy_cstr_bytes(static_cast<unsigned char*>(R) + 0x16c, d);
+    }
+    RB(0x178) = 0;
+    ext_006B9D70(SLOT(0x1fc));
+    ext_006B9D70(SLOT(0x164));
+
+L4A0:
+    RF(0x17c) = ext_00702B40(PV(ebx));
+    if (ext_007027C0(PV(ebx)) == 1) {
+        RF(0x17c) = static_cast<float>(RF(0x17c) * mem_00993828);
+    }
+    {
+        const double d = ext_00702D60(PV(ebx));
+        if (d == 0.0) {
+            // 0x76A4E3 zero sub-branch
+            const double a = ext_00702BE0(PV(ebx));
+            DSL(0x40) = a;
+            const double b = ext_00702E60(PV(ebx));
+            DSL(0x40) = DSL(0x40) / b;
+            const double c = ext_00702E60(PV(ebx));
+            RF(0x19c) = static_cast<float>(DSL(0x40) - (1.0 - 1.0 / c) * mem_00993828);
+            const double d1 = ext_00702C60(PV(ebx));
+            DSL(0x40) = d1;
+            const double d2 = ext_00702EE0(PV(ebx));
+            DSL(0x40) = DSL(0x40) / d2;
+            const double d3 = ext_00702EE0(PV(ebx));
+            RF(0x1a0) = static_cast<float>(-(DSL(0x40) - (1.0 - 1.0 / d3) * mem_00993828));
+        } else {
+            // 0x76A562 nonzero: rotation block with the L562 association
+            const RotOut t = rot_block(true);
+            RF(0x19c) = static_cast<float>(t.o0);
+            RF(0x1a0) = static_cast<float>(t.o1);
+            RF(0x1a4) = static_cast<float>(t.od);
+            ext_006D80A0();
+            ext_006D80A0();
+            ext_006D80A0();
+        }
+    }
+
+    // --- 0x76A846 --------------------------------------------------------------
+    RF(0x194) = static_cast<float>(ext_00702E60(PV(ebx)));
+    RF(0x198) = static_cast<float>(ext_00702EE0(PV(ebx)));
+    RU(0x180) = (ext_00702780(PV(ebx)) != 0) ? 2u : 1u;
+
+L88D:
+    ext_006B9D70(SLOT(0x1b0));
+    return R;
+}
+} // namespace lift_00769190
