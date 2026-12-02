@@ -7860,3 +7860,144 @@ void __fastcall sub_00796780(void* self) {
     }
 }
 } // namespace lift_00796780
+
+// [0x0079C9C0] sub_0079C9C0 (856 bytes)
+namespace lift_0079C9C0 {
+// @name Unknown::fieldWriteProperty_0079C9C0
+// @class Unknown
+// @summary Serializes a property's value to the writer subobject at this+0x04 by dispatching on its 1-based property type (17-entry jump table), formatting an error message for unsupported types, and finalizing the writer.
+// @field Unknown +0x04 uint8_t field_0x04
+
+extern bool ext_00711D20(void* self, DWORD mask);
+extern uint8_t ext_00711A50(void* self);
+extern uint32_t ext_00712000(void* self);
+extern void ext_007275F0(void* self, uint32_t key);
+extern uint32_t ext_00711DB0(void* self);
+extern void ext_00727C80(void* self, int32_t val);
+extern void ext_00727FE0(void* self, double val);
+extern void ext_007281B0(void* self, int64_t val);
+extern void* ext_00711500(void* self, void* out);
+extern void* ext_006B9D20(void* self, void* obj);
+extern void ext_0072FD70(void* self);
+extern void ext_006B9D70(void* self);
+extern void ext_007283B0(void* self);
+
+extern uintptr_t mem_00925218;
+extern const char mem_00AAFE78[];
+
+namespace {
+
+using FnI32 = int32_t (*)(void*);
+using FnDbl = double (*)(void*);
+using FnGetBuf = void (*)(void*, void*, uint32_t, uint32_t, uint32_t);
+using SprintfFn = int (*)(char*, const char*, ...);
+
+template <typename Fn>
+inline Fn vfn(void* obj, ptrdiff_t off) {
+    void* vtbl = lift_field<void*>(obj, 0);
+    return reinterpret_cast<Fn>(lift_field<void*>(vtbl, off));
+}
+
+} // namespace
+
+bool fn_0079C9C0(void* self, void* prop) {
+    bool result = false;
+
+    if (ext_00711D20(prop, 0x10)) {
+        return false;
+    }
+    if (ext_00711A50(prop) != 0) {
+        return false;
+    }
+
+    void* writer = static_cast<uint8_t*>(self) + 0x04;
+    uint32_t name = ext_00712000(prop);
+    ext_007275F0(writer, name);
+
+    uint32_t propType = ext_00711DB0(prop);
+    switch (propType) {
+        case 1:
+        case 2:
+        case 6: {
+            int32_t val = vfn<FnI32>(prop, 0x74)(prop);
+            ext_00727C80(writer, val);
+            result = true;
+            break;
+        }
+        case 4: {
+            double val = vfn<FnDbl>(prop, 0x7C)(prop);
+            ext_00727FE0(writer, val);
+            result = true;
+            break;
+        }
+        case 7: {
+            int64_t val = 0;
+            vfn<FnGetBuf>(prop, 0x88)(prop, &val, 0, 0, 0);
+            ext_007281B0(writer, val);
+            result = true;
+            break;
+        }
+        case 8: {
+            alignas(8) uint8_t formatted[0x4C];
+            alignas(8) uint8_t copy[0x4C];
+            ext_00711500(prop, formatted);
+            ext_006B9D20(copy, formatted);
+            ext_0072FD70(writer);
+            ext_006B9D70(formatted);
+            result = true;
+            break;
+        }
+        case 9:
+        case 17: {
+            result = true;
+            break;
+        }
+        case 12: {
+            double vec[4] = {0.0, 0.0, 0.0, 1.0};
+            vfn<FnGetBuf>(prop, 0x88)(prop, vec, 0, 0, 0);
+            for (int i = 0; i < 4; ++i) {
+                ext_00727FE0(writer, vec[i]);
+            }
+            result = true;
+            break;
+        }
+        case 13: {
+            double vec[4] = {0.0, 0.0, 0.0, 1.0};
+            vfn<FnGetBuf>(prop, 0x88)(prop, vec, 0, 0, 0);
+            for (int i = 0; i < 3; ++i) {
+                ext_00727FE0(writer, vec[i]);
+            }
+            result = true;
+            break;
+        }
+        case 14: {
+            double vec[4] = {0.0, 0.0, 0.0, 0.0};
+            vfn<FnGetBuf>(prop, 0x88)(prop, vec, 0, 0, 0);
+            for (int i = 0; i < 3; ++i) {
+                ext_00727FE0(writer, vec[i]);
+            }
+            result = true;
+            break;
+        }
+        case 15: {
+            double vec[4] = {0.0, 0.0, 0.0, 0.0};
+            vfn<FnGetBuf>(prop, 0x88)(prop, vec, 0, 0, 0);
+            for (int i = 0; i < 4; ++i) {
+                ext_00727FE0(writer, vec[i]);
+            }
+            result = true;
+            break;
+        }
+        default: {
+            uint32_t typeCode = ext_00711DB0(prop);
+            uint32_t propName = ext_00712000(prop);
+            char msg[128];
+            reinterpret_cast<SprintfFn>(mem_00925218)(msg, mem_00AAFE78, propName, typeCode);
+            break;
+        }
+    }
+
+    ext_007283B0(writer);
+    return result;
+}
+} // namespace lift_0079C9C0
