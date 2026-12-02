@@ -4828,3 +4828,120 @@ extern uint8_t __fastcall fn_0073A080(void* self, int edx_unused, void* arg)
     return 1;
 }
 } // namespace lift_0073A080
+
+// [0x00737120]
+namespace lift_00737120 {
+// @name Unknown::loadFromConfig_00737120
+// @class Unknown
+// @summary Loads a vector/channel configuration block from the +0xAC subobject into a temporary object initialized from arg0->field_0x4C8.
+// @field Unknown +0xAC void* field_0xAC
+
+
+struct Vec32 {
+    uint32_t w[8];
+};
+
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern bool __thiscall ext_00726860(void* self);
+extern void* __thiscall ext_0079DD30(void* self, uint32_t value);
+extern void __thiscall ext_006D2370(void* self);
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern void __thiscall ext_0079DD50(void* self, uint32_t mode, uint8_t value);
+extern void __thiscall ext_0079DE00(void* self, int which, uint8_t value);
+extern double __thiscall ext_00726C20(void* self, uint32_t key, double dflt);
+extern double* __thiscall ext_006D23F0(void* self, uint32_t index);
+extern void* __thiscall ext_006D2390(void* dst, void* src);
+extern void __thiscall ext_0079DF00(void* self, uint32_t mode, Vec32 v);
+extern void __thiscall ext_0079E0B0(void* self, uint32_t mode, Vec32 v);
+extern void __thiscall ext_0079E260(void* self, uint32_t mode, Vec32 v);
+extern void __thiscall ext_0079E410(void* self, uint32_t flag);
+extern void __thiscall ext_00732CB0(void* self, uint32_t arg1);
+extern void __thiscall ext_0079E4B0(void* self, Vec32 v);
+extern void __thiscall ext_0079E5B0(void* self, double value);
+extern void __thiscall ext_007268D0(void* self);
+extern void __thiscall ext_006D80A0(void* self);
+extern void __thiscall ext_00726840(void* self);
+
+static void readVec3(void* sub, void* vec, uint32_t k0, uint32_t k1, uint32_t k2, double dflt) {
+    *ext_006D23F0(vec, 0) = ext_00726C20(sub, k0, dflt);
+    *ext_006D23F0(vec, 1) = ext_00726C20(sub, k1, dflt);
+    *ext_006D23F0(vec, 2) = ext_00726C20(sub, k2, dflt);
+}
+
+bool __thiscall fn_00737120(void* self, void* arg0) {
+    uint8_t* sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+    if (!ext_00726770(sub, 0x00AADAB0u)) {
+        return true;
+    }
+    if (!ext_00726860(sub)) {
+        ext_00726840(sub);
+        return true;
+    }
+
+    uint8_t obj1[16];
+    ext_0079DD30(obj1, lift_field<uint32_t>(arg0, 0x4C8));
+
+    uint8_t vec[32];
+    ext_006D2370(vec);
+
+    ext_0079DD50(obj1, 0, ext_00726B40(sub, 0x00AADAA8u, 1) != 0 ? 1 : 0);
+    ext_0079DD50(obj1, 1, ext_00726B40(sub, 0x00AADAA0u, 1) != 0 ? 1 : 0);
+    ext_0079DD50(obj1, 2, ext_00726B40(sub, 0x00AADA98u, 1) != 0 ? 1 : 0);
+
+    ext_0079DE00(obj1, 0, ext_00726B40(sub, 0x00AADA90u, 0) != 0 ? 1 : 0);
+    ext_0079DE00(obj1, 1, ext_00726B40(sub, 0x00AADA88u, 0) != 0 ? 1 : 0);
+    ext_0079DE00(obj1, 2, ext_00726B40(sub, 0x00AADA80u, 0) != 0 ? 1 : 0);
+
+    Vec32 tmp;
+
+    readVec3(sub, vec, 0x00AADA74u, 0x00AADA68u, 0x00AADA5Cu, 0.0);
+    ext_006D2390(&tmp, vec);
+    ext_0079DF00(obj1, 0, tmp);
+
+    readVec3(sub, vec, 0x00AADA50u, 0x00AADA44u, 0x00AADA38u, 0.0);
+    ext_006D2390(&tmp, vec);
+    ext_0079DF00(obj1, 1, tmp);
+
+    readVec3(sub, vec, 0x00AADA2Cu, 0x00AADA20u, 0x00AADA14u, 1.0);
+    ext_006D2390(&tmp, vec);
+    ext_0079DF00(obj1, 2, tmp);
+
+    readVec3(sub, vec, 0x00AADA0Cu, 0x00AADA04u, 0x00AAD9FCu, 0.0);
+    ext_006D2390(&tmp, vec);
+    ext_0079E0B0(obj1, 0, tmp);
+
+    readVec3(sub, vec, 0x00AAD9F4u, 0x00AAD9ECu, 0x00AAD9E4u, 0.0);
+    ext_006D2390(&tmp, vec);
+    ext_0079E0B0(obj1, 1, tmp);
+
+    readVec3(sub, vec, 0x00AAD9DCu, 0x00AAD9D4u, 0x00AAD9CCu, 1.0);
+    ext_006D2390(&tmp, vec);
+    ext_0079E0B0(obj1, 2, tmp);
+
+    readVec3(sub, vec, 0x00AAD9C4u, 0x00AAD9BCu, 0x00AAD9B4u, 0.0);
+    ext_006D2390(&tmp, vec);
+    ext_0079E260(obj1, 0, tmp);
+
+    readVec3(sub, vec, 0x00AAD9ACu, 0x00AAD9A4u, 0x00AAD99Cu, 0.0);
+    ext_006D2390(&tmp, vec);
+    ext_0079E260(obj1, 1, tmp);
+
+    readVec3(sub, vec, 0x00AAD994u, 0x00AAD98Cu, 0x00AAD984u, 1.0);
+    ext_006D2390(&tmp, vec);
+    ext_0079E260(obj1, 2, tmp);
+
+    ext_0079E410(obj1, ext_00726B40(sub, 0x00AAD97Cu, 1));
+    ext_00732CB0(obj1, ext_00726B40(sub, 0x00AAD970u, 0));
+
+    readVec3(sub, vec, 0x00AAD968u, 0x00AAD960u, 0x00AAD958u, 0.0);
+    ext_006D2390(&tmp, vec);
+    ext_0079E4B0(obj1, tmp);
+
+    ext_0079E5B0(obj1, ext_00726C20(sub, 0x00AA8AA4u, 1.0));
+
+    ext_007268D0(sub);
+    ext_006D80A0(vec);
+    ext_00726840(sub);
+    return true;
+}
+} // namespace lift_00737120
