@@ -8480,3 +8480,264 @@ L426F2D:
     return false;
 }
 } // namespace lift_00426A00
+
+// [0x00426130]
+namespace lift_00426130 {
+// @name exportAviDialog
+// @summary Shows a file-save dialog for AVI export, validates the extension, configures an AviRecorder via a settings dialog, and records the AVI with a progress dialog.
+
+extern uint32_t mem_009242F0;
+extern uint32_t mem_009242F4;
+extern uint32_t mem_00924300;
+extern uint32_t mem_009244D4;
+extern uint32_t mem_00924FC8;
+extern uint32_t mem_00924FD8;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_009255E0;
+extern uint32_t mem_009255E4;
+extern uint32_t mem_0092568C;
+extern uint32_t mem_00925690;
+extern uint32_t mem_0093A09C;
+extern uint32_t mem_00ACDB40;
+extern uint8_t mem_00ACD714[];
+
+void __cdecl ext_00426020(void* vec, uint32_t mode);
+void __thiscall ext_006A5F68(void* self, int bOpenFileDialog, const char* lpszDefExt, const char* lpszFileName, uint32_t dwFlags, const char* lpszFilter, void* pParentWnd, uint32_t dwSize);
+void* __thiscall ext_00402800(void* self, void* src);
+int __cdecl ext_00425EE0(void* a0, void* first, void* last, void* a3, const void* key);
+void* __stdcall ext_00430FC0(void* out_str, void* in_cstr);
+int __thiscall ext_006A5F62(void* self);
+void* __cdecl ext_006A5EDE(void);
+void __thiscall ext_006A60D6(void* self);
+void* __thiscall ext_006A5F5C(void* self, void* out_cstr);
+void __stdcall ext_00467670(void* keyCStr, const void* pathStdStr);
+void* __thiscall ext_006A6232(void* self, void* out_cstr);
+void* __cdecl ext_00664ED0(void* self);
+int32_t __cdecl ext_00594000(void);
+void __thiscall ext_0040BF20(void* self);
+void __thiscall ext_006A5F56(void* self);
+void __thiscall ext_004026E0(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_004032D0(void* self, uint32_t arg);
+void* __thiscall ext_00417990(void* self, void* recorder, void* title, uint32_t arg);
+void* __cdecl ext_00465B40(void);
+void* __cdecl ext_00465B30(void);
+void* __thiscall ext_00468A00(void* self, void* out_ptr);
+int __cdecl ext_006629B0(void* self);
+int __thiscall ext_006A5FA4(void* self);
+void __thiscall ext_0044B7C0(void* self);
+void* __thiscall ext_004481F0(void* self, uint32_t parent);
+void __thiscall ext_006A5F92(void* self, uint32_t id, void* parent);
+void __thiscall ext_006A5F50(void* self, const char* text);
+void __thiscall ext_006A6454(void* self, void* pAlternateOwner);
+void __thiscall ext_006A5E72(void* self, int nCmdShow);
+void __thiscall ext_00403340(void* self, void* hwnd);
+void __thiscall ext_006A5E4E(void* self, void* pWndInsertAfter, int x, int y, int cx, int cy, uint32_t nFlags);
+void* __cdecl ext_004658C0(void);
+void __thiscall ext_00462EC0(void* self, void* arg);
+int32_t __thiscall ext_00403F30(void* self, void* pathStr, int width, int height);
+void __thiscall ext_00462F00(void* self, void* arg);
+void __thiscall ext_00447F20(void* self);
+void __thiscall ext_00417CD0(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+void __cdecl ext_006A5E60(const char* text, uint32_t type, uint32_t help);
+
+struct StringVec {
+    uint32_t allocator;
+    std::string* begin;
+    std::string* end;
+    std::string* cap;
+};
+
+void __cdecl fn_00426130(void) {
+    (void)mem_009242F0;
+    (void)mem_009242F4;
+    (void)mem_00924300;
+    (void)mem_009244D4;
+    (void)mem_00924FC8;
+    (void)mem_00924FD8;
+    (void)mem_00924FDC;
+    (void)mem_00924FE0;
+    (void)mem_00924FE4;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+    (void)mem_009255E0;
+    (void)mem_009255E4;
+    (void)mem_0092568C;
+    (void)mem_00925690;
+
+    std::string filterStr("");
+    std::string defExt((const char*)0x92ee38);
+    StringVec extList{};
+    ext_00426020(&extList, 0);
+
+    defExt = *reinterpret_cast<const std::string*>(0xad7954);
+    for (std::string* it = extList.begin; it != extList.end; ++it) {
+        filterStr += *it;
+    }
+
+    uint8_t fileDlg[0x310]{};
+    void* mainWnd = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00ACDB40));
+    ext_006A5F68(fileDlg, 0, defExt.c_str(), "", 0x8006, filterStr.c_str(), mainWnd, 0);
+
+    uint8_t* ofn = *reinterpret_cast<uint8_t**>(fileDlg + 0x74);
+    *reinterpret_cast<uint32_t*>(ofn + 0x30) = 0x92ee2c;
+
+    StringVec tempVec{};
+    ext_00402800(&tempVec, &extList);
+    int filterIdx = ext_00425EE0(nullptr, tempVec.begin, tempVec.end, tempVec.cap, mem_00ACD714);
+    *reinterpret_cast<int*>(ofn + 0x18) = filterIdx;
+
+    uint32_t initDirCStr = mem_0093A09C;
+    std::string initDirStr;
+    ext_00430FC0(&initDirStr, &initDirCStr);
+    *reinterpret_cast<const char**>(ofn + 0x2c) = initDirStr.c_str();
+    *reinterpret_cast<uint32_t*>(ofn + 0x3c) = 0x92ee28;
+
+    if (ext_006A5F62(fileDlg) == 1) {
+        void* app = ext_006A5EDE();
+        ext_006A60D6(*reinterpret_cast<void**>(static_cast<uint8_t*>(app) + 4));
+
+        uint32_t pathCStr = 0;
+        ext_006A5F5C(fileDlg, &pathCStr);
+        std::string pathStr(reinterpret_cast<const char*>(static_cast<uintptr_t>(pathCStr)));
+
+        uint32_t keyCStr = mem_0093A09C;
+        ext_00467670(&keyCStr, &pathStr);
+
+        uint32_t extCStr = 0;
+        ext_006A6232(fileDlg, &extCStr);
+        std::string extStr(reinterpret_cast<const char*>(static_cast<uintptr_t>(extCStr)));
+        extStr = *static_cast<std::string*>(ext_00664ED0(&extStr));
+
+        ext_00594000();
+
+        if (extStr != reinterpret_cast<const char*>(0x92ee24)) {
+            using MsgBoxFn = int(__stdcall*)(void*, const char*, const char*, uint32_t);
+            reinterpret_cast<MsgBoxFn>(static_cast<uintptr_t>(mem_009255E0))(
+                nullptr, reinterpret_cast<const char*>(0x92edf8), reinterpret_cast<const char*>(0x92ee14), 0);
+            uint8_t dummy = 0;
+            ext_0040BF20(&dummy);
+            ext_006A5F56(fileDlg);
+            ext_004026E0(&extList);
+            return;
+        }
+
+        void* recorder = ext_006A5C62(0x510);
+        if (recorder) {
+            recorder = ext_004032D0(recorder, 0);
+        }
+
+        int32_t idx = *reinterpret_cast<int32_t*>(ofn + 0x18) - 1;
+        *reinterpret_cast<std::string*>(mem_00ACD714) = extList.begin[idx];
+
+        uint8_t settingsDlg[0xbf0]{};
+        const char* titlePtr = pathStr.c_str();
+        ext_00417990(settingsDlg, recorder, &titlePtr, 0);
+
+        void* obj1 = ext_00465B40();
+        using GetStrFn = std::string*(__thiscall*)(void*, std::string*);
+        std::string s1;
+        (*reinterpret_cast<GetStrFn**>(obj1))[0x22c / 4](obj1, &s1);
+        *reinterpret_cast<const char**>(settingsDlg + 0x84) = s1.c_str();
+
+        void* obj2 = ext_00465B40();
+        std::string s2;
+        (*reinterpret_cast<GetStrFn**>(obj2))[0x230 / 4](obj2, &s2);
+        *reinterpret_cast<const char**>(settingsDlg + 0x88) = s2.c_str();
+
+        uint8_t pairBuf[8]{};
+        void* g58 = ext_00465B30();
+        uint32_t* pair = static_cast<uint32_t*>(ext_00468A00(g58, pairBuf));
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(recorder) + 0x16c) = pair[0];
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(recorder) + 0x170) = pair[1];
+
+        int32_t g594 = ext_00594000();
+        float fps = *reinterpret_cast<float*>(static_cast<uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(g594))) + 0x234);
+        *reinterpret_cast<float*>(static_cast<uint8_t*>(recorder) + 0x174) = fps;
+
+        int exists = ext_006629B0(&pathStr);
+        *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(recorder) + 0x1f4) = static_cast<uint8_t>(exists);
+
+        if (ext_006A5FA4(settingsDlg) == 1) {
+            void* subObj = *reinterpret_cast<void**>(static_cast<uint8_t*>(mainWnd) + 0x100);
+            if (subObj) {
+                ext_0044B7C0(subObj);
+            }
+
+            uint8_t progDlg[0x120]{};
+            ext_004481F0(progDlg, 0);
+            ext_006A5F92(progDlg, 0x16a, mainWnd);
+            ext_006A5F50(progDlg, reinterpret_cast<const char*>(0x92ede8));
+
+            void* progHwnd = *reinterpret_cast<void**>(progDlg + 0x20);
+            using HwndFn = void(__stdcall*)(void*);
+            reinterpret_cast<HwndFn>(static_cast<uintptr_t>(mem_009255E4))(progHwnd);
+            ext_006A6454(progDlg, nullptr);
+            ext_006A5E72(progDlg, 5);
+            reinterpret_cast<HwndFn>(static_cast<uintptr_t>(mem_0092568C))(progHwnd);
+
+            *reinterpret_cast<void**>(static_cast<uint8_t*>(recorder) + 0x424) = progDlg + 0x74;
+            if (subObj) {
+                ext_0044B7C0(subObj);
+            }
+
+            ext_006A5EDE();
+            ext_00403340(recorder, progHwnd);
+            ext_006A5E72(progDlg, 0);
+
+            int32_t rect[4]{};
+            using GetRectFn = int(__stdcall*)(void*, int32_t*);
+            reinterpret_cast<GetRectFn>(static_cast<uintptr_t>(mem_00925690))(progHwnd, rect);
+            int cx = rect[2] - rect[0];
+            int cy = rect[3] - rect[1];
+            ext_006A5E4E(progDlg, nullptr, 0, 0, cx, cy, 0);
+
+            if (subObj) {
+                void* subHwnd = *reinterpret_cast<void**>(static_cast<uint8_t*>(subObj) + 0x20);
+                reinterpret_cast<GetRectFn>(static_cast<uintptr_t>(mem_00925690))(subHwnd, rect);
+            }
+
+            std::string arg1(pathStr.c_str());
+            void* g58c = ext_004658C0();
+            ext_00462EC0(*reinterpret_cast<void**>(static_cast<uint8_t*>(g58c) + 0x5c), &arg1);
+
+            std::string arg2(pathStr.c_str());
+            ext_00403F30(recorder, &arg2, rect[2] - rect[0], rect[3] - rect[1]);
+
+            std::string arg3(pathStr.c_str());
+            void* g58c2 = ext_004658C0();
+            ext_00462F00(*reinterpret_cast<void**>(static_cast<uint8_t*>(g58c2) + 0x5c), &arg3);
+
+            ext_00447F20(progDlg);
+        }
+
+        ext_00417CD0(settingsDlg);
+        if (recorder) {
+            using DtorFn = void(__thiscall*)(void*, int);
+            (*reinterpret_cast<DtorFn**>(recorder))[0](recorder, 1);
+        }
+
+        uint8_t dummy = 0;
+        ext_0040BF20(&dummy);
+    }
+
+    ext_006A5F56(fileDlg);
+    if (extList.begin) {
+        for (std::string* it = extList.begin; it != extList.end; ++it) {
+            it->~basic_string();
+        }
+        ext_006A5C5C(extList.begin);
+        extList.begin = nullptr;
+        extList.end = nullptr;
+        extList.cap = nullptr;
+    }
+    (void)ext_006A5E60;
+}
+} // namespace lift_00426130
