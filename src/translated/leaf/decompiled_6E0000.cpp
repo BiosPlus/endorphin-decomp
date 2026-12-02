@@ -7714,3 +7714,71 @@ void fn_006E40C0(void* self, int32_t arg1, int32_t arg2) {
     ext_006E40F0(self, arg1, arg2);
 }
 } // namespace lift_006E40C0
+
+// [0x006E40F0]
+namespace lift_006E40F0 {
+// @name Unknown::syncChainAndCopy_006E40F0
+// @class Unknown
+// @summary Synchronizes the +0x40 linked chain depth/level (+0x58) with another object's +0x40 chain and copies via ext_006E40C0.
+// @field Unknown +0x40 void* field_0x40
+// @field Unknown +0x58 int32_t field_0x58
+
+
+extern void* __thiscall ext_006DED80(void* self, uint32_t a0, uint32_t a1);
+extern int32_t __fastcall ext_006DECD0(void* self);
+extern void __thiscall ext_006E5750(void* self, uint32_t flags);
+extern void __thiscall ext_006DEC60(void* self, uint32_t value, uint8_t release_old);
+extern int32_t __fastcall ext_006CD320(void* self);
+extern void __thiscall ext_006E40C0(void* self, int32_t arg1, int32_t arg2);
+
+extern void __thiscall fn_006E40F0(void* self, void* src, int32_t arg1) {
+    void* ebx = lift_field<void*>(src, 0x40);
+    void* edi = lift_field<void*>(self, 0x40);
+
+    if (ebx == nullptr) {
+        if (edi != nullptr) {
+            ext_006DEC60(self, 0, 1);
+        }
+        return;
+    }
+
+    while (true) {
+        if (edi == nullptr) {
+            uint32_t level = lift_field<uint32_t>(ebx, 0x58);
+            ext_006DED80(self, level, 1);
+            edi = lift_field<void*>(self, 0x40);
+            void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006DECD0(self))));
+            ext_006E5750(obj, 0x10);
+        } else {
+            int32_t src_level = lift_field<int32_t>(ebx, 0x58);
+            int32_t dst_level = lift_field<int32_t>(edi, 0x58);
+            if (src_level < dst_level) {
+                edi = lift_field<void*>(self, 0x40);
+                ext_006DED80(self, static_cast<uint32_t>(src_level), 0);
+                void* child = lift_field<void*>(self, 0x40);
+                ext_006DEC60(child, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi)), 0);
+                edi = lift_field<void*>(self, 0x40);
+                void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006DECD0(self))));
+                ext_006E5750(obj, 0x10);
+            } else if (src_level > dst_level) {
+                void* p1 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006CD320(self))));
+                edi = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006CD320(p1))));
+                void* p2 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006CD320(self))));
+                lift_field<uint32_t>(p2, 0x40) = 0;
+                ext_006DEC60(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi)), 1);
+            }
+        }
+
+        if (edi == nullptr) {
+            return;
+        }
+        if (lift_field<int32_t>(ebx, 0x58) == lift_field<int32_t>(edi, 0x58)) {
+            break;
+        }
+    }
+
+    if (edi != nullptr) {
+        ext_006E40C0(edi, static_cast<int32_t>(reinterpret_cast<uintptr_t>(ebx)), arg1);
+    }
+}
+} // namespace lift_006E40F0
