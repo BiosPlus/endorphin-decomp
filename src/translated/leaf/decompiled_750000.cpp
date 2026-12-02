@@ -5900,3 +5900,273 @@ uint8_t __thiscall fn_0075D520(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_0075D520
+
+// [0x0075B4B0] sub_0075B4B0 (4160 bytes)
+namespace lift_0075B4B0 {
+// Known callee 0x007275F0: Unknown::serializeStringRecord_007275F0 (thiscall, one string argument: emits a labelled string record.)
+extern void ext_007275F0(void* self, const char* label);
+// Known callee 0x00728410: Unknown::advanceFieldEntry (advances entry counters and writes separators on the stream.)
+extern void ext_00728410(void* self);
+// Known callee 0x0079DD30: InitValueWithUnitDouble (stores a DWORD at +0 and double 1.0 at +8; returns this.)
+extern void* ext_0079DD30(void* self, uint32_t value);
+extern void ext_006D2370(void* self);
+// Known callee 0x0079DDC0: Unknown::QueryInnerFlagByMode (mode 0/1/2 -> logical NOT of inner getter at +0xDC/+0xDD/+0xDE; other modes return 1.)
+extern uint8_t ext_0079DDC0(void* self, uint32_t mode);
+// Known callee 0x00727C80: Unknown::writeInt32_00727C80 (writes a 32-bit integer to the stream.)
+extern void ext_00727C80(void* self, int32_t val);
+// Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0
+extern void ext_007283B0(void* self);
+// Known callee 0x0079DEC0: Unknown::CheckSelectedSubobjectNonZero (selector 0/1/2 checks *self, *self+0x48, *self+0x90; else 0.)
+extern uint8_t ext_0079DEC0(void* self, uint32_t selector);
+// Known callee 0x0079DFC0: Unknown::ForwardLocalByModeAlt (builds a local from *this per mode, forwards arg1 via 0x006D2390, returns arg1.)
+extern void* ext_0079DFC0(void* self, void* arg1, uint32_t mode);
+// Callee 0x007873F0: sub_007873F0 (64B; one stack argument.)
+extern void ext_007873F0(void* self, void* arg);
+// Known callee 0x006D80A0: sub_006D80A0 (empty function.)
+extern void ext_006D80A0(void* self);
+// Known callee 0x006D23F0: Unknown::GetAddressAt8 (returns this + 8 * index.)
+extern double* ext_006D23F0(void* self, uint32_t index);
+// Known callee 0x00727FE0: Unknown::writeDouble_00727FE0 (writes a 64-bit double to the stream.)
+extern void ext_00727FE0(void* self, double val);
+// Known callee 0x0079E130: Unknown::ForwardLocalByMode (mode 0/1/2 selects one of three sub-objects; returns arg1.)
+extern void* ext_0079E130(void* self, void* arg1, uint32_t mode);
+// Known callee 0x0079E2E0: sub_0079E2E0 (identical-shape clone of 0x0079E130.)
+extern void* ext_0079E2E0(void* self, void* arg1, uint32_t mode);
+// Known callee 0x0079E450: IsFirstRecordNotType6 (returns 0 if record 0 tag == 6, else 1.)
+extern uint32_t ext_0079E450(void* self);
+// Known callee 0x0079E480: Unknown::isFirstRecordTagSix (returns whether record 0 tag == 6.)
+extern int32_t ext_0079E480(void* self);
+// Known callee 0x0079E520: getFirstEntryCopy (copies entry 0 into out; returns out.)
+extern void* ext_0079E520(void* self, void* out);
+// Callee 0x0079E5D0: sub_0079E5D0 (4B; returns a double in st0.)
+extern double ext_0079E5D0(void* self);
+// Known callee 0x007284D0: Unknown::conditionalAdvance_007284D0
+extern void ext_007284D0(void* self);
+
+// Data references (label strings and rdata constants).
+extern const char mem_00AADAB0[];
+extern const char mem_00AADAA8[];
+extern const char mem_00AADAA0[];
+extern const char mem_00AADA98[];
+extern const char mem_00AADA90[];
+extern const char mem_00AADA88[];
+extern const char mem_00AADA80[];
+extern const char mem_00AADA74[];
+extern const char mem_00AADA68[];
+extern const char mem_00AADA5C[];
+extern const char mem_00AADA50[];
+extern const char mem_00AADA44[];
+extern const char mem_00AADA38[];
+extern const char mem_00AADA2C[];
+extern const char mem_00AADA20[];
+extern const char mem_00AADA14[];
+extern const char mem_00AADA0C[];
+extern const char mem_00AADA04[];
+extern const char mem_00AAD9FC[];
+extern const char mem_00AAD9F4[];
+extern const char mem_00AAD9EC[];
+extern const char mem_00AAD9E4[];
+extern const char mem_00AAD9DC[];
+extern const char mem_00AAD9D4[];
+extern const char mem_00AAD9CC[];
+extern const char mem_00AAD9C4[];
+extern const char mem_00AAD9BC[];
+extern const char mem_00AAD9B4[];
+extern const char mem_00AAD9AC[];
+extern const char mem_00AAD9A4[];
+extern const char mem_00AAD99C[];
+extern const char mem_00AAD994[];
+extern const char mem_00AAD98C[];
+extern const char mem_00AAD984[];
+extern const char mem_00AAD97C[];
+extern const char mem_00AAD970[];
+extern const char mem_00AAD968[];
+extern const char mem_00AAD960[];
+extern const char mem_00AAD958[];
+extern const char mem_00AA8AA4[];
+extern const double mem_0092A278;  // 0.0
+extern const double mem_0092A270;  // 1.0
+
+// Address of the sub-object stream: *(self+0xAC) + 4.
+static inline void* stream_of(void* self) {
+    return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+}
+
+// Writes label, then int32 value, then flushes (7275F0 / 727C80 / 7283B0).
+static inline void emit_int(void* self, const char* label, int32_t v) {
+    void* s = stream_of(self);
+    ext_007275F0(s, label);
+    ext_00727C80(s, v);
+    ext_007283B0(s);
+}
+
+// Writes label, then double value, then flushes (7275F0 / 727FE0 / 7283B0).
+static inline void emit_double(void* self, const char* label, double v) {
+    void* s = stream_of(self);
+    ext_007275F0(s, label);
+    ext_00727FE0(s, v);
+    ext_007283B0(s);
+}
+
+// Element `index` of the double vector: emitted only when it differs from `ref` (fcomp; equal or unordered skips).
+static inline void emit_slot_if_differs(void* self, void* vec, uint32_t index, const char* label, double ref) {
+    const double v = *ext_006D23F0(vec, index);
+    if (v < ref || v > ref) {
+        emit_double(self, label, *ext_006D23F0(vec, index));
+    }
+}
+
+// @name Unknown::serializeValueState_0075B4B0
+// @class Unknown
+// @summary Serializes a Value (mode flags, per-mode double vector, selector and record tags) to the stream at self+0xAC+4; one stack argument.
+// @field Unknown +0xAC void* field_0xAC
+uint8_t fn_0075B4B0(void* self, void* arg) {
+    alignas(8) uint8_t value[16];  // DWORD at +0, double at +8
+    alignas(8) uint8_t vec[32];    // double vector, 8-byte stride
+    alignas(8) uint8_t tmp[40];    // forwarding temp
+
+    // arg: object whose dword at +0x4C8 seeds the value (class not recovered).
+    ext_007275F0(stream_of(self), mem_00AADAB0);
+    ext_00728410(stream_of(self));
+
+    ext_0079DD30(value, lift_field<uint32_t>(arg, 0x4C8));
+    ext_006D2370(vec);
+
+    const uint8_t f0 = ext_0079DDC0(value, 0);
+    const uint8_t f1 = ext_0079DDC0(value, 1);
+    const uint8_t f2 = ext_0079DDC0(value, 2);
+    emit_int(self, mem_00AADAA8, f0);
+    emit_int(self, mem_00AADAA0, f1);
+    emit_int(self, mem_00AADA98, f2);
+    if (!f0) emit_int(self, mem_00AADA90, ext_0079DEC0(value, 0));
+    if (!f1) emit_int(self, mem_00AADA88, ext_0079DEC0(value, 1));
+    if (!f2) emit_int(self, mem_00AADA80, ext_0079DEC0(value, 2));
+
+    {
+        void* a = ext_0079DFC0(value, tmp, 0);
+        ext_007873F0(vec, a);
+        ext_006D80A0(tmp);
+    }
+    if (!f0) {
+        emit_slot_if_differs(self, vec, 0, mem_00AADA74, mem_0092A278);
+        emit_slot_if_differs(self, vec, 1, mem_00AADA68, mem_0092A278);
+        emit_slot_if_differs(self, vec, 2, mem_00AADA5C, mem_0092A278);
+    }
+
+    {
+        void* a = ext_0079DFC0(value, tmp, 1);
+        ext_007873F0(vec, a);
+        ext_006D80A0(tmp);
+    }
+    if (!f1) {
+        emit_slot_if_differs(self, vec, 0, mem_00AADA50, mem_0092A278);
+        emit_slot_if_differs(self, vec, 1, mem_00AADA44, mem_0092A278);
+        emit_slot_if_differs(self, vec, 2, mem_00AADA38, mem_0092A278);
+    }
+
+    {
+        void* a = ext_0079DFC0(value, tmp, 2);
+        ext_007873F0(vec, a);
+        ext_006D80A0(tmp);
+    }
+    if (!f2) {
+        emit_slot_if_differs(self, vec, 0, mem_00AADA2C, mem_0092A270);
+        emit_slot_if_differs(self, vec, 1, mem_00AADA20, mem_0092A270);
+        emit_slot_if_differs(self, vec, 2, mem_00AADA14, mem_0092A270);
+    }
+
+    {
+        void* a = ext_0079E130(value, tmp, 0);
+        ext_007873F0(vec, a);
+        ext_006D80A0(tmp);
+    }
+    if (!f0) {
+        emit_slot_if_differs(self, vec, 0, mem_00AADA0C, mem_0092A278);
+        emit_slot_if_differs(self, vec, 1, mem_00AADA04, mem_0092A278);
+        emit_slot_if_differs(self, vec, 2, mem_00AAD9FC, mem_0092A278);
+    }
+
+    {
+        void* a = ext_0079E130(value, tmp, 1);
+        ext_007873F0(vec, a);
+        ext_006D80A0(tmp);
+    }
+    if (!f1) {
+        emit_slot_if_differs(self, vec, 0, mem_00AAD9F4, mem_0092A278);
+        emit_slot_if_differs(self, vec, 1, mem_00AAD9EC, mem_0092A278);
+        emit_slot_if_differs(self, vec, 2, mem_00AAD9E4, mem_0092A278);
+    }
+
+    {
+        void* a = ext_0079E130(value, tmp, 2);
+        ext_007873F0(vec, a);
+        ext_006D80A0(tmp);
+    }
+    if (!f2) {
+        emit_slot_if_differs(self, vec, 0, mem_00AAD9DC, mem_0092A270);
+        emit_slot_if_differs(self, vec, 1, mem_00AAD9D4, mem_0092A270);
+        emit_slot_if_differs(self, vec, 2, mem_00AAD9CC, mem_0092A270);
+    }
+
+    {
+        void* a = ext_0079E2E0(value, tmp, 0);
+        ext_007873F0(vec, a);
+        ext_006D80A0(tmp);
+    }
+    if (!f0) {
+        emit_slot_if_differs(self, vec, 0, mem_00AAD9C4, mem_0092A278);
+        emit_slot_if_differs(self, vec, 1, mem_00AAD9BC, mem_0092A278);
+        emit_slot_if_differs(self, vec, 2, mem_00AAD9B4, mem_0092A278);
+    }
+
+    {
+        void* a = ext_0079E2E0(value, tmp, 1);
+        ext_007873F0(vec, a);
+        ext_006D80A0(tmp);
+    }
+    if (!f1) {
+        emit_slot_if_differs(self, vec, 0, mem_00AAD9AC, mem_0092A278);
+        emit_slot_if_differs(self, vec, 1, mem_00AAD9A4, mem_0092A278);
+        emit_slot_if_differs(self, vec, 2, mem_00AAD99C, mem_0092A278);
+    }
+
+    {
+        void* a = ext_0079E2E0(value, tmp, 2);
+        ext_007873F0(vec, a);
+        ext_006D80A0(tmp);
+    }
+    if (!f2) {
+        emit_slot_if_differs(self, vec, 0, mem_00AAD994, mem_0092A270);
+        emit_slot_if_differs(self, vec, 1, mem_00AAD98C, mem_0092A270);
+        emit_slot_if_differs(self, vec, 2, mem_00AAD984, mem_0092A270);
+    }
+
+    if (!f1) {
+        if (ext_0079E450(value) != 1) {
+            emit_int(self, mem_00AAD97C, static_cast<int32_t>(ext_0079E450(value)));
+        }
+        if (ext_0079E480(value) != 0) {
+            emit_int(self, mem_00AAD970, ext_0079E480(value));
+        }
+    }
+
+    ext_007873F0(vec, ext_0079E520(value, tmp));
+    ext_006D80A0(tmp);
+
+    if (!f1) {
+        emit_slot_if_differs(self, vec, 0, mem_00AAD968, mem_0092A278);
+        emit_slot_if_differs(self, vec, 1, mem_00AAD960, mem_0092A278);
+        emit_slot_if_differs(self, vec, 2, mem_00AAD958, mem_0092A278);
+
+        const double d = ext_0079E5D0(value);
+        if (d < mem_0092A270 || d > mem_0092A270) {
+            emit_double(self, mem_00AA8AA4, ext_0079E5D0(value));
+        }
+    }
+
+    ext_007284D0(stream_of(self));
+    ext_007283B0(stream_of(self));
+    ext_006D80A0(vec);
+    return 1;
+}
+} // namespace lift_0075B4B0
