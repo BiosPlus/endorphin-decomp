@@ -6321,3 +6321,44 @@ uint8_t fn_0051E000(void* self) {
     return result;
 }
 } // namespace lift_0051E000
+
+// [0x0051E440]
+namespace lift_0051E440 {
+// Known callee 0x00680800: ExprParser::initStaticRegistries_00680800
+extern void ext_00680800(void* self);
+// Known callee: _invalid_parameter_noinfo (function pointer slot at 0x00925134)
+extern void (*mem_00925134)();
+
+// @name Unknown::flushChildRange_0051E440
+// @class Unknown
+// @summary Recursively processes a 0x168-byte element array at [+0x144, +0x148), clears the flag at +0x09, and tail-calls the static-registry initializer on +0xC4 when the saved flag was set.
+// @field Unknown +0x09 uint8_t field_0x09
+// @field Unknown +0x144 uint8_t* elemBegin
+// @field Unknown +0x148 uint8_t* elemEnd
+// @field Unknown +0xC4 uint8_t field_0xC4
+void fn_0051E440(void* self) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+
+    uint8_t flag = lift_field<uint8_t>(esi, 0x09);
+    lift_field<uint8_t>(esi, 0x09) = 0;
+
+    uint8_t* end = lift_field<uint8_t*>(esi, 0x148);
+    if (lift_field<uint8_t*>(esi, 0x144) > end) {
+        mem_00925134();
+    }
+
+    uint8_t* cur = lift_field<uint8_t*>(esi, 0x144);
+    if (cur > lift_field<uint8_t*>(esi, 0x148)) {
+        mem_00925134();
+    }
+
+    while (cur != end) {
+        fn_0051E440(cur);
+        cur += 0x168;
+    }
+
+    if (flag != 0) {
+        ext_00680800(esi + 0xC4);
+    }
+}
+} // namespace lift_0051E440
