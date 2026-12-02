@@ -8609,3 +8609,168 @@ extern void* __thiscall fn_004E6BF0(void* self, void* src) {
     return esi;
 }
 } // namespace lift_004E6BF0
+
+// [0x004E6940]
+namespace lift_004E6940 {
+extern void* __thiscall ext_004C30D0(void* self, const void* str_arg);
+extern void __thiscall ext_004C4C40(void* self);
+extern void* __thiscall ext_005A9110(void* self);
+extern void* __thiscall ext_0065F100(void* self);
+extern void* __thiscall ext_005B5810(void* self, uint32_t selector, const float* vec);
+extern void __thiscall ext_006720C0(void* self, uint32_t arg);
+extern void* __thiscall ext_005ABD70(void* self);
+extern DWORD* __cdecl ext_004E13C0(DWORD* dst, DWORD value);
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+extern void __thiscall ext_004C4650(uint8_t* self, uint32_t val);
+extern void __thiscall ext_005B18E0(void* self, const std::string* src);
+extern int32_t __cdecl ext_00594000();
+extern void __thiscall ext_00662420(void* self, DWORD arg);
+
+extern int mem_009499C8;
+extern int mem_0093F8EC;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name Unknown::ctor_004E6940
+// @class Unknown
+// @summary Constructs an AnimationEventData-based object: installs vtables, builds the AnimatableTransform/RootRelationship sub-objects and nested containers, stores a std::string and flags, registers the owner in a singleton, and sets +0xB70 to the self+0x188 slot. Returns self.
+// @field Unknown +0x00 uint32_t vptr_0x00
+// @field Unknown +0x04 uint32_t vptr_0x04
+// @field Unknown +0x08 uint32_t vptr_0x08
+// @field Unknown +0x0C uint32_t vptr_0x0C
+// @field Unknown +0x150 uint32_t vptr_0x150
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x158 uint32_t field_0x158
+// @field Unknown +0x180 uint32_t field_0x180
+// @field Unknown +0x184 uint32_t field_0x184
+// @field Unknown +0x188 uint32_t field_0x188
+// @field Unknown +0x940 void* field_0x940
+// @field Unknown +0x984 uint32_t field_0x984
+// @field Unknown +0x988 uint32_t field_0x988
+// @field Unknown +0x98C uint32_t field_0x98C
+// @field Unknown +0x990 uint8_t field_0x990
+// @field Unknown +0x994 float field_0x994
+// @field Unknown +0x998 float field_0x998
+// @field Unknown +0x99C uint8_t field_0x99C
+// @field Unknown +0x9A0 uint32_t field_0x9A0
+// @field Unknown +0x9A4 uint32_t field_0x9A4
+// @field Unknown +0x9B4 uint32_t field_0x9B4
+// @field Unknown +0x9B8 uint32_t field_0x9B8
+// @field Unknown +0x9BC uint32_t field_0x9BC
+// @field Unknown +0x9C0 uint32_t field_0x9C0
+// @field Unknown +0x9C4 uint32_t field_0x9C4
+// @field Unknown +0x9D0 uint32_t field_0x9D0
+// @field Unknown +0x9D4 uint8_t field_0x9D4
+// @field Unknown +0x9D5 uint8_t field_0x9D5
+// @field Unknown +0x9D6 uint8_t field_0x9D6
+// @field Unknown +0x9D8 float field_0x9D8
+// @field Unknown +0x9DC float field_0x9DC
+// @field Unknown +0xB70 void* field_0xB70
+// @field Unknown +0xB74 uint32_t field_0xB74
+// @field Unknown +0xB78 uint32_t field_0xB78
+void* __thiscall fn_004E6940(void* self, uint32_t arg) {
+    // Base ctor (AnimationEventData), then sub-object vtables at +0x180/+0x184/+0x188.
+    ext_004C30D0(self, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg)));
+    lift_field<uint32_t>(self, 0x180) = 0x00949D5Cu;
+    lift_field<uint32_t>(self, 0x184) = 0x00949D64u;
+    lift_field<uint32_t>(self, 0x188) = 0x00947AFCu;
+
+    lift_field<uint32_t>(self, 0x00) = 0x0094AF44u;
+    lift_field<uint32_t>(self, 0x04) = 0x0094AEFCu;
+    lift_field<uint32_t>(self, 0x08) = 0x0094AEBCu;
+    lift_field<uint32_t>(self, 0x0C) = 0x0094AE6Cu;
+    lift_field<uint32_t>(self, 0x150) = 0x0094AE58u;
+    lift_field<uint32_t>(self, 0x154) = 0x0094AE48u;
+    lift_field<uint32_t>(self, 0x158) = 0x0094AE1Cu;
+    lift_field<uint32_t>(self, 0x180) = 0x0094AE14u;
+    lift_field<uint32_t>(self, 0x184) = 0x0094AE0Cu;
+    lift_field<uint32_t>(self, 0x188) = 0x0094AE00u;
+
+    ext_004C4C40(static_cast<uint8_t*>(self) + 0x18C);
+
+    ext_005A9110(static_cast<uint8_t*>(self) + 0x19C);
+    ext_0065F100(static_cast<uint8_t*>(self) + 0x7F8);
+
+    // Local float triple {0.05f, 0.05f, 0.05f} used as vector argument (frame at esp+0x14).
+    const float k005 = *reinterpret_cast<const float*>(&mem_009499C8);
+    uint32_t frame[3] = {};
+    frame[0] = std::bit_cast<uint32_t>(k005);
+    frame[1] = std::bit_cast<uint32_t>(k005);
+    frame[2] = std::bit_cast<uint32_t>(k005);
+    const float* vec = reinterpret_cast<const float*>(&frame[0]);
+    ext_005B5810(static_cast<uint8_t*>(self) + 0x934, 0x17u, vec);
+
+    lift_field<uint32_t>(self, 0x984) = 0;
+    lift_field<uint32_t>(self, 0x988) = 0;
+    lift_field<uint32_t>(self, 0x98C) = 0;
+    lift_field<float>(self, 0x994) = 0.0f;
+
+    uint8_t* edi_a8 = static_cast<uint8_t*>(self) + 0x9A8;
+    const float k01 = *reinterpret_cast<const float*>(&mem_0093F8EC);
+    lift_field<float>(self, 0x998) = k01;
+    lift_field<uint8_t>(self, 0x990) = 1;
+    lift_field<uint8_t>(self, 0x99C) = 0;
+    lift_field<uint32_t>(self, 0x9A0) = 0;
+    lift_field<uint32_t>(self, 0x9A4) = 0;
+    ext_006720C0(edi_a8, 0);
+
+    lift_field<uint32_t>(self, 0x9B4) = 0;
+    lift_field<uint32_t>(self, 0x9B8) = 0;
+    lift_field<uint32_t>(self, 0x9BC) = 0;
+    lift_field<uint32_t>(self, 0x9C0) = 0;
+    lift_field<uint32_t>(self, 0x9C4) = 0;
+    lift_field<float>(self, 0x9D8) = 0.0f;
+    lift_field<float>(self, 0x9DC) = 0.0f;
+    lift_field<uint32_t>(self, 0x9D0) = 0;
+    lift_field<uint8_t>(self, 0x9D4) = 0;
+    lift_field<uint8_t>(self, 0x9D5) = 0;
+    lift_field<uint8_t>(self, 0x9D6) = 1;
+
+    uint8_t* edi = static_cast<uint8_t*>(self) + 0x9E0;
+    ext_005ABD70(edi);
+    lift_field<uint32_t>(edi, 0x00) = 0x0093EE24u;
+    lift_field<uint32_t>(edi, 0x04) = 0x0093EDDCu;
+    lift_field<uint32_t>(edi, 0x08) = 0x0093ED9Cu;
+    lift_field<uint32_t>(edi, 0x0C) = 0x0093ED4Cu;
+    lift_field<uint32_t>(edi, 0x150) = 0x0093ED38u;
+
+    lift_field<uint32_t>(self, 0xB74) = 0;
+    lift_field<uint32_t>(self, 0xB78) = 0;
+
+    // Virtual call (vtable slot 0x28) on the object at +0x940.
+    void* obj = lift_field<void*>(self, 0x940);
+    void** vt = *static_cast<void***>(obj);
+    auto vf = reinterpret_cast<void (__thiscall*)(void*, void*, void*)>(vt[0x28 / sizeof(void*)]);
+    vf(obj, static_cast<uint8_t*>(self) + 0x19C, static_cast<uint8_t*>(self) + 0x8C4);
+
+    DWORD* dst = ext_004E13C0(&frame[0], static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+    ext_0041CF50(edi_a8, dst);
+
+    void* cur = reinterpret_cast<void*>(static_cast<uintptr_t>(frame[1]));
+    if (cur != nullptr) {
+        void** cvt = *static_cast<void***>(cur);
+        auto rel = reinterpret_cast<void (__thiscall*)(void*, void*)>(cvt[0x78 / sizeof(void*)]);
+        rel(cur, &frame[0]);
+    }
+
+    ext_004C4650(static_cast<uint8_t*>(self) + 0x18C,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi_a8)));
+
+    // Temporary std::string constructed from a .rdata literal, via the MSVCP IAT slots.
+    uint8_t str_tmp[0x1C] = {};
+    auto str_ctor = *reinterpret_cast<void (__thiscall**)(void*, const char*)>(&mem_00924FE4);
+    auto str_dtor = *reinterpret_cast<void (__thiscall**)(void*)>(&mem_00924FF4);
+    const char* lit = reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00934860u));
+    str_ctor(str_tmp, lit);
+    ext_005B18E0(static_cast<uint8_t*>(self) + 0x934, reinterpret_cast<const std::string*>(str_tmp));
+    str_dtor(str_tmp);
+
+    // Singleton lookup and registration.
+    auto* base = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    ext_00662420(base + 0x1C8,
+                 static_cast<DWORD>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x184)));
+
+    lift_field<void*>(self, 0xB70) = static_cast<uint8_t*>(self) + 0x188;
+    return self;
+}
+} // namespace lift_004E6940
