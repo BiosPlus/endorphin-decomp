@@ -8954,3 +8954,58 @@ uint8_t __thiscall fn_006F75B0(void* self, int32_t idx, const void* src, uint8_t
     return 1;
 }
 } // namespace lift_006F75B0
+
+// [0x006F7280]
+namespace lift_006F7280 {
+extern void ext_006F7470(void* self);
+extern void ext_006F8C90(void* self);
+extern void ext_006A5C5C(void* p);
+extern void ext_0077FE20(void* self);
+extern void ext_006A6D5C(void* ptr, uint32_t size, uint32_t count, void* dtor);
+extern void ext_006B9D70(void* self);
+extern void ext_007641C0(void* self);
+extern void ext_006DC2C0(void* self);
+
+// @name Unknown::destroy_006F7280
+// @class Unknown
+// @summary Destroys owned sub-objects, frees heap members at +0x8AE8 and +0x8AEC, runs vector destruction on +0x1A0, destroys members at +0x14C and +0xF4, and calls base destructor.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0xF0 void* field_0xF0
+// @field Unknown +0xF4 void* field_0xF4
+// @field Unknown +0x14C void* field_0x14C
+// @field Unknown +0x1A0 void* field_0x1A0
+// @field Unknown +0x8AE8 void* field_0x8AE8
+// @field Unknown +0x8AEC void* field_0x8AEC
+void fn_006F7280(void* self)
+{
+    char* base = static_cast<char*>(self);
+    lift_field<uint32_t>(base, 0x00) = 0x00994E28u;
+
+    void* obj_f0 = lift_field<void*>(base, 0xF0);
+    void** vtable_f0 = *reinterpret_cast<void***>(obj_f0);
+    using vfn_t = void(__thiscall*)(void*, int);
+    reinterpret_cast<vfn_t>(vtable_f0[1])(obj_f0, 0);
+
+    lift_field<void*>(base, 0xF0) = nullptr;
+    ext_006F7470(self);
+
+    void* obj_8ae8 = lift_field<void*>(base, 0x8AE8);
+    if (obj_8ae8 != nullptr) {
+        ext_006F8C90(obj_8ae8);
+        ext_006A5C5C(obj_8ae8);
+    }
+    lift_field<void*>(base, 0x8AE8) = nullptr;
+
+    void* obj_8aec = lift_field<void*>(base, 0x8AEC);
+    if (obj_8aec != nullptr) {
+        ext_0077FE20(obj_8aec);
+        ext_006A5C5C(obj_8aec);
+    }
+    lift_field<void*>(base, 0x8AEC) = nullptr;
+
+    ext_006A6D5C(base + 0x1A0, 0xB8u, 0xBFu, reinterpret_cast<void*>(0x006F7080u));
+    ext_006B9D70(base + 0x14C);
+    ext_007641C0(base + 0xF4);
+    ext_006DC2C0(self);
+}
+} // namespace lift_006F7280
