@@ -8,7 +8,7 @@
 // Recovered field layout for BoxClipper:
 namespace lifted_layout {
 struct BoxClipper_Fields {
-    // +0x0   const float*             axis0  (evidence: 0x007E6B80)
+    // +0x0   const float*             axis0  (evidence: 0x007E6B80, 0x007E7000)
     // +0x4   const float*             axis1  (evidence: 0x007E6B80)
     // +0x8   const float*             axis2  (evidence: 0x007E6B80)
     // +0xC   const float*             extents  (evidence: 0x007E6B80)

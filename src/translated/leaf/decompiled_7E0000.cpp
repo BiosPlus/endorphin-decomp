@@ -4146,3 +4146,905 @@ uint32_t __cdecl fn_007E1D70(uint32_t* pair, void* buffer) {
     return *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(buffer) + 0x1c);
 }
 } // namespace lift_007E1D70
+
+// [0x007E7000] sub_007E7000 (2586 bytes)
+namespace lift_007E7000 {
+// Known callee 0x007E6300: sub_007E6300 (Compute min/max bounds across 3 axis pairs using bitmask and quadratic threshold checks)
+extern void ext_007E6300(void* arg0, float* arg1, float* arg2, int32_t arg3, float* arg4, float* arg5);
+// Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
+// The original calls the CRT sqrt on the x87 stack top; this lift uses std::sqrt on the emulated stack.
+extern void ext_006A7250(void);
+// Known callee 0x007E6B80: clipBoxAgainstBox (Clips a box's edges and faces against another box's extents and half-spaces.)
+extern void ext_007E6B80(const void* arg0, float** out_pts, float unused_arg2, const float* arg3, float eps);
+extern int mem_0093F7B8;
+extern int mem_0099ECB0;
+extern int mem_009453D8;
+extern int mem_00993828;
+extern int mem_0099EC8C;
+extern int mem_0099ECA8;
+extern int mem_009802F0;
+extern int mem_0099D158;
+
+namespace {
+
+// x87 register stack emulation: st[0] is ST(0). Values are held as double (PC=53-bit).
+struct X87 {
+    double st[8] = {};
+    void push(double v) {
+        for (int i = 7; i > 0; --i) st[i] = st[i - 1];
+        st[0] = v;
+    }
+    double pop() {
+        double v = st[0];
+        for (int i = 0; i < 7; ++i) st[i] = st[i + 1];
+        return v;
+    }
+};
+
+// fcom/fcomp status word bits (C3=0x40, C0=0x01) as produced by fnstsw ah.
+inline uint8_t fcmp(double a, double b) {
+    if (std::isnan(a) || std::isnan(b)) return 0x45;
+    if (a < b) return 0x01;
+    if (a == b) return 0x40;
+    return 0x00;
+}
+
+// PF after `test ah, imm`: set when the low byte of (ah & imm) has even parity.
+inline bool pf_even(unsigned v) { return (std::popcount(v & 0xffu) & 1u) == 0; }
+
+} // namespace
+
+// @name clipBoxEdgesAgainstBox
+// @summary Clips a box's edges and faces against another box's extents and half-spaces; returns non-zero when the clipper's axis0 pointer changes.
+// @field Box +0x00 const float* axis0
+// @field Box +0x04 const float* axis1
+// @field Box +0x08 const float* axis2
+// @field Box +0x0C const float* extents
+// @field Box +0x18 uint32_t mask
+// @field BoxClipper +0x00 const float* axis0
+//
+// Stack args: p0 float* outT, p1 float* outPt[3], p2 float* outS, p3 clipper, p4 uint16_t* outFlags,
+// p5 float tIn, p6 float* v[3], p7 box*, eps float. Register input: edi = const float M[9] (row-major).
+// Returns non-zero when clipper->axis0 changed during the clip.
+int fn_007E7000(float* p0, float* p1, float* p2, void* p3, uint16_t* p4, float p5,
+                float* p6, void* p7, float eps, const float* edi_in) {
+    // Byte frame mirroring the asm [esp+X] area. Address of [esp+X] is b + sp + X.
+    alignas(8) unsigned char fr[0x200] = {};
+    unsigned char* const b = fr + 0x80;
+    int sp = -8; // after push ebx / push esi
+
+#define FF(o) (*reinterpret_cast<float*>(b + sp + (o)))
+#define FD(o) (*reinterpret_cast<double*>(b + sp + (o)))
+#define FU(o) (*reinterpret_cast<uint32_t*>(b + sp + (o)))
+#define FP(o) (*reinterpret_cast<uintptr_t*>(b + sp + (o)))
+#define FB(o) (*reinterpret_cast<uint8_t*>(b + sp + (o)))
+#define FA(o) (reinterpret_cast<uintptr_t>(b + sp + (o)))
+#define MF(a, o) (*reinterpret_cast<float*>((a) + (o)))
+#define MP(a, o) (*reinterpret_cast<uintptr_t*>((a) + (o)))
+#define CF(sym) (*reinterpret_cast<const float*>(&(sym)))
+#define CD(sym) (*reinterpret_cast<const double*>(&(sym)))
+
+    X87 fp{};
+    uintptr_t eax = 0, ebx = 0, ecx = 0, edx = 0, esi = 0;
+    const uintptr_t edi = reinterpret_cast<uintptr_t>(edi_in);
+    uint8_t ah = 0, al = 0, cl = 0;
+    uint32_t t = 0;
+    uintptr_t arg2 = 0, arg4 = 0, arg5 = 0;
+
+    // ---- 7000..7025 ----
+    fp.push(0.0);
+    fp.push(static_cast<double>(p5));
+    ah = fcmp(fp.st[0], fp.st[1]);
+    if (pf_even(ah & 5)) {
+        fp.st[1] = fp.st[0];
+        fp.pop();
+    } else {
+        fp.pop();
+    }
+    FF(0x30) = static_cast<float>(fp.pop());
+
+    // ---- 7029..70B6: dot products on box vectors ----
+    edx = reinterpret_cast<uintptr_t>(p7);
+    fp.push(FF(0x30));
+    ecx = MP(edx, 0x0c);
+    FD(0x88) = fp.st[0];
+    ebx = reinterpret_cast<uintptr_t>(p6);
+    fp.st[0] = fp.st[0] * fp.st[0];
+    eax = MP(edx, 0);
+    FF(0x80) = static_cast<float>(fp.pop());
+    fp.push(1.0);
+    FF(0x78) = static_cast<float>(fp.st[0]);
+    fp.push(MF(ecx, 0)); fp.st[0] = std::fabs(fp.st[0]); FF(0x14) = static_cast<float>(fp.pop());
+    fp.push(FF(0x14));   FF(0x48) = static_cast<float>(fp.pop());
+    fp.push(MF(ecx, 4)); fp.st[0] = std::fabs(fp.st[0]); FF(0x14) = static_cast<float>(fp.pop());
+    fp.push(FF(0x14));   FF(0x4c) = static_cast<float>(fp.pop());
+    fp.push(MF(ecx, 8)); fp.st[0] = std::fabs(fp.st[0]); FF(0x14) = static_cast<float>(fp.pop());
+    fp.push(FF(0x14));   FF(0x50) = static_cast<float>(fp.pop());
+    fp.push(FF(0x4c));
+    fp.push(FF(0x48));
+    fp.push(FF(0x50));
+    fp.push(MF(ebx, 4)); fp.st[0] *= fp.st[3];
+    fp.push(MF(ebx, 0)); fp.st[0] *= fp.st[3]; fp.st[1] += fp.st[0]; fp.pop();
+    fp.push(MF(ebx, 8)); fp.st[0] *= fp.st[2]; fp.st[1] += fp.st[0]; fp.pop();
+    FF(0x10) = static_cast<float>(fp.pop());
+    fp.push(MF(eax, 4)); fp.st[0] *= MF(ecx, 4);
+    fp.push(MF(ecx, 0)); fp.st[0] *= MF(eax, 0); fp.st[1] += fp.st[0]; fp.pop();
+    fp.push(MF(eax, 8)); fp.st[0] *= MF(ecx, 8); fp.st[1] += fp.st[0]; fp.pop();
+    FF(0x2c) = static_cast<float>(fp.pop());
+
+    // ---- 70BA..70E0 ----
+    fp.push(FF(0x2c));
+    fp.push(fp.st[0]);
+    fp.st[0] = std::fabs(fp.st[0]);
+    FF(0x14) = static_cast<float>(fp.pop());
+    fp.push(FF(0x14));
+    FF(0x14) = static_cast<float>(fp.pop());
+    fp.push(FF(0x10));
+    fp.push(FF(0x14));
+    fp.push(fp.st[0]);
+    fp.st[0] = fp.st[0] - fp.st[2];
+    FF(0x28) = static_cast<float>(fp.pop());
+    fp.st[0] = -fp.st[0];
+    FF(0x30) = static_cast<float>(fp.pop());
+
+    // ---- 70E4..70FB: sign select into f20 ----
+    fp.push(0.0);
+    ah = fcmp(fp.st[0], fp.st[2]);
+    fp.st[2] = fp.st[0];
+    fp.pop();
+    if (pf_even(ah & 5)) {
+        std::swap(fp.st[0], fp.st[5]);
+        FF(0x20) = static_cast<float>(fp.st[0]);
+        std::swap(fp.st[0], fp.st[5]);
+    } else {
+        FF(0x20) = CF(mem_0093F7B8);
+    }
+
+    // ---- 7105..7137 ----
+    fp.push(static_cast<double>(p5));
+    FB(0x0f) = 3;
+    FD(0x90) = fp.st[0];
+    fp.push(FF(0x28));
+    ah = fcmp(fp.st[0], fp.st[1]);
+    fp.pop();
+    if (!(ah & 0x41)) {
+        return 0; // 711F..712F: only pops remain, no stores
+    }
+
+    // L_7137
+    if (*reinterpret_cast<uint8_t*>(edx + 0x18) & 2) goto L_7164;
+
+    std::swap(fp.st[0], fp.st[2]);
+    ah = fcmp(fp.st[0], FF(0x20));
+    fp.pop();
+    if (ah & 0x41) goto L_716A;
+    std::swap(fp.st[0], fp.st[5]);
+    FF(0x20) = static_cast<float>(fp.pop());
+    fp.push(FF(0x28));
+    fp.st[0] = -fp.st[0];
+    std::swap(fp.st[0], fp.st[5]);
+    fp.st[0] = fp.st[0] + fp.st[0];
+    fp.st[5] = fp.st[5] - fp.st[0];
+    fp.pop();
+    std::swap(fp.st[0], fp.st[4]);
+    FF(0x28) = static_cast<float>(fp.pop());
+    goto L_716E;
+
+L_7164:
+    fp.st[1] = fp.st[0]; fp.pop();
+    fp.st[1] = fp.st[0]; fp.pop();
+    goto L_716C;
+
+L_716A:
+    fp.pop();
+
+L_716C:
+    fp.st[4] = fp.st[0];
+    fp.pop();
+
+L_716E:
+    // ---- 716E..71CB ----
+    fp.push(FF(0x28));
+    FU(0x1c) = 1;
+    fp.st[0] *= CD(mem_0099ECB0);
+    FF(0x14) = static_cast<float>(fp.pop());
+    fp.push(FF(0x20));
+    fp.push(MF(ecx, 0));
+    fp.st[0] *= fp.st[1];
+    FF(0x48) = static_cast<float>(fp.pop());
+    fp.push(MF(ecx, 4));
+    fp.st[0] *= fp.st[1];
+    FF(0x4c) = static_cast<float>(fp.pop());
+    fp.st[0] *= MF(ecx, 8);
+    FF(0x50) = static_cast<float>(fp.pop());
+    fp.push(FF(0x48)); MF(esi, 0) = static_cast<float>(fp.st[0]);
+    fp.push(FF(0x4c)); MF(esi, 4) = static_cast<float>(fp.st[0]);
+    fp.push(FF(0x50)); MF(esi, 8) = static_cast<float>(fp.st[0]);
+    eax = MP(edx, 0);
+    fp.push(MF(eax, 4));
+    fp.st[2] *= fp.st[0];
+    fp.pop();
+    fp.push(MF(eax, 0));
+    fp.st[3] *= fp.st[0];
+    fp.pop();
+    std::swap(fp.st[0], fp.st[1]);
+    fp.st[2] += fp.st[0];
+    fp.pop();
+    fp.st[0] *= MF(eax, 8);
+    eax = reinterpret_cast<uintptr_t>(p2);
+    fp.st[1] += fp.st[0];
+    fp.pop();
+    MF(eax, 0) = static_cast<float>(fp.pop());
+
+    // ---- 71CD..71E4 ----
+    fp.push(CD(mem_009453D8));
+    ah = fcmp(fp.st[0], fp.st[2]);
+    fp.st[2] = fp.st[0];
+    fp.pop();
+    if (!(ah & 0x41)) goto L_71E6;
+    FU(0x1c) = 0;
+
+L_71E6:
+    std::swap(fp.st[0], fp.st[2]);
+    ah = fcmp(fp.st[0], fp.st[1]);
+    fp.pop();
+    ecx = pf_even(ah & 5) ? 0 : 1;
+    ah = fcmp(fp.st[0], fp.st[1]);
+    fp.pop();
+    fp.pop();
+    eax = (ah & 0x41) ? 0 : 1;
+    eax = eax + ecx;
+    eax = eax + FU(0x1c);
+    ecx = reinterpret_cast<uintptr_t>(p4);
+    eax = eax | 0x200u;
+    *reinterpret_cast<uint16_t*>(ecx) = static_cast<uint16_t>(eax);
+
+    // ---- 721D..724D: squared row norms of edi (3x3 matrix M, row-major) ----
+    // f48 = (m1^2 + m0^2) + m2^2 ; f4c and f50 analogous on rows 1 and 2.
+    {
+        const double m0 = MF(edi, 0), m1 = MF(edi, 4), m2 = MF(edi, 8);
+        FF(0x48) = static_cast<float>(((m1 * m1) + (m0 * m0)) + (m2 * m2));
+    }
+    eax = MP(edx, 0x0c);
+    FP(0x84) = eax; // slot kept for later pointer use
+    eax = eax - ebx;
+    FU(0x18) = 0;
+    FP(0x34) = eax;
+
+    // ---- 7250..7287: row 1 and row 2 squared norms ----
+    FF(0x4c) = static_cast<float>(((MF(edi, 0x10) * MF(edi, 0x10)) + (MF(edi, 0x0c) * MF(edi, 0x0c))) +
+                                  (MF(edi, 0x14) * MF(edi, 0x14)));
+    FF(0x50) = static_cast<float>(((MF(edi, 0x1c) * MF(edi, 0x1c)) + (MF(edi, 0x18) * MF(edi, 0x18))) +
+                                  (MF(edi, 0x20) * MF(edi, 0x20)));
+
+    // ---- 728B..7298: FF(0x08) = 1 - p5 ; FD(0x68) = (double)FF(0x08) ----
+    fp.push(1.0);
+    fp.st[1] = fp.st[0] - fp.st[1];
+    fp.pop();
+    FF(0x08) = static_cast<float>(fp.pop());
+    fp.push(FF(0x08));
+    FD(0x68) = fp.pop();
+    goto L_72A4;
+
+L_72A0:
+    eax = FP(0x34);
+
+L_72A4:
+    fp.push(MF(eax + ebx, 0));
+    fp.st[0] = std::fabs(fp.st[0]);
+    FF(0x08) = static_cast<float>(fp.pop());
+    fp.push(FF(0x08));
+    ah = fcmp(fp.st[0], FD(0x68));
+    fp.pop();
+    if (!(ah & 0x41)) goto L_73D6;
+
+    // ---- 72C0..72DF: call sub_007E6300 ----
+    arg5 = FA(0x70);
+    eax = arg5;
+    sp -= 4;                       // push eax
+    eax = FU(0x1c);                // mov eax,[esp+0x1c]
+    arg4 = FA(0x58);               // lea ecx,[esp+0x58]
+    sp -= 4;                       // push ecx
+    sp -= 4;                       // push eax
+    arg2 = FA(0x54);               // lea ecx,[esp+0x54]
+    sp -= 12;                      // push ecx; push edi; push edx
+    ext_007E6300(reinterpret_cast<void*>(edx), reinterpret_cast<float*>(edi),
+                 reinterpret_cast<float*>(arg2), static_cast<int32_t>(eax),
+                 reinterpret_cast<float*>(arg4), reinterpret_cast<float*>(arg5));
+    sp += 24;                      // add esp,0x18
+
+    // ---- 72DB..72F0 ----
+    fp.push(MF(ebx, 0));
+    fp.st[0] = -fp.st[0];
+    fp.st[0] = fp.st[0] - FF(0x70);
+    FF(0x08) = static_cast<float>(fp.pop());
+    fp.push(FF(0x54));
+    fp.st[0] = fp.st[0] - MF(ebx, 0);
+    FF(0x1c) = static_cast<float>(fp.pop());
+
+    // ---- 72F4..7320 ----
+    fp.push(FF(0x08));
+    fp.push(fp.st[0]);
+    fp.push(FF(0x1c));
+    fp.push(fp.st[0]);
+    ah = fcmp(fp.st[0], fp.st[2]);
+    if (ah & 0x41) {
+        fp.st[1] = fp.st[0];
+        fp.pop();
+        std::swap(fp.st[0], fp.st[2]);
+    } else {
+        fp.st[3] = fp.st[0];
+        fp.pop();
+    }
+    edx = reinterpret_cast<uintptr_t>(p7);
+    FF(0x1c) = static_cast<float>(fp.pop());
+    fp.push(FF(0x1c));
+    if (*reinterpret_cast<uint8_t*>(edx + 0x18) & 2) goto L_7376;
+
+    // ---- 7322..734F ----
+    eax = FP(0x34);
+    fp.push(MF(eax + ebx, 0));
+    FF(0x08) = static_cast<float>(fp.pop());
+    fp.push(0.0);
+    fp.push(FF(0x08));
+    ah = fcmp(fp.st[0], fp.st[1]);
+    if (!(ah & 0x41)) {
+        std::swap(fp.st[0], fp.st[3]);
+        ah = fcmp(fp.st[0], fp.st[4]);
+        if (!(ah & 0x41)) goto L_736E;
+        std::swap(fp.st[0], fp.st[3]);
+    }
+
+L_7349:
+    ah = fcmp(fp.st[0], fp.st[1]);
+    fp.pop();
+    fp.pop();
+    if (pf_even(ah & 5)) goto L_7376;
+    std::swap(fp.st[0], fp.st[1]);
+    ah = fcmp(fp.st[0], fp.st[2]);
+    if (pf_even(ah & 5)) goto L_7374;
+    std::swap(fp.st[0], fp.st[1]);
+
+L_735F:
+    fp.push(FF(0x14));
+    ah = fcmp(fp.st[0], fp.st[1]);
+    fp.pop();
+    if (!(ah & 0x41)) goto L_73D0;
+    goto L_7376;
+
+L_736E:
+    fp.st[3] = fp.st[0];
+    fp.pop();
+    fp.pop();
+    goto L_735F;
+
+L_7374:
+    std::swap(fp.st[0], fp.st[1]);
+
+L_7376:
+    // ---- 7376..73CC ----
+    fp.push(fp.st[0]);
+    fp.push(FF(0x28));
+    ah = fcmp(fp.st[0], fp.st[1]);
+    fp.pop();
+    if (pf_even(ah & 5)) goto L_73CE;
+    std::swap(fp.st[0], fp.st[1]);
+    FF(0x28) = static_cast<float>(fp.pop());
+    fp.push(MF(ebx, 0));
+    fp.st[0] = -fp.st[0];
+    fp.st[0] = fp.st[0] - fp.st[1];
+    FF(0x30) = static_cast<float>(fp.pop());
+    std::swap(fp.st[0], fp.st[1]);
+    ah = fcmp(fp.st[0], fp.st[2]);
+    fp.pop();
+    fp.st[1] = fp.st[0];
+    fp.pop();
+    if (ah & 0x41) {
+        fp.push(CF(mem_0093F7B8));
+    } else {
+        fp.push(1.0);
+    }
+    al = static_cast<uint8_t>(FU(0x18));
+    FF(0x20) = static_cast<float>(fp.pop());
+    al |= 0x0c;
+    ah = fcmp(fp.st[0], FD(0x90));
+    fp.pop();
+    FB(0x0f) = al;
+    if (!(ah & 0x41)) return 0; // je 712f
+    goto L_73D6;
+
+L_73CE:
+    fp.pop();
+
+L_73D0:
+    fp.pop();
+    fp.pop();
+    fp.pop();
+
+L_73D6:
+    eax = FU(0x18) + 1;
+    ebx = ebx + 4;
+    FU(0x18) = static_cast<uint32_t>(eax);
+    if (static_cast<int32_t>(eax) < 3) goto L_72A0;
+
+    // ---- 73ED..7518: abs-value copies of edi and the box pointer diff ----
+    fp.push(MF(edi, 0));
+    ecx = MP(edx, 0x18);
+    fp.st[0] = std::fabs(fp.st[0]);
+    ebx = reinterpret_cast<uintptr_t>(p7);
+    FF(0x08) = static_cast<float>(fp.pop());
+    edx = 0;
+    fp.push(FF(0x08));
+    eax = FA(0x9c);
+    FF(0x38) = static_cast<float>(fp.pop());
+    FU(0x18) = 0;
+    fp.push(MF(edi, 4));
+    FU(0x54) = static_cast<uint32_t>(edx);
+    fp.st[0] = std::fabs(fp.st[0]);
+    FP(0x1c) = edi;
+    FF(0x08) = static_cast<float>(fp.pop());
+    FP(0x34) = eax;
+    fp.push(FF(0x08));
+    FF(0x3c) = static_cast<float>(fp.pop());
+    fp.push(MF(edi, 8)); fp.st[0] = std::fabs(fp.st[0]); FF(0x08) = static_cast<float>(fp.pop());
+    fp.push(FF(0x08));   FF(0x40) = static_cast<float>(fp.pop());
+    fp.push(FF(0x38));   FF(0x9c) = static_cast<float>(fp.pop());
+    fp.push(FF(0x3c));   FF(0xa0) = static_cast<float>(fp.pop());
+    fp.push(FF(0x40));   FF(0xa4) = static_cast<float>(fp.pop());
+    fp.push(MF(edi, 0x0c)); fp.st[0] = std::fabs(fp.st[0]); FF(0x08) = static_cast<float>(fp.pop());
+    fp.push(FF(0x08));   FF(0x38) = static_cast<float>(fp.pop());
+    fp.push(MF(edi, 0x10)); fp.st[0] = std::fabs(fp.st[0]); FF(0x08) = static_cast<float>(fp.pop());
+    fp.push(FF(0x08));   FF(0x3c) = static_cast<float>(fp.pop());
+    fp.push(MF(edi, 0x14)); fp.st[0] = std::fabs(fp.st[0]); FF(0x08) = static_cast<float>(fp.pop());
+    fp.push(FF(0x08));   FF(0x40) = static_cast<float>(fp.pop());
+    fp.push(FF(0x38));   FF(0xa8) = static_cast<float>(fp.pop());
+    fp.push(FF(0x3c));   FF(0xac) = static_cast<float>(fp.pop());
+    fp.push(FF(0x40));   FF(0xb0) = static_cast<float>(fp.pop());
+    fp.push(MF(edi, 0x18)); fp.st[0] = std::fabs(fp.st[0]); FF(0x08) = static_cast<float>(fp.pop());
+    fp.push(FF(0x08));   FF(0x38) = static_cast<float>(fp.pop());
+    fp.push(MF(edi, 0x1c)); fp.st[0] = std::fabs(fp.st[0]); FF(0x08) = static_cast<float>(fp.pop());
+    fp.push(FF(0x08));   FF(0x3c) = static_cast<float>(fp.pop());
+    fp.push(MF(edi, 0x20)); fp.st[0] = std::fabs(fp.st[0]); FF(0x08) = static_cast<float>(fp.pop());
+    fp.push(FF(0x08));
+    FU(0x08) = static_cast<uint32_t>(ecx);
+    FF(0x40) = static_cast<float>(fp.pop());
+    ecx = reinterpret_cast<uintptr_t>(b + sp + 0x48);
+    fp.push(FF(0x38));
+    ebx = ebx - ecx;
+    FF(0xb4) = static_cast<float>(fp.pop());
+    FP(0x68) = ebx;
+    fp.push(FF(0x3c));
+    FF(0xb8) = static_cast<float>(fp.pop());
+    fp.push(FF(0x40));
+    FF(0xbc) = static_cast<float>(fp.pop());
+
+    // ---- 7519..7868: per-row loop (i = FU(0x18), edx = 3*i) ----
+    // Loop state: edx, FU(0x18), FP(0x34) (abs-matrix row ptr), FP(0x1c) (edi row ptr).
+L_7519:
+    ecx = FU(0x18) + 2;
+    eax = 1u << (ecx & 31);
+    ecx = FU(0x08);
+    if ((ecx & eax) == 0) goto L_784C;
+    ecx = FU(0x18);
+    eax = 1u << (ecx & 31);
+    eax &= 3;
+    eax = eax + 2 * eax;
+    FU(0x70) = static_cast<uint32_t>(eax);
+    eax = FU(0x18);
+    eax = ebx + 4 * eax;
+    eax = *reinterpret_cast<const uintptr_t*>(reinterpret_cast<uintptr_t>(b + sp + 0x48) + eax);
+    FP(0x7c) = eax;
+    eax = FU(0x18);
+    fp.push(FF(0x48 + 4 * static_cast<int>(eax)));
+    eax = FP(0x34);
+    FD(0xc8) = fp.st[0];
+    ecx = 0;
+    fp.push(FF(0x80));
+    FU(0x74) = static_cast<uint32_t>(ecx);
+    fp.st[0] *= fp.st[1];
+    FF(0x64) = static_cast<float>(fp.pop());
+    fp.push(FF(0x64));
+    FP(0x64) = eax;
+    FD(0xc0) = fp.pop();
+    goto L_7597;
+
+L_7590:
+    fp.push(FD(0xc8));
+
+L_7597:
+    ebx = FU(0x70);
+    esi = 1u << (ecx & 31);
+    eax = 1;
+    esi &= 3;
+    ecx = esi;
+    eax = eax << (ecx & 31);
+    ebx += esi;
+    eax &= 3;
+    ecx = edx + eax;
+    ecx += ecx;
+    edx += esi;
+    ecx += ecx;
+    fp.push(MF(edi + ecx, 0));
+    edx += edx;
+    edx += edx;
+    fp.push(MF(edi + edx, 0));
+    fp.push(MF(edi + 4 * ebx, 0));
+    ebx = FU(0x70);
+    fp.st[0] *= fp.st[2];
+    ebx += eax;
+    fp.push(MF(edi + 4 * ebx, 0));
+    ebx = reinterpret_cast<uintptr_t>(p6);
+    fp.st[0] *= fp.st[2];
+    fp.st[1] = fp.st[1] - fp.st[0];
+    fp.pop();
+    fp.st[0] *= CD(mem_00993828);
+    FF(0x10) = static_cast<float>(fp.pop());
+    fp.push(FF(0x10));
+    fp.push(fp.st[0]);
+    fp.st[0] = std::fabs(fp.st[0]);
+    FF(0x10) = static_cast<float>(fp.pop());
+    fp.push(FF(0x10));
+    FF(0x10) = static_cast<float>(fp.pop());
+    fp.push(FF(0x10));
+    FD(0x38) = fp.st[0];
+    fp.push(MF(ebx + 4 * eax, 0));
+    fp.st[0] *= FF(0x9c + edx);
+    fp.push(MF(ebx + 4 * esi, 0));
+    fp.st[0] *= FF(0x9c + ecx);
+    ecx = FP(0x7c);
+    fp.st[1] += fp.st[0];
+    fp.pop();
+    fp.st[1] += fp.st[0];
+    fp.pop();
+    FF(0x10) = static_cast<float>(fp.pop());
+    fp.push(MF(ecx + 4 * esi, 0));
+    fp.st[3] *= fp.st[0];
+    fp.pop();
+    fp.push(MF(ecx + 4 * eax, 0));
+    ecx = FP(0x64);
+    fp.st[2] *= fp.st[0];
+    fp.pop();
+    std::swap(fp.st[0], fp.st[2]);
+    fp.st[1] = fp.st[0] - fp.st[1];
+    fp.pop();
+    fp.st[1] += fp.st[0];
+    fp.pop();
+    FF(0x2c) = static_cast<float>(fp.pop());
+    fp.push(MF(ecx, 0));
+    fp.st[0] *= fp.st[0];
+    fp.st[1] = fp.st[1] - fp.st[0];
+    fp.pop();
+    FF(0x24) = static_cast<float>(fp.pop());
+    fp.push(FF(0x24));
+    fp.push(FD(0xc0));
+    ah = fcmp(fp.st[0], fp.st[1]);
+    fp.pop();
+    if (pf_even(ah & 5)) goto L_7826;
+    // 765B: CRT sqrt on st(0)
+    fp.st[0] = std::sqrt(fp.st[0]);
+    FF(0x24) = static_cast<float>(fp.pop());
+    fp.push(FF(0x24));
+    FF(0x24) = static_cast<float>(fp.pop());
+    fp.push(FF(0x24));
+    fp.push(fp.st[0]);
+    fp.st[0] = std::fabs(fp.st[0]);
+    FF(0x24) = static_cast<float>(fp.pop());
+    fp.push(FF(0x24));
+    ah = fcmp(fp.st[0], CF(mem_0099EC8C));
+    fp.pop();
+    if (ah & 0x41) {
+        fp.pop();
+        fp.push(0.0);
+    } else {
+        fp.push(1.0);
+        fp.st[1] = fp.st[0] / fp.st[1];
+        fp.pop();
+    }
+    // 7693: flags from test byte [esp+8], 2 (mask bit 1)
+    FF(0x24) = static_cast<float>(fp.pop());
+    fp.push(FF(0x2c));
+    fp.push(fp.st[0]);
+    fp.push(FF(0x24));
+    fp.push(fp.st[1]);
+    fp.st[0] = std::fabs(fp.st[0]);
+    FF(0x2c) = static_cast<float>(fp.pop());
+    fp.push(FF(0x2c));
+    fp.st[0] *= fp.st[1];
+    FF(0x2c) = static_cast<float>(fp.pop());
+    fp.push(FF(0x2c));
+    fp.push(FF(0x10));
+    fp.st[0] *= fp.st[2];
+    fp.st[0] = fp.st[1] - fp.st[0];
+    FF(0x10) = static_cast<float>(fp.pop());
+    fp.push(FF(0x10));
+    if (FB(0x08) & 2) goto L_7797;
+
+    // 76D2..778E: flags&2 clear path
+    fp.push(0.0);
+    edx = FP(0x1c);
+    ecx = esi;
+    eax = 1u << (ecx & 31);
+    ecx = FU(0x74);
+    *reinterpret_cast<float*>(b + sp + 0x58 + 4 * ecx) = static_cast<float>(fp.pop());
+    eax &= 3;
+    fp.push(*reinterpret_cast<const float*>(edx + 4 * eax));
+    *reinterpret_cast<float*>(b + sp + 0x58 + 4 * esi) = static_cast<float>(fp.pop());
+    fp.push(*reinterpret_cast<const float*>(edx + 4 * esi));
+    fp.st[0] = -fp.st[0];
+    *reinterpret_cast<float*>(b + sp + 0x58 + 4 * eax) = static_cast<float>(fp.pop());
+    eax = FP(0x84);
+    fp.push(MF(eax, 4));
+    fp.st[0] *= FF(0x5c);
+    fp.push(FF(0x58));
+    fp.st[0] *= MF(eax, 0);
+    fp.st[1] += fp.st[0];
+    fp.pop();
+    fp.push(MF(eax, 8));
+    fp.st[0] *= FF(0x60);
+    fp.st[1] += fp.st[0];
+    fp.pop();
+    FF(0x10) = static_cast<float>(fp.pop());
+    fp.push(FF(0x10));
+    fp.st[0] *= fp.st[3];
+    FF(0x10) = static_cast<float>(fp.pop());
+    fp.push(0.0);
+    ah = fcmp(fp.st[0], fp.st[5]);
+    fp.push(FF(0x10));
+    if (ah & 0x41) goto L_7749;
+    ah = fcmp(fp.st[0], CD(mem_0099ECA8));
+    if (!pf_even(ah & 5)) goto L_7818;
+
+L_7749:
+    std::swap(fp.st[0], fp.st[6]);
+    ah = fcmp(fp.st[0], fp.st[1]);
+    if (ah & 0x41) goto L_7769;
+    std::swap(fp.st[0], fp.st[6]);
+    ah = fcmp(fp.st[0], CD(mem_009802F0));
+    if (!(ah & 0x41)) goto L_7818;
+    std::swap(fp.st[0], fp.st[6]);
+
+L_7769:
+    std::swap(fp.st[0], fp.st[6]);
+    fp.st[5] = fp.st[0] * fp.st[5];
+    fp.pop();
+    std::swap(fp.st[0], fp.st[4]);
+    ah = fcmp(fp.st[0], FD(0x88));
+    fp.pop();
+    if (ah & 0x41) goto L_77A1;
+    fp.push(FF(0x14));
+    ah = fcmp(fp.st[0], fp.st[1]);
+    fp.pop();
+    if (ah & 0x41) goto L_77A1;
+    goto L_782A;
+
+L_7797:
+    ecx = FU(0x74);
+    fp.st[3] = fp.st[0];
+    fp.pop();
+    fp.push(0.0);
+    std::swap(fp.st[0], fp.st[3]);
+
+L_77A1:
+    fp.push(fp.st[0]);
+    fp.push(FF(0x28));
+    fp.st[0] = fp.st[1] - fp.st[0];
+    ah = fcmp(fp.st[0], FD(0x88));
+    fp.pop();
+    if (ah & 0x41) goto L_780C;
+    std::swap(fp.st[0], fp.st[1]);
+    FF(0x28) = static_cast<float>(fp.pop());
+    std::swap(fp.st[0], fp.st[2]);
+    fp.st[0] *= FD(0x38);
+    fp.st[1] = fp.st[0] - fp.st[1];
+    fp.pop();
+    FF(0x30) = static_cast<float>(fp.pop());
+    std::swap(fp.st[0], fp.st[2]);
+    ah = fcmp(fp.st[0], fp.st[1]);
+    fp.pop();
+    fp.pop();
+    if (ah & 0x41) {
+        fp.push(1.0);
+    } else {
+        fp.push(CF(mem_0093F7B8));
+    }
+    al = static_cast<uint8_t>(FU(0x18));
+    FF(0x20) = static_cast<float>(fp.pop());
+    fp.push(FF(0x24));
+    al = static_cast<uint8_t>(al + al);
+    FF(0x78) = static_cast<float>(fp.pop());
+    al = static_cast<uint8_t>(al + al);
+    cl = static_cast<uint8_t>(ecx);
+    al |= cl;
+    ah = fcmp(fp.st[0], FD(0x90));
+    fp.pop();
+    FB(0x0f) = al;
+    if (!(ah & 0x41)) return 0; // je 712f
+    goto L_782C;
+
+L_780C:
+    goto L_782A;
+
+L_7818:
+    goto L_782A;
+
+L_7826:
+    ecx = FU(0x74);
+
+L_782A:
+    fp = X87{};
+
+L_782C:
+    FP(0x64) += 4;
+    edx = FU(0x54);
+    ecx = ecx + 1;
+    FU(0x74) = static_cast<uint32_t>(ecx);
+    if (static_cast<int32_t>(ecx) < 3) goto L_7590;
+    esi = reinterpret_cast<uintptr_t>(p1);
+    ebx = FP(0x68);
+
+L_784C:
+    FU(0x18) = FU(0x18) + 1;
+    FP(0x34) += 12;
+    FP(0x1c) += 12;
+    edx = edx + 3;
+    FU(0x54) = static_cast<uint32_t>(edx);
+    if (static_cast<int32_t>(edx) < 9) goto L_7519;
+
+    // ---- 786E..7A19: final stores and clipper call ----
+    cl = FB(0x0f);
+    fp.push(FF(0x28));
+    edx = reinterpret_cast<uintptr_t>(p0);
+    al = cl;
+    MF(edx, 0) = static_cast<float>(fp.st[0]);
+    al &= 0x0c;
+    if (al != 0x0c) goto L_78F8;
+    fp.push(0.0);
+    edx = reinterpret_cast<uintptr_t>(p6);
+    MF(esi, 0) = static_cast<float>(fp.st[0]);
+    al = cl;
+    MF(esi, 4) = static_cast<float>(fp.st[0]);
+    al &= 3;
+    MF(esi, 8) = static_cast<float>(fp.pop());
+    eax = static_cast<uintptr_t>(static_cast<int32_t>(static_cast<int8_t>(al)));
+    eax += eax;
+    eax += eax;
+    fp.push(FF(0x20));
+    MF(esi + eax, 0) = static_cast<float>(fp.pop());
+    fp.push(MF(eax + edx, 0));
+    edx = reinterpret_cast<uintptr_t>(p2);
+    fp.st[0] = -fp.st[0];
+    fp.st[0] = fp.st[0] - fp.st[1];
+    MF(edx, 0) = static_cast<float>(fp.pop());
+    edx = MP(reinterpret_cast<uintptr_t>(p7), 0x0c);
+    fp.push(MF(eax + edx, 0));
+    fp.st[0] = std::fabs(fp.st[0]);
+    FF(0x68) = static_cast<float>(fp.pop());
+    fp.push(FF(0x68));
+    ah = fcmp(fp.st[0], CD(mem_0099D158));
+    fp.pop();
+    if (ah & 0x41) {
+        // 78E4
+        eax = reinterpret_cast<uintptr_t>(p4);
+        edx = 2;
+        *reinterpret_cast<uint16_t*>(eax) = static_cast<uint16_t>(edx);
+        goto L_79DF;
+    }
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uintptr_t>(p4)) = 0x0202;
+    goto L_79DF;
+
+L_78F8:
+    if (cl == 3) goto L_79E4;
+    fp.push(0.0);
+    ah = fcmp(fp.st[0], FF(0x20));
+    if (pf_even(ah & 5)) goto L_7958;
+    {
+        t = cl;
+        ebx = t;
+        eax = t >> 2;
+        eax &= 3;
+        ecx = eax + 2 * eax;
+        edx = edi + 4 * ecx;
+        ebx &= 3;
+        ecx = ebx;
+        eax = 1u << (ecx & 31);
+        *reinterpret_cast<float*>(b + sp + 0x58 + 4 * ebx) = static_cast<float>(fp.pop());
+        FP(0x68) = edx;
+        edx = 1;
+        eax &= 3;
+        ecx = eax;
+        edx = edx << (ecx & 31);
+        ecx = FP(0x68);
+        edx &= 3;
+        fp.push(*reinterpret_cast<const float*>(ecx + 4 * edx));
+        *reinterpret_cast<float*>(b + sp + 0x58 + 4 * eax) = static_cast<float>(fp.pop());
+        fp.push(*reinterpret_cast<const float*>(ecx + 4 * eax));
+        fp.st[0] = -fp.st[0];
+        *reinterpret_cast<float*>(b + sp + 0x58 + 4 * edx) = static_cast<float>(fp.pop());
+    }
+    goto L_799E;
+
+L_7958:
+    {
+        t = cl;
+        ecx = t;
+        eax = ecx >> 2;
+        eax &= 3;
+        eax = eax + 2 * eax;
+        ebx = edi + 4 * eax;
+        ecx &= 3;
+        eax = 1u << (ecx & 31);
+        FU(0x68) = static_cast<uint32_t>(ecx);
+        edx = 1;
+        eax &= 3;
+        ecx = eax;
+        edx = edx << (ecx & 31);
+        ecx = FU(0x68);
+        *reinterpret_cast<float*>(b + sp + 0x58 + 4 * ecx) = static_cast<float>(fp.pop());
+        edx &= 3;
+        fp.push(*reinterpret_cast<const float*>(ebx + 4 * edx));
+        fp.st[0] = -fp.st[0];
+        *reinterpret_cast<float*>(b + sp + 0x58 + 4 * eax) = static_cast<float>(fp.pop());
+        fp.push(*reinterpret_cast<const float*>(ebx + 4 * eax));
+        *reinterpret_cast<float*>(b + sp + 0x58 + 4 * edx) = static_cast<float>(fp.pop());
+    }
+
+L_799E:
+    fp.push(FF(0x58));
+    edx = reinterpret_cast<uintptr_t>(p2);
+    eax = reinterpret_cast<uintptr_t>(p4);
+    MF(esi, 0) = static_cast<float>(fp.pop());
+    fp.push(FF(0x5c));
+    cl = FB(0x0f);
+    MF(esi, 4) = static_cast<float>(fp.pop());
+    fp.push(FF(0x60));
+    MF(esi, 8) = static_cast<float>(fp.pop());
+    fp.push(FF(0x30));
+    MF(edx, 0) = static_cast<float>(fp.pop());
+    *reinterpret_cast<uint16_t*>(eax) = 0x0101;
+    fp.push(FF(0x78));
+    fp.push(MF(esi, 0));
+    fp.st[0] *= fp.st[1];
+    MF(esi, 0) = static_cast<float>(fp.pop());
+    fp.push(MF(esi, 4));
+    fp.st[0] *= fp.st[1];
+    MF(esi, 4) = static_cast<float>(fp.pop());
+    fp.st[0] *= MF(esi, 8);
+    MF(esi, 8) = static_cast<float>(fp.pop());
+
+L_79DF:
+    cl = FB(0x0f);
+    if (cl != 3) goto L_79ED;
+
+L_79E4:
+    eax = reinterpret_cast<uintptr_t>(p2);
+    fp.st[0] = MF(eax, 0) - fp.st[0];
+    MF(eax, 0) = static_cast<float>(fp.pop());
+    goto L_79EF;
+
+L_79ED:
+    fp.pop();
+
+L_79EF:
+    fp.push(static_cast<double>(eps));
+    edx = reinterpret_cast<uintptr_t>(p6);
+    esi = reinterpret_cast<uintptr_t>(p3);
+    ebx = MP(esi, 0);
+    ecx = reinterpret_cast<uintptr_t>(p7);
+    fp.pop();
+    ext_007E6B80(reinterpret_cast<const void*>(p3), reinterpret_cast<float**>(p6),
+                 std::bit_cast<float>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p7))),
+                 reinterpret_cast<const float*>(edi), eps);
+    return (MP(esi, 0) != ebx) ? 1 : 0;
+
+#undef FF
+#undef FD
+#undef FU
+#undef FP
+#undef FB
+#undef FA
+#undef MF
+#undef MP
+#undef CF
+#undef CD
+}
+} // namespace lift_007E7000
