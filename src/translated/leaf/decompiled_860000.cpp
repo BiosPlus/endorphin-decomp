@@ -9277,3 +9277,51 @@ void fn_0086C180(const uint8_t* curve, const void* x_in, void* out_pt, uint32_t*
     ext_0086EE60(r, pt, out_pt, curve);
 }
 } // namespace lift_0086C180
+
+// [0x00860F60] sub_00860F60 (105 bytes)
+namespace lift_00860F60 {
+// Known callee 0x00860FD0: consumeNethaspSlotAndSendRequest (Drops one reference on a NetHASP slot (releasing/closing its semaphore when the last reference goes), then either bails out or sends a request via the packet layer, waits for a matching 62- or 70-byte reply, and maps the status byte to mem_00AB98EC.)
+// Caller pushes only 3 args (a1=dx, a2=cx, a3=ax); the callee's 4th param is not passed here.
+extern int32_t ext_00860FD0(uint16_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t mem_00AB98C8;
+extern uint32_t mem_00AB98EC;
+// NetHASP slot table in .data: 20-byte records; record 0 starts at 0x00ABB374.
+extern uint8_t mem_00ABB374[];
+
+// @name serviceNethaspSlotTable
+// @summary Walks the NetHASP slot table (0x00ABB380..0x00AC018C, stride 0x14); for each live slot calls consumeNethaspSlotAndSendRequest until its marker field clears, counting successes, and returns the number of retries that did not release the slot; sets mem_00AB98C8=1 and mem_00AB98EC=0 on exit.
+// @field NethaspSlot +0x00 uint16_t field_0x00
+// @field NethaspSlot +0x02 uint16_t field_0x02
+// @field NethaspSlot +0x04 uint16_t field_0x04
+// @field NethaspSlot +0x0C uint32_t field_0x0C
+uint32_t fn_00860F60() {
+    uint32_t edi = 0; // count of unreleased iterations (returned in eax)
+    // ebx in the original is only incremented and never read/returned; omitted.
+
+    // ebp = record + 0x0C; loop while ebp <= 0x00AC018C (record offset <= 0x4E0C).
+    for (ptrdiff_t off = 0; off <= 0x4E0C; off += 0x14) {
+        uint8_t* rec = mem_00ABB374 + off;
+        if (lift_field<uint32_t>(rec, 0x0C) == 0) {
+            continue;
+        }
+        while (lift_field<uint32_t>(rec, 0x0C) != 0) {
+            uint16_t dx = lift_field<uint16_t>(rec, 0x00);
+            uint16_t cx = lift_field<uint16_t>(rec, 0x02);
+            uint16_t ax = lift_field<uint16_t>(rec, 0x04);
+            uint32_t esi = lift_field<uint32_t>(rec, 0x0C);
+
+            ext_00860FD0(dx, cx, ax);
+
+            if (lift_field<uint32_t>(rec, 0x0C) == esi) {
+                lift_field<uint32_t>(rec, 0x0C) = 0;
+            } else {
+                edi++;
+            }
+        }
+    }
+
+    mem_00AB98C8 = 1;
+    mem_00AB98EC = 0;
+    return edi;
+}
+} // namespace lift_00860F60
