@@ -11433,3 +11433,77 @@ void fn_0070E490(void* self, void* other) {
     }
 }
 } // namespace lift_0070E490
+
+// [0x00702F90] sub_00702F90 (867 bytes)
+namespace lift_00702F90 {
+extern void* __cdecl ext_006DDC90(void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* __cdecl ext_006CA0E0();
+extern uint32_t __thiscall ext_006DEED0(void* self, uint32_t newValue, uint8_t releaseOld);
+extern void __thiscall ext_006CA2D0(void* self, const uint32_t* src);
+extern void* __thiscall ext_006C9360(void* self);
+extern uint32_t __thiscall ext_006CD330(void* self, uint32_t value);
+
+extern uint32_t mem_00AAC0F4;
+extern uint32_t mem_00AAC0FC;
+extern uint32_t mem_00AAC0F8;
+extern uint32_t mem_00AAC084;
+
+extern char mem_00AA8D90[];
+extern char mem_00AA8D9C[];
+extern char mem_00AA8DA8[];
+extern char mem_00AA8DB0[];
+extern char mem_00AA8CA8[];
+extern char mem_00AA8CA4[];
+extern char mem_00AA8CA0[];
+
+// @name registerTransformProperties_00702F90
+// @summary Initializes four transform/axis property groups with default 3D vectors and registers them on the target object from ext_006C9360(arg0).
+static void addChildVector(void* parent, void* namePtr, const uint32_t* vec, bool setScaleOne) {
+    void* child = ext_006DDC90(namePtr, 0, 0, 0);
+    void* val = ext_006CA0E0();
+    ext_006DEED0(child, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(val)), 0);
+    if (setScaleOne) {
+        ext_006CD330(val, 0x3F800000u);
+    }
+    ext_006CA2D0(val, vec);
+    auto addFn = *reinterpret_cast<void (__thiscall**)(void*, void*)>(
+        *reinterpret_cast<uintptr_t*>(parent) + 0x8);
+    addFn(parent, child);
+}
+
+static void addGroup(void* arg0, void* groupName, uint32_t groupType, uint32_t groupId,
+                     const uint32_t vecs[3][3], bool setScaleOne) {
+    void* group = ext_006DDC90(groupName, groupType, groupId, 0);
+    void* axisNames[3] = { mem_00AA8CA8, mem_00AA8CA4, mem_00AA8CA0 };
+    for (int i = 0; i < 3; ++i) {
+        addChildVector(group, axisNames[i], vecs[i], setScaleOne);
+    }
+    void* target = ext_006C9360(arg0);
+    auto addFn = *reinterpret_cast<void (__thiscall**)(void*, void*)>(
+        *reinterpret_cast<uintptr_t*>(target) + 0x8);
+    addFn(target, group);
+}
+
+void __stdcall fn_00702F90(void* arg0) {
+    const uint32_t vecs[3][3] = {
+        { 0x3F800000u, 0u, 0u },
+        { 0u, 0x3F800000u, 0u },
+        { 0u, 0u, 0x3F800000u },
+    };
+    const uint32_t vec3[3] = { 0x3F400000u, 0u, 0u };
+
+    addGroup(arg0, mem_00AA8D90, mem_00AAC0F4, 1, vecs, false);
+    addGroup(arg0, mem_00AA8D9C, mem_00AAC0FC, 2, vecs, false);
+    addGroup(arg0, mem_00AA8DA8, mem_00AAC0F8, 3, vecs, true);
+
+    void* single = ext_006DDC90(mem_00AA8DB0, mem_00AAC084, 1, 0);
+    void* val = ext_006CA0E0();
+    ext_006DEED0(single, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(val)), 0);
+    ext_006CD330(val, 0x3F800000u);
+    ext_006CA2D0(val, vec3);
+    void* target = ext_006C9360(arg0);
+    auto addFn = *reinterpret_cast<void (__thiscall**)(void*, void*)>(
+        *reinterpret_cast<uintptr_t*>(target) + 0x8);
+    addFn(target, single);
+}
+} // namespace lift_00702F90
