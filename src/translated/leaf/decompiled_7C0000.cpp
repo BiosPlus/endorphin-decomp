@@ -10517,3 +10517,90 @@ extern int32_t __cdecl fn_007C1780(
     return ext_007C19A0(strm);
 }
 } // namespace lift_007C1780
+
+// [0x007C2160]
+namespace lift_007C2160 {
+// @name DeflateState::deflateStored
+// @class DeflateState
+// @summary Copies uncompressed blocks from the lookahead buffer to the pending output buffer.
+// @field DeflateState +0x00 void* strm
+// @field DeflateState +0x0C uint32_t pending_buf_size
+// @field DeflateState +0x24 uint32_t w_size
+// @field DeflateState +0x30 uint8_t* window
+// @field DeflateState +0x54 int32_t block_start
+// @field DeflateState +0x64 uint32_t strstart
+// @field DeflateState +0x6C uint32_t lookahead
+
+extern void ext_007C22B0(void* self);
+extern void ext_007C3F60(void* self, void* buf, uint32_t stored_len, int32_t last);
+extern void ext_007C1F90(void* strm);
+
+int32_t fn_007C2160(void* self, int32_t flush) {
+    uint32_t max_block_size = 0xffffu;
+    uint32_t max_pending = lift_field<uint32_t>(self, 0x0C) - 5u;
+    if (max_pending < max_block_size) {
+        max_block_size = max_pending;
+    }
+
+    for (;;) {
+        uint32_t lookahead = lift_field<uint32_t>(self, 0x6C);
+        if (lookahead <= 1u) {
+            ext_007C22B0(self);
+            lookahead = lift_field<uint32_t>(self, 0x6C);
+            if (lookahead == 0u) {
+                break;
+            }
+        }
+
+        uint32_t strstart = lift_field<uint32_t>(self, 0x64) + lookahead;
+        lift_field<uint32_t>(self, 0x6C) = 0u;
+        lift_field<uint32_t>(self, 0x64) = strstart;
+
+        int32_t block_start = lift_field<int32_t>(self, 0x54);
+        uint32_t max_start = static_cast<uint32_t>(block_start) + max_block_size;
+        if (strstart == 0u || strstart >= max_start) {
+            lift_field<uint32_t>(self, 0x64) = max_start;
+            lift_field<uint32_t>(self, 0x6C) = strstart - max_start;
+            void* buf = (block_start >= 0) ? (lift_field<uint8_t*>(self, 0x30) + block_start) : nullptr;
+            ext_007C3F60(self, buf, max_start - static_cast<uint32_t>(block_start), 0);
+            lift_field<int32_t>(self, 0x54) = static_cast<int32_t>(lift_field<uint32_t>(self, 0x64));
+            ext_007C1F90(lift_field<void*>(self, 0x00));
+            void* strm = lift_field<void*>(self, 0x00);
+            if (lift_field<uint32_t>(strm, 0x10) == 0u) {
+                return 0;
+            }
+        }
+
+        block_start = lift_field<int32_t>(self, 0x54);
+        uint32_t flushed_len = lift_field<uint32_t>(self, 0x64) - static_cast<uint32_t>(block_start);
+        uint32_t limit = lift_field<uint32_t>(self, 0x24) - 0x106u;
+        if (flushed_len >= limit) {
+            void* buf = (block_start >= 0) ? (lift_field<uint8_t*>(self, 0x30) + block_start) : nullptr;
+            ext_007C3F60(self, buf, flushed_len, 0);
+            lift_field<int32_t>(self, 0x54) = static_cast<int32_t>(lift_field<uint32_t>(self, 0x64));
+            ext_007C1F90(lift_field<void*>(self, 0x00));
+            void* strm = lift_field<void*>(self, 0x00);
+            if (lift_field<uint32_t>(strm, 0x10) == 0u) {
+                return 0;
+            }
+        }
+    }
+
+    if (flush == 0) {
+        return 0;
+    }
+
+    int32_t block_start = lift_field<int32_t>(self, 0x54);
+    void* buf = (block_start >= 0) ? (lift_field<uint8_t*>(self, 0x30) + block_start) : nullptr;
+    int32_t last = (flush == 4) ? 1 : 0;
+    uint32_t stored_len = lift_field<uint32_t>(self, 0x64) - static_cast<uint32_t>(block_start);
+    ext_007C3F60(self, buf, stored_len, last);
+    lift_field<int32_t>(self, 0x54) = static_cast<int32_t>(lift_field<uint32_t>(self, 0x64));
+    ext_007C1F90(lift_field<void*>(self, 0x00));
+    void* strm = lift_field<void*>(self, 0x00);
+    if (lift_field<uint32_t>(strm, 0x10) == 0u) {
+        return (flush == 4) ? 2 : 0;
+    }
+    return (flush == 4) ? 3 : 1;
+}
+} // namespace lift_007C2160

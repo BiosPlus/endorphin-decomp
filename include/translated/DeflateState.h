@@ -8,10 +8,11 @@
 // Recovered field layout for DeflateState:
 namespace lifted_layout {
 struct DeflateState_Fields {
-    // +0x0   void*                    strm  (evidence: 0x007C22B0)
-    // +0x24  uint32_t                 w_size  (evidence: 0x007C22B0)
+    // +0x0   void*                    strm  (evidence: 0x007C2160, 0x007C22B0)
+    // +0xC   uint32_t                 pending_buf_size  (evidence: 0x007C2160)
+    // +0x24  uint32_t                 w_size  (evidence: 0x007C2160, 0x007C22B0)
     // +0x30  uint8_t                  field_0x30  (evidence: 0x007BD870) // CONFLICT: multiple definitions at +0x30
-    // +0x30  uint8_t*                 window  (evidence: 0x007C22B0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint8_t*                 window  (evidence: 0x007C2160, 0x007C22B0) // CONFLICT: multiple definitions at +0x30
     // +0x34  uint32_t                 field_0x34  (evidence: 0x007BD870) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint32_t                 window_size  (evidence: 0x007C22B0) // CONFLICT: multiple definitions at +0x34
     // +0x38  uint16_t*                prev  (evidence: 0x007C22B0)
@@ -23,10 +24,11 @@ struct DeflateState_Fields {
     // +0x48  uint32_t                 field_0x48  (evidence: 0x007BD870)
     // +0x4C  uint32_t                 hash_mask  (evidence: 0x007C22B0)
     // +0x50  uint32_t                 hash_shift  (evidence: 0x007C22B0)
-    // +0x54  uint32_t                 block_start  (evidence: 0x007C22B0)
-    // +0x64  uint32_t                 strstart  (evidence: 0x007C22B0)
+    // +0x54  int32_t                  block_start  (evidence: 0x007C2160) // CONFLICT: multiple definitions at +0x54
+    // +0x54  uint32_t                 block_start  (evidence: 0x007C22B0) // CONFLICT: multiple definitions at +0x54
+    // +0x64  uint32_t                 strstart  (evidence: 0x007C2160, 0x007C22B0)
     // +0x68  uint32_t                 match_start  (evidence: 0x007C22B0)
-    // +0x6C  uint32_t                 lookahead  (evidence: 0x007C22B0)
+    // +0x6C  uint32_t                 lookahead  (evidence: 0x007C2160, 0x007C22B0)
     // +0x8C  uint8_t                  dyn_ltree[]  (evidence: 0x007C46E0)
     // +0x980 uint8_t                  dyn_dtree[]  (evidence: 0x007C46E0)
     // +0xA76 uint16_t                 bl_tree_len[]  (evidence: 0x007C46E0)
