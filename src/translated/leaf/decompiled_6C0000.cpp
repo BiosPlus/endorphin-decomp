@@ -8764,3 +8764,126 @@ extern double __thiscall fn_006CDDB0(void* self, int64_t target, int32_t* outInd
     return resultZero;
 }
 } // namespace lift_006CDDB0
+
+// [0x006CD7C0]
+namespace lift_006CD7C0 {
+extern double (*mem_009251DC)(double);
+extern double (*mem_0092520C)(double);
+
+extern void* __fastcall ext_006CA020(void* self, uint32_t /*edx*/, int32_t n);
+extern float __fastcall ext_006C9E80(void* self);
+extern void ext_00872828(void);
+extern void* __fastcall ext_006CA060(void* self, uint32_t /*edx*/, int32_t n);
+extern uint32_t __fastcall ext_006C9C30(void* self);
+extern uint32_t __fastcall ext_006C9D20(void* self);
+extern float __fastcall ext_006CC850(void* self, uint32_t /*edx*/, int32_t index);
+extern float __fastcall ext_006CC810(void* self, uint32_t /*edx*/, int32_t count);
+extern float __cdecl ext_006CD6D0(float (*fn)(float, uint32_t, uint32_t, uint32_t), float x0, float x1, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+extern uint32_t* __fastcall ext_006C9F00(void* self, uint32_t /*edx*/, uint32_t* out);
+extern void* __fastcall ext_006DBE10(void* self, uint32_t /*edx*/, void* arg);
+extern double __fastcall ext_006DADE0(void* self);
+extern double __fastcall ext_006CBF00(void* self, uint32_t /*edx*/, int32_t idx);
+extern double __fastcall ext_006CB190(void* self, uint32_t /*edx*/, int32_t idx);
+extern uint32_t __fastcall ext_006C9CC0(void* self);
+
+// @name KeyframeTrack::Evaluate
+// @class KeyframeTrack
+// @summary Evaluates the keyframe track at normalized/frame time t using step, linear, or cubic Bezier/Hermite interpolation.
+// @field KeyframeTrack +0x14 float defaultValue
+// @field KeyframeTrack +0x24 uint32_t keyCount
+extern float __fastcall fn_006CD7C0(void* self, uint32_t /*edx*/, double t) {
+    uint32_t count = lift_field<uint32_t>(self, 0x24);
+    if (count == 0) {
+        return lift_field<float>(self, 0x14);
+    }
+    if (count == 1) {
+        void* entry = ext_006CA020(self, 0, 0);
+        return ext_006C9E80(entry);
+    }
+
+    double f_floor = mem_009251DC(t);
+    double f_ceil = mem_0092520C(t);
+    if (f_floor == f_ceil) {
+        int32_t idx = static_cast<int32_t>(f_floor);
+        void* entry = ext_006CA060(self, 0, idx);
+        return ext_006C9E80(entry);
+    }
+
+    int32_t i0 = static_cast<int32_t>(f_floor);
+    void* k0 = ext_006CA060(self, 0, i0);
+    int32_t i1 = static_cast<int32_t>(f_ceil);
+    void* k1 = ext_006CA060(self, 0, i1);
+
+    uint32_t mode = ext_006C9C30(k0);
+    if (mode == 2) {
+        if (ext_006C9CC0(k0) == 0x100) {
+            return ext_006C9E80(k1);
+        }
+        return ext_006C9E80(k0);
+    }
+    if (mode == 4) {
+        float v1 = ext_006C9E80(k1);
+        float v0 = ext_006C9E80(k0);
+        return static_cast<float>(v0 + (t - f_floor) * (v1 - v0));
+    }
+    if (mode == 8) {
+        uint32_t pair0[2];
+        uint32_t pair1[2];
+        if (ext_006C9D20(k0) != 0) {
+            float s1 = ext_006CC850(self, 0, i1);
+            float s0 = ext_006CC810(self, 0, i0);
+            float dt_f = static_cast<float>(t - f_floor);
+            uint32_t arg3 = *reinterpret_cast<uint32_t*>(&dt_f);
+            uint32_t arg4 = *reinterpret_cast<uint32_t*>(&s1);
+            uint32_t arg5 = *reinterpret_cast<uint32_t*>(&s0);
+            float u = ext_006CD6D0(
+                reinterpret_cast<float (*)(float, uint32_t, uint32_t, uint32_t)>(0x006CD650),
+                0.0f, 1.0f, arg3, arg4, arg5);
+
+            ext_006C9F00(k0, 0, pair0);
+            ext_006C9F00(k1, 0, pair1);
+            void* diff = ext_006DBE10(pair1, 0, pair0);
+            float dt_scale = static_cast<float>(ext_006DADE0(diff));
+
+            float m0 = static_cast<float>(ext_006CBF00(self, 0, i1) * dt_scale * s1);
+            float m1 = static_cast<float>(ext_006CB190(self, 0, i0) * dt_scale * s0);
+            float v0 = ext_006C9E80(k0);
+            float v1 = ext_006C9E80(k1);
+
+            float a = v0 + m0;
+            float b = v1 - m1;
+            double om = 1.0 - u;
+            float q0 = static_cast<float>(v0 * om + a * u);
+            float q1 = static_cast<float>(a * om + b * u);
+            float q2 = static_cast<float>(b * om + v1 * u);
+            float r0 = static_cast<float>(q0 * om + q1 * u);
+            float r1 = static_cast<float>(q1 * om + q2 * u);
+            return static_cast<float>(r0 * om + r1 * u);
+        } else {
+            ext_006C9F00(k0, 0, pair0);
+            ext_006C9F00(k1, 0, pair1);
+            void* diff = ext_006DBE10(pair1, 0, pair0);
+            float dt_scale = static_cast<float>(ext_006DADE0(diff));
+
+            constexpr double kOneThird = 0.3333333333333333;
+            float m1 = static_cast<float>(ext_006CB190(self, 0, i0) * dt_scale * kOneThird);
+            float m0 = static_cast<float>(ext_006CBF00(self, 0, i1) * dt_scale * kOneThird);
+            float v0 = ext_006C9E80(k0);
+            float v1 = ext_006C9E80(k1);
+
+            double u = t - f_floor;
+            double om = 1.0 - u;
+            float a = v0 + m0;
+            float b = v1 - m1;
+            float q0 = static_cast<float>(v0 * om + a * u);
+            float q1 = static_cast<float>(a * om + b * u);
+            float q2 = static_cast<float>(b * om + v1 * u);
+            float r0 = static_cast<float>(q0 * om + q1 * u);
+            float r1 = static_cast<float>(q1 * om + q2 * u);
+            return static_cast<float>(r0 * om + r1 * u);
+        }
+    }
+
+    return 0.0f;
+}
+} // namespace lift_006CD7C0
