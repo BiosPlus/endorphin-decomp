@@ -5656,3 +5656,116 @@ extern void __thiscall fn_00733C80(void* self, void* arg0) {
     ext_006B9D70(strObj);
 }
 } // namespace lift_00733C80
+
+// [0x00736820]
+namespace lift_00736820 {
+// @name Unknown::resolveOrLoadImage_00736820
+// @class Unknown
+// @summary Resolves a path or loads a TIFF image from config entries and dispatches to registered handlers.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC uint8_t* field_0xAC
+
+
+struct PathString_00736820 {
+    uint8_t data[0x4C];
+};
+
+    uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+    void* __thiscall ext_006B9D10(void* self);
+    uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+    void* __thiscall ext_006B9EC0(void* self, const char* s);
+    void* __thiscall ext_006B9D80(void* self, const char* s);
+    bool __thiscall ext_00726770(void* self, uint32_t key);
+    void __thiscall ext_00726840(void* self);
+    void __thiscall ext_0072BF40(void* self);
+    void* __thiscall ext_006B9D20(void* self, void* obj);
+    void __thiscall ext_0072C060(void* self, PathString_00736820 arg);
+    void __fastcall ext_0072C050(void* self, int edx_unused, uint8_t value);
+    uint8_t __cdecl ext_0072C1D0(PathString_00736820 arg0, void* outObj, uint8_t deleteFile);
+    void __cdecl ext_00736B40(void* obj);
+    bool __thiscall ext_0072C110(void* self, uint32_t arg1, void* path, uint32_t arg3);
+    void __thiscall ext_0072BF70(void* self);
+    void __thiscall ext_006B9D70(void* self);
+    void* __thiscall ext_00742B00(void* self, void* out, PathString_00736820 arg1, PathString_00736820 arg2);
+
+void* __thiscall fn_00736820(void* self, void* out, void* unused_arg) {
+    (void)unused_arg;
+    uint8_t* cfg = lift_field<uint8_t*>(self, 0xAC) + 4;
+    int32_t version = static_cast<int32_t>(ext_00726B40(cfg, 0x00AACD0C, 0x64));
+
+    PathString_00736820 str0;
+    ext_006B9D10(&str0);
+    uint8_t flag = 1;
+
+    if (version > 0x64) {
+        cfg = lift_field<uint8_t*>(self, 0xAC) + 4;
+        uint32_t r = ext_00726B40(cfg, 0x00AAD8DC, 1);
+        flag = (r != 0) ? 1 : 0;
+
+        cfg = lift_field<uint8_t*>(self, 0xAC) + 4;
+        uint32_t s = ext_00726AA0(cfg, 0x00AAD8C8, 0x00B5D2C0);
+        ext_006B9EC0(&str0, reinterpret_cast<const char*>(static_cast<uintptr_t>(s)));
+    }
+
+    cfg = lift_field<uint8_t*>(self, 0xAC) + 4;
+    uint32_t s1 = ext_00726AA0(cfg, 0x00AAD8BC, 0x00B5D2C0);
+    PathString_00736820 str1;
+    ext_006B9D80(&str1, reinterpret_cast<const char*>(static_cast<uintptr_t>(s1)));
+
+    cfg = lift_field<uint8_t*>(self, 0xAC) + 4;
+    uint32_t s2 = ext_00726AA0(cfg, 0x00AAD8A8, 0x00B5D2C0);
+    PathString_00736820 str2;
+    ext_006B9D80(&str2, reinterpret_cast<const char*>(static_cast<uintptr_t>(s2)));
+
+    cfg = lift_field<uint8_t*>(self, 0xAC) + 4;
+    bool ok = false;
+    if (ext_00726770(cfg, 0x00AAD8A0)) {
+        void* sub = lift_field<uint8_t*>(self, 0xAC) + 4;
+        using Vfn = uint8_t(__thiscall*)(void*, void*, void*, uint32_t, uint32_t);
+        Vfn vfn = reinterpret_cast<Vfn>((*reinterpret_cast<void***>(sub))[1]);
+        uint8_t res = vfn(sub, &str1, &str2, 0x00B5D2C0, 0);
+        ext_00726840(lift_field<uint8_t*>(self, 0xAC) + 4);
+        ok = (res != 0);
+    }
+
+    if (ok) {
+        if (flag == 0) {
+            uint8_t img[0x68];
+            ext_0072BF40(img);
+
+            PathString_00736820 argImg;
+            ext_006B9D20(&argImg, img);
+            ext_0072C060(img, argImg);
+            ext_0072C050(img, 0, 0);
+
+            PathString_00736820 argStr1;
+            ext_006B9D20(&argStr1, &str1);
+            if (ext_0072C1D0(argStr1, img, 1) == 1) {
+                ext_00736B40(&str1);
+                void* obj4 = lift_field<void*>(self, 4);
+                int32_t count = lift_field<int32_t>(obj4, 0x16C);
+                for (int32_t i = 0; i < count; ++i) {
+                    void** arr = lift_field<void**>(obj4, 0x17C);
+                    if (ext_0072C110(arr[i], 1, &str1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(img)))) {
+                        break;
+                    }
+                    obj4 = lift_field<void*>(self, 4);
+                }
+            }
+            ext_0072BF70(img);
+        }
+        ext_006B9D20(out, &str1);
+    } else {
+        PathString_00736820 copy1;
+        ext_006B9D20(&copy1, &str0);
+        PathString_00736820 copy2;
+        ext_006B9D20(&copy2, &str0);
+        ext_00742B00(self, out, copy1, copy2);
+    }
+
+    ext_006B9D70(&str2);
+    ext_006B9D70(&str1);
+    ext_006B9D70(&str0);
+    return out;
+}
+} // namespace lift_00736820
