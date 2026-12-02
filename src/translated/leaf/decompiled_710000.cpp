@@ -9513,3 +9513,83 @@ uint8_t __cdecl fn_0071F5E0(
     return 0;
 }
 } // namespace lift_0071F5E0
+
+// [0x0071F2A0]
+namespace lift_0071F2A0 {
+// @name KeyframeTrack::FitTangentsToSampledCurve
+// @summary Samples a curve around a keyframe and updates its in/out tangents if they deviate beyond a threshold.
+
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+extern float __fastcall ext_006C9E80(void* self);
+extern void* __thiscall ext_006DBE10(void* self, void* dst, void* arg);
+extern double __thiscall ext_006CD350(void* self, int64_t t, int32_t flag);
+extern double __fastcall ext_006DADE0(void* self);
+extern double __thiscall ext_006CB190(void* self, int32_t idx);
+extern void* __thiscall ext_006DBDF0(void* self, void* dst, void* arg);
+extern double __thiscall ext_006CBF00(void* self, int32_t idx);
+extern void __thiscall ext_006C9D00(void* self, uint32_t arg);
+extern void __thiscall ext_006CB8E0(void* self, int32_t index, float value);
+extern void __thiscall ext_006CC310(void* self, int32_t index, float value);
+
+extern void __cdecl fn_0071F2A0(int32_t idx, void* track, void* obj, int64_t delta, double threshold) {
+    if (!track || !obj || delta <= 0 || idx < 0) {
+        return;
+    }
+
+    int32_t count = ext_006CA6A0(track);
+    if (idx >= count) {
+        return;
+    }
+
+    void* key = ext_006CA020(track, idx);
+    if (!key) {
+        return;
+    }
+
+    int64_t keyTime = 0;
+    ext_006C9F00(key, reinterpret_cast<uint32_t*>(&keyTime));
+    double keyVal = static_cast<double>(ext_006C9E80(key));
+
+    double inSlope = 0.0;
+    double outSlope = 0.0;
+    bool changed = false;
+
+    if (idx != 0) {
+        int64_t tPrev = 0;
+        ext_006DBE10(&keyTime, &tPrev, &delta);
+        double valPrev = ext_006CD350(obj, tPrev, 0);
+        double dv = keyVal - valPrev;
+        int64_t dt = 0;
+        ext_006DBE10(&keyTime, &dt, &tPrev);
+        double dtSec = ext_006DADE0(&dt);
+        inSlope = dv / dtSec;
+        double curInTangent = ext_006CB190(track, idx);
+        if (std::fabs(inSlope - curInTangent) > threshold) {
+            changed = true;
+        }
+    }
+
+    if (idx != ext_006CA6A0(track) - 1) {
+        int64_t tNext = 0;
+        ext_006DBDF0(&keyTime, &tNext, &delta);
+        double valNext = ext_006CD350(obj, tNext, 0);
+        double dv = valNext - keyVal;
+        int64_t dt = 0;
+        ext_006DBE10(&tNext, &dt, &keyTime);
+        double dtSec = ext_006DADE0(&dt);
+        outSlope = dv / dtSec;
+        double curOutTangent = ext_006CBF00(track, idx);
+        if (std::fabs(outSlope - curOutTangent) > threshold) {
+            changed = true;
+        }
+    }
+
+    if (changed) {
+        ext_006C9D00(key, 0xC00);
+        ext_006CB8E0(track, idx, static_cast<float>(inSlope));
+        ext_006CC310(track, idx, static_cast<float>(outSlope));
+    }
+}
+} // namespace lift_0071F2A0
