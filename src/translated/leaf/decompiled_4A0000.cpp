@@ -718,31 +718,6 @@ uint32_t fn_004A5A50(void* self) {
 }
 } // namespace lift_004A5A50
 
-// [0x004A5810]
-namespace lift_004A5810 {
-extern void* ext_00430EF0(void* first, void* last, const void* value);
-
-// @name setInvertedFlagAndInnerPtr
-// @class ToolEngine
-// @summary Stores inverted bit-0 flag at +0x200 and updates +0x204 from [this+0x258]->[+0x168]+4 if non-null
-// @field Unknown +0x200 uint32_t field_0x200
-// @field Unknown +0x204 void* field_0x204
-// @field Unknown +0x258 void* field_0x258
-void __thiscall fn_004A5810(void* thisPtr, uint8_t flag) {
-    if (false) {
-        ext_00430EF0(nullptr, nullptr, nullptr);
-    }
-
-    lift_field<uint32_t>(thisPtr, 0x200) = (~static_cast<uint32_t>(flag)) & 1u;
-
-    void* obj = lift_field<void*>(thisPtr, 0x258);
-    if (obj != nullptr) {
-        uint8_t* inner = lift_field<uint8_t*>(obj, 0x168);
-        lift_field<void*>(thisPtr, 0x204) = (inner != nullptr) ? (inner + 4) : nullptr;
-    }
-}
-} // namespace lift_004A5810
-
 // [0x004A6020] sub_004A6020 (62 bytes)
 namespace lift_004A6020 {
 // IAT slot holding MSVCR80!memmove_s (original: call dword ptr [0x9251ec]).
@@ -839,44 +814,6 @@ void* fn_004A5A00(void* self) {
     return result;
 }
 } // namespace lift_004A5A00
-
-// [0x004AFE50]
-namespace lift_004AFE50 {
-// @name ChangeSecondarySelectionCommand::~ChangeSecondarySelectionCommand
-// @class ChangeSecondarySelectionCommand
-// @summary Frees three allocated buffers and zeroes their metadata before tail-calling sub_00665810.
-// @field Self +0x18 void* field_0x18
-// @field Self +0x1c uint32_t field_0x1c
-// @field Self +0x20 uint32_t field_0x20
-// @field Self +0x38 void* field_0x38
-// @field Self +0x3c uint32_t field_0x3c
-// @field Self +0x40 uint32_t field_0x40
-// @field Self +0x58 void* field_0x58
-// @field Self +0x5c uint32_t field_0x5c
-// @field Self +0x60 uint32_t field_0x60
-
-
-extern void ext_006A5C5C(void* ptr);
-extern void __fastcall ext_00665810(void* self);
-extern void ext_0059DE60(void);
-
-extern void __fastcall fn_004AFE50(void* self) {
-    static constexpr uintptr_t offsets[] = {0x58, 0x38, 0x18};
-    for (uintptr_t off : offsets) {
-        void* ptr = lift_field<void*>(self, off);
-        if (ptr != nullptr) {
-            ext_006A5C5C(ptr);
-        }
-        lift_field<uint32_t>(self, off) = 0;
-        lift_field<uint32_t>(self, off + 4) = 0;
-        lift_field<uint32_t>(self, off + 8) = 0;
-    }
-    ext_00665810(self);
-    if (false) {
-        ext_0059DE60();
-    }
-}
-} // namespace lift_004AFE50
 
 // [0x004A5C00]
 namespace lift_004A5C00 {
@@ -1134,54 +1071,6 @@ void fn_004AFB60(void* self) {
     }
 }
 } // namespace lift_004AFB60
-
-// [0x004A68E0] sub_004A68E0 (141 bytes)
-namespace lift_004A68E0 {
-// @name _Tree::destroyNodeList
-// @summary Auto-lifted identical-shape clone of 0x00667810 (Unknown::destroyNodeList).
-namespace lift_00667810 {
-// Known callee 0x006668B0: ReleaseFiveStringMembers_006668B0 (Destroys five std::string members (at +0x74, +0x54, +0x38, +0x1C, +0x00) in reverse order via the MSVCP80 basic_string destructor import.)
-extern void ext_005B0D90(void* self);
-extern void ext_00667810(void* self, void* node);
-// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; called cdecl with one pointer argument.)
-extern void ext_006A5C5C(void* arg);
-extern int mem_00924FF4;
-
-// @name _Tree::destroyNodeList
-// @class _Tree
-// @summary Recursively walks a singly linked node list starting at node; for each node it recurses on the child at +0x08, destroys the ObjectWithStrings at +0x28 and the std::string at +0x0C, then frees the node via MFC80!ord_764, until a node with the flag at +0xC1 set is reached.
-// @field Unknown +0x00 Unknown* field_0x00
-// @field Unknown +0x08 void* field_0x08
-// @field Unknown +0x0C std::string field_0x0C
-// @field Unknown +0x28 ObjectWithStrings field_0x28
-// @field Unknown +0xC1 BYTE field_0xC1
-void fn_004A68E0(void* self, void* node) {
-    // MSVCP80 std::basic_string<char>::~basic_string, called thiscall on the string object.
-    using StringDtorFn = void (*)(void*);
-    const StringDtorFn string_dtor = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
-
-    uint8_t* edi = static_cast<uint8_t*>(node);
-    uint8_t* esi = edi;
-
-    // Nothing to do when the starting node is already flagged.
-    if (lift_field<uint8_t>(edi, 0xAD) != 0) {
-        return;
-    }
-
-    do {
-        ext_00667810(self, lift_field<void*>(esi, 0x08));
-        esi = lift_field<uint8_t*>(esi, 0x00);
-
-        uint8_t* const str_obj = edi + 0x0C;
-        ext_005B0D90(edi + 0x28);
-        string_dtor(str_obj);
-        ext_006A5C5C(edi);
-
-        edi = esi;
-    } while (lift_field<uint8_t>(esi, 0xAD) == 0);
-}
-} // namespace lift_00667810
-} // namespace lift_004A68E0
 
 // [0x004A82D0] sub_004A82D0 (82 bytes)
 namespace lift_004A82D0 {
@@ -9107,3 +8996,31 @@ void __thiscall fn_004A9550(void* self, void* arg0) {
     ext_0065C650(lock_obj);
 }
 } // namespace lift_004A9550
+
+// [0x004A68E0]
+namespace lift_004A68E0 {
+// @name TreeMap::eraseSubtree
+// @class TreeMap
+// @summary Recursively erases a red-black tree subtree of std::string key and complex value nodes
+// @field TreeNode +0x00 TreeNode* left
+// @field TreeNode +0x08 TreeNode* right
+// @field TreeNode +0x0c uint8_t[28] key
+// @field TreeNode +0x28 uint8_t[132] value
+// @field TreeNode +0xad uint8_t isNil
+
+void __thiscall ext_005B0D90(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+extern void (__thiscall *mem_00924FF4)(void* str);
+
+void __thiscall fn_004A68E0(void* self, void* nodePtr) {
+    uint8_t* node = static_cast<uint8_t*>(nodePtr);
+    while (lift_field<uint8_t>(node, 0xAD) == 0) {
+        fn_004A68E0(self, lift_field<void*>(node, 0x08));
+        uint8_t* left = lift_field<uint8_t*>(node, 0x00);
+        ext_005B0D90(node + 0x28);
+        mem_00924FF4(node + 0x0C);
+        ext_006A5C5C(node);
+        node = left;
+    }
+}
+} // namespace lift_004A68E0
