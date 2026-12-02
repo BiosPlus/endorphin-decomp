@@ -8075,3 +8075,75 @@ void __cdecl sub_00853D30(void* ctx) {
     state[0] = t;
 }
 } // namespace lift_00853D30
+
+// [0x008536D0]
+namespace lift_008536D0 {
+// @name Ripemd160Context::update
+// @class Ripemd160Context
+// @summary Updates a 64-byte RIPEMD-160 hash context with input data, byte-swapping blocks when needed and invoking the compression function.
+// @field Ripemd160Context +0x14 uint32_t bitCountLo
+// @field Ripemd160Context +0x18 uint32_t bitCountHi
+// @field Ripemd160Context +0x1C uint8_t[64] buffer
+
+extern uint32_t mem_00AB7A50;
+void ext_00853D30(void* ctx);
+void ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+
+static inline void byteSwapBlock16(uint8_t* block) {
+    uint32_t* words = reinterpret_cast<uint32_t*>(block);
+    for (int i = 0; i < 16; ++i) {
+        uint32_t v = words[i];
+        words[i] = ((v & 0x000000FFu) << 24) |
+                   ((v & 0x0000FF00u) << 8)  |
+                   ((v & 0x00FF0000u) >> 8)  |
+                   ((v & 0xFF000000u) >> 24);
+    }
+}
+
+void sub_008536D0(uint8_t* ctx, const uint8_t* data, int32_t len) {
+    uint32_t bitLo = lift_field<uint32_t>(ctx, 0x14);
+    uint32_t bufOffset = (bitLo >> 3) & 0x3Fu;
+    uint32_t newBitLo = bitLo + (static_cast<uint32_t>(len) * 8u);
+
+    if (newBitLo < bitLo) {
+        lift_field<uint32_t>(ctx, 0x18) += 1u;
+    }
+
+    uint32_t bitHi = lift_field<uint32_t>(ctx, 0x18);
+    lift_field<uint32_t>(ctx, 0x14) = newBitLo;
+    lift_field<uint32_t>(ctx, 0x18) = bitHi + (static_cast<uint32_t>(len) >> 29);
+
+    uint8_t* buffer = ctx + 0x1C;
+
+    if (bufOffset != 0) {
+        int32_t space = 0x40 - static_cast<int32_t>(bufOffset);
+        uint8_t* dst = buffer + bufOffset;
+        if (len < space) {
+            ext_00869310(dst, data, static_cast<uint32_t>(len));
+            return;
+        }
+        ext_00869310(dst, data, static_cast<uint32_t>(space));
+        if ((mem_00AB7A50 & 0xFF00u) != 0x5000u) {
+            byteSwapBlock16(buffer);
+        }
+        ext_00853D30(ctx);
+        data += space;
+        len -= space;
+    }
+
+    if (len >= 0x40) {
+        uint32_t blocks = static_cast<uint32_t>(len) >> 6;
+        len -= static_cast<int32_t>(blocks << 6);
+        for (uint32_t i = 0; i < blocks; ++i) {
+            ext_00869310(buffer, data, 0x40u);
+            if ((mem_00AB7A50 & 0xFF00u) != 0x5000u) {
+                byteSwapBlock16(buffer);
+            }
+            ext_00853D30(ctx);
+            data += 0x40;
+        }
+    }
+
+    ext_00869310(buffer, data, static_cast<uint32_t>(len));
+}
+} // namespace lift_008536D0
