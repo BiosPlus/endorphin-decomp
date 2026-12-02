@@ -8199,3 +8199,70 @@ void __thiscall fn_004248F0(void* self) {
     ext_006A5FDA(static_cast<uint8_t*>(self) + 0x9b8, enable);
 }
 } // namespace lift_004248F0
+
+// [0x00424DF0] sub_00424DF0 (313 bytes)
+namespace lift_00424DF0 {
+// Known callee 0x0040D9C0: sub_0040D9C0 (Auto-lifted identical-shape clone of 0x00415ED0 (InitWithDefaultMode).)
+void* __thiscall ext_0040D9C0(void* self);
+// Known callee 0x006A5FA4: thunk_MFC80_ord_2020 (IAT jump thunk forwarding to MFC80!ord_2020.)
+int32_t __thiscall ext_006A5FA4(void* self);
+// Known callee 0x0040D9E0: sub_0040D9E0 (Destructor tail-call: restores vtable mem_0092B50C and tail-calls base destructor sub_0040C1D0.)
+void __thiscall ext_0040D9E0(void* self);
+// Known callee 0x0040ABC0: getStringByIndex (Copies one of two member strings by index (0 or 1) into the output string, or constructs from a default C-string.)
+void* __thiscall ext_0040ABC0(void* this_ptr, void* out_str, uint32_t index);
+// Known callee 0x0040AB60: getStringByIndex (Copies one of two std::string fields by index (0 or 1) or constructs from a default C-string)
+uint32_t __thiscall ext_0040AB60(void* self, void* out_str, uint32_t index);
+// Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
+void __thiscall ext_006A5F50(void* self, const char* s);
+// Known callee 0x004248F0: Unknown::refreshComboFromEntryList_004248F0
+void __thiscall ext_004248F0(void* self);
+// Known callee 0x00424A10: populateComboFromRendererItems
+void __thiscall ext_00424A10(void* self);
+
+// MSVCP80 / IAT slots.
+extern void* (__thiscall* mem_00924FDC)(void* self, const void* src);  // MSVCP80 std::string::operator=(const string&)
+extern void (__thiscall* mem_00924FF4)(void* self);                    // MSVCP80 std::string::~string()
+extern const char* (__thiscall* mem_00924FF0)(void* self);             // MSVCP80 std::string::c_str()
+
+// @name Unknown::assignStringsAndRefreshCombos_00424DF0
+// @class Unknown
+// @summary If the subobject at +0x74 reports ready, builds a guard object, assigns strings 0 and 1 from it into +0xa0 and +0x84, forwards the +0x84 C-string to MFC thunk ord_6067 on +0x8bc, refreshes both combos, and destroys the guard.
+// @field Unknown +0x74 void* field_0x74 // subobject; vfunc slot 45 (+0xb4) gates the whole body
+// @field Unknown +0x84 uint8_t field_0x84[0x1c] // std::string (string 1)
+// @field Unknown +0x8bc uint8_t field_0x8bc // subobject passed to MFC thunk ord_6067
+// @field Unknown +0xa0 uint8_t field_0xa0[0x1c] // std::string (string 0)
+void __thiscall fn_00424DF0(void* self) {
+    uint8_t* self_b = static_cast<uint8_t*>(self);
+
+    void* sub = *reinterpret_cast<void**>(self_b + 0x74);
+    void** vtbl = *reinterpret_cast<void***>(sub);
+    uint8_t ready = reinterpret_cast<uint8_t (*)(void*)>(vtbl[0xb4 / 4])(sub);
+    if (ready == 0) {
+        return;
+    }
+
+    // Frame: first 0x1c bytes are the std::string temp, the guard object follows at +0x1c.
+    alignas(8) uint8_t frame[0x35c];
+    uint8_t* temp = frame;
+    void* guard = frame + 0x1c;
+
+    ext_0040D9C0(guard);
+    int32_t ok = ext_006A5FA4(guard);
+    if (ok == 1) {
+        void* s0 = ext_0040ABC0(guard, temp, 1);
+        mem_00924FDC(self_b + 0xa0, s0);
+        mem_00924FF4(temp);
+
+        void* s1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0040AB60(guard, temp, 0)));
+        mem_00924FDC(self_b + 0x84, s1);
+        mem_00924FF4(temp);
+
+        const char* cs = mem_00924FF0(self_b + 0x84);
+        ext_006A5F50(self_b + 0x8bc, cs);
+
+        ext_004248F0(self);
+        ext_00424A10(self);
+    }
+    ext_0040D9E0(guard);
+}
+} // namespace lift_00424DF0
