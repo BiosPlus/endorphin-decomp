@@ -10530,3 +10530,15 @@ void __thiscall sub_006DCB40(void* self) {
     lift_field<uint32_t>(self, 0xE8) = 0;
 }
 } // namespace lift_006DCB40
+
+// [0x006DE1A0]
+namespace lift_006DE1A0 {
+// @name sub_006DE1A0
+// @summary Forwards argument to ext_006DE1C0 with default parameters (1, 0, -1)
+
+extern uint32_t __thiscall ext_006DE1C0(void* self, uint32_t arg0, int32_t arg1, int32_t arg2, int32_t arg3);
+
+extern uint32_t __thiscall sub_006DE1A0(void* self, uint32_t arg0) {
+    return ext_006DE1C0(self, arg0, 1, 0, -1);
+}
+} // namespace lift_006DE1A0
