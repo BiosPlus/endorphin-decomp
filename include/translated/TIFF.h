@@ -10,6 +10,7 @@ namespace lifted_layout {
 struct TIFF_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x00798150, 0x007BAB60) // CONFLICT: multiple definitions at +0x0
     // +0x0   char*                    tif_name  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x0
+    // +0x4   int32_t                  tif_fd  (evidence: 0x0079AC80)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x007AF360) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 tif_mode  (evidence: 0x00798870, 0x007B1980) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint8_t                  field_0x0C  (evidence: 0x007AF360) // CONFLICT: multiple definitions at +0xC

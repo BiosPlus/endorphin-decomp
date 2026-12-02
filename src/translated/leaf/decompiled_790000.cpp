@@ -7403,3 +7403,61 @@ void __thiscall sub_00795350(void* self, uint32_t arg0) {
     lift_field<uint32_t>(s, 0x28) = (L78 - 1) * lift_field<uint32_t>(s, 0x18) + L68;
 }
 } // namespace lift_00795350
+
+// [0x0079AC80]
+namespace lift_0079AC80 {
+// @name TIFFFdOpen
+// @summary Opens a TIFF handle from an existing file descriptor/handle using Win32/standard I/O callbacks.
+// @field TIFF +0x04 int32_t tif_fd
+
+
+using TiffReadWriteProc = uint32_t (*)(void*, void*, uint32_t);
+using TiffSeekProc = uint32_t (*)(void*, uint32_t, uint32_t);
+using TiffCloseProc = void (*)(void*);
+using TiffSizeProc = uint32_t (*)(void*);
+using TiffMapProc = uint32_t (*)(void*, void*, void*);
+using TiffUnmapProc = void (*)(void*, void*, uint32_t);
+
+extern void* ext_007B1980(
+    const char* name,
+    const char* mode,
+    void* clientdata,
+    TiffReadWriteProc readproc,
+    TiffReadWriteProc writeproc,
+    TiffSeekProc seekproc,
+    TiffCloseProc closeproc,
+    TiffSizeProc sizeproc,
+    TiffMapProc mapproc,
+    TiffUnmapProc unmapproc);
+
+extern void* fn_0079AC80(int32_t ifd, const char* name, const char* mode) {
+    TiffMapProc mapproc;
+    TiffUnmapProc unmapproc;
+
+    if (mode[1] == 'u' || (mode[1] != '\0' && mode[2] == 'u')) {
+        unmapproc = reinterpret_cast<TiffUnmapProc>(static_cast<uintptr_t>(0x006D80A0u));
+        mapproc = reinterpret_cast<TiffMapProc>(static_cast<uintptr_t>(0x006FA8E0u));
+    } else {
+        unmapproc = reinterpret_cast<TiffUnmapProc>(static_cast<uintptr_t>(0x0079AE40u));
+        mapproc = reinterpret_cast<TiffMapProc>(static_cast<uintptr_t>(0x0079ADD0u));
+    }
+
+    void* tif = ext_007B1980(
+        name,
+        mode,
+        reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ifd))),
+        reinterpret_cast<TiffReadWriteProc>(static_cast<uintptr_t>(0x0079ACF0u)),
+        reinterpret_cast<TiffReadWriteProc>(static_cast<uintptr_t>(0x0079AD20u)),
+        reinterpret_cast<TiffSeekProc>(static_cast<uintptr_t>(0x0079AD50u)),
+        reinterpret_cast<TiffCloseProc>(static_cast<uintptr_t>(0x0079ADA0u)),
+        reinterpret_cast<TiffSizeProc>(static_cast<uintptr_t>(0x0079ADC0u)),
+        mapproc,
+        unmapproc);
+
+    if (tif != nullptr) {
+        lift_field<int32_t>(tif, 0x04) = ifd;
+    }
+
+    return tif;
+}
+} // namespace lift_0079AC80
