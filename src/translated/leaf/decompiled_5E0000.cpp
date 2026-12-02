@@ -5425,3 +5425,23 @@ void fn_005E29C0(uintptr_t self, float value) {
     ext_00612460(result, value);
 }
 } // namespace lift_005E29C0
+
+// [0x005E46B0] sub_005E46B0 (95 bytes)
+namespace lift_005E46B0 {
+extern void* ext_0066AD10(void* out_str, uintptr_t arg);
+extern void ext_006A6C87(uintptr_t fn);
+
+extern uint32_t mem_00B45F0C;
+extern int mem_00B45EF0;
+
+// @name GetStaticObject_005E46B0
+// @summary Lazily constructs a function-local static at mem_00B45EF0 on first call (guard bit 0 in mem_00B45F0C), registers its teardown, and returns its address.
+void* fn_005E46B0() {
+    if ((mem_00B45F0C & 1u) == 0) {
+        mem_00B45F0C |= 1u;
+        ext_0066AD10(reinterpret_cast<void*>(&mem_00B45EF0), static_cast<uintptr_t>(0x00A911C4u));
+        ext_006A6C87(static_cast<uintptr_t>(0x0091E480u));
+    }
+    return reinterpret_cast<void*>(&mem_00B45EF0);
+}
+} // namespace lift_005E46B0
