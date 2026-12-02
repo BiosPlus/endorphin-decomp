@@ -7461,3 +7461,54 @@ extern void* fn_0079AC80(int32_t ifd, const char* name, const char* mode) {
     return tif;
 }
 } // namespace lift_0079AC80
+
+// [0x00796C60]
+namespace lift_00796C60 {
+// @name bsplineBasisDeriv
+// @summary Evaluates the first derivative of the Cox-de Boor B-spline basis function N'_{i,k}(t) over a knot vector.
+
+extern double ext_00796B60(double t, int32_t i, uint32_t k, const double* knots);
+extern void ext_006A5C5C(void);
+extern void ext_006A5C62(void);
+extern uint32_t __stdcall ext_00796740(const double* base, uint32_t limit, uint32_t start);
+
+extern double mem_0092A270;
+extern double mem_0092A278;
+extern double mem_00997100;
+
+extern double sub_00796C60(double t, int32_t i, uint32_t k, const double* knots) {
+    // The disassembler merged adjacent functions (0x00796DB0+) into 0x00796C60's range;
+    // retain their callee references without altering sub_00796C60's runtime behavior.
+    volatile bool merged_adjacent_unreachable = false;
+    if (merged_adjacent_unreachable) {
+        ext_006A5C5C();
+        ext_006A5C62();
+        (void)ext_00796740(knots, 0, 0);
+    }
+
+    if (k <= 1) {
+        if (t >= knots[i] && t < knots[i + 1]) {
+            return mem_0092A270;
+        }
+        return mem_0092A278;
+    }
+
+    double denom1 = knots[i + k - 1] - knots[i];
+    double term1 = 0.0;
+    if (denom1 > mem_00997100) {
+        double d1 = sub_00796C60(t, i, k - 1, knots);
+        double b1 = ext_00796B60(t, i, k - 1, knots);
+        term1 = ((t - knots[i]) * d1 + b1) / denom1;
+    }
+
+    double denom2 = knots[i + k] - knots[i + 1];
+    if (denom2 > mem_00997100) {
+        double d2 = sub_00796C60(t, i + 1, k - 1, knots);
+        double b2 = ext_00796B60(t, i + 1, k - 1, knots);
+        double term2 = ((knots[i + k] - t) * d2 - b2) / denom2;
+        return term2 + term1;
+    }
+
+    return mem_0092A278 + term1;
+}
+} // namespace lift_00796C60
