@@ -4068,3 +4068,40 @@ bool __thiscall fn_007646E0(void* self, void* node) {
     return true;
 }
 } // namespace lift_007646E0
+
+// [0x00764670]
+namespace lift_00764670 {
+// @name Unknown::processIfMatchingType_00764670
+// @class Unknown
+// @summary Checks the type of arg0's +0x158 subobject via vtable slot 0 (5, 6, or 4 with self+0x14c==1) and, if matched, allocates, processes, and removes a temporary object via self+0x4.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x14c uint8_t field_0x14c
+
+
+extern void* __fastcall ext_006C3030(void* self);
+extern void* __fastcall ext_006D3D70(void* self);
+extern void __fastcall ext_007294F0(void* self, void* edx_unused, void* arg0);
+extern bool __fastcall ext_006D5090(void* self, void* edx_unused, void* value);
+
+extern bool __fastcall fn_00764670(void* self, void* edx_unused, void* arg0) {
+    void* obj = ext_006C3030(arg0);
+    using Vfn0 = int32_t (__thiscall*)(void*);
+
+    auto vcall0 = [](void* p) -> int32_t {
+        void** vtable = *reinterpret_cast<void***>(p);
+        return reinterpret_cast<Vfn0>(vtable[0])(p);
+    };
+
+    if (vcall0(obj) != 5 && vcall0(obj) != 6) {
+        if (vcall0(obj) != 4 || lift_field<uint8_t>(self, 0x14c) != 1) {
+            return false;
+        }
+    }
+
+    void* mgr = lift_field<void*>(self, 0x04);
+    void* item = ext_006D3D70(mgr);
+    ext_007294F0(item, nullptr, arg0);
+    ext_006D5090(lift_field<void*>(self, 0x04), nullptr, item);
+    return true;
+}
+} // namespace lift_00764670
