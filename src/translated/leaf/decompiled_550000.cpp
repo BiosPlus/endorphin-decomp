@@ -12226,3 +12226,97 @@ void* fn_00558220(void* self, void* filter) {
     return vec;
 }
 } // namespace lift_00558220
+
+// [0x0055E560]
+namespace lift_0055E560 {
+void* ext_006D3DF0(void* self);
+void ext_0055E180(void* self, void* objRef);
+void* ext_006D5C40(void* self);
+void* ext_00403560(void* self, const void* src);
+void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+void ext_006D6AF0(void* self, uint32_t index, uint8_t value);
+uint32_t ext_006D6AD0(void* self, const char* arg);
+uint8_t ext_006D5FD0(void* self, void* arg1, void* arg2);
+uint32_t ext_006D5C30(void* self);
+bool ext_006D5190(void* self, void* item);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FCC;
+
+// @name Unknown::resolveVirtualResultOrThrow_0055E560
+// @class Unknown
+// @summary Resolve a virtual result from *arg0 and check its slot 0 against arg2; on failure build and throw a StringExceptionWithMember, otherwise reset flags, dispatch via ext_006D5FD0 with *arg1, and on zero result reconfigure and throw again.
+// @field Unknown +0x40 std::string field_0x40
+// @field Unknown +0x46C void* field_0x46C
+uint8_t fn_0055E560(void* self, void* arg0, void* arg1, void* arg2) {
+    using str_ctor_t = void(__thiscall*)(void*, const char*);
+    using c_str_t = const char*(__thiscall*)(void*);
+    using str_plus_t = void*(__cdecl*)(void*, const char*, void*);
+    using virt0_t = uint8_t(__thiscall*)(void*, void*);
+
+    uint8_t* obj = static_cast<uint8_t*>(self);
+
+    void* esi = ext_006D3DF0(*static_cast<void**>(arg0));
+
+    void** vtbl = *reinterpret_cast<void***>(esi);
+    uint8_t ok = reinterpret_cast<virt0_t>(vtbl[0])(esi, arg2);
+
+    if (!ok) {
+        ext_0055E180(self, obj + 0x46C);
+        const char* adj = static_cast<const char*>(ext_006D5C40(esi));
+
+        uint8_t msg[0x1C];
+        reinterpret_cast<str_ctor_t>(static_cast<uintptr_t>(mem_00924FE4))(msg, adj);
+
+        uint8_t exc[0x28];
+        ext_00403560(exc, msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x0095879Cu;
+        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009FA84Cu));
+        return 0;
+    }
+
+    ext_006D6AF0(esi, 1, 0);
+    ext_006D6AF0(esi, 2, 0);
+    ext_006D6AF0(esi, 3, 0);
+    ext_006D6AF0(esi, 4, 0);
+    ext_006D6AF0(esi, 5, 0);
+    ext_006D6AF0(esi, 6, 1);
+    ext_006D6AF0(esi, 8, 1);
+
+    const char* str40 = reinterpret_cast<c_str_t>(static_cast<uintptr_t>(mem_00924FF0))(obj + 0x40);
+    ext_006D6AD0(esi, str40);
+
+    uint8_t r = ext_006D5FD0(esi, *static_cast<void**>(arg1), nullptr);
+    if (r) {
+        ext_006D5190(*static_cast<void**>(arg0), esi);
+        return r;
+    }
+
+    ext_0055E180(self, obj + 0x46C);
+    if (ext_006D5C30(esi) == 9) {
+        uint8_t msgB[0x1C];
+        reinterpret_cast<str_ctor_t>(static_cast<uintptr_t>(mem_00924FE4))(
+            msgB, reinterpret_cast<const char*>(0x009587E0u));
+        uint8_t excB[0x28];
+        ext_00403560(excB, msgB);
+        *reinterpret_cast<uint32_t*>(excB) = 0x0095879Cu;
+        ext_006A6DD2(excB, reinterpret_cast<void*>(0x009FA84Cu));
+        return 0;
+    }
+
+    const char* adj2 = static_cast<const char*>(ext_006D5C40(esi));
+    uint8_t s3[0x1C];
+    reinterpret_cast<str_ctor_t>(static_cast<uintptr_t>(mem_00924FE4))(s3, adj2);
+
+    uint8_t tmp[0x1C];
+    reinterpret_cast<str_plus_t>(static_cast<uintptr_t>(mem_00924FCC))(
+        tmp, reinterpret_cast<const char*>(0x009587C8u), s3);
+
+    uint8_t excC[0x28];
+    ext_00403560(excC, tmp);
+    *reinterpret_cast<uint32_t*>(excC) = 0x0095879Cu;
+    ext_006A6DD2(excC, reinterpret_cast<void*>(0x009FA84Cu));
+    return 0;
+}
+} // namespace lift_0055E560
