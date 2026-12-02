@@ -7056,3 +7056,34 @@ void* __thiscall sub_006C35D0(void* self, uint32_t index, uint8_t force) {
     return base + index * 0x1f0 + 0x1e80;
 }
 } // namespace lift_006C35D0
+
+// [0x006CADF0]
+namespace lift_006CADF0 {
+// @name Unknown::initAndInsert_006CADF0
+// @class Unknown
+// @summary Initializes a local 40-byte entry, configures object fields and range, and inserts the entry.
+// @field Unknown +0x48 int32_t field_0x48
+// @field Unknown +0x4c int32_t field_0x4c
+
+
+extern void __thiscall ext_006C9F60(void* self);
+extern float __thiscall ext_006CD350(
+    void* self, uint32_t a0, uint32_t a1, uint32_t a2,
+    uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6,
+    uint32_t a7, uint32_t a8, uint32_t a9, uint32_t a10, uint32_t a11);
+extern void __thiscall ext_006C9AB0(void* self, uint32_t a0, uint32_t a1, float a2);
+extern void __thiscall ext_006CABD0(void* self, uint32_t a0, uint32_t a1, void* entry, uint32_t a2);
+
+extern void __thiscall fn_006CADF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
+    uint8_t entry[40] = {};
+    ext_006C9F60(entry);
+    ext_006C9F60(entry);
+
+    lift_field<int32_t>(self, 0x48) = -1;
+    lift_field<int32_t>(self, 0x4c) = 0x7fffffff;
+
+    float f = ext_006CD350(self, a0, a1, a2, 8, 0x100, 0, 0, 0, 0x3eaaaaab, 0x3eaaaaab, 0, 0);
+    ext_006C9AB0(entry + 0x24, a0, a1, f);
+    ext_006CABD0(self, a0, a1, entry, a2);
+}
+} // namespace lift_006CADF0
