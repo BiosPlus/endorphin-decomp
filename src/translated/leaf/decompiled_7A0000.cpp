@@ -7537,3 +7537,66 @@ extern void __cdecl fn_007AA030(void* chunk, uint32_t streamIdx) {
     }
 }
 } // namespace lift_007AA030
+
+// [0x007A9760]
+namespace lift_007A9760 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A95F0(void* self);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name Scene3ds::FindMaterialByName
+// @class Scene3ds
+// @summary Validates the 3DS scene root, loads materials if needed, and looks up a material's chunk/data by name, writing it (or 0 if not found) to *out.
+// @field Scene3ds +0x00 void* rootChunk
+// @field Scene3ds +0x0C void* materials
+void sub_007A9760(void* self, const char* name, uint32_t* out) {
+    if (self == nullptr || name == nullptr || out == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void* rootChunk = lift_field<void*>(self, 0x00);
+    if (rootChunk == nullptr) {
+        ext_007AA510(5);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t chunkId = *reinterpret_cast<const uint32_t*>(rootChunk);
+    if (chunkId != 0x3DAA && chunkId != 0x4D4D && chunkId != 0xC23D) {
+        ext_007AA510(6);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007A95F0(self);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    void* materials = lift_field<void*>(self, 0x0C);
+    uint32_t count = *reinterpret_cast<const uint32_t*>(materials);
+    uint32_t result = 0;
+
+    if (count > 0) {
+        uintptr_t entries = *reinterpret_cast<const uintptr_t*>(
+            reinterpret_cast<const uint8_t*>(materials) + 0x04);
+        for (uint32_t i = 0; i < count; ++i) {
+            uintptr_t entry = entries + static_cast<uintptr_t>(i) * 0x08;
+            const char* entryName = *reinterpret_cast<const char* const*>(entry);
+            if (std::strcmp(name, entryName) == 0) {
+                result = *reinterpret_cast<const uint32_t*>(entry + 0x04);
+                break;
+            }
+        }
+    }
+
+    *out = result;
+}
+} // namespace lift_007A9760
