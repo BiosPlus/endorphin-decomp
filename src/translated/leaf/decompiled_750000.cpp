@@ -7167,3 +7167,172 @@ uint8_t __thiscall fn_0075A890(void* self, void* sceneObj, uint8_t includeConten
     return 1;
 }
 } // namespace lift_0075A890
+
+// [0x0075A0B0]
+namespace lift_0075A0B0 {
+// @name Unknown::serializeCamerasAndSettings_0075A0B0
+// @class Unknown
+// @summary Serializes camera entries, viewport/renderer settings, and table items to the stream at this+0xAC+4.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0x50 int64_t field_0x50
+// @field Unknown +0x58 uint8_t field_0x58
+
+
+    extern uint8_t mem_00AA94F4;
+    extern uint8_t mem_00AA9504;
+    extern uint8_t mem_00AA9514;
+    extern uint8_t mem_00AA9524;
+    extern uint8_t mem_00AA9534;
+    extern uint8_t mem_00AA9544;
+    extern uint8_t mem_00AA9554;
+    extern uint8_t mem_00AABC10;
+    extern uint8_t mem_00AABC84;
+    extern uint8_t mem_00AAC1C4;
+    extern uint8_t mem_00AACAB8;
+    extern uint8_t mem_00AAD814;
+    extern uint8_t mem_00AAD828;
+    extern uint8_t mem_00AAD834;
+    extern uint8_t mem_00AAD844;
+    extern uint8_t mem_00AAD850;
+    extern uint8_t mem_00AAD860;
+    extern uint8_t mem_00AAD86C;
+    extern uint8_t mem_00AAD880;
+    extern uint8_t mem_00AAD890;
+
+    void* __thiscall ext_006BC7E0(void* self);
+    void* __thiscall ext_006BC7F0(void* self);
+    void __thiscall ext_007275F0(void* self, const void* str);
+    void __thiscall ext_00728410(void* self);
+    int32_t __thiscall ext_006E7F90(void* self);
+    void __thiscall ext_007279A0(void* self, int32_t val);
+    void __thiscall ext_007283B0(void* self);
+    int32_t __thiscall ext_006E7FB0(void* self);
+    void __thiscall ext_00727C80(void* self, int32_t val);
+    void __thiscall ext_007284D0(void* self);
+    void* __thiscall ext_006E8030(void* self);
+    void __thiscall ext_006C2E60(void* self, uint32_t flag);
+    void __thiscall ext_006C2F10(void* self, int32_t value);
+    bool __thiscall ext_0075B400(void* self, void* arg);
+    bool __thiscall ext_0075B430(void* self, void* arg);
+    bool __thiscall ext_00778060(void* self, void* obj);
+    bool __thiscall ext_00778160(void* self, void* obj);
+    bool __thiscall ext_0075B4B0(void* self, void* arg);
+    uint8_t __thiscall ext_0075D180(void* self, void* target);
+    void __thiscall ext_0075C840(void* self, void* arg);
+    int32_t __thiscall ext_006C3030(void* self, int32_t arg);
+    void __thiscall ext_0075E260(void* self, int32_t arg);
+    void* __thiscall ext_006E8810(void* self);
+    void* __thiscall ext_006E8050(void* self);
+    void* __thiscall ext_006E8070(void* self);
+    void* __thiscall ext_006E8080(void* self);
+    void* __thiscall ext_006E8060(void* self);
+    void* __thiscall ext_006E8040(void* self);
+    uint32_t __thiscall ext_006BB760(void* self);
+    int32_t __cdecl ext_006D9790(uint32_t key);
+    int32_t __cdecl ext_006D98A0(uint32_t key);
+    int32_t __thiscall ext_006BB790(void* self);
+    uintptr_t __thiscall ext_006BB7C0(void* self);
+    uintptr_t __thiscall ext_006BB820(void* self);
+    int32_t __thiscall ext_006BB7D0(void* self);
+    void* __thiscall ext_006BB830(void* self, int32_t index);
+    int32_t __thiscall ext_006E7460(void* self);
+    void __thiscall ext_007281B0(void* self, int64_t val);
+
+static inline void* stream_of(void* self) {
+    return static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+}
+
+static void serializeCameraEntry(void* self, void* cam) {
+    ext_006C2E60(cam, 0);
+    ext_006C2F10(cam, 1);
+    ext_0075B400(self, cam);
+    ext_0075B430(self, cam);
+    ext_00778060(self, cam);
+    ext_00778160(self, cam);
+    ext_0075B4B0(self, cam);
+    ext_0075D180(self, cam);
+    ext_0075C840(self, cam);
+    int32_t v = ext_006C3030(cam, 1);
+    ext_0075E260(self, v);
+    ext_007284D0(stream_of(self));
+    ext_007283B0(stream_of(self));
+}
+
+static void emitStringEntry(void* self, const void* key, int32_t val) {
+    void* s = stream_of(self);
+    ext_007275F0(s, key);
+    ext_007279A0(s, val);
+    ext_007283B0(s);
+}
+
+static void emitIntEntry(void* self, const void* key, int32_t val) {
+    void* s = stream_of(self);
+    ext_007275F0(s, key);
+    ext_00727C80(s, val);
+    ext_007283B0(s);
+}
+
+static void emitNamedCamera(void* self, void* cam, const void* name) {
+    serializeCameraEntry(self, cam);
+    void* s = stream_of(self);
+    ext_007275F0(s, &mem_00AACAB8);
+    ext_007279A0(s, static_cast<int32_t>(reinterpret_cast<uintptr_t>(name)));
+    ext_00728410(s);
+}
+
+extern void __thiscall fn_0075A0B0(void* self, void* arg0) {
+    void* objA = ext_006BC7E0(arg0);
+    void* objB = ext_006BC7F0(arg0);
+
+    ext_007275F0(stream_of(self), &mem_00AAD890);
+    ext_00728410(stream_of(self));
+
+    emitStringEntry(self, &mem_00AAD880, ext_006E7F90(objA));
+    emitIntEntry(self, &mem_00AAD86C, ext_006E7FB0(objA));
+
+    ext_007284D0(stream_of(self));
+    ext_007283B0(stream_of(self));
+
+    ext_007275F0(stream_of(self), &mem_00AAD860);
+    ext_00728410(stream_of(self));
+
+    ext_007275F0(stream_of(self), &mem_00AACAB8);
+    ext_007279A0(stream_of(self), static_cast<int32_t>(reinterpret_cast<uintptr_t>(&mem_00AA9554)));
+    ext_00728410(stream_of(self));
+
+    emitNamedCamera(self, ext_006E8030(objA), &mem_00AA9544);
+    emitNamedCamera(self, ext_006E8810(objA), &mem_00AA9524);
+    emitNamedCamera(self, ext_006E8050(objA), &mem_00AA9504);
+    emitNamedCamera(self, ext_006E8070(objA), &mem_00AA94F4);
+    emitNamedCamera(self, ext_006E8080(objA), &mem_00AA9514);
+    emitNamedCamera(self, ext_006E8060(objA), &mem_00AA9534);
+    serializeCameraEntry(self, ext_006E8040(objA));
+
+    emitIntEntry(self, &mem_00AAD850, ext_006D9790(ext_006BB760(objB)));
+    emitStringEntry(self, &mem_00AABC84, ext_006D98A0(ext_006BB760(objB)));
+    emitIntEntry(self, &mem_00AAD844, ext_006BB790(objB));
+    emitIntEntry(self, &mem_00AAD834, static_cast<int32_t>(ext_006BB7C0(objB)));
+    emitIntEntry(self, &mem_00AAD814, static_cast<int32_t>(ext_006BB820(objB)));
+
+    for (int32_t i = 0; i < ext_006BB7D0(objB); ++i) {
+        void* item = ext_006BB830(objB, i);
+        ext_007275F0(stream_of(self), &mem_00AAD828);
+        ext_007279A0(stream_of(self), ext_006E7460(item));
+        ext_00728410(stream_of(self));
+
+        int64_t q = lift_field<int64_t>(item, 0x50);
+        ext_007275F0(stream_of(self), &mem_00AAC1C4);
+        ext_007281B0(stream_of(self), q);
+        ext_007283B0(stream_of(self));
+
+        uint8_t b = lift_field<uint8_t>(item, 0x58);
+        emitIntEntry(self, &mem_00AABC10, static_cast<int32_t>(b));
+
+        ext_007284D0(stream_of(self));
+        ext_007283B0(stream_of(self));
+    }
+
+    ext_007284D0(stream_of(self));
+    ext_007283B0(stream_of(self));
+}
+} // namespace lift_0075A0B0
