@@ -12118,3 +12118,23 @@ void __thiscall fn_0067AEF0(void* self, int32_t index) {
     (void)reinterpret_cast<ResetEventFn>(mem_0092428C)(handle);
 }
 } // namespace lift_0067AEF0
+
+// [0x00679DB0] sub_00679DB0 (95 bytes)
+namespace lift_00679DB0 {
+extern void* ext_0066AD10(void* out_str, uintptr_t arg);
+extern void ext_006A6C87(uintptr_t fn);
+
+extern uint32_t mem_00B59F28;
+extern int mem_00B59F0C;
+
+// @name GetStaticObject_00679DB0
+// @summary Lazily constructs a function-local static at mem_00B59F0C on first call (guard bit 0 in mem_00B59F28), registers its teardown, and returns its address.
+void* fn_00679DB0() {
+    if ((mem_00B59F28 & 1u) == 0) {
+        mem_00B59F28 |= 1u;
+        ext_0066AD10(reinterpret_cast<void*>(&mem_00B59F0C), static_cast<uintptr_t>(0x00AA1FDCu));
+        ext_006A6C87(static_cast<uintptr_t>(0x00921A50u));
+    }
+    return reinterpret_cast<void*>(&mem_00B59F0C);
+}
+} // namespace lift_00679DB0
