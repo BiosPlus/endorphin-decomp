@@ -10196,3 +10196,24 @@ void* __thiscall fn_0078CA30(void* self) {
     return self;
 }
 } // namespace lift_0078CA30
+
+// [0x0078FF40]
+namespace lift_0078FF40 {
+extern const uint64_t mem_0092A278;
+    void __thiscall ext_0078D420(void* self, int32_t idx1, int32_t idx2, int32_t arg3, int32_t arg4);
+
+// @name Scene3ds::insertNonZeroWeights
+// @class Scene3ds
+// @summary Inserts 16 non-zero double weights and their corresponding indices into a Scene3ds edge/link table.
+void __stdcall fn_0078FF40(void* scene, const double* weights, const int32_t* indices, int32_t idx2) {
+    const double zero = *reinterpret_cast<const double*>(&mem_0092A278);
+    for (int32_t i = 0; i < 16; ++i) {
+        double val = weights[i];
+        if (val != zero) {
+            uint32_t parts[2];
+            std::memcpy(parts, &val, sizeof(val));
+            ext_0078D420(scene, indices[i], idx2, static_cast<int32_t>(parts[0]), static_cast<int32_t>(parts[1]));
+        }
+    }
+}
+} // namespace lift_0078FF40
