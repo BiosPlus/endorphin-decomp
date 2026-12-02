@@ -8970,3 +8970,25 @@ void __thiscall fn_00565FF0(void* self) {
     ext_00565B20(self, static_cast<uint8_t*>(self) + 0x27C, root_model);
 }
 } // namespace lift_00565FF0
+
+// [0x00565B20]
+namespace lift_00565B20 {
+// @name XSIImporter::importIKRootNode
+// @class XSIImporter
+// @summary Imports an XSI IK root node by setting its string property, dispatching joints, and applying post-processing.
+
+
+extern void __thiscall ext_00563740(void* this_ptr, void* target, void* src_obj);
+extern void __thiscall ext_00565260(void* self, void* target, void* src_obj);
+extern void __thiscall ext_00565B60(void* self, void* target, void* src_obj);
+
+void __thiscall fn_00565B20(void* self, void* target, void* src_obj) {
+    if (src_obj == nullptr || target == nullptr) {
+        return;
+    }
+
+    ext_00563740(self, target, src_obj);
+    ext_00565260(self, target, src_obj);
+    ext_00565B60(self, target, src_obj);
+}
+} // namespace lift_00565B20
