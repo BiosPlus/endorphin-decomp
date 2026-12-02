@@ -8001,3 +8001,151 @@ bool fn_0079C9C0(void* self, void* prop) {
     return result;
 }
 } // namespace lift_0079C9C0
+
+// [0x0079FE40]
+namespace lift_0079FE40 {
+// @name buildExtendedMeshFrom3dsNodes
+// @summary Extracts mesh name, properties, and four sets of vertex/attribute arrays from two 3DS tree roots into an initialized extended mesh buffer.
+// @field ExtendedMeshBuffer +0x00 char[11] name
+// @field ExtendedMeshBuffer +0x0b char[] materialName1
+// @field ExtendedMeshBuffer +0x22 uint16_t field_0x22
+// @field ExtendedMeshBuffer +0x24 uint16_t field_0x24
+// @field ExtendedMeshBuffer +0x2c uint16_t field_0x2c
+// @field ExtendedMeshBuffer +0x30 void* field_0x30
+// @field ExtendedMeshBuffer +0x34 void* field_0x34
+// @field ExtendedMeshBuffer +0x3c uint16_t field_0x3c
+// @field ExtendedMeshBuffer +0x40 void* field_0x40
+// @field ExtendedMeshBuffer +0x44 void* field_0x44
+// @field ExtendedMeshBuffer +0x4c uint16_t field_0x4c
+// @field ExtendedMeshBuffer +0x50 void* field_0x50
+// @field ExtendedMeshBuffer +0x54 void* field_0x54
+// @field ExtendedMeshBuffer +0x58 char[] materialName2
+// @field ExtendedMeshBuffer +0x74 uint16_t field_0x74
+// @field ExtendedMeshBuffer +0x78 void* field_0x78
+// @field ExtendedMeshBuffer +0x7c void* field_0x7c
+// @field ExtendedMeshBuffer +0x80 uint16_t field_0x80
+// @field ExtendedMeshBuffer +0x82 uint16_t field_0x82
+
+extern uint8_t mem_00B61219;
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B2D80(void* root, uint32_t key, void** out);
+extern void ext_007B3CF0(void* node);
+extern void ext_0079F790(void** pObjPtr, uint32_t count1, uint32_t count2, uint32_t count3, uint32_t count4);
+extern uint32_t ext_007B2B60(void* root, void* out_va);
+extern void ext_007B7110(void* node);
+
+static void copyMeshArrays(uint8_t* mesh, uint8_t* data, uint32_t count,
+                           size_t offCount, size_t offArrA, size_t offArrB, size_t elemBSize) {
+    if (count == 0) {
+        return;
+    }
+    lift_field<uint16_t>(mesh, offCount) = lift_field<uint16_t>(data, 0x00);
+    uint8_t* srcA = lift_field<uint8_t*>(data, 0x10);
+    uint8_t* srcB = lift_field<uint8_t*>(data, 0x14);
+    uint8_t* dstA = lift_field<uint8_t*>(mesh, offArrA);
+    uint8_t* dstB = lift_field<uint8_t*>(mesh, offArrB);
+    std::memcpy(dstA, srcA, static_cast<size_t>(count) * 0x1C);
+    std::memcpy(dstB, srcB, static_cast<size_t>(count) * elemBSize);
+}
+
+void fn_0079FE40(void* root, void* root2, void** outMeshPtr) {
+    if (root == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void* node_b010 = root;
+    void* node_b020 = nullptr;
+    void* node_b023 = nullptr;
+    void* node_b024 = nullptr;
+
+    ext_007B2D80(root, 0xB010, &node_b010);
+    ext_007B2D80(root, 0xB020, &node_b020);
+    ext_007B2D80(root, 0xB023, &node_b023);
+    ext_007B2D80(root, 0xB024, &node_b024);
+
+    ext_007B3CF0(node_b010);
+    uint8_t* data_b010 = lift_field<uint8_t*>(node_b010, 0x0C);
+
+    uint32_t count_b020 = 0;
+    uint8_t* data_b020 = nullptr;
+    if (node_b020 != nullptr) {
+        ext_007B3CF0(node_b020);
+        data_b020 = lift_field<uint8_t*>(node_b020, 0x0C);
+        count_b020 = lift_field<uint32_t>(data_b020, 0x0C);
+    }
+
+    uint32_t count_b023 = 0;
+    uint8_t* data_b023 = nullptr;
+    if (node_b023 != nullptr) {
+        ext_007B3CF0(node_b023);
+        data_b023 = lift_field<uint8_t*>(node_b023, 0x0C);
+        count_b023 = lift_field<uint32_t>(data_b023, 0x0C);
+    }
+
+    uint32_t count_b024 = 0;
+    uint8_t* data_b024 = nullptr;
+    if (node_b024 != nullptr) {
+        ext_007B3CF0(node_b024);
+        data_b024 = lift_field<uint8_t*>(node_b024, 0x0C);
+        count_b024 = lift_field<uint32_t>(data_b024, 0x0C);
+    }
+
+    void* node2_b010 = nullptr;
+    void* node2_b020 = nullptr;
+    uint8_t* data2_b010 = nullptr;
+    uint8_t* data2_b020 = nullptr;
+    uint32_t count2_b020 = 0;
+
+    if (root2 != nullptr) {
+        ext_007B2D80(root2, 0xB010, &node2_b010);
+        if (node2_b010 != nullptr) {
+            ext_007B3CF0(node2_b010);
+            data2_b010 = lift_field<uint8_t*>(node2_b010, 0x0C);
+        }
+        ext_007B2D80(root2, 0xB020, &node2_b020);
+        if (node2_b020 != nullptr) {
+            ext_007B3CF0(node2_b020);
+            data2_b020 = lift_field<uint8_t*>(node2_b020, 0x0C);
+            count2_b020 = lift_field<uint32_t>(data2_b020, 0x0C);
+        }
+    }
+
+    ext_0079F790(outMeshPtr, count_b020, count_b023, count_b024, count2_b020);
+
+    uint8_t* mesh = reinterpret_cast<uint8_t*>(*outMeshPtr);
+    const char* name = lift_field<const char*>(data_b010, 0x00);
+    std::strcpy(reinterpret_cast<char*>(mesh), name);
+
+    lift_field<uint16_t>(mesh, 0x22) = lift_field<uint16_t>(data_b010, 0x04);
+    lift_field<uint16_t>(mesh, 0x24) = lift_field<uint16_t>(data_b010, 0x06);
+
+    ext_007B2B60(node_b010, mesh + 0x0B);
+    ext_007B2B60(node2_b010, mesh + 0x58);
+
+    copyMeshArrays(mesh, data2_b020, count2_b020, 0x74, 0x78, 0x7C, 0x0C);
+
+    if (data2_b010 != nullptr) {
+        lift_field<uint16_t>(mesh, 0x80) = lift_field<uint16_t>(data2_b010, 0x04);
+        lift_field<uint16_t>(mesh, 0x82) = lift_field<uint16_t>(data2_b010, 0x06);
+    }
+
+    copyMeshArrays(mesh, data_b020, count_b020, 0x2C, 0x30, 0x34, 0x0C);
+    copyMeshArrays(mesh, data_b023, count_b023, 0x3C, 0x40, 0x44, 0x04);
+    copyMeshArrays(mesh, data_b024, count_b024, 0x4C, 0x50, 0x54, 0x04);
+
+    ext_007B7110(node_b020);
+    ext_007B7110(node_b023);
+    ext_007B7110(node_b024);
+    ext_007B7110(node_b010);
+    if (node2_b020 != nullptr) {
+        ext_007B7110(node2_b020);
+    }
+    if (node2_b010 != nullptr) {
+        ext_007B7110(node2_b010);
+    }
+}
+} // namespace lift_0079FE40
