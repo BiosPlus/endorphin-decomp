@@ -3501,7 +3501,7 @@ struct Unknown_Fields {
     // +0xA8  int32_t                  field_0xA8  (evidence: 0x007CDB70) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  std::uint8_t             field_0xA8  (evidence: 0x0044D190, 0x00531C80) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  uint32_t                 field_0xA8  (evidence: 0x00408BE0, 0x004754D0, 0x0049F300, 0x00582010, 0x006D6350, 0x007C9BF0) // CONFLICT: multiple definitions at +0xA8
-    // +0xA8  uint8_t                  field_0xA8  (evidence: 0x0049F8D0, 0x004FFFA0, 0x00502280, 0x006B6290, 0x006B6320) // CONFLICT: multiple definitions at +0xA8
+    // +0xA8  uint8_t                  field_0xA8  (evidence: 0x004510E0, 0x0049F8D0, 0x004FFFA0, 0x00502280, 0x006B6290, 0x006B6320) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  void*                    field_0xA8  (evidence: 0x0043EFA0, 0x005442D0, 0x006D5E30, 0x006D5FD0, 0x006D68B0, 0x006D6D10) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  double                   field_0xa8  (evidence: 0x00791210, 0x00791610) // CONFLICT: multiple definitions at +0xA8
     // +0xA8  float                    field_0xa8  (evidence: 0x0052FA40, 0x00587650, 0x005CF150, 0x0063CE60, 0x00656F10, 0x00804530) // CONFLICT: multiple definitions at +0xA8
@@ -6874,6 +6874,7 @@ struct Unknown_Fields {
     // +0xC80 std::uint8_t             subobj_0xC80  (evidence: 0x0044D190) // CONFLICT: multiple definitions at +0xC80
     // +0xCF4 uint8_t                  field_0xCF4  (evidence: 0x0044D560) // CONFLICT: multiple definitions at +0xCF4
     // +0xCF4 std::uint8_t             subobj_0xCF4  (evidence: 0x0044D190) // CONFLICT: multiple definitions at +0xCF4
+    // +0xD14 void*                    field_0xD14  (evidence: 0x004510E0)
     // +0xD28 double                   field_0xD28  (evidence: 0x007155B0, 0x0071C250)
     // +0xD5C std::uint32_t            brush_0xD5C_vfptr  (evidence: 0x0044D190) // CONFLICT: multiple definitions at +0xD5C
     // +0xD5C uint32_t                 field_0xD5C  (evidence: 0x0044D560) // CONFLICT: multiple definitions at +0xD5C

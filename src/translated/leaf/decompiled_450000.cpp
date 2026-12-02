@@ -8868,3 +8868,39 @@ void fn_00451140(void* self, uint32_t arg1, uint32_t arg2) {
     ext_0044E600(self, arg1, arg2);
 }
 } // namespace lift_00451140
+
+// [0x004510E0]
+namespace lift_004510E0 {
+extern void __thiscall ext_00450630(void* self, int32_t width, int32_t height);
+extern void __thiscall ext_0044E600(void* self, int32_t width, int32_t height);
+extern uintptr_t mem_0092566C; // USER32!GetClientRect
+
+struct LiftRect {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+using GetClientRectFn = int32_t(__stdcall*)(void* hWnd, LiftRect* lpRect);
+
+// @name Unknown::layoutToClientRect_004510E0
+// @class Unknown
+// @summary If the enabled byte is set, reads the client rect of the window at +0xD14 and lays out child controls using its width and height
+// @field Unknown +0xA8 uint8_t field_0xA8
+// @field Unknown +0xD14 void* field_0xD14
+void __thiscall sub_004510E0(void* self) {
+    if (lift_field<uint8_t>(self, 0xA8) == 0) {
+        return;
+    }
+
+    LiftRect rc{};
+    void* hwnd = lift_field<void*>(self, 0xD14);
+    reinterpret_cast<GetClientRectFn>(mem_0092566C)(hwnd, &rc);
+
+    int32_t width = rc.right - rc.left;
+    int32_t height = rc.bottom - rc.top;
+    ext_00450630(self, width, height);
+    ext_0044E600(self, width, height);
+}
+} // namespace lift_004510E0
