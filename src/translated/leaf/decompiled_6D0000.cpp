@@ -9727,3 +9727,36 @@ void fn_006DA370(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int
     *static_cast<int64_t*>(self) = r;
 }
 } // namespace lift_006DA370
+
+// [0x006DAB00] sub_006DAB00 (154 bytes)
+namespace lift_006DAB00 {
+// Known callee 0x006DA370: Int64SelectorFold (Selector-driven 64-bit fold of six int32 inputs; result stored through self.)
+void ext_006DA370(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6);
+// Known callee 0x006A7310: sub_006A7310 (stdcall; takes two 64-bit values as four dwords, returns 64-bit in edx:eax)
+extern uint64_t __stdcall ext_006A7310(uint32_t a_lo, uint32_t a_hi, uint32_t b_lo, uint32_t b_hi);
+
+// @name Int64SelectorAccumulate
+// @class Int64SelectorFold
+// @summary Folds six int32 inputs through the selector fold; when a6 is nonzero, also adds ext_006A7310(self+99, 100) into the int64 at self+0.
+// @field Int64SelectorFold +0x00 int64_t field_0x00
+void fn_006DAB00(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7) {
+    int64_t* acc = static_cast<int64_t*>(self);
+
+    if (a6 == 0) {
+        ext_006DA370(self, a1, a2, a3, a4, a5, a7);
+        return;
+    }
+
+    ext_006DA370(self, 0, 0, 0, a6, 0, a7);
+
+    const uint64_t x = static_cast<uint64_t>(*acc) + 99u;
+    const uint64_t g = ext_006A7310(static_cast<uint32_t>(x),
+                                    static_cast<uint32_t>(x >> 32),
+                                    100u,
+                                    0u);
+
+    ext_006DA370(self, a1, a2, a3, a4, a5, a7);
+
+    *acc = static_cast<int64_t>(static_cast<uint64_t>(*acc) + g);
+}
+} // namespace lift_006DAB00
