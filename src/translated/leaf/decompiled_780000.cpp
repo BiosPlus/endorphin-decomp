@@ -9645,3 +9645,239 @@ uint8_t __thiscall fn_007863A0(void* self, const uint32_t* arg1, uint32_t arg2) 
     return result;
 }
 } // namespace lift_007863A0
+
+// [0x007865F0]
+namespace lift_007865F0 {
+// @name EulerCurveFilter::filterClonedCurves
+// @class EulerCurveFilter
+// @summary Unwraps Euler angle curves across their shared timestamp range, handles gimbal lock, and filters by angular velocity threshold.
+// @field EulerCurveFilter +0x10 uint8_t[8] field_0x10
+// @field EulerCurveFilter +0x18 uint8_t[8] field_0x18
+// @field EulerCurveFilter +0x20 uint8_t[1] field_0x20
+// @field EulerCurveFilter +0x78 double field_0x78
+// @field EulerCurveFilter +0x80 uint8_t field_0x80
+
+
+    int32_t __fastcall ext_006DEEC0(void* self);
+    int32_t __thiscall ext_006E3F40(void* self, int32_t arg0);
+    int32_t __fastcall ext_006CA6A0(void* self);
+    void* __thiscall ext_006CA020(void* self, int32_t n);
+    uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+    void* __fastcall ext_00785440(void* self);
+    void* __fastcall ext_00785470(void* self);
+    void* __thiscall ext_006DE1A0(void* self, uint32_t arg0);
+    void* __thiscall ext_007AE190(void* self);
+    void __thiscall ext_00785450(void* self, void* arg0);
+    void __thiscall ext_00785480(void* self, void* arg0);
+    uint8_t __thiscall ext_007AE280(void* self, void* const* arr, int32_t n);
+    uint8_t __thiscall ext_007AE420(void* self, void** items, int32_t count);
+    double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex);
+    void ext_00872828(void);
+    void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+    void __fastcall ext_007AE1F0(void* self);
+    float __fastcall ext_006C9E80(void* self);
+    double __cdecl ext_006E4CD0(double a, double b);
+    double __cdecl ext_006A73CC(double a, double b);
+    void __fastcall ext_00789BA0(void* self, int edx_unused, int32_t value);
+    uint32_t __fastcall ext_006C9C30(void* self);
+    double __cdecl ext_00787010(const double* a, const double* b);
+    void __thiscall ext_006E4240(void* self, void* cloned, int64_t startTime, int64_t endTime, int32_t a, int32_t b);
+    void __thiscall ext_006DE130(void* self, int32_t unused_arg);
+    void* __cdecl ext_00715BE0(void* dst, const void* src);
+
+    extern const int32_t mem_00996D70[];
+    extern const double mem_00993C78;
+    extern const double mem_00993CC0;
+    extern const double mem_00993C68;
+    extern const double mem_00993810;
+    extern const double mem_00993828;
+    extern const double mem_00993CB8;
+
+static inline int32_t float_to_bits(float f) {
+    int32_t bits = 0;
+    std::memcpy(&bits, &f, sizeof(bits));
+    return bits;
+}
+
+extern uint8_t __thiscall fn_007865F0(void* self, void* arg0) {
+    if (!arg0) {
+        ext_006E7410(reinterpret_cast<uint8_t*>(self) + 0x20, 2, 0x00AAF4A0);
+        return 0;
+    }
+
+    using GetTypeFn = int32_t (__thiscall*)(void*);
+    using GetChannelFn = void* (__thiscall*)(void*, int32_t);
+    void** vtbl = *reinterpret_cast<void***>(arg0);
+    if (reinterpret_cast<GetTypeFn>(vtbl[0x14 / 4])(arg0) != 3) {
+        ext_006E7410(reinterpret_cast<uint8_t*>(self) + 0x20, 2, 0x00AAF4A0);
+        return 0;
+    }
+    if (lift_field<int32_t>(arg0, 0x54) != 2) {
+        ext_006E7410(reinterpret_cast<uint8_t*>(self) + 0x20, 2, 0x00AAF4A0);
+        return 0;
+    }
+
+    void* srcCurves[3] = { nullptr, nullptr, nullptr };
+    srcCurves[0] = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_006DEEC0(reinterpret_cast<GetChannelFn>(vtbl[0x18 / 4])(arg0, 0))));
+    srcCurves[1] = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_006DEEC0(reinterpret_cast<GetChannelFn>(vtbl[0x18 / 4])(arg0, 1))));
+    srcCurves[2] = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_006DEEC0(reinterpret_cast<GetChannelFn>(vtbl[0x18 / 4])(arg0, 2))));
+
+    if (ext_006E3F40(arg0, 0) == 0) {
+        ext_006E7410(reinterpret_cast<uint8_t*>(self) + 0x20, 0, 0x00AAF4D4);
+        return 0;
+    }
+
+    int64_t minTime = 0x7FFFFFFFFFFFFFFFLL;
+    for (int i = 0; i < 3; ++i) {
+        void* curve = srcCurves[i];
+        if (ext_006CA6A0(curve) != 0) {
+            uint32_t pair[2] = { 0, 0 };
+            void* entry = ext_006CA020(curve, 0);
+            uint32_t* p = ext_006C9F00(entry, pair);
+            int64_t t = *reinterpret_cast<int64_t*>(p);
+            if (t < minTime) {
+                minTime = t;
+            }
+        }
+    }
+    int64_t selfStart = *reinterpret_cast<int64_t*>(ext_00785440(self));
+    int64_t startTime = (minTime < selfStart) ? selfStart : minTime;
+
+    int64_t maxTime = static_cast<int64_t>(0x8000000000000001ULL);
+    for (int i = 0; i < 3; ++i) {
+        void* curve = srcCurves[i];
+        int32_t cnt = ext_006CA6A0(curve);
+        if (cnt != 0) {
+            uint32_t pair[2] = { 0, 0 };
+            void* entry = ext_006CA020(curve, cnt - 1);
+            uint32_t* p = ext_006C9F00(entry, pair);
+            int64_t t = *reinterpret_cast<int64_t*>(p);
+            if (t > maxTime) {
+                maxTime = t;
+            }
+        }
+    }
+    int64_t selfEnd = *reinterpret_cast<int64_t*>(ext_00785470(self));
+    int64_t endTime = (maxTime > selfEnd) ? selfEnd : maxTime;
+
+    void* cloned = ext_006DE1A0(arg0, 0);
+    void** clonedVtbl = *reinterpret_cast<void***>(cloned);
+    void* clonedCurves[3] = { nullptr, nullptr, nullptr };
+    clonedCurves[0] = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_006DEEC0(reinterpret_cast<GetChannelFn>(clonedVtbl[0x18 / 4])(cloned, 0))));
+    clonedCurves[1] = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_006DEEC0(reinterpret_cast<GetChannelFn>(clonedVtbl[0x18 / 4])(cloned, 1))));
+    clonedCurves[2] = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        ext_006DEEC0(reinterpret_cast<GetChannelFn>(clonedVtbl[0x18 / 4])(cloned, 2))));
+
+    uint8_t resampler[128] = {};
+    ext_007AE190(resampler);
+    ext_00785450(resampler, reinterpret_cast<uint8_t*>(self) + 0x10);
+    ext_00785480(resampler, reinterpret_cast<uint8_t*>(self) + 0x18);
+    if (ext_007AE280(resampler, clonedCurves, 3)) {
+        ext_007AE420(resampler, clonedCurves, 3);
+    }
+
+    int32_t outIdx0 = 0;
+    int32_t outIdx1 = 0;
+    int32_t startIdx = static_cast<int32_t>(ext_006CAEF0(clonedCurves[0], startTime, &outIdx0));
+    int32_t endIdx = static_cast<int32_t>(ext_006CAEF0(clonedCurves[0], endTime, &outIdx1));
+
+    if (startIdx == -1) {
+        ext_006E7410(reinterpret_cast<uint8_t*>(self) + 0x20, 0, 0x00AAF4D4);
+        ext_007AE1F0(resampler);
+        return 0;
+    }
+
+    double prev[3] = { 0.0, 0.0, 0.0 };
+    double cur[3] = { 0.0, 0.0, 0.0 };
+    double raw[3] = { 0.0, 0.0, 0.0 };
+
+    if (startIdx > 0) {
+        prev[2] = static_cast<double>(ext_006C9E80(ext_006CA020(clonedCurves[2], startIdx)));
+        prev[1] = static_cast<double>(ext_006C9E80(ext_006CA020(clonedCurves[1], startIdx)));
+        prev[0] = static_cast<double>(ext_006C9E80(ext_006CA020(clonedCurves[0], startIdx)));
+    }
+
+    for (int32_t i = startIdx; i <= endIdx; ++i) {
+        raw[0] = static_cast<double>(ext_006C9E80(ext_006CA020(clonedCurves[0], i)));
+        raw[1] = static_cast<double>(ext_006C9E80(ext_006CA020(clonedCurves[1], i)));
+        raw[2] = static_cast<double>(ext_006C9E80(ext_006CA020(clonedCurves[2], i)));
+
+        int32_t order = lift_field<int32_t>(arg0, 0x60);
+        if (order == 12) {
+            ext_00715BE0(cur, raw);
+        } else {
+            const int32_t* perm = &mem_00996D70[order * 3];
+            int32_t i0 = perm[0];
+            int32_t i1 = perm[1];
+            int32_t i2 = perm[2];
+
+            double p0 = prev[i0];
+            double p1 = prev[i1];
+            double p2 = prev[i2];
+
+            double alt0 = raw[i0] + mem_00993C78;
+            double alt1 = mem_00993C78 - raw[i1];
+            double alt2 = raw[i2] + mem_00993C78;
+
+            double r0 = ext_006E4CD0(raw[i0], p0);
+            double r1 = ext_006E4CD0(raw[i1], p1);
+            double r2 = ext_006E4CD0(raw[i2], p2);
+
+            alt0 = ext_006E4CD0(alt0, p0);
+            alt1 = ext_006E4CD0(alt1, p1);
+            alt2 = ext_006E4CD0(alt2, p2);
+
+            double dR = (r0 - p0) * (r0 - p0) + (r1 - p1) * (r1 - p1) + (r2 - p2) * (r2 - p2);
+            double dAlt = (alt0 - p0) * (alt0 - p0) + (alt1 - p1) * (alt1 - p1) + (alt2 - p2) * (alt2 - p2);
+
+            if (dAlt < dR) {
+                cur[i0] = alt0;
+                cur[i1] = alt1;
+                cur[i2] = alt2;
+            } else {
+                cur[i0] = r0;
+                cur[i1] = r1;
+                cur[i2] = r2;
+            }
+
+            double modAngle = std::fmod(std::fmod(cur[i1], mem_00993CC0) + mem_00993CC0, mem_00993CC0);
+            if (std::fabs(modAngle - mem_00993C68) <= mem_00993810) {
+                double halfSum = ((prev[i0] - cur[i0]) + (prev[i2] - cur[i2])) * mem_00993828;
+                cur[i0] += halfSum;
+                cur[i2] += halfSum;
+            } else if (std::fabs(modAngle - mem_00993CB8) <= mem_00993810) {
+                double halfDiff = ((prev[i0] - cur[i0]) - (prev[i2] - cur[i2])) * mem_00993828;
+                cur[i0] += halfDiff;
+                cur[i2] -= halfDiff;
+            }
+        }
+
+        ext_00789BA0(ext_006CA020(clonedCurves[0], i), 0, float_to_bits(static_cast<float>(cur[0])));
+        ext_00789BA0(ext_006CA020(clonedCurves[1], i), 0, float_to_bits(static_cast<float>(cur[1])));
+        ext_00789BA0(ext_006CA020(clonedCurves[2], i), 0, float_to_bits(static_cast<float>(cur[2])));
+
+        if (ext_006C9C30(ext_006CA020(clonedCurves[0], i)) != 0x400) {
+            ext_006C9C30(ext_006CA020(clonedCurves[0], i));
+        }
+
+        if (lift_field<uint8_t>(self, 0x80) != 0) {
+            if (ext_00787010(prev, cur) < lift_field<double>(self, 0x78)) {
+                continue;
+            }
+        }
+        std::memcpy(prev, cur, sizeof(prev));
+    }
+
+    if (startIdx != endIdx) {
+        ext_006E4240(arg0, cloned, startTime, endTime, 0, 1);
+    }
+    ext_006DE130(cloned, 0);
+    ext_007AE1F0(resampler);
+    return 1;
+}
+} // namespace lift_007865F0
