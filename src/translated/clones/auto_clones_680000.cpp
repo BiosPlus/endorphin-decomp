@@ -9,7 +9,7 @@
 #include <new>
 #include <memory>
 #include <cstddef>
-#include "../include/lift_compat.h"
+#include "lift_compat.h"
 
 // [0x0068C830] ExprParser::ReadMethodType<Randomizer, float, {public: float __thiscall Randomizer::rand(void) const, 0}, 1>::vfunc_43 (170 bytes)
 namespace lift_0068C830 {

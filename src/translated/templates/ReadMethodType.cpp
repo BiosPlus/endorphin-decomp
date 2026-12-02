@@ -19,7 +19,7 @@ void* fn_00617340(void* self) {
 #include <new>
 #include <memory>
 #include <cstddef>
-#include "../include/lift_compat.h"
+#include "lift_compat.h"
 
 // [0x00504DA0] ExprParser::ReadMethodType<Interpreter, int, &public: int __thiscall Interpreter::bogus(void) const, 0>::vfunc_3 (43 bytes)
 namespace lift_00504DA0 {

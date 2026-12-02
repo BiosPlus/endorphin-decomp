@@ -1,0 +1,200 @@
+{
+  "phase1_byte_match": {
+    "in_scope_matched_funcs": 25788,
+    "in_scope_matched_bytes": 4190214,
+    "ai_matched_funcs": 21366,
+    "auto_solve_funcs": 4422,
+    "pure_cpp_matched_funcs": 2830,
+    "leaderboard": [
+      {
+        "model": "claude-haiku-5.5@low",
+        "matched_funcs": 9238,
+        "matched_bytes": 1963664,
+        "share_pct": 43.24
+      },
+      {
+        "model": "claude-haiku-5.5@medium",
+        "matched_funcs": 7031,
+        "matched_bytes": 682491,
+        "share_pct": 32.91
+      },
+      {
+        "model": "gemini-4-hydrogen@low",
+        "matched_funcs": 2190,
+        "matched_bytes": 716589,
+        "share_pct": 10.25
+      },
+      {
+        "model": "gemini-3.8-flash@low",
+        "matched_funcs": 1886,
+        "matched_bytes": 496648,
+        "share_pct": 8.83
+      },
+      {
+        "model": "gemini-3.8-flash@high",
+        "matched_funcs": 447,
+        "matched_bytes": 63301,
+        "share_pct": 2.09
+      },
+      {
+        "model": "claude-sonnet-5.5@low",
+        "matched_funcs": 390,
+        "matched_bytes": 93207,
+        "share_pct": 1.83
+      },
+      {
+        "model": "gemini-4-hydrogen@medium",
+        "matched_funcs": 108,
+        "matched_bytes": 62583,
+        "share_pct": 0.51
+      },
+      {
+        "model": "claude-sonnet-5.5@medium",
+        "matched_funcs": 37,
+        "matched_bytes": 7278,
+        "share_pct": 0.17
+      },
+      {
+        "model": "gemini-3.8-flash@medium",
+        "matched_funcs": 24,
+        "matched_bytes": 4976,
+        "share_pct": 0.11
+      },
+      {
+        "model": "claude-sonnet-5.5@high",
+        "matched_funcs": 10,
+        "matched_bytes": 2324,
+        "share_pct": 0.05
+      },
+      {
+        "model": "claude-opus-5.5@low",
+        "matched_funcs": 2,
+        "matched_bytes": 444,
+        "share_pct": 0.01
+      },
+      {
+        "model": "claude-opus-5.5@medium",
+        "matched_funcs": 1,
+        "matched_bytes": 49,
+        "share_pct": 0.0
+      },
+      {
+        "model": "gemini-4-argon@high",
+        "matched_funcs": 1,
+        "matched_bytes": 10,
+        "share_pct": 0.0
+      },
+      {
+        "model": "gemini-4-neon@medium",
+        "matched_funcs": 1,
+        "matched_bytes": 1790,
+        "share_pct": 0.0
+      }
+    ]
+  },
+  "phase2_cpp20_translation": {
+    "lifted_asm_funcs": 23923,
+    "lifted_asm_bytes": 4071325,
+    "total_field_annotations": 54021,
+    "leaderboard": [
+      {
+        "model": "claude-haiku-5.5@low",
+        "lifted_funcs": 8525,
+        "lifted_bytes": 1241243,
+        "fields_recovered": 26285,
+        "share_pct": 35.64
+      },
+      {
+        "model": "script:auto_lift_clone",
+        "lifted_funcs": 7089,
+        "lifted_bytes": 734365,
+        "fields_recovered": 7553,
+        "share_pct": 29.63
+      },
+      {
+        "model": "gemini-4-hydrogen@low",
+        "lifted_funcs": 5028,
+        "lifted_bytes": 1843944,
+        "fields_recovered": 18514,
+        "share_pct": 21.02
+      },
+      {
+        "model": "script:auto_lift",
+        "lifted_funcs": 2658,
+        "lifted_bytes": 31205,
+        "fields_recovered": 50,
+        "share_pct": 11.11
+      },
+      {
+        "model": "claude-sonnet-5.5@low",
+        "lifted_funcs": 319,
+        "lifted_bytes": 43557,
+        "fields_recovered": 766,
+        "share_pct": 1.33
+      },
+      {
+        "model": "claude-haiku-5.5@medium",
+        "lifted_funcs": 92,
+        "lifted_bytes": 18407,
+        "fields_recovered": 156,
+        "share_pct": 0.38
+      },
+      {
+        "model": "gemini-4-neon@low",
+        "lifted_funcs": 69,
+        "lifted_bytes": 104671,
+        "fields_recovered": 273,
+        "share_pct": 0.29
+      },
+      {
+        "model": "claude-opus-5.5@low",
+        "lifted_funcs": 53,
+        "lifted_bytes": 29802,
+        "fields_recovered": 145,
+        "share_pct": 0.22
+      },
+      {
+        "model": "gemini-4-hydrogen@medium",
+        "lifted_funcs": 47,
+        "lifted_bytes": 18724,
+        "fields_recovered": 196,
+        "share_pct": 0.2
+      },
+      {
+        "model": "gemini-4-neon@medium",
+        "lifted_funcs": 15,
+        "lifted_bytes": 2841,
+        "fields_recovered": 36,
+        "share_pct": 0.06
+      },
+      {
+        "model": "claude-sonnet-5.5@medium",
+        "lifted_funcs": 11,
+        "lifted_bytes": 829,
+        "fields_recovered": 18,
+        "share_pct": 0.05
+      },
+      {
+        "model": "gemini-4-carbon@low",
+        "lifted_funcs": 9,
+        "lifted_bytes": 1044,
+        "fields_recovered": 18,
+        "share_pct": 0.04
+      },
+      {
+        "model": "gemini-4-carbon@medium",
+        "lifted_funcs": 5,
+        "lifted_bytes": 389,
+        "fields_recovered": 9,
+        "share_pct": 0.02
+      },
+      {
+        "model": "claude-opus-5.5@medium",
+        "lifted_funcs": 3,
+        "lifted_bytes": 304,
+        "fields_recovered": 2,
+        "share_pct": 0.01
+      }
+    ]
+  }
+}

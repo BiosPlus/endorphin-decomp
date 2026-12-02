@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-cpp20:
+    name: Safety Gate & C++20 Compile-Check (`ubuntu-latest`)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Safety gate (forbid binaries, .local/, or inline x86 assembly)
+        run: |
+          if git ls-files | grep -E '(^\.local/|^docs/|\.(exe|dll|obj|lib|pdb|idb)$)'; then
+            echo "ERROR: Forbidden binary or local file tracked in Git." >&2
+            exit 1
+          fi
+          if grep -rnE '\b__asm\b|__declspec\s*\(\s*naked\s*\)|\b_emit\b' src/ include/; then
+            echo "ERROR: Inline x86 assembly or _emit found in src/ or include/." >&2
+            exit 1
+          fi
+          echo "Safety gate passed: 0 forbidden binaries and 0 assembly blocks."
+
+      - name: Compile-check all src/translated/*.cpp translation units (C++20)
+        run: |
+          find src/translated -name '*.cpp' -print0 | \
+            xargs -0 -P "$(nproc)" -I {} sh -c 'g++ -std=c++20 -c -o /dev/null -Wall -Werror -Wno-unused -Wno-int-to-pointer-cast -Wno-attributes -Iinclude/translated -Iinclude/matched "$1" || { echo "COMPILE FAIL: $1" >&2; exit 1; }' _ {}
+          echo "All src/translated/*.cpp translation units compiled cleanly."

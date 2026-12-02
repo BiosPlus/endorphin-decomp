@@ -9,7 +9,7 @@
 #include <new>
 #include <memory>
 #include <cstddef>
-#include "../include/lift_compat.h"
+#include "lift_compat.h"
 
 // [0x00670330] ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>::vfunc_43 (170 bytes)
 namespace lift_00670330 {

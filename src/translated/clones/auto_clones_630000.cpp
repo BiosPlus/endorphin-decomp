@@ -9,7 +9,7 @@
 #include <new>
 #include <memory>
 #include <cstddef>
-#include "../include/lift_compat.h"
+#include "lift_compat.h"
 
 // [0x00633400] ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearStiffness(void) const, 0>::vfunc_43 (171 bytes)
 namespace lift_00633400 {

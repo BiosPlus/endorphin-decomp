@@ -1,0 +1,27 @@
+# Proprietary binaries and local caches (NEVER COMMIT)
+.local/
+.claude/
+docs/
+*.exe
+*.dll
+*.obj
+*.lib
+*.pdb
+*.idb
+*.iso
+*.gpr
+*.rep/
+
+# Build & editor artifacts
+build/
+out/
+.worktrees/
+__pycache__/
+*.pyc
+*.log
+*.tsv
+*.db
+*.lock
+*.bak*
+*_PLAN.md
+.DS_Store

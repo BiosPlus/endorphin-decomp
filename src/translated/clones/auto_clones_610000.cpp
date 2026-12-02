@@ -9,7 +9,7 @@
 #include <new>
 #include <memory>
 #include <cstddef>
-#include "../include/lift_compat.h"
+#include "lift_compat.h"
 
 // [0x00614FB0] ExprParser::ReadMethodType<NMData::TwistAndSwingLimit, float, &public: float __thiscall NMData::TwistAndSwingLimit::getTwistStiffness(void) const, 0>::vfunc_45 (171 bytes)
 namespace lift_00614FB0 {
