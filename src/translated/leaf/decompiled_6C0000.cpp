@@ -7525,3 +7525,64 @@ float __thiscall fn_006CCD20(void* self, int arg0) {
     return *reinterpret_cast<const float*>(&mem_00993838);
 }
 } // namespace lift_006CCD20
+
+// [0x006CCBF0]
+namespace lift_006CCBF0 {
+extern void* __thiscall ext_006CA020(void* self, int n);
+extern float __thiscall ext_006C9E80(void* self);
+extern int32_t __thiscall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006CA060(void* self, int arg0);
+extern uint32_t __thiscall ext_006C9C30(void* self);
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+extern void* __thiscall ext_006DBE10(void* self, void* arg);
+extern double __thiscall ext_006DADE0(void* self);
+extern float __thiscall ext_006CBF00(void* self, int arg0);
+
+extern uint32_t mem_00993838;
+extern double mem_00991558;
+
+// @name sub_006CCBF0
+// @summary Interpolates or retrieves a float value from entry at index arg0 based on mode and flags.
+// @field Unknown +0x24 uint32_t field_0x24
+float __thiscall fn_006CCBF0(void* self, int arg0) {
+    uint32_t mode = lift_field<uint32_t>(self, 0x24);
+    if (mode == 0) {
+        return *reinterpret_cast<const float*>(&mem_00993838);
+    }
+    if (mode == 1) {
+        void* entry0 = ext_006CA020(self, 0);
+        return ext_006C9E80(entry0);
+    }
+
+    int32_t count = ext_006CA6A0(self);
+    if (arg0 >= count - 1) {
+        int32_t last = ext_006CA6A0(self) - 1;
+        void* entry_last = ext_006CA020(self, last);
+        return ext_006C9E80(entry_last);
+    }
+
+    int idx0 = static_cast<int>(static_cast<double>(arg0));
+    void* obj_curr = ext_006CA060(self, idx0);
+    int idx1 = static_cast<int>(static_cast<double>(arg0 + 1));
+    void* obj_next = ext_006CA060(self, idx1);
+
+    uint32_t flags = ext_006C9C30(obj_curr);
+    if (flags == 2) {
+        return ext_006C9E80(obj_curr);
+    }
+    if (flags == 4 || flags == 8) {
+        uint32_t buf1[2];
+        uint32_t buf2[2];
+        uint32_t* p1 = ext_006C9F00(obj_curr, buf1);
+        uint32_t* p2 = ext_006C9F00(obj_next, buf2);
+        void* diff = ext_006DBE10(p2, p1);
+        float dt = static_cast<float>(ext_006DADE0(diff));
+        float v = ext_006CBF00(self, idx0);
+        float prod = static_cast<float>(static_cast<double>(v * dt) * mem_00991558);
+        float base = ext_006C9E80(obj_curr);
+        return base + prod;
+    }
+
+    return *reinterpret_cast<const float*>(&mem_00993838);
+}
+} // namespace lift_006CCBF0
