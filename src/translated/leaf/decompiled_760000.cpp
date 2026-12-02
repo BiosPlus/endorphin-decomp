@@ -3880,3 +3880,159 @@ L88D:
     return R;
 }
 } // namespace lift_00769190
+
+// [0x00766B00]
+namespace lift_00766B00 {
+// @name Export3DS::prepareScene
+// @class Export3DS
+// @summary Initializes 3DS export state, collects/truncates object and material names, and computes frame range.
+// @field Export3DS +0x04 void* field_0x04
+// @field Export3DS +0x08 uint8_t field_0x08
+// @field Export3DS +0xAC uint8_t field_0xAC
+// @field Export3DS +0xAD uint8_t field_0xAD
+// @field Export3DS +0xAE uint8_t field_0xAE
+// @field Export3DS +0xAF uint8_t field_0xAF
+// @field Export3DS +0xB0 uint8_t field_0xB0
+// @field Export3DS +0xB1 uint8_t field_0xB1
+// @field Export3DS +0xB2 uint8_t field_0xB2
+// @field Export3DS +0xB3 uint8_t field_0xB3
+// @field Export3DS +0xB4 uint8_t field_0xB4
+// @field Export3DS +0xB5 uint8_t field_0xB5
+// @field Export3DS +0xBC void* field_0xBC
+// @field Export3DS +0xC0 void* field_0xC0
+// @field Export3DS +0xC8 uint32_t field_0xC8
+// @field Export3DS +0xCC uint32_t field_0xCC
+// @field Export3DS +0x138 void* field_0x138
+// @field Export3DS +0x13C void* field_0x13C
+// @field Export3DS +0x2F0 uint64_t field_0x2F0
+// @field Export3DS +0x2F8 uint64_t field_0x2F8
+// @field Export3DS +0x300 uint8_t field_0x300
+
+
+extern uint32_t mem_00B61168;
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B5D2C0[];
+
+extern void* __thiscall ext_006BC370(void* self);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+extern uint32_t __thiscall ext_007AA910(const void* self, int32_t index);
+extern void ext_007A9230(void** slot);
+extern void ext_007AA300(void* slot, uint32_t mode);
+extern void ext_007A8B20(void** out_ptr);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_00771B90(void* self);
+extern void* __thiscall ext_006E62C0(void* self, const char* s);
+extern int32_t __thiscall ext_006D55F0(void* self);
+extern void* __thiscall ext_006D5600(void* self, uint32_t index);
+extern const char* __thiscall ext_006BADB0(void* self);
+extern void* __thiscall ext_006E6320(void* self, const char* s);
+extern uint8_t __thiscall ext_00771E00(void* self, void* arg1, uint32_t maxLen);
+extern const char* __thiscall ext_006E6340(void* self);
+extern void __thiscall ext_006BAC80(void* self, const char* arg1);
+extern int32_t __thiscall ext_006E9420(void* self);
+extern void* __thiscall ext_006D5620(void* self, int32_t index);
+extern void __thiscall ext_006DA370(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void __thiscall ext_00771C10(void* self);
+extern void __thiscall ext_006DE460(void* self);
+
+extern uint8_t __thiscall fn_00766B00(void* self, void* arg0) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    lift_field<void*>(obj, 0x13C) = ext_006BC370(lift_field<void*>(obj, 0x138));
+
+    bool ok = false;
+    if (arg0 != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(arg0);
+        auto vfunc14 = reinterpret_cast<uint8_t(__thiscall*)(void*, uint32_t)>(vtable[0x14 / 4]);
+        ok = (vfunc14(arg0, mem_00B61168) != 0);
+    }
+
+    if (!ok) {
+        ext_006E7440(obj + 0x8, 4);
+    } else {
+        lift_field<uint8_t>(obj, 0xAC) = (ext_007AA910(arg0, 8) == 1) ? 1 : 0;
+        lift_field<uint8_t>(obj, 0xAD) = (ext_007AA910(arg0, 7) == 1) ? 1 : 0;
+        lift_field<uint8_t>(obj, 0xAE) = (ext_007AA910(arg0, 9) == 1) ? 1 : 0;
+        lift_field<uint8_t>(obj, 0xAF) = (ext_007AA910(arg0, 10) == 1) ? 1 : 0;
+        lift_field<uint8_t>(obj, 0xB0) = (ext_007AA910(arg0, 11) == 1) ? 1 : 0;
+        lift_field<uint8_t>(obj, 0xB1) = (ext_007AA910(arg0, 12) == 1) ? 1 : 0;
+        lift_field<uint8_t>(obj, 0xB2) = (ext_007AA910(arg0, 13) == 1) ? 1 : 0;
+        lift_field<uint8_t>(obj, 0xB4) = (ext_007AA910(arg0, 1) == 1) ? 1 : 0;
+        lift_field<uint8_t>(obj, 0xB5) = (ext_007AA910(arg0, 14) == 1) ? 1 : 0;
+        lift_field<uint8_t>(obj, 0xB3) = (ext_007AA910(arg0, 17) == 1) ? 1 : 0;
+    }
+
+    if (lift_field<uint8_t>(obj, 0xB5) != 0) {
+        lift_field<uint32_t>(obj, 0xC8) = 0xC993264D;
+        lift_field<uint32_t>(obj, 0xCC) = 0x3FD93264;
+    } else {
+        lift_field<uint32_t>(obj, 0xC8) = 0;
+        lift_field<uint32_t>(obj, 0xCC) = 0x3FF00000;
+    }
+
+    void** slot_bc = reinterpret_cast<void**>(obj + 0xBC);
+    ext_007A9230(slot_bc);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return 0;
+    }
+
+    ext_007AA300(*slot_bc, 1);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return 0;
+    }
+
+    ext_007A8B20(reinterpret_cast<void**>(obj + 0xC0));
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return 0;
+    }
+
+    ext_006C2860(lift_field<void*>(obj, 0x13C), 1);
+
+    uint8_t local_obj1[0x38]{};
+    ext_00771B90(local_obj1);
+
+    uint8_t local_str1[0x98]{};
+    ext_006E62C0(local_str1, reinterpret_cast<const char*>(mem_00B5D2C0));
+
+    uint32_t count1 = static_cast<uint32_t>(ext_006D55F0(lift_field<void*>(obj, 0x4)));
+    for (uint32_t i = 0; i < count1; ++i) {
+        void* item = ext_006D5600(lift_field<void*>(obj, 0x4), i);
+        ext_006E6320(local_str1, ext_006BADB0(item));
+        ext_00771E00(local_obj1, local_str1, 10);
+        ext_006BAC80(item, ext_006E6340(local_str1));
+    }
+
+    uint8_t local_obj2[0x38]{};
+    ext_00771B90(local_obj2);
+
+    uint32_t count2 = static_cast<uint32_t>(ext_006E9420(lift_field<void*>(obj, 0x4)));
+    for (uint32_t i = 0; i < count2; ++i) {
+        void* item = ext_006D5620(lift_field<void*>(obj, 0x4), static_cast<int32_t>(i));
+        ext_006E6320(local_str1, ext_006BADB0(item));
+        ext_00771E00(local_obj1, local_str1, 15);
+        ext_006BAC80(item, ext_006E6340(local_str1));
+    }
+
+    lift_field<uint8_t>(obj, 0x300) = lift_field<uint8_t>(obj, 0xAE);
+    void* subobj = ext_006BC370(lift_field<void*>(obj, 0x138));
+    void** sub_vtable = *reinterpret_cast<void***>(subobj);
+    auto vfunc30 = reinterpret_cast<void(__thiscall*)(void*, void*, void*)>(sub_vtable[0x30 / 4]);
+    void* p_2f0 = obj + 0x2F0;
+    void* p_2f8 = obj + 0x2F8;
+    vfunc30(subobj, p_2f0, p_2f8);
+
+    if (lift_field<uint64_t>(obj, 0x2F0) == lift_field<uint64_t>(obj, 0x2F8)) {
+        lift_field<uint8_t>(obj, 0x300) = 0;
+        lift_field<uint64_t>(obj, 0x2F0) = 0;
+        uint64_t local_acc = 0;
+        ext_006DA370(&local_acc, 0, 0, 0, 100, 0, 0);
+        lift_field<uint64_t>(obj, 0x2F8) = local_acc;
+    }
+
+    ext_00771C10(local_obj2);
+    ext_006DE460(local_str1);
+    ext_00771C10(local_obj1);
+
+    return 1;
+}
+} // namespace lift_00766B00
