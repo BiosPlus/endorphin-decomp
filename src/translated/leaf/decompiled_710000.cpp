@@ -9396,3 +9396,120 @@ extern void __thiscall sub_0071B110(void* self, uint32_t preset) {
     }
 }
 } // namespace lift_0071B110
+
+// [0x0071F5E0]
+namespace lift_0071F5E0 {
+// @name sampleAndSubdivideCurve_0071F5E0
+// @summary Recursively samples two curves over a 64-bit time interval and inserts samples where their difference exceeds a threshold.
+// @field List +0x00 int32_t count
+// @field List +0x10 void** items
+
+void* __fastcall ext_006DBE10(void* self, void* /*edx*/, void* arg);
+void* __fastcall ext_006DBE60(void* a, void* /*edx*/, void* out, void* b);
+void __fastcall ext_006DAE00(void* self, void* /*edx*/, double scale);
+void* __fastcall ext_006DBE30(void* self, void* /*edx*/, void* out, int32_t value);
+void* __fastcall ext_006DBDF0(void* self, void* /*edx*/, void* dst, void* src);
+double __fastcall ext_006CD350(void* self, void* /*edx*/, uint32_t t_lo, uint32_t t_hi, void* out_ptr);
+void __cdecl ext_0071F570(uint32_t ts_lo, uint32_t ts_hi, double val, void* obj, void* obj2, uint32_t a4, uint32_t flag, uint32_t a6, uint32_t a7, uint32_t a8);
+uint8_t __cdecl ext_0071F5E0(
+    uint32_t t0_lo, uint32_t t0_hi,
+    uint32_t t1_lo, uint32_t t1_hi,
+    void* obj1, void* obj2,
+    double threshold,
+    int32_t count,
+    uint32_t a4, uint32_t flag, uint32_t a6, uint32_t a7, uint32_t a8,
+    uint8_t extra_flag, void* list1, void* list2);
+
+uint8_t __cdecl fn_0071F5E0(
+    uint32_t t0_lo, uint32_t t0_hi,
+    uint32_t t1_lo, uint32_t t1_hi,
+    void* obj1, void* obj2,
+    double threshold,
+    int32_t count,
+    uint32_t a4, uint32_t flag, uint32_t a6, uint32_t a7, uint32_t a8,
+    uint8_t extra_flag, void* list1, void* list2)
+{
+    int64_t t0 = static_cast<int64_t>((static_cast<uint64_t>(t0_hi) << 32) | t0_lo);
+    int64_t t1 = static_cast<int64_t>((static_cast<uint64_t>(t1_hi) << 32) | t1_lo);
+
+    if (t0 >= t1) {
+        return 0;
+    }
+    if (!obj1 || !obj2 || count <= 1) {
+        return 0;
+    }
+
+    int64_t diff = t0;
+    int64_t count64 = static_cast<int64_t>(count);
+    int64_t step_out = 0;
+    void* diff_ptr = ext_006DBE10(&t1, nullptr, &diff);
+    int64_t* step_ptr = static_cast<int64_t*>(ext_006DBE60(diff_ptr, nullptr, &step_out, &count64));
+    int64_t step = *step_ptr;
+
+    int64_t min_step = 0;
+    ext_006DAE00(&min_step, nullptr, 1.0 / 120.0);
+    if (step <= min_step) {
+        return 0;
+    }
+
+    int32_t state1 = 0;
+    int32_t state2 = 0;
+    int32_t i = 0;
+    if (count - 1 <= 0) {
+        return 0;
+    }
+
+    do {
+        int64_t off_curr = 0;
+        void* off_curr_ptr = ext_006DBE30(&step, nullptr, &off_curr, i);
+        int64_t t_curr = 0;
+        ext_006DBDF0(&t0, nullptr, &t_curr, off_curr_ptr);
+
+        int32_t next_i = i + 1;
+        int64_t off_next = 0;
+        void* off_next_ptr = ext_006DBE30(&step, nullptr, &off_next, next_i);
+        int64_t t_next = 0;
+        ext_006DBDF0(&t0, nullptr, &t_next, off_next_ptr);
+
+        uint32_t tn_lo = static_cast<uint32_t>(static_cast<uint64_t>(t_next));
+        uint32_t tn_hi = static_cast<uint32_t>(static_cast<uint64_t>(t_next) >> 32);
+
+        double v1 = ext_006CD350(obj1, nullptr, tn_lo, tn_hi, &state1);
+        double v2 = ext_006CD350(obj2, nullptr, tn_lo, tn_hi, &state2);
+
+        if (std::fabs(v1 - v2) > threshold) {
+            ext_0071F570(tn_lo, tn_hi, v1, obj2, obj1, a4, flag, a6, a7, a8);
+
+            if (extra_flag && list1 && list2) {
+                int32_t list_count = lift_field<int32_t>(list1, 0x00);
+                for (int32_t j = 0; j < list_count; ++j) {
+                    void** items1 = lift_field<void**>(list1, 0x10);
+                    void** items2 = lift_field<void**>(list2, 0x10);
+                    void* item1 = items1[j];
+                    void* item2 = items2[j];
+                    if (item1 && item2) {
+                        double lv = ext_006CD350(item2, nullptr, tn_lo, tn_hi, nullptr);
+                        ext_0071F570(tn_lo, tn_hi, lv, item1, item2, a4, flag, a6, a7, a8);
+                    }
+                }
+            }
+
+            uint32_t tc_lo = static_cast<uint32_t>(static_cast<uint64_t>(t_curr));
+            uint32_t tc_hi = static_cast<uint32_t>(static_cast<uint64_t>(t_curr) >> 32);
+            ext_0071F5E0(tc_lo, tc_hi, tn_lo, tn_hi, obj1, obj2, threshold, count, a4, flag, a6, a7, a8, extra_flag, list1, list2);
+
+            if (i == count - 2) {
+                int64_t end_off = 0;
+                int64_t* end_ptr = static_cast<int64_t*>(ext_006DBDF0(&step, nullptr, &end_off, &t_next));
+                uint32_t te_lo = static_cast<uint32_t>(static_cast<uint64_t>(*end_ptr));
+                uint32_t te_hi = static_cast<uint32_t>(static_cast<uint64_t>(*end_ptr) >> 32);
+                ext_0071F5E0(tn_lo, tn_hi, te_lo, te_hi, obj1, obj2, threshold, count, a4, flag, a6, a7, a8, extra_flag, list1, list2);
+            }
+        }
+
+        i = next_i;
+    } while (i < count - 1);
+
+    return 0;
+}
+} // namespace lift_0071F5E0
