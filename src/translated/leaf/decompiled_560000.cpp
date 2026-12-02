@@ -9404,3 +9404,95 @@ extern bool __thiscall fn_00560B10(void* self, void* arg1, void* arg2) {
     return true;
 }
 } // namespace lift_00560B10
+
+// [0x00566430]
+namespace lift_00566430 {
+// @name exportXSIHierarchy
+// @summary Exports or traverses XSI model hierarchy based on export flags and scene/selection state.
+// @field Self +0x1b8 uint8_t field_0x1b8
+// @field Self +0x1b9 uint8_t field_0x1b9
+// @field Self +0x1ba uint8_t field_0x1ba
+// @field Self +0x1f8 uint8_t field_0x1f8
+// @field Self +0x214 uint8_t field_0x214
+// @field Self +0x414 void* field_0x414
+// @field Self +0x494 void* field_0x494
+
+
+extern int ext_006629B0(void* self);
+extern void* ext_007C56CA(void* self);
+extern int32_t ext_00594000(void);
+extern void ext_005660E0(void* self, void* node, void* arg2, void* arg3);
+extern void ext_00673C20(void* iter);
+extern void (*mem_00925134)(void);
+
+struct ListIter00566430 {
+    void* container;
+    void* node;
+};
+
+void fn_00566430(void* self) {
+    if (lift_field<uint8_t>(self, 0x214) != 0) {
+        void* path_str = static_cast<uint8_t*>(self) + 0x1f8;
+        if (static_cast<uint8_t>(ext_006629B0(path_str)) != 0) {
+            return;
+        }
+    }
+
+    void* scene = lift_field<void*>(self, 0x494);
+    void* root_model = ext_007C56CA(scene);
+
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+    void* vec = static_cast<uint8_t*>(mgr) + 0x238;
+    uintptr_t vec_begin = lift_field<uintptr_t>(vec, 0x4);
+    uintptr_t vec_end = lift_field<uintptr_t>(vec, 0x8);
+    if (vec_begin == 0 || ((vec_end - vec_begin) >> 2) == 0) {
+        mem_00925134();
+    }
+
+    void* first_elem = *reinterpret_cast<void**>(lift_field<uintptr_t>(vec, 0x4));
+    void* default_node = static_cast<uint8_t*>(first_elem) + 0x160;
+
+    if (lift_field<uint8_t>(self, 0x1ba) != 0) {
+        void* mgr2 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
+        void* list_obj = lift_field<void*>(mgr2, 0x26c);
+        void* list_head = lift_field<void*>(list_obj, 0x1c);
+        void* list_container = static_cast<uint8_t*>(list_obj) + 0x18;
+
+        ListIter00566430 iter;
+        iter.container = list_container;
+        iter.node = *reinterpret_cast<void**>(list_head);
+
+        for (;;) {
+            void* end_node = lift_field<void*>(list_container, 0x4);
+            if (iter.container == nullptr || iter.container != list_container) {
+                mem_00925134();
+            }
+            if (iter.node == end_node) {
+                break;
+            }
+            if (iter.container == nullptr) {
+                mem_00925134();
+            }
+            if (iter.node == lift_field<void*>(iter.container, 0x4)) {
+                mem_00925134();
+            }
+
+            void* node_arg = static_cast<uint8_t*>(lift_field<void*>(iter.node, 0x28)) + 0x160;
+            ext_005660E0(self, node_arg, root_model, reinterpret_cast<void*>(1));
+            ext_00673C20(&iter);
+        }
+
+        ext_005660E0(self, default_node, root_model, nullptr);
+        return;
+    }
+
+    if (lift_field<uint8_t>(self, 0x1b8) != 0) {
+        void* node_arg = static_cast<uint8_t*>(lift_field<void*>(self, 0x414)) + 0x160;
+        ext_005660E0(self, node_arg, root_model, reinterpret_cast<void*>(1));
+    }
+
+    if (lift_field<uint8_t>(self, 0x1b9) != 0) {
+        ext_005660E0(self, default_node, root_model, nullptr);
+    }
+}
+} // namespace lift_00566430
