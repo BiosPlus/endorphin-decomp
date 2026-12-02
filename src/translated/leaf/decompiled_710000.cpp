@@ -9315,3 +9315,84 @@ extern void fn_0071F900(
     }
 }
 } // namespace lift_0071F900
+
+// [0x0071B110]
+namespace lift_0071B110 {
+// @name setVideoPreset
+// @summary Applies a video resolution and aspect ratio preset to the inner object and updates its mode-dependent scaling fields.
+// @field Self +0x0C void* innerObj
+// @field InnerObj +0x380 uint32_t mode
+// @field InnerObj +0x490 uint32_t presetId
+// @field InnerObj +0x518 double field_0x518
+// @field InnerObj +0x5A0 double field_0x5a0
+// @field InnerObj +0x628 double field_0x628
+
+extern void __thiscall ext_0071B500(void* self, uint32_t mode, double a, double b);
+extern double __stdcall ext_0071B780(uint32_t num, uint32_t den, double value);
+extern void __thiscall ext_0071B6F0(void* self, double v);
+
+extern void __thiscall sub_0071B110(void* self, uint32_t preset) {
+    struct PresetConfig {
+        uint32_t presetId;
+        double width;
+        double height;
+        uint32_t num;
+        uint32_t den;
+        uint64_t ratioBits;
+    };
+
+    static constexpr double kRatio4_3 = std::bit_cast<double>(uint64_t{0x3ff5555555530aedULL});
+    static constexpr uint64_t kBits4_3 = 0x3ff5555555530aedULL;
+    static constexpr uint64_t kBits16_9 = 0x3ffc71c71c6c6ed4ULL;
+
+    void* obj = lift_field<void*>(self, 0x0C);
+    uint32_t savedMode = lift_field<uint32_t>(obj, 0x380);
+
+    PresetConfig cfg{};
+    switch (preset) {
+        case 1:  cfg = {1,  720.0,  486.0,  0x2d0, 0x1e6, kBits4_3}; break;
+        case 2:  cfg = {2,  640.0,  480.0,  0x280, 0x1e0, kBits4_3}; break;
+        case 3:  cfg = {3,  570.0,  486.0,  0x23a, 0x1e6, kBits4_3}; break;
+        case 4:  cfg = {4,  720.0,  576.0,  0x2d0, 0x240, kBits4_3}; break;
+        case 5:  cfg = {5,  1920.0, 1080.0, 0x780, 0x438, kBits16_9}; break;
+        case 6:  cfg = {6,  640.0,  480.0,  0x280, 0x1e0, kBits4_3}; break;
+        case 7:  cfg = {7,  320.0,  200.0,  0x140, 0x0c8, kBits4_3}; break;
+        case 8:  cfg = {8,  320.0,  240.0,  0x140, 0x0f0, kBits4_3}; break;
+        case 10: cfg = {10, 1280.0, 1024.0, 0x500, 0x400, kBits4_3}; break;
+        default:
+            lift_field<uint32_t>(obj, 0x490) = 0;
+            return;
+    }
+    (void)kRatio4_3;
+
+    ext_0071B500(self, 2, cfg.width, cfg.height);
+    double scaled = ext_0071B780(cfg.num, cfg.den, std::bit_cast<double>(cfg.ratioBits));
+    ext_0071B6F0(self, scaled);
+
+    obj = lift_field<void*>(self, 0x0C);
+    lift_field<uint32_t>(obj, 0x490) = cfg.presetId;
+
+    if (savedMode == 1) {
+        obj = lift_field<void*>(self, 0x0C);
+        lift_field<double>(obj, 0x518) =
+            (lift_field<double>(obj, 0x518) / lift_field<double>(obj, 0x5A0)) *
+            lift_field<double>(obj, 0x628);
+        obj = lift_field<void*>(self, 0x0C);
+        lift_field<double>(obj, 0x5A0) = 1.0;
+        obj = lift_field<void*>(self, 0x0C);
+        lift_field<uint32_t>(obj, 0x380) = 1;
+    } else if (savedMode == 3) {
+        obj = lift_field<void*>(self, 0x0C);
+        lift_field<double>(obj, 0x5A0) =
+            lift_field<double>(obj, 0x5A0) / lift_field<double>(obj, 0x518);
+        obj = lift_field<void*>(self, 0x0C);
+        lift_field<uint32_t>(obj, 0x380) = 3;
+    } else if (savedMode == 4) {
+        obj = lift_field<void*>(self, 0x0C);
+        lift_field<double>(obj, 0x518) =
+            lift_field<double>(obj, 0x518) / lift_field<double>(obj, 0x5A0);
+        obj = lift_field<void*>(self, 0x0C);
+        lift_field<uint32_t>(obj, 0x380) = 4;
+    }
+}
+} // namespace lift_0071B110

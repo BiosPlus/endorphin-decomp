@@ -131,6 +131,7 @@ struct Self_Fields {
     // +0xC   uint8_t*                 field_0xc  (evidence: 0x00692BA0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0xc  (evidence: 0x006ADD30, 0x0071A970) // CONFLICT: multiple definitions at +0xC
     // +0xC   BYTE field_0x0C (address taken only, passed to ext_0065E350; not dereferenced here)  (evidence: 0x00497320) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    innerObj  (evidence: 0x0071B110) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    map1_head  (evidence: 0x005B0CA0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    nodePtr  (evidence: 0x00661F70) // CONFLICT: multiple definitions at +0xC
     // +0xC   float                    scale  (evidence: 0x0065BBA0) // CONFLICT: multiple definitions at +0xC

@@ -9,5 +9,10 @@
 namespace lifted_layout {
 struct InnerObj_Fields {
     // +0x8   void*                    delegate  (evidence: 0x007097C0)
+    // +0x380 uint32_t                 mode  (evidence: 0x0071B110)
+    // +0x490 uint32_t                 presetId  (evidence: 0x0071B110)
+    // +0x518 double                   field_0x518  (evidence: 0x0071B110)
+    // +0x5A0 double                   field_0x5a0  (evidence: 0x0071B110)
+    // +0x628 double                   field_0x628  (evidence: 0x0071B110)
 };
 } // namespace lifted_layout
