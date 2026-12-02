@@ -12,12 +12,15 @@ namespace lifted_layout {
 struct NMData_QuatChannel_Fields {
     // +0x0   DWORD                    field_0x00  (evidence: 0x0051AA00)
     // +0x4   void*                    field_0x04  (evidence: 0x0051A130)
+    // +0x2C  void*                    field_0x2C  (evidence: 0x0051C7C0)
     // +0x30  uint32_t                 field_0x30  (evidence: 0x0051ADC0, 0x0051C7A0) // CONFLICT: multiple definitions at +0x30
-    // +0x30  uint32_t                 keyBegin  (evidence: 0x0051C3E0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint32_t                 keyBegin  (evidence: 0x0051C3E0, 0x0051C7C0) // CONFLICT: multiple definitions at +0x30
     // +0x30  uint8_t*                 keyBegin  (evidence: 0x0051AC80, 0x0051C300) // CONFLICT: multiple definitions at +0x30
     // +0x34  uint32_t                 field_0x34  (evidence: 0x0051ADC0, 0x0051C7A0) // CONFLICT: multiple definitions at +0x34
-    // +0x34  uint32_t                 keyEnd  (evidence: 0x0051C3E0) // CONFLICT: multiple definitions at +0x34
+    // +0x34  uint32_t                 keyEnd  (evidence: 0x0051C3E0, 0x0051C7C0) // CONFLICT: multiple definitions at +0x34
     // +0x34  uint8_t*                 keyEnd  (evidence: 0x0051AC80, 0x0051C300) // CONFLICT: multiple definitions at +0x34
     // +0x3C  float                    field_0x3C  (evidence: 0x0051D360)
+    // +0x5C  void*                    field_0x5C  (evidence: 0x0051C7C0)
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x0051C7C0)
 };
 } // namespace lifted_layout
