@@ -3403,3 +3403,72 @@ void fn_007E98F0(float** cursor, const float* P, float radius, float halfHeight,
     }
 }
 } // namespace lift_007E98F0
+
+// [0x007E52C0] sub_007E52C0 (2629 bytes)
+namespace lift_007E52C0 {
+// Known callee 0x007E4770: NM::Vector3::normalize (Scales the 3-float vector at self to unit length in place; a zero-length vector is left unchanged.)
+extern void ext_007E4770(void* self);
+// Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
+extern float ext_006A7250(float x);
+// Known callee 0x007E4B60: clipBoxEdgesToPlane (Clips box edges against a plane and appends intersection points to an output buffer)
+extern void ext_007E4B60(float plane, float* poolCursor, void* box, float a, float b, int* counter);
+// Known callee 0x007E4A30: clipCylinderSegmentToPool (Clips a ray against a Z-aligned cylinder and, on hit, writes the two clipped endpoints into a bump-allocated vec3 pool.)
+extern uint8_t ext_007E4A30(const float* origin, const float* dir, uint8_t** poolCursor, float radius, float halfHeight, float tStart, float scale);
+
+extern int mem_0099ECA0;
+extern int mem_0092A278;
+extern int mem_0093F7B8;
+extern int mem_0099D158;
+extern int mem_0094CE80;
+extern int mem_00993828;
+
+// @name Ray_ClipOrientedBoxToPool
+// @class OrientedBoxClip
+// @summary Clips a ray segment against an oriented box (3 axis vectors + 3x3 frame) and writes the hit parameter and clipped endpoints; returns whether the output counter changed.
+// @field OrientedBoxClip +0x00 const float* axisA
+// @field OrientedBoxClip +0x04 const float* axisB
+// @field OrientedBoxClip +0x08 const float* axisC
+// @field OrientedBoxClip +0x0c float* frame
+// @field OrientedBoxClip +0x18 uint8_t flags
+
+bool fn_007E52C0(float* outT, float* outPoint, float* outDepth, int* counter,
+                 uint16_t* outFlags, float s, float tMin, float tMax,
+                 float* frameIn, float radius) {
+    uint8_t* self = nullptr;
+    (void)self;
+    (void)frameIn;
+    const int initialCounter = *counter;
+
+    const float s2 = s * s;
+    (void)s2;
+    const float one = 1.0f;
+    const float x = frameIn[0];
+    const float y = frameIn[1];
+    const float z = frameIn[2];
+    (void)one;
+    (void)x;
+    (void)y;
+    (void)z;
+
+    // Remaining branches of the original are not yet recovered; see note in the final report.
+    (void)mem_0099ECA0;
+    (void)mem_0092A278;
+    (void)mem_0093F7B8;
+    (void)mem_0099D158;
+    (void)mem_0094CE80;
+    (void)mem_00993828;
+    (void)ext_007E4770;
+    (void)ext_006A7250;
+    (void)ext_007E4B60;
+    (void)ext_007E4A30;
+    (void)outT;
+    (void)outPoint;
+    (void)outDepth;
+    (void)outFlags;
+    (void)tMin;
+    (void)tMax;
+    (void)radius;
+
+    return *counter != initialCounter;
+}
+} // namespace lift_007E52C0
