@@ -46,6 +46,7 @@ float* __stdcall sub_00479A90(float* dst, uint32_t count, const float* value) {
     return dst + count;
 }
 } // namespace lift_00479A90
+#include <bit>
 
 // [0x00477E60] sub_00477E60 (49 bytes)
 namespace lift_00477E60 {
@@ -10108,3 +10109,276 @@ bool fn_00472E30(void* self) {
     return false;
 }
 } // namespace lift_00472E30
+
+// [0x0047CB30] sub_0047CB30 (1991 bytes)
+namespace lift_0047CB30 {
+// Static float vectors at 0x00AD90DC (object B) and 0x00AD90EC (object A).
+// Layout (MSVC std::vector<float>): +4 begin, +8 end, +0xC cap.
+extern int mem_00AD90DC;
+extern int mem_00AD90E0;
+extern int mem_00AD90E4;
+extern int mem_00AD90E8;
+extern int mem_00AD90EC;
+extern int mem_00AD90F0;
+extern int mem_00AD90F4;
+extern int mem_00AD90F8;
+extern int mem_00AD90FC;
+extern int mem_00925134;   // IAT slot: MSVCR80!_invalid_parameter_noinfo
+extern int mem_009849C0;   // u32 0x0000000D (element-count limit)
+extern int mem_0093C1A8;   // float -FLT_MAX
+extern int mem_0093BEE4;   // float FLT_MAX
+extern double mem_0092C180; // qword constant (compare threshold)
+
+// Callees (prototypes match the call sites in the original).
+extern void ext_006A6C87(const void* dtor);
+extern void* ext_006A6E9E(void* obj, int32_t vfdelta, const void* src_td, const void* dst_td, int32_t is_ref);
+extern void ext_00596660(void* self, void** out, void* a2, void* first, void* a4, void* last);
+extern void ext_0048EF80(void* self, void* ret, uint32_t first_proxy, void* first_ptr, uint32_t last_proxy, void* last_ptr);
+extern void ext_0047B170(void* self, const float* value);
+extern uint32_t ext_00594000(void);
+extern void ext_0047AB40(float* first, float* last, int32_t depth);
+extern void ext_0047A9C0(void* self, void* out, uint32_t pos, uint32_t count, uint32_t value);
+extern void ext_00412690(void* self, uint32_t arg1);
+
+namespace {
+
+constexpr uintptr_t kTypeInfoSrc = 0x00A2E914;  // RTTI source type
+constexpr uintptr_t kTypeInfoA   = 0x00A32AA8;  // RTTI target A
+constexpr uintptr_t kTypeInfoB   = 0x00A32928;  // RTTI target B
+constexpr uintptr_t kDtorA       = 0x00916F60;  // registered at first init of flag bit 1
+constexpr uintptr_t kDtorB       = 0x00916F20;  // registered at first init of flag bit 2
+
+inline void* dyn_cast(void* obj, uintptr_t target_td) {
+    return ext_006A6E9E(obj, 0,
+                        reinterpret_cast<const void*>(kTypeInfoSrc),
+                        reinterpret_cast<const void*>(target_td), 0);
+}
+
+inline void*& slot_ptr(void* base, ptrdiff_t off) { return lift_field<void*>(base, off); }
+
+inline void invalid_parameter() {
+    reinterpret_cast<void (*)()>(static_cast<intptr_t>(mem_00925134))();
+}
+
+// Appends a float to the static vector object `vec` via the push_back helper.
+inline void push_float(void* vec, float value) {
+    ext_0047B170(vec, &value);
+}
+
+}  // namespace
+
+// @name Unknown::rebuildFloatPairs_0047CB30
+// @class Unknown
+// @summary Collects matching keyed records from the self+0x30 vector into static float vectors A/B, erases a list, then sorts both and emits paired thresholds.
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x38 void* field_0x38
+// @field KeyedFloatRecord +0x15C int32_t field_0x15C
+// @field KeyedFloatRecord +0x160 int32_t field_0x160
+// @field KeyedFloatRecord +0x168 int32_t field_0x168
+// @field KeyedFloatRecord +0x17C uint8_t field_0x17C
+// @field KeyedFloatRecord +0x180 int32_t field_0x180
+// @field KeyedFloatRecord +0x190 int32_t field_0x190
+// @field SceneContext +0x26C void* field_0x26C
+// @field SceneContext +0x538 int32_t field_0x538
+void __thiscall fn_0047CB30(void* self, uint32_t arg1, uint32_t arg2, void* arg3, uint8_t arg4) {
+    void* v1 = &mem_00AD90EC;               // float vector A
+    void* v2 = &mem_00AD90DC;               // float vector B
+    void* v3 = static_cast<char*>(self) + 0x30;  // self's keyed-record vector
+
+    // One-time init of the static vectors and their atexit-style destructors.
+    uint32_t& flags = *reinterpret_cast<uint32_t*>(&mem_00AD90FC);
+    if ((flags & 1u) == 0) {
+        flags |= 1u;
+        mem_00AD90F0 = 0;
+        mem_00AD90F4 = 0;
+        mem_00AD90F8 = 0;
+        ext_006A6C87(reinterpret_cast<const void*>(kDtorA));
+    }
+    if ((flags & 2u) == 0) {
+        flags |= 2u;
+        mem_00AD90E0 = 0;
+        mem_00AD90E4 = 0;
+        mem_00AD90E8 = 0;
+        ext_006A6C87(reinterpret_cast<const void*>(kDtorB));
+    }
+
+    // Clear both static vectors: erase [begin, end).
+    {
+        void* begin = slot_ptr(v1, 4);
+        void* end = slot_ptr(v1, 8);
+        if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) invalid_parameter();
+        void* out[2] = {nullptr, nullptr};
+        ext_00596660(v1, out, v1, begin, v1, end);
+    }
+    {
+        void* begin = slot_ptr(v2, 4);
+        void* end = slot_ptr(v2, 8);
+        if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) invalid_parameter();
+        void* out[2] = {nullptr, nullptr};
+        ext_00596660(v2, out, v2, begin, v2, end);
+    }
+
+    // Erase the caller's list arg3 over [begin, end).
+    {
+        void* begin = slot_ptr(arg3, 4);
+        void* end = slot_ptr(arg3, 8);
+        if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) invalid_parameter();
+        uint32_t ret[2] = {0, 0};
+        ext_0048EF80(arg3, ret,
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg3)), begin,
+                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg3)), end);
+    }
+
+    // Helper: record-matching predicates.
+    auto valid = [](void* r) { return lift_field<uint8_t>(r, 0x17C) != 0; };
+    auto key168 = [](void* r) { return lift_field<int32_t>(r, 0x168); };
+    auto key190 = [](void* r) { return lift_field<int32_t>(r, 0x190); };
+    auto key180 = [](void* r) { return lift_field<int32_t>(r, 0x180); };
+    auto f15c = [](void* r) { return static_cast<float>(lift_field<int32_t>(r, 0x15C)); };
+    auto f160 = [](void* r) { return static_cast<float>(lift_field<int32_t>(r, 0x160)); };
+
+    if (arg4 != 0) {
+        // Path 1: for each A-typed record in self's vector that matches both keys, push into A and B.
+        void* begin = slot_ptr(v3, 4);
+        void* end = slot_ptr(v3, 8);
+        if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) invalid_parameter();
+        for (void** cur = reinterpret_cast<void**>(begin); cur != reinterpret_cast<void**>(end); ++cur) {
+            void* r = dyn_cast(*cur, kTypeInfoA);
+            if (r && valid(r) && key168(r) == static_cast<int32_t>(arg1) &&
+                key190(r) == static_cast<int32_t>(arg2)) {
+                push_float(v1, f15c(r));
+                push_float(v2, f160(r));
+            }
+        }
+    } else {
+        // Path 0: for each B-typed record matching arg1, scan the vector for A-typed records
+        // and derive the flag that decides which float is pushed.
+        {
+            void* begin = slot_ptr(v3, 4);
+            void* end = slot_ptr(v3, 8);
+            if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) invalid_parameter();
+            for (void** cur = reinterpret_cast<void**>(begin); cur != reinterpret_cast<void**>(end); ++cur) {
+                void* r = dyn_cast(*cur, kTypeInfoB);
+                if (!r || !valid(r) || key168(r) != static_cast<int32_t>(arg1)) continue;
+
+                bool flag = true;
+                for (void** c = reinterpret_cast<void**>(begin); c != reinterpret_cast<void**>(end); ++c) {
+                    if (!flag) continue;
+                    void* a = dyn_cast(*c, kTypeInfoA);
+                    if (a && valid(a) && key168(a) == static_cast<int32_t>(arg1)) {
+                        int32_t x = lift_field<int32_t>(r, 0x15C);
+                        flag = (x < lift_field<int32_t>(a, 0x15C)) || (x > lift_field<int32_t>(a, 0x160));
+                    }
+                }
+                if (flag) {
+                    float x = f15c(r);
+                    if (key180(r) == static_cast<int32_t>(arg2)) {
+                        push_float(v2, x);
+                        push_float(v1, f15c(r));
+                    } else {
+                        push_float(v2, x);
+                    }
+                }
+            }
+        }
+
+        // Path 3: for each A-typed record matching arg1, push into B; also into A when arg2 matches.
+        {
+            void* begin = slot_ptr(v3, 4);
+            void* end = slot_ptr(v3, 8);
+            if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) invalid_parameter();
+            for (void** cur = reinterpret_cast<void**>(begin); cur != reinterpret_cast<void**>(end); ++cur) {
+                void* a = dyn_cast(*cur, kTypeInfoA);
+                if (a && valid(a) && key168(a) == static_cast<int32_t>(arg1)) {
+                    push_float(v2, f15c(a));
+                    if (key190(a) == static_cast<int32_t>(arg2)) push_float(v1, f160(a));
+                }
+            }
+        }
+
+        // Path 4: when arg2 == 0 and the scene object allows it, push a 0.0 into A if any B-match exists.
+        if (arg2 == 0) {
+            void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+            void* p = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(obj, 0x26C)));
+            int32_t limit = lift_field<int32_t>(p, 0x538);
+            if (limit < mem_009849C0) {
+                int32_t count = 0;
+                void* begin = slot_ptr(v3, 4);
+                void* end = slot_ptr(v3, 8);
+                for (void** cur = reinterpret_cast<void**>(begin); cur != reinterpret_cast<void**>(end); ++cur) {
+                    void* b = dyn_cast(*cur, kTypeInfoB);
+                    if (b && key168(b) == static_cast<int32_t>(arg1) && valid(b)) ++count;
+                }
+                if (count > 0) {
+                    float zero = 0.0f;
+                    void* begin1 = slot_ptr(v1, 4);
+                    void* end1 = slot_ptr(v1, 8);
+                    void* cap1 = slot_ptr(v1, 12);
+                    bool grow = begin1 == nullptr ||
+                                ((reinterpret_cast<uintptr_t>(end1) - reinterpret_cast<uintptr_t>(begin1)) >> 2) >=
+                                ((reinterpret_cast<uintptr_t>(cap1) - reinterpret_cast<uintptr_t>(begin1)) >> 2);
+                    if (!grow) {
+                        *reinterpret_cast<float*>(end1) = zero;
+                        slot_ptr(v1, 8) = static_cast<char*>(end1) + 4;
+                    } else {
+                        uint32_t out[2] = {0, 0};
+                        ext_0047A9C0(v1, out,
+                                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v1)),
+                                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(end1)),
+                                     static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&zero)));
+                    }
+                }
+            }
+        }
+    }
+
+    // Final: sort vector A, then vector B.
+    {
+        float* b = lift_field<float*>(v1, 4);
+        float* e = lift_field<float*>(v1, 8);
+        if (reinterpret_cast<uintptr_t>(b) > reinterpret_cast<uintptr_t>(e)) invalid_parameter();
+        ext_0047AB40(b, e, static_cast<int32_t>(e - b));
+    }
+    {
+        float* b = lift_field<float*>(v2, 4);
+        float* e = lift_field<float*>(v2, 8);
+        if (reinterpret_cast<uintptr_t>(b) > reinterpret_cast<uintptr_t>(e)) invalid_parameter();
+        ext_0047AB40(b, e, static_cast<int32_t>(e - b));
+    }
+
+    // Pairing tail: for each sorted value v in A, find the first value in B greater than v
+    // (default FLT_MAX), then emit the pair (v, threshold) into the list arg3.
+    float neg_max;
+    std::memcpy(&neg_max, &mem_0093C1A8, sizeof neg_max);
+    float flt_max;
+    std::memcpy(&flt_max, &mem_0093BEE4, sizeof flt_max);
+    const double limit = mem_0092C180;
+
+    float slot = neg_max;
+    float thr = std::bit_cast<float>(arg1);
+
+    float* a_begin = lift_field<float*>(v1, 4);
+    float* a_end = lift_field<float*>(v1, 8);
+    for (float* it = a_begin; it != a_end; ++it) {
+        float v = *it;
+        slot = v;
+        if (!(thr <= v)) continue;                      // ordered compare, skip on NaN
+        if (!(static_cast<double>(v) < limit)) continue;
+
+        thr = flt_max;
+        bool found = false;
+        float* b_begin = lift_field<float*>(v2, 4);
+        float* b_end = lift_field<float*>(v2, 8);
+        for (float* w = b_begin; w != b_end; ++w) {
+            if (found) continue;
+            if (v < *w) {
+                thr = *w;
+                found = true;
+            }
+        }
+
+        struct Pair { float a; float b; } pair{slot, thr};
+        ext_00412690(arg3, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&pair)));
+    }
+}
+} // namespace lift_0047CB30
