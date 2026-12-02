@@ -7979,3 +7979,177 @@ void fn_007AAB70(uint32_t* root_ptr, void** out_ptr) {
     *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x38) = 0;
 }
 } // namespace lift_007AAB70
+
+// [0x007A01F0]
+namespace lift_007A01F0 {
+// @name build3dsSceneNode_007A01F0
+// @summary Validates 3DS root chunk and builds 0xB003/0xB004/0xB023/0xB024/0xB030/0xB010 chunk hierarchy from source descriptor.
+// @field SrcDesc +0x0B char[] field_0x0B
+// @field SrcDesc +0x22 uint16_t field_0x22
+// @field SrcDesc +0x24 uint16_t field_0x24
+// @field SrcDesc +0x28 uint32_t field_0x28
+// @field SrcDesc +0x2C uint16_t field_0x2C
+// @field SrcDesc +0x30 void* field_0x30
+// @field SrcDesc +0x34 void* field_0x34
+// @field SrcDesc +0x38 uint32_t field_0x38
+// @field SrcDesc +0x3C uint16_t field_0x3C
+// @field SrcDesc +0x40 void* field_0x40
+// @field SrcDesc +0x44 void* field_0x44
+// @field SrcDesc +0x48 uint32_t field_0x48
+// @field SrcDesc +0x4C uint16_t field_0x4C
+// @field SrcDesc +0x50 void* field_0x50
+// @field SrcDesc +0x54 void* field_0x54
+// @field SrcDesc +0x58 char[] field_0x58
+// @field SrcDesc +0x70 uint32_t field_0x70
+// @field SrcDesc +0x74 uint16_t field_0x74
+// @field SrcDesc +0x78 void* field_0x78
+// @field SrcDesc +0x7C void* field_0x7C
+// @field SrcDesc +0x80 uint16_t field_0x80
+// @field SrcDesc +0x82 uint16_t field_0x82
+
+    extern uint8_t mem_00B61218;
+    extern uint8_t mem_00B61219;
+    extern uint32_t mem_00925208;
+
+    void ext_007AA510(uint32_t idx);
+    void ext_007B2B10(void* self, uint32_t* out);
+    uint32_t ext_007B29C0(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+    void ext_007A9BD0(uint8_t* a1);
+    void* ext_007B2760(const char* childName, uint32_t count, uint32_t field4, const void* recordsA, uint32_t flag32, const void* name, uint32_t field80, uint32_t field82, uint32_t useB004, void* list);
+    void* ext_007B2570(uint32_t value, void* list);
+    void ext_007B2530(void* list);
+    void ext_007B24C0(const void* name, uint32_t field4, uint32_t field6, const char* childName, void* list);
+    void ext_007B25C0(uint32_t count, uint32_t flag16, const void* recordsA, uint32_t recordsB, void* list);
+    void ext_007B2C20(void** slot);
+    void* ext_007B3380(void* chunk);
+    void ext_007B2E50(void* list, void* node);
+    void ext_007B2910(uint32_t count, uint32_t flag16, const void* recordsA, const void* recordsB, void* list);
+
+void fn_007A01F0(void* arg1, void* arg2) {
+    uint8_t* src = (uint8_t*)arg2;
+    void* local_18 = nullptr;
+    void* local_10 = nullptr;
+    void* local_14 = nullptr;
+
+    if (arg1 == nullptr || src == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    if (*(uint32_t*)arg1 == 0) {
+        ext_007AA510(3);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    if (**(uint32_t**)arg1 != 0x4D4D) {
+        ext_007AA510(3);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t list_val = 0;
+    ext_007B2B10(*(void**)arg1, &list_val);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    void* list = (void*)(uintptr_t)list_val;
+
+    ext_007B29C0((uint32_t)(uintptr_t)arg1, (uint32_t)(uintptr_t)src, 0xB004, (uint32_t)(uintptr_t)&local_14);
+    ext_007B29C0((uint32_t)(uintptr_t)arg1, (uint32_t)(uintptr_t)src, 0xB003, (uint32_t)(uintptr_t)&local_10);
+    ext_007A9BD0((uint8_t*)arg1);
+
+    uint32_t count70 = lift_field<uint32_t>(src, 0x70);
+    void* rec78 = lift_field<void*>(src, 0x78);
+    void* rec7C = lift_field<void*>(src, 0x7C);
+    if (count70 > 0 && rec78 != nullptr && rec7C != nullptr) {
+        local_18 = ext_007B2760(
+            (const char*)(src + 0x58),
+            count70,
+            lift_field<uint16_t>(src, 0x74),
+            rec78,
+            (uint32_t)(uintptr_t)rec7C,
+            src,
+            lift_field<uint16_t>(src, 0x80),
+            lift_field<uint16_t>(src, 0x82),
+            1,
+            list
+        );
+    }
+
+    void* node = ext_007B2570(0xB003, list);
+    ext_007B2530(node);
+    ext_007B24C0(
+        src,
+        lift_field<uint16_t>(src, 0x22),
+        lift_field<uint16_t>(src, 0x24),
+        (const char*)(src + 0x0B),
+        node
+    );
+
+    uint32_t count28 = lift_field<uint32_t>(src, 0x28);
+    void* rec30 = lift_field<void*>(src, 0x30);
+    void* rec34 = lift_field<void*>(src, 0x34);
+    if (count28 > 0 && rec30 != nullptr && rec34 != nullptr) {
+        ext_007B25C0(
+            count28,
+            lift_field<uint16_t>(src, 0x2C),
+            rec30,
+            (uint32_t)(uintptr_t)rec34,
+            node
+        );
+    }
+
+    uint32_t count38 = lift_field<uint32_t>(src, 0x38);
+    void* rec40 = lift_field<void*>(src, 0x40);
+    void* rec44 = lift_field<void*>(src, 0x44);
+    if (count38 > 0 && rec40 != nullptr && rec44 != nullptr) {
+        void* chunk38 = nullptr;
+        ext_007B2C20(&chunk38);
+        *(uint32_t*)chunk38 = 0xB023;
+        uint8_t* data = (uint8_t*)ext_007B3380(chunk38);
+        *(uint16_t*)data = lift_field<uint16_t>(src, 0x3C);
+        *(uint32_t*)(data + 0x0C) = count38;
+        *(uint32_t*)(data + 0x08) = 0;
+        *(uint32_t*)(data + 0x04) = 0;
+
+        auto malloc_fn = (void* (__cdecl*)(uint32_t))(uintptr_t)mem_00925208;
+        uint32_t sizeA = (count38 * 8 - count38) << 2;
+        void* bufA = malloc_fn(sizeA);
+        *(void**)(data + 0x10) = bufA;
+        std::memcpy(bufA, rec40, sizeA);
+
+        uint32_t sizeB = count38 * 4;
+        void* bufB = malloc_fn(sizeB);
+        *(void**)(data + 0x14) = bufB;
+        std::memcpy(bufB, rec44, sizeB);
+
+        ext_007B2E50(node, chunk38);
+    }
+
+    uint32_t count48 = lift_field<uint32_t>(src, 0x48);
+    void* rec50 = lift_field<void*>(src, 0x50);
+    void* rec54 = lift_field<void*>(src, 0x54);
+    if (count48 > 0 && rec50 != nullptr && rec54 != nullptr) {
+        ext_007B2910(
+            count48,
+            lift_field<uint16_t>(src, 0x4C),
+            rec50,
+            rec54,
+            node
+        );
+    }
+
+    if (local_10 != nullptr) {
+        ext_007B2E50(node, local_10);
+    }
+    if (local_14 != nullptr) {
+        ext_007B2E50(local_18, local_14);
+    }
+}
+} // namespace lift_007A01F0
