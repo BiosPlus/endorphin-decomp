@@ -6170,3 +6170,382 @@ uint8_t fn_0075B4B0(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_0075B4B0
+
+// [0x0075E260]
+namespace lift_0075E260 {
+// @name Unknown::serializeCameraState_0075E260
+// @class Unknown
+// @summary Serializes a camera/viewport object's properties (transforms, projection, colors, lighting/clipping) to the stream at self+0xAC+4.
+// @field Unknown +0xAC void* field_0xAC
+
+extern void ext_007275F0(void* self, const char* label);
+extern void ext_007279A0(void* self, const char* str);
+extern void ext_007283B0(void* self);
+extern void ext_00727C80(void* self, int32_t val);
+extern const char* ext_006BADB0(void* self);
+extern void* ext_0071AF90(void* self, void* out);
+extern double* ext_006D23F0(void* self, uint32_t index);
+extern void ext_00727FE0(void* self, double val);
+extern void* ext_0071B020(void* self, void* arg);
+extern void ext_007873F0(void* self, void* arg);
+extern void ext_006D80A0(void* self);
+extern void* ext_0071B050(void* self, void* arg);
+extern double ext_0071B090(void* self);
+extern double ext_0071B0D0(void* self);
+extern int32_t ext_0071B0F0(void* self);
+extern uint32_t ext_0071B4F0(void* self);
+extern int32_t ext_0071B6C0(void* self);
+extern double ext_0071B6D0(void* self);
+extern double ext_0071B6E0(void* self);
+extern double ext_0071B770(void* self);
+extern double ext_0071B860(void* self);
+extern double ext_0071B8F0(void* self);
+extern uint8_t ext_0071B910(void* self);
+extern uint32_t ext_0071BF90(void* self);
+extern int32_t ext_0071BFA0(void* self);
+extern double ext_0071BFC0(void* self);
+extern double ext_0071C020(void* self);
+extern double ext_0071C080(void* self);
+extern double ext_0071C100(void* self);
+extern double ext_0071C1B0(void* self);
+extern double ext_0071CA40(void* self);
+extern double ext_0071CA70(void* self);
+extern double ext_0071CAA0(void* self);
+extern double ext_0071CAD0(void* self);
+extern const char* ext_0071C330(void* self);
+extern int32_t ext_0071C360(void* self);
+extern int32_t ext_0071C380(void* self);
+extern uint8_t ext_0071C3A0(void* self);
+extern double ext_0071C3D0(void* self);
+extern int32_t ext_0071C430(void* self);
+extern double ext_0071C4A0(void* self);
+extern int32_t ext_0071C4C0(void* self);
+extern uint8_t ext_0071C4E0(void* self);
+extern uint8_t ext_0071C500(void* self);
+extern uint8_t ext_0071C520(void* self);
+extern uint8_t ext_0071C530(void* self);
+extern uint8_t ext_0071C560(void* self);
+extern uint8_t ext_0071C580(void* self);
+extern uint8_t ext_0071C5A0(void* self);
+extern uint8_t ext_0071C5C0(void* self);
+extern int32_t ext_0071C600(void* self);
+extern uint8_t ext_0071C5E0(void* self);
+extern uint8_t ext_0071C620(void* self);
+extern void* ext_0071C640(void* self, void* out);
+extern void* ext_0071C700(void* self, void* dst);
+extern void* ext_0077FD70(void* self, const void* src);
+extern uint8_t ext_0071C740(void* self);
+extern void* ext_0071C7B0(void* self, void* out);
+extern void ext_00728410(void* self);
+extern uint8_t ext_0071C970(void* self);
+extern int32_t ext_0071C9A0(void* self);
+extern double ext_0071CA00(void* self);
+extern double ext_0071C9D0(void* self);
+extern uint8_t ext_0071C8D0(void* self);
+extern int32_t ext_0071C920(void* self);
+extern double ext_0071C900(void* self);
+extern int32_t ext_0071C940(void* self);
+extern int32_t ext_006F9DA0(void* self);
+extern uint8_t ext_0071C960(void* self);
+extern int32_t ext_0071C8A0(void* self);
+extern void ext_007284D0(void* self);
+
+extern const char mem_00AA8E24[];
+extern const char mem_00AACAB8[];
+extern const char mem_00AAEB08[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AA8E74[];
+extern const char mem_00AADF80[];
+extern const char mem_00AADF7C[];
+extern const char mem_00AADF74[];
+extern const char mem_00AA8D5C[];
+extern const char mem_00AA8D64[];
+extern const char mem_00AADF50[];
+extern const char mem_00AAC924[];
+extern const char mem_00AAC91C[];
+extern const char mem_00AA91F0[];
+extern const char mem_00AAC914[];
+extern const char mem_00AAC910[];
+extern const char mem_00AAC908[];
+extern const char mem_00AAC900[];
+extern const char mem_00AAC8F8[];
+extern const char mem_00AAC8EC[];
+extern const char mem_00AAC8E4[];
+extern const char mem_00AADF68[];
+extern const char mem_00AAC7BC[];
+extern const char mem_00AAC7B4[];
+extern const char mem_00AADF5C[];
+extern const char mem_00AAC730[];
+extern const char mem_00AAC724[];
+extern const char mem_00AADF3C[];
+extern const char mem_00AADF0C[];
+extern const char mem_00AAC9C8[];
+extern const char mem_00AAC9BC[];
+extern const char mem_00AAC9AC[];
+extern const char mem_00AAC998[];
+extern const char mem_00AAC984[];
+extern const char mem_00AAC96C[];
+extern const char mem_00AAC95C[];
+extern const char mem_00AAC94C[];
+extern const char mem_00AAC940[];
+extern const char mem_00AAC934[];
+extern const char mem_00AAC92C[];
+extern const char mem_00AAC7D4[];
+extern const char mem_00AADF2C[];
+extern const char mem_00AADF1C[];
+extern const char mem_00AAC7F4[];
+extern const char mem_00AADF00[];
+extern const char mem_00AADEE8[];
+extern const char mem_00AADED0[];
+extern const char mem_00AADEB8[];
+extern const char mem_00AADEA0[];
+extern const char mem_00AAD214[];
+extern const char mem_00AADE64[];
+extern const char mem_00AAC5FC[];
+extern const char mem_00AAC5CC[];
+extern const char mem_00AADE50[];
+extern const char mem_00AADE44[];
+extern const char mem_00AADE28[];
+extern const char mem_00AADE08[];
+extern const char mem_00AADDFC[];
+extern const char mem_00AAC6CC[];
+extern const char mem_00AAC76C[];
+extern const char mem_00AAC74C[];
+extern const char mem_00AAC778[];
+extern const char mem_00AADDC0[];
+extern const char mem_00AAC73C[];
+extern const char mem_00AAC5BC[];
+extern const char mem_00AADDEC[];
+extern const char mem_00AADDD4[];
+extern const char mem_00AADDB4[];
+extern const char mem_00AADDA4[];
+extern const char mem_00AADD98[];
+extern const char mem_00AAC790[];
+extern const char mem_00AAC784[];
+extern const char mem_00AADD88[];
+extern const char mem_00AADD78[];
+extern const char mem_00AADD68[];
+extern const char mem_00AADD58[];
+extern const char mem_00AADD44[];
+
+static void writeVec3(void* stream, void* vec) {
+    for (uint32_t i = 0; i < 3; ++i) {
+        ext_00727FE0(stream, *ext_006D23F0(vec, i));
+    }
+    ext_007283B0(stream);
+}
+
+static void writeDoubleField(void* stream, const char* label, double val) {
+    ext_007275F0(stream, label);
+    ext_00727FE0(stream, val);
+    ext_007283B0(stream);
+}
+
+static void writeIntField(void* stream, const char* label, int32_t val) {
+    ext_007275F0(stream, label);
+    ext_00727C80(stream, val);
+    ext_007283B0(stream);
+}
+
+uint8_t __thiscall fn_0075E260(void* self, void* obj, uint8_t flag) {
+    auto getStream = [&]() -> void* {
+        return reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    if (flag == 0) {
+        void* s = getStream();
+        ext_007275F0(s, mem_00AA8E24);
+        ext_007279A0(s, mem_00AACAB8);
+        ext_007283B0(s);
+    }
+
+    {
+        void* s = getStream();
+        ext_007275F0(s, mem_00AAEB08);
+        ext_007279A0(s, mem_00AACAB8);
+        ext_007283B0(s);
+    }
+
+    writeIntField(getStream(), mem_00AACD0C, 0xDC);
+
+    const char* name = ext_006BADB0(lift_field<void*>(obj, 0x4));
+    {
+        void* s = getStream();
+        ext_007275F0(s, mem_00AA8E74);
+        ext_007279A0(s, name);
+        ext_007283B0(s);
+    }
+
+    uint8_t vec[32];
+    uint8_t tmp[32];
+
+    ext_007275F0(getStream(), mem_00AADF80);
+    ext_0071AF90(obj, vec);
+    writeVec3(getStream(), vec);
+
+    ext_007275F0(getStream(), mem_00AADF7C);
+    ext_007873F0(vec, ext_0071B020(obj, tmp));
+    ext_006D80A0(tmp);
+    writeVec3(getStream(), vec);
+
+    ext_007275F0(getStream(), mem_00AADF74);
+    ext_007873F0(vec, ext_0071B050(obj, tmp));
+    ext_006D80A0(tmp);
+    writeVec3(getStream(), vec);
+
+    writeDoubleField(getStream(), mem_00AA8D5C, ext_0071B090(obj));
+    writeDoubleField(getStream(), mem_00AA8D64, ext_0071B0D0(obj));
+    writeIntField(getStream(), mem_00AA8E24, ext_0071B0F0(obj));
+
+    {
+        uint32_t kind = ext_0071B4F0(obj);
+        void* s = getStream();
+        ext_007275F0(s, mem_00AADF50);
+        const char* kindStr = mem_00AAC8E4;
+        switch (kind) {
+            case 1:  kindStr = mem_00AAC924; break;
+            case 2:  kindStr = mem_00AAC91C; break;
+            case 3:  kindStr = mem_00AA91F0; break;
+            case 4:  kindStr = mem_00AAC914; break;
+            case 5:  kindStr = mem_00AAC910; break;
+            case 6:  kindStr = mem_00AAC908; break;
+            case 7:  kindStr = mem_00AAC900; break;
+            case 8:  kindStr = mem_00AAC8F8; break;
+            case 9:  kindStr = mem_00AAC8EC; break;
+            default: kindStr = mem_00AAC8E4; break;
+        }
+        ext_007279A0(s, kindStr);
+        ext_007283B0(s);
+    }
+
+    writeIntField(getStream(), mem_00AADF68, ext_0071B6C0(obj));
+    writeDoubleField(getStream(), mem_00AAC7BC, ext_0071B6D0(obj));
+    writeDoubleField(getStream(), mem_00AAC7B4, ext_0071B6E0(obj));
+    writeDoubleField(getStream(), mem_00AADF5C, ext_0071B770(obj));
+    writeDoubleField(getStream(), mem_00AAC730, ext_0071B860(obj));
+    writeDoubleField(getStream(), mem_00AAC724, ext_0071B8F0(obj));
+    writeIntField(getStream(), mem_00AADF3C, ext_0071B910(obj));
+
+    {
+        uint32_t mode = ext_0071BF90(obj);
+        void* s = getStream();
+        ext_007275F0(s, mem_00AADF0C);
+        const char* modeStr = mem_00AAC8E4;
+        switch (mode) {
+            case 1:  modeStr = mem_00AAC9C8; break;
+            case 2:  modeStr = mem_00AAC9BC; break;
+            case 3:  modeStr = mem_00AAC9AC; break;
+            case 4:  modeStr = mem_00AAC998; break;
+            case 5:  modeStr = mem_00AAC984; break;
+            case 6:  modeStr = mem_00AAC96C; break;
+            case 7:  modeStr = mem_00AAC95C; break;
+            case 8:  modeStr = mem_00AAC94C; break;
+            case 9:  modeStr = mem_00AAC940; break;
+            case 10: modeStr = mem_00AAC934; break;
+            case 11: modeStr = mem_00AAC92C; break;
+            default: modeStr = mem_00AAC8E4; break;
+        }
+        ext_007279A0(s, modeStr);
+        ext_007283B0(s);
+    }
+
+    writeIntField(getStream(), mem_00AAC7D4, ext_0071BFA0(obj));
+
+    ext_007275F0(getStream(), mem_00AADF2C);
+    ext_00727FE0(getStream(), ext_0071BFC0(obj));
+    ext_00727FE0(getStream(), ext_0071C020(obj));
+    ext_007283B0(getStream());
+
+    writeDoubleField(getStream(), mem_00AADF1C, ext_0071C080(obj));
+    writeDoubleField(getStream(), mem_00AAC7F4, ext_0071C100(obj));
+    writeDoubleField(getStream(), mem_00AADF00, ext_0071C1B0(obj));
+    writeDoubleField(getStream(), mem_00AADEE8, ext_0071CA40(obj));
+    writeDoubleField(getStream(), mem_00AADED0, ext_0071CA70(obj));
+    writeDoubleField(getStream(), mem_00AADEB8, ext_0071CAA0(obj));
+    writeDoubleField(getStream(), mem_00AADEA0, ext_0071CAD0(obj));
+
+    if (ext_0071C330(obj) != nullptr) {
+        const char* str = ext_0071C330(obj);
+        void* s = getStream();
+        ext_007275F0(s, mem_00AAD214);
+        ext_007279A0(s, str);
+        ext_007283B0(s);
+    }
+
+    writeIntField(getStream(), mem_00AADE64, ext_0071C360(obj));
+    writeIntField(getStream(), mem_00AAC5FC, ext_0071C380(obj));
+    writeIntField(getStream(), mem_00AAC5CC, ext_0071C3A0(obj));
+    writeDoubleField(getStream(), mem_00AADE50, ext_0071C3D0(obj));
+    writeIntField(getStream(), mem_00AADE44, ext_0071C430(obj));
+    writeDoubleField(getStream(), mem_00AADE28, ext_0071C4A0(obj));
+    writeIntField(getStream(), mem_00AADE08, ext_0071C4C0(obj));
+    writeIntField(getStream(), mem_00AADDFC, ext_0071C4E0(obj));
+    writeIntField(getStream(), mem_00AAC6CC, ext_0071C500(obj));
+    writeIntField(getStream(), mem_00AAC76C, ext_0071C520(obj));
+    writeIntField(getStream(), mem_00AAC74C, ext_0071C530(obj));
+    writeIntField(getStream(), mem_00AAC778, ext_0071C560(obj));
+    writeIntField(getStream(), mem_00AADDC0, ext_0071C580(obj));
+    writeIntField(getStream(), mem_00AAC73C, ext_0071C5A0(obj));
+    writeIntField(getStream(), mem_00AAC5BC, ext_0071C5C0(obj));
+    writeIntField(getStream(), mem_00AADDEC, ext_0071C600(obj));
+    writeIntField(getStream(), mem_00AADDD4, ext_0071C5E0(obj));
+    writeIntField(getStream(), mem_00AADDB4, ext_0071C620(obj));
+
+    double col[4];
+    ext_007275F0(getStream(), mem_00AADDA4);
+    ext_0071C640(obj, col);
+    ext_00727FE0(getStream(), col[0]);
+    ext_00727FE0(getStream(), col[1]);
+    ext_00727FE0(getStream(), col[2]);
+    ext_007283B0(getStream());
+
+    ext_007275F0(getStream(), mem_00AADD98);
+    ext_0077FD70(col, ext_0071C700(obj, tmp));
+    ext_006D80A0(tmp);
+    ext_00727FE0(getStream(), col[0]);
+    ext_00727FE0(getStream(), col[1]);
+    ext_00727FE0(getStream(), col[2]);
+    ext_007283B0(getStream());
+
+    writeIntField(getStream(), mem_00AAC790, ext_0071C740(obj));
+
+    ext_007275F0(getStream(), mem_00AAC784);
+    ext_0077FD70(col, ext_0071C7B0(obj, tmp));
+    ext_006D80A0(tmp);
+    ext_00727FE0(getStream(), col[0]);
+    ext_00727FE0(getStream(), col[1]);
+    ext_00727FE0(getStream(), col[2]);
+    ext_007283B0(getStream());
+
+    ext_007275F0(getStream(), mem_00AADD88);
+    ext_00728410(getStream());
+
+    ext_007275F0(getStream(), mem_00AADD78);
+    ext_00727C80(getStream(), ext_0071C970(obj));
+    ext_00727C80(getStream(), ext_0071C9A0(obj));
+    ext_00727FE0(getStream(), ext_0071CA00(obj));
+    ext_00727FE0(getStream(), ext_0071C9D0(obj));
+    ext_007283B0(getStream());
+
+    ext_007275F0(getStream(), mem_00AADD68);
+    ext_00727C80(getStream(), ext_0071C8D0(obj));
+    ext_00727C80(getStream(), ext_0071C920(obj));
+    ext_00727FE0(getStream(), ext_0071C900(obj));
+    ext_007283B0(getStream());
+
+    ext_007275F0(getStream(), mem_00AADD58);
+    ext_00727C80(getStream(), ext_0071C940(obj));
+    ext_00727C80(getStream(), ext_006F9DA0(obj));
+    ext_00727C80(getStream(), ext_0071C960(obj));
+    ext_007283B0(getStream());
+
+    writeIntField(getStream(), mem_00AADD44, ext_0071C8A0(obj));
+
+    ext_007284D0(getStream());
+    ext_007283B0(getStream());
+
+    ext_006D80A0(col);
+    ext_006D80A0(vec);
+    return 1;
+}
+} // namespace lift_0075E260
