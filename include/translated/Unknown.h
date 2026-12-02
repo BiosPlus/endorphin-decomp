@@ -3914,6 +3914,7 @@ struct Unknown_Fields {
     // +0xD0  std::uint8_t             subobj_0xD0  (evidence: 0x00422E20) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  uint32_t                 subobj_0xD0_vtable  (evidence: 0x00449270, 0x004609F0) // CONFLICT: multiple definitions at +0xD0
     // +0xD0  uint32_t                 tablePtr  (evidence: 0x00798220) // CONFLICT: multiple definitions at +0xD0
+    // +0xD1  uint8_t                  field_0xd1  (evidence: 0x00557B20)
     // +0xD3  uint8_t                  field_0xd3  (evidence: 0x005551E0)
     // +0xD4  void*                    child  (evidence: 0x006B6030) // CONFLICT: multiple definitions at +0xD4
     // +0xD4  void**                   entries  (evidence: 0x006D5640) // CONFLICT: multiple definitions at +0xD4
@@ -6242,6 +6243,7 @@ struct Unknown_Fields {
     // +0x424 uint32_t                 field_0x424  (evidence: 0x00463970, 0x00558C10, 0x005661E0, 0x00566580) // CONFLICT: multiple definitions at +0x424
     // +0x424 uint8_t                  field_0x424  (evidence: 0x00423260, 0x00463B70) // CONFLICT: multiple definitions at +0x424
     // +0x424 void*                    field_0x424  (evidence: 0x00556AE0, 0x0055F4E0, 0x00564F10) // CONFLICT: multiple definitions at +0x424
+    // +0x424 void*                    progressObserver  (evidence: 0x00557B20) // CONFLICT: multiple definitions at +0x424
     // +0x428 CString                  field_0x428  (evidence: 0x0040D800) // CONFLICT: multiple definitions at +0x428
     // +0x428 uint8_t                  field_0x428  (evidence: 0x0040D1F0, 0x00558C10) // CONFLICT: multiple definitions at +0x428
     // +0x428 void*                    field_0x428  (evidence: 0x0040B860, 0x0040B880) // CONFLICT: multiple definitions at +0x428
@@ -6558,6 +6560,7 @@ struct Unknown_Fields {
     // +0x5A4 TreeMap                  field_0x5a4  (evidence: 0x005A0F70) // CONFLICT: multiple definitions at +0x5A4
     // +0x5A4 uint32_t                 field_0x5a4  (evidence: 0x005A1900) // CONFLICT: multiple definitions at +0x5A4
     // +0x5A4 void*                    field_0x5a4  (evidence: 0x005A0FF0, 0x005A3DF0) // CONFLICT: multiple definitions at +0x5A4
+    // +0x5A4 uint32_t                 frameRangeList  (evidence: 0x00557B20) // CONFLICT: multiple definitions at +0x5A4
     // +0x5A4 uint8_t                  node_0x5A4  (evidence: 0x005A9970) // CONFLICT: multiple definitions at +0x5A4
     // +0x5A8 uint8_t                  field_0x5A8  (evidence: 0x00703FE0) // CONFLICT: multiple definitions at +0x5A8
     // +0x5A8 void*                    field_0x5A8  (evidence: 0x005A9110) // CONFLICT: multiple definitions at +0x5A8
@@ -6595,6 +6598,7 @@ struct Unknown_Fields {
     // +0x5F0 void*                    field_0x5f0  (evidence: 0x007C8140) // CONFLICT: multiple definitions at +0x5F0
     // +0x5F0 uint32_t field_0x5f0 (guest pointer to owner object)  (evidence: 0x007C7310) // CONFLICT: multiple definitions at +0x5F0
     // +0x5F0 uint32_t field_0x5F0 (read from arg3, not self)  (evidence: 0x007CCE40) // CONFLICT: multiple definitions at +0x5F0
+    // +0x5F0 uint32_t                 stageMode  (evidence: 0x00557B20) // CONFLICT: multiple definitions at +0x5F0
     // +0x5F4 float                    field_0x5F4  (evidence: 0x00482EB0) // CONFLICT: multiple definitions at +0x5F4
     // +0x5F4 uint32_t                 field_0x5f4  (evidence: 0x005A3C10) // CONFLICT: multiple definitions at +0x5F4
     // +0x5F8 float                    field_0x5F8  (evidence: 0x00482EB0) // CONFLICT: multiple definitions at +0x5F8

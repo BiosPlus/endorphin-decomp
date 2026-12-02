@@ -12823,3 +12823,243 @@ extern uint8_t __thiscall fn_0055FAF0(void* self, void* arg1, void* arg2, uint8_
     return 1;
 }
 } // namespace lift_0055FAF0
+
+// [0x00557B20]
+namespace lift_00557B20 {
+// @name Unknown::bakePoseAndRigEvents_00557B20
+// @class Unknown
+// @summary Bakes desired pose and rig event data over a frame range while updating scene state and progress.
+// @field Unknown +0xd1 uint8_t field_0xd1
+// @field Unknown +0x424 void* progressObserver
+// @field Unknown +0x5a4 uint32_t frameRangeList
+// @field Unknown +0x5f0 uint32_t stageMode
+
+
+    void* __cdecl ext_00594000(void);
+    void* __fastcall ext_00661A00(void* self, void* edx, uint32_t arg0);
+    void __fastcall ext_004DAB80(void* self, void* edx, void* str, uint32_t a, void* b, uint32_t c);
+    void __fastcall ext_004D3BB0(void* self, void* edx, uint32_t a);
+    void __fastcall ext_004D3B50(void* self, void* edx, uint32_t a);
+    void __fastcall ext_004D3B30(void* self, void* edx, uint32_t a);
+    void __fastcall ext_004D3B70(void* self, void* edx, uint32_t a);
+    void __fastcall ext_004D3B90(void* self, void* edx, uint32_t a);
+    void __fastcall ext_004C1A80(void* self, void* edx, const void* str);
+    void __fastcall ext_004DBBE0(void* self, void* edx, const void* str);
+    void __fastcall ext_004D9480(void* self, void* edx, const void* target_str, void* container);
+    void __fastcall ext_00662120(void* self);
+    void* __fastcall ext_0048D960(void* self, void* edx, const void* str_arg, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+    void __fastcall ext_00486AD0(void* self, void* edx, uint32_t value, uint8_t notify);
+    void __fastcall ext_00486AA0(void* self, void* edx, void* value);
+    void __fastcall ext_00486BB0(void* self, void* edx, const void* str);
+    void __fastcall ext_00673C20(void* self);
+    void __fastcall ext_0059A140(void* self, void* edx, void* out, void* pos, void* val);
+    uint8_t __fastcall ext_00661E80(void* self);
+    void __fastcall ext_0059C770(void* self, void* edx, int32_t targetStage);
+    void __fastcall ext_00642660(void* self, void* edx, uint32_t arg0);
+    void __fastcall ext_005A3660(void* self, void* edx, void* arg0);
+    void __fastcall ext_005A13C0(void* self, void* edx, void* arg0);
+    void __fastcall ext_005A3620(void* self, void* edx, void* arg0);
+    void __fastcall ext_004DDA90(void* self, void* edx, void* arg0, void* arg1, void* arg2, void* arg3);
+    void __fastcall ext_0048DDA0(void* self, void* edx, void* arg0);
+    void __fastcall ext_0048AA10(void* self, void* edx, int32_t frame);
+    void __fastcall ext_0059F400(void* self);
+    void __fastcall ext_004DB020(void* self, void* edx, int32_t arg);
+    void __fastcall ext_006620E0(void* self);
+    void __fastcall ext_0048DE30(void* self);
+    void __fastcall ext_004DAF20(void* self);
+    void __fastcall ext_005A3C10(void* self, void* edx, void* arg0);
+    void __fastcall ext_00642510(void* self);
+    void __cdecl ext_006A5C5C(void* ptr);
+    void __fastcall ext_0048DC60(void* self);
+    void __fastcall ext_004DADE0(void* self);
+
+    extern uint32_t mem_00924FE4;
+    extern uint32_t mem_00924FF4;
+    extern uint32_t mem_00925134;
+    extern uint8_t mem_009577A0;
+    extern uint8_t mem_00928B5D;
+    extern uint8_t mem_00957790;
+    extern uint8_t mem_0092F17C;
+
+typedef void (__fastcall* MsvcpStrCtorFn)(void* self, void* edx, const char* s);
+typedef void (__fastcall* MsvcpStrDtorFn)(void* self);
+typedef void (__cdecl* InvalidParamFn)(void);
+typedef void (__fastcall* Vfunc1ArgFn)(void* self, void* edx, void* arg);
+typedef void (__fastcall* Vfunc0ArgFn)(void* self);
+
+extern void __fastcall fn_00557B20(
+    void* self, void* /*edx*/,
+    void* arg0, void* arg1, void* arg2, void* arg3, void* arg4)
+{
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    auto str_ctor = reinterpret_cast<MsvcpStrCtorFn>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<MsvcpStrDtorFn>(mem_00924FF4);
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
+
+    void* observer = lift_field<void*>(self, 0x424);
+    if (observer != nullptr) {
+        uint8_t temp_str[28];
+        str_ctor(temp_str, nullptr, reinterpret_cast<const char*>(&mem_009577A0));
+        void** vtbl = *reinterpret_cast<void***>(observer);
+        reinterpret_cast<Vfunc1ArgFn>(vtbl[3])(observer, nullptr, temp_str);
+        str_dtor(temp_str);
+    }
+
+    void* mgr = ext_00594000();
+    int32_t saved_stage = lift_field<int32_t>(mgr, 0xf4);
+
+    uint8_t rig_event[0x460];
+    uint8_t pose_event[0x238];
+
+    {
+        uint8_t temp_str[28];
+        str_ctor(temp_str, nullptr, reinterpret_cast<const char*>(&mem_00928B5D));
+        void* sub = ext_00661A00(arg3, nullptr, 0);
+        ext_004DAB80(rig_event, nullptr, temp_str, 0, sub, 0);
+        str_dtor(temp_str);
+    }
+
+    ext_004D3BB0(rig_event, nullptr, 0);
+    rig_event[0x19A] = 0;
+    ext_004D3B50(rig_event, nullptr, 1);
+    ext_004D3B30(rig_event, nullptr, 1);
+    ext_004D3B70(rig_event, nullptr, lift_field<uint32_t>(arg4, 0xac));
+    ext_004D3B90(rig_event, nullptr, lift_field<uint32_t>(arg4, 0xb0));
+    rig_event[0x438] = self_bytes[0xd1];
+
+    {
+        uint8_t temp_str[28];
+        str_ctor(temp_str, nullptr, reinterpret_cast<const char*>(&mem_00957790));
+        ext_004C1A80(rig_event, nullptr, temp_str);
+        str_dtor(temp_str);
+    }
+
+    ext_004DBBE0(rig_event, nullptr, reinterpret_cast<uint8_t*>(arg4) + 0xd8);
+    ext_004D9480(rig_event, nullptr, reinterpret_cast<uint8_t*>(arg4) + 0xf4, arg0);
+
+    ext_00662120(arg2);
+    ext_00662120(arg3);
+
+    {
+        uint8_t temp_str[28];
+        str_ctor(temp_str, nullptr, reinterpret_cast<const char*>(&mem_00928B5D));
+        void* sub = ext_00661A00(arg3, nullptr, 0);
+        ext_0048D960(pose_event, nullptr, temp_str, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub)), 0);
+        str_dtor(temp_str);
+    }
+
+    ext_00486AD0(pose_event, nullptr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg0)), 0);
+    ext_00486AA0(pose_event, nullptr, arg2);
+
+    {
+        uint8_t temp_str[28];
+        str_ctor(temp_str, nullptr, reinterpret_cast<const char*>(&mem_0092F17C));
+        ext_00486BB0(pose_event, nullptr, temp_str);
+        str_dtor(temp_str);
+    }
+
+    uint32_t vec[4] = {0, 0, 0, 0};
+    uint8_t* list_base = reinterpret_cast<uint8_t*>(arg0) + 0x5a4;
+    struct {
+        void* container;
+        uint8_t* node;
+    } it = { list_base, *lift_field<uint8_t**>(arg0, 0x5a8) };
+
+    for (;;) {
+        uint8_t* end_node = lift_field<uint8_t*>(list_base, 0x4);
+        if (it.container != list_base) {
+            invalid_param();
+        }
+        if (it.node == end_node) {
+            break;
+        }
+        if (it.container == nullptr) {
+            invalid_param();
+        }
+        if (it.node == lift_field<uint8_t*>(it.container, 0x4)) {
+            invalid_param();
+        }
+        uint32_t* val_ptr = reinterpret_cast<uint32_t*>(it.node + 0x28);
+        if (vec[1] != 0) {
+            int32_t cap = static_cast<int32_t>(vec[3] - vec[1]) >> 2;
+            int32_t sz = static_cast<int32_t>(vec[2] - vec[1]) >> 2;
+            if (static_cast<uint32_t>(sz) < static_cast<uint32_t>(cap)) {
+                *reinterpret_cast<uint32_t*>(vec[2]) = *val_ptr;
+                vec[2] += 4;
+                ext_00673C20(&it);
+                continue;
+            }
+        }
+        if (vec[1] > vec[2]) {
+            invalid_param();
+        }
+        uint8_t out_it[8];
+        ext_0059A140(vec, nullptr, out_it, reinterpret_cast<void*>(vec[2]), val_ptr);
+        ext_00673C20(&it);
+    }
+
+    ext_00661E80(arg3);
+    ext_00661E80(arg2);
+
+    ext_0059C770(mgr, nullptr, 3);
+    ext_00642660(lift_field<void*>(mgr, 0xf8), nullptr, lift_field<uint32_t>(mgr, 0x26c) + 0x1b0);
+
+    ext_005A3660(self, nullptr, arg2);
+    ext_005A13C0(self, nullptr, arg2);
+    uint32_t saved_5f0 = lift_field<uint32_t>(self, 0x5f0);
+    lift_field<uint32_t>(self, 0x5f0) = 6;
+    ext_005A3620(self, nullptr, arg2);
+
+    ext_004DDA90(rig_event, nullptr, self, arg1, arg2, arg3);
+    ext_0048DDA0(pose_event, nullptr, vec);
+
+    ext_00662120(arg2);
+    ext_00662120(arg3);
+
+    while (ext_00661E80(arg3) != 0) {
+        if (lift_field<void*>(arg3, 0x8) == nullptr) {
+            invalid_param();
+        }
+        void* cont = lift_field<void*>(arg3, 0x8);
+        void* node = lift_field<void*>(arg3, 0xc);
+        if (node == lift_field<void*>(cont, 0x4)) {
+            invalid_param();
+        }
+        int32_t frame = lift_field<int32_t>(node, 0x8);
+        ext_0048AA10(pose_event, nullptr, frame);
+        ext_0059F400(self);
+
+        if (lift_field<void*>(arg3, 0x8) == nullptr) {
+            invalid_param();
+        }
+        cont = lift_field<void*>(arg3, 0x8);
+        node = lift_field<void*>(arg3, 0xc);
+        if (node == lift_field<void*>(cont, 0x4)) {
+            invalid_param();
+        }
+        int32_t rig_frame = lift_field<int32_t>(node, 0x8) - 1;
+        ext_004DB020(rig_event, nullptr, rig_frame);
+        ext_006620E0(arg2);
+
+        observer = lift_field<void*>(self, 0x424);
+        if (observer != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(observer);
+            reinterpret_cast<Vfunc0ArgFn>(vtbl[0])(observer);
+        }
+    }
+
+    ext_0048DE30(pose_event);
+    ext_004DAF20(rig_event);
+    ext_005A3C10(self, nullptr, arg2);
+
+    lift_field<uint32_t>(self, 0x5f0) = saved_5f0;
+    ext_00642510(lift_field<void*>(mgr, 0xf8));
+    ext_0059C770(mgr, nullptr, saved_stage);
+
+    if (vec[1] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(vec[1]));
+    }
+    ext_0048DC60(pose_event);
+    ext_004DADE0(rig_event);
+}
+} // namespace lift_00557B20
