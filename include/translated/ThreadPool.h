@@ -8,10 +8,18 @@
 // Recovered field layout for ThreadPool:
 namespace lifted_layout {
 struct ThreadPool_Fields {
+    // +0x4   int32_t                  numThreadsFlag  (evidence: 0x007D7A50)
+    // +0x8   int32_t                  numThreads  (evidence: 0x007D7A50)
+    // +0x18  void*                    taskPtr  (evidence: 0x007D7A50)
+    // +0x24  uint32_t                 sharedField  (evidence: 0x007D7A50)
+    // +0x3C  void*                    eventHandle  (evidence: 0x007D7A50)
     // +0x294 int32_t                  field_0x294  (evidence: 0x007D5DD0)
     // +0x298 int32_t                  field_0x298  (evidence: 0x007D5DD0)
     // +0x29C int32_t                  threadCount  (evidence: 0x007D5DD0)
     // +0x2A0 int32_t                  field_0x2a0  (evidence: 0x007D5DD0)
+    // +0x2D0 uint32_t                 field_0x2d0  (evidence: 0x007D7A50)
+    // +0x2D4 int32_t                  field_0x2d4  (evidence: 0x007D7A50)
+    // +0x2F8 void*                    waitHandles  (evidence: 0x007D7A50)
     // +0x56C void*                    threadHandles[]  (evidence: 0x007D5DD0)
 };
 } // namespace lifted_layout

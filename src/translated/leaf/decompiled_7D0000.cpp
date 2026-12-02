@@ -8968,3 +8968,301 @@ uint32_t fn_007D60B0(void* self, uint32_t flag) {
     return lift_field<uint32_t>(self, 0x29C);
 }
 } // namespace lift_007D60B0
+
+// [0x007D7A50]
+namespace lift_007D7A50 {
+// @name dispatchConstraintSolver_007D7A50
+// @summary Prepares AoSoA constraint data, partitions work across threads or runs single-threaded solver, and finalizes results.
+// @field SolverConfig +0x00 float field_0x00
+// @field SolverConfig +0x08 float field_0x08
+// @field SolverConfig +0x28 int32_t field_0x28
+// @field SolverConfig +0x2C int32_t field_0x2C
+// @field SolverConfig +0x30 int32_t field_0x30
+// @field ThreadPool +0x04 int32_t numThreadsFlag
+// @field ThreadPool +0x08 int32_t numThreads
+// @field ThreadPool +0x18 void* taskPtr
+// @field ThreadPool +0x24 uint32_t sharedField
+// @field ThreadPool +0x3C void* eventHandle
+// @field ThreadPool +0x2D0 uint32_t field_0x2d0
+// @field ThreadPool +0x2D4 int32_t field_0x2d4
+// @field ThreadPool +0x2F8 void* waitHandles
+
+extern void __cdecl ext_00493D90(uint32_t a0, uint32_t a1, uint32_t a2);
+extern void __stdcall ext_007D9630(void* out, int32_t start, int32_t total, int32_t count);
+extern void __cdecl ext_007F2660(
+    uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5,
+    void* outPtr,
+    uint32_t b0, uint32_t b1, uint32_t b2, uint32_t b3,
+    uint32_t c0, uint32_t c1, uint32_t c2,
+    uint32_t d0, uint32_t d1, uint32_t d2,
+    uint32_t e0, uint32_t e1, uint32_t e2);
+extern void __cdecl ext_007F28F0(
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t);
+extern void __stdcall ext_007F2440(
+    uint32_t, uint32_t, uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t,
+    uint32_t, uint32_t, uint32_t,
+    uint32_t, uint32_t);
+extern int32_t __cdecl ext_007D5E50(void* pool, void* data);
+extern void __cdecl ext_007F0370(void* task, void* arg);
+
+extern uint32_t mem_0099E08C;
+extern uint32_t mem_0099E0A0;
+extern uint32_t mem_00924260;
+extern uint32_t mem_009241AC;
+
+static inline int32_t alignUp4_s(int32_t v) {
+    int32_t rem = v & 3;
+    if (v < 0 && rem != 0) {
+        rem -= 4;
+    }
+    if (rem != 0) {
+        v = v - rem + 4;
+    }
+    return v;
+}
+
+extern void __cdecl sub_007D7A50(
+    uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+    uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7,
+    uint32_t a8, uint32_t a9, uint32_t a10, uint32_t a11,
+    uint32_t a12, void* dataPtr, uint32_t a14, uint32_t a15,
+    uint32_t a16, uint32_t a17, uint32_t a18, uint32_t a19,
+    uint32_t a20, uint32_t a21, uint32_t a22, uint32_t a23,
+    uint32_t a24, uint32_t a25, void* configPtr, void* poolPtr,
+    void* outArg)
+{
+    uint32_t argBlock1[12] = {a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11};
+    uint32_t argBlock2[14] = {
+        a12, (uint32_t)(uintptr_t)dataPtr, a14, a15, a16, a17, a18,
+        a19, a20, a21, a22, a23, a24, a25
+    };
+
+    ext_00493D90(a0, a1, a2);
+
+    uint8_t* cfg = (uint8_t*)configPtr;
+    uint8_t* pool = (uint8_t*)poolPtr;
+    uint8_t* data = (uint8_t*)dataPtr;
+
+    uint32_t vtable1 = mem_0099E08C;
+    uint32_t vtable2 = mem_0099E0A0;
+    void* obj = (lift_field<int32_t>(cfg, 0x30) == 2) ? (void*)&vtable2 : (void*)&vtable1;
+
+    using VFunc2 = void(__thiscall*)(void*);
+    ((VFunc2)(*(uint32_t*)(*(uint32_t*)obj + 0x08)))(obj);
+
+    uint8_t ranges[0xC0];
+    ext_007D9630(ranges, lift_field<int32_t>(cfg, 0x28), lift_field<int32_t>(cfg, 0x2C), lift_field<int32_t>(pool, 0x08));
+
+    uint32_t buf6c[0x2D];
+    using VFunc3 = void(__thiscall*)(
+        void*, uint32_t*, uint8_t*,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, uint32_t, void*);
+    ((VFunc3)(*(uint32_t*)(*(uint32_t*)obj + 0x0C)))(
+        obj, buf6c, ranges,
+        lift_field<uint32_t>(data, 0x7C), lift_field<uint32_t>(data, 0x80), lift_field<uint32_t>(data, 0x84),
+        lift_field<uint32_t>(data, 0x70), lift_field<uint32_t>(data, 0x74), lift_field<uint32_t>(data, 0x78),
+        lift_field<uint32_t>(data, 0xA0), lift_field<uint32_t>(data, 0xA8), outArg);
+
+    ext_007F2660(
+        buf6c[9], buf6c[10], buf6c[11], buf6c[6], buf6c[7], buf6c[8],
+        buf6c,
+        lift_field<uint32_t>(data, 0x00), lift_field<uint32_t>(data, 0x04),
+        lift_field<uint32_t>(data, 0x08), lift_field<uint32_t>(data, 0x0C),
+        lift_field<uint32_t>(data, 0x58), lift_field<uint32_t>(data, 0x5C), lift_field<uint32_t>(data, 0x60),
+        lift_field<uint32_t>(data, 0x64), lift_field<uint32_t>(data, 0x68), lift_field<uint32_t>(data, 0x6C),
+        lift_field<uint32_t>(data, 0x70), lift_field<uint32_t>(data, 0x74), lift_field<uint32_t>(data, 0x78));
+
+    ext_007F28F0(
+        buf6c[3], buf6c[4], buf6c[5],
+        buf6c[3], buf6c[4], buf6c[5],
+        buf6c[3], buf6c[4], buf6c[5],
+        buf6c[3], buf6c[4], buf6c[5],
+        buf6c[3], buf6c[4], buf6c[5],
+        buf6c[3], buf6c[4], buf6c[5],
+        lift_field<uint32_t>(data, 0x10), lift_field<uint32_t>(data, 0x14), lift_field<uint32_t>(data, 0x18),
+        lift_field<uint32_t>(data, 0x1C), lift_field<uint32_t>(data, 0x20), lift_field<uint32_t>(data, 0x24),
+        lift_field<uint32_t>(data, 0x28), lift_field<uint32_t>(data, 0x2C), lift_field<uint32_t>(data, 0x30),
+        lift_field<uint32_t>(data, 0x34), lift_field<uint32_t>(data, 0x38), lift_field<uint32_t>(data, 0x3C),
+        lift_field<uint32_t>(data, 0x40), lift_field<uint32_t>(data, 0x44), lift_field<uint32_t>(data, 0x48),
+        lift_field<uint32_t>(data, 0x4C), lift_field<uint32_t>(data, 0x50), lift_field<uint32_t>(data, 0x54),
+        lift_field<uint32_t>(data, 0x70), lift_field<uint32_t>(data, 0x74), lift_field<uint32_t>(data, 0x78),
+        lift_field<uint32_t>(data, 0x64), lift_field<uint32_t>(data, 0x68), lift_field<uint32_t>(data, 0x6C));
+
+    ext_007F2440(
+        buf6c[0x00 / 4], buf6c[0x04 / 4], buf6c[0x08 / 4], buf6c[0x0C / 4], buf6c[0x10 / 4],
+        lift_field<uint32_t>(data, 0x58), lift_field<uint32_t>(data, 0x5C), lift_field<uint32_t>(data, 0x60),
+        lift_field<uint32_t>(data, 0x64), lift_field<uint32_t>(data, 0x68), lift_field<uint32_t>(data, 0x6C),
+        buf6c[0x00 / 4], lift_field<uint32_t>(data, 0x7C),
+        lift_field<uint32_t>(data, 0x70), lift_field<uint32_t>(data, 0x74), lift_field<uint32_t>(data, 0x78),
+        lift_field<uint32_t>(data, 0xA4), lift_field<uint32_t>(data, 0xA8));
+
+    int32_t alignedCount = alignUp4_s(lift_field<int32_t>(data, 0xAC));
+    uint32_t outBuf1[3] = {0, 0, 0};
+    uint32_t outBuf2[3] = {0, 0, 0};
+
+    using VFunc0 = void(__thiscall*)(
+        void*, uint32_t*, uint32_t*,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, int32_t, uint32_t, float, float);
+
+    uint32_t saved_18 = 0, saved_1c = 0, saved_20 = 0, saved_24 = 0, saved_2c = 0;
+    uint32_t saved_34 = 0, saved_38 = 0, saved_3c = 0, saved_40 = 0, saved_44 = 0;
+    uint32_t saved_48 = 0, saved_4c = 0, saved_50 = 0, saved_54 = 0, saved_58 = 0;
+    uint32_t saved_5c = 0, saved_60 = 0;
+
+    ((VFunc0)(*(uint32_t*)(*(uint32_t*)obj + 0x00)))(
+        obj, outBuf2, outBuf1,
+        buf6c[0x1C], buf6c[0x1D], buf6c[0x1E],
+        buf6c[0x1F], buf6c[0x20], buf6c[0x21],
+        buf6c[0x22], buf6c[0x23], buf6c[0x24],
+        buf6c[0x25], buf6c[0x26], buf6c[0x27],
+        (uint32_t)(uintptr_t)configPtr, (uint32_t)(uintptr_t)poolPtr, (uint32_t)(uintptr_t)outArg,
+        buf6c[0x04], buf6c[0x08], (uint32_t)(uintptr_t)outBuf2,
+        lift_field<uint32_t>(data, 0xA0), alignedCount,
+        lift_field<uint32_t>(buf6c, 0),
+        lift_field<float>(cfg, 0x00), lift_field<float>(cfg, 0x08));
+
+    saved_54 = outBuf1[0];
+    saved_2c = outBuf2[0];
+    saved_44 = buf6c[0x18 / 4];
+    saved_34 = buf6c[0x0C / 4];
+    saved_18 = buf6c[0x24 / 4];
+    saved_38 = a0;
+    saved_3c = a1;
+    saved_40 = a2;
+    saved_48 = buf6c[0x54 / 4];
+    saved_4c = buf6c[0x58 / 4];
+    saved_50 = buf6c[0x5C / 4];
+    saved_58 = buf6c[0x60 / 4];
+    saved_5c = buf6c[0x64 / 4];
+    saved_60 = buf6c[0x68 / 4];
+    saved_1c = buf6c[0x6C / 4];
+    saved_20 = buf6c[0x70 / 4];
+    saved_24 = buf6c[0x74 / 4];
+
+    if (lift_field<int32_t>(pool, 0x04) != 0 && ext_007D5E50(pool, data) != 0) {
+        int32_t numThreads = lift_field<int32_t>(pool, 0x08);
+        uint8_t tasks[8 * 0x178];
+        for (int32_t i = 0; i < numThreads; ++i) {
+            uint8_t* task = tasks + i * 0x178;
+            memcpy(task + 0x10, buf6c, sizeof(buf6c));
+            memcpy(task + 0xC4, argBlock1, sizeof(argBlock1));
+            memcpy(task + 0xF4, argBlock2, sizeof(argBlock2));
+
+            lift_field<uint32_t>(task, 0x12C) = saved_54;
+            lift_field<uint32_t>(task, 0x130) = saved_2c;
+            lift_field<uint32_t>(task, 0x134) = saved_44;
+            lift_field<uint32_t>(task, 0x138) = saved_34;
+            lift_field<uint32_t>(task, 0x13C) = saved_18;
+            lift_field<uint32_t>(task, 0x148) = saved_38;
+            lift_field<uint32_t>(task, 0x14C) = saved_3c;
+            lift_field<uint32_t>(task, 0x150) = saved_40;
+            lift_field<uint32_t>(task, 0x154) = saved_48;
+            lift_field<uint32_t>(task, 0x158) = saved_4c;
+            lift_field<uint32_t>(task, 0x15C) = saved_50;
+            lift_field<uint32_t>(task, 0x160) = saved_58;
+            lift_field<uint32_t>(task, 0x164) = saved_5c;
+            lift_field<uint32_t>(task, 0x168) = saved_60;
+            lift_field<uint32_t>(task, 0x16C) = saved_1c;
+            lift_field<uint32_t>(task, 0x170) = saved_20;
+            lift_field<uint32_t>(task, 0x174) = saved_24;
+
+            lift_field<uint32_t>(task, 0x08) = 0;
+            lift_field<void*>(task, 0x0C) = ranges + i * 0x18;
+
+            uint8_t* slot = pool + 0x18 + i * 0x38;
+            lift_field<void*>(slot, 0x00) = task;
+            lift_field<uint32_t>(slot, 0x08) = 0;
+            lift_field<uint32_t>(slot, 0x0C) = lift_field<uint32_t>(pool, 0x2D0);
+        }
+
+        lift_field<int32_t>(pool, 0x2D4) = 0;
+        using SetEventFn = void(__stdcall*)(void*);
+        SetEventFn setEvent = (SetEventFn)(uintptr_t)mem_00924260;
+        for (int32_t i = 0; i < numThreads; ++i) {
+            setEvent(lift_field<void*>(pool + 0x3C + i * 0x38, 0));
+        }
+
+        using WaitFn = uint32_t(__stdcall*)(int32_t, void*, int32_t, int32_t);
+        WaitFn waitForMultipleObjects = (WaitFn)(uintptr_t)mem_009241AC;
+        waitForMultipleObjects(numThreads, pool + 0x2F8, 1, -1);
+    } else {
+        uint8_t task[0x178];
+        memcpy(task + 0x10, buf6c, sizeof(buf6c));
+        memcpy(task + 0xC4, argBlock1, sizeof(argBlock1));
+        memcpy(task + 0xF4, argBlock2, sizeof(argBlock2));
+
+        lift_field<uint32_t>(task, 0x12C) = saved_54;
+        lift_field<uint32_t>(task, 0x130) = saved_2c;
+        lift_field<uint32_t>(task, 0x134) = saved_44;
+        lift_field<uint32_t>(task, 0x138) = saved_34;
+        lift_field<uint32_t>(task, 0x13C) = saved_18;
+        lift_field<uint32_t>(task, 0x148) = saved_38;
+        lift_field<uint32_t>(task, 0x14C) = saved_3c;
+        lift_field<uint32_t>(task, 0x150) = saved_40;
+        lift_field<uint32_t>(task, 0x154) = saved_48;
+        lift_field<uint32_t>(task, 0x158) = saved_4c;
+        lift_field<uint32_t>(task, 0x15C) = saved_50;
+        lift_field<uint32_t>(task, 0x160) = saved_58;
+        lift_field<uint32_t>(task, 0x164) = saved_5c;
+        lift_field<uint32_t>(task, 0x168) = saved_60;
+        lift_field<uint32_t>(task, 0x16C) = saved_1c;
+        lift_field<uint32_t>(task, 0x170) = saved_20;
+        lift_field<uint32_t>(task, 0x174) = saved_24;
+
+        lift_field<uint32_t>(task, 0x00) = 0;
+        lift_field<uint32_t>(task, 0x04) = lift_field<uint32_t>(data, 0xA8);
+        lift_field<uint32_t>(task, 0x08) = 0;
+        lift_field<void*>(task, 0x0C) = ranges;
+
+        lift_field<void*>(pool, 0x18) = task;
+        lift_field<uint32_t>(pool, 0x24) = lift_field<uint32_t>(pool, 0x2D0);
+        ext_007F0370(task, outArg);
+    }
+
+    int32_t finalAligned = alignUp4_s(lift_field<int32_t>(data, 0xAC));
+    using VFunc1 = void(__thiscall*)(
+        void*, uint32_t*, uint32_t*,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, uint32_t, uint32_t,
+        uint32_t, uint32_t, int32_t,
+        uint32_t, uint32_t, uint32_t, uint32_t);
+
+    uint32_t dummyOut1 = 0;
+    uint32_t dummyOut2 = 0;
+    ((VFunc1)(*(uint32_t*)(*(uint32_t*)obj + 0x04)))(
+        obj, &dummyOut2, &dummyOut1,
+        (uint32_t)(uintptr_t)outArg, 0, 0,
+        buf6c[0x0C / 4], buf6c[0x10 / 4], buf6c[0x14 / 4],
+        lift_field<uint32_t>(data, 0x58), lift_field<uint32_t>(data, 0x5C), lift_field<uint32_t>(data, 0x60),
+        a4, a5, a6,
+        buf6c[0x18 / 4], buf6c[0x00 / 4], finalAligned,
+        buf6c[0x00 / 4], (uint32_t)(uintptr_t)outArg,
+        lift_field<uint32_t>(data, 0xA4), lift_field<uint32_t>(data, 0xA0));
+}
+} // namespace lift_007D7A50
