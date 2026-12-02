@@ -10263,3 +10263,15 @@ epilogue:
     ext_007CDC00(solver, static_cast<uint32_t>(row));
 }
 } // namespace lift_007CFF30
+
+// [0x007C1750] sub_007C1750 (48 bytes)
+namespace lift_007C1750 {
+extern uint32_t ext_007C1780(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                             uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
+
+// @name sub_007C1750_forward
+// @summary Forwards four stack arguments with default constants (8, 15, 8, 0) to sub_007C1780 (0x007C1780) and returns its result.
+uint32_t fn_007C1750(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    return ext_007C1780(a1, a2, 8, 15, 8, 0, a3, a4);
+}
+} // namespace lift_007C1750
