@@ -8745,3 +8745,230 @@ void fn_007AA300(void** slot, uint32_t mode) {
     ext_007B9620(slot, 2);
 }
 } // namespace lift_007AA300
+
+// [0x007A19E0]
+namespace lift_007A19E0 {
+// @name load3dsMeshByIndex
+// @summary Looks up the 3DS object name at index, finds its 0xB005 keyframer node, builds the mesh into outMeshPtr, and frees the temporary name list.
+// @field NameList +0x00 uint32_t count
+// @field NameList +0x08 const char** names
+
+
+extern uint8_t mem_00B61219;
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A19C0(void* db, void* outNameList);
+extern void ext_007B27D0(void* db, const char* name, uint32_t tag, void** outNode);
+extern void ext_007A1A60(void* root, void** outMeshPtr);
+extern void ext_007B3250(void* self);
+
+void fn_007A19E0(void* db, uint32_t index, void** outMeshPtr) {
+    void* nameList = nullptr;
+    if (db == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007A19C0(db, &nameList);
+    uint32_t count = lift_field<uint32_t>(nameList, 0x00);
+    if (index < count) {
+        const char** names = lift_field<const char**>(nameList, 0x08);
+        void* foundNode = nullptr;
+        ext_007B27D0(db, names[index], 0xB005, &foundNode);
+        if (foundNode != nullptr) {
+            ext_007A1A60(foundNode, outMeshPtr);
+        }
+    }
+
+    ext_007B3250(&nameList);
+}
+} // namespace lift_007A19E0
+
+// [0x007A6F00] sub_007A6F00 (1056 bytes)
+namespace lift_007A6F00 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B2D80(void* node, uint32_t key, void** out);
+extern void ext_007B2C20(void** slot);
+extern void ext_007B2E50(void* list, void* node);
+extern void ext_007A94F0(void* self, const char* name, void** out);
+extern void ext_007B2F70(void* src, void** dst_slot);
+extern void ext_007B2D20(void* chunk);
+extern void ext_007B2CA0(void** slot, uint32_t value);
+extern void* ext_007B3380(void* chunk);
+extern char* ext_007B2480(const char* src);
+extern void ext_007A95C0(void* p);
+extern void* ext_007B2570(uint32_t value, void* list);
+extern void ext_007A7320(void* list, uint32_t key, void* valuePtr);
+
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00997DB0;
+
+static bool report_and_gate(uint32_t idx) {
+    ext_007AA510(idx);
+    return mem_00B61219 != 0;
+}
+
+// @name Scene3ds::WriteLightChunk
+// @class Scene3ds
+// @summary Validates a 3DS scene cell and light record, then creates/updates the 0x3D3D/0x4000/0x4600 light chunk hierarchy and its spotlight sub-chunks.
+// @field Scene3dsCell +0x00 void* root
+// @field Light3dsRecord +0x00 char name[12]
+// @field Light3dsRecord +0x0c uint32_t pos[3]
+// @field Light3dsRecord +0x18 uint32_t color[3]
+// @field Light3dsRecord +0x24 uint32_t field_0x24
+// @field Light3dsRecord +0x28 uint8_t field_0x28
+// @field Light3dsRecord +0x2c uint8_t field_0x2c
+// @field Light3dsRecord +0x30 uint32_t field_0x30
+// @field Light3dsRecord +0x34 uint32_t field_0x34
+// @field Light3dsRecord +0x38 void* exclusions
+// @field Light3dsRecord +0x3c void* spotlight
+// @field SpotLight3ds +0x00 uint32_t target[3]
+// @field SpotLight3ds +0x0c uint32_t hotspot
+// @field SpotLight3ds +0x10 uint32_t falloff
+// @field SpotLight3ds +0x14 uint32_t roll
+// @field SpotLight3ds +0x18 uint32_t aspect
+// @field SpotLight3ds +0x1c uint8_t field_0x1c
+// @field SpotLight3ds +0x20 uint32_t field_0x20
+// @field SpotLight3ds +0x24 uint8_t field_0x24
+// @field SpotLight3ds +0x28 uint32_t field_0x28
+// @field SpotLight3ds +0x2c uint32_t field_0x2c
+// @field SpotLight3ds +0x30 uint16_t field_0x30
+// @field SpotLight3ds +0x34 uint32_t field_0x34
+// @field SpotLight3ds +0x38 uint32_t field_0x38
+// @field SpotLight3ds +0x3c uint8_t field_0x3c
+// @field SpotLight3ds +0x3d uint8_t field_0x3d
+// @field SpotLight3ds +0x40 uint8_t field_0x40
+// @field SpotLight3ds +0x44 const char* projector
+void fn_007A6F00(void* arg1, void* arg2) {
+    void* const cell = arg1;
+    void* const rec = arg2;
+
+    if (cell == nullptr || rec == nullptr) {
+        if (!report_and_gate(2)) return;
+    }
+    if (lift_field<void*>(cell, 0x00) == nullptr) {
+        if (!report_and_gate(5)) return;
+    }
+    {
+        uint32_t const root_id = lift_field<uint32_t>(lift_field<void*>(cell, 0x00), 0x00);
+        if (root_id != 0x4D4D && root_id != 0xC23D) {
+            if (!report_and_gate(6)) return;
+        }
+    }
+
+    void* chunk_3d3d = rec;
+    ext_007B2D80(lift_field<void*>(cell, 0x00), 0x3D3D, &chunk_3d3d);
+    if (chunk_3d3d == nullptr) {
+        ext_007B2C20(&chunk_3d3d);
+        lift_field<uint32_t>(chunk_3d3d, 0x00) = 0x3D3D;
+        ext_007B2E50(lift_field<void*>(cell, 0x00), chunk_3d3d);
+    }
+
+    void* obj_chunk = cell;
+    ext_007A94F0(cell, static_cast<const char*>(rec), &obj_chunk);
+    if (obj_chunk != nullptr) {
+        void* child_8000 = nullptr;
+        ext_007B2D80(obj_chunk, 0x8000, &child_8000);
+        if (child_8000 != nullptr) {
+            void* cloned = nullptr;
+            ext_007B2F70(child_8000, &cloned);
+        }
+        ext_007B2D20(obj_chunk);
+        lift_field<uint32_t>(obj_chunk, 0x00) = 0x4000;
+    } else {
+        ext_007B2CA0(&obj_chunk, 0x4000);
+        ext_007B2E50(chunk_3d3d, obj_chunk);
+    }
+
+    void* const obj_data = ext_007B3380(obj_chunk);
+    lift_field<char*>(obj_data, 0x00) = ext_007B2480(static_cast<const char*>(rec));
+    ext_007A95C0(cell);
+
+    void* const light_node = ext_007B2570(0x4600, chunk_3d3d);
+    void* const light_data = ext_007B3380(light_node);
+    lift_field<uint32_t>(light_data, 0x00) = lift_field<uint32_t>(rec, 0x0C);
+    lift_field<uint32_t>(light_data, 0x04) = lift_field<uint32_t>(rec, 0x10);
+    lift_field<uint32_t>(light_data, 0x08) = lift_field<uint32_t>(rec, 0x14);
+
+    void* const color_node = ext_007B2570(0x0010, light_node);
+    void* const color_data = ext_007B3380(color_node);
+    lift_field<uint32_t>(color_data, 0x00) = lift_field<uint32_t>(rec, 0x18);
+    lift_field<uint32_t>(color_data, 0x04) = lift_field<uint32_t>(rec, 0x1C);
+    lift_field<uint32_t>(color_data, 0x08) = lift_field<uint32_t>(rec, 0x20);
+
+    ext_007A7320(light_node, 0x465A, static_cast<uint8_t*>(rec) + 0x34);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) return;
+
+    ext_007A7320(light_node, 0x4659, static_cast<uint8_t*>(rec) + 0x30);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) return;
+
+    ext_007A7320(light_node, 0x465B, static_cast<uint8_t*>(rec) + 0x24);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) return;
+
+    if (lift_field<uint8_t>(rec, 0x28) == mem_00997DB0) {
+        ext_007B2570(0x4620, light_node);
+    }
+    if (lift_field<uint8_t>(rec, 0x2C) == mem_00997DB0) {
+        ext_007B2570(0x4625, light_node);
+    }
+
+    void* const excl = lift_field<void*>(rec, 0x38);
+    if (excl != nullptr && lift_field<uint32_t>(excl, 0x00) > 0) {
+        for (uint32_t i = 0; i < lift_field<uint32_t>(lift_field<void*>(rec, 0x38), 0x00); ++i) {
+            void* const excl_node = ext_007B2570(0x4654, light_node);
+            void* const excl_data = ext_007B3380(excl_node);
+            const char* const* const names = lift_field<const char* const*>(lift_field<void*>(rec, 0x38), 0x08);
+            lift_field<char*>(excl_data, 0x00) = ext_007B2480(names[i]);
+        }
+    }
+
+    void* const spot = lift_field<void*>(rec, 0x3C);
+    if (spot == nullptr) return;
+
+    void* const spot_node = ext_007B2570(0x4610, light_node);
+    void* const spot_data = ext_007B3380(spot_node);
+    lift_field<uint32_t>(spot_data, 0x00) = lift_field<uint32_t>(spot, 0x00);
+    lift_field<uint32_t>(spot_data, 0x04) = lift_field<uint32_t>(spot, 0x04);
+    lift_field<uint32_t>(spot_data, 0x08) = lift_field<uint32_t>(spot, 0x08);
+    lift_field<uint32_t>(spot_data, 0x0C) = lift_field<uint32_t>(spot, 0x0C);
+    lift_field<uint32_t>(spot_data, 0x10) = lift_field<uint32_t>(spot, 0x10);
+
+    ext_007A7320(spot_node, 0x4656, static_cast<uint8_t*>(spot) + 0x14);
+    if (lift_field<uint32_t>(spot, 0x18) != 0x3F800000) {
+        ext_007A7320(spot_node, 0x4657, static_cast<uint8_t*>(spot) + 0x18);
+    }
+    if (lift_field<uint8_t>(spot, 0x1C) == mem_00997DB0) {
+        ext_007B2570(0x4630, spot_node);
+    }
+    if (lift_field<uint32_t>(spot, 0x20) == 1) {
+        ext_007B2570(0x4627, spot_node);
+    }
+    ext_007A7320(spot_node, 0x4658, static_cast<uint8_t*>(spot) + 0x34);
+
+    if (lift_field<uint8_t>(spot, 0x24) == mem_00997DB0) {
+        ext_007B2570(0x4640, spot_node);
+        void* const cone_node = ext_007B2570(0x4641, spot_node);
+        void* const cone_data = ext_007B3380(cone_node);
+        lift_field<uint32_t>(cone_data, 0x00) = lift_field<uint32_t>(spot, 0x28);
+        lift_field<uint32_t>(cone_data, 0x04) = lift_field<uint32_t>(spot, 0x2C);
+        lift_field<uint16_t>(cone_data, 0x08) = lift_field<uint16_t>(spot, 0x30);
+    }
+    if (lift_field<uint32_t>(spot, 0x38) == 1) {
+        ext_007B2570(0x4651, spot_node);
+    }
+    if (lift_field<uint8_t>(spot, 0x3C) == mem_00997DB0) {
+        ext_007B2570(0x4650, spot_node);
+    }
+    if (lift_field<uint8_t>(spot, 0x3D) == mem_00997DB0) {
+        ext_007B2570(0x4652, spot_node);
+    }
+    if (lift_field<uint8_t>(spot, 0x40) == mem_00997DB0) {
+        void* const proj_node = ext_007B2570(0x4653, spot_node);
+        void* const proj_data = ext_007B3380(proj_node);
+        lift_field<char*>(proj_data, 0x00) = ext_007B2480(lift_field<const char*>(spot, 0x44));
+    }
+}
+} // namespace lift_007A6F00
