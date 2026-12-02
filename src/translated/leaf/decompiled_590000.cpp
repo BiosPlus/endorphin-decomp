@@ -8737,3 +8737,31 @@ extern void* __cdecl sub_00596A30(
     return out;
 }
 } // namespace lift_00596A30
+
+// [0x005978F0]
+namespace lift_005978F0 {
+// @name TreeMap::eraseSubtree
+// @class TreeMap
+// @summary Recursively erases a red-black tree subtree of std::string key and object value nodes
+// @field TreeNode +0x00 TreeNode* left
+// @field TreeNode +0x08 TreeNode* right
+// @field TreeNode +0x0c uint8_t[28] key
+// @field TreeNode +0x28 uint8_t[144] value
+// @field TreeNode +0xb9 uint8_t isNil
+
+void __thiscall ext_00682FD0(void* self);
+void __cdecl ext_006A5C5C(void* ptr);
+extern void (__thiscall *mem_00924FF4)(void* str);
+
+void __thiscall fn_005978F0(void* self, void* nodePtr) {
+    uint8_t* node = static_cast<uint8_t*>(nodePtr);
+    while (lift_field<uint8_t>(node, 0xB9) == 0) {
+        fn_005978F0(self, lift_field<void*>(node, 0x08));
+        uint8_t* left = lift_field<uint8_t*>(node, 0x00);
+        ext_00682FD0(node + 0x28);
+        mem_00924FF4(node + 0x0C);
+        ext_006A5C5C(node);
+        node = left;
+    }
+}
+} // namespace lift_005978F0
