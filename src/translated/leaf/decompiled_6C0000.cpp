@@ -8887,3 +8887,106 @@ extern float __fastcall fn_006CD7C0(void* self, uint32_t /*edx*/, double t) {
     return 0.0f;
 }
 } // namespace lift_006CD7C0
+
+// [0x006CD350]
+namespace lift_006CD350 {
+// @name KeyframeTrack::EvaluateWithExtrapolation
+// @class KeyframeTrack
+// @summary Evaluates a keyframe track at a 64-bit timestamp, handling pre/post-extrapolation mode 4 (linear/cycle) or delegating to FindTimestampIndexWithWrap + Evaluate.
+// @field KeyframeTrack +0x24 int32_t keyframeCount
+// @field KeyframeTrack +0x34 int32_t preExtrapolationLimit
+// @field KeyframeTrack +0x3C int32_t postExtrapolationLimit
+
+
+extern int32_t __fastcall ext_006C9FA0(void* self);
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void* __fastcall ext_006CA060(void* self, uint32_t /*edx*/, int32_t idx);
+extern int64_t* __fastcall ext_006C9F00(void* self, uint32_t /*edx*/, int64_t* out);
+extern int64_t* __fastcall ext_006DBE10(void* self, uint32_t /*edx*/, int64_t* out, int64_t* rhs);
+extern int64_t* __fastcall ext_006DBE30(void* self, uint32_t /*edx*/, int64_t* out, int32_t value);
+extern double __fastcall ext_006DADE0(void* self);
+extern double __fastcall ext_006CBF00(void* self, uint32_t /*edx*/, int32_t idx);
+extern float __fastcall ext_006C9E80(void* self);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern int64_t* __fastcall ext_006DBDF0(void* self, uint32_t /*edx*/, int64_t* out, int64_t* rhs);
+extern double __fastcall ext_006CB190(void* self, uint32_t /*edx*/, int32_t idx);
+extern double __fastcall ext_006CCE40(void* self, uint32_t /*edx*/, int64_t target, int32_t* outIndex);
+extern float __fastcall ext_006CD7C0(void* self, uint32_t /*edx*/, double t);
+
+extern float __fastcall fn_006CD350(void* self, uint32_t /*edx*/, int64_t time, int32_t* outIndex) {
+    int64_t t0 = 0;
+    int64_t t1 = 0;
+    int64_t t2 = 0;
+    int64_t t3 = 0;
+    int64_t timeCopy = time;
+
+    if (ext_006C9FA0(self) == 4 && ext_006CA6A0(self) > 1) {
+        void* kf0 = ext_006CA060(self, 0, 0);
+        ext_006C9F00(kf0, 0, &t0);
+
+        if (time < t0) {
+            int32_t count = ext_006CA6A0(self);
+            void* kfLast = ext_006CA060(self, 0, count - 1);
+            ext_006C9F00(kfLast, 0, &t2);
+            ext_006DBE10(&t2, 0, &t1, &t0);
+
+            int32_t preLimit = lift_field<int32_t>(self, 0x34);
+            ext_006DBE30(&t1, 0, &t2, preLimit);
+            int64_t* boundary = ext_006DBE10(&t0, 0, &t3, &t2);
+
+            if (time < *boundary && preLimit != -1) {
+                int64_t zero = 0;
+                int64_t* negSpan = ext_006DBE10(&zero, 0, &t0, &t1);
+                int64_t* scaled = ext_006DBE30(negSpan, 0, &t2, preLimit);
+                double dt = ext_006DADE0(scaled);
+                double slope = ext_006CBF00(self, 0, 0);
+                float baseVal = ext_006C9E80(ext_006CA060(self, 0, 0));
+                return static_cast<float>(slope * dt) + baseVal;
+            } else {
+                int64_t* diff = ext_006DBE10(&timeCopy, 0, &t3, &t0);
+                double dt = ext_006DADE0(diff);
+                double slope = ext_006CBF00(self, 0, 0);
+                float baseVal = ext_006C9E80(ext_006CA060(self, 0, 0));
+                return static_cast<float>(slope * dt) + baseVal;
+            }
+        }
+    }
+
+    if (ext_006DEEC0(self) == 4 && ext_006CA6A0(self) > 1) {
+        int32_t count = lift_field<int32_t>(self, 0x24);
+        void* kfLast = ext_006CA060(self, 0, count - 1);
+        ext_006C9F00(kfLast, 0, &t0);
+
+        if (time > t0) {
+            void* kf0 = ext_006CA060(self, 0, 0);
+            ext_006C9F00(kf0, 0, &t3);
+            ext_006DBE10(&t0, 0, &t1, &t3);
+
+            int32_t postLimit = lift_field<int32_t>(self, 0x3C);
+            int64_t* scaled = ext_006DBE30(&t1, 0, &t3, postLimit);
+            int64_t* boundary = ext_006DBDF0(&t0, 0, &t2, scaled);
+
+            if (time > *boundary && postLimit != -1) {
+                int32_t lastIdx = lift_field<int32_t>(self, 0x24) - 1;
+                float baseVal = ext_006C9E80(ext_006CA060(self, 0, lastIdx));
+                int64_t* limitSpan = ext_006DBE30(&t1, 0, &t3, postLimit);
+                double dt = ext_006DADE0(limitSpan);
+                int32_t idxForSlope = lift_field<int32_t>(self, 0x24) - 1;
+                double slope = ext_006CB190(self, 0, idxForSlope);
+                return static_cast<float>(slope * dt) + baseVal;
+            } else {
+                int32_t lastIdx = lift_field<int32_t>(self, 0x24) - 1;
+                float baseVal = ext_006C9E80(ext_006CA060(self, 0, lastIdx));
+                int64_t* diff = ext_006DBE10(&timeCopy, 0, &t3, &t0);
+                double dt = ext_006DADE0(diff);
+                int32_t idxForSlope = lift_field<int32_t>(self, 0x24) - 1;
+                double slope = ext_006CB190(self, 0, idxForSlope);
+                return static_cast<float>(slope * dt) + baseVal;
+            }
+        }
+    }
+
+    double t = ext_006CCE40(self, 0, time, outIndex);
+    return ext_006CD7C0(self, 0, t);
+}
+} // namespace lift_006CD350

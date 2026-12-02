@@ -11,7 +11,9 @@ struct KeyframeTrack_Fields {
     // +0x14  float                    defaultValue  (evidence: 0x006CD7C0)
     // +0x24  int32_t                  keyCount  (evidence: 0x006CDDB0) // CONFLICT: multiple definitions at +0x24
     // +0x24  uint32_t                 keyCount  (evidence: 0x006CD7C0) // CONFLICT: multiple definitions at +0x24
-    // +0x24  int32_t                  keyframeCount  (evidence: 0x006CA3A0, 0x006CDB40) // CONFLICT: multiple definitions at +0x24
+    // +0x24  int32_t                  keyframeCount  (evidence: 0x006CA3A0, 0x006CD350, 0x006CDB40) // CONFLICT: multiple definitions at +0x24
+    // +0x34  int32_t                  preExtrapolationLimit  (evidence: 0x006CD350)
+    // +0x3C  int32_t                  postExtrapolationLimit  (evidence: 0x006CD350)
     // +0x48  int32_t                  dirtyMinIndex  (evidence: 0x006CA3A0)
     // +0x4C  int32_t                  dirtyMaxIndex  (evidence: 0x006CA3A0)
 };
