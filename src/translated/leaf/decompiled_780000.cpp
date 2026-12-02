@@ -9586,3 +9586,62 @@ extern uint8_t __thiscall fn_00785CA0(void* self, void* obj) {
     return 1;
 }
 } // namespace lift_00785CA0
+
+// [0x007863A0]
+namespace lift_007863A0 {
+extern uint32_t mem_00AAC084;
+
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern void* __thiscall ext_006DDF00(void* self, const char* arg1, const char* arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+extern int32_t __thiscall ext_006DEBA0(void* self, uint32_t arg1, uint32_t arg2);
+extern int32_t __thiscall ext_006DE4B0(void* self, void* child);
+extern uint32_t __thiscall ext_006DEED0(void* self, uint32_t newValue, uint8_t releaseOld);
+extern void __thiscall ext_006DE060(void* self);
+
+// @name Unknown::dispatchThreeArgs_007863A0
+// @class Unknown
+// @summary Validates arg2 == 3 (otherwise logs error via ext_006E7410 on +0x20 and returns 0), builds a 3-child temporary container with arg1[0..2], invokes vtable +0x18 on self, cleans up, and returns the result.
+// @field Unknown +0x00 uint32_t vptr
+// @field Unknown +0x20 uint8_t field_0x20
+uint8_t __thiscall fn_007863A0(void* self, const uint32_t* arg1, uint32_t arg2) {
+    if (arg2 != 3) {
+        ext_006E7410(static_cast<uint8_t*>(self) + 0x20, 2, 0x00AAF4A0u);
+        return 0;
+    }
+
+    alignas(8) uint8_t obj0[0xA0];
+    alignas(8) uint8_t obj1[0xA0];
+    alignas(8) uint8_t obj2[0xA0];
+    alignas(8) uint8_t obj3[0xA0];
+
+    ext_006DDF00(obj0, reinterpret_cast<const char*>(0x00AA8C9Cu), reinterpret_cast<const char*>(0x00AA8C9Cu), 0, 0, 0);
+    ext_006DEBA0(obj0, 2, 0);
+
+    ext_006DDF00(obj1, reinterpret_cast<const char*>(0x00AA8CA8u), reinterpret_cast<const char*>(0x00AA8CA8u), mem_00AAC084, 0, 0);
+    ext_006DDF00(obj2, reinterpret_cast<const char*>(0x00AA8CA4u), reinterpret_cast<const char*>(0x00AA8CA4u), mem_00AAC084, 0, 0);
+    ext_006DDF00(obj3, reinterpret_cast<const char*>(0x00AA8CA0u), reinterpret_cast<const char*>(0x00AA8CA0u), mem_00AAC084, 0, 0);
+
+    ext_006DE4B0(obj0, obj1);
+    ext_006DE4B0(obj0, obj2);
+    ext_006DE4B0(obj0, obj3);
+
+    ext_006DEED0(obj1, arg1[0], 0);
+    ext_006DEED0(obj2, arg1[1], 0);
+    ext_006DEED0(obj3, arg1[2], 0);
+
+    using VCall18Fn = uint8_t(__thiscall*)(void*, void*, uint32_t);
+    auto vtable = *reinterpret_cast<void***>(self);
+    uint8_t result = reinterpret_cast<VCall18Fn>(vtable[0x18 / 4])(self, obj0, 1);
+
+    ext_006DEED0(obj1, 0, 0);
+    ext_006DEED0(obj2, 0, 0);
+    ext_006DEED0(obj3, 0, 0);
+
+    ext_006DE060(obj3);
+    ext_006DE060(obj2);
+    ext_006DE060(obj1);
+    ext_006DE060(obj0);
+
+    return result;
+}
+} // namespace lift_007863A0
