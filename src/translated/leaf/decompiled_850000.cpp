@@ -7652,3 +7652,65 @@ void fn_00856F30(void* self, const uint8_t* data, uint32_t len) {
     ext_008692F0(digest, 0, 16);
 }
 } // namespace lift_00856F30
+
+// [0x00856FF0] sub_00856FF0 (187 bytes)
+namespace lift_00856FF0 {
+// Known callee 0x00869310: CopyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst; no-op when count is zero.)
+extern void ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+// Known callee 0x00869380: MD5Context::init (Resets an MD5 context: zeroes the 64-bit bit count and loads the four standard MD5 initial state words.)
+extern void ext_00869380(void* self);
+// Known callee 0x008693B0: MD5Context::update_008693B0 (Feeds `len` bytes into an MD5 context: updates the 64-bit bit count, fills and transforms the pending 64-byte block, then buffers the remainder.)
+extern void ext_008693B0(void* self, const uint8_t* data, uint32_t len);
+// Known callee 0x00869460: MD5Context::final_00869460 (Finalizes an MD5 context: encodes the bit count, pads to 56 mod 64, appends the count, writes the 16-byte digest, and zeroes the 88-byte context.)
+extern void ext_00869460(uint8_t* digestOut, void* self);
+
+// @name KeystreamContext::generate_00856FF0
+// @class KeystreamContext
+// @summary Writes `len` keystream bytes to `out` from a 16-byte MD5 counter-mode block, buffering unused block bytes in the context.
+// @field KeystreamContext +0x00 uint32_t field_0x00
+// @field KeystreamContext +0x04 uint8_t field_0x04[16]
+// @field KeystreamContext +0x14 uint32_t pendingCount
+// @field KeystreamContext +0x18 uint8_t field_0x18[16]
+uint32_t fn_00856FF0(uint8_t* out, uint32_t len, void* ctx) {
+    if (lift_field<uint32_t>(ctx, 0x00) != 0) {
+        return 0x408;
+    }
+
+    uint8_t* base = static_cast<uint8_t*>(ctx);
+    uint8_t local[0x58];   // MD5Context scratch (88 bytes)
+
+    uint32_t n = lift_field<uint32_t>(ctx, 0x14);   // buffered byte count
+    uint32_t remaining = len;
+    uint8_t* dst = out;
+
+    if (n < remaining) {
+        do {
+            // Drain the buffered tail of the current 16-byte block into the output.
+            ext_00869310(dst, base + 0x28 - n, n);
+            remaining -= n;
+            dst += n;
+
+            // Hash the 16-byte counter at ctx+4 and store the digest as the new block at ctx+0x18.
+            ext_00869380(local);
+            ext_008693B0(local, base + 4, 16);
+            ext_00869460(base + 0x18, local);
+
+            // Big-endian style increment of the counter bytes ctx+0x13 down to ctx+0x04.
+            for (uint8_t* p = base + 0x13; ; --p) {
+                uint8_t old = *p;
+                *p = static_cast<uint8_t>(old + 1);
+                if (old != 0 || p == base + 4) {
+                    break;
+                }
+            }
+
+            n = 16;
+        } while (remaining > 16);
+    }
+
+    // Emit the final `remaining` bytes from the current block and keep the rest buffered.
+    ext_00869310(dst, base + 0x28 - n, remaining);
+    lift_field<uint32_t>(ctx, 0x14) = n - remaining;
+    return 0;
+}
+} // namespace lift_00856FF0
