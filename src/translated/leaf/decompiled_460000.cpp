@@ -10330,3 +10330,89 @@ extern void __stdcall fn_00461750(void* self, uint32_t mode) {
     (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(cstrA);
 }
 } // namespace lift_00461750
+
+// [0x00461C70] sub_00461C70 (414 bytes)
+namespace lift_00461C70 {
+// Known callee 0x00461750: Unknown::buildGuidHexAndHash_00461750 (thiscall; stack args: std::string* out, uint32 mode; callee pops)
+extern void __thiscall ext_00461750(void* self, void* outStr, uint32_t mode);
+// Known callee 0x00404F00: formatIntToString (cdecl; returns pointer to the constructed std::string)
+extern void* __cdecl ext_00404F00(void* outStr, int32_t value);
+// Known callee 0x00461960: Unknown::assignStringsAndDispatch_00461960 (thiscall; 5 stack args; callee pops)
+extern bool __thiscall ext_00461960(void* self, void* a0, uint32_t a1, void* a2, void* a3, void* a4);
+// Known callee 0x00679C60: sub_00679C60 (cdecl)
+extern void* __cdecl ext_00679C60(uint32_t arg);
+// Known callee 0x00461510: Unknown::ctor_CreateSolidBrushWindow (thiscall; returns this)
+extern void* __thiscall ext_00461510(void* self, uint32_t arg);
+// Known callee 0x006A5FA4: thunk_MFC80_ord_2020 (called with ecx = object)
+extern void __thiscall ext_006A5FA4(void* self);
+// Known callee 0x004615B0: sub_004615B0_dtor (ecx = object)
+extern void __fastcall ext_004615B0(void* self);
+
+// IAT slots
+extern uint32_t mem_00924FE8;  // MSVCP80 std::string default ctor
+extern uint32_t mem_00924FF4;  // MSVCP80 std::string dtor
+extern uint32_t mem_00924ED0;  // MSVCP80 std::string::operator+=(const char*)
+extern uint32_t mem_00924FD8;  // MSVCP80 std::string::operator+=(const std::string&)
+extern uint32_t mem_00924FF0;  // MSVCP80 std::string::c_str
+extern uint32_t mem_009251E4;  // MSVCR80 atoi
+
+// .rdata string literals
+extern const char mem_00938970[];  // "m="
+extern const char mem_0093896C[];  // "&"
+extern const char mem_00938968[];  // "b="
+
+// @name Unknown::buildKeyAndDispatch_00461C70
+// @class Unknown
+// @summary Builds "m=<guid-string>&b=<field +0x38>", passes it through assignStringsAndDispatch, and if field +0x38 is less than atoi() of the result, constructs, calls and destroys a temporary object.
+// @field Unknown +0x1C uint8_t field_0x1C
+// @field Unknown +0x38 int32_t field_0x38
+
+void __thiscall fn_00461C70(void* self, uint32_t arg) {
+    // Local std::string-sized buffers (0x1C bytes each, MSVC layout).
+    alignas(4) uint8_t strB[0x1C] = {};
+    alignas(4) uint8_t strE[0x1C] = {};
+    alignas(4) uint8_t strA[0x1C] = {};
+    alignas(4) uint8_t strD[0x1C] = {};
+    // Temporary object constructed only on the conditional path; size is at
+    // least 0x120 (dtor touches +0x114/+0x11C).
+    alignas(8) uint8_t tmpObj[0x120] = {};
+
+    auto strCtor = reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FE8));
+    auto strDtor = reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4));
+    auto strAppendCStr = reinterpret_cast<void*(__thiscall*)(void*, const char*)>(static_cast<uintptr_t>(mem_00924ED0));
+    auto strAppendStr = reinterpret_cast<void*(__thiscall*)(void*, const void*)>(static_cast<uintptr_t>(mem_00924FD8));
+    auto strCStr = reinterpret_cast<const char*(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF0));
+    auto atoiFn = reinterpret_cast<int(__cdecl*)(const char*)>(static_cast<uintptr_t>(mem_009251E4));
+
+    // strA = GUID string (filled by 0x461750)
+    strCtor(strA);
+    ext_00461750(self, strA, arg);
+
+    // strB = "m=" + strA + "&" + "b=" + format(field +0x38)
+    strCtor(strB);
+    strAppendCStr(strB, mem_00938970);
+    strAppendStr(strB, strA);
+    strAppendCStr(strB, mem_0093896C);
+    strAppendCStr(strB, mem_00938968);
+    void* formatted = ext_00404F00(strD, lift_field<int32_t>(self, 0x38));
+    strAppendStr(strB, formatted);
+    strDtor(strD);
+
+    // strE = result of dispatch on (self, strB)
+    strCtor(strE);
+    ext_00461960(self, self, 0x50, static_cast<uint8_t*>(self) + 0x1C, strB, strE);
+
+    // Compare field +0x38 against atoi(strE)
+    ext_00679C60(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(strCStr(strE))));
+    const int32_t threshold = atoiFn(strCStr(strE));
+    if (lift_field<int32_t>(self, 0x38) < threshold) {
+        ext_00461510(tmpObj, 0);
+        ext_006A5FA4(tmpObj);
+        ext_004615B0(tmpObj);
+    }
+
+    strDtor(strE);
+    strDtor(strB);
+    strDtor(strA);
+}
+} // namespace lift_00461C70
