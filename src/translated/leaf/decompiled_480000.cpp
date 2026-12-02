@@ -10275,3 +10275,44 @@ void __thiscall fn_00483D20(void* self, void* arg0, uint8_t arg1) {
     }
 }
 } // namespace lift_00483D20
+
+// [0x004830A0]
+namespace lift_004830A0 {
+extern void* ext_00594000(void);
+extern void* ext_006AD940(void* self);
+extern int ext_00492590(void* self);
+extern uint32_t ext_0052F600(void* self);
+extern void ext_0041A920(void* self, const void* valuePtr);
+extern void ext_004A9550(void* self, void* vec);
+extern void ext_006A5C5C(void* p);
+
+// @name Unknown::dispatchAnimType_004830A0
+// @class Unknown
+// @summary Checks if the global animation object is active; if so, pushes its animation type into a temp vector, dispatches to the member at +0x3B4, and frees the temp buffer.
+// @field Unknown +0x3B4 void* field_0x3B4
+void fn_004830A0(void* self) {
+    void* globalObj = *reinterpret_cast<void**>(reinterpret_cast<char*>(ext_00594000()) + 0x26c);
+    void* animObj = ext_006AD940(globalObj);
+    if (ext_00492590(animObj) == 0) {
+        return;
+    }
+
+    uint32_t tmp[4];
+    tmp[1] = 0;
+    tmp[2] = 0;
+    tmp[3] = 0;
+
+    void* globalObj2 = *reinterpret_cast<void**>(reinterpret_cast<char*>(ext_00594000()) + 0x26c);
+    void* animObj2 = ext_006AD940(globalObj2);
+    uint32_t animType = ext_0052F600(animObj2);
+
+    ext_0041A920(&tmp[0], &animType);
+
+    void* member = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x3b4);
+    ext_004A9550(member, &tmp[0]);
+
+    if (tmp[1] != 0) {
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(tmp[1])));
+    }
+}
+} // namespace lift_004830A0
