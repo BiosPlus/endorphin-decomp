@@ -7722,3 +7722,110 @@ void __cdecl fn_007A1C80(void* arg1, uint8_t* arg2) {
     }
 }
 } // namespace lift_007A1C80
+
+// [0x007A1A60]
+namespace lift_007A1A60 {
+// @name buildMeshFrom3dsNodes
+// @summary Extracts mesh name, properties, and vertex/face data from 3DS tree nodes into an initialized mesh buffer.
+// @field MeshBuffer +0x00 char[11] name
+// @field MeshBuffer +0x0b char[] materialName
+// @field MeshBuffer +0x22 uint16_t field_0x22
+// @field MeshBuffer +0x24 uint16_t field_0x24
+// @field MeshBuffer +0x2c uint16_t field_0x2c
+// @field MeshBuffer +0x30 void* field_0x30
+// @field MeshBuffer +0x34 void* field_0x34
+// @field MeshBuffer +0x3c uint16_t field_0x3c
+// @field MeshBuffer +0x40 void* field_0x40
+// @field MeshBuffer +0x44 void* field_0x44
+
+
+extern uint8_t mem_00B61219;
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B2D80(void* root, uint32_t key, void** out);
+extern void ext_007B3CF0(void* node);
+extern void ext_007A1670(void** pObjPtr, uint32_t count1, uint32_t count2);
+extern uint32_t ext_007B2B60(void* root, void* out_va);
+extern void ext_007B7110(void* node);
+
+void fn_007A1A60(void* root, void** outMeshPtr) {
+    if (root == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void* node_b010 = root;
+    void* node_b020 = nullptr;
+    void* node_b025 = nullptr;
+
+    ext_007B2D80(root, 0xB010, &node_b010);
+    ext_007B2D80(root, 0xB020, &node_b020);
+    ext_007B2D80(root, 0xB025, &node_b025);
+
+    ext_007B3CF0(node_b010);
+    uint8_t* data_b010 = lift_field<uint8_t*>(node_b010, 0x0C);
+
+    uint32_t count1 = 0;
+    uint8_t* data_b020 = nullptr;
+    if (node_b020 != nullptr) {
+        ext_007B3CF0(node_b020);
+        data_b020 = lift_field<uint8_t*>(node_b020, 0x0C);
+        count1 = lift_field<uint32_t>(data_b020, 0x0C);
+    }
+
+    uint32_t count2 = 0;
+    uint8_t* data_b025 = nullptr;
+    if (node_b025 != nullptr) {
+        ext_007B3CF0(node_b025);
+        data_b025 = lift_field<uint8_t*>(node_b025, 0x0C);
+        count2 = lift_field<uint32_t>(data_b025, 0x0C);
+    }
+
+    ext_007A1670(outMeshPtr, count1, count2);
+
+    uint8_t* mesh = reinterpret_cast<uint8_t*>(*outMeshPtr);
+    const char* name = lift_field<const char*>(data_b010, 0x00);
+    std::strcpy(reinterpret_cast<char*>(mesh), name);
+
+    lift_field<uint16_t>(mesh, 0x22) = lift_field<uint16_t>(data_b010, 0x04);
+    lift_field<uint16_t>(mesh, 0x24) = lift_field<uint16_t>(data_b010, 0x06);
+
+    ext_007B2B60(node_b010, mesh + 0x0B);
+
+    if (count1 != 0) {
+        lift_field<uint16_t>(mesh, 0x2C) = lift_field<uint16_t>(data_b020, 0x00);
+        const uint8_t* src1a = lift_field<const uint8_t*>(data_b020, 0x10);
+        uint8_t* dst1a = lift_field<uint8_t*>(mesh, 0x30);
+        const uint8_t* src1b = lift_field<const uint8_t*>(data_b020, 0x14);
+        uint8_t* dst1b = lift_field<uint8_t*>(mesh, 0x34);
+        for (uint32_t i = 0; i < count1; ++i) {
+            std::memcpy(dst1a + i * 0x1C, src1a + i * 0x1C, 0x1C);
+            std::memcpy(dst1b + i * 0x0C, src1b + i * 0x0C, 0x0C);
+        }
+    }
+
+    if (count2 != 0) {
+        lift_field<uint16_t>(mesh, 0x3C) = lift_field<uint16_t>(data_b025, 0x00);
+        const uint8_t* src2a = lift_field<const uint8_t*>(data_b025, 0x10);
+        uint8_t* dst2a = lift_field<uint8_t*>(mesh, 0x40);
+        const uint8_t* src2b = lift_field<const uint8_t*>(data_b025, 0x14);
+        uint8_t* dst2b = lift_field<uint8_t*>(mesh, 0x44);
+        for (uint32_t i = 0; i < count2; ++i) {
+            std::memcpy(dst2a + i * 0x1C, src2a + i * 0x1C, 0x1C);
+            std::memcpy(dst2b + i * 0x0C, src2b + i * 0x0C, 0x0C);
+        }
+    }
+
+    if (node_b010 != nullptr) {
+        ext_007B7110(node_b010);
+    }
+    if (node_b020 != nullptr) {
+        ext_007B7110(node_b020);
+    }
+    if (node_b025 != nullptr) {
+        ext_007B7110(node_b025);
+    }
+}
+} // namespace lift_007A1A60
