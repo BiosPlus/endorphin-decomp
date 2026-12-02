@@ -11091,3 +11091,71 @@ BOOL __thiscall fn_00466970(void* self) {
     }
 }
 } // namespace lift_00466970
+
+// [0x00467050]
+namespace lift_00467050 {
+// MFC80 thunks (IAT jump thunks)
+extern uint32_t ext_006A6A96(void* self);
+extern void* ext_006A5EDE(void);
+extern void __thiscall ext_006A60D6(void* self);
+
+// Setup / sub-object helpers (all __thiscall on self)
+extern uint8_t __thiscall ext_004659A0(void* self, uint32_t flag);
+extern void __thiscall ext_00466450(void* self);
+extern void __thiscall ext_00465F20(void* self);
+extern void __thiscall ext_00466F70(void* self, uint32_t flag);
+extern void __thiscall ext_00466900(void* self);
+extern void __thiscall ext_00465910(void* self);
+extern void __thiscall ext_00465940(void* self);
+extern void __thiscall ext_00465B10(void* self);
+extern void __thiscall ext_00465ED0(void* self);
+extern void __thiscall ext_00465EF0(void* self, uint32_t flag);
+extern void __thiscall ext_00465B00(void* self);
+extern void __thiscall ext_00465DE0(void* self);
+
+// App runner: receives a pointer into the flag argument area (ebp+0x0B)
+extern void __thiscall ext_0040BF20(void* self);
+
+// Exception reporter (catch funclet): receives self and the exception argument
+extern void __thiscall ext_00465FB0(void* self, uint32_t exc);
+
+// @name Unknown::initAndRunApp_00467050
+// @class Unknown
+// @summary Builds the sub-object chain for a flag, initializes the MFC app thread, runs the app loop; returns FALSE on init failure or exception (reporting it), TRUE otherwise.
+
+BOOL __thiscall fn_00467050(void* self, uint32_t flag) {
+    try {
+        if (ext_004659A0(self, flag) == 0) {
+            return FALSE;
+        }
+        if (ext_006A6A96(self) == 0) {
+            return FALSE;
+        }
+
+        void* sub = ext_006A5EDE();
+        ext_006A60D6(lift_field<void*>(sub, 0x04));
+
+        ext_00466450(self);
+        ext_00465F20(self);
+        ext_00466F70(self, flag);
+        ext_00466900(self);
+        ext_00465910(self);
+        ext_00465940(self);
+        ext_00465B10(self);
+        ext_00465ED0(self);
+        ext_00465EF0(self, flag);
+        ext_00465B00(self);
+        ext_00465DE0(self);
+
+        // `this` for the app runner is &flagArg + 3 (lea ecx,[ebp+0xb]).
+        void* runThis = reinterpret_cast<uint8_t*>(&flag) + 3;
+        ext_0040BF20(runThis);
+        return TRUE;
+    } catch (...) {
+        // The exception argument at [ebp-0x18] is written by the unwinder and
+        // is not recoverable from this function's disassembly; passed as 0.
+        ext_00465FB0(self, 0);
+        return FALSE;
+    }
+}
+} // namespace lift_00467050
