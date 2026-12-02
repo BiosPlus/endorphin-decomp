@@ -4697,7 +4697,6 @@ void* __cdecl sub_004F2B30(void* frame_ebp) {
 } // namespace lift_004F2B30
 
 // [0x004FB710] sub_004FB710 (874 bytes)
-namespace lift_004FB710 {
 // MSVC std::string (28 bytes); std::vector entries share this size.
 struct MsvcString28 {
     alignas(8) uint8_t bytes[0x1c];
@@ -4921,4 +4920,3 @@ void* fn_004FB710(void* self, void* vec, void* ctx) {
 
     return result;
 }
-} // namespace lift_004FB710
