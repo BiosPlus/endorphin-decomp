@@ -242,7 +242,7 @@ struct Unknown_Fields {
     // +0x0   void*                    subobject  (evidence: 0x006616C0, 0x0079E410) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    table  (evidence: 0x0077F4E0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 tag  (evidence: 0x005AF8B0) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    target  (evidence: 0x00462C30, 0x00466910, 0x004685F0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    target  (evidence: 0x00462C30, 0x00466910, 0x004685F0, 0x00568620) // CONFLICT: multiple definitions at +0x0
     // +0x0   <unknown> (not accessed directly; the frame-local at [ebp-0x18] is passed as the release target)  (evidence: 0x00559A30) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to a sub-object; dereferenced to reach the target)  (evidence: 0x006BB780) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (embedded object; address only, passed as this)  (evidence: 0x0072B0A0) // CONFLICT: multiple definitions at +0x0
@@ -640,6 +640,7 @@ struct Unknown_Fields {
     // +0x4   std::string              text0  (evidence: 0x004030F0, 0x00404E40) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD field_0x04 (zeroed; start of the block vector at this+0x04)  (evidence: 0x0054EE80) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 thunkWord0  (evidence: 0x00459100) // CONFLICT: multiple definitions at +0x4
+    // +0x4   std::string              token  (evidence: 0x00568620) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t field_0x04 (embedded u32 vector subobject; size unknown)  (evidence: 0x004E8340) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vec0_begin  (evidence: 0x0065F100) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    vec4[4]  (evidence: 0x0054F3A0) // CONFLICT: multiple definitions at +0x4

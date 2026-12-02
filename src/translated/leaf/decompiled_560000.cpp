@@ -8537,3 +8537,212 @@ bool fn_005601D0(void* self, uint32_t cur, void* ctx, uint32_t arg, uint32_t ext
     return true;
 }
 } // namespace lift_005601D0
+
+// [0x00568620]
+namespace lift_00568620 {
+// @name Unknown::parseUnitsBlock_00568620
+// @class Unknown
+// @summary Reads tokens from a stream until an end marker, parsing unit/scale keywords into the owner object fields +0x24..+0x38.
+// @field Unknown +0x00 void* target
+// @field Unknown +0x04 std::string token
+// @field Target +0x24 float field_0x24
+// @field Target +0x28 float field_0x28
+// @field Target +0x2C float field_0x2C
+// @field Target +0x30 uint32_t field_0x30
+// @field Target +0x34 uint32_t field_0x34
+// @field Target +0x38 uint32_t field_0x38
+
+extern void __thiscall fn_004026E0(void* this_ptr);
+extern uint32_t fn_00665570(void* a1, void* a2, void* a3);
+extern bool fn_006968D0(void* stream);
+extern uint8_t fn_00696BD0(void* stream, void* str);
+extern void fn_006A5C5C(void* p);
+extern void fn_006A6C87(void* fn);
+
+extern void* (__cdecl* mem_009250EC)(void* is, void* str);
+extern void* (__thiscall* mem_009250DC)(void* ios_base);
+extern bool (__cdecl* mem_00924FC8)(const void* str, const char* s);
+extern bool (__cdecl* mem_00924FC0)(const void* str, const char* s);
+extern bool (__cdecl* mem_00924FC4)(const void* a, const void* b);
+extern void* (__thiscall* mem_009250F0)(void* is, float* f);
+extern void* (__thiscall* mem_00924FE4)(void* str, const char* s);
+extern void* (__thiscall* mem_00924FE0)(void* dst, const void* src);
+extern void (__thiscall* mem_00924FF4)(void* str);
+extern const char* (__thiscall* mem_00924FF0)(const void* str);
+extern uint32_t (__thiscall* mem_009250D8)(const void* str, char c, uint32_t pos);
+extern uint32_t* mem_00924EC4;
+extern void (__cdecl* mem_00925134)();
+extern double (__cdecl* mem_009251F0)(const char* s);
+
+extern float mem_00955998;
+extern uint32_t mem_00B3A170;
+extern uint8_t mem_00B3A138[];
+extern uint8_t mem_00B3A154[];
+extern uint8_t mem_00B3A090[];
+extern uint8_t mem_00B3A0AC[];
+extern uint8_t mem_00B3A0C8[];
+extern uint8_t mem_00B3A0E4[];
+extern uint8_t mem_00B3A100[];
+extern uint8_t mem_00B3A11C[];
+extern uint8_t mem_00B3A038[];
+extern uint8_t mem_00B3A054[];
+extern uint8_t mem_00B3A070[];
+extern const char mem_00958D0C[];
+extern const char mem_00958F48[];
+extern const char mem_00958F38[];
+extern const char mem_00958F30[];
+extern const char mem_0092F148[];
+extern const char mem_00958F40[];
+extern const char mem_00958CD4[];
+extern const char mem_00958CD0[];
+extern const char mem_0093F8FC[];
+extern const char mem_00958CBC[];
+extern const char mem_00958CC0[];
+extern const char mem_00958CB8[];
+extern const char mem_00958CB4[];
+extern const char mem_00958CB0[];
+extern const char mem_00958CDC[];
+extern const char mem_00958CD8[];
+extern const char mem_00958CAC[];
+extern uint8_t mem_0091C380[];
+extern uint8_t mem_0091C360[];
+extern uint8_t mem_0091C340[];
+
+struct StrVec {
+    uint32_t alloc;
+    uint8_t* begin;
+    uint8_t* end;
+    uint8_t* cap;
+};
+
+static bool streamOk(void* is) {
+    uint8_t* vt = *reinterpret_cast<uint8_t**>(is);
+    int32_t off = *reinterpret_cast<int32_t*>(vt + 4);
+    return mem_009250DC(reinterpret_cast<uint8_t*>(is) + off) != nullptr;
+}
+
+static int32_t vecCount(const StrVec& v) {
+    return static_cast<int32_t>(v.end - v.begin) / 28;
+}
+
+// Parses the "value" token pair, applying '*' (direct) or '/' (reciprocal) form.
+static void applyScale(StrVec& v, void* token, float* dst) {
+    if (v.begin == nullptr) return;
+    uint32_t n = static_cast<uint32_t>(vecCount(v));
+    if (n < 2) return;
+    if (n <= 1) { mem_00925134(); }
+    float f = static_cast<float>(mem_009251F0(mem_00924FF0(v.begin + 0x1C)));
+    if (mem_009250D8(token, '*', 0) != *mem_00924EC4) {
+        *dst = f;
+        return;
+    }
+    if (mem_009250D8(token, '/', 0) != *mem_00924EC4) {
+        f = 1.0f / f;
+        *dst = f;
+    }
+}
+
+static void readPair(void* stream, void* token, StrVec& v) {
+    fn_00696BD0(stream, token);
+    v.begin = v.end = v.cap = nullptr;
+    uint8_t tmp[0x1C];
+    mem_00924FE4(tmp, mem_00958F40);
+    fn_00665570(token, tmp, &v);
+    mem_00924FF4(tmp);
+    if (v.begin == nullptr || vecCount(v) == 0) { mem_00925134(); }
+}
+
+bool __thiscall fn_00568620(void* self, void* stream) {
+    uint8_t* me = static_cast<uint8_t*>(self);
+    void* token = me + 4;
+    auto tgt = [&]() { return *reinterpret_cast<uint8_t**>(me); };
+
+    if (!streamOk(mem_009250EC(stream, token))) return true;
+
+    do {
+        if (!mem_00924FC8(token, mem_00958D0C)) break;
+
+        if (mem_00924FC0(token, mem_00958F48)) {
+            *reinterpret_cast<uint32_t*>(tgt() + 0x38) = 0;
+            *reinterpret_cast<float*>(tgt() + 0x24) = 1.0f;
+            float* t = reinterpret_cast<float*>(tgt());
+            if (mem_00955998 > *t) {
+                mem_009250F0(stream, reinterpret_cast<float*>(tgt() + 0x24));
+                continue;
+            }
+            if ((mem_00B3A170 & 1) == 0) {
+                mem_00B3A170 |= 1;
+                mem_00924FE4(mem_00B3A138, mem_00958CD4);
+                mem_00924FE4(mem_00B3A154, mem_00958CD0);
+                fn_006A6C87(mem_0091C380);
+            }
+            StrVec v;
+            readPair(stream, token, v);
+            uint8_t s[0x1C];
+            mem_00924FE0(s, v.begin);
+            if (mem_00924FC4(s, mem_00B3A154))
+                *reinterpret_cast<uint32_t*>(tgt() + 0x38) = 1;
+            applyScale(v, token, reinterpret_cast<float*>(tgt() + 0x24));
+            mem_00924FF4(s);
+            if (v.begin != nullptr) {
+                for (uint8_t* p = v.begin; p != v.end; p += 0x1C) mem_00924FF4(p);
+                fn_006A5C5C(v.begin);
+            }
+        } else if (mem_00924FC0(token, mem_00958F38)) {
+            *reinterpret_cast<uint32_t*>(tgt() + 0x34) = 3;
+            *reinterpret_cast<float*>(tgt() + 0x2C) = 1.0f;
+            float* t = reinterpret_cast<float*>(tgt());
+            if (mem_00955998 > *t) {
+                mem_009250F0(stream, reinterpret_cast<float*>(tgt() + 0x2C));
+                continue;
+            }
+            if ((mem_00B3A170 & 2) == 0) {
+                mem_00B3A170 |= 2;
+                mem_00924FE4(mem_00B3A090, mem_0093F8FC);
+                mem_00924FE4(mem_00B3A0AC, mem_00958CBC);
+                mem_00924FE4(mem_00B3A0C8, mem_00958CC0);
+                mem_00924FE4(mem_00B3A0E4, mem_00958CB8);
+                mem_00924FE4(mem_00B3A100, mem_00958CB4);
+                mem_00924FE4(mem_00B3A11C, mem_00958CB0);
+                fn_006A6C87(mem_0091C360);
+            }
+            StrVec v;
+            readPair(stream, token, v);
+            uint8_t s[0x1C];
+            mem_00924FE0(s, v.begin);
+            uint32_t* mode = reinterpret_cast<uint32_t*>(tgt() + 0x34);
+            if (mem_00924FC4(s, mem_00B3A090)) *mode = 0;
+            else if (mem_00924FC4(s, mem_00B3A0AC)) *mode = 1;
+            else if (mem_00924FC4(s, mem_00B3A0C8)) *mode = 2;
+            else if (mem_00924FC4(s, mem_00B3A100)) *mode = 4;
+            else if (mem_00924FC4(s, mem_00B3A11C)) *mode = 5;
+            applyScale(v, token, reinterpret_cast<float*>(tgt() + 0x2C));
+            mem_00924FF4(s);
+            fn_004026E0(&v);
+        } else if (mem_00924FC0(token, mem_00958F30)) {
+            if ((mem_00B3A170 & 4) == 0) {
+                mem_00B3A170 |= 4;
+                mem_00924FE4(mem_00B3A038, mem_00958CDC);
+                mem_00924FE4(mem_00B3A054, mem_00958CD8);
+                mem_00924FE4(mem_00B3A070, mem_00958CAC);
+                fn_006A6C87(mem_0091C340);
+            }
+            *reinterpret_cast<uint32_t*>(tgt() + 0x30) = 0;
+            *reinterpret_cast<float*>(tgt() + 0x28) = 1.0f;
+            StrVec v;
+            readPair(stream, token, v);
+            uint8_t s[0x1C];
+            mem_00924FE0(s, v.begin);
+            if (mem_00924FC4(s, mem_00B3A054)) *reinterpret_cast<uint32_t*>(tgt() + 0x30) = 1;
+            if (mem_00924FC4(s, mem_00B3A070)) *reinterpret_cast<uint32_t*>(tgt() + 0x30) = 2;
+            applyScale(v, token, reinterpret_cast<float*>(tgt() + 0x28));
+            mem_00924FF4(s);
+            fn_004026E0(&v);
+        } else if (mem_00924FC0(token, mem_0092F148)) {
+            fn_006968D0(stream);
+        }
+    } while (streamOk(mem_009250EC(stream, token)));
+
+    return true;
+}
+} // namespace lift_00568620
