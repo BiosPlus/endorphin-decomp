@@ -7122,3 +7122,51 @@ extern float __thiscall fn_006CC600(void* self, int32_t index) {
     return result;
 }
 } // namespace lift_006CC600
+
+// [0x006C3C60]
+namespace lift_006C3C60 {
+// @name Unknown::getEntryBasisSignedLengths_006C3C60
+// @class Unknown
+// @summary Ensures the entry at index in the 0x1f0-byte stride table at +0xf0 is initialized, computes the signed lengths of its three 3D basis vectors at +0x1e80, +0x1ea0, and +0x1ec0, and writes the result to out_ptr.
+// @field Unknown +0xf0 void* entryTable
+
+extern void __thiscall ext_006D2370(void* self);
+extern void* __thiscall ext_006C35D0(void* self, uint32_t index, uint8_t force);
+extern void __cdecl ext_006C3C10(void* out_ptr, const void* a_ptr, const void* b_ptr);
+extern void* __thiscall ext_006D2390(void* self, const void* arg1);
+extern void __cdecl ext_006D80A0(void);
+
+extern const double mem_0092A278;
+
+static double vec3_len(const double* v) {
+    return std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+}
+
+extern void* __thiscall fn_006C3C60(void* self, void* out_ptr, uint32_t index, uint8_t force) {
+    double tmp[3];
+    ext_006D2370(tmp);
+
+    ext_006C35D0(self, index, force);
+
+    const uint8_t* table = *reinterpret_cast<const uint8_t* const*>(reinterpret_cast<const uint8_t*>(self) + 0xf0);
+    const uint8_t* entry = table + index * 0x1f0 + 0x1e80;
+
+    const double* v0 = reinterpret_cast<const double*>(entry + 0x00);
+    const double* v1 = reinterpret_cast<const double*>(entry + 0x20);
+    const double* v2 = reinterpret_cast<const double*>(entry + 0x40);
+
+    double cross[3];
+    ext_006C3C10(cross, v0, v1);
+
+    double dot = cross[2] * v2[2] + cross[1] * v2[1] + cross[0] * v2[0];
+    double sign = (dot < mem_0092A278) ? -1.0 : 1.0;
+
+    tmp[0] = sign * vec3_len(v0);
+    tmp[1] = sign * vec3_len(v1);
+    tmp[2] = sign * vec3_len(v2);
+
+    ext_006D2390(out_ptr, tmp);
+    ext_006D80A0();
+    return out_ptr;
+}
+} // namespace lift_006C3C60
