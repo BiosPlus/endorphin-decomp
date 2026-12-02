@@ -9315,3 +9315,191 @@ void fn_00473870(void* self) {
     ext_0065C650(csLock);
 }
 } // namespace lift_00473870
+
+// [0x0047FC70]
+namespace lift_0047FC70 {
+void __thiscall ext_004C4C40(void* self);
+void* __thiscall ext_0059F5C0(void* self);
+void* __thiscall ext_0058F200(void* self);
+void* __thiscall ext_004BC800(void* self);
+void* __thiscall ext_004D01C0(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void __cdecl ext_006A5C5C(void* p);
+void* __thiscall ext_005A9BC0(void* self);
+void* __thiscall ext_004C4390(void* self);
+void __thiscall ext_00504A70(void* self);
+void* __thiscall ext_00493C90(void* self, void* a1);
+void __thiscall ext_004939B0(void* self);
+void __thiscall ext_0047CAD0(void* self);
+
+extern int mem_009849A4;
+extern int mem_009849A0;
+extern int mem_00924FE4;
+extern void* mem_00AE29D0;
+
+// @name Unknown::ctor_0047FC70
+// @class Unknown
+// @summary Constructor: sets vtables, builds sentinel node lists at +0x18/+0x44, constructs AnimatableTransform at +0x5C and subobjects at +0x1B0/+0x238, allocates and replaces owned objects at +0x58/+0x24/+0x28/+0x2C, constructs a std::string at +0x53C, publishes self to mem_00AE29D0, runs clearAndResetState, returns self. SEH frame prologue/epilogue omitted; exception path not modeled.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x1C void* field_0x1C
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 void* field_0x24
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2C void* field_0x2C
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3C uint32_t field_0x3C
+// @field Unknown +0x40 uint32_t field_0x40
+// @field Unknown +0x48 void* field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x50 uint32_t field_0x50
+// @field Unknown +0x54 void* field_0x54
+// @field Unknown +0x58 void* field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x1AC uint32_t field_0x1AC
+// @field Unknown +0x514 uint32_t field_0x514
+// @field Unknown +0x51C void* field_0x51C
+// @field Unknown +0x520 uint32_t field_0x520
+// @field Unknown +0x528 void* field_0x528
+// @field Unknown +0x52C uint32_t field_0x52C
+// @field Unknown +0x530 uint8_t field_0x530
+// @field Unknown +0x531 uint8_t field_0x531
+// @field Unknown +0x534 uint32_t field_0x534
+// @field Unknown +0x538 uint32_t field_0x538
+// @field Unknown +0x53C std::string field_0x53C
+// @field Unknown +0x558 uint32_t field_0x558
+void* __thiscall fn_0047FC70(void* self) {
+    auto* b = static_cast<uint8_t*>(self);
+
+    // Writes a sentinel list node: flag byte at +0x2D, self-linked at +0x00/+0x04/+0x08.
+    auto init_node = [](void* node) {
+        lift_field<uint8_t>(node, 0x2D) = 1;
+        lift_field<void*>(node, 0x04) = node;
+        lift_field<void*>(node, 0x00) = node;
+        lift_field<void*>(node, 0x08) = node;
+    };
+    // Releases an owned object through vtable slot 0 with arg 1 (deleting dtor).
+    auto release_virtual = [](void* obj) {
+        auto* vtable = *reinterpret_cast<uintptr_t**>(obj);
+        reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtable[0])(obj, 1);
+    };
+
+    lift_field<uint8_t>(self, 0x04) = 1;
+    lift_field<uint32_t>(self, 0x00) = 0x0093C08Cu;
+    ext_004C4C40(b + 0x08);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0093C1B8u;
+    void* node18 = ext_0059F5C0(b + 0x18);
+    lift_field<void*>(self, 0x1C) = node18;
+    init_node(node18);
+    lift_field<uint32_t>(self, 0x20) = 0;
+
+    lift_field<uint32_t>(self, 0x24) = 0;
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    lift_field<uint32_t>(self, 0x34) = 0;
+    lift_field<uint32_t>(self, 0x38) = 0;
+    lift_field<uint32_t>(self, 0x3C) = 0;
+
+    lift_field<uint32_t>(self, 0x40) = 0x0093C1B0u;
+    void* node44 = ext_0059F5C0(b + 0x44);
+    lift_field<void*>(self, 0x48) = node44;
+    init_node(node44);
+    lift_field<uint32_t>(self, 0x4C) = 0;
+
+    lift_field<uint32_t>(self, 0x50) = 0x0093BF7Cu;
+    lift_field<void*>(self, 0x54) = b + 0x40;
+    lift_field<uint32_t>(self, 0x58) = 0;
+
+    ext_0058F200(b + 0x5C);
+    lift_field<uint32_t>(self, 0x1AC) = 0x00928EACu;
+    lift_field<uint32_t>(self, 0x5C) = 0x0092912Cu;
+    lift_field<uint32_t>(self, 0x60) = 0x009290E4u;
+    lift_field<uint32_t>(self, 0x64) = 0x009290A4u;
+    lift_field<uint32_t>(self, 0x68) = 0x00929054u;
+    lift_field<uint32_t>(self, 0x1AC) = 0x00929040u;
+
+    ext_004BC800(b + 0x1B0);
+    ext_004D01C0(b + 0x238);
+
+    lift_field<uint32_t>(self, 0x514) = 0;
+    void* node518 = ext_0059F5C0(b + 0x518);
+    lift_field<void*>(self, 0x51C) = node518;
+    init_node(node518);
+    lift_field<uint32_t>(self, 0x520) = 0;
+
+    void* node524 = ext_0059F5C0(b + 0x524);
+    lift_field<void*>(self, 0x528) = node524;
+    init_node(node524);
+    lift_field<uint32_t>(self, 0x52C) = 0;
+
+    lift_field<uint8_t>(self, 0x530) = 0;
+    lift_field<uint32_t>(self, 0x534) = static_cast<uint32_t>(mem_009849A4);
+    lift_field<uint32_t>(self, 0x538) = static_cast<uint32_t>(mem_009849A0);
+
+    // std::string(const char*) constructed at +0x53C through the MSVCP80 IAT slot.
+    {
+        using StringCtorFn = void(__thiscall*)(void*, const char*);
+        auto fn = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
+        fn(b + 0x53C, reinterpret_cast<const char*>(uintptr_t{0x0093C2A4u}));
+    }
+
+    // Owned object at +0x58 (0x24 bytes, vtable 0x0093C198).
+    void* obj58 = nullptr;
+    if (void* p = ext_006A5C62(0x24u)) {
+        lift_field<uint32_t>(p, 0x08) = 0;
+        lift_field<uint32_t>(p, 0x0C) = 0;
+        lift_field<uint32_t>(p, 0x10) = 0;
+        lift_field<uint32_t>(p, 0x00) = 0x0093C198u;
+        lift_field<uint32_t>(p, 0x18) = 0;
+        lift_field<uint32_t>(p, 0x1C) = 0;
+        lift_field<uint32_t>(p, 0x20) = 0;
+        obj58 = p;
+    }
+    void* old58 = lift_field<void*>(self, 0x58);
+    if (obj58 != old58 && old58 != nullptr) {
+        release_virtual(old58);
+    }
+    lift_field<void*>(self, 0x58) = obj58;
+
+    // Owned object at +0x24 (0x65C bytes, constructed by ext_005A9BC0).
+    void* p1 = ext_006A5C62(0x65Cu);
+    void* obj24 = p1 ? ext_005A9BC0(p1) : nullptr;
+    void* old24 = lift_field<void*>(self, 0x24);
+    if (obj24 != old24 && old24 != nullptr) {
+        release_virtual(old24);
+    }
+    lift_field<void*>(self, 0x24) = obj24;
+
+    // Owned std::string-based object at +0x28 (0x20 bytes, constructed by ext_004C4390).
+    void* p2 = ext_006A5C62(0x20u);
+    void* obj28 = p2 ? ext_004C4390(p2) : nullptr;
+    void* old28 = lift_field<void*>(self, 0x28);
+    if (obj28 != old28 && old28 != nullptr) {
+        ext_00504A70(old28);
+        ext_006A5C5C(old28);
+    }
+    lift_field<void*>(self, 0x28) = obj28;
+
+    // Owned object at +0x2C (0x68 bytes, constructed by ext_00493C90 with a1 = self+0x18).
+    void* p3 = ext_006A5C62(0x68u);
+    void* obj2C = p3 ? ext_00493C90(p3, b + 0x18) : nullptr;
+    void* old2C = lift_field<void*>(self, 0x2C);
+    if (obj2C != old2C && old2C != nullptr) {
+        ext_004939B0(old2C);
+        ext_006A5C5C(old2C);
+    }
+    lift_field<void*>(self, 0x2C) = obj2C;
+
+    lift_field<uint8_t>(self, 0x531) = 0;
+    mem_00AE29D0 = self;
+    lift_field<uint32_t>(self, 0x558) = 0;
+    ext_0047CAD0(self);
+
+    return self;
+}
+} // namespace lift_0047FC70
