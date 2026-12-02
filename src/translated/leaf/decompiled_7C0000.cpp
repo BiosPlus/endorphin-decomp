@@ -9546,3 +9546,720 @@ void fn_007C8140(void* self, float dt) {
     }
 }
 } // namespace lift_007C8140
+
+// [0x007CFF30]
+namespace lift_007CFF30 {
+void ext_007D5170(float* out, const float* mat);
+void ext_007CD880(const float* a, const float* b, float* out);
+void ext_007FC2D0(float* dst, const float* src);
+void ext_007CFEC0(const float* m, const float* v, float* linear, float* point);
+void ext_007FC440(const float* m, const float* v, float* out);
+void ext_007FC4E0(const float* src, float* dst);
+void ext_007CD780(float* dst, const float* src);
+void ext_007CE490(int32_t row, void* self, const void* src);
+float ext_007E46B0(float* vec);
+void ext_007D5870(int32_t level, void* logger, const char* msg);
+void ext_007CDC00(void* self_ptr, uint32_t count);
+
+extern const double mem_00993828;
+extern const float mem_0093C1A8;
+extern const float mem_0099D148;
+extern const double mem_0092A278;
+extern const double mem_0092C180;
+extern const double mem_0092C508;
+extern const double mem_0099DE50;
+extern const float mem_0094CE80;
+extern const char mem_0099DE30[];
+extern const double mem_0093F7B0;
+extern const double mem_00993840;
+extern const double mem_0092C510;
+extern const float mem_0093F8F0;
+
+// @name JointSolver::buildD6ConstraintRows
+// @class JointSolver
+// @summary Builds linear, angular, limit, and drive constraint Jacobian rows for a 6-DOF joint.
+// @field JointSolver +0x00 float* jacobianRows
+// @field JointSolver +0x04 int32_t jacobianRowBase
+// @field JointSolver +0x10 float* cfmArray
+// @field JointSolver +0x14 int32_t cfmBase
+// @field JointSolver +0x1c float* targetVelArray
+// @field JointSolver +0x20 int32_t targetVelBase
+// @field JointSolver +0x28 float* rhsArray
+// @field JointSolver +0x2c int32_t rhsBase
+// @field JointSolver +0x34 float* loArray
+// @field JointSolver +0x38 int32_t loBase
+// @field JointSolver +0x40 float* hiArray
+// @field JointSolver +0x44 int32_t hiBase
+// @field JointSolver +0x4c float* erpArray
+// @field JointSolver +0x50 int32_t erpBase
+// @field JointSolver +0x58 int32_t* bodyPairArray
+// @field JointSolver +0x5c int32_t bodyPairIndex
+// @field D6Joint +0x94 const void* bodyAObj
+// @field D6Joint +0x98 const void* bodyBObj
+// @field D6Joint +0xb4 int32_t bodyAIndex
+// @field D6Joint +0xb8 int32_t bodyBIndex
+// @field D6Joint +0xbc float localFrameA[16]
+// @field D6Joint +0xfc float localFrameB[16]
+// @field D6Joint +0x160 float driveTargetPos[3]
+// @field D6Joint +0x170 float driveTargetQuat[4]
+// @field D6Joint +0x180 float driveTargetLinVel[3]
+// @field D6Joint +0x190 float driveTargetAngVel[3]
+// @field D6Joint +0x1a0 uint32_t lockFlags
+// @field D6Joint +0x1a4 uint32_t hardLimitFlags
+// @field D6Joint +0x1a8 float hardLinearLimit
+// @field D6Joint +0x1ac float hardTwistLimit
+// @field D6Joint +0x1b0 float hardSwing1Limit
+// @field D6Joint +0x1b4 float hardSwing2Limit
+// @field D6Joint +0x1b8 uint32_t softLimitFlags
+// @field D6Joint +0x1bc float softLinearLimit
+// @field D6Joint +0x1c0 float softLinearStiffness
+// @field D6Joint +0x1c4 float softLinearDamping
+// @field D6Joint +0x1c8 float softTwistLimit
+// @field D6Joint +0x1d4 float softSwing1Limit
+// @field D6Joint +0x1d8 float softSwing2Limit
+// @field D6Joint +0x1dc float softSwingStiffness
+// @field D6Joint +0x1e0 float softSwingDamping
+// @field D6Joint +0x1e4 uint32_t linearDriveFlags
+// @field D6Joint +0x1e8 float linearDriveStiffness
+// @field D6Joint +0x1ec float linearDriveDamping
+// @field D6Joint +0x1f0 float linearDriveMaxForce
+// @field D6Joint +0x1f4 uint32_t angularDriveFlags
+// @field D6Joint +0x1f8 float twistDriveStiffness
+// @field D6Joint +0x1fc float twistDriveDamping
+// @field D6Joint +0x200 float twistDriveMaxForce
+// @field D6Joint +0x204 float swingDriveStiffness
+// @field D6Joint +0x208 float swingDriveDamping
+// @field D6Joint +0x20c float swingDriveMaxForce
+void fn_007CFF30(
+    void* solver,
+    const void* joint,
+    const float* bodyTransforms,
+    void* unused_arg3,
+    const float* stepParams,
+    void* logger)
+{
+    (void)unused_arg3;
+
+    auto setScalar = [](void* s, ptrdiff_t arrOff, ptrdiff_t baseOff, int32_t r, float val) {
+        int32_t idx = lift_field<int32_t>(s, baseOff) + r;
+        lift_field<float*>(s, arrOff)[idx] = val;
+    };
+    auto jacRow = [](void* s, int32_t r) -> float* {
+        int32_t idx = lift_field<int32_t>(s, 0x04) + r;
+        return lift_field<float*>(s, 0x00) + idx * 16;
+    };
+    auto setSpringDamper = [&](int32_t r, float stiffness, float damping, double dt, float erpScale, float cfmBias) {
+        float invDenom = static_cast<float>(1.0 / (static_cast<double>(stiffness) * dt + static_cast<double>(damping)));
+        float erpVal;
+        if (static_cast<double>(erpScale) * mem_0092C508 >= static_cast<double>(invDenom)) {
+            erpVal = static_cast<float>(static_cast<double>(erpScale) - static_cast<double>(invDenom));
+        } else {
+            erpVal = static_cast<float>(static_cast<double>(erpScale) * mem_0099DE50);
+        }
+        setScalar(solver, 0x4c, 0x50, r, erpVal);
+        float cfmVal = static_cast<float>(static_cast<double>(invDenom) * static_cast<double>(stiffness) - static_cast<double>(cfmBias));
+        setScalar(solver, 0x10, 0x14, r, cfmVal);
+    };
+
+    const int32_t bodyA = lift_field<int32_t>(joint, 0xb4);
+    const int32_t bodyB = lift_field<int32_t>(joint, 0xb8);
+    {
+        int32_t pairIdx = lift_field<int32_t>(solver, 0x5c);
+        int32_t* pairs = lift_field<int32_t*>(solver, 0x58);
+        pairs[2 * pairIdx] = bodyA;
+        pairs[2 * pairIdx + 1] = bodyB;
+    }
+
+    const float dtF = stepParams[0];
+    const double dt = static_cast<double>(dtF);
+    const float erpScale = dtF * stepParams[1];
+    const float cfmBias = stepParams[2];
+
+    const float* bodyMatA = bodyTransforms + bodyA * 16;
+    const float* bodyMatB = bodyTransforms + bodyB * 16;
+    const float* bodyQuatA = reinterpret_cast<const float*>(
+        reinterpret_cast<const uint8_t*>(lift_field<const void*>(joint, 0x94)) + 0xd0);
+    const float* bodyQuatB = reinterpret_cast<const float*>(
+        reinterpret_cast<const uint8_t*>(lift_field<const void*>(joint, 0x98)) + 0xd0);
+
+    float localQuatA[4];
+    ext_007D5170(localQuatA, reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(joint) + 0xbc));
+    float worldQuatA[4];
+    ext_007CD880(localQuatA, bodyQuatA, worldQuatA);
+    float worldMatA[16];
+    ext_007FC2D0(worldMatA, worldQuatA);
+    float rA[3];
+    float pA[3];
+    ext_007CFEC0(bodyMatA, reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(joint) + 0xec), rA, pA);
+
+    float worldQuatB[4];
+    float worldMatB[16];
+    if (bodyB != -1 && lift_field<const void*>(joint, 0x98) != nullptr) {
+        float localQuatB[4];
+        ext_007D5170(localQuatB, reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(joint) + 0xfc));
+        ext_007CD880(localQuatB, bodyQuatB, worldQuatB);
+        ext_007FC2D0(worldMatB, worldQuatB);
+        ext_007FC440(bodyMatB, reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(joint) + 0x12c), &worldMatB[12]);
+    } else {
+        ext_007FC4E0(reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(joint) + 0xfc), worldMatB);
+        ext_007D5170(worldQuatB, worldMatB);
+    }
+
+    float P[4][4];
+    for (int i = 0; i < 4; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            P[i][j] = worldQuatA[i] * worldQuatB[j];
+        }
+    }
+
+    float qRel[4];
+    qRel[0] = P[0][0] + P[1][1] + P[2][2] + P[3][3];
+    qRel[1] = P[0][1] - P[1][0] + P[3][2] - P[2][3];
+    qRel[2] = P[0][2] - P[3][1] - P[2][0] + P[1][3];
+    qRel[3] = P[2][1] - P[3][0] - P[1][2] + P[0][3];
+
+    float relMat3[9];
+    ext_007CD780(relMat3, qRel);
+
+    float G[4][3];
+    G[0][0] = static_cast<float>(mem_00993828 * (P[1][0] - P[0][1] - P[2][3] + P[3][2]));
+    G[0][1] = static_cast<float>(mem_00993828 * (P[1][3] - P[0][2] + P[2][0] - P[3][1]));
+    G[0][2] = static_cast<float>(mem_00993828 * (P[2][1] - P[0][3] - P[1][2] + P[3][0]));
+    G[1][0] = static_cast<float>(mem_00993828 * (P[0][0] + P[1][1] - P[3][3] - P[2][2]));
+    G[1][1] = static_cast<float>(mem_00993828 * (P[0][3] + P[1][2] + P[3][0] + P[2][1]));
+    G[1][2] = static_cast<float>(mem_00993828 * (P[1][3] - P[0][2] + P[3][1] - P[2][0]));
+    G[2][0] = static_cast<float>(mem_00993828 * (P[2][1] - P[3][0] - P[0][3] + P[1][2]));
+    G[2][1] = static_cast<float>(mem_00993828 * (P[2][2] - P[3][3] + P[0][0] - P[1][1]));
+    G[2][2] = static_cast<float>(mem_00993828 * (P[2][3] + P[3][2] + P[0][1] + P[1][0]));
+    G[3][0] = static_cast<float>(mem_00993828 * (P[1][3] + P[3][1] + P[2][0] + P[0][2]));
+    G[3][1] = static_cast<float>(mem_00993828 * (P[2][3] + P[3][2] - P[1][0] - P[0][1]));
+    G[3][2] = static_cast<float>(mem_00993828 * (P[3][3] - P[2][2] - P[1][1] + P[0][0]));
+
+    float d[3] = {
+        pA[0] - worldMatB[12],
+        pA[1] - worldMatB[13],
+        pA[2] - worldMatB[14]
+    };
+    float dLocal[3];
+    for (int i = 0; i < 3; ++i) {
+        const float* ax = &worldMatB[i * 4];
+        dLocal[i] = ax[0] * d[0] + ax[1] * d[1] + ax[2] * d[2];
+    }
+    float rB[3] = {
+        pA[0] - bodyMatB[12],
+        pA[1] - bodyMatB[13],
+        pA[2] - bodyMatB[14]
+    };
+
+    int32_t row = 0;
+    const uint32_t lockFlags = lift_field<uint32_t>(joint, 0x1a0);
+
+    // Locked linear axes
+    for (int axis = 0; axis < 3; ++axis) {
+        if (lockFlags & (0x100u << axis)) {
+            ext_007CE490(row, solver, joint);
+            setScalar(solver, 0x28, 0x2c, row, -dLocal[axis]);
+            const float* ax = &worldMatB[axis * 4];
+            float* J = jacRow(solver, row);
+            J[0] = -ax[0];
+            J[1] = -ax[1];
+            J[2] = -ax[2];
+            J[4] = ax[1] * rA[2] - ax[2] * rA[1];
+            J[5] = ax[2] * rA[0] - ax[0] * rA[2];
+            J[6] = ax[0] * rA[1] - ax[1] * rA[0];
+            if (bodyB != -1) {
+                J[8] = ax[0];
+                J[9] = ax[1];
+                J[10] = ax[2];
+                J[12] = rB[1] * ax[2] - rB[2] * ax[1];
+                J[13] = rB[2] * ax[0] - rB[0] * ax[2];
+                J[14] = rB[0] * ax[1] - rB[1] * ax[0];
+            }
+            setScalar(solver, 0x34, 0x38, row, mem_0093C1A8);
+            setScalar(solver, 0x40, 0x44, row, mem_0099D148);
+            ++row;
+        }
+    }
+
+    // Locked twist axis
+    if (lockFlags & 0x1u) {
+        ext_007CE490(row, solver, joint);
+        setScalar(solver, 0x28, 0x2c, row, -qRel[1]);
+        float* J = jacRow(solver, row);
+        J[0] = 0.0f; J[1] = 0.0f; J[2] = 0.0f;
+        J[4] = G[1][0]; J[5] = G[1][1]; J[6] = G[1][2];
+        if (bodyB != -1) {
+            J[8] = 0.0f; J[9] = 0.0f; J[10] = 0.0f;
+            J[12] = -G[1][0]; J[13] = -G[1][1]; J[14] = -G[1][2];
+        }
+        setScalar(solver, 0x34, 0x38, row, mem_0093C1A8);
+        setScalar(solver, 0x40, 0x44, row, mem_0099D148);
+        ++row;
+    }
+
+    // Locked swing axes
+    const uint32_t swingLock = lockFlags & 0x6u;
+    if (swingLock == 6u) {
+        ext_007CE490(row, solver, joint);
+        ext_007CE490(row + 1, solver, joint);
+        setScalar(solver, 0x28, 0x2c, row, -qRel[2]);
+        setScalar(solver, 0x28, 0x2c, row + 1, -qRel[3]);
+        float* J0 = jacRow(solver, row);
+        float* J1 = jacRow(solver, row + 1);
+        J0[0] = 0.0f; J0[1] = 0.0f; J0[2] = 0.0f;
+        J0[4] = G[2][0]; J0[5] = G[2][1]; J0[6] = G[2][2];
+        J1[0] = 0.0f; J1[1] = 0.0f; J1[2] = 0.0f;
+        J1[4] = G[3][0]; J1[5] = G[3][1]; J1[6] = G[3][2];
+        if (bodyB != -1) {
+            J0[8] = 0.0f; J0[9] = 0.0f; J0[10] = 0.0f;
+            J0[12] = -G[2][0]; J0[13] = -G[2][1]; J0[14] = -G[2][2];
+            J1[8] = 0.0f; J1[9] = 0.0f; J1[10] = 0.0f;
+            J1[12] = -G[3][0]; J1[13] = -G[3][1]; J1[14] = -G[3][2];
+        }
+        setScalar(solver, 0x34, 0x38, row, mem_0093C1A8);
+        setScalar(solver, 0x40, 0x44, row, mem_0099D148);
+        setScalar(solver, 0x34, 0x38, row + 1, mem_0093C1A8);
+        setScalar(solver, 0x40, 0x44, row + 1, mem_0099D148);
+        row += 2;
+    } else if (swingLock == 4u || swingLock == 2u) {
+        ext_007CE490(row, solver, joint);
+        const float* axB = (swingLock == 4u) ? &worldMatB[8] : &worldMatB[4];
+        const float err = (swingLock == 4u) ? relMat3[6] : relMat3[3];
+        setScalar(solver, 0x28, 0x2c, row, err);
+        float cx = axB[2] * worldMatA[1] - axB[1] * worldMatA[2];
+        float cy = axB[0] * worldMatA[2] - axB[2] * worldMatA[0];
+        float cz = axB[1] * worldMatA[0] - axB[0] * worldMatA[1];
+        float* J = jacRow(solver, row);
+        J[4] = cx; J[5] = cy; J[6] = cz;
+        if (bodyB != -1) {
+            J[12] = -cx; J[13] = -cy; J[14] = -cz;
+        }
+        setScalar(solver, 0x34, 0x38, row, mem_0093C1A8);
+        setScalar(solver, 0x40, 0x44, row, mem_0099D148);
+        ++row;
+    }
+
+    // Linear distance limit
+    {
+        float dir[3] = { d[0], d[1], d[2] };
+        float dist = ext_007E46B0(dir);
+        int32_t limitMode = 0;
+        float limitErr = 0.0f;
+        if (lift_field<uint32_t>(joint, 0x1a4) & 0x700u) {
+            limitErr = dist - lift_field<float>(joint, 0x1a8);
+            if (limitErr >= 0.0f) {
+                limitMode = 2;
+            }
+        }
+        if (limitMode == 0 && (lift_field<uint32_t>(joint, 0x1b8) & 0x700u)) {
+            limitErr = dist - lift_field<float>(joint, 0x1bc);
+            if (limitErr >= 0.0f) {
+                limitMode = 1;
+            }
+        }
+        if (limitMode != 0) {
+            ext_007CE490(row, solver, joint);
+            setScalar(solver, 0x28, 0x2c, row, -limitErr);
+            float cA[3] = {
+                dir[2] * rA[1] - dir[1] * rA[2],
+                dir[0] * rA[2] - dir[2] * rA[0],
+                dir[1] * rA[0] - dir[0] * rA[1]
+            };
+            float cB[3] = {
+                rB[1] * dir[2] - rB[2] * dir[1],
+                rB[2] * dir[0] - rB[0] * dir[2],
+                rB[0] * dir[1] - rB[1] * dir[0]
+            };
+            float* J = jacRow(solver, row);
+            J[0] = -dir[0]; J[1] = -dir[1]; J[2] = -dir[2];
+            J[4] = -cA[0]; J[5] = -cA[1]; J[6] = -cA[2];
+            if (bodyB != -1) {
+                J[8] = dir[0]; J[9] = dir[1]; J[10] = dir[2];
+                J[12] = cB[0]; J[13] = cB[1]; J[14] = cB[2];
+            }
+            float loVal = 0.0f;
+            if (limitMode == 2 && (lift_field<uint32_t>(joint, 0x1b8) & 0x700u)) {
+                float softLim = lift_field<float>(joint, 0x1bc);
+                if (static_cast<double>(dist) - static_cast<double>(softLim) > mem_0092A278) {
+                    float stiff = lift_field<float>(joint, 0x1c0);
+                    if (static_cast<double>(stiff) != mem_0092C180) {
+                        loVal = (lift_field<float>(joint, 0x1a8) - softLim) * stiff;
+                    }
+                }
+            }
+            setScalar(solver, 0x34, 0x38, row, loVal);
+            setScalar(solver, 0x40, 0x44, row, mem_0099D148);
+            if (limitMode == 1) {
+                setSpringDamper(row, lift_field<float>(joint, 0x1c0), lift_field<float>(joint, 0x1c4), dt, erpScale, cfmBias);
+            }
+            ++row;
+        }
+    }
+
+    // Linear drive
+    for (int axis = 0; axis < 3; ++axis) {
+        if (!(lockFlags & (0x100u << axis))) {
+            uint32_t drvFlags = lift_field<uint32_t>(joint, 0x1e4);
+            if (drvFlags & 0x3u) {
+                ext_007CE490(row, solver, joint);
+                if (drvFlags & 0x1u) {
+                    float targetPos = lift_field<float>(joint, 0x160 + axis * 4);
+                    setScalar(solver, 0x28, 0x2c, row, targetPos - dLocal[axis]);
+                }
+                if (drvFlags & 0x2u) {
+                    float targetVel = lift_field<float>(joint, 0x180 + axis * 4);
+                    setScalar(solver, 0x1c, 0x20, row, -targetVel);
+                }
+                if (drvFlags & 0x4u) {
+                    float maxF = lift_field<float>(joint, 0x1f0);
+                    setScalar(solver, 0x34, 0x38, row, -maxF);
+                    setScalar(solver, 0x40, 0x44, row, maxF);
+                } else {
+                    setScalar(solver, 0x34, 0x38, row, mem_0093C1A8);
+                    setScalar(solver, 0x40, 0x44, row, mem_0099D148);
+                }
+                const float* ax = &worldMatB[axis * 4];
+                float* J = jacRow(solver, row);
+                J[0] = -ax[0]; J[1] = -ax[1]; J[2] = -ax[2];
+                J[4] = ax[1] * rA[2] - ax[2] * rA[1];
+                J[5] = ax[2] * rA[0] - ax[0] * rA[2];
+                J[6] = ax[0] * rA[1] - ax[1] * rA[0];
+                if (bodyB != -1) {
+                    J[8] = ax[0]; J[9] = ax[1]; J[10] = ax[2];
+                    J[12] = rB[1] * ax[2] - rB[2] * ax[1];
+                    J[13] = rB[2] * ax[0] - rB[0] * ax[2];
+                    J[14] = rB[0] * ax[1] - rB[1] * ax[0];
+                }
+                setSpringDamper(row, lift_field<float>(joint, 0x1e8), lift_field<float>(joint, 0x1ec), dt, erpScale, cfmBias);
+                ++row;
+            }
+        }
+    }
+
+    // Angular singularity guard
+    const double q0Sq = static_cast<double>(qRel[0]) * static_cast<double>(qRel[0]);
+    if (std::fabs(static_cast<float>(q0Sq)) <= mem_0094CE80 &&
+        std::fabs(qRel[1] * qRel[1]) <= mem_0094CE80) {
+        ext_007D5870(0, logger, mem_0099DE30);
+        goto epilogue;
+    }
+
+    // Angular drive
+    {
+        const uint32_t angDrvFlags = lift_field<uint32_t>(joint, 0x1f4);
+        if (angDrvFlags & 0x3u) {
+            const float* qT = reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(joint) + 0x170);
+            const float* wT = reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(joint) + 0x190);
+            float qDotT[4];
+            qDotT[0] = static_cast<float>(mem_00993828 * (-qT[1] * wT[0] - qT[2] * wT[1] - qT[3] * wT[2]));
+            qDotT[1] = static_cast<float>(mem_00993828 * ( qT[0] * wT[0] + qT[3] * wT[1] - qT[2] * wT[2]));
+            qDotT[2] = static_cast<float>(mem_00993828 * ( qT[0] * wT[1] - qT[3] * wT[0] + qT[1] * wT[2]));
+            qDotT[3] = static_cast<float>(mem_00993828 * ( qT[2] * wT[0] - qT[1] * wT[1] + qT[0] * wT[2]));
+
+            if ((lockFlags & 0x7u) == 0u && (angDrvFlags & 0x8u)) {
+                // SLERP 3-axis angular drive
+                float qErr[3] = {
+                    qT[0] * qRel[1] + qT[1] * qRel[0] + qT[2] * qRel[3] - qT[3] * qRel[2],
+                    qT[0] * qRel[2] + qT[2] * qRel[0] + qT[3] * qRel[1] - qT[1] * qRel[3],
+                    qT[0] * qRel[3] + qT[3] * qRel[0] + qT[1] * qRel[2] - qT[2] * qRel[1]
+                };
+                float vErr[3] = {
+                    qDotT[0] * qRel[1] + qDotT[1] * qRel[0] + qDotT[3] * qRel[2] - qDotT[2] * qRel[3],
+                    qDotT[0] * qRel[2] + qDotT[2] * qRel[0] + qDotT[1] * qRel[3] - qDotT[3] * qRel[1],
+                    qDotT[0] * qRel[3] + qDotT[3] * qRel[0] + qDotT[2] * qRel[1] - qDotT[1] * qRel[2]
+                };
+                float Jdrv[3][3];
+                for (int c = 0; c < 3; ++c) {
+                    Jdrv[0][c] = G[1][c] * qT[0] + G[0][c] * qT[1] + G[2][c] * qT[3] - G[3][c] * qT[2];
+                    Jdrv[1][c] = G[0][c] * qT[2] - G[1][c] * qT[3] + G[2][c] * qT[0] + G[3][c] * qT[1];
+                    Jdrv[2][c] = G[1][c] * qT[2] + G[0][c] * qT[3] - G[2][c] * qT[1] + G[3][c] * qT[0];
+                }
+                ext_007CE490(row, solver, joint);
+                ext_007CE490(row + 1, solver, joint);
+                ext_007CE490(row + 2, solver, joint);
+                if (angDrvFlags & 0x1u) {
+                    for (int k = 0; k < 3; ++k) setScalar(solver, 0x28, 0x2c, row + k, -qErr[k]);
+                }
+                if (angDrvFlags & 0x2u) {
+                    for (int k = 0; k < 3; ++k) setScalar(solver, 0x1c, 0x20, row + k, vErr[k]);
+                }
+                for (int k = 0; k < 3; ++k) {
+                    if (angDrvFlags & 0x4u) {
+                        float maxT = lift_field<float>(joint, 0x20c);
+                        setScalar(solver, 0x34, 0x38, row + k, -maxT);
+                        setScalar(solver, 0x40, 0x44, row + k, maxT);
+                    } else {
+                        setScalar(solver, 0x34, 0x38, row + k, mem_0093C1A8);
+                        setScalar(solver, 0x40, 0x44, row + k, mem_0099D148);
+                    }
+                    float* J = jacRow(solver, row + k);
+                    J[4] = Jdrv[k][0]; J[5] = Jdrv[k][1]; J[6] = Jdrv[k][2];
+                    if (bodyB != -1) {
+                        J[12] = -Jdrv[k][0]; J[13] = -Jdrv[k][1]; J[14] = -Jdrv[k][2];
+                    }
+                    setSpringDamper(row + k, lift_field<float>(joint, 0x204), lift_field<float>(joint, 0x208), dt, erpScale, cfmBias);
+                }
+                row += 3;
+            } else {
+                // Twist drive
+                if (!(lockFlags & 0x1u)) {
+                    float invNormR = 1.0f / std::sqrt(static_cast<float>((1.0 + static_cast<double>(relMat3[0])) * 0.5));
+                    float invNormT = 1.0f / std::sqrt(qT[0] * qT[0] + qT[1] * qT[1]);
+                    float scaleRT = invNormT * invNormR;
+                    float sinHalfDiff = (qT[0] * qRel[1] - qT[1] * qRel[0]) * scaleRT;
+                    ext_007CE490(row, solver, joint);
+                    if (angDrvFlags & 0x1u) {
+                        float cosHalfDiff = (qT[1] * qRel[1] + qT[0] * qRel[0]) * scaleRT;
+                        setScalar(solver, 0x28, 0x2c, row, cosHalfDiff);
+                    }
+                    if (angDrvFlags & 0x2u) {
+                        float vT = -sinHalfDiff * invNormT * (qT[0] * qDotT[1] - qT[1] * qDotT[0]);
+                        setScalar(solver, 0x1c, 0x20, row, vT);
+                    }
+                    if (angDrvFlags & 0x4u) {
+                        float maxT = lift_field<float>(joint, 0x200);
+                        setScalar(solver, 0x34, 0x38, row, -maxT);
+                        setScalar(solver, 0x40, 0x44, row, maxT);
+                    } else {
+                        setScalar(solver, 0x34, 0x38, row, mem_0093C1A8);
+                        setScalar(solver, 0x40, 0x44, row, mem_0099D148);
+                    }
+                    float coeff = -sinHalfDiff * invNormR;
+                    float* J = jacRow(solver, row);
+                    for (int c = 0; c < 3; ++c) {
+                        float v = (G[1][c] * qRel[0] - G[0][c] * qRel[1]) * coeff;
+                        J[4 + c] = v;
+                        if (bodyB != -1) {
+                            J[12 + c] = -v;
+                        }
+                    }
+                    setSpringDamper(row, lift_field<float>(joint, 0x1f8), lift_field<float>(joint, 0x1fc), dt, erpScale, cfmBias);
+                    ++row;
+                }
+
+                // Swing drive
+                const uint32_t swingFree = (~(lockFlags & 0x6u));
+                if (swingFree != 0u) {
+                    double onePlusR0 = 1.0 + static_cast<double>(relMat3[0]);
+                    float denomR = static_cast<float>(onePlusR0 + onePlusR0);
+                    float denomT = static_cast<float>((qT[0] * qT[0] + qT[1] * qT[1]) * mem_0093F7B0);
+                    float sqrtR = std::sqrt(denomR);
+                    float sqrtT = std::sqrt(denomT);
+                    float invS_R = static_cast<float>(1.0 / (onePlusR0 + static_cast<double>(sqrtR)));
+                    float invS_T = static_cast<float>(1.0 / (static_cast<double>(denomT) * mem_00993828 + static_cast<double>(sqrtT)));
+                    float dS_R = static_cast<float>(
+                        (static_cast<double>(sqrtR) * (static_cast<double>(relMat3[0]) + mem_00993840) + static_cast<double>(denomR) * mem_0092C510) /
+                        ((onePlusR0 + static_cast<double>(sqrtR)) * (onePlusR0 + static_cast<double>(sqrtR)) * static_cast<double>(sqrtR)));
+                    float dS_T = static_cast<float>(
+                        (static_cast<double>(sqrtT) * (static_cast<double>(denomT) * mem_00993828 + 1.0) + static_cast<double>(denomT)) /
+                        ((static_cast<double>(denomT) * mem_00993828 + static_cast<double>(sqrtT)) *
+                         (static_cast<double>(denomT) * mem_00993828 + static_cast<double>(sqrtT)) * static_cast<double>(sqrtT)));
+
+                    float targetMat3[9];
+                    ext_007CD780(targetMat3, qT);
+
+                    float wCrossT[3] = {
+                        wT[1] * targetMat3[2] - wT[2] * targetMat3[1],
+                        wT[2] * targetMat3[0] - wT[0] * targetMat3[2],
+                        wT[0] * targetMat3[1] - wT[1] * targetMat3[0]
+                    };
+                    float c0[3] = {
+                        worldMatA[1] * worldMatB[2] - worldMatA[2] * worldMatB[1],
+                        worldMatA[2] * worldMatB[0] - worldMatA[0] * worldMatB[2],
+                        worldMatA[0] * worldMatB[1] - worldMatA[1] * worldMatB[0]
+                    };
+                    float c1[3] = {
+                        worldMatA[1] * worldMatB[6] - worldMatA[2] * worldMatB[5],
+                        worldMatA[2] * worldMatB[4] - worldMatA[0] * worldMatB[6],
+                        worldMatA[0] * worldMatB[5] - worldMatA[1] * worldMatB[4]
+                    };
+                    float c2[3] = {
+                        worldMatA[1] * worldMatB[10] - worldMatA[2] * worldMatB[9],
+                        worldMatA[2] * worldMatB[8] - worldMatA[0] * worldMatB[10],
+                        worldMatA[0] * worldMatB[9] - worldMatA[1] * worldMatB[8]
+                    };
+
+                    if ((swingFree & 0x2u) && denomR >= mem_0093F8F0) {
+                        ext_007CE490(row, solver, joint);
+                        if (angDrvFlags & 0x1u) {
+                            setScalar(solver, 0x28, 0x2c, row, invS_R * relMat3[3] - invS_T * targetMat3[1]);
+                        }
+                        if (angDrvFlags & 0x2u) {
+                            setScalar(solver, 0x1c, 0x20, row, invS_T * wCrossT[1] - wCrossT[0] * targetMat3[1] * dS_T);
+                        }
+                        float* J = jacRow(solver, row);
+                        float k1 = dS_R * relMat3[3];
+                        for (int i = 0; i < 3; ++i) {
+                            float v = invS_R * c1[i] - k1 * c0[i];
+                            J[4 + i] = v;
+                            if (bodyB != -1) J[12 + i] = -v;
+                        }
+                        if (angDrvFlags & 0x4u) {
+                            float maxT = lift_field<float>(joint, 0x20c);
+                            setScalar(solver, 0x34, 0x38, row, -maxT);
+                            setScalar(solver, 0x40, 0x44, row, maxT);
+                        } else {
+                            setScalar(solver, 0x34, 0x38, row, mem_0093C1A8);
+                            setScalar(solver, 0x40, 0x44, row, mem_0099D148);
+                        }
+                        setSpringDamper(row, lift_field<float>(joint, 0x204), lift_field<float>(joint, 0x208), dt, erpScale, cfmBias);
+                        ++row;
+                    }
+
+                    if ((swingFree & 0x4u) && denomR >= mem_0093F8F0) {
+                        ext_007CE490(row, solver, joint);
+                        if (angDrvFlags & 0x1u) {
+                            setScalar(solver, 0x28, 0x2c, row, invS_R * relMat3[6] - invS_T * targetMat3[2]);
+                        }
+                        if (angDrvFlags & 0x2u) {
+                            setScalar(solver, 0x1c, 0x20, row, invS_T * wCrossT[2] - wCrossT[0] * targetMat3[2] * dS_T);
+                        }
+                        float* J = jacRow(solver, row);
+                        float k2 = dS_R * relMat3[6];
+                        for (int i = 0; i < 3; ++i) {
+                            float v = invS_R * c2[i] - k2 * c0[i];
+                            J[4 + i] = v;
+                            if (bodyB != -1) J[12 + i] = -v;
+                        }
+                        if (angDrvFlags & 0x4u) {
+                            float maxT = lift_field<float>(joint, 0x20c);
+                            setScalar(solver, 0x34, 0x38, row, -maxT);
+                            setScalar(solver, 0x40, 0x44, row, maxT);
+                        } else {
+                            setScalar(solver, 0x34, 0x38, row, mem_0093C1A8);
+                            setScalar(solver, 0x40, 0x44, row, mem_0099D148);
+                        }
+                        setSpringDamper(row, lift_field<float>(joint, 0x204), lift_field<float>(joint, 0x208), dt, erpScale, cfmBias);
+                        ++row;
+                    }
+                }
+            }
+        }
+    }
+
+    // Twist limit
+    {
+        float hardLimSq = lift_field<float>(joint, 0x1ac) * lift_field<float>(joint, 0x1ac);
+        float softLimSq = lift_field<float>(joint, 0x1c8) * lift_field<float>(joint, 0x1c8);
+        int32_t twistMode = 0;
+        float twistErr = 0.0f;
+        float activeLimSq = 0.0f;
+        if (lift_field<uint32_t>(joint, 0x1a4) & 0x1u) {
+            twistErr = qRel[1] * qRel[1] * hardLimSq - (1.0f - hardLimSq) * qRel[0] * qRel[0];
+            if (twistErr >= 0.0f) {
+                twistMode = 2;
+                activeLimSq = hardLimSq;
+            }
+        }
+        if (twistMode == 0 && (lift_field<uint32_t>(joint, 0x1b8) & 0x1u)) {
+            twistErr = qRel[1] * qRel[1] * softLimSq - (1.0f - softLimSq) * qRel[0] * qRel[0];
+            if (twistErr >= 0.0f) {
+                twistMode = 1;
+                activeLimSq = softLimSq;
+            }
+        }
+        if (twistMode != 0) {
+            ext_007CE490(row, solver, joint);
+            double c0 = mem_0092C510 * static_cast<double>(1.0f - activeLimSq) * static_cast<double>(qRel[0]);
+            double c1 = mem_0092C510 * static_cast<double>(activeLimSq) * static_cast<double>(qRel[1]);
+            float* J = jacRow(solver, row);
+            J[0] = 0.0f; J[1] = 0.0f; J[2] = 0.0f;
+            for (int c = 0; c < 3; ++c) {
+                float v = static_cast<float>(static_cast<double>(G[0][c]) * c0 - static_cast<double>(G[1][c]) * c1);
+                J[4 + c] = v;
+                if (bodyB != -1) {
+                    J[8 + c] = 0.0f;
+                    J[12 + c] = -v;
+                }
+            }
+            setScalar(solver, 0x34, 0x38, row, mem_0093C1A8);
+            setScalar(solver, 0x40, 0x44, row, 0.0f);
+            setScalar(solver, 0x28, 0x2c, row, twistErr);
+            if (twistMode == 1) {
+                setSpringDamper(row, lift_field<float>(joint, 0x1f8), lift_field<float>(joint, 0x1fc), dt, erpScale, cfmBias);
+            }
+            ++row;
+        }
+    }
+
+    // Swing cone limit
+    {
+        float r01 = std::sqrt(static_cast<float>(q0Sq + static_cast<double>(qRel[1]) * static_cast<double>(qRel[1])));
+        float r23 = std::sqrt(qRel[2] * qRel[2] + qRel[3] * qRel[3]);
+        float onePlusR01 = r01 + 1.0f;
+        float denom = static_cast<float>(static_cast<double>(r01) * mem_0092C510 * static_cast<double>(onePlusR01));
+        float denomSq = denom * denom;
+        float invOnePlus = 1.0f / onePlusR01;
+        float scale23 = static_cast<float>(static_cast<double>(r23) * mem_0092C510 * static_cast<double>(r01));
+
+        auto coneTerm = [](float lim, float val, float onePlus) -> float {
+            return (lim + onePlus) * val / (onePlus - lim);
+        };
+        float h1 = coneTerm(lift_field<float>(joint, 0x1b0), relMat3[3], onePlusR01);
+        float s1 = coneTerm(lift_field<float>(joint, 0x1d4), relMat3[3], onePlusR01);
+        float h2 = coneTerm(lift_field<float>(joint, 0x1b4), relMat3[6], onePlusR01);
+        float s2 = coneTerm(lift_field<float>(joint, 0x1d8), relMat3[6], onePlusR01);
+        float hardQuad = h1 * relMat3[3] + h2 * relMat3[6];
+        float softQuad = s1 * relMat3[3] + s2 * relMat3[6];
+
+        int32_t swingMode = 0;
+        float ratio = 0.0f;
+        float cA1 = 0.0f, cA2 = 0.0f;
+        float coneErr = 0.0f;
+        if ((lift_field<uint32_t>(joint, 0x1a4) & 0x6u) && hardQuad > denomSq) {
+            swingMode = 2;
+            ratio = hardQuad / denomSq;
+            float sq = std::sqrt(ratio);
+            coneErr = invOnePlus * r23 - sq * scale23;
+            cA1 = h1;
+            cA2 = h2;
+        } else if ((lift_field<uint32_t>(joint, 0x1b8) & 0x6u) && softQuad > denomSq) {
+            swingMode = 1;
+            ratio = softQuad / denomSq;
+            float sq = std::sqrt(ratio);
+            coneErr = invOnePlus * r23 - sq * scale23;
+            cA1 = s1;
+            cA2 = s2;
+        }
+
+        if (swingMode != 0) {
+            float invSq = 1.0f / std::sqrt(ratio);
+            float kNorm = invSq * scale23 * invOnePlus;
+            float k0 = (kNorm * relMat3[0] - static_cast<float>(mem_00993828 * static_cast<double>(denom))) / denom;
+            float n[3];
+            for (int i = 0; i < 3; ++i) {
+                n[i] = k0 * worldMatB[i] + (kNorm * cA1) * worldMatB[4 + i] + (kNorm * cA2) * worldMatB[8 + i];
+            }
+            float jac[3] = {
+                n[1] * worldMatA[2] - n[2] * worldMatA[1],
+                n[2] * worldMatA[0] - n[0] * worldMatA[2],
+                n[0] * worldMatA[1] - n[1] * worldMatA[0]
+            };
+            ext_007CE490(row, solver, joint);
+            float* J = jacRow(solver, row);
+            J[0] = 0.0f; J[1] = 0.0f; J[2] = 0.0f;
+            J[4] = jac[0]; J[5] = jac[1]; J[6] = jac[2];
+            if (bodyB != -1) {
+                J[8] = 0.0f; J[9] = 0.0f; J[10] = 0.0f;
+                J[12] = -jac[0]; J[13] = -jac[1]; J[14] = -jac[2];
+            }
+            setScalar(solver, 0x28, 0x2c, row, -coneErr);
+            setScalar(solver, 0x34, 0x38, row, 0.0f);
+            setScalar(solver, 0x40, 0x44, row, mem_0099D148);
+            if (swingMode == 1) {
+                setSpringDamper(row, lift_field<float>(joint, 0x1dc), lift_field<float>(joint, 0x1e0), dt, erpScale, cfmBias);
+            }
+            ++row;
+        }
+    }
+
+epilogue:
+    if (row == 0) {
+        ext_007CE490(0, solver, joint);
+        setScalar(solver, 0x34, 0x38, 0, mem_0093C1A8);
+        setScalar(solver, 0x40, 0x44, 0, mem_0099D148);
+        row = 1;
+    }
+    ext_007CDC00(solver, static_cast<uint32_t>(row));
+}
+} // namespace lift_007CFF30
