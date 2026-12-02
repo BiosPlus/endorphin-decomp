@@ -11333,3 +11333,73 @@ void fn_007A4BE0(uint32_t* p, uint32_t index, void* dst) {
     }
 }
 } // namespace lift_007A4BE0
+
+// [0x007A7400]
+namespace lift_007A7400 {
+extern uint8_t mem_00B61219;
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A9360(void* self);
+extern void ext_007B2D80(void* node, uint32_t key, void** out);
+extern void ext_007A7530(void* srcChunk, void** pOutMesh);
+
+// @name Scene3ds::getMeshByIndex
+// @class Scene3ds
+// @summary Validates a 3DS scene, loads its objects, and parses the Nth mesh (0x4100) chunk into pOutMesh.
+// @field Scene3ds +0x00 void* rootChunk
+// @field Scene3ds +0x08 void* objectArray
+void __cdecl fn_007A7400(void* self, uint32_t index, void** pOutMesh) {
+    if (!self || !pOutMesh) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void** p_root = reinterpret_cast<void**>(self);
+    if (*p_root == nullptr) {
+        ext_007AA510(5);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t tag = *reinterpret_cast<uint32_t*>(*p_root);
+    if (tag != 0x4D4D && tag != 0xC23D) {
+        ext_007AA510(6);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007A9360(self);
+
+    uint8_t* objArray = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x8);
+    uint32_t count = *reinterpret_cast<uint32_t*>(objArray);
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t matchIndex = 0xFFFFFFFFu;
+    for (uint32_t i = 0; i < count; ++i) {
+        uint8_t* entries = *reinterpret_cast<uint8_t**>(objArray + 0x4);
+        void* objChunk = *reinterpret_cast<void**>(entries + 8 * i + 0x4);
+
+        void* meshNode = nullptr;
+        ext_007B2D80(objChunk, 0x4100, &meshNode);
+        if (meshNode != nullptr) {
+            ++matchIndex;
+            if (matchIndex == index) {
+                uint8_t* curObjArray = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x8);
+                uint8_t* curEntries = *reinterpret_cast<uint8_t**>(curObjArray + 0x4);
+                void* targetChunk = *reinterpret_cast<void**>(curEntries + 8 * i + 0x4);
+                ext_007A7530(targetChunk, pOutMesh);
+                return;
+            }
+        }
+
+        objArray = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x8);
+        count = *reinterpret_cast<uint32_t*>(objArray);
+    }
+}
+} // namespace lift_007A7400

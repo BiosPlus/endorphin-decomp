@@ -9,11 +9,11 @@
 namespace lifted_layout {
 struct Scene3ds_Fields {
     // +0x0   uint32_t                 rootChunk  (evidence: 0x007A9360) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    rootChunk  (evidence: 0x007A4C40, 0x007A6850, 0x007A6950, 0x007A9760) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    rootChunk  (evidence: 0x007A4C40, 0x007A6850, 0x007A6950, 0x007A7400, 0x007A9760) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    root_chunk  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint8_t                  dirtyFlag  (evidence: 0x007A9360)
     // +0x8   uint32_t                 list  (evidence: 0x007A7390) // CONFLICT: multiple definitions at +0x8
-    // +0x8   void*                    objectArray  (evidence: 0x007A6850, 0x007A6950) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    objectArray  (evidence: 0x007A6850, 0x007A6950, 0x007A7400) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 objectList  (evidence: 0x007A67C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    objects  (evidence: 0x007A94F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    objectsArray  (evidence: 0x007A5F80, 0x007A9360) // CONFLICT: multiple definitions at +0x8
