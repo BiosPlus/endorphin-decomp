@@ -9750,3 +9750,76 @@ extern bool __thiscall fn_00561350(void* self, void* arg1, void* arg2, uint8_t a
     return true;
 }
 } // namespace lift_00561350
+
+// [0x00562A80]
+namespace lift_00562A80 {
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void __thiscall ext_0041A920(void* self, const uint32_t* valuePtr);
+extern void* __thiscall ext_0055DF80(void* self, const void* nameStr);
+extern uint8_t __thiscall ext_00561F20(void* self, void* subobj, void* found);
+extern void __thiscall ext_005EED30(void* self, void* outVec);
+extern void ext_006A5C5C(void* ptr);
+extern void (*mem_00925134)(void);
+extern void* (__thiscall *mem_00924FDC)(void* self, const void* rhs);
+
+// @name Unknown::rebuildAndSyncSubtree_00562A80
+// @class Unknown
+// @summary Clears the vector at this+0x4C0, inserts this+0x414+0x160, finds and initializes the target object, then traverses its post-order subtree to invoke vfunc+0x100 and propagate +0x228/+0x198 from +0x190.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0x414 uint8_t* field_0x414
+// @field Unknown +0x4C0 void* field_0x4C0
+// @field Unknown +0x4C4 int32_t* field_0x4C4
+// @field Unknown +0x4C8 int32_t* field_0x4C8
+uint8_t __thiscall fn_00562A80(void* self) {
+    struct TempVector {
+        void* reserved;
+        uint32_t* begin;
+        uint32_t* end;
+        uint32_t* cap;
+    };
+
+    auto* base = static_cast<uint8_t*>(self);
+    void* vec = base + 0x4C0;
+    (void)&mem_00925134;  // CRT _invalid_parameter_noinfo guard (failure path only, omitted)
+
+    void* out[2] = {nullptr, nullptr};
+    ext_00596660(vec, out, vec,
+                 *reinterpret_cast<int32_t**>(base + 0x4C4), vec,
+                 *reinterpret_cast<int32_t**>(base + 0x4C8));
+
+    uint8_t* subobj = *reinterpret_cast<uint8_t**>(base + 0x414) + 0x160;
+    uint32_t subobjAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(subobj));
+    ext_0041A920(vec, &subobjAddr);
+
+    void* found = ext_0055DF80(self, base + 0xAC);
+    if (found == nullptr) {
+        return 0;
+    }
+
+    if (ext_00561F20(self, subobj, found) == 0) {
+        return 0;
+    }
+
+    TempVector tmp{};
+    ext_005EED30(*reinterpret_cast<uint8_t**>(base + 0x414) + 0x160, &tmp);
+
+    for (uint32_t* cur = tmp.begin; cur != tmp.end; ++cur) {
+        auto* node = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*cur));
+        auto** vtable = *reinterpret_cast<void***>(node);
+        using Vfn0x100 = void(__thiscall*)(void*);
+        reinterpret_cast<Vfn0x100>(vtable[0x100 / sizeof(void*)])(node);
+
+        if (*reinterpret_cast<uint32_t*>(node + 0x228) == 0) {
+            uint8_t* parent = *reinterpret_cast<uint8_t**>(node + 0x190);
+            *reinterpret_cast<uint32_t*>(node + 0x228) = *reinterpret_cast<uint32_t*>(parent + 0x22C);
+            mem_00924FDC(node + 0x198, parent + 0x1B4);
+        }
+    }
+
+    if (tmp.begin != nullptr) {
+        ext_006A5C5C(tmp.begin);
+    }
+
+    return 1;
+}
+} // namespace lift_00562A80
