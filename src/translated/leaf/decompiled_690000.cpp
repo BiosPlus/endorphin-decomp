@@ -9353,3 +9353,54 @@ void __thiscall fn_00698060(void* self, const void* src, void* dst) {
     }
 }
 } // namespace lift_00698060
+
+// [0x00697CD0] sub_00697CD0 (193 bytes)
+namespace lift_00697CD0 {
+void* ext_006A5C62(uint32_t size);
+void ext_006A5C5C(void* ptr);
+void* ext_006A6E8C(void* dst, int val, uint32_t size);
+uint32_t ext_007C1750(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+void ext_007BFF20(void* a1, uint32_t a2, uint32_t a3);
+
+extern uint8_t mem_0098FA40[];
+
+// @name initDualBuffers
+// @summary Allocates, zero-initializes, and populates two 0x38-byte buffers at +0x00 and +0x04 using mem_0098FA40, returning this.
+// @field Self +0x00 void* field_0x00
+// @field Self +0x04 void* field_0x04
+void* __thiscall fn_00697CD0(void* self) {
+    lift_field<void*>(self, 0x00) = nullptr;
+    lift_field<void*>(self, 0x04) = nullptr;
+
+    void* buf0 = ext_006A5C62(0x38);
+    void* prev0 = lift_field<void*>(self, 0x00);
+    if (buf0 != prev0) {
+        ext_006A5C5C(prev0);
+    }
+    lift_field<void*>(self, 0x00) = buf0;
+    ext_006A6E8C(buf0, 0, 0x38);
+
+    void* cur0 = lift_field<void*>(self, 0x00);
+    ext_007C1750(
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur0)),
+        1,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0098FA40)),
+        0x38);
+
+    void* buf1 = ext_006A5C62(0x38);
+    void* prev1 = lift_field<void*>(self, 0x04);
+    if (buf1 != prev1) {
+        ext_006A5C5C(prev1);
+    }
+    lift_field<void*>(self, 0x04) = buf1;
+    ext_006A6E8C(buf1, 0, 0x38);
+
+    void* cur1 = lift_field<void*>(self, 0x04);
+    ext_007BFF20(
+        cur1,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0098FA40)),
+        0x38);
+
+    return self;
+}
+} // namespace lift_00697CD0
