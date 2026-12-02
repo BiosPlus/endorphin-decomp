@@ -21,8 +21,10 @@ extern "C" void* __fastcall fn_007AD5C0(void* self, int edx_unused, unsigned int
     return self;
 }
 #include <cstdarg>
+#include <bit>
+#include <cmath>
 
-// [0x007AA8F0]
+#include <cmath>
 namespace lift_007AA8F0 {
 // @name Unknown::SetIndexedDwordIfInRange
 // @class Unknown
@@ -11445,3 +11447,143 @@ extern double __stdcall fn_007ABB30(void* a1, void* a2, int start, int end, int*
     return max_sq_err;
 }
 } // namespace lift_007ABB30
+
+// [0x007AE420]
+namespace lift_007AE420 {
+// @name Unknown::ResampleCurves_007AE420
+// @class Unknown
+// @summary Resamples an array of curve objects across their shared timestamp range using cloned copies.
+// @field Unknown +0x20 void* field_0x20
+
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern void ext_006D2160(void* self);
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void __thiscall ext_006CA500(void* self, int32_t n);
+extern void* __fastcall ext_006CE800(void* self, void* edx, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* __fastcall ext_00785440(void* self);
+extern void* __fastcall ext_006DBE10(void* self, uint32_t edx, void* arg);
+extern void* __fastcall ext_00785470(void* self);
+extern double __fastcall ext_006CAEF0(void* self, uint32_t edx, int64_t target, int32_t* outIndex);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+extern int32_t __thiscall ext_006CAA90(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern float __thiscall ext_006CD350(void* self, uint32_t a0, uint32_t a1, int32_t* outIndex);
+extern void __fastcall ext_00789BA0(void* self, int32_t edx_unused, int32_t value);
+extern void __fastcall ext_006DBDF0(void* self, uint32_t edx, void* dst);
+extern uint32_t __thiscall ext_006CA520(void* self);
+extern void __thiscall ext_006D2250(void* self);
+extern double (*mem_0092520C)(double);
+
+extern uint8_t __thiscall fn_007AE420(void* self, void** items, int32_t count) {
+    struct TempArray {
+        int32_t count;
+        int32_t capacity;
+        int32_t f8;
+        int32_t fC;
+        void** data;
+        void* f14;
+    } arr{};
+
+    ext_006D2130(&arr, 0x10, 4);
+    arr.f14 = &arr.data;
+
+    if (count < 2) {
+        ext_006E7410(static_cast<uint8_t*>(self) + 0x20, 1, 0x00AB0BB0u);
+        ext_006D2160(&arr);
+        return 0;
+    }
+
+    int32_t maxCount = 0;
+    int32_t idxArr1[20]{};
+    int32_t idxArr2[20]{};
+
+    for (int32_t i = 0; i < count; ++i) {
+        idxArr1[i] = -1;
+        idxArr2[i] = -1;
+        int32_t c = ext_006CA6A0(items[i]);
+        if (c > maxCount) {
+            maxCount = ext_006CA6A0(items[i]);
+        }
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        ext_006CA500(items[i], maxCount);
+        void* cloned = ext_006CE800(items[i], nullptr, 1, 0x80000000u, 0xFFFFFFFFu, 0x7FFFFFFFu);
+        ext_006D2170(&arr, arr.count, &cloned);
+    }
+
+    int64_t tStart = static_cast<int64_t>(0x8000000000000001ULL);
+    int64_t* p10 = static_cast<int64_t*>(ext_00785440(self));
+    if (*p10 != tStart) {
+        int64_t one = 1;
+        int64_t* pSub = static_cast<int64_t*>(ext_006DBE10(p10, 0, &one));
+        tStart = *pSub;
+    }
+
+    int64_t* p18 = static_cast<int64_t*>(ext_00785470(self));
+    int64_t tEnd = *p18;
+    int64_t tCur = tStart;
+
+    while (tCur < tEnd) {
+        int64_t tMin = 0x7FFFFFFFFFFFFFFFLL;
+        for (int32_t i = 0; i < count; ++i) {
+            if (ext_006CA6A0(items[i]) == 0) {
+                continue;
+            }
+
+            int32_t entryIdx = 0;
+            if (tCur != static_cast<int64_t>(0x8000000000000001ULL)) {
+                double d = ext_006CAEF0(items[i], 0, tCur, &idxArr1[i]);
+                double ceilVal = mem_0092520C(d);
+                double maxIdx = static_cast<double>(ext_006CA6A0(items[i])) - 1.0;
+                double clamped = (maxIdx < ceilVal) ? maxIdx : ceilVal;
+                entryIdx = static_cast<int32_t>(clamped);
+            }
+
+            void* entry = ext_006CA020(items[i], entryIdx);
+            uint32_t pair[2]{};
+            ext_006C9F00(entry, pair);
+            int64_t ts = static_cast<int64_t>(static_cast<uint64_t>(pair[0]) | (static_cast<uint64_t>(pair[1]) << 32));
+            if (ts > tCur && ts < tMin) {
+                tMin = ts;
+            }
+        }
+
+        if (tMin == 0x7FFFFFFFFFFFFFFFLL || tMin > tEnd) {
+            break;
+        }
+
+        tCur = tMin;
+        for (int32_t i = 0; i < count; ++i) {
+            int32_t foundIdx = ext_006CAA90(items[i], static_cast<uint32_t>(tCur), static_cast<uint32_t>(static_cast<uint64_t>(tCur) >> 32), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&idxArr1[i])));
+            float val = ext_006CD350(arr.data[i], static_cast<uint32_t>(tCur), static_cast<uint32_t>(static_cast<uint64_t>(tCur) >> 32), &idxArr2[i]);
+            void* entry = ext_006CA020(items[i], foundIdx);
+            ext_00789BA0(entry, 0, std::bit_cast<int32_t>(val));
+        }
+
+        int64_t one = 1;
+        ext_006DBDF0(&tCur, 0, &one);
+        tCur = one;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        ext_006CA520(items[i]);
+    }
+
+    int32_t n = arr.count;
+    while (n > 0) {
+        --n;
+        void* obj = arr.data[n];
+        if (obj) {
+            auto vtable = *reinterpret_cast<void(__thiscall***)(void*, int32_t)>(obj);
+            vtable[0](obj, 1);
+        }
+    }
+
+    ext_006D2250(&arr);
+    ext_006D2160(&arr);
+    return 1;
+}
+} // namespace lift_007AE420
