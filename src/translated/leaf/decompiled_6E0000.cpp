@@ -7782,3 +7782,145 @@ extern void __thiscall fn_006E40F0(void* self, void* src, int32_t arg1) {
     }
 }
 } // namespace lift_006E40F0
+
+// [0x006E57B0]
+namespace lift_006E57B0 {
+// @name Unknown::serializeNode_006E57B0
+// @class Unknown
+// @summary Recursively serializes a node, its type/name attributes, entry IDs, children, and linked fields to an output stream.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x54 int32_t field_0x54
+// @field Unknown +0x58 int32_t field_0x58
+
+
+    void __thiscall ext_007275F0(void* self, const char* name);
+    uint32_t __thiscall ext_006DE3E0(void* self);
+    const char* __thiscall ext_006DE3B0(void* self);
+    void __thiscall ext_007279A0(void* self, const char* str);
+    void __thiscall ext_00728410(void* self);
+    const char* __thiscall ext_006DE3D0(void* self);
+    void* __thiscall ext_006B9D80(void* self, const char* s);
+    uint8_t __thiscall ext_006BA7A0(void* self, void* other);
+    void __thiscall ext_006B9D70(void* self);
+    void __thiscall ext_007283B0(void* self);
+    int32_t __thiscall ext_006BC600(void* self);
+    uint8_t __cdecl ext_0071FC70(uint32_t* outKey, int32_t searchValue);
+    void __thiscall ext_00727C80(void* self, int32_t val);
+    void* __thiscall ext_006DEEC0(void* self);
+    void __thiscall ext_006D04E0(void* self, void* out, uint8_t flag2, uint32_t param5, uint32_t param6);
+    void __thiscall ext_006E57B0(void* self, void* out, uint8_t flag1, uint8_t flag2, uint8_t flag3, const char* name, uint32_t param5, uint32_t param6);
+    void* __thiscall ext_006CD320(void* self);
+    void __thiscall ext_007284D0(void* self);
+
+    extern uint32_t mem_00AAC100;
+    extern uint32_t mem_00AAC104;
+    extern uint32_t mem_00AAC108;
+
+    extern const char mem_00AA8CAC[];
+    extern const char mem_00AA8C9C[];
+    extern const char mem_00AA8C98[];
+    extern const char mem_00AA9484[];
+    extern const char mem_00AA9478[];
+    extern const char mem_00AA9470[];
+    extern const char mem_00AA9468[];
+    extern const char mem_00AA945C[];
+    extern const char mem_00AA944C[];
+
+extern uint32_t __thiscall fn_006E57B0(
+    void* self,
+    void* out,
+    uint8_t flag1,
+    uint8_t flag2,
+    uint8_t flag3,
+    const char* name,
+    uint32_t param5,
+    uint32_t param6)
+{
+    ext_007275F0(out, name);
+
+    const char* typeStr = nullptr;
+    if (flag2 != 0) {
+        uint32_t typeId = ext_006DE3E0(self);
+        if (typeId == mem_00AAC100) {
+            typeStr = mem_00AA8CAC;
+        } else if (ext_006DE3E0(self) == mem_00AAC108) {
+            typeStr = mem_00AA8C9C;
+        } else if (ext_006DE3E0(self) == mem_00AAC104) {
+            typeStr = mem_00AA8C98;
+        } else {
+            typeStr = ext_006DE3B0(self);
+        }
+    } else {
+        typeStr = ext_006DE3B0(self);
+    }
+
+    ext_007279A0(out, typeStr);
+    ext_00728410(out);
+
+    if (flag3 == 0) {
+        uint8_t tmp1[0x4C];
+        uint8_t tmp2[0x4C];
+        void* s1 = ext_006B9D80(tmp1, ext_006DE3D0(self));
+        void* s2 = ext_006B9D80(tmp2, ext_006DE3B0(self));
+        uint8_t diff = ext_006BA7A0(s2, s1);
+        ext_006B9D70(tmp2);
+        ext_006B9D70(tmp1);
+
+        if (diff != 0) {
+            const char* label = ext_006DE3D0(self);
+            ext_007275F0(out, mem_00AA9484);
+            ext_007279A0(out, label);
+            ext_007283B0(out);
+        }
+    }
+
+    if (ext_006BC600(self) != 0) {
+        uint32_t key = 0;
+        if (ext_0071FC70(&key, ext_006BC600(self)) != 0) {
+            ext_007275F0(out, mem_00AA9478);
+            ext_00727C80(out, static_cast<int32_t>(key));
+            ext_007283B0(out);
+        }
+    }
+
+    if (ext_006DEEC0(self) != nullptr) {
+        void* sub = ext_006DEEC0(self);
+        ext_006D04E0(sub, out, flag2, param5, param6);
+    }
+
+    using GetChildCountFn = int32_t (__thiscall*)(void*);
+    using GetChildFn = void* (__thiscall*)(void*, int32_t);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    int32_t childCount = reinterpret_cast<GetChildCountFn>(vtbl[0x14 / 4])(self);
+    for (int32_t i = 0; i < childCount; ++i) {
+        vtbl = *reinterpret_cast<void***>(self);
+        void* child = reinterpret_cast<GetChildFn>(vtbl[0x18 / 4])(self, i);
+        ext_006E57B0(child, out, flag1, flag2, flag3, mem_00AA9470, param5, param6);
+        vtbl = *reinterpret_cast<void***>(self);
+        childCount = reinterpret_cast<GetChildCountFn>(vtbl[0x14 / 4])(self);
+    }
+
+    int32_t f58 = lift_field<int32_t>(self, 0x58);
+    if (f58 != 0) {
+        ext_007275F0(out, mem_00AA9468);
+        ext_00727C80(out, f58);
+        ext_007283B0(out);
+    }
+
+    int32_t f54 = lift_field<int32_t>(self, 0x54);
+    if (f54 != 0) {
+        ext_007275F0(out, mem_00AA945C);
+        ext_00727C80(out, f54);
+        ext_007283B0(out);
+    }
+
+    if (ext_006CD320(self) != nullptr && flag1 == 0) {
+        void* linked = ext_006CD320(self);
+        ext_006E57B0(linked, out, 0, flag2, flag3, mem_00AA944C, 0, param5);
+    }
+
+    ext_007284D0(out);
+    ext_007283B0(out);
+    return 0;
+}
+} // namespace lift_006E57B0
