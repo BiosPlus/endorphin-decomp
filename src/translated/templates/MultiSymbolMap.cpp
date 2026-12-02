@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/MultiSymbolMap.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiSymbolMap.h"
 
 // [0x005A55B0] MultiSymbolMap<PointainerMap<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, NMData::RelationshipData>>::vfunc_6 (216 bytes)
 namespace lift_005A55B0 {
@@ -36,8 +37,8 @@ void __thiscall fn_005A55B0(void* self, void* out) {
     (void)&mem_00925134;
 
     // Outer loop: cur walks the slot array [self+0x08, self+0x0C) by 4-byte slots.
-    uint32_t cur = lift_field<uint32_t>(self, 0x08);
-    while (cur != lift_field<uint32_t>(self, 0x0C)) {
+    uint32_t cur = lift_field<uint32_t>(self, lifted_layout::MultiSymbolMap_Fields::kOffset_m_mapsBegin);
+    while (cur != lift_field<uint32_t>(self, lifted_layout::MultiSymbolMap_Fields::kOffset_m_mapsEnd)) {
         uint32_t node = lift_field<uint32_t>(G(cur), 0);     // P = *slot
         uint32_t head = lift_field<uint32_t>(G(node), 0x04); // Q = P->[+4]
         uint32_t nxt = lift_field<uint32_t>(G(head), 0x00);  // first link = Q->[0]
@@ -75,8 +76,8 @@ void* __thiscall fn_005A2CF0(void* self, const void* key) {
     (void)mem_00924FE0;
     (void)mem_00925134;
 
-    void** it = lift_field<void**>(self, 0x08);
-    void** end = lift_field<void**>(self, 0x0C);
+    void** it = lift_field<void**>(self, lifted_layout::MultiSymbolMap_Fields::kOffset_m_mapsBegin);
+    void** end = lift_field<void**>(self, lifted_layout::MultiSymbolMap_Fields::kOffset_m_mapsEnd);
 
     while (it != end) {
         void* result = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(key), ext_005DF5C0(*it))));

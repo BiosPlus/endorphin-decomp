@@ -93,7 +93,7 @@ void __thiscall fn_00566720(void* self, const void* src) {
     ext_00565010(self);
     ext_00565060(self);
 
-    if (lift_field<uint8_t>(self, 0x214) != 0 &&
+    if (lift_field<uint8_t>(self, lifted_layout::XSIIO_Fields::kOffset_field_0x214) != 0 &&
         static_cast<uint8_t>(ext_006629B0(reinterpret_cast<uint8_t*>(self) + 0x1F8)) != 0) {
         ext_00566580(self);
     } else {

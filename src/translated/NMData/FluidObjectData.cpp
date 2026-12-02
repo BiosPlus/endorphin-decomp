@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/FluidObjectData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_FluidObjectData.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
@@ -52,10 +53,10 @@ extern "C" void fn_005C44A0(void* self) {
     const char* literal = "";
 
     mem_00924FE4(&tmp, literal);
-    mem_00924FDC(&lift_field<uint8_t>(self, 0x17C), &tmp);
+    mem_00924FDC(&lift_field<uint8_t>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x17c), &tmp);
     mem_00924FF4(&tmp);
 
-    lift_field<uint32_t>(self, 0x198) = 0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x198) = 0;
     ext_005C3660(self);
 }
 
@@ -151,7 +152,7 @@ extern void (*mem_00925134)(void); // "P{b"
 bool fn_005CCF60(void* self, void* arg1, uint32_t value) {
     // Optional query: if this->+0x158 -> +0x20C -> +0x18C is set, call its vtable slot 0x48
     // (slot index 18); bail out with false if it reports failure.
-    void* obj = lift_field<void*>(self, 0x158);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x158);
     if (obj != nullptr) {
         void* sub = lift_field<void*>(obj, 0x20C);
         void* q = lift_field<void*>(sub, 0x18C);
@@ -168,19 +169,19 @@ bool fn_005CCF60(void* self, void* arg1, uint32_t value) {
     uint8_t* self_m12 = static_cast<uint8_t*>(self) - 0x0C;
     ext_00481BD0(self_m12, value);
 
-    if (lift_field<void*>(self, 0x158) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x158) == nullptr) {
         return false;
     }
 
     // Walk the uint32 range [this+0x74, this+0x78), pushing each element into a temp vector.
     uint32_t vec[3] = {0, 0, 0};
-    uint32_t it = lift_field<uint32_t>(self, 0x74);
-    if (it > lift_field<uint32_t>(self, 0x78)) {
+    uint32_t it = lift_field<uint32_t>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x74);
+    if (it > lift_field<uint32_t>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x78)) {
         mem_00925134();
     }
     for (;;) {
-        uint32_t end = lift_field<uint32_t>(self, 0x78);
-        if (lift_field<uint32_t>(self, 0x74) > end) {
+        uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x78);
+        if (lift_field<uint32_t>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x74) > end) {
             mem_00925134();
         }
         if (it == end) {
@@ -190,7 +191,7 @@ bool fn_005CCF60(void* self, void* arg1, uint32_t value) {
             mem_00925134();
         }
         ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(it)))));
-        if (!(it < lift_field<uint32_t>(self, 0x78))) {
+        if (!(it < lift_field<uint32_t>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x78))) {
             mem_00925134();
         }
         it += 4;
@@ -206,7 +207,7 @@ bool fn_005CCF60(void* self, void* arg1, uint32_t value) {
     auto notify = reinterpret_cast<void (*)(void*, uint32_t*)>(vt2[0x44 / 4]);
     notify(arg1, &ret_code);
 
-    obj = lift_field<void*>(self, 0x158);
+    obj = lift_field<void*>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x158);
     ext_005BF570(obj, self_m12);
 
     if (ret_code != 0) {
@@ -235,7 +236,7 @@ void* __thiscall fn_005CC6C0(void* self, void* arg1) {
         result = ext_005CC5C0(obj, base);
     }
     ext_005BF510(arg1, reinterpret_cast<void**>(result));
-    ext_005BF570(lift_field<void*>(self, 0x158), base);
+    ext_005BF570(lift_field<void*>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x158), base);
     return result;
 }
 } // namespace lift_005CC6C0
@@ -296,14 +297,14 @@ void __thiscall fn_005C4520(void* self, void* arg) {
         created = ext_005B3500(raw);
     }
 
-    void* old = lift_field<void*>(self, 0x15C);
+    void* old = lift_field<void*>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x15c);
     if (created != old && old != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(old);
         using ScalarDeleteFn = void(__thiscall*)(void*, uint32_t);
         reinterpret_cast<ScalarDeleteFn>(vtbl[0])(old, 1);
     }
 
-    lift_field<void*>(self, 0x15C) = created;
+    lift_field<void*>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x15c) = created;
     lift_field<void*>(created, 0x48) = (self != nullptr) ? static_cast<void*>(base + 0x158) : nullptr;
 
     // Build a temporary std::string from the literal at mem_00A9F570 (MSVC std::string is 28 bytes).
@@ -311,7 +312,7 @@ void __thiscall fn_005C4520(void* self, void* arg) {
     auto str_ctor = reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4);
     str_ctor(name_buf, reinterpret_cast<const char*>(mem_00A9F570));
 
-    ext_005B18E0(lift_field<void*>(self, 0x15C), name_buf);
+    ext_005B18E0(lift_field<void*>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x15c), name_buf);
 
     auto str_dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
     str_dtor(name_buf);
@@ -320,7 +321,7 @@ void __thiscall fn_005C4520(void* self, void* arg) {
     void* final_arg = is_missing_sentinel(found2)
                           ? reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B53B30u))
                           : found2;
-    ext_005B5E50(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x15C)), reinterpret_cast<uint8_t*>(final_arg));
+    ext_005B5E50(reinterpret_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x15c)), reinterpret_cast<uint8_t*>(final_arg));
 }
 } // namespace lift_005C4520
 
@@ -354,10 +355,10 @@ void* __thiscall fn_005C46F0(void* self, void* arg1) {
     }
 
     void* flag_node = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F724)));
-    uint8_t flag = lift_field<uint8_t>(self, 0x160);
+    uint8_t flag = lift_field<uint8_t>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x160);
     (static_cast<void>(flag), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(flag_node))));
 
-    void* obj = lift_field<void*>(self, 0x15C);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x15c);
     if (obj != nullptr) {
         ext_005B44B0(obj, node);
     }

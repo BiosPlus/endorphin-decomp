@@ -55,7 +55,7 @@ void __thiscall fn_004EFC40(void* self, void* arg0, void* arg1) {
     uint8_t msg_buf[28]{};
     reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4)(
         msg_buf, "Set Multi-Select Properties");
-    ext_00666320(&arg0, lift_field<void*>(self, 0x0C), msg_buf);
+    ext_00666320(&arg0, lift_field<void*>(self, lifted_layout::Properties_MultiSelectProxy_Fields::kOffset_field_0x0C), msg_buf);
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(msg_buf);
 
     int32_t count = lift_field<int32_t>(self, lifted_layout::Properties_MultiSelectProxy_Fields::kOffset_target_count);
@@ -124,7 +124,7 @@ namespace lift_004EF2D0 {
 
 
 uint32_t __thiscall fn_004EF2D0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
-    uint32_t field_5c = lift_field<uint8_t>(self, 0x5C);
+    uint32_t field_5c = lift_field<uint8_t>(self, lifted_layout::Properties_MultiSelectProxy_Fields::kOffset_field_0x5C);
     return ((static_cast<void>(field_5c), ext_00675DD0(reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), reinterpret_cast<void*>(static_cast<uintptr_t>(a3)))), static_cast<uint32_t>(0));
 }
 } // namespace lift_004EF2D0

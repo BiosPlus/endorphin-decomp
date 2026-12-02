@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Or.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_Or.h"
 
 // [0x006A0A00] ExprParser::Operators::Or::vfunc_3 (69 bytes)
 // @name ExprParser::Operators::Or::vfunc_3
@@ -16,7 +17,7 @@ typedef uint32_t (*Slot9Fn)(void* self, void* arg, uint8_t flag);
 
 uint32_t fn_006A0A00(void* self, void* arg2) {
     // left = [self + 0x04]
-    void* left = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+    void* left = lift_field<void*>(self, lifted_layout::ExprParser_Operators_Or_Fields::kOffset_field_0x04);
     void** leftVtbl = *reinterpret_cast<void***>(left);
 
     // if (left->slot3(self)) result = true

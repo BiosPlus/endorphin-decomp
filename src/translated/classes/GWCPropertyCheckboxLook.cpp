@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyCheckboxLook.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCPropertyCheckboxLook.h"
 
 // [0x006B32D0]
 namespace lift_006B32D0 {
@@ -70,7 +71,7 @@ extern void __thiscall fn_006B0060(
     arg1 += (edi - arg2);
     arg4 = edx;
 
-    void* obj4 = lift_field<void*>(self, 0x4);
+    void* obj4 = lift_field<void*>(self, lifted_layout::GWCPropertyCheckboxLook_Fields::kOffset_field_0x4);
     uint32_t color = lift_field<uint32_t>(obj4, 0x3C);
 
     uint8_t pen1[16]{};
@@ -94,13 +95,13 @@ extern void __thiscall fn_006B0060(
     mem_00924070(lift_field<void*>(pDC, 0x4), &oldPen);
 
     uint8_t str[16]{};
-    void* propObj = lift_field<void*>(self, 0x4);
+    void* propObj = lift_field<void*>(self, lifted_layout::GWCPropertyCheckboxLook_Fields::kOffset_field_0x4);
     void** vt = *reinterpret_cast<void***>(propObj);
     using VFunc2Fn = void(__thiscall*)(void*, void*);
     reinterpret_cast<VFunc2Fn>(vt[0x8 / sizeof(void*)])(propObj, str);
 
     if (mem_0092449C(str, "True") == 0) {
-        uint32_t color2 = lift_field<uint32_t>(lift_field<void*>(self, 0x4), 0x3C);
+        uint32_t color2 = lift_field<uint32_t>(lift_field<void*>(self, lifted_layout::GWCPropertyCheckboxLook_Fields::kOffset_field_0x4), 0x3C);
         uint8_t pen2[16]{};
         ext_006A6148(pen2, 0, 2, color2);
         ext_006A610C(pDC, pen2);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/Character.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Character.h"
 
 // [0x0065F450] sub_0065F450 (42 bytes)
 namespace lift_0065F450 {

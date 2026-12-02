@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/TranslateTool.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "TranslateTool.h"
 
 // [0x00547110] TranslateTool::vfunc_31 (142 bytes)
 namespace lift_00547110 {
@@ -42,22 +43,22 @@ void __thiscall fn_00547110(void* self, uint32_t arg1, uint32_t arg2) {
     }
 
     mem_00925414();
-    mem_009253C8(&lift_field<float>(self, 0x04));
+    mem_009253C8(&lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x04));
 
     float vec[4] = {
-        lift_field<float>(self, 0x34),
-        lift_field<float>(self, 0x38),
-        lift_field<float>(self, 0x3C),
-        lift_field<float>(self, 0x40),
+        lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34),
+        lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38),
+        lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C),
+        lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40),
     };
 
     // container->count at +0xFC; elements are 60 bytes starting at +0x8.
-    void* container = lift_field<void*>(self, 0x84);
+    void* container = lift_field<void*>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x84);
     uint32_t n = lift_field<uint32_t>(container, 0xFC);
     void* elem = lift_field<void*>(container, 0x8 + 60 * static_cast<ptrdiff_t>(n));
-    lift_field<float>(self, 0xA0) = vslot<VSlotFloatOut>(elem, 6)(elem, vec);
+    lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0xA0) = vslot<VSlotFloatOut>(elem, 6)(elem, vec);
 
-    void* obj98 = lift_field<void*>(self, 0x98);
+    void* obj98 = lift_field<void*>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x98);
     ThisFn2 fn = reinterpret_cast<ThisFn2>(lift_field<void*>(obj98, 0x10));
     void* thisAt98 = static_cast<uint8_t*>(self) + 0x98;
     fn(thisAt98, arg1, arg2);
@@ -89,7 +90,7 @@ uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, ui
         return 0;
     }
 
-    int32_t mode = lift_field<int32_t>(self, 0xA8);
+    int32_t mode = lift_field<int32_t>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0xA8);
     if (mode < 0) {
         return 0;
     }
@@ -97,7 +98,7 @@ uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, ui
     float delta[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     float hit[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 
-    void* ctx = lift_field<void*>(self, 0x84);
+    void* ctx = lift_field<void*>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x84);
     int32_t idx = lift_field<int32_t>(ctx, 0xF8);
     char* entry = static_cast<char*>(ctx) + idx * 60;
 
@@ -112,18 +113,18 @@ uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, ui
     float vecB[4];
 
     if (mode == 6) {
-        vecA[0] = lift_field<float>(self, 0x34);
-        vecA[1] = lift_field<float>(self, 0x38);
-        vecA[2] = lift_field<float>(self, 0x3C);
-        vecA[3] = lift_field<float>(self, 0x40);
+        vecA[0] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34);
+        vecA[1] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38);
+        vecA[2] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C);
+        vecA[3] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40);
 
         using FnV11 = void(__thiscall*)(void*, int32_t*, float*, float*);
         reinterpret_cast<FnV11>(obj_vtable[0x2C / 4])(obj, pt, vecA, hit);
 
-        vecA[0] = lift_field<float>(self, 0x34);
-        vecA[1] = lift_field<float>(self, 0x38);
-        vecA[2] = lift_field<float>(self, 0x3C);
-        vecA[3] = lift_field<float>(self, 0x40);
+        vecA[0] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34);
+        vecA[1] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38);
+        vecA[2] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C);
+        vecA[3] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40);
 
         ext_00547080(reinterpret_cast<const float*>(static_cast<char*>(self) + 0xB4), vecB, vecA);
         float* res = (ext_0047FFA0(hit, vecA, vecB), static_cast<float*>(nullptr));
@@ -140,14 +141,14 @@ uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, ui
             vecB[2] = axis[2];
             vecB[3] = axis[3];
 
-            vecA[0] = lift_field<float>(self, 0x34);
-            vecA[1] = lift_field<float>(self, 0x38);
-            vecA[2] = lift_field<float>(self, 0x3C);
-            vecA[3] = lift_field<float>(self, 0x40);
+            vecA[0] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34);
+            vecA[1] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38);
+            vecA[2] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C);
+            vecA[3] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40);
 
             using FnV13 = uint8_t(__thiscall*)(void*, int32_t*, float*, float*, float*, float);
             ok = reinterpret_cast<FnV13>(obj_vtable[0x34 / 4])(
-                     obj, pt, vecA, vecB, hit, lift_field<float>(self, 0xC4)) != 0;
+                     obj, pt, vecA, vecB, hit, lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0xC4)) != 0;
         } else {
             const float* axis = reinterpret_cast<const float*>(static_cast<char*>(self) + (mode << 4) + 0x04);
             vecA[0] = axis[0];
@@ -155,21 +156,21 @@ uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, ui
             vecA[2] = axis[2];
             vecA[3] = axis[3];
 
-            vecB[0] = lift_field<float>(self, 0x34);
-            vecB[1] = lift_field<float>(self, 0x38);
-            vecB[2] = lift_field<float>(self, 0x3C);
-            vecB[3] = lift_field<float>(self, 0x40);
+            vecB[0] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34);
+            vecB[1] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38);
+            vecB[2] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C);
+            vecB[3] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40);
 
             using FnV14 = uint8_t(__thiscall*)(void*, int32_t*, float*, float*, float*, float);
             ok = reinterpret_cast<FnV14>(obj_vtable[0x38 / 4])(
-                     obj, pt, vecB, vecA, hit, lift_field<float>(self, 0xC4)) != 0;
+                     obj, pt, vecB, vecA, hit, lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0xC4)) != 0;
         }
 
         if (ok) {
-            vecB[0] = lift_field<float>(self, 0x34);
-            vecB[1] = lift_field<float>(self, 0x38);
-            vecB[2] = lift_field<float>(self, 0x3C);
-            vecB[3] = lift_field<float>(self, 0x40);
+            vecB[0] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34);
+            vecB[1] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38);
+            vecB[2] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C);
+            vecB[3] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40);
 
             ext_00547080(reinterpret_cast<const float*>(static_cast<char*>(self) + 0xB4), vecA, vecB);
             float* res = (ext_0047FFA0(hit, vecB, vecA), static_cast<float*>(nullptr));
@@ -180,7 +181,7 @@ uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, ui
         }
     }
 
-    void* target = lift_field<void*>(self, 0x88);
+    void* target = lift_field<void*>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x88);
     if (target != nullptr) {
         void** target_vtable = *reinterpret_cast<void***>(target);
         using FnApply = void(__thiscall*)(void*, float*);
@@ -212,14 +213,14 @@ namespace lift_005472E0 {
 // @field TranslateTool +0xB4 float[4] field_0xB4
 // @field TranslateTool +0xC4 float field_0xC4
 void __thiscall fn_005472E0(void* self, const int32_t* pt, int32_t index) {
-    ext_00552860(&lift_field<uint8_t>(self, 0x98), index);
+    ext_00552860(&lift_field<uint8_t>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x98), index);
 
-    int32_t mode = lift_field<int32_t>(self, 0xA8);
+    int32_t mode = lift_field<int32_t>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0xA8);
     if (mode < 0) {
         return;
     }
 
-    void* ctx = lift_field<void*>(self, 0x84);
+    void* ctx = lift_field<void*>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x84);
     int32_t view_idx = lift_field<int32_t>(ctx, 0xF8);
     uint8_t* view_entry = &lift_field<uint8_t>(ctx, view_idx * 60);
 
@@ -235,21 +236,21 @@ void __thiscall fn_005472E0(void* self, const int32_t* pt, int32_t index) {
     void** vtbl = *reinterpret_cast<void***>(obj);
 
     if (mode == 6) {
-        vec_1C[0] = lift_field<float>(self, 0x34);
-        vec_1C[1] = lift_field<float>(self, 0x38);
-        vec_1C[2] = lift_field<float>(self, 0x3C);
-        vec_1C[3] = lift_field<float>(self, 0x40);
+        vec_1C[0] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34);
+        vec_1C[1] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38);
+        vec_1C[2] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C);
+        vec_1C[3] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40);
 
         using VFunc2C = void(__thiscall*)(void*, const int32_t*, const float*, float*);
         reinterpret_cast<VFunc2C>(vtbl[0x2C / 4])(obj, screen_pt, vec_1C, vec_0C);
 
-        vec_1C[0] = lift_field<float>(self, 0x34);
-        vec_1C[1] = lift_field<float>(self, 0x38);
-        vec_1C[2] = lift_field<float>(self, 0x3C);
-        vec_1C[3] = lift_field<float>(self, 0x40);
+        vec_1C[0] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34);
+        vec_1C[1] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38);
+        vec_1C[2] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C);
+        vec_1C[3] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40);
 
         float* res = (ext_0047FFA0(vec_0C, vec_2C, vec_1C), static_cast<float*>(nullptr));
-        lift_field<float>(self, 0xB4) = res[0];
+        lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0xB4) = res[0];
         lift_field<float>(self, 0xB8) = res[1];
         lift_field<float>(self, 0xBC) = res[2];
         lift_field<float>(self, 0xC0) = res[3];
@@ -260,25 +261,25 @@ void __thiscall fn_005472E0(void* self, const int32_t* pt, int32_t index) {
         vec_2C[2] = src[2];
         vec_2C[3] = src[3];
 
-        vec_1C[0] = lift_field<float>(self, 0x34);
-        vec_1C[1] = lift_field<float>(self, 0x38);
-        vec_1C[2] = lift_field<float>(self, 0x3C);
-        vec_1C[3] = lift_field<float>(self, 0x40);
+        vec_1C[0] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34);
+        vec_1C[1] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38);
+        vec_1C[2] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C);
+        vec_1C[3] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40);
 
         using VFunc34 = uint8_t(__thiscall*)(void*, const int32_t*, const float*, const float*, float*, float);
         uint8_t ok = reinterpret_cast<VFunc34>(vtbl[0x34 / 4])(
-            obj, screen_pt, vec_1C, vec_2C, vec_0C, lift_field<float>(self, 0xC4));
+            obj, screen_pt, vec_1C, vec_2C, vec_0C, lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0xC4));
         if (!ok) {
             return;
         }
 
-        vec_2C[0] = lift_field<float>(self, 0x34);
-        vec_2C[1] = lift_field<float>(self, 0x38);
-        vec_2C[2] = lift_field<float>(self, 0x3C);
-        vec_2C[3] = lift_field<float>(self, 0x40);
+        vec_2C[0] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34);
+        vec_2C[1] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38);
+        vec_2C[2] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C);
+        vec_2C[3] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40);
 
         float* res = (ext_0047FFA0(vec_0C, vec_1C, vec_2C), static_cast<float*>(nullptr));
-        lift_field<float>(self, 0xB4) = res[0];
+        lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0xB4) = res[0];
         lift_field<float>(self, 0xB8) = res[1];
         lift_field<float>(self, 0xBC) = res[2];
         lift_field<float>(self, 0xC0) = res[3];
@@ -289,24 +290,24 @@ void __thiscall fn_005472E0(void* self, const int32_t* pt, int32_t index) {
         vec_1C[2] = src[2];
         vec_1C[3] = src[3];
 
-        vec_2C[0] = lift_field<float>(self, 0x34);
-        vec_2C[1] = lift_field<float>(self, 0x38);
-        vec_2C[2] = lift_field<float>(self, 0x3C);
-        vec_2C[3] = lift_field<float>(self, 0x40);
+        vec_2C[0] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34);
+        vec_2C[1] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38);
+        vec_2C[2] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C);
+        vec_2C[3] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40);
 
         using VFunc38 = uint8_t(__thiscall*)(void*, const int32_t*, const float*, const float*, float*, float);
         uint8_t ok = reinterpret_cast<VFunc38>(vtbl[0x38 / 4])(
-            obj, screen_pt, vec_2C, vec_1C, vec_0C, lift_field<float>(self, 0xC4));
+            obj, screen_pt, vec_2C, vec_1C, vec_0C, lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0xC4));
         if (ok) {
-            vec_2C[0] = lift_field<float>(self, 0x34);
-            vec_2C[1] = lift_field<float>(self, 0x38);
-            vec_2C[2] = lift_field<float>(self, 0x3C);
-            vec_2C[3] = lift_field<float>(self, 0x40);
+            vec_2C[0] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x34);
+            vec_2C[1] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x38);
+            vec_2C[2] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x3C);
+            vec_2C[3] = lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0x40);
 
             float* res = (ext_0047FFA0(vec_0C, vec_1C, vec_2C), static_cast<float*>(nullptr));
-            ext_0043B3E0(&lift_field<uint8_t>(self, 0xB4), res);
+            ext_0043B3E0(&lift_field<uint8_t>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0xB4), res);
         } else {
-            lift_field<float>(self, 0xB4) = 0.0f;
+            lift_field<float>(self, lifted_layout::TranslateTool_Fields::kOffset_field_0xB4) = 0.0f;
             lift_field<float>(self, 0xB8) = 0.0f;
             lift_field<float>(self, 0xBC) = 0.0f;
             lift_field<float>(self, 0xC0) = 0.0f;

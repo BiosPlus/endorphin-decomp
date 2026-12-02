@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCDateTimePropertyValue.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCDateTimePropertyValue.h"
 
 // [0x006B3D40] GWCDateTimePropertyValue::vfunc_1 (123 bytes)
 namespace lift_006B3D40 {
@@ -94,9 +95,9 @@ void* __thiscall fn_006B4140(void* self, void* out_str) {
     GWCDateTimePropertyValue_SystemTime st{};
     char buf[256];
 
-    uint32_t kind = lift_field<uint32_t>(self, 0x04);
+    uint32_t kind = lift_field<uint32_t>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x04);
     if (kind == 0xC8 || kind == 0xD2) {
-        void* dt_ptr = lift_field<void*>(self, 0x40);
+        void* dt_ptr = lift_field<void*>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x40);
         if (lift_field<int32_t>(dt_ptr, 0x08) == 0) {
             double vtime = lift_field<double>(dt_ptr, 0x00);
             reinterpret_cast<FnVariantTimeToSystemTime>(mem_009253BC)(vtime, &st);
@@ -176,24 +177,24 @@ extern char mem_00925310[];
 // @field GWCDateTimePropertyValue +0x34 uint8_t field_0x34
 // @field GWCDateTimePropertyValue +0x40 void* field_0x40
 void fn_006B4310(void* self, void* arg1, uint8_t arg2) {
-    if (lift_field<uint8_t>(self, 0x34) == 1) {
-        uint32_t t = lift_field<uint32_t>(self, 0x04);
+    if (lift_field<uint8_t>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x34) == 1) {
+        uint32_t t = lift_field<uint32_t>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x04);
         if (t == 0xC8 || t == 0xD2) {
-            ext_006A5C5C(lift_field<void*>(self, 0x40));
+            ext_006A5C5C(lift_field<void*>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x40));
         }
     }
 
-    lift_field<uint8_t>(self, 0x34) = arg2;
+    lift_field<uint8_t>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x34) = arg2;
 
     if (arg2 == 0) {
-        uint32_t t = lift_field<uint32_t>(self, 0x04);
+        uint32_t t = lift_field<uint32_t>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x04);
         if (t == 0xC8 || t == 0xD2) {
-            lift_field<void*>(self, 0x40) = arg1;
+            lift_field<void*>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x40) = arg1;
         }
         return;
     }
 
-    uint32_t t = lift_field<uint32_t>(self, 0x04);
+    uint32_t t = lift_field<uint32_t>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x04);
     if (t != 0xC8 && t != 0xD2) {
         return;
     }
@@ -203,7 +204,7 @@ void fn_006B4310(void* self, void* arg1, uint8_t arg2) {
         lift_field<double>(p, 0) = 0.0;
         lift_field<uint32_t>(p, 8) = 0;
     }
-    lift_field<void*>(self, 0x40) = p;
+    lift_field<void*>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x40) = p;
 
     // Frame words: [0]=time64 low, [1]=time64 high, [2..3]=double value, [4]=status.
     uint32_t frame[5];
@@ -217,7 +218,7 @@ void fn_006B4310(void* self, void* arg1, uint8_t arg2) {
     frame[4] = 0;
     ext_006B42B0(&frame[2], &frame[0]);
 
-    void* obj = lift_field<void*>(self, 0x40);
+    void* obj = lift_field<void*>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x40);
     lift_field<uint32_t>(obj, 0) = frame[1];
     lift_field<uint32_t>(obj, 4) = frame[2];
     lift_field<uint32_t>(obj, 8) = frame[3];
@@ -257,8 +258,8 @@ typedef void (__thiscall *std_str_dtor_t)(void* self);
 typedef void* (__thiscall *entry_vfunc2_t)(void* self, void* out_cstr);
 
 void __thiscall fn_006AE700(void* self, void* arg1) {
-    uint32_t type_id = lift_field<uint32_t>(self, 0x04);
-    void* target = lift_field<void*>(self, 0x08);
+    uint32_t type_id = lift_field<uint32_t>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x04);
+    void* target = lift_field<void*>(self, lifted_layout::GWCDateTimePropertyValue_Fields::kOffset_field_0x08);
     void* arg_cstr = &arg1;
 
     auto mfc_cstr_cstr = reinterpret_cast<mfc_cstr_cstr_t>(mem_00924300);

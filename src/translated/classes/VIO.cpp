@@ -280,7 +280,7 @@ void __thiscall fn_0057A040(void* self, const std::string& filename) {
     (void)mem_009250E0;
     (void)mem_00925004;
 
-    void* field_0x414 = lift_field<void*>(self, 0x414);
+    void* field_0x414 = lift_field<void*>(self, lifted_layout::VIO_Fields::kOffset_field_0x414);
     void* region = static_cast<uint8_t*>(field_0x414) + 0x160;
 
     std::ofstream ofs(filename.c_str(), std::ios::out | std::ios::binary | std::ios::trunc);
@@ -310,7 +310,7 @@ void __thiscall fn_0057A040(void* self, const std::string& filename) {
         if (lift_field<void*>(iter, 0x8) == nullptr) {
             (void)mem_00925134; // _invalid_parameter_noinfo
         }
-        if (lift_field<int32_t>(lift_field<void*>(iter, 0xC), 0x8) >= lift_field<int32_t>(self, 0x170) + 1) {
+        if (lift_field<int32_t>(lift_field<void*>(iter, 0xC), 0x8) >= lift_field<int32_t>(self, lifted_layout::VIO_Fields::kOffset_field_0x170) + 1) {
             break;
         }
         if (!static_cast<uint8_t>(ext_00661E80(iter))) {

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/SelectionMethodSteadyStateGrid.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SelectionMethodSteadyStateGrid.h"
 #include <cmath>
 #include <cstdint>
 
@@ -121,12 +122,12 @@ void __thiscall fn_00519AE0(void* self, uint32_t arg0, uint32_t arg1) {
 
     void* rng = ext_006955D0(self);
 
-    for (int32_t i = 0; i < lift_field<int32_t>(self, 0x40); ++i) {
+    for (int32_t i = 0; i < lift_field<int32_t>(self, lifted_layout::SelectionMethodSteadyStateGrid_Fields::kOffset_field_0x40); ++i) {
         void* os = ext_00435D00(cout_ptr, "Starting island ");
         os = op_int(os, 0);
         op_manip(os, endl_ptr);
 
-        for (int32_t j = 0; j < lift_field<int32_t>(self, 0x48); ++j) {
+        for (int32_t j = 0; j < lift_field<int32_t>(self, lifted_layout::SelectionMethodSteadyStateGrid_Fields::kOffset_field_0x48); ++j) {
             ext_005193A0(self, static_cast<int32_t>(0));
             if (*reinterpret_cast<const uint8_t*>(&mem_00AEB918) != 0) {
                 return;
@@ -157,7 +158,7 @@ void __thiscall fn_00519AE0(void* self, uint32_t arg0, uint32_t arg1) {
     v *= mem_0094FF78;
 
     // Proceed only when v < field_0x50 (ordered compare; NaN returns).
-    if (!(v < lift_field<double>(self, 0x50))) {
+    if (!(v < lift_field<double>(self, lifted_layout::SelectionMethodSteadyStateGrid_Fields::kOffset_field_0x50))) {
         return;
     }
 

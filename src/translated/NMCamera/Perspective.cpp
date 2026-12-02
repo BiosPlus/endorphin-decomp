@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMCamera/Perspective.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMCamera_Perspective.h"
 
 // Callee 0x006A6DE0: takes the x87 top-of-stack value as a double and returns a
 // 32-bit integer in eax (round/convert helper; callers pre-add the half offset).
@@ -27,7 +28,7 @@ void fn_005522B0(void* self, const int32_t* arg1, const float* arg2, float* arg3
 
     // p = (2 * arg1[1]) / field_0xB8
     const double i1 = static_cast<double>(arg1[1]);
-    const double f_b8 = lift_field<double>(self, 0xB8);
+    const double f_b8 = lift_field<double>(self, lifted_layout::NMCamera_Perspective_Fields::kOffset_field_0xB8);
     const double p = (2.0 * i1) / f_b8;
 
     // v1 = (float)((1 - p) * a)
@@ -38,11 +39,11 @@ void fn_005522B0(void* self, const int32_t* arg1, const float* arg2, float* arg3
 
     // rr = (2 * arg1[0]) / field_0xB0
     const double i0 = static_cast<double>(arg1[0]);
-    const double f_b0 = lift_field<double>(self, 0xB0);
+    const double f_b0 = lift_field<double>(self, lifted_layout::NMCamera_Perspective_Fields::kOffset_field_0xB0);
     const double rr = (2.0 * i0) / f_b0;
 
     // ac = (float)(a * field_0xC0)
-    const double f_c0 = lift_field<double>(self, 0xC0);
+    const double f_c0 = lift_field<double>(self, lifted_layout::NMCamera_Perspective_Fields::kOffset_field_0xC0);
     const float ac = static_cast<float>(static_cast<double>(a) * f_c0);
 
     // g = (float)((rr - 1) * ac)
@@ -68,17 +69,17 @@ void fn_00552340(void* self, const float* in, int32_t* out) {
     const VSlot5 slot5 = reinterpret_cast<VSlot5>(vtable[5]);
 
     const float z = in[2];
-    const double scaled = slot5(self, &z) / lift_field<double>(self, 0xB8);
+    const double scaled = slot5(self, &z) / lift_field<double>(self, lifted_layout::NMCamera_Perspective_Fields::kOffset_field_0xB8);
     const float t1 = static_cast<float>(scaled);
 
     // out[0] = (int)(in[0] / t1 + (float)field_B0 * 0.5 + 0.5)
-    const double c0 = static_cast<double>(static_cast<float>(lift_field<double>(self, 0xB0)));
+    const double c0 = static_cast<double>(static_cast<float>(lift_field<double>(self, lifted_layout::NMCamera_Perspective_Fields::kOffset_field_0xB0)));
     const double q0 = static_cast<double>(in[0]) / static_cast<double>(t1);
     const double x0 = q0 + c0 * mem_00993828 + mem_00993828;
     out[0] = ext_006A6DE0(x0);
 
     // out[1] = (int)(0.5 + (float)field_B8 * 0.5 - in[1] / t1)
-    const double d1 = static_cast<double>(static_cast<float>(lift_field<double>(self, 0xB8)));
+    const double d1 = static_cast<double>(static_cast<float>(lift_field<double>(self, lifted_layout::NMCamera_Perspective_Fields::kOffset_field_0xB8)));
     const double q1 = static_cast<double>(in[1]) / static_cast<double>(t1);
     const double x1 = mem_00993828 + (d1 * mem_00993828 - q1);
     out[1] = ext_006A6DE0(x1);
@@ -117,7 +118,7 @@ extern double mem_00AF7AC0;
 // @summary Returns |value| of a float scaled by 25.4 and divided by a float-array-derived ratio; falls back to 2*arg*global when field_0xA0 is null.
 // @field NMCamera::Perspective +0xA0 uint32_t field_0xA0
 float fn_005526A0(void* self, const float* arg) {
-    const uint32_t a0 = lift_field<uint32_t>(self, 0xA0);
+    const uint32_t a0 = lift_field<uint32_t>(self, lifted_layout::NMCamera_Perspective_Fields::kOffset_field_0xA0);
 
     if (a0 != 0) {
         // thiscall receiver for ext_005B11E0 is field_0xA0 + 0x210
@@ -167,7 +168,7 @@ void fn_00552490(void* self, const float* arg) {
     float tmpA[4] = {};
     float tmpB[4] = {};
     float v[4] = {};
-    const uint32_t a0 = lift_field<uint32_t>(self, 0xA0);
+    const uint32_t a0 = lift_field<uint32_t>(self, lifted_layout::NMCamera_Perspective_Fields::kOffset_field_0xA0);
     const float* src;
     if (a0 != 0) {
         float* p = vcallSlot5(a0);
@@ -181,7 +182,7 @@ void fn_00552490(void* self, const float* arg) {
     ext_00540D60(v);
 
     // Stage 2: b = (a0 != 0) ? (vcall(a0) + 0x30) : (self + 0xE8); re-read a0 as the original does.
-    const uint32_t a0b = lift_field<uint32_t>(self, 0xA0);
+    const uint32_t a0b = lift_field<uint32_t>(self, lifted_layout::NMCamera_Perspective_Fields::kOffset_field_0xA0);
     const float* b;
     if (a0b == 0) {
         b = reinterpret_cast<const float*>(static_cast<const uint8_t*>(self) + 0xE8);
@@ -242,7 +243,7 @@ void __thiscall fn_005523E0(uint8_t* self, void* name) {
     double out = 0.0;
     uint32_t v = eax;
     std::memcpy(&out, &v, sizeof(v));
-    ext_00517FC0(&lift_field<double>(self, 0xF8), &out);
+    ext_00517FC0(&lift_field<double>(self, lifted_layout::NMCamera_Perspective_Fields::kOffset_field_0xF8), &out);
 }
 } // namespace lift_005523E0
 

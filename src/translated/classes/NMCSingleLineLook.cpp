@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/NMCSingleLineLook.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMCSingleLineLook.h"
 #include <cstring>
 
 // [0x006AFF20] NMCSingleLineLook::vfunc_2 (280 bytes)
@@ -25,7 +26,7 @@ void* fn_006AFF20(void* self, void* out, void* obj, int flag, const void* rect) 
     unsigned char tmp[4] = {};
 
     // child = self->field_0x04; child->vslot2(&tmp) fills the CString.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::NMCSingleLineLook_Fields::kOffset_field_0x04);
     void** child_vt = *reinterpret_cast<void***>(child);
     reinterpret_cast<void(__thiscall*)(void*, void*)>(child_vt[2])(child, tmp);
 
@@ -151,7 +152,7 @@ void fn_006AFDF0(void* self, void* obj, void* a1, void* a2, void* a3, void* a4, 
 
     // child->vslot2(&str0): fill the CString with the child's text.
     {
-        void* child = lift_field<void*>(self, 0x04);
+        void* child = lift_field<void*>(self, lifted_layout::NMCSingleLineLook_Fields::kOffset_field_0x04);
         void** cvt = *reinterpret_cast<void***>(child);
         reinterpret_cast<StrFillFn>(cvt[2])(child, &str0);
     }

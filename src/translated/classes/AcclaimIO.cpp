@@ -18,7 +18,7 @@ bool fn_00584660(void* self) {
     if ((flags & 0x02) == 0) {
         return false;
     }
-    return lift_field<uint8_t>(self, 0x428) != 0;
+    return lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x428) != 0;
 }
 
 // [0x0055BE30] AcclaimIO::vfunc_19 (37 bytes)
@@ -37,7 +37,7 @@ bool fn_0055BE30(void* self) {
     if ((flags & 0x02) == 0) {
         return false;
     }
-    return lift_field<uint8_t>(self, 0x428) != 0;
+    return lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x428) != 0;
 }
 
 // [0x0055BE60] AcclaimIO::vfunc_16 (49 bytes)
@@ -135,8 +135,8 @@ extern "C" uint32_t __thiscall fn_00584730(void* self, uint32_t arg) {
 
     auto string_assign = reinterpret_cast<StringAssignFn>(static_cast<uintptr_t>(mem_00924FDC));
 
-    uint8_t* const src_block = &lift_field<uint8_t>(self, 0x3D4);
-    uint8_t* const dst_block = &lift_field<uint8_t>(self, 0x840);
+    uint8_t* const src_block = &lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x3D4);
+    uint8_t* const dst_block = &lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x840);
 
     string_assign(dst_block, src_block);
     lift_field<uint32_t>(dst_block, 0x1C) = lift_field<uint32_t>(src_block, 0x1C);
@@ -144,12 +144,12 @@ extern "C" uint32_t __thiscall fn_00584730(void* self, uint32_t arg) {
     lift_field<uint32_t>(dst_block, 0x3C) = lift_field<uint32_t>(src_block, 0x3C);
 
     void* const subobjA = &lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_called);
-    (static_cast<void>(&lift_field<uint8_t>(self, 0x08)), ext_00521350(subobjA));
-    (static_cast<void>(&lift_field<uint8_t>(self, 0x24)), ext_00553750(subobjA));
-    (static_cast<void>(&lift_field<uint8_t>(self, 0x16C)), ext_00558A20(subobjA));
-    ext_00559180(subobjA, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x418))));
+    (static_cast<void>(&lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x08)), ext_00521350(subobjA));
+    (static_cast<void>(&lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x24)), ext_00553750(subobjA));
+    (static_cast<void>(&lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x16C)), ext_00558A20(subobjA));
+    ext_00559180(subobjA, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x418))));
 
-    lift_field<uint32_t>(self, 0x88C) = lift_field<uint32_t>(self, 0x420);
+    lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x88C) = lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x420);
 
     void* const subobjA_vtable = lift_field<void*>(subobjA, 0x00);
     auto vfunc13 = reinterpret_cast<SubobjVfunc13Fn>(lift_field<void*>(subobjA_vtable, 0x34));
@@ -215,16 +215,16 @@ namespace lift_005847C0 {
 // @field AcclaimIO +0x088C uint32_t field_0x88C
 // @field AcclaimIO +0x0890 uint32_t field_0x890
 extern void __thiscall fn_005847C0(void* self, uint32_t arg) {
-    void* sub_5c = &lift_field<uint8_t>(self, 0x5C);
+    void* sub_5c = &lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x5C);
     void* subobjA = &lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_called);
 
     (static_cast<void>(sub_5c), ext_00558A10(subobjA));
-    ext_00559180(subobjA, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x418))));
+    ext_00559180(subobjA, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x418))));
 
-    lift_field<uint32_t>(self, 0x880) = lift_field<uint32_t>(self, 0x414);
-    void* sub_42c = &lift_field<uint8_t>(self, 0x42C);
-    lift_field<uint32_t>(self, 0x88C) = lift_field<uint32_t>(self, 0x420);
-    lift_field<uint32_t>(self, 0x890) = lift_field<uint32_t>(self, 0x424);
+    lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x880) = lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x414);
+    void* sub_42c = &lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x42C);
+    lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x88C) = lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x420);
+    lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x890) = lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x424);
     ext_0055D600(sub_42c);
 
     // Virtual call: subobjA vtable slot at +0x28 (slot 10), this = subobjA, one stack arg.
@@ -232,9 +232,9 @@ extern void __thiscall fn_005847C0(void* self, uint32_t arg) {
     auto virt = reinterpret_cast<void (__thiscall*)(void*, uint32_t)>(lift_field<void*>(vtbl, 0x28));
     virt(subobjA, arg);
 
-    ext_0055D2C0(sub_42c, lift_field<uint32_t>(self, 0x880));
-    ext_00406FC0(reinterpret_cast<uint8_t*>(sub_5c), reinterpret_cast<const uint8_t*>(&lift_field<uint8_t>(self, 0x4C8)));
-    ext_00406FC0(reinterpret_cast<uint8_t*>(&lift_field<uint8_t>(self, 0x16C)), reinterpret_cast<const uint8_t*>(sub_5c));
+    ext_0055D2C0(sub_42c, lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x880));
+    ext_00406FC0(reinterpret_cast<uint8_t*>(sub_5c), reinterpret_cast<const uint8_t*>(&lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x4C8)));
+    ext_00406FC0(reinterpret_cast<uint8_t*>(&lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x16C)), reinterpret_cast<const uint8_t*>(sub_5c));
 }
 } // namespace lift_005847C0
 
@@ -284,13 +284,13 @@ void fn_00584510(void* self, uint32_t arg) {
     uint32_t sub_b = lift_addr(s + 0x964);
 
     (static_cast<void>(lift_addr(s + 0x5C)), ext_00558A10(reinterpret_cast<void*>(static_cast<uintptr_t>(sub_b))));
-    ext_00559180(reinterpret_cast<void*>(static_cast<uintptr_t>(sub_b)), reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x418))));
+    ext_00559180(reinterpret_cast<void*>(static_cast<uintptr_t>(sub_b)), reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x418))));
 
-    lift_field<uint32_t>(self, 0xD78) = lift_field<uint32_t>(self, 0x414);
-    lift_field<uint32_t>(self, 0xD84) = lift_field<uint32_t>(self, 0x420);
-    lift_field<uint32_t>(self, 0xD9C) = lift_addr(s + 0x42C);
+    lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0xD78) = lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x414);
+    lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0xD84) = lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x420);
+    lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0xD9C) = lift_addr(s + 0x42C);
 
-    uint32_t obj = lift_field<uint32_t>(self, 0x424);
+    uint32_t obj = lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x424);
     if (obj != 0) {
         // Vslot 1 (+0x4) with a single 0 argument.
         reinterpret_cast<vfn_fn>(static_cast<uintptr_t>(lift_vslot(obj, 0x4)))(obj, 0);
@@ -303,7 +303,7 @@ void fn_00584510(void* self, uint32_t arg) {
         reinterpret_cast<vfn_fn>(static_cast<uintptr_t>(lift_vslot(obj, 0xC)))(obj, str_ptr);
         reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 
-        lift_field<uint32_t>(self, 0xD88) = lift_field<uint32_t>(self, 0x424);
+        lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0xD88) = lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0x424);
     }
 
     // subobjB vslot 0x38 then vslot 0x2C, both with `arg`.
@@ -311,7 +311,7 @@ void fn_00584510(void* self, uint32_t arg) {
     reinterpret_cast<vfn_fn>(static_cast<uintptr_t>(lift_vslot(sub_b, 0x2C)))(sub_b, arg);
 
     ext_005576F0(reinterpret_cast<void*>(static_cast<uintptr_t>(self_addr)));
-    lift_field<uint32_t>(self, 0xD9C) = 0;
+    lift_field<uint32_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_field_0xD9C) = 0;
 
     // Metadata lists ext_005557A0 as a callee, but no `call` in the original bytes reaches it
     // (decoded rel32 targets: 0x558A10, 0x559180, 0x5576F0). Only take its address so nothing executes.

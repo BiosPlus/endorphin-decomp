@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/MaterialPair.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_MaterialPair.h"
 
 // [0x004BAAF0]
 namespace lift_004BAAF0 {

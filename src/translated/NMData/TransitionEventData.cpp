@@ -104,7 +104,7 @@ DWORD* __thiscall fn_004D2750(void* self, DWORD* out, DWORD key) {
     if (key == 0x2EC) {
         ext_004D2710(out, static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
     } else if (key == 0x317) {
-        DWORD field190 = *reinterpret_cast<DWORD*>(static_cast<uint8_t*>(self) + 0x190);
+        DWORD field190 = lift_field<DWORD>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x190);
         if (field190 == 4) {
             ext_004D2730(out, static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
         } else {
@@ -160,12 +160,12 @@ void fn_004D0E10(void* self, void* obj) {
         std::string name_a;
         uint32_t r1 = ext_0063EFE0(obj, asCString(mem_00A9FAE4));
         ext_004275E0(&name_a, asPtr(r1));
-        lift_field<int32_t>(self, 0x188) = ext_004D0B20(&name_a);
+        lift_field<int32_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x188) = ext_004D0B20(&name_a);
     }
 
     uint32_t r2 = ext_0063EFE0(obj, asCString(mem_00A9F8F8));
     if (isSentinel(r2)) {
-        lift_field<uint32_t>(self, 0x190) = 0;
+        lift_field<uint32_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x190) = 0;
     } else {
         std::string name_b;
         ext_004275E0(&name_b, asPtr(r2));
@@ -186,12 +186,12 @@ void fn_004D0E10(void* self, void* obj) {
         uint32_t arg = isSentinel(r5) ? 0x00B53B30u : r5;
 
         uint8_t* embedded = static_cast<uint8_t*>(self) + 0x198;
-        uint32_t vptr = lift_field<uint32_t>(self, 0x198);
+        uint32_t vptr = lift_field<uint32_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x198);
         void* vfn = reinterpret_cast<void**>(static_cast<uintptr_t>(vptr))[21];
         reinterpret_cast<void (*)(void*, uint32_t)>(vfn)(embedded, arg);
     }
 
-    lift_field<uint32_t>(self, 0x164) = 0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x164) = 0;
 }
 } // namespace lift_004D0E10
 
@@ -210,26 +210,26 @@ namespace lift_004D2A20 {
 // @field NMData::TransitionEventData +0x184 int32_t field_0x184
 // @field NMData::TransitionEventData +0x18c void* field_0x18c
 extern void __thiscall fn_004D2A20(void* self, int32_t arg) {
-    if (lift_field<uint8_t>(self, 0x17C) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x17c) == 0) {
         return;
     }
 
-    if (lift_field<int32_t>(self, 0x184) == arg) {
+    if (lift_field<int32_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x184) == arg) {
         return;
     }
 
-    const int32_t lo = lift_field<int32_t>(self, 0x15C);
-    const int32_t hi = lift_field<int32_t>(self, 0x160);
+    const int32_t lo = lift_field<int32_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x15c);
+    const int32_t hi = lift_field<int32_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x160);
 
     if (arg == lo) {
-        ext_004D27D0(lift_field<void*>(self, 0x18C));
+        ext_004D27D0(lift_field<void*>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x18c));
     } else if (arg > lo && arg < hi) {
-        ext_004D1F00(lift_field<void*>(self, 0x18C));
+        ext_004D1F00(lift_field<void*>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x18c));
     } else if (arg == hi) {
-        ext_004D2930(lift_field<void*>(self, 0x18C));
+        ext_004D2930(lift_field<void*>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x18c));
     }
 
-    lift_field<int32_t>(self, 0x184) = arg;
+    lift_field<int32_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x184) = arg;
 }
 } // namespace lift_004D2A20
 
@@ -255,15 +255,15 @@ extern void __thiscall fn_004D37E0(void* self) {
     }
 
     // Release the previously held object at +0x18C, unless it is the same pointer or null.
-    void* old = lift_field<void*>(self, 0x18C);
+    void* old = lift_field<void*>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x18c);
     if (newObj != old && old != nullptr) {
         ext_004D2B40(old);
         ext_006A5C5C(old);
     }
 
-    lift_field<void*>(self, 0x18C) = newObj;
+    lift_field<void*>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x18c) = newObj;
     ext_004D3370(newObj, self);
-    lift_field<int32_t>(self, 0x184) = 0x7FFFFFFF;
+    lift_field<int32_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x184) = 0x7FFFFFFF;
 }
 } // namespace lift_004D37E0
 
@@ -292,11 +292,11 @@ using vfunc_58_fn = void (__thiscall*)(void* self, void* node);
 void* __thiscall fn_004D0BB0(void* self, void* node)
 {
     void* child1 = ext_00640110(node, reinterpret_cast<const char*>(mem_00A9FAE4));
-    void* entry1 = ext_004D0B60(lift_field<uint32_t>(self, 0x188));
+    void* entry1 = ext_004D0B60(lift_field<uint32_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x188));
     const char* str1 = reinterpret_cast<c_str_fn>(mem_00924FF0)(entry1);
     ext_00427550(&child1, str1);
 
-    uint32_t idx2 = lift_field<uint32_t>(self, 0x190);
+    uint32_t idx2 = lift_field<uint32_t>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x190);
     void* child2 = ext_00640110(node, reinterpret_cast<const char*>(mem_00A9F8F8));
     void* entry2 = mem_00AE5C68 + idx2 * 28;
     const char* str2 = reinterpret_cast<c_str_fn>(mem_00924FF0)(entry2);
@@ -307,7 +307,7 @@ void* __thiscall fn_004D0BB0(void* self, void* node)
 
     void* child4 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(mem_00A9EDE8), 0)));
     void* subobj = static_cast<uint8_t*>(self) + 0x198;
-    void** vtable = lift_field<void**>(self, 0x198);
+    void** vtable = lift_field<void**>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x198);
     reinterpret_cast<vfunc_58_fn>(vtable[0x58 / sizeof(void*)])(subobj, child4);
 
     ext_004C1DE0(self, node);

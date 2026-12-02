@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/InertialBodyData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_InertialBodyData.h"
 
 // [0x005CE760] NMData::InertialBodyData::vfunc_14 (64 bytes)
 namespace lift_005CE760 {
@@ -50,7 +51,7 @@ namespace lift_005CE7A0 {
 // @field NMData::InertialBodyData +0xac void* field_0xac
 void __thiscall fn_005CE7A0(void* self) {
     // Guard chain: this->+0xac, ->+0x94, and (->+0x94)->+0x10 must be non-null.
-    void* p = lift_field<void*>(self, 0xac);
+    void* p = lift_field<void*>(self, lifted_layout::NMData_InertialBodyData_Fields::kOffset_field_0xac);
     if (p == nullptr) {
         return;
     }
@@ -73,14 +74,14 @@ void __thiscall fn_005CE7A0(void* self) {
 
     // Build (xx, yy, zz, 1.0f) and call vtable slot 5 of the object at p+0xC.
     float vec[4] = {xx, yy, zz, 1.0f};
-    p = lift_field<void*>(self, 0xac);
+    p = lift_field<void*>(self, lifted_layout::NMData_InertialBodyData_Fields::kOffset_field_0xac);
     void* obj = reinterpret_cast<uint8_t*>(p) + 0xC;
     void** vtbl = *reinterpret_cast<void***>(obj);
     auto slot5 = reinterpret_cast<void (__thiscall*)(void*, float*)>(vtbl[5]);
     slot5(obj, vec);
 
     // Reload the chain after the virtual call (it may have mutated it).
-    p = lift_field<void*>(self, 0xac);
+    p = lift_field<void*>(self, lifted_layout::NMData_InertialBodyData_Fields::kOffset_field_0xac);
     q = lift_field<void*>(p, 0x94);
     void* r = lift_field<void*>(q, 0x10);
     void* t = lift_field<void*>(r, 0x10);

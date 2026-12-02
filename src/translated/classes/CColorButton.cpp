@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CColorButton.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CColorButton.h"
 
 // [0x0040FAE0]
 namespace lift_0040FAE0 {
@@ -61,7 +62,7 @@ void __thiscall fn_0040FAE0(void* self, void* lpDrawItemStruct)
     ext_006A5F4A(self, &strStorage);
 
     uint32_t disabled = itemState & 4;
-    uint32_t bgColor = disabled ? lift_field<uint32_t>(self, 0x60) : lift_field<uint32_t>(self, 0x58);
+    uint32_t bgColor = disabled ? lift_field<uint32_t>(self, lifted_layout::CColorButton_Fields::kOffset_field_0x60) : lift_field<uint32_t>(self, lifted_layout::CColorButton_Fields::kOffset_field_0x58);
     ext_0040F0F0(pDC, rc2, bgColor);
 
     uint32_t frameFlags;
@@ -79,10 +80,10 @@ void __thiscall fn_0040FAE0(void* self, void* lpDrawItemStruct)
     uint32_t textColor;
     RECT textRc;
     if (disabled) {
-        textColor = lift_field<uint32_t>(self, 0x5C);
+        textColor = lift_field<uint32_t>(self, lifted_layout::CColorButton_Fields::kOffset_field_0x5C);
         textRc = rc3;
     } else {
-        textColor = lift_field<uint32_t>(self, 0x54);
+        textColor = lift_field<uint32_t>(self, lifted_layout::CColorButton_Fields::kOffset_field_0x54);
         textRc = (itemState & 1) ? rc4 : rc3;
     }
 

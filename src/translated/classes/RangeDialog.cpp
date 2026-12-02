@@ -132,7 +132,7 @@ int fn_00449460(void* self) {
     {
         // MSVC 2005 std::string is 0x1C bytes.
         alignas(8) uint8_t strA[0x1C];
-        void* sA = ext_00404F00(strA, lift_field<int32_t>(self, 0x128));
+        void* sA = ext_00404F00(strA, lift_field<int32_t>(self, lifted_layout::RangeDialog_Fields::kOffset_field_0x128));
         auto cstrA = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
         const char* textA = cstrA(sA);
         ext_006A5F50(static_cast<uint8_t*>(self) + 0x78, textA);
@@ -143,7 +143,7 @@ int fn_00449460(void* self) {
     // Edit B (+0xD0): text = formatted int at +0x12C.
     {
         alignas(8) uint8_t strB[0x1C];
-        void* sB = ext_00404F00(strB, lift_field<int32_t>(self, 0x12C));
+        void* sB = ext_00404F00(strB, lift_field<int32_t>(self, lifted_layout::RangeDialog_Fields::kOffset_field_0x12c));
         auto cstrB = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
         const char* textB = cstrB(sB);
         ext_006A5F50(static_cast<uint8_t*>(self) + 0xD0, textB);
@@ -152,9 +152,9 @@ int fn_00449460(void* self) {
     }
 
     // Controls at +0xCC and +0x124 each get MFC call with the matching edit pointer, 6 stack args.
-    void* ctrlC = lift_field<void*>(self, 0xCC);
+    void* ctrlC = lift_field<void*>(self, lifted_layout::RangeDialog_Fields::kOffset_field_0xcc);
     ext_006A5E4E(ctrlC, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x78)), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(3));
-    void* ctrlD = lift_field<void*>(self, 0x124);
+    void* ctrlD = lift_field<void*>(self, lifted_layout::RangeDialog_Fields::kOffset_field_0x124);
     ext_006A5E4E(ctrlD, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0xD0)), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(3));
 
     return 1;

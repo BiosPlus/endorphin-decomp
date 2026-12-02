@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Commands/ResizeCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Commands_ResizeCommand.h"
 #include <new>
 #include <string>
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Properties/PropertySpinbuttonEditFeel.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Properties_PropertySpinbuttonEditFeel.h"
 
 // [0x004482D0] Properties::PropertySpinbuttonEditFeel::vfunc_5 (314 bytes)
 namespace lift_004482D0 {
@@ -34,14 +35,14 @@ using VirtualMethod7 = void(*)(void*, DWORD, DWORD, DWORD, DWORD*, DWORD, DWORD,
 void fn_004482D0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     // The MSVC SEH frame (fs:[0] prologue/epilogue) is dropped; it has no portable equivalent.
 
-    void* cur = lift_field<void*>(self, 0x04);
+    void* cur = lift_field<void*>(self, lifted_layout::Properties_PropertySpinbuttonEditFeel_Fields::kOffset_field_0x04);
     if (cur == nullptr) {
         void* obj = ext_006A5C62(static_cast<uint32_t>(0xF4));
         if (obj != nullptr) {
             obj = ext_00448460(obj);
         }
         // Reuse the sub-object at +0x0C as the source of the value passed to ext_006B6260.
-        void* sub = ext_006A7BF0(lift_field<void*>(self, 0x0C));
+        void* sub = ext_006A7BF0(lift_field<void*>(self, lifted_layout::Properties_PropertySpinbuttonEditFeel_Fields::kOffset_field_0x0C));
         DWORD arg = (sub != nullptr) ? lift_field<DWORD>(sub, 0x04) : 0;
         (static_cast<void>(arg), ext_00448410(obj));
 
@@ -49,14 +50,14 @@ void fn_004482D0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
         void** vtbl = *reinterpret_cast<void***>(obj);
         auto method = reinterpret_cast<VirtualMethod7>(vtbl[23]);
         method(obj, 0, 0x928b5d, 0x40000000, out,
-               lift_field<DWORD>(self, 0x0C), lift_field<DWORD>(self, 0x08), 0);
+               lift_field<DWORD>(self, lifted_layout::Properties_PropertySpinbuttonEditFeel_Fields::kOffset_field_0x0C), lift_field<DWORD>(self, lifted_layout::Properties_PropertySpinbuttonEditFeel_Fields::kOffset_field_0x08), 0);
 
-        lift_field<void*>(self, 0x04) = obj;
+        lift_field<void*>(self, lifted_layout::Properties_PropertySpinbuttonEditFeel_Fields::kOffset_field_0x04) = obj;
     }
 
     // Re-read the child (same value in both paths).
-    cur = lift_field<void*>(self, 0x04);
-    HWND hwnd = lift_field<HWND>(lift_field<void*>(self, 0x0C), 0x20);
+    cur = lift_field<void*>(self, lifted_layout::Properties_PropertySpinbuttonEditFeel_Fields::kOffset_field_0x04);
+    HWND hwnd = lift_field<HWND>(lift_field<void*>(self, lifted_layout::Properties_PropertySpinbuttonEditFeel_Fields::kOffset_field_0x0C), 0x20);
     (*reinterpret_cast<SendMessageAFn*>(&mem_00925694))(hwnd, mem_00B5D20C,
                                                        reinterpret_cast<WPARAM>(cur), 0);
 

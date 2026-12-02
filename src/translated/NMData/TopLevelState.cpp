@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/TopLevelState.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_TopLevelState.h"
 
 
 // [0x004EBE10] NMData::TopLevelState::vfunc_1 (20 bytes)

@@ -34,8 +34,8 @@ int __thiscall fn_00407470(void* self) {
     constexpr unsigned kCbAddString = 0x0143;
     constexpr unsigned kCbSetCurSel = 0x014E;
 
-    lift_field<uint32_t>(self, 0x684) = 0;
-    lift_field<uint8_t>(self, 0x688) = 0;
+    lift_field<uint32_t>(self, lifted_layout::BatchModeDialog_Fields::kOffset_field_0x684) = 0;
+    lift_field<uint8_t>(self, lifted_layout::BatchModeDialog_Fields::kOffset_field_0x688) = 0;
 
     void* comboHwnd = lift_field<void*>(self, lifted_layout::BatchModeDialog_Fields::kOffset_comboHwnd);
     sendMessage(comboHwnd, kCbAddString, 0, reinterpret_cast<intptr_t>(lit_92a0d8));
@@ -76,7 +76,7 @@ int __thiscall fn_00407470(void* self) {
     ext_006A5F3E(static_cast<uint8_t*>(self) + 0x170, 1, 0, lit_92a0d0, 0, 0);
     ext_00405450(self, static_cast<uint32_t>(0));
 
-    lift_field<uint8_t>(self, 0x688) = 0;
+    lift_field<uint8_t>(self, lifted_layout::BatchModeDialog_Fields::kOffset_field_0x688) = 0;
     return 1;
 }
 } // namespace lift_00407470

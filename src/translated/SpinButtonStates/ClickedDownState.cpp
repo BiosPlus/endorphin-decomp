@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/SpinButtonStates/ClickedDownState.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SpinButtonStates_ClickedDownState.h"
 
 // [0x004587A0]
 namespace lift_004587A0 {
@@ -30,7 +31,7 @@ namespace lift_00458790 {
 // @summary Starts timer id 2 with a 400 ms interval on the owner window of self->field_0x08.
 // @field SpinButtonStates::ClickedDownState +0x08 void* field_0x08
 void fn_00458790(void* self) {
-    void* target = lift_field<void*>(self, 0x08);
+    void* target = lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedDownState_Fields::kOffset_field_0x08);
     ext_004586A0(target, 2, 0x190);
 }
 } // namespace lift_00458790
@@ -81,8 +82,8 @@ namespace lift_00458740 {
 // @field SpinButtonStates::ClickedDownState +0x08 void* field_0x08
 void fn_00458740(void* self, UINT arg) {
     if (arg == 3) {
-        void* child = lift_field<void*>(self, 0x04);
-        void* owner = lift_field<void*>(self, 0x08);
+        void* child = lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedDownState_Fields::kOffset_field_0x04);
+        void* owner = lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedDownState_Fields::kOffset_field_0x08);
         void** vtbl = *reinterpret_cast<void***>(child);
 
         UINT_PTR result = static_cast<UINT_PTR>(reinterpret_cast<uintptr_t>(ext_006A5EC0(owner)));
@@ -90,7 +91,7 @@ void fn_00458740(void* self, UINT arg) {
         auto slot1 = reinterpret_cast<void(__thiscall*)(void*, UINT_PTR)>(vtbl[1]);
         slot1(child, result);
     } else if (arg == 2) {
-        void* owner = lift_field<void*>(self, 0x08);
+        void* owner = lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedDownState_Fields::kOffset_field_0x08);
 
         ext_004586C0(owner, 2);
         ext_004586A0(owner, 3, 50);

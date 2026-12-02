@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/OpenReferenceCharacterDialog.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "OpenReferenceCharacterDialog.h"
 
 // [0x0040E170] OpenReferenceCharacterDialog::vfunc_84 (42 bytes)
 namespace lift_0040E170 {

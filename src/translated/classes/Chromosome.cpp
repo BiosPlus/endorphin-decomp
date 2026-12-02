@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/Chromosome.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Chromosome.h"
 
 // [0x005141D0] Chromosome::vfunc_13 (189 bytes)
 namespace lift_005141D0 {

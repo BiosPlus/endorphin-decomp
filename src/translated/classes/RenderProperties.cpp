@@ -170,7 +170,7 @@ void __thiscall fn_0054DAE0(uint8_t* self, uint8_t* arg) {
     check_bool_into(self + 0x3a, obj, 0x00956ECCu);
     check_bool_into(self + 0x3b, obj, 0x00956EB8u);
     if (ext_0063EA50(as_ptr(finder(obj, 0x00956EB8u)))) {
-        lift_field<uint8_t>(self, 0x3b) = 1;
+        lift_field<uint8_t>(self, lifted_layout::RenderProperties_Fields::kOffset_field_0x3b) = 1;
     }
 
     // Integer computed as 1000 / value + constant.

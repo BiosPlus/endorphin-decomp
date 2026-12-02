@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/RigEditor.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "RigEditor.h"
 #include <cstdint>
 
 // [0x00453F50]

@@ -16,9 +16,8 @@ extern "C" const char mem_0096AFE8[]; // "MagnetJoint"
 // @class NMData::MagnetJointData
 // @summary Calls vtable slot 59 on self with (arg, 0) and returns arg.
 void* fn_005F0D20(void* self, void* arg) {
-    void** vtbl = lift_field<void**>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_vtable);
-    using VFn = void (*)(void* obj, void* a, int flag);
-    reinterpret_cast<VFn>(vtbl[59])(self, arg, 0);
+    // NMData::MagnetJointData vtable slot 59 (+0xEC: vfunc_59)
+    lift_vcall<void>(self, 59, arg, 0);
     return arg;
 }
 
@@ -40,10 +39,8 @@ extern void* __thiscall fn_005F0FA0(uint8_t* self_off_c) {
     }
 
     uint8_t* transform_iface = self_off_c - 0x8;
-    uintptr_t vtable = *reinterpret_cast<uintptr_t*>(transform_iface);
-    using VFunc20 = uint8_t(__thiscall*)(void*);
-    VFunc20 vfunc_20 = *reinterpret_cast<VFunc20*>(vtable + 0x20);
-    uint8_t flag = vfunc_20(transform_iface);
+    // TransformInterface vtable slot 8 (+0x20)
+    uint8_t flag = lift_vcall<uint8_t>(transform_iface, 8);
 
     result[0x148] = flag;
     return result;
@@ -90,23 +87,20 @@ namespace lift_005EE590 {
 // @field NMData::SkeletalJointData +0x184 void* field_0x184
 // @field NMData::SkeletalJointData +0x308 uint32_t field_0x308
 void fn_005EE590(void* self) {
-    using VSlot33 = void(__thiscall*)(void* self);
-
     auto invoke_slot33 = [](void* obj) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<VSlot33>(vtable[33])(obj);  // vtable offset 0x84
+        lift_vcall<void>(obj, 33); // vtable slot 33 (+0x84): FixedPathJointData/AnimatableTransform::vfunc_33
     };
 
     ext_005EDFD0(self);
 
-    invoke_slot33(lift_field<void*>(self, 0x17C));
-    invoke_slot33(lift_field<void*>(self, 0x180));
-    invoke_slot33(lift_field<void*>(self, 0x184));
+    invoke_slot33(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x17c));
+    invoke_slot33(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x180));
+    invoke_slot33(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x184));
 
-    lift_field<uint32_t>(self, 0x2FC) = 0x0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x2FC) = 0x0;
 
-    ext_00587920(self, lift_field<void*>(self, 0x180), static_cast<uint8_t>(0));
-    ext_00587920(lift_field<void*>(self, 0x17C), lift_field<void*>(self, 0x184), static_cast<uint8_t>(0));
+    ext_00587920(self, lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x180), static_cast<uint8_t>(0));
+    ext_00587920(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x17c), lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x184), static_cast<uint8_t>(0));
 }
 } // namespace lift_005EE590
 
@@ -145,7 +139,7 @@ void* fn_005E2AB0(void* self) {
 
     ext_005E0380(self, &mem_00B45E10);
 
-    mem_00B45E54 = lift_field<uint8_t>(self, 0x178);
+    mem_00B45E54 = lift_field<uint8_t>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x178);
     return &mem_00B45E10;
 }
 } // namespace lift_005E2AB0
@@ -177,11 +171,9 @@ struct alignas(8) StringStorage {
     uint8_t bytes[32];
 };
 
-// Virtual slot invocation: thiscall(obj, arg) via vtable byte offset `slot_off`.
-using VSlot1Fn = void(__thiscall*)(void* self, void* arg);
-static inline void call_vslot1(void* obj, size_t slot_off, void* arg) {
-    void** vt = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<VSlot1Fn>(vt[slot_off / sizeof(void*)])(obj, arg);
+// Virtual slot invocation: thiscall(obj, arg) via vtable slot index `slot`.
+static inline void call_vslot1(void* obj, size_t slot, void* arg) {
+    lift_vcall<void>(obj, slot, arg);
 }
 
 // @name NMData::MagnetJointData::vfunc_21
@@ -200,38 +192,38 @@ extern void __thiscall fn_005F3370(void* self, void* arg) {
     uint32_t found = ext_0063EFE0(arg, mem_0096AFD8);
     int out = 0;
     (static_cast<void>(&found), ext_0053F5F0(&out));
-    lift_field<uint32_t>(self, 0x2FC) = static_cast<uint32_t>(out);
+    lift_field<uint32_t>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x2FC) = static_cast<uint32_t>(out);
 
-    // Object A = field_0x17c: vslot 0x54(arg).
-    call_vslot1(lift_field<void*>(self, 0x17C), 0x54, arg);
+    // Object A = field_0x17c: vtable slot 21 (+0x54, vfunc_21).
+    call_vslot1(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x17c), 21, arg);
 
-    // tmp1 = field_0x14 + "lit1"; A->vslot 0x5C(tmp1); destroy tmp1.
+    // tmp1 = field_0x14 + "lit1"; A->vslot 23 (+0x5C)(tmp1); destroy tmp1.
     StringStorage tmp1{};
     mem_00924ECC(&tmp1, self_bytes + 0x14, mem_0096B500);
-    call_vslot1(lift_field<void*>(self, 0x17C), 0x5C, &tmp1);
+    call_vslot1(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x17c), 23, &tmp1);
     mem_00924FF4(&tmp1);
 
-    // Object C = field_0x180: vslot 0x54(arg).
-    call_vslot1(lift_field<void*>(self, 0x180), 0x54, arg);
+    // Object C = field_0x180: vtable slot 21 (+0x54, vfunc_21).
+    call_vslot1(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x180), 21, arg);
 
-    // tmp2 = field_0x14 + "lit2"; C->vslot 0x5C(tmp2); destroy tmp2.
+    // tmp2 = field_0x14 + "lit2"; C->vslot 23 (+0x5C)(tmp2); destroy tmp2.
     StringStorage tmp2{};
     mem_00924ECC(&tmp2, self_bytes + 0x14, mem_0096B4F4);
-    call_vslot1(lift_field<void*>(self, 0x180), 0x5C, &tmp2);
+    call_vslot1(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x180), 23, &tmp2);
     mem_00924FF4(&tmp2);
 
-    // Object D = field_0x184: vslot 0x54(arg).
-    call_vslot1(lift_field<void*>(self, 0x184), 0x54, arg);
+    // Object D = field_0x184: vtable slot 21 (+0x54, vfunc_21).
+    call_vslot1(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x184), 21, arg);
 
-    // tmp3 = "lit3"; D->vslot 0x5C(tmp3); destroy tmp3.
+    // tmp3 = "lit3"; D->vslot 23 (+0x5C)(tmp3); destroy tmp3.
     StringStorage tmp3{};
     mem_00924FE4(&tmp3, mem_0096B938);
-    call_vslot1(lift_field<void*>(self, 0x184), 0x5C, &tmp3);
+    call_vslot1(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x184), 23, &tmp3);
     mem_00924FF4(&tmp3);
 
     // sub_00587920(this=self, C, 0) then sub_00587920(this=A, D, 0).
-    ext_00587920(self, lift_field<void*>(self, 0x180), static_cast<uint8_t>(0));
-    ext_00587920(lift_field<void*>(self, 0x17C), lift_field<void*>(self, 0x184), static_cast<uint8_t>(0));
+    ext_00587920(self, lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x180), static_cast<uint8_t>(0));
+    ext_00587920(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x17c), lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x184), static_cast<uint8_t>(0));
 }
 } // namespace lift_005F3370
 
@@ -249,9 +241,7 @@ extern const char mem_0096AFE8[];   // literal pushed at 0x005EC329
 extern const char mem_0096AFD8[];   // literal pushed at 0x005EC33F
 extern uint32_t   mem_00A9F724;     // u32 value 0x0098573C loaded at 0x005EC39F / 0x005EC3DA
 
-// Vtable call shapes: slot index = byte offset / 4.
-using VFnThisArg  = void    (*)(void* self, void* arg);   // vtable +0x58 (slot 22)
-using VFnThisBool = uint8_t (*)(void* self);              // vtable +0x70 (slot 28)
+// Vtable slot indices: slot 22 (+0x58), slot 28 (+0x70).
 
 // @name NMData::MagnetJointData::vfunc_22
 // @class NMData::MagnetJointData
@@ -267,36 +257,24 @@ void* fn_005EC320(void* self, void* arg) {
     ext_005EB5A0(self, obj);
 
     void* r = ext_00640110(obj, reinterpret_cast<const char*>(mem_0096AFD8));
-    ext_00640AA0(r, lift_field<uint32_t>(self, 0x2FC));
+    ext_00640AA0(r, lift_field<uint32_t>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x2FC));
 
-    // Three child objects: each vtable slot 22 is invoked with (obj).
-    {
-        void* child = lift_field<void*>(self, 0x17C);
-        void** vt = *reinterpret_cast<void***>(child);
-        reinterpret_cast<VFnThisArg>(vt[22])(child, obj);
-    }
-    {
-        void* child = lift_field<void*>(self, 0x180);
-        void** vt = *reinterpret_cast<void***>(child);
-        reinterpret_cast<VFnThisArg>(vt[22])(child, obj);
-    }
-    {
-        void* child = lift_field<void*>(self, 0x184);
-        void** vt = *reinterpret_cast<void***>(child);
-        reinterpret_cast<VFnThisArg>(vt[22])(child, obj);
-    }
+    // Three child objects: each vtable slot 22 (+0x58: vfunc_22) is invoked with (obj).
+    lift_vcall<void>(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x17c), 22, obj);
+    lift_vcall<void>(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x180), 22, obj);
+    lift_vcall<void>(lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x184), 22, obj);
 
-    void* peer = lift_field<void*>(self, 0x190);
+    void* peer = lift_field<void*>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x190);
     if (peer != nullptr) {
-        void** vt = *reinterpret_cast<void***>(peer);
-        bool changed = reinterpret_cast<VFnThisBool>(vt[28])(peer) != 0;
+        // vtable slot 28 (+0x70)
+        bool changed = lift_vcall<uint8_t>(peer, 28) != 0;
         if (!changed) {
             // Re-check peer's flag against ours only when the virtual call reported no change.
-            changed = lift_field<uint8_t>(peer, 0x178) != lift_field<uint8_t>(self, 0x178);
+            changed = lift_field<uint8_t>(peer, 0x178) != lift_field<uint8_t>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x178);
         }
         if (changed) {
             void* e = ext_00640110(obj, reinterpret_cast<const char*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F724))));
-            (static_cast<void>(lift_field<uint8_t>(self, 0x178)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(e))));
+            (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_MagnetJointData_Fields::kOffset_field_0x178)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(e))));
         }
     }
 

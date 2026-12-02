@@ -87,8 +87,8 @@ intptr_t fn_00407990(void* self, void* msg) {
     const auto sendMessageA = iat_SendMessageA();
 
     // msg is a MSG-like struct: +0x4 message, +0x8 wParam, +0xC lParam.
-    sendMessageA(lift_field<HWND>(self, 0xd8), 0x407, 0, reinterpret_cast<LPARAM>(msg));
-    sendMessageA(lift_field<HWND>(self, 0x148), 0x407, 0, reinterpret_cast<LPARAM>(msg));
+    sendMessageA(lift_field<HWND>(self, lifted_layout::BottomPanel_Fields::kOffset_field_0xd8), 0x407, 0, reinterpret_cast<LPARAM>(msg));
+    sendMessageA(lift_field<HWND>(self, lifted_layout::BottomPanel_Fields::kOffset_field_0x148), 0x407, 0, reinterpret_cast<LPARAM>(msg));
 
     if (lift_field<uint32_t>(msg, 4) == 0x102) {
         HWND focus = iat_GetFocus()();
@@ -256,12 +256,12 @@ extern void __thiscall fn_004082E0(void* self, int32_t frame) {
     int32_t digits = static_cast<int32_t>(log_f);
     (void)ext_006A6DE0;
 
-    if (digits != lift_field<int32_t>(base, 0x3EC)) {
-        void* hwnd = lift_field<void*>(base, 0x268);
+    if (digits != lift_field<int32_t>(base, lifted_layout::BottomPanel_Fields::kOffset_field_0x3ec)) {
+        void* hwnd = lift_field<void*>(base, lifted_layout::BottomPanel_Fields::kOffset_field_0x268);
         void* hdc = reinterpret_cast<GetDCFn>(mem_00925658)(hwnd);
         void* pDC = ext_006A6004(hdc);
 
-        lift_field<int32_t>(base, 0x3EC) = digits;
+        lift_field<int32_t>(base, lifted_layout::BottomPanel_Fields::kOffset_field_0x3ec) = digits;
 
         uint8_t tmp_buf[16] = {};
         int32_t len = reinterpret_cast<CStringStrLenFn>(mem_0092431C)(str_buf, tmp_buf);
@@ -270,15 +270,15 @@ extern void __thiscall fn_004082E0(void* self, int32_t frame) {
         reinterpret_cast<GetTextExtentFn>(mem_00924080)(lift_field<void*>(pDC, 0x8), cstr, len, &sz);
 
         LiftRect rect = {};
-        reinterpret_cast<GetWindowRectFn>(mem_00925690)(lift_field<void*>(base, 0x268), &rect);
+        reinterpret_cast<GetWindowRectFn>(mem_00925690)(lift_field<void*>(base, lifted_layout::BottomPanel_Fields::kOffset_field_0x268), &rect);
         ext_006A5E54(&rect);
 
         int32_t width = sz.cx;
         int32_t height = rect.bottom - rect.top;
         ext_006A5E4E(nullptr, static_cast<uint32_t>(sz.cy), static_cast<uint32_t>(rect.top), static_cast<uint32_t>(width), static_cast<uint32_t>(height), 0, static_cast<uint32_t>(0));
 
-        int32_t* first = lift_field<int32_t*>(base, 0x3F4);
-        int32_t* last = lift_field<int32_t*>(base, 0x3F8);
+        int32_t* first = lift_field<int32_t*>(base, lifted_layout::BottomPanel_Fields::kOffset_field_0x3f4);
+        int32_t* last = lift_field<int32_t*>(base, lifted_layout::BottomPanel_Fields::kOffset_field_0x3f8);
         if (first > last) {
             reinterpret_cast<InvalidParamFn>(mem_00925134)();
         }

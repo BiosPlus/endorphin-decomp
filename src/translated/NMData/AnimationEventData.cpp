@@ -16,7 +16,7 @@ extern "C" void* mem_00AE29D0;
 extern "C" void __thiscall fn_004BFBE0(void* self) {
     // Original pushes the field value before calling ext_00594000, but that callee takes no args
     // and the function does a bare ret, so the push is not modeled here.
-    int32_t v = lift_field<int32_t>(self, 0x168);
+    int32_t v = lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x168);
     if (v != 0) {
         int32_t r = ext_00594000();
         ext_00599F10(static_cast<uint32_t>(r));
@@ -28,10 +28,8 @@ extern "C" void __thiscall fn_004BFBE0(void* self) {
 // @summary Calls this->vtable[15](a, 0x24A, 0) (result discarded) and returns a.
 // @field NMData::AnimationEventData +0x00 void** vptr
 extern "C" void* __thiscall fn_004D3CB0(void* self, void* a) {
-    using VFn = void(__thiscall*)(void* self, void* a, uint32_t id, uint32_t zero);
-    void** vt = *reinterpret_cast<void***>(self);
-    // Third stack slot in the original frame is an artifact of the push layout; modeled as 0.
-    reinterpret_cast<VFn>(vt[15])(self, a, 0x24A, 0);
+    // NMData::AnimationEventData slot 15 (+0x3C)
+    lift_vcall<void>(self, 15, a, uint32_t{0x24A}, uint32_t{0});
     return a;
 }
 extern "C" void* mem_00A9ED30;
@@ -42,10 +40,8 @@ extern "C" void* mem_00A9ED30;
 // @summary Calls this->vtable[15](a, 0x334, 0) (result discarded) and returns a.
 // @field NMData::AnimationEventData +0x00 void** vptr
 extern "C" void* __thiscall fn_004DE1B0(void* self, void* a) {
-    using VFn = void(__thiscall*)(void* self, void* a, uint32_t id, uint32_t zero);
-    void** vt = *reinterpret_cast<void***>(self);
-    // Third stack slot in the original frame is an artifact of the push layout; modeled as 0.
-    reinterpret_cast<VFn>(vt[15])(self, a, 0x334, 0);
+    // NMData::AnimationEventData slot 15 (+0x3C)
+    lift_vcall<void>(self, 15, a, uint32_t{0x334}, uint32_t{0});
     return a;
 }
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
@@ -68,11 +64,10 @@ extern "C" bool __thiscall fn_004BFC20(void* self, const void* unused) {
 // @summary Computes r = ext_006404E0(a, global at mem_00A9ED30), then calls this->vtable[22](r).
 // @field NMData::AnimationEventData +0x00 void** vptr
 extern "C" void __thiscall fn_004DDED0(void* self, void* a) {
-    using VFn = void(__thiscall*)(void* self, void* arg);
     void* g = mem_00A9ED30;
     void* r = ext_006404E0(a, reinterpret_cast<const char*>(g));
-    void** vt = *reinterpret_cast<void***>(self);
-    reinterpret_cast<VFn>(vt[22])(self, r);
+    // NMData::AnimationEventData slot 22 (+0x58): saveToXML
+    lift_vcall<void>(self, 22, r);
 }
 
 // [0x004DE0F0] NMData::AnimationEventData::vfunc_69 (51 bytes)
@@ -87,16 +82,16 @@ extern int mem_00AE29D0;
 // @field NMData::AnimationEventData +0x9A0 int32_t field_0x9a0
 uint32_t fn_004DE0F0(void* self, int32_t x) {
     // delta = x - this->field_0x15c
-    int32_t delta = x - lift_field<int32_t>(self, 0x15c);
+    int32_t delta = x - lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x15c);
 
     // this->field_0x9a0 += delta
-    lift_field<int32_t>(self, 0x9a0) += delta;
+    lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9a0) += delta;
 
     // ForceEventData::vfunc_69(this, x); callee pops its own argument
     ext_004C1AF0(self, static_cast<uint32_t>(x));
 
     // v = this->field_0x168 (read after the call)
-    int32_t v = lift_field<int32_t>(self, 0x168);
+    int32_t v = lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x168);
 
     // Tail call: sub_0047C480 with ecx = mem_00AE29D0 and one stack argument v.
     // Its eax result is returned unchanged.
@@ -140,8 +135,8 @@ void __thiscall fn_004E2700(uint8_t* self) {
         mem_00925134();
     }
 
-    *reinterpret_cast<uint32_t*>(self + 0x9C4) = end;
-    *reinterpret_cast<uint32_t*>(self + 0x9C0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec));
+    lift_field<uint32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c4) = end;
+    lift_field<uint32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec));
 }
 } // namespace lift_004E2700
 
@@ -162,9 +157,8 @@ void __thiscall fn_0048AF30(void* self, void* arg0) {
     local_buf.f8 = 0;
     local_buf.fC = 0;
 
-    using VFunc34 = void(__thiscall*)(void*, void*);
-    void** vtbl = *reinterpret_cast<void***>(arg0);
-    reinterpret_cast<VFunc34>(vtbl[0x38 / 4])(arg0, &local_buf);
+    // DependentSelection slot 14 (+0x38)
+    lift_vcall<void>(arg0, 14, static_cast<void*>(&local_buf));
 
     void* behaviour_data = reinterpret_cast<uint8_t*>(self) - 0x154;
     ext_004C28C0(behaviour_data, &local_buf);
@@ -235,7 +229,7 @@ void fn_00486BE0(void* self, [[maybe_unused]] int32_t arg) {
 
     int32_t g = ext_00594000();
     int32_t r = (ext_00594640(reinterpret_cast<void*>(static_cast<intptr_t>(g))), static_cast<int32_t>(0));
-    lift_field<int32_t>(self, 0x168) = r;
+    lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x168) = r;
     ext_004C0340();
 }
 } // namespace lift_00486BE0
@@ -253,19 +247,19 @@ namespace lift_004E2760 {
 // @field NMData::AnimationEventData +0x160 int32_t field_0x160
 void fn_004E2760(void* self, int32_t arg) {
     // Bail out if field_0xb74 is zero or the enable byte is clear.
-    if (lift_field<int32_t>(self, 0xb74) == 0) {
+    if (lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb74) == 0) {
         return;
     }
-    if (lift_field<uint8_t>(self, 0x17c) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x17c) == 0) {
         return;
     }
     // Nothing to do if the stored argument is unchanged.
-    if (lift_field<int32_t>(self, 0x9cc) == arg) {
+    if (lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9cc) == arg) {
         return;
     }
-    lift_field<int32_t>(self, 0x9cc) = arg;
+    lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9cc) = arg;
     // Only dispatch when the new argument matches field_0x160.
-    if (arg == lift_field<int32_t>(self, 0x160)) {
+    if (arg == lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x160)) {
         ext_004E1F50(self);
     }
 }
@@ -416,9 +410,8 @@ void __thiscall fn_004C28F0(void* self, const void* str_arg) {
 
     ext_004C2790(self, local_str);
 
-    void** vtable = *reinterpret_cast<void***>(self);
-    auto vfunc = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x5C / sizeof(void*)]);
-    vfunc(self, local_str);
+    // ObjectNode/AnimationEventData slot 23 (+0x5C): setName
+    lift_vcall<void>(self, 23, static_cast<void*>(local_str));
 
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(local_str);
 }
@@ -463,10 +456,9 @@ void __thiscall fn_004E1A00(void* self, void* arg0) {
     int32_t val = lift_field<int32_t>(node, 0x8) - 1;
     if (val > lift_field<int32_t>(esi, -0x24) && val <= lift_field<int32_t>(esi, -0x20)) {
         uint8_t* subobj = esi - 0x17C;
-        void** vtable = *reinterpret_cast<void***>(subobj);
-        auto vfunc = reinterpret_cast<const void*(__thiscall*)(void*, void*)>(vtable[5]);
         target = lift_field<void*>(esi, 0x9F4);
-        const void* record = vfunc(subobj, edi);
+        // Subobject slot 5 (+0x14)
+        const void* record = lift_vcall<const void*>(static_cast<void*>(subobj), 5, static_cast<void*>(edi));
         ext_004DE330(target, record);
     }
 }
@@ -495,8 +487,8 @@ extern void __thiscall fn_004E1D60(void* self, const int32_t* range) {
     // Address-only references to satisfy liftwork metadata; no call or read happens at runtime.
     (void)&mem_00925134;
 
-    if (lift_field<int32_t>(self, 0x160) == range[1]) {
-        lift_field<int32_t>(self, 0x9A0) += range[0] - lift_field<int32_t>(self, 0x15C);
+    if (lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x160) == range[1]) {
+        lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9a0) += range[0] - lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x15c);
     }
     ext_004C1B20(self, range);
     ext_004E1AD0(self);
@@ -504,7 +496,7 @@ extern void __thiscall fn_004E1D60(void* self, const int32_t* range) {
     char* slot = reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(g))) + 0x258;
     (void)ext_00493EE0(slot);
     // Original is a jmp: forwards the stack argument slot with field +0x168 and returns via the callee.
-    ext_0047C480(mem_00AE29D0, static_cast<uint32_t>(lift_field<int32_t>(self, 0x168)));
+    ext_0047C480(mem_00AE29D0, static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x168)));
 }
 } // namespace lift_004E1D60
 
@@ -615,7 +607,7 @@ uintptr_t fn_004E3BF0(void* self, void* arg) {
     uintptr_t mgr = static_cast<uint32_t>(ext_00594000());
     ext_00662420(reinterpret_cast<void*>(mgr + 0x1c8), static_cast<DWORD>(reinterpret_cast<uintptr_t>(edi)));
 
-    if (lift_field<uint8_t>(self, 0x9d4) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d4) != 0) {
         ext_004DE020(self);
     }
 
@@ -631,16 +623,10 @@ uintptr_t fn_004E3BF0(void* self, void* arg) {
                  lift_field<int32_t*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_pointer), range,
                  lift_field<int32_t*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_pointer_0x988));
 
-    // Vtable slots are addressed by byte offset (+0x0C, +0xD8), as in the original.
-    void** vt4 = lift_field<void**>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_pointers);
-    using VFn = uintptr_t(__thiscall*)(void* self, void* a, void* b);
-    uintptr_t t1 = reinterpret_cast<VFn>(*reinterpret_cast<void**>(
-        reinterpret_cast<uint8_t*>(vt4) + 0x0c))(esi + 0x4, mem_00B40640, esi + 0x0c);
+    // TransformInterface subobject slot 3 (+0x0C) and primary vtable slot 54 (+0xD8).
+    uintptr_t t1 = lift_vcall<uintptr_t>(static_cast<void*>(esi + 0x4), 3, mem_00B40640, static_cast<void*>(esi + 0x0c));
 
-    void** vt0 = lift_field<void**>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_vtable);
-    using VSelf = uintptr_t(__thiscall*)(void* self);
-    uintptr_t e2 = reinterpret_cast<VSelf>(*reinterpret_cast<void**>(
-        reinterpret_cast<uint8_t*>(vt0) + 0xd8))(self);
+    uintptr_t e2 = lift_vcall<uintptr_t>(self, 54);
 
     uintptr_t r1 = (static_cast<void>(e2), static_cast<void>(t1), ext_00493E40(arg));
 
@@ -656,7 +642,7 @@ uintptr_t fn_004E3BF0(void* self, void* arg) {
         result = r3;
     }
 
-    ext_004E1DC0(self, lift_field<uint8_t>(self, 0x990));
+    ext_004E1DC0(self, lift_field<uint8_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x990));
     return result;
 }
 } // namespace lift_004E3BF0
@@ -673,23 +659,22 @@ namespace lift_004C1F90 {
 // @field NMData::AnimationEventData +0x16C void* field_0x16c
 // @field NMData::AnimationEventData +0x17C uint8_t field_0x17c
 extern void __thiscall fn_004C1F90(void* self, void* arg1, uint32_t arg2, uint32_t arg3) {
-    using VFunc9 = const void* (__thiscall*)(void*);
-    void** vtable = *reinterpret_cast<void***>(arg1);
-    const void* name_ptr = reinterpret_cast<VFunc9>(vtable[9])(arg1);
+    // ObjectNode/AnimationEventData slot 9 (+0x24): getName
+    const void* name_ptr = lift_vcall<const void*>(arg1, 9);
 
     uint32_t dummy_ctx = arg2;
     (static_cast<void>("m_name"), ext_00486CB0(&dummy_ctx, reinterpret_cast<const char*>(self) + 0x14, reinterpret_cast<const char*>(name_ptr)));
     ext_0058D800(self, arg1, reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)), reinterpret_cast<void*>(static_cast<uintptr_t>(arg3)));
 
-    int32_t lhs_15c = lift_field<int32_t>(self, 0x15C);
+    int32_t lhs_15c = lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x15c);
     int32_t rhs_15c = lift_field<int32_t>(arg1, 0x15C);
     (static_cast<void>("m_startFrame"), ext_004769F0(reinterpret_cast<const int32_t*>(&lhs_15c), &lhs_15c, reinterpret_cast<const char*>(&rhs_15c)));
 
-    int32_t lhs_160 = lift_field<int32_t>(self, 0x160);
+    int32_t lhs_160 = lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x160);
     int32_t rhs_160 = lift_field<int32_t>(arg1, 0x160);
     (static_cast<void>("m_endFrame"), ext_004769F0(reinterpret_cast<const int32_t*>(&lhs_160), &lhs_160, reinterpret_cast<const char*>(&rhs_160)));
 
-    uint8_t lhs_17c = lift_field<uint8_t>(self, 0x17C);
+    uint8_t lhs_17c = lift_field<uint8_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x17c);
     uint8_t rhs_17c = lift_field<uint8_t>(arg1, 0x17C);
     (static_cast<void>("m_isEnabled"), ext_0049AD90(reinterpret_cast<const unsigned char*>(&lhs_17c), reinterpret_cast<const unsigned char*>(&lhs_17c), reinterpret_cast<const char*>(&rhs_17c)));
 
@@ -730,30 +715,29 @@ void* __thiscall fn_004DDF00(void* self, void* node) {
     ext_004C1DE0(self, node);
 
     void* child = ext_00640110(node, reinterpret_cast<const char*>(mem_00949DA0));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x9D6)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d6)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
     child = ext_00640110(node, reinterpret_cast<const char*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F43C))));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x9D5)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d5)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
-    ext_0067EF60(node, lift_field<float>(self, 0x998), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00949D94)), mem_00A9F9C4);
-    ext_0067EF60(node, lift_field<float>(self, 0x994), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F488)))), mem_00A9F61C);
+    ext_0067EF60(node, lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x998), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00949D94)), mem_00A9F9C4);
+    ext_0067EF60(node, lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x994), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F488)))), mem_00A9F61C);
 
     ext_004C45F0(static_cast<uint8_t*>(self) + 0x18C, node, 0);
 
     child = ext_00640110(node, reinterpret_cast<const char*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F684))));
-    ext_00640A50(child, static_cast<int>(lift_field<int32_t>(self, 0x9A0)));
+    ext_00640A50(child, static_cast<int>(lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9a0)));
 
     child = ext_00640110(node, reinterpret_cast<const char*>(mem_00949D7C));
-    ext_00640A50(child, static_cast<int>(lift_field<int32_t>(self, 0x9A4)));
+    ext_00640A50(child, static_cast<int>(lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9a4)));
 
     child = ext_00640110(node, reinterpret_cast<const char*>(mem_00949D68));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x990)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x990)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
     void* subNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EDE8)), 0)));
     void* subObj = static_cast<uint8_t*>(self) + 0x9E0;
-    void** vtable = *reinterpret_cast<void***>(subObj);
-    using VFunc22 = void(__thiscall*)(void*, void*);
-    reinterpret_cast<VFunc22>(vtable[0x58 / sizeof(void*)])(subObj, subNode);
+    // Subobject slot 22 (+0x58): saveToXML
+    lift_vcall<void>(subObj, 22, subNode);
 
     return node;
 }
@@ -780,8 +764,8 @@ void __thiscall fn_004E3570(void* self, uint32_t arg) {
         mem_00925134();
     }
 
-    lift_field<uint32_t>(self, 0x9C0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(container));
-    lift_field<uint32_t>(self, 0x9C4) = end_ptr;
+    lift_field<uint32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(container));
+    lift_field<uint32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c4) = end_ptr;
 }
 } // namespace lift_004E3570
 
@@ -844,18 +828,18 @@ void __thiscall fn_004E4ED0(void* self, void* node) {
         tmp = ext_0063EFE0(node, reinterpret_cast<const char*>(mem_00A9F43C));
         ext_00427640(base + 0x9D5, &tmp, static_cast<uint8_t*>(nullptr));
 
-        lift_field<float>(base, 0x998) =
+        lift_field<float>(base, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x998) =
             (static_cast<void>(mem_00A9F9C4), ext_0067EE80(node, reinterpret_cast<const char*>(reinterpret_cast<const void*>(0x00949D94u))));
     }
 
-    lift_field<float>(base, 0x994) =
+    lift_field<float>(base, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x994) =
         (static_cast<void>(mem_00A9F61C), ext_0067EE80(node, reinterpret_cast<const char*>(reinterpret_cast<const void*>(mem_00A9F488))));
 
     uint32_t tmp_a0 = ext_0063EFE0(node, reinterpret_cast<const char*>(mem_00A9F684));
-    (static_cast<void>(&tmp_a0), ext_0053F5F0(reinterpret_cast<int*>(&lift_field<int32_t>(base, 0x9A0))));
+    (static_cast<void>(&tmp_a0), ext_0053F5F0(reinterpret_cast<int*>(&lift_field<int32_t>(base, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9a0))));
 
     uint32_t tmp_a4 = ext_0063EFE0(node, reinterpret_cast<const char*>(0x00949D7Cu));
-    (static_cast<void>(&tmp_a4), ext_0053F5F0(reinterpret_cast<int*>(&lift_field<int32_t>(base, 0x9A4))));
+    (static_cast<void>(&tmp_a4), ext_0053F5F0(reinterpret_cast<int*>(&lift_field<int32_t>(base, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9a4))));
 
     ext_004DE180(self);
 
@@ -865,22 +849,20 @@ void __thiscall fn_004E4ED0(void* self, void* node) {
     uint8_t* g0 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
     uint8_t* g0_sub = lift_field<uint8_t*>(g0, 0x26C);
     if (lift_field<uint32_t>(g0_sub, 0x538) < mem_009849BC) {
-        lift_field<uint8_t>(base, 0x9D4) = 1;
+        lift_field<uint8_t>(base, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d4) = 1;
     }
 
     uint8_t* g1 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
     uint8_t* g1_sub = lift_field<uint8_t*>(g1, 0x26C);
     if (lift_field<uint32_t>(g1_sub, 0x538) < mem_009849B8) {
-        uint8_t* obj_168 = lift_field<uint8_t*>(base, 0x168);
+        uint8_t* obj_168 = lift_field<uint8_t*>(base, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x168);
         uint8_t* iface = obj_168 + 0x8;
-        auto vfn1 = reinterpret_cast<uint32_t(__thiscall*)(void*, uint32_t)>(
-            (*reinterpret_cast<void***>(iface))[0x14 / 4]);
-        uint32_t res = vfn1(iface, mem_00B40640);
+        // AnimationInterface slot 5 (+0x14)
+        uint32_t res = lift_vcall<uint32_t>(static_cast<void*>(iface), 5, mem_00B40640);
 
         uint8_t* tif = base + 0x4;
-        auto vfn2 = reinterpret_cast<void*(__thiscall*)(void*, uint32_t, uint32_t)>(
-            (*reinterpret_cast<void***>(tif))[0xC / 4]);
-        void* target = vfn2(tif, mem_00B40640, res);
+        // TransformInterface slot 3 (+0x0C)
+        void* target = lift_vcall<void*>(static_cast<void*>(tif), 3, mem_00B40640, res);
         ext_0067E820(reinterpret_cast<float*>(target), static_cast<const float*>(nullptr));
     }
 
@@ -891,9 +873,8 @@ void __thiscall fn_004E4ED0(void* self, void* node) {
             child = 0x00B53B30u;
         }
         uint8_t* obj_9e0 = base + 0x9E0;
-        auto vfn3 = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(
-            (*reinterpret_cast<void***>(obj_9e0))[0x54 / 4]);
-        vfn3(obj_9e0, child);
+        // LoadableFromXML slot 21 (+0x54): loadFromXML
+        lift_vcall<void>(static_cast<void*>(obj_9e0), 21, child);
     }
 
     ext_004E3DE0(self);
@@ -930,45 +911,45 @@ extern void (__thiscall ext_006622D0)(void*, void*);
 extern void (*mem_00925134)(void); // "P{b"
 
 void __thiscall fn_004E7280(void* self) {
-    void* obj1 = lift_field<void*>(self, 0xb74);
+    void* obj1 = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb74);
     if (obj1 != nullptr) {
         ext_004E3AB0(obj1);
-        void* obj1_del = lift_field<void*>(self, 0xb74);
+        void* obj1_del = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb74);
         if (obj1_del != nullptr) {
             ext_004E35B0(obj1_del);
             ext_006A5C5C(obj1_del);
         }
-        lift_field<void*>(self, 0xb74) = nullptr;
+        lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb74) = nullptr;
     }
 
-    void* obj2 = lift_field<void*>(self, 0xb78);
+    void* obj2 = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb78);
     if (obj2 != nullptr) {
         ext_004E5990(obj2);
-        void* obj2_del = lift_field<void*>(self, 0xb78);
+        void* obj2_del = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb78);
         if (obj2_del != nullptr) {
             ext_004E5AE0(obj2_del);
             ext_006A5C5C(obj2_del);
         }
-        lift_field<void*>(self, 0xb78) = nullptr;
+        lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb78) = nullptr;
     }
 
-    lift_field<float>(self, 0x9d8) = 0.0f;
-    lift_field<float>(self, 0x9dc) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d8) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9dc) = 0.0f;
 
     int32_t mgr = ext_00594000();
     ext_006622D0(reinterpret_cast<void*>(static_cast<uintptr_t>(mgr) + 0x168),
                  reinterpret_cast<uint8_t*>(self) + 0x180);
 
-    uint32_t end_val = lift_field<uint32_t>(self, 0x9b8);
-    uint32_t beg_val = lift_field<uint32_t>(self, 0x9b4);
+    uint32_t end_val = lift_field<uint32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9b8);
+    uint32_t beg_val = lift_field<uint32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9b4);
     if (beg_val > end_val) {
         mem_00925134();
     }
 
-    lift_field<void*>(self, 0x9c0) = reinterpret_cast<uint8_t*>(self) + 0x9b0;
-    lift_field<uint32_t>(self, 0x9c4) = end_val;
-    lift_field<int32_t>(self, 0x9c8) = 0x7fffffff;
-    lift_field<int32_t>(self, 0x9cc) = 0x7fffffff;
+    lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c0) = reinterpret_cast<uint8_t*>(self) + 0x9b0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c4) = end_val;
+    lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c8) = 0x7fffffff;
+    lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9cc) = 0x7fffffff;
 
 }
 } // namespace lift_004E7280
@@ -1000,61 +981,61 @@ void fn_004E70B0(void* self) {
     ext_004E4690(self);
     ext_004DE180(self);
 
-    lift_field<int32_t>(self, 0x9C8) = 0x7FFFFFFF;
-    lift_field<int32_t>(self, 0x9CC) = 0x7FFFFFFF;
+    lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c8) = 0x7FFFFFFF;
+    lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9cc) = 0x7FFFFFFF;
 
     void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
-    lift_field<float>(self, 0x9DC) = (ext_00594070(mgr), 0.0f);
+    lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9dc) = (ext_00594070(mgr), 0.0f);
 
     float fps = lift_field<float>(mgr, 0x234);
-    int32_t frame_count = lift_field<int32_t>(self, 0x9A0);
-    lift_field<float>(self, 0x9D8) = (1.0f / fps) * static_cast<float>(frame_count);
+    int32_t frame_count = lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9a0);
+    lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d8) = (1.0f / fps) * static_cast<float>(frame_count);
 
     uintptr_t local_vec[4] = {0, 0, 0, 0};
     void* res = (static_cast<void>(static_cast<uint8_t*>(self) + 0x16C), static_cast<void>(local_vec), static_cast<void>(0), ext_00660A50());
     ext_0048BC80(res, static_cast<void*>(nullptr), static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 
-    if (lift_field<uint8_t>(self, 0x9D6) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d6) != 0) {
         void* mem = ext_006A5C62(static_cast<uint32_t>(0x78));
         void* obj = nullptr;
         if (mem != nullptr) {
             ext_004E3A30(mem);
             obj = mem;
         }
-        void* old_obj = lift_field<void*>(self, 0xB74);
+        void* old_obj = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb74);
         if (obj != old_obj && old_obj != nullptr) {
             ext_004E35B0(old_obj);
             ext_006A5C5C(old_obj);
         }
-        lift_field<void*>(self, 0xB74) = obj;
+        lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb74) = obj;
         ext_004E3F20(obj, self, local_vec);
     }
 
-    if (lift_field<uint8_t>(self, 0x9D5) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d5) != 0) {
         void* mem = ext_006A5C62(static_cast<uint32_t>(0x1AC));
         void* obj = nullptr;
         if (mem != nullptr) {
             ext_004E5C40(mem);
             obj = mem;
         }
-        void* old_obj = lift_field<void*>(self, 0xB78);
+        void* old_obj = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb78);
         if (obj != old_obj && old_obj != nullptr) {
             ext_004E5AE0(old_obj);
             ext_006A5C5C(old_obj);
         }
-        lift_field<void*>(self, 0xB78) = obj;
+        lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb78) = obj;
         ext_004E5D50(obj, self, local_vec);
     }
 
     void* mgr2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     ext_00662400(static_cast<uint8_t*>(mgr2) + 0x168, static_cast<DWORD>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x180)));
 
-    uint32_t begin_ptr = lift_field<uint32_t>(self, 0x9B4);
-    if (begin_ptr > lift_field<uint32_t>(self, 0x9B8)) {
+    uint32_t begin_ptr = lift_field<uint32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9b4);
+    if (begin_ptr > lift_field<uint32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9b8)) {
         mem_00925134();
     }
-    lift_field<void*>(self, 0x9C0) = static_cast<uint8_t*>(self) + 0x9B0;
-    lift_field<uint32_t>(self, 0x9C4) = begin_ptr;
+    lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c0) = static_cast<uint8_t*>(self) + 0x9B0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c4) = begin_ptr;
 
     if (local_vec[1] != 0) {
         ext_006A5C5C(reinterpret_cast<void*>(local_vec[1]));
@@ -1072,14 +1053,13 @@ extern uintptr_t mem_00925134; // "P{b"
 // @summary Collects strings from field_0x168+0x160 and the tree at field_0x168+0x5A4 into a temporary vector, passes it to ext_004C28C0, and destroys the vector.
 // @field NMData::AnimationEventData +0x168 void* field_0x168
 void fn_004D30E0(void* self) {
-    void* target = lift_field<void*>(self, 0x168);
+    void* target = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x168);
     if (target == nullptr) {
         return;
     }
 
     using StringDtorFn = void (__thiscall*)(void*);
     using InvalidParamFn = void (__cdecl*)(void);
-    using GetStringFn = void* (__thiscall*)(void*, void*);
 
     auto string_dtor = reinterpret_cast<StringDtorFn>(mem_00924FF4);
     auto invalid_param = reinterpret_cast<InvalidParamFn>(mem_00925134);
@@ -1089,12 +1069,12 @@ void fn_004D30E0(void* self) {
     uint8_t temp_str[28];
 
     void* sub160 = static_cast<uint8_t*>(target) + 0x160;
-    void** sub160_vtbl = lift_field<void**>(sub160, 0);
-    void* ret_str = reinterpret_cast<GetStringFn>(sub160_vtbl[3])(sub160, temp_str);
+    // ObjectNode/AnimatableTransform slot 3 (+0x0C): BuildAncestorPath
+    void* ret_str = lift_vcall<void*>(sub160, 3, static_cast<void*>(temp_str));
     ext_0040ECB0(&vec[1], ret_str);
     string_dtor(temp_str);
 
-    void* tree = static_cast<uint8_t*>(lift_field<void*>(self, 0x168)) + 0x5A4;
+    void* tree = static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x168)) + 0x5A4;
     void* head = lift_field<void*>(tree, 0x4);
     void* first_node = lift_field<void*>(head, 0x0);
 
@@ -1120,8 +1100,8 @@ void fn_004D30E0(void* self) {
         }
 
         void* entry_obj = lift_field<void*>(iter.node, 0x28);
-        void** entry_vtbl = lift_field<void**>(entry_obj, 0);
-        void* entry_str = reinterpret_cast<GetStringFn>(entry_vtbl[3])(entry_obj, temp_str);
+        // ObjectNode/AnimatableTransform slot 3 (+0x0C): BuildAncestorPath
+        void* entry_str = lift_vcall<void*>(entry_obj, 3, static_cast<void*>(temp_str));
         ext_0040ECB0(&vec[1], entry_str);
         string_dtor(temp_str);
 
@@ -1168,26 +1148,26 @@ extern void (__cdecl* mem_00925134)(void); // "P{b"
 void __thiscall fn_004E4550(void* self, int32_t frame) {
     (void)&mem_00925134;
 
-    if (lift_field<uint8_t>(self, 0x17C) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x17c) == 0) {
         return;
     }
 
-    int32_t start_frame = lift_field<int32_t>(self, 0x15C);
-    if (frame == start_frame && lift_field<int32_t>(self, 0x9C8) != frame) {
-        void* sub_b74 = lift_field<void*>(self, 0xB74);
+    int32_t start_frame = lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x15c);
+    if (frame == start_frame && lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c8) != frame) {
+        void* sub_b74 = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb74);
         if (sub_b74 != nullptr) {
             ext_004E1E90(sub_b74);
         }
-        void* sub_b78 = lift_field<void*>(self, 0xB78);
+        void* sub_b78 = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb78);
         if (sub_b78 != nullptr) {
             ext_004E4350(sub_b78, self, mem_00B40640);
-            float time_val = lift_field<float>(self, 0x9D8);
-            void* sub_b78_cur = lift_field<void*>(self, 0xB78);
-            float weight_val = lift_field<float>(self, 0x998);
+            float time_val = lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d8);
+            void* sub_b78_cur = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb78);
+            float weight_val = lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x998);
             ext_004E27A0(sub_b78_cur, weight_val, time_val);
         }
-    } else if (frame > start_frame && frame < lift_field<int32_t>(self, 0x160)) {
-        if (lift_field<void*>(self, 0xB74) != nullptr && lift_field<int32_t>(self, 0x9C8) != frame) {
+    } else if (frame > start_frame && frame < lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x160)) {
+        if (lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb74) != nullptr && lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c8) != frame) {
             uint32_t end_iter[2];
             uint8_t* vec_9b0 = static_cast<uint8_t*>(self) + 0x9B0;
             uint8_t* iter_9c0 = static_cast<uint8_t*>(self) + 0x9C0;
@@ -1196,28 +1176,28 @@ void __thiscall fn_004E4550(void* self, int32_t frame) {
                 int32_t* elem_ptr = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(ext_00492A50(iter_9c0)));
                 if (frame == *elem_ptr) {
                     ext_00425E30(iter_9c0);
-                    ext_004E1E90(lift_field<void*>(self, 0xB74));
+                    ext_004E1E90(lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb74));
                 }
             }
         }
-        void* sub_b78 = lift_field<void*>(self, 0xB78);
+        void* sub_b78 = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb78);
         if (sub_b78 != nullptr) {
-            float time_val = lift_field<float>(self, 0x9D8);
-            float weight_val = lift_field<float>(self, 0x998);
+            float time_val = lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d8);
+            float weight_val = lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x998);
             ext_004E27A0(sub_b78, weight_val, time_val);
         }
-        lift_field<float>(self, 0x9D8) = lift_field<float>(self, 0x9DC) + lift_field<float>(self, 0x9D8);
+        lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d8) = lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9dc) + lift_field<float>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9d8);
     }
 
-    int32_t last_frame = static_cast<int32_t>(static_cast<uint32_t>(lift_field<int32_t>(self, 0x160)) - 1u);
+    int32_t last_frame = static_cast<int32_t>(static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x160)) - 1u);
     if (frame == last_frame) {
-        void* sub_b78 = lift_field<void*>(self, 0xB78);
+        void* sub_b78 = lift_field<void*>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0xb78);
         if (sub_b78 != nullptr) {
             ext_004E2FE0(sub_b78);
         }
     }
 
-    lift_field<int32_t>(self, 0x9C8) = frame;
+    lift_field<int32_t>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_field_0x9c8) = frame;
 }
 } // namespace lift_004E4550
 

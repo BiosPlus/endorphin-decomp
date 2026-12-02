@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/MetaBodyJointSelection.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MetaBodyJointSelection.h"
 
 // [0x004EC700] MetaBodyJointSelection::vfunc_0_off_18 (159 bytes)
 namespace lift_004EC700 {
@@ -21,7 +22,7 @@ void fn_004EC700(void* self, uint32_t* outA, uint32_t* outB, uint32_t* statusC, 
     outA[2] = r[2];
     ext_004940E0(outA, 0x1000, 1);
     ext_004940E0(outA, 0x2000, 1);
-    outA[1] = lift_field<uint32_t>(self, 0x20);
+    outA[1] = lift_field<uint32_t>(self, lifted_layout::MetaBodyJointSelection_Fields::kOffset_field_0x20);
 
     // Record B
     r = static_cast<uint32_t*>(ext_00494000(scratch, 8, 0, 0));
@@ -31,7 +32,7 @@ void fn_004EC700(void* self, uint32_t* outA, uint32_t* outB, uint32_t* statusC, 
     ext_004940E0(outB, 0x1000, 1);
 
     *statusC = 6;
-    outB[1] = lift_field<uint32_t>(self, 0x20);
+    outB[1] = lift_field<uint32_t>(self, lifted_layout::MetaBodyJointSelection_Fields::kOffset_field_0x20);
     *statusD = 6;
 }
 } // namespace lift_004EC700

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/CharRef.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AdvXMLParser_CharRef.h"
 
 // [0x0063E270] AdvXMLParser::CharRef::vfunc_3 (23 bytes)
 namespace lift_0063E270 {
@@ -29,7 +30,7 @@ extern void (__thiscall* mem_0092506C)(void* self, unsigned int count, char ch);
 // @summary Constructs a one-character std::string from the CharRef's stored char (+0x24) into the caller's sret buffer and returns that buffer.
 // @field AdvXMLParser::CharRef +0x24 uint8_t field_0x24
 void* __thiscall fn_0063E390(void* self, void* out) {
-    uint8_t ch = lift_field<uint8_t>(self, 0x24);
+    uint8_t ch = lift_field<uint8_t>(self, lifted_layout::AdvXMLParser_CharRef_Fields::kOffset_field_0x24);
     mem_0092506C(out, 1u, static_cast<char>(ch));
     return out;
 }
@@ -56,7 +57,7 @@ void __thiscall fn_006409B0(void* self, void* ctx) {
     lift_field<uint8_t>(ctx, 0x11) = 0;
     mem_00924ED0(lift_field<void*>(ctx, 0x08), mem_0097CD10);
 
-    int ch = static_cast<int>(static_cast<int8_t>(lift_field<uint8_t>(self, 0x24)));
+    int ch = static_cast<int>(static_cast<int8_t>(lift_field<uint8_t>(self, lifted_layout::AdvXMLParser_CharRef_Fields::kOffset_field_0x24)));
     const char* text = ext_00640960(ch, buf, 10);
 
     lift_field<uint8_t>(ctx, 0x11) = 0;

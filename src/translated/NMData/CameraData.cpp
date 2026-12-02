@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/CameraData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_CameraData.h"
 #include <new>
 #include <string>
 
@@ -74,17 +75,17 @@ void fn_005D13B0(void* self) {
     mem_00B3F200 = 1;
 
     // Query the float through vtable slot 1 (offset 4) of the object at +0x25C.
-    void* obj = lift_field<void*>(self, 0x25C);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x25c);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using QueryFn = float(__thiscall*)(void* self, float* out);
     auto query = reinterpret_cast<QueryFn>(vtbl[1]);
-    float value = query(obj, &lift_field<float>(self, 0x258));
+    float value = query(obj, &lift_field<float>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x258));
 
     // Store the value into the element at index 0 of the inline array at +0x204.
     uint32_t* elem = ext_005B11D0(reinterpret_cast<uintptr_t>(self) + 0x204, 0);
     *reinterpret_cast<float*>(elem) = value;
 
-    lift_field<uint8_t>(self, 0x208) = 1;
+    lift_field<uint8_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x208) = 1;
     mem_00B3F200 = 0;
 }
 } // namespace lift_005D13B0
@@ -175,7 +176,7 @@ void* fn_005DD190(void* self, void* arg) {
 
     void* res;
     if (vslot<uint8_t>(sub4, 0x1C)) {
-        res = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(p15c), static_cast<void>(lift_field<uintptr_t>(self, 0xE8)), ext_00493E50(arg))));
+        res = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(p15c), static_cast<void>(lift_field<uintptr_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0xe8)), ext_00493E50(arg))));
     } else {
         uintptr_t g = static_cast<uintptr_t>(static_cast<uint32_t>(mem_00B40640));
         uintptr_t r = vslot<uintptr_t>(sub4, 0x0C, g);
@@ -189,7 +190,7 @@ void* fn_005DD190(void* self, void* arg) {
 
     void* ebx = reinterpret_cast<void*>((static_cast<void>(res), ext_00493E70(arg)));
 
-    void* const p154 = lift_field<void*>(self, 0x154);
+    void* const p154 = lift_field<void*>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x154);
     if (p154) {
         ext_00548190(p154, self);
     }
@@ -198,8 +199,8 @@ void* fn_005DD190(void* self, void* arg) {
     void* edi2 = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(p210), static_cast<void>(r480), ext_00493E40(arg))));
     lift_field<void*>(edi2, 0x20) = p210;
 
-    lift_field<void*>(self, 0x2C4) = edi2;
-    ext_005CFE10(self, lift_field<uint8_t>(self, 0x1F2));
+    lift_field<void*>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x2c4) = edi2;
+    ext_005CFE10(self, lift_field<uint8_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x1f2));
 
     vslot<void>(ebx, 0x0C, edi2);
     return ebx;
@@ -256,7 +257,7 @@ void fn_005DDA40(void* self, const void* arg1) {
     (void)&mem_00B40640;
 
     bool had_handle = false;
-    if (lift_field<uint32_t>(self, 0x154) != 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x154) != 0) {
         had_handle = true;
         ext_005CFC80(self);
     }
@@ -272,7 +273,7 @@ void fn_005DDA40(void* self, const void* arg1) {
     auto assign = *reinterpret_cast<StringAssignFn*>(&mem_00924FDC);
     assign(member, temp);
 
-    uint32_t handle = lift_field<uint32_t>(self, 0x158);
+    uint32_t handle = lift_field<uint32_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x158);
     if (handle != 0 && had_handle) {
         ext_005DD090(self, reinterpret_cast<void*>(static_cast<uintptr_t>(handle)));
     }
@@ -325,11 +326,11 @@ void* __thiscall fn_005D0D30(void* self, void* arg0) {
     ext_0058F650(self, esi);
 
     void* child = ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA6C)));
-    void* rec = ext_005CFCC0(lift_field<uint32_t>(self, 0x260));
+    void* rec = ext_005CFCC0(lift_field<uint32_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x260));
     ext_00427550(&child, mem_00924FF0(rec));
 
     child = ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F808)));
-    uint32_t idx1 = lift_field<uint32_t>(self, 0x25C);
+    uint32_t idx1 = lift_field<uint32_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x25c);
     void* str1 = reinterpret_cast<void*>(0x00B45890u + idx1 * 28u);
     ext_00427550(&child, mem_00924FF0(str1));
 
@@ -337,26 +338,26 @@ void* __thiscall fn_005D0D30(void* self, void* arg0) {
     ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F45C))), ext_005B11E0(arr, 1));
     ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F460))), ext_005B11E0(arr, 2));
     ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F9A8))), ext_005B11E0(arr, 5));
-    ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F870))), lift_field<float>(self, 0x204));
+    ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F870))), lift_field<float>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x204));
     ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F668))), ext_005B11E0(arr, 0));
-    ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F550))), lift_field<float>(self, 0x1F4));
+    ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F550))), lift_field<float>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x1f4));
     ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F698))), ext_005B11E0(arr, 3));
     ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F47C))), ext_005B11E0(arr, 4));
 
     child = ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F648)));
-    uint32_t idx2 = lift_field<uint32_t>(self, 0x208);
+    uint32_t idx2 = lift_field<uint32_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x208);
     void* str2 = reinterpret_cast<void*>(0x00B45938u + idx2 * 28u);
     ext_00427550(&child, mem_00924FF0(str2));
 
-    (static_cast<void>(lift_field<uint8_t>(self, 0x1F0)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FACC)))))));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x1F1)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00965D30u)))))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x1f0)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FACC)))))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x1f1)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00965D30u)))))));
     (static_cast<void>(ext_005CFE50(self)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00965D20u)))))));
 
     ext_005D0980(static_cast<char*>(self) + 0x1A8, esi);
 
-    ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F66C))), lift_field<float>(self, 0x1FC));
-    ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F634))), lift_field<float>(self, 0x1F8));
-    ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F97C))), lift_field<float>(self, 0x200));
+    ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F66C))), lift_field<float>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x1fc));
+    ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F634))), lift_field<float>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x1f8));
+    ext_00640BC0(ext_00640110(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F97C))), lift_field<float>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x200));
 
     return esi;
 }
@@ -431,8 +432,8 @@ void __thiscall fn_005DD3D0(uint8_t* self, uint8_t* arg1) {
     tmp = ext_0063EFE0(arg1, mem_00A9F808);
     ext_004275E0(&str2, (void*)(uintptr_t)tmp);
 
-    lift_field<uint32_t>(self, 0x260) = (uint32_t)ext_005CFCE0(&str1);
-    lift_field<uint32_t>(self, 0x25C) = ext_005CFD20(&str2);
+    lift_field<uint32_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x260) = (uint32_t)ext_005CFCE0(&str1);
+    lift_field<uint32_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x25c) = ext_005CFD20(&str2);
 
     tmp = ext_0063EFE0(arg1, mem_00A9F45C);
     ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(self + 0x210)), 1))), reinterpret_cast<float*>(&tmp));
@@ -465,7 +466,7 @@ void __thiscall fn_005DD3D0(uint8_t* self, uint8_t* arg1) {
     } else {
         typedef uint8_t (__thiscall *vfunc_t)(void*);
         void** vtbl = *(void***)(self + 0x4);
-        lift_field<uint8_t>(self, 0x1F1) = ((vfunc_t)vtbl[8])(self + 0x4);
+        lift_field<uint8_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x1f1) = ((vfunc_t)vtbl[8])(self + 0x4);
     }
 
     uint32_t v_a = ext_0063EFE0(arg1, mem_00A9F9A8);
@@ -489,7 +490,7 @@ void __thiscall fn_005DD3D0(uint8_t* self, uint8_t* arg1) {
     if (!is_sentinel_005DD3D0(v_d)) {
         std::string str3;
         ext_004275E0(&str3, (void*)(uintptr_t)v_d);
-        lift_field<uint32_t>(self, 0x208) = (uint32_t)ext_005CFDB0(&str3);
+        lift_field<uint32_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x208) = (uint32_t)ext_005CFDB0(&str3);
     }
 
     uint32_t v_f = ext_0063EFE0(arg1, mem_00A9F66C);
@@ -508,8 +509,8 @@ void __thiscall fn_005DD3D0(uint8_t* self, uint8_t* arg1) {
 
     tmp = ext_0063EFE0(arg1, (const char*)0x00965D20);
     ext_00427640(self + 0x1F2, &tmp, static_cast<uint8_t*>(nullptr));
-    ext_005CFE10(self, (uint32_t)lift_field<uint8_t>(self, 0x1F2));
-    lift_field<uint8_t>(self, 0x214) = 1;
+    ext_005CFE10(self, (uint32_t)lift_field<uint8_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x1f2));
+    lift_field<uint8_t>(self, lifted_layout::NMData_CameraData_Fields::kOffset_field_0x214) = 1;
 }
 } // namespace lift_005DD3D0
 

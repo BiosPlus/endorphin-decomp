@@ -81,16 +81,16 @@ void fn_0053D0D0(void* self, uint32_t arg1) {
     reinterpret_cast<PFN_v_u32>(mem_0092546C)(4u);      // glPushAttrib(GL_ENABLE_BIT-style mask 4)
     reinterpret_cast<PFN_v_f>(mem_00925520)(1.0f);      // glLineWidth(1.0)
 
-    const float f = lift_field<float>(self, 0x3C);
+    const float f = lift_field<float>(self, lifted_layout::Primitives_SkeletalJoint_Fields::kOffset_field_0x3c);
     const float width = static_cast<float>(static_cast<double>(f) * mem_0092A280);
     const float radius = static_cast<float>(static_cast<double>(f) * mem_00955C80);
 
     reinterpret_cast<PFN_v>(mem_00925414)();            // glPushMatrix()
     reinterpret_cast<PFN_v_ffff>(mem_009254CC)(mem_00955A30, 0.0f, 1.0f, 0.0f); // glRotatef(90, 0, 1, 0)
 
-    void* quadric = lift_field<void*>(self, 0xD4);
-    const uint32_t slices = lift_field<uint32_t>(self, 0xCC);
-    const uint32_t stacks = lift_field<uint32_t>(self, 0xD0);
+    void* quadric = lift_field<void*>(self, lifted_layout::Primitives_SkeletalJoint_Fields::kOffset_field_0xd4);
+    const uint32_t slices = lift_field<uint32_t>(self, lifted_layout::Primitives_SkeletalJoint_Fields::kOffset_field_0xcc);
+    const uint32_t stacks = lift_field<uint32_t>(self, lifted_layout::Primitives_SkeletalJoint_Fields::kOffset_field_0xd0);
 
     ext_0063E02A(quadric, 0.0, static_cast<double>(width), static_cast<double>(radius), static_cast<int32_t>(slices), static_cast<int32_t>(stacks));
 

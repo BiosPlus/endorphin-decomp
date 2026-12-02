@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/RenderableList.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "RenderableList.h"
 
 // [0x0054C160]
 namespace lift_0054C160 {
@@ -16,7 +17,7 @@ extern void (__cdecl* const mem_00925134)(); // "P{b"
 extern uintptr_t mem_00AEED24;
 
 void __thiscall fn_0054C160(void* self, uint32_t arg1) {
-    if (lift_field<uint8_t>(self, 0x0C) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::RenderableList_Fields::kOffset_field_0x0C) == 0) {
         return;
     }
 

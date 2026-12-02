@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Commands/CreateTriggeredEventCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Commands_CreateTriggeredEventCommand.h"
 #include <new>
 #include <string>
 
@@ -39,23 +40,23 @@ namespace lift_0048EAA0 {
 extern void (__cdecl* const mem_00925134)(); // "P{b"
 
 void __thiscall fn_0048EAA0(void* self) {
-    void* owner = lift_field<void*>(self, 0x18);
+    void* owner = lift_field<void*>(self, lifted_layout::Commands_CreateTriggeredEventCommand_Fields::kOffset_field_0x18);
     if (owner == nullptr) {
         return;
     }
 
-    void* target = lift_field<void*>(self, 0x10);
+    void* target = lift_field<void*>(self, lifted_layout::Commands_CreateTriggeredEventCommand_Fields::kOffset_field_0x10);
     if (target == nullptr) {
         return;
     }
 
-    void* prev = lift_field<void*>(self, 0x14);
+    void* prev = lift_field<void*>(self, lifted_layout::Commands_CreateTriggeredEventCommand_Fields::kOffset_field_0x14);
     if (target != prev && prev != nullptr) {
         void** prev_vtable = *reinterpret_cast<void***>(prev);
         reinterpret_cast<void (__thiscall*)(void*, int32_t)>(prev_vtable[0])(prev, 1);
     }
 
-    lift_field<void*>(self, 0x14) = target;
+    lift_field<void*>(self, lifted_layout::Commands_CreateTriggeredEventCommand_Fields::kOffset_field_0x14) = target;
 
     void* global_ctx = reinterpret_cast<void*>(ext_00468180());
     void* sub_ctx = lift_field<void*>(global_ctx, 0x14);
@@ -63,7 +64,7 @@ void __thiscall fn_0048EAA0(void* self) {
     void** mgr_vtable = *reinterpret_cast<void***>(mgr);
     reinterpret_cast<void (__thiscall*)(void*)>(mgr_vtable[0])(mgr);
 
-    ext_00479550(lift_field<void*>(self, 0x18), lift_field<void*>(self, 0x10));
+    ext_00479550(lift_field<void*>(self, lifted_layout::Commands_CreateTriggeredEventCommand_Fields::kOffset_field_0x18), lift_field<void*>(self, lifted_layout::Commands_CreateTriggeredEventCommand_Fields::kOffset_field_0x10));
 
     uint8_t* vec = static_cast<uint8_t*>(self) + 0x1C;
     uint8_t* it = lift_field<uint8_t*>(vec, 0x04);

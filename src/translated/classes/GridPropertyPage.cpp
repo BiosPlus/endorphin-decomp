@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GridPropertyPage.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GridPropertyPage.h"
 
 // [0x0041BBB0] sub_0041BBB0 (64 bytes)
 namespace lift_0041BBB0 {
@@ -16,7 +17,7 @@ void fn_0041BBB0(void* self) {
     using IsWindowFn = BOOL (*)(HWND);
     auto isWindow = reinterpret_cast<IsWindowFn>(static_cast<uintptr_t>(mem_0092561C));
 
-    HWND hwnd = lift_field<HWND>(self, 0x20);
+    HWND hwnd = lift_field<HWND>(self, lifted_layout::GridPropertyPage_Fields::kOffset_field_0x20);
     if (!isWindow(hwnd)) {
         return;
     }
@@ -24,7 +25,7 @@ void fn_0041BBB0(void* self) {
     ext_006A608E(self, 1);
 
     void* obj = ext_0052EE00();
-    int flag = (lift_field<uint32_t>(self, 0x1F0) == 0) ? 1 : 0;
+    int flag = (lift_field<uint32_t>(self, lifted_layout::GridPropertyPage_Fields::kOffset_field_0x1F0) == 0) ? 1 : 0;
 
     void** vtable = *reinterpret_cast<void***>(obj);
     void* slot = *reinterpret_cast<void**>(reinterpret_cast<char*>(vtable) + 0xB0);
@@ -75,7 +76,7 @@ extern int32_t __fastcall fn_0041C3A0(void* self)
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     ext_006A6226(self);
 
-    void* grid = *reinterpret_cast<void**>(base + 0x1ec);
+    void* grid = lift_field<void*>(base, lifted_layout::GridPropertyPage_Fields::kOffset_field_0x1ec);
     if (grid != nullptr) {
         uint8_t str_buf[32];
 

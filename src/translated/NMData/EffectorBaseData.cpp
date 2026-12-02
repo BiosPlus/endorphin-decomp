@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/EffectorBaseData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_EffectorBaseData.h"
 #include <cstring>
 #include <new>
 #include <string>
@@ -17,7 +18,7 @@ namespace lift_0060C040 {
 
 // @field NMData::AxisDefineSensorData +0x170 void* field_0x170
 void* fn_0060C040(void* self, void* arg1, uint32_t arg2) {
-    void* sub = lift_field<void*>(self, 0x40);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_EffectorBaseData_Fields::kOffset_field_0x40);
     void* result = (static_cast<void>(arg1), static_cast<void>(sub), static_cast<void>(arg2), static_cast<void>(self), ext_006798D0());
     ext_00679030(result);
     return arg1;

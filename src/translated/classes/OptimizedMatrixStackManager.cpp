@@ -45,8 +45,8 @@ namespace lift_0054E9B0 {
 uint32_t fn_0054E9B0(void* self) {
     unsigned char* base = static_cast<unsigned char*>(self);
 
-    const int32_t index = *reinterpret_cast<int32_t*>(base + 0x04);
-    const int32_t limit = *reinterpret_cast<int32_t*>(base + 0x08);
+    const int32_t index = lift_field<int32_t>(base, lifted_layout::OptimizedMatrixStackManager_Fields::kOffset_compare);
+    const int32_t limit = lift_field<int32_t>(base, lifted_layout::OptimizedMatrixStackManager_Fields::kOffset_compare_0x8);
 
     // Select the sub-object: field at +0x20 when index < limit, otherwise +0xC.
     // The callee receives the address of the selected field as `this` (tail-call adjustment).
@@ -75,8 +75,8 @@ namespace lift_0054E9F0 {
 DWORD fn_0054E9F0(void* self) {
     auto* base = static_cast<uint8_t*>(self);
 
-    const LONG index = lift_field<LONG>(base, 0x04);
-    const LONG count = lift_field<LONG>(base, 0x08);
+    const LONG index = lift_field<LONG>(base, lifted_layout::OptimizedMatrixStackManager_Fields::kOffset_compare);
+    const LONG count = lift_field<LONG>(base, lifted_layout::OptimizedMatrixStackManager_Fields::kOffset_compare_0x8);
 
     // Embedded subobject: index < count -> subobject at +0x20, else at +0x0C.
     uint8_t* sub = (index < count) ? (base + 0x20) : (base + 0x0C);
@@ -137,7 +137,7 @@ namespace lift_0054EFC0 {
 void* fn_0054EFC0(void* self, uint32_t flags) {
     auto* base = static_cast<uint8_t*>(self);
     // Stamp the sub-object slot with the vtable constant used by the original code.
-    *reinterpret_cast<uint32_t*>(base + 0x20) = 0x00956F94u;
+    lift_field<uint32_t>(base, lifted_layout::OptimizedMatrixStackManager_Fields::kOffset_teardown) = 0x00956F94u;
     // Destroy the embedded sub-object at this+0x0C.
     ext_0054ECB0(base + 0x0C);
     // Restore this's vtable constant.

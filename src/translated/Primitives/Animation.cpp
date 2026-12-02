@@ -23,7 +23,7 @@ void fn_0053E240(void* self, void* arg1, uint32_t arg2, uint32_t arg3) {
     // Slot +0x2C on the original 32-bit vtable is entry index 11 (0x2C / 4).
     auto slot = reinterpret_cast<uint32_t (*)(void*)>(vtable[11]);
     uint32_t result = slot(obj);
-    lift_field<uint32_t>(self, 0x9C) = result;
+    lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x9C) = result;
 
     uint32_t flags = lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags);
     if ((flags & 0x02000000u) == 0) {
@@ -65,13 +65,13 @@ void fn_0053AD10(void* self) {
     u32(0x08) = 0;
     u32(0x30) = 0x7FFFFFFFu;
 
-    void* obj = *reinterpret_cast<void**>(base + 0x38);
+    void* obj = lift_field<void*>(base, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x38);
     if (obj != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj);
         using DtorFn = void (*)(void*, int);
         reinterpret_cast<DtorFn>(vtbl[0])(obj, 1);
     }
-    *reinterpret_cast<void**>(base + 0x38) = nullptr;
+    lift_field<void*>(base, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x38) = nullptr;
 
     *(base + 0x04) = 1;
 }
@@ -144,7 +144,7 @@ uint8_t fn_0053ADD0(void* self, uint32_t unused_a1, uint32_t arg) {
     (void)unused_a1;
 
     // Notify the object at +0x08 through its vtable slot 7 (offset 0x1C).
-    void* child = lift_field<void*>(self, 0x08);
+    void* child = lift_field<void*>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x08);
     if (child != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(child);
         using VSlot7 = void (*)(void*);
@@ -155,13 +155,13 @@ uint8_t fn_0053ADD0(void* self, uint32_t unused_a1, uint32_t arg) {
     (static_cast<void>(arg), ext_0053A5E0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0093A444))));
 
     // If the object at +0x20 has its flag byte (+0x04) set, move the flag to self.
-    void* other = lift_field<void*>(self, 0x20);
+    void* other = lift_field<void*>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x20);
     if (other != nullptr && lift_field<uint8_t>(other, 0x04) != 0) {
-        lift_field<uint8_t>(self, 0x04) = 1;
+        lift_field<uint8_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x04) = 1;
         lift_field<uint8_t>(other, 0x04) = 0;
     }
 
-    return lift_field<uint8_t>(self, 0x04);
+    return lift_field<uint8_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x04);
 }
 } // namespace lift_0053ADD0
 
@@ -175,7 +175,7 @@ namespace lift_0053B2B0 {
 // @field Animation +0x30 uint32_t field_0x30
 void fn_0053B2B0(void* self, uint32_t mask, uint8_t flag, void* obj) {
     if (ext_00661B10(obj) == 0) {
-        uint32_t index = lift_field<uint32_t>(self, 0x30);
+        uint32_t index = lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x30);
         if (index != 0x7FFFFFFFu) {
             uint32_t value = *reinterpret_cast<uint32_t*>(ext_0053B1F0(obj, index));
             uint8_t isSet = ((value & mask) == mask) ? 1 : 0;
@@ -385,7 +385,7 @@ inline Fn vslot(void* obj, ptrdiff_t off) {
 // @field Primitives::Animation +0x34 uint32_t field_0x34
 // @field Primitives::Animation +0x38 void* field_0x38
 void fn_0053B320(void* self, uint32_t mask) {
-    uint32_t id = lift_field<uint32_t>(self, 0x30);
+    uint32_t id = lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x30);
     uint32_t flags = lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_flags);
     if (id != 0x7FFFFFFFu) {
         flags = ext_00661C90(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00AEE8A8))), id);
@@ -400,7 +400,7 @@ void fn_0053B320(void* self, uint32_t mask) {
         draw = al;
     }
 
-    void* sub = lift_field<void*>(self, 0x38);
+    void* sub = lift_field<void*>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x38);
     uint32_t sub_arg = static_cast<uint32_t>(mem_00AEED24);
 
     if (!(draw && (flags & 0x1000))) {
@@ -413,7 +413,7 @@ void fn_0053B320(void* self, uint32_t mask) {
     iat_fn<GlNameFn>(mem_009253CC)(static_cast<GLuint>(reinterpret_cast<uintptr_t>(self)));
     ext_0053B130(self, mask, &mem_009553B0, flags);
 
-    if (lift_field<uint8_t>(self, 0x0C) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x0C) == 0) {
         vslot<MethodFn>(sub, 0x28)(sub, sub_arg);
         iat_fn<GlVoidFn>(mem_00925524)();
         return;
@@ -427,13 +427,13 @@ void fn_0053B320(void* self, uint32_t mask) {
 
     vslot<MethodFn>(sub, 0x28)(sub, sub_arg);
 
-    uint32_t list = lift_field<uint32_t>(self, 0x34);
+    uint32_t list = lift_field<uint32_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x34);
     if (list != 0) {
-        if (lift_field<uint8_t>(self, 0x04) != 0) {
+        if (lift_field<uint8_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x04) != 0) {
             iat_fn<GlNewListFn>(mem_009253F8)(list, 0x1301);
             vslot<MethodFn>(self, 0x70)(self, mask);
             iat_fn<GlVoidFn>(mem_009253F4)();
-            lift_field<uint8_t>(self, 0x04) = 0;
+            lift_field<uint8_t>(self, lifted_layout::Primitives_Animation_Fields::kOffset_field_0x04) = 0;
         } else {
             iat_fn<GlListFn>(mem_009253F0)(list);
         }

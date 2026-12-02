@@ -19,7 +19,7 @@ void fn_0053CA10(void* self) {
     ext_0053AD10(self);
 
     // Release the owned object at +0x5C via vtable slot 0 with arg 1 (deleting dtor).
-    void* obj = *reinterpret_cast<void**>(base + 0x5C);
+    void* obj = lift_field<void*>(base, lifted_layout::Primitives_Sensor2_Fields::kOffset_owned_obj);
     if (obj != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj);
         using DeletingDtor = void(__thiscall*)(void*, int);
@@ -28,9 +28,9 @@ void fn_0053CA10(void* self) {
     }
 
     // Store 1.0f at +0x60, then clear +0x5C and +0x3C.
-    *reinterpret_cast<float*>(base + 0x60) = 1.0f;
-    *reinterpret_cast<void**>(base + 0x5C) = nullptr;
-    *reinterpret_cast<void**>(base + 0x3C) = nullptr;
+    lift_field<float>(base, lifted_layout::Primitives_Sensor2_Fields::kOffset_field_0x60) = 1.0f;
+    lift_field<void*>(base, lifted_layout::Primitives_Sensor2_Fields::kOffset_owned_obj) = nullptr;
+    lift_field<void*>(base, lifted_layout::Primitives_Sensor2_Fields::kOffset_field_0x3c) = nullptr;
 }
 
 // [0x0053D9E0] Primitives::Sensor2::vfunc_28 (89 bytes)
@@ -62,12 +62,12 @@ void fn_0053D9E0(void* self, int arg) {
     void* embedded40 = base + 0x40; // embedded sub-object; its vtable pointer lives at +0x40
 
     if (lift_field<void*>(self, lifted_layout::Primitives_Sensor2_Fields::kOffset_owned_obj) == nullptr) {
-        vcall0(lift_field<void*>(self, 0x3c), 0x34 / 4);
+        vcall0(lift_field<void*>(self, lifted_layout::Primitives_Sensor2_Fields::kOffset_field_0x3c), 0x34 / 4);
         vcall1(embedded40, 0x58 / 4, 1);
         return;
     }
 
-    vcall0(lift_field<void*>(self, 0x38), 0x2c / 4);
+    vcall0(lift_field<void*>(self, lifted_layout::Primitives_Sensor2_Fields::kOffset_field_0x38), 0x2c / 4);
     vcall1(embedded40, 0x58 / 4, 1);
     vcall1(lift_field<void*>(self, lifted_layout::Primitives_Sensor2_Fields::kOffset_owned_obj), 0x58 / 4, arg);
 }

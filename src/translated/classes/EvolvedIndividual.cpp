@@ -106,11 +106,11 @@ void __thiscall fn_00516E10(void* this_ptr, void* item, uint32_t /*unused*/) {
 
     uint32_t i = 0;
     for (;;) {
-        uint32_t* begin = *reinterpret_cast<uint32_t**>(self + 0x0C);
+        uint32_t* begin = lift_field<uint32_t*>(self, lifted_layout::EvolvedIndividual_Fields::kOffset_rangeEnd);
         if (!begin) {
             break;
         }
-        uint32_t* end = *reinterpret_cast<uint32_t**>(self + 0x10);
+        uint32_t* end = lift_field<uint32_t*>(self, lifted_layout::EvolvedIndividual_Fields::kOffset_field_0x10);
         int32_t count = static_cast<int32_t>(end - begin);
         if (i >= static_cast<uint32_t>(count)) {
             break;
@@ -120,7 +120,7 @@ void __thiscall fn_00516E10(void* this_ptr, void* item, uint32_t /*unused*/) {
             mem_00925134();
         }
 
-        uint32_t* begin2 = *reinterpret_cast<uint32_t**>(self + 0x0C);
+        uint32_t* begin2 = lift_field<uint32_t*>(self, lifted_layout::EvolvedIndividual_Fields::kOffset_rangeEnd);
         uint8_t* elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(begin2[i]));
         *reinterpret_cast<uint32_t*>(elem + 0x34) = i;
         ++i;
@@ -238,9 +238,9 @@ void fn_00507ED0(void* self, void* arg0) {
     uint32_t v48C = *reinterpret_cast<uint32_t*>(&mem_00A9F48C);
 
     double result = static_cast<double>((static_cast<void>(v64C), ext_0067EE80(arg0, reinterpret_cast<const char*>(static_cast<uintptr_t>(v48C)))));
-    *reinterpret_cast<double*>(static_cast<char*>(self) + 0x20) = result;
+    lift_field<double>(self, lifted_layout::EvolvedIndividual_Fields::kOffset_field_0x20) = result;
 
-    *reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0x28) = 0;
+    lift_field<uint8_t>(self, lifted_layout::EvolvedIndividual_Fields::kOffset_field_0x28) = 0;
 
     ext_00517C80(self, arg0);
 }
@@ -258,7 +258,7 @@ extern uint32_t mem_00A9F48C;
 // @summary Pushes this object's double field at +0x20 (as float) with two global name ids to the child setter 0x0067EF60, then serializes children via Individual::vfunc_3.
 // @field EvolvedIndividual +0x20 double field_0x20
 void fn_00507F10(void* self, void* arg0) {
-    double src = lift_field<double>(self, 0x20);
+    double src = lift_field<double>(self, lifted_layout::EvolvedIndividual_Fields::kOffset_field_0x20);
     float value = static_cast<float>(src);
     ext_0067EF60(self, value, mem_00A9F48C, mem_00A9F64C);
     ext_00517140(self, arg0);

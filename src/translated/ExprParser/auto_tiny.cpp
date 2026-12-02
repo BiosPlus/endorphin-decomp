@@ -93,8 +93,8 @@ float __stdcall ExprParser_PrimitiveProxyType_float_vfunc_1(void* self) {
 // @summary Reads the object's vtable pointer and returns the function pointer in vtable slot 2 (+0x08).
 // @field ExprParser::ExpressionContainerType +0x00 void* vtable
 void* fn_006992D0(void* self) {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    return vtbl[2];
+    // ExprParser::ExpressionContainerType slot 2 (+0x08, vfunc_2) per metadata/classes.json
+    return lift_vtable_slot<void*>(self, 2);
 }
 
 // [0x0066B0A0] ExprParser::RealType::vfunc_7 (13 bytes)
@@ -414,17 +414,9 @@ uint32_t fn_0066BB70(void* self) {
 // @summary Reads a bool from the source proxy (via its vtable slot 3) and stores it through this proxy's value pointer.
 // @field ExprParser::PrimitiveProxyType<bool> +0x00 uint8_t* value_ptr
 
-namespace {
-// Invoke virtual slot `slot` of `obj` (vtable entry index = byte offset / 4).
-template <typename R, typename... A>
-inline R lift_vcall(void* obj, int slot, A... args) {
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    return reinterpret_cast<R (*)(void*, A...)>(vtbl[slot])(obj, args...);
-}
-} // namespace
-
 void fn_0049B2F0(void* self, void* src) {
     void* inner = lift_field<void*>(src, 4);
+    // ExprParser::ValuePtrType slot 3 (+0x0C, bool getter) per metadata/classes.json
     bool value = lift_vcall<bool>(inner, 3, src);
     lift_field<uint8_t*>(self, 0)[0] = value ? 1 : 0;
 }
@@ -435,16 +427,12 @@ void fn_0049B2F0(void* self, void* src) {
 // @summary Adds the int32 returned by ctx's child virtual slot 2 into *value_ptr (*value_ptr += ctx->field_0x04->vfunc_2(ctx)).
 // @field ExprParser::PrimitiveProxyType<int> +0x00 const int32_t* value_ptr
 void fn_0049C140(void* self, void* ctx) {
-    using VFn = int32_t(__thiscall*)(void* self, void* arg);
-
     // dst = value_ptr, read before the call as in the original.
     int32_t* dst = const_cast<int32_t*>(lift_field<const int32_t*>(self, 0x00));
 
-    // child = ctx->+0x04 (class of ctx not identified); target = child->vtbl[2]
+    // child = ctx->+0x04; ExprParser::ValuePtrType slot 2 (+0x08, int32 getter) per metadata/classes.json
     void* child = lift_field<void*>(ctx, 0x04);
-    void** vtbl = lift_field<void**>(child, 0x00);
-    VFn target = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x08));
-    int32_t delta = target(child, ctx);
+    int32_t delta = lift_vcall<int32_t>(child, 2, ctx);
 
     // *dst += delta. Unsigned arithmetic gives x86 add wrap-around without signed-overflow UB.
     *dst = static_cast<int32_t>(static_cast<uint32_t>(*dst) + static_cast<uint32_t>(delta));
@@ -461,8 +449,8 @@ struct VPtrProxyHolder { void* field_0x00; VPtrProxyInner* target; };
 void fn_0066BBA0(VPtrProxyHolder** self, float value) {
     VPtrProxyHolder* h = *self;
     VPtrProxyInner* t = h->target;
-    using Fn = void (*)(VPtrProxyInner*, VPtrProxyHolder*, float);
-    reinterpret_cast<Fn>(t->vtbl[7])(t, h, value);
+    // ExprParser::ValuePtrType slot 7 (+0x1C, float setter) per metadata/classes.json
+    lift_vcall<void>(t, 7, static_cast<void*>(h), value);
 }
 
 // [0x0066BBC0] ExprParser::VPtrProxyType::vfunc_8 (27 bytes)
@@ -471,18 +459,11 @@ void fn_0066BBA0(VPtrProxyHolder** self, float value) {
 // @summary Forwarding tail-call: invokes virtual slot 8 (+0x20) on the held pointer's +0x04 object, passing (held pointer, ctx) as stack args; result stays in eax.
 // @field ExprParser::VPtrProxyType +0x00 void* field_0x00
 uint32_t fn_0066BBC0(void* self, void* ctx) {
-    using VFn = uint32_t(__thiscall*)(void* self, void* arg0, void* arg1);
-
-    // p = this->field_0x00
+    // p = this->field_0x00; obj = p->+0x04
     void* p = lift_field<void*>(self, 0x00);
-    // obj = p->+0x04
     void* obj = lift_field<void*>(p, 0x04);
-    // vtbl = obj->vptr; target = vtbl[8] (offset 0x20)
-    void** vtbl = lift_field<void**>(obj, 0x00);
-    VFn target = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x20));
-
-    // Stack args: p first, then ctx. Result stays in eax.
-    return target(obj, p, ctx);
+    // ExprParser::ValuePtrType slot 8 (+0x20, int setter) per metadata/classes.json
+    return lift_vcall<uint32_t>(obj, 8, p, ctx);
 }
 
 // [0x0066B0D0] ExprParser::RealType::vfunc_41 (24 bytes)
@@ -491,18 +472,11 @@ uint32_t fn_0066BBC0(void* self, void* ctx) {
 // @summary Forwards to vtable slot 1 of the object at holder->+0x04, passing the holder as its argument, and stores the float result through the first argument.
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 void fn_0066B0D0(void* result, void* self) {
-    // mov ecx, [eax+4]: inner object pointer held by the value-pointer holder
-    uint32_t innerAddr = lift_field<uint32_t>(self, 0x04);
-    void* inner = reinterpret_cast<void*>(static_cast<uintptr_t>(innerAddr));
-    // mov edx, [ecx]: vtable of the inner object
-    uint32_t vtblAddr = lift_field<uint32_t>(inner, 0x00);
-    void* vtbl = reinterpret_cast<void*>(static_cast<uintptr_t>(vtblAddr));
-    // call [edx+4]: slot 1, this = inner, one argument = holder
-    uint32_t slotAddr = lift_field<uint32_t>(vtbl, 0x04);
-    using Slot = float (*)(void* thisPtr, void* arg);
-    Slot target = reinterpret_cast<Slot>(static_cast<uintptr_t>(slotAddr));
-    float value = target(inner, self);
-    // mov ecx, [esp+4] ; fstp dword ptr [ecx]: store result through first argument
+    // inner object pointer held by the value-pointer holder at +0x04
+    void* inner = lift_field<void*>(self, 0x04);
+    // ExprParser::ValuePtrType slot 1 (+0x04, float getter) per metadata/classes.json
+    float value = lift_vcall<float>(inner, 1, self);
+    // store result through first argument
     *static_cast<float*>(result) = value;
 }
 
@@ -512,18 +486,11 @@ void fn_0066B0D0(void* result, void* self) {
 // @summary Forwarding tail-call: invokes virtual slot 9 (+0x24) on the held pointer's +0x04 object, passing (held pointer, ctx) as stack args; result stays in eax.
 // @field ExprParser::VPtrProxyType +0x00 void* field_0x00
 uint32_t fn_0066BBE0(void* self, void* ctx) {
-    using VFn = uint32_t(__thiscall*)(void* self, void* arg0, void* arg1);
-
-    // p = this->field_0x00
+    // p = this->field_0x00; obj = p->+0x04
     void* p = lift_field<void*>(self, 0x00);
-    // obj = p->+0x04
     void* obj = lift_field<void*>(p, 0x04);
-    // vtbl = obj->vptr; target = vtbl[9] (offset 0x24)
-    void** vtbl = lift_field<void**>(obj, 0x00);
-    VFn target = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x24));
-
-    // Stack args: p first, then ctx. Result stays in eax.
-    return target(obj, p, ctx);
+    // ExprParser::ValuePtrType slot 9 (+0x24, bool setter) per metadata/classes.json
+    return lift_vcall<uint32_t>(obj, 9, p, ctx);
 }
 
 // [0x0066B120] ExprParser::IntType::vfunc_41 (24 bytes)
@@ -532,18 +499,11 @@ uint32_t fn_0066BBE0(void* self, void* ctx) {
 // @summary Forwards to vtable slot 2 of the object at holder->+0x04, passing the holder as its argument, and stores the 32-bit integer result through the first argument.
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 void fn_0066B120(void* result, void* self) {
-    // mov ecx, [eax+4]: inner object pointer held by the value-pointer holder
-    uint32_t innerAddr = lift_field<uint32_t>(self, 0x04);
-    void* inner = reinterpret_cast<void*>(static_cast<uintptr_t>(innerAddr));
-    // mov edx, [ecx]: vtable of the inner object
-    uint32_t vtblAddr = lift_field<uint32_t>(inner, 0x00);
-    void* vtbl = reinterpret_cast<void*>(static_cast<uintptr_t>(vtblAddr));
-    // call [edx+8]: slot 2, this = inner, one argument = holder
-    uint32_t slotAddr = lift_field<uint32_t>(vtbl, 0x08);
-    using Slot = int32_t (*)(void* thisPtr, void* arg);
-    Slot target = reinterpret_cast<Slot>(static_cast<uintptr_t>(slotAddr));
-    int32_t value = target(inner, self);
-    // mov ecx, [esp+4] ; mov [ecx], eax: store result through first argument
+    // inner object pointer held by the value-pointer holder at +0x04
+    void* inner = lift_field<void*>(self, 0x04);
+    // ExprParser::ValuePtrType slot 2 (+0x08, int32 getter) per metadata/classes.json
+    int32_t value = lift_vcall<int32_t>(inner, 2, self);
+    // store result through first argument
     *static_cast<int32_t*>(result) = value;
 }
 
@@ -553,18 +513,11 @@ void fn_0066B120(void* result, void* self) {
 // @summary Forwarding tail-call: invokes virtual slot 10 (+0x28) on the held pointer's +0x04 object, passing (held pointer, ctx) as stack args; result stays in eax.
 // @field ExprParser::VPtrProxyType +0x00 void* field_0x00
 uint32_t fn_0066BC00(void* self, void* ctx) {
-    using VFn = uint32_t(__thiscall*)(void* self, void* arg0, void* arg1);
-
-    // p = this->field_0x00
+    // p = this->field_0x00; obj = p->+0x04
     void* p = lift_field<void*>(self, 0x00);
-    // obj = p->+0x04
     void* obj = lift_field<void*>(p, 0x04);
-    // vtbl = obj->vptr; target = vtbl[10] (offset 0x28)
-    void** vtbl = lift_field<void**>(obj, 0x00);
-    VFn target = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x28));
-
-    // Stack args: p first, then ctx. Result stays in eax.
-    return target(obj, p, ctx);
+    // ExprParser::ValuePtrType slot 10 (+0x28, string setter) per metadata/classes.json
+    return lift_vcall<uint32_t>(obj, 10, p, ctx);
 }
 
 // [0x0049C120] ExprParser::PrimitiveProxyType<int>::vfunc_41 (26 bytes)
@@ -573,16 +526,11 @@ uint32_t fn_0066BC00(void* self, void* ctx) {
 // @summary Stores into *value_ptr the int32 returned by ctx's child virtual slot 2 (ctx->field_0x04->vfunc_2(ctx)).
 // @field ExprParser::PrimitiveProxyType<int> +0x00 const int32_t* value_ptr
 void fn_0049C120(void* self, void* ctx) {
-    using VFn = int32_t(__thiscall*)(void* self, void* arg);
-
-    // child = ctx->+0x04 (class of ctx not identified)
+    // child = ctx->+0x04; ExprParser::ValuePtrType slot 2 (+0x08, int32 getter) per metadata/classes.json
     void* child = lift_field<void*>(ctx, 0x04);
-    // vtbl = child->vptr; target = vtbl[2] (offset 0x08)
-    void** vtbl = lift_field<void**>(child, 0x00);
-    VFn target = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x08));
 
     // Call first; value_ptr is read only after the call, as in the original.
-    int32_t value = target(child, ctx);
+    int32_t value = lift_vcall<int32_t>(child, 2, ctx);
 
     // *value_ptr = value (the field is declared const in RTTI, but the original writes through it)
     int32_t* dst = const_cast<int32_t*>(lift_field<const int32_t*>(self, 0x00));
@@ -595,18 +543,11 @@ void fn_0049C120(void* self, void* ctx) {
 // @summary Forwards to vtable slot 3 of the object at holder->+0x04, passing the holder as its argument, and stores the byte (bool) result through the first argument.
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 void fn_0066B180(void* result, void* self) {
-    // mov ecx, [eax+4]: inner object pointer held by the value-pointer holder
-    uint32_t innerAddr = lift_field<uint32_t>(self, 0x04);
-    void* inner = reinterpret_cast<void*>(static_cast<uintptr_t>(innerAddr));
-    // mov edx, [ecx]: vtable of the inner object
-    uint32_t vtblAddr = lift_field<uint32_t>(inner, 0x00);
-    void* vtbl = reinterpret_cast<void*>(static_cast<uintptr_t>(vtblAddr));
-    // call [edx+0xc]: slot 3, this = inner, one argument = holder
-    uint32_t slotAddr = lift_field<uint32_t>(vtbl, 0x0C);
-    using Slot = uint8_t (*)(void* thisPtr, void* arg);
-    Slot target = reinterpret_cast<Slot>(static_cast<uintptr_t>(slotAddr));
-    uint8_t value = target(inner, self);
-    // mov ecx, [esp+4] ; mov [ecx], al: store result through first argument
+    // inner object pointer held by the value-pointer holder at +0x04
+    void* inner = lift_field<void*>(self, 0x04);
+    // ExprParser::ValuePtrType slot 3 (+0x0C, bool getter) per metadata/classes.json
+    uint8_t value = lift_vcall<uint8_t>(inner, 3, self);
+    // store result through first argument
     *static_cast<uint8_t*>(result) = value;
 }
 
@@ -616,18 +557,11 @@ void fn_0066B180(void* result, void* self) {
 // @summary Auto-lifted identical-shape clone of 0x0066BBE0 (ExprParser::VPtrProxyType::vfunc_9).
 // @field ExprParser::VPtrProxyType +0x0 void* field_0x00
 uint32_t fn_0066BCC0(void* self, void* ctx) {
-    using VFn = uint32_t(__thiscall*)(void* self, void* arg0, void* arg1);
-
-    // p = this->field_0x00
+    // p = this->field_0x00; obj = p->+0x04
     void* p = lift_field<void*>(self, 0x00);
-    // obj = p->+0x04
     void* obj = lift_field<void*>(p, 0x04);
-    // vtbl = obj->vptr; target = vtbl[9] (offset 0x24)
-    void** vtbl = lift_field<void**>(obj, 0x00);
-    VFn target = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0xB8));
-
-    // Stack args: p first, then ctx. Result stays in eax.
-    return target(obj, p, ctx);
+    // ExprParser::ValuePtrType slot 46 (+0xB8, vfunc_46) per metadata/classes.json
+    return lift_vcall<uint32_t>(obj, 46, p, ctx);
 }
 
 // [0x0063CB70] ExprParser::WriteMethodType<EffectorWithMemory, float, &public: void __thiscall EffectorWithMemory::setIntegralGradient(float)>::vfunc_41 (29 bytes)
@@ -636,15 +570,12 @@ uint32_t fn_0066BCC0(void* self, void* ctx) {
 // @summary Calls slot 1 of arg->+0x04 to get a float and stores it at self->+0x00 target +0x60 (integral gradient).
 // @field ExprParser::WriteMethodType<EffectorWithMemory, float, &public: void __thiscall EffectorWithMemory::setIntegralGradient(float)> +0x00 void* field_0x00
 void fn_0063CB70(void* self, void* arg) {
-    using GetFloatFn = float (*)(void* self, void* arg);
-
     // Target object (EffectorWithMemory*) stored at self+0x00.
     auto* target = *reinterpret_cast<std::uint8_t**>(self);
 
-    // Source sub-object at arg+0x04; its vtable slot 1 returns a float.
+    // Source sub-object at arg+0x04; ExprParser::ValuePtrType slot 1 (+0x04, float getter) per metadata/classes.json.
     auto* source = *reinterpret_cast<std::uint8_t**>(static_cast<std::uint8_t*>(arg) + 0x04);
-    void** vtbl = *reinterpret_cast<void***>(source);
-    float value = reinterpret_cast<GetFloatFn>(vtbl[1])(source, arg);
+    float value = lift_vcall<float>(source, 1, arg);
 
     *reinterpret_cast<float*>(target + 0x60) = value;
 }
@@ -654,14 +585,11 @@ void fn_0063CB70(void* self, void* arg) {
 // @class ExprParser::Operators::Multiply
 // @summary Forwards (a, b) to virtual slot +0xB4 of the object held at a+0x4 and returns that call's result. The incoming this (ecx) is unused.
 // @field <unknown: arg a> +0x04 void* field_0x04
-using VirtualBinaryFn = uint32_t (*)(void* self, void* a, void* b);
-
 uint32_t fn_006A09A0(void* self, void* a, void* b) {
     (void)self;
     void* obj = lift_field<void*>(a, 0x04);
-    void* vtbl = lift_field<void*>(obj, 0x00);
-    auto fn = reinterpret_cast<VirtualBinaryFn>(lift_field<void*>(vtbl, 0xB4));
-    return fn(obj, a, b);
+    // ExprParser::ValuePtrType slot 45 (+0xB4, mul) per metadata/classes.json
+    return lift_vcall<uint32_t>(obj, 45, a, b);
 }
 
 // [0x006A16E0] ExprParser::Operators::Subtract::vfunc_3 (28 bytes)
@@ -669,14 +597,11 @@ uint32_t fn_006A09A0(void* self, void* a, void* b) {
 // @class ExprParser::Operators::Subtract
 // @summary Forwards (a, b) to virtual slot +0xB0 of the object held at a+0x4 and returns that call's result. The incoming this (ecx) is unused.
 // @field <unknown: arg a> +0x04 void* field_0x04
-using VirtualBinaryFn = uint32_t (*)(void* self, void* a, void* b);
-
 uint32_t fn_006A16E0(void* self, void* a, void* b) {
     (void)self;
     void* obj = lift_field<void*>(a, 0x04);
-    void* vtbl = lift_field<void*>(obj, 0x00);
-    auto fn = reinterpret_cast<VirtualBinaryFn>(lift_field<void*>(vtbl, 0xB0));
-    return fn(obj, a, b);
+    // ExprParser::ValuePtrType slot 44 (+0xB0, sub) per metadata/classes.json
+    return lift_vcall<uint32_t>(obj, 44, a, b);
 }
 
 // [0x006A1840] ExprParser::Operators::Add::vfunc_3 (28 bytes)
@@ -684,14 +609,11 @@ uint32_t fn_006A16E0(void* self, void* a, void* b) {
 // @class ExprParser::Operators::Add
 // @summary Forwards (a, b) to virtual slot +0xAC of the object held at a+0x4 and returns that call's result. The incoming this (ecx) is unused.
 // @field <unknown: arg a> +0x04 void* field_0x04
-using VirtualBinaryFn = uint32_t (*)(void* self, void* a, void* b);
-
 uint32_t fn_006A1840(void* self, void* a, void* b) {
     (void)self;
     void* obj = lift_field<void*>(a, 0x04);
-    void* vtbl = lift_field<void*>(obj, 0x00);
-    auto fn = reinterpret_cast<VirtualBinaryFn>(lift_field<void*>(vtbl, 0xAC));
-    return fn(obj, a, b);
+    // ExprParser::ValuePtrType slot 43 (+0xAC, add) per metadata/classes.json
+    return lift_vcall<uint32_t>(obj, 43, a, b);
 }
 
 // [0x0066BA70] ExprParser::ExtROType::vfunc_42 (30 bytes)
@@ -700,15 +622,11 @@ uint32_t fn_006A1840(void* self, void* a, void* b) {
 // @summary Forwards (inner, arg) to vtable slot 42 of inner->+0x04 and returns its result.
 // @field ExprParser::ExtROType +0x00 void* inner
 std::uintptr_t fn_0066BA70(void* self, void* arg) {
-    using ForwardFn = std::uintptr_t (*)(void* self, void* a, void* b);
-
-    // Wrapped inner object at self+0x00.
+    // Wrapped inner object at self+0x00; sub-object at inner+0x04.
     void* inner = *reinterpret_cast<void**>(self);
-
-    // Sub-object at inner+0x04 provides the vtable that is dispatched on.
     void* sub = *reinterpret_cast<void**>(static_cast<std::uint8_t*>(inner) + 0x04);
-    void** vtbl = *reinterpret_cast<void***>(sub);
-    return reinterpret_cast<ForwardFn>(vtbl[42])(sub, inner, arg);
+    // ExprParser::ValuePtrType slot 42 (+0xA8, eq) per metadata/classes.json
+    return lift_vcall<std::uintptr_t>(sub, 42, inner, arg);
 }
 
 // [0x0066BC20] ExprParser::VPtrProxyType::vfunc_41 (30 bytes)
@@ -717,12 +635,10 @@ std::uintptr_t fn_0066BA70(void* self, void* arg) {
 // @summary Forwards (inner, arg) to vtable slot 41 of inner->+0x04 and returns its result.
 // @field ExprParser::VPtrProxyType +0x00 void* field_0x00
 std::uintptr_t fn_0066BC20(void* self, void* arg) {
-    using ForwardFn = std::uintptr_t (*)(void* self, void* a, void* b);
-
     void* inner = *reinterpret_cast<void**>(self);
     void* sub = *reinterpret_cast<void**>(static_cast<std::uint8_t*>(inner) + 0x04);
-    void** vtbl = *reinterpret_cast<void***>(sub);
-    return reinterpret_cast<ForwardFn>(vtbl[41])(sub, inner, arg);
+    // ExprParser::ValuePtrType slot 41 (+0xA4, assign) per metadata/classes.json
+    return lift_vcall<std::uintptr_t>(sub, 41, inner, arg);
 }
 
 // [0x0066BC60] ExprParser::VPtrProxyType::vfunc_43 (30 bytes)
@@ -731,12 +647,10 @@ std::uintptr_t fn_0066BC20(void* self, void* arg) {
 // @summary Forwards (inner, arg) to vtable slot 43 of inner->+0x04 and returns its result.
 // @field ExprParser::VPtrProxyType +0x00 void* field_0x00
 std::uintptr_t fn_0066BC60(void* self, void* arg) {
-    using ForwardFn = std::uintptr_t (*)(void* self, void* a, void* b);
-
     void* inner = *reinterpret_cast<void**>(self);
     void* sub = *reinterpret_cast<void**>(static_cast<std::uint8_t*>(inner) + 0x04);
-    void** vtbl = *reinterpret_cast<void***>(sub);
-    return reinterpret_cast<ForwardFn>(vtbl[43])(sub, inner, arg);
+    // ExprParser::ValuePtrType slot 43 (+0xAC, add) per metadata/classes.json
+    return lift_vcall<std::uintptr_t>(sub, 43, inner, arg);
 }
 
 // [0x0066BC80] ExprParser::VPtrProxyType::vfunc_44 (30 bytes)
@@ -745,12 +659,10 @@ std::uintptr_t fn_0066BC60(void* self, void* arg) {
 // @summary Forwards (inner, arg) to vtable slot 44 of inner->+0x04 and returns its result.
 // @field ExprParser::VPtrProxyType +0x00 void* field_0x00
 std::uintptr_t fn_0066BC80(void* self, void* arg) {
-    using ForwardFn = std::uintptr_t (*)(void* self, void* a, void* b);
-
     void* inner = *reinterpret_cast<void**>(self);
     void* sub = *reinterpret_cast<void**>(static_cast<std::uint8_t*>(inner) + 0x04);
-    void** vtbl = *reinterpret_cast<void***>(sub);
-    return reinterpret_cast<ForwardFn>(vtbl[44])(sub, inner, arg);
+    // ExprParser::ValuePtrType slot 44 (+0xB0, sub) per metadata/classes.json
+    return lift_vcall<std::uintptr_t>(sub, 44, inner, arg);
 }
 
 // [0x0066BCA0] ExprParser::VPtrProxyType::vfunc_45 (30 bytes)
@@ -759,12 +671,10 @@ std::uintptr_t fn_0066BC80(void* self, void* arg) {
 // @summary Forwards (inner, arg) to vtable slot 45 of inner->+0x04 and returns its result.
 // @field ExprParser::VPtrProxyType +0x00 void* field_0x00
 std::uintptr_t fn_0066BCA0(void* self, void* arg) {
-    using ForwardFn = std::uintptr_t (*)(void* self, void* a, void* b);
-
     void* inner = *reinterpret_cast<void**>(self);
     void* sub = *reinterpret_cast<void**>(static_cast<std::uint8_t*>(inner) + 0x04);
-    void** vtbl = *reinterpret_cast<void***>(sub);
-    return reinterpret_cast<ForwardFn>(vtbl[45])(sub, inner, arg);
+    // ExprParser::ValuePtrType slot 45 (+0xB4, mul) per metadata/classes.json
+    return lift_vcall<std::uintptr_t>(sub, 45, inner, arg);
 }
 
 // [0x00609740] ExprParser::ROMethod0Type<NM::Vector3, &public: void __thiscall NM::Vector3::normalize2(void)>::vfunc_4 (29 bytes)

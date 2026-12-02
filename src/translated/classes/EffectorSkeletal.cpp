@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/EffectorSkeletal.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "EffectorSkeletal.h"
 
 
 // [0x00630C90] EffectorSkeletal::vfunc_31 (17 bytes)
@@ -50,7 +51,7 @@ void* fn_00630D00(void* self) {
     // ecx = this+0x90, arg = this+0x2C
     ext_006035D0(base + 0x90, base + 0x2C);
 
-    float v = *reinterpret_cast<float*>(base + 0xF0);
+    float v = lift_field<float>(base, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xF0);
     ext_00630CB0(self, v);
 
     void* p = ext_006305A0(self);
@@ -88,7 +89,7 @@ void fn_00630D40(void* self, void* arg) {
     void* adjusted = static_cast<char*>(casted) + 0x44;
     void* x = ext_006035D0(static_cast<char*>(self) + 0x90, adjusted);
     ext_006035D0(static_cast<char*>(self) + 0x2C, x);
-    float f0 = *reinterpret_cast<float*>(static_cast<char*>(self) + 0xF0);
+    float f0 = lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xF0);
     ext_00630CB0(self, f0);
 }
 } // namespace lift_00630D40
@@ -109,15 +110,15 @@ namespace lift_006309E0 {
 // @field EffectorSkeletal +0xEC float field_0xEC
 
 void __thiscall fn_006309E0(void* self, float scale) {
-    lift_field<float>(self, 0xD0) *= scale;
-    lift_field<float>(self, 0xEC) *= scale;
-    lift_field<float>(self, 0xCC) *= scale;
-    lift_field<float>(self, 0xDC) *= scale;
-    lift_field<float>(self, 0xE4) *= scale;
-    lift_field<float>(self, 0xD4) *= scale;
-    lift_field<float>(self, 0xE0) *= scale;
-    lift_field<float>(self, 0xE8) *= scale;
-    lift_field<float>(self, 0xD8) *= scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD0) *= scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xEC) *= scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xCC) *= scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xDC) *= scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE4) *= scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD4) *= scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE0) *= scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE8) *= scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD8) *= scale;
 }
 } // namespace lift_006309E0
 
@@ -143,7 +144,7 @@ void __thiscall fn_00630A70(void* self, float scale) {
     alignas(8) unsigned char str[0x1C];
     mem_00924FE4(str, mem_00979AF8);
 
-    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DFAD0(lift_field<void*>(self, 0x0C), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x08))), str)));
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DFAD0(lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x0C), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x08))), str)));
 
     mem_00924FF4(str);
 
@@ -156,13 +157,13 @@ void __thiscall fn_00630A70(void* self, float scale) {
     using VFloatFn = float(__thiscall*)(void*);
 
     float a = reinterpret_cast<VFloatFn>(lift_field<void*>(vtbl, 0x38))(obj);
-    lift_field<float>(self, 0xEC) = a * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xEC) = a * scale;
 
     float b = reinterpret_cast<VFloatFn>(lift_field<void*>(vtbl, 0x34))(obj);
-    lift_field<float>(self, 0xE8) = b * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE8) = b * scale;
 
     float c = reinterpret_cast<VFloatFn>(lift_field<void*>(vtbl, 0x30))(obj);
-    lift_field<float>(self, 0xE4) = c * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE4) = c * scale;
 }
 } // namespace lift_00630A70
 
@@ -211,14 +212,14 @@ void fn_00630B20(void* self, float scale) {
     reinterpret_cast<StringCtorFn>(iat_target(&mem_00924FE4))(
         name_str, reinterpret_cast<const char*>(&mem_00979AF8));
 
-    void* effector = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DFAD0(lift_field<void*>(self, 0x0C), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x08))), name_str)));
+    void* effector = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DFAD0(lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x0C), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x08))), name_str)));
 
     reinterpret_cast<StringDtorFn>(iat_target(&mem_00924FF4))(name_str);
 
     if (effector != nullptr) {
-        lift_field<float>(self, 0xD0) = call_vfloat(effector, 0x1C) * scale;
-        lift_field<float>(self, 0xDC) = call_vfloat(effector, 0x28) * scale;
-        lift_field<float>(self, 0xE0) = call_vfloat(effector, 0x2C) * scale;
+        lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD0) = call_vfloat(effector, 0x1C) * scale;
+        lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xDC) = call_vfloat(effector, 0x28) * scale;
+        lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE0) = call_vfloat(effector, 0x2C) * scale;
     }
 }
 } // namespace lift_00630B20
@@ -243,8 +244,8 @@ namespace lift_00630EA0 {
 
 
 void __thiscall fn_00630EA0(void* self, const void* name) {
-    uint32_t key = lift_field<uint32_t>(self, 0x08);
-    void* map = lift_field<void*>(self, 0x0C);
+    uint32_t key = lift_field<uint32_t>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x08);
+    void* map = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x0C);
     void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DFAD0(map, key, name)));
     if (!obj) {
         return;
@@ -257,15 +258,15 @@ void __thiscall fn_00630EA0(void* self, const void* name) {
         return fn(target);
     };
 
-    lift_field<float>(self, 0xD0) = call_vfunc_f32(obj, 0x1C);
-    lift_field<float>(self, 0xEC) = call_vfunc_f32(obj, 0x38);
-    lift_field<float>(self, 0xCC) = call_vfunc_f32(obj, 0x18);
-    lift_field<float>(self, 0xDC) = call_vfunc_f32(obj, 0x28);
-    lift_field<float>(self, 0xE0) = call_vfunc_f32(obj, 0x2C);
-    lift_field<float>(self, 0xE8) = call_vfunc_f32(obj, 0x34);
-    lift_field<float>(self, 0xE4) = call_vfunc_f32(obj, 0x30);
-    lift_field<float>(self, 0xD8) = call_vfunc_f32(obj, 0x24);
-    lift_field<float>(self, 0xD4) = call_vfunc_f32(obj, 0x20);
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD0) = call_vfunc_f32(obj, 0x1C);
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xEC) = call_vfunc_f32(obj, 0x38);
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xCC) = call_vfunc_f32(obj, 0x18);
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xDC) = call_vfunc_f32(obj, 0x28);
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE0) = call_vfunc_f32(obj, 0x2C);
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE8) = call_vfunc_f32(obj, 0x34);
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE4) = call_vfunc_f32(obj, 0x30);
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD8) = call_vfunc_f32(obj, 0x24);
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD4) = call_vfunc_f32(obj, 0x20);
 
     float last_val = call_vfunc_f32(obj, 0x3C);
     ext_00630CB0(self, last_val);
@@ -289,8 +290,8 @@ extern void (__thiscall* mem_00924FF4)(void*);
 void __thiscall fn_00630BD0(void* self, float scale) {
     alignas(8) uint8_t name_buf[32];
     mem_00924FE4(name_buf, mem_00979AF8);
-    uint32_t key = lift_field<uint32_t>(self, 0x08);
-    void* map = lift_field<void*>(self, 0x0C);
+    uint32_t key = lift_field<uint32_t>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x08);
+    void* map = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x0C);
     uint32_t result = ext_005DFAD0(map, key, name_buf);
     mem_00924FF4(name_buf);
     if (result != 0) {
@@ -298,11 +299,11 @@ void __thiscall fn_00630BD0(void* self, float scale) {
         auto** vtable = *reinterpret_cast<void***>(obj);
         using GetterFn = float (__thiscall*)(void*);
         float v0 = reinterpret_cast<GetterFn>(vtable[0x18 / 4])(obj);
-        lift_field<float>(self, 0xCC) = v0 * scale;
+        lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xCC) = v0 * scale;
         float v1 = reinterpret_cast<GetterFn>(vtable[0x24 / 4])(obj);
-        lift_field<float>(self, 0xD8) = v1 * scale;
+        lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD8) = v1 * scale;
         float v2 = reinterpret_cast<GetterFn>(vtable[0x20 / 4])(obj);
-        lift_field<float>(self, 0xD4) = v2 * scale;
+        lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD4) = v2 * scale;
     }
 }
 } // namespace lift_00630BD0
@@ -336,7 +337,7 @@ void __thiscall fn_00630F80(void* self, float scale) {
     alignas(8) unsigned char str[0x1C];
     mem_00924FE4(str, mem_00979AF8);
 
-    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DFAD0(lift_field<void*>(self, 0x0C), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x08))), str)));
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DFAD0(lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x0C), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x08))), str)));
 
     mem_00924FF4(str);
 
@@ -351,15 +352,15 @@ void __thiscall fn_00630F80(void* self, float scale) {
         return reinterpret_cast<VFloatFn>(lift_field<void*>(vtbl, off))(obj);
     };
 
-    lift_field<float>(self, 0xD0) = callVf(0x1C) * scale;
-    lift_field<float>(self, 0xEC) = callVf(0x38) * scale;
-    lift_field<float>(self, 0xCC) = callVf(0x18) * scale;
-    lift_field<float>(self, 0xDC) = callVf(0x28) * scale;
-    lift_field<float>(self, 0xE0) = callVf(0x2C) * scale;
-    lift_field<float>(self, 0xE8) = callVf(0x34) * scale;
-    lift_field<float>(self, 0xE4) = callVf(0x30) * scale;
-    lift_field<float>(self, 0xD8) = callVf(0x24) * scale;
-    lift_field<float>(self, 0xD4) = callVf(0x20) * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD0) = callVf(0x1C) * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xEC) = callVf(0x38) * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xCC) = callVf(0x18) * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xDC) = callVf(0x28) * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE0) = callVf(0x2C) * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE8) = callVf(0x34) * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE4) = callVf(0x30) * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD8) = callVf(0x24) * scale;
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD4) = callVf(0x20) * scale;
 
     // Final vfunc +0x3C result is passed unscaled.
     ext_00630CB0(self, callVf(0x3C));
@@ -424,92 +425,92 @@ void __thiscall fn_00630810(void* self) {
     void** vtable = *reinterpret_cast<void***>(self);
     auto is_active = reinterpret_cast<IsActiveFn>(vtable[0x34 / 4]);
     if (is_active(self) == 0) {
-        void* ctrl = lift_field<void*>(self, 0x04);
+        void* ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
         void** ctrl_vt = *reinterpret_cast<void***>(ctrl);
         reinterpret_cast<SetU32Fn>(ctrl_vt[0x54 / 4])(ctrl, 0);
 
-        ctrl = lift_field<void*>(self, 0x04);
+        ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
         ctrl_vt = *reinterpret_cast<void***>(ctrl);
         reinterpret_cast<SetU32Fn>(ctrl_vt[0x50 / 4])(ctrl, 0);
         return;
     }
 
-    float f0 = lift_field<float>(self, 0xF0);
-    if (f0 == 0.0f || !(f0 > lift_field<float>(self, 0x178))) {
-        void* ctrl = lift_field<void*>(self, 0x04);
+    float f0 = lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xF0);
+    if (f0 == 0.0f || !(f0 > lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x178))) {
+        void* ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
         void** ctrl_vt = *reinterpret_cast<void***>(ctrl);
-        uint32_t flags_c0 = lift_field<uint32_t>(self, 0xC0);
+        uint32_t flags_c0 = lift_field<uint32_t>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xc0);
         reinterpret_cast<SetU32Fn>(ctrl_vt[0x54 / 4])(ctrl, flags_c0);
 
-        if (lift_field<uint32_t>(self, 0xC0) != 0) {
-            ctrl = lift_field<void*>(self, 0x04);
+        if (lift_field<uint32_t>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xc0) != 0) {
+            ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
             ctrl_vt = *reinterpret_cast<void***>(ctrl);
-            reinterpret_cast<SetF32Fn>(ctrl_vt[0x58 / 4])(ctrl, lift_field<float>(self, 0xCC));
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x58 / 4])(ctrl, lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xCC));
 
-            ctrl = lift_field<void*>(self, 0x04);
+            ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
             ctrl_vt = *reinterpret_cast<void***>(ctrl);
-            reinterpret_cast<SetF32Fn>(ctrl_vt[0x5C / 4])(ctrl, lift_field<float>(self, 0xD0));
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x5C / 4])(ctrl, lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD0));
 
-            ctrl = lift_field<void*>(self, 0x04);
+            ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
             ctrl_vt = *reinterpret_cast<void***>(ctrl);
-            reinterpret_cast<SetF32Fn>(ctrl_vt[0x60 / 4])(ctrl, lift_field<float>(self, 0xEC));
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x60 / 4])(ctrl, lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xEC));
 
-            ctrl = lift_field<void*>(self, 0x04);
+            ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
             ctrl_vt = *reinterpret_cast<void***>(ctrl);
             reinterpret_cast<SetPtrFn>(ctrl_vt[0x80 / 4])(ctrl, reinterpret_cast<uint8_t*>(self) + 0x9C);
 
-            if ((lift_field<uint8_t>(self, 0xC0) & 0x2) != 0) {
-                ctrl = lift_field<void*>(self, 0x04);
+            if ((lift_field<uint8_t>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xc0) & 0x2) != 0) {
+                ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
                 ctrl_vt = *reinterpret_cast<void***>(ctrl);
                 reinterpret_cast<SetPtrFn>(ctrl_vt[0x84 / 4])(ctrl, reinterpret_cast<uint8_t*>(self) + 0xA8);
             }
         }
 
-        ctrl = lift_field<void*>(self, 0x04);
+        ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
         ctrl_vt = *reinterpret_cast<void***>(ctrl);
-        uint32_t flags_c4 = lift_field<uint32_t>(self, 0xC4);
+        uint32_t flags_c4 = lift_field<uint32_t>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xc4);
         reinterpret_cast<SetU32Fn>(ctrl_vt[0x50 / 4])(ctrl, flags_c4);
 
-        if (lift_field<uint32_t>(self, 0xC4) != 0) {
-            ctrl = lift_field<void*>(self, 0x04);
+        if (lift_field<uint32_t>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xc4) != 0) {
+            ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
             ctrl_vt = *reinterpret_cast<void***>(ctrl);
-            reinterpret_cast<SetF32Fn>(ctrl_vt[0x70 / 4])(ctrl, lift_field<float>(self, 0xD8));
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x70 / 4])(ctrl, lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD8));
 
-            ctrl = lift_field<void*>(self, 0x04);
+            ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
             ctrl_vt = *reinterpret_cast<void***>(ctrl);
-            reinterpret_cast<SetF32Fn>(ctrl_vt[0x74 / 4])(ctrl, lift_field<float>(self, 0xE0));
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x74 / 4])(ctrl, lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE0));
 
-            ctrl = lift_field<void*>(self, 0x04);
+            ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
             ctrl_vt = *reinterpret_cast<void***>(ctrl);
-            reinterpret_cast<SetF32Fn>(ctrl_vt[0x78 / 4])(ctrl, lift_field<float>(self, 0xE8));
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x78 / 4])(ctrl, lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE8));
 
-            ctrl = lift_field<void*>(self, 0x04);
+            ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
             ctrl_vt = *reinterpret_cast<void***>(ctrl);
-            reinterpret_cast<SetF32Fn>(ctrl_vt[0x64 / 4])(ctrl, lift_field<float>(self, 0xD4));
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x64 / 4])(ctrl, lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xD4));
 
-            ctrl = lift_field<void*>(self, 0x04);
+            ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
             ctrl_vt = *reinterpret_cast<void***>(ctrl);
-            reinterpret_cast<SetF32Fn>(ctrl_vt[0x68 / 4])(ctrl, lift_field<float>(self, 0xDC));
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x68 / 4])(ctrl, lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xDC));
 
-            ctrl = lift_field<void*>(self, 0x04);
+            ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
             ctrl_vt = *reinterpret_cast<void***>(ctrl);
-            reinterpret_cast<SetF32Fn>(ctrl_vt[0x6C / 4])(ctrl, lift_field<float>(self, 0xE4));
+            reinterpret_cast<SetF32Fn>(ctrl_vt[0x6C / 4])(ctrl, lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xE4));
 
-            ctrl = lift_field<void*>(self, 0x04);
+            ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
             ctrl_vt = *reinterpret_cast<void***>(ctrl);
-            uint32_t f95 = lift_field<uint8_t>(self, 0xF5);
+            uint32_t f95 = lift_field<uint8_t>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xf5);
             reinterpret_cast<SetPtrFlagFn>(ctrl_vt[0x7C / 4])(ctrl, reinterpret_cast<uint8_t*>(self) + 0x90, f95);
 
-            if ((lift_field<uint8_t>(self, 0xC4) & 0x2) != 0) {
-                ctrl = lift_field<void*>(self, 0x04);
+            if ((lift_field<uint8_t>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xc4) & 0x2) != 0) {
+                ctrl = lift_field<void*>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x04);
                 ctrl_vt = *reinterpret_cast<void***>(ctrl);
-                uint32_t f96 = lift_field<uint8_t>(self, 0xF6);
+                uint32_t f96 = lift_field<uint8_t>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0xf6);
                 reinterpret_cast<SetPtrFlagFn>(ctrl_vt[0x88 / 4])(ctrl, reinterpret_cast<uint8_t*>(self) + 0xB4, f96);
             }
         }
     }
 
-    lift_field<float>(self, 0x178) = lift_field<float>(self, 0x17C) + lift_field<float>(self, 0x178);
+    lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x178) = lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x17c) + lift_field<float>(self, lifted_layout::EffectorSkeletal_Fields::kOffset_field_0x178);
 }
 } // namespace lift_00630810
 

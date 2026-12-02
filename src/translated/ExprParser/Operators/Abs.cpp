@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Abs.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_Abs.h"
 #include <stdexcept>
 
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
@@ -14,11 +15,9 @@ extern "C" int mem_00925134; // "P{b"
 // Original: mov eax,[esp+4]; mov ecx,[eax+4]; mov edx,[ecx]; mov [esp+4],eax; mov eax,[edx+0xbc]; jmp eax
 // Tail-jumps into the child's thiscall slot 47 (ecx = child, stack arg = self).
 uint32_t fn_006A1CD0(void* self) {
-    void* child = lift_field<void*>(self, 0x04);                 // self +0x04
-    void** vtable = *reinterpret_cast<void***>(child);           // child +0x00 (vptr)
-    using SlotFn = uint32_t (*)(void* thisp, void* arg);
-    auto slot47 = reinterpret_cast<SlotFn>(vtable[0xbc / sizeof(void*)]);
-    return slot47(child, self);
+    void* child = lift_field<void*>(self, lifted_layout::ExprParser_Operators_Abs_Fields::kOffset_confirmed);                 // self +0x04
+    // ExprParser::ValuePtrType slot 47 (+0xBC, vfunc_47) per metadata/classes.json
+    return lift_vcall<uint32_t>(child, 47, self);
 }
 
 // [0x006A1E20] ExprParser::Operators::Abs::vfunc_2 (116 bytes)
@@ -52,11 +51,9 @@ void fn_006A1E20(void* self, void* out, void* in) {
         return;
     }
 
-    // Dispatch: this->vtable[3](element) where element = begin + 8*idx.
+    // Dispatch: ExprParser::Operators::Abs slot 3 (+0x0C, 0x006A1CD0) per metadata/classes.json
     uintptr_t elem = in_begin + static_cast<uintptr_t>(idx) * 8u;
-    void** vtbl = *reinterpret_cast<void***>(self);
-    auto fn = reinterpret_cast<void (__thiscall*)(void*, void*)>(vtbl[3]);
-    fn(self, reinterpret_cast<void*>(elem));
+    lift_vcall<void>(self, 3, reinterpret_cast<void*>(elem));
 
     // out: begin @ +0x4, end @ +0x8, elements are 4 bytes each. Pop last element if non-empty.
     uintptr_t out_begin = lift_field<uint32_t>(out, 0x4);

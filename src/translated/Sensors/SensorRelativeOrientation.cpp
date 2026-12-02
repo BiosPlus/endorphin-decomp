@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/SensorRelativeOrientation.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Sensors_SensorRelativeOrientation.h"
 #include <cstring>
 
 // [0x006292E0] Sensors::SensorRelativeOrientation::vfunc_15 (143 bytes)
@@ -31,7 +32,7 @@ void* fn_006292E0(void* self) {
     auto* const dst = base + 0x30;
 
     // owner = *(self+0x28); sub-object lives at owner+0x04.
-    auto* const owner = *reinterpret_cast<std::uint8_t**>(base + 0x28);
+    auto* const owner = lift_field<std::uint8_t*>(base, lifted_layout::Sensors_SensorRelativeOrientation_Fields::kOffset_field_0x28);
     auto* const sub = owner + 0x04;
 
     std::uint32_t buf[9]{};

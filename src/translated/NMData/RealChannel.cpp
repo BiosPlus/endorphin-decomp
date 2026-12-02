@@ -25,8 +25,8 @@ void fn_0051BEF0(void* self) {
         // CRT _invalid_parameter_noinfo: the default handler terminates the process.
         std::abort();
     }
-    lift_field<void*>(self, 0x3C) = static_cast<uint8_t*>(self) + 0x2C;
-    lift_field<int32_t>(self, 0x40) = begin;
+    lift_field<void*>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_field_0x3C) = static_cast<uint8_t*>(self) + 0x2C;
+    lift_field<int32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_field_0x40) = begin;
 }
 float fn_0051AB80(void* self) {
     const uint32_t begin = static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin));
@@ -139,8 +139,8 @@ void NMData_RealChannel_vfunc_16(void* self) {
         reinterpret_cast<void (*)()>(mem_00925134)();
     }
 
-    lift_field<void*>(self, 0x3C) = static_cast<uint8_t*>(self) + 0x2C;
-    lift_field<uint32_t>(self, 0x40) = begin;
+    lift_field<void*>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_field_0x3C) = static_cast<uint8_t*>(self) + 0x2C;
+    lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_field_0x40) = begin;
 }
 } // namespace lift_0051BEF0
 

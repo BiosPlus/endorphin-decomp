@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/AssignDivide.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_AssignDivide.h"
 
 // [0x006A10F0] ExprParser::Operators::AssignDivide::vfunc_3 (324 bytes)
 namespace lift_006A10F0 {
@@ -26,7 +27,7 @@ static R vcall(void* obj, uintptr_t byteOffset, Args... args) {
 // @field ExprParser::Operators::AssignDivide +0x04 void* lhs
 extern void __stdcall fn_006A10F0(void* self, void* other) {
     // self+0x04: lhs token. All dispatch below goes through its vtable.
-    void* lhs = lift_field<void*>(self, 0x04);
+    void* lhs = lift_field<void*>(self, lifted_layout::ExprParser_Operators_AssignDivide_Fields::kOffset_lhs);
 
     // rhs / quotient: rhs = other->field_0x04->vfunc_1(other); lhs part = lhs->vfunc_1(self).
     auto quotient = [&]() -> float {

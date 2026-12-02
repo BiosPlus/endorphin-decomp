@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Properties/TestControl.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Properties_TestControl.h"
 
 // [0x004F0530]
 namespace lift_004F0530 {
@@ -38,19 +39,19 @@ extern void* mem_00925134; // "P{b"
 // @field Properties::TestControl +0x24 DWORD field_0x24
 // @field Properties::TestControl +0x28 DWORD field_0x28
 void fn_004F05C0(void* self) {
-    lift_field<DWORD>(self, 0x28) += 1;
-    lift_field<DWORD>(self, 0x24) = 0;
+    lift_field<DWORD>(self, lifted_layout::Properties_TestControl_Fields::kOffset_field_0x28) += 1;
+    lift_field<DWORD>(self, lifted_layout::Properties_TestControl_Fields::kOffset_field_0x24) = 0;
 
     // esi = this + 0x8; range pointers live at esi+4 (begin) and esi+8 (end).
     void* esi = static_cast<uint8_t*>(self) + 0x8;
 
-    int32_t* begin = lift_field<int32_t*>(self, 0x0C);
-    int32_t* end = lift_field<int32_t*>(self, 0x10);
+    int32_t* begin = lift_field<int32_t*>(self, lifted_layout::Properties_TestControl_Fields::kOffset_field_0x0c);
+    int32_t* end = lift_field<int32_t*>(self, lifted_layout::Properties_TestControl_Fields::kOffset_field_0x10);
     if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) {
         reinterpret_cast<void (*)()>(mem_00925134)();
     }
 
-    begin = lift_field<int32_t*>(self, 0x0C);
+    begin = lift_field<int32_t*>(self, lifted_layout::Properties_TestControl_Fields::kOffset_field_0x0c);
     if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) {
         reinterpret_cast<void (*)()>(mem_00925134)();
     }
@@ -94,7 +95,7 @@ void* __thiscall fn_00674210(void* self, uint32_t arg0, uint32_t arg1, uint32_t 
     void* item_ptr = ext_006738D0(local_item, str_a, str_b, arg0, arg1);
 
     auto* list_ptr = base + 0x18;
-    auto* head = *reinterpret_cast<uint8_t**>(base + 0x1C);
+    auto* head = lift_field<uint8_t*>(base, lifted_layout::Properties_TestControl_Fields::kOffset_b);
     uint32_t head_prev = *reinterpret_cast<uint32_t*>(head + 0x4);
 
     auto* new_node = static_cast<uint8_t*>(
@@ -122,7 +123,7 @@ void* __thiscall fn_00674210(void* self, uint32_t arg0, uint32_t arg1, uint32_t 
     uint32_t payload_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(payload));
     ext_0041A920(base + 0x8, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&payload_addr)));
 
-    *reinterpret_cast<uint32_t*>(base + 0x24) += 1;
+    lift_field<uint32_t>(base, lifted_layout::Properties_TestControl_Fields::kOffset_field_0x24) += 1;
     return payload;
 }
 } // namespace lift_00674210

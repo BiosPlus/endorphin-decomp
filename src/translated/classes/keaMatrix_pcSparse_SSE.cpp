@@ -39,32 +39,32 @@ static inline uint32_t align16(uint32_t v) {
 }
 
 void fn_00800EC0(void* self, int32_t dim, void* cursor, uint32_t arg3) {
-    lift_field<int32_t>(self, 0x04) = dim;
+    lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x04) = dim;
     int32_t blocks = (dim + 3) >> 2;
     lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_numBlocks) = blocks;
     int32_t aligned_dim = blocks * 4;
-    lift_field<int32_t>(self, 0x08) = aligned_dim;
+    lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x08) = aligned_dim;
 
     uint32_t rsd = (ext_007D9680(cursor, static_cast<uint32_t>(aligned_dim * 4 + 0x10), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0099EE90)), arg3), static_cast<uint32_t>(0));
     lift_field<uint32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_invDiag) = align16(rsd);
 
-    uint32_t dim_sq = static_cast<uint32_t>(lift_field<int32_t>(self, 0x08)) *
-                      static_cast<uint32_t>(lift_field<int32_t>(self, 0x08));
+    uint32_t dim_sq = static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x08)) *
+                      static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x08));
     uint32_t a_ptr = (ext_007D9680(cursor, dim_sq * 4 + 0x10, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0092F1E4)), arg3), static_cast<uint32_t>(0));
     uint32_t a_aligned = align16(a_ptr);
-    lift_field<uint32_t>(self, 0x0c) = a_aligned;
+    lift_field<uint32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x0c) = a_aligned;
 
-    dim_sq = static_cast<uint32_t>(lift_field<int32_t>(self, 0x08)) *
-             static_cast<uint32_t>(lift_field<int32_t>(self, 0x08));
+    dim_sq = static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x08)) *
+             static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x08));
     uint32_t achol_ptr = (ext_007D9680(cursor, dim_sq * 4 + 0x10, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0099EE88)), arg3), static_cast<uint32_t>(0));
     uint32_t achol_aligned = align16(achol_ptr);
-    lift_field<uint32_t>(self, 0x10) = achol_aligned;
+    lift_field<uint32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x10) = achol_aligned;
     lift_field<uint32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_poolPtr) = achol_aligned;
-    lift_field<uint32_t>(self, 0x24) = a_aligned;
+    lift_field<uint32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x24) = a_aligned;
 
     uint32_t blk_sq = static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_numBlocks)) *
                       static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_numBlocks));
-    lift_field<uint32_t>(self, 0x1c) = (ext_007D9680(cursor, align16(blk_sq) * 4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0099EE84)), arg3), static_cast<uint32_t>(0));
+    lift_field<uint32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x1c) = (ext_007D9680(cursor, align16(blk_sq) * 4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0099EE84)), arg3), static_cast<uint32_t>(0));
 
     blk_sq = static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_numBlocks)) *
              static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_numBlocks));
@@ -87,7 +87,7 @@ namespace lift_00801380 {
 // @field keaMatrix_pcSparse_SSE +0x1c float** field_0x1c
 void __thiscall keaMatrix_pcSparse_SSE_vfunc_5(void* self, float* out, const float* in) {
     int32_t numBlocks = lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_numBlocks);
-    float** blocks = lift_field<float**>(self, 0x1c);
+    float** blocks = lift_field<float**>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x1c);
 
     for (int32_t i = 0; i < numBlocks; ++i) {
         __m128 acc = _mm_setzero_ps();
@@ -131,7 +131,7 @@ void __thiscall keaMatrix_pcSparse_SSE_vfunc_5(void* self, float* out, const flo
         _mm_store_ps(&out[i * 4], res);
     }
 
-    int32_t n = lift_field<int32_t>(self, 0x04);
+    int32_t n = lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x04);
     int32_t rem = n % 12;
     int32_t padded = (rem != 0) ? (n - rem + 12) : n;
     for (int32_t i = n; i != padded; ++i) {
@@ -293,7 +293,7 @@ namespace lift_00801540 {
 // @field keaMatrix_pcSparse_SSE +0x20 float** field_0x20
 void __thiscall keaMatrix_pcSparse_SSE_vfunc_4(void* self, float* dst, const float* src) {
     if (dst != src) {
-        int32_t count = lift_field<int32_t>(self, 0x08);
+        int32_t count = lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x08);
         for (int32_t i = 0; i < count; ++i) {
             dst[i] = src[i];
         }
@@ -408,8 +408,8 @@ void __thiscall keaMatrix_pcSparse_SSE_vfunc_4(void* self, float* dst, const flo
         }
     }
 
-    int32_t tailStart = lift_field<int32_t>(self, 0x04);
-    int32_t tailEnd = lift_field<int32_t>(self, 0x08);
+    int32_t tailStart = lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x04);
+    int32_t tailEnd = lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x08);
     for (int32_t i = tailStart; i != tailEnd; ++i) {
         dst[i] = 0.0f;
     }
@@ -440,9 +440,9 @@ void __thiscall fn_00800FE0(
     float arg5,
     float arg6) {
     int32_t N = lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_numBlocks);
-    float* esi = lift_field<float*>(self, 0x24);
+    float* esi = lift_field<float*>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x24);
     float* ebx = lift_field<float*>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_poolPtr);
-    float** field_0x1c = lift_field<float**>(self, 0x1C);
+    float** field_0x1c = lift_field<float**>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x1c);
     float** field_0x20 = lift_field<float**>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_blocks);
     int32_t* field_0x2c = lift_field<int32_t*>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_colEnd);
     int32_t* field_0x30 = lift_field<int32_t*>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_colStart);
@@ -522,7 +522,7 @@ void __thiscall fn_00800FE0(
         block_idx += (N - 1);
     }
 
-    lift_field<float*>(self, 0x24) = esi;
+    lift_field<float*>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x24) = esi;
     lift_field<float*>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_poolPtr) = ebx;
 
     float* last_p1 = esi;
@@ -540,7 +540,7 @@ void __thiscall fn_00800FE0(
         }
     }
 
-    int32_t rem = ((lift_field<int32_t>(self, 0x04) - 1) & 3) + 1;
+    int32_t rem = ((lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x04) - 1) & 3) + 1;
     if (rem < 4) {
         for (int32_t k = rem; k < 4; ++k) {
             last_p1[k * 5] = 1.0f;
@@ -930,7 +930,7 @@ namespace lift_00801380 {
 void __thiscall fn_00801380(void* self, float* dst, const float* src) {
     int32_t numBlocks = lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_m_numBlocks);
     if (numBlocks > 0) {
-        float** blocks = lift_field<float**>(self, 0x1C);
+        float** blocks = lift_field<float**>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x1c);
         float* dstCur = dst;
 
         for (int32_t i = 0; i < numBlocks; ++i) {
@@ -975,7 +975,7 @@ void __thiscall fn_00801380(void* self, float* dst, const float* src) {
         }
     }
 
-    int32_t n = lift_field<int32_t>(self, 0x04);
+    int32_t n = lift_field<int32_t>(self, lifted_layout::keaMatrix_pcSparse_SSE_Fields::kOffset_field_0x04);
     int32_t rem = n % 12;
     int32_t padded = (rem != 0) ? (n - rem + 12) : n;
     for (int32_t i = n; i != padded; ++i) {

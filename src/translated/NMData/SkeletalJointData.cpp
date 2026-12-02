@@ -47,10 +47,8 @@ void __thiscall fn_005E2340(void* self) {
         uint8_t local_buf[0x40];
         uint8_t* obj180 = *reinterpret_cast<uint8_t**>(p + 0x180);
         void* iface = obj180 + 0x4;
-        void** vtable = *reinterpret_cast<void***>(iface);
-
-        using GetTransformFn = void(__thiscall*)(void*, void*, uint32_t, uint32_t);
-        reinterpret_cast<GetTransformFn>(vtable[4])(iface, local_buf, 0, mem_00B40640);
+        // TransformInterface vtable slot 4 (+0x10)
+        lift_vcall<void>(iface, 4, static_cast<void*>(local_buf), static_cast<uint32_t>(0), mem_00B40640);
 
         uint8_t* cur22c = *reinterpret_cast<uint8_t**>(p + 0x22C);
         uint32_t arg20c = *reinterpret_cast<uint32_t*>(cur22c + 0x20C);
@@ -59,10 +57,8 @@ void __thiscall fn_005E2340(void* self) {
 
         uint8_t* after180 = *reinterpret_cast<uint8_t**>(p + 0x180);
         void* after_iface = after180 + 0x4;
-        void** after_vtable = *reinterpret_cast<void***>(after_iface);
-
-        using SetTransformFn = void(__thiscall*)(void*, uint32_t, void*, uint32_t);
-        reinterpret_cast<SetTransformFn>(after_vtable[0])(after_iface, 0, local_buf, mem_00B40640);
+        // TransformInterface vtable slot 0 (+0x00)
+        lift_vcall<void>(after_iface, 0, static_cast<uint32_t>(0), static_cast<void*>(local_buf), mem_00B40640);
     } else {
         uint32_t arg20c = *reinterpret_cast<uint32_t*>(obj22c + 0x20C);
         void* cur180 = *reinterpret_cast<void**>(p + 0x180);
@@ -80,11 +76,8 @@ void __thiscall fn_005E2340(void* self) {
 bool __thiscall fn_005E20F0(void* self, uint32_t axis) {
     uint8_t* obj = static_cast<uint8_t*>(self);
     void* transformIface = obj + 0x4;
-    void** vtable = *reinterpret_cast<void***>(transformIface);
-    using VFunc7 = bool(__thiscall*)(void*);
-    auto vfunc7 = reinterpret_cast<VFunc7>(vtable[7]);
-
-    if (vfunc7(transformIface) && obj[0x17A] != 0) {
+    // TransformInterface vtable slot 7 (+0x1C)
+    if (lift_vcall<bool>(transformIface, 7) && obj[0x17A] != 0) {
         return true;
     }
 
@@ -134,17 +127,10 @@ namespace lift_005E0970 {
 // @summary Calls virtual slot 0xDC (index 55) with arguments 0..5 and returns how many calls returned true.
 // @field NMData::SkeletalJointData +0x00 void** vtable
 int fn_005E0970(void* self) {
-    using SlotFn = bool (*)(void* self, int index);
-
-    // Vtable pointer lives at the start of the object.
-    void** vtable = lift_field<void**>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_vtable);
-
     int count = 0;
     for (int i = 0; i < 6; ++i) {
-        // Slot at byte offset 0xDC of the vtable; called as a method with `self` as the implicit this.
-        auto slot = reinterpret_cast<SlotFn>(
-            lift_field<void*>(reinterpret_cast<void*>(vtable), 0xDC));
-        if (slot(self, i)) {
+        // NMData::SkeletalJointData vtable slot 55 (+0xDC: isAxisUnlocked)
+        if (lift_vcall<bool>(self, 55, i)) {
             ++count;
         }
     }
@@ -195,23 +181,20 @@ namespace lift_005EE2F0 {
 // @field NMData::SkeletalJointData +0x184 void* field_0x184
 // @field NMData::SkeletalJointData +0x308 uint32_t field_0x308
 void fn_005EE2F0(void* self) {
-    using VSlot33 = void(__thiscall*)(void* self);
-
     auto invoke_slot33 = [](void* obj) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<VSlot33>(vtable[33])(obj);  // vtable offset 0x84
+        lift_vcall<void>(obj, 33);  // vtable slot 33 (+0x84): FixedPathJointData/AnimatableTransform::vfunc_33
     };
 
     ext_005EDFD0(self);
 
-    invoke_slot33(lift_field<void*>(self, 0x17C));
-    invoke_slot33(lift_field<void*>(self, 0x180));
-    invoke_slot33(lift_field<void*>(self, 0x184));
+    invoke_slot33(lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x17c));
+    invoke_slot33(lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x180));
+    invoke_slot33(lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x184));
 
-    lift_field<uint32_t>(self, 0x308) = 0x700;
+    lift_field<uint32_t>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x308) = 0x700;
 
-    ext_00587920(self, lift_field<void*>(self, 0x180), static_cast<uint8_t>(0));
-    ext_00587920(lift_field<void*>(self, 0x17C), lift_field<void*>(self, 0x184), static_cast<uint8_t>(0));
+    ext_00587920(self, lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x180), static_cast<uint8_t>(0));
+    ext_00587920(lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x17c), lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x184), static_cast<uint8_t>(0));
 }
 } // namespace lift_005EE2F0
 
@@ -236,8 +219,6 @@ namespace {
 
 // std::ostream& operator<<(std::ostream& (*)(std::ostream&)) -- __thiscall member
 using OstreamManipFn = void* (__thiscall*)(void* os, void* manip);
-// Virtual slot 5 on the sub-object interface -- __thiscall, one argument
-using SubObjectSlot5Fn = void* (__thiscall*)(void* iface, void* arg);
 
 inline void* put_endl(void* os) {
     auto fn = reinterpret_cast<OstreamManipFn>(reinterpret_cast<uintptr_t>(mem_00924E98));
@@ -248,9 +229,8 @@ inline void* put_endl(void* os) {
 inline void* call_sub_slot5(void* self, ptrdiff_t offset) {
     void* sub = lift_field<void*>(self, offset);
     void* iface = static_cast<uint8_t*>(sub) + 4;
-    void** vtbl = *reinterpret_cast<void***>(iface);
-    auto fn = reinterpret_cast<SubObjectSlot5Fn>(vtbl[5]);
-    return fn(iface, mem_00B40640);
+    // TransformInterface vtable slot 5 (+0x14)
+    return lift_vcall<void*>(iface, 5, mem_00B40640);
 }
 
 }  // namespace
@@ -418,10 +398,9 @@ void __thiscall fn_005EDD30(void* self) {
     str_dtor(&tmp);
 
     void* mgr = *(void**)(edi + 0x18C);
-    void** vtbl = *(void***)esi;
 
     const char* keys[2] = { mem_00A8F2B4, mem_00A8F2B8 };
-    size_t vfunc_offsets[2] = { 0x44 / 4, 0x48 / 4 };
+    size_t vfunc_slots[2] = { 0x44 / 4, 0x48 / 4 }; // vtable slots 17 (+0x44) and 18 (+0x48)
 
     for (int i = 0; i < 2; ++i) {
         str_ctor_s(&tmp, keys[i]);
@@ -437,8 +416,8 @@ void __thiscall fn_005EDD30(void* self) {
         }
 
         str_ctor_s(&tmp, keys[i]);
-        uint32_t val1 = ((uint32_t (__thiscall*)(void*))vtbl[vfunc_offsets[i]])(esi);
-        uint32_t val2 = ((uint32_t (__thiscall*)(void*))vtbl[0x24 / 4])(esi);
+        uint32_t val1 = lift_vcall<uint32_t>(esi, vfunc_slots[i]);
+        uint32_t val2 = lift_vcall<uint32_t>(esi, 9); // vtable slot 9 (+0x24)
         ext_005A2F70(mgr, &tmp, val2, val1);
         str_dtor(&tmp);
     }
@@ -469,16 +448,16 @@ extern void* __fastcall fn_005F0620(void* self) {
         clone = ext_005EFFF0(mem);
     }
 
-    using VfnSetName = void(__thiscall*)(void*, void*);
-    ((VfnSetName)(*(void***)clone)[0x5C / 4])(clone, (uint8_t*)self + 0x8);
+    // vtable slot 23 (+0x5C)
+    lift_vcall<void>(clone, 23, static_cast<void*>((uint8_t*)self + 0x8));
 
     *(uint8_t*)((uint8_t*)clone + 0x178) = *(uint8_t*)((uint8_t*)self + 0x16c);
     ext_00505F00((uint8_t*)clone + 0x168, (uint8_t*)self + 0x15c);
     *(uint32_t*)((uint8_t*)clone + 0x308) = *(uint32_t*)((uint8_t*)self + 0x2fc);
 
     uint8_t* iface4 = (uint8_t*)self - 0x8;
-    using VfnGetFlag = uint8_t(__thiscall*)(void*);
-    *(uint8_t*)((uint8_t*)clone + 0x148) = ((VfnGetFlag)(*(void***)iface4)[0x20 / 4])(iface4);
+    // TransformInterface vtable slot 8 (+0x20)
+    *(uint8_t*)((uint8_t*)clone + 0x148) = lift_vcall<uint8_t>(iface4, 8);
 
     void* esi = *(void**)((uint8_t*)clone + 0x17c);
     void* edi = *(void**)((uint8_t*)self + 0x170);
@@ -487,29 +466,24 @@ extern void* __fastcall fn_005F0620(void* self) {
     uint8_t tmp38[32]{};
     uint8_t tmp2c[32]{};
 
-    using VfnGet110 = void*(__thiscall*)(void*, void*);
-    using VfnSetF4 = void(__thiscall*)(void*, void*);
-    void* r110 = ((VfnGet110)(*(void***)edi)[0x110 / 4])(edi, tmp14);
-    ((VfnSetF4)(*(void***)esi)[0xF4 / 4])(esi, r110);
+    // slot 68 (+0x110: vfunc_68) and slot 61 (+0xF4: vfunc_61)
+    void* r110 = lift_vcall<void*>(edi, 68, static_cast<void*>(tmp14));
+    lift_vcall<void>(esi, 61, r110);
 
-    using VfnGetCount = int32_t(__thiscall*)(void*);
-    using VfnGet118 = void(__thiscall*)(void*, void*, int32_t, int32_t);
-    using VfnSetEC = void(__thiscall*)(void*, void*, int32_t, int32_t);
-
-    for (int32_t i = 0; i < ((VfnGetCount)(*(void***)esi)[0x138 / 4])(esi); ++i) {
-        ((VfnGet118)(*(void***)edi)[0x118 / 4])(edi, tmp38, i, 0);
-        ((VfnGet118)(*(void***)edi)[0x118 / 4])(edi, tmp14, i, 1);
-        ((VfnSetEC)(*(void***)esi)[0xEC / 4])(esi, tmp38, i, 0);
-        ((VfnSetEC)(*(void***)esi)[0xEC / 4])(esi, tmp14, i, 1);
+    // slot 78 (+0x138), slot 70 (+0x118), slot 59 (+0xEC)
+    for (int32_t i = 0; i < lift_vcall<int32_t>(esi, 78); ++i) {
+        lift_vcall<void>(edi, 70, static_cast<void*>(tmp38), i, int32_t{0});
+        lift_vcall<void>(edi, 70, static_cast<void*>(tmp14), i, int32_t{1});
+        lift_vcall<void>(esi, 59, static_cast<void*>(tmp38), i, int32_t{0});
+        lift_vcall<void>(esi, 59, static_cast<void*>(tmp14), i, int32_t{1});
         ext_0065F440(tmp14);
         ext_0065F440(tmp38);
     }
 
-    using VfnGet130 = uint32_t(__thiscall*)(void*, int32_t);
-    using VfnSet108 = void(__thiscall*)(void*, int32_t, uint32_t);
+    // slot 76 (+0x130) and slot 66 (+0x108)
     for (int32_t k = 0; k < 3; ++k) {
-        uint32_t val = ((VfnGet130)(*(void***)edi)[0x130 / 4])(edi, k);
-        ((VfnSet108)(*(void***)esi)[0x108 / 4])(esi, k, val);
+        uint32_t val = lift_vcall<uint32_t>(edi, 76, k);
+        lift_vcall<void>(esi, 66, k, val);
     }
 
     ext_005881D0(esi, edi);
@@ -519,8 +493,9 @@ extern void* __fastcall fn_005F0620(void* self) {
 
     void* edi2 = *(void**)((uint8_t*)clone + 0x180);
     void* src_174 = *(void**)((uint8_t*)self + 0x174);
-    void* r2 = ((VfnGet110)(*(void***)src_174)[0x110 / 4])(src_174, tmp2c);
-    ((VfnSetF4)(*(void***)edi2)[0xF4 / 4])(edi2, r2);
+    // slot 68 (+0x110) and slot 61 (+0xF4)
+    void* r2 = lift_vcall<void*>(src_174, 68, static_cast<void*>(tmp2c));
+    lift_vcall<void>(edi2, 61, r2);
 
     ext_005881D0(edi2, src_174);
     ext_0065F280(reinterpret_cast<void**>((uint8_t*)edi2 + 0xe4), reinterpret_cast<const void* const*>((uint8_t*)src_174 + 0xe4));
@@ -575,7 +550,7 @@ void* __thiscall fn_005E22C0(void* self) {
     }
 
     ext_005E0380(self, mem_00B45D20);
-    mem_00B45D64 = lift_field<uint8_t>(self, 0x178);
+    mem_00B45D64 = lift_field<uint8_t>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x178);
 
     (void)mem_00924ECC;
     (void)mem_00924FDC;
@@ -623,21 +598,20 @@ void* __thiscall fn_005EC0A0(void* self, void* arg0) {
     ext_005EB5A0(self, node);
 
     void* propNode = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F65C)));
-    void* nameStr = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(lift_field<uint32_t>(self, 0x308)), ext_005E0670(static_cast<unsigned int>(reinterpret_cast<uintptr_t>(self))))));
+    void* nameStr = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(lift_field<uint32_t>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x308)), ext_005E0670(static_cast<unsigned int>(reinterpret_cast<uintptr_t>(self))))));
     const char* nameCStr = mem_00924FF0(nameStr);
     ext_00427550(&propNode, nameCStr);
 
-    void* child17c = lift_field<void*>(self, 0x17C);
-    typedef void (__thiscall* VFunc22Fn)(void*, void*);
-    (*reinterpret_cast<VFunc22Fn**>(child17c))[22](child17c, node);
+    void* child17c = lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x17c);
+    lift_vcall<void>(child17c, 22, node); // vtable slot 22 (+0x58: vfunc_22)
 
-    void* child180 = lift_field<void*>(self, 0x180);
-    if (lift_field<uint8_t>(self, 0x179) != 0) {
+    void* child180 = lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x180);
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x179) != 0) {
         ext_00611270(child180, node);
-        void* fresh180 = lift_field<void*>(self, 0x180);
+        void* fresh180 = lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x180);
         void* sub4 = reinterpret_cast<uint8_t*>(fresh180) + 4;
-        typedef void* (__thiscall* GetMatrixFn)(void*, uint32_t);
-        void* mat = (*reinterpret_cast<GetMatrixFn**>(sub4))[3](sub4, mem_00B40640);
+        // TransformInterface vtable slot 3 (+0x0C)
+        void* mat = lift_vcall<void*>(sub4, 3, mem_00B40640);
         if (!ext_00582A70(mat, static_cast<uint32_t>(mem_0094CE80))) {
             void* outer = ext_006404E0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F24C)));
             void* matNode = ext_006404E0(outer, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F34C)));
@@ -655,17 +629,16 @@ void* __thiscall fn_005EC0A0(void* self, void* arg0) {
             }
         }
     } else {
-        (*reinterpret_cast<VFunc22Fn**>(child180))[22](child180, node);
+        lift_vcall<void>(child180, 22, node); // vtable slot 22 (+0x58: vfunc_22)
     }
 
-    void* child184 = lift_field<void*>(self, 0x184);
-    (*reinterpret_cast<VFunc22Fn**>(child184))[22](child184, node);
+    void* child184 = lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x184);
+    lift_vcall<void>(child184, 22, node); // vtable slot 22 (+0x58: vfunc_22)
 
-    void* child190 = lift_field<void*>(self, 0x190);
+    void* child190 = lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x190);
     if (child190 != nullptr) {
-        typedef uint8_t (__thiscall* VFunc28Fn)(void*);
-        uint8_t flag = (*reinterpret_cast<VFunc28Fn**>(child190))[28](child190);
-        uint8_t selfFlag = lift_field<uint8_t>(self, 0x178);
+        uint8_t flag = lift_vcall<uint8_t>(child190, 28); // vtable slot 28 (+0x70)
+        uint8_t selfFlag = lift_field<uint8_t>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x178);
         if (flag != 0 || lift_field<uint8_t>(child190, 0x178) != selfFlag) {
             void* flagNode = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F724)));
             (static_cast<void>(selfFlag), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(flagNode))));
@@ -725,7 +698,7 @@ void __thiscall fn_005F30E0(void* self, void* arg0) {
 
     void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(arg0, mem_00A9F65C)));
     ext_004275E0(&local_str, item);
-    lift_field<uint32_t>(self, 0x308) = ext_005E0770(self, &local_str);
+    lift_field<uint32_t>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x308) = ext_005E0770(self, &local_str);
 
     struct SubObjDeser {
         ptrdiff_t offset;
@@ -740,26 +713,22 @@ void __thiscall fn_005F30E0(void* self, void* arg0) {
     void* name_ptr = static_cast<uint8_t*>(self) + 0x14;
     for (const auto& entry : sub_objs) {
         void* sub = lift_field<void*>(self, entry.offset);
-        void** vtbl = *reinterpret_cast<void***>(sub);
-        auto vfunc_21 = reinterpret_cast<void (__thiscall*)(void*, void*)>(vtbl[0x54 / 4]);
-        vfunc_21(sub, arg0);
+        lift_vcall<void>(sub, 21, arg0); // vtable slot 21 (+0x54: vfunc_21)
 
         sub = lift_field<void*>(self, entry.offset);
-        vtbl = *reinterpret_cast<void***>(sub);
         MsvcStringRaw tmp_str;
         void* concat_res = str_concat(&tmp_str, name_ptr, reinterpret_cast<const char*>(entry.suffix_addr));
-        auto vfunc_23 = reinterpret_cast<void (__thiscall*)(void*, void*)>(vtbl[0x5C / 4]);
-        vfunc_23(sub, concat_res);
+        lift_vcall<void>(sub, 23, concat_res); // vtable slot 23 (+0x5C: vfunc_23)
         str_dtor(&tmp_str);
     }
 
-    ext_00587920(self, lift_field<void*>(self, 0x180), static_cast<uint8_t>(0));
-    ext_00587920(lift_field<void*>(self, 0x17C), lift_field<void*>(self, 0x184), static_cast<uint8_t>(0));
+    ext_00587920(self, lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x180), static_cast<uint8_t>(0));
+    ext_00587920(lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x17c), lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x184), static_cast<uint8_t>(0));
 
-    void* casted = ext_006A6E9E(lift_field<void*>(self, 0x17C), 0, reinterpret_cast<const void*>(0x00A2FB9Cu), reinterpret_cast<const void*>(0x00A91240u), 0);
-    void** casted_vtbl = *reinterpret_cast<void***>(casted);
-    auto get_arr1 = reinterpret_cast<uint8_t* (__thiscall*)(void*)>(casted_vtbl[0x11C / 4]);
-    auto get_arr2 = reinterpret_cast<uint8_t* (__thiscall*)(void*)>(casted_vtbl[0x124 / 4]);
+    void* casted = ext_006A6E9E(lift_field<void*>(self, lifted_layout::NMData_SkeletalJointData_Fields::kOffset_field_0x17c), 0, reinterpret_cast<const void*>(0x00A2FB9Cu), reinterpret_cast<const void*>(0x00A91240u), 0);
+    using GetArrFn = uint8_t* (__thiscall*)(void*);
+    auto get_arr1 = lift_vtable_slot<GetArrFn>(casted, 71); // vtable slot 71 (+0x11C)
+    auto get_arr2 = lift_vtable_slot<GetArrFn>(casted, 73); // vtable slot 73 (+0x124)
 
     for (int32_t i = 0; i < 3; ++i) {
         uint8_t* arr = get_arr1(casted);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/NullJoint.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_NullJoint.h"
 
 // [0x0053DD90]
 namespace lift_0053DD90 {
@@ -20,7 +21,7 @@ inline uint32_t as_u32(const void* p) {
 void fn_0053DD90(void* self, void* a, void* b, uint32_t c) {
     ext_0053A610(self, as_u32(a), as_u32(b), c);
 
-    uint32_t& flags = lift_field<uint32_t>(self, 0x1c);
+    uint32_t& flags = lift_field<uint32_t>(self, lifted_layout::Primitives_NullJoint_Fields::kOffset_field_0x1c);
     flags |= 0x4u;
     flags |= 0x40000u;
     flags &= ~uint32_t{1};

@@ -87,7 +87,7 @@ extern uint32_t mem_00925134; // "P{b"
 void fn_0060D5A0(void* self) {
     ext_0060BB50(self);
 
-    const uint32_t tail = lift_field<uint32_t>(self, 0x4C);
+    const uint32_t tail = lift_field<uint32_t>(self, lifted_layout::NMData_EffectorGroupData_Fields::kOffset_field_0x4C);
     auto invalid_param = reinterpret_cast<void (*)()>(mem_00925134);
 
     void* range = &lift_field<uint8_t>(self, lifted_layout::NMData_EffectorGroupData_Fields::kOffset_field_0x44_0x1c);
@@ -130,7 +130,7 @@ std::string NMData_EffectorGroupData_vfunc_20(const void* self) {
     (void)&mem_00924FE4;
     (void)&mem_00924FF4;
     std::string a(mem_00972450);
-    const std::string& name = lift_field<std::string>(self, 0x04);
+    const std::string& name = lift_field<std::string>(self, lifted_layout::NMData_EffectorGroupData_Fields::kOffset_field_0x04);
     std::string tmp = a + name;
     return tmp + std::string(mem_0093BF0C);
 }
@@ -310,8 +310,8 @@ void fn_0060D280(void* self, void* arg) {
     ext_00427550(&slot, name);
 
     // Element iteration over the list at this+0x48 (begin) .. this+0x4C (end), stride 0x1C.
-    uintptr_t it = static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x48));
-    const uintptr_t end = static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x4C));
+    uintptr_t it = static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::NMData_EffectorGroupData_Fields::kOffset_field_0x48));
+    const uintptr_t end = static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::NMData_EffectorGroupData_Fields::kOffset_field_0x4C));
 
     while (it != end) {
         void* owner = ext_006404E0(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EE64)));
@@ -356,7 +356,7 @@ void fn_0060D780(void* self, void* a1, void* a2, void* a3) {
     // original null-pointer branch is unreachable and not modelled beyond a guard.
     uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(static_cast<uint32_t>(0x3c)));
     if (obj == nullptr) {
-        lift_field<void*>(self, 0x40) = nullptr;
+        lift_field<void*>(self, lifted_layout::NMData_EffectorGroupData_Fields::kOffset_field_0x40) = nullptr;
         return;
     }
     ext_00602EC0(obj);
@@ -375,8 +375,8 @@ void fn_0060D780(void* self, void* a1, void* a2, void* a3) {
     ext_00596660(vec, erase_out, vec, reinterpret_cast<int32_t*>(vbegin), vec, reinterpret_cast<int32_t*>(vend));
 
     // Iterate self's std::string vector: begin at +0x48, end at +0x4C, stride 0x1c.
-    uint8_t* p = lift_field<uint8_t*>(self, 0x48);
-    uint8_t* last = lift_field<uint8_t*>(self, 0x4C);
+    uint8_t* p = lift_field<uint8_t*>(self, lifted_layout::NMData_EffectorGroupData_Fields::kOffset_field_0x48);
+    uint8_t* last = lift_field<uint8_t*>(self, lifted_layout::NMData_EffectorGroupData_Fields::kOffset_field_0x4C);
     for (; p != last; p += 0x1c) {
         // Original copy-constructs *p into a stack std::string temporary via
         // mem_00924FE0 and never passes it on. The temporary is dead; only the
@@ -400,7 +400,7 @@ void fn_0060D780(void* self, void* a1, void* a2, void* a3) {
         }
     }
 
-    lift_field<void*>(self, 0x40) = obj;
+    lift_field<void*>(self, lifted_layout::NMData_EffectorGroupData_Fields::kOffset_field_0x40) = obj;
 }
 } // namespace lift_0060D780
 

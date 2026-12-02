@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/PrimitivesPropertyPage.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "PrimitivesPropertyPage.h"
 
 // [0x00447AD0]
 namespace lift_00447AD0 {
@@ -38,7 +39,7 @@ int fn_00447AD0(void* self) {
     auto sendMessage = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
 
     auto setIntControl = [&](size_t vtableOffset, size_t ctrlOffset) {
-        void* data = lift_field<void*>(self, 0x88);
+        void* data = lift_field<void*>(self, lifted_layout::PrimitivesPropertyPage_Fields::kOffset_field_0x88);
         void** vtbl = *reinterpret_cast<void***>(data);
         auto fn = reinterpret_cast<VCallIntFn>(vtbl[vtableOffset / sizeof(void*)]);
         int32_t val = fn(data);
@@ -50,7 +51,7 @@ int fn_00447AD0(void* self) {
     };
 
     auto setFloatControl = [&](size_t vtableOffset, size_t ctrlOffset) {
-        void* data = lift_field<void*>(self, 0x88);
+        void* data = lift_field<void*>(self, lifted_layout::PrimitivesPropertyPage_Fields::kOffset_field_0x88);
         void** vtbl = *reinterpret_cast<void***>(data);
         auto fn = reinterpret_cast<VCallFloatFn>(vtbl[vtableOffset / sizeof(void*)]);
         float val = fn(data);
@@ -67,12 +68,12 @@ int fn_00447AD0(void* self) {
     setIntControl(0xF4, 0x188);
 
     {
-        void* data = lift_field<void*>(self, 0x88);
+        void* data = lift_field<void*>(self, lifted_layout::PrimitivesPropertyPage_Fields::kOffset_field_0x88);
         void** vtbl = *reinterpret_cast<void***>(data);
         auto fn = reinterpret_cast<VCallU8Fn>(vtbl[0xF8 / sizeof(void*)]);
         uint8_t checked = fn(data);
         constexpr unsigned kBmSetCheck = 0x00F1;
-        sendMessage(lift_field<void*>(self, 0x1FC), kBmSetCheck, checked, 0);
+        sendMessage(lift_field<void*>(self, lifted_layout::PrimitivesPropertyPage_Fields::kOffset_field_0x1fc), kBmSetCheck, checked, 0);
     }
 
     setFloatControl(0xFC, 0x230);
@@ -80,7 +81,7 @@ int fn_00447AD0(void* self) {
     setIntControl(0x104, 0x284);
     setIntControl(0x108, 0x2D8);
 
-    lift_field<uint8_t>(self, 0x3D4) = 1;
+    lift_field<uint8_t>(self, lifted_layout::PrimitivesPropertyPage_Fields::kOffset_field_0x3d4) = 1;
     return 1;
 }
 } // namespace lift_00447AD0

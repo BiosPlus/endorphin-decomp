@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Geometry/CylinderType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Geometry_CylinderType.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>

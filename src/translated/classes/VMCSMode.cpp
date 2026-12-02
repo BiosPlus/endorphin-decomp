@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/VMCSMode.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "VMCSMode.h"
 #include <cstdint>
 
 // [0x004F2830] VMCSMode::vfunc_141 (31 bytes)

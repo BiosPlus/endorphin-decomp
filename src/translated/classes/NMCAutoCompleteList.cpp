@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/NMCAutoCompleteList.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMCAutoCompleteList.h"
 
 // [0x006B8AB0]
 namespace lift_006B8AB0 {

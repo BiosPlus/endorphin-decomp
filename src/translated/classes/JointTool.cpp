@@ -24,7 +24,7 @@ inline void* vtable_slot(void* obj, ptrdiff_t byteOffset) {
 } // namespace
 
 void JointTool_vfunc_23(void* self) {
-    void* sub = lift_field<void*>(self, 0x88);
+    void* sub = lift_field<void*>(self, lifted_layout::JointTool_Fields::kOffset_field_0x88);
     reinterpret_cast<SlotFnWithInt>(vtable_slot(sub, 0x38))(sub, 1);
     reinterpret_cast<SlotFnNoArgs>(vtable_slot(self, 0x68))(self);
 }
@@ -73,7 +73,7 @@ void fn_00545850(void* self) {
 
     // Embedded sub-object at +0x9C: its vtable slot 0x58, this = &sub, arg = 1.
     void* sub = static_cast<uint8_t*>(self) + 0x9C;
-    void* subVt = lift_field<void*>(self, 0x9C);
+    void* subVt = lift_field<void*>(self, lifted_layout::JointTool_Fields::kOffset_field_0x9c);
     auto slot58 = reinterpret_cast<void(__thiscall*)(void*, int32_t)>(lift_field<void*>(subVt, 0x58));
     slot58(sub, 1);
 

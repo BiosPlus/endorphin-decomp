@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/RateSynchronizer.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "RateSynchronizer.h"
 
 // [0x0067B330] RateSynchronizer::vfunc_0 (81 bytes)
 namespace lift_0067B330 {
@@ -15,26 +16,26 @@ extern const double mem_00AA2050;
 // @field RateSynchronizer +0x18 double field_0x18
 // @field RateSynchronizer +0x20 void* field_0x20
 bool fn_0067B330(void* self) {
-    double a = lift_field<double>(self, 0x08);
-    double b = lift_field<double>(self, 0x18) + a;
-    lift_field<double>(self, 0x18) = b;
+    double a = lift_field<double>(self, lifted_layout::RateSynchronizer_Fields::kOffset_field_0x08);
+    double b = lift_field<double>(self, lifted_layout::RateSynchronizer_Fields::kOffset_field_0x18) + a;
+    lift_field<double>(self, lifted_layout::RateSynchronizer_Fields::kOffset_field_0x18) = b;
 
-    const double period = lift_field<double>(self, 0x10);
+    const double period = lift_field<double>(self, lifted_layout::RateSynchronizer_Fields::kOffset_field_0x10);
     if (b + mem_00AA2050 < period) {
         return true;
     }
 
     do {
-        b = lift_field<double>(self, 0x18) - period;
-        lift_field<double>(self, 0x18) = b;
+        b = lift_field<double>(self, lifted_layout::RateSynchronizer_Fields::kOffset_field_0x18) - period;
+        lift_field<double>(self, lifted_layout::RateSynchronizer_Fields::kOffset_field_0x18) = b;
 
-        void* obj = lift_field<void*>(self, 0x20);
+        void* obj = lift_field<void*>(self, lifted_layout::RateSynchronizer_Fields::kOffset_field_0x20);
         void** vtbl = *reinterpret_cast<void***>(obj);
         auto slot0 = reinterpret_cast<bool (*)(void*)>(vtbl[0]);
         if (!slot0(obj)) {
             return false;
         }
-    } while (lift_field<double>(self, 0x18) + mem_00AA2050 >= period);
+    } while (lift_field<double>(self, lifted_layout::RateSynchronizer_Fields::kOffset_field_0x18) + mem_00AA2050 >= period);
 
     return true;
 }

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/VersionControlManager.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "VersionControlManager.h"
 #include <cstdint>
 #include <new>
 #include <string>
@@ -57,7 +58,7 @@ void fn_004A97D0(void* self, void* root) {
     void* child = ext_00640110(root, lit_9414d0);
 
     // Reset that child from the string in table entry 0xADF300 + 28*count.
-    uint32_t count = lift_field<uint32_t>(self, 0x4);
+    uint32_t count = lift_field<uint32_t>(self, lifted_layout::VersionControlManager_Fields::kOffset_field_0x4);
     void* countEntry = reinterpret_cast<void*>(static_cast<uintptr_t>(0xADF300u) + 28u * count);
     ext_00427550(&child, cStr(countEntry));
 
@@ -118,7 +119,7 @@ void __thiscall fn_004A9900(void* self, void* obj) {
 
     void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(obj, mem_009414D0)));
     ext_004275E0(&key, item);
-    lift_field<uint32_t>(base, 0x4) = ext_004A96E0(&key);
+    lift_field<uint32_t>(base, lifted_layout::VersionControlManager_Fields::kOffset_field_0x4) = ext_004A96E0(&key);
 
     uint32_t result = ext_0063F530(obj, 0x009414C8u, 0u, 1u);
 

@@ -35,9 +35,8 @@ void* __thiscall fn_0046C430(void* self) {
 // @class ExprParser::BoolType
 // @summary Calls virtual slot 29 on this with out (result discarded), then stores ext_00698A90(a2, a3) into *out.
 void __thiscall fn_0067A6B0(void* self, void* out, uint32_t a2, uint32_t a3) {
-    // Virtual slot 29 (vtable offset 0x74); its return value is discarded.
-    void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void (__thiscall*)(void*, void*)>(vtbl[29])(self, out);
+    // ExprParser::ValuePtrType slot 29 (+0x74, vfunc_29) per metadata/classes.json; return value discarded.
+    lift_vcall<void>(self, 29, out);
     *reinterpret_cast<uint32_t*>(out) = ext_00698A90(a2, a3);
 }
 // Guard word for the function-local static (bit 0 = initialized).
@@ -52,13 +51,11 @@ extern "C" uint8_t mem_00B59664[];
 // @field Unknown +0x04 void* field_0x04
 uint8_t __stdcall fn_0066B1A0(void* obj, void* other) {
     (void)other;
+    // ExprParser::ValuePtrType slot 3 (+0x0C, bool getter) per metadata/classes.json
     void* sub = lift_field<void*>(obj, 4);
-    using VFn3 = uint8_t (__thiscall*)(void*, void*);
-    void** vtbl = *reinterpret_cast<void***>(sub);
-    uint8_t lhs = reinterpret_cast<VFn3>(vtbl[3])(sub, obj);
+    uint8_t lhs = lift_vcall<uint8_t>(sub, 3, obj);
     sub = lift_field<void*>(obj, 4);
-    vtbl = *reinterpret_cast<void***>(sub);
-    uint8_t rhs = reinterpret_cast<VFn3>(vtbl[3])(sub, obj);
+    uint8_t rhs = lift_vcall<uint8_t>(sub, 3, obj);
     return lhs == rhs ? 1 : 0;
 }
 
@@ -70,9 +67,8 @@ void __stdcall fn_0066B1D0(uint8_t* flag, void* other) {
         return;
     }
     void* sub = lift_field<void*>(other, 4);
-    using VFn3 = uint8_t (__thiscall*)(void*, void*);
-    void** vtbl = *reinterpret_cast<void***>(sub);
-    uint8_t r = reinterpret_cast<VFn3>(vtbl[3])(sub, other);
+    // ExprParser::ValuePtrType slot 3 (+0x0C, bool getter) per metadata/classes.json
+    uint8_t r = lift_vcall<uint8_t>(sub, 3, other);
     *flag = (r != 0) ? 1 : 0;
 }
 
@@ -83,15 +79,15 @@ void __stdcall fn_0066B1D0(uint8_t* flag, void* other) {
 // @field Unknown +0x04 void* field_0x04
 void __stdcall fn_0067A930(void* self) {
     void* sub = lift_field<void*>(self, 4);
-    void** vtbl = *reinterpret_cast<void***>(sub);
-    float x = reinterpret_cast<float (__thiscall*)(void*, void*)>(vtbl[1])(sub, self);
+    // ExprParser::ValuePtrType slot 1 (+0x04, float getter) per metadata/classes.json
+    float x = lift_vcall<float>(sub, 1, self);
     // Matches the original: x >= 0 or NaN takes the early-return path.
     if (!(x < 0.0f)) {
         return;
     }
     sub = lift_field<void*>(self, 4);
-    vtbl = *reinterpret_cast<void***>(sub);
-    reinterpret_cast<void (__thiscall*)(void*, void*, float)>(vtbl[7])(sub, self, -x);
+    // ExprParser::ValuePtrType slot 7 (+0x1C, float setter) per metadata/classes.json
+    lift_vcall<void>(sub, 7, self, -x);
 }
 
 // [0x0067AA50] ExprParser::BoolType::vfunc_46 (79 bytes)
@@ -100,29 +96,21 @@ void __stdcall fn_0067A930(void* self) {
 // @summary Calls slot 1 of the object at +0x04 twice, combines the two float results with pow, then passes the result to slot 7 of that object.
 // @field ExprParser::BoolType +0x04 void* field_0x04
 
-// Slot 1 (offset 0x04): receiver is the inner object, arg is self; float result (ST(0)).
-typedef float (*Slot1Fn)(void* inner, void* self);
-// Slot 7 (offset 0x1C): receiver is the inner object, args are self and the float value.
-typedef uint32_t (*Slot7Fn)(void* inner, void* self, float value);
-
 uint32_t fn_0067AA50(void* /*unused*/, void* self) {
-    // First slot-1 call: first = inner->slot1(self)
-    void* inner = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
-    void** vtbl = *reinterpret_cast<void***>(inner);
-    float first = reinterpret_cast<Slot1Fn>(vtbl[1])(inner, self);
+    // ExprParser::ValuePtrType slot 1 (+0x04, float getter) per metadata/classes.json
+    void* inner = lift_field<void*>(self, lifted_layout::ExprParser_BoolType_Fields::kOffset_field_0x04);
+    float first = lift_vcall<float>(inner, 1, self);
 
     // Second slot-1 call on the same field: second = inner->slot1(self)
-    inner = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
-    vtbl = *reinterpret_cast<void***>(inner);
-    float second = reinterpret_cast<Slot1Fn>(vtbl[1])(inner, self);
+    inner = lift_field<void*>(self, lifted_layout::ExprParser_BoolType_Fields::kOffset_field_0x04);
+    float second = lift_vcall<float>(inner, 1, self);
 
     // CIpow(ST(1)=second, ST(0)=first) -> single-precision result
     float value = std::pow(second, first);
 
-    // Slot 7 of the inner object with (self, value); its eax is returned.
-    inner = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
-    vtbl = *reinterpret_cast<void***>(inner);
-    return reinterpret_cast<Slot7Fn>(vtbl[7])(inner, self, value);
+    // ExprParser::ValuePtrType slot 7 (+0x1C, float setter) per metadata/classes.json; its eax is returned.
+    inner = lift_field<void*>(self, lifted_layout::ExprParser_BoolType_Fields::kOffset_field_0x04);
+    return lift_vcall<uint32_t>(inner, 7, self, value);
 }
 
 // [0x0067A820] ExprParser::BoolType::vfunc_44 (80 bytes)
@@ -133,33 +121,20 @@ uint32_t fn_0067AA50(void* /*unused*/, void* self) {
 //
 // Note: a1 is also read at +0x04 (its own +0x04 object is vcalled through slot 1); the class of a1 is not known here.
 
-namespace {
-
-// Returns the virtual slot `index` of `obj` (raw vtable lookup, slot = pointer-sized entry).
-inline void* vslot(void* obj, std::size_t index) {
-    void** vtable = *static_cast<void***>(obj);
-    return vtable[index];
-}
-
-}  // namespace
-
 float fn_0067A820(void* a0, void* a1) {
-    // Object held at a0+0x04.
+    // Object held at a0+0x04; ExprParser::ValuePtrType slot 1 (+0x04, float getter) per metadata/classes.json.
     void* b = lift_field<void*>(a0, 4);
-    // Slot 1 of b: float getter called with a0 as its stack argument.
-    using GetterWithArg = float (*)(void* self, void* arg);
-    const float v1 = reinterpret_cast<GetterWithArg>(vslot(b, 1))(b, a0);
+    const float v1 = lift_vcall<float>(b, 1, a0);
 
-    // Object held at a1+0x04; slot 1 float getter called with a1 as its argument.
+    // Object held at a1+0x04; slot 1 (+0x04, float getter) called with a1.
     void* c = lift_field<void*>(a1, 4);
-    const float v2 = reinterpret_cast<GetterWithArg>(vslot(c, 1))(c, a1);
+    const float v2 = lift_vcall<float>(c, 1, a1);
 
     // Difference computed in double precision (x87 fsubr on the loaded values).
     const float diff = static_cast<float>(static_cast<double>(v1) - static_cast<double>(v2));
 
-    // Slot 7 (+0x1c) of b: float method taking a0 and the difference; its result is returned.
-    using ApplyFn = float (*)(void* self, void* ctx, float value);
-    return reinterpret_cast<ApplyFn>(vslot(b, 7))(b, a0, diff);
+    // ExprParser::ValuePtrType slot 7 (+0x1C, float setter) per metadata/classes.json; its result is returned.
+    return lift_vcall<float>(b, 7, a0, diff);
 }
 
 // [0x0066CF70] ExprParser::BoolType::vfunc_18 (94 bytes)
@@ -186,38 +161,28 @@ void* __thiscall fn_0066CF70(void* self, uint32_t arg) {
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 
 
-namespace {
-
-// Calls vtable slot `slot` (byte offset / 4 on the 32-bit target) of `obj`,
-// passing `obj` as the implicit this argument followed by `args`.
-template <typename R, typename... Args>
-R vcall(void* obj, int slot, Args... args) {
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    auto fn = reinterpret_cast<R (*)(void*, Args...)>(vtbl[slot]);
-    return fn(obj, args...);
-}
-
-}  // namespace
-
 void fn_0067A870(void* self, void* a, void* b) {
     (void)self;
 
-    if (vcall<bool>(lift_field<void*>(b, 0x04), 15, b)) {
-        float f1 = vcall<float>(lift_field<void*>(a, 0x04), 1, a);
-        void* p = vcall<void*>(lift_field<void*>(b, 0x04), 5, b);
+    // ExprParser::ValuePtrType slots per metadata/classes.json:
+    //   slot 15 (+0x3C): predicate; slot 1 (+0x04): float getter; slot 5 (+0x14): Vector3 getter;
+    //   slot 7 (+0x1C): float setter; slot 11 (+0x2C): Vector3 setter.
+    if (lift_vcall<bool>(lift_field<void*>(b, 0x04), 15, b)) {
+        float f1 = lift_vcall<float>(lift_field<void*>(a, 0x04), 1, a);
+        void* p = lift_vcall<void*>(lift_field<void*>(b, 0x04), 5, b);
 
         float vec[3];
         vec[0] = lift_field<float>(p, 0x00) * f1;
         vec[1] = lift_field<float>(p, 0x04) * f1;
         vec[2] = lift_field<float>(p, 0x08) * f1;
 
-        vcall<void>(lift_field<void*>(a, 0x04), 11, a, static_cast<float*>(vec));
+        lift_vcall<void>(lift_field<void*>(a, 0x04), 11, a, static_cast<float*>(vec));
     } else {
-        float f1 = vcall<float>(lift_field<void*>(a, 0x04), 1, a);
-        float g = vcall<float>(lift_field<void*>(b, 0x04), 1, b);
+        float f1 = lift_vcall<float>(lift_field<void*>(a, 0x04), 1, a);
+        float g = lift_vcall<float>(lift_field<void*>(b, 0x04), 1, b);
         float scaled = g * f1;
 
-        vcall<void>(lift_field<void*>(a, 0x04), 7, a, scaled);
+        lift_vcall<void>(lift_field<void*>(a, 0x04), 7, a, scaled);
     }
 }
 
@@ -265,16 +230,6 @@ namespace lift_0066EE70 {
 
 namespace {
 
-// Vtable slot 3 (byte offset 0x0C) of an ExprParser value object, called with `arg`
-// as its single stack argument and `self` as the implicit this pointer.
-using BoolVSlot3Fn = uint8_t(__thiscall*)(void* self, void* arg);
-
-inline uint8_t call_child_vslot3(void* child, void* arg) {
-    void* vtbl = lift_field<void*>(child, 0x00);
-    auto fn = reinterpret_cast<BoolVSlot3Fn>(lift_field<void*>(vtbl, 0x0C));
-    return fn(child, arg);
-}
-
 // Callee takes `this` plus three stack arguments and cleans its own stack.
 using ThisCall3Fn = void(__thiscall*)(void* self, void* a, void* b, void* c);
 
@@ -287,10 +242,11 @@ using ThisCall3Fn = void(__thiscall*)(void* self, void* a, void* b, void* c);
 void fn_0066EE70(void* arg1, void* arg2, void* arg3, void* arg4) {
     (void)arg4;
 
+    // ExprParser::ValuePtrType slot 3 (+0x0C, bool getter) per metadata/classes.json
     // Second operand first (original: arg2 -> child -> vfunc3(arg2)).
-    uint8_t result2 = call_child_vslot3(lift_field<void*>(arg2, 0x04), arg2);
+    uint8_t result2 = lift_vcall<uint8_t>(lift_field<void*>(arg2, 0x04), 3, arg2);
     // First operand (original: arg1 -> child -> vfunc3(arg1)).
-    uint8_t result1 = call_child_vslot3(lift_field<void*>(arg1, 0x04), arg1);
+    uint8_t result1 = lift_vcall<uint8_t>(lift_field<void*>(arg1, 0x04), 3, arg1);
 
     // Original spills both results into the argument slots and passes their
     // addresses to the callee: &arg1-slot (holds result1), &arg2-slot (holds result2).
@@ -356,11 +312,8 @@ struct ValueObjectPair {
 // @summary Calls the object's vfunc_16 with the value; on success builds a (result, this) pair, copies it into out via CopyFromSource and forwards it to this->vfunc_30; otherwise zeroes out. Returns out.
 // @field ExprParser::BoolType +0x00 void* field_0x00
 void* fn_0067A980(void* self, void* out, void* value) {
-    // Virtual slot 0x40 (index 16): probe with the value. Result is stored as the pair's value.
-    void* vtable = lift_field<void*>(self, lifted_layout::ExprParser_BoolType_Fields::kOffset_first_dword);
-    void* probe_slot = lift_field<void*>(vtable, 0x40);
-    auto probe = reinterpret_cast<uint32_t(__thiscall*)(void*, void*)>(probe_slot);
-    uint32_t result = probe(self, value);
+    // ExprParser::ValuePtrType slot 16 (+0x40, vfunc_16) per metadata/classes.json
+    uint32_t result = lift_vcall<uint32_t>(self, 16, value);
 
     if (result != 0) {
         ValueObjectPair pair{};
@@ -369,12 +322,9 @@ void* fn_0067A980(void* self, void* out, void* value) {
 
         ext_0041CF00(out, &pair);
 
-        // Virtual slot 0x78 (index 30) on the saved object, passing the pair.
+        // ExprParser::ValuePtrType slot 30 (+0x78, release) per metadata/classes.json
         if (self != nullptr) {
-            void* self_vtable = lift_field<void*>(self, lifted_layout::ExprParser_BoolType_Fields::kOffset_first_dword);
-            void* handler_slot = lift_field<void*>(self_vtable, 0x78);
-            auto handler = reinterpret_cast<void(__thiscall*)(void*, void*)>(handler_slot);
-            handler(self, &pair);
+            lift_vcall<void>(self, 30, static_cast<void*>(&pair));
         }
     } else {
         ext_00671F30(reinterpret_cast<uint32_t*>(out));
@@ -403,12 +353,14 @@ extern const char mem_0098C5B0[]; // "Vector(0,0,0)"
 extern const char mem_0098C59C[]; // "Vector(0.0,0.0,0.0)"
 
 void* __thiscall fn_0067ABD0(void* self, void* arg0, void* arg1, void* arg2, void* arg3, void* arg4) {
-    void* val = (*(void* (__thiscall**)(void*, void*))(*(uintptr_t*)self + 0x48))(self, arg1);
+    // ExprParser::BoolType slot 18 (+0x48, 0x0066CF70) per metadata/classes.json
+    void* val = lift_vcall<void*>(self, 18, arg1);
     void* owner = lift_field<void*>(val, 0x4);
     void* tmp = nullptr;
     void* ptr = nullptr;
     if (owner != nullptr) {
-        ptr = (*(void* (__thiscall**)(void*, void**, void*))(*(uintptr_t*)owner + 0x70))(owner, &tmp, val);
+        // ExprParser::ValuePtrType slot 28 (+0x70, vfunc_28) per metadata/classes.json
+        ptr = lift_vcall<void*>(owner, 28, &tmp, val);
     } else {
         tmp = nullptr;
         ptr = &tmp;
@@ -425,13 +377,15 @@ void* __thiscall fn_0067ABD0(void* self, void* arg0, void* arg1, void* arg2, voi
             ext_00680800(local_buf);
             void* arg0_owner = lift_field<void*>(arg0, 0x4);
             uint32_t dummy = 0;
-            (*(void (__thiscall**)(void*, void*, void*))(*(uintptr_t*)arg0_owner + 0xa4))(arg0_owner, arg0, &dummy);
+            // ExprParser::ValuePtrType slot 41 (+0xA4, assign) per metadata/classes.json
+            lift_vcall<void>(arg0_owner, 41, arg0, static_cast<void*>(&dummy));
         }
         ext_0048B4C0(local_buf);
     }
 
     if (arg4 != nullptr) {
-        void* val2 = (*(void* (__thiscall**)(void*, void*))(*(uintptr_t*)self + 0x48))(self, arg1);
+        // ExprParser::BoolType slot 18 (+0x48, 0x0066CF70) per metadata/classes.json
+        void* val2 = lift_vcall<void*>(self, 18, arg1);
         if (ext_00671F50(arg0, val2) != 0) {
             uint8_t str_buf[32];
             using CopyCtorFn = void (__thiscall*)(void*, const void*);

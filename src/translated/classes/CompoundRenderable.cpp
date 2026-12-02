@@ -145,7 +145,7 @@ namespace lift_00537D30 {
 void __thiscall fn_00537D30(void* self, uint32_t arg1, uint32_t arg2) {
     auto* base = static_cast<uint8_t*>(self);
 
-    void* child = *reinterpret_cast<void**>(base + 0x14);
+    void* child = lift_field<void*>(base, lifted_layout::CompoundRenderable_Fields::kOffset_ownedObject);
     if (child != nullptr) {
         auto* vtable = *reinterpret_cast<uint32_t**>(child);
         auto fn = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0x38 / 4]);

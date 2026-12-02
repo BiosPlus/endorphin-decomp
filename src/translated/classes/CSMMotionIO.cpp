@@ -93,14 +93,14 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
     void* field_0x420 = lift_field<void*>(self, lifted_layout::CSMMotionIO_Fields::kOffset_evalParam);
     ext_00661F70(field_0x420, start_frame + 1);
 
-    void* progress = lift_field<void*>(self, 0x424);
+    void* progress = lift_field<void*>(self, lifted_layout::CSMMotionIO_Fields::kOffset_field_0x424);
     if (progress != nullptr) {
         std::string label("Exporting CSM animation...");
         using SetLabelFn = void(__thiscall*)(void*, const std::string*);
         using SetRangeFn = void(__thiscall*)(void*, int32_t, int32_t);
         void** vtable = lift_field<void**>(progress, 0x0);
         reinterpret_cast<SetLabelFn>(vtable[3])(progress, &label);
-        reinterpret_cast<SetRangeFn>(vtable[2])(progress, start_frame, lift_field<int32_t>(self, 0x170));
+        reinterpret_cast<SetRangeFn>(vtable[2])(progress, start_frame, lift_field<int32_t>(self, lifted_layout::CSMMotionIO_Fields::kOffset_field_0x170));
     }
 
     int32_t step = 0;
@@ -108,7 +108,7 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
         step += 1;
         ext_005720D0(self, &ofs, static_cast<uint32_t>(step));
 
-        progress = lift_field<void*>(self, 0x424);
+        progress = lift_field<void*>(self, lifted_layout::CSMMotionIO_Fields::kOffset_field_0x424);
         if (progress != nullptr) {
             using SetPosFn = void(__thiscall*)(void*, int32_t);
             void** vtable = lift_field<void**>(progress, 0x0);
@@ -121,7 +121,7 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
         if (header == nullptr || node == lift_field<void*>(header, 0x4)) {
             break;
         }
-        if (lift_field<int32_t>(node, 0x8) >= lift_field<int32_t>(self, 0x170) + 1) {
+        if (lift_field<int32_t>(node, 0x8) >= lift_field<int32_t>(self, lifted_layout::CSMMotionIO_Fields::kOffset_field_0x170) + 1) {
             break;
         }
     } while (static_cast<uint8_t>(ext_00661E80(lift_field<void*>(self, lifted_layout::CSMMotionIO_Fields::kOffset_evalParam))));

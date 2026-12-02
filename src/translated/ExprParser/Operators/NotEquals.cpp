@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/NotEquals.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_NotEquals.h"
 
 // [0x006A09C0] ExprParser::Operators::NotEquals::vfunc_3 (53 bytes)
 // @name ExprParser::Operators::NotEquals::vfunc_3
@@ -9,7 +10,7 @@
 // Note: self is the first stack argument (esi); ecx is overwritten before use and ignored.
 // @field ExprParser::Operators::NotEquals +0x04 void* field_0x04
 void fn_006A09C0(void* self, void* ctx) {
-    void* left = lift_field<void*>(self, 0x04);
+    void* left = lift_field<void*>(self, lifted_layout::ExprParser_Operators_NotEquals_Fields::kOffset_field_0x04);
     void* const* vtbl = *static_cast<void* const* const*>(left);
 
     auto eval = reinterpret_cast<uint8_t (*)(void*, void*, void*)>(vtbl[0xA8 / sizeof(void*)]);

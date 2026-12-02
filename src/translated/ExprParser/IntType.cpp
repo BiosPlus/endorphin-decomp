@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/IntType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_IntType.h"
 
 extern "C" uint8_t mem_00B59658[8];
 extern "C" uint32_t mem_00B59660;

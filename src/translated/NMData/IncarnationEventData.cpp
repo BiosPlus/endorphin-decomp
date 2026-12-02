@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/IncarnationEventData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_IncarnationEventData.h"
 #include <new>
 #include <string>
 
@@ -27,18 +28,18 @@ extern "C" void __thiscall fn_004CE710(void* self, void* a) {
 
 // @field NMData::IncarnationEventData +0x184 void* field_0x184
 void fn_004CFCA0(void* self) {
-    void* obj = lift_field<void*>(self, 0x184);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x184);
     if (obj == nullptr) {
         return;
     }
     ext_004CE8D0(obj);
 
-    obj = lift_field<void*>(self, 0x184);
+    obj = lift_field<void*>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x184);
     if (obj != nullptr) {
         ext_004CE8D0(obj);
         ext_006A5C5C(obj);
     }
-    lift_field<void*>(self, 0x184) = nullptr;
+    lift_field<void*>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x184) = nullptr;
 }
 
 // [0x004CFC30] NMData::IncarnationEventData::vfunc_17_off_C (99 bytes)
@@ -67,7 +68,7 @@ namespace lift_004CFE90 {
 
 extern void __thiscall fn_004CFE90(void* self) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<uint8_t*>(base + 0x188) = 0;
+    lift_field<uint8_t>(base, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x188) = 0;
 
     void* new_obj = ext_006A5C62(0xC);
     if (new_obj != nullptr) {
@@ -77,13 +78,13 @@ extern void __thiscall fn_004CFE90(void* self) {
         *reinterpret_cast<uint32_t*>(obj_bytes + 0x4) = 6;
     }
 
-    void* old_obj = *reinterpret_cast<void**>(base + 0x184);
+    void* old_obj = lift_field<void*>(base, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x184);
     if (new_obj != old_obj && old_obj != nullptr) {
         ext_004CE8D0(old_obj);
         ext_006A5C5C(old_obj);
     }
 
-    *reinterpret_cast<void**>(base + 0x184) = new_obj;
+    lift_field<void*>(base, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x184) = new_obj;
     ext_004CFCE0(new_obj, self);
 }
 } // namespace lift_004CFE90
@@ -155,7 +156,7 @@ DWORD* __thiscall fn_004CFE20(void* self, DWORD* out, DWORD key) {
     }
 
     if (key == 0x317u) {
-        if (lift_field<uint32_t>(self, 0x180) == 4u) {
+        if (lift_field<uint32_t>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x180) == 4u) {
             ext_004CFDE0(out, selfValue);
         } else {
             ext_00671F30(reinterpret_cast<uint32_t*>(out));
@@ -205,7 +206,7 @@ void fn_004CFF00(void* self) {
     // Original pushes the begin value before the call to ext_00594000; that push is not consumed by the callee.
     void* const owner_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* sub = (ext_00594640(owner_obj), static_cast<void*>(nullptr));
-    lift_field<void*>(self, 0x168) = sub;
+    lift_field<void*>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x168) = sub;
 
     uint8_t* const global = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
     uint8_t* const owner = lift_field<uint8_t*>(global, 0x26C);
@@ -245,19 +246,19 @@ extern void __thiscall fn_004CE5F0(void* self, void* arg) {
     uint32_t item = ext_0063EFE0(arg, key);
     ext_004275E0(&s, lift_ptr_from_u32(item));
     int32_t idx = ext_004CE590(&s);
-    lift_field<uint32_t>(self, 0x180) = static_cast<uint32_t>(idx);
+    lift_field<uint32_t>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x180) = static_cast<uint32_t>(idx);
 
     const char* literal = "momentumScale";
     uint32_t found = ext_0063EFE0(arg, literal);
     if (found == 0x00B53A34u || found == 0x00B53B30u || found == 0x00B53AB0u ||
         found == 0x00B53A70u || found == 0x00B53AF0u) {
-        lift_field<float>(self, 0x18C) = 1.0f;
+        lift_field<float>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x18c) = 1.0f;
     } else {
         uint32_t tmp = found;
-        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, 0x18C))), reinterpret_cast<float*>(&tmp));
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x18c))), reinterpret_cast<float*>(&tmp));
     }
 
-    if (lift_field<uint32_t>(self, 0x180) == 7u) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x180) == 7u) {
         uint32_t item2 = ext_0063EFE0(arg, key);
         uint32_t tmp = item2;
         int32_t out = 0;
@@ -265,7 +266,7 @@ extern void __thiscall fn_004CE5F0(void* self, void* arg) {
         if (out == 3) {
             out = 6;
         }
-        lift_field<uint32_t>(self, 0x180) = static_cast<uint32_t>(out);
+        lift_field<uint32_t>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x180) = static_cast<uint32_t>(out);
     }
 }
 } // namespace lift_004CE5F0
@@ -290,13 +291,13 @@ extern void* (__thiscall* const mem_00924FF0)(void* str); // std::string::c_str
 void* __thiscall fn_004CE740(void* self, void* arg) {
     void* node = ext_00640110(arg, reinterpret_cast<const char*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F898))));
 
-    uint32_t idx = lift_field<uint32_t>(self, 0x180);
+    uint32_t idx = lift_field<uint32_t>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x180);
     void* str_ptr = mem_00AE51C8 + idx * 28;
     const char* cstr = static_cast<const char*>(mem_00924FF0(str_ptr));
     ext_00427550(&node, cstr);
 
     void* momentum_node = ext_00640110(arg, reinterpret_cast<const char*>(mem_009473C0));
-    float momentum_scale = lift_field<float>(self, 0x18C);
+    float momentum_scale = lift_field<float>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x18c);
     ext_00640BC0(momentum_node, momentum_scale);
 
     ext_004C1DE0(self, arg);
@@ -316,10 +317,10 @@ namespace lift_004CF320 {
 
 
 extern void __thiscall fn_004CF320(void* self) {
-    uint8_t flag = lift_field<uint8_t>(self, 0x17C);
-    lift_field<uint8_t>(self, 0x188) = 0;
+    uint8_t flag = lift_field<uint8_t>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x17C);
+    lift_field<uint8_t>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x188) = 0;
     if (flag != 0) {
-        void* target = lift_field<void*>(self, 0x184);
+        void* target = lift_field<void*>(self, lifted_layout::NMData_IncarnationEventData_Fields::kOffset_field_0x184);
         ext_004CEAC0(target, self);
     }
 }

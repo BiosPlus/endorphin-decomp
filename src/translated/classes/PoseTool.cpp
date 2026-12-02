@@ -11,7 +11,7 @@ namespace lift_00545120 {
 // @summary Forwards to the sub-object at +0x88 via its vtable slot 34, then tail-calls this's vtable slot 26.
 // @field PoseTool +0x88 void* field_0x88
 void fn_00545120(void* self) {
-    void* sub = lift_field<void*>(self, 0x88);
+    void* sub = lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x88);
 
     // Slot at vtable offset 0x88 (index 34) on the sub-object, called with sub as `this`.
     void** subVtable = *reinterpret_cast<void***>(sub);
@@ -77,7 +77,7 @@ namespace lift_005453D0 {
 // @summary Mode-switched forwarder: mode 1 tail-calls vslot 0x9c, mode 2 tail-calls vslot 0xa0 on the object at this-0x10; passes the two stack args through unchanged.
 // @field PoseTool +0x2b8 uint32_t field_0x2b8
 void __thiscall fn_005453D0(void* self, uintptr_t arg0, uintptr_t arg1) {
-    const uint32_t mode = lift_field<uint32_t>(self, 0x2b8);
+    const uint32_t mode = lift_field<uint32_t>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x2b8);
 
     if (mode == 1) {
         void* target = lift_field<void*>(self, -0x10);
@@ -139,8 +139,8 @@ uint32_t __thiscall fn_00545370(void* self, uint32_t arg1, uint32_t arg2) {
     auto vfunc = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(
         vtable[0x44 / sizeof(void*)]);
 
-    *reinterpret_cast<uint32_t*>(base + 0x350) = 2;
-    *reinterpret_cast<uint8_t*>(base + 0x338) = 1;
+    lift_field<uint32_t>(base, lifted_layout::PoseTool_Fields::kOffset_field_0x350) = 2;
+    lift_field<uint8_t>(base, lifted_layout::PoseTool_Fields::kOffset_field_0x338) = 1;
 
     vfunc(sub, arg1, arg2);
     return 1;
@@ -193,14 +193,14 @@ int fn_00545320(void* self, uint32_t arg0, uint32_t arg1) {
 
     auto* base = static_cast<uint8_t*>(self);
 
-    void* sub = *reinterpret_cast<void**>(base + 0xA0);
+    void* sub = lift_field<void*>(base, lifted_layout::PoseTool_Fields::kOffset_obj);
     using QueryFn = int (*)(void*);
     auto query = reinterpret_cast<QueryFn>(vtable_slot(sub, 0x38));
     if (!query(sub)) {
         return 0;
     }
 
-    uint32_t flag = *reinterpret_cast<uint32_t*>(base + 0x9C);
+    uint32_t flag = lift_field<uint32_t>(base, lifted_layout::PoseTool_Fields::kOffset_field_0x9c);
     using NotifyFn = void (*)(void*, int);
     auto notify = reinterpret_cast<NotifyFn>(vtable_slot(self, 0x14));
     notify(self, flag != 0 ? 0 : 1);
@@ -219,7 +219,7 @@ namespace lift_005451E0 {
 uint32_t __thiscall fn_005451E0(void* self) {
     ext_00543470(self);
 
-    void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0xA0);
+    void* obj = lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_obj);
     void** objVtbl = *reinterpret_cast<void***>(obj);
     using VFuncRet = uint32_t(__thiscall*)(void*);
     return reinterpret_cast<VFuncRet>(objVtbl[0x68 / sizeof(void*)])(obj);
@@ -249,7 +249,7 @@ static inline void vcall1(void* obj, size_t slot, uint32_t arg) {
 // Original: thiscall with one stack argument (ret 4). `self` is ECX.
 void fn_005454D0(void* self, uint32_t arg) {
     // Early out when the requested state is already active.
-    if (arg == lift_field<uint32_t>(self, 0x9C)) {
+    if (arg == lift_field<uint32_t>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x9c)) {
         return;
     }
 
@@ -259,13 +259,13 @@ void fn_005454D0(void* self, uint32_t arg) {
     if (arg == 1) {
         // Slot A -> embedded object at +0x16C; state = 1.
         lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_obj) = static_cast<uint8_t*>(self) + 0x16C;
-        lift_field<uint32_t>(self, 0x9C) = arg;
-        vcall1(lift_field<void*>(self, 0x88), 0x0C / 4, arg);
+        lift_field<uint32_t>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x9c) = arg;
+        vcall1(lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x88), 0x0C / 4, arg);
     } else {
         // Slot A -> embedded object at +0xA4; state = 0.
         lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_obj) = static_cast<uint8_t*>(self) + 0xA4;
-        lift_field<uint32_t>(self, 0x9C) = 0;
-        vcall1(lift_field<void*>(self, 0x88), 0x0C / 4, 0);
+        lift_field<uint32_t>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x9c) = 0;
+        vcall1(lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x88), 0x0C / 4, 0);
     }
 
     // Final hook: virtual slot 0x80 / 4 = 32 on self.
@@ -289,8 +289,8 @@ void fn_005451B0(void* self) {
         return fn(obj);
     };
 
-    vcall(lift_field<void*>(self, 0x88), 0xA4);
-    vcall(lift_field<void*>(self, 0x88), 0xA8);
+    vcall(lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x88), 0xA4);
+    vcall(lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x88), 0xA8);
     // Original ends in a tail jmp to slot +0x80; the callee's return value is discarded
     // because the wip signature is void.
     vcall(self, 0x80);
@@ -320,15 +320,15 @@ static inline uint32_t call_vslot(void* obj, ptrdiff_t slotOff) {
 // @field PoseTool +0x350 uint32_t field_0x350
 uint32_t fn_00545290(void* self, uint32_t arg0, uint32_t arg1) {
     if (call_vslot(self, 0x38) & 0xFF) {
-        void* sub = lift_field<void*>(self, 0x88);
+        void* sub = lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x88);
         call_vslot(sub, 0xC0);
     }
 
-    if (lift_field<uint32_t>(self, 0x9C) == 1) {
+    if (lift_field<uint32_t>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x9c) == 1) {
         void* member = static_cast<uint8_t*>(self) + 0x16C;
         if (call_vslot(member, 0x1C) & 0xFF) {
             if ((call_vslot(self, 0x2C) & 0xFF) == 0) {
-                lift_field<uint8_t>(self, 0x338) = 1;
+                lift_field<uint8_t>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x338) = 1;
             }
         }
     }
@@ -336,7 +336,7 @@ uint32_t fn_00545290(void* self, uint32_t arg0, uint32_t arg1) {
     void* sub254 = static_cast<uint8_t*>(self) + 0x254;
     ext_00543550(sub254, arg0, arg1);
 
-    lift_field<uint32_t>(self, 0x350) = 0;
+    lift_field<uint32_t>(self, lifted_layout::PoseTool_Fields::kOffset_field_0x350) = 0;
     call_vslot(self, 0x74);
     call_vslot(self, 0x80);
     return 1;

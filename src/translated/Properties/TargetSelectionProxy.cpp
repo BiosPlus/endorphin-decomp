@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Properties/TargetSelectionProxy.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Properties_TargetSelectionProxy.h"
 
 // [0x004EF4A0]
 namespace lift_004EF4A0 {
@@ -100,8 +101,8 @@ extern uint32_t mem_00925134; // "P{b"
 // @field Properties::TargetSelectionProxy +0x14 uint32_t field_0x14
 uintptr_t TargetSelectionProxy_vfunc_2(void* self) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    uint32_t begin = *reinterpret_cast<uint32_t*>(base + 0x10);
-    uint32_t end = *reinterpret_cast<uint32_t*>(base + 0x14);
+    uint32_t begin = lift_field<uint32_t>(base, lifted_layout::Properties_TargetSelectionProxy_Fields::kOffset_field_0x10);
+    uint32_t end = lift_field<uint32_t>(base, lifted_layout::Properties_TargetSelectionProxy_Fields::kOffset_field_0x14);
     uintptr_t fallback = reinterpret_cast<uintptr_t>(base + 0x1c);
     if (begin == 0 || ((end - begin) >> 2) == 0) return (uint32_t)fallback;
     (void)mem_00925134;
@@ -115,9 +116,9 @@ uintptr_t TargetSelectionProxy_vfunc_2(void* self) {
 
     uint32_t first = call2(*reinterpret_cast<uint32_t*>(begin));
     for (uint32_t i = 1;; ++i) {
-        begin = *reinterpret_cast<uint32_t*>(base + 0x10);
+        begin = lift_field<uint32_t>(base, lifted_layout::Properties_TargetSelectionProxy_Fields::kOffset_field_0x10);
         if (begin == 0) break;
-        end = *reinterpret_cast<uint32_t*>(base + 0x14);
+        end = lift_field<uint32_t>(base, lifted_layout::Properties_TargetSelectionProxy_Fields::kOffset_field_0x14);
         if (i >= ((end - begin) >> 2)) break;
         uint32_t r = call2(*reinterpret_cast<uint32_t*>(begin + 4 * i));
         if ((uint8_t)static_cast<int32_t>(ext_004F01A0(reinterpret_cast<void*>(static_cast<uintptr_t>(first)), reinterpret_cast<void*>(static_cast<uintptr_t>(r)))) == 0) return (uint32_t)fallback;

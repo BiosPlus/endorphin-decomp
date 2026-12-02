@@ -368,7 +368,7 @@ void __thiscall fn_0051D360(void* self, void* owner, float arg2) {
         ext_00427A60(&it);
     }
 
-    *reinterpret_cast<float*>(static_cast<uint8_t*>(self) + 0x3C) = mem_00952174;
+    lift_field<float>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_field_0x3C) = mem_00952174;
 }
 } // namespace lift_0051D360
 
@@ -442,8 +442,8 @@ void __thiscall fn_0051C7C0(void* self) {
         mem_00925134();
     }
 
-    lift_field<void*>(self, 0x5C) = container;
-    lift_field<uint32_t>(self, 0x60) = keyBegin;
+    lift_field<void*>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_field_0x5C) = container;
+    lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_field_0x60) = keyBegin;
 }
 } // namespace lift_0051C7C0
 

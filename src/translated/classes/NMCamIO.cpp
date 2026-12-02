@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/NMCamIO.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMCamIO.h"
 
 // [0x0055D640] NMCamIO::vfunc_3 (37 bytes)
 namespace lift_0055D640 {

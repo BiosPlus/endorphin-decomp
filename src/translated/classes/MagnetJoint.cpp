@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/MagnetJoint.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MagnetJoint.h"
 #include <cstring>
 
 // [0x00645D30]
@@ -42,16 +43,16 @@ extern void (__cdecl* mem_00925134)(); // "P{b"
 // @field MagnetJoint +0x10 void* field_0x10
 // @field MagnetJoint +0x14 void* field_0x14
 void __thiscall fn_00645D80(uint8_t* self, uint32_t index, double value) {
-    uint8_t* begin = *reinterpret_cast<uint8_t**>(self + 0x10);
+    uint8_t* begin = lift_field<uint8_t*>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x10);
     if (begin == nullptr) {
         mem_00925134();
-        begin = *reinterpret_cast<uint8_t**>(self + 0x10);
+        begin = lift_field<uint8_t*>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x10);
     } else {
-        uint8_t* end = *reinterpret_cast<uint8_t**>(self + 0x14);
+        uint8_t* end = lift_field<uint8_t*>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x14);
         int32_t count = static_cast<int32_t>(end - begin) / 24;
         if (index >= static_cast<uint32_t>(count)) {
             mem_00925134();
-            begin = *reinterpret_cast<uint8_t**>(self + 0x10);
+            begin = lift_field<uint8_t*>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x10);
         }
     }
     *reinterpret_cast<double*>(begin + static_cast<size_t>(index) * 24 + 0x10) = value;
@@ -132,9 +133,9 @@ namespace lift_0065A0D0 {
 void fn_0065A0D0(void* self) {
     // Address-only reference to satisfy metadata; emits no call.
 
-    const uint32_t first = ext_007D8700(lift_field<uint32_t>(self, 0x6C));
+    const uint32_t first = ext_007D8700(lift_field<uint32_t>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x6c));
     if (ext_007C9260(reinterpret_cast<void*>(static_cast<uintptr_t>(first))) != 0) {
-        const uint32_t second = ext_007D8700(lift_field<uint32_t>(self, 0x6C));
+        const uint32_t second = ext_007D8700(lift_field<uint32_t>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x6c));
         ext_007C9860(reinterpret_cast<void*>(static_cast<uintptr_t>(second)));
     }
 }
@@ -156,7 +157,7 @@ void fn_0065A590(void* self, void* arg0) {
     auto* b = static_cast<float*>(arg0);                                        // arg0 +0x00 vec3
     auto* e = reinterpret_cast<float*>(static_cast<uint8_t*>(arg0) + 0x10);     // arg0 +0x10 vec3
 
-    void* obj = lift_field<void*>(self, 0x6C);
+    void* obj = lift_field<void*>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x6c);
     void* id = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)))));                 // identity helper; result reused as object pointer
     ext_007C93E0(id, 0, b, e);
     ext_007C93A0(id, 0, static_cast<uint8_t*>(arg0) + 0x30);
@@ -175,7 +176,7 @@ void fn_0065A590(void* self, void* arg0) {
     float eps = static_cast<float>(mem_00A9EC08);
     ext_0067E7B0(arg0, eps);
 
-    void* mat = lift_field<void*>(self, 0x78);
+    void* mat = lift_field<void*>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x78);
     if (mat != nullptr) {
         uint32_t work[17];                        // work[0..15]: 64-byte copy; work[16]: scratch out slot
         std::memcpy(work, mat, 16 * sizeof(uint32_t));
@@ -218,12 +219,12 @@ float __thiscall fn_0065A680(void* self, uint32_t arg0) {
     float v04[3] = {0.0f, 0.0f, 0.0f};
 
     // First 7C93E0 call: value = this+0x64 passed through 7D8700.
-    const uint32_t value = lift_field<uint32_t>(self, 0x6C);
+    const uint32_t value = lift_field<uint32_t>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x6c);
     const uint32_t ret1 = ext_007D8700(value);
     ext_007C93E0(reinterpret_cast<void*>(static_cast<uintptr_t>(ret1)), static_cast<uint32_t>(0), &a, &b);
 
     // Second 7C93E0 call with mode 1.
-    const uint32_t value2 = lift_field<uint32_t>(self, 0x6C);
+    const uint32_t value2 = lift_field<uint32_t>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x6c);
     const uint32_t ret2 = ext_007D8700(value2);
     ext_007C93E0(reinterpret_cast<void*>(static_cast<uintptr_t>(ret2)), static_cast<uint32_t>(1), &v1C[0], &g28);
 
@@ -271,7 +272,7 @@ extern void* mem_00B55748;
 
 
 void __thiscall fn_0065A260(void* self, void* arg0, void* /*arg1*/) {
-    lift_field<uint32_t>(self, 0x74) = 1;
+    lift_field<uint32_t>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x74) = 1;
 
     void* p228 = lift_field<void*>(arg0, 0x228);
     uint32_t val228 = 0;
@@ -281,7 +282,7 @@ void __thiscall fn_0065A260(void* self, void* arg0, void* /*arg1*/) {
         uint32_t* pa4 = lift_field<uint32_t*>(pac, 0xa4);
         val228 = *pa4;
     }
-    lift_field<uint32_t>(self, 0x70) = val228;
+    lift_field<uint32_t>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x70) = val228;
 
     void* p22c = lift_field<void*>(arg0, 0x22c);
     uint32_t val22c = 0;
@@ -295,25 +296,25 @@ void __thiscall fn_0065A260(void* self, void* arg0, void* /*arg1*/) {
     void* global_obj = *reinterpret_cast<void**>(&mem_00B55748);
     void* edi = lift_field<void*>(global_obj, 0x28);
     void* joint = ext_007C9BC0(lift_field<void*>(edi, 0x40));
-    lift_field<void*>(self, 0x6c) = joint;
+    lift_field<void*>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x6c) = joint;
     uint32_t ebp = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(joint)));
 
     void* p22c_2 = lift_field<void*>(arg0, 0x22c);
     void* p158_2 = lift_field<void*>(p22c_2, 0x158);
     void* pac_2 = lift_field<void*>(p158_2, 0xac);
-    lift_field<uint32_t>(self, 0x68) = ext_00647F00(pac_2);
+    lift_field<uint32_t>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x68) = ext_00647F00(pac_2);
 
-    if (lift_field<uint32_t>(self, 0x70) != 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x70) != 0) {
         void* p22c_3 = lift_field<void*>(arg0, 0x22c);
         void* p158_3 = lift_field<void*>(p22c_3, 0x158);
         void* pac_3 = lift_field<void*>(p158_3, 0xac);
-        lift_field<uint32_t>(self, 0x64) = ext_00647F00(pac_3);
+        lift_field<uint32_t>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x64) = ext_00647F00(pac_3);
     } else {
-        lift_field<uint32_t>(self, 0x64) = 0;
+        lift_field<uint32_t>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x64) = 0;
     }
 
     (void)val22c;
-    uint32_t r3 = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x6c))));
+    uint32_t r3 = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::MagnetJoint_Fields::kOffset_field_0x6c))));
     ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(r3)));
 
     uint32_t cnt = lift_field<uint32_t>(edi, 0x38);

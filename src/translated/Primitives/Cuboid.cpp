@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/Cuboid.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_Cuboid.h"
 
 // [0x0053B4F0]
 namespace lift_0053B4F0 {
@@ -23,7 +24,7 @@ extern uint8_t mem_00955610[];
 extern uint8_t mem_00955630[];
 
 void __thiscall fn_0053B4F0(void* self, int32_t /*unused*/) {
-    if (lift_field<int32_t>(self, 0x20) == 0) {
+    if (lift_field<int32_t>(self, lifted_layout::Primitives_Cuboid_Fields::kOffset_field_0x20) == 0) {
         return;
     }
 

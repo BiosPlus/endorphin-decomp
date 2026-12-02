@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMCamera/Orthogonal.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMCamera_Orthogonal.h"
 #include <string>
 
 
@@ -21,7 +22,7 @@ extern "C" int __fastcall fn_00551AF0(void* self, void* edx_unused) {
     (void)edx_unused;
     auto* base = static_cast<unsigned char*>(self);
 
-    if (*reinterpret_cast<int32_t*>(base + 0xA0) != 0) {
+    if (lift_field<int32_t>(base, lifted_layout::NMCamera_Orthogonal_Fields::kOffset_field_0xa0) != 0) {
         return 1;
     }
 
@@ -33,14 +34,14 @@ extern "C" int __fastcall fn_00551AF0(void* self, void* edx_unused) {
         return 0;
     }
 
-    const float f68 = *reinterpret_cast<float*>(base + 0x68);
-    const float f30 = *reinterpret_cast<float*>(base + 0x30);
+    const float f68 = lift_field<float>(base, lifted_layout::NMCamera_Orthogonal_Fields::kOffset_cameraTransformCopy);
+    const float f30 = lift_field<float>(base, lifted_layout::NMCamera_Orthogonal_Fields::kOffset_cameraTransformBase);
     if (!(f68 == f30)) {
         return 0;
     }
 
-    const float f6c = *reinterpret_cast<float*>(base + 0x6C);
-    const float f34 = *reinterpret_cast<float*>(base + 0x34);
+    const float f6c = lift_field<float>(base, lifted_layout::NMCamera_Orthogonal_Fields::kOffset_field_0x6c);
+    const float f34 = lift_field<float>(base, lifted_layout::NMCamera_Orthogonal_Fields::kOffset_field_0x34);
     if (!(f6c == f34)) {
         return 0;
     }
@@ -124,14 +125,14 @@ void fn_00551C30(void* self, const int32_t* xy, const float* p, float* out) {
     // out[0] = f0 * (2x / B0 - 1) * 0.5 * C0, where f0 = GetFloatViaIndirectOrInline(self)
     const double f0 = static_cast<double>(static_cast<float>(ext_005480D0(self)));
     const double x = static_cast<double>(xy[0]);
-    const double b0 = lift_field<double>(self, 0xB0);
-    const double c0 = lift_field<double>(self, 0xC0);
+    const double b0 = lift_field<double>(self, lifted_layout::NMCamera_Orthogonal_Fields::kOffset_field_0xb0);
+    const double c0 = lift_field<double>(self, lifted_layout::NMCamera_Orthogonal_Fields::kOffset_field_0xc0);
     const double v0 = f0 * (2.0 * x / b0 - mem_0092A270) * mem_00993828 * c0;
 
     // out[1] = f1 * (1 - 2y / B8) * 0.5, where f1 = GetFloatViaIndirectOrInline(self)
     const double f1 = static_cast<double>(static_cast<float>(ext_005480D0(self)));
     const double y = static_cast<double>(xy[1]);
-    const double b8 = lift_field<double>(self, 0xB8);
+    const double b8 = lift_field<double>(self, lifted_layout::NMCamera_Orthogonal_Fields::kOffset_field_0xb8);
     const double v1 = f1 * (mem_0092A270 - 2.0 * y / b8) * mem_00993828;
 
     out[0] = static_cast<float>(v0);
@@ -267,7 +268,7 @@ void fn_00551DE0(void* self) {
     F(0xF0) = r[2];
     F(0xF4) = r[3];
 
-    *reinterpret_cast<uint8_t*>(base + 0x2C) = 1;
+    lift_field<uint8_t>(base, lifted_layout::NMCamera_Orthogonal_Fields::kOffset_field_0x2c) = 1;
 }
 } // namespace lift_00551DE0
 
@@ -311,7 +312,7 @@ namespace lift_00551F30 {
 
 
 void __thiscall fn_00551F30(void* self, int32_t x, int32_t y, void* target, float* out_vec4) {
-    double scale = ext_005480D0(self) / lift_field<double>(self, 0xB8);
+    double scale = ext_005480D0(self) / lift_field<double>(self, lifted_layout::NMCamera_Orthogonal_Fields::kOffset_field_0xb8);
 
     out_vec4[0] = static_cast<float>(static_cast<double>(x) * scale);
     out_vec4[1] = static_cast<float>(static_cast<double>(-y) * scale);

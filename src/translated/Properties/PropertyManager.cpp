@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Properties/PropertyManager.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Properties_PropertyManager.h"
 
 // [0x00675D30] Properties::PropertyManager::vfunc_7 (37 bytes)
 namespace lift_00675D30 {
@@ -40,14 +41,14 @@ struct LiftPolymorphic {
 };
 
 bool fn_00675D80(void* self) {
-    void* ctrl = lift_field<void*>(self, 0x70);
+    void* ctrl = lift_field<void*>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x70);
     if (ctrl == nullptr) {
         return false;
     }
     if (!static_cast<LiftPolymorphic*>(ctrl)->vfunc_0()) {
         return false;
     }
-    void* other = lift_field<void*>(self, 0x6C);
+    void* other = lift_field<void*>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x6C);
     if (other == nullptr) {
         return false;
     }
@@ -153,7 +154,7 @@ void __thiscall fn_00675A00(void* self, void* arg1, void* arg2) {
             };
             uint32_t tmp2[2];
             void* sub_arg = ext_00661620(tmp2);
-            ext_006618F0(pair1, lift_field<uint32_t>(self, 0x40), sub_arg, resolved);
+            ext_006618F0(pair1, lift_field<uint32_t>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x40), sub_arg, resolved);
             ext_00493D90(tmp2);
             ext_00493D90(pair1);
         } else {
@@ -163,7 +164,7 @@ void __thiscall fn_00675A00(void* self, void* arg1, void* arg2) {
                 static_cast<uint8_t>(static_cast<uint8_t>(ext_00661880(pair1))) != 0) {
                 ext_006618F0(
                     pair1,
-                    lift_field<uint32_t>(self, 0x40),
+                    lift_field<uint32_t>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x40),
                     static_cast<uint8_t*>(arg2) + 0x10,
                     resolved);
             }
@@ -176,7 +177,7 @@ void __thiscall fn_00675A00(void* self, void* arg1, void* arg2) {
         };
         ext_006618F0(
             pair2,
-            lift_field<uint32_t>(self, 0x40),
+            lift_field<uint32_t>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x40),
             static_cast<uint8_t*>(arg2) + 0x10,
             resolved);
         ext_00493D90(pair2);
@@ -236,11 +237,11 @@ void fn_006758E0(void* self, void* arg0, uint32_t arg1) {
             ext_0041CF00(&c, &tmp);
             result = ext_006A0360(block,
                                   reinterpret_cast<void*>(static_cast<uintptr_t>(c.value)), c.obj,
-                                  lift_field<uint32_t>(self, 0x40), 0,
+                                  lift_field<uint32_t>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x40), 0,
                                   reinterpret_cast<void*>(static_cast<uintptr_t>(b.value)), b.obj,
                                   reinterpret_cast<void*>(static_cast<uintptr_t>(a.value)), a.obj);
         }
-        ext_00666670(lift_field<void*>(self, 0x0C), result);
+        ext_00666670(lift_field<void*>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x0C), result);
     }
 
     // Release the queried object (vtable slot 0x78 / 4 = 30).
@@ -310,7 +311,7 @@ void __thiscall fn_00675680(void* self, void* arg0, void* arg1) {
         uint8_t str_38[28]{};
         void* s = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0041CEB0(target, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_38)))));
         void* p30 = (ext_004EF2B0(prop, &tmp_30), static_cast<void*>(nullptr));
-        uint32_t mgr_field40 = lift_field<uint32_t>(self, 0x40);
+        uint32_t mgr_field40 = lift_field<uint32_t>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x40);
         ext_00661920(p30, mgr_field40, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(prop + 0x10)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s)));
         ext_00493D90(&tmp_30);
         reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(str_38);
@@ -333,11 +334,11 @@ void __thiscall fn_00675680(void* self, void* arg0, void* arg1) {
         ext_0041CF00(&p2, target);
         ext_0041CF00(&p1, &pair_20);
         ext_0041CF00(&p0, &pair_28);
-        uint32_t mgr_field40 = lift_field<uint32_t>(self, 0x40);
+        uint32_t mgr_field40 = lift_field<uint32_t>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x40);
         cmd = ext_006A0360(mem, p0.val, p0.obj, mgr_field40, flag_74, p1.val, p1.obj, p2.val, p2.obj);
     }
 
-    ext_00666670(lift_field<void*>(self, 0x0C), cmd);
+    ext_00666670(lift_field<void*>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x0C), cmd);
 
     using ReleaseFn = void(__thiscall*)(void*, void*);
     if (pair_20.obj != nullptr) {
@@ -402,7 +403,7 @@ extern void* mem_00925134; // "P{b"
 extern void* mem_00B599BC;
 
 void __thiscall fn_00677750(void* self, uint32_t eventId) {
-    void* ctrl = lift_field<void*>(self, 0x0C);
+    void* ctrl = lift_field<void*>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x0C);
     if (!ctrl) {
         return;
     }
@@ -435,7 +436,7 @@ void __thiscall fn_00677750(void* self, uint32_t eventId) {
 
         uint32_t propId = lift_field<uint32_t>(node, 0x44);
         void* propValPtr = static_cast<char*>(node) + 0x3C;
-        void* curCtrl = lift_field<void*>(self, 0x0C);
+        void* curCtrl = lift_field<void*>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x0C);
         ((*reinterpret_cast<Vfn2Args**>(curCtrl))[0x1C / 4])(curCtrl, propId, propValPtr);
 
         Pair_004ECB40 tmp{};
@@ -460,7 +461,7 @@ void __thiscall fn_00677750(void* self, uint32_t eventId) {
         sentinel = lift_field<void*>(listHeadPtr, 0x04);
     }
 
-    void* endCtrl = lift_field<void*>(self, 0x0C);
+    void* endCtrl = lift_field<void*>(self, lifted_layout::Properties_PropertyManager_Fields::kOffset_field_0x0C);
     ((*reinterpret_cast<Vfn0**>(endCtrl))[0x0C / 4])(endCtrl);
 }
 } // namespace lift_00677750

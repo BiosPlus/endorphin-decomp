@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/TriggeredEventMarkers/IncarnationMarker.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "TriggeredEventMarkers_IncarnationMarker.h"
 
 // [0x00459A90]
 namespace lift_00459A90 {
@@ -48,7 +49,7 @@ IncarnationRect* __thiscall fn_00459A90(void* self, IncarnationRect* outRect, vo
         { left, triBottom },
     };
 
-    void* field48 = lift_field<void*>(self, 0x48);
+    void* field48 = lift_field<void*>(self, lifted_layout::TriggeredEventMarkers_IncarnationMarker_Fields::kOffset_field_0x48);
     int32_t minX = lift_field<int32_t>(field48, 0xfc);
     if (left < minX) {
         outRect->left = triLeft;
@@ -63,15 +64,15 @@ IncarnationRect* __thiscall fn_00459A90(void* self, IncarnationRect* outRect, vo
     ext_0066A310(color1);
     ext_0066A310(color2);
 
-    if (lift_field<uint8_t>(self, 0x88) != 0) {
-        float* p = lift_field<float*>(self, 0x74);
+    if (lift_field<uint8_t>(self, lifted_layout::TriggeredEventMarkers_IncarnationMarker_Fields::kOffset_field_0x88) != 0) {
+        float* p = lift_field<float*>(self, lifted_layout::TriggeredEventMarkers_IncarnationMarker_Fields::kOffset_field_0x74);
         ext_00669E40(color1, p[0], p[1], p[2], 1.0f);
         ext_00669E40(color2, 0.0f, 0.0f, 0.0f, 1.0f);
-    } else if (lift_field<uint8_t>(self, 0x8b) == 0) {
+    } else if (lift_field<uint8_t>(self, lifted_layout::TriggeredEventMarkers_IncarnationMarker_Fields::kOffset_field_0x8b) == 0) {
         ext_00669E40(color1, mem_009324A4, mem_009324A4, mem_009324A4, 1.0f);
         ext_00669E40(color2, mem_00932478, mem_00932478, mem_00932478, 1.0f);
     } else {
-        float* p = lift_field<float*>(self, 0x70);
+        float* p = lift_field<float*>(self, lifted_layout::TriggeredEventMarkers_IncarnationMarker_Fields::kOffset_field_0x70);
         ext_00669E40(color1, p[0], p[1], p[2], 1.0f);
         ext_00669E40(color2, 0.0f, 0.0f, 0.0f, 1.0f);
     }

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/SensorTreeCentreOfMassX.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Sensors_SensorTreeCentreOfMassX.h"
 
 
 // [0x00629A70]
@@ -10,7 +11,7 @@
 // @field Sensors::SensorTreeCentreOfMassX +0x64 float field_0x64
 float fn_00629A70(void* self) {
     ext_006298B0(self);
-    return *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x64);
+    return lift_field<float>(self, lifted_layout::Sensors_SensorTreeCentreOfMassX_Fields::kOffset_field_0x64);
 }
 
 // === Linkable C++20 entrypoints (Milestone 2) ===

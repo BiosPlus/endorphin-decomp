@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/SensorIsCollidingWith.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Sensors_SensorIsCollidingWith.h"
 
 // [0x00626290] Sensors::SensorIsCollidingWith::vfunc_26 (52 bytes)
 namespace lift_00626290 {

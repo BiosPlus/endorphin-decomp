@@ -22,7 +22,7 @@ extern "C" uint32_t mem_00A9ECE8;
 bool fn_0055BBF0(void* self) {
     if (!lift_vcall<bool, 57>(self)) // vtable +0xE4
         return false;
-    void* sub = lift_field<void*>(self, 0x584);
+    void* sub = lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x584);
     return lift_vcall<bool, 48>(sub); // vtable +0xC0 (tail call)
 }
 
@@ -134,18 +134,18 @@ int __thiscall fn_00583630(void* self, void* arg0) {
         reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(tmp_str);
     }
 
-    if (lift_field<uint8_t>(self, 0x4d4) != 0) {
-        lift_field<float>(self, 0x64) = static_cast<float>(lift_field<int32_t>(self, 0x4c8));
+    if (lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4d4) != 0) {
+        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x64) = static_cast<float>(lift_field<int32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c8));
     }
 
-    if (!(mem_00955998 > lift_field<float>(self, 0x46c))) {
-        lift_field<float>(self, 0x6c) = 1.0f;
-        lift_field<uint32_t>(self, 0x60) = lift_field<uint32_t>(self, 0x4d0);
-        uint32_t val_4cc = lift_field<uint32_t>(self, 0x4cc);
+    if (!(mem_00955998 > lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x46c))) {
+        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x6c) = 1.0f;
+        lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x60) = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4d0);
+        uint32_t val_4cc = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4cc);
         lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_unitScaleContext) = val_4cc;
-        lift_field<uint32_t>(self, 0x68) = val_4cc;
+        lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x68) = val_4cc;
 
-        void* obj_414 = lift_field<void*>(self, 0x414);
+        void* obj_414 = lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x414);
         if (obj_414 != nullptr) {
             void* obj_160 = static_cast<uint8_t*>(obj_414) + 0x160;
             void** vtbl_160 = *reinterpret_cast<void***>(obj_160);
@@ -165,28 +165,28 @@ int __thiscall fn_00583630(void* self, void* arg0) {
             }
             for (; it != end; ++it) {
                 if (it->names_begin == nullptr) {
-                    lift_field<float>(self, 0x6c) = it->val;
+                    lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x6c) = it->val;
                 } else if (it->names_begin != it->names_end) {
                     void* found = ext_00430EF0(it->names_begin, it->names_end, target_str);
                     if (found != it->names_end) {
-                        lift_field<float>(self, 0x6c) = it->val;
+                        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x6c) = it->val;
                     }
                 }
             }
         }
     }
 
-    if (lift_field<uint8_t>(self, 0x4c1) != 0) {
-        lift_field<uint32_t>(self, 0x84) = lift_field<uint32_t>(self, 0x4b4);
-        lift_field<float>(self, 0x7c) = lift_field<float>(self, 0x4ac);
+    if (lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c1) != 0) {
+        lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x84) = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4b4);
+        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x7c) = lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4ac);
     }
-    if (lift_field<uint8_t>(self, 0x4c0) != 0) {
-        lift_field<uint32_t>(self, 0x88) = lift_field<uint32_t>(self, 0x4b8);
-        lift_field<float>(self, 0x80) = lift_field<float>(self, 0x4b0);
+    if (lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c0) != 0) {
+        lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x88) = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4b8);
+        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x80) = lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4b0);
     }
-    if (lift_field<uint8_t>(self, 0x4c2) != 0) {
-        lift_field<uint32_t>(self, 0x8c) = lift_field<uint32_t>(self, 0x4bc);
-        lift_field<float>(self, 0x78) = lift_field<float>(self, 0x4a8);
+    if (lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c2) != 0) {
+        lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x8c) = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4bc);
+        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x78) = lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4a8);
     }
 
     ext_00421C00(local_obj);
@@ -278,7 +278,7 @@ extern void(__cdecl* mem_00925134)(void); // "P{b"
 extern double(__cdecl* mem_009251F0)(const char* s); // 8.226539712e-307
 
 void __thiscall fn_00582BC0(void* self, void* arg0) {
-    if (lift_field<uint8_t>(self, 0x560) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x560) == 0) {
         TempWrapper tmp;
         ext_0057BB20(&tmp, static_cast<DWORD>(reinterpret_cast<uintptr_t>(reinterpret_cast<uint8_t*>(self) + 0x46C)));
         ext_005828C0(&tmp, reinterpret_cast<const std::string*>(arg0));
@@ -286,72 +286,72 @@ void __thiscall fn_00582BC0(void* self, void* arg0) {
         ext_00421C00(&tmp);
     }
 
-    if (lift_field<uint8_t>(self, 0x4C1) != 0) {
-        float f = lift_field<float>(self, 0x4AC);
-        lift_field<uint32_t>(self, 0x84) = lift_field<uint32_t>(self, 0x4B4);
-        lift_field<float>(self, 0x7C) = f;
+    if (lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c1) != 0) {
+        float f = lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4ac);
+        lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x84) = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4b4);
+        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x7c) = f;
     }
 
-    if (lift_field<uint8_t>(self, 0x4C0) != 0) {
-        float f = lift_field<float>(self, 0x4B0);
-        lift_field<uint32_t>(self, 0x88) = lift_field<uint32_t>(self, 0x4B8);
-        lift_field<float>(self, 0x80) = f;
+    if (lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c0) != 0) {
+        float f = lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4b0);
+        lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x88) = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4b8);
+        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x80) = f;
     }
 
-    if (lift_field<uint8_t>(self, 0x4C2) != 0) {
-        float f = lift_field<float>(self, 0x4A8);
-        lift_field<uint32_t>(self, 0x8C) = lift_field<uint32_t>(self, 0x4BC);
-        lift_field<float>(self, 0x78) = f;
+    if (lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c2) != 0) {
+        float f = lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4a8);
+        lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x8c) = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4bc);
+        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x78) = f;
     }
 
     if (lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_propCtxPtr) == 0) {
-        ext_0055D2C0(reinterpret_cast<uint8_t*>(self) + 0x42C, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x418))));
-        lift_field<void*>(self, 0x414) = lift_field<void*>(self, 0x418);
+        ext_0055D2C0(reinterpret_cast<uint8_t*>(self) + 0x42C, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x418))));
+        lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x414) = lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x418);
     }
 
-    void* progress = lift_field<void*>(self, 0x424);
+    void* progress = lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x424);
     if (progress != nullptr) {
         MsvcString28 s;
         mem_00924FE4(&s, "Opening AMC file...");
-        void* p = lift_field<void*>(self, 0x424);
+        void* p = lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x424);
         void** vtbl = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl[3])(p, &s);
         mem_00924FF4(&s);
 
-        uint32_t count = lift_field<uint32_t>(self, 0x4C4);
+        uint32_t count = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c4);
         uint32_t total;
-        if (lift_field<uint8_t>(self, 0x114) != 0) {
-            uint32_t a = lift_field<uint32_t>(self, 0x10C);
-            uint32_t b = lift_field<uint32_t>(self, 0x110);
-            uint32_t c = lift_field<uint32_t>(self, 0x108);
+        if (lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x114) != 0) {
+            uint32_t a = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x10c);
+            uint32_t b = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x110);
+            uint32_t c = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x108);
             total = (count - 1) * a + c + (b + 3) * count;
         } else {
             total = count * 3;
         }
-        p = lift_field<void*>(self, 0x424);
+        p = lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x424);
         vtbl = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtbl[2])(p, 0, total);
 
         mem_00924FE4(&s, "Importing AMC animation...");
-        p = lift_field<void*>(self, 0x424);
+        p = lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x424);
         vtbl = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl[3])(p, &s);
         mem_00924FF4(&s);
     }
 
-    ext_00661A10(lift_field<void*>(self, 0x420), lift_field<float>(self, 0x64));
+    ext_00661A10(lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x420), lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x64));
 
-    uint8_t* obj414 = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x414));
+    uint8_t* obj414 = reinterpret_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x414));
     void* obj160 = obj414 + 0x160;
     void** vtbl160 = *reinterpret_cast<void***>(obj160);
     void* str18 = reinterpret_cast<void*(__thiscall*)(void*)>(vtbl160[9])(obj160);
 
     uint32_t mode = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_flag_0xcc);
     if (mode == 1 || mode == 0) {
-        obj414 = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x414));
+        obj414 = reinterpret_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x414));
         void* obj8 = obj414 + 0x8;
         void** vtbl8 = *reinterpret_cast<void***>(obj8);
-        uint8_t* target14 = reinterpret_cast<uint8_t*(__thiscall*)(void*, void*)>(vtbl8[3])(obj8, lift_field<void*>(self, 0x420));
+        uint8_t* target14 = reinterpret_cast<uint8_t*(__thiscall*)(void*, void*)>(vtbl8[3])(obj8, lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x420));
 
         MsvcVec* vec500 = reinterpret_cast<MsvcVec*>(reinterpret_cast<uint8_t*>(self) + 0x500);
         if (vec500->first > vec500->last) {
@@ -448,7 +448,7 @@ void __thiscall fn_00582BC0(void* self, void* arg0) {
         }
 
         frameIdx += 1;
-        void* prog = lift_field<void*>(self, 0x424);
+        void* prog = lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x424);
         if (prog != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(prog);
             reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtbl[1])(prog, frameIdx);
@@ -475,9 +475,9 @@ void __thiscall fn_00582BC0(void* self, void* arg0) {
                 mem_00925134();
             }
 
-            void* boneObj = ext_005A0F70(lift_field<void*>(self, 0x414), boneIt);
+            void* boneObj = ext_005A0F70(lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x414), boneIt);
             if (boneObj != nullptr) {
-                void* boneObj2 = ext_005A0F70(lift_field<void*>(self, 0x414), boneIt);
+                void* boneObj2 = ext_005A0F70(lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x414), boneIt);
                 if (boneObj2 != nullptr) {
                     TempPairVec pairs;
                     ext_0049EEE0(&pairs, reinterpret_cast<uint8_t*>(boneObj) + 0x168);
@@ -507,7 +507,7 @@ void __thiscall fn_00582BC0(void* self, void* arg0) {
                     }
 
                     uint8_t* v_it = valVec->first;
-                    if (lift_field<uint32_t>(self, 0x54C) == 0) {
+                    if (lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x54c) == 0) {
                         for (uint8_t* p_it = pairs.first; p_it != pairs.last; p_it += 8, v_it += 0x3C) {
                             const char* s = mem_00924FF0(v_it + 0x20);
                             *reinterpret_cast<float*>(p_it + 4) = static_cast<float>(mem_009251F0(s));
@@ -635,7 +635,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
     uint8_t* f16c = self + 0x16C;
     bool handled_existing = false;
 
-    if (lift_field<uint8_t>(self, 0x214) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x214) != 0) {
         if (ext_006629B0(f16c + 0x8C) != 0) {
             uint8_t* f1f8 = self + 0x1F8;
             if (ext_006629B0(f1f8) != 0) {
@@ -651,7 +651,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
         uint8_t* f46c = self + 0x46C;
         ext_00581D90(f46c);
 
-        uint8_t* obj414 = lift_field<uint8_t*>(self, 0x414);
+        uint8_t* obj414 = lift_field<uint8_t*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x414);
         void* path4ac = obj414 + 0x4AC;
         if (ext_006629B0(path4ac) != 0) {
             uint8_t dir[28];
@@ -667,8 +667,8 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
             reinterpret_cast<StrDtor>(mem_00924FF4)(dir);
         }
 
-        if (lift_field<uint32_t>(self, 0x564) == 1) {
-            lift_field<uint32_t>(self, 0x54C) = 1;
+        if (lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x564) == 1) {
+            lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x54c) = 1;
             *reinterpret_cast<float*>(f46c) = 2.0f;
         }
 
@@ -682,25 +682,25 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
         reinterpret_cast<StrDtor>(mem_00924FF4)(tmp2);
         reinterpret_cast<StrDtor>(mem_00924FF4)(tmp1);
 
-        lift_field<int32_t>(self, 0x4C8) = ext_006A6DE0(static_cast<double>(lift_field<float>(self, 0x174)));
-        lift_field<float>(self, 0x4AC) = lift_field<float>(self, 0x18C);
-        lift_field<uint32_t>(self, 0x4B4) = lift_field<uint32_t>(self, 0x194);
-        lift_field<float>(self, 0x4B0) = lift_field<float>(self, 0x190);
-        lift_field<uint32_t>(self, 0x4B8) = lift_field<uint32_t>(self, 0x198);
-        lift_field<uint32_t>(self, 0x4BC) = lift_field<uint32_t>(self, 0x19C);
-        lift_field<uint8_t>(self, 0x4D4) = 1;
-        lift_field<uint8_t>(self, 0x4C1) = 1;
-        lift_field<uint8_t>(self, 0x4C0) = 1;
-        lift_field<uint8_t>(self, 0x4C2) = 1;
-        lift_field<float>(self, 0x4A8) = lift_field<float>(self, 0x188);
+        lift_field<int32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c8) = ext_006A6DE0(static_cast<double>(lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x174)));
+        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4ac) = lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x18c);
+        lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4b4) = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x194);
+        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4b0) = lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x190);
+        lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4b8) = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x198);
+        lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4bc) = lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x19c);
+        lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4d4) = 1;
+        lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c1) = 1;
+        lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c0) = 1;
+        lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4c2) = 1;
+        lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x4a8) = lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x188);
     }
 
     int32_t ebp = 0;
 
-    float scale = lift_field<float>(self, 0x17C);
+    float scale = lift_field<float>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x17c);
     if (scale != 1.0f) {
         struct { uint32_t a, b, c; } vec = { 0, 0, 0 };
-        uint8_t* sub = lift_field<uint8_t*>(self, 0x414) + 0x160;
+        uint8_t* sub = lift_field<uint8_t*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x414) + 0x160;
         using GetNameFn = void* (__thiscall*)(void*);
         void* name_str = (*reinterpret_cast<GetNameFn**>(sub))[0x24 / 4](sub);
         ext_0040ECB0(&vec, name_str);
@@ -708,10 +708,10 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
         ext_004026E0(&vec);
     }
 
-    if (lift_field<uint32_t>(self, 0x1DC) == 1) {
-        uint8_t* obj414_8 = lift_field<uint8_t*>(self, 0x414) + 0x8;
+    if (lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x1dc) == 1) {
+        uint8_t* obj414_8 = lift_field<uint8_t*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x414) + 0x8;
         using GetMatFn = void* (__thiscall*)(void*, void*);
-        void* mat = (*reinterpret_cast<GetMatFn**>(obj414_8))[0x14 / 4](obj414_8, lift_field<void*>(self, 0x420));
+        void* mat = (*reinterpret_cast<GetMatFn**>(obj414_8))[0x14 / 4](obj414_8, lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x420));
 
         if (!ext_00582A70(mat, 0x358637BDu)) {
             struct { uint32_t a, b, c; } vec = { 0, 0, 0 };
@@ -722,7 +722,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
             };
 
             if (trans[0] != 0.0f || trans[1] != 0.0f || trans[2] != 0.0f) {
-                uint8_t* sub = lift_field<uint8_t*>(self, 0x414) + 0x160;
+                uint8_t* sub = lift_field<uint8_t*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x414) + 0x160;
                 using GetNameFn = void* (__thiscall*)(void*);
                 void* name_str = (*reinterpret_cast<GetNameFn**>(sub))[0x24 / 4](sub);
                 ext_0040ECB0(&vec, name_str);
@@ -736,7 +736,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
             void* m = ext_0067E110(mat, m3x3);
             if (!ext_00582A20(static_cast<const float*>(m))) {
                 ext_004F4E50(mat, 0, pfs);
-                uint8_t* sub = lift_field<uint8_t*>(self, 0x414) + 0x160;
+                uint8_t* sub = lift_field<uint8_t*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x414) + 0x160;
                 using GetNameFn = void* (__thiscall*)(void*);
                 void* name_str = (*reinterpret_cast<GetNameFn**>(sub))[0x24 / 4](sub);
                 ext_0040ECB0(pfs + 0x2C, name_str);
@@ -749,7 +749,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
         }
     }
 
-    void* p424 = lift_field<void*>(self, 0x424);
+    void* p424 = lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x424);
     if (p424 != nullptr) {
         uint8_t s[28];
         reinterpret_cast<StrCtorCStr>(mem_00924FE4)(s, "Exporting AMC animation...");
@@ -760,28 +760,28 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
         using Vfunc8 = void (__thiscall*)(void*, uint32_t, uint32_t);
         (*reinterpret_cast<Vfunc8**>(p424))[0x8 / 4](
             p424,
-            lift_field<uint32_t>(self, 0x16C),
-            lift_field<uint32_t>(self, 0x170)
+            lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x16c),
+            lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x170)
         );
     }
 
-    ext_00661F70(lift_field<void*>(self, 0x420), static_cast<int32_t>(lift_field<uint32_t>(self, 0x16C) + 1));
+    ext_00661F70(lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x420), static_cast<int32_t>(lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x16c) + 1));
 
     for (;;) {
         ebp += 1;
         ext_00583DD0(self, ebp);
 
-        void* cur424 = lift_field<void*>(self, 0x424);
+        void* cur424 = lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x424);
         if (cur424 != nullptr) {
             using Vfunc4 = void (__thiscall*)(void*, int32_t);
             (*reinterpret_cast<Vfunc4**>(cur424))[0x4 / 4](cur424, ebp);
         }
 
-        if (!ext_00661E80(lift_field<void*>(self, 0x420))) {
+        if (!ext_00661E80(lift_field<void*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x420))) {
             break;
         }
 
-        uint8_t* p420 = lift_field<uint8_t*>(self, 0x420);
+        uint8_t* p420 = lift_field<uint8_t*>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x420);
         uint32_t* node = *reinterpret_cast<uint32_t**>(p420 + 0x8);
         uint32_t* cur = *reinterpret_cast<uint32_t**>(p420 + 0xC);
         if (node == nullptr || cur == reinterpret_cast<uint32_t*>(node[1])) {
@@ -790,13 +790,13 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
         }
 
         int32_t val = static_cast<int32_t>(cur[2]);
-        int32_t limit = static_cast<int32_t>(lift_field<uint32_t>(self, 0x170)) + 1;
+        int32_t limit = static_cast<int32_t>(lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x170)) + 1;
         if (val > limit) {
             break;
         }
     }
 
-    lift_field<uint8_t>(self, 0x560) = 1;
+    lift_field<uint8_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_field_0x560) = 1;
 
     uint8_t obj[12];
     ext_00566FE0(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self + 0x46C)));

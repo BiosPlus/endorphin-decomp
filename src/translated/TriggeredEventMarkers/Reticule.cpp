@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/TriggeredEventMarkers/Reticule.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "TriggeredEventMarkers_Reticule.h"
 
 // [0x0045A570]
 namespace lift_0045A570 {
@@ -19,12 +20,12 @@ struct Point2i {
 };
 
 void* __thiscall fn_0045A570(void* self, void* arg0, void* arg1, const int32_t* arg2) {
-    uint8_t flag = lift_field<uint8_t>(self, 0x88);
-    void* parentView = lift_field<void*>(self, 0x48);
+    uint8_t flag = lift_field<uint8_t>(self, lifted_layout::TriggeredEventMarkers_Reticule_Fields::kOffset_field_0x88);
+    void* parentView = lift_field<void*>(self, lifted_layout::TriggeredEventMarkers_Reticule_Fields::kOffset_field_0x48);
     int32_t halfWidth = lift_field<int32_t>(parentView, 0x184);
 
-    float* colorPtr = flag ? *lift_field<float**>(self, 0x74)
-                           : *lift_field<float**>(self, 0x70);
+    float* colorPtr = flag ? *lift_field<float**>(self, lifted_layout::TriggeredEventMarkers_Reticule_Fields::kOffset_field_0x74)
+                           : *lift_field<float**>(self, lifted_layout::TriggeredEventMarkers_Reticule_Fields::kOffset_field_0x70);
 
     uint32_t baseColor = ext_0066A180(colorPtr);
     void* penCache = static_cast<uint8_t*>(parentView) + 0x1b4;
@@ -39,7 +40,7 @@ void* __thiscall fn_0045A570(void* self, void* arg0, void* arg1, const int32_t* 
     ext_0066A4E0(invColorFloats);
 
     uint32_t invColor = ext_0066A180(invColorFloats);
-    uint32_t penInv = ext_0041AEE0(static_cast<uint8_t*>(lift_field<void*>(self, 0x48)) + 0x1b4, invColor, 1, 0);
+    uint32_t penInv = ext_0041AEE0(static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::TriggeredEventMarkers_Reticule_Fields::kOffset_field_0x48)) + 0x1b4, invColor, 1, 0);
 
     int32_t x = arg2[0];
     int32_t y = arg2[1];

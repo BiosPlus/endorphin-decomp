@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/SeverEventTypes/Disable.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SeverEventTypes_Disable.h"
 
 // [0x004C7A90]
 namespace lift_004C7A90 {
@@ -24,8 +25,8 @@ void fn_004C7A90(void* self) {
     // (they only fire on corrupted state).
     (void)&mem_00925134;
 
-    DWORD cur = lift_field<DWORD>(self, 0x08);
-    while (cur != lift_field<DWORD>(self, 0x0C)) {
+    DWORD cur = lift_field<DWORD>(self, lifted_layout::SeverEventTypes_Disable_Fields::kOffset_field_0x08);
+    while (cur != lift_field<DWORD>(self, lifted_layout::SeverEventTypes_Disable_Fields::kOffset_field_0x0C)) {
         uint32_t base = static_cast<uint32_t>(ext_00594000());
 
         uint32_t obj = load32(cur);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/CompoundSensorFrontalPlane.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Sensors_CompoundSensorFrontalPlane.h"
 
 extern "C" int mem_00925134;                                  // MSVCR80!_invalid_parameter_noinfo IAT slot
 
@@ -45,8 +46,8 @@ const float* get_vec3(void* obj) {
 
 void __thiscall fn_0062EEC0(void* self) {
     // Guard: list must be non-null and non-empty.
-    void** begin = lift_field<void**>(self, 0x2c);
-    void** end = lift_field<void**>(self, 0x30);
+    void** begin = lift_field<void**>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x2c);
+    void** end = lift_field<void**>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x30);
     if (begin == nullptr || end == begin) {
         invalid_parameter();
         return;
@@ -56,8 +57,8 @@ void __thiscall fn_0062EEC0(void* self) {
     const float a[3] = {pa[0], pa[1], pa[2]};
 
     // Guard: re-read the list and require at least two entries.
-    begin = lift_field<void**>(self, 0x2c);
-    end = lift_field<void**>(self, 0x30);
+    begin = lift_field<void**>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x2c);
+    end = lift_field<void**>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x30);
     if (begin == nullptr || static_cast<std::uintptr_t>(end - begin) <= 1) {
         invalid_parameter();
         return;
@@ -66,12 +67,12 @@ void __thiscall fn_0062EEC0(void* self) {
     const float* pb = get_vec3(begin[1]);
     const float b[3] = {pb[0], pb[1], pb[2]};
 
-    lift_field<float>(self, 0x78) = a[0];
-    lift_field<float>(self, 0x7c) = a[1];
-    lift_field<float>(self, 0x80) = a[2];
-    lift_field<float>(self, 0x84) = b[0];
-    lift_field<float>(self, 0x88) = b[1];
-    lift_field<float>(self, 0x8c) = b[2];
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x78) = a[0];
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x7c) = a[1];
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x80) = a[2];
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x84) = b[0];
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x88) = b[1];
+    lift_field<float>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x8c) = b[2];
 
     // n = a x b
     const float n[3] = {
@@ -87,7 +88,7 @@ void __thiscall fn_0062EEC0(void* self) {
         n[0] * a[1] - n[1] * a[0],
     };
 
-    const float* pd = static_cast<const float*>(ext_005B6930(lift_field<void*>(self, 0x38)));
+    const float* pd = static_cast<const float*>(ext_005B6930(lift_field<void*>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x38)));
     const float d[3] = {pd[0], pd[1], pd[2]};
 
     const float P[3] = {w[0] + d[0], w[1] + d[1], w[2] + d[2]};
@@ -97,13 +98,13 @@ void __thiscall fn_0062EEC0(void* self) {
     const double Q0 = Q[0], Q1 = Q[1], Q2 = Q[2];
     const double d0 = d[0], d1 = d[1], d2 = d[2];
 
-    lift_field<double>(self, 0x58) = (P2 - Q2) * d1 + (Q2 - d2) * P1 + (d2 - P2) * Q1;
-    lift_field<double>(self, 0x60) = (Q0 - d0) * P2 + (P0 - Q0) * d2 + (d0 - P0) * Q2;
-    lift_field<double>(self, 0x68) = (P1 - Q1) * d0 + (Q1 - d1) * P0 + (d1 - P1) * Q0;
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x58) = (P2 - Q2) * d1 + (Q2 - d2) * P1 + (d2 - P2) * Q1;
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x60) = (Q0 - d0) * P2 + (P0 - Q0) * d2 + (d0 - P0) * Q2;
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x68) = (P1 - Q1) * d0 + (Q1 - d1) * P0 + (d1 - P1) * Q0;
 
     const double X1 = Q2 * P1 - Q1 * P2;
     const double Y1 = Q1 * d2 - Q2 * d1;
-    lift_field<double>(self, 0x70) = -d0 * X1 - P0 * Y1 - Q0 * (d1 * P2 - d2 * P1);
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorFrontalPlane_Fields::kOffset_field_0x70) = -d0 * X1 - P0 * Y1 - Q0 * (d1 * P2 - d2 * P1);
 }
 
 // === Linkable C++20 entrypoints (Milestone 2) ===

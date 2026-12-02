@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/SensorAbsoluteHorizontalVelocityMag.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Sensors_SensorAbsoluteHorizontalVelocityMag.h"
 #include <cmath>
 
 // [0x00627300] Sensors::SensorAbsoluteHorizontalVelocityMag::vfunc_17 (68 bytes)
@@ -14,8 +15,8 @@ namespace lift_00627300 {
 float fn_00627300(void* self) {
     ext_00627280(self);
 
-    const float a = lift_field<float>(self, 0x30);
-    const float b = lift_field<float>(self, 0x38);
+    const float a = lift_field<float>(self, lifted_layout::Sensors_SensorAbsoluteHorizontalVelocityMag_Fields::kOffset_field_0x30);
+    const float b = lift_field<float>(self, lifted_layout::Sensors_SensorAbsoluteHorizontalVelocityMag_Fields::kOffset_field_0x38);
     float r = std::sqrt(a * a + b * b);
     if (r < 0.0f) {
         r = -r;

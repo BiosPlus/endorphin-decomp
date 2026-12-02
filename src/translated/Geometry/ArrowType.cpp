@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Geometry/ArrowType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Geometry_ArrowType.h"
 
 // [0x005B4470]
 // @name Geometry::ArrowType::vfunc_18

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/AVIException.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AVIException.h"
 #include <cstdint>
 
 // [0x00401DB0] AVIException::vfunc_0 (36 bytes)

@@ -12,15 +12,13 @@
 
 
 void __thiscall fn_00699100(void* self, void* arg0, void* arg1) {
-    void** vtable = *reinterpret_cast<void***>(self);
-    using VFunc24 = void*(__thiscall*)(void*, void*);
-    void* obj = reinterpret_cast<VFunc24>(vtable[0x60 / 4])(self, arg0);
+    // ExprParser::ExpressionContainerType slot 24 (+0x60, 0x006992D0) per metadata/classes.json
+    void* obj = lift_vcall<void*>(self, 24, arg0);
 
     void* casted = ext_006A6E9E(obj, 0, reinterpret_cast<void*>(0x00A2E2F8), reinterpret_cast<void*>(0x00A2E1FC), 0);
     if (casted) {
-        void** casted_vt = *reinterpret_cast<void***>(casted);
-        using VFunc1 = void(__thiscall*)(void*, void*);
-        reinterpret_cast<VFunc1>(casted_vt[1])(casted, arg1);
+        // ExprParser::ValuePtrType slot 1 (+0x04, float getter/setter) per metadata/classes.json
+        lift_vcall<void>(casted, 1, arg1);
     }
 }
 
@@ -31,15 +29,13 @@ void __thiscall fn_00699100(void* self, void* arg0, void* arg1) {
 
 
 void __thiscall fn_00699140(void* self, void* arg0, void* arg1) {
-    void** vtable = *reinterpret_cast<void***>(self);
-    using VFunc24 = void*(__thiscall*)(void*, void*);
-    void* obj = reinterpret_cast<VFunc24>(vtable[0x60 / 4])(self, arg0);
+    // ExprParser::ExpressionContainerType slot 24 (+0x60, 0x006992D0) per metadata/classes.json
+    void* obj = lift_vcall<void*>(self, 24, arg0);
 
     void* casted = ext_006A6E9E(obj, 0, reinterpret_cast<void*>(0x00A2E2F8), reinterpret_cast<void*>(0x00A2E1FC), 0);
     if (casted) {
-        void** casted_vt = *reinterpret_cast<void***>(casted);
-        using VFunc3 = void(__thiscall*)(void*, void*);
-        reinterpret_cast<VFunc3>(casted_vt[3])(casted, arg1);
+        // ExprParser::ValuePtrType slot 3 (+0x0C, bool getter/setter) per metadata/classes.json
+        lift_vcall<void>(casted, 3, arg1);
     }
 }
 
@@ -50,28 +46,18 @@ void __thiscall fn_00699140(void* self, void* arg0, void* arg1) {
 // @field ExprParser::ExpressionContainerType +0x04 void* field_0x04
 // @field Unknown +0x04 void* field_0x04
 void fn_0067A7D0(void* self, void* arg) {
-    using FloatGetter = float (*)(void* thisObj, void* a);
-    using FloatSetter = void (*)(void* thisObj, void* a, float value);
-
-    // Read vtable slot `idx` of the object at `obj`.
-    auto vslot = [](void* obj, size_t idx) -> void* {
-        return (*static_cast<void***>(obj))[idx];
-    };
-
-    // a = self->+0x04->vfunc_1(self)
+    // ExprParser::ValuePtrType slot 1 (+0x04, float getter) per metadata/classes.json
     void* selfSub = lift_field<void*>(self, lifted_layout::ExprParser_ExpressionContainerType_Fields::kOffset_this);
-    float a = reinterpret_cast<FloatGetter>(vslot(selfSub, 1))(selfSub, self);
+    float a = lift_vcall<float>(selfSub, 1, self);
 
-    // b = arg->+0x04->vfunc_1(arg)
     void* argSub = lift_field<void*>(arg, 0x04);
-    float b = reinterpret_cast<FloatGetter>(vslot(argSub, 1))(argSub, arg);
+    float b = lift_vcall<float>(argSub, 1, arg);
 
     float sum = b + a;
 
-    // Tail call in the original: self->+0x04->vfunc_7(self, sum).
-    // The original returns whatever that callee leaves in st0; that value is not modelled here.
+    // Tail call in the original: ExprParser::ValuePtrType slot 7 (+0x1C, float setter) per metadata/classes.json.
     void* selfSubAgain = lift_field<void*>(self, lifted_layout::ExprParser_ExpressionContainerType_Fields::kOffset_this);
-    reinterpret_cast<FloatSetter>(vslot(selfSubAgain, 7))(selfSubAgain, self, sum);
+    lift_vcall<void>(selfSubAgain, 7, self, sum);
 }
 
 // [0x00670CB0] ExprParser::ExpressionContainerType::vfunc_1 (24 bytes)
@@ -83,10 +69,8 @@ void* fn_00670CB0(void* a1) {
     // Helper returns the resolved object; its +0x04 member is the dispatch target.
     void* x = ext_006999B0(a1);
     void* obj = lift_field<void*>(x, 0x04);
-    // Original is a tail jump (jmp eax) through vtable slot 1 (offset 0x04).
-    void** vtbl = *static_cast<void***>(obj);
-    auto fn = reinterpret_cast<void* (*)(void*, void*)>(vtbl[1]);
-    return fn(obj, x);
+    // ExprParser::ValuePtrType slot 1 (+0x04, float getter) per metadata/classes.json
+    return lift_vcall<void*>(obj, 1, x);
 }
 
 // [0x00670CD0] ExprParser::ExpressionContainerType::vfunc_2 (24 bytes)
@@ -97,12 +81,9 @@ void* fn_00670CB0(void* a1) {
 void* fn_00670CD0(void* a) {
     void* r = ext_006999B0(a);
 
-    // r->+0x04 is a subobject pointer (SymbolSource base); its vtable slot 2 (+0x08) is the target.
+    // r->+0x04 is a subobject pointer (SymbolSource base); ExprParser::ValuePtrType slot 2 (+0x08) per metadata/classes.json.
     char* sub = *reinterpret_cast<char**>(static_cast<char*>(r) + 0x04);
-    void** vtbl = *reinterpret_cast<void***>(sub);
-
-    using VFn = void* (__thiscall*)(void* self, void* arg);
-    return reinterpret_cast<VFn>(vtbl[2])(sub, r);
+    return lift_vcall<void*>(sub, 2, r);
 }
 
 // [0x00670D40] ExprParser::ExpressionContainerType::vfunc_5 (24 bytes)
@@ -116,14 +97,9 @@ void* fn_00670D40(void* self) {
     // push self; call ext_006999B0 -> eax
     void* obj = ext_006999B0(self);
 
-    // ecx = obj->+0x04 (sub-object); edx = sub-object's vtable
+    // ecx = obj->+0x04 (sub-object); ExprParser::ValuePtrType slot 5 (+0x14, Vector3 getter) per metadata/classes.json
     void* sub = lift_field<void*>(obj, 0x04);
-    void** vtbl = *reinterpret_cast<void***>(sub);
-
-    // [esp+4] = obj; jmp vtbl[5] with ecx == sub (thiscall-style tail call)
-    using Slot5Fn = void* (*)(void* self_this, void* arg);
-    auto slot5 = reinterpret_cast<Slot5Fn>(vtbl[5]);
-    return slot5(sub, obj);
+    return lift_vcall<void*>(sub, 5, obj);
 }
 
 // [0x00670CF0]
@@ -134,9 +110,8 @@ void* fn_00670D40(void* self) {
 void* fn_00670CF0(void* self) {
     void* r = ext_006999B0(self);
     void* obj = lift_field<void*>(r, 0x04);
-    void* vtbl = lift_field<void*>(obj, 0x00);
-    auto slot3 = reinterpret_cast<void* (*)(void*, void*)>(lift_field<void*>(vtbl, 0x0c));
-    return slot3(obj, r);
+    // ExprParser::ValuePtrType slot 3 (+0x0C, bool getter) per metadata/classes.json
+    return lift_vcall<void*>(obj, 3, r);
 }
 
 // [0x00670D60]
@@ -147,9 +122,8 @@ void* fn_00670CF0(void* self) {
 void* fn_00670D60(void* self) {
     void* r = ext_006999B0(self);
     void* obj = lift_field<void*>(r, 0x04);
-    void* vtbl = lift_field<void*>(obj, 0x00);
-    auto slot6 = reinterpret_cast<void* (*)(void*, void*)>(lift_field<void*>(vtbl, 0x18));
-    return slot6(obj, r);
+    // ExprParser::ValuePtrType slot 6 (+0x18, vfunc_6) per metadata/classes.json
+    return lift_vcall<void*>(obj, 6, r);
 }
 
 // [0x00699220] ExprParser::ExpressionContainerType::vfunc_29 (49 bytes)
@@ -253,23 +227,17 @@ void* __thiscall fn_006994A0(void* self, const void* key) {
             return found;
         }
 
-        // Miss: ask this object's virtual slot 0x5C for a value.
-        using VFn23 = void*(__thiscall*)(void* self, void* out, const void* key,
-                                         uint32_t a, uint32_t b, uint32_t c);
-        void* vt = *static_cast<void**>(self);
-        VFn23 slot23 = reinterpret_cast<VFn23>(static_cast<void**>(vt)[0x5C / 4]);
+        // Miss: ExprParser::ExpressionContainerType slot 23 (+0x5C, 0x0069A910) per metadata/classes.json
         uint32_t sret[2] = {0, 0};
-        void* value = slot23(self, sret, key, 0, 0, 0);
+        void* value = lift_vcall<void*>(self, 23, static_cast<void*>(sret), key,
+                                        static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0));
 
         found = ext_00598F40(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B5C934u)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(subKey)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(value)));
 
-        // Release the temporary returned through the sret slot, if any.
+        // Release the temporary returned through the sret slot via slot 30 (+0x78), if any.
         void* tmpObj = u32_to_ptr(sret[1]);
         if (tmpObj != nullptr) {
-            using VFn30 = void(__thiscall*)(void* self, void* arg);
-            void** tvt = *static_cast<void***>(tmpObj);
-            VFn30 slot30 = reinterpret_cast<VFn30>(tvt[0x78 / 4]);
-            slot30(tmpObj, sret);
+            lift_vcall<void>(tmpObj, 30, static_cast<void*>(sret));
         }
 
         if (found != nullptr) {
@@ -296,10 +264,8 @@ void* __thiscall fn_006994A0(void* self, const void* key) {
             uint32_t other[2] = {0, 2};
             ext_0041CF50(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B5C92Cu)), other);
             if (tmp14 != nullptr) {
-                using VFn30 = void(__thiscall*)(void* self, void* arg);
-                void** tvt = *static_cast<void***>(tmp14);
-                VFn30 slot30 = reinterpret_cast<VFn30>(tvt[0x78 / 4]);
-                slot30(tmp14, other);
+                // ExprParser::ValuePtrType slot 30 (+0x78, release) per metadata/classes.json
+                lift_vcall<void>(tmp14, 30, static_cast<void*>(other));
             }
         }
     }
@@ -333,17 +299,13 @@ uint32_t __thiscall fn_0069A910(void* self, uint32_t flag, void* a, void* b, voi
         obj = ext_0069A7B0(raw);
     }
 
-    // x = a->field_0x4c; call x->vfunc_24(a + 0x48)
+    // x = a->field_0x4c; call x->slot 24 (+0x60) per metadata/classes.json
     void* x = lift_field<void*>(a, 0x4C);
-    void** x_vtbl = *reinterpret_cast<void***>(x);
-    using VFunc24 = void*(__thiscall*)(void*, void*);
     void* arg_ptr = static_cast<uint8_t*>(a) + 0x48;
-    void* r = reinterpret_cast<VFunc24>(x_vtbl[0x60 / sizeof(void*)])(x, arg_ptr);
+    void* r = lift_vcall<void*>(x, 24, arg_ptr);
 
-    // obj->vtable[0x28 / 4](r)
-    void** obj_vtbl = *reinterpret_cast<void***>(obj);
-    using VFunc10 = void(__thiscall*)(void*, void*);
-    reinterpret_cast<VFunc10>(obj_vtbl[0x28 / sizeof(void*)])(obj, r);
+    // obj->slot 10 (+0x28)(r) per metadata/classes.json
+    lift_vcall<void>(obj, 10, r);
 
     // out = stack-local out pair, filled by initOutPairAndSetOwnedFromArg2(self, out, obj).
     void* out = nullptr;
@@ -373,9 +335,8 @@ void __stdcall fn_00699260(void* a, void* b) {
 
     void* obj = tmp[1];
     if (obj != nullptr) {
-        void** vt = *reinterpret_cast<void***>(obj);
-        using VFunc78 = void (__thiscall*)(void*, void*);
-        reinterpret_cast<VFunc78>(vt[0x78 / 4])(obj, tmp);
+        // ExprParser::ValuePtrType slot 30 (+0x78, release) per metadata/classes.json
+        lift_vcall<void>(obj, 30, static_cast<void*>(tmp));
     }
 
     // Metadata-listed callees not invoked in the 0x00699260 disassembly (address-only, no runtime effect)
@@ -393,11 +354,9 @@ uint32_t* __thiscall fn_0066C0B0(void* self, uint32_t* out, uint32_t* arg1) {
     uint32_t field4 = arg1[1];
     if (field4 != 0) {
         void* ecx = reinterpret_cast<void*>(field4);
-        void** vtable = *reinterpret_cast<void***>(ecx);
-        using VFunc28 = uint32_t* (__thiscall*)(void*, uint32_t**, uint32_t*);
-        VFunc28 fn = reinterpret_cast<VFunc28>(vtable[0x70 / 4]);
         uint32_t* tmp = arg1;
-        uint32_t* res = fn(ecx, &tmp, arg1);
+        // ExprParser::ValuePtrType slot 28 (+0x70, vfunc_28) per metadata/classes.json
+        uint32_t* res = lift_vcall<uint32_t*>(ecx, 28, &tmp, arg1);
         out[0] = *res;
         out[1] = arg1[1];
     } else {

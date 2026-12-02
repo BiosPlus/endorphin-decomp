@@ -55,7 +55,7 @@ void __thiscall fn_0053BD50(void* self, uint32_t /*stack arg, unused, ret 4*/) {
     mem_00925414();
     mem_00925418(kGL_NORMALIZE);
 
-    void* sub = lift_field<void*>(self, 0x20);
+    void* sub = lift_field<void*>(self, lifted_layout::Primitives_File_Fields::kOffset_field_0x20);
     float* r1 = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(sub)), static_cast<uint32_t>(0)));
     float* r2 = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(sub)), static_cast<uint32_t>(0)));
     float* r3 = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(sub)), static_cast<uint32_t>(0)));

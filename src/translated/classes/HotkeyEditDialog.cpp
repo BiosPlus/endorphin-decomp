@@ -40,7 +40,7 @@ int fn_00422130(void* self, void* msg) {
     if (get_key_state(0x11) < 0) modifiers |= 0x2;  // VK_CONTROL
     if (get_key_state(0x10) < 0) modifiers |= 0x1;  // VK_SHIFT
 
-    void* edit_hwnd = lift_field<void*>(self, 0x94);
+    void* edit_hwnd = lift_field<void*>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x94);
     const uintptr_t wparam = ((modifiers & 0xFFu) << 8) | (vkey & 0xFFu);
     send_message(edit_hwnd, 0x401, wparam, 0);
     return 1;
@@ -103,36 +103,36 @@ uint32_t fn_00421FB0(void* self) {
     uint32_t hwnd2 = lift_field<uint32_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_m_hWnd);
     send_message(hwnd2, 0x80, 0, icon_small);
 
-    const char* s1 = str_c_str(&lift_field<uint8_t>(self, 0xC8));
-    ext_006A5F50(&lift_field<uint8_t>(self, 0x11C), s1);
+    const char* s1 = str_c_str(&lift_field<uint8_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0xc8));
+    ext_006A5F50(&lift_field<uint8_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x11c), s1);
 
     uint8_t temp_str[28];
     str_ctor(temp_str, reinterpret_cast<const char*>(&mem_0092E764));
-    str_append(temp_str, &lift_field<uint8_t>(self, 0xE4));
+    str_append(temp_str, &lift_field<uint8_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0xe4));
     const char* s2 = str_c_str(temp_str);
-    ext_006A5F50(&lift_field<uint8_t>(self, 0x170), s2);
+    ext_006A5F50(&lift_field<uint8_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x170), s2);
 
-    const char* s3 = str_c_str(&lift_field<uint8_t>(self, 0x100));
-    ext_006A5F50(&lift_field<uint8_t>(self, 0x1E8), s3);
+    const char* s3 = str_c_str(&lift_field<uint8_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x100));
+    ext_006A5F50(&lift_field<uint8_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x1e8), s3);
 
     uint32_t modifiers = 0;
-    if (lift_field<uint8_t>(self, 0x1C6) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x1c6) != 0) {
         modifiers = 4;
     }
-    if (lift_field<uint8_t>(self, 0x1C4) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x1c4) != 0) {
         modifiers |= 2;
     }
-    if (lift_field<uint8_t>(self, 0x1C5) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x1c5) != 0) {
         modifiers |= 1;
     }
 
-    void* container = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x1E4)));
-    uint32_t vk = ext_00428A40(container, &lift_field<uint8_t>(self, 0x1C8));
-    uint32_t hotkey_hwnd = lift_field<uint32_t>(self, 0x94);
+    void* container = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x1e4)));
+    uint32_t vk = ext_00428A40(container, &lift_field<uint8_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x1c8));
+    uint32_t hotkey_hwnd = lift_field<uint32_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x94);
     uint32_t wparam = ((modifiers & 0xFF) << 8) | (vk & 0xFF);
     send_message(hotkey_hwnd, 0x401, wparam, 0);
 
-    ext_006A60D0(&lift_field<uint8_t>(self, 0x74));
+    ext_006A60D0(&lift_field<uint8_t>(self, lifted_layout::HotkeyEditDialog_Fields::kOffset_field_0x74));
     str_dtor(temp_str);
 
     return 1;

@@ -16,7 +16,7 @@ namespace lift_0053F660 {
 // second stack argument, tested against 0x11.
 BOOL SelectionTool_vfunc_22(void* self, DWORD arg0, DWORD flags) {
     (void)arg0;
-    void* child = lift_field<void*>(self, 0x88);
+    void* child = lift_field<void*>(self, lifted_layout::SelectionTool_Fields::kOffset_field_0x88);
     if (child != nullptr && (flags & 0x11u) == 0) {
         // Virtual call via vtable slot 0x40 / 4 == 16 on the child object (no arguments).
         void** vtbl = *reinterpret_cast<void***>(child);
@@ -192,7 +192,7 @@ extern uint32_t mem_00A44B84;
 // @field SelectionTool +0xC8 int32_t rectBottom
 // @field SelectionTool +0xE4 uint8_t field_0xe4
 int32_t __thiscall fn_005403C0(void* self, const POINT* pt, int32_t arg2) {
-    if (lift_field<uint8_t>(self, 0xE4) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::SelectionTool_Fields::kOffset_field_0xe4) == 0) {
         return 0;
     }
     if (ext_00543630() != 0) {
@@ -244,15 +244,15 @@ extern void (__cdecl* mem_00925134)(); // "P{b"
 // @field SelectionTool +0xDC int32_t field_0xdc
 // @field SelectionTool +0xE4 uint8_t field_0xe4
 void __thiscall fn_005402E0(void* self, const int32_t* pos, void* /*unused*/) {
-    lift_field<int32_t>(self, 0xD8) = lift_field<int32_t>(self, 0xD0);
-    lift_field<int32_t>(self, 0xDC) = lift_field<int32_t>(self, 0xD4);
+    lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_field_0xd8) = lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_field_0xd0);
+    lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_field_0xdc) = lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_field_0xd4);
 
     int32_t x = pos[0];
     int32_t y_in = pos[1];
-    lift_field<int32_t>(self, 0xD0) = x;
-    lift_field<int32_t>(self, 0xD4) = y_in;
+    lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_field_0xd0) = x;
+    lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_field_0xd4) = y_in;
 
-    void* ctx = lift_field<void*>(self, 0xB4);
+    void* ctx = lift_field<void*>(self, lifted_layout::SelectionTool_Fields::kOffset_field_0xb4);
     int32_t y = lift_field<int32_t>(ctx, 0x1D4) - y_in;
     int32_t half = mem_00A44B84 / 2;
 
@@ -264,7 +264,7 @@ void __thiscall fn_005402E0(void* self, const int32_t* pos, void* /*unused*/) {
     int32_t* rect = &lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_rectLeft);
     int32_t count = ext_005362C0(ctx, &mem_00AF141C, rect);
     while ((static_cast<void>(count), ext_0053FF80(static_cast<int32_t>(reinterpret_cast<uintptr_t>(self)))) == 0) {
-        count = ext_005362C0(lift_field<void*>(self, 0xB4), &mem_00AF141C, rect);
+        count = ext_005362C0(lift_field<void*>(self, lifted_layout::SelectionTool_Fields::kOffset_field_0xb4), &mem_00AF141C, rect);
     }
 
     uint32_t records = mem_00AF1420;
@@ -276,7 +276,7 @@ void __thiscall fn_005402E0(void* self, const int32_t* pos, void* /*unused*/) {
     }
 
     int32_t hit = (static_cast<void>(reinterpret_cast<const void*>(static_cast<uintptr_t>(records))), ext_0053F8A0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(self)), reinterpret_cast<const void*>(static_cast<uintptr_t>(count))));
-    lift_field<uint8_t>(self, 0xE4) = (hit == -1) ? 1 : 0;
+    lift_field<uint8_t>(self, lifted_layout::SelectionTool_Fields::kOffset_field_0xe4) = (hit == -1) ? 1 : 0;
 }
 } // namespace lift_005402E0
 

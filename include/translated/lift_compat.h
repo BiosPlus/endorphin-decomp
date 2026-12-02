@@ -176,4 +176,17 @@ inline const T& lift_field(const void* base, ptrdiff_t offset) {
     return *reinterpret_cast<const T*>(reinterpret_cast<const uint8_t*>(base) + offset);
 }
 
+// Portable typed virtual-table slot lookup & indirect dispatch helpers.
+template <typename Fn>
+inline Fn lift_vtable_slot(const void* obj, size_t slot) {
+    void* const* vt = *reinterpret_cast<void* const* const*>(obj);
+    return reinterpret_cast<Fn>(vt[slot]);
+}
+
+template <typename Ret, typename... Args>
+inline Ret lift_vcall(void* obj, size_t slot, Args... args) {
+    using VFn = Ret (*)(void*, Args...);
+    return lift_vtable_slot<VFn>(obj, slot)(obj, args...);
+}
+
 #include "lift_exceptions.h"

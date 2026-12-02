@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Interpolator/Const.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Interpolator_Const.h"
 
 // [0x00528570] Interpolator::Const::vfunc_1 (39 bytes)
 namespace lift_00528570 {

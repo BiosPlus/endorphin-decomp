@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/GreaterEqual.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_GreaterEqual.h"
 #include <bit>
 
 // [0x006A0860]
@@ -11,7 +12,7 @@
 // @field ExprParser::ExprToken +0x4 void* right (operand object read from the second argument)
 void fn_006A0860(void* self, void* other) {
     // Left operand: self->+0x4, evaluated via vtable slot 1 with `self` as argument.
-    void* left_obj = lift_field<void*>(self, 0x4);
+    void* left_obj = lift_field<void*>(self, lifted_layout::ExprParser_Operators_GreaterEqual_Fields::kOffset_store);
     void (**left_vt)() = *reinterpret_cast<void (***)()>(left_obj);
     float lhs = reinterpret_cast<float (*)(void*, void*)>(left_vt[1])(left_obj, self);
 
@@ -30,7 +31,7 @@ void fn_006A0860(void* self, void* other) {
     slot = (slot & 0xFFFFFF00u) | (result ? 1u : 0u);
 
     // Final dispatch: self->+0x4 vtable slot 9 (offset 0x24), called with (self, slot).
-    void* sink_obj = lift_field<void*>(self, 0x4);
+    void* sink_obj = lift_field<void*>(self, lifted_layout::ExprParser_Operators_GreaterEqual_Fields::kOffset_store);
     void (**sink_vt)() = *reinterpret_cast<void (***)()>(sink_obj);
     reinterpret_cast<void (*)(void*, void*, uint32_t)>(sink_vt[9])(sink_obj, self, slot);
 }

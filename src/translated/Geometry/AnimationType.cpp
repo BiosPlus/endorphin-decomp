@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Geometry/AnimationType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Geometry_AnimationType.h"
 
 extern uint32_t mem_00B43574;
 extern uint32_t mem_00B43578;

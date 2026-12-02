@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/XMLSchema.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "XMLSchema.h"
 
 // [0x0067A390] XMLSchema::vfunc_1 (722 bytes)
 namespace lift_0067A390 {

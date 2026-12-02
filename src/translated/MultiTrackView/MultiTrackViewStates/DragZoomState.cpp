@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/DragZoomState.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_MultiTrackViewStates_DragZoomState.h"
 
 // USER32!InvalidateRect, imported through IAT slot mem_00925688.
 extern "C" BOOL __stdcall ext_InvalidateRect(HWND hWnd, const RECT* lpRect, BOOL bErase);
@@ -18,7 +19,7 @@ extern void* mem_009256E0; // USER32!ReleaseCapture
 // @summary Invalidates the window of the owner object, then releases mouse capture.
 // @field MultiTrackView::MultiTrackViewStates::DragZoomState +0x08 void* field_0x08
 BOOL fn_00443440(void* self) {
-    void* owner = lift_field<void*>(self, 0x08);
+    void* owner = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_DragZoomState_Fields::kOffset_field_0x08);
     HWND hwnd = lift_field<HWND>(owner, 0x20);
 
     auto invalidateRect = reinterpret_cast<BOOL (*)(HWND, const RECT*, BOOL)>(mem_00925688);
@@ -48,8 +49,8 @@ extern const double mem_0092A270; // 1
 UCHAR fn_00443460(void* self, DWORD flags, INT arg2, INT arg3) {
     (void)arg3;
 
-    void* stateMgr = lift_field<void*>(self, 0x04);
-    void* owner = lift_field<void*>(self, 0x08);
+    void* stateMgr = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_DragZoomState_Fields::kOffset_field_0x04);
+    void* owner = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_DragZoomState_Fields::kOffset_field_0x08);
 
     if ((flags & 0x4) != 0) {
         // [[self+4]+0xC] is a dword inside the state manager object.

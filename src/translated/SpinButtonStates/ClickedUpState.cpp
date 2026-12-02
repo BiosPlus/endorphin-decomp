@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/SpinButtonStates/ClickedUpState.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SpinButtonStates_ClickedUpState.h"
 
 // [0x00458940] SpinButtonStates::ClickedUpState::vfunc_5 (62 bytes)
 namespace lift_00458940 {
@@ -21,23 +22,23 @@ using VSlotFn = void (*)(void* self, void* arg);
 
 void fn_00458940(void* self) {
     // 1) obj = self->field_0x04; vtable read before the first call.
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedUpState_Fields::kOffset_field_0x04);
     void** vt1 = *reinterpret_cast<void***>(obj);
     // 2) r1 = ext_006A5EC0(self->field_0x08)
-    void* r1 = ext_006A5EC0(lift_field<void*>(self, 0x08));
+    void* r1 = ext_006A5EC0(lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedUpState_Fields::kOffset_field_0x08));
     // 3) obj->vtbl[0](r1)
     reinterpret_cast<VSlotFn>(vt1[0])(obj, r1);
 
     // 4) re-read obj and its vtable after the call.
-    obj = lift_field<void*>(self, 0x04);
+    obj = lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedUpState_Fields::kOffset_field_0x04);
     void** vt2 = *reinterpret_cast<void***>(obj);
     // 5) r2 = ext_006A5EC0(self->field_0x08)
-    void* r2 = ext_006A5EC0(lift_field<void*>(self, 0x08));
+    void* r2 = ext_006A5EC0(lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedUpState_Fields::kOffset_field_0x08));
     // 6) obj->vtbl[2](r2)
     reinterpret_cast<VSlotFn>(vt2[2])(obj, r2);
 
     // 7) setCurrentByIndex(self->field_0x0C, 0)
-    ext_00458860(lift_field<void*>(self, 0x0C), static_cast<uint32_t>(0));
+    ext_00458860(lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedUpState_Fields::kOffset_field_0x0C), static_cast<uint32_t>(0));
 }
 } // namespace lift_00458940
 
@@ -61,19 +62,19 @@ using VSlotFn = void (*)(void* self, void* arg);
 void fn_004587C0(void* self, UINT which) {
     if (which == 3) {
         // obj = self->field_0x04; vt = obj's vtable (read before the call).
-        void* obj = lift_field<void*>(self, 0x04);
+        void* obj = lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedUpState_Fields::kOffset_field_0x04);
         void** vt = *reinterpret_cast<void***>(obj);
         // r = ext_006A5EC0(self->field_0x08)
-        void* r = ext_006A5EC0(lift_field<void*>(self, 0x08));
+        void* r = ext_006A5EC0(lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedUpState_Fields::kOffset_field_0x08));
         // obj->vtbl[0](r)
         reinterpret_cast<VSlotFn>(vt[0])(obj, r);
         return;
     }
     if (which == 2) {
         // KillOwnerTimerWithId(self->field_0x08, 2)
-        ext_004586C0(lift_field<void*>(self, 0x08), 2);
+        ext_004586C0(lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedUpState_Fields::kOffset_field_0x08), 2);
         // StartOwnerTimerWithId(self->field_0x08, 3, 50)
-        ext_004586A0(lift_field<void*>(self, 0x08), 3, 50);
+        ext_004586A0(lift_field<void*>(self, lifted_layout::SpinButtonStates_ClickedUpState_Fields::kOffset_field_0x08), 3, 50);
     }
 }
 } // namespace lift_004587C0

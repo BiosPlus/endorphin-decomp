@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/MetaBodySelection.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MetaBodySelection.h"
 
 // [0x004EE010] MetaBodySelection::vfunc_1_off_18 (30 bytes)
 namespace lift_004EE010 {

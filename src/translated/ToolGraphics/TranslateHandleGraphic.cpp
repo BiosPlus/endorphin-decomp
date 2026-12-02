@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ToolGraphics/TranslateHandleGraphic.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ToolGraphics_TranslateHandleGraphic.h"
 
 // [0x0054A8F0]
 namespace lift_0054A8F0 {
@@ -44,8 +45,8 @@ void __thiscall fn_0054A8F0(void* self, uint32_t mode, uint32_t arg2) {
     (void)arg2;
     void* global_obj = mem_00AF6108;
     float scale = lift_field<float>(global_obj, 0xc8)
-                * lift_field<float>(self, 0x8)
-                * lift_field<float>(self, 0x4);
+                * lift_field<float>(self, lifted_layout::ToolGraphics_TranslateHandleGraphic_Fields::kOffset_field_0x8)
+                * lift_field<float>(self, lifted_layout::ToolGraphics_TranslateHandleGraphic_Fields::kOffset_field_0x4);
     float line_width = lift_field<float>(global_obj, 0xc4);
 
     float inner_offset = static_cast<float>(mem_00932468 * scale);
@@ -56,10 +57,10 @@ void __thiscall fn_0054A8F0(void* self, uint32_t mode, uint32_t arg2) {
     mem_0092546C(0x4); // GL_CURRENT_BIT
     mem_00925520(line_width);
 
-    int32_t active_part = lift_field<int32_t>(self, 0x10);
-    float base_intensity = lift_field<float>(self, 0xc);
+    int32_t active_part = lift_field<int32_t>(self, lifted_layout::ToolGraphics_TranslateHandleGraphic_Fields::kOffset_field_0x10);
+    float base_intensity = lift_field<float>(self, lifted_layout::ToolGraphics_TranslateHandleGraphic_Fields::kOffset_field_0xc);
     float alpha = mem_00940694;
-    uint8_t draw_cones = lift_field<uint8_t>(self, 0x14);
+    uint8_t draw_cones = lift_field<uint8_t>(self, lifted_layout::ToolGraphics_TranslateHandleGraphic_Fields::kOffset_field_0x14);
 
     // X axis
     if (mode == 0x1c02) {

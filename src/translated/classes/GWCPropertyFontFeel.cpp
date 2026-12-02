@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyFontFeel.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCPropertyFontFeel.h"
 
 // [0x006B20F0] GWCPropertyFontFeel::vfunc_5 (312 bytes)
 namespace lift_006B20F0 {
@@ -21,14 +22,14 @@ using VirtualMethod7 = void (*)(void*, DWORD, const char*, DWORD, DWORD*, void*,
 void fn_006B20F0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     using namespace lift_006B20F0;
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::GWCPropertyFontFeel_Fields::kOffset_field_0x04);
     if (obj == nullptr) {
         obj = ext_006A5C62(static_cast<uint32_t>(0xE4));
         if (obj != nullptr) {
             obj = ext_006B6070(obj);
         }
 
-        void* sub = ext_006A7BF0(lift_field<void*>(self, 0x0C));
+        void* sub = ext_006A7BF0(lift_field<void*>(self, lifted_layout::GWCPropertyFontFeel_Fields::kOffset_field_0x0C));
         DWORD arg = (sub != nullptr) ? lift_field<DWORD>(sub, 0x04) : 0;
         ext_006A5FFE(reinterpret_cast<uint8_t*>(obj) + 0x5C, reinterpret_cast<void*>(static_cast<uintptr_t>(arg)));
 
@@ -40,15 +41,15 @@ void fn_006B20F0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
                mem_0092F680,
                0x40000000,
                out,
-               lift_field<void*>(self, 0x0C),
-               lift_field<DWORD>(self, 0x08),
+               lift_field<void*>(self, lifted_layout::GWCPropertyFontFeel_Fields::kOffset_field_0x0C),
+               lift_field<DWORD>(self, lifted_layout::GWCPropertyFontFeel_Fields::kOffset_field_0x08),
                0);
 
-        lift_field<void*>(self, 0x04) = obj;
+        lift_field<void*>(self, lifted_layout::GWCPropertyFontFeel_Fields::kOffset_field_0x04) = obj;
     }
 
-    void* cur = lift_field<void*>(self, 0x04);
-    void* parent = lift_field<void*>(self, 0x0C);
+    void* cur = lift_field<void*>(self, lifted_layout::GWCPropertyFontFeel_Fields::kOffset_field_0x04);
+    void* parent = lift_field<void*>(self, lifted_layout::GWCPropertyFontFeel_Fields::kOffset_field_0x0C);
     HWND hwnd = lift_field<HWND>(parent, 0x20);
     auto send_msg = reinterpret_cast<SendMessageAFn>(mem_00925694);
     send_msg(hwnd, mem_00B5D20C, reinterpret_cast<WPARAM>(cur), 0);

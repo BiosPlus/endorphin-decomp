@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/HasConstantTMPtr.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "HasConstantTMPtr.h"
 
 // [0x005321E0] HasConstantTMPtr::vfunc_10 (20 bytes)
 namespace lift_005321E0 {
@@ -12,7 +13,7 @@ namespace lift_005321E0 {
 typedef uint32_t (__thiscall *VFuncSlot4)(void* self, const float* arg);
 
 uint32_t __thiscall fn_005321E0(void* self, void* other) {
-    const float* arg = lift_field<const float*>(self, 0x04);
+    const float* arg = lift_field<const float*>(self, lifted_layout::HasConstantTMPtr_Fields::kOffset_field_0x04);
     void** vtbl = lift_field<void**>(other, 0);
     VFuncSlot4 target = reinterpret_cast<VFuncSlot4>(vtbl[4]);
     return target(other, arg);
@@ -28,7 +29,7 @@ namespace lift_0053A6C0 {
 // @summary Writes an identity 3x3 float matrix to the output, calls sub_0067DAD0 on the object at this+0x04 with it, and returns the output.
 // @field HasConstantTMPtr +0x04 const float* field_0x04
 float* HasConstantTMPtr_vfunc_3(void* self, float* out) {
-    void* inner = *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x04);
+    void* inner = lift_field<void*>(self, lifted_layout::HasConstantTMPtr_Fields::kOffset_field_0x04);
     for (int i = 0; i < 9; ++i) out[i] = 0.0f;
     out[0] = 1.0f;
     out[4] = 1.0f;
@@ -64,7 +65,7 @@ extern void (__stdcall *mem_009253D0)(float, float, float); // 9.04122e-39f
 // @summary Calls glTranslatef (import slot 0x009253D0) with the translation (x,y,z) stored at +0x30..+0x38 of the TM pointed to by this+4.
 // @field HasConstantTMPtr +0x4 void* tm
 extern void __fastcall fn_005321B0(void* self) {
-    char* tm = lift_field<char*>(self, 0x4);
+    char* tm = lift_field<char*>(self, lifted_layout::HasConstantTMPtr_Fields::kOffset_field_0x04);
     float x = lift_field<float>(tm, 0x30);
     float y = lift_field<float>(tm, 0x34);
     float z = lift_field<float>(tm, 0x38);
@@ -79,7 +80,7 @@ namespace lift_00532200 {
 // @summary Tail-calls vfunc_7 on the argument object with tm + 0x30
 // @field HasConstantTMPtr +0x04 void* tm
 void __thiscall HasConstantTMPtr_vfunc_12(void* self, void* target) {
-    void* tm = lift_field<void*>(self, 0x04);
+    void* tm = lift_field<void*>(self, lifted_layout::HasConstantTMPtr_Fields::kOffset_field_0x04);
     void* tm_offset = static_cast<uint8_t*>(tm) + 0x30;
     void** vtable = lift_field<void**>(target, 0x00);
     using VFunc7 = void(__thiscall*)(void*, void*);

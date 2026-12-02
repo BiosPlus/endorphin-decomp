@@ -30,10 +30,10 @@ void fn_006AD810(void* self, void* edx, uint8_t value) {
     (void)&mem_00925628;
     (void)&mem_00925704;
     (void)&mem_0092571C;
-    void* obj04 = lift_field<void*>(self, 0x04);
+    void* obj04 = lift_field<void*>(self, lifted_layout::GWCHotLinkItem_Fields::kOffset_field_0x04);
     lift_field<uint8_t>(obj04, 0x04) = value;
 
-    void* target = lift_field<void*>(self, 0x3c);
+    void* target = lift_field<void*>(self, lifted_layout::GWCHotLinkItem_Fields::kOffset_field_0x3c);
     void* obj14 = lift_field<void*>(self, lifted_layout::GWCHotLinkItem_Fields::kOffset_ownerObj);
     void* vtbl = *reinterpret_cast<void**>(obj14);
     auto vslot = reinterpret_cast<void (__fastcall*)(void*, void*)>(
@@ -156,7 +156,7 @@ void __thiscall fn_006B2E30(void* self, const POINT* pt) {
         return;
     }
 
-    lift_field<uint8_t>(self, 0x58) = 1;
+    lift_field<uint8_t>(self, lifted_layout::GWCHotLinkItem_Fields::kOffset_field_0x58) = 1;
     void* owner = lift_field<void*>(self, lifted_layout::GWCHotLinkItem_Fields::kOffset_ownerObj);
     void* hwnd = lift_field<void*>(owner, 0x20);
     (*reinterpret_cast<InvalidateRectFn*>(&mem_00925688))(hwnd, nullptr, TRUE);
@@ -282,7 +282,7 @@ namespace lift_006ACDF0 {
 // @field GWCHotLinkItem +0x04 void* field_0x04
 // @field GWCHotLinkItem +0x14 void* field_0x14
 void __thiscall fn_006ACDF0(void* self, uint32_t value, uint8_t force) {
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::GWCHotLinkItem_Fields::kOffset_field_0x04);
     uint8_t new_val = static_cast<uint8_t>(value);
     if (lift_field<uint8_t>(obj, 0x05) != new_val || force != 0) {
         lift_field<uint8_t>(obj, 0x05) = new_val;

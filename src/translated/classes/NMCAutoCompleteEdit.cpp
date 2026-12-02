@@ -23,11 +23,11 @@ void fn_006B8470(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
     (void)&mem_00925694;
 
     auto* base = static_cast<unsigned char*>(self);
-    void* subobject = *reinterpret_cast<void**>(base + 0x58);
+    void* subobject = lift_field<void*>(base, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_subobject);
     if (subobject == nullptr) {
         return;
     }
-    DWORD field54 = *reinterpret_cast<DWORD*>(base + 0x54);
+    DWORD field54 = lift_field<DWORD>(base, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_field_0x54);
     void** vtable = *reinterpret_cast<void***>(subobject);
     using Slot3Fn = void(__thiscall*)(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4);
     auto fn = reinterpret_cast<Slot3Fn>(vtable[3]);
@@ -198,7 +198,7 @@ int32_t __thiscall fn_006B9350(void* self, void* pMsg) {
     // Default: re-arm the timer, then defer to the base class.
     {
         void* hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
-        uint32_t timerId = lift_field<uint32_t>(self, 0x114);
+        uint32_t timerId = lift_field<uint32_t>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_field_0x114);
         reinterpret_cast<SetTimerFn>(mem_00925664)(hwnd, timerId, 1, nullptr);
     }
     return fallback();

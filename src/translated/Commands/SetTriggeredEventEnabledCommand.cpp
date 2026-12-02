@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Commands/SetTriggeredEventEnabledCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Commands_SetTriggeredEventEnabledCommand.h"
 #include <sstream>
 
 // [0x0048EB50]
@@ -22,8 +23,8 @@ extern void __thiscall fn_0048EB50(void* self) {
     void* notifier = reinterpret_cast<void*>(static_cast<uintptr_t>(ctx + 0x0C));
     ext_00528BF0(notifier, 0x1000, 0, arg2);
 
-    void* target = lift_field<void*>(base, 0x10);
-    uint32_t enabled = static_cast<uint32_t>(lift_field<uint8_t>(base, 0x15));
+    void* target = lift_field<void*>(base, lifted_layout::Commands_SetTriggeredEventEnabledCommand_Fields::kOffset_field_0x10);
+    uint32_t enabled = static_cast<uint32_t>(lift_field<uint8_t>(base, lifted_layout::Commands_SetTriggeredEventEnabledCommand_Fields::kOffset_field_0x15));
     void** target_vtbl = *reinterpret_cast<void***>(target);
     auto set_enabled = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(target_vtbl[0x110 / 4]);
     set_enabled(target, enabled);
@@ -178,7 +179,7 @@ void* __thiscall fn_0048E860(void* self, void* out) {
     (void)&mem_00924E58; // dtor slot
     (void)&mem_00925000; // ostream::operator<<(bool) slot
 
-    const uint8_t enabled = lift_field<uint8_t>(self, 0x14);
+    const uint8_t enabled = lift_field<uint8_t>(self, lifted_layout::Commands_SetTriggeredEventEnabledCommand_Fields::kOffset_field_0x14);
     // Text literals at VAs 0x0093E6B4 ("Enable Event") and 0x0093E6A4 (.rdata, "Disable Event").
     const uintptr_t text_va = enabled ? 0x0093E6B4u : 0x0093E6A4u;
     const char* text = reinterpret_cast<const char*>(text_va);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/Sphere.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_Sphere.h"
 #include <cstdint>
 #include <cstring>
 
@@ -18,14 +19,14 @@
 void fn_0053D2E0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     ext_0053A610(self, arg1, arg2, arg3);
 
-    uint32_t& flags = lift_field<uint32_t>(self, 0x1C);
+    uint32_t& flags = lift_field<uint32_t>(self, lifted_layout::Primitives_Sphere_Fields::kOffset_field_0x1c);
     if ((flags & 0x40u) == 0) {
         flags ^= 0x40u;
     }
 
     const void* src = reinterpret_cast<const void*>(static_cast<uintptr_t>(arg2));
-    lift_field<uint32_t>(self, 0x3C) = lift_field<uint32_t>(src, 0x80);
-    lift_field<uint32_t>(self, 0x40) = lift_field<uint32_t>(src, 0x84);
+    lift_field<uint32_t>(self, lifted_layout::Primitives_Sphere_Fields::kOffset_field_0x3c) = lift_field<uint32_t>(src, 0x80);
+    lift_field<uint32_t>(self, lifted_layout::Primitives_Sphere_Fields::kOffset_field_0x40) = lift_field<uint32_t>(src, 0x84);
 }
 
 // [0x0053B760] Primitives::Sphere::vfunc_28 (42 bytes)

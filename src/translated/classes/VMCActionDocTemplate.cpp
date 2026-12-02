@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/VMCActionDocTemplate.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "VMCActionDocTemplate.h"
 
 // [0x004675E0]
 namespace lift_004675E0 {

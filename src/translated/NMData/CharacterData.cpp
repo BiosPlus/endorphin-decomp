@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/CharacterData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_CharacterData.h"
 #include <cstdint>
 #include <string>
 
@@ -44,7 +45,7 @@ uintptr_t NMData_CharacterData_vfunc_34_off_4(void* self) {
     void* adjusted = (base_val - 4) != 0 ? static_cast<void*>(base + 0x0C) : nullptr;
 
     // edx = *(*(self + 0x04) + 0x0C)
-    auto* p = *reinterpret_cast<uint8_t**>(base + 0x04);
+    auto* p = lift_field<uint8_t*>(base, lifted_layout::NMData_CharacterData_Fields::kOffset_field_0x04);
     auto fn = reinterpret_cast<LookupFn>(*reinterpret_cast<uintptr_t*>(p + 0x0C));
 
     // thiscall(self + 0x04, global, adjusted, 0)
@@ -116,7 +117,7 @@ void __thiscall fn_0059DFB0(void* self, const void* key) {
     uint8_t* name = base + 0x30;
     if (strEq(&tmp, name) != 0) {
         strAssign(name, &tmp);
-        void* child = *reinterpret_cast<void**>(base + 0x5F4);
+        void* child = lift_field<void*>(base, lifted_layout::NMData_CharacterData_Fields::kOffset_field_0x5f4);
         if (child != nullptr) {
             ext_00594600(base + 0x14);
         }
@@ -206,7 +207,7 @@ void fn_005A4D60(void* self, void* arg) {
                 obj = ext_005C0E70(block);
             }
 
-            lift_field<uint8_t>(obj, 0x210) = lift_field<uint8_t>(self, 0x4E0);
+            lift_field<uint8_t>(obj, 0x210) = lift_field<uint8_t>(self, lifted_layout::NMData_CharacterData_Fields::kOffset_field_0x4e0);
 
             if (!(cur < lift_field<uint32_t>(vec, 0x8))) msvc_invalid_parameter();
             const uint32_t elem_value = lift_field<uint32_t>(host_ptr(cur), 0);
@@ -250,20 +251,20 @@ void fn_0059DEE0(void* self, void* arg) {
     std::string tmp;
     (static_cast<void>(arg), ext_0059D7F0(static_cast<uint8_t*>(self) - 4, &tmp));
 
-    std::string& s14 = lift_field<std::string>(self, 0x14);
+    std::string& s14 = lift_field<std::string>(self, lifted_layout::NMData_CharacterData_Fields::kOffset_field_0x14);
     if (tmp != s14) {
-        if (lift_field<void*>(self, 0x5F4) != nullptr) {
+        if (lift_field<void*>(self, lifted_layout::NMData_CharacterData_Fields::kOffset_field_0x5f4) != nullptr) {
             ext_00599E40(&s14, static_cast<const void*>(nullptr));
         }
         s14 = tmp;
-        if (lift_field<void*>(self, 0x5F4) != nullptr) {
+        if (lift_field<void*>(self, lifted_layout::NMData_CharacterData_Fields::kOffset_field_0x5f4) != nullptr) {
             // owner = (this-4 != 0) ? this : nullptr
             void* owner = (reinterpret_cast<uintptr_t>(self) - 4) != 0 ? self : nullptr;
             ext_0059A8D0(&s14, owner, static_cast<void*>(nullptr));
         }
     }
 
-    std::string& s30 = lift_field<std::string>(self, 0x30);
+    std::string& s30 = lift_field<std::string>(self, lifted_layout::NMData_CharacterData_Fields::kOffset_field_0x30);
     if (s30 == mem_00928B5D) {
         s30 = s14;
     }

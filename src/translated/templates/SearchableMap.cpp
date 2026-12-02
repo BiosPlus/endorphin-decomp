@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/SearchableMap.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SearchableMap.h"
 
 // [0x0042E7B0]
 namespace lift_0042E7B0 {
@@ -21,7 +22,7 @@ extern void (*mem_00925134)(); // "P{b"
 void* fn_0042E7B0(void* self, const void* key) {
     char* base = static_cast<char*>(self);
 
-    if (*reinterpret_cast<DWORD*>(base + 0x0C) == 0) {
+    if (lift_field<DWORD>(base, lifted_layout::SearchableMap_Fields::kOffset_field_0x0c) == 0) {
         return nullptr;
     }
 
@@ -69,7 +70,7 @@ extern void (*mem_00925134)(); // "P{b"
 void* fn_0048BC10(void* self, const void* key) {
     char* base = static_cast<char*>(self);
 
-    if (*reinterpret_cast<DWORD*>(base + 0x0C) == 0) {
+    if (lift_field<DWORD>(base, lifted_layout::SearchableMap_Fields::kOffset_field_0x0c) == 0) {
         return nullptr;
     }
 
@@ -117,7 +118,7 @@ extern void (*mem_00925134)(); // "P{b"
 void* fn_004A74B0(void* self, const void* key) {
     char* base = static_cast<char*>(self);
 
-    if (*reinterpret_cast<DWORD*>(base + 0x0C) == 0) {
+    if (lift_field<DWORD>(base, lifted_layout::SearchableMap_Fields::kOffset_field_0x0c) == 0) {
         return nullptr;
     }
 
@@ -165,7 +166,7 @@ extern void (*mem_00925134)(); // "P{b"
 void* fn_004EC3F0(void* self, const void* key) {
     char* base = static_cast<char*>(self);
 
-    if (*reinterpret_cast<DWORD*>(base + 0x0C) == 0) {
+    if (lift_field<DWORD>(base, lifted_layout::SearchableMap_Fields::kOffset_field_0x0c) == 0) {
         return nullptr;
     }
 
@@ -213,7 +214,7 @@ extern void (*mem_00925134)(); // "P{b"
 void* fn_0052EC10(void* self, const void* key) {
     char* base = static_cast<char*>(self);
 
-    if (*reinterpret_cast<DWORD*>(base + 0x0C) == 0) {
+    if (lift_field<DWORD>(base, lifted_layout::SearchableMap_Fields::kOffset_field_0x0c) == 0) {
         return nullptr;
     }
 
@@ -261,7 +262,7 @@ extern void (*mem_00925134)(); // "P{b"
 void* fn_0059B070(void* self, const void* key) {
     char* base = static_cast<char*>(self);
 
-    if (*reinterpret_cast<DWORD*>(base + 0x0C) == 0) {
+    if (lift_field<DWORD>(base, lifted_layout::SearchableMap_Fields::kOffset_field_0x0c) == 0) {
         return nullptr;
     }
 
@@ -309,7 +310,7 @@ extern void (*mem_00925134)(); // "P{b"
 void* fn_0059B1E0(void* self, const void* key) {
     char* base = static_cast<char*>(self);
 
-    if (*reinterpret_cast<DWORD*>(base + 0x0C) == 0) {
+    if (lift_field<DWORD>(base, lifted_layout::SearchableMap_Fields::kOffset_field_0x0c) == 0) {
         return nullptr;
     }
 
@@ -357,7 +358,7 @@ extern void (*mem_00925134)(); // "P{b"
 void* fn_0059B350(void* self, const void* key) {
     char* base = static_cast<char*>(self);
 
-    if (*reinterpret_cast<DWORD*>(base + 0x0C) == 0) {
+    if (lift_field<DWORD>(base, lifted_layout::SearchableMap_Fields::kOffset_field_0x0c) == 0) {
         return nullptr;
     }
 
@@ -405,7 +406,7 @@ extern void (*mem_00925134)(); // "P{b"
 void* fn_00667F10(void* self, const void* key) {
     char* base = static_cast<char*>(self);
 
-    if (*reinterpret_cast<DWORD*>(base + 0x0C) == 0) {
+    if (lift_field<DWORD>(base, lifted_layout::SearchableMap_Fields::kOffset_field_0x0c) == 0) {
         return nullptr;
     }
 
@@ -453,7 +454,7 @@ extern void (*mem_00925134)(); // "P{b"
 void* fn_00668D80(void* self, const void* key) {
     char* base = static_cast<char*>(self);
 
-    if (*reinterpret_cast<DWORD*>(base + 0x0C) == 0) {
+    if (lift_field<DWORD>(base, lifted_layout::SearchableMap_Fields::kOffset_field_0x0c) == 0) {
         return nullptr;
     }
 

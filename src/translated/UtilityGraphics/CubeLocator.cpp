@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/CubeLocator.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "UtilityGraphics_CubeLocator.h"
 
 // [0x005388A0]
 namespace lift_005388A0 {

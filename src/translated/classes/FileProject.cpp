@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/FileProject.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "FileProject.h"
 #include <cstdint>
 #include <cstring>
 
@@ -18,7 +19,7 @@ void fn_00666FC0(void* self, void* out_str, void* unused) {
     (void)unused;
     alignas(8) unsigned char tmp[0x20] = {};
 
-    void* child = lift_field<void*>(self, 0x84);
+    void* child = lift_field<void*>(self, lifted_layout::FileProject_Fields::kOffset_field_0x84);
     void* str_ptr = ext_00666A60(child, tmp);
 
     auto assign_op = *reinterpret_cast<void* (__thiscall**)(void*, void*)>(&mem_00924FDC);
@@ -62,13 +63,13 @@ extern bool __fastcall fn_00666DE0(void* self, uint32_t edx, const char* arg1, c
     ext_00870E10(parser);
 
     void* doc = ext_008726F0(parser, 0, arg1, len);
-    void* old_doc = lift_field<void*>(self, 0x84);
+    void* old_doc = lift_field<void*>(self, lifted_layout::FileProject_Fields::kOffset_field_0x84);
     if (doc != old_doc && old_doc != nullptr) {
         using dtor_fn = void(__fastcall*)(void*, uint32_t, int32_t);
         uintptr_t* vtbl = *reinterpret_cast<uintptr_t**>(old_doc);
         reinterpret_cast<dtor_fn>(vtbl[0])(old_doc, 0, 1);
     }
-    lift_field<void*>(self, 0x84) = doc;
+    lift_field<void*>(self, lifted_layout::FileProject_Fields::kOffset_field_0x84) = doc;
 
     void* root_node = lift_field<void*>(doc, 0x78);
     if (root_node == nullptr) {

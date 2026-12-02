@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/SymbolMapWithChildNameValidation.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SymbolMapWithChildNameValidation.h"
 
 // [0x005A27B0]
 namespace lift_005A27B0 {
@@ -17,7 +18,7 @@ extern uint32_t mem_00924FE0;
 
 void* __thiscall fn_005A27B0(void* self, const MsvcStringParam* key) {
     (void)mem_00924FE0;
-    void* map = lift_field<void*>(self, 0x04);
+    void* map = lift_field<void*>(self, lifted_layout::SymbolMapWithChildNameValidation_Fields::kOffset_map);
     void* node = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(*key), ext_005DF5C0(map))));
     if (!node) {
         return nullptr;
@@ -38,7 +39,7 @@ extern uint32_t mem_00924FE0;
 
 void* fn_005A2750(void* self, void* out, void* key) {
     (void)mem_00924FE0;
-    void* map = lift_field<void*>(self, 0x04);
+    void* map = lift_field<void*>(self, lifted_layout::SymbolMapWithChildNameValidation_Fields::kOffset_map);
     if (reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(key), ext_005DF5C0(map)))) != nullptr) {
         ext_006720E0(out, key);
     } else {

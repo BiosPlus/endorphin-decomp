@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/SensorAbsoluteTime.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Sensors_SensorAbsoluteTime.h"
 #include <cstdint>
 
 // Base-class destructor body (0x005FF040), invoked with `this` in ECX.

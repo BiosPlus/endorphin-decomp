@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/Characterization.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_Characterization.h"
 
 extern "C" uint32_t mem_00A9ED9C;
 

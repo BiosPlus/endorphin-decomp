@@ -27,7 +27,7 @@ extern DWORD fn_00416010(void* self, int arg) {
     if ((flags & 0x2) == 0) {
         return fn_0041603E(arg);
     }
-    if (lift_field<int32_t>(self, 0x58) != -1) {
+    if (lift_field<int32_t>(self, lifted_layout::CEnTabCtrl_Fields::kOffset_field_0x58) != -1) {
         // Branch to 0x00416095: target body is outside this 46-byte window.
         return 0;
     }
@@ -62,7 +62,7 @@ uint32_t fn_00415F00(void* self, uint32_t arg) {
             return ext_00415FDA();
         }
         if (eax != 0) {
-            const int32_t c = lift_field<int32_t>(self, 0x54);
+            const int32_t c = lift_field<int32_t>(self, lifted_layout::CEnTabCtrl_Fields::kOffset_field_0x54);
             const uint32_t color = (c == -1) ? get_sys_color() : static_cast<uint32_t>(c);
             return ext_00415E30(color, mem_0092C8C0);
         }
@@ -72,7 +72,7 @@ uint32_t fn_00415F00(void* self, uint32_t arg) {
     if ((flags & 0x10) != 0 || (flags & 0x1) == 0) {
         return eax;
     }
-    const int32_t c = lift_field<int32_t>(self, 0x54);
+    const int32_t c = lift_field<int32_t>(self, lifted_layout::CEnTabCtrl_Fields::kOffset_field_0x54);
     if (c == -1) {
         return get_sys_color();
     }

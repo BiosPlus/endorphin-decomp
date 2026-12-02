@@ -100,19 +100,19 @@ void* fn_0060E6C0(void* self, void* a1) {
         ext_00427550(&obj, name);
     };
 
-    set_child_name(&lift_field<uint8_t>(self, 0x180), mem_00A9F7F4);
+    set_child_name(&lift_field<uint8_t>(self, lifted_layout::NMData_MetaBodySensorData_Fields::kOffset_field_0x180), mem_00A9F7F4);
 
-    if (!str_empty(&lift_field<uint8_t>(self, 0x19c))) {
-        set_child_name(&lift_field<uint8_t>(self, 0x19c), mem_00A9F7FC);
+    if (!str_empty(&lift_field<uint8_t>(self, lifted_layout::NMData_MetaBodySensorData_Fields::kOffset_field_0x19c))) {
+        set_child_name(&lift_field<uint8_t>(self, lifted_layout::NMData_MetaBodySensorData_Fields::kOffset_field_0x19c), mem_00A9F7FC);
     }
 
-    if (!str_empty(&lift_field<uint8_t>(self, 0x1bc))) {
-        set_child_name(&lift_field<uint8_t>(self, 0x1bc), mem_00A9F554);
+    if (!str_empty(&lift_field<uint8_t>(self, lifted_layout::NMData_MetaBodySensorData_Fields::kOffset_field_0x1bc))) {
+        set_child_name(&lift_field<uint8_t>(self, lifted_layout::NMData_MetaBodySensorData_Fields::kOffset_field_0x1bc), mem_00A9F554);
     }
 
-    if (lift_field<int32_t>(self, 0x1b8) != 0) {
+    if (lift_field<int32_t>(self, lifted_layout::NMData_MetaBodySensorData_Fields::kOffset_field_0x1b8) != 0) {
         void* obj = ext_00640110(cfg, reinterpret_cast<const char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F6D4))));
-        ext_00640A50(obj, lift_field<int32_t>(self, 0x1b8));
+        ext_00640A50(obj, lift_field<int32_t>(self, lifted_layout::NMData_MetaBodySensorData_Fields::kOffset_field_0x1b8));
     }
 
     return a1;

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/NMCIO.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMCIO.h"
 #include <cstdint>
 #include <string>
 
@@ -31,12 +32,12 @@ extern void __fastcall fn_0056D920(void* self, int edx_unused, void* str) {
     (void)edx_unused;
 
     // copyFieldsFrom(p420, p420[+4] + 0xCC)
-    void* p420 = lift_field<void*>(self, 0x420);
+    void* p420 = lift_field<void*>(self, lifted_layout::NMCIO_Fields::kOffset_field_0x420);
     const uintptr_t src_base = static_cast<uintptr_t>(lift_field<uint32_t>(p420, 4));
     ext_006619D0(p420, reinterpret_cast<const void*>(src_base + 0xCC));
 
     // Virtual call on the object at this+0x418: slot at byte offset 0x24 of its vtable.
-    void* q = lift_field<void*>(self, 0x418);
+    void* q = lift_field<void*>(self, lifted_layout::NMCIO_Fields::kOffset_field_0x418);
     void* vtbl = lift_field<void*>(q, 0);
     void* slot = lift_field<void*>(vtbl, 0x24);
 
@@ -70,7 +71,7 @@ using Slot23Fn      = void(__thiscall*)(void* self, const void* str);
 // @field NMCIO +0x414 void* field_0x414
 void __thiscall fn_0056D860(void* self, void* arg) {
     // Stage 1: forward arg to slot 7 of the object at this+0x414.
-    void* p = lift_field<void*>(self, 0x414);
+    void* p = lift_field<void*>(self, lifted_layout::NMCIO_Fields::kOffset_field_0x414);
     void* vt = lift_field<void*>(p, 0);
     Slot7Fn slot7 = reinterpret_cast<Slot7Fn>(lift_field<void*>(vt, 0x1c));
     slot7(p, arg);
@@ -90,7 +91,7 @@ void __thiscall fn_0056D860(void* self, void* arg) {
     slot23(sub, strA);
 
     // Stage 4: slot 24 on the same subobject, with strB (object pointer reloaded from this+0x414).
-    void* p2 = lift_field<void*>(self, 0x414);
+    void* p2 = lift_field<void*>(self, lifted_layout::NMCIO_Fields::kOffset_field_0x414);
     void* sub2 = static_cast<unsigned char*>(p2) + 4;
     void* vtSub2 = lift_field<void*>(p2, 4);
     Slot23Fn slot24 = reinterpret_cast<Slot23Fn>(lift_field<void*>(vtSub2, 0x60));

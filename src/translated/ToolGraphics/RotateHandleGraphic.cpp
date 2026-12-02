@@ -50,8 +50,8 @@ void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
     uint8_t* self = static_cast<uint8_t*>(self_ptr);
     uint8_t* ctx = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(mem_00AF6108));
 
-    float scale = lift_field<float>(ctx, 0xC8) * lift_field<float>(self, 0x08) * lift_field<float>(self, 0x04);
-    lift_field<float>(self, 0x14) = scale;
+    float scale = lift_field<float>(ctx, 0xC8) * lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x08) * lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x04);
+    lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x14) = scale;
 
     float lineWidth = lift_field<float>(ctx, 0xC4);
     mem_0092546C(4u);
@@ -64,30 +64,30 @@ void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
         mem_009253CC(4u);
         mem_00925414();
         reset_modelview_rotation();
-        ext_0063E024(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_quadricFill))), static_cast<GLdouble>(0.0), static_cast<GLdouble>(static_cast<double>(lift_field<float>(self, 0x14))), static_cast<GLint>(8), static_cast<GLint>(1));
+        ext_0063E024(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_quadricFill))), static_cast<GLdouble>(0.0), static_cast<GLdouble>(static_cast<double>(lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x14))), static_cast<GLint>(8), static_cast<GLint>(1));
         mem_00925404();
         mem_00925524();
         mem_009253CC(0u);
     } else {
         mem_009254D0(1.0f, 1.0f, 1.0f, kAlpha);
-        double sphereRadius = static_cast<double>(lift_field<float>(self, 0x14)) * 0.9;
+        double sphereRadius = static_cast<double>(lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x14)) * 0.9;
         void* quadFill = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_quadricFill)));
-        if (lift_field<uint32_t>(self, 0x10) == 4u && flag != 0u) {
+        if (lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x10) == 4u && flag != 0u) {
             ext_0063E036(quadFill, sphereRadius, 20, 16);
         } else {
             mem_0092550C(0u);
             ext_0063E036(quadFill, sphereRadius, 20, 16);
             mem_0092550C(0x0405u);
         }
-        if (lift_field<uint32_t>(self, 0x10) == 0u) {
+        if (lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x10) == 0u) {
             mem_009254D0(1.0f, 1.0f, 0.0f, kAlpha);
         } else {
-            mem_009254D0(lift_field<float>(self, 0x0C), 0.0f, 0.0f, kAlpha);
+            mem_009254D0(lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x0c), 0.0f, 0.0f, kAlpha);
         }
     }
 
     void* quadLine = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_quadricLine)));
-    double radius = static_cast<double>(lift_field<float>(self, 0x14));
+    double radius = static_cast<double>(lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x14));
 
     mem_00925414();
     mem_009254CC(90.0f, 0.0f, 1.0f, 0.0f);
@@ -97,43 +97,43 @@ void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
     if (mode == kSelectMode) {
         mem_00925524();
         mem_009253CC(1u);
-    } else if (lift_field<uint32_t>(self, 0x10) == 1u) {
+    } else if (lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x10) == 1u) {
         mem_009254D0(1.0f, 1.0f, 0.0f, kAlpha);
     } else {
-        mem_009254D0(0.0f, lift_field<float>(self, 0x0C), 0.0f, kAlpha);
+        mem_009254D0(0.0f, lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x0c), 0.0f, kAlpha);
     }
 
     mem_00925414();
     mem_009254CC(90.0f, 1.0f, 0.0f, 0.0f);
-    radius = static_cast<double>(lift_field<float>(self, 0x14));
+    radius = static_cast<double>(lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x14));
     ext_0063E024(quadLine, static_cast<GLdouble>(radius), static_cast<GLdouble>(radius), static_cast<GLint>(36), static_cast<GLint>(1));
     mem_00925404();
 
     if (mode == kSelectMode) {
         mem_00925524();
         mem_009253CC(2u);
-    } else if (lift_field<uint32_t>(self, 0x10) == 2u) {
+    } else if (lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x10) == 2u) {
         mem_009254D0(1.0f, 1.0f, 0.0f, kAlpha);
     } else {
-        mem_009254D0(0.0f, 0.0f, lift_field<float>(self, 0x0C), kAlpha);
+        mem_009254D0(0.0f, 0.0f, lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x0c), kAlpha);
     }
 
-    radius = static_cast<double>(lift_field<float>(self, 0x14));
+    radius = static_cast<double>(lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x14));
     ext_0063E024(quadLine, static_cast<GLdouble>(radius), static_cast<GLdouble>(radius), static_cast<GLint>(36), static_cast<GLint>(1));
 
     if (mode == kSelectMode) {
         mem_00925524();
         mem_009253CC(3u);
-    } else if (lift_field<uint32_t>(self, 0x10) == 3u) {
+    } else if (lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x10) == 3u) {
         mem_009254D0(1.0f, 1.0f, 0.0f, kAlpha);
     } else {
-        float c = lift_field<float>(self, 0x0C);
+        float c = lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x0c);
         mem_009254D0(0.0f, c, c, kAlpha);
     }
 
     mem_00925414();
     reset_modelview_rotation();
-    double outerRadius = static_cast<double>(lift_field<float>(self, 0x14)) * 1.2;
+    double outerRadius = static_cast<double>(lift_field<float>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_field_0x14)) * 1.2;
     ext_0063E024(quadLine, static_cast<GLdouble>(outerRadius), static_cast<GLdouble>(outerRadius), static_cast<GLint>(36), static_cast<GLint>(1));
     mem_00925404();
 

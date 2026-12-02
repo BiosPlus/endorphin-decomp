@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/SelectOrMoveState.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_MultiTrackViewStates_SelectOrMoveState.h"
 
 // [0x004435D0]
 namespace lift_004435D0 {
@@ -17,10 +18,10 @@ extern uintptr_t mem_00925688;
 
 uint8_t fn_004435D0(void* self, uintptr_t arg0, uintptr_t /*arg1*/, uintptr_t /*arg2*/) {
     auto* base = static_cast<uint8_t*>(self);
-    void* delegate = *reinterpret_cast<void**>(base + 0x8);
+    void* delegate = lift_field<void*>(base, lifted_layout::MultiTrackView_MultiTrackViewStates_SelectOrMoveState_Fields::kOffset_delegate_0x8);
     ext_0043CD80(delegate);
 
-    delegate = *reinterpret_cast<void**>(base + 0x8);
+    delegate = lift_field<void*>(base, lifted_layout::MultiTrackView_MultiTrackViewStates_SelectOrMoveState_Fields::kOffset_delegate_0x8);
     void* objA0 = *reinterpret_cast<void**>(static_cast<uint8_t*>(delegate) + 0xA0);
     if (objA0 != nullptr) {
         if ((arg0 & 0x8) != 0) {
@@ -29,16 +30,16 @@ uint8_t fn_004435D0(void* self, uintptr_t arg0, uintptr_t /*arg1*/, uintptr_t /*
             ext_0043F460(objA0);
         }
 
-        delegate = *reinterpret_cast<void**>(base + 0x8);
+        delegate = lift_field<void*>(base, lifted_layout::MultiTrackView_MultiTrackViewStates_SelectOrMoveState_Fields::kOffset_delegate_0x8);
         ext_0043C9B0(delegate, reinterpret_cast<void*>(arg0));
 
-        delegate = *reinterpret_cast<void**>(base + 0x8);
+        delegate = lift_field<void*>(base, lifted_layout::MultiTrackView_MultiTrackViewStates_SelectOrMoveState_Fields::kOffset_delegate_0x8);
         void* hwnd = *reinterpret_cast<void**>(static_cast<uint8_t*>(delegate) + 0x20);
         auto invalidateRect = reinterpret_cast<InvalidateRect_t>(mem_00925688);
         invalidateRect(hwnd, nullptr, 1);
     }
 
-    void* field04 = *reinterpret_cast<void**>(base + 0x4);
+    void* field04 = lift_field<void*>(base, lifted_layout::MultiTrackView_MultiTrackViewStates_SelectOrMoveState_Fields::kOffset_field_0x04);
     ext_0041C880(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(field04)), static_cast<uint32_t>(0));
     return 1;
 }
@@ -52,7 +53,7 @@ namespace lift_00442BF0 {
 // @summary Starts the redraw timer on the delegate window using its timer ID at +0x170.
 // @field MultiTrackView::MultiTrackViewStates::SelectOrMoveState +0x08 void* delegate_0x8
 void __thiscall fn_00442BF0(void* self) {
-    void* delegate = lift_field<void*>(self, 0x08);
+    void* delegate = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_SelectOrMoveState_Fields::kOffset_delegate_0x8);
     uint32_t timer_id = lift_field<uint32_t>(delegate, 0x170);
     ext_0043CD60(delegate, timer_id);
 }
@@ -69,9 +70,9 @@ extern uint32_t mem_00925688;
 // @field MultiTrackView::MultiTrackViewStates::SelectOrMoveState +0x08 void* delegate_0x8
 uint8_t __thiscall fn_00442C10(void* self, uint32_t /*unused*/) {
     (void)&mem_00925688;
-    void* delegate_0x8 = lift_field<void*>(self, 0x08);
+    void* delegate_0x8 = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_SelectOrMoveState_Fields::kOffset_delegate_0x8);
     uint8_t is_over = static_cast<uint8_t>(ext_0043CEF0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(delegate_0x8))));
-    void* state_mgr = lift_field<void*>(self, 0x04);
+    void* state_mgr = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_SelectOrMoveState_Fields::kOffset_field_0x04);
     ext_0041C880(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(state_mgr)), is_over != 0 ? 6u : 0u);
     return 1;
 }

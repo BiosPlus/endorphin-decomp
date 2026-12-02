@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/ResizeLeftState.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_MultiTrackViewStates_ResizeLeftState.h"
 
 // Known callee 0x0043C900: sub_0043C900 (21B). Takes owner in ECX plus one stack argument.
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372).
@@ -24,11 +25,11 @@ void fn_004436D0(void* self) {
         static_cast<uintptr_t>(mem_00925718));
     get_cursor_pos(base + 0x0C);
 
-    void* owner = *reinterpret_cast<void**>(base + 0x08);
+    void* owner = lift_field<void*>(base, lifted_layout::MultiTrackView_MultiTrackViewStates_ResizeLeftState_Fields::kOffset_owner);
     ext_0043C900(owner, static_cast<uint32_t>(3));
 
     // Owner is the window handle holder: SetCapture(owner->hwnd at +0x20).
-    auto* owner_bytes = static_cast<uint8_t*>(*reinterpret_cast<void**>(base + 0x08));
+    auto* owner_bytes = static_cast<uint8_t*>(lift_field<void*>(base, lifted_layout::MultiTrackView_MultiTrackViewStates_ResizeLeftState_Fields::kOffset_owner));
     void* hwnd = *reinterpret_cast<void**>(owner_bytes + 0x20);
     auto set_capture = reinterpret_cast<void* (*)(void*)>(
         static_cast<uintptr_t>(mem_009256D8));
@@ -62,12 +63,12 @@ bool fn_00444090(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
     //   +0x10: result slot read after the calls (zero-initialised)
     uint8_t frame[0x20] = {};
 
-    void* owner = lift_field<void*>(base, 0x08);
+    void* owner = lift_field<void*>(base, lifted_layout::MultiTrackView_MultiTrackViewStates_ResizeLeftState_Fields::kOffset_owner);
     lift_field<uint32_t>(frame, 0x08) = lift_field<uint32_t>(owner, 0xA0);
 
     ext_0041A920(frame + 0x0C, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame + 0x08)));
-    ext_0043F520(lift_field<void*>(base, 0x08), frame + 0x0C, 0);
-    ext_0041C880(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(base, 0x04))), 0);
+    ext_0043F520(lift_field<void*>(base, lifted_layout::MultiTrackView_MultiTrackViewStates_ResizeLeftState_Fields::kOffset_owner), frame + 0x0C, 0);
+    ext_0041C880(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(base, lifted_layout::MultiTrackView_MultiTrackViewStates_ResizeLeftState_Fields::kOffset_field_0x04))), 0);
 
     uint32_t result = lift_field<uint32_t>(frame, 0x10);
     if (result != 0) {
@@ -101,7 +102,7 @@ BOOL fn_00444120(void* self, int32_t arg0, int32_t x, int32_t arg2) {
     (void)arg0;
     (void)arg2;
 
-    void* owner = lift_field<void*>(self, 0x08);
+    void* owner = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_ResizeLeftState_Fields::kOffset_owner);
     void* view = lift_field<void*>(owner, 0xA0);
 
     const char* old_value = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00441020(view)));

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/SeverEventTypes/SeverSwitchOffChildren.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SeverEventTypes_SeverSwitchOffChildren.h"
 
 // [0x004C7CD0] SeverEventTypes::SeverSwitchOffChildren::vfunc_0 (575 bytes)
 namespace lift_004C7CD0 {
@@ -23,8 +24,8 @@ struct SeverSwitchOffChildrenBuf {
 void __thiscall fn_004C7CD0(void* self) {
     (void)&mem_00925134;
 
-    for (void** it = lift_field<void**>(self, 0x08);
-         it != lift_field<void**>(self, 0x0C);
+    for (void** it = lift_field<void**>(self, lifted_layout::SeverEventTypes_SeverSwitchOffChildren_Fields::kOffset_field_0x08);
+         it != lift_field<void**>(self, lifted_layout::SeverEventTypes_SeverSwitchOffChildren_Fields::kOffset_field_0x0C);
          ++it) {
         void* obj = *it;
         ext_005E12F0(obj);

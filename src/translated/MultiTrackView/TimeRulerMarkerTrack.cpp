@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/TimeRulerMarkerTrack.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_TimeRulerMarkerTrack.h"
 #include <cmath>
 #include <cstring>
 

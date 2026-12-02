@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/RadiusLimit.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_RadiusLimit.h"
 
 // [0x0053D1E0] Primitives::RadiusLimit::vfunc_23 (57 bytes)
 namespace lift_0053D1E0 {

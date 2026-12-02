@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyEditFeel.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCPropertyEditFeel.h"
 
 // [0x006B28A0] GWCPropertyEditFeel::vfunc_6 (86 bytes)
 namespace lift_006B28A0 {
@@ -66,26 +67,26 @@ void fn_006B25E0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     auto cstrDtor = reinterpret_cast<CStringDtorFn>(mem_009242F4);
     auto cstrBuf = reinterpret_cast<CStringBufFn>(mem_00924300);
 
-    void* ctrl = lift_field<void*>(self, 0x04);
+    void* ctrl = lift_field<void*>(self, lifted_layout::GWCPropertyEditFeel_Fields::kOffset_field_0x04);
     if (ctrl == nullptr) {
         void** vtbl = *reinterpret_cast<void***>(self);
         ctrl = reinterpret_cast<CreateEditFn>(vtbl[6])(self);
 
-        DWORD style = (lift_field<uint8_t>(self, 0x10) != 0) ? 0x400000A4 : 0x40000084;
+        DWORD style = (lift_field<uint8_t>(self, lifted_layout::GWCPropertyEditFeel_Fields::kOffset_field_0x10) != 0) ? 0x400000A4 : 0x40000084;
         RECT zeroRect = {0, 0, 0, 0};
-        void* parent = lift_field<void*>(self, 0x0C);
-        ext_006A6184(ctrl, style, &zeroRect, parent, lift_field<DWORD>(self, 0x08));
+        void* parent = lift_field<void*>(self, lifted_layout::GWCPropertyEditFeel_Fields::kOffset_field_0x0C);
+        ext_006A6184(ctrl, style, &zeroRect, parent, lift_field<DWORD>(self, lifted_layout::GWCPropertyEditFeel_Fields::kOffset_field_0x08));
 
-        void* fontObj = ext_006A7BF0(lift_field<void*>(self, 0x0C));
+        void* fontObj = ext_006A7BF0(lift_field<void*>(self, lifted_layout::GWCPropertyEditFeel_Fields::kOffset_field_0x0C));
         HFONT hFont = (fontObj != nullptr) ? lift_field<HFONT>(fontObj, 0x04) : nullptr;
         sendMessage(lift_field<HWND>(ctrl, 0x20), 0x30, reinterpret_cast<WPARAM>(hFont), 1);
 
-        lift_field<void*>(self, 0x04) = ctrl;
+        lift_field<void*>(self, lifted_layout::GWCPropertyEditFeel_Fields::kOffset_field_0x04) = ctrl;
     }
 
-    void* parent = lift_field<void*>(self, 0x0C);
+    void* parent = lift_field<void*>(self, lifted_layout::GWCPropertyEditFeel_Fields::kOffset_field_0x0C);
     sendMessage(lift_field<HWND>(parent, 0x20), mem_00B5D20C,
-                reinterpret_cast<WPARAM>(lift_field<void*>(self, 0x04)), 0);
+                reinterpret_cast<WPARAM>(lift_field<void*>(self, lifted_layout::GWCPropertyEditFeel_Fields::kOffset_field_0x04)), 0);
 
     a2 += 1;
     a1 += 2;
@@ -94,7 +95,7 @@ void fn_006B25E0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     HDC hdc = reinterpret_cast<GetDCFn>(mem_00925658)(lift_field<HWND>(ctrl, 0x20));
     void* pDC = ext_006A6004(hdc);
     void** dcVtbl = *reinterpret_cast<void***>(pDC);
-    void* fontObj = ext_006A7BF0(lift_field<void*>(self, 0x0C));
+    void* fontObj = ext_006A7BF0(lift_field<void*>(self, lifted_layout::GWCPropertyEditFeel_Fields::kOffset_field_0x0C));
     void* oldFont = reinterpret_cast<SelectObjFn>(dcVtbl[12])(pDC, fontObj);
 
     char sampleStr[16];

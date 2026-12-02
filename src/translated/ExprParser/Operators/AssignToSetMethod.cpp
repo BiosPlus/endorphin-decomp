@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/AssignToSetMethod.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_AssignToSetMethod.h"
 
 // [0x006A1FB0]
 namespace lift_006A1FB0 {
@@ -24,7 +25,7 @@ void __thiscall fn_006A1FB0(void* self, uint8_t* arg0, uint8_t* arg1) {
         return;
     }
 
-    auto** vtable = lift_field<void**>(self, 0x00);
+    auto** vtable = lift_field<void**>(self, lifted_layout::ExprParser_Operators_AssignToSetMethod_Fields::kOffset_vtable);
     auto vfunc_3 = reinterpret_cast<void(__thiscall*)(void*, void*, void*)>(vtable[3]);
 
     if (count < 2) {

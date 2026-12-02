@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/NullRelationshipData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_NullRelationshipData.h"
 #include <cstdint>
 #include <new>
 #include <string>
@@ -47,7 +48,7 @@ void fn_005E1830(void* self) {
         ext_006A6C87(&mem_0091E3E0);
     }
     ext_005E0380(self, &mem_00B45BE0);
-    mem_00B45C24 = lift_field<uint8_t>(self, 0x178);
+    mem_00B45C24 = lift_field<uint8_t>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x178);
 }
 } // namespace lift_005E1830
 
@@ -67,7 +68,7 @@ void* fn_005EBE00(void* self, void* arg) {
 
     ext_005EB5A0(self, handle);
 
-    void* const child = lift_field<void*>(self, 0x190);
+    void* const child = lift_field<void*>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x190);
     if (child == nullptr) {
         return arg;
     }
@@ -77,7 +78,7 @@ void* fn_005EBE00(void* self, void* arg) {
     void* const slot = *reinterpret_cast<void**>(static_cast<uint8_t*>(vt) + 0x70);
     const uint8_t childReports = reinterpret_cast<VFn>(slot)(child);
 
-    const uint8_t selfFlag = lift_field<uint8_t>(self, 0x178);
+    const uint8_t selfFlag = lift_field<uint8_t>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x178);
     bool doUpdate = (childReports != 0);
     if (!doUpdate) {
         doUpdate = (lift_field<uint8_t>(child, 0x178) != selfFlag);
@@ -176,7 +177,7 @@ void __thiscall fn_005F2970(uint8_t* self, uint8_t* arg0) {
         uint32_t tmp = ext_0063EFE0(arg0, "jointIKType");
         int val = 0;
         (static_cast<void>(&tmp), ext_0053F5F0(&val));
-        lift_field<uint32_t>(self, 0x1e0) = static_cast<uint32_t>(val);
+        lift_field<uint32_t>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x1e0) = static_cast<uint32_t>(val);
     }
 
     if (!is_sentinel(ext_0063EFE0(arg0, "jointIKRootName"))) {
@@ -190,18 +191,18 @@ void __thiscall fn_005F2970(uint8_t* self, uint8_t* arg0) {
         v1 = 0x00B53B30u;
     }
     float* f1 = ext_0067EFD0(vec3_buf, v1);
-    lift_field<float>(self, 0x210) = f1[0];
-    lift_field<float>(self, 0x214) = f1[1];
-    lift_field<float>(self, 0x218) = f1[2];
+    lift_field<float>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x210) = f1[0];
+    lift_field<float>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x214) = f1[1];
+    lift_field<float>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x218) = f1[2];
 
     uint32_t v2 = ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>("postRotation")), 0, 1);
     if (is_sentinel(v2)) {
         v2 = 0x00B53B30u;
     }
     float* f2 = ext_0067EFD0(vec3_buf, v2);
-    lift_field<float>(self, 0x21c) = f2[0];
-    lift_field<float>(self, 0x220) = f2[1];
-    lift_field<float>(self, 0x224) = f2[2];
+    lift_field<float>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x21c) = f2[0];
+    lift_field<float>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x220) = f2[1];
+    lift_field<float>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x224) = f2[2];
 
     if (str.empty()) {
         auto vtbl = lift_field<uintptr_t*>(self, 0);
@@ -224,17 +225,17 @@ void __thiscall fn_005F2970(uint8_t* self, uint8_t* arg0) {
             auto get_str = reinterpret_cast<std::string*(__thiscall*)(void*, std::string*)>(vtbl[0x08 / 4]);
             std::string tmp_str;
             std::string* res = get_str(node, &tmp_str);
-            lift_field<std::string>(self, 0x198) = *res;
+            lift_field<std::string>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x198) = *res;
         } else if (node_name == mem_00A9F7F4 || node_name == mem_00A9F7FC) {
             auto vtbl = lift_field<uintptr_t*>(node, 0);
             auto get_str = reinterpret_cast<std::string*(__thiscall*)(void*, std::string*)>(vtbl[0x08 / 4]);
             std::string tmp_str;
             std::string* res = get_str(node, &tmp_str);
-            lift_field<std::string>(self, 0x1b4) = *res;
+            lift_field<std::string>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x1b4) = *res;
         }
     }
 
-    if (lift_field<void*>(self, 0x18c) != nullptr) {
+    if (lift_field<void*>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x18c) != nullptr) {
         void* vec = arg0 + 0x24;
         CheckedIter it{vec, vec, lift_field<uint32_t*>(arg0, 0x28)};
         ext_00427A60(&it);
@@ -256,9 +257,9 @@ void __thiscall fn_005F2970(uint8_t* self, uint8_t* arg0) {
                         break;
                     }
                     void* sub_item = reinterpret_cast<void*>(static_cast<uintptr_t>(*sub_it.ptr));
-                    void* mgr = lift_field<void*>(self, 0x18c);
+                    void* mgr = lift_field<void*>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x18c);
                     void* res = ext_005F28D0(sub_item, mgr, self);
-                    ext_005A35D0(lift_field<void*>(self, 0x18c), res);
+                    ext_005A35D0(lift_field<void*>(self, lifted_layout::NMData_NullRelationshipData_Fields::kOffset_field_0x18c), res);
                     ext_005EE9A0(self, res);
                     ++sub_it.ptr;
                     ext_00427A60(&sub_it);

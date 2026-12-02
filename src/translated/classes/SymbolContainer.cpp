@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/SymbolContainer.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SymbolContainer.h"
 #include <new>
 #include <string>
 
@@ -17,7 +18,7 @@ extern void (*mem_00925134)(); // MSVCR80!_invalid_parameter_noinfo (IAT slot)
 // @field NMData::BackGroundData +0x540 void* field_0x540
 // @field NMData::BackGroundData +0x544 void* field_0x544
 void fn_00687100(void* self, void* arg) {
-    void* ebp = lift_field<void*>(self, 0x2C);
+    void* ebp = lift_field<void*>(self, lifted_layout::SymbolContainer_Fields::kOffset_field_0x2C);
     void* esi = reinterpret_cast<uint8_t*>(self) + 0x28;
     uint32_t ebx = lift_field<uint32_t>(arg, 0x8);
 

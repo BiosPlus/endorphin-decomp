@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/LoadableFromXMLStrict.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "LoadableFromXMLStrict.h"
 #include <cstdint>
 
 // [0x0067CFF0]

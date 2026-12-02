@@ -57,7 +57,7 @@ void __thiscall fn_00659770(void* self, void* arg0, void* arg1) {
     void* joint_sub = static_cast<uint8_t*>(self) + 0x68;
     ext_0065C340(joint_sub, lift_field<void*>(ebx, 0x40));
 
-    uint32_t f4_val = ext_007D8700(lift_field<uint32_t>(self, 0xf4));
+    uint32_t f4_val = ext_007D8700(lift_field<uint32_t>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0xf4));
 
     void* ebp_plus_4 = static_cast<uint8_t*>(arg0) + 0x4;
     void** vtable = *reinterpret_cast<void***>(ebp_plus_4);
@@ -67,7 +67,7 @@ void __thiscall fn_00659770(void* self, void* arg0, void* arg1) {
     void* p22c_2 = lift_field<void*>(arg0, 0x22c);
     void* p158_2 = lift_field<void*>(p22c_2, 0x158);
     void* pac_2 = lift_field<void*>(p158_2, 0xac);
-    lift_field<uint32_t>(self, 0x6c) = ext_00647F00(pac_2);
+    lift_field<uint32_t>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x6c) = ext_00647F00(pac_2);
 
     uint32_t val68 = 0;
     if (val228 != 0) {
@@ -75,13 +75,13 @@ void __thiscall fn_00659770(void* self, void* arg0, void* arg1) {
         void* p158_3 = lift_field<void*>(p228_2, 0x158);
         void* pac_3 = lift_field<void*>(p158_3, 0xac);
         val68 = ext_00647F00(pac_3);
-        lift_field<uint8_t>(self, 0x70) = 1;
+        lift_field<uint8_t>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x70) = 1;
     } else {
         val68 = static_cast<uint32_t>(ext_00480920(static_cast<void*>(nullptr), static_cast<uintptr_t>(0), static_cast<uintptr_t>(0)));
-        lift_field<uint8_t>(self, 0x70) = 0;
+        lift_field<uint8_t>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x70) = 0;
     }
 
-    lift_field<uint32_t>(self, 0x68) = val68;
+    lift_field<uint32_t>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x68) = val68;
     ext_0065C590(joint_sub, val228, val22c, mat);
 
     uint32_t idx = lift_field<uint32_t>(ebx, 0x38);
@@ -150,8 +150,8 @@ static void check_vec_index(const uint8_t* begin, const uint8_t* end, ptrdiff_t 
 }
 
 static void check_vec(void* self, ptrdiff_t idx) {
-    const uint8_t* begin = lift_field<const uint8_t*>(self, 0x10);
-    const uint8_t* end = lift_field<const uint8_t*>(self, 0x14);
+    const uint8_t* begin = lift_field<const uint8_t*>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x10);
+    const uint8_t* end = lift_field<const uint8_t*>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x14);
     check_vec_index(begin, end, idx);
 }
 
@@ -161,16 +161,16 @@ static float elem_d(const uint8_t* base, size_t off) {
 
 void __fastcall fn_00659890(void* self, void* /*edx*/) {
     check_vec(self, 3);
-    float s58 = elem_d(lift_field<const uint8_t*>(self, 0x10), 0x50);
+    float s58 = elem_d(lift_field<const uint8_t*>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x10), 0x50);
     check_vec(self, 4);
-    float s5c = elem_d(lift_field<const uint8_t*>(self, 0x10), 0x68);
+    float s5c = elem_d(lift_field<const uint8_t*>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x10), 0x68);
     check_vec(self, 5);
-    float s60 = elem_d(lift_field<const uint8_t*>(self, 0x10), 0x80);
+    float s60 = elem_d(lift_field<const uint8_t*>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x10), 0x80);
     check_vec(self, 2);
     check_vec(self, 1);
     check_vec(self, 0);
 
-    const uint8_t* begin = lift_field<const uint8_t*>(self, 0x10);
+    const uint8_t* begin = lift_field<const uint8_t*>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x10);
     const uint8_t* ebx = begin + 0x30;
     const uint8_t* edi = begin + 0x18;
     float s24 = elem_d(edi, 0x08);
@@ -185,7 +185,7 @@ void __fastcall fn_00659890(void* self, void* /*edx*/) {
     if (lift_field<uint8_t>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_flag) != 0) {
         uint8_t buf94[64];
         ext_0065C320(static_cast<uint8_t*>(self) + 0x68, buf94);
-        ext_0067E820(reinterpret_cast<float*>(static_cast<uint8_t*>(self) + 0x98), reinterpret_cast<const float*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x68))));
+        ext_0067E820(reinterpret_cast<float*>(static_cast<uint8_t*>(self) + 0x98), reinterpret_cast<const float*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x68))));
         ext_0067E990(mat, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf94)));
     }
 
@@ -195,13 +195,13 @@ void __fastcall fn_00659890(void* self, void* /*edx*/) {
     uint8_t* out = static_cast<uint8_t*>(self) + 0x68;
     ext_006943B0(out, vecbuf, vecbuf);
 
-    uint32_t f4 = lift_field<uint32_t>(self, 0xf4);
+    uint32_t f4 = lift_field<uint32_t>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0xf4);
     ext_007C9AA0(self, s58, s5c, s60, static_cast<int32_t>(f4));
 
     ext_006944D0(self, vecbuf);
     ext_007C9B30(static_cast<int32_t>(f4), vecbuf);
 
-    begin = lift_field<const uint8_t*>(self, 0x10);
+    begin = lift_field<const uint8_t*>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_field_0x10);
     edi = begin + 0x18;
     ebx = begin + 0x30;
     float a = (float)(*reinterpret_cast<const double*>(begin + 0x48));

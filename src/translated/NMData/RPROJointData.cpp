@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/RPROJointData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_RPROJointData.h"
 #include <new>
 #include <string>
 
@@ -12,7 +13,7 @@ extern "C" const char* mem_00A9F1E4;
 // @summary Returns early if kind equals the stored field; otherwise maps kind 5 to 3 and tail-forwards to NMData::FixedPathJointData::vfunc_63 (ext_005EB920).
 // @field NMData::RPROJointData +0x194 int32_t field_0x194
 void fn_005EC2A0(void* self, int32_t kind, int32_t arg2) {
-    if (kind == lift_field<int32_t>(self, 0x194)) {
+    if (kind == lift_field<int32_t>(self, lifted_layout::NMData_RPROJointData_Fields::kOffset_field_0x194)) {
         return;
     }
     if (kind == 5) {
@@ -55,7 +56,7 @@ void* fn_005E23F0(void* self) {
         ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x0091E450u)));
     }
     ext_005E0380(self, mem_00B45D70);
-    mem_00B45DB4 = lift_field<uint8_t>(self, 0x178);
+    mem_00B45DB4 = lift_field<uint8_t>(self, lifted_layout::NMData_RPROJointData_Fields::kOffset_field_0x178);
     return static_cast<void*>(mem_00B45D70);
 }
 } // namespace lift_005E23F0
@@ -129,9 +130,9 @@ void* fn_005EC250(void* self, void* arg) {
 
     ext_005EB5A0(self, handle);
 
-    if (lift_field<uint8_t>(self, 0x2F8) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_RPROJointData_Fields::kOffset_field_0x2f8) != 0) {
         const uint32_t r = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00640110(handle, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F718)))));
-        const uint8_t flag = lift_field<uint8_t>(self, 0x2F8);
+        const uint8_t flag = lift_field<uint8_t>(self, lifted_layout::NMData_RPROJointData_Fields::kOffset_field_0x2f8);
         (static_cast<void>(flag), ext_00640A80(static_cast<uint8_t>(r)));
     }
 

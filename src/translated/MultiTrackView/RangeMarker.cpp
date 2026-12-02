@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/RangeMarker.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_RangeMarker.h"
 
 // [0x00441D40] MultiTrackView::RangeMarker::vfunc_1 (228 bytes)
 namespace lift_00441D40 {
@@ -35,7 +36,7 @@ int32_t* fn_00441D40(void* self, int32_t* out, void* obj, int32_t* range) {
 
     // Path B: v = round(((double)ext_00441040(self) - a->+0x110) * a->+0x120 + a->+0x118 + mem_0092BD70), a = this->+0x48
     const int32_t v0 = ext_00441040(self);
-    void* a = lift_field<void*>(self, 0x48);
+    void* a = lift_field<void*>(self, lifted_layout::MultiTrackView_RangeMarker_Fields::kOffset_field_0x48);
     double d = static_cast<double>(v0);
     d = d - lift_field<double>(a, 0x110);
     d = d * lift_field<double>(a, 0x120);
@@ -53,7 +54,7 @@ int32_t* fn_00441D40(void* self, int32_t* out, void* obj, int32_t* range) {
     int32_t arr[4] = {max_x, f4, min_v, f4 + range[3]};
 
     // this for the callee is the first dword of the object at this->+0x70
-    void* sub_this = lift_field<void*>(lift_field<void*>(self, 0x70), 0);
+    void* sub_this = lift_field<void*>(lift_field<void*>(self, lifted_layout::MultiTrackView_RangeMarker_Fields::kOffset_field_0x70), 0);
     const int32_t sv = static_cast<int32_t>(ext_0066A180(sub_this));
     ext_006A6172(obj, reinterpret_cast<const RECT*>(&arr[1]), static_cast<uint32_t>(sv));
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/MetaXMLElement.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MetaXMLElement.h"
 
 // [0x0068BA70]
 namespace lift_0068BA70 {
@@ -28,7 +29,7 @@ void __thiscall fn_0068BA70(uint8_t* self, uint8_t* xml_node) {
 
     using c_str_fn_t = const char* (__thiscall*)(void*);
     const char* name_cstr = reinterpret_cast<c_str_fn_t>(mem_00924FF0)(self + 0x10);
-    lift_field<uint32_t>(self, 0x4c) = static_cast<uint32_t>(ext_00692180(reinterpret_cast<const UCHAR*>(name_cstr)));
+    lift_field<uint32_t>(self, lifted_layout::MetaXMLElement_Fields::kOffset_field_0x4c) = static_cast<uint32_t>(ext_00692180(reinterpret_cast<const UCHAR*>(name_cstr)));
 
     using str_eq_fn_t = bool (__cdecl*)(void*, const char*);
     if (reinterpret_cast<str_eq_fn_t>(mem_00924FC0)(xml_node + 0x04, reinterpret_cast<const char*>(mem_0098DA04))) {

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/Constraint.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_Constraint.h"
 
 // Lazily-initialised static triple (x, y, z) plus a one-shot init flag word.
 extern "C" uint32_t mem_00AE5598;  // init flag; bit 0 = "defaults initialised"
@@ -35,7 +36,7 @@ extern "C" uint32_t mem_00A9EDEC;
 // @summary Calls a method on the argument object with a global value and this's +0x154 sub-object, forwards the result to ext_0067F040, and returns the argument.
 // @field NMData::Constraint +0x154 uint8_t field_0x154
 void* fn_00611270(void* self, void* other) {
-    void* field = &lift_field<uint8_t>(self, 0x154);
+    void* field = &lift_field<uint8_t>(self, lifted_layout::NMData_Constraint_Fields::kOffset_field_0x154);
     void* result = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(field), ext_00640390(other, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EDEC)), 0u))));
     ext_0067F040(result);
     return other;
@@ -188,9 +189,9 @@ void fn_00612650(void* self, void* arg1) {
 
     float tmp[3] = {0.0f, 0.0f, 0.0f};
     const float* v = ext_0067EFD0(tmp, key);
-    lift_field<float>(self, 0x154) = v[0];
-    lift_field<float>(self, 0x158) = v[1];
-    lift_field<float>(self, 0x15c) = v[2];
+    lift_field<float>(self, lifted_layout::NMData_Constraint_Fields::kOffset_field_0x154) = v[0];
+    lift_field<float>(self, lifted_layout::NMData_Constraint_Fields::kOffset_field_0x158) = v[1];
+    lift_field<float>(self, lifted_layout::NMData_Constraint_Fields::kOffset_field_0x15c) = v[2];
 }
 } // namespace lift_00612650
 

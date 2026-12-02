@@ -118,7 +118,7 @@ extern int __thiscall fn_00415CA0(void* self, uint32_t a1, uint32_t a2, uint32_t
     }
 
     if (a1 == 0x0F || a1 == 0x14) {
-        if (lift_field<uint8_t>(self, 0x28) != 0) {
+        if (lift_field<uint8_t>(self, lifted_layout::CEditLog_Fields::kOffset_field_0x28) != 0) {
             return 1;
         }
         return ext_00458F00(self, a1, reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), a3, a4);
@@ -130,10 +130,10 @@ extern int __thiscall fn_00415CA0(void* self, uint32_t a1, uint32_t a2, uint32_t
     }
 
     if (a1 == 0x5F4) {
-        if (static_cast<uint8_t>(ext_00415820(self, ((0) != 0))) == 0 && lift_field<uint32_t>(self, 0x20) == 0) {
+        if (static_cast<uint8_t>(ext_00415820(self, ((0) != 0))) == 0 && lift_field<uint32_t>(self, lifted_layout::CEditLog_Fields::kOffset_field_0x20) == 0) {
             uint32_t hWnd = lift_field<uint32_t>(self, lifted_layout::CEditLog_Fields::kOffset_m_hWnd);
-            uint32_t elapse = lift_field<uint32_t>(self, 0x24);
-            lift_field<uint32_t>(self, 0x20) = mem_00925664(hWnd, 0x1267, elapse, nullptr);
+            uint32_t elapse = lift_field<uint32_t>(self, lifted_layout::CEditLog_Fields::kOffset_field_0x24);
+            lift_field<uint32_t>(self, lifted_layout::CEditLog_Fields::kOffset_field_0x20) = mem_00925664(hWnd, 0x1267, elapse, nullptr);
         }
         return 1;
     }

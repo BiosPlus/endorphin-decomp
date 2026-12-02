@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Properties/PropertyIteratorTypes/PropertySourceType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Properties_PropertyIteratorTypes_PropertySourceType.h"
 
 // [0x00681B50] Properties::PropertyIteratorTypes::PropertySourceType::vfunc_0 (60 bytes)
 namespace lift_00681B50 {

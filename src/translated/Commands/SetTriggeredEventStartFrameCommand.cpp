@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Commands/SetTriggeredEventStartFrameCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Commands_SetTriggeredEventStartFrameCommand.h"
 #include <cstdint>
 
 // [0x0048E920] Commands::SetTriggeredEventStartFrameCommand::vfunc_3 (163 bytes)
@@ -21,7 +22,7 @@ void* __thiscall fn_0048E920(void* self, void* out) {
     alignas(8) uint8_t oss[0x80]{};
     mem_00924E4C(oss, 2, 1);
     void* stream = ext_00435D00(oss, reinterpret_cast<const char*>(0x93E6C4));
-    mem_00924E5C(stream, lift_field<int32_t>(self, 0x14));
+    mem_00924E5C(stream, lift_field<int32_t>(self, lifted_layout::Commands_SetTriggeredEventStartFrameCommand_Fields::kOffset_field_0x14));
     mem_00924E54(oss, out);
     mem_00924E58(oss);
     return out;
@@ -47,8 +48,8 @@ extern void __thiscall fn_0048EC40(void* self) {
     void* notifier = reinterpret_cast<void*>(static_cast<uintptr_t>(ctx + 0x0C));
     ext_00528BF0(notifier, 0x1000, 0, arg2);
 
-    void* target = lift_field<void*>(base, 0x10);
-    uint32_t start_frame = lift_field<uint32_t>(base, 0x18);
+    void* target = lift_field<void*>(base, lifted_layout::Commands_SetTriggeredEventStartFrameCommand_Fields::kOffset_field_0x10);
+    uint32_t start_frame = lift_field<uint32_t>(base, lifted_layout::Commands_SetTriggeredEventStartFrameCommand_Fields::kOffset_field_0x18);
     void** target_vtbl = *reinterpret_cast<void***>(target);
     auto set_start_frame = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(target_vtbl[0x114 / 4]);
     set_start_frame(target, start_frame);

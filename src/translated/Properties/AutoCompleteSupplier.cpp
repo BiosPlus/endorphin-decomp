@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Properties/AutoCompleteSupplier.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Properties_AutoCompleteSupplier.h"
 
 // [0x0041CC30]
 namespace lift_0041CC30 {

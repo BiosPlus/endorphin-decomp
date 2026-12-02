@@ -16,7 +16,7 @@ bool fn_004673A0(void* self) {
         return false;
     }
 
-    const int32_t state = lift_field<int32_t>(self, 0x60);
+    const int32_t state = lift_field<int32_t>(self, lifted_layout::VMCActionDoc_Fields::kOffset_field_0x60);
     if (state == 0) {
         // Original is a tail jmp to ext_006A6AA2 with ecx = this; the thunk's
         // return value is not modeled (its prototype is void).

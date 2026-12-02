@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/MeWorld.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MeWorld.h"
 
 // [0x0065BFC0]
 namespace lift_0065BFC0 {
@@ -46,7 +47,7 @@ extern void __thiscall fn_0065BFC0(uint8_t* self, uint32_t node) {
     if (!is_sentinel(fps_prop)) {
         int fps = 0;
         (static_cast<void>(&fps_prop), ext_0053F5F0(&fps));
-        lift_field<float>(self, 0x08) = 1.0f / static_cast<float>(fps);
+        lift_field<float>(self, lifted_layout::MeWorld_Fields::kOffset_field_0x08) = 1.0f / static_cast<float>(fps);
     }
 
     uint32_t prop_2c = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA80)));
@@ -65,15 +66,15 @@ extern void __thiscall fn_0065BFC0(uint8_t* self, uint32_t node) {
     uint32_t prop_10 = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7E4)));
     (static_cast<void>(&prop_10), ext_0053F5F0(reinterpret_cast<int*>(self + 0x10)));
 
-    lift_field<float>(self, 0x14) = mem_0093F7B8;
-    lift_field<float>(self, 0x18) = mem_0093F7B8;
+    lift_field<float>(self, lifted_layout::MeWorld_Fields::kOffset_field_0x14) = mem_0093F7B8;
+    lift_field<float>(self, lifted_layout::MeWorld_Fields::kOffset_field_0x18) = mem_0093F7B8;
 
     uint32_t grav_node = ext_0063F530(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), mem_00A9EF7C, 0, 1);
     if (is_sentinel(grav_node)) {
         grav_node = 0x00B53B30;
     }
     if (is_sentinel(grav_node)) {
-        lift_field<float>(self, 0x24) = mem_00944240;
+        lift_field<float>(self, lifted_layout::MeWorld_Fields::kOffset_field_0x24) = mem_00944240;
         return;
     }
 

@@ -16,7 +16,7 @@ extern "C" void* mem_00A9EF28;
 // @field NMData::ForceEventData +0x184 uint32_t field_0x184
 void fn_004C66F0(void* self) {
     void* sub = static_cast<uint8_t*>(self) + 0x184;
-    if (lift_field<uint32_t>(self, 0x184) != 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x184) != 0) {
         ext_004C64D0(sub, 0);
     }
 }
@@ -25,11 +25,10 @@ void fn_004C66F0(void* self) {
 // @summary Auto-lifted identical-shape clone of 0x004DDED0 (NMData::AnimationEventData::vfunc_59).
 // @field NMData::ForceEventData +0x0 void** vptr
 extern "C" void __thiscall fn_004C4DD0(void* self, void* a) {
-    using VFn = void(__thiscall*)(void* self, void* arg);
     void* g = mem_00A9EF28;
     void* r = ext_006404E0(a, reinterpret_cast<const char*>(g));
-    void** vt = *reinterpret_cast<void***>(self);
-    reinterpret_cast<VFn>(vt[22])(self, r);
+    // NMData::ForceEventData slot 22 (+0x58): saveToXML
+    lift_vcall<void>(self, 22, r);
 }
 
 // [0x004C4E40] NMData::ForceEventData::vfunc_60 (34 bytes)
@@ -38,10 +37,8 @@ extern "C" void __thiscall fn_004C4DD0(void* self, void* a) {
 // @summary Invokes virtual slot 15 (vtable +0x3C) on self with (arg, 0x266, 0), then returns arg.
 // @field NMData::ForceEventData +0x00 void** vtable
 void* fn_004C4E40(void* self, void* arg) {
-    void** vtbl = lift_field<void**>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_vptr);
-    using Slot15 = void (*)(void* self, void* arg, uint32_t id, uint32_t flags);
-    Slot15 slot = reinterpret_cast<Slot15>(vtbl[15]);
-    slot(self, arg, 0x266u, 0u);
+    // NMData::ForceEventData slot 15 (+0x3C): notify event 0x266
+    lift_vcall<void>(self, 15, arg, uint32_t{0x266u}, uint32_t{0u});
     return arg;
 }
 
@@ -71,11 +68,11 @@ void __thiscall vfunc_73(void* self, const int32_t* range) {
     int32_t first = range[0];
     int32_t second = range[1];
 
-    lift_field<int32_t>(self, 0x15c) = first;
-    lift_field<int32_t>(self, 0x160) = second;
+    lift_field<int32_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x15c) = first;
+    lift_field<int32_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x160) = second;
 
     if (first >= second) {
-        lift_field<int32_t>(self, 0x160) = first + 1;
+        lift_field<int32_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x160) = first + 1;
     }
 
     (static_cast<void>(self), ext_004C0340());
@@ -93,10 +90,8 @@ extern uint32_t mem_00B40640;
 
 void* __thiscall fn_004C5350(void* self, float* out_vec) {
     uint8_t* ti = static_cast<uint8_t*>(self) - 8;
-    void** vtable = *reinterpret_cast<void***>(ti);
-    using VFunc2 = void* (__thiscall*)(void*, uint32_t);
-    auto vfunc = reinterpret_cast<VFunc2>(vtable[2]);
-    void* obj = vfunc(ti, mem_00B40640);
+    // TransformInterface slot 2 (+0x08)
+    void* obj = lift_vcall<void*>(static_cast<void*>(ti), 2, mem_00B40640);
     float val = (static_cast<void>(obj), ext_004C50C0());
     out_vec[0] = val;
     out_vec[1] = val;
@@ -118,18 +113,17 @@ extern uint32_t mem_00B40640;
 void __thiscall fn_004C4FA0(void* self, const float* delta) {
     uint8_t* base = static_cast<uint8_t*>(self) - 0xC;
     void* transform_iface = base + 0x4;
-    void** vtable = *reinterpret_cast<void***>(transform_iface);
 
     float matrix[16];
-    auto get_tm = reinterpret_cast<void(__thiscall*)(void*, float*, int32_t, uint32_t)>(vtable[4]);
-    get_tm(transform_iface, matrix, 0, mem_00B40640);
+    // TransformInterface slot 4 (+0x10): getTM
+    lift_vcall<void>(transform_iface, 4, static_cast<float*>(matrix), int32_t{0}, mem_00B40640);
 
     matrix[12] += delta[0];
     matrix[13] += delta[1];
     matrix[14] += delta[2];
 
-    auto set_tm = reinterpret_cast<void(__thiscall*)(void*, int32_t, float*, uint32_t)>(vtable[0]);
-    set_tm(transform_iface, 0, matrix, mem_00B40640);
+    // TransformInterface slot 0 (+0x00): setTM
+    lift_vcall<void>(transform_iface, 0, int32_t{0}, static_cast<float*>(matrix), mem_00B40640);
 
     ext_00586D00(base);
 }
@@ -155,9 +149,8 @@ void* fn_004C60D0(void* self, void* arg1, uint32_t id) {
 
     // TransformInterface subobject lives at this+4; its vptr is at +0x4.
     char* tif = static_cast<char*>(self) + 0x4;
-    void** vtbl = *reinterpret_cast<void***>(tif);
-    using VFunc3 = uint32_t (*)(void* thisPtr, uint32_t arg);
-    uint32_t v = reinterpret_cast<VFunc3>(vtbl[3])(tif, mem_00B40640);
+    // TransformInterface slot 3 (+0x0C)
+    uint32_t v = lift_vcall<uint32_t>(static_cast<void*>(tif), 3, mem_00B40640);
 
     uint32_t r = ext_004C5FE0(ext_007D8700(v));
 
@@ -303,15 +296,13 @@ void fn_004C6E60(void* self) {
     const int32_t g = ext_00594000() + 0x168;
     ext_00528BF0(sub, 0x200u, 1u, static_cast<uint32_t>(g));
 
-    lift_field<uint8_t>(self, 0x188) = 0;
+    lift_field<uint8_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x188) = 0;
 
     void* block = ext_006A5C62(static_cast<uint32_t>(0x18));
     if (block != nullptr) {
         // Virtual slot 3 (+0x0C) on the TransformInterface subobject at +0x04,
         // passing the global mem_00B40640 as its single argument.
-        void** tiVptr = lift_field<void**>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_TransformInterface_vptr);
-        using Slot3 = uint32_t (*)(void* self, int arg);
-        const uint32_t r = reinterpret_cast<Slot3>(tiVptr[3])(base + 0x04, mem_00B40640);
+        const uint32_t r = lift_vcall<uint32_t>(static_cast<void*>(base + 0x04), 3, mem_00B40640);
 
         lift_field<float>(block, 0x14) = 0.0f;
         lift_field<uint32_t>(block, 0x04) = 0;
@@ -321,7 +312,7 @@ void fn_004C6E60(void* self) {
     }
 
     // Free the previous block at +0x184 unless it is the same as the new one (or null).
-    const uint32_t oldDw = lift_field<uint32_t>(self, 0x184);
+    const uint32_t oldDw = lift_field<uint32_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x184);
     void* old = reinterpret_cast<void*>(static_cast<uintptr_t>(oldDw));
     if (old != block && old != nullptr) {
         const uint32_t innerDw = lift_field<uint32_t>(old, 0x04);
@@ -334,7 +325,7 @@ void fn_004C6E60(void* self) {
         ext_006A5C5C(old);
     }
 
-    lift_field<uint32_t>(self, 0x184) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(block));
+    lift_field<uint32_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x184) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(block));
     ext_004C6E30(block, self);
 }
 } // namespace lift_004C6E60
@@ -364,8 +355,8 @@ void __thiscall fn_004C65C0(void* self) {
     (void)&mem_00924FE0;
     (void)&mem_00924FF4;
     void* names[3] = {nullptr, nullptr, nullptr};
-    void** selfVt = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(__thiscall*)(void*, void*)>(selfVt[79])(self, names);
+    // NMData::ForceEventData slot 79 (+0x13C): fill names
+    lift_vcall<void>(self, 79, static_cast<void*>(names));
     ext_004026E0(names);
 
     // Original's MSVC std::string temp (copy of a global, unused) and CRT import
@@ -375,7 +366,7 @@ void __thiscall fn_004C65C0(void* self) {
         return;
     }
 
-    void* target = lift_field<void*>(self, 0x168);
+    void* target = lift_field<void*>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x168);
     void* node = nullptr;
     if (target == nullptr) {
         const uint32_t g = static_cast<uint32_t>(ext_00594000());
@@ -393,22 +384,21 @@ void __thiscall fn_004C65C0(void* self) {
 
     {
         std::string text;
-        void** nodeVt = *reinterpret_cast<void***>(node);
-        void* r = reinterpret_cast<void*(__thiscall*)(void*, std::string*)>(nodeVt[3])(node, &text);
+        // AnimatableTransform/ObjectNode slot 3 (+0x0C): BuildAncestorPath
+        void* r = lift_vcall<void*>(node, 3, &text);
         ext_004C2760(self, r);
     }
 
     // node's TransformInterface-like subobject at +0x04: vtbl[5](ctx + 0x1c8)
     uint8_t* nodeSub = static_cast<uint8_t*>(node) + 4;
-    void** nodeSubVt = *reinterpret_cast<void***>(nodeSub);
-    void* c = reinterpret_cast<void*(__thiscall*)(void*, void*)>(nodeSubVt[5])(
-        nodeSub, reinterpret_cast<void*>(static_cast<uintptr_t>(ctx + 0x1c8)));
+    // TransformInterface slot 5 (+0x14)
+    void* c = lift_vcall<void*>(static_cast<void*>(nodeSub), 5,
+        reinterpret_cast<void*>(static_cast<uintptr_t>(ctx + 0x1c8)));
 
     // this's TransformInterface subobject at +0x04: vtbl[3](mem_00B40640)
     uint8_t* selfSub = static_cast<uint8_t*>(self) + 4;
-    void** selfSubVt = *reinterpret_cast<void***>(selfSub);
-    void* d = reinterpret_cast<void*(__thiscall*)(void*, uint32_t)>(selfSubVt[3])(
-        selfSub, mem_00B40640);
+    // TransformInterface slot 3 (+0x0C)
+    void* d = lift_vcall<void*>(static_cast<void*>(selfSub), 3, mem_00B40640);
 
     // Copy Vec3 from c+0x30 to d+0x30.
     const uint8_t* src = static_cast<const uint8_t*>(c) + 0x30;
@@ -428,7 +418,7 @@ extern uint32_t mem_00A9F4D8;
 // @field NMData::ForceEventData +0x180 float field_0x180
 extern void* __thiscall fn_004C4E00(void* self, void* arg) {
     ext_004C1DE0(self, arg);
-    float value = lift_field<float>(self, 0x180);
+    float value = lift_field<float>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x180);
     uint32_t a = mem_00A9F8E4;
     uint32_t b = mem_00A9F4D8;
     ext_0067EF60(arg, value, b, a);
@@ -445,33 +435,25 @@ extern int mem_00B40640;
 // @summary Calls TransformInterface vtable slots 4 and 0 (sharing one out-buffer) around ext_0067E020, then ext_00586D00 on the owning object.
 // @field NMData::ForceEventData +0x04 void** TransformInterface_vptr
 void fn_004C4F30(void* self, uint32_t a1, uint32_t a2, float a3) {
-    // Virtual-call signatures inferred from the stack layout at each call site.
-    using VFnSlot4 = void (*)(void* self, void* out, int32_t zero, int32_t g);
-    using VFnSlot0 = void (*)(void* self, int32_t zero, void* out, int32_t g);
-
     // TransformInterface subobject sits at ForceEventData +0x04 (self - 8).
     uint8_t* ti = reinterpret_cast<uint8_t*>(self) - 8;
 
     // Scratch out-parameter buffer (size inferred from frame layout).
     alignas(4) uint8_t out[16] = {};
 
-    // Slot 4 of TransformInterface vtable: fills out via out-pointer.
+    // Slot 4 (+0x10) of TransformInterface vtable: fills out via out-pointer.
     {
-        void** vt = lift_field<void**>(self, -8);
         int32_t g = mem_00B40640;
-        auto fn = reinterpret_cast<VFnSlot4>(vt[4]);
-        fn(ti, out, 0, g);
+        lift_vcall<void>(static_cast<void*>(ti), 4, static_cast<void*>(out), int32_t{0}, g);
     }
 
     // Helper on out-buffer, arguments a1, a2, a3 (callee cleans stack).
     ext_0067E020(out, reinterpret_cast<const float*>(static_cast<uintptr_t>(a1)), reinterpret_cast<const float*>(static_cast<uintptr_t>(a2)), a3);
 
-    // Slot 0 of TransformInterface vtable: fills out again.
+    // Slot 0 (+0x00) of TransformInterface vtable: fills out again.
     {
-        void** vt = lift_field<void**>(self, -8);
         int32_t g = mem_00B40640;
-        auto fn = reinterpret_cast<VFnSlot0>(vt[0]);
-        fn(ti, 0, out, g);
+        lift_vcall<void>(static_cast<void*>(ti), 0, int32_t{0}, static_cast<void*>(out), g);
     }
 
     // Finally operate on the owning ForceEventData object (self - 0x0C).
@@ -487,9 +469,6 @@ extern int mem_00B40640;
 // @class NMData::ForceEventData
 // @summary Calls vtable slot 3 on the owning ForceEventData (self - 8) twice, passing a float read from arg and the global mem_00B40640, and feeds each returned pointer into a helper.
 // @field NMData::ForceEventData +0x00 void** vptr
-using VFuncInt = void* (__thiscall*)(void* self, int32_t a);
-using VFuncIntFloat = void* (__thiscall*)(void* self, int32_t a, float b);
-
 void fn_004C5390(void* self, const float* arg) {
     // Metadata-only references (no call emitted): CALLEES lists these, but the
     // bytes at 0x004C5390..0x004C53D4 never call them. Taking the address keeps
@@ -497,14 +476,14 @@ void fn_004C5390(void* self, const float* arg) {
 
     uint8_t* obj = static_cast<uint8_t*>(self) - 8;
 
-    void** vt = *reinterpret_cast<void***>(obj);
-    void* first = reinterpret_cast<VFuncInt>(vt[3])(obj, mem_00B40640);
+    // TransformInterface slot 3 (+0x0C)
+    void* first = lift_vcall<void*>(static_cast<void*>(obj), 3, mem_00B40640);
     ext_00480430(first);
 
     float value = *arg;
 
-    void** vt2 = *reinterpret_cast<void***>(obj);
-    void* second = reinterpret_cast<VFuncIntFloat>(vt2[3])(obj, mem_00B40640, value);
+    // TransformInterface slot 3 (+0x0C)
+    void* second = lift_vcall<void*>(static_cast<void*>(obj), 3, mem_00B40640, value);
     ext_004C5010(second, 0.0f);
 }
 } // namespace lift_004C5390
@@ -534,21 +513,15 @@ void* fn_004C6D70(void* self, void* arg1) {
     *reinterpret_cast<void**>(holder) = obj;
     ext_00466F00(holder + 4, obj);
 
-    int32_t count = lift_field<int32_t>(self, 0x15c) + 1;
+    int32_t count = lift_field<int32_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x15c) + 1;
     ext_00661F70(obj, static_cast<int32_t>(static_cast<uint32_t>(count)));
 
-    // Query through the function pointer stored at (*(self+4)) + 0x0c.
-    using QueryFn = void* (*)(void* self_slot, void* mem, void* field_c, uint32_t flag);
-    void* ti = lift_field<void*>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_TransformInterface_vptr);
-    auto query = reinterpret_cast<QueryFn>(lift_field<void*>(ti, 0x0c));
-    void* q = query(static_cast<uint8_t*>(self) + 0x04, mem_00B40640,
-                    static_cast<uint8_t*>(self) + 0x0c, 0);
+    // Query through TransformInterface slot 3 (+0x0C) on self+0x04.
+    void* q = lift_vcall<void*>(static_cast<void*>(static_cast<uint8_t*>(self) + 0x04), 3, mem_00B40640,
+                    static_cast<void*>(static_cast<uint8_t*>(self) + 0x0c), uint32_t{0});
 
-    // Virtual slot 0xd8 on self's vtable, passing q.
-    using VirtFn = void* (*)(void* self_obj, void* arg);
-    void* vt = lift_field<void*>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_vptr);
-    auto vfn = reinterpret_cast<VirtFn>(lift_field<void*>(vt, 0xd8));
-    void* v = vfn(self, q);
+    // Virtual slot 54 (+0xD8) on self's vtable, passing q.
+    void* v = lift_vcall<void*>(self, 54, q);
 
     void* result = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(v), ext_00493E40(arg1))));
 
@@ -574,25 +547,23 @@ extern int32_t mem_00B40640; // global passed as vfunc argument
 // @field NMData::ForceEventData +0xC void** Updateable_vptr
 
 void __thiscall fn_004C52B0(void* self, float* p) {
-    using VFnGlobal = void* (__thiscall*)(void* self, int32_t arg);
-    using VFnGlobalFloat = void* (__thiscall*)(void* self, int32_t arg, float f);
-
     auto* base = static_cast<uint8_t*>(self);
 
     const float v = std::fabs(*p);
     float vec[3] = {v, v, v};
     ext_00587020(base - 0xC, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)));
 
-    void** ti_vt = *reinterpret_cast<void***>(base - 0x8);
-    void* r = reinterpret_cast<VFnGlobal>(ti_vt[3])(base - 0x8, mem_00B40640);
+    // TransformInterface slot 3 (+0x0C)
+    void* r = lift_vcall<void*>(static_cast<void*>(base - 0x8), 3, mem_00B40640);
     (void)r;
 
     const float n = ext_004C50C0();
     if (mem_00A3A108 < n) {
-        void** vp = *reinterpret_cast<void***>(base);
-        void* a = reinterpret_cast<VFnGlobal>(vp[3])(base, mem_00B40640);
+        // Updateable/TransformInterface slot 3 (+0x0C)
+        void* a = lift_vcall<void*>(static_cast<void*>(base), 3, mem_00B40640);
         ext_00480430(a);
-        void* b = reinterpret_cast<VFnGlobalFloat>(vp[3])(base, mem_00B40640, mem_00A3A108);
+        // Updateable/TransformInterface slot 3 (+0x0C)
+        void* b = lift_vcall<void*>(static_cast<void*>(base), 3, mem_00B40640, mem_00A3A108);
         ext_004C5010(b, 0.0f);
     }
 }
@@ -612,20 +583,20 @@ namespace lift_004C63F0 {
 
 
 extern void __thiscall fn_004C63F0(void* self, int32_t frame) {
-    if (frame == lift_field<int32_t>(self, 0x15C) &&
-        lift_field<uint8_t>(self, 0x188) == 0 &&
-        lift_field<uint8_t>(self, 0x17C) != 0 &&
-        lift_field<void*>(self, 0x184) != nullptr) {
+    if (frame == lift_field<int32_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x15c) &&
+        lift_field<uint8_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x188) == 0 &&
+        lift_field<uint8_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x17c) != 0 &&
+        lift_field<void*>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x184) != nullptr) {
         uint32_t arg = static_cast<uint32_t>(ext_00594000()) + 0x168u;
         void* updateable = static_cast<uint8_t*>(self) + 0x0C;
         ext_00528BF0(updateable, 0x200u, 0u, arg);
         ext_00528BB0(updateable, static_cast<DWORD>(0x200u), static_cast<DWORD>(0u));
-        ext_004C6250(lift_field<void*>(self, 0x184));
-        lift_field<uint8_t>(self, 0x188) = 1;
+        ext_004C6250(lift_field<void*>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x184));
+        lift_field<uint8_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x188) = 1;
     }
 
-    if (frame == lift_field<int32_t>(self, 0x15C) + 3 &&
-        lift_field<uint8_t>(self, 0x188) != 0) {
+    if (frame == lift_field<int32_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x15c) + 3 &&
+        lift_field<uint8_t>(self, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x188) != 0) {
         void* updateable = static_cast<uint8_t*>(self) + 0x0C;
         ext_00528BB0(updateable, static_cast<DWORD>(0x200u), static_cast<DWORD>(1u));
     }
@@ -648,9 +619,8 @@ void __thiscall fn_004C6BF0(void* self, void* arg0) {
     uint8_t* p_this = static_cast<uint8_t*>(self);
     int32_t ebp = ext_00594000();
 
-    uint32_t** vtbl_arg = *reinterpret_cast<uint32_t***>(arg0);
-    typedef uint32_t (__thiscall *GetListFn)(void*);
-    uint32_t list_ptr = reinterpret_cast<GetListFn>(vtbl_arg[0x0C / 4])(arg0);
+    // DependentSelection slot 3 (+0x0C): get selection list
+    uint32_t list_ptr = lift_vcall<uint32_t>(arg0, 3);
 
     uint32_t begin = *reinterpret_cast<uint32_t*>(list_ptr + 0x04);
     if (begin == 0) {
@@ -662,16 +632,14 @@ void __thiscall fn_004C6BF0(void* self, void* arg0) {
     }
 
     uint32_t vec[3] = {0, 0, 0};
-    vtbl_arg = *reinterpret_cast<uint32_t***>(arg0);
-    typedef void (__thiscall *FillVecFn)(void*, void*);
-    reinterpret_cast<FillVecFn>(vtbl_arg[0x34 / 4])(arg0, vec);
+    // DependentSelection slot 13 (+0x34): fill selection vector
+    lift_vcall<void>(arg0, 13, static_cast<void*>(vec));
 
     uint8_t* base_obj = p_this - 0x154;
     ext_004C28C0(base_obj, vec);
 
-    vtbl_arg = *reinterpret_cast<uint32_t***>(arg0);
-    typedef uint32_t (__thiscall *GetNameFn)(void*);
-    uint32_t name_arg = reinterpret_cast<GetNameFn>(vtbl_arg[0x14 / 4])(arg0);
+    // DependentSelection slot 5 (+0x14): get selection name
+    uint32_t name_arg = lift_vcall<uint32_t>(arg0, 5);
 
     uint32_t local_24[4] = {0, 0, 0, 0};
     ext_004A6970(local_24, reinterpret_cast<const void*>(static_cast<uintptr_t>(name_arg)));
@@ -694,9 +662,8 @@ void __thiscall fn_004C6BF0(void* self, void* arg0) {
     ext_00528BB0(updateable, static_cast<DWORD>(0x200), static_cast<DWORD>(0));
 
     void* transform_if = p_this - 0x150;
-    uint32_t** vtbl_tf = *reinterpret_cast<uint32_t***>(transform_if);
-    typedef uint32_t (__thiscall *GetTfFn)(void*, uint32_t);
-    uint32_t tf_res = reinterpret_cast<GetTfFn>(vtbl_tf[0x0C / 4])(transform_if, mem_00B40640);
+    // TransformInterface slot 3 (+0x0C)
+    uint32_t tf_res = lift_vcall<uint32_t>(transform_if, 3, mem_00B40640);
 
     ext_004C6130(reinterpret_cast<float*>(static_cast<uintptr_t>(tf_res + 0x30)), local_24, esi);
     ext_00586D00(base_obj);
@@ -736,7 +703,7 @@ extern void __thiscall fn_004C6990(void* self, void* node) {
 
     ext_004C24C0(self, node);
 
-    *reinterpret_cast<float*>(base + 0x180) = (static_cast<void>(mem_00A9F8E4), ext_0067EE80(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F4D8))));
+    lift_field<float>(base, lifted_layout::NMData_ForceEventData_Fields::kOffset_field_0x180) = (static_cast<void>(mem_00A9F8E4), ext_0067EE80(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F4D8))));
 
     uint32_t val1 = ext_0063F530(node, mem_00A9EF38, 0, 1);
     if (!is_sentinel(val1)) {

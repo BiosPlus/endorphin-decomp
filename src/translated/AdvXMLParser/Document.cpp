@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/Document.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AdvXMLParser_Document.h"
 #include <new>
 #include <string>
 
@@ -126,9 +127,9 @@ void* __thiscall fn_0063F070(void* self, void* out) {
     alignas(4) uint8_t tmp[0x1C];
 
     // Node list: begin at +0x28, end at +0x2C; elements are 4-byte node pointers.
-    uintptr_t it = lift_field<uintptr_t>(self, 0x28);
+    uintptr_t it = lift_field<uintptr_t>(self, lifted_layout::AdvXMLParser_Document_Fields::kOffset_field_0x28);
     for (;;) {
-        uintptr_t end = lift_field<uintptr_t>(self, 0x2C);
+        uintptr_t end = lift_field<uintptr_t>(self, lifted_layout::AdvXMLParser_Document_Fields::kOffset_field_0x2C);
         if (it > end) {
             mem_00925134(); // begin > end: iterator invariant violated
         }
@@ -137,16 +138,15 @@ void* __thiscall fn_0063F070(void* self, void* out) {
         }
 
         // node->vfunc_2(&tmp) returns a const std::string& for this child.
+        // AdvXMLParser::XMLNode slot 2 (vtable +0x08): get child node text into tmp (metadata/classes.json)
         void* node = *reinterpret_cast<void**>(it);
-        void** vtbl = *reinterpret_cast<void***>(node);
-        using ChildTextFn = void* (__thiscall*)(void* self, void* buf);
-        void* text = reinterpret_cast<ChildTextFn>(vtbl[2])(node, tmp);
+        void* text = lift_vcall<void*>(node, 2, static_cast<void*>(tmp));
 
         mem_00924FD8(out, text); // out += text
 
         mem_00924FF4(tmp); // ~basic_string(tmp)
 
-        if (!(it < lift_field<uintptr_t>(self, 0x2C))) {
+        if (!(it < lift_field<uintptr_t>(self, lifted_layout::AdvXMLParser_Document_Fields::kOffset_field_0x2C))) {
             mem_00925134(); // iterator check after element access
         }
         it += 4;

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/ImageExporter.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ImageExporter.h"
 
 // [0x0046F6C0] ImageExporter::vfunc_15_off_4 (247 bytes)
 namespace lift_0046F6C0 {

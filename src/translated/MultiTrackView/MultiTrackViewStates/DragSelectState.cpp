@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/DragSelectState.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_MultiTrackViewStates_DragSelectState.h"
 #include <algorithm>
 
 // [0x00443520] MultiTrackView::MultiTrackViewStates::DragSelectState::vfunc_18 (174 bytes)
@@ -26,7 +27,7 @@ bool fn_00443520(void* self, void* arg) {
     float frame[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 
     // Snapshot of four dwords from the struct pointed to by self+0x04.
-    uint8_t* state = lift_field<uint8_t*>(self, 0x04);
+    uint8_t* state = lift_field<uint8_t*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_DragSelectState_Fields::kOffset_field_0x04);
     int32_t snap[4] = {
         lift_field<int32_t>(state, 0x0C),
         lift_field<int32_t>(state, 0x10),
@@ -39,7 +40,7 @@ bool fn_00443520(void* self, void* arg) {
     void* vecPtr = (ext_0066A330(vec, 1.0f, 1.0f, 1.0f, 1.0f), static_cast<void*>(nullptr));
 
     // Child update: receiver is self+0x08 + 0x1B4.
-    uint8_t* owner = lift_field<uint8_t*>(self, 0x08);
+    uint8_t* owner = lift_field<uint8_t*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_DragSelectState_Fields::kOffset_field_0x08);
     ext_00419EF0(owner + 0x1B4, arg, &frame[3], static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vecPtr)), static_cast<uint32_t>(1), static_cast<uint32_t>(2));
 
     ext_00493D90(snap);
@@ -84,8 +85,8 @@ bool fn_00443750(void* self, uint32_t flags, int32_t a, int32_t b) {
 
     lift_00443750::SelectList list{};
 
-    void* obj8 = lift_field<void*>(self, 0x08);
-    void* view = lift_field<void*>(self, 0x04);
+    void* obj8 = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_DragSelectState_Fields::kOffset_field_0x08);
+    void* view = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_DragSelectState_Fields::kOffset_field_0x04);
     int32_t c = lift_field<int32_t>(view, 0x0C);
     int32_t d = lift_field<int32_t>(view, 0x10);
 

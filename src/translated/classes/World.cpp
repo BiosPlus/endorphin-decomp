@@ -49,11 +49,11 @@ void* fn_00594650(void* self, void* arg) {
 
     const char* name = static_cast<const char*>(mem_00A9EFF8);
     if (mem_00924FC0(arg, name) != 0) {
-        void* p264 = *reinterpret_cast<void**>(base + 0x264);
+        void* p264 = lift_field<void*>(base, lifted_layout::World_Fields::kOffset_field_0x264);
         if (p264 != nullptr) {
             return static_cast<unsigned char*>(p264) + 0x0c;
         }
-        void* p270 = *reinterpret_cast<void**>(base + 0x270);
+        void* p270 = lift_field<void*>(base, lifted_layout::World_Fields::kOffset_field_0x270);
         if (p270 != nullptr) {
             uintptr_t r = reinterpret_cast<uintptr_t>(p270) + 0xe0;
             if (r != 0) {
@@ -82,7 +82,7 @@ extern const char* mem_00A9EFF8;
 // @field World +0x270 void* field_0x270
 void __thiscall fn_0059AA30(void* self, void* vec) {
     uint8_t* base = static_cast<uint8_t*>(self);
-    void** inner = *reinterpret_cast<void***>(base + 0x250);
+    void** inner = lift_field<void**>(base, lifted_layout::World_Fields::kOffset_list_0x250_sentinel);
     void* innerVal = *inner;
     void* member = base + 0x24C;
     uint32_t* v = static_cast<uint32_t*>(vec);
@@ -92,7 +92,7 @@ void __thiscall fn_0059AA30(void* self, void* vec) {
     }
     ext_00479C80(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(last)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(member)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(innerVal)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(member)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(inner)));
 
-    if (*reinterpret_cast<void**>(base + 0x270) != nullptr) {
+    if (lift_field<void*>(base, lifted_layout::World_Fields::kOffset_field_0x270) != nullptr) {
         alignas(4) uint8_t str[28];
         mem_00924FE4(str, mem_00A9EFF8);
         ext_0040ECB0(vec, str);
@@ -157,7 +157,7 @@ uint32_t fn_0059AFC0(void* self, void* arg) {
     uint32_t status2 = normalizeStatus(ext_0063F530(arg, mem_00AA2390, 0, 1));
     uint32_t result = (ext_0059AE40(static_cast<uint8_t*>(self) + 0x278, reinterpret_cast<void*>(static_cast<uintptr_t>(status2)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA238C))), static_cast<uint32_t>(0));
 
-    lift_field<uint32_t>(self, 0xF4) = 1;
+    lift_field<uint32_t>(self, lifted_layout::World_Fields::kOffset_field_0xF4) = 1;
     return result;
 }
 } // namespace lift_0059AFC0

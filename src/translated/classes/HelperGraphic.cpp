@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/HelperGraphic.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "HelperGraphic.h"
 
 // [0x005F5220] HelperGraphic::vfunc_14 (30 bytes)
 namespace lift_005F5220 {
@@ -33,7 +34,7 @@ void fn_0058F670(void* self, uint32_t arg) {
         stack_arg = reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x14C);
     }
     const uint32_t result = ((static_cast<void>(stack_arg), ext_00661A70(reinterpret_cast<void*>(static_cast<uintptr_t>(arg)))), static_cast<uint32_t>(0));
-    lift_field<uint32_t>(self, 0xE4) = result;
+    lift_field<uint32_t>(self, lifted_layout::HelperGraphic_Fields::kOffset_field_0xE4) = result;
 }
 } // namespace lift_0058F670
 
@@ -117,7 +118,7 @@ namespace lift_005F5770 {
 // @summary If the stored index at +0x44 is not the 0x7FFFFFFF sentinel and arg fails the iterator-begin check, forwards the indexed element to the listener subobject at this-0x15C.
 // @field HelperGraphic +0x44 uint32_t field_0x44
 void fn_005F5770(void* self, void* arg) {
-    uint32_t index = lift_field<uint32_t>(self, 0x44);
+    uint32_t index = lift_field<uint32_t>(self, lifted_layout::HelperGraphic_Fields::kOffset_field_0x44);
     if (index == 0x7FFFFFFFu) {
         return;
     }
@@ -157,11 +158,11 @@ void* __thiscall fn_005F52A0(void* self, void* arg) {
     ext_00427550(&node, name);
 
     void* momentum_node = ext_00640110(arg, reinterpret_cast<const char*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F944))));
-    float momentum_scale = lift_field<float>(self, 0x160);
+    float momentum_scale = lift_field<float>(self, lifted_layout::HelperGraphic_Fields::kOffset_field_0x160);
     ext_00640BC0(momentum_node, momentum_scale);
 
     void* node2 = ext_00640110(arg, reinterpret_cast<const char*>(mem_0096CCD4));
-    uint32_t idx = lift_field<uint32_t>(self, 0x210);
+    uint32_t idx = lift_field<uint32_t>(self, lifted_layout::HelperGraphic_Fields::kOffset_field_0x210);
     void* str_ptr = mem_00B46F80 + idx * 28;
     const char* name2 = static_cast<const char*>(mem_00924FF0(str_ptr));
     ext_00427550(&node2, name2);

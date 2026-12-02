@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CollisionSelection.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CollisionSelection.h"
 
 // [0x004EC860] CollisionSelection::vfunc_0_off_18 (159 bytes)
 namespace lift_004EC860 {
@@ -21,7 +22,7 @@ void fn_004EC860(void* self, void* arg1, void* arg2, void* arg3, void* arg4) {
     lift_field<uint32_t>(arg1, 8) = lift_field<uint32_t>(r1, 8);
     ext_004940E0(arg1, 0x1000, 1);
     ext_004940E0(arg1, 0x2000, 1);
-    lift_field<uint32_t>(arg1, 4) = lift_field<uint32_t>(self, 0x20);
+    lift_field<uint32_t>(arg1, 4) = lift_field<uint32_t>(self, lifted_layout::CollisionSelection_Fields::kOffset_field_0x20);
 
     // Second triple: same pattern into arg2.
     void* r2 = ext_00494000(local, 4, 0, 0);
@@ -29,7 +30,7 @@ void fn_004EC860(void* self, void* arg1, void* arg2, void* arg3, void* arg4) {
     lift_field<uint32_t>(arg2, 4) = lift_field<uint32_t>(r2, 4);
     lift_field<uint32_t>(arg2, 8) = lift_field<uint32_t>(r2, 8);
     ext_004940E0(arg2, 0x1000, 1);
-    lift_field<uint32_t>(arg2, 4) = lift_field<uint32_t>(self, 0x20);
+    lift_field<uint32_t>(arg2, 4) = lift_field<uint32_t>(self, lifted_layout::CollisionSelection_Fields::kOffset_field_0x20);
 
     // Out-parameters set to 6.
     lift_field<uint32_t>(arg3, 0) = 6;

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/UndoHistoryDialog.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "UndoHistoryDialog.h"
 
 // [0x00460FB0] UndoHistoryDialog::vfunc_0_off_78 (141 bytes)
 namespace lift_00460FB0 {
@@ -28,7 +29,7 @@ void fn_00460FB0(void* self, uint32_t id) {
         return;
     }
 
-    int32_t& counter = lift_field<int32_t>(self, 0x200);
+    int32_t& counter = lift_field<int32_t>(self, lifted_layout::UndoHistoryDialog_Fields::kOffset_field_0x200);
     counter += 1;
     int32_t value = counter;
 
@@ -41,7 +42,7 @@ void fn_00460FB0(void* self, uint32_t id) {
 
     reinterpret_cast<StrDtorFn>(mem_00924FF4)(strStorage);
 
-    void* hwnd = lift_field<void*>(self, 0xD0);
+    void* hwnd = lift_field<void*>(self, lifted_layout::UndoHistoryDialog_Fields::kOffset_field_0xd0);
     reinterpret_cast<UpdateWindowFn>(mem_0092568C)(hwnd);
 }
 } // namespace lift_00460FB0
@@ -72,7 +73,7 @@ void fn_00461040(void* self, uint32_t id) {
         return;
     }
 
-    int32_t& counter = lift_field<int32_t>(self, 0x200);
+    int32_t& counter = lift_field<int32_t>(self, lifted_layout::UndoHistoryDialog_Fields::kOffset_field_0x200);
     if (counter <= 0) {
         return;
     }
@@ -88,7 +89,7 @@ void fn_00461040(void* self, uint32_t id) {
 
     reinterpret_cast<StrDtorFn>(mem_00924FF4)(strStorage);
 
-    void* hwnd = lift_field<void*>(self, 0xD0);
+    void* hwnd = lift_field<void*>(self, lifted_layout::UndoHistoryDialog_Fields::kOffset_field_0xd0);
     reinterpret_cast<UpdateWindowFn>(mem_0092568C)(hwnd);
 }
 } // namespace lift_00461040
@@ -112,7 +113,7 @@ extern int32_t __fastcall fn_00460D40(void* self)
     ext_006A5FC8(static_cast<void*>(nullptr));
     int32_t* g = reinterpret_cast<int32_t*>(static_cast<intptr_t>(ext_00665870()));
     int32_t v = g[2];
-    HWND ctl = *reinterpret_cast<HWND*>(base + 0x19c);
+    HWND ctl = lift_field<HWND>(base, lifted_layout::UndoHistoryDialog_Fields::kOffset_hwndControl);
     if (v == -1) {
         ext_006A5F50(const_cast<void*>(static_cast<const void*>(mem_00928B5D)), static_cast<const char*>(nullptr));
         mem_00925694(ctl, 0xF1, 0, 0);
@@ -155,8 +156,8 @@ void fn_004610E0(void* self, uint32_t id) {
         return;
     }
 
-    int32_t value = lift_field<int32_t>(self, 0x204);
-    lift_field<int32_t>(self, 0x200) = value;
+    int32_t value = lift_field<int32_t>(self, lifted_layout::UndoHistoryDialog_Fields::kOffset_field_0x204);
+    lift_field<int32_t>(self, lifted_layout::UndoHistoryDialog_Fields::kOffset_field_0x200) = value;
 
     // Storage for the std::string constructed by formatIntToString.
     alignas(8) unsigned char strStorage[32];

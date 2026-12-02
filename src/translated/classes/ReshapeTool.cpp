@@ -12,7 +12,7 @@ namespace lift_00544A10 {
 // @field ReshapeTool +0x88 void* field_0x88
 // @field ReshapeTool +0x9C void* field_0x9C
 void* __thiscall fn_00544A10(void* self) {
-    void* first = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x88);
+    void* first = lift_field<void*>(self, lifted_layout::ReshapeTool_Fields::kOffset_field_0x88);
     void** firstVtbl = *reinterpret_cast<void***>(first);
     using VFuncVoid = void(__thiscall*)(void*);
     reinterpret_cast<VFuncVoid>(firstVtbl[0x80 / sizeof(void*)])(first);
@@ -51,7 +51,7 @@ uint32_t ReshapeTool_vfunc_17(void* self) {
     auto* base = reinterpret_cast<unsigned char*>(self);
 
     // call [vtable(obj+0x88) + 0x84]  (slot 33), ecx = obj+0x88
-    void* obj88 = *reinterpret_cast<void**>(base + 0x88);
+    void* obj88 = lift_field<void*>(base, lifted_layout::ReshapeTool_Fields::kOffset_field_0x88);
     reinterpret_cast<VoidThisFn>(vtable_of(obj88)[33])(obj88);
 
     // call [vtable(self) + 0x74]  (slot 29), ecx = self
@@ -59,7 +59,7 @@ uint32_t ReshapeTool_vfunc_17(void* self) {
 
     // jmp [vtable(*(self+0x9C)) + 0x44]  (slot 17), ecx = self+0x9C
     void* sub9c = base + 0x9C;
-    void* obj9c = *reinterpret_cast<void**>(base + 0x9C);
+    void* obj9c = lift_field<void*>(base, lifted_layout::ReshapeTool_Fields::kOffset_ext_00544F30);
     return reinterpret_cast<U32ThisFn>(vtable_of(obj9c)[17])(sub9c);
 }
 } // namespace lift_00544A40

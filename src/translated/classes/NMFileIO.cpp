@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/NMFileIO.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMFileIO.h"
 
 
 // [0x00553720] NMFileIO::vfunc_3 (36 bytes)

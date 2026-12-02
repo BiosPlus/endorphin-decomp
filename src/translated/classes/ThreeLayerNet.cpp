@@ -106,7 +106,7 @@ int32_t __thiscall fn_005221D0(void* self, void* arg) {
 
     void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F32C)), 0)));
     void* child = ext_00640110(entry, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F844)));
-    int32_t value = static_cast<int32_t>(*reinterpret_cast<uint32_t*>(base + 0xC4));
+    int32_t value = static_cast<int32_t>(lift_field<uint32_t>(base, lifted_layout::ThreeLayerNet_Fields::kOffset_num_hidden));
     ext_00640A50(child, static_cast<int>(value));
 
     return static_cast<int32_t>(ext_005246E0(self, arg));
@@ -225,7 +225,7 @@ static inline const char* call_vfunc24_cstr(void* obj) {
 
 void __thiscall fn_00522AE0(void* self, void* out_buf) {
     char* vec_ptr = (char*)self + 0x20;
-    char* begin = lift_field<char*>(self, 0x24);
+    char* begin = lift_field<char*>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x24);
     if (!begin) {
         return;
     }
@@ -271,15 +271,15 @@ void __thiscall fn_00522AE0(void* self, void* out_buf) {
     ext_0066A980(out_buf, (const char*)0x00952BC0);
     ext_0066A980(out_buf, (const char*)0x00952BAC);
 
-    void** in_it = lift_field<void**>(self, 0x40);
-    void** in_end = lift_field<void**>(self, 0x44);
+    void** in_it = lift_field<void**>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x40);
+    void** in_end = lift_field<void**>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x44);
     if (in_it > in_end) {
         call_invalid_parameter();
     }
 
     for (;;) {
-        void** cur_end = lift_field<void**>(self, 0x44);
-        if (lift_field<void**>(self, 0x40) > cur_end) {
+        void** cur_end = lift_field<void**>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x44);
+        if (lift_field<void**>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x40) > cur_end) {
             call_invalid_parameter();
         }
         if (in_it == cur_end) {
@@ -290,7 +290,7 @@ void __thiscall fn_00522AE0(void* self, void* out_buf) {
         }
         const char* s = call_vfunc24_cstr(*in_it);
         ext_0066A820(out_buf, (const char*)0x00952BA4, s);
-        if (in_it >= lift_field<void**>(self, 0x44)) {
+        if (in_it >= lift_field<void**>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x44)) {
             call_invalid_parameter();
         }
         ++in_it;
@@ -319,8 +319,8 @@ void __thiscall fn_00522AE0(void* self, void* out_buf) {
         ext_0066A820(out_buf, (const char*)0x00952B6C, h);
     }
 
-    void** out_it = lift_field<void**>(self, 0x54);
-    void** out_end = lift_field<void**>(self, 0x58);
+    void** out_it = lift_field<void**>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x54);
+    void** out_end = lift_field<void**>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x58);
     if (out_it > out_end) {
         call_invalid_parameter();
     }
@@ -331,7 +331,7 @@ void __thiscall fn_00522AE0(void* self, void* out_buf) {
         double d1 = weights[1];
         weights += 2;
 
-        if (out_it >= lift_field<void**>(self, 0x58)) {
+        if (out_it >= lift_field<void**>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x58)) {
             call_invalid_parameter();
         }
         const char* s1 = call_vfunc24_cstr(*out_it);
@@ -345,12 +345,12 @@ void __thiscall fn_00522AE0(void* self, void* out_buf) {
             ext_0066A820(out_buf, (const char*)0x00952B7C, *weights++);
         }
 
-        if (out_it >= lift_field<void**>(self, 0x58)) {
+        if (out_it >= lift_field<void**>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x58)) {
             call_invalid_parameter();
         }
         const char* s2 = call_vfunc24_cstr(*out_it);
         ext_0066A820(out_buf, (const char*)0x00952B54, s2);
-        if (out_it >= lift_field<void**>(self, 0x58)) {
+        if (out_it >= lift_field<void**>(self, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x58)) {
             call_invalid_parameter();
         }
         ++out_it;
@@ -392,30 +392,30 @@ void __thiscall fn_005242F0(void* self, uint32_t arg) {
     ext_005241E0(sub, 1);
 
     // num_inputs = (field_0x40 ? (field_0x44 - field_0x40) >> 2 : 0)
-    uint32_t* in_begin = lift_field<uint32_t*>(base, 0x40);
+    uint32_t* in_begin = lift_field<uint32_t*>(base, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x40);
     int32_t num_inputs = 0;
     if (in_begin) {
-        uint32_t* in_end = lift_field<uint32_t*>(base, 0x44);
+        uint32_t* in_end = lift_field<uint32_t*>(base, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x44);
         num_inputs = static_cast<int32_t>(reinterpret_cast<uintptr_t>(in_end) - reinterpret_cast<uintptr_t>(in_begin)) >> 2;
     }
-    *reinterpret_cast<int32_t*>(base + 0xC0) = num_inputs;
+    lift_field<int32_t>(base, lifted_layout::ThreeLayerNet_Fields::kOffset_num_inputs) = num_inputs;
 
     // num_outputs = (field_0x54 ? (field_0x58 - field_0x54) >> 2 : 0)
-    uint32_t* out_begin = lift_field<uint32_t*>(base, 0x54);
+    uint32_t* out_begin = lift_field<uint32_t*>(base, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x54);
     int32_t num_outputs = 0;
     if (out_begin) {
-        uint32_t* out_end = lift_field<uint32_t*>(base, 0x58);
+        uint32_t* out_end = lift_field<uint32_t*>(base, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0x58);
         num_outputs = static_cast<int32_t>(reinterpret_cast<uintptr_t>(out_end) - reinterpret_cast<uintptr_t>(out_begin)) >> 2;
     }
 
-    int32_t num_hidden = lift_field<int32_t>(base, 0xC4);
+    int32_t num_hidden = lift_field<int32_t>(base, lifted_layout::ThreeLayerNet_Fields::kOffset_num_hidden);
     int32_t expected = (num_inputs + 2) * num_hidden;
     expected += (num_hidden + 2) * num_outputs;
-    *reinterpret_cast<int32_t*>(base + 0xC8) = num_outputs;
+    lift_field<int32_t>(base, lifted_layout::ThreeLayerNet_Fields::kOffset_num_outputs) = num_outputs;
 
-    uint8_t* e0 = lift_field<uint8_t*>(base, 0xE0);
+    uint8_t* e0 = lift_field<uint8_t*>(base, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0xE0);
     if (e0) {
-        uint8_t* e4 = lift_field<uint8_t*>(base, 0xE4);
+        uint8_t* e4 = lift_field<uint8_t*>(base, lifted_layout::ThreeLayerNet_Fields::kOffset_field_0xE4);
         int32_t diff = static_cast<int32_t>(reinterpret_cast<uintptr_t>(e4) - reinterpret_cast<uintptr_t>(e0));
         // element size 40 bytes
         int32_t count = diff / 40;

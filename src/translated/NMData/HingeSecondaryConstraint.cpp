@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/HingeSecondaryConstraint.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_HingeSecondaryConstraint.h"
 
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762).
 // Called with a single size argument (0x164); used as allocator.
@@ -32,11 +33,11 @@ namespace lift_00611790 {
 // @field NMData::HingeSecondaryConstraint +0x154 void* field_0x154
 // @field NMData::HingeSecondaryConstraint +0x5C BYTE field_0x5C
 void fn_00611790(void* self, DWORD arg0) {
-    void* sub = lift_field<void*>(self, 0x154);
-    lift_field<BYTE>(self, 0x5C) = static_cast<BYTE>(arg0);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_HingeSecondaryConstraint_Fields::kOffset_field_0x154);
+    lift_field<BYTE>(self, lifted_layout::NMData_HingeSecondaryConstraint_Fields::kOffset_field_0x5C) = static_cast<BYTE>(arg0);
     if (sub != nullptr) {
         ext_00528BB0(static_cast<uint8_t*>(sub) + 0x0C, 0x20000, arg0);
-        ext_00528C70(static_cast<uint8_t*>(lift_field<void*>(self, 0x154)) + 0x0C);
+        ext_00528C70(static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::NMData_HingeSecondaryConstraint_Fields::kOffset_field_0x154)) + 0x0C);
     }
 }
 } // namespace lift_00611790

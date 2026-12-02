@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/Attribute.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AdvXMLParser_Attribute.h"
 #include <new>
 #include <string>
 
@@ -89,8 +90,6 @@ using StrCtorFn   = void (*)(void* self);
 using StrAppendFn = void* (*)(void* self, void* rhs);
 using StrDtorFn   = void (*)(void* self);
 using InvalidFn   = void (*)();
-// thiscall virtual slot 1: self = child, sret = temporary string; returns the sret pointer.
-using ChildVfn1   = void* (*)(void* self, void* sret);
 
 }  // namespace
 
@@ -100,8 +99,8 @@ void* fn_0063EE20(void* self, void* ret) {
     (*reinterpret_cast<StrCtorFn*>(&mem_00924FE8))(ret);
 
     alignas(8) unsigned char tmp[kMsvc80StdStringSize];
-    void** cur  = lift_field<void**>(self, 0x28);
-    void** last = lift_field<void**>(self, 0x2C);
+    void** cur  = lift_field<void**>(self, lifted_layout::AdvXMLParser_Attribute_Fields::kOffset_field_0x28);
+    void** last = lift_field<void**>(self, lifted_layout::AdvXMLParser_Attribute_Fields::kOffset_field_0x2C);
 
     if (!(cur <= last)) {
         (*reinterpret_cast<InvalidFn*>(&mem_00925134))();
@@ -109,10 +108,8 @@ void* fn_0063EE20(void* self, void* ret) {
 
     while (cur < last) {
         void* child = *cur;
-        void** vtbl = *reinterpret_cast<void***>(child);
-        auto vfn1 = reinterpret_cast<ChildVfn1>(vtbl[1]);
-
-        void* r = vfn1(child, tmp);
+        // AdvXMLParser::XMLNode slot 1 (vtable +0x04): get raw value string into tmp (metadata/classes.json)
+        void* r = lift_vcall<void*>(child, 1, static_cast<void*>(tmp));
         (*reinterpret_cast<StrAppendFn*>(&mem_00924FD8))(ret, r);
         (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp);
 
@@ -149,17 +146,13 @@ std::string fn_0063ED40(void* self) {
     std::string out;
 
     // Iterate the pointer vector at self+0x28 .. self+0x2C (end).
-    void** const end = lift_field<void**>(self, 0x2C);
-    for (void** it = lift_field<void**>(self, 0x28); it < end; ++it) {
+    void** const end = lift_field<void**>(self, lifted_layout::AdvXMLParser_Attribute_Fields::kOffset_field_0x2C);
+    for (void** it = lift_field<void**>(self, lifted_layout::AdvXMLParser_Attribute_Fields::kOffset_field_0x28); it < end; ++it) {
         void* obj = *it;
 
-        // Virtual slot 2 (vtable + 0x8): std::string* obj->slot2(std::string* tmp)
-        void* vptr = lift_field<void*>(obj, 0x00);
-        auto slot2 = reinterpret_cast<std::string* (__thiscall*)(void*, std::string*)>(
-            lift_field<void*>(vptr, 0x08));
-
+        // AdvXMLParser::XMLNode slot 2 (vtable +0x08): std::string* obj->vfunc_2(std::string* tmp) (metadata/classes.json)
         std::string tmp;
-        std::string* piece = slot2(obj, &tmp);
+        std::string* piece = lift_vcall<std::string*>(obj, 2, &tmp);
         out += *piece;
     }
 

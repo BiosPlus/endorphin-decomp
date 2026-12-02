@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Min.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_Min.h"
 
 // [0x006A1380] ExprParser::Operators::Min::vfunc_3 (85 bytes)
 // @name ExprParser::Operators::Min::vfunc_3
@@ -20,7 +21,7 @@ uint32_t fn_006A1380(void* self, void* arg2) {
     float rightValue = reinterpret_cast<EvalSlot1Fn>(rightVtbl[1])(right, arg2);
 
     // left = self->field_0x04; leftValue = left->slot1(self)
-    void* left = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+    void* left = lift_field<void*>(self, lifted_layout::ExprParser_Operators_Min_Fields::kOffset_field_0x04);
     void** leftVtbl = *reinterpret_cast<void***>(left);
     float leftValue = reinterpret_cast<EvalSlot1Fn>(leftVtbl[1])(left, self);
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/FolderDialog.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "FolderDialog.h"
 
 // [0x00419E20]
 namespace lift_00419E20 {

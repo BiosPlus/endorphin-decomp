@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/AddCharacterDialog.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AddCharacterDialog.h"
 #include <cstdint>
 
 // [0x0040E7E0] AddCharacterDialog::vfunc_89 (30 bytes)
@@ -79,7 +80,7 @@ intptr_t fn_0040CC60(void* self, void* msg) {
         if (wnd == static_cast<intptr_t>(list_box_addr)) {
             if (static_cast<uint8_t>(ext_0040C380(self)) != 0) {
                 // vtable slot at byte offset 0x158
-                void* vtbl = lift_field<void*>(self, 0x00);
+                void* vtbl = lift_field<void*>(self, lifted_layout::AddCharacterDialog_Fields::kOffset_field_0x0);
                 using slot_fn_t = void (*)(void*);
                 auto slot = lift_field<uintptr_t>(vtbl, 0x158);
                 reinterpret_cast<slot_fn_t>(slot)(self);

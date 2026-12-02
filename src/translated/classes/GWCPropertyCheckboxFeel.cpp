@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyCheckboxFeel.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCPropertyCheckboxFeel.h"
 
 // [0x006B1AF0] GWCPropertyCheckboxFeel::vfunc_5 (268 bytes)
 namespace lift_006B1AF0 {
@@ -19,18 +20,18 @@ using SendMessageAFn = LRESULT(*)(HWND, UINT, WPARAM, LPARAM);
 void fn_006B1AF0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     using namespace lift_006B1AF0;
 
-    void* cur = lift_field<void*>(self, 0x04);
+    void* cur = lift_field<void*>(self, lifted_layout::GWCPropertyCheckboxFeel_Fields::kOffset_field_0x04);
     void* obj = cur;
     if (cur == nullptr) {
         obj = ext_006A5C62(static_cast<uint32_t>(0x58));
         void* constructed = (obj != nullptr) ? ext_006B4840(obj) : nullptr;
         DWORD rect[4] = {0, 0, 0, 0};
-        ext_006B4870(constructed, 0x40000000, static_cast<DWORD>(reinterpret_cast<uintptr_t>(rect)), lift_field<DWORD>(self, 0x0C), lift_field<DWORD>(self, 0x08));
-        lift_field<void*>(self, 0x04) = constructed;
+        ext_006B4870(constructed, 0x40000000, static_cast<DWORD>(reinterpret_cast<uintptr_t>(rect)), lift_field<DWORD>(self, lifted_layout::GWCPropertyCheckboxFeel_Fields::kOffset_field_0x0C), lift_field<DWORD>(self, lifted_layout::GWCPropertyCheckboxFeel_Fields::kOffset_field_0x08));
+        lift_field<void*>(self, lifted_layout::GWCPropertyCheckboxFeel_Fields::kOffset_field_0x04) = constructed;
     }
 
-    void* child = lift_field<void*>(self, 0x04);
-    void* owner = lift_field<void*>(self, 0x0C);
+    void* child = lift_field<void*>(self, lifted_layout::GWCPropertyCheckboxFeel_Fields::kOffset_field_0x04);
+    void* owner = lift_field<void*>(self, lifted_layout::GWCPropertyCheckboxFeel_Fields::kOffset_field_0x0C);
     HWND hwnd = lift_field<HWND>(owner, 0x20);
     auto send_msg = reinterpret_cast<SendMessageAFn>(mem_00925694);
     send_msg(hwnd, static_cast<UINT>(mem_00B5D20C), reinterpret_cast<WPARAM>(child), 0);

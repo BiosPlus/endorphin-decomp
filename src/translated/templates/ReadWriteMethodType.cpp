@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/ReadWriteMethodType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ReadWriteMethodType.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -6081,7 +6082,7 @@ void fn_00488510(void* self) {
     }
 
     // self->valuePtr = &static_object
-    lift_field<uint32_t>(self, 0x04) = 0x00AD9E34u;
+    lift_field<uint32_t>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = 0x00AD9E34u;
 }
 } // namespace lift_00488510
 
@@ -6100,7 +6101,7 @@ void fn_004886F0(void* self) {
         ext_0067A670(static_cast<void*>(nullptr));
         mem_00AD9E3C = 0x0093DFF4;  // vtable pointer of the static object
     }
-    lift_field<uint32_t>(self, 0x04) = 0x00AD9E3C;
+    lift_field<uint32_t>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = 0x00AD9E3C;
 }
 } // namespace lift_004886F0
 
@@ -6155,7 +6156,7 @@ void fn_00497D50(void* self) {
 
     // Store the static object's address into self+0x04.
     std::uint8_t* base = static_cast<std::uint8_t*>(self);
-    *reinterpret_cast<std::uint32_t*>(base + 0x04) =
+    lift_field<std::uint32_t>(base, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) =
         static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(&mem_00ADD15C));
 }
 } // namespace lift_00497D50
@@ -6365,7 +6366,7 @@ void fn_0049C270(void* self) {
         ext_0067A670(&mem_00ADD7FC);
         mem_00ADD7FC = 0x00940384;
     }
-    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x04) = 0x00ADD7FCu;
+    lift_field<uint32_t>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = 0x00ADD7FCu;
 }
 } // namespace lift_0049C270
 
@@ -6856,7 +6857,7 @@ void fn_004C1380(void* self) {
         mem_00AE301C = 0x944B7C;
     }
     // Publish the static instance address into the output object at +0x04.
-    *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x04) =
+    lift_field<void*>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) =
         static_cast<void*>(&mem_00AE301C);
 }
 } // namespace lift_004C1380
@@ -7271,7 +7272,7 @@ void __stdcall fn_004CB360(void* self) {
         mem_00AE44C8 = 0x946FC4;
     }
     // Publish the static object's address into self->field_0x04.
-    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x04) =
+    lift_field<uint32_t>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) =
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AE44C8));
 }
 } // namespace lift_004CB360
@@ -8323,7 +8324,7 @@ __stdcall void fn_004D1CB0(void* self) {
         (static_cast<void>(0), ext_0067A670(static_cast<void*>(mem_00AE55AC)));
         *reinterpret_cast<uint32_t*>(mem_00AE55AC) = 0x00947F44u; // vtable pointer
     }
-    lift_field<void*>(self, 0x04) = static_cast<void*>(mem_00AE55AC);
+    lift_field<void*>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = static_cast<void*>(mem_00AE55AC);
 }
 
 } // namespace lift_004D1CB0
@@ -8414,7 +8415,7 @@ void __stdcall fn_004D5980(void* self) {
 
     // self+0x04 = address of the singleton object.
     uint8_t* base = static_cast<uint8_t*>(self);
-    *reinterpret_cast<uint32_t*>(base + 0x04) =
+    lift_field<uint32_t>(base, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) =
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AE5D14));
 }
 } // namespace lift_004D5980
@@ -8438,7 +8439,7 @@ void fn_004D5BE0(void* self) {
         lift_field<uint32_t>(&mem_00AE5D1C, 0) = 0x00948B1CU;
     }
     // Both paths: self->field_0x04 = &mem_00AE5D1C.
-    lift_field<uint32_t>(self, 0x04) = 0x00AE5D1CU;
+    lift_field<uint32_t>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = 0x00AE5D1CU;
 }
 } // namespace lift_004D5BE0
 
@@ -8462,7 +8463,7 @@ void fn_004D6580(void* self) {
         // Install the vtable pointer at offset 0 of the static object.
         mem_00AE5D3C = 0x009491DC;
     }
-    lift_field<DWORD>(self, 0x04) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00AE5D3C));
+    lift_field<DWORD>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00AE5D3C));
 }
 } // namespace lift_004D6580
 
@@ -8541,7 +8542,7 @@ void __stdcall fn_004D6090(void* self) {
         (static_cast<void>(0), ext_0067A670(&mem_00AE5D2C));
         mem_00AE5D2C = 0x948E7Cu;  // vtable pointer of the static object
     }
-    lift_field<uint32_t>(self, 0x04) =
+    lift_field<uint32_t>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) =
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AE5D2C));
 }
 } // namespace lift_004D6090
@@ -8662,7 +8663,7 @@ void fn_004DF840(void* self) {
         mem_00AE6444 = 0x0094A61Cu;
     }
     // Both paths: self->link = &mem_00AE6444.
-    lift_field<DWORD>(self, 0x04) = 0x00AE6444u;
+    lift_field<DWORD>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = 0x00AE6444u;
 }
 } // namespace lift_004DF840
 
@@ -8896,7 +8897,7 @@ void fn_004DFCE0(void* self) {
         (static_cast<void>(0), ext_0067A670(&mem_00AE6454));
         mem_00AE6454 = reinterpret_cast<void*>(static_cast<uintptr_t>(0x0094A97Cu));
     }
-    lift_field<void*>(self, 0x4) = static_cast<void*>(&mem_00AE6454);
+    lift_field<void*>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = static_cast<void*>(&mem_00AE6454);
 }
 } // namespace lift_004DFCE0
 
@@ -8955,7 +8956,7 @@ void fn_004ECCF0(void* self)
     }
 
     // Publish the static's address into this+0x4.
-    lift_field<DWORD>(self, 0x4) = 0x00AE79CCu;
+    lift_field<DWORD>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = 0x00AE79CCu;
 }
 } // namespace lift_004ECCF0
 
@@ -8979,7 +8980,7 @@ void fn_004ECD70(void* self) {
         mem_00AE79D4 = 0x0094BE84; // vtable address
     }
     // Store the static object's address (VA 0x00AE79D4) into self+0x04 in both paths.
-    lift_field<DWORD>(self, 0x04) = 0x00AE79D4u;
+    lift_field<DWORD>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = 0x00AE79D4u;
 }
 } // namespace lift_004ECD70
 
@@ -9001,7 +9002,7 @@ void fn_004F64D0(void* self) {
         (static_cast<void>(0u), ext_0067A670(&mem_00AE9EF4));
         mem_00AE9EF4 = 0x0094D624u;
     }
-    *reinterpret_cast<DWORD*>(static_cast<char*>(self) + 0x4) =
+    lift_field<DWORD>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) =
         static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00AE9EF4));
 }
 } // namespace lift_004F64D0
@@ -9047,7 +9048,7 @@ void fn_004F6670(void* self) {
         ext_0067A670(static_cast<void*>(nullptr));
         mem_00AE9F04 = 0x0094D984u;
     }
-    lift_field<uint32_t>(self, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AE9F04));
+    lift_field<uint32_t>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AE9F04));
 }
 } // namespace lift_004F6670
 
@@ -9226,7 +9227,7 @@ void fn_005214B0(void* self) {
         (static_cast<void>(0), ext_0067A670(&mem_00AECC4C));
         mem_00AECC4C = 0x00952864; // vtable pointer for the static helper
     }
-    lift_field<void*>(self, 0x04) = &mem_00AECC4C;
+    lift_field<void*>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = &mem_00AECC4C;
 }
 } // namespace lift_005214B0
 
@@ -9274,7 +9275,7 @@ void fn_00511FE0(void* self) {
         (static_cast<void>(0), ext_0067A670(&mem_00AEBE04));
         mem_00AEBE04 = 0x00951654u;
     }
-    lift_field<DWORD>(self, 0x4) = 0x00AEBE04u;
+    lift_field<DWORD>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = 0x00AEBE04u;
 }
 } // namespace lift_00511FE0
 
@@ -9431,7 +9432,7 @@ void fn_00524850(void* self) {
     const DWORD saved_handler = 0;
 
     // Stack argument (original [esp+4]) is the object whose +0x04 is linked.
-    DWORD& link = lift_field<DWORD>(self, 0x04);
+    DWORD& link = lift_field<DWORD>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr);
 
     if ((mem_00AED2C0 & 1u) != 0) {
         // Already initialised: just link and return.
@@ -9584,7 +9585,7 @@ void fn_0058C200(void* self) {
     }
 
     // Bind holder pointer at self+0x04 to the static object.
-    lift_field<uint32_t>(self, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B3F90C));
+    lift_field<uint32_t>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B3F90C));
 }
 } // namespace lift_0058C200
 
@@ -9675,7 +9676,7 @@ void __stdcall fn_0058C130(void* self) {
         ext_0067A670(static_cast<void*>(&mem_00B3F904));
         mem_00B3F904 = 0x0095B5CC;  // holder vtable
     }
-    lift_field<void*>(self, 0x04) = static_cast<void*>(&mem_00B3F904);
+    lift_field<void*>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = static_cast<void*>(&mem_00B3F904);
 }
 } // namespace lift_0058C130
 
@@ -9821,7 +9822,7 @@ void fn_005901D0(void* self) {
         ext_0067A670(static_cast<void*>(nullptr));                                   // thiscall on &mem_00B3F97C
         mem_00B3F97C = 0x0095C544;                        // vtable pointer of the accessor object
     }
-    lift_field<uint32_t>(self, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B3F97C));
+    lift_field<uint32_t>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B3F97C));
 }
 } // namespace lift_005901D0
 
@@ -9841,7 +9842,7 @@ void fn_00590AA0(void* self) {
         (static_cast<void>(0u), ext_0067A670(&mem_00B3F994));
         mem_00B3F994 = 0x0095CA54u;
     }
-    lift_field<void*>(self, 0x04) = reinterpret_cast<void*>(&mem_00B3F994);
+    lift_field<void*>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = reinterpret_cast<void*>(&mem_00B3F994);
 }
 } // namespace lift_00590AA0
 
@@ -9863,7 +9864,7 @@ void fn_00590420(void* self) {
         mem_00B3F984 = 0x0095C6F4u;  // vtable of the accessor object
     }
     // Bind holder+0x04 to the accessor object (both paths).
-    *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x04) =
+    lift_field<uint32_t>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) =
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B3F984));
 }
 } // namespace lift_00590420
@@ -9908,7 +9909,7 @@ void fn_0059EF90(void* self) {
         mem_00B414A4 = 0x0095E60C;
     }
     // Address is a 32-bit game pointer; store as a 32-bit value at holder+0x04.
-    lift_field<uint32_t>(self, 0x04) =
+    lift_field<uint32_t>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) =
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B414A4));
 }
 } // namespace lift_0059EF90
@@ -9987,7 +9988,7 @@ void fn_00590770(void* self) {
     }
 
     // self+0x04 = &mem_00B3F98C (both paths).
-    lift_field<void*>(self, 0x04) = &mem_00B3F98C;
+    lift_field<void*>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = &mem_00B3F98C;
 }
 } // namespace lift_00590770
 
@@ -10104,7 +10105,7 @@ void fn_005B30F0(void* self) {
         (static_cast<void>(0), ext_0067A670(&mem_00B4353C));
         mem_00B4353C = 0x009605BCu;  // vtable for the accessor object
     }
-    lift_field<DWORD>(self, 0x04) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B4353C));
+    lift_field<DWORD>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B4353C));
 }
 } // namespace lift_005B30F0
 
@@ -10204,7 +10205,7 @@ void fn_005C7730(void* self) {
         (static_cast<void>(0), ext_0067A670(&mem_00B444D8));
         mem_00B444D8 = 0x964ef4; // vtable pointer for the accessor object
     }
-    lift_field<DWORD>(self, 0x04) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B444D8));
+    lift_field<DWORD>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B444D8));
 }
 } // namespace lift_005C7730
 
@@ -10299,7 +10300,7 @@ void fn_005B8C80(void* self) {
         mem_00B43D3C = 0x962d9c;
     }
     // Bind holder+0x04 to the static accessor object.
-    *reinterpret_cast<int**>(static_cast<char*>(self) + 0x04) = &mem_00B43D3C;
+    lift_field<int*>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = &mem_00B43D3C;
 }
 } // namespace lift_005B8C80
 
@@ -10877,7 +10878,7 @@ void fn_005D3810(void* self) {
         mem_00B45A18 = 0x0096725C;  // vtable pointer for the accessor
     }
     // Bind holder+0x04 to the static accessor object (in both paths).
-    lift_field<DWORD>(self, 0x04) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B45A18));
+    lift_field<DWORD>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B45A18));
 }
 } // namespace lift_005D3810
 
@@ -17182,7 +17183,7 @@ void __stdcall fn_0068EEE0(void* holder, void* a2) {
         lift_exc::throw_cxx_exception(excFrame + 0x04, reinterpret_cast<const void*>(uintptr_t{0x009DEC1Cu}));
     }
 
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadWriteMethodType_Fields::kOffset_vtableObjPtr);
 
     // Temporary std::string-sized return slot filled by ext_0046E780 (returns its first arg).
     alignas(8) uint8_t tmp[28];

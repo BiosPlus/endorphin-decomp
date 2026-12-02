@@ -39,7 +39,7 @@ namespace lift_006A83E0 {
 
 
 void __thiscall fn_006A83E0(void* self) {
-    if (lift_field<int32_t>(self, 0xE8) != -1) {
+    if (lift_field<int32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0xE8) != -1) {
         return;
     }
 
@@ -67,7 +67,7 @@ void __thiscall fn_006A83E0(void* self) {
 
     reinterpret_cast<CStringDtorFn>(mem_009242F4)(&str);
 
-    lift_field<int32_t>(self, 0xE8) = size[1] + 4;
+    lift_field<int32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0xE8) = size[1] + 4;
 
     ext_006A5EC6(dc, old_font);
     ext_00872778(dc);
@@ -90,9 +90,9 @@ using InvalidateRect_t = int32_t(__stdcall*)(void* hWnd, const void* lpRect, int
 extern InvalidateRect_t mem_00925688;
 
 void __thiscall fn_006AC160(void* self, uint32_t arg1, uint8_t arg2) {
-    uint32_t f54 = lift_field<uint32_t>(self, 0x54);
+    uint32_t f54 = lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x54);
     if (f54 == arg1) {
-        int32_t f100 = lift_field<int32_t>(self, 0x100);
+        int32_t f100 = lift_field<int32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x100);
         if (arg2 == 0) {
             if (f100 != 0) {
                 ext_006A8980(self);
@@ -136,7 +136,7 @@ int fn_006AC020(void* self, void* msg) {
         static_cast<uintptr_t>(static_cast<uint32_t>(mem_009256E4)));
 
     // Forward mouse-move / button-down to the child window at +0x174.
-    uint32_t ctrl = lift_field<uint32_t>(self, 0x174);
+    uint32_t ctrl = lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x174);
     if (ctrl != 0) {
         uint32_t id = lift_field<uint32_t>(msg, 4);
         if (id == 0x200 || id == 0x201) {
@@ -147,7 +147,7 @@ int fn_006AC020(void* self, void* msg) {
 
     if (lift_field<uint32_t>(msg, 4) == 0x100) {
         // WM_KEYDOWN
-        uint32_t f54 = lift_field<uint32_t>(self, 0x54);
+        uint32_t f54 = lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x54);
         uint32_t key = lift_field<uint32_t>(msg, 8);
         if (f54 != 0 && (key == 0x26 || key == 0x28 || key == 9)) {
             bool shiftPath = (key == 0x26);
@@ -158,31 +158,31 @@ int fn_006AC020(void* self, void* msg) {
             uint32_t fallback;
             if (shiftPath) {
                 r = ext_006AD110(f54);
-                fallback = lift_field<uint32_t>(self, 0x5c);
+                fallback = lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x5c);
             } else {
                 r = ext_006AD120(f54);
-                fallback = lift_field<uint32_t>(self, 0x58);
+                fallback = lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x58);
             }
             ext_006ABF70(self, reinterpret_cast<void*>(static_cast<uintptr_t>(r != 0 ? r : fallback)));
 
-            uint32_t w = lift_field<uint32_t>(self, 0x100);
+            uint32_t w = lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x100);
             if (w != 0) {
                 uint32_t wparam = lift_field<uint32_t>(msg, 8);
                 uint32_t h = lift_field<uint32_t>(P(w), 0x20);
                 intptr_t res = SendMessageA(h, static_cast<uint32_t>(mem_00B5D1F4), wparam, 0);
                 if (res != -1) {
-                    uint32_t w2 = lift_field<uint32_t>(self, 0x100);
+                    uint32_t w2 = lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x100);
                     lift_field<uint32_t>(msg, 0) = (w2 != 0) ? lift_field<uint32_t>(P(w2), 0x20) : 0;
-                    ext_006A60D0(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x100))));
+                    ext_006A60D0(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x100))));
                 }
             }
             return 1;
         }
     } else if (lift_field<uint32_t>(msg, 4) == 0x20a) {
         // WM_MOUSEWHEEL
-        uint32_t f54 = lift_field<uint32_t>(self, 0x54);
+        uint32_t f54 = lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x54);
         if (f54 != 0 && ext_006AD0D0(reinterpret_cast<void*>(static_cast<uintptr_t>(f54))) != 0) {
-            uint32_t w = lift_field<uint32_t>(self, 0x100);
+            uint32_t w = lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x100);
             lift_field<uint32_t>(msg, 0) = (w != 0) ? lift_field<uint32_t>(P(w), 0x20) : 0;
         }
     }
@@ -220,54 +220,54 @@ extern int (__stdcall *mem_00925688)(void* hWnd, const void* lpRect, int bErase)
 void __thiscall fn_006AACE0(void* self) {
     uint8_t* base = static_cast<uint8_t*>(self);
 
-    uint32_t v6c = lift_field<uint32_t>(self, 0x6C);
-    uint32_t v70 = lift_field<uint32_t>(self, 0x70);
+    uint32_t v6c = lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x6c);
+    uint32_t v70 = lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x70);
 
-    lift_field<uint8_t>(self, 0xFD) = 1;
-    lift_field<uint32_t>(self, 0x58) = 0;
-    lift_field<uint32_t>(self, 0x5C) = 0;
-    lift_field<uint32_t>(self, 0x60) = v6c;
-    lift_field<uint32_t>(self, 0x64) = v70;
-    lift_field<uint32_t>(self, 0x54) = 0;
-    lift_field<uint32_t>(self, 0x68) = 0;
+    lift_field<uint8_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0xfd) = 1;
+    lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x58) = 0;
+    lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x5c) = 0;
+    lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x60) = v6c;
+    lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x64) = v70;
+    lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x54) = 0;
+    lift_field<uint32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x68) = 0;
 
-    int32_t count1 = lift_field<int32_t>(self, 0x7C);
+    int32_t count1 = lift_field<int32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x7c);
     for (int32_t i = 0; i < count1; ++i) {
-        if (i < 0 || i >= lift_field<int32_t>(self, 0x7C)) {
+        if (i < 0 || i >= lift_field<int32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x7c)) {
             ext_006A60EE(static_cast<void*>(nullptr));
             return;
         }
-        void** arr1 = lift_field<void**>(self, 0x78);
+        void** arr1 = lift_field<void**>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x78);
         void* item = arr1[i];
         uint8_t val = ext_006AD090(item);
         using VFunc5 = void (__thiscall *)(void*, uint32_t, int32_t);
         void** vtbl = *static_cast<void***>(item);
         reinterpret_cast<VFunc5>(vtbl[5])(item, static_cast<uint32_t>(val), 1);
-        count1 = lift_field<int32_t>(self, 0x7C);
+        count1 = lift_field<int32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x7c);
     }
 
-    int32_t count2 = lift_field<int32_t>(self, 0x90);
+    int32_t count2 = lift_field<int32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x90);
     for (int32_t j = 0; j < count2; ++j) {
-        if (j < 0 || j >= lift_field<int32_t>(self, 0x90)) {
+        if (j < 0 || j >= lift_field<int32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x90)) {
             ext_006A60EE(static_cast<void*>(nullptr));
             return;
         }
-        void** arr2 = lift_field<void**>(self, 0x8C);
+        void** arr2 = lift_field<void**>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x8c);
         void* elem = arr2[j];
         uint32_t id = static_cast<uint32_t>(ext_006ACFB0(elem));
         ext_006A89B0(self, id);
 
-        if (j >= lift_field<int32_t>(self, 0x90)) {
+        if (j >= lift_field<int32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x90)) {
             ext_006A60EE(static_cast<void*>(nullptr));
             return;
         }
-        void* elem2 = lift_field<void**>(self, 0x8C)[j];
+        void* elem2 = lift_field<void**>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x8c)[j];
         if (elem2 != nullptr) {
             using VFunc1 = void (__thiscall *)(void*, int32_t);
             void** vtbl = *static_cast<void***>(elem2);
             reinterpret_cast<VFunc1>(vtbl[1])(elem2, 1);
         }
-        count2 = lift_field<int32_t>(self, 0x90);
+        count2 = lift_field<int32_t>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x90);
     }
 
     ext_006A6790(base + 0x88, 0, -1);
@@ -275,7 +275,7 @@ void __thiscall fn_006AACE0(void* self) {
 
     void* sub = base + 0x108;
     if (lift_field<uint32_t>(sub, 0x20) != 0) {
-        mem_0092557C(lift_field<void*>(self, 0x128), 2, 0, 1);
+        mem_0092557C(lift_field<void*>(self, lifted_layout::GWCPropertiesCtrl_Fields::kOffset_field_0x128), 2, 0, 1);
         ext_006AA2E0(self);
     }
 

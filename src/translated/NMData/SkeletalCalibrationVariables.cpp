@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/SkeletalCalibrationVariables.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_SkeletalCalibrationVariables.h"
 #include <new>
 #include <string>
 
@@ -114,25 +115,25 @@ extern int mem_00A9F514;
 void* fn_006224A0(void* self, void* arg1) {
     void* obj = ext_006404E0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F27C))));
 
-    ext_0067EF60(obj, lift_field<float>(self, 0x04),
+    ext_0067EF60(obj, lift_field<float>(self, lifted_layout::NMData_SkeletalCalibrationVariables_Fields::kOffset_field_0x04),
                  static_cast<uint32_t>(mem_00A9F4AC), static_cast<uint32_t>(mem_00A9F780));
-    ext_0067EF60(obj, lift_field<float>(self, 0x08),
+    ext_0067EF60(obj, lift_field<float>(self, lifted_layout::NMData_SkeletalCalibrationVariables_Fields::kOffset_field_0x08),
                  0x00972CD0u, static_cast<uint32_t>(mem_00A9F770));
-    ext_0067EF60(obj, lift_field<float>(self, 0x0C),
+    ext_0067EF60(obj, lift_field<float>(self, lifted_layout::NMData_SkeletalCalibrationVariables_Fields::kOffset_field_0x0c),
                  0x00972D14u, static_cast<uint32_t>(mem_00A9F9FC));
-    ext_0067EF60(obj, lift_field<float>(self, 0x10),
+    ext_0067EF60(obj, lift_field<float>(self, lifted_layout::NMData_SkeletalCalibrationVariables_Fields::kOffset_field_0x10),
                  0x00972D24u, static_cast<uint32_t>(mem_00A9FA5C));
-    ext_0067EF60(obj, lift_field<float>(self, 0x14),
+    ext_0067EF60(obj, lift_field<float>(self, lifted_layout::NMData_SkeletalCalibrationVariables_Fields::kOffset_field_0x14),
                  0x00972CE0u, static_cast<uint32_t>(mem_00A9F9EC));
-    ext_0067EF60(obj, lift_field<float>(self, 0x18),
+    ext_0067EF60(obj, lift_field<float>(self, lifted_layout::NMData_SkeletalCalibrationVariables_Fields::kOffset_field_0x18),
                  0x00972CF0u, static_cast<uint32_t>(mem_00A9FA44));
-    ext_0067EF60(obj, lift_field<float>(self, 0x24),
+    ext_0067EF60(obj, lift_field<float>(self, lifted_layout::NMData_SkeletalCalibrationVariables_Fields::kOffset_field_0x24),
                  static_cast<uint32_t>(mem_00A9F4A8), static_cast<uint32_t>(mem_00A9F77C));
-    ext_0067EF60(obj, lift_field<float>(self, 0x1C),
+    ext_0067EF60(obj, lift_field<float>(self, lifted_layout::NMData_SkeletalCalibrationVariables_Fields::kOffset_field_0x1c),
                  static_cast<uint32_t>(mem_00A9F4FC), static_cast<uint32_t>(mem_00A9F9F4));
-    ext_0067EF60(obj, lift_field<float>(self, 0x20),
+    ext_0067EF60(obj, lift_field<float>(self, lifted_layout::NMData_SkeletalCalibrationVariables_Fields::kOffset_field_0x20),
                  static_cast<uint32_t>(mem_00A9F514), static_cast<uint32_t>(mem_00A9FA4C));
-    ext_0067EF60(obj, lift_field<float>(self, 0x28),
+    ext_0067EF60(obj, lift_field<float>(self, lifted_layout::NMData_SkeletalCalibrationVariables_Fields::kOffset_field_0x28),
                  0x0097705Cu, 0x00977068u);
 
     return obj;

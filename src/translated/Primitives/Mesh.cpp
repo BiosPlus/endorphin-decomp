@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/Mesh.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_Mesh.h"
 
 // External callee (OglRenderer::vfunc_118): returns pointer to a float[3] scale vector.
 // GL entry points, reached through their import-address-table slots.
@@ -78,7 +79,7 @@ struct MeshFace {
 } // namespace
 
 void __thiscall fn_0053E2E0(void* self) {
-    void* renderer = lift_field<void*>(self, 0x20);
+    void* renderer = lift_field<void*>(self, lifted_layout::Primitives_Mesh_Fields::kOffset_field_0x20);
     void* meshData = lift_field<void*>(renderer, 0x0C);
     auto vtbl = *reinterpret_cast<void***>(meshData);
 

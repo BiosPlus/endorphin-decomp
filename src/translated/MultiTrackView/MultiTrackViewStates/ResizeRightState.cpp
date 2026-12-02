@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/ResizeRightState.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_MultiTrackViewStates_ResizeRightState.h"
 
 // [0x004441E0] MultiTrackView::MultiTrackViewStates::ResizeRightState::vfunc_12 (213 bytes)
 namespace lift_004441E0 {
@@ -31,7 +32,7 @@ bool fn_004441E0(void* self, uint32_t arg_04, int32_t x, uint32_t arg_0c) {
     (void)arg_0c;
 
     // this->view (offset 0x08); view->obj (offset 0xA0) is the object used by the int/clamp helpers.
-    void* view = lift_field<void*>(self, 0x08);
+    void* view = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_ResizeRightState_Fields::kOffset_field_0x08);
     void* obj = lift_field<void*>(view, 0xA0);
 
     // Round-to-int reading of obj's value, kept as double for the comparison below.

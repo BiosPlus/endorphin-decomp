@@ -67,13 +67,13 @@ struct AnimCallArg {
 void Primitives_Sensor_vfunc_23(void* self, uint32_t arg1, uint32_t arg2) {
     (void)arg1;  // first stack argument is not read by this routine
 
-    void* sub = lift_field<void*>(self, 0x20);
+    void* sub = lift_field<void*>(self, lifted_layout::Primitives_Sensor_Fields::kOffset_field_0x20);
     if (sub != nullptr) {
         float* p = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(sub)), static_cast<uint32_t>(1)));
         (void)*p;  // loaded to x87 stack in the original; value is not consumed here
 
         if (static_cast<uint32_t>(ext_006A6DE0(static_cast<double>(reinterpret_cast<uintptr_t>(sub)))) == 0) {
-            lift_field<uint8_t>(self, 0x04) = 1;
+            lift_field<uint8_t>(self, lifted_layout::Primitives_Sensor_Fields::kOffset_field_0x04) = 1;
         }
     }
 
@@ -98,7 +98,7 @@ extern int mem_00955D10;
 // @field Primitives::Sensor +0x20 void* field_0x20
 // @field Primitives::Sensor +0x3c void* field_0x3c
 float __thiscall fn_0053D870(void* self, uint32_t arg) {
-    void* obj20 = lift_field<void*>(self, 0x20);
+    void* obj20 = lift_field<void*>(self, lifted_layout::Primitives_Sensor_Fields::kOffset_field_0x20);
     if (obj20 == nullptr) {
         return 0.0f; // asm leaves st(0) untouched on this path
     }

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/StippledLine.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "UtilityGraphics_StippledLine.h"
 
 // [0x00538E90]
 namespace lift_00538E90 {

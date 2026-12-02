@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/RuntimeEngine/CaptureTicker.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "RuntimeEngine_CaptureTicker.h"
 
 
 // [0x00473C30] RuntimeEngine::CaptureTicker::vfunc_0 (11 bytes)

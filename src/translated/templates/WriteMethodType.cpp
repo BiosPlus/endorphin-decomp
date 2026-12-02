@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/WriteMethodType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "WriteMethodType.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -2777,7 +2778,7 @@ namespace lift_005F36B0 {
 // @summary Reads a float from inner object's vtable slot 1, stores it through *arg into ext_0064F900, then writes a (value, inner) pair to out (value is 0 when inner is null).
 // @field ExprParser::WriteMethodType +0x04 void* inner
 void fn_005F36B0(void* out, void** arg, void* self) {
-    void* innerObj = lift_field<void*>(self, 0x04);
+    void* innerObj = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Slot 1 of the inner object's vtable, called with self; yields a float.
     void** innerVtbl = *reinterpret_cast<void***>(innerObj);
@@ -2787,7 +2788,7 @@ void fn_005F36B0(void* out, void** arg, void* self) {
     (static_cast<void>(v), ext_0064F900(target));
 
     uint32_t outValue = 0;
-    void* outPtr = lift_field<void*>(self, 0x04);
+    void* outPtr = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     if (outPtr != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(outPtr);
         uint32_t* p = reinterpret_cast<uint32_t* (*)(void*, void*)>(vtbl[0x70 / 4])(outPtr, self);
@@ -2904,7 +2905,7 @@ void fn_00629F70(ValuePair* out, void** argRef, void* self) {
     auto* base = reinterpret_cast<unsigned char*>(self);
 
     // Holder sub-object at +0x04; its vtable provides the float getter at slot +0x04.
-    void* holder = *reinterpret_cast<void**>(base + 0x04);
+    void* holder = lift_field<void*>(base, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     void* target = *argRef;
 
     using FloatGetter = float (*)(void* self, void* ctx);
@@ -2916,7 +2917,7 @@ void fn_00629F70(ValuePair* out, void** argRef, void* self) {
     // Second result: the holder, when present, fetched via vslot +0x70 with &argRef as out-slot.
     void* argSlot = *argRef;
     void* first = nullptr;
-    if (*reinterpret_cast<void**>(base + 0x04) != nullptr) {
+    if (lift_field<void*>(base, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04) != nullptr) {
         using RetGetter = void* (*)(void* self, void* ctx, void** outSlot);
         void* const* vt = *reinterpret_cast<void* const* const*>(holder);
         void* r = reinterpret_cast<RetGetter>(vt[0x70 / sizeof(void*)])(holder, self, &argSlot);
@@ -2927,7 +2928,7 @@ void fn_00629F70(ValuePair* out, void** argRef, void* self) {
     }
 
     out->first = first;
-    out->second = *reinterpret_cast<void**>(base + 0x04);
+    out->second = lift_field<void*>(base, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 }
 } // namespace lift_00629F70
 
@@ -2945,7 +2946,7 @@ struct ValuePair {
 };
 
 void fn_0062B170(ValuePair* out, void** sensorRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     void* sensor = *sensorRef;
 
     // Sample the source (unconditional, as in the original).
@@ -2978,7 +2979,7 @@ namespace lift_00649150 {
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setOrientationStrength(float), 0}> +0x04 void* field_0x04
 void fn_00649150(void* out, void* targetHolder, void* self) {
     // child expression node pointer stored at self+0x04
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // vtable slot 1 on child: evaluate to float, passing a null out-temp
     using FloatEval = float (*)(void* self, void* tmp);
@@ -3022,7 +3023,7 @@ namespace lift_00649200 {
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredPositionX(float), 0}> +0x04 void* field_0x04
 void fn_00649200(void* out, void* targetHolder, void* self) {
     // child expression node pointer stored at self+0x04
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // vtable slot 1 on child: evaluate to float
     void** childVtbl = *reinterpret_cast<void***>(child);
@@ -3063,7 +3064,7 @@ namespace lift_006492B0 {
 // @summary Reads a float from the wrapped value source, forwards it to the Y setter on the target object, then writes a (value, source) pair to the out-parameter (zeroed when the source is null).
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_006492B0(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -3084,7 +3085,7 @@ extern void __stdcall fn_006492B0(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -3140,7 +3141,7 @@ namespace lift_006494C0 {
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, {public: void __thiscall RelationshipRPROMagnet::setCachedDesiredOrientationBeta(float), 0}> +0x04 void* field_0x04
 void fn_006494C0(void* out, void* targetHolder, void* self) {
     // child expression node pointer stored at self+0x04
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // vtable slot 1 on child: evaluate to float, passing a null out-temp
     using FloatEval = float (*)(void* self, void* tmp);
@@ -3419,7 +3420,7 @@ inline void** vtable_of(void* obj) {
 } // namespace
 
 void fn_0064ECB0(ValuePair* out, void** joint_slot, void* self) {
-    void* inner = lift_field<void*>(self, 0x04);
+    void* inner = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Evaluate the float expression (vtable slot 1).
     float value = reinterpret_cast<FloatGetter>(vtable_of(inner)[1])(inner);
@@ -3492,7 +3493,7 @@ namespace lift_0064EB50 {
 // @field ExprParser::WriteMethodType<SkeletalJoint, float, {public: void __thiscall SkeletalJoint::setDesiredTwist(float), 0}> +0x04 void* field_0x04
 // Stdcall-style: out (hidden result pointer), value (pointer to joint reference), self (wrapper). ret 0xc.
 void __stdcall fn_0064EB50(uint32_t* out, void* const* value, void* self) {
-    void* const obj = lift_field<void*>(self, 0x04);
+    void* const obj = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Slot 1 on obj: float f(obj, self) -> twist value (returned on x87 stack).
     void* const vt1 = lift_field<void*>(obj, 0x00);
@@ -3788,7 +3789,7 @@ using SlotTwentyEightFn = void* (*)(void* self, void* a, void** outPtr);
 
 void fn_0064F2F0(ResultPair* out, void** srcPtr, uint8_t* self) {
     void* joint = *srcPtr;
-    void* target = *reinterpret_cast<void**>(self + 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Read a float through the target's vtable slot 1, then apply it to the joint.
     float value = 0.0f;
@@ -3869,7 +3870,7 @@ namespace lift_0048AD80 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0048AD80(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -3890,7 +3891,7 @@ extern void __stdcall fn_0048AD80(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -3908,7 +3909,7 @@ namespace lift_004FE0F0 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_004FE0F0(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -3929,7 +3930,7 @@ extern void __stdcall fn_004FE0F0(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -3947,7 +3948,7 @@ namespace lift_005F4960 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_005F4960(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -3968,7 +3969,7 @@ extern void __stdcall fn_005F4960(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -3986,7 +3987,7 @@ namespace lift_005F4A10 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_005F4A10(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4007,7 +4008,7 @@ extern void __stdcall fn_005F4A10(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4025,7 +4026,7 @@ namespace lift_005F4AC0 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_005F4AC0(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4046,7 +4047,7 @@ extern void __stdcall fn_005F4AC0(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4064,7 +4065,7 @@ namespace lift_005F4B70 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_005F4B70(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4085,7 +4086,7 @@ extern void __stdcall fn_005F4B70(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4103,7 +4104,7 @@ namespace lift_00603530 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00603530(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4124,7 +4125,7 @@ extern void __stdcall fn_00603530(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4142,7 +4143,7 @@ namespace lift_0062A020 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0062A020(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4163,7 +4164,7 @@ extern void __stdcall fn_0062A020(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4181,7 +4182,7 @@ namespace lift_00649DF0 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00649DF0(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4202,7 +4203,7 @@ extern void __stdcall fn_00649DF0(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4220,7 +4221,7 @@ namespace lift_0064CA80 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0064CA80(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4241,7 +4242,7 @@ extern void __stdcall fn_0064CA80(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4259,7 +4260,7 @@ namespace lift_0064CB90 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0064CB90(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4280,7 +4281,7 @@ extern void __stdcall fn_0064CB90(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4298,7 +4299,7 @@ namespace lift_0064F010 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0064F010(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4319,7 +4320,7 @@ extern void __stdcall fn_0064F010(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4337,7 +4338,7 @@ namespace lift_0064F710 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0064F710(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4358,7 +4359,7 @@ extern void __stdcall fn_0064F710(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4376,7 +4377,7 @@ namespace lift_00650EF0 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00650EF0(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4397,7 +4398,7 @@ extern void __stdcall fn_00650EF0(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4415,7 +4416,7 @@ namespace lift_00650FF0 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00650FF0(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4436,7 +4437,7 @@ extern void __stdcall fn_00650FF0(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4454,7 +4455,7 @@ namespace lift_00651120 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00651120(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4475,7 +4476,7 @@ extern void __stdcall fn_00651120(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4493,7 +4494,7 @@ namespace lift_006511D0 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_006511D0(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4514,7 +4515,7 @@ extern void __stdcall fn_006511D0(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4532,7 +4533,7 @@ namespace lift_006512B0 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_006512B0(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4553,7 +4554,7 @@ extern void __stdcall fn_006512B0(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4571,7 +4572,7 @@ namespace lift_00651360 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00651360(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4592,7 +4593,7 @@ extern void __stdcall fn_00651360(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4610,7 +4611,7 @@ namespace lift_0066C380 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0066C380(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4631,7 +4632,7 @@ extern void __stdcall fn_0066C380(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4649,7 +4650,7 @@ namespace lift_0066C430 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0066C430(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4670,7 +4671,7 @@ extern void __stdcall fn_0066C430(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4688,7 +4689,7 @@ namespace lift_0066C4E0 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_0066C4E0(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -4709,7 +4710,7 @@ extern void __stdcall fn_0066C4E0(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -4797,7 +4798,7 @@ void* __stdcall fn_0064F3A0(void* retBuf, void* targetRef, void* self) {
     void* target = lift_field<void*>(targetRef, 0x00);
 
     // Value source sub-object at +4 of self; its vtable drives sample (slot 1) and get-ref (slot 28).
-    void* sub = lift_field<void*>(self, 0x04);
+    void* sub = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     void* subVtbl = lift_field<void*>(sub, 0x00);
     auto sample = reinterpret_cast<SampleFloatFn>(lift_field<void*>(subVtbl, 0x04));
     float value = sample(sub, self);
@@ -4805,7 +4806,7 @@ void* __stdcall fn_0064F3A0(void* retBuf, void* targetRef, void* self) {
     ext_0064DD20(target, value);
 
     // Re-read the source after the setter (the original code reloads +4 here).
-    void* sub2 = lift_field<void*>(self, 0x04);
+    void* sub2 = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     if (sub2 != nullptr) {
         void* sub2Vtbl = lift_field<void*>(sub2, 0x00);
         auto getRef = reinterpret_cast<GetValueRefFn>(lift_field<void*>(sub2Vtbl, 0x70));
@@ -4814,7 +4815,7 @@ void* __stdcall fn_0064F3A0(void* retBuf, void* targetRef, void* self) {
         void* ref = getRef(sub2, &outTmp, self);
 
         lift_field<void*>(retBuf, 0x00) = lift_field<void*>(ref, 0x00);
-        lift_field<void*>(retBuf, 0x04) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(retBuf, 0x04) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<void*>(retBuf, 0x00) = nullptr;
         lift_field<void*>(retBuf, 0x04) = nullptr;
@@ -4838,7 +4839,7 @@ void fn_0064F500(uint32_t* out, uintptr_t arg2, void* self) {
 
     // value = owner->vtable[1](self)   (owner = self->field_0x04)
     // The original calls the owner's vfunc unconditionally here (no null check).
-    const uint32_t owner_raw = lift_field<uint32_t>(self, 0x04);
+    const uint32_t owner_raw = lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     void* owner = reinterpret_cast<void*>(static_cast<uintptr_t>(owner_raw));
     void** owner_vt = *reinterpret_cast<void***>(owner);
     using EvalFn = float (*)(void*, void*);
@@ -4849,7 +4850,7 @@ void fn_0064F500(uint32_t* out, uintptr_t arg2, void* self) {
     ext_0064DD60(reinterpret_cast<void*>(static_cast<uintptr_t>(joint)), value);
 
     // Re-check owner (the original re-reads field_0x04 after the setter call).
-    const uint32_t owner_raw2 = lift_field<uint32_t>(self, 0x04);
+    const uint32_t owner_raw2 = lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     if (owner_raw2 != 0) {
         void* owner2 = reinterpret_cast<void*>(static_cast<uintptr_t>(owner_raw2));
         void** vt2 = *reinterpret_cast<void***>(owner2);
@@ -4932,7 +4933,7 @@ void* __stdcall fn_0064F5B0(void* retBuf, void* targetRef, void* self) {
     void* target = lift_field<void*>(targetRef, 0x00);
 
     // Value source sub-object at +4 of self; its vtable drives sample (slot 1) and get-ref (slot 28).
-    void* sub = lift_field<void*>(self, 0x04);
+    void* sub = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     void* subVtbl = lift_field<void*>(sub, 0x00);
     auto sample = reinterpret_cast<SampleFloatFn>(lift_field<void*>(subVtbl, 0x04));
     float value = sample(sub, self);
@@ -4940,7 +4941,7 @@ void* __stdcall fn_0064F5B0(void* retBuf, void* targetRef, void* self) {
     ext_0064DD80(target, value);
 
     // Re-read the source after the setter (the original code reloads +4 here).
-    void* sub2 = lift_field<void*>(self, 0x04);
+    void* sub2 = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     if (sub2 != nullptr) {
         void* sub2Vtbl = lift_field<void*>(sub2, 0x00);
         auto getRef = reinterpret_cast<GetValueRefFn>(lift_field<void*>(sub2Vtbl, 0x70));
@@ -4949,7 +4950,7 @@ void* __stdcall fn_0064F5B0(void* retBuf, void* targetRef, void* self) {
         void* ref = getRef(sub2, &outTmp, self);
 
         lift_field<void*>(retBuf, 0x00) = lift_field<void*>(ref, 0x00);
-        lift_field<void*>(retBuf, 0x04) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(retBuf, 0x04) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<void*>(retBuf, 0x00) = nullptr;
         lift_field<void*>(retBuf, 0x04) = nullptr;
@@ -4975,7 +4976,7 @@ void fn_00650F70(uint32_t* out, uintptr_t arg2, void* self) {
 
     // owner = self->field_0x04; value = owner->vtable[1](owner, <stack args>)
     // The original pushes self, target, self, and 0 as stack arguments; callee shape is inferred.
-    const uint32_t owner_raw = lift_field<uint32_t>(self, 0x04);
+    const uint32_t owner_raw = lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     void* owner = reinterpret_cast<void*>(static_cast<uintptr_t>(owner_raw));
     void** owner_vt = *reinterpret_cast<void***>(owner);
     using EvalFn = float (*)(void*, uintptr_t, uintptr_t, uintptr_t, uint32_t);
@@ -4990,7 +4991,7 @@ void fn_00650F70(uint32_t* out, uintptr_t arg2, void* self) {
     (void)(static_cast<void>(value), ext_006036B0(reinterpret_cast<void*>(static_cast<uintptr_t>(target))));
 
     // if (self->field_0x04 == 0) return {0, 0};
-    const uint32_t owner_raw2 = lift_field<uint32_t>(self, 0x04);
+    const uint32_t owner_raw2 = lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     if (owner_raw2 == 0) {
         out[0] = 0;
         out[1] = 0;
@@ -5005,7 +5006,7 @@ void fn_00650F70(uint32_t* out, uintptr_t arg2, void* self) {
     auto get_ref = reinterpret_cast<RefFn>(vt2[0x70 / sizeof(void*)]);
     const auto* r = static_cast<const uint32_t*>(get_ref(owner2, tmp, self));
     out[0] = *r;
-    out[1] = lift_field<uint32_t>(self, 0x04);
+    out[1] = lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 }
 } // namespace lift_00650F70
 
@@ -5438,7 +5439,7 @@ void fn_00489700(void* self) {
         mem_00AD9E6C = 0x0093D934;
     }
     // Store the address of the static object into the caller-provided object (+0x04).
-    lift_field<uint32_t>(self, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AD9E6C));
+    lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AD9E6C));
 }
 } // namespace lift_00489700
 
@@ -5467,7 +5468,7 @@ void fn_00489800(void* self) {
         mem_00AD9E7C = kVtableVa;
     }
 
-    lift_field<uint32_t>(self, 0x04) = kStaticObjectVa;
+    lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04) = kStaticObjectVa;
 }
 } // namespace lift_00489800
 
@@ -5514,7 +5515,7 @@ void fn_005956F0(void* self) {
         mem_00B413BC = 0x0095D55C;
     }
     // Point this+0x04 at the static instance.
-    lift_field<uint32_t>(self, 0x04) = 0x00B413BC;
+    lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04) = 0x00B413BC;
 }
 } // namespace lift_005956F0
 
@@ -5612,7 +5613,7 @@ void fn_0059F6C0(void* self) {
         *reinterpret_cast<uint32_t*>(&mem_00B414AC) = 0x0095E1D4u;
     }
     // Both paths publish the helper object's address into self+0x04.
-    lift_field<uint32_t>(self, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B414AC));
+    lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B414AC));
 }
 } // namespace lift_0059F6C0
 
@@ -5811,7 +5812,7 @@ void fn_005F3DF0(void* self) {
         mem_00B46864 = 0x0096CB3C; // vtable pointer of the static object
     }
     // Store the address of the static object into the output slot.
-    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x04) =
+    lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04) =
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B46864));
 }
 } // namespace lift_005F3DF0
@@ -6014,7 +6015,7 @@ void fn_006078D0(void* self) {
         (static_cast<void>(0), ext_0067A670(reinterpret_cast<void*>(&mem_00B477AC)));
         mem_00B477AC = 0x0097078C;
     }
-    lift_field<uint32_t>(self, 0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B477AC));
+    lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B477AC));
 }
 } // namespace lift_006078D0
 
@@ -6336,7 +6337,7 @@ void fn_00627A20(void* self) {
         (static_cast<void>(0), ext_0067A670(&mem_00B4D7C4));
         mem_00B4D7C4 = 0x977dec;
     }
-    lift_field<uint32_t>(self, 0x04) =
+    lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04) =
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B4D7C4));
 }
 } // namespace lift_00627A20
@@ -6352,7 +6353,7 @@ namespace lift_00487450 {
 
 // @field ExprParser::WriteMethodType<RelationshipRPROMagnet, float, setCachedDesiredPositionY> +0x04 void* field_0x04
 extern void __stdcall fn_00487450(void* out, void* const* targetRef, void* self) {
-    void* source = lift_field<void*>(self, 0x04);
+    void* source = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
 
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
@@ -6373,7 +6374,7 @@ extern void __stdcall fn_00487450(void* out, void* const* targetRef, void* self)
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
         lift_field<uint32_t>(out, 0x0) = first;
-        lift_field<void*>(out, 0x4) = lift_field<void*>(self, 0x04);
+        lift_field<void*>(out, 0x4) = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     } else {
         lift_field<uint32_t>(out, 0x0) = 0;
         lift_field<void*>(out, 0x4) = source;
@@ -6629,7 +6630,7 @@ void fn_0063CC60(void* self) {
         ext_0067A670(&mem_00B53184);
         mem_00B53184 = 0x0097C91Cu;  // vtable of the static accessor object
     }
-    *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0x04) = 0x00B53184u;
+    lift_field<DWORD>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04) = 0x00B53184u;
 }
 } // namespace lift_0063CC60
 
@@ -6730,7 +6731,7 @@ void fn_0064C200(void* self) {
         mem_00B5584C = 0x0097F5A4u;
     }
 
-    lift_field<uint32_t>(self, 0x04) = slotAddr;
+    lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04) = slotAddr;
 }
 } // namespace lift_0064C200
 
@@ -9520,7 +9521,7 @@ void fn_00603480(Pair* out, uint32_t ioArg, Holder* holder) {
     uint8_t enabled = reinterpret_cast<Slot0CFn>(vslot(holder->subObject, 0x0c))(
         holder->subObject, holder);
 
-    void* target = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
     using VoidFn = void (__thiscall*)(void*);
     size_t slotOffset = (enabled != 0) ? 0x18 : 0x1c;
     reinterpret_cast<VoidFn>(vslot(target, slotOffset))(target);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/SwingLimit.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SwingLimit.h"
 #include <cmath>
 #include <vector>
 

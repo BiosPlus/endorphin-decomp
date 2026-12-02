@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/CrossLocator.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "UtilityGraphics_CrossLocator.h"
 
 // [0x00538780]
 namespace lift_00538780 {
@@ -16,9 +17,9 @@ extern void (__stdcall *mem_00925488)();
 // @field UtilityGraphics::CrossLocator +0x14 float field_0x14
 // @field UtilityGraphics::CrossLocator +0x18 uint8_t field_0x18
 void __thiscall fn_00538780(void* self, uint32_t /*param_1*/) {
-    float half = static_cast<float>(lift_field<float>(self, 0x14) * mem_00993828);
+    float half = static_cast<float>(lift_field<float>(self, lifted_layout::UtilityGraphics_CrossLocator_Fields::kOffset_field_0x14) * mem_00993828);
     float neg_half = -half;
-    bool colored = lift_field<uint8_t>(self, 0x18) != 0;
+    bool colored = lift_field<uint8_t>(self, lifted_layout::UtilityGraphics_CrossLocator_Fields::kOffset_field_0x18) != 0;
 
     mem_00925490(1);
 

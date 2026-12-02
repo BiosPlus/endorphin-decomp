@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Properties/PropInPlaceSpinbuttonEdit.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Properties_PropInPlaceSpinbuttonEdit.h"
 
 // [0x00448920]
 namespace lift_00448920 {
@@ -43,7 +44,7 @@ using SendMessageAFn = uint32_t(__stdcall*)(uint32_t hWnd, uint32_t msg, uint32_
 
 void __thiscall fn_00448B70(void* self, uint32_t /*arg0*/) {
     auto* base = static_cast<uint8_t*>(self);
-    *reinterpret_cast<uint8_t*>(base + 0x9C) = 0;
+    lift_field<uint8_t>(base, lifted_layout::Properties_PropInPlaceSpinbuttonEdit_Fields::kOffset_field_0x9c) = 0;
 
     int32_t val = ext_00665870();
     ext_00665890(static_cast<uint32_t>(val));
@@ -51,7 +52,7 @@ void __thiscall fn_00448B70(void* self, uint32_t /*arg0*/) {
     auto* obj = *reinterpret_cast<uint8_t**>(base + 0x78);
     if (obj != nullptr &&
         *reinterpret_cast<uint32_t*>(obj + 0x19C) == *reinterpret_cast<uint32_t*>(base + 0x98)) {
-        void* field74 = *reinterpret_cast<void**>(base + 0x74);
+        void* field74 = lift_field<void*>(base, lifted_layout::Properties_PropInPlaceSpinbuttonEdit_Fields::kOffset_field_0x74);
         void* subObj = ext_006B4440(field74);
         uint32_t wParam = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD940(subObj)));
 
@@ -60,12 +61,12 @@ void __thiscall fn_00448B70(void* self, uint32_t /*arg0*/) {
         auto sendMessageA = reinterpret_cast<SendMessageAFn>(mem_00925694);
         sendMessageA(hWnd, msg, wParam, 0);
 
-        field74 = *reinterpret_cast<void**>(base + 0x74);
+        field74 = lift_field<void*>(base, lifted_layout::Properties_PropInPlaceSpinbuttonEdit_Fields::kOffset_field_0x74);
         uint32_t ptr = ext_006AD180(field74);
         ext_0041CF50(base + 0x90, reinterpret_cast<void*>(ptr + 0x40));
     }
 
-    *reinterpret_cast<uint8_t*>(base + 0x8C) = 0;
+    lift_field<uint8_t>(base, lifted_layout::Properties_PropInPlaceSpinbuttonEdit_Fields::kOffset_field_0x8c) = 0;
 }
 } // namespace lift_00448B70
 

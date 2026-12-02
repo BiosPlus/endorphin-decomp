@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/ZoomState.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_MultiTrackViewStates_ZoomState.h"
 
 // [0x00443390] MultiTrackView::MultiTrackViewStates::ZoomState::vfunc_1 (49 bytes)
 namespace lift_00443390 {
@@ -20,14 +21,14 @@ extern int mem_009256D8;
 // @field owner +0xE8 double field_0xE8
 // @field owner +0xF0 double field_0xF0
 void fn_00443390(void* self) {
-    void* owner = lift_field<void*>(self, 0x08);
+    void* owner = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_ZoomState_Fields::kOffset_owner);
     double hi = lift_field<double>(owner, 0xF0);
     double lo = lift_field<double>(owner, 0xE8);
-    lift_field<double>(self, 0x10) = hi - lo;
+    lift_field<double>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_ZoomState_Fields::kOffset_range) = hi - lo;
 
     ext_0043C900(reinterpret_cast<void*>(static_cast<uintptr_t>(3)), static_cast<uint32_t>(0));
 
-    owner = lift_field<void*>(self, 0x08);
+    owner = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_ZoomState_Fields::kOffset_owner);
     DWORD hwnd = lift_field<DWORD>(owner, 0x20);
 
     using SetCaptureFn = DWORD(__stdcall*)(DWORD);

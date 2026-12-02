@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/DisabledCollisionPairList.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_DisabledCollisionPairList.h"
 
 // [0x0060A640]
 namespace lift_0060A640 {

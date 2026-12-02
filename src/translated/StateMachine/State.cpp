@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/StateMachine/State.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "StateMachine_State.h"
 
 // [0x0051F9C0] StateMachine::State::vfunc_9 (17 bytes)
 // @name StateMachine::State::vfunc_9
@@ -9,7 +10,7 @@
 // @field StateMachine::State +0x154 void* field_0x154
 intptr_t fn_0051F9C0(void* self) {
     // obj = this->field_0x154; sub = obj + 8 (secondary interface subobject)
-    char* obj = *reinterpret_cast<char**>(static_cast<char*>(self) + 0x154);
+    char* obj = lift_field<char*>(self, lifted_layout::StateMachine_State_Fields::kOffset_field_0x154);
     char* sub = obj + 8;
     // sub->vtbl[1] is the target; the original tail-jumps with ecx = sub.
     void** vtbl = *reinterpret_cast<void***>(sub);
@@ -32,7 +33,7 @@ static inline void* guest_ptr(uint32_t addr) {
 
 uint32_t __thiscall fn_0051DE30(void* self) {
     // mov ecx, [ecx+0x154]           -> inner = this->field_0x154
-    const uint32_t inner = lift_field<uint32_t>(self, 0x154);
+    const uint32_t inner = lift_field<uint32_t>(self, lifted_layout::StateMachine_State_Fields::kOffset_field_0x154);
     // mov eax, [ecx+0x10]            -> holder = [inner+0x10]  (member at inner+0x10 is not a State field)
     const uint32_t holder = lift_field<uint32_t>(guest_ptr(inner), 0x10);
     // add ecx, 0x10                  -> this for the forwarded call = inner+0x10

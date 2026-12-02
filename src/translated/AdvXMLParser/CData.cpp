@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/CData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AdvXMLParser_CData.h"
 
 // [0x0063E870] AdvXMLParser::CData::vfunc_3 (23 bytes)
 namespace lift_0063E870 {

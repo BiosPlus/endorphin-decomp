@@ -38,24 +38,24 @@ extern "C" void ext_glPopAttrib(void);
 void fn_0053C150(void* self) {
     ext_0053AD10(self);
 
-    lift_field<float>(self, 0x3C)   = 1.0f;
-    lift_field<float>(self, 0x44)   = 1.0f;
-    lift_field<float>(self, 0x48)   = 0.0f;
-    lift_field<float>(self, 0x4C)   = 0.0f;
-    lift_field<float>(self, 0x50)   = 0.0f;
-    lift_field<float>(self, 0x54)   = 0.0f;
-    lift_field<float>(self, 0x58)   = 0.0f;
-    lift_field<float>(self, 0x5C)   = 0.0f;
-    lift_field<float>(self, 0x60)   = 0.0f;
-    lift_field<float>(self, 0x64)   = 0.0f;
-    lift_field<float>(self, 0x68)   = 0.0f;
-    lift_field<float>(self, 0x6C)   = 0.0f;
-    lift_field<float>(self, 0x70)   = 0.0f;
-    lift_field<float>(self, 0x74)   = 0.0f;
-    lift_field<float>(self, 0x78)   = 0.0f;
-    lift_field<float>(self, 0x7C)   = 0.0f;
-    lift_field<float>(self, 0x80)   = 0.0f;
-    lift_field<int32_t>(self, 0x40) = 0;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x3c)   = 1.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x44)   = 1.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x48)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x4c)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x50)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x54)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x58)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x5c)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x60)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x64)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x68)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x6c)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x70)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x74)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x78)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x7c)   = 0.0f;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x80)   = 0.0f;
+    lift_field<int32_t>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x40) = 0;
 }
 
 // [0x0053C0C0] Primitives::RPRO::vfunc_13 (133 bytes)
@@ -74,10 +74,10 @@ static constexpr double kScale02 = 0.019999999552965164;
 // @field Primitives::RPRO +0x04 uint8_t field_0x4
 // @field Primitives::RPRO +0x3C float field_0x3c
 void fn_0053C0C0(void* self, const float* arg) {
-    lift_field<uint8_t>(self, 0x04) = 1;
+    lift_field<uint8_t>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x4) = 1;
 
     const float v = *arg;
-    lift_field<float>(self, 0x3C) = v;
+    lift_field<float>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x3c) = v;
 
     // Sub-object at this+0xEC receives (v, 0, 0).
     ext_00538550((static_cast<uint8_t*>(self) + 0xEC), v, static_cast<uint8_t>(0), static_cast<uint8_t>(0));
@@ -176,7 +176,7 @@ void fn_0053C1A0(void* self) {
     reinterpret_cast<PFN_LineWidth>(mem_00925520)(1.0f);
     reinterpret_cast<PFN_NoArg>(mem_00925414)();                       // glPushMatrix
     reinterpret_cast<PFN_MultMatrixf>(mem_009253C8)(
-        &lift_field<GLfloat>(self, 0x44));                              // glMultMatrixf(self+0x44)
+        &lift_field<GLfloat>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_field_0x44));                              // glMultMatrixf(self+0x44)
 
     // Call vtable slot 0x58 of sub_object (thiscall: this = &self->sub_object, arg = 1).
     void* sub_object = lift_field<void*>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_sub_object);

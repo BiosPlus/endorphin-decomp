@@ -103,7 +103,7 @@ void __thiscall fn_00418350(void* self) {
     *reinterpret_cast<float*>(settings + 0x10) = static_cast<float>(atof_fn(cstr_cstr(str)));
 
     *reinterpret_cast<int32_t*>(settings + 0x28) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCombo1), 0x147, 0, 0);
-    *reinterpret_cast<int32_t*>(settings + 0x2C) = send_msg(lift_field<void*>(self, 0xE8), 0x147, 0, 0);
+    *reinterpret_cast<int32_t*>(settings + 0x2C) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_field_0xE8), 0x147, 0, 0);
     *reinterpret_cast<int32_t*>(settings + 0x70) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCombo3), 0x147, 0, 0);
     *reinterpret_cast<uint8_t*>(settings + 0x74) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCheck1), 0xF0, 0, 0) != 0 ? 1 : 0;
 
@@ -113,21 +113,21 @@ void __thiscall fn_00418350(void* self) {
         uint8_t str2[4];
         reinterpret_cast<ThisCallCStrCtor>(mem_00924494)(str2, reinterpret_cast<const char*>(&mem_00ACAF8C));
         int32_t idx = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCtrlK), 0x147, 0, 0);
-        reinterpret_cast<ThisCallGetLBText>(ext_006A6238)(&lift_field<uint8_t>(self, 0x1C4), idx, str2);
+        reinterpret_cast<ThisCallGetLBText>(ext_006A6238)(&lift_field<uint8_t>(self, lifted_layout::ExportDialog_Fields::kOffset_field_0x1C4), idx, str2);
         const char* rhs = cstr_cstr(&mem_00ACAF8C);
         int cmp = reinterpret_cast<ThisCallCompare>(mem_0092449C)(str2, rhs);
         *reinterpret_cast<uint8_t*>(settings + 0x14) = (cmp == 0) ? 1 : 0;
         cstr_dtor(str2);
     }
 
-    if (send_msg(lift_field<void*>(self, 0x8D0), 0xF0, 0, 0) != 0) {
+    if (send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_field_0x8D0), 0xF0, 0, 0) != 0) {
         uint8_t s1[4];
         uint8_t s2[4];
         reinterpret_cast<ThisCallVoid>(mem_009242FC)(s1);
         reinterpret_cast<ThisCallVoid>(mem_009242FC)(s2);
 
-        get_window_text(&lift_field<uint8_t>(self, 0x808), s1);
-        get_window_text(&lift_field<uint8_t>(self, 0x85C), s2);
+        get_window_text(&lift_field<uint8_t>(self, lifted_layout::ExportDialog_Fields::kOffset_field_0x808), s1);
+        get_window_text(&lift_field<uint8_t>(self, lifted_layout::ExportDialog_Fields::kOffset_field_0x85C), s2);
 
         if (reinterpret_cast<ThisCallCompare>(mem_0092449C)(s1, cstr_cstr(s2)) != 0) {
             reinterpret_cast<MsgBoxFn>(ext_006A5E60)(&mem_0092CFC0, 0x30, 0);
@@ -152,7 +152,7 @@ void __thiscall fn_00418350(void* self) {
     *reinterpret_cast<uint8_t*>(settings + 0x6D) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCheck3), 0xF0, 0, 0) == 1 ? 1 : 0;
 
     if (send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndCheck4), 0xF0, 0, 0) == 1) {
-        reinterpret_cast<ThisCallStdStrAssign>(mem_00924FDC)(settings + 0xBC, &lift_field<uint8_t>(self, 0xAC));
+        reinterpret_cast<ThisCallStdStrAssign>(mem_00924FDC)(settings + 0xBC, &lift_field<uint8_t>(self, lifted_layout::ExportDialog_Fields::kOffset_field_0xAC));
         *reinterpret_cast<int32_t*>(settings + 0xB4) = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndMode), 0x147, 0, 0);
 
         int32_t mode = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_hwndMode), 0x147, 0, 0);
@@ -172,11 +172,11 @@ void __thiscall fn_00418350(void* self) {
         reinterpret_cast<ThisCallCStrCtor>(mem_009242F0)(c1, reinterpret_cast<const char*>(&mem_00928B5D));
         reinterpret_cast<ThisCallCStrCtor>(mem_009242F0)(c2, reinterpret_cast<const char*>(&mem_00928B5D));
 
-        int32_t idx1 = send_msg(lift_field<void*>(self, 0x780), 0x147, 0, 0);
-        reinterpret_cast<ThisCallGetLBText>(ext_006A6238)(&lift_field<uint8_t>(self, 0x760), idx1, c1);
+        int32_t idx1 = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_field_0x780), 0x147, 0, 0);
+        reinterpret_cast<ThisCallGetLBText>(ext_006A6238)(&lift_field<uint8_t>(self, lifted_layout::ExportDialog_Fields::kOffset_field_0x760), idx1, c1);
 
-        int32_t idx2 = send_msg(lift_field<void*>(self, 0x7D4), 0x147, 0, 0);
-        reinterpret_cast<ThisCallGetLBText>(ext_006A6238)(&lift_field<uint8_t>(self, 0x7B4), idx2, c2);
+        int32_t idx2 = send_msg(lift_field<void*>(self, lifted_layout::ExportDialog_Fields::kOffset_field_0x7D4), 0x147, 0, 0);
+        reinterpret_cast<ThisCallGetLBText>(ext_006A6238)(&lift_field<uint8_t>(self, lifted_layout::ExportDialog_Fields::kOffset_field_0x7B4), idx2, c2);
 
         uint8_t std1[28];
         uint8_t std2[28];
@@ -291,30 +291,30 @@ int32_t __thiscall fn_00418DE0(void* self) {
     void* app2 = ext_006A5EDE(static_cast<void*>(nullptr));
     void* iconSmall = loadIcon(*reinterpret_cast<void**>(static_cast<uint8_t*>(app2) + 0x8), reinterpret_cast<const char*>(0xFD));
 
-    void* hWnd = *reinterpret_cast<void**>(base + 0x20);
+    void* hWnd = lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_m_hWnd);
     sendMsg(hWnd, 0x80, 1, reinterpret_cast<intptr_t>(iconBig));
     sendMsg(hWnd, 0x80, 0, reinterpret_cast<intptr_t>(iconSmall));
 
-    void* hwndE8 = *reinterpret_cast<void**>(base + 0xE8);
+    void* hwndE8 = lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_field_0xE8);
     sendMsg(hwndE8, 0x143, 0, reinterpret_cast<intptr_t>(cstr(&mem_00ACAB8C)));
     sendMsg(hwndE8, 0x143, 0, reinterpret_cast<intptr_t>(cstr(&mem_00ACACC4)));
     sendMsg(hwndE8, 0x143, 0, reinterpret_cast<intptr_t>(cstr(&mem_00ACAD8C)));
     sendMsg(hwndE8, 0x143, 0, reinterpret_cast<intptr_t>(cstr(&mem_00ACAF6C)));
     sendMsg(hwndE8, 0x143, 0, reinterpret_cast<intptr_t>(cstr(&mem_00ACAF70)));
 
-    uint8_t* settings = *reinterpret_cast<uint8_t**>(base + 0x78);
+    uint8_t* settings = lift_field<uint8_t*>(base, lifted_layout::ExportDialog_Fields::kOffset_settings);
     sendMsg(hwndE8, 0x14E, *reinterpret_cast<int32_t*>(settings + 0x2C), 0);
 
-    void* hwndCombo1 = *reinterpret_cast<void**>(base + 0x13C);
+    void* hwndCombo1 = lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_hwndCombo1);
     sendMsg(hwndCombo1, 0x143, 0, reinterpret_cast<intptr_t>(cstr(&mem_00ACAF74)));
     sendMsg(hwndCombo1, 0x143, 0, reinterpret_cast<intptr_t>(cstr(&mem_00ACAF78)));
     sendMsg(hwndCombo1, 0x143, 0, reinterpret_cast<intptr_t>(cstr(&mem_00ACAF7C)));
     sendMsg(hwndCombo1, 0x14E, *reinterpret_cast<int32_t*>(settings + 0x28), 0);
 
-    void* hwndCombo3 = *reinterpret_cast<void**>(base + 0x190);
+    void* hwndCombo3 = lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_hwndCombo3);
     sendMsg(hwndCombo3, 0x143, 0, static_cast<intptr_t>(mem_00A9F414));
 
-    void* predObj = *reinterpret_cast<void**>(base + 0x74);
+    void* predObj = lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_predObj);
     auto predVtable = *reinterpret_cast<uintptr_t**>(predObj);
     if (reinterpret_cast<uint8_t(__thiscall*)(void*)>(predVtable[0x8C / 4])(predObj)) {
         sendMsg(hwndCombo3, 0x143, 0, reinterpret_cast<intptr_t>(mem_0092D00C));
@@ -327,7 +327,7 @@ int32_t __thiscall fn_00418DE0(void* self) {
     uint8_t v98 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(predVtable[0x98 / 4])(predObj);
     ext_006A5FDA(base + 0x26C, v98);
 
-    sendMsg(*reinterpret_cast<void**>(base + 0x28C), 0xF1, settings[0x74], 0);
+    sendMsg(lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_hwndCheck1), 0xF1, settings[0x74], 0);
 
     uint8_t strBuf[32];
     void* s1 = ext_00404F00(strBuf, *reinterpret_cast<int32_t*>(settings + 0x0));
@@ -357,7 +357,7 @@ int32_t __thiscall fn_00418DE0(void* self) {
     }
 
     if (base[0x7C] != 0) {
-        sendMsg(*reinterpret_cast<void**>(base + 0x2E0), 0xF1, settings[0x4D], 0);
+        sendMsg(lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_hwndCheck2), 0xF1, settings[0x4D], 0);
         ext_006A5FDA(base + 0x2C0, 0);
     }
 
@@ -367,13 +367,13 @@ int32_t __thiscall fn_00418DE0(void* self) {
     if (!v6c && !v70) {
         ext_006A5E72(base + 0x5BC, 0);
         ext_006A5FDA(base + 0x568, 0);
-        *reinterpret_cast<void**>(base + 0x8C) = nullptr;
+        lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_numericCtrl) = nullptr;
     } else if (!v70 && v6c) {
         ext_006A5E72(base + 0x5BC, 0);
-        *reinterpret_cast<void**>(base + 0x8C) = base + 0x568;
+        lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_numericCtrl) = base + 0x568;
     } else if (v70 && !v6c) {
         ext_006A5E72(base + 0x568, 0);
-        *reinterpret_cast<void**>(base + 0x8C) = base + 0x5BC;
+        lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_numericCtrl) = base + 0x5BC;
 
         struct {
             uint32_t proxy;
@@ -387,19 +387,19 @@ int32_t __thiscall fn_00418DE0(void* self) {
         for (float* it = vec.begin; it != vec.end; ++it) {
             uint8_t strBuf2[32];
             void* s = ext_00664840(reinterpret_cast<std::string*>(strBuf2), *it);
-            sendMsg(*reinterpret_cast<void**>(base + 0x5DC), 0x143, 0, reinterpret_cast<intptr_t>(stdCstr(s)));
+            sendMsg(lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_field_0x5DC), 0x143, 0, reinterpret_cast<intptr_t>(stdCstr(s)));
             stdDtor(strBuf2);
         }
-        sendMsg(*reinterpret_cast<void**>(base + 0x5DC), 0x14E, sel, 0);
+        sendMsg(lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_field_0x5DC), 0x14E, sel, 0);
         if (vec.begin != nullptr) {
             ext_006A5C5C(vec.begin);
         }
     } else {
-        *reinterpret_cast<void**>(base + 0x8C) = base + 0x568;
+        lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_numericCtrl) = base + 0x568;
         ext_006A5E72(base + 0x5BC, 0);
     }
 
-    void* numericCtrl = *reinterpret_cast<void**>(base + 0x8C);
+    void* numericCtrl = lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_numericCtrl);
     if (numericCtrl != nullptr) {
         void* s = ext_00664840(reinterpret_cast<std::string*>(strBuf), *reinterpret_cast<float*>(settings + 0x8));
         ext_006A5F50(numericCtrl, stdCstr(s));
@@ -419,7 +419,7 @@ int32_t __thiscall fn_00418DE0(void* self) {
         ext_006A5FDA(base + 0x1C4, 0);
     } else {
         ext_006A5FDA(base + 0x1C4, 1);
-        void* hwndCtrlK = *reinterpret_cast<void**>(base + 0x1E4);
+        void* hwndCtrlK = lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_hwndCtrlK);
         sendMsg(hwndCtrlK, 0x143, 0, reinterpret_cast<intptr_t>(cstr(&mem_00ACAF8C)));
         sendMsg(hwndCtrlK, 0x143, 0, reinterpret_cast<intptr_t>(cstr(&mem_00ACAF90)));
         sendMsg(hwndCtrlK, 0x14E, settings[0x14] == 0 ? 1 : 0, 0);
@@ -432,10 +432,10 @@ int32_t __thiscall fn_00418DE0(void* self) {
     }
 
     if (reinterpret_cast<uint8_t(__thiscall*)(void*)>(predVtable[0x7C / 4])(predObj)) {
-        sendMsg(*reinterpret_cast<void**>(base + 0x334), 0xF1, settings[0x6D], 0);
+        sendMsg(lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_hwndCheck3), 0xF1, settings[0x6D], 0);
         ext_006A5FDA(base + 0x314, 1);
     } else {
-        sendMsg(*reinterpret_cast<void**>(base + 0x334), 0xF1, 1, 0);
+        sendMsg(lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_hwndCheck3), 0xF1, 1, 0);
         ext_006A5FDA(base + 0x314, 0);
     }
 
@@ -447,17 +447,17 @@ int32_t __thiscall fn_00418DE0(void* self) {
             stdDtor(tmpStr);
         }
         uint8_t valid = (settings[0xA8] != 0 && static_cast<uint8_t>(ext_006629B0(settings + 0x8C))) ? 1 : 0;
-        sendMsg(*reinterpret_cast<void**>(base + 0x3E4), 0xF1, valid, 0);
+        sendMsg(lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_field_0x3E4), 0xF1, valid, 0);
         ext_006A5FDA(base + 0x3C4, 1);
         ext_006A5FDA(base + 0x418, valid);
-        sendMsg(*reinterpret_cast<void**>(base + 0x438), 0xCF, 1, 0);
+        sendMsg(lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_field_0x438), 0xCF, 1, 0);
         ext_006A5FDA(base + 0x46C, valid);
         ext_00417420(self);
     } else {
-        sendMsg(*reinterpret_cast<void**>(base + 0x3E4), 0xF1, 0, 0);
+        sendMsg(lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_field_0x3E4), 0xF1, 0, 0);
         ext_006A5FDA(base + 0x3C4, 0);
         ext_006A5FDA(base + 0x418, 0);
-        sendMsg(*reinterpret_cast<void**>(base + 0x438), 0xCF, 1, 0);
+        sendMsg(lift_field<void*>(base, lifted_layout::ExportDialog_Fields::kOffset_field_0x438), 0xCF, 1, 0);
         ext_006A5F50(base + 0x418, reinterpret_cast<const char*>(&mem_00928B5D));
         ext_006A5FDA(base + 0x46C, 0);
     }

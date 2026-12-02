@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/ToolsPropertyPage.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ToolsPropertyPage.h"
 #include <cstdint>
 
 // [0x0045B150]
@@ -53,7 +54,7 @@ void set_float_text(void* self, void* data, size_t vfuncOffset, size_t ctrlOffse
 int __thiscall fn_0045B150(void* self) {
     ext_006A6226();
 
-    void* data = lift_field<void*>(self, 0x88);
+    void* data = lift_field<void*>(self, lifted_layout::ToolsPropertyPage_Fields::kOffset_field_0x88);
 
     set_float_text(self, data, 0x110, 0x8C);
     set_float_text(self, data, 0x114, 0xE0);
@@ -62,7 +63,7 @@ int __thiscall fn_0045B150(void* self) {
     uint8_t checked = get_vfunc<GetBoolFn>(data, 0x11C)(data);
     auto sendMessage = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
     constexpr unsigned kBmSetCheck = 0x00F1;
-    sendMessage(lift_field<void*>(self, 0x1A8), kBmSetCheck, checked, 0);
+    sendMessage(lift_field<void*>(self, lifted_layout::ToolsPropertyPage_Fields::kOffset_field_0x1a8), kBmSetCheck, checked, 0);
 
     set_float_text(self, data, 0x120, 0x1DC);
     set_float_text(self, data, 0x124, 0x230);

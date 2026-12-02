@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/RPROMagnetData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_RPROMagnetData.h"
 #include <new>
 #include <string>
 
@@ -40,7 +41,7 @@ void fn_005E2470(void* self) {
         ext_006A6C87((const void*)0x0091E460);
     }
     ext_005E0380(self, (void*)0x00B45DC0);
-    mem_00B45E04 = lift_field<uint8_t>(self, 0x178);
+    mem_00B45E04 = lift_field<uint8_t>(self, lifted_layout::NMData_RPROMagnetData_Fields::kOffset_field_0x178);
 }
 } // namespace lift_005E2470
 
@@ -67,10 +68,10 @@ void* __fastcall fn_005EC2D0(void* ecx, void* arg1) {
 
     ext_005EB5A0(self, obj);
 
-    if (lift_field<uint8_t>(self, 0x178) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_RPROMagnetData_Fields::kOffset_field_0x178) == 0) {
         uint32_t value = static_cast<uint32_t>(mem_00A9F724);
         void* child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(value)));
-        uint8_t flag = lift_field<uint8_t>(self, 0x178);
+        uint8_t flag = lift_field<uint8_t>(self, lifted_layout::NMData_RPROMagnetData_Fields::kOffset_field_0x178);
         (static_cast<void>(flag), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
     }
 

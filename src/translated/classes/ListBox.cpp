@@ -39,7 +39,7 @@ void fn_0042ED30(void* self, void* lpMeasureItem) {
     using StrLenFn = int (*)(void*, SIZE*);
     using VirtualFn = void (*)(void*, void*);
 
-    HWND hwnd = lift_field<HWND>(base, 0x20);
+    HWND hwnd = lift_field<HWND>(base, lifted_layout::ListBox_Fields::kOffset_hwnd);
     HDC dc = reinterpret_cast<GetDCFn>(static_cast<uintptr_t>(mem_00925658))(hwnd);
     void* pDC = ext_006A6004(dc);
 

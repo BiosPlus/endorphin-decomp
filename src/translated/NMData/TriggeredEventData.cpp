@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/TriggeredEventData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_TriggeredEventData.h"
 #include <cstdint>
 
 // [0x004BFBA0] NMData::TriggeredEventData::vfunc_1_off_154 (42 bytes)
@@ -133,7 +134,7 @@ void __thiscall fn_004C24C0(void* self, void* node) {
         } else {
             res = static_cast<uint32_t>(ext_0047A880(mem_00AE29D0, self));
         }
-        lift_field<uint32_t>(self, 0x168) = res;
+        lift_field<uint32_t>(self, lifted_layout::NMData_TriggeredEventData_Fields::kOffset_field_0x168) = res;
 
         if (mem_00AE29D0 != nullptr && lift_field<int32_t>(mem_00AE29D0, 0x538) < mem_009849B0) {
             using VFuncF8 = int32_t(__thiscall*)(void*);
@@ -205,18 +206,18 @@ void* __thiscall fn_004C1DE0(void* self, void* xmlNode) {
     ext_0058F650(self, xmlNode);
 
     void* attrNode = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F9B8)));
-    ext_00640A50(attrNode, static_cast<int>(lift_field<int32_t>(self, 0x15C)));
+    ext_00640A50(attrNode, static_cast<int>(lift_field<int32_t>(self, lifted_layout::NMData_TriggeredEventData_Fields::kOffset_field_0x15C)));
 
     attrNode = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F610)));
-    ext_00640A50(attrNode, static_cast<int>(lift_field<int32_t>(self, 0x160)));
+    ext_00640A50(attrNode, static_cast<int>(lift_field<int32_t>(self, lifted_layout::NMData_TriggeredEventData_Fields::kOffset_field_0x160)));
 
     attrNode = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00944DFCu)));
-    ext_00640A50(attrNode, static_cast<int>(lift_field<int32_t>(self, 0x164)));
+    ext_00640A50(attrNode, static_cast<int>(lift_field<int32_t>(self, lifted_layout::NMData_TriggeredEventData_Fields::kOffset_field_0x164)));
 
     attrNode = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F604)));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x17C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(attrNode))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_TriggeredEventData_Fields::kOffset_field_0x17C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(attrNode))));
 
-    void* target = lift_field<void*>(self, 0x168);
+    void* target = lift_field<void*>(self, lifted_layout::NMData_TriggeredEventData_Fields::kOffset_field_0x168);
     if (target != nullptr) {
         void* targetAttr = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F554)));
         void* iface = static_cast<uint8_t*>(target) + 0x4;
@@ -227,8 +228,8 @@ void* __thiscall fn_004C1DE0(void* self, void* xmlNode) {
     }
 
     void* listNode = ext_006404E0(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F144)));
-    uint8_t* it = lift_field<uint8_t*>(self, 0x170);
-    uint8_t* end = lift_field<uint8_t*>(self, 0x174);
+    uint8_t* it = lift_field<uint8_t*>(self, lifted_layout::NMData_TriggeredEventData_Fields::kOffset_field_0x170);
+    uint8_t* end = lift_field<uint8_t*>(self, lifted_layout::NMData_TriggeredEventData_Fields::kOffset_field_0x174);
     for (; it != end; it += 0x1C) {
         void* itemNode = ext_006404E0(listNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F140)));
         const char* itemCStr = str_c_str(it);

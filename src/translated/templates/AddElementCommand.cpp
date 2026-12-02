@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/AddElementCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AddElementCommand.h"
 #include <cstdint>
 
 // [0x00528370] PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand::vfunc_1 (69 bytes)
@@ -27,20 +28,20 @@ static inline void* to_ptr(uint32_t v) {
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x24 uint32_t field_0x24
 void fn_00528370(void* self) {
     // Take the value at +0x18 and clear the slot.
-    uint32_t old18 = lift_field<uint32_t>(self, 0x18);
-    lift_field<uint32_t>(self, 0x18) = 0;
+    uint32_t old18 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18);
+    lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18) = 0;
 
     // First call: this = [+0x10], args = (old +0x18, [+0x20]).
-    uint32_t f10 = lift_field<uint32_t>(self, 0x10);
-    uint32_t f20 = lift_field<uint32_t>(self, 0x20);
+    uint32_t f10 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x10);
+    uint32_t f20 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x20);
     ext_00528310(to_ptr(f10), to_ptr(old18), to_ptr(f20));
 
     // Virtual call through the object at +0x24, if present.
-    uint32_t f24 = lift_field<uint32_t>(self, 0x24);
+    uint32_t f24 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x24);
     if (f24 != 0) {
         void* obj = to_ptr(f24);
-        uint32_t f20b = lift_field<uint32_t>(self, 0x20);
-        uint32_t f1c = lift_field<uint32_t>(self, 0x1c);
+        uint32_t f20b = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x20);
+        uint32_t f1c = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
         uint32_t vtbl = lift_field<uint32_t>(obj, 0x00);
         uint32_t slot0 = lift_field<uint32_t>(to_ptr(vtbl), 0x00);
         Slot0Fn fn = reinterpret_cast<Slot0Fn>(static_cast<uintptr_t>(slot0));
@@ -48,9 +49,9 @@ void fn_00528370(void* self) {
     }
 
     // Call 0x527AC0 on the object at +0x14, if present, with (+0x1c, 0).
-    uint32_t f14 = lift_field<uint32_t>(self, 0x14);
+    uint32_t f14 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x14);
     if (f14 != 0) {
-        uint32_t f1c = lift_field<uint32_t>(self, 0x1c);
+        uint32_t f1c = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
         ext_00527AC0(to_ptr(f14), to_ptr(f1c), nullptr);
     }
 }
@@ -86,20 +87,20 @@ static inline void* to_ptr(uint32_t v) {
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x24 uint32_t field_0x24
 void fn_004BC6D0(void* self) {
     // Take the value at +0x18 and clear the slot.
-    uint32_t old18 = lift_field<uint32_t>(self, 0x18);
-    lift_field<uint32_t>(self, 0x18) = 0;
+    uint32_t old18 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18);
+    lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18) = 0;
 
     // First call: this = [+0x10], args = (old +0x18, [+0x20]).
-    uint32_t f10 = lift_field<uint32_t>(self, 0x10);
-    uint32_t f20 = lift_field<uint32_t>(self, 0x20);
+    uint32_t f10 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x10);
+    uint32_t f20 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x20);
     (static_cast<void>(to_ptr(f20)), ext_004BC4B0(to_ptr(f10), static_cast<DWORD>(reinterpret_cast<uintptr_t>(to_ptr(old18)))));
 
     // Virtual call through the object at +0x24, if present.
-    uint32_t f24 = lift_field<uint32_t>(self, 0x24);
+    uint32_t f24 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x24);
     if (f24 != 0) {
         void* obj = to_ptr(f24);
-        uint32_t f20b = lift_field<uint32_t>(self, 0x20);
-        uint32_t f1c = lift_field<uint32_t>(self, 0x1c);
+        uint32_t f20b = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x20);
+        uint32_t f1c = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
         uint32_t vtbl = lift_field<uint32_t>(obj, 0x00);
         uint32_t slot0 = lift_field<uint32_t>(to_ptr(vtbl), 0x00);
         Slot0Fn fn = reinterpret_cast<Slot0Fn>(static_cast<uintptr_t>(slot0));
@@ -107,9 +108,9 @@ void fn_004BC6D0(void* self) {
     }
 
     // Call 0x527AC0 on the object at +0x14, if present, with (+0x1c, 0).
-    uint32_t f14 = lift_field<uint32_t>(self, 0x14);
+    uint32_t f14 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x14);
     if (f14 != 0) {
-        uint32_t f1c = lift_field<uint32_t>(self, 0x1c);
+        uint32_t f1c = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
         ext_00527AC0(to_ptr(f14), to_ptr(f1c), nullptr);
     }
 }
@@ -145,20 +146,20 @@ static inline void* to_ptr(uint32_t v) {
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x24 uint32_t field_0x24
 void fn_004BC720(void* self) {
     // Take the value at +0x18 and clear the slot.
-    uint32_t old18 = lift_field<uint32_t>(self, 0x18);
-    lift_field<uint32_t>(self, 0x18) = 0;
+    uint32_t old18 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18);
+    lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18) = 0;
 
     // First call: this = [+0x10], args = (old +0x18, [+0x20]).
-    uint32_t f10 = lift_field<uint32_t>(self, 0x10);
-    uint32_t f20 = lift_field<uint32_t>(self, 0x20);
+    uint32_t f10 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x10);
+    uint32_t f20 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x20);
     ext_004BC5B0(to_ptr(f10), to_ptr(old18), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(to_ptr(f20))));
 
     // Virtual call through the object at +0x24, if present.
-    uint32_t f24 = lift_field<uint32_t>(self, 0x24);
+    uint32_t f24 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x24);
     if (f24 != 0) {
         void* obj = to_ptr(f24);
-        uint32_t f20b = lift_field<uint32_t>(self, 0x20);
-        uint32_t f1c = lift_field<uint32_t>(self, 0x1c);
+        uint32_t f20b = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x20);
+        uint32_t f1c = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
         uint32_t vtbl = lift_field<uint32_t>(obj, 0x00);
         uint32_t slot0 = lift_field<uint32_t>(to_ptr(vtbl), 0x00);
         Slot0Fn fn = reinterpret_cast<Slot0Fn>(static_cast<uintptr_t>(slot0));
@@ -166,9 +167,9 @@ void fn_004BC720(void* self) {
     }
 
     // Call 0x527AC0 on the object at +0x14, if present, with (+0x1c, 0).
-    uint32_t f14 = lift_field<uint32_t>(self, 0x14);
+    uint32_t f14 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x14);
     if (f14 != 0) {
-        uint32_t f1c = lift_field<uint32_t>(self, 0x1c);
+        uint32_t f1c = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
         ext_00527AC0(to_ptr(f14), to_ptr(f1c), nullptr);
     }
 }
@@ -204,20 +205,20 @@ static inline void* to_ptr(uint32_t v) {
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x24 uint32_t field_0x24
 void fn_00501ED0(void* self) {
     // Take the value at +0x18 and clear the slot.
-    uint32_t old18 = lift_field<uint32_t>(self, 0x18);
-    lift_field<uint32_t>(self, 0x18) = 0;
+    uint32_t old18 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18);
+    lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18) = 0;
 
     // First call: this = [+0x10], args = (old +0x18, [+0x20]).
-    uint32_t f10 = lift_field<uint32_t>(self, 0x10);
-    uint32_t f20 = lift_field<uint32_t>(self, 0x20);
+    uint32_t f10 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x10);
+    uint32_t f20 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x20);
     ext_00501970(to_ptr(f10), to_ptr(old18), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(to_ptr(f20))));
 
     // Virtual call through the object at +0x24, if present.
-    uint32_t f24 = lift_field<uint32_t>(self, 0x24);
+    uint32_t f24 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x24);
     if (f24 != 0) {
         void* obj = to_ptr(f24);
-        uint32_t f20b = lift_field<uint32_t>(self, 0x20);
-        uint32_t f1c = lift_field<uint32_t>(self, 0x1c);
+        uint32_t f20b = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x20);
+        uint32_t f1c = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
         uint32_t vtbl = lift_field<uint32_t>(obj, 0x00);
         uint32_t slot0 = lift_field<uint32_t>(to_ptr(vtbl), 0x00);
         Slot0Fn fn = reinterpret_cast<Slot0Fn>(static_cast<uintptr_t>(slot0));
@@ -225,9 +226,9 @@ void fn_00501ED0(void* self) {
     }
 
     // Call 0x527AC0 on the object at +0x14, if present, with (+0x1c, 0).
-    uint32_t f14 = lift_field<uint32_t>(self, 0x14);
+    uint32_t f14 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x14);
     if (f14 != 0) {
-        uint32_t f1c = lift_field<uint32_t>(self, 0x1c);
+        uint32_t f1c = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
         ext_00527AC0(to_ptr(f14), to_ptr(f1c), nullptr);
     }
 }
@@ -302,33 +303,33 @@ static inline void* u32_to_ptr(uint32_t v) {
 // @field AddElementCommand +0x24 uint32_t field_0x24
 void fn_00501450(void* self) {
     // Old pointer at +0x18 is released if it differs from the new one at +0x1c.
-    uint32_t old_ptr = lift_field<uint32_t>(self, 0x18);
-    uint32_t new_ptr = lift_field<uint32_t>(self, 0x1c);
+    uint32_t old_ptr = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18);
+    uint32_t new_ptr = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
     if (new_ptr != old_ptr && old_ptr != 0) {
         void* obj = u32_to_ptr(old_ptr);
         void** vtbl = *reinterpret_cast<void***>(obj);
         auto release = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtbl[0]);
         release(obj, 1);
     }
-    lift_field<uint32_t>(self, 0x18) = new_ptr;
+    lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18) = new_ptr;
 
     // Remove the new pointer from the vector at +0x10.
-    uintptr_t target = static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x1c));
-    ext_00527EC0(u32_to_ptr(lift_field<uint32_t>(self, 0x10)), &target);
+    uintptr_t target = static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c));
+    ext_00527EC0(u32_to_ptr(lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x10)), &target);
 
     // Invoke the callback at +0x24 (slot 1) with (+0x1c, +0x20).
-    if (lift_field<uint32_t>(self, 0x24) != 0) {
-        uint32_t arg2 = lift_field<uint32_t>(self, 0x20);
-        void* obj = u32_to_ptr(lift_field<uint32_t>(self, 0x24));
+    if (lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x24) != 0) {
+        uint32_t arg2 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x20);
+        void* obj = u32_to_ptr(lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x24));
         void** vtbl = *reinterpret_cast<void***>(obj);
         auto callback = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtbl[1]);
-        callback(obj, lift_field<uint32_t>(self, 0x1c), arg2);
+        callback(obj, lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c), arg2);
     }
 
     // Dispatch on the object at +0x14 if present.
-    if (lift_field<uint32_t>(self, 0x14) != 0) {
-        ext_00517510(u32_to_ptr(lift_field<uint32_t>(self, 0x14)),
-                     u32_to_ptr(lift_field<uint32_t>(self, 0x1c)));
+    if (lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x14) != 0) {
+        ext_00517510(u32_to_ptr(lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x14)),
+                     u32_to_ptr(lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c)));
     }
 }
 } // namespace lift_00501450
@@ -355,12 +356,12 @@ static inline void* lift_ptr(uint32_t v) {
 // @field PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>::AddElementCommand +0x20 uint32_t field_0x20
 // @field PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>::AddElementCommand +0x24 uint32_t field_0x24
 void fn_004B5480(void* self) {
-    uint32_t& f10 = lift_field<uint32_t>(self, 0x10);
-    uint32_t& f14 = lift_field<uint32_t>(self, 0x14);
-    uint32_t& f18 = lift_field<uint32_t>(self, 0x18);
-    uint32_t& f1c = lift_field<uint32_t>(self, 0x1c);
-    uint32_t& f20 = lift_field<uint32_t>(self, 0x20);
-    uint32_t& f24 = lift_field<uint32_t>(self, 0x24);
+    uint32_t& f10 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x10);
+    uint32_t& f14 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x14);
+    uint32_t& f18 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18);
+    uint32_t& f1c = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
+    uint32_t& f20 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x20);
+    uint32_t& f24 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x24);
 
     const uint32_t end = f1c;
     const uint32_t begin = f18;
@@ -412,8 +413,8 @@ static inline void* as_ptr(uint32_t v) {
 
 extern void fn_004BBFD0(void* self) {
     // ebx = +0x1c, edi = +0x18
-    const uint32_t new_elem = lift_field<uint32_t>(self, 0x1c);
-    const uint32_t old_elem = lift_field<uint32_t>(self, 0x18);
+    const uint32_t new_elem = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
+    const uint32_t old_elem = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18);
 
     // Release the displaced element when it differs from the new one.
     if (new_elem != old_elem && old_elem != 0) {
@@ -422,26 +423,26 @@ extern void fn_004BBFD0(void* self) {
     }
 
     // +0x18 = new element
-    lift_field<uint32_t>(self, 0x18) = new_elem;
+    lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x18) = new_elem;
 
     // Remove new element from the string vector at +0x10.
-    uint32_t local = lift_field<uint32_t>(self, 0x1c);
-    ext_004BBEB0(as_ptr(lift_field<uint32_t>(self, 0x10)), &local);
+    uint32_t local = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
+    ext_004BBEB0(as_ptr(lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x10)), &local);
 
     // Notify listener at +0x24 via vtable slot 1: (new_elem, +0x20).
-    const uint32_t listener = lift_field<uint32_t>(self, 0x24);
+    const uint32_t listener = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x24);
     if (listener != 0) {
-        const uint32_t arg20 = lift_field<uint32_t>(self, 0x20);
-        const uint32_t arg1c = lift_field<uint32_t>(self, 0x1c);
+        const uint32_t arg20 = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x20);
+        const uint32_t arg1c = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c);
         void* obj = as_ptr(listener);
         void** vtbl = *reinterpret_cast<void***>(obj);
         reinterpret_cast<void (*)(void*, uint32_t, uint32_t)>(vtbl[1])(obj, arg1c, arg20);
     }
 
     // Forward to CallSlot3OnEachEntryThenDispatch on +0x14 if set.
-    const uint32_t target = lift_field<uint32_t>(self, 0x14);
+    const uint32_t target = lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x14);
     if (target != 0) {
-        ext_00517510(as_ptr(target), as_ptr(lift_field<uint32_t>(self, 0x1c)));
+        ext_00517510(as_ptr(target), as_ptr(lift_field<uint32_t>(self, lifted_layout::AddElementCommand_Fields::kOffset_field_0x1c)));
     }
 }
 } // namespace lift_004BBFD0

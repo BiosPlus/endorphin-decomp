@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/EventViewIndicator.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "EventViewIndicator.h"
 
 // [0x00416950]
 namespace lift_00416950 {
@@ -31,30 +32,30 @@ int fn_00416950(void* self) {
     constexpr unsigned kCbSetCurSel = 0x014E;
     constexpr unsigned kBmSetCheck = 0x00F1;
 
-    void* hwnd150 = lift_field<void*>(self, 0x150);
+    void* hwnd150 = lift_field<void*>(self, lifted_layout::EventViewIndicator_Fields::kOffset_field_0x150);
     sendMessage(hwnd150, 0x0303, 0, 0);
     sendMessage(hwnd150, kCbAddString, 0, static_cast<intptr_t>(0x0092CAE4));
     sendMessage(hwnd150, kCbAddString, 0, static_cast<intptr_t>(0x0092CADC));
     sendMessage(hwnd150, kCbAddString, 0, static_cast<intptr_t>(0x0092CAD4));
 
-    void* data = lift_field<void*>(self, 0x184);
+    void* data = lift_field<void*>(self, lifted_layout::EventViewIndicator_Fields::kOffset_field_0x184);
     uintptr_t sel1 = lift_field<uint32_t>(data, 0x180);
     sendMessage(hwnd150, kCbSetCurSel, sel1, 0);
 
-    void* hwnd1A8 = lift_field<void*>(self, 0x1A8);
+    void* hwnd1A8 = lift_field<void*>(self, lifted_layout::EventViewIndicator_Fields::kOffset_field_0x1a8);
     sendMessage(hwnd1A8, kCbAddString, 0, static_cast<intptr_t>(0x0092CACC));
     sendMessage(hwnd1A8, kCbAddString, 0, static_cast<intptr_t>(0x0092CAC0));
     sendMessage(hwnd1A8, kCbAddString, 0, static_cast<intptr_t>(0x0092CAB4));
 
-    data = lift_field<void*>(self, 0x184);
+    data = lift_field<void*>(self, lifted_layout::EventViewIndicator_Fields::kOffset_field_0x184);
     uintptr_t sel2 = lift_field<uint32_t>(data, 0x188);
     sendMessage(hwnd1A8, kCbSetCurSel, sel2, 0);
 
-    data = lift_field<void*>(self, 0x184);
+    data = lift_field<void*>(self, lifted_layout::EventViewIndicator_Fields::kOffset_field_0x184);
     uint8_t checked = lift_field<uint8_t>(data, 0x178);
-    sendMessage(lift_field<void*>(self, 0xA8), kBmSetCheck, checked, 0);
+    sendMessage(lift_field<void*>(self, lifted_layout::EventViewIndicator_Fields::kOffset_field_0xa8), kBmSetCheck, checked, 0);
 
-    data = lift_field<void*>(self, 0x184);
+    data = lift_field<void*>(self, lifted_layout::EventViewIndicator_Fields::kOffset_field_0x184);
     int32_t val = lift_field<int32_t>(data, 0x17C);
 
     alignas(8) uint8_t strBuf[0x1C];

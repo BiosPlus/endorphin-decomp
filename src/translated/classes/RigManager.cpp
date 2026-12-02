@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/RigManager.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "RigManager.h"
 
 // [0x004966A0]
 namespace lift_004966A0 {

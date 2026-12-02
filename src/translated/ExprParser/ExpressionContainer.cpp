@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/ExpressionContainer.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_ExpressionContainer.h"
 
 // [0x0069A1F0]
 namespace lift_0069A1F0 {
@@ -21,19 +22,19 @@ void* __thiscall fn_0069A1F0(void* self, void* out, uint32_t key) {
         return out;
     }
 
-    uint8_t* vec_begin = lift_field<uint8_t*>(base, 0x1C);
+    uint8_t* vec_begin = lift_field<uint8_t*>(base, lifted_layout::ExprParser_ExpressionContainer_Fields::kOffset_field_0x1c);
     uint32_t idx = *idx_ptr;
     if (!vec_begin) {
         mem_00925134();
     } else {
-        uint8_t* vec_end = lift_field<uint8_t*>(base, 0x20);
+        uint8_t* vec_end = lift_field<uint8_t*>(base, lifted_layout::ExprParser_ExpressionContainer_Fields::kOffset_field_0x20);
         int32_t count = static_cast<int32_t>(vec_end - vec_begin) >> 3;
         if (idx >= static_cast<uint32_t>(count)) {
             mem_00925134();
         }
     }
 
-    vec_begin = lift_field<uint8_t*>(base, 0x1C);
+    vec_begin = lift_field<uint8_t*>(base, lifted_layout::ExprParser_ExpressionContainer_Fields::kOffset_field_0x1c);
     ext_006721F0(out, static_cast<DWORD>(reinterpret_cast<uintptr_t>(vec_begin + idx * 8)));
     return out;
 }
@@ -209,7 +210,7 @@ void __thiscall fn_0069ACC0(uint8_t* self, uint8_t* xml_node) {
     }
 
     uint8_t* vec = self + 0x04;
-    uint32_t begin_addr = *reinterpret_cast<uint32_t*>(self + 0x08);
+    uint32_t begin_addr = lift_field<uint32_t>(self, lifted_layout::ExprParser_ExpressionContainer_Fields::kOffset_field_0x08);
     int32_t count = 0;
     if (begin_addr != 0) {
         uint32_t end_addr = *reinterpret_cast<uint32_t*>(vec + 0x08);
@@ -263,7 +264,7 @@ void* __thiscall fn_00699E90(void* self, void* xml_node) {
     ext_00427550(&name_prop, container_name);
 
     uint8_t* vec_base = base + 0x04;
-    uint8_t* it = lift_field<uint8_t*>(base, 0x08);
+    uint8_t* it = lift_field<uint8_t*>(base, lifted_layout::ExprParser_ExpressionContainer_Fields::kOffset_field_0x08);
     if (it > lift_field<uint8_t*>(vec_base, 0x08)) {
         mem_00925134();
     }

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/TransformRefNode.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "TransformRefNode.h"
 #include <new>
 #include <string>
 
@@ -207,7 +208,7 @@ void __thiscall fn_00626510(void* self, void* outStr) {
     using AssignStrFn  = void*(__thiscall*)(void*, const void*);
     using DtorFn       = void(__thiscall*)(void*);
 
-    void* child = lift_field<void*>(self, 0x94);
+    void* child = lift_field<void*>(self, lifted_layout::TransformRefNode_Fields::kOffset_field_0x94);
     if (child != nullptr) {
         uint32_t* vtable = *reinterpret_cast<uint32_t**>(child);
         auto vfunc = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x74 / 4]);

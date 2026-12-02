@@ -33,21 +33,21 @@ namespace lift_0048F920 {
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x44 uint32_t field_0x44
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x48 uint32_t field_0x48
 void* fn_0048F920(void* self, uint8_t flags) {
-    void*& p40 = lift_field<void*>(self, 0x40);
+    void*& p40 = lift_field<void*>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x40);
     if (p40 != nullptr) {
         ext_006A5C5C(p40);
     }
     p40 = nullptr;
-    lift_field<uint32_t>(self, 0x44) = 0;
-    lift_field<uint32_t>(self, 0x48) = 0;
+    lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x44) = 0;
+    lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x48) = 0;
 
-    void*& p30 = lift_field<void*>(self, 0x30);
+    void*& p30 = lift_field<void*>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x30);
     if (p30 != nullptr) {
         ext_006A5C5C(p30);
     }
     p30 = nullptr;
-    lift_field<uint32_t>(self, 0x34) = 0;
-    lift_field<uint32_t>(self, 0x38) = 0;
+    lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x34) = 0;
+    lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x38) = 0;
 
     ext_00665810(self);
 
@@ -79,20 +79,20 @@ void fn_0048ED30(void* self) {
         reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
     };
 
-    uintptr_t cur1 = reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x30));
-    if (cur1 > lift_field<uint32_t>(self, 0x34)) {
+    uintptr_t cur1 = reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x30));
+    if (cur1 > lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x34)) {
         invalid_parameter();
     }
 
     for (;;) {
-        uintptr_t end1 = lift_field<uint32_t>(self, 0x34);
-        if (reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x30)) > end1) {
+        uintptr_t end1 = lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x34);
+        if (reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x30)) > end1) {
             invalid_parameter();
         }
         if (cur1 == end1) {
             break;
         }
-        if (cur1 >= lift_field<uint32_t>(self, 0x34)) {
+        if (cur1 >= lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x34)) {
             invalid_parameter();
         }
         void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(cur1)));
@@ -100,26 +100,26 @@ void fn_0048ED30(void* self) {
         auto vfunc = reinterpret_cast<void(__thiscall*)(void*, void*)>(
             *reinterpret_cast<uintptr_t*>(vtable + 0x124));
         vfunc(obj, reinterpret_cast<void*>(cur1 + 4));
-        if (cur1 >= lift_field<uint32_t>(self, 0x34)) {
+        if (cur1 >= lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x34)) {
             invalid_parameter();
         }
         cur1 += 0xC;
     }
 
-    uintptr_t cur2 = reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x40));
-    if (cur2 > lift_field<uint32_t>(self, 0x44)) {
+    uintptr_t cur2 = reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x40));
+    if (cur2 > lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x44)) {
         invalid_parameter();
     }
 
     for (;;) {
-        uintptr_t end2 = lift_field<uint32_t>(self, 0x44);
-        if (reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x40)) > end2) {
+        uintptr_t end2 = lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x44);
+        if (reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x40)) > end2) {
             invalid_parameter();
         }
         if (cur2 == end2) {
             break;
         }
-        if (cur2 >= lift_field<uint32_t>(self, 0x44)) {
+        if (cur2 >= lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x44)) {
             invalid_parameter();
         }
         void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(cur2)));
@@ -128,7 +128,7 @@ void fn_0048ED30(void* self) {
         auto vfunc = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(
             *reinterpret_cast<uintptr_t*>(vtable + 0x120));
         vfunc(obj, arg);
-        if (cur2 >= lift_field<uint32_t>(self, 0x44)) {
+        if (cur2 >= lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x44)) {
             invalid_parameter();
         }
         cur2 += 0x8;
@@ -150,7 +150,7 @@ void fn_0048ED30(void* self) {
     auto vtable2 = *reinterpret_cast<uintptr_t*>(target);
     auto vfunc_120 = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(
         *reinterpret_cast<uintptr_t*>(vtable2 + 0x120));
-    vfunc_120(target, lift_field<uint32_t>(self, 0x24));
+    vfunc_120(target, lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x24));
 }
 } // namespace lift_0048ED30
 
@@ -240,8 +240,8 @@ void* __thiscall fn_0048E9D0(void* self, void* dst) {
 
     reinterpret_cast<OstreamCtor>(static_cast<uintptr_t>(mem_00924E4C))(oss, 2 /* ios::out */, 1);
 
-    int val1 = static_cast<int>(lift_field<uint32_t>(self, 0x14));
-    int val2 = static_cast<int>(lift_field<uint32_t>(self, 0x1C));
+    int val1 = static_cast<int>(lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x14));
+    int val2 = static_cast<int>(lift_field<uint32_t>(self, lifted_layout::Commands_SetTriggeredEventFrameRangeCommand_Fields::kOffset_field_0x1c));
 
     void* os = reinterpret_cast<uint8_t*>(ext_00435D00(oss, "Set Event Frame Range To ( "));
     os = reinterpret_cast<ShiftIntFn>(static_cast<uintptr_t>(mem_00924E5C))(os, val1);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/CompoundSensorHorizontalPlane.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Sensors_CompoundSensorHorizontalPlane.h"
 
 extern "C" void (*mem_00925134)();   // CRT _invalid_parameter_noinfo (IAT slot)
 // @name Sensors::CompoundSensorHorizontalPlane::vfunc_27
@@ -49,23 +50,23 @@ const float* vcall_vec3_slot14(void* obj) {
 // [0x0062F360] Sensors::CompoundSensorHorizontalPlane::vfunc_27 (615 bytes)
 void fn_0062F360(void* self) {
     // Child-sensor array at +0x2c (begin) / +0x30 (end).
-    void** elems = lift_field<void**>(self, 0x2c);
-    void** elemsEnd = lift_field<void**>(self, 0x30);
+    void** elems = lift_field<void**>(self, lifted_layout::Sensors_CompoundSensorHorizontalPlane_Fields::kOffset_field_0x2c);
+    void** elemsEnd = lift_field<void**>(self, lifted_layout::Sensors_CompoundSensorHorizontalPlane_Fields::kOffset_field_0x30);
     if (elems == nullptr || elemsEnd - elems == 0) {
         mem_00925134();
     }
     const Vec3 p0 = load_vec3(vcall_vec3_slot14(elems[0]));
 
-    elems = lift_field<void**>(self, 0x2c);
-    elemsEnd = lift_field<void**>(self, 0x30);
+    elems = lift_field<void**>(self, lifted_layout::Sensors_CompoundSensorHorizontalPlane_Fields::kOffset_field_0x2c);
+    elemsEnd = lift_field<void**>(self, lifted_layout::Sensors_CompoundSensorHorizontalPlane_Fields::kOffset_field_0x30);
     if (elems == nullptr || elemsEnd - elems <= 1) {
         mem_00925134();
     }
     const Vec3 p1 = load_vec3(vcall_vec3_slot14(elems[1]));
 
     // Cache the two positions in the object.
-    lift_field<Vec3>(self, 0x78) = p0;
-    lift_field<Vec3>(self, 0x84) = p1;
+    lift_field<Vec3>(self, lifted_layout::Sensors_CompoundSensorHorizontalPlane_Fields::kOffset_field_0x78) = p0;
+    lift_field<Vec3>(self, lifted_layout::Sensors_CompoundSensorHorizontalPlane_Fields::kOffset_field_0x84) = p1;
 
     // C = p0 x p1 ; M = C x p0
     const Vec3 c = cross(p0, p1);
@@ -74,26 +75,26 @@ void fn_0062F360(void* self) {
     const Vec3 v = cross(p0, m);
 
     // Reference offset W from the sub-object at +0x38.
-    const Vec3 w = load_vec3(reinterpret_cast<const float*>(ext_005B6930(lift_field<void*>(self, 0x38))));
+    const Vec3 w = load_vec3(reinterpret_cast<const float*>(ext_005B6930(lift_field<void*>(self, lifted_layout::Sensors_CompoundSensorHorizontalPlane_Fields::kOffset_field_0x38))));
 
     // A = M + W ; B = V + W
     const Vec3 a{m.x + w.x, m.y + w.y, m.z + w.z};
     const Vec3 b{v.x + w.x, v.y + w.y, v.z + w.z};
 
     // Plane terms, computed in double and stored as double.
-    lift_field<double>(self, 0x58) =
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorHorizontalPlane_Fields::kOffset_field_0x58) =
         (double(a.z) - b.z) * w.y + (double(b.z) - w.z) * a.y + (double(w.z) - a.z) * b.y;
 
-    lift_field<double>(self, 0x60) =
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorHorizontalPlane_Fields::kOffset_field_0x60) =
         (double(b.x) - w.x) * a.z + (double(a.x) - b.x) * w.z + (double(w.x) - a.x) * b.z;
 
-    lift_field<double>(self, 0x68) =
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorHorizontalPlane_Fields::kOffset_field_0x68) =
         (double(b.y) - w.y) * a.x + (double(a.y) - b.y) * w.x + (double(w.y) - a.y) * b.x;
 
     const double k = double(b.z) * a.y - double(b.x) * a.z;
     const double l = double(b.x) * w.z - double(b.z) * w.y;
     const double n = double(w.y) * a.z - double(w.z) * a.y;
-    lift_field<double>(self, 0x70) =
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorHorizontalPlane_Fields::kOffset_field_0x70) =
         -double(w.x) * k - double(a.x) * l - double(b.x) * n;
 }
 

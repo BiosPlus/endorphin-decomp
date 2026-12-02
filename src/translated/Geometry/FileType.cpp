@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Geometry/FileType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Geometry_FileType.h"
 
 // Known callee 0x005B1140: sub_005B1140 (Stores address of mem_0095F7EC into field at offset +0x0.)
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)

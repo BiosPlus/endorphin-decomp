@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/PhysicsDebug.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "UtilityGraphics_PhysicsDebug.h"
 
 // [0x00539DF0]
 namespace lift_00539DF0 {

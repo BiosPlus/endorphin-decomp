@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/DiamondMarker.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_DiamondMarker.h"
 #include <cmath>
 #include <cstdint>
 
@@ -61,8 +62,8 @@ extern int32_t __thiscall fn_004410E0(void* self, const Point2D* pt) {
         return 3;
     }
 
-    const uint8_t flag_8c = lift_field<uint8_t>(self, 0x8c);
-    const uint8_t flag_8d = lift_field<uint8_t>(self, 0x8d);
+    const uint8_t flag_8c = lift_field<uint8_t>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x8c);
+    const uint8_t flag_8d = lift_field<uint8_t>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x8d);
     if (flag_8c == 0 && flag_8d == 0) {
         return 2;
     }
@@ -70,7 +71,7 @@ extern int32_t __thiscall fn_004410E0(void* self, const Point2D* pt) {
     const int32_t v1 = static_cast<int32_t>(ext_00441020(self));
     const int32_t v2 = ext_00441040(self);
 
-    const void* obj_48 = lift_field<void*>(self, 0x48);
+    const void* obj_48 = lift_field<void*>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x48);
     const double d_sub = lift_field<double>(obj_48, 0x110);
     const double d_add = lift_field<double>(obj_48, 0x118);
     const double d_mul = lift_field<double>(obj_48, 0x120);
@@ -78,7 +79,7 @@ extern int32_t __thiscall fn_004410E0(void* self, const Point2D* pt) {
     const int32_t x1 = static_cast<int32_t>(std::llrint((static_cast<double>(v1) - d_sub) * d_mul + d_add + mem_0092BD70));
     const int32_t x2 = static_cast<int32_t>(std::llrint((static_cast<double>(v2) - d_sub) * d_mul + d_add + mem_0092BD70));
 
-    const uint8_t flag_89 = lift_field<uint8_t>(self, 0x89);
+    const uint8_t flag_89 = lift_field<uint8_t>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x89);
     if (flag_8c != 0 && v1 == v2 && flag_89 != 0) {
         return 0;
     }
@@ -147,7 +148,7 @@ DiamondRect* __thiscall fn_004416E0(void* self, DiamondRect* outRect, void* pDC,
     int32_t diamondRight = left + halfH;
     int32_t diamondBottom = top + height;
 
-    void* field48 = lift_field<void*>(self, 0x48);
+    void* field48 = lift_field<void*>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x48);
     int32_t minX = lift_field<int32_t>(field48, 0xfc);
     if (left < minX) {
         outRect->left = diamondLeft;
@@ -162,15 +163,15 @@ DiamondRect* __thiscall fn_004416E0(void* self, DiamondRect* outRect, void* pDC,
     ext_0066A310(vec1);
     ext_0066A310(vec2);
 
-    if (lift_field<uint8_t>(self, 0x88) != 0) {
-        float* c = lift_field<float*>(self, 0x74);
+    if (lift_field<uint8_t>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x88) != 0) {
+        float* c = lift_field<float*>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x74);
         ext_00669E40(vec1, c[0], c[1], c[2], 1.0f);
         ext_00669E40(vec2, 0.0f, 0.0f, 0.0f, 1.0f);
-    } else if (lift_field<uint8_t>(self, 0x8b) == 0) {
+    } else if (lift_field<uint8_t>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x8b) == 0) {
         ext_00669E40(vec1, mem_009324A4, mem_009324A4, mem_009324A4, 1.0f);
         ext_00669E40(vec2, mem_00932478, mem_00932478, mem_00932478, 1.0f);
     } else {
-        float* c = lift_field<float*>(self, 0x70);
+        float* c = lift_field<float*>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x70);
         ext_00669E40(vec1, c[0], c[1], c[2], 1.0f);
         ext_00669E40(vec2, 0.0f, 0.0f, 0.0f, 1.0f);
     }
@@ -235,7 +236,7 @@ void* fn_00441220(void* self, RECT* rect, void* dc, void* src) {
     const uint32_t wAdj = static_cast<uint32_t>(w) + static_cast<uint32_t>(w % 2);
     const int32_t half = static_cast<int32_t>(wAdj) / 2;
 
-    const bool mirrored = lift_field<uint8_t>(self, 0x89) != 0;
+    const bool mirrored = lift_field<uint8_t>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x89) != 0;
     const int32_t tipX = mirrored ? x - half : x + half;
 
     POINT pts[3];
@@ -252,11 +253,11 @@ void* fn_00441220(void* self, RECT* rect, void* dc, void* src) {
     }
 
     // Pick the float* field; dereference it (the value is used as a call receiver below).
-    const bool useAlt = lift_field<uint8_t>(self, 0x88) != 0;
+    const bool useAlt = lift_field<uint8_t>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x88) != 0;
     const uint32_t v = *reinterpret_cast<const uint32_t*>(
-        useAlt ? lift_field<void*>(self, 0x74) : lift_field<void*>(self, 0x70));
+        useAlt ? lift_field<void*>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x74) : lift_field<void*>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x70));
 
-    void* obj48 = lift_field<void*>(self, 0x48);
+    void* obj48 = lift_field<void*>(self, lifted_layout::MultiTrackView_DiamondMarker_Fields::kOffset_field_0x48);
     void* sub = static_cast<char*>(obj48) + 0x1B4;
 
     auto callA = reinterpret_cast<ThisCall2>(&ext_0066A180);

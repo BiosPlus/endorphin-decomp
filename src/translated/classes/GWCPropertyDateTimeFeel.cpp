@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyDateTimeFeel.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCPropertyDateTimeFeel.h"
 
 // [0x006B1EB0] GWCPropertyDateTimeFeel::vfunc_5 (485 bytes)
 namespace lift_006B1EB0 {
@@ -39,7 +40,7 @@ void fn_006B1EB0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     void* helper = ext_006B4440(reinterpret_cast<void*>(static_cast<uintptr_t>(a5)));
     int32_t flag = ext_006B4090(helper);
 
-    void* existing = lift_field<void*>(self, 0x04);
+    void* existing = lift_field<void*>(self, lifted_layout::GWCPropertyDateTimeFeel_Fields::kOffset_field_0x04);
     if (existing != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(existing);
         reinterpret_cast<VDestructorFn>(vtbl[1])(existing, 1);
@@ -54,11 +55,11 @@ void fn_006B1EB0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     DWORD rect[4] = {0, 0, 0, 0};
     void** ctrl_vtbl = *reinterpret_cast<void***>(ctrl);
     reinterpret_cast<CreateCtrlFn>(ctrl_vtbl[0x13C / 4])(
-        ctrl, flags, rect, lift_field<void*>(self, 0x0C), lift_field<DWORD>(self, 0x08));
+        ctrl, flags, rect, lift_field<void*>(self, lifted_layout::GWCPropertyDateTimeFeel_Fields::kOffset_field_0x0C), lift_field<DWORD>(self, lifted_layout::GWCPropertyDateTimeFeel_Fields::kOffset_field_0x08));
 
-    lift_field<void*>(self, 0x04) = ctrl;
+    lift_field<void*>(self, lifted_layout::GWCPropertyDateTimeFeel_Fields::kOffset_field_0x04) = ctrl;
 
-    void* parent = lift_field<void*>(self, 0x0C);
+    void* parent = lift_field<void*>(self, lifted_layout::GWCPropertyDateTimeFeel_Fields::kOffset_field_0x0C);
     HWND parent_hwnd = lift_field<HWND>(parent, 0x20);
     reinterpret_cast<SendMessageAFn>(mem_00925694)(
         parent_hwnd, mem_00B5D20C, reinterpret_cast<WPARAM>(ctrl), 0);
@@ -74,7 +75,7 @@ void fn_006B1EB0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
 
     void** cdc_vtbl = *reinterpret_cast<void***>(cdc);
     void* old_font = reinterpret_cast<SelectObjFn>(cdc_vtbl[0x30 / 4])(
-        cdc, ext_006A7BF0(lift_field<void*>(self, 0x0C)));
+        cdc, ext_006A7BF0(lift_field<void*>(self, lifted_layout::GWCPropertyDateTimeFeel_Fields::kOffset_field_0x0C)));
 
     DWORD cstr[1] = {0};
     SIZE sz = {0, 0};

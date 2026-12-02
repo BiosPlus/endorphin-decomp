@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Commands/MirrorFluidObjectCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Commands_MirrorFluidObjectCommand.h"
 #include <new>
 #include <string>
 
@@ -41,22 +42,22 @@ namespace lift_005AC780 {
 // @field Commands::MirrorCollisionModelCommand +0x10 void* field_0x10
 // @field Commands::MirrorCollisionModelCommand +0x14 void* field_0x14
 void __thiscall fn_005AC780(void* self) {
-    if (lift_field<void*>(self, 0x14) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x14) == nullptr) {
         return;
     }
-    if (lift_field<void*>(self, 0x10) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x10) == nullptr) {
         return;
     }
 
-    void* obj = lift_field<void*>(self, 0x10);
+    void* obj = lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x10);
     int32_t r = (static_cast<void>(obj), ext_00468180());
     ext_00468F70(reinterpret_cast<void*>(static_cast<intptr_t>(r)), static_cast<uint32_t>(0));
 
-    obj = lift_field<void*>(self, 0x10);
-    void* owner = lift_field<void*>(self, 0x14);
+    obj = lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x10);
+    void* owner = lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x14);
     ext_005BF570(owner, obj);
 
-    lift_field<void*>(self, 0x10) = nullptr;
+    lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x10) = nullptr;
 }
 } // namespace lift_005AC780
 
@@ -84,8 +85,8 @@ namespace lift_005ACDE0 {
 // @field Commands::MirrorCollisionModelCommand +0x1c void* field_0x1c
 // @field Commands::MirrorCollisionModelCommand +0x20 void* field_0x20
 void fn_005ACDE0(void* self) {
-    if (lift_field<void*>(self, 0x14) == nullptr) return;
-    if (lift_field<void*>(self, 0x18) == nullptr) return;
+    if (lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x14) == nullptr) return;
+    if (lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x18) == nullptr) return;
 
     // Stack frame holding the two local helper objects (original: [esp+0x0c] and [esp+0x18]).
     alignas(8) uint8_t frame[0xb0] = {};
@@ -95,25 +96,25 @@ void fn_005ACDE0(void* self) {
     void* mem = ext_006A5C62(static_cast<uint32_t>(0x19C));
     void* edi = nullptr;
     if (mem != nullptr) {
-        edi = ext_005CC5C0(mem, lift_field<void*>(self, 0x18));
+        edi = ext_005CC5C0(mem, lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x18));
     }
 
     // Release the previous object at +0x1c (scalar deleting dtor, flag 1) if it changed.
-    void* old = lift_field<void*>(self, 0x1c);
+    void* old = lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x1c);
     if (edi != old && old != nullptr) {
         void** vtbl = lift_field<void**>(old, 0);
         using DeleteFn = void (*)(void* thisPtr, int flags);
         reinterpret_cast<DeleteFn>(vtbl[0])(old, 1);
     }
 
-    lift_field<void*>(self, 0x1c) = edi;
-    lift_field<void*>(self, 0x10) = edi;
-    lift_field<void*>(self, 0x1c) = nullptr;
+    lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x1c) = edi;
+    lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x10) = edi;
+    lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x1c) = nullptr;
 
-    ext_005BF510(lift_field<void*>(self, 0x14), reinterpret_cast<void**>(edi));
-    ext_00587180(lift_field<void*>(self, 0x14), lift_field<void*>(self, 0x10));
+    ext_005BF510(lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x14), reinterpret_cast<void**>(edi));
+    ext_00587180(lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x14), lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x10));
 
-    ext_005AC9C0(objB, lift_field<void*>(self, 0x10), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x18))), reinterpret_cast<const float*>(static_cast<uint8_t*>(self) + 0x20));
+    ext_005AC9C0(objB, lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x10), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::Commands_MirrorFluidObjectCommand_Fields::kOffset_field_0x18))), reinterpret_cast<const float*>(static_cast<uint8_t*>(self) + 0x20));
 
     ext_005AC560(objA);
     ext_00665810(objA);

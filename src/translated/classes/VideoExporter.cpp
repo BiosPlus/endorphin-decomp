@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/VideoExporter.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "VideoExporter.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -20,7 +21,7 @@ extern uint32_t mem_00993838;
 extern int __thiscall fn_00404150(void* self, int32_t count, void* out) {
     ext_00558080(self, count, out);
 
-    float target = lift_field<float>(self, 0x174);
+    float target = lift_field<float>(self, lifted_layout::VideoExporter_Fields::kOffset_field_0x174);
     int n = ext_0041CD60(out);
     for (int i = 0; i < n; ++i) {
         float* begin = lift_field<float*>(out, 0x04);

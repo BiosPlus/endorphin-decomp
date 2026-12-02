@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Power.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_Power.h"
 
 // [0x006A12C0] ExprParser::Operators::Power::vfunc_3 (190 bytes)
 namespace lift_006A12C0 {

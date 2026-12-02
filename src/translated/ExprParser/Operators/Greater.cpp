@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Greater.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_Greater.h"
 
 // [0x006A0800] ExprParser::Operators::Greater::vfunc_3 (90 bytes)
 // @name ExprParser::Operators::Greater::vfunc_3

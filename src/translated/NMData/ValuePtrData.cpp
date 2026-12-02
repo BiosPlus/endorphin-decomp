@@ -45,7 +45,7 @@ uint32_t fn_00682CE0(void* self, uint32_t a1, uint32_t a2, uint32_t* a3) {
         return a1;
     }
 
-    void* obj = lift_field<void*>(self, 0x28);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_field_0x28);
     if (obj != nullptr) {
         void** vtbl = lift_field<void**>(obj, 0);
         VFn fn = reinterpret_cast<VFn>(vtbl[0x30 / sizeof(void*)]);
@@ -74,7 +74,7 @@ namespace lift_00682C70 {
 extern void* __thiscall fn_00682C70(void* self, void* arg1, uint32_t arg2) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     if (arg2 == 0x67 || arg2 == 0x66) {
-        void* obj = *reinterpret_cast<void**>(base + 0x4C);
+        void* obj = lift_field<void*>(base, lifted_layout::NMData_ValuePtrData_Fields::kOffset_dispatched_0x4C);
         if (obj != nullptr) {
             void** vtable = *reinterpret_cast<void***>(obj);
             using VFunc60 = void* (__thiscall*)(void*, void*);
@@ -174,7 +174,7 @@ void* fn_00682A00(void* self, void* arg) {
     int32_t vresult = reinterpret_cast<VFn>(vtable[12])(vobj);
     ext_00640A50(name_obj, static_cast<int>(vresult));
 
-    ext_00662810(arg, reinterpret_cast<const void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00AA23D4))), &lift_field<void*>(self, 0x24));
+    ext_00662810(arg, reinterpret_cast<const void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00AA23D4))), &lift_field<void*>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_field_0x24));
 
     if (lift_field<uint32_t>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_assignment) != 0) {
         void* tmp = ext_00640110(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00AA23E4))));
@@ -190,7 +190,7 @@ void* fn_00682A00(void* self, void* arg) {
         ext_00427550(&tmp, s);
     }
 
-    void* target_obj = lift_field<void*>(self, 0x84);
+    void* target_obj = lift_field<void*>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_field_0x84);
     void* target = &lift_field<uint8_t>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_only_0x40);
     if (target_obj != nullptr && mem_00B5A0B8 != 0) {
         target = target_obj;
@@ -287,7 +287,7 @@ void __thiscall fn_006863A0(void* self, void* xmlNode) {
         (static_cast<void>(&id_prop_ptr), ext_0053F5F0(&parsed_id));
 
         void* obj = ext_00671100(static_cast<DWORD>(parsed_id));
-        lift_field<void*>(base, 0x20) = obj;
+        lift_field<void*>(base, lifted_layout::NMData_ValuePtrData_Fields::kOffset_dispatched) = obj;
 
         BufferedPair_006863A0 pair{0, nullptr};
         std::string* field_24 = reinterpret_cast<std::string*>(base + 0x24);

@@ -20,7 +20,7 @@ uintptr_t fn_004F2DB0(void* self) {
     ext_00469530(delegate, 5, static_cast<uint32_t>(0));
 
     // ecx = this->field_0x04; push 1; call selectIndexAndDispatch(owner, 1)
-    void* owner = lift_field<void*>(self, 0x04);
+    void* owner = lift_field<void*>(self, lifted_layout::VMCSModes_SimulationMode_Fields::kOffset_field_0x04);
     ext_004667A0(owner, static_cast<int>(1));
 
     // eax = owner; ecx = owner->field_0xc (thiscall receiver for the tail call)
@@ -99,7 +99,7 @@ void fn_004F2C60(void* self) {
     }
 
     ext_00469530(obj8, 5, static_cast<uint32_t>(0));
-    ext_004667A0(lift_field<void*>(self, 0x04), static_cast<int>(1));
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_SimulationMode_Fields::kOffset_field_0x04), static_cast<int>(1));
 
     if (edi) {
         mem_00AD89B4 -= 1;

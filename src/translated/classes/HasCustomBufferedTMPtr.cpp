@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/HasCustomBufferedTMPtr.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "HasCustomBufferedTMPtr.h"
 
 // [0x00532510] HasCustomBufferedTMPtr::vfunc_11 (20 bytes)
 namespace lift_00532510 {
@@ -14,8 +15,8 @@ extern uintptr_t mem_009253C8; // ".sb"
 // @field HasCustomBufferedTMPtr +0x04 uint32_t field_0x4
 // @field HasCustomBufferedTMPtr +0x08 uint32_t field_0x8
 void fn_00532510(void* self) {
-    uint32_t index = lift_field<uint32_t>(self, 0x4);
-    void* wrapper = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x8)));
+    uint32_t index = lift_field<uint32_t>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x4);
+    void* wrapper = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x8)));
     uint32_t matrix = ext_00661B50(wrapper, index);
     auto gl_mult_matrixf = reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_009253C8);
     gl_mult_matrixf(matrix);
@@ -32,8 +33,8 @@ namespace lift_00532560 {
 // @field HasCustomBufferedTMPtr +0x04 uint32_t field_0x4
 // @field HasCustomBufferedTMPtr +0x08 uint32_t field_0x8
 uint32_t fn_00532560(void* self, void* arg) {
-    uint32_t index = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x4);
-    void* owner    = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x8);
+    uint32_t index = lift_field<uint32_t>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x4);
+    void* owner    = lift_field<void*>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x8);
 
     uint32_t element = ext_00661B50(owner, index);
 
@@ -55,8 +56,8 @@ namespace lift_005324E0 {
 // @field HasCustomBufferedTMPtr +0x08 uint32_t field_0x8
 void fn_005324E0(void* self, void* dest) {
     uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t index = *reinterpret_cast<uint32_t*>(base + 0x4);
-    void* wrapper = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(base + 0x8)));
+    uint32_t index = lift_field<uint32_t>(base, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x4);
+    void* wrapper = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x8)));
 
     uint32_t srcAddr = ext_00661B50(wrapper, index);
     const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(srcAddr));
@@ -81,8 +82,8 @@ extern int mem_009253D0; // ">sb"
 // @field HasCustomBufferedTMPtr +0x08 uint32_t field_0x8
 void fn_00532530(void* self) {
     // Original: index = [self+0x4]; wrapper = [self+0x8]; p = ext_00661B50(wrapper, index)
-    const uint32_t index = lift_field<uint32_t>(self, 0x4);
-    const uint32_t wrapper = lift_field<uint32_t>(self, 0x8);
+    const uint32_t index = lift_field<uint32_t>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x4);
+    const uint32_t wrapper = lift_field<uint32_t>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x8);
     void* p = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00661B50(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapper)), index)));
 
     // Translation components are read from p+0x30 (x), p+0x34 (y), p+0x38 (z).
@@ -121,8 +122,8 @@ void* fn_00532720(void* self, void* out) {
     lift_field<float>(out, 0x18) = 0.0f;
 
     // eax = [self+4] (index); ecx = [self+8] (this for callee)
-    const uint32_t index = lift_field<uint32_t>(self, 0x04);
-    const uint32_t wrapper = lift_field<uint32_t>(self, 0x08);
+    const uint32_t index = lift_field<uint32_t>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x4);
+    const uint32_t wrapper = lift_field<uint32_t>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x8);
 
     const uint32_t element = ext_00661B50(
         reinterpret_cast<void*>(static_cast<uintptr_t>(wrapper)), index);
@@ -144,8 +145,8 @@ namespace lift_00532700 {
 // @field HasCustomBufferedTMPtr +0x4 uint32_t field_0x4
 // @field HasCustomBufferedTMPtr +0x8 uint32_t field_0x8
 uint32_t __thiscall fn_00532700(void* self, uint32_t arg) {
-    const uint32_t index = lift_field<uint32_t>(self, 0x4);
-    const uint32_t thisVal = lift_field<uint32_t>(self, 0x8);
+    const uint32_t index = lift_field<uint32_t>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x4);
+    const uint32_t thisVal = lift_field<uint32_t>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x8);
 
     void* result = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(arg), ext_00661B50(reinterpret_cast<void*>(static_cast<uintptr_t>(thisVal)), index))));
     ext_004F9950(result, static_cast<float*>(nullptr));
@@ -164,8 +165,8 @@ namespace lift_00532590 {
 // @field HasCustomBufferedTMPtr +0x04 uint32_t field_0x4
 // @field HasCustomBufferedTMPtr +0x08 uint32_t field_0x8
 uint32_t fn_00532590(void* self, void* target) {
-    const uint32_t index = lift_field<uint32_t>(self, 0x4);
-    const uint32_t wrapper = lift_field<uint32_t>(self, 0x8);
+    const uint32_t index = lift_field<uint32_t>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x4);
+    const uint32_t wrapper = lift_field<uint32_t>(self, lifted_layout::HasCustomBufferedTMPtr_Fields::kOffset_field_0x8);
     const uint32_t elem = ext_00661B50(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapper)), index);
 
     const uint32_t arg = elem + 0x30;

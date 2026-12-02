@@ -17,7 +17,7 @@ extern int (__stdcall* mem_009253E0)(void* hdc, void* hglrc);
 
 void __thiscall fn_00536E80(void* self) {
     uint8_t* base = static_cast<uint8_t*>(self);
-    if (*reinterpret_cast<uint32_t*>(base + 0x30) == 0) {
+    if (lift_field<uint32_t>(base, lifted_layout::OglRenderer_Fields::kOffset_field_0x30) == 0) {
         mem_009253E0(nullptr, nullptr);
     }
     ext_0065C650(base + 0x10);
@@ -54,11 +54,11 @@ namespace lift_00536D00 {
 // @field OglRenderer +0x464 uint8_t field_0x464
 
 void OglRenderer_vfunc_12(void* self) {
-    uint32_t idx = lift_field<uint32_t>(self, 0x194);
+    uint32_t idx = lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x194);
     uint32_t stride = idx * 60u; // (idx << 4) - idx, then *4 in addressing = idx * 60
     uint8_t& flag = lift_field<uint8_t>(self, static_cast<ptrdiff_t>(0xB8u + stride));
     flag = static_cast<uint8_t>(flag == 0 ? 1 : 0);
-    lift_field<uint8_t>(self, 0x464) = 1;
+    lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x464) = 1;
 }
 } // namespace lift_00536D00
 
@@ -99,11 +99,11 @@ namespace lift_00533380 {
 void __thiscall fn_00533380(void* self, float value) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     if (base[0x379] != 0) {
-        *reinterpret_cast<float*>(base + 0x390) = value;
+        lift_field<float>(base, lifted_layout::OglRenderer_Fields::kOffset_param_b_true) = value;
     } else {
-        *reinterpret_cast<float*>(base + 0x380) = value;
+        lift_field<float>(base, lifted_layout::OglRenderer_Fields::kOffset_param_b_false) = value;
     }
-    *reinterpret_cast<float*>(base + 0x458) = value;
+    lift_field<float>(base, lifted_layout::OglRenderer_Fields::kOffset_field_0x458) = value;
     base[0x430] = 1;
 
     uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(self);
@@ -125,15 +125,15 @@ namespace lift_00533340 {
 
 void OglRenderer_vfunc_15(void* self, float value) {
     uint8_t* base = static_cast<uint8_t*>(self);
-    if (*reinterpret_cast<uint8_t*>(base + 0x379) != 0) {
-        *reinterpret_cast<float*>(base + 0x38c) = value;
+    if (lift_field<uint8_t>(base, lifted_layout::OglRenderer_Fields::kOffset_useAltParams) != 0) {
+        lift_field<float>(base, lifted_layout::OglRenderer_Fields::kOffset_param_a_true) = value;
     } else {
-        *reinterpret_cast<float*>(base + 0x37c) = value;
+        lift_field<float>(base, lifted_layout::OglRenderer_Fields::kOffset_param_a_false) = value;
     }
-    *reinterpret_cast<float*>(base + 0x454) = value;
+    lift_field<float>(base, lifted_layout::OglRenderer_Fields::kOffset_field_0x454) = value;
     void** vtable = *reinterpret_cast<void***>(base);
     auto vfunc = reinterpret_cast<void (*)(void*)>(vtable[0x154 / sizeof(void*)]);
-    *reinterpret_cast<uint8_t*>(base + 0x430) = 1;
+    lift_field<uint8_t>(base, lifted_layout::OglRenderer_Fields::kOffset_field_0x430) = 1;
     vfunc(self);
 }
 } // namespace lift_00533340
@@ -151,11 +151,11 @@ namespace lift_00533400 {
 void __thiscall OglRenderer_vfunc_18(void* self, uint32_t value) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     if (*(base + 0x379) != 0) {
-        *reinterpret_cast<uint32_t*>(base + 0x394) = value;
+        lift_field<uint32_t>(base, lifted_layout::OglRenderer_Fields::kOffset_param_c_true) = value;
     } else {
-        *reinterpret_cast<uint32_t*>(base + 0x384) = value;
+        lift_field<uint32_t>(base, lifted_layout::OglRenderer_Fields::kOffset_param_c_false) = value;
     }
-    *reinterpret_cast<uint32_t*>(base + 0x44C) = value;
+    lift_field<uint32_t>(base, lifted_layout::OglRenderer_Fields::kOffset_field_0x44C) = value;
     *(base + 0x430) = 1;
 
     uint32_t* vtable = *reinterpret_cast<uint32_t**>(self);
@@ -189,7 +189,7 @@ void fn_00533090(void* self) {
 
     ext_0065C640(lock);
 
-    lift_field<DWORD>(self, 0x30) = mem_00924244();
+    lift_field<DWORD>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x30) = mem_00924244();
 
     HDC hdc = lift_field<HDC>(self, lifted_layout::OglRenderer_Fields::kOffset_hdc);
     HGLRC hglrc = lift_field<HGLRC>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x28_4);
@@ -234,7 +234,7 @@ using OglVirtualFn = void(__thiscall*)(void* self);
 // @field OglRenderer +0x376 uint8_t field_0x376
 void fn_005373F0(void* self, uint8_t flag) {
     // Nothing to do when the flag already has the requested value.
-    if (lift_field<uint8_t>(self, 0x376) == flag) {
+    if (lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x376) == flag) {
         return;
     }
 
@@ -248,7 +248,7 @@ void fn_005373F0(void* self, uint8_t flag) {
 
     // Latch the flag, then start the timer / init record with the value at +0x370.
     uint32_t arg = lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_timerInterval);
-    lift_field<uint8_t>(self, 0x376) = flag;
+    lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x376) = flag;
     ext_00537380(self, arg);
 }
 } // namespace lift_005373F0
@@ -270,8 +270,8 @@ void __thiscall fn_005333C0(void* self, uint32_t val) {
     } else {
         lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_param_d_false) = val;
     }
-    lift_field<uint32_t>(self, 0x450) = val;
-    lift_field<uint8_t>(self, 0x430) = 1;
+    lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x450) = val;
+    lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x430) = 1;
 
     void** vtable = lift_field<void**>(self, lifted_layout::OglRenderer_Fields::kOffset_vtable);
     auto vfn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x154 / sizeof(void*)]);
@@ -364,26 +364,26 @@ void fn_005332A0(void* self, uint8_t flag) {
     lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_useAltParams) = flag;
 
     // Float pair 1: flag ? [+0x38C] : [+0x37C] -> [+0x454]
-    lift_field<float>(self, 0x454) = flag
+    lift_field<float>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x454) = flag
         ? lift_field<float>(self, lifted_layout::OglRenderer_Fields::kOffset_param_a_true)
         : lift_field<float>(self, lifted_layout::OglRenderer_Fields::kOffset_param_a_false);
 
     // Float pair 2: flag ? [+0x390] : [+0x380] -> [+0x458]
-    lift_field<float>(self, 0x458) = flag
+    lift_field<float>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x458) = flag
         ? lift_field<float>(self, lifted_layout::OglRenderer_Fields::kOffset_param_b_true)
         : lift_field<float>(self, lifted_layout::OglRenderer_Fields::kOffset_param_b_false);
 
     // Dword: flag ? [+0x394] : [+0x384] -> [+0x44C]
-    lift_field<uint32_t>(self, 0x44C) = flag
+    lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x44C) = flag
         ? lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_param_c_true)
         : lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_param_c_false);
 
     // Dword: flag ? [+0x398] : [+0x388] -> [+0x450]
-    lift_field<uint32_t>(self, 0x450) = flag
+    lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x450) = flag
         ? lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_param_d_true)
         : lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_param_d_false);
 
-    lift_field<uint8_t>(self, 0x430) = 1;
+    lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x430) = 1;
 
     // Indirect virtual call: (*(void**)self)[+0x154](self)
     void* vtbl = lift_field<void*>(self, lifted_layout::OglRenderer_Fields::kOffset_vtable);
@@ -568,7 +568,7 @@ void fn_00536E50(void* self) {
     // Lock the critical section embedded at this+0x10 (address only, passed on).
     ext_0065C640(reinterpret_cast<uint8_t*>(self) + 0x10);
 
-    if (lift_field<uint32_t>(self, 0x30) == 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x30) == 0) {
         HDC hdc = lift_field<HDC>(self, lifted_layout::OglRenderer_Fields::kOffset_hdc);
         HGLRC hglrc = lift_field<HGLRC>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x28_4);
         // Call through the IAT slot: dereference the slot to get the function pointer.
@@ -623,7 +623,7 @@ void fn_00533100(void* self, uint32_t arg1, uint32_t arg2) {
     reinterpret_cast<VoidThiscallFn>(lift_field<void*>(vt, 0x1DC))(self);
 
     // While the busy flag is set, pump ext_0067ADD0(5).
-    while (lift_field<uint8_t>(self, 0x493) != 0) {
+    while (lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x493) != 0) {
         ext_0067ADD0(5);
     }
 
@@ -832,7 +832,7 @@ void __thiscall fn_00535400(void* self, const void* key, const float* color) {
 
         alignas(4) uint8_t local_color[16];
         ext_0066A330(local_color, inv0, inv1, inv2, 1.0f);
-        ext_005305E0(*reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x38), local_color);
+        ext_005305E0(lift_field<void*>(self, lifted_layout::OglRenderer_Fields::kOffset_delegate_0x38), local_color);
 
         using GlClearColorFn = void(__stdcall*)(float, float, float, float);
         auto gl_clear_color = reinterpret_cast<GlClearColorFn>(static_cast<uintptr_t>(mem_009253E4));
@@ -1085,7 +1085,7 @@ namespace lift_005360F0 {
 
 
 extern void __fastcall fn_005360F0(void* self, uint32_t /*edx*/, uint8_t flag) {
-    lift_field<uint8_t>(self, 0x49C) = 1;
+    lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x49C) = 1;
     if (flag != 0) {
         ext_00534F30(self);
         return;
@@ -1238,7 +1238,7 @@ void fn_00533480(void* self) {
         str_ctor(str, static_cast<const char*>(mem_00A44154));
         color = ext_0052ADA0(map, str);
         str_dtor(str);
-        lift_field<void*>(self, 0x4AC) = color;
+        lift_field<void*>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x4AC) = color;
     }
 
     // glClearColor(r, g, b, a) from the 4 floats of the color object.
@@ -1261,14 +1261,14 @@ void fn_00533480(void* self) {
         str_ctor(str, static_cast<const char*>(mem_00A44158));
         void* r = ext_0052ADA0(map, str);
         str_dtor(str);
-        lift_field<void*>(self, 0x4B0) = r;
+        lift_field<void*>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x4B0) = r;
     }
 
     // Blocks 3-6: lookup -> +8 -> stored into self fields.
     {
         uint8_t str[0x1C];
         str_ctor(str, static_cast<const char*>(mem_00A9F444));
-        lift_field<void*>(self, 0x1C8) = static_cast<uint8_t*>(ext_0052AD00(map, str)) + 8;
+        lift_field<void*>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x1C8) = static_cast<uint8_t*>(ext_0052AD00(map, str)) + 8;
         str_dtor(str);
     }
     {
@@ -1290,7 +1290,7 @@ void fn_00533480(void* self) {
         str_dtor(str);
     }
 
-    lift_field<uint8_t>(self, 0x430) = 1;
+    lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x430) = 1;
 
     // Virtual call at vtable slot +0x154.
     {
@@ -1382,8 +1382,8 @@ void* fn_00535D70(void* self, int32_t a1, int32_t a2) {
     (static_cast<void>(w), static_cast<void>(h), ext_00532C90(self));
 
     // Pane index; its value is mirrored into +0x198.
-    const uint32_t idx = lift_field<uint32_t>(self, 0x194);
-    lift_field<uint32_t>(self, 0x198) = idx;
+    const uint32_t idx = lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x194);
+    lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x198) = idx;
     const uint32_t mode = lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_split_view_flag);
 
     // Pane rectangles live at self+0x9C with a 0x3C-byte stride.
@@ -1418,7 +1418,7 @@ void* fn_00535D70(void* self, int32_t a1, int32_t a2) {
             mem_009253FC(static_cast<GLint>(lift_field<uint32_t>(rect, 0x0C)),
                          static_cast<GLint>(lift_field<uint32_t>(rect, 0x10)), ph, pw);
 
-            lift_field<uint32_t>(self, 0x198) = k;
+            lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x198) = k;
             mem_009253D8(0x1701);
             mem_009253D4();
 
@@ -1537,8 +1537,8 @@ void __thiscall fn_005366B0(void* self, int32_t width, int32_t height, const cha
     (static_cast<void>(width), static_cast<void>(height), ext_00532C90(self));
     iat_fn<void(__stdcall*)(uint32_t)>(mem_00924248)(50);      // Sleep(50)
 
-    const uint32_t active = lift_field<uint32_t>(self, 0x194);
-    lift_field<uint32_t>(self, 0x198) = active;
+    const uint32_t active = lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x194);
+    lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x198) = active;
 
     auto paneAt = [&](uint32_t n) -> uint8_t* {
         return static_cast<uint8_t*>(self) + 0xA4 + 60u * n;
@@ -1563,7 +1563,7 @@ void __thiscall fn_005366B0(void* self, int32_t width, int32_t height, const cha
     } else {
         for (uint32_t i = 0; i < 4; ++i) {
             uint8_t* b = paneAt(i);
-            lift_field<uint32_t>(self, 0x198) = i;
+            lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x198) = i;
             drawPane(b);
             ext_005348E0(self, b, 0x1C00);
             ext_00534060(self, b, static_cast<int32_t>(0x1C00));

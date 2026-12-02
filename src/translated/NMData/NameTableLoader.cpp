@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/NameTableLoader.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_NameTableLoader.h"
 
 
 // [0x0049CCC0] NMData::NameTableLoader::vfunc_1 (20 bytes)
@@ -10,8 +11,8 @@
 // @field NMData::NameTableLoader +0x04 void* field_0x04
 // @field NMData::NameTableLoader +0x08 void* field_0x08
 void fn_0049CCC0(void* self, void* arg) {
-    void* f04 = lift_field<void*>(self, 0x04);
-    void* f08 = lift_field<void*>(self, 0x08);
+    void* f04 = lift_field<void*>(self, lifted_layout::NMData_NameTableLoader_Fields::kOffset_field_0x04);
+    void* f08 = lift_field<void*>(self, lifted_layout::NMData_NameTableLoader_Fields::kOffset_field_0x08);
     ext_004EBC80(f04, arg, f08);
 }
 

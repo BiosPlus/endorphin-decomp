@@ -58,7 +58,7 @@ void fn_004201B0(void* self, void* pDX) {
     using CStringDtor_t = void(__thiscall*)(void* self);
     reinterpret_cast<CStringDtor_t>(static_cast<uintptr_t>(mem_009242F4))(cstr);
 
-    (void)lift_field<void*>(self, 0xC8); // ecx load; ignored by the stdcall callee
+    (void)lift_field<void*>(self, lifted_layout::HotkeyDialog_Fields::kOffset_field_0xc8); // ecx load; ignored by the stdcall callee
     const bool b2 = ext_004271F0(str);
 
     const int32_t flag = (b1 && b2) ? 1 : 0;
@@ -108,7 +108,7 @@ uint32_t __thiscall fn_00421AC0(void* self, void* msg) {
         }
 
         if (wParam == 0x1B) {
-            void* hwnd = lift_field<void*>(self, 0x94);
+            void* hwnd = lift_field<void*>(self, lifted_layout::HotkeyDialog_Fields::kOffset_field_0x94);
             uint32_t editHwnd = sendMessage(hwnd, 0x1018, 0, 0);
             if (static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(editHwnd))))) != 0) {
                 void* editWnd = (ext_0041FF10(static_cast<uint8_t*>(self) + 0x74), static_cast<void*>(nullptr));
@@ -120,10 +120,10 @@ uint32_t __thiscall fn_00421AC0(void* self, void* msg) {
         }
 
         if (wParam == 0x0D) {
-            void* hwnd = lift_field<void*>(self, 0x94);
+            void* hwnd = lift_field<void*>(self, lifted_layout::HotkeyDialog_Fields::kOffset_field_0x94);
             uint32_t editHwnd = sendMessage(hwnd, 0x1018, 0, 0);
             if (static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(editHwnd))))) != 0) {
-                void* hwnd2 = lift_field<void*>(self, 0x94);
+                void* hwnd2 = lift_field<void*>(self, lifted_layout::HotkeyDialog_Fields::kOffset_field_0x94);
                 uint32_t editHwnd2 = sendMessage(hwnd2, 0x1018, 0, 0);
                 void* editWnd = reinterpret_cast<void*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(editHwnd2))))));
                 void** vtable = *reinterpret_cast<void***>(editWnd);
@@ -176,7 +176,7 @@ void fn_004202E0(void* self) {
 
     try {
         auto send_message = reinterpret_cast<SendMessageA_t>(static_cast<uintptr_t>(mem_00925694));
-        void* hwnd = lift_field<void*>(self, 0x94);
+        void* hwnd = lift_field<void*>(self, lifted_layout::HotkeyDialog_Fields::kOffset_field_0x94);
 
         const int32_t item = static_cast<int32_t>(
             send_message(hwnd, 0x100Cu, static_cast<uintptr_t>(-1), 2));
@@ -189,7 +189,7 @@ void fn_004202E0(void* self) {
         auto str_ctor = reinterpret_cast<StrCtor_t>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str1, text);
 
-        void* obj_c8 = lift_field<void*>(self, 0xC8);
+        void* obj_c8 = lift_field<void*>(self, lifted_layout::HotkeyDialog_Fields::kOffset_field_0xc8);
         ext_00428130(obj_c8, str1);
 
         // First label pass: builds two literal strings and a result string.
@@ -349,7 +349,7 @@ static void lift_icon_block(void* self, uint32_t id) {
     void* objSlot = lift_field<void*>(obj, 0x94);
     void* vtableSelf = lift_field<void*>(objSlot, 0);
     lift_sub41FDA0(vtableSelf,
-                   lift_field<uint32_t>(self, 0x124),
+                   lift_field<uint32_t>(self, lifted_layout::HotkeyDialog_Fields::kOffset_field_0x124),
                    0xFFFFFFFFu,
                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(icon)));
 }
@@ -389,7 +389,7 @@ int32_t __thiscall fn_00421070(void* self) {
         ebxVal = lift_field<void*>(ebxVal, 4);
     }
     void* sendRes = reinterpret_cast<void*>(mem_00925694(
-        lift_field<void*>(self, 0x94), 0x1003, 0, reinterpret_cast<intptr_t>(ebxVal)));
+        lift_field<void*>(self, lifted_layout::HotkeyDialog_Fields::kOffset_field_0x94), 0x1003, 0, reinterpret_cast<intptr_t>(ebxVal)));
     lift_ord2370(sendRes);
 
     RECT rc{};
@@ -408,9 +408,9 @@ int32_t __thiscall fn_00421070(void* self) {
     lift_ord3875(cc, 3, reinterpret_cast<uintptr_t>(&mem_0092E3C8), 0, static_cast<int>(ebpx2), 4);
     lift_ord3875(cc, 4, static_cast<uintptr_t>(mem_00A9F010), 0, static_cast<int>(ebx7), 1);
 
-    uint32_t argVal = lift_field<uint32_t>(self, 0xC8) + 0x34u;
+    uint32_t argVal = lift_field<uint32_t>(self, lifted_layout::HotkeyDialog_Fields::kOffset_field_0xc8) + 0x34u;
     lift_sub420A90(self, reinterpret_cast<void*>(static_cast<uintptr_t>(argVal)));
-    uint32_t argVal2 = lift_field<uint32_t>(self, 0xC8) + 0x34u;
+    uint32_t argVal2 = lift_field<uint32_t>(self, lifted_layout::HotkeyDialog_Fields::kOffset_field_0xc8) + 0x34u;
     lift_sub420D10(self, reinterpret_cast<void*>(static_cast<uintptr_t>(argVal2)));
 
     return 1;

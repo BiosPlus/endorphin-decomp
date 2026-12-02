@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/SeverEventTypes/ReAttach.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SeverEventTypes_ReAttach.h"
 
 // [0x004C7950]
 namespace lift_004C7950 {
@@ -24,8 +25,8 @@ void fn_004C7950(void* self) {
     // (they only fire on corrupted state).
     (void)&mem_00925134;
 
-    uint32_t cur = lift_field<DWORD>(self, 0x08);
-    while (cur != lift_field<DWORD>(self, 0x0C)) {
+    uint32_t cur = lift_field<DWORD>(self, lifted_layout::SeverEventTypes_ReAttach_Fields::kOffset_field_0x08);
+    while (cur != lift_field<DWORD>(self, lifted_layout::SeverEventTypes_ReAttach_Fields::kOffset_field_0x0C)) {
         uint32_t obj = load32(cur);
         ext_005E12D0(as_ptr(obj));
 

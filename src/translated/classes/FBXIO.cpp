@@ -238,7 +238,7 @@ void __thiscall fn_00562F80(void* self, const void* filename_str) {
     list.items_ptr = &list.items;
     ext_006BC970(*field_470_ptr, &list);
 
-    int32_t index = lift_field<int32_t>(self, 0xA4);
+    int32_t index = lift_field<int32_t>(self, lifted_layout::FBXIO_Fields::kOffset_field_0xa4);
     int32_t selected_id = ext_006E7460(list.items[index]);
     ext_006BC800(*field_470_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(selected_id)));
 
@@ -415,7 +415,7 @@ extern void __fastcall fn_00562C50(void* self, void* /*edx*/, void* arg0) {
 
     ext_006BC970(*reinterpret_cast<void**>(p470), vecObj);
 
-    int32_t idx = lift_field<int32_t>(self, 0xA4);
+    int32_t idx = lift_field<int32_t>(self, lifted_layout::FBXIO_Fields::kOffset_field_0xa4);
     void** vecArr = *reinterpret_cast<void***>(vecObj + 0x10);
     int32_t layerVal = ext_006E7460(vecArr[idx]);
     ext_006BC800(*reinterpret_cast<void**>(p470), reinterpret_cast<const char*>(static_cast<uintptr_t>(layerVal)));

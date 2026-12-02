@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/Pi.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AdvXMLParser_Pi.h"
 
 // [0x0063E6A0] AdvXMLParser::Pi::vfunc_3 (23 bytes)
 namespace lift_0063E6A0 {
@@ -60,7 +61,7 @@ extern void __thiscall fn_00640D60(void* self, void* node) {
     lift_field<uint8_t>(node, 0x11) = 0;
     append_str(str, static_cast<uint8_t*>(self) + 0x04);
 
-    if (lift_field<uint32_t>(self, 0x38) != 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::AdvXMLParser_Pi_Fields::kOffset_field_0x38) != 0) {
         str = lift_field<void*>(node, 0x08);
         lift_field<uint8_t>(node, 0x11) = 0;
         append_char(str, ' ');

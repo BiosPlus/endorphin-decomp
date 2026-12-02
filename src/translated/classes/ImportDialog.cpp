@@ -113,78 +113,78 @@ void __thiscall fn_00423B50(void* self) {
     uint32_t str0 = 0;
     cstrCtor(&str0);
 
-    void* predObj = lift_field<void*>(base, 0x74);
+    void* predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0x9C) != 0) {
         uint32_t str1 = 0;
         cstrCopy(&str1, &mem_00ACD350);
-        int32_t idx = sendMsg(lift_field<void*>(base, 0x2A0), 0x147, 0, 0);
+        int32_t idx = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCombo4), 0x147, 0, 0);
         ext_006A6238(base + 0x280, idx, &str1);
         const char* globalStr = cstrData(&mem_00ACD350);
         int cmp = cstrCompare(&str1, globalStr);
-        void* settings = lift_field<void*>(base, 0x78);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x14) = (cmp == 0) ? 1 : 0;
         cstrDtor(&str1);
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xAC) != 0) {
         ext_006A5F4A(base + 0x574, &str0);
         float val = static_cast<float>(atofFn(cstrData(&str0)));
-        void* settings = lift_field<void*>(base, 0x78);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<float>(settings, 0x8) = val;
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xCC) != 0) {
         ext_006A5F4A(base + 0x5C8, &str0);
         int32_t val = atoiFn(cstrData(&str0));
-        void* settings = lift_field<void*>(base, 0x78);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<int32_t>(settings, 0xC) = val;
-        int32_t checked = sendMsg(lift_field<void*>(base, 0x63C), 0xF0, 0, 0);
-        settings = lift_field<void*>(base, 0x78);
+        int32_t checked = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck6), 0xF0, 0, 0);
+        settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x16) = (checked == 1) ? 1 : 0;
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xD0) != 0) {
-        int32_t checked = sendMsg(lift_field<void*>(base, 0x690), 0xF0, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t checked = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck7), 0xF0, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x17) = (checked == 1) ? 1 : 0;
     }
 
-    predObj = lift_field<void*>(base, 0x74);
-    if (predCall(predObj, 0xD4) != 0 && lift_field<uint8_t>(base, 0x7D) == 0) {
-        int32_t checked = sendMsg(lift_field<void*>(base, 0x6E4), 0xF0, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
+    if (predCall(predObj, 0xD4) != 0 && lift_field<uint8_t>(base, lifted_layout::ImportDialog_Fields::kOffset_field_0x7D) == 0) {
+        int32_t checked = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck8), 0xF0, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x18) = (checked == 1) ? 1 : 0;
     }
 
     {
-        int32_t checked = sendMsg(lift_field<void*>(base, 0x738), 0xF0, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t checked = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck9), 0xF0, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x19) = (checked == 1) ? 1 : 0;
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xB8) != 0) {
-        int32_t idx = sendMsg(lift_field<void*>(base, 0xB28), 0x147, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t idx = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCombo8), 0x147, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<int32_t>(settings, 0x48) = idx + 1;
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xB4) != 0) {
-        int32_t checked = sendMsg(lift_field<void*>(base, 0x78C), 0xF0, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t checked = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck10), 0xF0, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         uint8_t isChecked = (checked == 1) ? 1 : 0;
         lift_field<uint8_t>(settings, 0xB8) = isChecked;
         if (isChecked != 0) {
             strAssign(static_cast<uint8_t*>(settings) + 0xBC, base + 0xA0);
-            int32_t idx = sendMsg(lift_field<void*>(base, 0x984), 0x147, 0, 0);
-            settings = lift_field<void*>(base, 0x78);
+            int32_t idx = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCombo5), 0x147, 0, 0);
+            settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
             lift_field<int32_t>(settings, 0xB4) = idx;
-            int32_t mode = sendMsg(lift_field<void*>(base, 0x984), 0x147, 0, 0);
-            settings = lift_field<void*>(base, 0x78);
+            int32_t mode = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCombo5), 0x147, 0, 0);
+            settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
             if (mode == 0) {
                 lift_field<int32_t>(settings, 0xB0) = 2;
                 lift_field<int32_t>(settings, 0xAC) = 12;
@@ -201,9 +201,9 @@ void __thiscall fn_00423B50(void* self) {
             cstrFromCStr(&strA, &mem_00928B5D);
             cstrFromCStr(&strB, &mem_00928B5D);
 
-            int32_t idxA = sendMsg(lift_field<void*>(base, 0x9D8), 0x147, 0, 0);
+            int32_t idxA = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCombo6), 0x147, 0, 0);
             ext_006A6238(base + 0x9B8, idxA, &strA);
-            int32_t idxB = sendMsg(lift_field<void*>(base, 0xA2C), 0x147, 0, 0);
+            int32_t idxB = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCombo7), 0x147, 0, 0);
             ext_006A6238(base + 0xA0C, idxB, &strB);
 
             MsvcString stdStrA{};
@@ -211,9 +211,9 @@ void __thiscall fn_00423B50(void* self) {
             strFromCStr(&stdStrA, cstrData(&strA));
             strFromCStr(&stdStrB, cstrData(&strB));
 
-            settings = lift_field<void*>(base, 0x78);
+            settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
             strAssign(static_cast<uint8_t*>(settings) + 0xD8, &stdStrA);
-            settings = lift_field<void*>(base, 0x78);
+            settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
             strAssign(static_cast<uint8_t*>(settings) + 0xF4, &stdStrB);
 
             strDtor(&stdStrB);
@@ -223,10 +223,10 @@ void __thiscall fn_00423B50(void* self) {
         }
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xBC) != 0) {
-        int32_t checked = sendMsg(lift_field<void*>(base, 0xAD4), 0xF0, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t checked = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck12), 0xF0, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x6C) = (checked == 1) ? 1 : 0;
 
         MsvcString pathStr{};
@@ -240,92 +240,92 @@ void __thiscall fn_00423B50(void* self) {
 
         MsvcString argCopy{};
         strCopyCtor(&argCopy, &pathStr);
-        ext_00422C80(lift_field<void*>(base, 0x78), &argCopy);
+        ext_00422C80(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings), &argCopy);
 
-        int32_t checked2 = sendMsg(lift_field<void*>(base, 0xA80), 0xF0, 0, 0);
-        settings = lift_field<void*>(base, 0x78);
+        int32_t checked2 = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck11), 0xF0, 0, 0);
+        settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x15) = (checked2 == 1) ? 1 : 0;
         strDtor(&pathStr);
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xA0) != 0) {
-        int32_t idx = sendMsg(lift_field<void*>(base, 0x150), 0x147, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t idx = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCombo1), 0x147, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<int32_t>(settings, 0x2C) = idx;
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xA4) != 0) {
-        int32_t idx = sendMsg(lift_field<void*>(base, 0x1A4), 0x147, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t idx = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCombo2), 0x147, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<int32_t>(settings, 0x28) = idx;
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xA8) != 0) {
         ext_006A5F4A(base + 0x1D8, &str0);
         float val = static_cast<float>(atofFn(cstrData(&str0)));
-        void* settings = lift_field<void*>(base, 0x78);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<float>(settings, 0x24) = 1.0f / val;
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xC4) != 0) {
-        int32_t idx = sendMsg(lift_field<void*>(base, 0x24C), 0x147, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t idx = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCombo3), 0x147, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<int32_t>(settings, 0x70) = idx;
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xD8) != 0) {
-        int32_t checked = sendMsg(lift_field<void*>(base, 0x3F0), 0xF0, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t checked = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck1), 0xF0, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x76) = (checked == 1) ? 1 : 0;
 
         ext_006A5F4A(base + 0x2D4, &str0);
         int32_t obj = ext_00594000();
         float val = static_cast<float>(atofFn(cstrData(&str0)));
         float scaled = ext_006781B0(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(obj)) + 0x2E0, val);
-        settings = lift_field<void*>(base, 0x78);
+        settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<float>(settings, 0x7C) = scaled;
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xE0) != 0) {
-        int32_t checked = sendMsg(lift_field<void*>(base, 0x4EC), 0xF0, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t checked = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck4), 0xF0, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x79) = (checked == 1) ? 1 : 0;
     }
 
-    predObj = lift_field<void*>(base, 0x74);
+    predObj = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_predObj);
     if (predCall(predObj, 0xDC) != 0) {
-        int32_t checked1 = sendMsg(lift_field<void*>(base, 0x444), 0xF0, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t checked1 = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck2), 0xF0, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x77) = (checked1 == 1) ? 1 : 0;
 
-        int32_t checked2 = sendMsg(lift_field<void*>(base, 0x498), 0xF0, 0, 0);
-        settings = lift_field<void*>(base, 0x78);
+        int32_t checked2 = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck3), 0xF0, 0, 0);
+        settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x78) = (checked2 == 1) ? 1 : 0;
 
         ext_006A5F4A(base + 0x328, &str0);
         int32_t obj1 = ext_00594000();
         float val1 = static_cast<float>(atofFn(cstrData(&str0)));
         float scaled1 = ext_006781B0(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(obj1)) + 0x2E0, val1);
-        settings = lift_field<void*>(base, 0x78);
+        settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<float>(settings, 0x80) = scaled1;
 
         ext_006A5F4A(base + 0x37C, &str0);
         int32_t obj2 = ext_00594000();
         float val2 = static_cast<float>(atofFn(cstrData(&str0)));
         float scaled2 = ext_006781B0(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(obj2)) + 0x2E0, val2);
-        settings = lift_field<void*>(base, 0x78);
+        settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<float>(settings, 0x84) = scaled2;
     }
 
     {
-        int32_t checked = sendMsg(lift_field<void*>(base, 0x540), 0xF0, 0, 0);
-        void* settings = lift_field<void*>(base, 0x78);
+        int32_t checked = sendMsg(lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck5), 0xF0, 0, 0);
+        void* settings = lift_field<void*>(base, lifted_layout::ImportDialog_Fields::kOffset_settings);
         lift_field<uint8_t>(settings, 0x75) = (checked == 1) ? 1 : 0;
     }
 
@@ -513,7 +513,7 @@ int32_t fn_00424F40(void* self) {
         }
     }
 
-    lift_field<void*>(self, 0x80) = lift_addr(pred, 0x27c);
+    lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0x80) = lift_addr(pred, 0x27c);
 
     // Block A: vfunc 0xac and global check -> formatted float into editCtrl5.
     if (vcallU8(pred, 0xac) != 0 &&
@@ -660,7 +660,7 @@ int32_t fn_00424F40(void* self) {
     }
 
     // Block K: vfunc 0xb4 && self+0x7c -> companion-file list and dependent controls.
-    if (vcallU8(pred, 0xb4) != 0 && lift_field<uint8_t>(self, 0x7c) != 0) {
+    if (vcallU8(pred, 0xb4) != 0 && lift_field<uint8_t>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0x7C) != 0) {
         ext_004238A0(self);
         void* settings = lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_settings);
         uint8_t b8 = lift_field<uint8_t>(settings, 0xb8);
@@ -671,7 +671,7 @@ int32_t fn_00424F40(void* self) {
             ext_006A5F50(lift_addr(self, 0x8bc), cs->c_str());
         }
         ext_006A5FDA(lift_addr(self, 0x8bc), b8);
-        sendMsg(lift_field<void*>(self, 0x8dc), 0xcf, 1, 0);
+        sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0x8DC), 0xcf, 1, 0);
         ext_006A5FDA(lift_addr(self, 0x910), b8);
         sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_hwndCombo5), 0x143, 0, asLp(mfcStr(&mem_00ACD344)));
         sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_hwndCombo5), 0x143, 0, asLp(mfcStr(&mem_00ACD348)));
@@ -722,17 +722,17 @@ int32_t fn_00424F40(void* self) {
 
     // Block N: vfunc 0xbc -> path controls and single-entry tree population.
     if (vcallU8(pred, 0xbc) != 0) {
-        void* p80 = lift_field<void*>(self, 0x80);
+        void* p80 = lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0x80);
         void* cb = lift_addr(self, 0xbb0);
         ext_0045C5F0(cb, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p80)));
 
-        intptr_t r = sendMsg(lift_field<void*>(self, 0xbd0), 0x110a, 0, 0);
+        intptr_t r = sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0xBD0), 0x110a, 0, 0);
         ext_00423AD0(self, r);
-        r = sendMsg(lift_field<void*>(self, 0xbd0), 0x110a, 0, 0);
-        sendMsg(lift_field<void*>(self, 0xbd0), 0x110b, 9, r);
-        r = sendMsg(lift_field<void*>(self, 0xbd0), 0x110a, 0, 0);
+        r = sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0xBD0), 0x110a, 0, 0);
+        sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0xBD0), 0x110b, 9, r);
+        r = sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0xBD0), 0x110a, 0, 0);
         ext_006A6442(cb, static_cast<uint32_t>(r), static_cast<uint32_t>(8), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(2), static_cast<uint32_t>(2), static_cast<uint32_t>(0));
-        r = sendMsg(lift_field<void*>(self, 0xbd0), 0x110a, 0, 0);
+        r = sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0xBD0), 0x110a, 0, 0);
         ext_006A6442(cb, static_cast<uint32_t>(r), static_cast<uint32_t>(8), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0x10), static_cast<uint32_t>(0x10), static_cast<uint32_t>(0));
 
         // Vector at p80+0x7c holding exactly one tree item pointer.
@@ -744,7 +744,7 @@ int32_t fn_00424F40(void* self) {
             int32_t v = vcallI32(firstObj, 0x24);
             uint32_t item = ext_0045C620(cb, reinterpret_cast<const void*>(static_cast<uintptr_t>(v)));
             ext_0045C1C0(cb);
-            sendMsg(lift_field<void*>(self, 0xbd0), 0x110b, 9, static_cast<intptr_t>(item));
+            sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0xBD0), 0x110b, 9, static_cast<intptr_t>(item));
             ext_006A6442(cb, static_cast<uint32_t>(static_cast<intptr_t>(item)), static_cast<uint32_t>(8), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(2), static_cast<uint32_t>(2), static_cast<uint32_t>(0));
             ext_006A6442(cb, static_cast<uint32_t>(static_cast<intptr_t>(item)), static_cast<uint32_t>(8), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0x10), static_cast<uint32_t>(0x10), static_cast<uint32_t>(0));
         }
@@ -763,7 +763,7 @@ int32_t fn_00424F40(void* self) {
     }
 
     // Block O: vfunc 0xd8 && !self+0x7c -> check h3f0, format float into editCtrl(0xc8).
-    if (vcallU8(pred, 0xd8) != 0 && lift_field<uint8_t>(self, 0x7c) == 0) {
+    if (vcallU8(pred, 0xd8) != 0 && lift_field<uint8_t>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0x7C) == 0) {
         void* settings = lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_settings);
         sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck1), 0xf1,
                 lift_field<uint8_t>(settings, 0x76), 0);
@@ -784,7 +784,7 @@ int32_t fn_00424F40(void* self) {
     }
 
     // Block P: vfunc 0xdc && !self+0x7c -> two check controls and two float labels.
-    if (vcallU8(pred, 0xdc) != 0 && lift_field<uint8_t>(self, 0x7c) == 0) {
+    if (vcallU8(pred, 0xdc) != 0 && lift_field<uint8_t>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0x7C) == 0) {
         void* settings = lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_settings);
         sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck2), 0xf1,
                 lift_field<uint8_t>(settings, 0x77), 0);
@@ -827,7 +827,7 @@ int32_t fn_00424F40(void* self) {
     }
 
     // Block Q: vfunc 0xe0 && !self+0x7c -> check h4ec and sync sub-object.
-    if (vcallU8(pred, 0xe0) != 0 && lift_field<uint8_t>(self, 0x7c) == 0) {
+    if (vcallU8(pred, 0xe0) != 0 && lift_field<uint8_t>(self, lifted_layout::ImportDialog_Fields::kOffset_field_0x7C) == 0) {
         void* settings = lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_settings);
         sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck4), 0xf1,
                 lift_field<uint8_t>(settings, 0x79), 0);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MdtArthur/arthurSolver_sse.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MdtArthur_arthurSolver_sse.h"
 #include <cstdint>
 #include <xmmintrin.h>
 

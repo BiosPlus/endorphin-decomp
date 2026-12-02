@@ -16,7 +16,7 @@ extern void* mem_00925690;
 // @summary If field_0x6c is set, fills rect via GetWindowRect on the window handle at *(mem_00ACDB40 + 0x20); otherwise returns FALSE.
 // @field RenderView +0x6C uint8_t field_0x6c
 BOOL fn_0044BF40(void* self, RECT* rect) {
-    if (lift_field<uint8_t>(self, 0x6C) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::RenderView_Fields::kOffset_field_0x6c) == 0) {
         return FALSE;
     }
     HWND hwnd = lift_field<HWND>(mem_00ACDB40, 0x20);
@@ -36,10 +36,10 @@ namespace lift_0044C260 {
 // @field RenderView +0x14 uint8_t field_0x14
 void fn_0044C260(void* self, const uint8_t* src) {
     // mov byte ptr [self+0x14], *src
-    lift_field<uint8_t>(self, 0x14) = *src;
+    lift_field<uint8_t>(self, lifted_layout::RenderView_Fields::kOffset_field_0x14) = *src;
 
     // ecx = self->field_0x04
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::RenderView_Fields::kOffset_field_0x04);
     if (obj != nullptr) {
         // eax = obj->vtable[0xB4](obj)
         void* vt = lift_field<void*>(obj, 0);
@@ -48,7 +48,7 @@ void fn_0044C260(void* self, const uint8_t* src) {
         void* result = reinterpret_cast<VirtFn>(slot)(obj);
         if (result != nullptr) {
             // result->byte[0x85] = (self->field_0x14 == 0)
-            uint8_t flag = lift_field<uint8_t>(self, 0x14);
+            uint8_t flag = lift_field<uint8_t>(self, lifted_layout::RenderView_Fields::kOffset_field_0x14);
             lift_field<uint8_t>(result, 0x85) = (flag == 0) ? 1 : 0;
         }
     }
@@ -78,7 +78,7 @@ inline void* callVirtualRet(void* obj, uintptr_t byteOff) {
 // @summary Clears the flag at +0x19, sets it when a single-element vector of objects reports state 6, then calls ext_0044BC60 on the owning RenderView (this - 0x5C).
 // @field RenderView +0x19 uint8_t field_0x19
 void fn_0044C3A0(void* self, void* arg) {
-    lift_field<uint8_t>(self, 0x19) = 0;
+    lift_field<uint8_t>(self, lifted_layout::RenderView_Fields::kOffset_field_0x19) = 0;
 
     // Two virtual calls (vtable slot 0x2C) on the argument; each yields a vector-like object.
     void* first = callVirtualRet(arg, 0x2C);
@@ -101,7 +101,7 @@ void fn_0044C3A0(void* self, void* arg) {
             uint8_t* elemVt = *reinterpret_cast<uint8_t**>(elem);
             auto query = reinterpret_cast<int (*)(void*)>(*reinterpret_cast<void**>(elemVt + 0xF8));
             if (query(elem) == 6) {
-                lift_field<uint8_t>(self, 0x19) = 1;
+                lift_field<uint8_t>(self, lifted_layout::RenderView_Fields::kOffset_field_0x19) = 1;
             }
         }
     }
@@ -129,7 +129,7 @@ extern int mem_009256C4;
 // @field RenderView +0x2c uint32_t field_0x2c
 int __stdcall fn_0044BE60(void* self) {
     // Set bit 0x200 on the view's flags word at +0x2c.
-    lift_field<uint32_t>(self, 0x2c) |= 0x200u;
+    lift_field<uint32_t>(self, lifted_layout::RenderView_Fields::kOffset_field_0x2c) |= 0x200u;
 
     // Rewrite +0x20: clear bit 0x00800000, set bits 0x06000000.
     uint32_t flags = lift_field<uint32_t>(self, lifted_layout::RenderView_Fields::kOffset_m_hWnd);
@@ -154,7 +154,7 @@ int __stdcall fn_0044BE60(void* self) {
 
     if (GetClassInfoA(reinterpret_cast<void*>(hinst), className, wc) == 0) {
         // Try the class name stored at +0x28 (set by a previous call).
-        uint32_t prevName = lift_field<uint32_t>(self, 0x28);
+        uint32_t prevName = lift_field<uint32_t>(self, lifted_layout::RenderView_Fields::kOffset_field_0x28);
         if (GetClassInfoA(reinterpret_cast<void*>(hinst),
                           reinterpret_cast<const char*>(static_cast<uintptr_t>(prevName)),
                           wc) != 0) {
@@ -170,7 +170,7 @@ int __stdcall fn_0044BE60(void* self) {
         }
     }
 
-    lift_field<uint32_t>(self, 0x28) =
+    lift_field<uint32_t>(self, lifted_layout::RenderView_Fields::kOffset_field_0x28) =
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(className));
     return 1;
 }

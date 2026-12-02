@@ -33,15 +33,6 @@ extern "C" int mem_00924FE4;
 // @field NMData::FixedPathJointData +0x140 int32_t field_0x140 (non-zero disables the function)
 
 
-namespace {
-
-// Thiscall virtual slot taking one stack argument (callee pops 4) and returning a dword in EAX.
-using SlotGetFn = std::uint32_t (*)(void* self, std::uint32_t arg);
-// Thiscall virtual slot taking one stack argument (callee pops 4) and returning nothing.
-using SlotSetFn = void (*)(void* self, std::uint32_t arg);
-
-}  // namespace
-
 // thiscall (ECX = this), one stack argument, callee pops 4 (ret 4).
 void __fastcall NMData_FixedPathJointData_vfunc_0_off_154(void* ecx, std::uint32_t arg) {
     auto* self = static_cast<std::uint8_t*>(ecx);
@@ -57,14 +48,10 @@ void __fastcall NMData_FixedPathJointData_vfunc_0_off_154(void* ecx, std::uint32
 
     // Primary base subobject sits at this - 0x150; its vtable slot 5 (+0x14) is queried.
     auto* primary = self - 0x150;
-    void** primaryVptr = *reinterpret_cast<void***>(primary);
-    auto queryFn = reinterpret_cast<SlotGetFn>(primaryVptr[5]);
-    std::uint32_t result = queryFn(primary, arg);
+    std::uint32_t result = lift_vcall<std::uint32_t>(static_cast<void*>(primary), 5, arg);
 
-    // Object at +0xE0: vtable slot at +0xAC (index 43) receives the result.
-    void** objVptr = *reinterpret_cast<void***>(obj);
-    auto forwardFn = reinterpret_cast<SlotSetFn>(objVptr[0xAC / sizeof(void*)]);
-    forwardFn(obj, result);
+    // Object at +0xE0: vtable slot 43 (+0xAC) receives the result.
+    lift_vcall<void>(obj, 43, result);
 }
 
 // @name NMData::FixedPathJointData::vfunc_14
@@ -78,11 +65,11 @@ void* fn_005E29F0(void* self, void* arg1, uint32_t arg2) {
     bool useTail = false;
 
     if (arg2 == 0x40u || arg2 == 0x137u) {
-        v = *reinterpret_cast<uint32_t*>(base + 0x17C);
+        v = lift_field<uint32_t>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x17C);
         useTail = (v != 0);
     }
     if (!useTail && (arg2 == 0x40u || arg2 == 0x137u || arg2 == 0x158u)) {
-        v = *reinterpret_cast<uint32_t*>(base + 0x180);
+        v = lift_field<uint32_t>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x180);
         useTail = (v != 0);
     }
 
@@ -102,17 +89,14 @@ void fn_005E1060(void* self, void* arg) {
     ext_0058F670(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)));
 
     uint8_t* base = static_cast<uint8_t*>(self);
-    void* obj = *reinterpret_cast<void**>(base + 0x178);
+    void* obj = lift_field<void*>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x178);
     if (obj == nullptr) {
         return;
     }
 
-    // Interface sub-object lives at obj+4; its vtable slot 15 (byte offset 0x3C) is called.
+    // Interface sub-object lives at obj+4; its vtable slot 15 (+0x3C) is called.
     uint8_t* iface = static_cast<uint8_t*>(obj) + 4;
-    void** vtbl = *reinterpret_cast<void***>(iface);
-    using SlotFn = void (*)(void* self, void* arg);
-    auto slot15 = reinterpret_cast<SlotFn>(vtbl[15]);
-    slot15(iface, arg);
+    lift_vcall<void>(static_cast<void*>(iface), 15, arg);
 }
 
 // [0x005E4850] NMData::FixedPathJointData::vfunc_68 (140 bytes)
@@ -127,7 +111,7 @@ namespace lift_005E4850 {
 // @field NMData::FixedPathJointData +0x194 int32_t field_0x194
 extern void __fastcall fn_005E4850(void* self, int edx_unused, int arg1, void* arg2) {
     (void)edx_unused;
-    int32_t& state = lift_field<int32_t>(self, 0x194);
+    int32_t& state = lift_field<int32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x194);
 
     const uint32_t idx = static_cast<uint32_t>(state) - 1u;
     if (idx > 5u) {
@@ -237,19 +221,14 @@ void fn_005E0E70(void* self, uintptr_t arg) {
         return;
     }
 
-    // Owner subobject at self-0x150; its vtable slot at byte offset +0x14 is called
+    // Owner subobject at self-0x150; its vtable slot 5 (+0x14) is called
     // with the owner as `this` and the incoming argument.
     void* owner = static_cast<uint8_t*>(self) - 0x150;
-    void* owner_vtbl = lift_field<void*>(owner, 0);
-    using OwnerFn = uintptr_t (*)(void*, uintptr_t);
-    const uintptr_t result =
-        reinterpret_cast<OwnerFn>(lift_field<void*>(owner_vtbl, 0x14))(owner, arg);
+    const uintptr_t result = lift_vcall<uintptr_t>(owner, 5, arg);
 
-    // Child vtable slot at byte offset +0xAC is called with the child as `this`
+    // Child vtable slot 43 (+0xAC) is called with the child as `this`
     // and the result as its argument.
-    void* child_vtbl = lift_field<void*>(child, 0);
-    using ChildFn = void (*)(void*, uintptr_t);
-    reinterpret_cast<ChildFn>(lift_field<void*>(child_vtbl, 0xAC))(child, result);
+    lift_vcall<void>(child, 43, result);
 }
 } // namespace lift_005E0E70
 
@@ -288,15 +267,8 @@ void fn_005EEDB0(void* self) {
     // Callee 0x005851B0 is listed for this function but has no direct call in the bytes; reference only, no call.
 
     // Loop: for (i = 0; i < vfunc_60(); ++i) ext_005EEB90(self, i);
-    // The count is re-fetched through the vtable on every iteration, as in the original.
-    using CountFn = int32_t (__thiscall*)(void*);
-    auto count = [self]() -> int32_t {
-        void* vtbl = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vtable);
-        void* fn = lift_field<void*>(vtbl, 0xF0);
-        return reinterpret_cast<CountFn>(fn)(self);
-    };
-
-    for (int32_t i = 0; i < count(); ++i) {
+    // The count is re-fetched through vtable slot 60 (+0xF0) on every iteration, as in the original.
+    for (int32_t i = 0; i < lift_vcall<int32_t>(self, 60); ++i) {
         ext_005EEB90(self, i);
     }
 }
@@ -326,16 +298,13 @@ void fn_005ECB10(void* self, std::uint32_t arg0) {
     ext_00528C30(self, mode);
 
     auto* base = static_cast<unsigned char*>(self);
-    void** it = *reinterpret_cast<void***>(base + 0x1F8);
-    void** const end = *reinterpret_cast<void***>(base + 0x1FC);
+    void** it = lift_field<void**>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector);
+    void** const end = lift_field<void**>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector_0x1FC);
 
     for (; it != end; ++it) {
         auto* obj = static_cast<unsigned char*>(*it);
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        // vtable slot 8 (byte offset 0x20): thiscall(this, arg)
-        using Slot8 = void(__thiscall*)(void*, std::uint32_t);
-        auto fn = reinterpret_cast<Slot8>(vtbl[8]);
-        fn(obj, mode);
+        // RenderObjectOwner slot 8 (+0x20)
+        lift_vcall<void>(static_cast<void*>(obj), 8, mode);
     }
 }
 } // namespace lift_005ECB10
@@ -352,9 +321,6 @@ extern int mem_00925134; // "P{b"
 // @field NMData::FixedPathJointData +0x78 void** field_0x78 (end of child pointer array)
 void fn_005EB890(void* self, uint32_t arg1, uint8_t arg2) {
     (void)&mem_00925134;
-    using PredFn = uint8_t(__thiscall*)(void*);
-    using VFn1 = void(__thiscall*)(void*, uint32_t);
-    using VFn2 = void(__thiscall*)(void*, uint32_t, uint32_t);
 
     void** begin = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_array);
     void** end = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_array_0x78);
@@ -363,17 +329,17 @@ void fn_005EB890(void* self, uint32_t arg1, uint8_t arg2) {
         void* child = *p;
 
         if (arg2 == 0) {
-            void** child_vt = *reinterpret_cast<void***>(child);
-            auto pred = reinterpret_cast<PredFn>(child_vt[0xC4 / sizeof(void*)]);
-            if (pred(child)) {
+            // Slot 49 (+0xC4): predicate check
+            if (lift_vcall<uint8_t>(child, 49)) {
                 continue;
             }
         }
 
         void* sub = reinterpret_cast<uint8_t*>(child) + 0xC;
-        void** sub_vt = *reinterpret_cast<void***>(sub);
-        reinterpret_cast<VFn1>(sub_vt[0x24 / sizeof(void*)])(sub, arg1);
-        reinterpret_cast<VFn2>(sub_vt[0x28 / sizeof(void*)])(sub, arg1, 1u);
+        // RenderObjectOwner slot 9 (+0x24): vfunc_9_off_C
+        lift_vcall<void>(sub, 9, arg1);
+        // RenderObjectOwner slot 10 (+0x28): vfunc_10_off_C
+        lift_vcall<void>(sub, 10, arg1, uint32_t{1u});
     }
 }
 } // namespace lift_005EB890
@@ -399,7 +365,7 @@ void* fn_005E1CD0(void* self) {
 
     ext_005E0380(self, static_obj);
 
-    *reinterpret_cast<uint8_t*>(&mem_00B45D14) = lift_field<uint8_t>(self, 0x178);
+    *reinterpret_cast<uint8_t*>(&mem_00B45D14) = lift_field<uint8_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x178);
     return static_obj;
 }
 } // namespace lift_005E1CD0
@@ -434,12 +400,9 @@ void __thiscall fn_005ECE20(void* self) {
             continue;
         }
 
-        // obj+4 is a secondary (interface) sub-object; call its vtable slot 3.
-        void** iface = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(obj) + 4);
-        using GetVecFn = void* (__thiscall*)(void* self_sub, uint32_t arg);
-        GetVecFn get_vec = reinterpret_cast<GetVecFn>(iface[3]);
-        void* result = get_vec(reinterpret_cast<uint8_t*>(obj) + 4,
-                               static_cast<uint32_t>(mem_00B40640));
+        // obj+4 is a secondary (interface) sub-object; call its vtable slot 3 (+0x0C).
+        void* result = lift_vcall<void*>(static_cast<void*>(reinterpret_cast<uint8_t*>(obj) + 4), 3,
+                                         static_cast<uint32_t>(mem_00B40640));
 
         const float* vec = reinterpret_cast<const float*>(reinterpret_cast<uint8_t*>(result) + 0x30);
         float tmp[3];
@@ -450,10 +413,8 @@ void __thiscall fn_005ECE20(void* self) {
         void** elems = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector_0x204);
         void* elem = elems[counter];
         if (elem != nullptr) {
-            void** vt = *reinterpret_cast<void***>(elem);
-            using ElemFn = void(__thiscall*)(void* self_elem, float* out);
-            ElemFn fn = reinterpret_cast<ElemFn>(vt[13]);
-            fn(elem, tmp);
+            // Element slot 13 (+0x34)
+            lift_vcall<void>(elem, 13, static_cast<float*>(tmp));
         }
         ++counter;
     }
@@ -473,26 +434,25 @@ extern int mem_00925134; // MSVC _invalid_parameter_noinfo IAT slot (debug itera
 // @field NMData::FixedPathJointData +0x1D8 void** field_0x1d8
 // @field NMData::FixedPathJointData +0x22C uint32_t field_0x22c
 void fn_005EB920(void* self, int32_t a1, int32_t a2) {
-    using VFn = void (*)(void*, int32_t, int32_t);
     (void)&mem_00925134;
 
-    if (a1 == lift_field<int32_t>(self, 0x194)) {
+    if (a1 == lift_field<int32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x194)) {
         return;
     }
 
-    if (lift_field<uint32_t>(self, 0x22C) != 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x22C) != 0) {
         ext_005C2BE0(a1, a2);
     }
 
-    void** vt = *reinterpret_cast<void***>(self);
-    int slot = (lift_field<int32_t>(self, 0x194) >= a1) ? 68 : 69;
-    reinterpret_cast<VFn>(vt[slot])(self, a1, a2);
+    // NMData::FixedPathJointData slot 68 (+0x110) or slot 69 (+0x114)
+    size_t slot = (lift_field<int32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x194) >= a1) ? 68 : 69;
+    lift_vcall<void>(self, slot, a1, a2);
 
     void** it = lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_container);
     while (it != lift_field<void**>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_container_0x1D8)) {
         void* child = *it;
-        void** cvt = *reinterpret_cast<void***>(child);
-        reinterpret_cast<VFn>(cvt[63])(child, a1, a2);
+        // Child slot 63 (+0xFC)
+        lift_vcall<void>(child, 63, a1, a2);
         ++it;
     }
 }
@@ -533,17 +493,13 @@ std::string fn_005E4C80(void* self) {
     std::ostringstream ss(std::ios_base::out);
     std::ostream& os = ss;
 
-    // Child object at this->field_0x18c + 4; call its vslot 3 with a temporary string.
+    // Child object at this->field_0x18c + 4; call its vslot 3 (+0x0C) with a temporary string.
     uint8_t* sub = lift_field<uint8_t*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_this_0x180) + 4;
-    void** sub_vt = *reinterpret_cast<void***>(sub);
     std::string tmp;
-    using Slot3Fn = const std::string* (*)(void*, std::string*);
-    const std::string* desc = reinterpret_cast<Slot3Fn>(sub_vt[3])(sub, &tmp);
+    const std::string* desc = lift_vcall<const std::string*>(static_cast<void*>(sub), 3, &tmp);
 
-    // Virtual call on this, slot 9 (+0x24), result is used as an int.
-    void** vt = *reinterpret_cast<void***>(self);
-    using Slot9Fn = int (*)(void*);
-    int r = reinterpret_cast<Slot9Fn>(vt[9])(self);
+    // Virtual call on this, slot 9 (+0x24): AnimatableTransform::vfunc_9
+    int r = lift_vcall<int>(self, 9);
     (void)r;
 
     os << *desc;
@@ -646,13 +602,13 @@ uint32_t __thiscall fn_005EDFD0(void* self) {
     void* ret2[2] = {nullptr, nullptr};
     ext_00596660(vec2, reinterpret_cast<void**>(ret2), vec2, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(begin2)), vec2, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(end2)));
 
-    lift_field<uint32_t>(self, 0x228) = 0;
-    lift_field<uint32_t>(self, 0x22C) = 0;
-    lift_field<uint8_t>(self, 0x230) = 0;
-    lift_field<uint8_t>(self, 0x17A) = 0;
-    lift_field<uint32_t>(self, 0x1E0) = 0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x228) = 0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x22C) = 0;
+    lift_field<uint8_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x230) = 0;
+    lift_field<uint8_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x17a) = 0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x1e0) = 0;
     string_clear(at(self, 0x1E4));
-    lift_field<uint8_t>(self, 0x179) = 0;
+    lift_field<uint8_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x179) = 0;
 
     // Range erase #3: vector at +0x200, range [+0x204, +0x208).
     uint32_t end3 = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_vector_0x208);
@@ -664,14 +620,14 @@ uint32_t __thiscall fn_005EDFD0(void* self) {
     void* ret3[2] = {nullptr, nullptr};
     ext_00596660(vec3, reinterpret_cast<void**>(ret3), vec3, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(begin3)), vec3, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(end3)));
 
-    lift_field<uint32_t>(self, 0x298) = 0;
-    lift_field<uint32_t>(self, 0x294) = 0;
-    lift_field<float>(self, 0x218) = 0.0f;
-    lift_field<float>(self, 0x214) = 0.0f;
-    lift_field<float>(self, 0x210) = 0.0f;
-    lift_field<float>(self, 0x224) = 0.0f;
-    lift_field<float>(self, 0x220) = 0.0f;
-    lift_field<float>(self, 0x21C) = 0.0f;
+    lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x298) = 0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x294) = 0;
+    lift_field<float>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x218) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x214) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x210) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x224) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x220) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x21c) = 0.0f;
 
     return (ext_0058A1A0(self), static_cast<uint32_t>(0));
 }
@@ -715,32 +671,32 @@ namespace lift_005E4710 {
 // @field NMData::FixedPathJointData +0x194 uint32_t field_0x194
 // @field NMData::FixedPathJointData +0x234 void* field_0x234
 void __thiscall fn_005E4710(void* self, uint32_t target_state, void* arg2) {
-    uint32_t state = lift_field<uint32_t>(self, 0x194);
+    uint32_t state = lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x194);
     if (state > 5) {
         return;
     }
 
     switch (state) {
     case 0:
-        lift_field<uint32_t>(self, 0x194) = 1;
+        lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x194) = 1;
         if (target_state == 1) {
             return;
         }
         [[fallthrough]];
     case 1:
-        lift_field<uint32_t>(self, 0x194) = 2;
+        lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x194) = 2;
         if (target_state == 2) {
             return;
         }
         [[fallthrough]];
     case 2:
-        lift_field<uint32_t>(self, 0x194) = 3;
+        lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x194) = 3;
         if (target_state == 3) {
             return;
         }
         [[fallthrough]];
     case 3:
-        lift_field<uint32_t>(self, 0x194) = 4;
+        lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x194) = 4;
         if (target_state == 4) {
             return;
         }
@@ -748,16 +704,14 @@ void __thiscall fn_005E4710(void* self, uint32_t target_state, void* arg2) {
     case 4: {
         ext_005E12D0(self);
         void* iface = static_cast<uint8_t*>(self) + 0x4;
-        void* vtbl = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_this_0x04);
-        using Vfunc7 = uint8_t(__thiscall*)(void*);
-        auto fn7 = *reinterpret_cast<Vfunc7*>(static_cast<uint8_t*>(vtbl) + 0x1C);
         bool skip_register = false;
-        if (fn7(iface) != 0) {
+        // TransformInterface slot 7 (+0x1C)
+        if (lift_vcall<uint8_t>(iface, 7) != 0) {
             void* obj190 = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_this_0x184);
             if (obj190 != nullptr) {
                 uint8_t res = ext_005E1310(obj190);
                 obj190 = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_this_0x184);
-                void* sub234 = lift_field<void*>(self, 0x234);
+                void* sub234 = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x234);
                 if (res != 0) {
                     void* inner234 = lift_field<void*>(obj190, 0x234);
                     lift_field<void*>(sub234, 0x5C) =
@@ -770,7 +724,7 @@ void __thiscall fn_005E4710(void* self, uint32_t target_state, void* arg2) {
             } else {
                 void* obj18c = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_this_0x180);
                 if (obj18c != nullptr) {
-                    void* sub234 = lift_field<void*>(self, 0x234);
+                    void* sub234 = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x234);
                     lift_field<void*>(sub234, 0x5C) = static_cast<uint8_t*>(obj18c) + 0x154;
                 }
             }
@@ -781,11 +735,11 @@ void __thiscall fn_005E4710(void* self, uint32_t target_state, void* arg2) {
         [[fallthrough]];
     }
     case 5:
-        lift_field<uint32_t>(self, 0x194) = 5;
+        lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x194) = 5;
         if (target_state == 5) {
             return;
         }
-        lift_field<uint32_t>(self, 0x194) = 6;
+        lift_field<uint32_t>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x194) = 6;
         return;
     }
 }
@@ -796,14 +750,6 @@ namespace lift_005ECF40 {
 // Known callee 0x005851B0: AnimatableTransform::vfunc_14_off_C (Checks if field_0x5c is nonzero and if arg2 contains the bit flag for vfunc_0x2C().)
 extern char mem_0093A444[];
 extern int mem_00925134; // "P{b"
-
-// Virtual dispatch helper: calls vtable slot `slot` of `obj` (thiscall semantics on MSVC).
-template <typename R, typename... Args>
-static inline R vcall(void* obj, size_t slot, Args... args) {
-    using Fn = R (*)(void*, Args...);
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    return reinterpret_cast<Fn>(vtbl[slot])(obj, args...);
-}
 
 // @name NMData::FixedPathJointData::vfunc_14_off_C
 // @class NMData::FixedPathJointData
@@ -828,13 +774,15 @@ uint8_t fn_005ECF40(void* self, uint32_t arg1, uint32_t arg2) {
 
     // Early out when the first child already matches the requested flag state.
     void* head = *first;
-    if (vcall<uint8_t>(head, 21, static_cast<uint32_t>(0x80000)) == wantFlag) {
+    // Child slot 21 (+0x54): check flag
+    if (lift_vcall<uint8_t>(head, 21, static_cast<uint32_t>(0x80000)) == wantFlag) {
         return result;
     }
 
     for (void** it = first; it != last; ++it) {
         void* child = *it;
-        vcall<void>(child, 11, static_cast<uint32_t>(0x80000), static_cast<uint32_t>(wantFlag));
+        // Child slot 11 (+0x2C): set flag
+        lift_vcall<void>(child, 11, static_cast<uint32_t>(0x80000), static_cast<uint32_t>(wantFlag));
         lift_field<uint8_t>(child, 0x4) = 1;
     }
 
@@ -846,13 +794,6 @@ uint8_t fn_005ECF40(void* self, uint32_t arg1, uint32_t arg2) {
 namespace lift_005E0430 {
 extern uint32_t mem_00B40640;
 
-// Fetch virtual slot `index` of obj's vtable as a callable function pointer.
-template <typename Fn>
-inline Fn lift_vslot(void* obj, size_t index) {
-    void** vtable = *reinterpret_cast<void***>(obj);
-    return reinterpret_cast<Fn>(vtable[index]);
-}
-
 // @name NMData::FixedPathJointData::vfunc_2_off_C
 // @class NMData::FixedPathJointData
 // @summary Calls the sub-object at this-8 (slot 3 / 4 / 0 / 7 / 11) to measure a vector delta against mem_00B40640-derived data, then adds the difference into the object returned by slot 11; finally forwards to the object at +0x184 (slot 35) if set.
@@ -863,7 +804,8 @@ void fn_005E0430(void* self, const float* delta) {
 
     // First vector: P1 = sub->vt[3](g); a = { P1+0x30, P1+0x34, P1+0x38 }.
     const uint32_t g = mem_00B40640;
-    void* p1 = lift_vslot<void* (*)(void*, uint32_t)>(sub, 3)(sub, g);
+    // TransformInterface slot 3 (+0x0C)
+    void* p1 = lift_vcall<void*>(sub, 3, g);
     const float a[3] = {
         lift_field<float>(p1, 0x30),
         lift_field<float>(p1, 0x34),
@@ -872,7 +814,8 @@ void fn_005E0430(void* self, const float* delta) {
 
     // Output vector b = sub->vt[4](&b, 0).
     float b[3];
-    lift_vslot<void (*)(void*, void*, uint32_t)>(sub, 4)(sub, b, 0);
+    // TransformInterface slot 4 (+0x10)
+    lift_vcall<void>(sub, 4, static_cast<void*>(b), uint32_t{0});
 
     // The original accumulates *delta into a stack temporary that is never
     // read again afterwards; the result is dead, so the delta read is dropped.
@@ -880,14 +823,17 @@ void fn_005E0430(void* self, const float* delta) {
 
     ext_0067DDB0(b);
 
-    lift_vslot<void (*)(void*, uint32_t, void*, uint32_t)>(sub, 0)(sub, 0, b, mem_00B40640);
+    // TransformInterface slot 0 (+0x00)
+    lift_vcall<void>(sub, 0, uint32_t{0}, static_cast<void*>(b), mem_00B40640);
 
     ext_00586D00(base - 0xC);
 
-    if (lift_vslot<uint8_t (*)(void*)>(sub, 7)(sub) != 0) {
+    // TransformInterface slot 7 (+0x1C)
+    if (lift_vcall<uint8_t>(sub, 7) != 0) {
         // Second vector: P2 = sub->vt[3](g); q = { P2+0x30, P2+0x34, P2+0x38 }.
         const uint32_t g3 = mem_00B40640;
-        void* p2 = lift_vslot<void* (*)(void*, uint32_t)>(sub, 3)(sub, g3);
+        // TransformInterface slot 3 (+0x0C)
+        void* p2 = lift_vcall<void*>(sub, 3, g3);
         const float q[3] = {
             lift_field<float>(p2, 0x30),
             lift_field<float>(p2, 0x34),
@@ -896,8 +842,8 @@ void fn_005E0430(void* self, const float* delta) {
 
         const float d[3] = {q[0] - a[0], q[1] - a[1], q[2] - a[2]};
 
-        // Add d into the object returned by sub->vt[11]().
-        void* r = lift_vslot<void* (*)(void*)>(sub, 11)(sub);
+        // Add d into the object returned by sub->vt[11]() (+0x2C).
+        void* r = lift_vcall<void*>(sub, 11);
         lift_field<float>(r, 0x30) += d[0];
         lift_field<float>(r, 0x34) += d[1];
         lift_field<float>(r, 0x38) += d[2];
@@ -905,7 +851,8 @@ void fn_005E0430(void* self, const float* delta) {
 
     void* obj = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_called_0x184);
     if (obj != nullptr) {
-        lift_vslot<void (*)(void*)>(obj, 35)(obj);
+        // Slot 35 (+0x8C)
+        lift_vcall<void>(obj, 35);
     }
 }
 } // namespace lift_005E0430
@@ -930,17 +877,6 @@ extern void* mem_00B40640;
 // bounds asserts (which are no-ops on the success path). Referenced for metadata only.
 extern void* mem_00925134; // "P{b"
 
-using ThisFnRet = void* (__thiscall*)(void*);
-using ThisFnRet1 = void* (__thiscall*)(void*, void*);
-using ThisFnBool = uint8_t (__thiscall*)(void*);
-using ThisFnVoid1 = void (__thiscall*)(void*, void*);
-
-// Reads the vtable pointer stored at obj[0] and returns the slot at byteOffset.
-static inline void* vslot(void* obj, size_t byteOffset) {
-    uint8_t* vt = *reinterpret_cast<uint8_t**>(obj);
-    return *reinterpret_cast<void**>(vt + byteOffset);
-}
-
 // [0x005EE760] NMData::FixedPathJointData::vfunc_34 (564 bytes)
 // @name NMData::FixedPathJointData::vfunc_34
 // @class NMData::FixedPathJointData
@@ -960,18 +896,19 @@ void* fn_005EE760(void* self, void* param) {
     uint8_t* selfb = static_cast<uint8_t*>(self);
     void* ifaceThis = selfb + 0x04;   // TransformInterface sub-object (its first word is a vptr)
 
-    // Root value: self->vtable[0xD8/4](self)
-    void* root = reinterpret_cast<ThisFnRet>(vslot(self, 0xD8))(self);
+    // Root value: self->vtable[54] (+0xD8)
+    void* root = lift_vcall<void*>(self, 54);
 
     void* res = nullptr;
 
-    // Choose source value by interface predicate at slot 0x1C.
-    uint8_t flag = reinterpret_cast<ThisFnBool>(vslot(ifaceThis, 0x1C))(ifaceThis);
+    // Choose source value by interface predicate at slot 7 (+0x1C).
+    uint8_t flag = lift_vcall<uint8_t>(ifaceThis, 7);
     void* a;
     if (flag) {
-        a = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(root), static_cast<void>(lift_field<void*>(self, 0xE8)), static_cast<void>(selfb + 0x0C), static_cast<void>(0), ext_00493E50(param))));
+        a = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(root), static_cast<void>(lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0xe8)), static_cast<void>(selfb + 0x0C), static_cast<void>(0), ext_00493E50(param))));
     } else {
-        void* x = reinterpret_cast<ThisFnRet1>(vslot(ifaceThis, 0x0C))(ifaceThis, mem_00B40640);
+        // TransformInterface slot 3 (+0x0C)
+        void* x = lift_vcall<void*>(ifaceThis, 3, mem_00B40640);
         a = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(root), static_cast<void>(x), static_cast<void>(selfb + 0x0C), static_cast<void>(0), ext_00493E40(param))));
     }
     res = a;
@@ -990,7 +927,8 @@ void* fn_005EE760(void* self, void* param) {
         if (ext_00584AE0(obj) == 0) {
             uint8_t* objb = static_cast<uint8_t*>(obj);
             void* objIface = objb + 0x04;
-            void* x = reinterpret_cast<ThisFnRet1>(vslot(objIface, 0x0C))(objIface, mem_00B40640);
+            // TransformInterface slot 3 (+0x0C)
+            void* x = lift_vcall<void*>(objIface, 3, mem_00B40640);
             float* vec = reinterpret_cast<float*>(static_cast<uint8_t*>(x) + 0x30);
             float vx = vec[0];
             float vy = vec[1];
@@ -1013,7 +951,8 @@ void* fn_005EE760(void* self, void* param) {
             void* h = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(old), ext_00493E70(param))));
             void* pair[2] = {h, g};
             ext_0041A920(selfb + 0x200, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&pair[1])));
-            reinterpret_cast<ThisFnVoid1>(vslot(h, 0x0C))(h, g);
+            // Slot 3 (+0x0C)
+            lift_vcall<void>(h, 3, g);
         }
         ++it;
     }
@@ -1065,14 +1004,11 @@ void __fastcall fn_005E4900(void* self, std::uint32_t arg) {
             return;
         }
 
-        // Tail call: vtable slot 0 of the sub-object at (+0xE4)+4, with ECX = that sub-object.
+        // Tail call: vtable slot 0 (+0x00) of the sub-object at (+0xE4)+4, with ECX = that sub-object.
         // The stack argument is passed through unchanged.
-        using SlotFn = void (*)(void* self, std::uint32_t arg);
         void* target = lift_field<void*>(obj, 0xE4);
         std::uint8_t* sub = static_cast<std::uint8_t*>(target) + 4;
-        void** vptr = *reinterpret_cast<void***>(sub);
-        auto fn = reinterpret_cast<SlotFn>(vptr[0]);
-        fn(sub, arg);
+        lift_vcall<void>(static_cast<void*>(sub), 0, arg);
         return;
     }
     default:
@@ -1128,7 +1064,7 @@ void* __thiscall fn_005E24F0(void* self, void* arg0, void* arg1) {
 
     uint32_t tag = lift_field<uint32_t>(arg0, 0x4);
     if (tag == 0 || tag == mem_00B599BC) {
-        void* obj = lift_field<void*>(self, 0x234);
+        void* obj = lift_field<void*>(self, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x234);
         void* sub = obj ? static_cast<char*>(obj) + 0x8 : nullptr;
 
         struct LocalPair {
@@ -1141,9 +1077,8 @@ void* __thiscall fn_005E24F0(void* self, void* arg0, void* arg1) {
         ext_0041CF50(arg0, val);
 
         if (local_obj.f4 != nullptr) {
-            using ReleaseFn = void(__thiscall*)(void*, void*);
-            void** vtable = *reinterpret_cast<void***>(local_obj.f4);
-            reinterpret_cast<ReleaseFn>(vtable[0x78 / sizeof(void*)])(local_obj.f4, &local_obj.f0);
+            // Slot 30 (+0x78)
+            lift_vcall<void>(local_obj.f4, 30, static_cast<void*>(&local_obj.f0));
         }
     }
 
@@ -1172,11 +1107,10 @@ extern void (__thiscall* const mem_00924FE0)(void* dst, const void* src);
 uint8_t __thiscall fn_005EE110(void* self, uint32_t arg0, void* arg1) {
     auto* base = static_cast<uint8_t*>(self);
 
-    void* obj180 = lift_field<void*>(base, 0x180);
+    void* obj180 = lift_field<void*>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x180);
     if (obj180 != nullptr) {
-        auto vtbl = lift_field<void**>(obj180, 0);
-        auto fn3c = reinterpret_cast<uint8_t (__thiscall*)(void*)>(vtbl[0x3C / 4]);
-        if (fn3c(obj180) == 0) {
+        // Slot 15 (+0x3C)
+        if (lift_vcall<uint8_t>(obj180, 15) == 0) {
             return 0;
         }
     }
@@ -1198,36 +1132,35 @@ uint8_t __thiscall fn_005EE110(void* self, uint32_t arg0, void* arg1) {
 
         uint32_t first_elem = *reinterpret_cast<uint32_t*>(lift_field<uintptr_t>(range, 0x4));
         void* child_sub = reinterpret_cast<void*>(first_elem + 0xC);
-        auto child_vtbl = lift_field<void**>(child_sub, 0);
-        auto fn30 = reinterpret_cast<void (__thiscall*)(void*, uint32_t, void*)>(child_vtbl[0x30 / 4]);
-        fn30(child_sub, arg0, arg1);
+        // RenderObjectOwner slot 12 (+0x30)
+        lift_vcall<void>(child_sub, 12, arg0, arg1);
     }
 
-    void* obj184 = lift_field<void*>(base, 0x184);
+    void* obj184 = lift_field<void*>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_called_0x184);
     if (obj184 != nullptr) {
         ext_005ECBA0(obj184, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(fixed_path_joint)));
     }
 
     void* name_str = base + 0x8;
-    ext_005A3FE0(lift_field<void*>(base, 0x180), name_str);
+    ext_005A3FE0(lift_field<void*>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x180), name_str);
 
     MsvcString28 tmp1;
     mem_00924FE0(&tmp1, name_str);
-    uint8_t* reg1 = static_cast<uint8_t*>(lift_field<void*>(base, 0x180)) + 0x58C;
+    uint8_t* reg1 = static_cast<uint8_t*>(lift_field<void*>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x180)) + 0x58C;
     if (static_cast<uint32_t>((static_cast<void>(tmp1), ext_005DF5C0(reg1))) != 0) {
         MsvcString28 tmp2;
         mem_00924FE0(&tmp2, name_str);
-        ext_005BFDE0(static_cast<uint8_t*>(lift_field<void*>(base, 0x180)) + 0x58C, tmp2.bytes);
+        ext_005BFDE0(static_cast<uint8_t*>(lift_field<void*>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x180)) + 0x58C, tmp2.bytes);
         return 1;
     }
 
     MsvcString28 tmp3;
     mem_00924FE0(&tmp3, name_str);
-    uint8_t* reg2 = static_cast<uint8_t*>(lift_field<void*>(base, 0x180)) + 0x5A4;
+    uint8_t* reg2 = static_cast<uint8_t*>(lift_field<void*>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x180)) + 0x5A4;
     if (static_cast<uint32_t>((static_cast<void>(tmp3), ext_005DF5C0(reg2))) != 0) {
         MsvcString28 tmp4;
         mem_00924FE0(&tmp4, name_str);
-        ext_005BFDE0(static_cast<uint8_t*>(lift_field<void*>(base, 0x180)) + 0x5A4, tmp4.bytes);
+        ext_005BFDE0(static_cast<uint8_t*>(lift_field<void*>(base, lifted_layout::NMData_FixedPathJointData_Fields::kOffset_field_0x180)) + 0x5A4, tmp4.bytes);
     }
 
     return 1;
@@ -1282,9 +1215,8 @@ bool __thiscall fn_005EEE30(void* self, void* arg0) {
         }
 
         uint8_t* child = static_cast<uint8_t*>(*it);
-        void** vtbl = lift_field<void**>(child, 0xC);
-        using vfunc_44_t = void* (__thiscall*)(void*);
-        void* ebx = reinterpret_cast<vfunc_44_t>(vtbl[0x44 / 4])(child + 0xC);
+        // RenderObjectOwner slot 17 (+0x44) on child+0xC
+        void* ebx = lift_vcall<void*>(static_cast<void*>(child + 0xC), 17);
 
         if (it >= lift_field<void**>(esi, 0x78)) {
             reinterpret_cast<invalid_param_fn>(mem_00925134)();
@@ -1293,10 +1225,9 @@ bool __thiscall fn_005EEE30(void* self, void* arg0) {
         ext_00587470(ebp, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(*it)));
 
         if (ebx) {
-            void** ebx_vtbl = lift_field<void**>(ebx, 0xC);
             void* val = lift_field<void*>(esi, 0x220);
-            using vfunc_34_t = void(__thiscall*)(void*, void*);
-            reinterpret_cast<vfunc_34_t>(ebx_vtbl[0x34 / 4])(static_cast<uint8_t*>(ebx) + 0xC, val);
+            // RenderObjectOwner slot 13 (+0x34) on ebx+0xC: AnimatableTransform::vfunc_13_off_C
+            lift_vcall<void>(static_cast<void*>(static_cast<uint8_t*>(ebx) + 0xC), 13, val);
         }
     }
 
@@ -1316,9 +1247,8 @@ namespace lift_005E09B0 {
 void __thiscall fn_005E09B0(void* this_) {
     void* obj = lift_field<void*>(this_, 0x18C);
     void* subobj = static_cast<uint8_t*>(obj) + 4;
-    void** vtable = *reinterpret_cast<void***>(subobj);
-    auto fn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0xB0 / 4]);
-    fn(subobj);
+    // Slot 44 (+0xB0)
+    lift_vcall<void>(subobj, 44);
 }
 } // namespace lift_005E09B0
 

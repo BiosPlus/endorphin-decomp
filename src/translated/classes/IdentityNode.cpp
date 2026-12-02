@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/IdentityNode.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "IdentityNode.h"
 #include <new>
 #include <string>
 
@@ -214,18 +215,18 @@ void fn_00587880(void* self) {
     uint8_t* base = static_cast<uint8_t*>(self);
     void* vec_7c = base + 0x7C;
 
-    lift_field<uint32_t>(self, 0x98) = 0;
-    lift_field<uint32_t>(self, 0x9C) = 0;
-    lift_field<uint32_t>(self, 0x94) = 0;
+    lift_field<uint32_t>(self, lifted_layout::IdentityNode_Fields::kOffset_field_0x98) = 0;
+    lift_field<uint32_t>(self, lifted_layout::IdentityNode_Fields::kOffset_field_0x9c) = 0;
+    lift_field<uint32_t>(self, lifted_layout::IdentityNode_Fields::kOffset_field_0x94) = 0;
 
-    int32_t* end = lift_field<int32_t*>(self, 0x84);
-    int32_t* begin = lift_field<int32_t*>(self, 0x80);
+    int32_t* end = lift_field<int32_t*>(self, lifted_layout::IdentityNode_Fields::kOffset_field_0x84);
+    int32_t* begin = lift_field<int32_t*>(self, lifted_layout::IdentityNode_Fields::kOffset_field_0x80);
     if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(end)) {
         reinterpret_cast<void (*)()>(mem_00925134)();
     }
 
-    begin = lift_field<int32_t*>(self, 0x80);
-    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(lift_field<int32_t*>(self, 0x84))) {
+    begin = lift_field<int32_t*>(self, lifted_layout::IdentityNode_Fields::kOffset_field_0x80);
+    if (reinterpret_cast<uintptr_t>(begin) > reinterpret_cast<uintptr_t>(lift_field<int32_t*>(self, lifted_layout::IdentityNode_Fields::kOffset_field_0x84))) {
         reinterpret_cast<void (*)()>(mem_00925134)();
     }
 
@@ -270,10 +271,10 @@ void* __thiscall fn_00586C70(void* self, void* arg0) {
     ext_00662810(arg0, reinterpret_cast<const void*>(mem_00A9F700), base + 0x4C);
 
     void* node1 = ext_00640110(arg0, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F908)));
-    (static_cast<void>(static_cast<uint32_t>(lift_field<uint8_t>(base, 0x8C))), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(node1))));
+    (static_cast<void>(static_cast<uint32_t>(lift_field<uint8_t>(base, lifted_layout::IdentityNode_Fields::kOffset_field_0x8c))), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(node1))));
 
     void* node2 = ext_00640110(arg0, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FAD4)));
-    (static_cast<void>(static_cast<uint32_t>(lift_field<uint8_t>(base, 0x68))), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(node2))));
+    (static_cast<void>(static_cast<uint32_t>(lift_field<uint8_t>(base, lifted_layout::IdentityNode_Fields::kOffset_field_0x68))), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(node2))));
 
     ext_00585FF0(self, arg0);
 

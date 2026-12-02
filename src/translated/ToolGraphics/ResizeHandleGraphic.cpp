@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ToolGraphics/ResizeHandleGraphic.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ToolGraphics_ResizeHandleGraphic.h"
 
 // [0x0054BF50]
 namespace lift_0054BF50 {
@@ -19,11 +20,11 @@ extern void (__stdcall *mem_00925404)(void);
 
 void fn_0054BF50(void* self, int32_t a1, int32_t a2) {
     mem_00925414();
-    mem_009254B0(lift_field<float>(self, 0x18),
-                 lift_field<float>(self, 0x1c),
-                 lift_field<float>(self, 0x20));
+    mem_009254B0(lift_field<float>(self, lifted_layout::ToolGraphics_ResizeHandleGraphic_Fields::kOffset_field_0x18),
+                 lift_field<float>(self, lifted_layout::ToolGraphics_ResizeHandleGraphic_Fields::kOffset_field_0x1C),
+                 lift_field<float>(self, lifted_layout::ToolGraphics_ResizeHandleGraphic_Fields::kOffset_field_0x20));
 
-    const uint32_t mode = lift_field<uint32_t>(self, 0x14);
+    const uint32_t mode = lift_field<uint32_t>(self, lifted_layout::ToolGraphics_ResizeHandleGraphic_Fields::kOffset_field_0x14);
     switch (mode) {
     case 0:
     case 4:

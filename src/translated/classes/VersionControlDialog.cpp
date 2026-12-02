@@ -50,15 +50,15 @@ int32_t __thiscall fn_00462560(void* self) {
     void* combo_hwnd = lift_field<void*>(self, lifted_layout::VersionControlDialog_Fields::kOffset_combo_hwnd);
     sendMessage(combo_hwnd, CB_ADDSTRING, 0, reinterpret_cast<intptr_t>(mem_00938D40));
 
-    if (ext_00462D10(lift_field<void*>(self, 0x74), 1) != 0) {
+    if (ext_00462D10(lift_field<void*>(self, lifted_layout::VersionControlDialog_Fields::kOffset_field_0x74), 1) != 0) {
         sendMessage(lift_field<void*>(self, lifted_layout::VersionControlDialog_Fields::kOffset_combo_hwnd), CB_ADDSTRING, 0, reinterpret_cast<intptr_t>(mem_00938D34));
     }
 
-    if (ext_00462D10(lift_field<void*>(self, 0x74), 2) != 0) {
+    if (ext_00462D10(lift_field<void*>(self, lifted_layout::VersionControlDialog_Fields::kOffset_field_0x74), 2) != 0) {
         sendMessage(lift_field<void*>(self, lifted_layout::VersionControlDialog_Fields::kOffset_combo_hwnd), CB_ADDSTRING, 0, reinterpret_cast<intptr_t>(mem_00938D28));
     }
 
-    void* obj_74 = lift_field<void*>(self, 0x74);
+    void* obj_74 = lift_field<void*>(self, lifted_layout::VersionControlDialog_Fields::kOffset_field_0x74);
     void* obj_74_4 = lift_field<void*>(obj_74, 0x04);
     void* obj_74_4_4 = lift_field<void*>(obj_74_4, 0x04);
     ext_004A9720(obj_74_4_4, str_obj);

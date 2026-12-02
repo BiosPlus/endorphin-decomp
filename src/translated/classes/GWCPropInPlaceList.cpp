@@ -46,21 +46,21 @@ int32_t __thiscall fn_006B70B0(void* self, void* pMsg) {
             reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, lift_field<void*>(self, lifted_layout::GWCPropInPlaceList_Fields::kOffset_m_hWnd), 0, 0, 1);
             return 1;
         }
-        if (lift_field<uint8_t>(self, 0x60) != 0) {
+        if (lift_field<uint8_t>(self, lifted_layout::GWCPropInPlaceList_Fields::kOffset_field_0x60) != 0) {
             void* sub = reinterpret_cast<uint8_t*>(self) + 0x70;
             void* sub_hwnd = sub ? lift_field<void*>(sub, 0x20) : nullptr;
             if (reinterpret_cast<GetFocusFn>(mem_00925654)() == sub_hwnd) {
                 return ext_006A5DA0(self, pMsg);
             }
         }
-        void* list_obj = lift_field<void*>(self, 0x6C);
+        void* list_obj = lift_field<void*>(self, lifted_layout::GWCPropInPlaceList_Fields::kOffset_field_0x6C);
         lift_field<void*>(pMsg, 0x0) = list_obj ? lift_field<void*>(list_obj, 0x20) : nullptr;
         return ext_006A5DA0(self, pMsg);
     }
     if (message == 0x20A) {
-        void* list_obj = lift_field<void*>(self, 0x6C);
+        void* list_obj = lift_field<void*>(self, lifted_layout::GWCPropInPlaceList_Fields::kOffset_field_0x6C);
         if (reinterpret_cast<IsWindowVisibleFn>(mem_009256CC)(lift_field<void*>(list_obj, 0x20)) != 0) {
-            list_obj = lift_field<void*>(self, 0x6C);
+            list_obj = lift_field<void*>(self, lifted_layout::GWCPropInPlaceList_Fields::kOffset_field_0x6C);
             lift_field<void*>(pMsg, 0x0) = list_obj ? lift_field<void*>(list_obj, 0x20) : nullptr;
             reinterpret_cast<DispatchMessageAFn>(mem_009255A8)(pMsg);
             return 1;

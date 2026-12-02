@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/Light.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Light.h"
 
 // [0x0054E420]
 namespace lift_0054E420 {
@@ -133,9 +134,9 @@ void __thiscall fn_0054E420(uint8_t* self, uint8_t* xml_node) {
             uint32_t v = normalize_light_color_container(ext_0063F530(child, mem_00A9F3B8, 0, 1));
             float tmp[3];
             ext_0067B930(tmp, v);
-            *reinterpret_cast<float*>(self + 0x38) = tmp[0];
-            *reinterpret_cast<float*>(self + 0x3C) = tmp[1];
-            *reinterpret_cast<float*>(self + 0x40) = tmp[2];
+            lift_field<float>(self, lifted_layout::Light_Fields::kOffset_field_0x38) = tmp[0];
+            lift_field<float>(self, lifted_layout::Light_Fields::kOffset_field_0x3c) = tmp[1];
+            lift_field<float>(self, lifted_layout::Light_Fields::kOffset_field_0x40) = tmp[2];
         }
 
         if (it.ptr >= *reinterpret_cast<uint8_t**>(children_vec + 0x08)) {

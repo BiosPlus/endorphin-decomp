@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CMessageReflector.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CMessageReflector.h"
 
 // [0x00458CA0] CMessageReflector::vfunc_1 (288 bytes)
 namespace lift_00458CA0 {
@@ -32,7 +33,7 @@ uint32_t fn_00458CA0(void* self, uint32_t msg, uint32_t wParam, uint32_t lParam,
     };
     auto getDlgItem = [&](uint32_t id) -> uint32_t {
         auto fn = *reinterpret_cast<GetDlgItemFn*>(&mem_009255C0);
-        HWND parent = lift_field<HWND>(self, 0x1c);
+        HWND parent = lift_field<HWND>(self, lifted_layout::CMessageReflector_Fields::kOffset_field_0x1c);
         return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(fn(parent, static_cast<int>(id))));
     };
 

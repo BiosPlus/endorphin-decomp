@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/LoadPoseDialog.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "LoadPoseDialog.h"
 
 // [0x0042F5A0] LoadPoseDialog::vfunc_84 (169 bytes)
 namespace lift_0042F5A0 {
@@ -36,14 +37,14 @@ uint32_t __thiscall fn_0042F5A0(uint32_t self) {
     auto sendMessage = reinterpret_cast<uint32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t)>(
         static_cast<uintptr_t>(mem_00925694));
 
-    uint32_t hwnd20 = lift_field<uint32_t>(base, 0x20);
+    uint32_t hwnd20 = lift_field<uint32_t>(base, lifted_layout::LoadPoseDialog_Fields::kOffset_field_0x20);
     sendMessage(hwnd20, 0x80, 1, icon1);   // WM_SETICON, ICON_SMALL
     sendMessage(hwnd20, 0x80, 0, icon2);   // WM_SETICON, ICON_BIG
 
-    sendMessage(lift_field<uint32_t>(base, 0x94), 0xf1, 1, 0);   // BM_SETCHECK, BST_CHECKED
-    sendMessage(lift_field<uint32_t>(base, 0xe8), 0xf1, 1, 0);
-    sendMessage(lift_field<uint32_t>(base, 0x13c), 0xf1, 1, 0);
-    sendMessage(lift_field<uint32_t>(base, 0x190), 0xf1, 1, 0);
+    sendMessage(lift_field<uint32_t>(base, lifted_layout::LoadPoseDialog_Fields::kOffset_field_0x94), 0xf1, 1, 0);   // BM_SETCHECK, BST_CHECKED
+    sendMessage(lift_field<uint32_t>(base, lifted_layout::LoadPoseDialog_Fields::kOffset_field_0xe8), 0xf1, 1, 0);
+    sendMessage(lift_field<uint32_t>(base, lifted_layout::LoadPoseDialog_Fields::kOffset_field_0x13c), 0xf1, 1, 0);
+    sendMessage(lift_field<uint32_t>(base, lifted_layout::LoadPoseDialog_Fields::kOffset_field_0x190), 0xf1, 1, 0);
 
     return 1;
 }

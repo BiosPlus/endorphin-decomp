@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/Interpreter.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Interpreter.h"
 #include <new>
 #include <string>
 
@@ -103,25 +104,25 @@ void __thiscall fn_00504B00(void* self, uint32_t mode) {
     uint32_t offset = 0;
 
     for (;;) {
-        uint32_t begin = lift_field<uint32_t>(self, 0x24);
+        uint32_t begin = lift_field<uint32_t>(self, lifted_layout::Interpreter_Fields::kOffset_field_0x24);
         if (begin == 0) {
             break;
         }
         uint32_t count = static_cast<uint32_t>(
-            static_cast<int32_t>(lift_field<uint32_t>(self, 0x28) - begin) / 0x68);
+            static_cast<int32_t>(lift_field<uint32_t>(self, lifted_layout::Interpreter_Fields::kOffset_field_0x28) - begin) / 0x68);
         if (index >= count) {
             break;
         }
 
-        begin = lift_field<uint32_t>(self, 0x24);
+        begin = lift_field<uint32_t>(self, lifted_layout::Interpreter_Fields::kOffset_field_0x24);
         count = static_cast<uint32_t>(
-            static_cast<int32_t>(lift_field<uint32_t>(self, 0x28) - begin) / 0x68);
+            static_cast<int32_t>(lift_field<uint32_t>(self, lifted_layout::Interpreter_Fields::kOffset_field_0x28) - begin) / 0x68);
         if (begin == 0 || index >= count) {
             invalid_parameter();
         }
 
         void* elem = reinterpret_cast<void*>(
-            static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x24) + offset));
+            static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::Interpreter_Fields::kOffset_field_0x24) + offset));
         ext_00514E00(elem, mode);
 
         index += 1;

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/CompoundSensorData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_CompoundSensorData.h"
 #include <string>
 
 
@@ -10,7 +11,7 @@
 // @summary Forwards a1 and the address of the embedded subobject at this+0x154 to ext_00610730, then returns a1.
 // @field NMData::CompoundSensorData +0x154 void* field_0x154
 void* fn_006108F0(void* self, void* a1) {
-    void* subobject = &lift_field<uint8_t>(self, 0x154);
+    void* subobject = &lift_field<uint8_t>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x154);
     ext_00610730(a1, static_cast<DWORD>(reinterpret_cast<uintptr_t>(subobject)));
     return a1;
 }
@@ -31,8 +32,8 @@ extern void __thiscall fn_0060F640(uint8_t* self) {
     ext_0060E540(self);
 
     uint8_t* vec = self + 0x180;
-    uint32_t end_ptr = lift_field<uint32_t>(self, 0x188);
-    if (lift_field<uint32_t>(self, 0x184) > end_ptr) {
+    uint32_t end_ptr = lift_field<uint32_t>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x188);
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x184) > end_ptr) {
         reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
     }
 
@@ -234,11 +235,11 @@ void fn_0060EEB0(void* self, void* arg) {
     void* r2 = ext_006404E0(r1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EFE8)));
     void* r3 = ext_00640110(r1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7F4)));
 
-    std::string& base_name = lift_field<std::string>(self, 0x190);
+    std::string& base_name = lift_field<std::string>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x190);
     ext_00427550(&r3, base_name.c_str());
 
-    const uint32_t begin = lift_field<uint32_t>(self, 0x184);
-    const uint32_t end = lift_field<uint32_t>(self, 0x188);
+    const uint32_t begin = lift_field<uint32_t>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x184);
+    const uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x188);
 
     for (uint32_t it = begin; it != end; it += 0x1C) {
         void* elem = reinterpret_cast<void*>(static_cast<uintptr_t>(it));
@@ -286,21 +287,21 @@ void* fn_00610920(void* self, void* arg1, uint32_t arg2) {
     }
 
     // Range guard on the [begin,end) pair at this+0x184/0x188 (debug-iterator check in the asm).
-    if (reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x184)) >
-        reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x188))) {
+    if (reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x184)) >
+        reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x188))) {
         mem_00925134();
     }
 
     void* edi = ext_00610630(s + 0x154, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<uint8_t>(1));
 
     void* vtbl = lift_field<void*>(edi, 0);
-    lift_field<double>(edi, 0x18) = static_cast<double>(lift_field<float>(self, 0x174));
-    lift_field<double>(edi, 0x20) = static_cast<double>(lift_field<float>(self, 0x178));
+    lift_field<double>(edi, 0x18) = static_cast<double>(lift_field<float>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x174));
+    lift_field<double>(edi, 0x20) = static_cast<double>(lift_field<float>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x178));
     using VFn = void (*)(void* self, void* arg);
     reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x68))(edi, esi);
 
-    for (void* cur = lift_field<void*>(self, 0x184);
-         cur != lift_field<void*>(self, 0x188);
+    for (void* cur = lift_field<void*>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x184);
+         cur != lift_field<void*>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x188);
          cur = static_cast<uint8_t*>(cur) + 0x1c) {
         uint8_t key[0x1c];
         mem_00924FE0(key, cur);
@@ -315,8 +316,8 @@ void* fn_00610920(void* self, void* arg1, uint32_t arg2) {
         }
     }
 
-    lift_field<void*>(self, 0x170) = edi;
-    lift_field<uint32_t>(self, 0x17C) = arg2;
+    lift_field<void*>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x170) = edi;
+    lift_field<uint32_t>(self, lifted_layout::NMData_CompoundSensorData_Fields::kOffset_field_0x17C) = arg2;
     return edi;
 }
 } // namespace lift_00610920

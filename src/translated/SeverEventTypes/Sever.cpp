@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/SeverEventTypes/Sever.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SeverEventTypes_Sever.h"
 
 // [0x004C78A0] SeverEventTypes::Sever::vfunc_0 (165 bytes)
 // Known callee 0x005E12F0: Unknown::forwardToChildSlot7 (If the child pointer at +0x234 is non-null, tail-calls its vtable slot at byte offset 0x1C with the child as this; otherwise returns.)
@@ -19,8 +20,8 @@ extern int mem_00925134; // "P{b"
 // @field Unknown +0x22C void* field_0x22C
 void __thiscall fn_004C78A0(void* self) {
     (void)&mem_00925134; // bounds-assert IAT slot; not a real access on the success path
-    for (void** it = lift_field<void**>(self, 0x08);
-         it != lift_field<void**>(self, 0x0C);
+    for (void** it = lift_field<void**>(self, lifted_layout::SeverEventTypes_Sever_Fields::kOffset_field_0x08);
+         it != lift_field<void**>(self, lifted_layout::SeverEventTypes_Sever_Fields::kOffset_field_0x0C);
          ++it) {
         void* obj = *it;
         ext_005E12F0(obj);

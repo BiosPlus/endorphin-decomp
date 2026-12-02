@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/EffectorSkeletalData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_EffectorSkeletalData.h"
 #include <new>
 #include <string>
 
@@ -206,9 +207,9 @@ void* fn_00626D20(void* self) {
         lift_field<float>(copy, off) = lift_field<float>(self, off);
     }
 
-    lift_field<uint8_t>(copy, 0x7c) = lift_field<uint8_t>(self, 0x7c);
-    lift_field<uint32_t>(copy, 0x74) = lift_field<uint32_t>(self, 0x74);
-    lift_field<uint32_t>(copy, 0x78) = lift_field<uint32_t>(self, 0x78);
+    lift_field<uint8_t>(copy, 0x7c) = lift_field<uint8_t>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x7c);
+    lift_field<uint32_t>(copy, 0x74) = lift_field<uint32_t>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x74);
+    lift_field<uint32_t>(copy, 0x78) = lift_field<uint32_t>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x78);
 
     return copy;
 }
@@ -239,14 +240,14 @@ extern void* __thiscall fn_00627110(void* self, void* a1, uint32_t a2, uint32_t 
 
     void* tmp = ext_005A0FF0(a1, static_cast<uint8_t*>(self) + 0x20);
     lift_field<uint32_t>(obj, 0x4) = lift_field<uint32_t>(tmp, 0x234);
-    lift_field<uint32_t>(self, 0x3C) = a2;
+    lift_field<uint32_t>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x3c) = a2;
     lift_field<uint32_t>(obj, 0x8) = a2;
 
     using VFn = void(__thiscall*)(void* self, void* arg);
     void** vt = *reinterpret_cast<void***>(obj);
     reinterpret_cast<VFn>(vt[12])(obj, self);
 
-    lift_field<void*>(self, 0x40) = obj;
+    lift_field<void*>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x40) = obj;
     return obj;
 }
 } // namespace lift_00627110
@@ -336,16 +337,16 @@ void __thiscall fn_00626EB0(uint8_t* self, uint8_t* arg1) {
     const uint32_t edi = isSentinel(r) ? kSentinelB : r;
 
     if (!isSentinel(edi)) {
-        lift_field<float>(self, 0x80) = (static_cast<void>(memU32(mem_00A9F780)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4AC)))));
-        lift_field<float>(self, 0x84) = (static_cast<void>(memU32(mem_00A9F770)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4A4)))));
-        lift_field<float>(self, 0x88) = (static_cast<void>(memU32(mem_00A9F9FC)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F504)))));
-        lift_field<float>(self, 0x8c) = (static_cast<void>(memU32(mem_00A9FA5C)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F520)))));
-        lift_field<float>(self, 0x90) = (static_cast<void>(memU32(mem_00A9F9EC)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4F8)))));
-        lift_field<float>(self, 0x94) = (static_cast<void>(memU32(mem_00A9FA44)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F510)))));
-        lift_field<float>(self, 0xa0) = (static_cast<void>(memU32(mem_00A9F77C)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4A8)))));
-        lift_field<float>(self, 0x98) = (static_cast<void>(memU32(mem_00A9F9F4)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4FC)))));
-        lift_field<float>(self, 0x9c) = (static_cast<void>(memU32(mem_00A9FA4C)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F514)))));
-        lift_field<float>(self, 0xa4) = (static_cast<void>(0x00977068u), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097705Cu))));
+        lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x80) = (static_cast<void>(memU32(mem_00A9F780)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4AC)))));
+        lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x84) = (static_cast<void>(memU32(mem_00A9F770)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4A4)))));
+        lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x88) = (static_cast<void>(memU32(mem_00A9F9FC)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F504)))));
+        lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x8c) = (static_cast<void>(memU32(mem_00A9FA5C)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F520)))));
+        lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x90) = (static_cast<void>(memU32(mem_00A9F9EC)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4F8)))));
+        lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x94) = (static_cast<void>(memU32(mem_00A9FA44)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F510)))));
+        lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0xa0) = (static_cast<void>(memU32(mem_00A9F77C)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4A8)))));
+        lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x98) = (static_cast<void>(memU32(mem_00A9F9F4)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4FC)))));
+        lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x9c) = (static_cast<void>(memU32(mem_00A9FA4C)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F514)))));
+        lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0xa4) = (static_cast<void>(0x00977068u), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097705Cu))));
     }
 
     // MSVC std::string temporary (28 bytes on MSVC 2005; over-allocated).
@@ -361,11 +362,11 @@ void __thiscall fn_00626EB0(uint8_t* self, uint8_t* arg1) {
 
     const uint32_t obj1 = ext_0063EFE0(arg1, memStr(mem_00A9F774));
     ext_004275E0(str_tmp, asPtr(obj1));
-    lift_field<uint32_t>(self, 0x74) = ext_00626770(str_tmp);
+    lift_field<uint32_t>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x74) = ext_00626770(str_tmp);
 
     const uint32_t obj2 = ext_0063EFE0(arg1, memStr(mem_00A9F458));
     ext_004275E0(str_tmp, asPtr(obj2));
-    lift_field<uint32_t>(self, 0x78) = ext_00626770(str_tmp);
+    lift_field<uint32_t>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x78) = ext_00626770(str_tmp);
 
     const uint32_t obj3 = ext_0063EFE0(arg1, memStr(mem_00A9F43C));
     uint32_t flag_slot = obj3;
@@ -425,26 +426,26 @@ void* __thiscall fn_00626B00(void* self, void* arg1) {
     ext_00427550(&child, "Skeletal");
 
     void* bool_child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F43C)));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x7C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(bool_child))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x7c)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(bool_child))));
 
     child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F774)));
-    ext_00427550(&child, mem_00A97F70[lift_field<uint32_t>(self, 0x74)]);
+    ext_00427550(&child, mem_00A97F70[lift_field<uint32_t>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x74)]);
 
     child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F458)));
-    ext_00427550(&child, mem_00A97F70[lift_field<uint32_t>(self, 0x78)]);
+    ext_00427550(&child, mem_00A97F70[lift_field<uint32_t>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x78)]);
 
     void* cal_node = ext_006404E0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED74)));
 
-    ext_0067EF60(cal_node, lift_field<float>(self, 0x80), mem_00A9F4AC, mem_00A9F780);
-    ext_0067EF60(cal_node, lift_field<float>(self, 0x84), 0x00972CD0u, mem_00A9F770);
-    ext_0067EF60(cal_node, lift_field<float>(self, 0x88), 0x00972D14u, mem_00A9F9FC);
-    ext_0067EF60(cal_node, lift_field<float>(self, 0x8C), 0x00972D24u, mem_00A9FA5C);
-    ext_0067EF60(cal_node, lift_field<float>(self, 0x90), 0x00972CE0u, mem_00A9F9EC);
-    ext_0067EF60(cal_node, lift_field<float>(self, 0x94), 0x00972CF0u, mem_00A9FA44);
-    ext_0067EF60(cal_node, lift_field<float>(self, 0xA0), mem_00A9F4A8, mem_00A9F77C);
-    ext_0067EF60(cal_node, lift_field<float>(self, 0x98), mem_00A9F4FC, mem_00A9F9F4);
-    ext_0067EF60(cal_node, lift_field<float>(self, 0x9C), mem_00A9F514, mem_00A9FA4C);
-    ext_0067EF60(cal_node, lift_field<float>(self, 0x9C), 0x0097705Cu, 0x00977068u);
+    ext_0067EF60(cal_node, lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x80), mem_00A9F4AC, mem_00A9F780);
+    ext_0067EF60(cal_node, lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x84), 0x00972CD0u, mem_00A9F770);
+    ext_0067EF60(cal_node, lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x88), 0x00972D14u, mem_00A9F9FC);
+    ext_0067EF60(cal_node, lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x8c), 0x00972D24u, mem_00A9FA5C);
+    ext_0067EF60(cal_node, lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x90), 0x00972CE0u, mem_00A9F9EC);
+    ext_0067EF60(cal_node, lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x94), 0x00972CF0u, mem_00A9FA44);
+    ext_0067EF60(cal_node, lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0xa0), mem_00A9F4A8, mem_00A9F77C);
+    ext_0067EF60(cal_node, lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x98), mem_00A9F4FC, mem_00A9F9F4);
+    ext_0067EF60(cal_node, lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x9c), mem_00A9F514, mem_00A9FA4C);
+    ext_0067EF60(cal_node, lift_field<float>(self, lifted_layout::NMData_EffectorSkeletalData_Fields::kOffset_field_0x9c), 0x0097705Cu, 0x00977068u);
 
     return node;
 }

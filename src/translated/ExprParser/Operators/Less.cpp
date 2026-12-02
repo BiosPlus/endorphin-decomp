@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Less.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_Less.h"
 
 using FloatEvalFn = float (*)(void* thisp, void* arg);
 using BoolApplyFn = DWORD (*)(void* thisp, void* arg, DWORD flag);
@@ -15,7 +16,7 @@ static inline void* lift_vslot(void* obj, size_t index) {
 // @summary Evaluates both operands via vtable slot 1, computes lhs < rhs, and forwards the boolean through the lhs vtable slot 9.
 // @field ExprParser::Operators::Less +0x04 void* field_0x04
 DWORD fn_006A08E0(void* self, void* ctx) {
-    void* lhs = lift_field<void*>(self, 0x04);
+    void* lhs = lift_field<void*>(self, lifted_layout::ExprParser_Operators_Less_Fields::kOffset_field_0x04);
     float lhsValue = reinterpret_cast<FloatEvalFn>(lift_vslot(lhs, 1))(lhs, self);
 
     void* rhs = lift_field<void*>(ctx, 0x04);

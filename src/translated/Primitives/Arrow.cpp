@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/Arrow.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_Arrow.h"
 
 // GL_RESCALE_NORMAL (0x803A) passed to glEnable / glDisable.
 // glEnable (OPENGL32, cdecl; enables a GL capability).
@@ -92,14 +93,14 @@ void fn_0053E0C0(void* self, void* arg1, void* arg2, uint32_t arg3) {
     ext_0053A610(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2)), arg3);
 
     // Flags: force bit 0x4 on, force bit 0x200 off.
-    uint32_t flags = lift_field<uint32_t>(self, 0x1C);
+    uint32_t flags = lift_field<uint32_t>(self, lifted_layout::Primitives_Arrow_Fields::kOffset_field_0x1c);
     if ((flags & 0x4) == 0) {
         flags ^= 0x4;
     }
     if (flags & 0x200) {
         flags ^= 0x200;
     }
-    lift_field<uint32_t>(self, 0x1C) = flags;
+    lift_field<uint32_t>(self, lifted_layout::Primitives_Arrow_Fields::kOffset_field_0x1c) = flags;
 
     // arg2 supplies a scale factor (float at +0xC0) and an integer value (at +0x90).
     float scale = lift_field<float>(arg2, 0xC0);

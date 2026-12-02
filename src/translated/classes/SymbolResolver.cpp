@@ -59,7 +59,7 @@ extern uint32_t __thiscall fn_00660C90(
     void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
     uint32_t buf[23];
     uint32_t f04 = lift_field<uint32_t>(self, lifted_layout::SymbolResolver_Fields::kOffset_strMember);
-    uint32_t f08 = lift_field<uint32_t>(self, 0x08);
+    uint32_t f08 = lift_field<uint32_t>(self, lifted_layout::SymbolResolver_Fields::kOffset_field_0x08);
     (static_cast<void>(a3), ext_00660B40(buf, static_cast<DWORD>(a0), static_cast<DWORD>(f08), static_cast<DWORD>(f04), static_cast<DWORD>(a1), static_cast<DWORD>(a2)));
     uint32_t res = ext_006606C0(buf);
     ext_00660C10(buf);
@@ -79,7 +79,7 @@ extern void* __thiscall fn_00660D50(
     void* self, void* out, uint32_t a1, uint32_t a2, uint32_t a3) {
     uint32_t buf[23];
     uint32_t f04 = lift_field<uint32_t>(self, lifted_layout::SymbolResolver_Fields::kOffset_strMember);
-    uint32_t f08 = lift_field<uint32_t>(self, 0x08);
+    uint32_t f08 = lift_field<uint32_t>(self, lifted_layout::SymbolResolver_Fields::kOffset_field_0x08);
     (static_cast<void>(0), ext_00660B40(buf, static_cast<DWORD>(a1), static_cast<DWORD>(f08), static_cast<DWORD>(f04), static_cast<DWORD>(a2), static_cast<DWORD>(a3)));
     ext_00660770(buf, out);
     ext_00660C10(buf);
@@ -101,7 +101,7 @@ extern void __thiscall fn_006615A0(
     (void)a4;
     uint32_t buf[23];
     uint32_t f04 = lift_field<uint32_t>(self, lifted_layout::SymbolResolver_Fields::kOffset_strMember);
-    uint32_t f08 = lift_field<uint32_t>(self, 0x08);
+    uint32_t f08 = lift_field<uint32_t>(self, lifted_layout::SymbolResolver_Fields::kOffset_field_0x08);
     (static_cast<void>(0), ext_00660B40(buf, static_cast<DWORD>(a1), static_cast<DWORD>(f08), static_cast<DWORD>(f04), static_cast<DWORD>(a3), static_cast<DWORD>(a5)));
     ext_00661330(buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(a1)), reinterpret_cast<void*>(static_cast<uintptr_t>(a3)), static_cast<uint8_t>(a5));
     ext_00660C10(buf);

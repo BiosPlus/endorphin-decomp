@@ -245,7 +245,7 @@ void fn_00612A20(void* self, void* arg) {
     uint32_t r = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0067EFD0(local, key)));
     vcall<void>(self, 0xF4u, r);
 
-    void* iface = &lift_field<uint8_t>(self, 0x04);
+    void* iface = &lift_field<uint8_t>(self, lifted_layout::NMData_SecondaryTwistAndSwingConstraint_Fields::kOffset_field_0x4);
     vcall<void>(iface, 0x0Cu, mem_00B40640);
 
     uint32_t t = ext_0063F530(as_ptr(key), mem_00A9F34C, 0u, 1u);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCRGBPropertiesFactory.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCRGBPropertiesFactory.h"
 
 // [0x006B1250]
 namespace lift_006B1250 {

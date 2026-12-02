@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCHotKeyPropertiesFactory.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCHotKeyPropertiesFactory.h"
 
 // [0x006B1840]
 namespace lift_006B1840 {

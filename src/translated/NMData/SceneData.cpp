@@ -81,16 +81,16 @@ struct ListIter {
 void report_progress_str(void* progress, const char* msg) {
     uint8_t str_buf[32];
     reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4)(str_buf, msg);
-    void** vtable = *reinterpret_cast<void***>(progress);
-    reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[3])(progress, str_buf);
+    // NMFileIOProgressClient slot 3 (+0x0C): update status message
+    lift_vcall<void>(progress, 3, static_cast<void*>(str_buf));
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(str_buf);
 }
 
 void report_progress_step(void* progress, uint32_t step, const char* msg) {
     uint8_t str_buf[32];
     reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4)(str_buf, msg);
-    void** vtable = *reinterpret_cast<void***>(progress);
-    reinterpret_cast<void(__thiscall*)(void*, uint32_t, void*)>(vtable[4])(progress, step, str_buf);
+    // NMFileIOProgressClient slot 4 (+0x10): advance step with message
+    lift_vcall<void>(progress, 4, step, static_cast<void*>(str_buf));
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(str_buf);
 }
 }  // namespace
@@ -99,11 +99,11 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
     uint8_t* base = static_cast<uint8_t*>(self);
 
     void* child = ext_00640110(xml_node, reinterpret_cast<const char*>(mem_00A9F558));
-    ext_00640A50(child, static_cast<int>(lift_field<int32_t>(base, 0x534)));
+    ext_00640A50(child, static_cast<int>(lift_field<int32_t>(base, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x534)));
 
-    void* obj_24 = lift_field<void*>(base, 0x24);
+    void* obj_24 = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_taken);
     uint32_t sum1 = ext_005861D0(reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(obj_24) + 4));
-    uint32_t val_10 = lift_field<uint32_t>(base, 0x10);
+    uint32_t val_10 = lift_field<uint32_t>(base, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x10);
     uint32_t sum2 = 0;
     uint32_t sum3 = 0;
 
@@ -132,21 +132,21 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
         ext_00673C20(&iter2);
     }
 
-    void* progress = lift_field<void*>(base, 0x558);
+    void* progress = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
     if (progress != nullptr) {
-        uint32_t vec_begin = lift_field<uint32_t>(base, 0x34);
+        uint32_t vec_begin = lift_field<uint32_t>(base, lifted_layout::NMData_SceneData_Fields::kOffset_begin_0x34);
         uint32_t vec_count = 0;
         if (vec_begin != 0) {
             vec_count = static_cast<uint32_t>(
-                static_cast<int32_t>(lift_field<uint32_t>(base, 0x38) - vec_begin) >> 2);
+                static_cast<int32_t>(lift_field<uint32_t>(base, lifted_layout::NMData_SceneData_Fields::kOffset_end_0x38) - vec_begin) >> 2);
         }
-        uint32_t total = vec_count + lift_field<uint32_t>(base, 0x520) + sum3 + val_10 + sum2 + sum1;
-        void** vtable = *reinterpret_cast<void***>(progress);
-        reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[2])(progress, 0, total);
+        uint32_t total = vec_count + lift_field<uint32_t>(base, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x520) + sum3 + val_10 + sum2 + sum1;
+        // NMFileIOProgressClient slot 2 (+0x08): set range [0, total]
+        lift_vcall<void>(progress, 2, uint32_t{0}, total);
         report_progress_str(progress, "Saving world...");
     }
 
-    (static_cast<void>(lift_field<uint8_t>(base, 0x531)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(xml_node, reinterpret_cast<const char*>(mem_00A9FAB0))))));
+    (static_cast<void>(lift_field<uint8_t>(base, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x531)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(xml_node, reinterpret_cast<const char*>(mem_00A9FAB0))))));
 
     void* node_f58c = ext_00640110(xml_node, reinterpret_cast<const char*>(mem_00A9F58C));
     const char* str_val = ext_00679D80();
@@ -158,38 +158,38 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
 
     ext_004BAC60(base + 0x1B0, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EE88), 0))));
 
-    progress = lift_field<void*>(base, 0x558);
+    progress = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
     if (progress != nullptr) {
         report_progress_str(progress, "Saving timeline events...");
     }
 
     ext_00477EC0(base, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EE9C), 0))));
 
-    progress = lift_field<void*>(base, 0x558);
+    progress = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
     if (progress != nullptr) {
         report_progress_step(progress, 0, "Saving environment...");
     }
 
     void* node_ee90 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EE90), 0)));
-    obj_24 = lift_field<void*>(base, 0x24);
-    void** obj_24_vtable = *reinterpret_cast<void***>(obj_24);
-    reinterpret_cast<void(__thiscall*)(void*, void*)>(obj_24_vtable[3])(obj_24, node_ee90);
+    obj_24 = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_taken);
+    // NMData::BackGroundData slot 3 (+0x0C): serialize to XML
+    lift_vcall<void>(obj_24, 3, node_ee90);
 
-    progress = lift_field<void*>(base, 0x558);
+    progress = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
     if (progress != nullptr) {
         report_progress_step(progress, sum1, "Saving characters...");
     }
 
-    if (lift_field<uint32_t>(base, 0x20) != 0) {
+    if (lift_field<uint32_t>(base, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x20) != 0) {
         void* list1_xml = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EDA0), 0)));
         iter1 = ListIter{list1_container, *static_cast<void**>(lift_field<void*>(list1_container, 0x4))};
         while (iter1.node != lift_field<void*>(list1_container, 0x4)) {
             void* item = lift_field<void*>(iter1.node, 0x28);
             void* item_xml = ext_006404E0(list1_xml, reinterpret_cast<const char*>(mem_00A9ED98));
-            void** item_vtable = *reinterpret_cast<void***>(item);
-            reinterpret_cast<void(__thiscall*)(void*, void*)>(item_vtable[3])(item, item_xml);
+            // NMData::CharacterData slot 3 (+0x0C): serialize to XML
+            lift_vcall<void>(item, 3, item_xml);
 
-            progress = lift_field<void*>(base, 0x558);
+            progress = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
             if (progress != nullptr) {
                 uint8_t* item_bytes = lift_field<uint8_t*>(iter1.node, 0x28);
                 uint32_t step = (lift_field<uint8_t>(item_bytes, 0x4E2) != 0)
@@ -202,7 +202,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
     }
 
     void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
-    progress = lift_field<void*>(base, 0x558);
+    progress = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
     if (progress != nullptr) {
         report_progress_step(progress, 0, "Saving world...");
     }
@@ -211,7 +211,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
         ext_00585FF0(mgr, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9F414), 0))));
     }
 
-    progress = lift_field<void*>(base, 0x558);
+    progress = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
     if (progress != nullptr) {
         report_progress_step(progress, 0, "Saving poses...");
     }
@@ -225,10 +225,10 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
     while (iter2.node != lift_field<void*>(list2_container, 0x4)) {
         void* item_xml = ext_006404E0(list2_xml, reinterpret_cast<const char*>(mem_00A9F1A4));
         void* item = lift_field<void*>(iter2.node, 0x28);
-        void** item_vtable = *reinterpret_cast<void***>(item);
-        reinterpret_cast<void(__thiscall*)(void*, void*)>(item_vtable[3])(item, item_xml);
+        // LoadableFromXMLBase slot 3 (+0x0C): serialize to XML
+        lift_vcall<void>(item, 3, item_xml);
 
-        progress = lift_field<void*>(base, 0x558);
+        progress = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
         if (progress != nullptr) {
             uint8_t* item_bytes = lift_field<uint8_t*>(iter2.node, 0x28);
             report_progress_step(progress, lift_field<uint32_t>(item_bytes, 0x20),
@@ -237,28 +237,28 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
         ext_00673C20(&iter2);
     }
 
-    progress = lift_field<void*>(base, 0x558);
+    progress = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
     if (progress != nullptr) {
         report_progress_step(progress, 0, "Saving import-export options...");
     }
 
-    ext_00478A10(base + 0x518, xml_node, mem_00A9EFB0, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), lift_field<void*>(base, 0x558));
+    ext_00478A10(base + 0x518, xml_node, mem_00A9EFB0, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback));
 
-    progress = lift_field<void*>(base, 0x558);
+    progress = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
     if (progress != nullptr) {
-        report_progress_step(progress, lift_field<uint32_t>(base, 0x520),
+        report_progress_step(progress, lift_field<uint32_t>(base, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x520),
                              "Saving animation channels...");
     }
 
-    ext_004C45F0(base + 0x8, xml_node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(base, 0x558))));
+    ext_004C45F0(base + 0x8, xml_node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback))));
 
-    progress = lift_field<void*>(base, 0x558);
+    progress = lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
     if (progress != nullptr) {
         report_progress_str(progress, "Saving...");
     }
 
-    if (lift_field<void*>(base, 0x514) != nullptr) {
-        ext_004B4890(lift_field<void*>(base, 0x514), reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EF6C), 0))));
+    if (lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x514) != nullptr) {
+        ext_004B4890(lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x514), reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EF6C), 0))));
     }
 
     ext_004D0530(base + 0x238, xml_node);
@@ -269,7 +269,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
         ext_00675020(lift_field<void*>(mgr_bytes, 0x274), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EEC8), 0))))));
     }
 
-    ext_004C43E0(lift_field<void*>(base, 0x28), xml_node);
+    ext_004C43E0(lift_field<void*>(base, lifted_layout::NMData_SceneData_Fields::kOffset_pointer), xml_node);
     return xml_node;
 }
 } // namespace lift_00478D50
@@ -390,9 +390,8 @@ inline void* normalizeSentinel(void* p) {
 inline void reportProgress(void* progress, int32_t val, const char* msg) {
     if (!progress) return;
     std::string s(msg);
-    void** vt = *reinterpret_cast<void***>(progress);
-    auto fn = reinterpret_cast<void(__thiscall*)(void*, int32_t, std::string*)>(vt[4]);
-    fn(progress, val, &s);
+    // NMFileIOProgressClient slot 4 (+0x10): advance step with message
+    lift_vcall<void>(progress, 4, val, &s);
 }
 
 inline void clearTreeMap(void* map_ptr) {
@@ -429,9 +428,8 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     if (progress) {
         int32_t end_t = lift_field<int32_t>(xmlNode, 0x5C);
         int32_t start_t = lift_field<int32_t>(xmlNode, 0x50);
-        void** vt = *reinterpret_cast<void***>(progress);
-        auto fn_init = reinterpret_cast<void(__thiscall*)(void*, int32_t, int32_t)>(vt[2]);
-        fn_init(progress, 0, end_t - start_t);
+        // NMFileIOProgressClient slot 2 (+0x08): set range [0, end_t - start_t]
+        lift_vcall<void>(progress, 2, int32_t{0}, end_t - start_t);
         reportProgress(progress, 0, reinterpret_cast<const char*>(mem_0093C288));
     }
 
@@ -442,7 +440,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
 
     void* p1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9FAB0)));
     if (!isSentinelNode(p1)) {
-        ext_00427640(&lift_field<uint8_t>(self, 0x531), &p1, static_cast<uint8_t*>(nullptr));
+        ext_00427640(&lift_field<uint8_t>(self, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x531), &p1, static_cast<uint8_t*>(nullptr));
     }
 
     void* p2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9F58C)));
@@ -452,11 +450,11 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         lift_field<std::string>(self, lifted_layout::NMData_SceneData_Fields::kOffset_str_0x53C) = ext_00679D80();
     }
 
-    lift_field<uint8_t>(self, 0x530) = 0;
+    lift_field<uint8_t>(self, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x530) = 0;
     void* env_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE88)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
     if (!static_cast<uint8_t>(ext_0063EA50(env_node))) {
         ext_004BD0A0(lift_ptr<void>(self, 0x1B0), env_node);
-        lift_field<uint8_t>(self, 0x530) = 1;
+        lift_field<uint8_t>(self, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x530) = 1;
     }
 
     if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback)) {
@@ -468,25 +466,22 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     void* bg_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE90)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
     void* bg_obj = lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_taken);
     if (!isSentinelNode(bg_node)) {
-        void** vt = *reinterpret_cast<void***>(bg_obj);
-        auto fn_load = reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[1]);
-        fn_load(bg_obj, bg_node);
+        // NMData::BackGroundData slot 1 (+0x04): load from XML
+        lift_vcall<void>(bg_obj, 1, bg_node);
     } else {
         std::string s_bg(reinterpret_cast<const char*>(mem_00934424));
         std::string s_key(mem_00A9ED58);
         std::string s_res;
         ext_00669A90(global_mgr, static_cast<DWORD>(reinterpret_cast<uintptr_t>(&s_res)), static_cast<DWORD>(reinterpret_cast<uintptr_t>(&s_key)), static_cast<DWORD>(reinterpret_cast<uintptr_t>(&s_bg)));
-        void** vt = *reinterpret_cast<void***>(bg_obj);
-        auto fn_set = reinterpret_cast<void(__thiscall*)(void*, std::string*)>(vt[7]);
-        fn_set(bg_obj, &s_res);
+        // NMData::BackGroundData slot 7 (+0x1C): set asset path
+        lift_vcall<void>(bg_obj, 7, &s_res);
     }
 
     {
         std::string s_bg(reinterpret_cast<const char*>(mem_00934424));
         void* bg_sub = lift_ptr<void>(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_taken), 4);
-        void** vt = *reinterpret_cast<void***>(bg_sub);
-        auto fn_set_name = reinterpret_cast<void(__thiscall*)(void*, std::string*)>(vt[0x5C / 4]);
-        fn_set_name(bg_sub, &s_bg);
+        // ObjectNode/AnimatableTransform slot 23 (+0x5C): setName
+        lift_vcall<void>(bg_sub, 23, &s_bg);
     }
 
     lift_field<uint8_t>(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_taken), 0x4E1) = 0;
@@ -533,9 +528,8 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
             std::string empty_s(reinterpret_cast<const char*>(mem_00928B5D));
             std::string out_s;
             (static_cast<void>(&empty_s), ext_00669370(lift_ptr<void>(first_item, 0x28), reinterpret_cast<const std::string*>(&out_s)));
-            void** vt = *reinterpret_cast<void***>(char_obj);
-            auto fn_init = reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[7]);
-            fn_init(char_obj, &out_s);
+            // NMData::CharacterData slot 7 (+0x1C): set asset path
+            lift_vcall<void>(char_obj, 7, static_cast<void*>(&out_s));
 
             lift_field<std::string>(char_obj, 0x474) = lift_field<std::string>(first_item, 0x44);
 
@@ -545,18 +539,17 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
             lift_field<std::string>(char_obj, 0x490) = out_s2;
 
             void* sub = lift_ptr<void>(char_obj, 4);
-            void** sub_vt = *reinterpret_cast<void***>(sub);
-            auto fn_set_str = reinterpret_cast<void(__thiscall*)(void*, void*)>(sub_vt[0x5C / 4]);
-            fn_set_str(sub, nullptr);
+            // ObjectNode/AnimatableTransform slot 23 (+0x5C): setName
+            lift_vcall<void>(sub, 23, static_cast<void*>(nullptr));
 
-            auto fn_get_name = reinterpret_cast<std::string*(__thiscall*)(void*)>(sub_vt[0x24 / 4]);
-            std::string name_copy(*fn_get_name(sub));
+            // ObjectNode/AnimatableTransform slot 9 (+0x24): getName
+            std::string name_copy(*lift_vcall<std::string*>(sub, 9));
             ext_004796D0(lift_ptr<void>(self, 0x18), name_copy, char_obj);
         }
     }
 
     {
-        void* head = lift_field<void*>(self, 0x528);
+        void* head = lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x528);
         void* first = lift_field<void*>(head, 0);
         void* m524 = lift_ptr<void>(self, 0x524);
         (static_cast<void>(head), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m524)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m524)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(first)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m524))));
@@ -574,9 +567,8 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
             void* raw = ext_006A5C62(static_cast<uint32_t>(0x84));
             void* ev = raw ? ext_005B0CA0(raw) : nullptr;
             void* node_elem = *reinterpret_cast<void**>(it.ptr);
-            void** vt = *reinterpret_cast<void***>(ev);
-            auto fn_load = reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[1]);
-            fn_load(ev, node_elem);
+            // LoadableFromXMLBase slot 1 (+0x04): load from XML
+            lift_vcall<void>(ev, 1, node_elem);
             std::string ev_name(lift_field<std::string>(ev, 0x64));
             ext_00479990(lift_ptr<void>(self, 0x524), &ev_name, ev);
             it.ptr = static_cast<uint8_t*>(it.ptr) + 4;
@@ -591,18 +583,16 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         if (!isSentinelNode(ev_node2)) {
             void* raw = ext_006A5C62(static_cast<uint32_t>(0x84));
             void* ev = raw ? ext_005B0CA0(raw) : nullptr;
-            void** vt = *reinterpret_cast<void***>(ev);
-            auto fn_load = reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[1]);
-            fn_load(ev, ev_node2);
+            // LoadableFromXMLBase slot 1 (+0x04): load from XML
+            lift_vcall<void>(ev, 1, ev_node2);
             std::string ev_name(lift_field<std::string>(ev, 0x64));
             if (ev_name.empty()) {
                 void* head = lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_flag_1c);
                 void* first = lift_field<void*>(head, 0);
                 void* ch = lift_field<void*>(first, 0x28);
                 void* ch_sub = lift_ptr<void>(ch, 4);
-                void** ch_vt = *reinterpret_cast<void***>(ch_sub);
-                auto fn_get = reinterpret_cast<std::string*(__thiscall*)(void*)>(ch_vt[0x24 / 4]);
-                ev_name = *fn_get(ch_sub);
+                // ObjectNode/AnimatableTransform slot 9 (+0x24): getName
+                ev_name = *lift_vcall<std::string*>(ch_sub, 9);
             }
             ext_00479990(lift_ptr<void>(self, 0x524), &ev_name, ev);
         }
@@ -618,24 +608,21 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         std::string path;
         if (version < 5) {
             void* prop = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(terrain_node, mem_00A9F838)));
-            void** vt = *reinterpret_cast<void***>(prop);
-            auto fn_get = reinterpret_cast<std::string*(__thiscall*)(void*, std::string*)>(vt[2]);
             std::string tmp;
-            path = *fn_get(prop, &tmp);
+            // XML property slot 2 (+0x08): read string value
+            path = *lift_vcall<std::string*>(prop, 2, &tmp);
         } else {
             void* prop = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(terrain_node, mem_00A9F480)));
-            void** vt = *reinterpret_cast<void***>(prop);
-            auto fn_get = reinterpret_cast<std::string*(__thiscall*)(void*, std::string*)>(vt[2]);
             std::string tmp;
-            path = *fn_get(prop, &tmp);
+            // XML property slot 2 (+0x08): read string value
+            path = *lift_vcall<std::string*>(prop, 2, &tmp);
         }
         if (!path.empty()) {
             void* raw = ext_006A5C62(static_cast<uint32_t>(0x3E8));
             terrain_obj = raw ? ext_004AC5A0(raw, &path, static_cast<uint32_t>(0), static_cast<uint32_t>(0x14), static_cast<uint32_t>(0), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00ADF3CC.c_str()))) : nullptr;
             void* t_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F1C0)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
-            void** vt = *reinterpret_cast<void***>(terrain_obj);
-            auto fn_load = reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[0x54 / 4]);
-            fn_load(terrain_obj, t_node);
+            // AnimationEventData-derived terrain slot 21 (+0x54): load from XML
+            lift_vcall<void>(terrain_obj, 21, t_node);
             struct { void* obj; uint32_t zero; } pair{terrain_obj, 0};
             ext_0041A920(lift_ptr<void>(self, 0x30), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&pair)));
         }
@@ -705,16 +692,15 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
 
     void* m5c = lift_ptr<void>(self, 0x5C);
     {
-        void** vt = *reinterpret_cast<void***>(m5c);
-        auto fn_84 = reinterpret_cast<void(__thiscall*)(void*)>(vt[0x84 / 4]);
-        fn_84(m5c);
+        // AnimatableTransform slot 33 (+0x84): clear/reset hierarchy
+        lift_vcall<void>(m5c, 33);
         std::string s_key(mem_00A9EE9C);
-        auto fn_5c = reinterpret_cast<void(__thiscall*)(void*, std::string*)>(vt[0x5C / 4]);
-        fn_5c(m5c, &s_key);
+        // ObjectNode/AnimatableTransform slot 23 (+0x5C): setName
+        lift_vcall<void>(m5c, 23, &s_key);
     }
 
     {
-        void* head = lift_field<void*>(self, 0x48);
+        void* head = lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x48);
         void* root = lift_field<void*>(head, 4);
         void* m44 = lift_ptr<void>(self, 0x44);
         ext_005AE480(m44, root);
@@ -729,17 +715,15 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     void** vec_end = lift_field<void**>(m5c, 8);
     for (void** it = vec_begin; it != vec_end; ++it) {
         void* item = *it;
-        void** vt = *reinterpret_cast<void***>(item);
-        auto fn_get = reinterpret_cast<std::string*(__thiscall*)(void*)>(vt[0x24 / 4]);
-        std::string* s = fn_get(item);
+        // ObjectNode/AnimatableTransform slot 9 (+0x24): getName
+        std::string* s = lift_vcall<std::string*>(item, 9);
         if (!s->empty()) {
             int32_t id = std::atoi(s->c_str());
             std::string id_str;
             ext_00404F00(&id_str, id);
             void* m40 = lift_ptr<void>(self, 0x40);
-            void** m40_vt = *reinterpret_cast<void***>(m40);
-            auto fn_has = reinterpret_cast<int32_t(__thiscall*)(void*, std::string*)>(m40_vt[0]);
-            if (fn_has(m40, &id_str) == 0) {
+            // SymbolMap slot 0 (+0x00): hasSymbol
+            if (lift_vcall<int32_t>(m40, 0, &id_str) == 0) {
                 ext_004797D0(m40, &id_str, it);
             }
         }
@@ -748,13 +732,12 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     for (void** it = lift_field<void**>(m5c, 4); it != lift_field<void**>(m5c, 8); ++it) {
         ext_00587450(*it, m5c);
         void* item = *it;
-        void** vt = *reinterpret_cast<void***>(item);
-        auto fn_get = reinterpret_cast<std::string*(__thiscall*)(void*)>(vt[0x24 / 4]);
-        if (fn_get(item)->empty()) {
+        // ObjectNode/AnimatableTransform slot 9 (+0x24): getName
+        if (lift_vcall<std::string*>(item, 9)->empty()) {
             std::string gen_str(reinterpret_cast<const char*>(mem_0092A0D0));
             ext_0047C190(self, &gen_str);
-            auto fn_set = reinterpret_cast<void(__thiscall*)(void*, std::string*)>(vt[0x5C / 4]);
-            fn_set(item, &gen_str);
+            // ObjectNode/AnimatableTransform slot 23 (+0x5C): setName
+            lift_vcall<void>(item, 23, &gen_str);
             ext_004797D0(lift_ptr<void>(self, 0x40), &gen_str, it);
         }
     }
@@ -773,19 +756,18 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         for (void** it = lift_field<void**>(m5c, 4); it != lift_field<void**>(m5c, 8); ++it) {
             void* casted = ext_006A6E9E(*it, 0, mem_00A2E914, mem_00A32928, 0);
             if (casted && lift_field<int32_t>(casted, 0x180) == 5) {
-                void** vt = *reinterpret_cast<void***>(casted);
-                auto fn_138 = reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vt[0x138 / 4]);
-                fn_138(casted, 6);
+                // NMData::IncarnationEventData slot 78 (+0x138): vfunc_78
+                lift_vcall<void>(casted, 78, int32_t{6});
             }
         }
-        lift_field<int32_t>(self, 0x534) = 3;
+        lift_field<int32_t>(self, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x534) = 3;
     } else if (version < 4) {
-        lift_field<int32_t>(self, 0x534) = 3;
+        lift_field<int32_t>(self, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x534) = 3;
     } else {
         void* prop = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9F558)));
         std::string tmp;
         std::string* s = reinterpret_cast<std::string*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004275C0(&prop, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp))))));
-        lift_field<int32_t>(self, 0x534) = std::atoi(s->c_str());
+        lift_field<int32_t>(self, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x534) = std::atoi(s->c_str());
     }
 
     void* world_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F414)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
@@ -821,14 +803,14 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback)) {
         reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), 0, reinterpret_cast<const char*>(mem_0093C1E4));
         int32_t diff = lift_field<int32_t>(xmlNode, 0x5C) - lift_field<int32_t>(xmlNode, 0x50);
-        void** vt = *reinterpret_cast<void***>(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback));
-        auto fn_4 = reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vt[1]);
-        fn_4(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), diff);
+        void* progress = lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback);
+        // NMFileIOProgressClient slot 1 (+0x04): step progress
+        lift_vcall<void>(progress, 1, diff);
     }
 
-    if (lift_field<void*>(self, 0x514)) {
+    if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x514)) {
         void* n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EF6C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
-        ext_004B58C0(lift_field<void*>(self, 0x514), n);
+        ext_004B58C0(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_field_0x514), n);
     }
 
     {

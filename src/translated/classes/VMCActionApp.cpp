@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/VMCActionApp.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "VMCActionApp.h"
 
 // [0x00465010] VMCActionApp::vfunc_26 (148 bytes)
 namespace lift_00465010 {

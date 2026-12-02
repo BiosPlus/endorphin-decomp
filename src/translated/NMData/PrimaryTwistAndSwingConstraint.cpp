@@ -67,10 +67,8 @@ void __thiscall fn_00611CA0(void* self, int32_t index, uint8_t value) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self) + 0x328;
     table[index] = value;
 
-    // Virtual call through vtable slot 79 (offset 0x13C) with no arguments.
-    void** vtbl = *reinterpret_cast<void***>(self);
-    auto slot79 = reinterpret_cast<void (__thiscall*)(void*)>(vtbl[79]);
-    slot79(self);
+    // Virtual call through NMData::PrimaryTwistAndSwingConstraint vtable slot 79 (+0x13C: vfunc_79) with no arguments.
+    lift_vcall<void>(self, 79);
 
     int32_t result = ext_00468180();
     if (result != 0) {
@@ -103,14 +101,9 @@ namespace lift_00611E00 {
 
 namespace {
 
-// Thiscall virtual slot taking one stack argument (callee pops 4) and returning nothing.
-using SlotFn = void (*)(void* self, std::uint32_t arg);
-
-// Calls the virtual slot at byte offset `slotOffset` (multiple of 4) of `obj` with `arg`.
-void callSlot(void* obj, std::size_t slotOffset, std::uint32_t arg) {
-    void** vtbl = *static_cast<void***>(obj);
-    auto fn = reinterpret_cast<SlotFn>(vtbl[slotOffset / sizeof(void*)]);
-    fn(obj, arg);
+// Calls the virtual slot `slot` of `obj` with `arg`.
+void callSlot(void* obj, std::size_t slot, std::uint32_t arg) {
+    lift_vcall<void>(obj, slot, arg);
 }
 
 // Returns the object pointer stored at `offset` of `base`, or nullptr.
@@ -137,24 +130,24 @@ void __thiscall fn_00611E00(void* self, std::uint32_t arg) {
     }
 
     if (void* o = objectAt(self, 0x324)) {
-        callSlot(o, 0x20, arg);
+        callSlot(o, 8, arg); // vtable slot 8 (+0x20)
     }
 
     if (void* o = objectAt(self, 0x328)) {
-        callSlot(o, 0x20, arg);
+        callSlot(o, 8, arg); // vtable slot 8 (+0x20)
     }
 
     if (void* o = objectAt(self, 0x320)) {
-        callSlot(o, 0x20, arg);
+        callSlot(o, 8, arg); // vtable slot 8 (+0x20)
         if (void* o2 = objectAt(self, 0x320)) {
-            callSlot(o2, 0x24, arg);
+            callSlot(o2, 9, arg); // vtable slot 9 (+0x24)
         }
     }
 
     if (void* o = objectAt(self, 0x32C)) {
-        callSlot(o, 0x20, arg);
+        callSlot(o, 8, arg); // vtable slot 8 (+0x20)
         if (void* o2 = objectAt(self, 0x32C)) {
-            callSlot(o2, 0x24, arg);
+            callSlot(o2, 9, arg); // vtable slot 9 (+0x24)
         }
     }
 }
@@ -254,19 +247,17 @@ float* __thiscall fn_00612C00(void* self, float* out) {
     // Scratch buffer seeded with (1, 0, 0, 0) and passed to the callees below.
     float t[4] = {1.0f, 0.0f, 0.0f, 0.0f};
 
-    // Virtual call: slot 2 of the vtable at this+4, thiscall with (mem_00B40640, &t).
+    // Virtual call: TransformInterface slot 2 (+0x08) at this+4, thiscall with (mem_00B40640, &t).
     uint8_t* sub = reinterpret_cast<uint8_t*>(self) + 0x04;
-    void** vtbl = *reinterpret_cast<void***>(sub);
-    auto slot2 = reinterpret_cast<void* (*)(void*, uint32_t, float*)>(vtbl[2]);
-    void* obj = slot2(sub, static_cast<uint32_t>(mem_00B40640), t);
+    void* obj = lift_vcall<void*>(sub, 2, static_cast<uint32_t>(mem_00B40640), static_cast<float*>(t));
 
     ext_0067DAD0(obj, static_cast<float*>(nullptr));
     ext_00694900(t);
     ext_00694880(t, out);
 
-    out[0] = out[0] / lift_field<float>(self, 0x154);
-    out[1] = out[1] / lift_field<float>(self, 0x158);
-    out[2] = out[2] / lift_field<float>(self, 0x15c);
+    out[0] = out[0] / lift_field<float>(self, lifted_layout::NMData_PrimaryTwistAndSwingConstraint_Fields::kOffset_field_0x154);
+    out[1] = out[1] / lift_field<float>(self, lifted_layout::NMData_PrimaryTwistAndSwingConstraint_Fields::kOffset_field_0x158);
+    out[2] = out[2] / lift_field<float>(self, lifted_layout::NMData_PrimaryTwistAndSwingConstraint_Fields::kOffset_field_0x15c);
     return out;
 }
 } // namespace lift_00612C00
@@ -289,22 +280,19 @@ extern int32_t mem_00B40640;
 void __thiscall fn_00612B60(void* self, const float* p) {
     uint8_t* base = static_cast<uint8_t*>(self);
     float v[3];
-    v[0] = p[0] * lift_field<float>(self, 0x154);
-    v[1] = p[1] * lift_field<float>(self, 0x158);
-    v[2] = p[2] * lift_field<float>(self, 0x15C);
+    v[0] = p[0] * lift_field<float>(self, lifted_layout::NMData_PrimaryTwistAndSwingConstraint_Fields::kOffset_field_0x154);
+    v[1] = p[1] * lift_field<float>(self, lifted_layout::NMData_PrimaryTwistAndSwingConstraint_Fields::kOffset_field_0x158);
+    v[2] = p[2] * lift_field<float>(self, lifted_layout::NMData_PrimaryTwistAndSwingConstraint_Fields::kOffset_field_0x15c);
 
     void* sub = base + 0x4;
-    void** vt = *reinterpret_cast<void***>(sub);
-    using Slot3WithVec = void* (__thiscall*)(void* self, int32_t g, const float* vec);
-    using Slot3WithDword = void* (__thiscall*)(void* self, int32_t g);
 
+    // TransformInterface vtable slot 3 (+0x0C) with (mem_00B40640, v) then (mem_00B40640)
     const int32_t g = mem_00B40640;
-    void* r1 = reinterpret_cast<Slot3WithVec>(vt[3])(sub, g, v);
+    void* r1 = lift_vcall<void*>(sub, 3, g, static_cast<const float*>(v));
     ext_0067E600(r1, static_cast<const void*>(nullptr));
 
-    vt = *reinterpret_cast<void***>(sub);
     const int32_t g2 = mem_00B40640;
-    void* r2 = reinterpret_cast<Slot3WithDword>(vt[3])(sub, g2);
+    void* r2 = lift_vcall<void*>(sub, 3, g2);
     ext_00551D20(r2);
 
     const uint32_t obj = static_cast<uint32_t>(ext_00594000());
@@ -343,16 +331,14 @@ void lift_child_pair(void* self, ptrdiff_t childOff, ptrdiff_t flagOff) {
 
     {
         void* obj = lift_field<void*>(self, childOff);
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        auto slot12 = reinterpret_cast<void(__thiscall*)(void*, int, int, int)>(vtbl[12]);
-        slot12(obj, 0x1000, static_cast<int>(lift_field<uint8_t>(self, flagOff)), mem_00B40644);
+        // vtable slot 12 (+0x30)
+        lift_vcall<void>(obj, 12, 0x1000, static_cast<int>(lift_field<uint8_t>(self, flagOff)), mem_00B40644);
     }
 
     {
         void* obj = lift_field<void*>(self, childOff);
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        auto slot11 = reinterpret_cast<void(__thiscall*)(void*, int, int)>(vtbl[11]);
-        slot11(obj, 0x1000, static_cast<int>(lift_field<uint8_t>(self, flagOff)));
+        // vtable slot 11 (+0x2C)
+        lift_vcall<void>(obj, 11, 0x1000, static_cast<int>(lift_field<uint8_t>(self, flagOff)));
     }
 }
 
@@ -382,41 +368,32 @@ extern void* mem_00B40644;
 // @field NMData::PrimaryTwistAndSwingConstraint +0x318 void* field_0x318
 // @field NMData::PrimaryTwistAndSwingConstraint +0x2D8 void* field_0x2d8
 
-namespace {
-
-// Reads the vtable of a COM-style object (vtable pointer at offset 0).
-inline void** lift_vtbl(void* obj) {
-    return *reinterpret_cast<void***>(obj);
-}
-
-}  // namespace
-
 void fn_00612D70(void* self) {
     // Stack scratch frame (sub esp, 0x8c). Offsets below are frame-relative.
     unsigned char frame[0x8c];
     void* const G = mem_00B40644;
 
     // P = this->+0x318; Q = P+4 (sub-object)
-    void* const P = lift_field<void*>(self, 0x318);
+    void* const P = lift_field<void*>(self, lifted_layout::NMData_PrimaryTwistAndSwingConstraint_Fields::kOffset_field_0x318);
     void* const Q = static_cast<unsigned char*>(P) + 4;
 
-    // r1 = Q->vfunc[3](G)
-    const uint32_t r1 = reinterpret_cast<uint32_t (*)(void*, void*)>(lift_vtbl(Q)[3])(Q, G);
+    // r1 = Q->vfunc[3](G) (TransformInterface slot 3, +0x0C)
+    const uint32_t r1 = lift_vcall<uint32_t>(Q, 3, G);
 
-    // R = P->+0x180; r2 = (R+4)->vfunc[3](G)
+    // R = P->+0x180; r2 = (R+4)->vfunc[3](G) (TransformInterface slot 3, +0x0C)
     void* const R = lift_field<void*>(P, 0x180);
     void* const R4 = static_cast<unsigned char*>(R) + 4;
-    void* const r2 = reinterpret_cast<void* (*)(void*, void*)>(lift_vtbl(R4)[3])(R4, G);
+    void* const r2 = lift_vcall<void*>(R4, 3, G);
 
     // sub_004875A0(r2, &frame[0x4c], r1)
     reinterpret_cast<void (*)(void*, void*, uint32_t)>(&ext_004875A0)(r2, frame + 0x4c, r1);
 
-    // r3 = Q->vfunc[11]()
-    const uint32_t r3 = reinterpret_cast<uint32_t (*)(void*)>(lift_vtbl(Q)[11])(Q);
+    // r3 = Q->vfunc[11]() (TransformInterface slot 11, +0x2C)
+    const uint32_t r3 = lift_vcall<uint32_t>(Q, 11);
 
-    // r4 = (this-8)->vfunc[3](G)
+    // r4 = (this-8)->vfunc[3](G) (TransformInterface slot 3, +0x0C)
     void* const O = static_cast<unsigned char*>(self) - 8;
-    void* const r4 = reinterpret_cast<void* (*)(void*, void*)>(lift_vtbl(O)[3])(O, G);
+    void* const r4 = lift_vcall<void*>(O, 3, G);
 
     // r5 = sub_004875A0(r4, &frame[0x0c], r3)
     const uint32_t r5 = reinterpret_cast<uint32_t (*)(void*, void*, uint32_t)>(&ext_004875A0)(r4, frame + 0x0c, r3);
@@ -474,10 +451,8 @@ void* fn_0061D9F0(void* self, void* owner) {
     void* const base = self ? static_cast<void*>(s + 0x0C) : nullptr;
     void* const mem = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00B40640)));
 
-    // iface slot 3 (+0x0C) with args (mem, base, 0)
-    void** const iface_vt = *reinterpret_cast<void***>(iface);
-    void* const r = reinterpret_cast<void* (*)(void*, void*, void*, void*)>(iface_vt[3])(
-        iface, mem, base, nullptr);
+    // iface slot 3 (+0x0C: TransformInterface) with args (mem, base, nullptr)
+    void* const r = lift_vcall<void*>(iface, 3, mem, base, static_cast<void*>(nullptr));
 
     void* const t = (static_cast<void>(r), ext_005B5AF0());
     void* const u = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(t), ext_00493E40(owner))));
@@ -486,12 +461,11 @@ void* fn_0061D9F0(void* self, void* owner) {
     void* const w = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00480920(ebp, 0, static_cast<uintptr_t>(0))));
 
     void* const y = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(s + 0x22C), ext_00493E40(owner))));
-    lift_field<void*>(self, 0x330) = y;
+    lift_field<void*>(self, lifted_layout::NMData_PrimaryTwistAndSwingConstraint_Fields::kOffset_field_0x330) = y;
     *reinterpret_cast<void**>(static_cast<uint8_t*>(y) + 0x20) = s + 0x22C;
 
     // v slot 3 (+0x0C) with args (y, w)
-    void** const v_vt = *reinterpret_cast<void***>(v);
-    reinterpret_cast<void* (*)(void*, void*, void*)>(v_vt[3])(v, y, w);
+    lift_vcall<void*>(v, 3, y, w);
 
     // One-time initialization of a static scale matrix (guard bit 0 of mem_00B490D0).
     if ((static_cast<uint32_t>(mem_00B490D0) & 1u) == 0) {
@@ -506,18 +480,17 @@ void* fn_0061D9F0(void* self, void* owner) {
     }
 
     void* const z = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(s + 0x16C), ext_00493E40(owner))));
-    lift_field<void*>(self, 0x334) = z;
+    lift_field<void*>(self, lifted_layout::NMData_PrimaryTwistAndSwingConstraint_Fields::kOffset_field_0x334) = z;
     *reinterpret_cast<void**>(static_cast<uint8_t*>(z) + 0x20) = s + 0x16C;
 
-    // v slot 3 (+0x0C) with args (z, static matrix, ebp, 0)
+    // v slot 3 (+0x0C) with args (z, static matrix, ebp, nullptr)
     void* const matrix = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B49090u));
-    reinterpret_cast<void* (*)(void*, void*, void*, void*, void*)>(v_vt[3])(v, z, matrix, ebp, nullptr);
+    lift_vcall<void*>(v, 3, z, matrix, ebp, static_cast<void*>(nullptr));
 
     ext_00528B90(ebp, v);
 
-    // self slot 79 (+0x13C), no arguments
-    void** const self_vt = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void (*)(void*)>(self_vt[79])(self);
+    // self slot 79 (+0x13C: NMData::PrimaryTwistAndSwingConstraint::vfunc_79), no arguments
+    lift_vcall<void>(self, 79);
 
     return v;
 }
@@ -571,9 +544,8 @@ extern void __thiscall fn_0061FA00(void* self, void* arg0) {
     uint32_t node1 = norm_sentinel(ext_0063F530(arg0, mem_00A9F1C8, 0, 1));
     uint8_t buf[16];
     if (!is_sentinel(node1)) {
-        void** vtable = *reinterpret_cast<void***>(self);
         void* res = ext_0067EFD0(buf, node1);
-        reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0xF4 / 4])(self, res);
+        lift_vcall<void>(self, 61, res); // NMData::PrimaryTwistAndSwingConstraint vtable slot 61 (+0xF4: vfunc_61)
 
         uint32_t sub = norm_sentinel(ext_0063F530(reinterpret_cast<void*>(node1), mem_00A9F34C, 0, 1));
         if (!is_sentinel(sub)) {
@@ -581,9 +553,8 @@ extern void __thiscall fn_0061FA00(void* self, void* arg0) {
         }
     } else {
         uint32_t node2 = norm_sentinel(ext_0063F530(arg0, mem_00A9EFDC, 0, 1));
-        void** vtable = *reinterpret_cast<void***>(self);
         void* res = ext_0067EFD0(buf, node2);
-        reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0xF4 / 4])(self, res);
+        lift_vcall<void>(self, 61, res); // NMData::PrimaryTwistAndSwingConstraint vtable slot 61 (+0xF4: vfunc_61)
     }
 
     uint32_t node3 = norm_sentinel(ext_0063F530(arg0, mem_00A9F298, 0, 1));

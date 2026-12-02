@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/SceneNotesFrame.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SceneNotesFrame.h"
 
 // [0x004552A0] SceneNotesFrame::vfunc_108 (52 bytes)
 namespace lift_004552A0 {
@@ -16,7 +17,7 @@ namespace lift_004552A0 {
 void fn_004552A0(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
     ext_004564A0(self, a2, a1, a0);
 
-    uint32_t target = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x144);
+    uint32_t target = lift_field<uint32_t>(self, lifted_layout::SceneNotesFrame_Fields::kOffset_sub_vtable_144);
     ext_006A5E4E(reinterpret_cast<void*>(static_cast<uintptr_t>(target)),
                  0, 0, 0, a1, a2, 4);
 }

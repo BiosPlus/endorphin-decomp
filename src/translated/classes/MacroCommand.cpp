@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/MacroCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MacroCommand.h"
 
 // [0x00665840] MacroCommand::vfunc_3 (33 bytes)
 namespace lift_00665840 {
@@ -31,7 +32,7 @@ extern void* mem_00925134; // "P{b"
 void fn_00665A50(void* self) {
     // Circular list: field_0x30 points at the sentinel node.
     // Node layout (as used here): +0x0 next, +0x8 element pointer.
-    void* sentinel = lift_field<void*>(self, 0x30);
+    void* sentinel = lift_field<void*>(self, lifted_layout::MacroCommand_Fields::kOffset_field_0x30);
     void* cur = *reinterpret_cast<void**>(sentinel);   // first real node
 
     while (cur != sentinel) {
@@ -74,9 +75,9 @@ void fn_00665B10(void* self) {
 
     using Fn = void (*)(void* obj, uint32_t arg);
 
-    DWORD arg = lift_field<DWORD>(self, 0x0C);
-    void** it = lift_field<void**>(self, 0x3C);
-    void** end = lift_field<void**>(self, 0x40);
+    DWORD arg = lift_field<DWORD>(self, lifted_layout::MacroCommand_Fields::kOffset_field_0x0C);
+    void** it = lift_field<void**>(self, lifted_layout::MacroCommand_Fields::kOffset_field_0x3C);
+    void** end = lift_field<void**>(self, lifted_layout::MacroCommand_Fields::kOffset_field_0x40);
 
     for (; it != end; ++it) {
         void* obj = *it;
@@ -100,7 +101,7 @@ void fn_00665A90(void* self) {
 
     // Circular list: field_0x30 points at the sentinel node.
     // Node layout (as used here): +0x0 next, +0x4 prev, +0x8 element pointer.
-    void* sentinel = lift_field<void*>(self, 0x30);
+    void* sentinel = lift_field<void*>(self, lifted_layout::MacroCommand_Fields::kOffset_field_0x30);
     void* first = *reinterpret_cast<void**>(sentinel);   // sentinel->next
 
     // Iterate from the sentinel back toward the first real node; stop once the

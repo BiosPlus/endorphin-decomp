@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/EffectorData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_EffectorData.h"
 #include <new>
 #include <string>
 
@@ -69,7 +70,7 @@ namespace lift_0060BDF0 {
 // @field NMData::EffectorData +0x44 uint32_t field_0x44
 void fn_0060BDF0(void* self) {
     ext_0060BB50(static_cast<void*>(nullptr));
-    lift_field<uint32_t>(self, 0x44) = 0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x44) = 0;
     // Tail-call 0x0060BCD0 with this = self + 0x48 (thiscall, this in ecx).
     ext_0060BCD0(static_cast<void*>(nullptr));
 }
@@ -153,7 +154,7 @@ void* fn_0060CDE0(void* self, void* arg1, uint32_t arg2, void* arg3) {
         obj = (mem != nullptr) ? ext_00602F70(mem) : nullptr;
     }
 
-    lift_field<uint32_t>(self, 0x3c) = arg2;
+    lift_field<uint32_t>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x3c) = arg2;
 
     void* info = ext_005A0FF0(arg1, reinterpret_cast<uint8_t*>(self) + 0x20);
     lift_field<uint32_t>(obj, 0x04) = lift_field<uint32_t>(info, 0x234);
@@ -163,7 +164,7 @@ void* fn_0060CDE0(void* self, void* arg1, uint32_t arg2, void* arg3) {
     void* slot = lift_field<void*>(vtbl, 0x30);
     reinterpret_cast<void (*)(void*, void*)>(slot)(obj, self);
 
-    lift_field<void*>(self, 0x40) = obj;
+    lift_field<void*>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x40) = obj;
     return obj;
 }
 } // namespace lift_0060CDE0
@@ -224,7 +225,7 @@ void __thiscall fn_0060C640(uint8_t* self, uint8_t* arg1) {
     // Integer attribute -> self+0x44.
     {
         uint32_t item = ext_0063EFE0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F5CC)));
-        (static_cast<void>(&item), ext_0053F5F0(reinterpret_cast<int*>(&lift_field<uint32_t>(self, 0x44))));
+        (static_cast<void>(&item), ext_0053F5F0(reinterpret_cast<int*>(&lift_field<uint32_t>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x44))));
     }
 
     // Float attribute -> self+0x48.
@@ -232,7 +233,7 @@ void __thiscall fn_0060C640(uint8_t* self, uint8_t* arg1) {
         uint32_t found = normalize_sentinel(ext_0063F530(arg1, mem_00A9EF5C, 0, 1));
         float value = 0.0f;
         ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&found))));
-        lift_field<float>(self, 0x48) = value;
+        lift_field<float>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x48) = value;
     }
 
     // Float attribute -> self+0x4C.
@@ -240,7 +241,7 @@ void __thiscall fn_0060C640(uint8_t* self, uint8_t* arg1) {
         uint32_t found = normalize_sentinel(ext_0063F530(arg1, mem_00A9EF60, 0, 1));
         float value = 0.0f;
         ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&found))));
-        lift_field<float>(self, 0x4C) = value;
+        lift_field<float>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x4c) = value;
     }
 
     // Float attribute -> self+0x50.
@@ -248,7 +249,7 @@ void __thiscall fn_0060C640(uint8_t* self, uint8_t* arg1) {
         uint32_t found = normalize_sentinel(ext_0063F530(arg1, mem_00A9ED5C, 0, 1));
         float value = 0.0f;
         ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&found))));
-        lift_field<float>(self, 0x50) = value;
+        lift_field<float>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x50) = value;
     }
 
     // String-equality flag -> self+0x58, only when the item is present.
@@ -256,14 +257,14 @@ void __thiscall fn_0060C640(uint8_t* self, uint8_t* arg1) {
         uint32_t item = ext_0063EFE0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F43C)));
         if (!is_sentinel(item)) {
             item = ext_0063EFE0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F43C)));
-            ext_00427640(&lift_field<uint8_t>(self, 0x58), const_cast<void*>(static_cast<const void*>(&item)), static_cast<uint8_t*>(nullptr));
+            ext_00427640(&lift_field<uint8_t>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x58), const_cast<void*>(static_cast<const void*>(&item)), static_cast<uint8_t*>(nullptr));
         }
     }
 
     // Float attribute -> self+0x54 (written directly through the out pointer).
     {
         uint32_t found = normalize_sentinel(ext_0063F530(arg1, mem_00A9EE38, 0, 1));
-        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, 0x54))), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&found))));
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x54))), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&found))));
     }
 }
 } // namespace lift_0060C640
@@ -297,22 +298,22 @@ void* __thiscall fn_0060BCF0(void* self, void* parent) {
     ext_00427550(&child, "Standard");
 
     void* id_child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F5CC)));
-    ext_00640AA0(id_child, lift_field<uint32_t>(self, 0x44));
+    ext_00640AA0(id_child, lift_field<uint32_t>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x44));
 
     void* bool_child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F43C)));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x58)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(bool_child))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x58)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(bool_child))));
 
     void* f1_child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF5C)), 0)));
-    ext_00640BC0(f1_child, lift_field<float>(self, 0x48));
+    ext_00640BC0(f1_child, lift_field<float>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x48));
 
     void* f2_child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EE38)), 0)));
-    ext_00640BC0(f2_child, lift_field<float>(self, 0x54));
+    ext_00640BC0(f2_child, lift_field<float>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x54));
 
     void* f3_child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF60)), 0)));
-    ext_00640BC0(f3_child, lift_field<float>(self, 0x4C));
+    ext_00640BC0(f3_child, lift_field<float>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x4c));
 
     void* f4_child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED5C)), 0)));
-    ext_00640BC0(f4_child, lift_field<float>(self, 0x50));
+    ext_00640BC0(f4_child, lift_field<float>(self, lifted_layout::NMData_EffectorData_Fields::kOffset_field_0x50));
 
     return node;
 }

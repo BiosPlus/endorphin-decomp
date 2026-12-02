@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/Hinge.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_Hinge.h"
 
 // glPushAttrib (OPENGL32, stdcall).
 extern "C" void (*mem_0092546C)(unsigned int mask);
@@ -52,7 +53,7 @@ void fn_0053CB60(void* self) {
     constexpr unsigned int kGlQuads = 0x7;        // GL_QUADS
     constexpr std::uint32_t kFlagQuadOutline = 0x20000u;
 
-    const float r = lift_field<float>(self, 0x3C);
+    const float r = lift_field<float>(self, lifted_layout::Primitives_Hinge_Fields::kOffset_field_0x3c);
 
     // Scaled copies of r, computed in double precision and stored as float.
     const float a = static_cast<float>(static_cast<double>(r) * mem_00955C78);
@@ -77,7 +78,7 @@ void fn_0053CB60(void* self) {
     mem_0092548C(0.0f, 0.0f, d);
     mem_00925488();
 
-    if (lift_field<std::uint32_t>(self, 0x1C) & kFlagQuadOutline) {
+    if (lift_field<std::uint32_t>(self, lifted_layout::Primitives_Hinge_Fields::kOffset_field_0x1c) & kFlagQuadOutline) {
         const float e = static_cast<float>(static_cast<double>(r) * mem_00955A38);
         const float f = static_cast<float>(static_cast<double>(r) * mem_00955C58);
         const float g = static_cast<float>(static_cast<double>(r) * mem_0092C528);
@@ -169,9 +170,9 @@ namespace lift_0053BE10 {
 // @field Primitives::Hinge +0x5C subobject field_0x5c
 // @field Primitives::Hinge +0xA0 subobject field_0xa0
 void fn_0053BE10(void* self) {
-    const float f = lift_field<float>(self, 0x3C);
+    const float f = lift_field<float>(self, lifted_layout::Primitives_Hinge_Fields::kOffset_field_0x3c);
 
-    lift_field<uint8_t>(self, 0x04) = 1;
+    lift_field<uint8_t>(self, lifted_layout::Primitives_Hinge_Fields::kOffset_field_0x04) = 1;
 
     // The original multiplies by the double constant 0.1 (mem_0092C508) and rounds to float.
     const float a = static_cast<float>(static_cast<double>(f) * 0.1);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/HingeData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_HingeData.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
@@ -118,7 +119,7 @@ void* __thiscall fn_005E1C50(void* self) {
 
     ext_005E0380(self, &mem_00B45C80);
 
-    mem_00B45CC4 = lift_field<uint8_t>(self, 0x178);
+    mem_00B45CC4 = lift_field<uint8_t>(self, lifted_layout::NMData_HingeData_Fields::kOffset_field_0x178);
     return &mem_00B45C80;
 }
 } // namespace lift_005E1C50
@@ -224,7 +225,7 @@ uint8_t fn_005ED550(void* self, uint32_t unusedArg0, uint32_t flags) {
 
     uint8_t cur = 0;
     if ((flags & 0x200u) != 0) {
-        void* child = lift_field<void*>(self, 0x174);
+        void* child = lift_field<void*>(self, lifted_layout::NMData_HingeData_Fields::kOffset_field_0x174);
         cur = ext_00584C00(child) != 0 ? 1 : 0;
     }
 
@@ -258,11 +259,11 @@ void* __thiscall fn_005EBEC0(void* self, void* arg) {
     ext_005EB5A0(self, handle);
 
     // Vtable slot 22 (offset 0x58) of the object at +0x17C, thiscall, takes handle.
-    void* sub = lift_field<void*>(self, 0x17C);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_HingeData_Fields::kOffset_field_0x17c);
     void** sub_vt = *reinterpret_cast<void***>(sub);
     reinterpret_cast<void(__thiscall*)(void*, void*)>(sub_vt[22])(sub, handle);
 
-    void* other = lift_field<void*>(self, 0x190);
+    void* other = lift_field<void*>(self, lifted_layout::NMData_HingeData_Fields::kOffset_field_0x190);
     if (other == nullptr) {
         return arg;
     }
@@ -273,10 +274,10 @@ void* __thiscall fn_005EBEC0(void* self, void* arg) {
 
     if (other_true) {
         void* r = ext_00640110(handle, reinterpret_cast<const char*>(mem_00A9F724));
-        (static_cast<void>(lift_field<uint8_t>(self, 0x178)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(r))));
-    } else if (lift_field<uint8_t>(other, 0x178) != lift_field<uint8_t>(self, 0x178)) {
+        (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_HingeData_Fields::kOffset_field_0x178)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(r))));
+    } else if (lift_field<uint8_t>(other, 0x178) != lift_field<uint8_t>(self, lifted_layout::NMData_HingeData_Fields::kOffset_field_0x178)) {
         void* r = ext_00640110(handle, reinterpret_cast<const char*>(mem_00A9F724));
-        (static_cast<void>(lift_field<uint8_t>(self, 0x178)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(r))));
+        (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_HingeData_Fields::kOffset_field_0x178)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(r))));
     }
     return arg;
 }
@@ -323,7 +324,7 @@ void fn_005F2F80(void* self, void* arg1) {
     ext_005F2970(reinterpret_cast<uint8_t*>(self), reinterpret_cast<uint8_t*>(arg1));
 
     // field_0x17c->vfunc_21(arg1)   (vslot 0x54)
-    void* p17c = lift_field<void*>(self, 0x17c);
+    void* p17c = lift_field<void*>(self, lifted_layout::NMData_HingeData_Fields::kOffset_field_0x17c);
     reinterpret_cast<ThisVoidPtr>(vslot(p17c, 0x54))(p17c, arg1);
 
     // eps = (float)(1e-5 * 10.0)
@@ -354,7 +355,7 @@ void fn_005F2F80(void* self, void* arg1) {
     dtor(tmpA);
 
     // std::string tmpB = <self+0x14> + "mem_0096B4F4"; field_0x180->vslot_0x5C(&tmpB); ~tmpB
-    void* p180 = lift_field<void*>(self, 0x180);
+    void* p180 = lift_field<void*>(self, lifted_layout::NMData_HingeData_Fields::kOffset_field_0x180);
     alignas(4) uint8_t tmpB[0x1C];
     concat(tmpB, base + 0x14, mem_0096B4F4);
     reinterpret_cast<ThisVoidPtr>(vslot(p180, 0x5C))(p180, tmpB);
@@ -499,7 +500,7 @@ void __thiscall fn_005EDAC0(void* self) {
     str_assign(reinterpret_cast<MsvcString*>(reinterpret_cast<uint8_t*>(record) + 0x04), concat_res);
     str_dtor(&concat_tmp);
 
-    void* target = lift_field<void*>(self, 0x18C);
+    void* target = lift_field<void*>(self, lifted_layout::NMData_HingeData_Fields::kOffset_field_0x18c);
     register_hinge_channel(target, reinterpret_cast<const char*>(mem_00A8F2B4), record, 0x44);
     register_hinge_channel(target, reinterpret_cast<const char*>(mem_00A8F2B8), record, 0x48);
 

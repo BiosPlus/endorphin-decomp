@@ -96,13 +96,13 @@ void* __thiscall fn_00428470(void* self, void* parent) {
     ext_00427550(&slot, mem_00924FF0(const_cast<void*>(name_str)));
 
     void* container = base + 0x28;
-    void* header = *reinterpret_cast<void**>(base + 0x2c);
+    void* header = lift_field<void*>(base, lifted_layout::KeyMappingManager_Fields::kOffset_tree_head);
     TreeIter it;
     it.container = container;
     it.node = *reinterpret_cast<void**>(header);
 
     for (;;) {
-        void* header_check = *reinterpret_cast<void**>(base + 0x2c);
+        void* header_check = lift_field<void*>(base, lifted_layout::KeyMappingManager_Fields::kOffset_tree_head);
         if (it.container == nullptr || it.container != container) {
             mem_00925134();
         }

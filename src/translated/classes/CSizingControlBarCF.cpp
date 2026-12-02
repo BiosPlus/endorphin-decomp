@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CSizingControlBarCF.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CSizingControlBarCF.h"
 
 // [0x00454700] CSizingControlBarCF::vfunc_81 (108 bytes)
 namespace lift_00454700 {
@@ -83,19 +84,19 @@ void __fastcall fn_00454770(void* self, void* /*edx*/, void* pDC, int32_t left, 
     }
 
     int32_t origLeft = left;
-    int32_t calcTop = top - lift_field<int32_t>(self, 0x108) - 1;
+    int32_t calcTop = top - lift_field<int32_t>(self, lifted_layout::CSizingControlBarCF_Fields::kOffset_field_0x108) - 1;
     RECT rc;
     rc.left = right;
     rc.top = calcTop + 0xe;
-    rc.right = lift_field<int32_t>(self, 0x114) - 3;
-    rc.bottom = lift_field<int32_t>(self, 0x118);
+    rc.right = lift_field<int32_t>(self, lifted_layout::CSizingControlBarCF_Fields::kOffset_field_0x114) - 3;
+    rc.bottom = lift_field<int32_t>(self, lifted_layout::CSizingControlBarCF_Fields::kOffset_field_0x118);
 
     typedef int (__stdcall* InflateRectFn)(RECT*, int, int);
     ((InflateRectFn)(uintptr_t)mem_00925678)(&rc, 0, 1);
 
-    uint32_t color1 = lift_field<uint32_t>(self, 0x138);
-    if (lift_field<int32_t>(self, 0x124) != 0) {
-        color1 = lift_field<uint32_t>(self, 0x13c);
+    uint32_t color1 = lift_field<uint32_t>(self, lifted_layout::CSizingControlBarCF_Fields::kOffset_field_0x138);
+    if (lift_field<int32_t>(self, lifted_layout::CSizingControlBarCF_Fields::kOffset_field_0x124) != 0) {
+        color1 = lift_field<uint32_t>(self, lifted_layout::CSizingControlBarCF_Fields::kOffset_field_0x13C);
     }
 
     int32_t bGradient = 0;
@@ -105,7 +106,7 @@ void __fastcall fn_00454770(void* self, void* /*edx*/, void* pDC, int32_t left, 
     if (bGradient == 0) {
         ext_006A6172(pDC, &rc, color1);
     } else {
-        uint32_t color2 = lift_field<uint32_t>(self, 0x140);
+        uint32_t color2 = lift_field<uint32_t>(self, lifted_layout::CSizingControlBarCF_Fields::kOffset_field_0x140);
         int32_t r1 = (int32_t)(color1 & 0xff);
         int32_t g1 = (int32_t)((color1 >> 8) & 0xff);
         int32_t b1 = (int32_t)((color1 >> 16) & 0xff);
@@ -155,9 +156,9 @@ void __fastcall fn_00454770(void* self, void* /*edx*/, void* pDC, int32_t left, 
     const char* faceName = ((CStringCStrFn)(uintptr_t)mem_00924300)((char*)self + 0x12c);
 
     if ((ext_006A617E(font, static_cast<uint32_t>(ptSize), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(faceName)), 0), static_cast<int>(0)) != 0) {
-        uint32_t textColor = lift_field<uint32_t>(self, 0x130);
-        if (lift_field<int32_t>(self, 0x124) != 0) {
-            textColor = lift_field<uint32_t>(self, 0x134);
+        uint32_t textColor = lift_field<uint32_t>(self, lifted_layout::CSizingControlBarCF_Fields::kOffset_field_0x130);
+        if (lift_field<int32_t>(self, lifted_layout::CSizingControlBarCF_Fields::kOffset_field_0x124) != 0) {
+            textColor = lift_field<uint32_t>(self, lifted_layout::CSizingControlBarCF_Fields::kOffset_field_0x134);
         }
 
         int oldBkMode = (ext_006A6010(pDC, static_cast<uint32_t>(1)), static_cast<int>(0));

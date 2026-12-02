@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/RegistrationDialog.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "RegistrationDialog.h"
 
 // [0x004499B0] RegistrationDialog::vfunc_87 (25 bytes)
 namespace lift_004499B0 {

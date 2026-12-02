@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/ExportUnavailableDialog.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExportUnavailableDialog.h"
 
 // [0x00419770] ExportUnavailableDialog::vfunc_7_off_74 (40 bytes)
 namespace lift_00419770 {
@@ -42,7 +43,7 @@ void fn_00461630(void* self, void* arg) {
     (void)&mem_00ACB004;
     (void)&mem_00A2ECDC;
     (void)&mem_00A2ECE0;
-    ext_006A5F44(arg, 1, &lift_field<uint8_t>(self, 0x11c));
+    ext_006A5F44(arg, 1, &lift_field<uint8_t>(self, lifted_layout::ExportUnavailableDialog_Fields::kOffset_field_0x11c));
 }
 } // namespace lift_00461630
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/HasBufferedTM.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "HasBufferedTM.h"
 #include <new>
 #include <string>
 

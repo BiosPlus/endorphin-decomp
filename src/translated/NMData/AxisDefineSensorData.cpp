@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/AxisDefineSensorData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_AxisDefineSensorData.h"
 #include <cstdint>
 #include <cstring>
 #include <string>
@@ -48,7 +49,7 @@ namespace lift_0060E7B0 {
 // @summary Passes the arguments plus this->field_0x170 to ext_006798D0, hands its result to ext_00679030, and returns the first argument.
 // @field NMData::AxisDefineSensorData +0x170 void* field_0x170
 void* fn_0060E7B0(void* self, void* arg1, uint32_t arg2) {
-    void* sub = lift_field<void*>(self, 0x170);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_AxisDefineSensorData_Fields::kOffset_field_0x170);
     void* result = (static_cast<void>(arg1), static_cast<void>(sub), static_cast<void>(arg2), static_cast<void>(self), ext_006798D0());
     ext_00679030(result);
     return arg1;
@@ -173,8 +174,8 @@ void fn_0062C690(void* self, void* a) {
     // Vector at this+0x1D8: begin at +0x4 (0x1DC), end at +0x8 (0x1E0).
     void* vec = static_cast<char*>(self) + 0x1D8;
     const uint32_t vec_addr = ptr_to_addr(vec);
-    const uint32_t vec_begin = lift_field<uint32_t>(self, 0x1DC);
-    const uint32_t vec_end = lift_field<uint32_t>(self, 0x1E0);
+    const uint32_t vec_begin = lift_field<uint32_t>(self, lifted_layout::NMData_AxisDefineSensorData_Fields::kOffset_field_0x1dc);
+    const uint32_t vec_end = lift_field<uint32_t>(self, lifted_layout::NMData_AxisDefineSensorData_Fields::kOffset_field_0x1e0);
     uint32_t erase_out[2] = {0u, 0u};
     ext_00688E20(vec, erase_out, vec_addr, vec_begin, vec_addr, vec_end);
 
@@ -263,9 +264,9 @@ void* __thiscall fn_0062BB20(void* self, void* arg0) {
 
     void* list_node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(root, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F170)), 0)));
 
-    char* cur = *reinterpret_cast<char**>(base + 0x1DC);
-    char* end = *reinterpret_cast<char**>(base + 0x1E0);
-    if (cur > end || *reinterpret_cast<char**>(base + 0x1DC) > end) {
+    char* cur = lift_field<char*>(base, lifted_layout::NMData_AxisDefineSensorData_Fields::kOffset_field_0x1dc);
+    char* end = lift_field<char*>(base, lifted_layout::NMData_AxisDefineSensorData_Fields::kOffset_field_0x1e0);
+    if (cur > end || lift_field<char*>(base, lifted_layout::NMData_AxisDefineSensorData_Fields::kOffset_field_0x1dc) > end) {
         mem_00925134();
     }
 

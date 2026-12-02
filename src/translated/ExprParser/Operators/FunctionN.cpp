@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/FunctionN.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_FunctionN.h"
 #include <stdexcept>
 
 // [0x006A2420] ExprParser::Operators::FunctionN::vfunc_2 (590 bytes)

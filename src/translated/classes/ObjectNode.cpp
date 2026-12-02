@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/ObjectNode.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ObjectNode.h"
 #include <cstring>
 
 // [0x00584A80] ObjectNode::vfunc_13_off_4 (91 bytes)
@@ -73,7 +74,7 @@ static inline void* call_sub_vfunc_0x10(void* sub, void* out_mat, uint32_t a1, u
 }
 
 extern void* __thiscall fn_00585A80(void* self, void* out_mat, uint32_t arg1, uint32_t arg2) {
-    void* field_90 = lift_field<void*>(self, 0x90);
+    void* field_90 = lift_field<void*>(self, lifted_layout::ObjectNode_Fields::kOffset_field_0x90);
     uint32_t* mode_ptr = call_vfunc_0x18(self);
 
     if (arg1 != *mode_ptr && field_90 != nullptr) {

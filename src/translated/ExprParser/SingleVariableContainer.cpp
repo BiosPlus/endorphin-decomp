@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/SingleVariableContainer.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_SingleVariableContainer.h"
 
 namespace {
 // 32-bit guest addresses are carried as uint32_t and converted to host pointers here.
@@ -22,7 +23,7 @@ void* fn_0069B5E0(void* self, void* out, void* unused) {
     uint32_t buf = 0;  // local dword at [esp+4] in the original, zeroed on entry
 
     // holder = this->field_0x04; the first call uses &holder->field_0x04 as its this.
-    void* holder = as_ptr(lift_field<uint32_t>(self, 0x04));
+    void* holder = as_ptr(lift_field<uint32_t>(self, lifted_layout::ExprParser_SingleVariableContainer_Fields::kOffset_field_0x04));
     void* stored = as_ptr(lift_field<uint32_t>(holder, 0x04));
     void* holder_field = static_cast<uint8_t*>(holder) + 0x04;
     ThisCall0 fn = reinterpret_cast<ThisCall0>(

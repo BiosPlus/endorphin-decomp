@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/TriangleMarker.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_TriangleMarker.h"
 
 // [0x004413E0] MultiTrackView::TriangleMarker::vfunc_1 (586 bytes)
 namespace lift_004413E0 {
@@ -43,7 +44,7 @@ int32_t* fn_004413E0(void* self, int32_t* out, void* dc, const int32_t* src) {
     const int32_t bottom = y0 + h;
 
     // view = self->field_0x48; limit = view->field_0xfc.
-    void* view = lift_field<void*>(self, 0x48);
+    void* view = lift_field<void*>(self, lifted_layout::MultiTrackView_TriangleMarker_Fields::kOffset_field_0x48);
     const int32_t limit = lift_field<int32_t>(view, 0xfc);
     if (x0 < limit) {
         out[0] = left;
@@ -58,15 +59,15 @@ int32_t* fn_004413E0(void* self, int32_t* out, void* dc, const int32_t* src) {
     ext_0066A310(B);
     ext_0066A310(A);
 
-    if (lift_field<uint8_t>(self, 0x88) != 0) {
-        const float* q = lift_field<const float*>(lift_field<void*>(self, 0x74), 0);
+    if (lift_field<uint8_t>(self, lifted_layout::MultiTrackView_TriangleMarker_Fields::kOffset_field_0x88) != 0) {
+        const float* q = lift_field<const float*>(lift_field<void*>(self, lifted_layout::MultiTrackView_TriangleMarker_Fields::kOffset_field_0x74), 0);
         ext_00669E40(B, q[0], q[1], q[2], 1.0f);
         ext_00669E40(A, 0.0f, 0.0f, 0.0f, 1.0f);
-    } else if (lift_field<uint8_t>(self, 0x8b) == 0) {
+    } else if (lift_field<uint8_t>(self, lifted_layout::MultiTrackView_TriangleMarker_Fields::kOffset_field_0x8b) == 0) {
         ext_00669E40(B, mem_009324A4, mem_009324A4, mem_009324A4, 1.0f);
         ext_00669E40(A, mem_00932478, mem_00932478, mem_00932478, 1.0f);
     } else {
-        const float* q = lift_field<const float*>(lift_field<void*>(self, 0x70), 0);
+        const float* q = lift_field<const float*>(lift_field<void*>(self, lifted_layout::MultiTrackView_TriangleMarker_Fields::kOffset_field_0x70), 0);
         ext_00669E40(B, q[0], q[1], q[2], 1.0f);
         ext_00669E40(A, 0.0f, 0.0f, 0.0f, 1.0f);
     }

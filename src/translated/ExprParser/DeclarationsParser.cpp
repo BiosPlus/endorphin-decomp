@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/DeclarationsParser.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_DeclarationsParser.h"
 
 // [0x00672EC0] ExprParser::DeclarationsParser::vfunc_7 (89 bytes)
 namespace lift_00672EC0 {
@@ -21,16 +22,16 @@ void __thiscall fn_00672EC0(void* self, const void* value) {
     auto invalid = []() { mem_00925134(); };
 
     // Range sanity: cur must not pass end, and begin must not pass end.
-    uint32_t cur = lift_field<uint32_t>(self, 0x08);
-    uint32_t end = lift_field<uint32_t>(self, 0x0c);
+    uint32_t cur = lift_field<uint32_t>(self, lifted_layout::ExprParser_DeclarationsParser_Fields::kOffset_field_0x08);
+    uint32_t end = lift_field<uint32_t>(self, lifted_layout::ExprParser_DeclarationsParser_Fields::kOffset_field_0x0c);
     if (cur > end) invalid();
-    if (lift_field<uint32_t>(self, 0x08) > end) invalid();
+    if (lift_field<uint32_t>(self, lifted_layout::ExprParser_DeclarationsParser_Fields::kOffset_field_0x08) > end) invalid();
 
-    while (cur != lift_field<uint32_t>(self, 0x0c)) {
+    while (cur != lift_field<uint32_t>(self, lifted_layout::ExprParser_DeclarationsParser_Fields::kOffset_field_0x0c)) {
         // Element at cur must lie inside the valid range before it is constructed.
-        if (!(cur < lift_field<uint32_t>(self, 0x0c))) invalid();
+        if (!(cur < lift_field<uint32_t>(self, lifted_layout::ExprParser_DeclarationsParser_Fields::kOffset_field_0x0c))) invalid();
         ext_0040ECB0(const_cast<void*>(value), reinterpret_cast<void*>(static_cast<uintptr_t>(cur)));
-        if (!(cur < lift_field<uint32_t>(self, 0x0c))) invalid();
+        if (!(cur < lift_field<uint32_t>(self, lifted_layout::ExprParser_DeclarationsParser_Fields::kOffset_field_0x0c))) invalid();
         cur += 0x20;
     }
 }
@@ -60,8 +61,8 @@ uint32_t fn_00672CA0(void* self, uint32_t unused_arg1, uint32_t arg2) {
     }
 
     uint32_t index = *found;
-    uint32_t begin = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x18)));
-    uint32_t end = lift_field<uint32_t>(self, 0x1C);
+    uint32_t begin = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::ExprParser_DeclarationsParser_Fields::kOffset_field_0x18)));
+    uint32_t end = lift_field<uint32_t>(self, lifted_layout::ExprParser_DeclarationsParser_Fields::kOffset_field_0x1c);
     uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 2);
     if (begin == 0 || index >= count) {
         mem_00925134();  // _invalid_parameter_noinfo; does not return

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/TwistLimit.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_TwistLimit.h"
 
 // [0x0053BF90] Primitives::TwistLimit::vfunc_28 (201 bytes)
 namespace lift_0053BF90 {
@@ -24,7 +25,7 @@ void fn_0053BF90(void* self) {
     // NOTE: the asm reads the angle from frame+0x8 while vfunc_118 writes its
     // out-param at frame+0xc. This lift uses the out-param (intended value).
     float half_angle = 0.0f;
-    void* r = (static_cast<void>(&half_angle), ext_005B11F0(lift_field<void*>(self, 0x20)));
+    void* r = (static_cast<void>(&half_angle), ext_005B11F0(lift_field<void*>(self, lifted_layout::Primitives_TwistLimit_Fields::kOffset_field_0x20)));
     ext_0053B470(r, static_cast<float*>(nullptr), 0.0f);
 
     // Clamp to [0, pi]. NaN passes through unchanged, as in the x87 compares.
@@ -37,10 +38,10 @@ void fn_0053BF90(void* self) {
     mem_00925414();                                  // glPushMatrix()
     mem_009254CC(mem_00955A30, 0.0f, 1.0f, 0.0f);    // glRotatef(90, 0, 1, 0)
 
-    const float v = lift_field<float>(self, 0x40);
+    const float v = lift_field<float>(self, lifted_layout::Primitives_TwistLimit_Fields::kOffset_field_0x40);
     const float two_a = half_angle + half_angle;
     const float scaled = static_cast<float>(static_cast<double>(v) * mem_00955A38);
-    const uint32_t p2 = lift_field<uint32_t>(self, 0x3C);
+    const uint32_t p2 = lift_field<uint32_t>(self, lifted_layout::Primitives_TwistLimit_Fields::kOffset_field_0x3c);
 
     ext_00537ED0(static_cast<uint8_t*>(self) + 0x44, v, scaled, -two_a, two_a, static_cast<int>(p2));
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/HingeCalibrationVariables.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_HingeCalibrationVariables.h"
 #include <new>
 #include <string>
 
@@ -22,16 +23,10 @@ void* __thiscall fn_006228E0(uint8_t* self) {
     void* obj = ext_006A5C62(0x10);
     void* esi = obj ? ext_00622750(obj) : nullptr;
 
-    using VSetter = void (__thiscall*)(void*, float);
-
-    uint32_t* vtable = *reinterpret_cast<uint32_t**>(esi);
-    reinterpret_cast<VSetter>(vtable[5])(esi, *reinterpret_cast<float*>(self + 0xC));
-
-    vtable = *reinterpret_cast<uint32_t**>(esi);
-    reinterpret_cast<VSetter>(vtable[3])(esi, *reinterpret_cast<float*>(self + 0x4));
-
-    vtable = *reinterpret_cast<uint32_t**>(esi);
-    reinterpret_cast<VSetter>(vtable[4])(esi, *reinterpret_cast<float*>(self + 0x8));
+    // Virtual setters on the newly constructed 16-byte calibration object (slots 5, 3, 4).
+    lift_vcall<void>(esi, 5, lift_field<float>(self, lifted_layout::NMData_HingeCalibrationVariables_Fields::kOffset_field_0x0C)); // vtable slot 5 (+0x14)
+    lift_vcall<void>(esi, 3, lift_field<float>(self, lifted_layout::NMData_HingeCalibrationVariables_Fields::kOffset_field_0x04)); // vtable slot 3 (+0x0C)
+    lift_vcall<void>(esi, 4, lift_field<float>(self, lifted_layout::NMData_HingeCalibrationVariables_Fields::kOffset_field_0x08)); // vtable slot 4 (+0x10)
 
     return esi;
 }
@@ -50,21 +45,14 @@ namespace lift_00622940 {
 
 void __thiscall fn_00622940(void* self, void* serializer, uint32_t arg1, uint32_t arg2) {
     (void)arg1;
-    uint32_t* vtable = *reinterpret_cast<uint32_t**>(serializer);
 
-    using VFunc0 = float(__thiscall*)(void*, uint32_t);
-    using VFunc1 = float(__thiscall*)(void*, uint32_t);
-    using VFunc2 = float(__thiscall*)(void*, uint32_t);
-
-    float r0 = reinterpret_cast<VFunc0>(vtable[0])(serializer, 0x00977130u);
+    float r0 = lift_vcall<float>(serializer, 0, 0x00977130u); // serializer vtable slot 0 (+0x00)
     ext_00487A30(&arg2, *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(self) + 0x04), r0, static_cast<const char*>(nullptr));
 
-    vtable = *reinterpret_cast<uint32_t**>(serializer);
-    float r1 = reinterpret_cast<VFunc1>(vtable[1])(serializer, 0x00977120u);
+    float r1 = lift_vcall<float>(serializer, 1, 0x00977120u); // serializer vtable slot 1 (+0x04)
     ext_00487A30(&arg2, *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(self) + 0x08), r1, static_cast<const char*>(nullptr));
 
-    vtable = *reinterpret_cast<uint32_t**>(serializer);
-    float r2 = reinterpret_cast<VFunc2>(vtable[2])(serializer, 0x00977110u);
+    float r2 = lift_vcall<float>(serializer, 2, 0x00977110u); // serializer vtable slot 2 (+0x08)
     ext_00487A30(&arg2, *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(self) + 0x0C), r2, static_cast<const char*>(nullptr));
 }
 } // namespace lift_00622940
@@ -157,13 +145,13 @@ uint32_t fn_00622210(void* self, uint32_t arg) {
     uint32_t obj = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006404E0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EE6C)))));
 
     uint32_t r = ext_00640390(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED5C)), 0);
-    ext_00640BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(r)), lift_field<float>(self, 0x0C));
+    ext_00640BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(r)), lift_field<float>(self, lifted_layout::NMData_HingeCalibrationVariables_Fields::kOffset_field_0x0C));
 
     r = ext_00640390(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF5C)), 0);
-    ext_00640BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(r)), lift_field<float>(self, 0x04));
+    ext_00640BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(r)), lift_field<float>(self, lifted_layout::NMData_HingeCalibrationVariables_Fields::kOffset_field_0x04));
 
     r = ext_00640390(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF60)), 0);
-    ext_00640BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(r)), lift_field<float>(self, 0x08));
+    ext_00640BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(r)), lift_field<float>(self, lifted_layout::NMData_HingeCalibrationVariables_Fields::kOffset_field_0x08));
 
     return obj;
 }

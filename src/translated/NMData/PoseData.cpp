@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/PoseData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_PoseData.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
@@ -117,14 +118,14 @@ void __thiscall sub_005B0820(uint8_t* self, void* xmlNode) {
 
     void* modeNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9F8D8)));
     if (is_xml_sentinel(modeNode)) {
-        *reinterpret_cast<uint32_t*>(self + 0x80) = 0;
+        lift_field<uint32_t>(self, lifted_layout::NMData_PoseData_Fields::kOffset_field_0x80) = 0;
     } else {
         void* modeNode2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9F8D8)));
         void** vtbl = *reinterpret_cast<void***>(modeNode2);
         auto getStr = reinterpret_cast<GetStrFn>(vtbl[2]);
         std::string modeStr;
         getStr(modeNode2, &modeStr);
-        *reinterpret_cast<uint32_t*>(self + 0x80) = static_cast<uint32_t>(ext_00593710(&modeStr));
+        lift_field<uint32_t>(self, lifted_layout::NMData_PoseData_Fields::kOffset_field_0x80) = static_cast<uint32_t>(ext_00593710(&modeStr));
     }
 
     load_transform_map(xmlNode, mem_00A9F0C0, self + 0x04);

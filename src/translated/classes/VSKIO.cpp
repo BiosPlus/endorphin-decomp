@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/VSKIO.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "VSKIO.h"
 #include <string>
 
 // [0x005749C0] VSKIO::vfunc_3 (37 bytes)
@@ -35,7 +36,7 @@ void fn_005762C0(void* self, int edx_unused, void* a1) {
     uint32_t tmp[2] = {0, 0};
     ext_005760E0(tmp, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
 
-    lift_field<uint32_t>(self, 0x488) = 0;
+    lift_field<uint32_t>(self, lifted_layout::VSKIO_Fields::kOffset_field_0x488) = 0;
 
     // Indirect thiscall to std::string::c_str() on the argument (ecx = a1).
     using CStrFn = const char* (__thiscall*)(void*);
@@ -44,7 +45,7 @@ void fn_005762C0(void* self, int edx_unused, void* a1) {
 
     // Call the function pointer stored at this+0x20 with ecx = temporary.
     using MethodFn = void (__thiscall*)(void*, const char*);
-    auto method = reinterpret_cast<MethodFn>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x20)));
+    auto method = reinterpret_cast<MethodFn>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::VSKIO_Fields::kOffset_field_0x20)));
     method(tmp, text);
 
     ext_00574CF0(tmp);
@@ -69,7 +70,7 @@ void __thiscall fn_00576340(void* self, const std::string* path) {
     uint8_t helper[12]{};
     ext_005760E0(helper, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)));
 
-    lift_field<uint32_t>(self, 0x488) = 1;
+    lift_field<uint32_t>(self, lifted_layout::VSKIO_Fields::kOffset_field_0x488) = 1;
 
     void* vtable = lift_field<void*>(helper, 0x00);
     auto vfunc_20 = lift_field<void(__thiscall*)(void*, const char*, uint32_t)>(vtable, 0x20);
@@ -77,7 +78,7 @@ void __thiscall fn_00576340(void* self, const std::string* path) {
 
     std::string filename = ext_006639E0(path->c_str());
 
-    void* sub = lift_field<void*>(self, 0x414);
+    void* sub = lift_field<void*>(self, lifted_layout::VSKIO_Fields::kOffset_field_0x414);
     void* sub_iface = static_cast<uint8_t*>(sub) + 0x04;
     void* sub_vtable = lift_field<void*>(sub_iface, 0x00);
     auto vfunc_60 = lift_field<void(__thiscall*)(void*, const std::string*)>(sub_vtable, 0x60);

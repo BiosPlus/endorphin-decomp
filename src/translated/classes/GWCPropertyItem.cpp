@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyItem.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCPropertyItem.h"
 
 // [0x006AD600]
 namespace lift_006AD600 {
@@ -51,7 +52,7 @@ uint32_t fn_006AD600(void* self, void* obj, uint32_t a2, uint32_t a3,
     ext_006AD4D0(self, obj, rec, outRect);
     ext_006AD580(self, obj, reinterpret_cast<RECT*>(outRect), reinterpret_cast<RECT*>(insetRect));
 
-    uint32_t v7bf0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A7BF0(lift_field<void*>(self, 0x14))));
+    uint32_t v7bf0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A7BF0(lift_field<void*>(self, lifted_layout::GWCPropertyItem_Fields::kOffset_field_0x14))));
     out3 = callVirtual(obj, 0x30, v7bf0);
 
     void* chainObj = ext_006ACFD0(self);
@@ -80,11 +81,11 @@ uint32_t fn_006AD600(void* self, void* obj, uint32_t a2, uint32_t a3,
     ext_006ACF10(self, adjRect, a2, a3, a4, a5);
 
     callVirtual(obj, 0x38, out1);
-    void* child = lift_field<void*>(self, 0x44);
+    void* child = lift_field<void*>(self, lifted_layout::GWCPropertyItem_Fields::kOffset_field_0x44);
     lift_field<uint32_t>(child, 0x3C) = out1;
 
-    uint8_t flag40 = lift_field<uint8_t>(self, 0x40);
-    void* obj4 = lift_field<void*>(self, 0x04);
+    uint8_t flag40 = lift_field<uint8_t>(self, lifted_layout::GWCPropertyItem_Fields::kOffset_field_0x40);
+    void* obj4 = lift_field<void*>(self, lifted_layout::GWCPropertyItem_Fields::kOffset_field_0x04);
     uint8_t flag04 = lift_field<uint8_t>(obj4, 0x04);
     (static_cast<void>(obj), static_cast<void>(adjRect), static_cast<void>(flag40), static_cast<void>(flag04), ext_006AD890(child));
 

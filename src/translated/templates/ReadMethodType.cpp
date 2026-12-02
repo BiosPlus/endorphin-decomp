@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/ReadMethodType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ReadMethodType.h"
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -53706,7 +53707,7 @@ void fn_00674BF0(void* self) {
     }
 
     // Notify field_0x04 via vtable slot 0xBC, passing self.
-    void* obj4 = lift_field<void*>(self, 0x04);
+    void* obj4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vt4 = *static_cast<void**>(obj4);
     auto notify = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(vt4, 0xBC));
     notify(obj4, self);
@@ -53761,7 +53762,7 @@ void* fn_0062E870(void* self) {
     }
 
     // Tail: return field_0x04->vtable[0xbc](field_0x04, self).
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVtbl = lift_field<void*>(child, 0x00);
     return reinterpret_cast<ThisCall1>(lift_field<void*>(childVtbl, 0xBC))(child, self);
 }
@@ -53854,7 +53855,7 @@ void fn_0062ED60(void* self) {
     }
 
     // Notify field_0x04 via vtable slot 0xBC, passing self.
-    void* obj4 = lift_field<void*>(self, 0x04);
+    void* obj4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vt4 = *static_cast<void**>(obj4);
     auto notify = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(vt4, 0xBC));
     notify(obj4, self);
@@ -53905,7 +53906,7 @@ void fn_00636700(void* self) {
     }
 
     // Notify field_0x04 via vtable slot 0xBC, passing self.
-    void* obj4 = lift_field<void*>(self, 0x04);
+    void* obj4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vt4 = *static_cast<void**>(obj4);
     auto notify = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(vt4, 0xBC));
     notify(obj4, self);
@@ -53956,7 +53957,7 @@ void fn_00636D10(void* self) {
     }
 
     // Notify field_0x04 via vtable slot 0xBC, passing self.
-    void* obj4 = lift_field<void*>(self, 0x04);
+    void* obj4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vt4 = *static_cast<void**>(obj4);
     auto notify = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(vt4, 0xBC));
     notify(obj4, self);
@@ -54007,7 +54008,7 @@ void fn_00639950(void* self) {
     }
 
     // Notify field_0x04 via vtable slot 0xBC, passing self.
-    void* obj4 = lift_field<void*>(self, 0x04);
+    void* obj4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vt4 = *static_cast<void**>(obj4);
     auto notify = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(vt4, 0xBC));
     notify(obj4, self);
@@ -54058,7 +54059,7 @@ void fn_00639CB0(void* self) {
     }
 
     // Notify field_0x04 via vtable slot 0xBC, passing self.
-    void* obj4 = lift_field<void*>(self, 0x04);
+    void* obj4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vt4 = *static_cast<void**>(obj4);
     auto notify = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(vt4, 0xBC));
     notify(obj4, self);
@@ -54446,7 +54447,7 @@ int fn_004A47B0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -54768,7 +54769,7 @@ int fn_00488650(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -54860,7 +54861,7 @@ int fn_004981C0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -54952,7 +54953,7 @@ int fn_00498950(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -55044,7 +55045,7 @@ int fn_0049BCB0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -55320,7 +55321,7 @@ int fn_004AA910(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -55412,7 +55413,7 @@ int fn_004B4460(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -55504,7 +55505,7 @@ int fn_004C12E0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -55550,7 +55551,7 @@ int fn_004C1670(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -55642,7 +55643,7 @@ int fn_004C77D0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -55734,7 +55735,7 @@ int fn_004CBB10(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -55826,7 +55827,7 @@ int fn_004CBD80(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -55872,7 +55873,7 @@ int fn_004CC0C0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -55964,7 +55965,7 @@ int fn_004CF460(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -56102,7 +56103,7 @@ int fn_004D1BC0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -56148,7 +56149,7 @@ int fn_004D21F0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -56240,7 +56241,7 @@ int fn_004D5FF0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -56332,7 +56333,7 @@ int fn_004D7890(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -56470,7 +56471,7 @@ int fn_004D93E0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -56562,7 +56563,7 @@ int fn_004DE680(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -56654,7 +56655,7 @@ int fn_004DFBC0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -56792,7 +56793,7 @@ int fn_004E18E0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -56838,7 +56839,7 @@ int fn_004ECFF0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -57022,7 +57023,7 @@ int fn_004FF840(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -57114,7 +57115,7 @@ int fn_00509B70(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -57206,7 +57207,7 @@ int fn_0050A640(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -57298,7 +57299,7 @@ int fn_0051B9D0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -57390,7 +57391,7 @@ int fn_00521A60(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -57482,7 +57483,7 @@ int fn_0058D4C0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -57574,7 +57575,7 @@ int fn_00595040(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -57666,7 +57667,7 @@ int fn_00598240(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -57758,7 +57759,7 @@ int fn_0059EEA0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -57896,7 +57897,7 @@ int fn_005AB690(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -57942,7 +57943,7 @@ int fn_005AB9D0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -58034,7 +58035,7 @@ int fn_005B9980(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -58126,7 +58127,7 @@ int fn_005B9E70(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -58218,7 +58219,7 @@ int fn_005BA360(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -58310,7 +58311,7 @@ int fn_005BA850(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -58402,7 +58403,7 @@ int fn_005BAD40(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -58494,7 +58495,7 @@ int fn_005BB230(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -58586,7 +58587,7 @@ int fn_005BBB00(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -58632,7 +58633,7 @@ int fn_005BBC10(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -58724,7 +58725,7 @@ int fn_005BBE70(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -58770,7 +58771,7 @@ int fn_005BC160(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -58816,7 +58817,7 @@ int fn_005BC2C0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -59046,7 +59047,7 @@ int fn_005C4D80(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -59138,7 +59139,7 @@ int fn_005C5270(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -59230,7 +59231,7 @@ int fn_005C5760(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -59322,7 +59323,7 @@ int fn_005C8330(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -59414,7 +59415,7 @@ int fn_005C9360(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -59506,7 +59507,7 @@ int fn_005C9E60(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -59598,7 +59599,7 @@ int fn_005CA350(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -59690,7 +59691,7 @@ int fn_005CA840(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -59782,7 +59783,7 @@ int fn_005CAD30(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -59874,7 +59875,7 @@ int fn_005DB170(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -59920,7 +59921,7 @@ int fn_005DB4E0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -60012,7 +60013,7 @@ int fn_005DBC10(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -60150,7 +60151,7 @@ int fn_005E2FB0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -60242,7 +60243,7 @@ int fn_005E38B0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -60288,7 +60289,7 @@ int fn_005E5B10(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -60426,7 +60427,7 @@ int fn_005F67E0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -60472,7 +60473,7 @@ int fn_005F72E0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -60564,7 +60565,7 @@ int fn_005F7900(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -60656,7 +60657,7 @@ int fn_005F7F90(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -60748,7 +60749,7 @@ int fn_005F8960(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -60886,7 +60887,7 @@ int fn_005F9800(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -60978,7 +60979,7 @@ int fn_005F9E90(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -61070,7 +61071,7 @@ int fn_005FA3C0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -61162,7 +61163,7 @@ int fn_005FAAE0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -61254,7 +61255,7 @@ int fn_005FAFC0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -61346,7 +61347,7 @@ int fn_00603D90(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -61438,7 +61439,7 @@ int fn_00604280(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -61530,7 +61531,7 @@ int fn_00609FA0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -61622,7 +61623,7 @@ int fn_00627EF0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -61714,7 +61715,7 @@ int fn_006283E0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -61806,7 +61807,7 @@ int fn_006288D0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -61898,7 +61899,7 @@ int fn_00628DC0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -61990,7 +61991,7 @@ int fn_00631550(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -62082,7 +62083,7 @@ int fn_00631A40(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -62174,7 +62175,7 @@ int fn_00631F30(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -62266,7 +62267,7 @@ int fn_00632420(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -62358,7 +62359,7 @@ int fn_00632910(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -62450,7 +62451,7 @@ int fn_00635980(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -62542,7 +62543,7 @@ int fn_00636230(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -62588,7 +62589,7 @@ int fn_00636AC0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -62726,7 +62727,7 @@ int fn_0063A9E0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -62818,7 +62819,7 @@ int fn_0063AED0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -62910,7 +62911,7 @@ int fn_0063B170(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -63002,7 +63003,7 @@ int fn_00653D30(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -63094,7 +63095,7 @@ int fn_00654220(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -63186,7 +63187,7 @@ int fn_00656800(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -63278,7 +63279,7 @@ int fn_00656CF0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -63416,7 +63417,7 @@ int fn_006843A0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -63508,7 +63509,7 @@ int fn_006846D0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -63554,7 +63555,7 @@ int fn_006849D0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -63600,7 +63601,7 @@ int fn_00685040(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -63692,7 +63693,7 @@ int fn_006856B0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -63784,7 +63785,7 @@ int fn_0068E0F0(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -63876,7 +63877,7 @@ int fn_00692720(void* self) {
         release(p, b);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVtbl = lift_field<void*>(obj, 0x00);
     void* slot47 = lift_field<void*>(objVtbl, 0xBC);
     auto vfunc47 = reinterpret_cast<int (*)(void*, void*)>(slot47);
@@ -64313,7 +64314,7 @@ int fn_00504F10(void* self, void* arg2) {
             vslot<void (*)(void*, void*)>(release, 0x78)(release, tmp);
         }
 
-        void* target = lift_field<void*>(self, 0x04);
+        void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
         return vslot<int (*)(void*, void*, void*)>(target, 0xb4)(target, self, arg2);
     }
 
@@ -64360,7 +64361,7 @@ void fn_005050B0(void* self, void* arg2) {
     }
 
     // Dispatch vtable slot 0xAC on self's field_0x04 object with (self, arg2).
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using DispatchFn = void(__thiscall*)(void* self_, void* a, void* b);
     reinterpret_cast<DispatchFn>(vtbl[0xAC / 4])(obj, self, arg2);
@@ -64442,7 +64443,7 @@ int fn_00505150(void* self, void* arg2) {
             vslot<void (*)(void*, void*)>(release, 0x78)(release, tmp);
         }
 
-        void* target = lift_field<void*>(self, 0x04);
+        void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
         return vslot<int (*)(void*, void*, void*)>(target, 0xB8)(target, self, arg2);
     }
 
@@ -64811,7 +64812,7 @@ void fn_004C0A00(void* self, void* out) {
     dtor(tmp);
 
     // Forward to the object at field_0x04 via vtable slot 44 (0xB0 / 4), passing (self, out).
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vt = *reinterpret_cast<void***>(obj);
     auto virt = reinterpret_cast<void (*)(void*, void*, void*)>(vt[0xB0 / 4]);
     virt(obj, self, out);
@@ -64912,7 +64913,7 @@ int fn_004B1C00(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB0);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -64956,7 +64957,7 @@ void* fn_004C0960(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xAC));
     return vfunc43(target, self, arg2);
@@ -65002,7 +65003,7 @@ void* __stdcall fn_004D6AA0(void* self, void* out) {
     auto str_dtor = reinterpret_cast<void(__thiscall*)(void*)>(*reinterpret_cast<void* const*>(&mem_00924FF4));
     str_dtor(str_buf);
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** obj_vtbl = lift_field<void**>(obj, 0x00);
     using VFn = void*(__thiscall*)(void*, void*, void*);
     auto vfn = reinterpret_cast<VFn>(lift_field<void*>(obj_vtbl, 0xAC));
@@ -65049,7 +65050,7 @@ void fn_004BCE20(void* self, void* out) {
     reinterpret_cast<void (*)(void*)>(str_dtor)(name);
 
     // self->field_0x04->vfunc_44(self, out)  (vtable slot 0xB0 = index 44)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vt = lift_field<void*>(obj, 0x00);
     void* vfunc44 = lift_field<void*>(vt, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(vfunc44)(obj, self, out);
@@ -65089,7 +65090,7 @@ void fn_004C0AA0(void* self, void* out) {
         (void)&mem_00924FF4;  // metadata-only: std::string dtor import, replaced by scope exit
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* obj_vt = *static_cast<void**>(obj);
     auto describe = reinterpret_cast<void (*)(void*, void*, void*)>(lift_field<void*>(obj_vt, 0xB4));
     describe(obj, self, out);
@@ -65189,7 +65190,7 @@ void fn_004BCF60(void* self, void* out) {
     dtor(strBuf);
 
     // Delegate: self->field_0x04->vfunc_46(self, out) via vtable slot 0xB8.
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* objVt = lift_field<void*>(obj, 0x00);
     auto delegate = reinterpret_cast<ThisCallDelegate>(lift_field<void*>(objVt, 0xB8));
     delegate(obj, self, out);
@@ -65239,7 +65240,7 @@ void fn_0049D6E0(void* self) {
         release(newValue, &pair);
     }
 
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vt2 = lift_field<void*>(target, 0x00);
     auto invoke = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(vt2, 0xBC));
     invoke(target, self);
@@ -65341,7 +65342,7 @@ void fn_004D6B40(void* self, void* out) {
     dtor(text);
 
     // Forward to the wrapped object at self+0x04, vtable slot 0xB8.
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vt = *static_cast<void**>(obj);
     auto forward = reinterpret_cast<void (*)(void*, void*, void*)>(lift_field<void*>(vt, 0xB8));
     forward(obj, self, out);
@@ -65385,7 +65386,7 @@ void* fn_004D8900(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB0));
     return vfunc43(target, self, arg2);
@@ -65429,7 +65430,7 @@ void* fn_004D89A0(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB4));
     return vfunc43(target, self, arg2);
@@ -65480,7 +65481,7 @@ int fn_00509040(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xAC);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -65531,7 +65532,7 @@ int fn_005090E0(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB0);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -65582,7 +65583,7 @@ int fn_00509180(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB4);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -65633,7 +65634,7 @@ int fn_00509220(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB8);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -65677,7 +65678,7 @@ void* fn_00512D00(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xAC));
     return vfunc43(target, self, arg2);
@@ -65721,7 +65722,7 @@ void* fn_00512DA0(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB0));
     return vfunc43(target, self, arg2);
@@ -65765,7 +65766,7 @@ void* fn_00512E40(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB4));
     return vfunc43(target, self, arg2);
@@ -65809,7 +65810,7 @@ void* fn_00512EE0(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB8));
     return vfunc43(target, self, arg2);
@@ -65853,7 +65854,7 @@ void* fn_005133A0(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xAC));
     return vfunc43(target, self, arg2);
@@ -65897,7 +65898,7 @@ void* fn_00513440(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB0));
     return vfunc43(target, self, arg2);
@@ -65941,7 +65942,7 @@ void* fn_005134E0(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB4));
     return vfunc43(target, self, arg2);
@@ -65985,7 +65986,7 @@ void* fn_00513580(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB8));
     return vfunc43(target, self, arg2);
@@ -66036,7 +66037,7 @@ int fn_00522600(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB0);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -66087,7 +66088,7 @@ int fn_005226B0(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB4);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -66131,7 +66132,7 @@ void* fn_0058FB80(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xAC));
     return vfunc43(target, self, arg2);
@@ -66175,7 +66176,7 @@ void* fn_0058FC20(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB0));
     return vfunc43(target, self, arg2);
@@ -66219,7 +66220,7 @@ void* fn_0058FCC0(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB8));
     return vfunc43(target, self, arg2);
@@ -66263,7 +66264,7 @@ void* fn_00591400(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB4));
     return vfunc43(target, self, arg2);
@@ -66307,7 +66308,7 @@ void* fn_005B2700(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xAC));
     return vfunc43(target, self, arg2);
@@ -66351,7 +66352,7 @@ void* fn_005B27A0(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB0));
     return vfunc43(target, self, arg2);
@@ -66395,7 +66396,7 @@ void* fn_005B2840(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB8));
     return vfunc43(target, self, arg2);
@@ -66439,7 +66440,7 @@ void* fn_005B3380(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB4));
     return vfunc43(target, self, arg2);
@@ -66490,7 +66491,7 @@ int fn_005D6700(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xAC);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -66541,7 +66542,7 @@ int fn_005D67A0(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB0);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -66592,7 +66593,7 @@ int fn_005D6840(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB4);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -66643,7 +66644,7 @@ int fn_005D68E0(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB8);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -66694,7 +66695,7 @@ int fn_005DA880(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB4);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -66745,7 +66746,7 @@ int fn_005DA920(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB8);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -66796,7 +66797,7 @@ int fn_005DAAB0(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB0);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -66847,7 +66848,7 @@ int fn_005DAB50(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB4);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -66898,7 +66899,7 @@ int fn_005DB820(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xAC);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -66949,7 +66950,7 @@ int fn_005DB8C0(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB8);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -67000,7 +67001,7 @@ int fn_00635280(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB4);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -67051,7 +67052,7 @@ int fn_00635330(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB8);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -67102,7 +67103,7 @@ int fn_00638CF0(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xAC);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -67153,7 +67154,7 @@ int fn_00638DA0(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB8);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -67204,7 +67205,7 @@ int fn_00638F30(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xAC);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -67255,7 +67256,7 @@ int fn_00638FE0(void* self, void* out) {
     }
 
     // Forward to child (self->field_0x04) virtual slot 0xB0 and return its result.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* childVt = lift_field<void*>(child, 0x00);
     void* vfn = lift_field<void*>(childVt, 0xB0);
     return reinterpret_cast<VFnChild>(vfn)(child, self, out);
@@ -67299,7 +67300,7 @@ void* fn_00683A90(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xAC));
     return vfunc43(target, self, arg2);
@@ -67343,7 +67344,7 @@ void* fn_00683B30(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB0));
     return vfunc43(target, self, arg2);
@@ -67387,7 +67388,7 @@ void* fn_00683BD0(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB4));
     return vfunc43(target, self, arg2);
@@ -67431,7 +67432,7 @@ void* fn_00683C70(void* self, void* arg2) {
     (void)&mem_00924FF4;
 
     // Forward to the held object of self: vtable slot 0xAC (method 43), passing (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVt = *reinterpret_cast<void***>(target);
     auto vfunc43 = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB8));
     return vfunc43(target, self, arg2);
@@ -67469,7 +67470,7 @@ void* fn_005D21F0(void* self, void* arg2) {
     }
 
     // Forward to field_0x04's vtable slot 46 (0xB8): (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVt = lift_field<void*>(target, 0x00);
     auto forward = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB8));
     return forward(target, self, arg2);
@@ -67519,7 +67520,7 @@ void* __stdcall fn_0062E730(void* self, void* arg) {
     }
 
     // Tail-forward to field_0x04's vfunc at slot 0xB4 with (self, arg).
-    void* inner = lift_field<void*>(self, 0x04);
+    void* inner = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** innerVt = *reinterpret_cast<void***>(inner);
     auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xB4 / sizeof(void*)]);
     return innerFn(inner, self, arg);
@@ -67573,7 +67574,7 @@ void fn_00514130(void* self) {
     }
 
     // Forward to field_0x04's vfunc at slot 0xbc, passing self.
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     vcall1(child, 0xbc, self);
 }
 } // namespace lift_00514130
@@ -67609,7 +67610,7 @@ void* fn_00505560(void* self, void* arg2) {
     }
 
     // Forward to field_0x04's vtable slot 46 (0xB8): (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVt = lift_field<void*>(target, 0x00);
     auto forward = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xAC));
     return forward(target, self, arg2);
@@ -67647,7 +67648,7 @@ void* fn_00505600(void* self, void* arg2) {
     }
 
     // Forward to field_0x04's vtable slot 46 (0xB8): (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVt = lift_field<void*>(target, 0x00);
     auto forward = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB4));
     return forward(target, self, arg2);
@@ -67685,7 +67686,7 @@ void* fn_005056D0(void* self, void* arg2) {
     }
 
     // Forward to field_0x04's vtable slot 46 (0xB8): (self, arg2).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVt = lift_field<void*>(target, 0x00);
     auto forward = reinterpret_cast<void* (*)(void*, void*, void*)>(lift_field<void*>(targetVt, 0xB0));
     return forward(target, self, arg2);
@@ -67735,7 +67736,7 @@ void* __stdcall fn_0062E5F0(void* self, void* arg) {
     }
 
     // Tail-forward to field_0x04's vfunc at slot 0xB4 with (self, arg).
-    void* inner = lift_field<void*>(self, 0x04);
+    void* inner = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** innerVt = *reinterpret_cast<void***>(inner);
     auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xAC / sizeof(void*)]);
     return innerFn(inner, self, arg);
@@ -67785,7 +67786,7 @@ void* __stdcall fn_0062E690(void* self, void* arg) {
     }
 
     // Tail-forward to field_0x04's vfunc at slot 0xB4 with (self, arg).
-    void* inner = lift_field<void*>(self, 0x04);
+    void* inner = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** innerVt = *reinterpret_cast<void***>(inner);
     auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xB0 / sizeof(void*)]);
     return innerFn(inner, self, arg);
@@ -67835,7 +67836,7 @@ void* __stdcall fn_0062E7D0(void* self, void* arg) {
     }
 
     // Tail-forward to field_0x04's vfunc at slot 0xB4 with (self, arg).
-    void* inner = lift_field<void*>(self, 0x04);
+    void* inner = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** innerVt = *reinterpret_cast<void***>(inner);
     auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xB8 / sizeof(void*)]);
     return innerFn(inner, self, arg);
@@ -67870,7 +67871,7 @@ void* fn_004B1510(void* self, void* arg2) {
     ext_0041CF50(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 
     // Original: indirect call through field_0x04's vtable slot 0xAC (index 43) with (self, arg2).
-    void* obj = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using VFunc = void* (*)(void*, void*, void*);
     VFunc method = reinterpret_cast<VFunc>(vtbl[43]);
@@ -68014,7 +68015,7 @@ void fn_004B7DE0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -68122,7 +68123,7 @@ void fn_0046C9E0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -68169,7 +68170,7 @@ void fn_0046C930(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -68274,7 +68275,7 @@ uint32_t fn_0046CD70(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -68746,7 +68747,7 @@ uint32_t fn_0046D0E0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -69869,7 +69870,7 @@ void fn_00470490(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -69916,7 +69917,7 @@ void fn_00470540(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -69963,7 +69964,7 @@ void fn_004705F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -70061,7 +70062,7 @@ void fn_00470990(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -70108,7 +70109,7 @@ void fn_00470A40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -70206,7 +70207,7 @@ void fn_00470D10(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -70253,7 +70254,7 @@ void fn_00470DC0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -70300,7 +70301,7 @@ void fn_00470E70(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -70351,7 +70352,7 @@ void fn_00470F20(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -70491,7 +70492,7 @@ uint32_t fn_00471200(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -70763,7 +70764,7 @@ void fn_004717C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -70814,7 +70815,7 @@ void fn_00471870(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -70861,7 +70862,7 @@ void fn_00471950(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -70908,7 +70909,7 @@ void fn_00471A00(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -70959,7 +70960,7 @@ void fn_00471AB0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -71006,7 +71007,7 @@ void fn_00471CB0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -71400,7 +71401,7 @@ void fn_00488980(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -71451,7 +71452,7 @@ void fn_00488A30(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -71730,7 +71731,7 @@ void fn_00488E70(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -71777,7 +71778,7 @@ void fn_00488F20(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -71824,7 +71825,7 @@ void fn_00488FD0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -71922,7 +71923,7 @@ void fn_00490120(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -71969,7 +71970,7 @@ void fn_004901D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -72016,7 +72017,7 @@ void fn_00490280(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -72063,7 +72064,7 @@ void fn_00490330(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -72114,7 +72115,7 @@ void fn_004903E0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -73302,7 +73303,7 @@ uint32_t fn_0049C9D0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -73656,7 +73657,7 @@ uint32_t fn_004A2DC0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -73912,7 +73913,7 @@ uint32_t fn_004A3400(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -74052,7 +74053,7 @@ uint32_t fn_004A3770(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -74426,7 +74427,7 @@ uint32_t fn_004A4200(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -75950,7 +75951,7 @@ uint32_t fn_004AAF80(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -76168,7 +76169,7 @@ void fn_004B22C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -76266,7 +76267,7 @@ void fn_004B25B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -76313,7 +76314,7 @@ void fn_004B2660(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -76411,7 +76412,7 @@ void fn_004B2950(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -76462,7 +76463,7 @@ void fn_004B2A00(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -76560,7 +76561,7 @@ void fn_004B2D30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -76783,7 +76784,7 @@ void fn_004B31C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -76830,7 +76831,7 @@ void fn_004B3270(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -76877,7 +76878,7 @@ void fn_004B3320(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -76924,7 +76925,7 @@ void fn_004B34A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -76971,7 +76972,7 @@ void fn_004B3550(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -77018,7 +77019,7 @@ void fn_004B3600(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -77069,7 +77070,7 @@ void fn_004B36B0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -77116,7 +77117,7 @@ void fn_004B3890(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -77163,7 +77164,7 @@ void fn_004B3940(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -77214,7 +77215,7 @@ void fn_004B39F0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -77261,7 +77262,7 @@ void fn_004B3BD0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -77308,7 +77309,7 @@ void fn_004B3C80(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -77355,7 +77356,7 @@ void fn_004B3D30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -77402,7 +77403,7 @@ void fn_004B3E80(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -77449,7 +77450,7 @@ void fn_004B3F30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -77496,7 +77497,7 @@ void fn_004B3FE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -77547,7 +77548,7 @@ void fn_004B4090(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -77787,7 +77788,7 @@ void fn_004B7E90(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -77850,7 +77851,7 @@ void fn_004B8050(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -77913,7 +77914,7 @@ void fn_004B8100(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -77976,7 +77977,7 @@ void fn_004B81B0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -78010,7 +78011,7 @@ void* fn_004B8560(void* self, void* arg2) {
     ext_0041CF50(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 
     // Original: indirect call through field_0x04's vtable slot 0xAC (index 43) with (self, arg2).
-    void* obj = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using VFunc = void* (*)(void*, void*, void*);
     VFunc method = reinterpret_cast<VFunc>(vtbl[43]);
@@ -78075,7 +78076,7 @@ void fn_004B8740(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -78191,7 +78192,7 @@ void fn_004B8AE0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -78254,7 +78255,7 @@ void fn_004B8B90(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -78423,7 +78424,7 @@ void fn_004B8FD0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -78546,7 +78547,7 @@ void fn_004B9590(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -78609,7 +78610,7 @@ void fn_004B9640(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -78672,7 +78673,7 @@ void fn_004B96F0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -78795,7 +78796,7 @@ void fn_004B9850(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -78858,7 +78859,7 @@ void fn_004B9900(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -79319,7 +79320,7 @@ uint32_t fn_004C18D0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -79443,7 +79444,7 @@ void fn_004C5790(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -79606,7 +79607,7 @@ void fn_004C5CF0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -79653,7 +79654,7 @@ void fn_004C5DA0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -79700,7 +79701,7 @@ void fn_004C5E50(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -79751,7 +79752,7 @@ void fn_004C5F00(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -80187,7 +80188,7 @@ uint32_t fn_004CB120(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -80930,7 +80931,7 @@ void fn_004CEC80(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -80977,7 +80978,7 @@ void fn_004CED30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -81075,7 +81076,7 @@ void fn_004CF100(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -81122,7 +81123,7 @@ void fn_004CF1B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -81173,7 +81174,7 @@ void fn_004CF260(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -81510,7 +81511,7 @@ void fn_004D13C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -81557,7 +81558,7 @@ void fn_004D1470(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -81604,7 +81605,7 @@ void fn_004D1520(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -81655,7 +81656,7 @@ void fn_004D15D0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -81927,7 +81928,7 @@ void fn_004D1E50(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -82273,7 +82274,7 @@ uint32_t fn_004D58D0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -83007,7 +83008,7 @@ uint32_t fn_004D68D0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -83531,7 +83532,7 @@ uint32_t fn_004D74A0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -83995,7 +83996,7 @@ uint32_t fn_004D7F30(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -84195,7 +84196,7 @@ uint32_t fn_004D8320(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -85093,7 +85094,7 @@ uint32_t fn_004DF3B0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -85140,7 +85141,7 @@ void fn_004DF630(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -85187,7 +85188,7 @@ void fn_004DF6E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -85238,7 +85239,7 @@ void fn_004DF790(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -85526,7 +85527,7 @@ uint32_t fn_004DFF40(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -85573,7 +85574,7 @@ void fn_004E01C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -85805,7 +85806,7 @@ uint32_t fn_004E0600(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -85963,7 +85964,7 @@ void fn_004E0970(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -86010,7 +86011,7 @@ void fn_004E0A20(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -86372,7 +86373,7 @@ void fn_004E1100(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -86419,7 +86420,7 @@ void fn_004E11B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -86466,7 +86467,7 @@ void fn_004E1260(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -86517,7 +86518,7 @@ void fn_004E1310(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -86847,7 +86848,7 @@ void fn_004E2260(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -86894,7 +86895,7 @@ void fn_004E2310(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -86941,7 +86942,7 @@ void fn_004E23C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -86988,7 +86989,7 @@ void fn_004E2470(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -87039,7 +87040,7 @@ void fn_004E2520(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -87074,7 +87075,7 @@ void* fn_004EA600(void* self, void* arg2) {
     ext_0041CF50(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 
     // Original: indirect call through field_0x04's vtable slot 0xAC (index 43) with (self, arg2).
-    void* obj = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using VFunc = void* (*)(void*, void*, void*);
     VFunc method = reinterpret_cast<VFunc>(vtbl[43]);
@@ -87110,7 +87111,7 @@ void* fn_004EAB40(void* self, void* arg2) {
     ext_0041CF50(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 
     // Original: indirect call through field_0x04's vtable slot 0xAC (index 43) with (self, arg2).
-    void* obj = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using VFunc = void* (*)(void*, void*, void*);
     VFunc method = reinterpret_cast<VFunc>(vtbl[43]);
@@ -87146,7 +87147,7 @@ void* fn_004EAEC0(void* self, void* arg2) {
     ext_0041CF50(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 
     // Original: indirect call through field_0x04's vtable slot 0xAC (index 43) with (self, arg2).
-    void* obj = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using VFunc = void* (*)(void*, void*, void*);
     VFunc method = reinterpret_cast<VFunc>(vtbl[43]);
@@ -87699,7 +87700,7 @@ uint32_t fn_004EEC80(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -87797,7 +87798,7 @@ void fn_004F5530(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -87844,7 +87845,7 @@ void fn_004F55E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -87891,7 +87892,7 @@ void fn_004F5690(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -87989,7 +87990,7 @@ void fn_004F5920(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88036,7 +88037,7 @@ void fn_004F59D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88134,7 +88135,7 @@ void fn_004F5C90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88185,7 +88186,7 @@ void fn_004F5D40(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -88283,7 +88284,7 @@ void fn_004F5F30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88334,7 +88335,7 @@ void fn_004F5FE0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -88381,7 +88382,7 @@ void fn_004F61D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88432,7 +88433,7 @@ void fn_004F6280(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -88479,7 +88480,7 @@ void fn_004F6790(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88526,7 +88527,7 @@ void fn_004F6840(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88577,7 +88578,7 @@ void fn_004F68F0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -88624,7 +88625,7 @@ void fn_004F6AE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88671,7 +88672,7 @@ void fn_004F6B90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88718,7 +88719,7 @@ void fn_004F6C40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88765,7 +88766,7 @@ void fn_004F6F00(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88812,7 +88813,7 @@ void fn_004F6FB0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88859,7 +88860,7 @@ void fn_004F7060(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88906,7 +88907,7 @@ void fn_004F7390(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -88953,7 +88954,7 @@ void fn_004F7440(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89000,7 +89001,7 @@ void fn_004F74F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89047,7 +89048,7 @@ void fn_004F7710(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89145,7 +89146,7 @@ void fn_004F7970(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89192,7 +89193,7 @@ void fn_004F7A20(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89243,7 +89244,7 @@ void fn_004F7AD0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -89290,7 +89291,7 @@ void fn_004F7D30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89337,7 +89338,7 @@ void fn_004F7DE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89435,7 +89436,7 @@ void fn_004F8030(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89482,7 +89483,7 @@ void fn_004F80E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89529,7 +89530,7 @@ void fn_004F8190(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89627,7 +89628,7 @@ void fn_004F83F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89678,7 +89679,7 @@ void fn_004F84A0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -89776,7 +89777,7 @@ void fn_004F8720(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89823,7 +89824,7 @@ void fn_004F87D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89870,7 +89871,7 @@ void fn_004F8880(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -89921,7 +89922,7 @@ void fn_004F8930(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -89968,7 +89969,7 @@ void fn_004F8AD0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90015,7 +90016,7 @@ void fn_004F8B80(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90113,7 +90114,7 @@ void fn_004F8D20(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90160,7 +90161,7 @@ void fn_004F8DD0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90211,7 +90212,7 @@ void fn_004F8E80(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -90258,7 +90259,7 @@ void fn_004F9030(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90309,7 +90310,7 @@ void fn_004F90E0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -90407,7 +90408,7 @@ void fn_004FE410(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90454,7 +90455,7 @@ void fn_004FE4C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90501,7 +90502,7 @@ void fn_004FE570(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90548,7 +90549,7 @@ void fn_004FE620(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90599,7 +90600,7 @@ void fn_004FE6D0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -90697,7 +90698,7 @@ void fn_004FEA20(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90744,7 +90745,7 @@ void fn_004FEAD0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90791,7 +90792,7 @@ void fn_004FEB80(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90838,7 +90839,7 @@ void fn_004FEC30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -90889,7 +90890,7 @@ void fn_004FECE0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -90987,7 +90988,7 @@ void fn_004FF030(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -91034,7 +91035,7 @@ void fn_004FF0E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -91081,7 +91082,7 @@ void fn_004FF190(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -91128,7 +91129,7 @@ void fn_004FF240(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -91179,7 +91180,7 @@ void fn_004FF2F0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -91973,7 +91974,7 @@ void fn_00512290(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92020,7 +92021,7 @@ void fn_00512340(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92067,7 +92068,7 @@ void fn_005123F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92114,7 +92115,7 @@ void fn_005124A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92165,7 +92166,7 @@ void fn_00512550(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -92212,7 +92213,7 @@ void fn_00512670(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92259,7 +92260,7 @@ void fn_00512720(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92357,7 +92358,7 @@ void fn_00513E10(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92404,7 +92405,7 @@ void fn_00513EC0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92455,7 +92456,7 @@ void fn_00513F70(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -92669,7 +92670,7 @@ void fn_0051B4F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92716,7 +92717,7 @@ void fn_0051B5A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92763,7 +92764,7 @@ void fn_0051B650(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92810,7 +92811,7 @@ void fn_0051B700(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -92861,7 +92862,7 @@ void fn_0051B7B0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -93423,7 +93424,7 @@ void fn_00525250(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -93470,7 +93471,7 @@ void fn_00525300(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -93517,7 +93518,7 @@ void fn_005253B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -93568,7 +93569,7 @@ void fn_00525460(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -93666,7 +93667,7 @@ void fn_00525670(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -93713,7 +93714,7 @@ void fn_00525720(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -93764,7 +93765,7 @@ void fn_005257D0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -93811,7 +93812,7 @@ void fn_005258F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -93858,7 +93859,7 @@ void fn_00525AE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -93905,7 +93906,7 @@ void fn_00525B90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -94003,7 +94004,7 @@ void fn_005265F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -94050,7 +94051,7 @@ void fn_005266A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -94097,7 +94098,7 @@ void fn_00526750(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -94144,7 +94145,7 @@ void fn_00526800(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -94195,7 +94196,7 @@ void fn_005268B0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -94515,7 +94516,7 @@ uint32_t fn_005859D0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -94620,7 +94621,7 @@ void fn_0058B820(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -94671,7 +94672,7 @@ void fn_0058B8D0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -94718,7 +94719,7 @@ void fn_0058BB00(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -94765,7 +94766,7 @@ void fn_0058BBB0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -94812,7 +94813,7 @@ void fn_0058BC60(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -94859,7 +94860,7 @@ void fn_0058BE50(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -94957,7 +94958,7 @@ void fn_0058C540(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -95004,7 +95005,7 @@ void fn_0058C5F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -95051,7 +95052,7 @@ void fn_0058C6A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -95149,7 +95150,7 @@ void fn_0058C940(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -95200,7 +95201,7 @@ void fn_0058C9F0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -95298,7 +95299,7 @@ void fn_0058CCF0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -95345,7 +95346,7 @@ void fn_0058CDA0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -95392,7 +95393,7 @@ void fn_0058CE50(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -95443,7 +95444,7 @@ void fn_0058CF00(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -95773,7 +95774,7 @@ void fn_0058DB30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -95820,7 +95821,7 @@ void fn_0058DBE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -95867,7 +95868,7 @@ void fn_0058DDB0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -95918,7 +95919,7 @@ void fn_0058DE60(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -95965,7 +95966,7 @@ void fn_0058E0C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -96012,7 +96013,7 @@ void fn_0058E170(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -96059,7 +96060,7 @@ void fn_0058E2C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -96106,7 +96107,7 @@ void fn_0058E370(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -96157,7 +96158,7 @@ void fn_0058E420(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -96255,7 +96256,7 @@ void fn_0058E650(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -96302,7 +96303,7 @@ void fn_0058E700(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -96349,7 +96350,7 @@ void fn_0058E7B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -96447,7 +96448,7 @@ void fn_0058E950(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -96494,7 +96495,7 @@ void fn_0058EA00(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -96545,7 +96546,7 @@ void fn_0058EAB0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -96643,7 +96644,7 @@ void fn_00590070(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -96694,7 +96695,7 @@ void fn_00590120(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -96792,7 +96793,7 @@ void fn_00590610(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -96843,7 +96844,7 @@ void fn_005906C0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -96941,7 +96942,7 @@ void fn_005909F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97039,7 +97040,7 @@ void fn_00590C70(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97086,7 +97087,7 @@ void fn_00590D20(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97133,7 +97134,7 @@ void fn_00590DD0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97180,7 +97181,7 @@ void fn_00590F90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97227,7 +97228,7 @@ void fn_00591040(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97278,7 +97279,7 @@ void fn_005910F0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -97325,7 +97326,7 @@ void fn_00591550(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97372,7 +97373,7 @@ void fn_00591600(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97419,7 +97420,7 @@ void fn_005916B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97466,7 +97467,7 @@ void fn_00591830(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97513,7 +97514,7 @@ void fn_005918E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97560,7 +97561,7 @@ void fn_00591990(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97607,7 +97608,7 @@ void fn_00591A40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97658,7 +97659,7 @@ void fn_00591AF0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -97756,7 +97757,7 @@ void fn_00591CD0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97803,7 +97804,7 @@ void fn_00591D80(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97850,7 +97851,7 @@ void fn_00591E30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97897,7 +97898,7 @@ void fn_00591F80(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97944,7 +97945,7 @@ void fn_00592030(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -97991,7 +97992,7 @@ void fn_005920E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -98042,7 +98043,7 @@ void fn_00592190(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -98089,7 +98090,7 @@ void fn_00592390(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -98140,7 +98141,7 @@ void fn_00592440(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -98238,7 +98239,7 @@ void fn_00592700(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -98285,7 +98286,7 @@ void fn_005927B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -98615,7 +98616,7 @@ void fn_00595380(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -98662,7 +98663,7 @@ void fn_00595430(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -98709,7 +98710,7 @@ void fn_005954E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -98756,7 +98757,7 @@ void fn_00595590(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -98807,7 +98808,7 @@ void fn_00595640(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -98905,7 +98906,7 @@ void fn_00595F90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -98952,7 +98953,7 @@ void fn_00596040(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -98999,7 +99000,7 @@ void fn_005960F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -99046,7 +99047,7 @@ void fn_005961A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -99097,7 +99098,7 @@ void fn_00596250(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -99427,7 +99428,7 @@ void fn_00598580(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -99474,7 +99475,7 @@ void fn_00598630(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -99521,7 +99522,7 @@ void fn_005986E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -99568,7 +99569,7 @@ void fn_00598790(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -99619,7 +99620,7 @@ void fn_00598840(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -99717,7 +99718,7 @@ void fn_00599860(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -99764,7 +99765,7 @@ void fn_00599910(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -99811,7 +99812,7 @@ void fn_005999C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -99858,7 +99859,7 @@ void fn_00599A70(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -99909,7 +99910,7 @@ void fn_00599B20(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -100007,7 +100008,7 @@ void fn_0059E640(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -100054,7 +100055,7 @@ void fn_0059E6F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -100101,7 +100102,7 @@ void fn_0059E7A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -100148,7 +100149,7 @@ void fn_0059E850(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -100199,7 +100200,7 @@ void fn_0059E900(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -101125,7 +101126,7 @@ void fn_005B2AD0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -101188,7 +101189,7 @@ void fn_005B2B80(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -101251,7 +101252,7 @@ void fn_005B2D50(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -101314,7 +101315,7 @@ void fn_005B2FB0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -101633,7 +101634,7 @@ uint32_t fn_005B7A30(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -101731,7 +101732,7 @@ void fn_005B91C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -101778,7 +101779,7 @@ void fn_005B9270(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -101825,7 +101826,7 @@ void fn_005B9320(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -101872,7 +101873,7 @@ void fn_005B93D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -101923,7 +101924,7 @@ void fn_005B9480(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -103355,7 +103356,7 @@ void fn_005BB610(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -103402,7 +103403,7 @@ void fn_005BB6C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -103449,7 +103450,7 @@ void fn_005BB770(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -103496,7 +103497,7 @@ void fn_005BB820(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -103547,7 +103548,7 @@ void fn_005BB8D0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -103884,7 +103885,7 @@ void fn_005BC480(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -103931,7 +103932,7 @@ void fn_005BC530(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -103978,7 +103979,7 @@ void fn_005BC5E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -104029,7 +104030,7 @@ void fn_005BC690(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -104127,7 +104128,7 @@ void fn_005BC940(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -104174,7 +104175,7 @@ void fn_005BC9F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -104272,7 +104273,7 @@ void fn_005BCC30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -104319,7 +104320,7 @@ void fn_005BCCE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -104370,7 +104371,7 @@ void fn_005BCD90(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -105338,7 +105339,7 @@ void fn_005BDE90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -105385,7 +105386,7 @@ void fn_005BDFE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -105432,7 +105433,7 @@ void fn_005BE090(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -105483,7 +105484,7 @@ void fn_005BE140(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -105530,7 +105531,7 @@ void fn_005BE300(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -105577,7 +105578,7 @@ void fn_005BE3B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -106371,7 +106372,7 @@ void fn_005C5AA0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -106418,7 +106419,7 @@ void fn_005C5B50(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -106465,7 +106466,7 @@ void fn_005C5C00(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -106512,7 +106513,7 @@ void fn_005C5CB0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -106563,7 +106564,7 @@ void fn_005C5D60(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -106763,7 +106764,7 @@ uint32_t fn_005C6580(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -107023,7 +107024,7 @@ uint32_t fn_005C6A00(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -107223,7 +107224,7 @@ uint32_t fn_005C6D50(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -108085,7 +108086,7 @@ void fn_005C96A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -108132,7 +108133,7 @@ void fn_005C9750(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -108179,7 +108180,7 @@ void fn_005C9800(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -108226,7 +108227,7 @@ void fn_005C98B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -108277,7 +108278,7 @@ void fn_005C9960(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -109303,7 +109304,7 @@ void fn_005CB070(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -109350,7 +109351,7 @@ void fn_005CB120(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -109397,7 +109398,7 @@ void fn_005CB1D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -109444,7 +109445,7 @@ void fn_005CB280(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -109495,7 +109496,7 @@ void fn_005CB330(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -109815,7 +109816,7 @@ uint32_t fn_005CB900(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -110135,7 +110136,7 @@ uint32_t fn_005CBED0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -110233,7 +110234,7 @@ void fn_005CEC30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -110280,7 +110281,7 @@ void fn_005CECE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -110327,7 +110328,7 @@ void fn_005CEF40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -110374,7 +110375,7 @@ void fn_005CEFF0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -110425,7 +110426,7 @@ void fn_005CF0A0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -110472,7 +110473,7 @@ void fn_005D1550(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -110519,7 +110520,7 @@ void fn_005D1600(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -110570,7 +110571,7 @@ void fn_005D16B0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -110668,7 +110669,7 @@ void fn_005D1F70(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -110715,7 +110716,7 @@ void fn_005D2020(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -110779,7 +110780,7 @@ void fn_005D2690(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -110842,7 +110843,7 @@ void fn_005D2AD0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -110905,7 +110906,7 @@ void fn_005D2CC0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -110968,7 +110969,7 @@ void fn_005D2D70(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -111031,7 +111032,7 @@ void fn_005D2E20(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -111147,7 +111148,7 @@ void fn_005D30D0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -111210,7 +111211,7 @@ void fn_005D3180(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -111273,7 +111274,7 @@ void fn_005D3230(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -111449,7 +111450,7 @@ void fn_005D3500(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -111512,7 +111513,7 @@ void fn_005D35B0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -111575,7 +111576,7 @@ void fn_005D3660(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -111672,7 +111673,7 @@ void fn_005D3B00(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -111719,7 +111720,7 @@ void fn_005D3BB0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -111770,7 +111771,7 @@ void fn_005D3C60(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -111868,7 +111869,7 @@ void fn_005D3F40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -111915,7 +111916,7 @@ void fn_005D3FF0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112013,7 +112014,7 @@ void fn_005D4330(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112060,7 +112061,7 @@ void fn_005D43E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112107,7 +112108,7 @@ void fn_005D4490(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112158,7 +112159,7 @@ void fn_005D4540(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -112256,7 +112257,7 @@ void fn_005D4850(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112303,7 +112304,7 @@ void fn_005D4900(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112350,7 +112351,7 @@ void fn_005D49B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112397,7 +112398,7 @@ void fn_005D4BE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112444,7 +112445,7 @@ void fn_005D4C90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112542,7 +112543,7 @@ void fn_005D5000(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112589,7 +112590,7 @@ void fn_005D5200(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112636,7 +112637,7 @@ void fn_005D52B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112683,7 +112684,7 @@ void fn_005D54E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112734,7 +112735,7 @@ void fn_005D5590(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -112832,7 +112833,7 @@ void fn_005D5920(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -112883,7 +112884,7 @@ void fn_005D59D0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -113203,7 +113204,7 @@ uint32_t fn_005D5FF0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -113463,7 +113464,7 @@ uint32_t fn_005D64A0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -113587,7 +113588,7 @@ void fn_005D6AF0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -113621,7 +113622,7 @@ void* fn_005D6CE0(void* self, void* arg2) {
     ext_0041CF50(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 
     // Original: indirect call through field_0x04's vtable slot 0xAC (index 43) with (self, arg2).
-    void* obj = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using VFunc = void* (*)(void*, void*, void*);
     VFunc method = reinterpret_cast<VFunc>(vtbl[43]);
@@ -113746,7 +113747,7 @@ void fn_005D7130(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -113809,7 +113810,7 @@ void fn_005D71E0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -113872,7 +113873,7 @@ void fn_005D7290(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -114048,7 +114049,7 @@ void fn_005D75A0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -114171,7 +114172,7 @@ void fn_005D77F0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -114234,7 +114235,7 @@ void fn_005D7A20(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -114333,7 +114334,7 @@ void fn_005D7C30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -114380,7 +114381,7 @@ void fn_005D7CE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -114427,7 +114428,7 @@ void fn_005D7E80(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -114474,7 +114475,7 @@ void fn_005D7F30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -114525,7 +114526,7 @@ void fn_005D7FE0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -114572,7 +114573,7 @@ void fn_005D8170(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -114619,7 +114620,7 @@ void fn_005D8330(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -114670,7 +114671,7 @@ void fn_005D83E0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -114768,7 +114769,7 @@ void fn_005D8630(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -114815,7 +114816,7 @@ void fn_005D86E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -114866,7 +114867,7 @@ void fn_005D8790(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -114913,7 +114914,7 @@ void fn_005D88A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -114960,7 +114961,7 @@ void fn_005D8950(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -115007,7 +115008,7 @@ void fn_005D8A00(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -115058,7 +115059,7 @@ void fn_005D8AB0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -115156,7 +115157,7 @@ void fn_005D8D30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -115203,7 +115204,7 @@ void fn_005D8DE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -115254,7 +115255,7 @@ void fn_005D8E90(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -115352,7 +115353,7 @@ void fn_005D9130(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -115399,7 +115400,7 @@ void fn_005D91E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -115446,7 +115447,7 @@ void fn_005D9290(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -115493,7 +115494,7 @@ void fn_005D93D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -115540,7 +115541,7 @@ void fn_005D9480(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -115587,7 +115588,7 @@ void fn_005D9530(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -115821,7 +115822,7 @@ uint32_t fn_005D9920(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -116014,7 +116015,7 @@ void fn_005DA280(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -116061,7 +116062,7 @@ void fn_005DA330(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -116159,7 +116160,7 @@ void fn_005DA5B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -116206,7 +116207,7 @@ void fn_005DA660(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -116257,7 +116258,7 @@ void fn_005DA710(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -117464,7 +117465,7 @@ void fn_005E4F40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -117511,7 +117512,7 @@ void fn_005E4FF0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -117558,7 +117559,7 @@ void fn_005E50A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -117656,7 +117657,7 @@ void fn_005E52D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -117703,7 +117704,7 @@ void fn_005E5410(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -117754,7 +117755,7 @@ void fn_005E54C0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -117852,7 +117853,7 @@ void fn_005E5730(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -117899,7 +117900,7 @@ void fn_005E57E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118062,7 +118063,7 @@ void fn_005E5C40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118160,7 +118161,7 @@ void fn_005E5E60(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118207,7 +118208,7 @@ void fn_005E5F10(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118254,7 +118255,7 @@ void fn_005E6030(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118301,7 +118302,7 @@ void fn_005E6170(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118399,7 +118400,7 @@ void fn_005E6400(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118446,7 +118447,7 @@ void fn_005E64B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118544,7 +118545,7 @@ void fn_005E66F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118591,7 +118592,7 @@ void fn_005E67A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118638,7 +118639,7 @@ void fn_005E6940(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118685,7 +118686,7 @@ void fn_005E6B70(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118732,7 +118733,7 @@ void fn_005E6C20(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118779,7 +118780,7 @@ void fn_005E6CD0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118830,7 +118831,7 @@ void fn_005E6D80(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -118877,7 +118878,7 @@ void fn_005E6F70(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -118924,7 +118925,7 @@ void fn_005E7020(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119022,7 +119023,7 @@ void fn_005E7290(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119069,7 +119070,7 @@ void fn_005E7340(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119116,7 +119117,7 @@ void fn_005E73F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119163,7 +119164,7 @@ void fn_005E74A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119210,7 +119211,7 @@ void fn_005E7580(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119261,7 +119262,7 @@ void fn_005E7630(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -119359,7 +119360,7 @@ void fn_005E7860(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119410,7 +119411,7 @@ void fn_005E7910(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -119457,7 +119458,7 @@ void fn_005E7AE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119504,7 +119505,7 @@ void fn_005E7B90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119551,7 +119552,7 @@ void fn_005E7C40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119602,7 +119603,7 @@ void fn_005E7CF0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -119700,7 +119701,7 @@ void fn_005E7FB0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119747,7 +119748,7 @@ void fn_005E8060(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119794,7 +119795,7 @@ void fn_005E8110(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119841,7 +119842,7 @@ void fn_005E82A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119888,7 +119889,7 @@ void fn_005E8350(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -119939,7 +119940,7 @@ void fn_005E8400(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -120153,7 +120154,7 @@ void fn_005E8970(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -120200,7 +120201,7 @@ void fn_005E8A20(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -120247,7 +120248,7 @@ void fn_005E8AD0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -120298,7 +120299,7 @@ void fn_005E8B80(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -120345,7 +120346,7 @@ void fn_005E8D60(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -120392,7 +120393,7 @@ void fn_005E8E10(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -120443,7 +120444,7 @@ void fn_005E8EC0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -120541,7 +120542,7 @@ void fn_005E91A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -120588,7 +120589,7 @@ void fn_005E9250(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -120635,7 +120636,7 @@ void fn_005E9300(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -120686,7 +120687,7 @@ void fn_005E93B0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -120784,7 +120785,7 @@ void fn_005E9670(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -120831,7 +120832,7 @@ void fn_005E9720(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -120878,7 +120879,7 @@ void fn_005E97D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -120929,7 +120930,7 @@ void fn_005E9880(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -120976,7 +120977,7 @@ void fn_005E99F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121023,7 +121024,7 @@ void fn_005E9AA0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121074,7 +121075,7 @@ void fn_005E9B50(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -121121,7 +121122,7 @@ void fn_005E9D10(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121168,7 +121169,7 @@ void fn_005E9DC0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121219,7 +121220,7 @@ void fn_005E9E70(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -121317,7 +121318,7 @@ void fn_005EA0D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121364,7 +121365,7 @@ void fn_005EA180(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121411,7 +121412,7 @@ void fn_005EA230(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121462,7 +121463,7 @@ void fn_005EA2E0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -121560,7 +121561,7 @@ void fn_005EA4B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121658,7 +121659,7 @@ void fn_005EA6C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121705,7 +121706,7 @@ void fn_005EA770(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121756,7 +121757,7 @@ void fn_005EA820(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -121807,7 +121808,7 @@ void fn_005EA9B0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -121905,7 +121906,7 @@ void fn_005EACD0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121952,7 +121953,7 @@ void fn_005EAD80(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -121999,7 +122000,7 @@ void fn_005EAE30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -122046,7 +122047,7 @@ void fn_005F6190(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -122093,7 +122094,7 @@ void fn_005F6240(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -122144,7 +122145,7 @@ void fn_005F62F0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -122539,7 +122540,7 @@ void fn_005F6C40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -122586,7 +122587,7 @@ void fn_005F6CF0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -122633,7 +122634,7 @@ void fn_005F6DA0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -122684,7 +122685,7 @@ void fn_005F6E50(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -123424,7 +123425,7 @@ void fn_005F8420(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -123471,7 +123472,7 @@ void fn_005F84D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -123685,7 +123686,7 @@ void fn_005F8BC0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -124001,7 +124002,7 @@ uint32_t fn_005F91C0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -125317,7 +125318,7 @@ void fn_005FD610(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -125364,7 +125365,7 @@ void fn_005FD6C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -125411,7 +125412,7 @@ void fn_005FD770(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -125458,7 +125459,7 @@ void fn_005FD820(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -125509,7 +125510,7 @@ void fn_005FD8D0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -125607,7 +125608,7 @@ void fn_005FDB90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -125654,7 +125655,7 @@ void fn_005FDC40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -125701,7 +125702,7 @@ void fn_005FDCF0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -125799,7 +125800,7 @@ void fn_005FE040(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -125846,7 +125847,7 @@ void fn_005FE0F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -125893,7 +125894,7 @@ void fn_005FE1A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -125940,7 +125941,7 @@ void fn_005FE250(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -125991,7 +125992,7 @@ void fn_005FE300(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -126089,7 +126090,7 @@ void fn_005FE650(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -126136,7 +126137,7 @@ void fn_005FE700(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -126183,7 +126184,7 @@ void fn_005FE7B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -126230,7 +126231,7 @@ void fn_005FE860(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -126281,7 +126282,7 @@ void fn_005FE910(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -126379,7 +126380,7 @@ void fn_005FEC60(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -126426,7 +126427,7 @@ void fn_005FEDC0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -126473,7 +126474,7 @@ void fn_005FEE70(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -126524,7 +126525,7 @@ void fn_005FEF20(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -127086,7 +127087,7 @@ void fn_006045C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -127133,7 +127134,7 @@ void fn_00604670(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -127180,7 +127181,7 @@ void fn_00604720(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -127227,7 +127228,7 @@ void fn_006047D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -127278,7 +127279,7 @@ void fn_00604880(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -127402,7 +127403,7 @@ void fn_00605D40(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -127525,7 +127526,7 @@ void fn_00605FF0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -127588,7 +127589,7 @@ void fn_006060A0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -127704,7 +127705,7 @@ void fn_00606360(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -127767,7 +127768,7 @@ void fn_00606410(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -127830,7 +127831,7 @@ void fn_006064C0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -127893,7 +127894,7 @@ void fn_00606770(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -127956,7 +127957,7 @@ void fn_00606820(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -128072,7 +128073,7 @@ void fn_00606AA0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -128135,7 +128136,7 @@ void fn_00606B50(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -128198,7 +128199,7 @@ void fn_00606CD0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -128261,7 +128262,7 @@ void fn_00606D80(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -128324,7 +128325,7 @@ void fn_00606E30(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -128440,7 +128441,7 @@ void fn_00607080(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -128503,7 +128504,7 @@ void fn_00607130(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -128626,7 +128627,7 @@ void fn_00607370(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -128802,7 +128803,7 @@ void fn_006075C0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -128865,7 +128866,7 @@ void fn_00607670(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -129247,7 +129248,7 @@ void fn_006130E0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -129294,7 +129295,7 @@ void fn_00613190(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -129345,7 +129346,7 @@ void fn_00613240(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -129522,7 +129523,7 @@ void fn_00613450(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -129619,7 +129620,7 @@ void fn_006135F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -129666,7 +129667,7 @@ void fn_006136A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -129713,7 +129714,7 @@ void fn_00613750(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -129760,7 +129761,7 @@ void fn_00613800(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -129811,7 +129812,7 @@ void fn_006138B0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -129858,7 +129859,7 @@ void fn_00613A20(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -129905,7 +129906,7 @@ void fn_00613AD0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -130029,7 +130030,7 @@ void fn_00613D60(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -130092,7 +130093,7 @@ void fn_00613E10(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -130155,7 +130156,7 @@ void fn_00613EC0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -130218,7 +130219,7 @@ void fn_00614030(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -130281,7 +130282,7 @@ void fn_00614130(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -130380,7 +130381,7 @@ void fn_006144C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -130431,7 +130432,7 @@ void fn_00614570(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -130529,7 +130530,7 @@ void fn_00614890(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -130580,7 +130581,7 @@ void fn_00614940(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -130627,7 +130628,7 @@ void fn_00614A90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -130674,7 +130675,7 @@ void fn_00614B40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -130721,7 +130722,7 @@ void fn_00614BF0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -130768,7 +130769,7 @@ void fn_00614D20(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -130992,7 +130993,7 @@ void fn_00616080(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -131039,7 +131040,7 @@ void fn_00616160(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -131086,7 +131087,7 @@ void fn_00616210(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -131133,7 +131134,7 @@ void fn_006163B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -131231,7 +131232,7 @@ void fn_00616670(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -131278,7 +131279,7 @@ void fn_00616720(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -131325,7 +131326,7 @@ void fn_006167D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -131379,7 +131380,7 @@ uint32_t fn_00616920(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -131519,7 +131520,7 @@ uint32_t fn_00616C00(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -131779,7 +131780,7 @@ uint32_t fn_00616FB0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -131826,7 +131827,7 @@ void fn_006171A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -131873,7 +131874,7 @@ void fn_00617250(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -131997,7 +131998,7 @@ void fn_00617730(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -132094,7 +132095,7 @@ void fn_00617E00(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -132141,7 +132142,7 @@ void fn_00617EB0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -132192,7 +132193,7 @@ void fn_00617F60(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -132256,7 +132257,7 @@ void fn_006180D0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -132319,7 +132320,7 @@ void fn_00618180(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -132435,7 +132436,7 @@ void fn_006183B0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -132558,7 +132559,7 @@ void fn_00618670(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -132621,7 +132622,7 @@ void fn_00618720(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -132684,7 +132685,7 @@ void fn_006187D0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -132807,7 +132808,7 @@ void fn_00618A80(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -132870,7 +132871,7 @@ void fn_00618CC0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -132933,7 +132934,7 @@ void fn_00618D70(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -133030,7 +133031,7 @@ void fn_00619040(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -133077,7 +133078,7 @@ void fn_006190F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -133124,7 +133125,7 @@ void fn_006191A0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -133171,7 +133172,7 @@ void fn_00619350(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -133218,7 +133219,7 @@ void fn_00619400(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -133265,7 +133266,7 @@ void fn_006194B0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -133363,7 +133364,7 @@ void fn_00619830(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -133414,7 +133415,7 @@ void fn_006198E0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -133512,7 +133513,7 @@ void fn_00619C80(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -133559,7 +133560,7 @@ void fn_00619D30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -133606,7 +133607,7 @@ void fn_00619DE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -133657,7 +133658,7 @@ void fn_00619E90(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -134260,7 +134261,7 @@ void fn_0061B860(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -134453,7 +134454,7 @@ void fn_0061BD80(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -134551,7 +134552,7 @@ void fn_0061C0D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -134598,7 +134599,7 @@ void fn_0061C180(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -134645,7 +134646,7 @@ void fn_0061C230(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -134696,7 +134697,7 @@ void fn_0061C2E0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -134743,7 +134744,7 @@ void fn_0061C4F0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -134794,7 +134795,7 @@ void fn_0061C5A0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -136129,7 +136130,7 @@ void fn_0062A930(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -136180,7 +136181,7 @@ void fn_0062A9E0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -136278,7 +136279,7 @@ void fn_0062AD30(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -136325,7 +136326,7 @@ void fn_0062ADE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -136372,7 +136373,7 @@ void fn_0062AE90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -136419,7 +136420,7 @@ void fn_0062AF40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -136470,7 +136471,7 @@ void fn_0062AFF0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -141744,7 +141745,7 @@ uint32_t fn_00642FB0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -142218,7 +142219,7 @@ uint32_t fn_00643860(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -142272,7 +142273,7 @@ uint32_t fn_006439A0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -142446,7 +142447,7 @@ uint32_t fn_00643C80(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -142766,7 +142767,7 @@ uint32_t fn_00644240(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -142966,7 +142967,7 @@ uint32_t fn_006445D0(void* self) {
     }
 
     // mov ecx, [esi+4]; mov eax,[ecx]; call [eax+0xbc] with esi as argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** targetVtbl = *reinterpret_cast<void***>(target);
     using ForwardFn = uint32_t (*)(void* self, void* arg);
     return reinterpret_cast<ForwardFn>(lift_field<void*>(targetVtbl, 0xBC))(target, self);
@@ -143210,7 +143211,7 @@ void fn_0064A110(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -143257,7 +143258,7 @@ void fn_0064A1C0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -143304,7 +143305,7 @@ void fn_0064A270(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -143351,7 +143352,7 @@ void fn_0064A320(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -143402,7 +143403,7 @@ void fn_0064A3D0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -143500,7 +143501,7 @@ void fn_0064A720(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -143547,7 +143548,7 @@ void fn_0064A7D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -143594,7 +143595,7 @@ void fn_0064A880(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -143641,7 +143642,7 @@ void fn_0064A930(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -143692,7 +143693,7 @@ void fn_0064A9E0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -143790,7 +143791,7 @@ void fn_0064ADE0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -143837,7 +143838,7 @@ void fn_0064AE90(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -143884,7 +143885,7 @@ void fn_0064AF40(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -143935,7 +143936,7 @@ void fn_0064AFF0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -144033,7 +144034,7 @@ void fn_00651720(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -144080,7 +144081,7 @@ void fn_006517D0(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -144127,7 +144128,7 @@ void fn_00651880(void* self, void* out) {
     }
 
     // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
@@ -144178,7 +144179,7 @@ void fn_006519E0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -144280,7 +144281,7 @@ void fn_00651FF0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -144382,7 +144383,7 @@ void fn_00652600(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -144484,7 +144485,7 @@ void fn_00652C10(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -144586,7 +144587,7 @@ void fn_00653220(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -144688,7 +144689,7 @@ void fn_00653830(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -145740,7 +145741,7 @@ void fn_0066F4F0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
 }
@@ -145803,7 +145804,7 @@ void fn_0066F5A0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -145866,7 +145867,7 @@ void fn_0066F650(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
 }
@@ -145929,7 +145930,7 @@ void fn_0066F7D0(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
 }
@@ -145992,7 +145993,7 @@ void fn_0066F880(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -146093,7 +146094,7 @@ void fn_006705F0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -146157,7 +146158,7 @@ void fn_00670980(void* self) {
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
     reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
 }
@@ -146418,7 +146419,7 @@ void* fn_00678B50(void* self, void* arg2) {
     ext_0041CF50(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 
     // Original: indirect call through field_0x04's vtable slot 0xAC (index 43) with (self, arg2).
-    void* obj = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using VFunc = void* (*)(void*, void*, void*);
     VFunc method = reinterpret_cast<VFunc>(vtbl[43]);
@@ -147507,7 +147508,7 @@ void fn_0068CAF0(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -147609,7 +147610,7 @@ void fn_0068D100(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -147711,7 +147712,7 @@ void fn_0068D710(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -147813,7 +147814,7 @@ void fn_0068DD20(void* self) {
     }
 
     // Forward self to vtable slot 47 (0xBC) of self->field_0x04.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* targetVtbl = lift_field<void*>(target, 0x00);
     auto dispatch = reinterpret_cast<void (*)(void*, void*)>(lift_field<void*>(targetVtbl, 0xBC));
     dispatch(target, self);
@@ -149623,7 +149624,7 @@ void fn_0049D580(void* self, void* arg) {
         fn78(slot, &value);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = *static_cast<void**>(obj);
     using SlotAC = void (*)(void*, void*, void*);
     auto fnAC = *reinterpret_cast<SlotAC*>(static_cast<char*>(vtbl) + 0xAC);
@@ -149668,7 +149669,7 @@ void fn_0049D630(void* self, void* arg) {
         fn78(slot, &value);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = *static_cast<void**>(obj);
     using SlotAC = void (*)(void*, void*, void*);
     auto fnAC = *reinterpret_cast<SlotAC*>(static_cast<char*>(vtbl) + 0xB4);
@@ -149713,7 +149714,7 @@ void fn_0049D8D0(void* self, void* arg) {
         fn78(slot, &value);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = *static_cast<void**>(obj);
     using SlotAC = void (*)(void*, void*, void*);
     auto fnAC = *reinterpret_cast<SlotAC*>(static_cast<char*>(vtbl) + 0xB0);
@@ -149758,7 +149759,7 @@ void fn_0049D980(void* self, void* arg) {
         fn78(slot, &value);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = *static_cast<void**>(obj);
     using SlotAC = void (*)(void*, void*, void*);
     auto fnAC = *reinterpret_cast<SlotAC*>(static_cast<char*>(vtbl) + 0xB8);
@@ -149855,7 +149856,7 @@ uint32_t __stdcall fn_004B17D0(void* self) {
     }
 
     // Tail call: field_0x04->vfunc_47(self); its eax is the return value.
-    void* field = lift_field<void*>(self, 0x04);
+    void* field = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** fvtbl = *reinterpret_cast<void***>(field);
     auto is_active = reinterpret_cast<uint32_t (__thiscall*)(void*, void*)>(fvtbl[0xBC / 4]);
     return is_active(field, self);
@@ -149951,7 +149952,7 @@ uint32_t __stdcall fn_004B9270(void* self) {
     }
 
     // Tail call: field_0x04->vfunc_47(self); its eax is the return value.
-    void* field = lift_field<void*>(self, 0x04);
+    void* field = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** fvtbl = *reinterpret_cast<void***>(field);
     auto is_active = reinterpret_cast<uint32_t (__thiscall*)(void*, void*)>(fvtbl[0xBC / 4]);
     return is_active(field, self);
@@ -150000,7 +150001,7 @@ uint32_t __stdcall fn_004E9EB0(void* self) {
     }
 
     // Tail call: field_0x04->vfunc_47(self); its eax is the return value.
-    void* field = lift_field<void*>(self, 0x04);
+    void* field = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** fvtbl = *reinterpret_cast<void***>(field);
     auto is_active = reinterpret_cast<uint32_t (__thiscall*)(void*, void*)>(fvtbl[0xBC / 4]);
     return is_active(field, self);
@@ -150049,7 +150050,7 @@ uint32_t __stdcall fn_004EA1B0(void* self) {
     }
 
     // Tail call: field_0x04->vfunc_47(self); its eax is the return value.
-    void* field = lift_field<void*>(self, 0x04);
+    void* field = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** fvtbl = *reinterpret_cast<void***>(field);
     auto is_active = reinterpret_cast<uint32_t (__thiscall*)(void*, void*)>(fvtbl[0xBC / 4]);
     return is_active(field, self);
@@ -150192,7 +150193,7 @@ uint32_t __stdcall fn_004EB180(void* self) {
     }
 
     // Tail call: field_0x04->vfunc_47(self); its eax is the return value.
-    void* field = lift_field<void*>(self, 0x04);
+    void* field = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** fvtbl = *reinterpret_cast<void***>(field);
     auto is_active = reinterpret_cast<uint32_t (__thiscall*)(void*, void*)>(fvtbl[0xBC / 4]);
     return is_active(field, self);
@@ -150288,7 +150289,7 @@ uint32_t __stdcall fn_004EB550(void* self) {
     }
 
     // Tail call: field_0x04->vfunc_47(self); its eax is the return value.
-    void* field = lift_field<void*>(self, 0x04);
+    void* field = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** fvtbl = *reinterpret_cast<void***>(field);
     auto is_active = reinterpret_cast<uint32_t (__thiscall*)(void*, void*)>(fvtbl[0xBC / 4]);
     return is_active(field, self);
@@ -150384,7 +150385,7 @@ uint32_t __stdcall fn_005D6EF0(void* self) {
     }
 
     // Tail call: field_0x04->vfunc_47(self); its eax is the return value.
-    void* field = lift_field<void*>(self, 0x04);
+    void* field = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** fvtbl = *reinterpret_cast<void***>(field);
     auto is_active = reinterpret_cast<uint32_t (__thiscall*)(void*, void*)>(fvtbl[0xBC / 4]);
     return is_active(field, self);
@@ -150634,7 +150635,7 @@ uint32_t fn_005B3810(void* self, void* arg) {
     }
 
     // Forward to child = self->+0x04; return child->vtable[43](child, self, arg).
-    void* child = lift_field<void*>(self, 0x04);
+    void* child = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** cvt = *reinterpret_cast<void***>(child);
     auto vfunc_43 = reinterpret_cast<uint32_t(__thiscall*)(void*, void*, void*)>(cvt[43]);
     return vfunc_43(child, self, arg);
@@ -150685,7 +150686,7 @@ void* fn_0068F140(void* self, void* out) {
     }
 
     // Dispatch: self->field_0x04->vfunc_43(self, out).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(target, 0x00);
     void* vfunc = lift_field<void*>(vtbl, 0xac);
     return reinterpret_cast<void* (*)(void*, void*, void*)>(vfunc)(target, self, out);
@@ -150861,7 +150862,7 @@ float fn_00604FB0(void* self, uint32_t arg2) {
     }
 
     // Forward to self->field_0x04->vfunc_0xAC(self, arg2).
-    void* obj4 = lift_field<void*>(self, 0x04);
+    void* obj4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     return reinterpret_cast<ForwardFn>(vslot(obj4, 0xAC))(obj4, self, arg2);
 }
 } // namespace lift_00604FB0
@@ -151357,7 +151358,7 @@ float fn_00605070(void* self, uint32_t arg2) {
     }
 
     // Forward to self->field_0x04->vfunc_0xAC(self, arg2).
-    void* obj4 = lift_field<void*>(self, 0x04);
+    void* obj4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     return reinterpret_cast<ForwardFn>(vslot(obj4, 0xB0))(obj4, self, arg2);
 }
 } // namespace lift_00605070
@@ -151416,7 +151417,7 @@ float fn_00605130(void* self, uint32_t arg2) {
     }
 
     // Forward to self->field_0x04->vfunc_0xAC(self, arg2).
-    void* obj4 = lift_field<void*>(self, 0x04);
+    void* obj4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     return reinterpret_cast<ForwardFn>(vslot(obj4, 0xB4))(obj4, self, arg2);
 }
 } // namespace lift_00605130
@@ -151475,7 +151476,7 @@ float fn_006051F0(void* self, uint32_t arg2) {
     }
 
     // Forward to self->field_0x04->vfunc_0xAC(self, arg2).
-    void* obj4 = lift_field<void*>(self, 0x04);
+    void* obj4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     return reinterpret_cast<ForwardFn>(vslot(obj4, 0xB8))(obj4, self, arg2);
 }
 } // namespace lift_006051F0
@@ -151878,7 +151879,7 @@ void* fn_0068F390(void* self, void* out) {
     }
 
     // Dispatch: self->field_0x04->vfunc_43(self, out).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(target, 0x00);
     void* vfunc = lift_field<void*>(vtbl, 0xB0);
     return reinterpret_cast<void* (*)(void*, void*, void*)>(vfunc)(target, self, out);
@@ -151929,7 +151930,7 @@ void* fn_0068F440(void* self, void* out) {
     }
 
     // Dispatch: self->field_0x04->vfunc_43(self, out).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(target, 0x00);
     void* vfunc = lift_field<void*>(vtbl, 0xB4);
     return reinterpret_cast<void* (*)(void*, void*, void*)>(vfunc)(target, self, out);
@@ -151980,7 +151981,7 @@ void* fn_0068F4F0(void* self, void* out) {
     }
 
     // Dispatch: self->field_0x04->vfunc_43(self, out).
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(target, 0x00);
     void* vfunc = lift_field<void*>(vtbl, 0xB8);
     return reinterpret_cast<void* (*)(void*, void*, void*)>(vfunc)(target, self, out);
@@ -152308,7 +152309,7 @@ void* fn_005B38C0(void* self, void* arg2) {
     }
 
     // Forward: self->field_0x04->vfunc[0xB0](self, arg2) (vtable slot 0xB0)
-    void* f4 = lift_field<void*>(self, 0x04);
+    void* f4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vt3 = *reinterpret_cast<void***>(f4);
     return reinterpret_cast<void* (*)(void*, void*, void*)>(vt3[0xB0 / sizeof(void*)])(f4, self, arg2);
 }
@@ -152466,7 +152467,7 @@ void* fn_005B3AD0(void* self) {
     }
 
     // Forward to the target (self->+0x04) vfunc_47 (vtable offset 0xBC), passing self as the argument.
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* target_vtable = lift_field<void*>(target, 0x00);
     void* vfunc47_slot = lift_field<void*>(target_vtable, 0xBC);
     return reinterpret_cast<void* (__thiscall*)(void*, void*)>(vfunc47_slot)(target, self);
@@ -152517,7 +152518,7 @@ void* fn_0068F5A0(void* self) {
     }
 
     // Forward to self->field_0x04's vtable slot 0xBC, passing self.
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vt2 = *reinterpret_cast<void***>(obj);
     auto vfunc47 = reinterpret_cast<void* (*)(void*, void*)>(lift_field<void*>(vt2, 0xBC));
     return vfunc47(obj, self);
@@ -152667,7 +152668,7 @@ void fn_006958E0(void* self) {
     }
 
     // Forward: field_0x04->vfunc_47(self) (vtable slot 0xBC, index 47).
-    void* sub = lift_field<void*>(self, 0x04);
+    void* sub = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** subVtbl = *reinterpret_cast<void***>(sub);
     reinterpret_cast<void (*)(void*, void*)>(subVtbl[47])(sub, self);
 }
@@ -152716,7 +152717,7 @@ void* fn_005B3970(void* self, void* arg2) {
     }
 
     // Forward: self->field_0x04->vfunc[0xB0](self, arg2) (vtable slot 0xB0)
-    void* f4 = lift_field<void*>(self, 0x04);
+    void* f4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vt3 = *reinterpret_cast<void***>(f4);
     return reinterpret_cast<void* (*)(void*, void*, void*)>(vt3[0xB4 / sizeof(void*)])(f4, self, arg2);
 }
@@ -152765,7 +152766,7 @@ void* fn_005B3A20(void* self, void* arg2) {
     }
 
     // Forward: self->field_0x04->vfunc[0xB0](self, arg2) (vtable slot 0xB0)
-    void* f4 = lift_field<void*>(self, 0x04);
+    void* f4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vt3 = *reinterpret_cast<void***>(f4);
     return reinterpret_cast<void* (*)(void*, void*, void*)>(vt3[0xB8 / sizeof(void*)])(f4, self, arg2);
 }
@@ -153183,7 +153184,7 @@ uint32_t fn_00625540(void* self) {
         reinterpret_cast<ReleaseFn>(vslot(tmpRef, 0x78))(tmpRef, tmp);
     }
 
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     return reinterpret_cast<U32ThisFn>(vslot(target, 0xBC))(target, self);
 }
 } // namespace lift_00625540
@@ -153432,7 +153433,7 @@ void fn_0066FFC0(void* self) {
     }
 
     // Notify the sub-object at self->field_0x04 via vtable slot 0xBC.
-    void* sub = lift_field<void*>(self, 0x04);
+    void* sub = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* subVt = lift_field<void*>(sub, 0x00);
     void* notify = lift_field<void*>(subVt, 0xBC);
     reinterpret_cast<void (*)(void*, void*)>(notify)(sub, self);
@@ -153556,7 +153557,7 @@ void fn_005FED10(void* self, void* out) {
         reinterpret_cast<void (*)(void*, void*)>(release_fn)(temp_obj, temp);
     }
 
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void* vtbl = lift_field<void*>(obj, 0x00);
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);

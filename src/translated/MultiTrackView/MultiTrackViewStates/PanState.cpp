@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/PanState.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_MultiTrackViewStates_PanState.h"
 
 // Callee: receives the field at +0x08 as its implicit `this`, plus one stack argument (0).
 // Import-address slot holding the address of ReleaseCapture (USER32).
@@ -14,7 +15,7 @@ bool fn_00442BA0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    void* target = lift_field<void*>(self, 0x04);
+    void* target = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_PanState_Fields::kOffset_field_0x04);
     ext_0041C880(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target)), static_cast<uint32_t>(0));
     return true;
 }
@@ -28,7 +29,7 @@ extern "C" void* mem_009256D8;
 extern "C" void* mem_009256D8;
 // @field MultiTrackView::MultiTrackViewStates::PanState +0x08 void* field_0x08
 BOOL __thiscall fn_00442CC0(void* self) {
-    void* inner = lift_field<void*>(self, 0x08);
+    void* inner = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_PanState_Fields::kOffset_field_0x08);
     ext_0043C900(inner, static_cast<uint32_t>(0));
     using ReleaseCaptureFn = BOOL(__stdcall*)();
     return reinterpret_cast<ReleaseCaptureFn>(mem_009256E0)();
@@ -41,7 +42,7 @@ BOOL __thiscall fn_00442CC0(void* self) {
 // @field MultiTrackView::MultiTrackViewStates::PanState +0x08 void* field_0x08
 // @field <unknown: type of object at PanState +0x08> +0x20 void* field_0x20
 void fn_004432D0(void* self) {
-    void* inner = lift_field<void*>(self, 0x08);
+    void* inner = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_PanState_Fields::kOffset_field_0x08);
     ext_0043C900(inner, static_cast<uint32_t>(1));
     void* handle = lift_field<void*>(inner, 0x20);
     using SetCaptureFn = void*(__stdcall*)(void*);
@@ -68,8 +69,8 @@ extern void* mem_00925688;
 // @field <unknown: type of object at PanState +0x08> +0x20 void* field_0x20
 BOOL __thiscall fn_00443300(void* self, uint32_t a1, int32_t a2, int32_t a3) {
     (void)a1;
-    void* inner4 = lift_field<void*>(self, 0x04);
-    void* inner8 = lift_field<void*>(self, 0x08);
+    void* inner4 = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_PanState_Fields::kOffset_field_0x04);
+    void* inner8 = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_PanState_Fields::kOffset_field_0x08);
 
     double d1 = ext_0043CDD0(inner8, lift_field<int32_t>(inner4, 0x0C));
     double d2 = ext_0043CDD0(inner8, a2);

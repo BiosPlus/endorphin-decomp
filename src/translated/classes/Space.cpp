@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/Space.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Space.h"
 
 // [0x0065BC70] Space::vfunc_1 (210 bytes)
 namespace lift_0065BC70 {
@@ -40,18 +41,18 @@ void fn_0065BC70(void* self, uint32_t name) {
 
     // Lookup 1: result is passed to parseInt for this+0x04.
     item = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(name)), reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F7DC))));
-    (static_cast<void>(&item), ext_0053F5F0(&lift_field<int>(self, 0x04)));
+    (static_cast<void>(&item), ext_0053F5F0(&lift_field<int>(self, lifted_layout::Space_Fields::kOffset_field_0x04)));
 
     // Lookup 2: result is passed to parseInt for this+0x08.
     item = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(name)), reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F7E0))));
-    (static_cast<void>(&item), ext_0053F5F0(&lift_field<int>(self, 0x08)));
+    (static_cast<void>(&item), ext_0053F5F0(&lift_field<int>(self, lifted_layout::Space_Fields::kOffset_field_0x08)));
 
     // Lookup 3: result is checked against sentinels, then parsed as float into this+0x0C.
     item = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(name)), reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9FA80))));
     if (isSentinel(item)) {
         return;
     }
-    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, 0x0C))), reinterpret_cast<float*>(&item));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, lifted_layout::Space_Fields::kOffset_field_0x0C))), reinterpret_cast<float*>(&item));
 }
 } // namespace lift_0065BC70
 

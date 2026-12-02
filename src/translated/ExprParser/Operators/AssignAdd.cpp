@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/AssignAdd.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AssignAdd.h"
 
 // [0x006A0E20] ExprParser::Operators::AssignAdd::vfunc_3 (235 bytes)
 namespace lift_006A0E20 {
@@ -23,7 +24,7 @@ inline R vcall(void* obj, std::size_t offset, A... args) {
 // @summary Assign-add step: if the rhs object reports type 0xF, copy the pair from self, call its vslot 0xAC with rhs, then release it; otherwise run the fallback path. Finishes with the guarded self-assignment copy.
 // @field AssignAdd +0x04 void* field_0x04
 void fn_006A0E20(void* self, void* rhs) {
-    void* obj = lift_field<void*>(self, 0x04);
+    void* obj = lift_field<void*>(self, lifted_layout::AssignAdd_Fields::kOffset_field_0x04);
 
     int kind = vcall<int>(obj, 0x30);
     void* value_obj = nullptr; // written by the 0x0041CF00 pair copy (tmp[0])

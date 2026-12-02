@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyButtonFeel.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCPropertyButtonFeel.h"
 
 // [0x006B22A0] GWCPropertyButtonFeel::vfunc_5 (352 bytes)
 namespace lift_006B22A0 {
@@ -22,16 +23,16 @@ using VirtualMethod7 = void (*)(void*, DWORD, DWORD, DWORD, DWORD*, DWORD, DWORD
 // @field GWCPropertyButtonFeel +0x12 BYTE field_0x12
 // @field GWCPropertyButtonFeel +0x13 BYTE field_0x13
 void fn_006B22A0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, void* a5) {
-    void* ctrl = lift_field<void*>(self, 0x04);
+    void* ctrl = lift_field<void*>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x04);
     if (ctrl == nullptr) {
         void* raw = ext_006A5C62(static_cast<uint32_t>(0xE0));
         if (raw != nullptr) {
-            ctrl = ext_006B4FF0(raw, static_cast<uint8_t>(lift_field<BYTE>(self, 0x10)), static_cast<uint8_t>(lift_field<BYTE>(self, 0x12)), static_cast<uint8_t>(lift_field<BYTE>(self, 0x11)));
+            ctrl = ext_006B4FF0(raw, static_cast<uint8_t>(lift_field<BYTE>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x10)), static_cast<uint8_t>(lift_field<BYTE>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x12)), static_cast<uint8_t>(lift_field<BYTE>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x11)));
         } else {
             ctrl = nullptr;
         }
 
-        void* sub = ext_006A7BF0(lift_field<void*>(self, 0x0C));
+        void* sub = ext_006A7BF0(lift_field<void*>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x0C));
         DWORD arg = (sub != nullptr) ? lift_field<DWORD>(sub, 0x04) : 0;
         ext_006A5FFE(reinterpret_cast<BYTE*>(ctrl) + 0x5C, reinterpret_cast<void*>(static_cast<uintptr_t>(arg)));
 
@@ -39,17 +40,17 @@ void fn_006B22A0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, void* a5) {
         void** vtbl = *reinterpret_cast<void***>(ctrl);
         auto method = reinterpret_cast<VirtualMethod7>(vtbl[23]);
         method(ctrl, 0, 0x0092F680, 0x40000000, out,
-               lift_field<DWORD>(self, 0x0C), lift_field<DWORD>(self, 0x08), 0);
+               lift_field<DWORD>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x0C), lift_field<DWORD>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x08), 0);
 
-        if (lift_field<BYTE>(self, 0x13) != 0 && lift_field<BYTE>(self, 0x12) == 0) {
+        if (lift_field<BYTE>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x13) != 0 && lift_field<BYTE>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x12) == 0) {
             ext_006A5F50(ctrl, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D)));
         }
 
-        lift_field<void*>(self, 0x04) = ctrl;
+        lift_field<void*>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x04) = ctrl;
     }
 
-    void* sel = lift_field<void*>(self, 0x04);
-    HWND hwnd = lift_field<HWND>(lift_field<void*>(self, 0x0C), 0x20);
+    void* sel = lift_field<void*>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x04);
+    HWND hwnd = lift_field<HWND>(lift_field<void*>(self, lifted_layout::GWCPropertyButtonFeel_Fields::kOffset_field_0x0C), 0x20);
     auto sendMessageA = reinterpret_cast<SendMessageAFn>(mem_00925694);
     sendMessageA(hwnd, mem_00B5D20C, reinterpret_cast<WPARAM>(sel), 0);
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/Comment.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AdvXMLParser_Comment.h"
 #include <new>
 #include <string>
 

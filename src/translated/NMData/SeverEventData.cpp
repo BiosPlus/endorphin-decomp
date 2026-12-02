@@ -27,14 +27,14 @@ extern "C" void __thiscall fn_004C7190(void* self, void* a) {
 // @field NMData::SeverEventData +0x17C uint8_t field_0x17c
 // @field NMData::SeverEventData +0x19C void* field_0x19c
 void fn_004C7870(void* self, uint32_t key) {
-    void* target = lift_field<void*>(self, 0x19C);
+    void* target = lift_field<void*>(self, lifted_layout::NMData_SeverEventData_Fields::kOffset_field_0x19c);
     if (target == nullptr) {
         return;
     }
-    if (lift_field<uint8_t>(self, 0x17C) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_SeverEventData_Fields::kOffset_field_0x17c) == 0) {
         return;
     }
-    if (key != lift_field<uint32_t>(self, 0x15C)) {
+    if (key != lift_field<uint32_t>(self, lifted_layout::NMData_SeverEventData_Fields::kOffset_field_0x15c)) {
         return;
     }
     void** vtbl = *reinterpret_cast<void***>(target);
@@ -60,11 +60,11 @@ void* fn_004C8180(void* self) {
 // @summary If the dispatcher slot at +0x19C is non-null, notify it via ext_00437AD0, then call ext_004C7F50 on the slot with argument 0.
 // @field NMData::SeverEventData +0x19C void* field_0x19c
 void fn_004C8160(void* self) {
-    void* dispatcher = lift_field<void*>(self, 0x19C);
+    void* dispatcher = lift_field<void*>(self, lifted_layout::NMData_SeverEventData_Fields::kOffset_field_0x19c);
     if (dispatcher != nullptr) {
         ext_00437AD0(reinterpret_cast<uint8_t*>(dispatcher));
     }
-    ext_004C7F50(&lift_field<void*>(self, 0x19C), 0);
+    ext_004C7F50(&lift_field<void*>(self, lifted_layout::NMData_SeverEventData_Fields::kOffset_field_0x19c), 0);
 }
 
 // [0x004C2070]
@@ -98,7 +98,7 @@ namespace lift_004CA1C0 {
 extern void __thiscall fn_004CA1C0(void* self) {
     uint8_t* base = static_cast<uint8_t*>(self);
     uintptr_t new_obj = ext_004CA1A0(self);
-    uintptr_t old_obj = *reinterpret_cast<uintptr_t*>(base + 0x19C);
+    uintptr_t old_obj = lift_field<uintptr_t>(base, lifted_layout::NMData_SeverEventData_Fields::kOffset_field_0x19c);
 
     if (new_obj != old_obj && old_obj != 0) {
         uint8_t* old_bytes = reinterpret_cast<uint8_t*>(old_obj);
@@ -112,7 +112,7 @@ extern void __thiscall fn_004CA1C0(void* self) {
         ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(old_obj)));
     }
 
-    *reinterpret_cast<uintptr_t*>(base + 0x19C) = new_obj;
+    lift_field<uintptr_t>(base, lifted_layout::NMData_SeverEventData_Fields::kOffset_field_0x19c) = new_obj;
     ext_004C9560(reinterpret_cast<void*>(static_cast<uintptr_t>(new_obj)), self);
 }
 } // namespace lift_004CA1C0
@@ -134,7 +134,7 @@ void* fn_004C71C0(void* self, void* arg) {
 
     void* slot = ext_00640110(arg, reinterpret_cast<const char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F96C))));
 
-    void* str = &lift_field<uint8_t>(self, 0x180);
+    void* str = &lift_field<uint8_t>(self, lifted_layout::NMData_SeverEventData_Fields::kOffset_field_0x180);
     auto c_str = reinterpret_cast<const char* (*)(void*)>(mem_00924FF0);
     const char* name = c_str(str);
 
@@ -190,7 +190,7 @@ void __thiscall fn_004C8340(void* self) {
         return;
     }
 
-    void* inner = lift_field<void*>(self, 0x168);
+    void* inner = lift_field<void*>(self, lifted_layout::NMData_SeverEventData_Fields::kOffset_field_0x168);
     void* obj = nullptr;
 
     if (inner == nullptr) {

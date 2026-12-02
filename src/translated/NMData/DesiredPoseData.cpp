@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/DesiredPoseData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_DesiredPoseData.h"
 #include <cstdint>
 #include <string>
 
@@ -158,8 +159,8 @@ void* __thiscall fn_00623150(void* self, void* parent) {
     const char* name_cstr = mem_00924FF0(reinterpret_cast<const uint8_t*>(self) + 0x08);
     ext_00427550(&attr, name_cstr);
 
-    if (lift_field<uint8_t>(self, 0x50) == 0) {
-        void* head = lift_field<void*>(self, 0x2C);
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_DesiredPoseData_Fields::kOffset_field_0x50) == 0) {
+        void* head = lift_field<void*>(self, lifted_layout::NMData_DesiredPoseData_Fields::kOffset_field_0x2c);
         void* map_base = reinterpret_cast<uint8_t*>(self) + 0x28;
         TreeIter it{map_base, *reinterpret_cast<void**>(head)};
         while (true) {

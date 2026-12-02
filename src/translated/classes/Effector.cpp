@@ -130,11 +130,11 @@ std::uint32_t fn_00603720(void* self) {
     auto gate = reinterpret_cast<VSlotGateFn>(vtable_of(self)[0x34 / sizeof(void*)]);
     bool take = gate(self);
 
-    void* base = lift_field<void*>(self, 0x04);
+    void* base = lift_field<void*>(self, lifted_layout::Effector_Fields::kOffset_field_0x04);
     double value = take
-        ? static_cast<double>(lift_field<float>(self, 0x54))
+        ? static_cast<double>(lift_field<float>(self, lifted_layout::Effector_Fields::kOffset_field_0x54))
         : 0.0;
-    std::uint32_t tag = lift_field<std::uint32_t>(self, 0x34);
+    std::uint32_t tag = lift_field<std::uint32_t>(self, lifted_layout::Effector_Fields::kOffset_field_0x34);
 
     // vtbl[0x0C / 4] on base with (field_0x34, value); callee pops its args.
     auto push = reinterpret_cast<VSlotPushFn>(vtable_of(base)[0x0C / sizeof(void*)]);
@@ -200,8 +200,8 @@ namespace lift_006032F0 {
 
 
 void __thiscall fn_006032F0(void* self, uint32_t key) {
-    uint32_t lookupKey = lift_field<uint32_t>(self, 0x08);
-    void* map = lift_field<void*>(self, 0x0C);
+    uint32_t lookupKey = lift_field<uint32_t>(self, lifted_layout::Effector_Fields::kOffset_field_0x08);
+    void* map = lift_field<void*>(self, lifted_layout::Effector_Fields::kOffset_field_0x0c);
     uint32_t found = ext_005DFAD0(map, lookupKey, reinterpret_cast<const void*>(static_cast<uintptr_t>(key)));
     if (!found) {
         return;
@@ -211,7 +211,7 @@ void __thiscall fn_006032F0(void* self, uint32_t key) {
     void** vtable = *reinterpret_cast<void***>(obj);
 
     using FloatGetter = float(__thiscall*)(void*);
-    lift_field<float>(self, 0x54) = reinterpret_cast<FloatGetter>(vtable[2])(obj);
+    lift_field<float>(self, lifted_layout::Effector_Fields::kOffset_field_0x54) = reinterpret_cast<FloatGetter>(vtable[2])(obj);
     lift_field<float>(self, lifted_layout::Effector_Fields::kOffset_gradient) = reinterpret_cast<FloatGetter>(vtable[0])(obj);
     lift_field<float>(self, lifted_layout::Effector_Fields::kOffset_gradientCap) = reinterpret_cast<FloatGetter>(vtable[1])(obj);
 }
@@ -246,8 +246,8 @@ void __thiscall Effector_vfunc_31(void* self, float* outVec, void* arg1) {
 
     float val = -vec3[0];
 
-    void* obj = lift_field<void*>(self, 0x04);
-    uint32_t param = lift_field<uint32_t>(self, 0x34);
+    void* obj = lift_field<void*>(self, lifted_layout::Effector_Fields::kOffset_field_0x04);
+    uint32_t param = lift_field<uint32_t>(self, lifted_layout::Effector_Fields::kOffset_field_0x34);
     void** vtable = *reinterpret_cast<void***>(obj);
 
     using GetBoundFn = float(__thiscall*)(void*, uint32_t);

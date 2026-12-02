@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/DriveFrame.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_DriveFrame.h"
 
 // Callee: sub_006125B0 (147 bytes). Its return value is used as an array base pointer (eax).
 // @name NMData::DriveFrame::vfunc_67

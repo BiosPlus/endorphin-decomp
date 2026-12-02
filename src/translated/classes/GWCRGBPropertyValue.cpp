@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCRGBPropertyValue.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCRGBPropertyValue.h"
 #include <cstdio>
 
 // [0x006B3C40]
@@ -157,7 +158,7 @@ void __thiscall fn_006B3BB0(void* self, uint32_t arg0) {
                     | (static_cast<uint8_t>(local1) << 8)
                     | static_cast<uint8_t>(local2);
 
-    uint32_t* dst = lift_field<uint32_t*>(self, 0x40);
+    uint32_t* dst = lift_field<uint32_t*>(self, lifted_layout::GWCRGBPropertyValue_Fields::kOffset_field_0x40);
     *dst = packed;
 
     reinterpret_cast<FnDtor>(mem_009242F4)(&arg0);

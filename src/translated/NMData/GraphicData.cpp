@@ -26,7 +26,7 @@ void* fn_0061FF40(void* self, void* arg1, uint32_t arg2) {
 // @summary Fetches a 3-float vector via OglRenderer::vfunc_118 on the subobject at +0x148 and copies it to the output buffer, writing 0.0f to the fourth float.
 // @field NMData::GraphicData +0x148 void* field_0x148
 void __thiscall fn_0061FEF0(void* self, float* out) {
-    void* renderer = lift_field<void*>(self, 0x148);
+    void* renderer = lift_field<void*>(self, lifted_layout::NMData_GraphicData_Fields::kOffset_field_0x148);
     const float* src = static_cast<const float*>(ext_005B11F0(renderer));
 
     out[0] = src[0];
@@ -63,7 +63,7 @@ void __thiscall fn_0061FE60(void* self, uint32_t arg0) {
     void* subobj = base + 0x148;
     ext_005B1AB0(subobj, static_cast<int>(arg0), static_cast<const float*>(nullptr));
 
-    void* listener = *reinterpret_cast<void**>(base + 0x04);
+    void* listener = lift_field<void*>(base, lifted_layout::NMData_GraphicData_Fields::kOffset_flag04);
     if (listener != nullptr) {
         uint32_t* vtable = *reinterpret_cast<uint32_t**>(listener);
         uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_005B11F0(subobj)));

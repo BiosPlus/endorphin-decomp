@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/Marker.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_Marker.h"
 
 // sub_00538550: thiscall taking (float, DWORD, DWORD) on the stack.
 
@@ -95,10 +96,10 @@ void fn_0053BDD0(void* self, DWORD arg) {
     glPushAttrib(GL_LINE_BIT);
     glLineWidth(lineWidth);
 
-    void* target = lift_field<void*>(self, 0x3c);            // field_0x3c
+    void* target = lift_field<void*>(self, lifted_layout::Primitives_Marker_Fields::kOffset_field_0x3c);            // field_0x3c
     void** vtbl = *reinterpret_cast<void***>(target);
     auto slot = reinterpret_cast<VSlot22Fn>(vtbl[0x58 / sizeof(void*)]);
-    slot(&lift_field<void*>(self, 0x3c), arg);               // ecx = &field_0x3c
+    slot(&lift_field<void*>(self, lifted_layout::Primitives_Marker_Fields::kOffset_field_0x3c), arg);               // ecx = &field_0x3c
 
     glPopAttrib();
 }

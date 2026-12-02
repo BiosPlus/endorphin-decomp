@@ -57,8 +57,6 @@ using StrCtorFn   = void (*)(void* self);
 using StrAppendFn = void* (*)(void* self, void* rhs);
 using StrDtorFn   = void (*)(void* self);
 using InvalidFn   = void (*)();
-// thiscall virtual slot 2: self = child, sret = temporary string; returns the sret pointer.
-using ChildVfn2   = void* (*)(void* self, void* sret);
 
 }  // namespace
 
@@ -85,17 +83,15 @@ void* fn_0063EEF0(void* self, void* ret) {
 
     while (cur < last) {
         void* child = *cur;
-        void** vtbl = *reinterpret_cast<void***>(child);
-        auto vfn2 = reinterpret_cast<ChildVfn2>(vtbl[2]);
-
-        void* r = vfn2(child, tmp);
+        // AdvXMLParser::XMLNode slot 2 (vtable +0x08): get child node text into tmp (metadata/classes.json)
+        void* r = lift_vcall<void*>(child, 2, static_cast<void*>(tmp));
         (*reinterpret_cast<StrAppendFn*>(&mem_00924FD8))(ret, r);
         (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp);
 
         ++cur;
     }
 
-    if (lift_field<uint8_t>(self, 0x4C) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::AdvXMLParser_Element_Fields::kOffset_field_0x4C) == 0) {
         ext_00641F80(ret);
     }
 
@@ -120,8 +116,6 @@ namespace {
 using AppendCharFn  = void* (*)(void* self, char c);
 using AppendCStrFn  = void* (*)(void* self, const char* s);
 using AppendStrFn   = void* (*)(void* self, const void* rhs);
-// Virtual slot 5 (vtable +0x14) on an attribute/child node: self = child, arg = writer.
-using NodeVfn5      = void (*)(void* self, void* writer);
 using InvalidParamFn = void (*)();
 
 }  // namespace
@@ -172,9 +166,8 @@ void fn_00640FA0(void* self, void* writer) {
     while (cur < lift_field<void**>(self, lifted_layout::AdvXMLParser_Element_Fields::kOffset_attrEnd)) {
         append_char(' ');
         void* attr = *cur;
-        void** vtbl = *reinterpret_cast<void***>(attr);
-        auto vfn5 = reinterpret_cast<NodeVfn5>(vtbl[5]);
-        vfn5(attr, writer);
+        // AdvXMLParser::Attribute slot 5 (vtable +0x14): serialize attribute into writer (metadata/classes.json: 0x00640F50)
+        lift_vcall<void>(attr, 5, writer);
         ++cur;
     }
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Geometry/SphylType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Geometry_SphylType.h"
 #include <cmath>
 
 extern "C" const double mem_009576E8; // 3.141592741
@@ -72,8 +73,8 @@ void fn_005B4E40(void* arg1, void* self, int32_t ringCount, int32_t segCount) {
     const float param1 = ext_005B11E0(reinterpret_cast<void*>(static_cast<uintptr_t>(1)), static_cast<int32_t>(0));  // only feeds a store that is overwritten before use
     (void)param1;
 
-    const uint32_t lo = lift_field<uint32_t>(self, 0x04);
-    const int32_t hi = lift_field<int32_t>(self, 0x08);
+    const uint32_t lo = lift_field<uint32_t>(self, lifted_layout::Geometry_SphylType_Fields::kOffset_field_0x04);
+    const int32_t hi = lift_field<int32_t>(self, lifted_layout::Geometry_SphylType_Fields::kOffset_field_0x08);
     // Both range checks in the original test the same condition (lo > hi).
     if (lo > static_cast<uint32_t>(hi)) {
         mem_00925134();

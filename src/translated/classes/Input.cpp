@@ -20,10 +20,10 @@ void __thiscall fn_00530400(void* self, void* arg0) {
 
     ext_0065C640(lock);
 
-    lift_field<uint32_t>(self, 0x6c) = 1;
+    lift_field<uint32_t>(self, lifted_layout::Input_Fields::kOffset_field_0x6c) = 1;
 
     using VfnGetU32 = uint32_t (__thiscall*)(void*);
-    lift_field<uint32_t>(self, 0x70) = lift_field<VfnGetU32>(lift_field<void*>(arg0, 0), 0xa4)(arg0);
+    lift_field<uint32_t>(self, lifted_layout::Input_Fields::kOffset_field_0x70) = lift_field<VfnGetU32>(lift_field<void*>(arg0, 0), 0xa4)(arg0);
 
     using VfnGetU8 = uint8_t (__thiscall*)(void*);
     uint8_t flag = lift_field<VfnGetU8>(lift_field<void*>(arg0, 0), 0x210)(arg0);
@@ -63,17 +63,17 @@ void* fn_005307A0(void* self, void* arg) {
     using lift_005307A0::call_vfunc3;
 
     void* child_a = ext_006404E0(arg, mem_00A9F25C);
-    call_vfunc3(lift_field<void*>(self, 0x68), child_a);
+    call_vfunc3(lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_field_0x68), child_a);
 
     void* child_b = ext_006404E0(arg, mem_00A9ED80);
-    call_vfunc3(lift_field<void*>(self, 0x64), child_b);
+    call_vfunc3(lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_field_0x64), child_b);
 
     void* child_c = ext_006404E0(arg, mem_00A9EF34);
 
     // Range check on the vector at this+0x40 (begin) / this+0x44 (end): element count
     // is (end - begin) >> 2 (signed shift), and must be > 7 when treated as unsigned.
-    uintptr_t begin = reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x40));
-    uintptr_t end = reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x44));
+    uintptr_t begin = reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_field_0x40));
+    uintptr_t end = reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_field_0x44));
     int32_t count = static_cast<int32_t>(end - begin) >> 2;
     if (begin == 0 || static_cast<uint32_t>(count) <= 7) {
         using InvalidFn = void(*)();
@@ -98,8 +98,8 @@ namespace lift_005304B0 {
 // @field Input +0x30 uint32_t field_0x30
 // @field Input +0x64 void* field_0x64
 void __thiscall fn_005304B0(void* self) {
-    void* obj64 = lift_field<void*>(self, 0x64);
-    if (obj64 != nullptr && lift_field<uint32_t>(self, 0x30) == 7) {
+    void* obj64 = lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_field_0x64);
+    if (obj64 != nullptr && lift_field<uint32_t>(self, lifted_layout::Input_Fields::kOffset_field_0x30) == 7) {
         ext_005442D0(obj64);
         void* obj08 = lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_vptr_8);
         void** vtable = *reinterpret_cast<void***>(obj08);
@@ -187,7 +187,7 @@ void __thiscall fn_005315F0(void* self, void* xml_node) {
         void* name_str = static_cast<uint8_t*>(elem) + 0x04;
 
         if (str_eq(name_str, mem_00A9F25C)) {
-            void* obj = lift_field<void*>(self, 0x68);
+            void* obj = lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_field_0x68);
             void** vtable = *static_cast<void***>(obj);
             reinterpret_cast<vfunc_2_fn>(vtable[2])(obj, elem);
 
@@ -202,12 +202,12 @@ void __thiscall fn_005315F0(void* self, void* xml_node) {
                 ext_00493D90(vec4);
             }
         } else if (str_eq(name_str, mem_00A9ED80)) {
-            void* obj = lift_field<void*>(self, 0x64);
+            void* obj = lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_field_0x64);
             void** vtable = *static_cast<void***>(obj);
             reinterpret_cast<vfunc_2_fn>(vtable[2])(obj, elem);
         } else if (str_eq(name_str, mem_00A9EF34)) {
             ext_00543220(static_cast<uint8_t*>(self) + 0x38, static_cast<int>(7), static_cast<uint8_t>(0));
-            void* obj = lift_field<void*>(self, 0x4C);
+            void* obj = lift_field<void*>(self, lifted_layout::Input_Fields::kOffset_field_0x4c);
             void** vtable = *static_cast<void***>(obj);
             reinterpret_cast<vfunc_2_fn>(vtable[2])(obj, elem);
         }

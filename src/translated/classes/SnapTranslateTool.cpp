@@ -78,13 +78,13 @@ void __thiscall fn_00544C70(void* self, uint32_t a, uint32_t b) {
 
     void* target = lift_field<void*>(self, -0x10);
 
-    if (lift_field<uint8_t>(self, 0x1c9) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::SnapTranslateTool_Fields::kOffset_field_0x1c9) == 0) {
         vslot<VSlotVoidAB>(target, 18)(target, a, b);
         return;
     }
 
     if (vslot<VSlotBoolAOut>(target, 50)(target, a, out)) {
-        lift_field<uint8_t>(self, 0x1c8) = 1;
+        lift_field<uint8_t>(self, lifted_layout::SnapTranslateTool_Fields::kOffset_field_0x1c8) = 1;
         vslot<VSlotVoidOut>(target, 19)(target, out);
     }
 }
@@ -110,7 +110,7 @@ void fn_00544D80(void* self) {
     slot80(self);
 
     // mov eax, [esi + 0x9c]        ; eax = this->field_0x9C (subobject)
-    void* sub = lift_field<void*>(self, 0x9C);
+    void* sub = lift_field<void*>(self, lifted_layout::SnapTranslateTool_Fields::kOffset_field_0x9C);
 
     // mov edx, [eax + 0x68]        ; edx = sub->vptr[0x68]
     // lea ecx, [esi + 0x9c]        ; ecx = &this->field_0x9C
@@ -135,14 +135,14 @@ namespace lift_00544EC0 {
 // @field SnapTranslateTool +0x164 uint8_t field_0x164
 // @field SnapTranslateTool +0x260 uint8_t field_0x260
 DWORD fn_00544EC0(void* self, DWORD a1, DWORD a2, DWORD a3) {
-    lift_field<uint8_t>(self, 0x260) = 0;
+    lift_field<uint8_t>(self, lifted_layout::SnapTranslateTool_Fields::kOffset_field_0x260) = 0;
 
     if (ext_00544E20(self, a1, a2) != 0) {
         return 1;
     }
 
     // Slot 15 of the vtable stored at +0x9c, invoked with this = self + 0x9c.
-    void** vtbl = lift_field<void**>(self, 0x9c);
+    void** vtbl = lift_field<void**>(self, lifted_layout::SnapTranslateTool_Fields::kOffset_field_0x9C);
     using Slot15Fn = DWORD (*)(void*, DWORD, DWORD, DWORD);
     auto slot15 = reinterpret_cast<Slot15Fn>(vtbl[15]);
 
@@ -165,7 +165,7 @@ namespace lift_00544DA0 {
 void fn_00544DA0(void* self, uint32_t arg1, uint32_t arg2) {
     typedef void (*VSlot31Fn)(void* self, uint32_t a, uint32_t b);
 
-    void* obj = lift_field<void*>(self, 0x9C);
+    void* obj = lift_field<void*>(self, lifted_layout::SnapTranslateTool_Fields::kOffset_field_0x9C);
     void** vtbl = *reinterpret_cast<void***>(obj);
     reinterpret_cast<VSlot31Fn>(vtbl[31])(obj, arg1, arg2);
 

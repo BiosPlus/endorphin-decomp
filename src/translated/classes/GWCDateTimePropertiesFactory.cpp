@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCDateTimePropertiesFactory.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCDateTimePropertiesFactory.h"
 
 // [0x006B1910]
 namespace lift_006B1910 {

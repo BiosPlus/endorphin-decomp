@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/ObjectType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_ObjectType.h"
 
 // [0x006990C0]
 namespace lift_006990C0 {

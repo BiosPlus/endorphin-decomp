@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/Grid.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "UtilityGraphics_Grid.h"
 
 // [0x00538FC0]
 namespace lift_00538FC0 {

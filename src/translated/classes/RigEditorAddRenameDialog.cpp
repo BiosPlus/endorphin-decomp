@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/RigEditorAddRenameDialog.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "RigEditorAddRenameDialog.h"
 #include <bit>
 #include <cmath>
 #include <cstddef>

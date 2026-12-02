@@ -58,7 +58,7 @@ static inline void* lift_vtable_slot_b4(void* obj) {
 
 void fn_00480160(void* self) {
     // Object pointer stored at this+0x3B0.
-    void* first = lift_field<void*>(self, 0x3B0);
+    void* first = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x3B0);
     // Sub-object at first+0x30 (its own vtable dispatches slot 0xB4).
     void* firstSub = lift_field<void*>(first, 0x30);
     auto firstCheck = reinterpret_cast<LiftVMethodU32>(lift_vtable_slot_b4(firstSub));
@@ -67,7 +67,7 @@ void fn_00480160(void* self) {
     }
 
     // Same chain again, this time keeping the pointer from this+0x3B0.
-    void* second = lift_field<void*>(self, 0x3B0);
+    void* second = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x3B0);
     void* secondSub = lift_field<void*>(second, 0x30);
     auto secondGet = reinterpret_cast<LiftVMethodPtr>(lift_vtable_slot_b4(secondSub));
     void* result = secondGet(secondSub);
@@ -268,7 +268,7 @@ namespace lift_004800E0 {
 // @field ToolEngine +0x3B0 void* field_0x3B0
 void fn_004800E0(void* self) {
     // p = this->+0x3B0; q = p->+0x30 (type not yet recovered, read as opaque pointer)
-    void* p = lift_field<void*>(self, 0x3B0);
+    void* p = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x3B0);
     void* q = lift_field<void*>(p, 0x30);
 
     // Virtual call: vtable(q)[0xB4] (thiscall-style, argument 3), result in eax.
@@ -323,7 +323,7 @@ void fn_00480F60(void* self, uint32_t arg) {
     }
 
     // Flag this+0x108, then virtual slot 0 on this+0x04 if it is non-null.
-    void* field04 = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+    void* field04 = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_begin);
     *(static_cast<uint8_t*>(self) + 0x108) = 1;
     if (field04 != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(field04);
@@ -368,7 +368,7 @@ void fn_00486230(void* self) {
         result = ext_00485C90(fresh, base + 0x10, base + 0x218, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(f04)));
     }
 
-    void*& slot = lift_field<void*>(self, 0x600);
+    void*& slot = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x600);
     void* old = slot;
     if (result != old && old != nullptr) {
         void** vtbl = *static_cast<void***>(old);
@@ -390,7 +390,7 @@ namespace lift_004862C0 {
 // @summary If the object at +0x600 is non-null, releases it via sub_00485E40, clears the slot, and passes the int32 global result to sub_00666670.
 // @field ToolEngine +0x600 void* field_0x600
 void fn_004862C0(void* self) {
-    void*& slot = lift_field<void*>(self, 0x600);
+    void*& slot = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x600);
     void* current = slot;
     if (current == nullptr) {
         return;
@@ -448,7 +448,7 @@ void fn_004866B0(void* self) {
         result = ext_00486430(fresh, base + 0x10, base + 0x218, f04);
     }
 
-    void*& slot = lift_field<void*>(self, 0x608);
+    void*& slot = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x608);
     void* old = slot;
     if (result != old && old != nullptr) {
         void** vtbl = *static_cast<void***>(old);
@@ -471,7 +471,7 @@ namespace lift_00486740 {
 
 // @field ToolEngine +0x600 void* field_0x600
 void fn_00486740(void* self) {
-    void*& slot = lift_field<void*>(self, 0x608);
+    void*& slot = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x608);
     void* current = slot;
     if (current == nullptr) {
         return;
@@ -514,7 +514,7 @@ void fn_00486780(void* self) {
         result = ext_00486300(fresh, base + 0x10, base + 0x218, f04);
     }
 
-    void*& slot = lift_field<void*>(self, 0x604);
+    void*& slot = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x604);
     void* old = slot;
     if (result != old && old != nullptr) {
         void** vtbl = *static_cast<void***>(old);
@@ -537,7 +537,7 @@ namespace lift_00486810 {
 
 // @field ToolEngine +0x600 void* field_0x600
 void fn_00486810(void* self) {
-    void*& slot = lift_field<void*>(self, 0x604);
+    void*& slot = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x604);
     void* current = slot;
     if (current == nullptr) {
         return;
@@ -785,7 +785,7 @@ void fn_00480EE0(void* self, uint32_t arg) {
         cur += 4;
     }
 
-    void* field04 = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+    void* field04 = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_begin);
     if (field04 != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(field04);
         auto vfunc0 = reinterpret_cast<void(__thiscall*)(void*)>(vtbl[0]);
@@ -1027,14 +1027,14 @@ float* __thiscall fn_00485170(void* self, uint32_t mode) {
     case 11:
     case 12: {
         std::memcpy(mat, ((static_cast<void>(mode), ext_004806C0(self)), static_cast<const void*>(nullptr)), 0x40);
-        if (lift_field<uint8_t>(self, 0x36C) == 0) {
+        if (lift_field<uint8_t>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x36C) == 0) {
             ext_0047FFF0(mat);
         }
         break;
     }
     default: {
         std::memcpy(mat, (ext_00481300(self), static_cast<const void*>(nullptr)), 0x40);
-        if (lift_field<uint8_t>(self, 0x36C) == 0) {
+        if (lift_field<uint8_t>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x36C) == 0) {
             mat[0] = 1.0f;
             mat[4] = 0.0f;
             mat[8] = 0.0f;
@@ -1089,7 +1089,7 @@ void __thiscall fn_00481000(void* self, uint32_t arg) {
         cur += 4;
     }
 
-    void* field04 = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+    void* field04 = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_begin);
     *(static_cast<uint8_t*>(self) + 0x108) = 1;
     if (field04 != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(field04);
@@ -1361,7 +1361,7 @@ void fn_00486130(void* self) {
 
     void* newGuard = ext_006A5C62(static_cast<uint32_t>(0x8));
     if (newGuard != nullptr) {
-        void* obj3B0 = lift_field<void*>(self, 0x3B0);
+        void* obj3B0 = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x3B0);
         lift_field<void*>(newGuard, 0x0) = obj3B0;
         lift_field<uint8_t>(newGuard, 0x4) = 1;
         if (obj3B0 != nullptr) {
@@ -1375,7 +1375,7 @@ void fn_00486130(void* self) {
         newGuard = nullptr;
     }
 
-    void* oldGuard = lift_field<void*>(self, 0x3F4);
+    void* oldGuard = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x3F4);
     if (newGuard != oldGuard && oldGuard != nullptr) {
         void* inner = lift_field<void*>(oldGuard, 0x0);
         if (inner != nullptr) {
@@ -1390,7 +1390,7 @@ void fn_00486130(void* self) {
         ext_006A5C5C(oldGuard);
     }
 
-    lift_field<void*>(self, 0x3F4) = newGuard;
+    lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x3F4) = newGuard;
     ext_004A91B0(lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_delegate_0x3B4));
 
     void* delegateObj = lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_delegate_0x3B4);
@@ -1529,12 +1529,12 @@ static inline void* call_ptr_slot(void* obj, std::size_t slot) {
 // @field ToolEngine +0x368 uint8_t field_0x368
 // @field ToolEngine +0x3B0 void* field_0x3B0
 extern void fn_004824B0(void* self, uint8_t flag) {
-    ext_00472F70(lift_field<void*>(self, 0x3B0));
+    ext_00472F70(lift_field<void*>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x3B0));
 
     if (flag == 0) {
         call_void_slot(self, 0);
     } else {
-        lift_field<uint8_t>(self, 0x368) = 1;
+        lift_field<uint8_t>(self, lifted_layout::ToolEngine_Fields::kOffset_field_0x368) = 1;
 
         void* sub = reinterpret_cast<uint8_t*>(self) + 0x10;
         if (call_bool_slot(sub, 0x50 / 4) == 0) {

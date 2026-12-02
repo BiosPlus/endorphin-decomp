@@ -40,15 +40,13 @@ void* fn_005AA900(void* self, void* arg1, uint32_t arg2) {
 
     // Gate: sub-object at +0x190 must exist and its vtable[1] must return true.
     bool ok = false;
-    void* gate = lift_field<void*>(self, 0x190);
+    void* gate = lift_field<void*>(self, lifted_layout::NMData_RigNode_Fields::kOffset_field_0x190);
     if (gate != nullptr) {
-        using GateFn = uint8_t (__thiscall*)(void*);
-        void** vtbl = *reinterpret_cast<void***>(gate);
-        ok = reinterpret_cast<GateFn>(vtbl[1])(gate) != 0;
+        ok = lift_vcall<uint8_t>(gate, 1) != 0; // vtable slot 1 (+0x04)
     }
 
     if (ok) {
-        uint32_t mode = lift_field<uint32_t>(self, 0x154);
+        uint32_t mode = lift_field<uint32_t>(self, lifted_layout::NMData_RigNode_Fields::kOffset_field_0x154);
         if (arg2 == 0x134) {
             if (mode == 1 || mode == 3) {
                 ext_00661680(arg1, static_cast<DWORD>(3), static_cast<DWORD>(reinterpret_cast<uintptr_t>(reinterpret_cast<uint8_t*>(self) + 0x158)));
@@ -98,21 +96,16 @@ void* fn_005ABC10(void* self, void* frame_slot_0x24) {
         reinterpret_cast<RegFn>(&ext_006A6C87)(0x0091da00);
     }
 
-    // mov eax,[esi] ; mov edx,[eax+0xec] ; push 0xb42218 ; call edx   (vtable slot 59)
-    void** vtbl = lift_field<void**>(self, lifted_layout::NMData_RigNode_Fields::kOffset_vtable);
-    using VSlot59 = void (*)(void* self, void* arg);
-    reinterpret_cast<VSlot59>(lift_field<void*>(vtbl, 0xec))(self, &mem_00B42218);
+    // mov eax,[esi] ; mov edx,[eax+0xec] ; push 0xb42218 ; call edx   (NMData::RigNode vtable slot 59, +0xEC)
+    lift_vcall<void>(self, 59, static_cast<void*>(&mem_00B42218));
 
-    // mov eax,[esi+4] ; mov edx,[0xb40640] ; mov eax,[eax+0xc]
-    void* inner = lift_field<void*>(self, 0x04);
+    // mov eax,[esi+4] ; mov edx,[0xb40640] ; mov eax,[eax+0xc]  (TransformInterface vtable slot 3, +0x0C)
     uint32_t gval = static_cast<uint32_t>(mem_00B40640);
-    void* callTarget = lift_field<void*>(inner, 0x0C);
 
     // push 0 ; lea ecx,[esi+4] ; lea edi,[esi+0xc] ; push edi ; push edx ; call eax
     void* edi = static_cast<char*>(self) + 0x0C; // lea edi,[esi+0xc] (address, not a load)
-    using Call3 = uintptr_t (*)(void* thisPtr, uint32_t a, void* b, uint32_t c);
-    uintptr_t eax = reinterpret_cast<Call3>(callTarget)(
-        static_cast<char*>(self) + 0x04, gval, edi, 0u);
+    uintptr_t eax = lift_vcall<uintptr_t>(
+        static_cast<char*>(self) + 0x04, 3, gval, edi, 0u);
 
     // mov ecx,[esp+0x24] -> frame slot (see note in header comment)
     void* ecxSlot = frame_slot_0x24;
@@ -126,10 +119,8 @@ void* fn_005ABC10(void* self, void* frame_slot_0x24) {
     using SetPeerFn = void (*)(void* self, void* peer);
     reinterpret_cast<SetPeerFn>(&ext_00528B90)(edi, peer);
 
-    // mov edx,[esi] ; mov eax,[edx+0x2c] ; push 1 ; push 0x80000 ; mov ecx,esi ; call eax
-    void** peerVtbl = lift_field<void**>(peer, 0x00);
-    using PeerSlot11 = void (*)(void* self, uint32_t a, uint32_t b);
-    reinterpret_cast<PeerSlot11>(lift_field<void*>(peerVtbl, 0x2c))(peer, 0x00080000u, 1u);
+    // mov edx,[esi] ; mov eax,[edx+0x2c] ; push 1 ; push 0x80000 ; mov ecx,esi ; call eax (vtable slot 11, +0x2C)
+    lift_vcall<void>(peer, 11, 0x00080000u, 1u);
 
     // SEH chain restore (mov fs:[0],ecx) dropped; return peer in eax.
     return peer;
@@ -183,10 +174,8 @@ void __thiscall fn_005AAB90(void* self, void* arg) {
     const char* nameA = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F6BC));
     void* itemA = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(arg, nameA)));
     alignas(8) uint8_t tmp[0x1C];
-    void** vtblA = *static_cast<void***>(itemA);
-    auto vfnA = reinterpret_cast<void* (__thiscall*)(void*, void*)>(vtblA[2]);
-    void* keyA = vfnA(itemA, tmp);
-    lift_field<int32_t>(self, 0x154) = static_cast<int32_t>((static_cast<void>(keyA), ext_005AAA00(self)));
+    void* keyA = lift_vcall<void*>(itemA, 2, static_cast<void*>(tmp)); // vtable slot 2 (+0x08)
+    lift_field<int32_t>(self, lifted_layout::NMData_RigNode_Fields::kOffset_field_0x154) = static_cast<int32_t>((static_cast<void>(keyA), ext_005AAA00(self)));
 
     // Destroy the temporary std::string through the import slot.
     using DtorFn = void(__thiscall*)(void*);
@@ -207,17 +196,17 @@ void __thiscall fn_005AAB90(void* self, void* arg) {
     uint32_t r1 = normalize(ext_0063F530(arg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(keyB)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)));
     uint32_t scratch1 = 0;
     const float* p1 = ext_0067EFD0(&scratch1, static_cast<uint32_t>(r1));
-    lift_field<float>(self, 0x158) = p1[0];
-    lift_field<float>(self, 0x15C) = p1[1];
-    lift_field<float>(self, 0x160) = p1[2];
+    lift_field<float>(self, lifted_layout::NMData_RigNode_Fields::kOffset_field_0x158) = p1[0];
+    lift_field<float>(self, lifted_layout::NMData_RigNode_Fields::kOffset_field_0x15C) = p1[1];
+    lift_field<float>(self, lifted_layout::NMData_RigNode_Fields::kOffset_field_0x160) = p1[2];
 
     // Second float triple -> +0x164, +0x168, +0x16C.
     uint32_t r2 = normalize(ext_0063F530(arg, static_cast<uint32_t>(static_cast<uintptr_t>(mem_00A9ED1C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)));
     uint32_t scratch2 = 0;
     const float* p2 = ext_0067EFD0(&scratch2, static_cast<uint32_t>(r2));
-    lift_field<float>(self, 0x164) = p2[0];
-    lift_field<float>(self, 0x168) = p2[1];
-    lift_field<float>(self, 0x16C) = p2[2];
+    lift_field<float>(self, lifted_layout::NMData_RigNode_Fields::kOffset_field_0x164) = p2[0];
+    lift_field<float>(self, lifted_layout::NMData_RigNode_Fields::kOffset_field_0x168) = p2[1];
+    lift_field<float>(self, lifted_layout::NMData_RigNode_Fields::kOffset_field_0x16C) = p2[2];
 }
 } // namespace lift_005AAB90
 
@@ -243,16 +232,15 @@ extern void* mem_00A9F6BC;
 extern void* mem_00A9F7F4;
 
 void* fn_005AA6C0(void* self, void* arg0) {
-    void** vtable = lift_field<void**>(self, lifted_layout::NMData_RigNode_Fields::kOffset_vtable);
-    auto vfunc_28 = reinterpret_cast<uint8_t (*)(void*)>(vtable[0x70 / 4]);
     void* edi = nullptr;
 
-    if (vfunc_28(self)) {
+    // NMData::RigNode vtable slot 28 (+0x70)
+    if (lift_vcall<uint8_t>(self, 28)) {
         edi = arg0;
     } else {
         uint8_t temp_str[28]{};
-        auto vfunc_8 = reinterpret_cast<void* (*)(void*, void*)>(vtable[0x20 / 4]);
-        void* str_ptr = vfunc_8(self, temp_str);
+        // NMData::RigNode vtable slot 8 (+0x20: AnimatableTransform::vfunc_8)
+        void* str_ptr = lift_vcall<void*>(self, 8, static_cast<void*>(temp_str));
         auto c_str_fn = reinterpret_cast<const char* (*)(void*)>(mem_00924FF0);
         const char* name = c_str_fn(str_ptr);
         edi = ext_006404E0(arg0, name);
@@ -262,14 +250,14 @@ void* fn_005AA6C0(void* self, void* arg0) {
 
     ext_0058F650(self, edi);
 
-    int32_t idx = lift_field<int32_t>(self, 0x154);
+    int32_t idx = lift_field<int32_t>(self, lifted_layout::NMData_RigNode_Fields::kOffset_field_0x154);
     void* str_entry = reinterpret_cast<uint8_t*>(0x00B42600) + (idx * 28);
     void* child = ext_00640110(edi, reinterpret_cast<const char*>(mem_00A9F6BC));
     auto c_str_fn = reinterpret_cast<const char* (*)(void*)>(mem_00924FF0);
     ext_00427550(&child, c_str_fn(str_entry));
 
     void* flag_child = ext_00640110(edi, reinterpret_cast<const char*>(reinterpret_cast<void*>(0x0095EF48)));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x18C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(flag_child))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_RigNode_Fields::kOffset_field_0x18C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(flag_child))));
 
     void* str_0x170 = static_cast<uint8_t*>(self) + 0x170;
     auto empty_fn = reinterpret_cast<uint8_t (*)(void*)>(mem_00924FEC);

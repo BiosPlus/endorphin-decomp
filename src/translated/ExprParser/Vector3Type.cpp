@@ -21,9 +21,8 @@ void* fn_0066B530(void* self, void* a1, void* a2) {
     (void)a1;  // first stack argument is never read
     // The original also pushes a saved-register word and a literal 0 for the
     // slot-5 call; those are not modelled here (see report).
-    // Indirect call through vtable slot 5 (offset 0x14) on self.
-    void** vtbl = *static_cast<void***>(self);
-    void* r = reinterpret_cast<void* (*)(void*, void*)>(vtbl[5])(self, a2);
+    // ExprParser::Vector3Type slot 5 (+0x14, Vector3 getter) per metadata/classes.json
+    void* r = lift_vcall<void*>(self, 5, a2);
     ext_00672110(a2, r);
     return a2;
 }
@@ -38,8 +37,8 @@ void* fn_0066B530(void* self, void* a1, void* a2) {
 void fn_0066B680(void* self, void** a1, void* a2) {
     (void)self;
     void* sub = *reinterpret_cast<void**>(static_cast<char*>(a2) + 0x04);
-    void** vtbl = *static_cast<void***>(sub);
-    float* src = static_cast<float*>(reinterpret_cast<void* (*)(void*, void*)>(vtbl[5])(sub, a2));
+    // ExprParser::ValuePtrType slot 5 (+0x14, Vector3 getter) per metadata/classes.json
+    float* src = lift_vcall<float*>(sub, 5, a2);
     float* dst = static_cast<float*>(*a1);
     for (int i = 0; i < 3; ++i) {
         dst[i] += src[i];
@@ -55,8 +54,8 @@ void fn_0066B680(void* self, void** a1, void* a2) {
 void fn_0066B6B0(void* self, void** a1, void* a2) {
     (void)self;
     void* sub = *reinterpret_cast<void**>(static_cast<char*>(a2) + 0x04);
-    void** vtbl = *static_cast<void***>(sub);
-    float* src = static_cast<float*>(reinterpret_cast<void* (*)(void*, void*)>(vtbl[5])(sub, a2));
+    // ExprParser::ValuePtrType slot 5 (+0x14, Vector3 getter) per metadata/classes.json
+    float* src = lift_vcall<float*>(sub, 5, a2);
     float* dst = static_cast<float*>(*a1);
     for (int i = 0; i < 3; ++i) {
         dst[i] -= src[i];
@@ -70,12 +69,11 @@ void fn_0066B6B0(void* self, void** a1, void* a2) {
 // @field Unknown +0x04 void* field_0x04
 int fn_0066B620(void* self, void* a1, void* a2) {
     (void)self;
+    // ExprParser::ValuePtrType slot 5 (+0x14, Vector3 getter) per metadata/classes.json
     void* sub2 = *reinterpret_cast<void**>(static_cast<char*>(a2) + 0x04);
-    void** vtbl2 = *static_cast<void***>(sub2);
-    float* vb = static_cast<float*>(reinterpret_cast<void* (*)(void*, void*)>(vtbl2[5])(sub2, a2));
+    float* vb = lift_vcall<float*>(sub2, 5, a2);
     void* sub1 = *reinterpret_cast<void**>(static_cast<char*>(a1) + 0x04);
-    void** vtbl1 = *static_cast<void***>(sub1);
-    float* va = static_cast<float*>(reinterpret_cast<void* (*)(void*, void*)>(vtbl1[5])(sub1, a1));
+    float* va = lift_vcall<float*>(sub1, 5, a1);
     for (int i = 0; i < 3; ++i) {
         if (!(va[i] == vb[i])) {
             return 0;
@@ -93,10 +91,9 @@ int fn_0066B620(void* self, void* a1, void* a2) {
 
 void fn_0066D120(void* self, void** a1, void* a2) {
     (void)self;
-    // Source vector: a2->+0x04->vfunc_5(a2) (vtable slot 5, offset 0x14).
+    // ExprParser::ValuePtrType slot 5 (+0x14, Vector3 getter) per metadata/classes.json
     void* sub = *reinterpret_cast<void**>(static_cast<char*>(a2) + 0x04);
-    void** vtbl = *static_cast<void***>(sub);
-    float* b = static_cast<float*>(reinterpret_cast<void* (*)(void*, void*)>(vtbl[5])(sub, a2));
+    float* b = lift_vcall<float*>(sub, 5, a2);
 
     // Destination vector a = *a1, updated in place with a x b.
     float* a = static_cast<float*>(*a1);
@@ -141,26 +138,14 @@ extern "C" void* __thiscall fn_0066D040(void* self, uint32_t unused) {
 // @field ExprParser::Vector3Type +0x00 float* data
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 
-namespace {
-
-// Call virtual slot `idx` on `obj` using the MSVC thiscall-with-stack-args convention
-// (this passed as the first parameter in the portable form).
-template <class R, class... A>
-R vcall(void* obj, int idx, A... args) {
-    void** vt = *reinterpret_cast<void***>(obj);
-    return reinterpret_cast<R (*)(void*, A...)>(vt[idx])(obj, args...);
-}
-
-}  // namespace
-
 void fn_0066B6E0(void* a1, void* a2) {
-    // Predicate on the second operand's source object (vfunc +0x3C).
+    // ExprParser::ValuePtrType slot 15 (+0x3C, predicate) per metadata/classes.json
     void* src = *reinterpret_cast<void**>(static_cast<char*>(a2) + 0x04);
-    bool pred = vcall<bool>(src, 15, a2);
+    bool pred = lift_vcall<bool>(src, 15, a2);
     if (pred) {
-        // Second operand's source (vfunc +0x14) yields a float[3] of the other vector.
+        // ExprParser::ValuePtrType slot 5 (+0x14, Vector3 getter) per metadata/classes.json
         void* src2 = *reinterpret_cast<void**>(static_cast<char*>(a2) + 0x04);
-        float* b = vcall<float*>(src2, 5, a2);
+        float* b = lift_vcall<float*>(src2, 5, a2);
 
         // Operand a1 becomes the target of the dot product.
         float* a = *reinterpret_cast<float**>(a1);
@@ -170,13 +155,14 @@ void fn_0066B6E0(void* a1, void* a2) {
         float t0 = a[0] * b[0];
         float dot = (t0 + t1) + a[2] * b[2];
 
-        vcall<void>(tgt, 7, a1, dot);
+        // ExprParser::ValuePtrType slot 7 (+0x1C, float setter) per metadata/classes.json
+        lift_vcall<void>(tgt, 7, a1, dot);
         return;
     }
 
-    // Otherwise: scale a1's floats by the scalar returned from source vfunc +0x04.
+    // ExprParser::ValuePtrType slot 1 (+0x04, float getter) per metadata/classes.json
     void* src3 = *reinterpret_cast<void**>(static_cast<char*>(a2) + 0x04);
-    float s = vcall<float>(src3, 1, a2);
+    float s = lift_vcall<float>(src3, 1, a2);
 
     float* out = *reinterpret_cast<float**>(a1);
     out[0] = out[0] * s;
@@ -223,11 +209,8 @@ uint32_t* fn_006719E0(void* self, uint32_t* out, const uint32_t* in) {
 // @summary Invokes virtual slot 29 (+0x74) on this with arg1, then forwards *arg1 and arg3 to ext_00698B50 using arg2 as the receiver.
 // @field ExprParser::Vector3Type +0x00 void* vtable
 void fn_0066B5A0(void* self, void* arg1, void* arg2, void* arg3) {
-    // Virtual call: vtable[0x74 / 4] (slot 29), this=self, one argument arg1.
-    void** vtable = *reinterpret_cast<void***>(self);
-    using VirtFn = void (*)(void* self, void* a);
-    // Slot index 29 = 0x74 / 4 (32-bit vtable entry size), kept as a literal for portability.
-    reinterpret_cast<VirtFn>(vtable[29])(self, arg1);
+    // ExprParser::Vector3Type slot 29 (+0x74, 0x006719C0) per metadata/classes.json
+    lift_vcall<void>(self, 29, arg1);
 
     // Forward: receiver = arg2, stack args = arg3 and the pointer-sized value stored at arg1.
     void* first = *reinterpret_cast<void**>(arg1);
@@ -253,11 +236,8 @@ void fn_00671A00(void* self, const float* src) {
 // @summary Calls virtual slot 5 on self with (arg2, arg1, 0), passes the result to ext_0067B5F0, and returns arg1.
 // @field ExprParser::Vector3Type +0x00 void* vtable
 void* fn_0066B5F0(void* self, void* arg1, void* arg2) {
-    using VSlot5 = void* (*)(void* self, void* a, void* b, uint32_t c);
-
-    void** vtable = *reinterpret_cast<void***>(self);
-    auto slot5 = reinterpret_cast<VSlot5>(vtable[5]);
-    void* result = slot5(self, arg2, arg1, 0);
+    // ExprParser::Vector3Type slot 5 (+0x14, 0x0066B560) per metadata/classes.json
+    void* result = lift_vcall<void*>(self, 5, arg2, arg1, static_cast<uint32_t>(0));
 
     ext_0067B5F0(result, static_cast<std::string*>(nullptr));
     return arg1;
@@ -276,19 +256,13 @@ extern uint8_t mem_0098B17C[]; // "Vector3Value"
 void fn_0066D0E0(void* a0, void* a1, void* a2, void* a3) {
     (void)a3;  // fourth stack argument is popped by the caller's ret 0x10 but never read
 
-    // Virtual slot 5 (offset 0x14) of obj's vtable, called with arg as its single argument.
-    auto callSlot5 = [](void* obj, void* arg) -> void* {
-        void** vtbl = *static_cast<void***>(obj);
-        return reinterpret_cast<void* (*)(void*, void*)>(vtbl[5])(obj, arg);
-    };
-
-    // r1 = a1->sub->vfunc_5(a1)
+    // r1 = a1->sub->vfunc_5(a1) (ExprParser::ValuePtrType slot 5, +0x14, per metadata/classes.json)
     void* sub1 = *reinterpret_cast<void**>(static_cast<char*>(a1) + 0x04);
-    void* r1 = callSlot5(sub1, a1);
+    void* r1 = lift_vcall<void*>(sub1, 5, a1);
 
-    // r2 = a0->sub->vfunc_5(a0)
+    // r2 = a0->sub->vfunc_5(a0) (ExprParser::ValuePtrType slot 5, +0x14, per metadata/classes.json)
     void* sub0 = *reinterpret_cast<void**>(static_cast<char*>(a0) + 0x04);
-    void* r2 = callSlot5(sub0, a0);
+    void* r2 = lift_vcall<void*>(sub0, 5, a0);
 
     // sub_004B70B0(this = &a2, r2, r1, 0x0098B17C)
     ext_004B70B0(&a2, r2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(r1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0098B17C)));

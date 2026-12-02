@@ -51,12 +51,12 @@ extern void __thiscall fn_004585B0(void* self, void* arg1, uint32_t arg2) {
     }
 
     int32_t y_arg = *reinterpret_cast<int32_t*>(static_cast<uint8_t*>(arg1) + 0x04);
-    auto* obj_c = *reinterpret_cast<uint8_t**>(base + 0x0C);
+    auto* obj_c = lift_field<uint8_t*>(base, lifted_layout::SpinButtonStates_DragSpinState_Fields::kOffset_ext_00458860);
     int32_t y_obj = *reinterpret_cast<int32_t*>(obj_c + 0x18);
 
     if (y_arg != y_obj) {
-        void* obj_4 = *reinterpret_cast<void**>(base + 0x04);
-        void* obj_8 = *reinterpret_cast<void**>(base + 0x08);
+        void* obj_4 = lift_field<void*>(base, lifted_layout::SpinButtonStates_DragSpinState_Fields::kOffset_invoked);
+        void* obj_8 = lift_field<void*>(base, lifted_layout::SpinButtonStates_DragSpinState_Fields::kOffset_ext_006A5EC0);
         uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A5EC0(obj_8)));
         auto** vtbl = *reinterpret_cast<void***>(obj_4);
         using StepFn = void(__thiscall*)(void*, uint32_t);
@@ -64,7 +64,7 @@ extern void __thiscall fn_004585B0(void* self, void* arg1, uint32_t arg2) {
         fn(obj_4, val);
     }
 
-    uint32_t packed_pt = *reinterpret_cast<uint32_t*>(base + 0x10);
+    uint32_t packed_pt = lift_field<uint32_t>(base, lifted_layout::SpinButtonStates_DragSpinState_Fields::kOffset_y);
     int32_t x = static_cast<int16_t>(packed_pt & 0xFFFF);
     int32_t y = static_cast<int16_t>(packed_pt >> 16);
     using SetCursorPosFn = int32_t(__stdcall*)(int32_t, int32_t);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CColorCheck.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CColorCheck.h"
 
 // [0x0040FDA0] CColorCheck::vfunc_22 (22 bytes)
 namespace lift_0040FDA0 {
@@ -47,10 +48,10 @@ extern void fn_0040FEE0(void* self, void* drawItem) {
     reinterpret_cast<int (*)(void*, char*, int, int*)>(static_cast<uintptr_t>(mem_00924080))(dc, text, static_cast<int>(len), size);
     reinterpret_cast<int (*)(int*, int, int, int, int)>(static_cast<uintptr_t>(mem_00925640))(rect, 16, 1, size[0] + 20, 15);
     ext_006A5EC0(self);
-    uint32_t sel = lift_field<uint32_t>(self, 0x54);
+    uint32_t sel = lift_field<uint32_t>(self, lifted_layout::CColorCheck_Fields::kOffset_field_0x54);
     bool flag = ((sel >> 2) & 1) != 0;
-    uint32_t c1 = flag ? lift_field<uint32_t>(self, 0x6c) : lift_field<uint32_t>(self, 0x64);
-    uint32_t c2 = flag ? lift_field<uint32_t>(self, 0x68) : lift_field<uint32_t>(self, 0x60);
+    uint32_t c1 = flag ? lift_field<uint32_t>(self, lifted_layout::CColorCheck_Fields::kOffset_field_0x6c) : lift_field<uint32_t>(self, lifted_layout::CColorCheck_Fields::kOffset_field_0x64);
+    uint32_t c2 = flag ? lift_field<uint32_t>(self, lifted_layout::CColorCheck_Fields::kOffset_field_0x68) : lift_field<uint32_t>(self, lifted_layout::CColorCheck_Fields::kOffset_field_0x60);
     ext_006A6148(rect, 0, 1, c1);
     ext_006A610C(dc, rect);
     ext_006A6142(dc, static_cast<int32_t>(2), static_cast<int32_t>(2), static_cast<int32_t>(10), static_cast<int32_t>(10), c2);
@@ -60,8 +61,8 @@ extern void fn_0040FEE0(void* self, void* drawItem) {
     ext_006A6100(dc, static_cast<int32_t>(half), static_cast<int32_t>(half));
     if (sel == 1) ext_0040FE10(static_cast<void*>(nullptr), static_cast<void*>(nullptr), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<const char*>(nullptr), static_cast<uint32_t>(0));
     ext_00874F81();
-    lift_field<uint32_t>(self, 0x5c) = static_cast<uint32_t>(rect[1]);
-    lift_field<uint32_t>(self, 0x58) = static_cast<uint32_t>(rect[0]);
+    lift_field<uint32_t>(self, lifted_layout::CColorCheck_Fields::kOffset_field_0x5c) = static_cast<uint32_t>(rect[1]);
+    lift_field<uint32_t>(self, lifted_layout::CColorCheck_Fields::kOffset_field_0x58) = static_cast<uint32_t>(rect[0]);
 }
 } // namespace lift_0040FEE0
 

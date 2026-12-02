@@ -29,17 +29,6 @@ namespace lift_0056E630 {
 
 namespace {
 
-// Virtual slot dispatch on a polymorphic sub-object stored at a field.
-template <typename Fn>
-Fn vtable_slot(void* obj, size_t slot) {
-    void** vt = *reinterpret_cast<void***>(obj);
-    return reinterpret_cast<Fn>(vt[slot]);
-}
-
-using VtableIntInt = void(__thiscall*)(void*, int32_t, int32_t);  // slot 2
-using VtableInt = void(__thiscall*)(void*, int32_t);              // slot 1
-using VtableString = void(__thiscall*)(void*, const std::string*); // slot 3
-
 // Loads a 32-bit pointer-sized field and reinterprets it as an object address.
 void* field_object(uint8_t* base, ptrdiff_t offset) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, offset)));
@@ -77,16 +66,19 @@ void __thiscall fn_0056E630(void* self, const std::string* filename) {
 
     void* progress = field_object(base, 0x424);
     if (progress != nullptr) {
-        if (lift_field<uint8_t>(base, 0x114) != 0) {
-            int32_t total = (lift_field<int32_t>(base, 0x110) + 3) * frames +
-                            (frames - 1) * lift_field<int32_t>(base, 0x10c) +
-                            lift_field<int32_t>(base, 0x108);
-            vtable_slot<VtableIntInt>(progress, 2)(progress, 0, total);
+        if (lift_field<uint8_t>(base, lifted_layout::BVHIO_Fields::kOffset_field_0x114) != 0) {
+            int32_t total = (lift_field<int32_t>(base, lifted_layout::BVHIO_Fields::kOffset_field_0x110) + 3) * frames +
+                            (frames - 1) * lift_field<int32_t>(base, lifted_layout::BVHIO_Fields::kOffset_field_0x10C) +
+                            lift_field<int32_t>(base, lifted_layout::BVHIO_Fields::kOffset_field_0x108);
+            // GlobalHelpers::ProgressClient slot 2 (vtable +0x08): setRange(min, max)
+            lift_vcall<void>(progress, 2, int32_t{0}, total);
         } else {
-            vtable_slot<VtableIntInt>(progress, 2)(progress, 0, frames * 3);
+            // GlobalHelpers::ProgressClient slot 2 (vtable +0x08): setRange(min, max)
+            lift_vcall<void>(progress, 2, int32_t{0}, frames * 3);
         }
         std::string tag("Importing BVH animation...");
-        vtable_slot<VtableString>(progress, 3)(progress, &tag);
+        // GlobalHelpers::ProgressClient slot 3 (vtable +0x0C): setStatus(msg)
+        lift_vcall<void>(progress, 3, static_cast<const std::string*>(&tag));
     }
 
     // Skip tokens until the frame-time tag (0x009592B4), then read frame time.
@@ -104,8 +96,8 @@ void __thiscall fn_0056E630(void* self, const std::string* filename) {
         do {
             t = (ext_0055D0F0(base + 0x42c), static_cast<int32_t>(0));
 
-            uintptr_t cursor = lift_field<uint32_t>(base, 0x470);
-            uintptr_t end = lift_field<uint32_t>(base, 0x474);
+            uintptr_t cursor = lift_field<uint32_t>(base, lifted_layout::BVHIO_Fields::kOffset_field_0x470);
+            uintptr_t end = lift_field<uint32_t>(base, lifted_layout::BVHIO_Fields::kOffset_field_0x474);
             for (; cursor != end; cursor += 4) {
                 void* elem = *reinterpret_cast<void**>(cursor);
                 ext_0056E1C0(self, elem, reinterpret_cast<void*>(const_cast<void*>(static_cast<const void*>(&(in)))), static_cast<uint32_t>(t));
@@ -113,7 +105,8 @@ void __thiscall fn_0056E630(void* self, const std::string* filename) {
 
             void* prog = field_object(base, 0x424);
             if (prog != nullptr) {
-                vtable_slot<VtableInt>(prog, 1)(prog, t);
+                // GlobalHelpers::ProgressClient slot 1 (vtable +0x04): setProgress(pos)
+                lift_vcall<void>(prog, 1, t);
             }
         } while (t <= frames - 1);
     }
@@ -184,9 +177,8 @@ void __thiscall fn_0056EAC0(void* self, const std::string* filename) {
     void* progressCallback = lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_progressCallback);
     if (progressCallback != nullptr) {
         std::string status("Exporting BVH skeleton...");
-        void** vtable = *reinterpret_cast<void***>(progressCallback);
-        auto fn = reinterpret_cast<void(__thiscall*)(void*, std::string*)>(vtable[3]);
-        fn(progressCallback, &status);
+        // GlobalHelpers::ProgressClient slot 3 (vtable +0x0C): setStatus(msg)
+        lift_vcall<void>(progressCallback, 3, &status);
     }
 
     *reinterpret_cast<std::ostream*>(ext_00435D00(reinterpret_cast<void*>(const_cast<void*>(static_cast<const void*>(&(ofs)))), "HIERARCHY")) << std::endl;
@@ -212,13 +204,12 @@ void __thiscall fn_0056EAC0(void* self, const std::string* filename) {
 
     progressCallback = lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_progressCallback);
     if (progressCallback != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(progressCallback);
-        auto setRange = reinterpret_cast<void(__thiscall*)(void*, int32_t, int32_t)>(vtable[2]);
-        setRange(progressCallback, startFrame, endFrame);
+        // GlobalHelpers::ProgressClient slot 2 (vtable +0x08): setRange(min, max)
+        lift_vcall<void>(progressCallback, 2, startFrame, endFrame);
 
         std::string status("Exporting BVH animation...");
-        auto setStatus = reinterpret_cast<void(__thiscall*)(void*, std::string*)>(vtable[3]);
-        setStatus(progressCallback, &status);
+        // GlobalHelpers::ProgressClient slot 3 (vtable +0x0C): setStatus(msg)
+        lift_vcall<void>(progressCallback, 3, &status);
     }
 
     ext_00661F70(lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_timeline), lift_field<int32_t>(self, lifted_layout::BVHIO_Fields::kOffset_startFrame) + 1);
@@ -229,9 +220,8 @@ void __thiscall fn_0056EAC0(void* self, const std::string* filename) {
             void* tl = lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_timeline);
             void* cursor = lift_field<void*>(tl, 0x0C);
             int32_t currentFrame = lift_field<int32_t>(cursor, 0x08);
-            void** vtable = *reinterpret_cast<void***>(progressCallback);
-            auto setProgress = reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtable[1]);
-            setProgress(progressCallback, currentFrame);
+            // GlobalHelpers::ProgressClient slot 1 (vtable +0x04): setProgress(pos)
+            lift_vcall<void>(progressCallback, 1, currentFrame);
         }
 
         ext_0056E8F0(self, skeletonNode, &ofs);
@@ -282,10 +272,8 @@ static void init_bvh_node_vtables(uint8_t* node) {
 
 extern uint32_t __thiscall fn_0056E310(void* self, void* filePathStr) {
     void* obj27c = static_cast<uint8_t*>(self) + 0x27C;
-    uint32_t obj27c_vtable = *static_cast<uint32_t*>(obj27c);
-    reinterpret_cast<void(__thiscall*)(void*)>(
-        *reinterpret_cast<uint32_t*>(obj27c_vtable + 0x84)
-    )(obj27c);
+    // TransformNode/NMData interface slot 33 (vtable +0x84)
+    lift_vcall<void>(obj27c, 33);
 
     const char* pathCStr = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0)(filePathStr);
 
@@ -351,15 +339,11 @@ extern uint32_t __thiscall fn_0056E310(void* self, void* filePathStr) {
         curNode = rootNode;
     }
 
-    uint32_t curNodeVtable = *static_cast<uint32_t*>(curNode);
-    uint32_t nodeProp = reinterpret_cast<uint32_t(__thiscall*)(void*)>(
-        *reinterpret_cast<uint32_t*>(curNodeVtable + 0x24)
-    )(curNode);
+    // TransformNode slot 9 (vtable +0x24; metadata/classes.json: 0x004F97F0)
+    uint32_t nodeProp = lift_vcall<uint32_t>(curNode, 9);
 
-    uint32_t obj27cVtable = *static_cast<uint32_t*>(obj27c);
-    reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(
-        *reinterpret_cast<uint32_t*>(obj27cVtable + 0x5C)
-    )(obj27c, nodeProp);
+    // TransformNode/NMData interface slot 23 (vtable +0x5C)
+    lift_vcall<void>(obj27c, 23, nodeProp);
 
     void* casted = ext_006A6E9E(curNode, 0, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A2E2BCu)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A2E264u)), 0);
     ext_005557A0(self, casted, obj27c);
@@ -406,9 +390,8 @@ void __thiscall fn_0056FD30(void* self, const std::string* filename) {
     uint8_t* skeleton_data = lift_field<uint8_t*>(self, lifted_layout::BVHIO_Fields::kOffset_skeletonData);
     if (skeleton_data) {
         void* iface = skeleton_data + 4;
-        uint32_t* vtbl = *reinterpret_cast<uint32_t**>(iface);
-        using vfunc_84_t = void(__thiscall*)(void*);
-        reinterpret_cast<vfunc_84_t>(vtbl[0x84 / 4])(iface);
+        // NMData::CharacterData (+4 TransformNode) slot 33 (vtable +0x84; metadata/classes.json: 0x005A4810)
+        lift_vcall<void>(iface, 33);
     }
 
     std::string str1 = *reinterpret_cast<const std::string*>(0x00B3B704);
@@ -418,10 +401,10 @@ void __thiscall fn_0056FD30(void* self, const std::string* filename) {
 
     if (skeleton_data) {
         void* iface = skeleton_data + 4;
-        uint32_t* vtbl = *reinterpret_cast<uint32_t**>(iface);
-        using vfunc_str_t = void(__thiscall*)(void*, const std::string*);
-        reinterpret_cast<vfunc_str_t>(vtbl[0x5C / 4])(iface, &str1);
-        reinterpret_cast<vfunc_str_t>(vtbl[0x60 / 4])(iface, &str2);
+        // NMData::CharacterData (+4 TransformNode) slot 23 (vtable +0x5C; metadata/classes.json: 0x0059DEE0)
+        lift_vcall<void>(iface, 23, static_cast<const std::string*>(&str1));
+        // NMData::CharacterData (+4 TransformNode) slot 24 (vtable +0x60; metadata/classes.json: 0x0059DFB0)
+        lift_vcall<void>(iface, 24, static_cast<const std::string*>(&str2));
     }
 
     mem_00B37F40 += 1;

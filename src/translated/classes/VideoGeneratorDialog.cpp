@@ -17,7 +17,7 @@ using SendMessageA_t = uint32_t(__stdcall*)(uint32_t hWnd, uint32_t Msg, uint32_
 
 uint32_t __thiscall fn_004636E0(uint8_t* self, uint16_t minVal, uint16_t maxVal) {
     uint32_t lParam = (static_cast<uint32_t>(maxVal) << 16) | static_cast<uint32_t>(minVal);
-    uint32_t hWnd = *reinterpret_cast<uint32_t*>(self + 0x120);
+    uint32_t hWnd = lift_field<uint32_t>(self, lifted_layout::VideoGeneratorDialog_Fields::kOffset_m_hProgressWnd);
     auto sendMessage = reinterpret_cast<SendMessageA_t>(mem_00925694);
     return sendMessage(hWnd, 0x401, 0, lParam);
 }
@@ -100,7 +100,7 @@ int fn_00463F90(void* self) {
 
     // Client rect of the child window at +0x2e4; width is right - left.
     RECT rc{};
-    (*reinterpret_cast<GetClientRectFn*>(&mem_0092566C))(lift_field<HWND>(self, 0x2e4), &rc);
+    (*reinterpret_cast<GetClientRectFn*>(&mem_0092566C))(lift_field<HWND>(self, lifted_layout::VideoGeneratorDialog_Fields::kOffset_field_0x2e4), &rc);
     const double scale = mem_00939330;
     uint8_t* const ctrl = self_b + 0x2c4;
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/SeverEventTypes/EnableChildren.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SeverEventTypes_EnableChildren.h"
 
 // [0x004C8740] SeverEventTypes::EnableChildren::vfunc_0 (642 bytes)
 namespace lift_004C8740 {
@@ -31,8 +32,8 @@ struct DisableChildrenBuf {
 void __thiscall fn_004C8740(void* self) {
     (void)&mem_00925134; // bounds-assert IAT slot; not a real access on the success path
     // this->field_0x08 .. field_0x0C is the child element range [first, last).
-    for (void** it = lift_field<void**>(self, 0x08);
-         it != lift_field<void**>(self, 0x0C);
+    for (void** it = lift_field<void**>(self, lifted_layout::SeverEventTypes_EnableChildren_Fields::kOffset_field_0x08);
+         it != lift_field<void**>(self, lifted_layout::SeverEventTypes_EnableChildren_Fields::kOffset_field_0x0C);
          ++it) {
         const uint32_t g = static_cast<uint32_t>(ext_00594000());
         const uint32_t ctx = g + 0x168u;

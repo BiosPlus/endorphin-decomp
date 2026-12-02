@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/VMCSEngine.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "VMCSEngine.h"
 
 // [0x00468690] VMCSEngine::vfunc_1 (16 bytes)
 namespace lift_00468690 {
@@ -42,7 +43,7 @@ void __thiscall fn_00468670(void* this_) {
     obj[0x4] = 1;
 
     uint8_t* self = static_cast<uint8_t*>(this_);
-    uint8_t* field14 = *reinterpret_cast<uint8_t**>(self + 0x14);
+    uint8_t* field14 = lift_field<uint8_t*>(self, lifted_layout::VMCSEngine_Fields::kOffset_field_0x14);
     void* target = *reinterpret_cast<void**>(field14 + 0x34);
     ext_00480130(target);
 }

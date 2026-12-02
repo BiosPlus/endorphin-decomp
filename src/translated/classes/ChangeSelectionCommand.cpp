@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/ChangeSelectionCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ChangeSelectionCommand.h"
 
 // [0x004E9820] ChangeSelectionCommand::vfunc_0 (77 bytes)
 namespace lift_004E9820 {
@@ -18,14 +19,14 @@ namespace lift_004E9820 {
 void* fn_004E9820(void* self, uint32_t flags) {
     ext_004E8050(static_cast<uint8_t*>(self) + 0x34);
 
-    void* p18 = lift_field<void*>(self, 0x18);
+    void* p18 = lift_field<void*>(self, lifted_layout::ChangeSelectionCommand_Fields::kOffset_field_0x18);
     if (p18 != nullptr) {
         ext_006A5C5C(p18);
     }
 
-    lift_field<void*>(self, 0x18) = nullptr;
-    lift_field<uint32_t>(self, 0x1C) = 0;
-    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<void*>(self, lifted_layout::ChangeSelectionCommand_Fields::kOffset_field_0x18) = nullptr;
+    lift_field<uint32_t>(self, lifted_layout::ChangeSelectionCommand_Fields::kOffset_field_0x1C) = 0;
+    lift_field<uint32_t>(self, lifted_layout::ChangeSelectionCommand_Fields::kOffset_field_0x20) = 0;
 
     ext_00665810(self);
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/RightParenthesis.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_RightParenthesis.h"
 
 // [0x006A1EA0] ExprParser::Operators::RightParenthesis::vfunc_2 (271 bytes)
 namespace lift_006A1EA0 {

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Commands/ChangePropertyCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Commands_ChangePropertyCommand.h"
 #include <sstream>
 #include <string>
 
@@ -15,7 +16,7 @@ namespace lift_006A0460 {
 
 void __thiscall fn_006A0460(void* this_ptr) {
     uint8_t* self = static_cast<uint8_t*>(this_ptr);
-    void* target = *reinterpret_cast<void**>(self + 0x14);
+    void* target = lift_field<void*>(self, lifted_layout::Commands_ChangePropertyCommand_Fields::kOffset_field_0x14);
     void** vtable = *reinterpret_cast<void***>(target);
     using VFuncA4 = void(__thiscall*)(void*, void*, void*);
     auto vfunc = reinterpret_cast<VFuncA4>(vtable[0xA4 / sizeof(void*)]);
@@ -33,7 +34,7 @@ namespace lift_006A04E0 {
 // @field Commands::ChangePropertyCommand +0x18 uint8_t field_0x18
 void __thiscall fn_006A04E0(void* self) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    void* obj = lift_field<void*>(base, 0x14);
+    void* obj = lift_field<void*>(base, lifted_layout::Commands_ChangePropertyCommand_Fields::kOffset_field_0x14);
     void** vtable = *reinterpret_cast<void***>(obj);
     using Fn = void(__thiscall*)(void*, void*, void*);
     Fn fn = reinterpret_cast<Fn>(vtable[0xA4 / sizeof(void*)]);

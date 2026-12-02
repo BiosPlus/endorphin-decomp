@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/NetworkConnectorData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_NetworkConnectorData.h"
 #include <string>
 
 
@@ -152,7 +153,7 @@ void fn_00524C10(void* self, void* obj) {
     ext_00507D10(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
 
     uint32_t s = ext_0063EFE0(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F838))));
-    ext_004275E0(&lift_field<std::string>(self, 0xA4), reinterpret_cast<void*>(static_cast<uintptr_t>(s)));
+    ext_004275E0(&lift_field<std::string>(self, lifted_layout::NMData_NetworkConnectorData_Fields::kOffset_field_0xa4), reinterpret_cast<void*>(static_cast<uintptr_t>(s)));
 
     uint32_t r1 = ext_0063F530(obj, static_cast<uint32_t>(mem_00A9EFE8), 0u, 1u);
     ext_008703D0(static_cast<uint8_t*>(self) + 0x38, normalize(r1), static_cast<uint32_t>(mem_00A9EFE0));
@@ -190,7 +191,7 @@ void* __thiscall fn_005261F0(void* self, void* out, uint32_t target_str) {
     lift_field<uint32_t>(out, 0x0) = 0;
     lift_field<uint32_t>(out, 0x4) = mem_00B599BC;
 
-    if (lift_field<uint8_t>(self, 0xa0) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_NetworkConnectorData_Fields::kOffset_field_0xa0) != 0) {
         LocalPair local_obj{};
         void* res = ext_00526180(static_cast<char*>(self) + 0x60, &local_obj.f4, target_str);
         ext_0041CF50(out, res);

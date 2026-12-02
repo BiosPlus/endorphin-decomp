@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/SensorAbsoluteTM.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Sensors_SensorAbsoluteTM.h"
 
 // @name Sensors::SensorAbsoluteTM::vfunc_15
 // @class Sensors::SensorAbsoluteTM
@@ -33,9 +34,9 @@ void* __thiscall fn_006274B0(void* self) {
 void __thiscall fn_00627480(void* self) {
     ext_00627450(self);
 
-    lift_field<float>(self, 0x54) = lift_field<float>(self, 0x90);
-    lift_field<float>(self, 0x58) = lift_field<float>(self, 0x94);
-    lift_field<float>(self, 0x5C) = lift_field<float>(self, 0x98);
+    lift_field<float>(self, lifted_layout::Sensors_SensorAbsoluteTM_Fields::kOffset_field_0x54) = lift_field<float>(self, lifted_layout::Sensors_SensorAbsoluteTM_Fields::kOffset_field_0x90);
+    lift_field<float>(self, lifted_layout::Sensors_SensorAbsoluteTM_Fields::kOffset_field_0x58) = lift_field<float>(self, lifted_layout::Sensors_SensorAbsoluteTM_Fields::kOffset_field_0x94);
+    lift_field<float>(self, lifted_layout::Sensors_SensorAbsoluteTM_Fields::kOffset_field_0x5C) = lift_field<float>(self, lifted_layout::Sensors_SensorAbsoluteTM_Fields::kOffset_field_0x98);
 }
 
 // === Linkable C++20 entrypoints (Milestone 2) ===

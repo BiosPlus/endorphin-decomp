@@ -41,7 +41,7 @@ void fn_005441C0(void* self, int32_t arg1, int32_t arg2) {
     ext_00552860(base + 0xB0, arg2);
 
     // Virtual call: obj = *(this+0xA8); slot 0x70 / sizeof(void*) on its vtable.
-    void* obj = *reinterpret_cast<void**>(base + 0xA8);
+    void* obj = lift_field<void*>(base, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xA8);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using VFunc = void (*)(void* self, int32_t a, int32_t b);
     auto fn = reinterpret_cast<VFunc>(vtbl[0x70 / sizeof(void*)]);
@@ -60,7 +60,7 @@ namespace lift_00544040 {
 // Original: if ([self+0x88] != 0) { [child]->vtbl[0x38](child, 1); }
 // then tail-jumps to self->vtbl[0x68] with ecx = self; the callee's result is returned in eax.
 uint32_t fn_00544040(void* self) {
-    void* child = lift_field<void*>(self, 0x88);
+    void* child = lift_field<void*>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x88);
     if (child != nullptr) {
         void** child_vtbl = *reinterpret_cast<void***>(child);
         using ChildFn = void (*)(void* self, int a1);
@@ -115,19 +115,19 @@ void fn_00544490(void* self, uint32_t arg1, uint32_t arg2) {
     (*reinterpret_cast<GlMultMatrixfFn*>(&mem_009253C8))(static_cast<const float*>(sub4));  // glMultMatrixf
 
     float v[4];
-    v[0] = lift_field<float>(self, 0x34);
-    v[1] = lift_field<float>(self, 0x38);
-    v[2] = lift_field<float>(self, 0x3C);
-    v[3] = lift_field<float>(self, 0x40);
+    v[0] = lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x34);
+    v[1] = lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x38);
+    v[2] = lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x3C);
+    v[3] = lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x40);
 
     // Table lookup: obj->[0xFC] selects an element at obj + 8 + 4*(idx*15) (idx*15 == (idx<<4) - idx).
-    void* obj84 = lift_field<void*>(self, 0x84);
+    void* obj84 = lift_field<void*>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x84);
     uint32_t idx = lift_field<uint32_t>(obj84, 0xFC);
     uint32_t scaled = idx * 15u;
     void* elem = lift_field<void*>(obj84, static_cast<ptrdiff_t>(8u + 4u * scaled));
     auto method = reinterpret_cast<VMethodSlot6>(vtable_of(elem)[6]);  // [vtbl+0x18]
     float r = method(elem, v);
-    lift_field<float>(self, 0xB8) = r;
+    lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xB8) = r;
 
     // Virtual call on the embedded object at +0xB0 (this = self+0xB0, vtable slot +0x10).
     void* sub_b0 = static_cast<char*>(self) + 0xB0;
@@ -137,7 +137,7 @@ void fn_00544490(void* self, uint32_t arg1, uint32_t arg2) {
     (*reinterpret_cast<GlNoArgFn*>(&mem_00925404))();  // glPopMatrix
 
     // Virtual call on the object at +0xA8 (vtable slot +0x7C).
-    void* a8 = lift_field<void*>(self, 0xA8);
+    void* a8 = lift_field<void*>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xA8);
     auto fnA8 = reinterpret_cast<VMethodSlot31>(vtable_of(a8)[31]);
     fnA8(a8, arg1, arg2);
 }
@@ -187,7 +187,7 @@ void* __thiscall fn_005443A0(void* self, void* /*arg0*/) {
         }
     }
 
-    void* objA8 = *reinterpret_cast<void**>(base + 0x10);
+    void* objA8 = lift_field<void*>(base, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x10);
     using Fn38 = uint8_t (__thiscall*)(void*);
     void** vtblA8 = *reinterpret_cast<void***>(objA8);
     if (reinterpret_cast<Fn38>(vtblA8[0x38 / 4])(objA8) != 0) {
@@ -241,12 +241,12 @@ extern uint32_t mem_00A9F6E4;
 
 void* __thiscall fn_00543E40(void* self, void* xmlNode) {
     void* child1 = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7C8)));
-    ext_00640BC0(child1, lift_field<float>(self, 0xA0));
+    ext_00640BC0(child1, lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xA0));
 
     void* child2 = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F8E4)));
-    ext_00640BC0(child2, lift_field<float>(self, 0xA4));
+    ext_00640BC0(child2, lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xA4));
 
-    uint32_t mode = lift_field<uint32_t>(self, 0x9C);
+    uint32_t mode = lift_field<uint32_t>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x9C);
     if (mode == 1) {
         void* child = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA6C)));
         const char* name = "Impulse";
@@ -258,7 +258,7 @@ void* __thiscall fn_00543E40(void* self, void* xmlNode) {
     }
 
     void* child3 = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F6E4)));
-    ext_00640BC0(child3, lift_field<float>(self, 0xC4));
+    ext_00640BC0(child3, lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xC4));
 
     return xmlNode;
 }
@@ -302,11 +302,11 @@ void fn_00543F00(void* self, uint32_t arg1) {
 
     // Lookup A -> parse into +0xA0
     uint32_t slot = ext_0063EFE0(a1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7C8)));
-    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, 0xA0))), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&slot))));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xA0))), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&slot))));
 
     // Lookup B -> parse into +0xA4
     slot = ext_0063EFE0(a1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F8E4)));
-    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, 0xA4))), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&slot))));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xA4))), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&slot))));
 
     // Lookup C -> string compared to the .rdata literal at 0x00956258
     uint8_t str_buf[0x1C];
@@ -315,18 +315,18 @@ void fn_00543F00(void* self, uint32_t arg1) {
     ext_004275E0(str_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(item_c)));
     const char* literal = "Impulse";
     bool equal = reinterpret_cast<str_eq_fn>(static_cast<uintptr_t>(mem_00924FC0))(str_buf, literal);
-    lift_field<uint32_t>(self, 0x9C) = equal ? 1u : 0u;
+    lift_field<uint32_t>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x9C) = equal ? 1u : 0u;
 
     // Lookup D -> parse into +0xC4 (via a temporary float)
     slot = ext_0063EFE0(a1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F6E4)));
     float tmp = 0.0f;
     ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp)), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&slot))));
-    lift_field<float>(self, 0xC4) = tmp;
+    lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xC4) = tmp;
 
     // Clamp +0xC4: below 0.1 or above 1.0 becomes 0.1; NaN is left alone.
-    float value = lift_field<float>(self, 0xC4);
+    float value = lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xC4);
     if (static_cast<double>(value) < mem_0092C508 || 1.0 < static_cast<double>(value)) {
-        lift_field<float>(self, 0xC4) = mem_0093F8EC;
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xC4) = mem_0093F8EC;
     }
 
     reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
@@ -386,8 +386,8 @@ uint32_t __thiscall fn_00544540(void* self, const int32_t* arg0, const int32_t* 
         return 1;
     }
 
-    if (lift_field<int32_t>(self, 0xC0) != 0xA) {
-        (static_cast<void>(arg0), static_cast<void>(arg1), static_cast<void>(flags), ext_005434F0(lift_field<void*>(self, 0xA8)));
+    if (lift_field<int32_t>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xC0) != 0xA) {
+        (static_cast<void>(arg0), static_cast<void>(arg1), static_cast<void>(flags), ext_005434F0(lift_field<void*>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xA8)));
         return 1;
     }
 
@@ -395,18 +395,18 @@ uint32_t __thiscall fn_00544540(void* self, const int32_t* arg0, const int32_t* 
     float outUnused[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     float vecA[4] = {
         lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x04_0),
-        lift_field<float>(self, 0x08),
-        lift_field<float>(self, 0x0C),
-        lift_field<float>(self, 0x10),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x08),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x0C),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x10),
     };
     float vecB[4] = {
-        lift_field<float>(self, 0x34),
-        lift_field<float>(self, 0x38),
-        lift_field<float>(self, 0x3C),
-        lift_field<float>(self, 0x40),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x34),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x38),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x3C),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x40),
     };
 
-    void* view = lift_field<void*>(self, 0x84);
+    void* view = lift_field<void*>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x84);
     int32_t idx0 = lift_field<int32_t>(view, 0xF8);
     int32_t stride0 = idx0 * 15;
     int32_t pt0[2] = {
@@ -431,18 +431,18 @@ uint32_t __thiscall fn_00544540(void* self, const int32_t* arg0, const int32_t* 
 
     float vecA2[4] = {
         lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x04_0),
-        lift_field<float>(self, 0x08),
-        lift_field<float>(self, 0x0C),
-        lift_field<float>(self, 0x10),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x08),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x0C),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x10),
     };
     float vecB2[4] = {
-        lift_field<float>(self, 0x34),
-        lift_field<float>(self, 0x38),
-        lift_field<float>(self, 0x3C),
-        lift_field<float>(self, 0x40),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x34),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x38),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x3C),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x40),
     };
 
-    void* view2 = lift_field<void*>(self, 0x84);
+    void* view2 = lift_field<void*>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x84);
     int32_t idx3 = lift_field<int32_t>(view2, 0xF8);
     void* target1 = lift_field<void*>(view2, idx3 * 60 + 0x08);
     VFunc38 vfn1 = (*reinterpret_cast<VFunc38**>(target1))[0x38 / 4];
@@ -450,9 +450,9 @@ uint32_t __thiscall fn_00544540(void* self, const int32_t* arg0, const int32_t* 
 
     float vecA3[4] = {
         lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x04_0),
-        lift_field<float>(self, 0x08),
-        lift_field<float>(self, 0x0C),
-        lift_field<float>(self, 0x10),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x08),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x0C),
+        lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x10),
     };
     float diff[4];
     ext_0047FFA0(vecA3, diff, outUnused);
@@ -462,10 +462,10 @@ uint32_t __thiscall fn_00544540(void* self, const int32_t* arg0, const int32_t* 
     }
     ext_00543E00(static_cast<uint8_t*>(self) + 0xB0, dot);
 
-    void* obj88 = lift_field<void*>(self, 0x88);
+    void* obj88 = lift_field<void*>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0x88);
     if (obj88 != nullptr) {
-        float c4 = lift_field<float>(self, 0xC4);
-        float val = lift_field<float>(self, 0xA0) * c4 * c4;
+        float c4 = lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xC4);
+        float val = lift_field<float>(self, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xA0) * c4 * c4;
         using VFunc68 = void(__thiscall*)(void*, float);
         VFunc68 vfn68 = (*reinterpret_cast<VFunc68**>(obj88))[0x68 / 4];
         vfn68(obj88, val);

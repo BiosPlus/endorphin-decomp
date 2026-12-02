@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/Arrow.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "UtilityGraphics_Arrow.h"
 
 // [0x00538F20]
 namespace lift_00538F20 {

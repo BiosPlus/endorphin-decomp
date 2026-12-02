@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Tanh.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_Tanh.h"
 #include <cmath>
 
 // Known callee 0x006A73DE: thunk_MSVCR80__CItanh (IAT jump thunk forwarding to MSVCR80!_CItanh.)
@@ -12,7 +13,7 @@
 // @summary Evaluates the operand via its vfunc_1, applies tanh (float-rounded), and passes the result to the operand's vfunc_7.
 // @field ExprParser::Operators::Tanh +0x04 void* operand
 void fn_006A1C90(void* self) {
-    void* operand = lift_field<void*>(self, 0x04);
+    void* operand = lift_field<void*>(self, lifted_layout::ExprParser_Operators_Tanh_Fields::kOffset_operand);
     void** vtbl = *reinterpret_cast<void***>(operand);
 
     using EvalFn = float (*)(void* thisp, void* ctx);

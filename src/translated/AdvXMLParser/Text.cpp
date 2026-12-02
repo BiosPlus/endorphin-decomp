@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/Text.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AdvXMLParser_Text.h"
 
 // [0x0063E180] AdvXMLParser::Text::vfunc_3 (23 bytes)
 namespace lift_0063E180 {

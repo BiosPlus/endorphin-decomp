@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/TaskTemplate.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_TaskTemplate.h"
 
 // [0x0050AA00] NMData::TaskTemplate::vfunc_13 (69 bytes)
 namespace lift_0050AA00 {

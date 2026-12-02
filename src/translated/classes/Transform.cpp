@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/Transform.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Transform.h"
 
 // [0x00593630]
 namespace lift_00593630 {
@@ -11,7 +12,7 @@ namespace lift_00593630 {
 // @field Transform +0xE4 void* field_0xE4
 // @field Transform +0xEC uint32_t field_0xEC
 void fn_00593630(void* self) {
-    void* mat = lift_field<void*>(self, 0xE4);
+    void* mat = lift_field<void*>(self, lifted_layout::Transform_Fields::kOffset_field_0xE4);
     lift_field<float>(mat, 0x00) = 1.0f;
     lift_field<float>(mat, 0x04) = 0.0f;
     lift_field<float>(mat, 0x08) = 0.0f;
@@ -28,7 +29,7 @@ void fn_00593630(void* self) {
     lift_field<float>(mat, 0x34) = 0.0f;
     lift_field<float>(mat, 0x38) = 0.0f;
     lift_field<float>(mat, 0x3C) = 1.0f;
-    lift_field<uint32_t>(self, 0xEC) = 2;
+    lift_field<uint32_t>(self, lifted_layout::Transform_Fields::kOffset_field_0xEC) = 2;
     ext_00587880(self);
 }
 } // namespace lift_00593630
@@ -65,12 +66,12 @@ inline T lift_slot(int value) {
 void fn_00593AE0(void* self, void* parent) {
     // Interface subobject at +0x04: fetch its vtable and call slot 2 with
     // mem_00B40640 as argument. The result is the matrix base pointer.
-    void** const vtbl = static_cast<void**>(lift_field<void*>(self, 0x04));
+    void** const vtbl = static_cast<void**>(lift_field<void*>(self, lifted_layout::Transform_Fields::kOffset_field_0x04));
     using IfaceFn = void* (*)(void* self_iface, uint32_t arg);
     void* const matrix = reinterpret_cast<IfaceFn>(vtbl[2])(
         static_cast<unsigned char*>(self) + 0x04, static_cast<uint32_t>(mem_00B40640));
 
-    const uint32_t kind = lift_field<uint32_t>(self, 0xEC);
+    const uint32_t kind = lift_field<uint32_t>(self, lifted_layout::Transform_Fields::kOffset_field_0xEC);
 
     // Kind 2 with an identity matrix (tolerance 1e-6) needs no further work.
     if (kind == 2 &&
@@ -155,7 +156,7 @@ void __thiscall fn_00593910(void* self, void* arg0) {
     mat[14] = 0.0f;
     mat[15] = 1.0f;
 
-    lift_field<uint32_t>(self, 0xEC) = 2u;
+    lift_field<uint32_t>(self, lifted_layout::Transform_Fields::kOffset_field_0xEC) = 2u;
 
     uint32_t node = ext_0063F530(arg0, mem_00A9F34C, 0u, 1u);
     if (is_sentinel_00593910(node)) {
@@ -192,7 +193,7 @@ void __thiscall fn_00593910(void* self, void* arg0) {
         uint8_t data[28];
     } str_val;
     get_str(item_ptr, &str_val);
-    lift_field<uint32_t>(self, 0xEC) = static_cast<uint32_t>(ext_00593710(str_val.data));
+    lift_field<uint32_t>(self, lifted_layout::Transform_Fields::kOffset_field_0xEC) = static_cast<uint32_t>(ext_00593710(str_val.data));
 }
 } // namespace lift_00593910
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/Locator.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "UtilityGraphics_Locator.h"
 #include <cstdint>
 
 // [0x00539510]

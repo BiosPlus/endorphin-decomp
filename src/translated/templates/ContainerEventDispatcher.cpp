@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/ContainerEventDispatcher.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ContainerEventDispatcher.h"
 
 // [0x0047AF80]
 namespace lift_0047AF80 {

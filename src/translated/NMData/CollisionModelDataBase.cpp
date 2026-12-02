@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/CollisionModelDataBase.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_CollisionModelDataBase.h"
 #include <new>
 #include <string>
 

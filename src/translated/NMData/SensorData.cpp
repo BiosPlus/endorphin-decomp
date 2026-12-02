@@ -30,10 +30,10 @@ extern void __thiscall fn_0060E540(uint8_t* self) {
     clear_str(self + 0x14);
     clear_str(self + 0x154);
 
-    lift_field<float>(self, 0x174) = -1.0f;
-    lift_field<int32_t>(self, 0xe8) = -1;
-    lift_field<uint32_t>(self, 0x170) = 0;
-    lift_field<float>(self, 0x178) = 1.0f;
+    lift_field<float>(self, lifted_layout::NMData_SensorData_Fields::kOffset_field_0x174) = -1.0f;
+    lift_field<int32_t>(self, lifted_layout::NMData_SensorData_Fields::kOffset_field_0xe8) = -1;
+    lift_field<uint32_t>(self, lifted_layout::NMData_SensorData_Fields::kOffset_field_0x170) = 0;
+    lift_field<float>(self, lifted_layout::NMData_SensorData_Fields::kOffset_field_0x178) = 1.0f;
 
     (void)mem_00A9F058;
     (void)mem_00A9F164;
@@ -82,8 +82,8 @@ void* __thiscall fn_0060E590(void* self, void* target) {
         ext_00427550(&child, c_str(field_0x154));
     }
 
-    float val_174 = lift_field<float>(self, 0x174);
-    float val_178 = lift_field<float>(self, 0x178);
+    float val_174 = lift_field<float>(self, lifted_layout::NMData_SensorData_Fields::kOffset_field_0x174);
+    float val_178 = lift_field<float>(self, lifted_layout::NMData_SensorData_Fields::kOffset_field_0x178);
     if (val_174 != mem_0093F7B8 || val_178 != 1.0f) {
         void* group = ext_006404E0(target, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F164)));
         void* node1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(group, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F058)), 0)));

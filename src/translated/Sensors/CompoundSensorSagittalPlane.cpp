@@ -73,7 +73,7 @@ void fn_0062F100(void* self) {
     const float V1 = A2 * T0 - A0 * T2;
     const float V2 = A0 * T1 - A1 * T0;
 
-    float* pW = reinterpret_cast<float*>(ext_005B6930(lift_field<void*>(self, 0x38)));
+    float* pW = reinterpret_cast<float*>(ext_005B6930(lift_field<void*>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_field_0x38)));
     const float W0 = pW[0];
     const float W1 = pW[1];
     const float W2 = pW[2];
@@ -90,14 +90,14 @@ void fn_0062F100(void* self) {
     const double q0 = Q0, q1 = Q1, q2 = Q2;
     const double w0 = W0, w1 = W1, w2 = W2;
 
-    lift_field<double>(self, 0x58) =
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_field_0x58) =
         (p2 - q2) * w1 + (q2 - w2) * p1 + (w2 - p2) * q1;
-    lift_field<double>(self, 0x60) =
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_field_0x60) =
         (q0 - w0) * p2 + (p0 - q0) * w2 + (w0 - p0) * q2;
-    lift_field<double>(self, 0x68) =
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_field_0x68) =
         (q1 - w1) * p0 + (p1 - q1) * w0 + (w1 - p1) * q0;
     // Scalar triple product Q . (P x W)
-    lift_field<double>(self, 0x70) =
+    lift_field<double>(self, lifted_layout::Sensors_CompoundSensorSagittalPlane_Fields::kOffset_field_0x70) =
         -w0 * (q2 * p1 - q1 * p2)
         - p0 * (q1 * w2 - q2 * w1)
         - q0 * (w1 * p2 - w2 * p1);

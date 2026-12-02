@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/SensorTreeCentreOfMassVelocity.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Sensors_SensorTreeCentreOfMassVelocity.h"
 #include <cstring>
 
 // [0x005FF200] Sensors::SensorTreeCentreOfMassVelocity::vfunc_14 (51 bytes)

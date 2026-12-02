@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/EffectorGroup.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "EffectorGroup.h"
 
 // [0x005F40C0]
 namespace lift_005F40C0 {

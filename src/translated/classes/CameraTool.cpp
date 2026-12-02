@@ -21,12 +21,12 @@ extern const void* (*ext_vfunc_0x18)(void* self, const void* arg);
 // @field CameraTool +0x44 uint8_t[64] field_0x44
 // @field CameraTool +0x88 void* field_0x88
 void fn_00543470(void* self) {
-    if (lift_field<void*>(self, 0x88) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::CameraTool_Fields::kOffset_field_0x88) == nullptr) {
         return;
     }
 
     const void* src = ext_vfunc_0x78(self);
-    void* sub = lift_field<void*>(self, 0x88);
+    void* sub = lift_field<void*>(self, lifted_layout::CameraTool_Fields::kOffset_field_0x88);
     const void* block = ext_vfunc_0x18(sub, src);
 
     std::memcpy(static_cast<uint8_t*>(self) + 0x04, block, 64);
@@ -261,16 +261,16 @@ uint32_t __thiscall fn_00543930(void* self, const int32_t* prevPos, const int32_
 
     if (doOrbit) {
         void* target = lift_field<void*>(self, lifted_layout::CameraTool_Fields::kOffset_child_0x04);
-        float scale = lift_field<float>(self, 0xb4);
+        float scale = lift_field<float>(self, lifted_layout::CameraTool_Fields::kOffset_field_0xb4);
         ext_00541890(target, static_cast<float>(dx) * scale);
         ext_00541940(target, static_cast<float>(dy) * scale);
     } else if (doPan) {
         void* target = lift_field<void*>(self, lifted_layout::CameraTool_Fields::kOffset_child_0x04);
-        float scale = lift_field<float>(self, 0xb8);
+        float scale = lift_field<float>(self, lifted_layout::CameraTool_Fields::kOffset_field_0xb8);
         ext_005419F0(target, static_cast<float>(dx) * scale, static_cast<float>(dy) * scale);
     } else if (doZoom) {
         void* target = lift_field<void*>(self, lifted_layout::CameraTool_Fields::kOffset_child_0x04);
-        float scale = lift_field<float>(self, 0xbc);
+        float scale = lift_field<float>(self, lifted_layout::CameraTool_Fields::kOffset_field_0xbc);
         int32_t abs_dy = std::abs(dy);
         int32_t abs_dx = std::abs(dx);
         int32_t delta = (abs_dy >= abs_dx) ? dy : dx;
@@ -278,7 +278,7 @@ uint32_t __thiscall fn_00543930(void* self, const int32_t* prevPos, const int32_
         ext_005417E0(target, zoom_arg);
     }
 
-    void* obj88 = lift_field<void*>(self, 0x88);
+    void* obj88 = lift_field<void*>(self, lifted_layout::CameraTool_Fields::kOffset_field_0x88);
     if (obj88 != nullptr && (doPan || doOrbit || doZoom)) {
         using VFunc6C = void(__thiscall*)(void*);
         void** vtbl = *reinterpret_cast<void***>(obj88);

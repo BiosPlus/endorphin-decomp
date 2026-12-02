@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/Geometry.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Geometry.h"
 
 // [0x005B5C30]
 namespace lift_005B5C30 {
@@ -16,7 +17,7 @@ void* fn_005B5C30(void* self, void* a1, uint32_t a2) {
     }
 
     // Original: child = [self+0x0C]; vtable = [child]; slot 0x48 -> call with ecx=child, args (a1, a2).
-    void* child = lift_field<void*>(self, 0x0C);
+    void* child = lift_field<void*>(self, lifted_layout::Geometry_Fields::kOffset_field_0x0C);
     void** vtbl = *reinterpret_cast<void***>(child);
     using SlotFn = void (*)(void* self, void* a1, uint32_t a2);
     reinterpret_cast<SlotFn>(vtbl[0x48 / sizeof(void*)])(child, a1, a2);

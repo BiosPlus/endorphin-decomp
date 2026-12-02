@@ -49,8 +49,8 @@ void fn_005AC560(void* self) {
     using FwdFn = void (*)(void* thisPtr, uint32_t value, void* outPtr);
     reinterpret_cast<FwdFn>(vslot(target, 0xA0))(
         target,
-        lift_field<uint32_t>(self, 0x10),
-        &lift_field<uint32_t>(self, 0x18));
+        lift_field<uint32_t>(self, lifted_layout::Commands_MirrorCommand_Fields::kOffset_field_0x10),
+        &lift_field<uint32_t>(self, lifted_layout::Commands_MirrorCommand_Fields::kOffset_field_0x18));
 
     // Call target's vfunc at +0x8C with no arguments.
     target = lift_field<void*>(self, lifted_layout::Commands_MirrorCommand_Fields::kOffset_target);

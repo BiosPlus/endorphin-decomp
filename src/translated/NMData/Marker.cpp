@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/Marker.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_Marker.h"
 #include <cstdint>
 #include <string>
 
@@ -115,7 +116,7 @@ std::string* __thiscall fn_008704D0(void* self, std::string* out) {
     (void)&mem_00A9F1B0; (void)&mem_00A9F3B8; (void)&mem_00A9F744; (void)&mem_00A9F7F4; (void)&mem_00B40640;
 
     // First: member sub-object (at this+0x174, vptr at +4) fills *out via its vtable slot 3.
-    unsigned char* member = static_cast<unsigned char*>(lift_field<void*>(self, 0x174));
+    unsigned char* member = static_cast<unsigned char*>(lift_field<void*>(self, lifted_layout::NMData_Marker_Fields::kOffset_field_0x174));
     void* obj = member + 4;
     void** obj_vt = *reinterpret_cast<void***>(obj);
     using vfn3_t = void (__thiscall*)(void* self_, std::string* out_);
@@ -184,14 +185,14 @@ void __thiscall fn_00870650(void* self, void* owner) {
     uint32_t r = ext_0063EFE0(owner, reinterpret_cast<const char*>(static_cast<uintptr_t>(key)));
     bool assign = true;
     if (!isSentinel(r)) {
-        lift_field<uint32_t>(self, 0x170) = 0;
+        lift_field<uint32_t>(self, lifted_layout::NMData_Marker_Fields::kOffset_field_0x170) = 0;
     } else {
         key = mem_00A9F744;
         r = ext_0063EFE0(owner, reinterpret_cast<const char*>(static_cast<uintptr_t>(key)));
         if (isSentinel(r)) {
             assign = false;
         } else {
-            lift_field<uint32_t>(self, 0x170) = 1;
+            lift_field<uint32_t>(self, lifted_layout::NMData_Marker_Fields::kOffset_field_0x170) = 1;
         }
     }
 
@@ -313,7 +314,7 @@ uint8_t __thiscall fn_00870C20(void* self, void* arg0) {
 
     void* obj = lift_field<void*>(arg0, 0x20C);
     void* mgr = lift_field<void*>(obj, 0x18C);
-    lift_field<void*>(self, 0x168) = mgr;
+    lift_field<void*>(self, lifted_layout::NMData_Marker_Fields::kOffset_field_0x168) = mgr;
 
     void* name_ref = reinterpret_cast<uint8_t*>(self) + 0x8;
     void* target = reinterpret_cast<uint8_t*>(mgr) + 0x5E0;
@@ -329,7 +330,7 @@ uint8_t __thiscall fn_00870C20(void* self, void* arg0) {
 
     using RegisterFn = void(__thiscall*)(void*, Msvc8String, void*);
     reinterpret_cast<RegisterFn>(&ext_005A2340)(
-        reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x168)) + 0x5E0,
+        reinterpret_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::NMData_Marker_Fields::kOffset_field_0x168)) + 0x5E0,
         str_copy,
         base_self);
 
@@ -363,7 +364,7 @@ void* __thiscall fn_00870460(void* self, void* arg1) {
     void* node = ext_006404E0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F064)));
     ext_0058F650(self, node);
 
-    uint32_t key = (lift_field<uint32_t>(self, 0x170) != 0) ? mem_00A9F744 : mem_00A9F7F4;
+    uint32_t key = (lift_field<uint32_t>(self, lifted_layout::NMData_Marker_Fields::kOffset_field_0x170) != 0) ? mem_00A9F744 : mem_00A9F7F4;
     void* child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(key)));
 
     using c_str_fn = const char* (__thiscall*)(void*);
@@ -406,7 +407,7 @@ uint8_t __thiscall fn_00870C90(void* self, void* arg1, void* arg2) {
     void* temp_arg = marker_base;
     ext_0041A920(&vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&temp_arg)));
 
-    uint32_t* cur = *reinterpret_cast<uint32_t**>(static_cast<char*>(self) + 0x74);
+    uint32_t* cur = lift_field<uint32_t*>(self, lifted_layout::NMData_Marker_Fields::kOffset_field_0x74);
     char* src_vec = static_cast<char*>(self) + 0x70;
     auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
 
@@ -447,10 +448,10 @@ uint8_t __thiscall fn_00870C90(void* self, void* arg1, void* arg2) {
     auto vfunc_44 = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl_arg1[0x44 / 4]);
     vfunc_44(arg1, &vec);
 
-    void* obj_88 = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x88);
+    void* obj_88 = lift_field<void*>(self, lifted_layout::NMData_Marker_Fields::kOffset_field_0x88);
     ext_00587470(obj_88, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(marker_base)));
 
-    char* obj_168 = *reinterpret_cast<char**>(static_cast<char*>(self) + 0x168);
+    char* obj_168 = lift_field<char*>(self, lifted_layout::NMData_Marker_Fields::kOffset_field_0x168);
     void** vtbl_marker = *reinterpret_cast<void***>(marker_base);
     auto vfunc_24 = reinterpret_cast<void*(__thiscall*)(void*)>(vtbl_marker[0x24 / 4]);
     void* str_ref = vfunc_24(marker_base);

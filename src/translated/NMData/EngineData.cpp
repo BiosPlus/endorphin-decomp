@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/EngineData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_EngineData.h"
 
 // [0x004BA3B0] NMData::EngineData::vfunc_14 (131 bytes)
 namespace lift_004BA3B0 {

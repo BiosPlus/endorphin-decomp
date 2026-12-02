@@ -46,10 +46,10 @@ namespace lift_005ACF20 {
 // @field Commands::RemoveCollisionModelCommand +0x18 void* previousObject
 void fn_005ACF20(void* self) {
     uint8_t* base = static_cast<uint8_t*>(self);
-    if (*reinterpret_cast<void**>(base + 0x14) == nullptr) {
+    if (lift_field<void*>(base, lifted_layout::Commands_RemoveFluidObjectCommand_Fields::kOffset_owner) == nullptr) {
         return;
     }
-    void* obj = *reinterpret_cast<void**>(base + 0x10);
+    void* obj = lift_field<void*>(base, lifted_layout::Commands_RemoveFluidObjectCommand_Fields::kOffset_object);
     if (obj == nullptr) {
         return;
     }
@@ -58,19 +58,19 @@ void fn_005ACF20(void* self) {
     ext_00468F70(reinterpret_cast<void*>(static_cast<intptr_t>(g)),
                  static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
 
-    void* edi = *reinterpret_cast<void**>(base + 0x10);
-    void* old = *reinterpret_cast<void**>(base + 0x18);
+    void* edi = lift_field<void*>(base, lifted_layout::Commands_RemoveFluidObjectCommand_Fields::kOffset_object);
+    void* old = lift_field<void*>(base, lifted_layout::Commands_RemoveFluidObjectCommand_Fields::kOffset_previousObject);
     if (edi != old && old != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(old);
         auto dtor = reinterpret_cast<void (*)(void*, int)>(vtbl[0]);
         dtor(old, 1);
     }
-    *reinterpret_cast<void**>(base + 0x18) = edi;
+    lift_field<void*>(base, lifted_layout::Commands_RemoveFluidObjectCommand_Fields::kOffset_previousObject) = edi;
 
     ext_00528B60(static_cast<uint8_t*>(obj) + 0x0c);
 
-    void* obj2 = *reinterpret_cast<void**>(base + 0x10);
-    void* ownerPtr = *reinterpret_cast<void**>(base + 0x14);
+    void* obj2 = lift_field<void*>(base, lifted_layout::Commands_RemoveFluidObjectCommand_Fields::kOffset_object);
+    void* ownerPtr = lift_field<void*>(base, lifted_layout::Commands_RemoveFluidObjectCommand_Fields::kOffset_owner);
     ext_005BF5B0(ownerPtr, obj2);
 }
 } // namespace lift_005ACF20

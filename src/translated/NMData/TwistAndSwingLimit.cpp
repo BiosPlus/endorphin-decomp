@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/TwistAndSwingLimit.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_TwistAndSwingLimit.h"
 
 // [0x0061F310]
 namespace lift_0061F310 {

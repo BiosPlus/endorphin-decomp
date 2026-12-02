@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/VMCActionDocManager.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "VMCActionDocManager.h"
 
 // [0x00467F00] VMCActionDocManager::vfunc_13 (30 bytes)
 namespace lift_00467F00 {

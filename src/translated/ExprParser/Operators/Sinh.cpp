@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Sinh.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_Sinh.h"
 #include <cmath>
 
 // [0x006A1BD0] ExprParser::Operators::Sinh::vfunc_3 (56 bytes)
@@ -9,7 +10,7 @@
 // @summary Evaluates the operand via its vfunc_1, applies sinh (float-rounded), and passes the result to the operand's vfunc_7.
 // @field ExprParser::Operators::Sinh +0x04 void* operand
 void fn_006A1BD0(void* self) {
-    void* operand = lift_field<void*>(self, 0x04);
+    void* operand = lift_field<void*>(self, lifted_layout::ExprParser_Operators_Sinh_Fields::kOffset_operand);
     void** vtbl = *reinterpret_cast<void***>(operand);
 
     using EvalFn = float (*)(void* thisp, void* ctx);

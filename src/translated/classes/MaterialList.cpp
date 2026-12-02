@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/MaterialList.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MaterialList.h"
 #include <cstdint>
 #include <new>
 #include <string>
@@ -60,7 +61,7 @@ void* __thiscall fn_0052A940(void* self, void* arg) {
 
     ListIter it;
     it.container = base + 0x08;
-    it.node = *reinterpret_cast<void**>(*reinterpret_cast<void**>(base + 0x0C));
+    it.node = *reinterpret_cast<void**>(lift_field<void*>(base, lifted_layout::MaterialList_Fields::kOffset_field_0x0c));
 
     for (;;) {
         if (it.container == nullptr || it.container != base + 0x08) {

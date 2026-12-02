@@ -44,12 +44,12 @@ bool __stdcall sub_004EBA60(void* self, uint32_t unused_arg) {
         reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134))();
     };
 
-    uint32_t end = lift_field<uint32_t>(self, 0x8);
-    if (lift_field<uint32_t>(self, 0x4) > end) {
+    uint32_t end = lift_field<uint32_t>(self, lifted_layout::GuiBaseElement_Fields::kOffset_field_0x08);
+    if (lift_field<uint32_t>(self, lifted_layout::GuiBaseElement_Fields::kOffset_field_0x04) > end) {
         invalid_parameter();
     }
-    uint32_t begin = lift_field<uint32_t>(self, 0x4);
-    if (begin > lift_field<uint32_t>(self, 0x8)) {
+    uint32_t begin = lift_field<uint32_t>(self, lifted_layout::GuiBaseElement_Fields::kOffset_field_0x04);
+    if (begin > lift_field<uint32_t>(self, lifted_layout::GuiBaseElement_Fields::kOffset_field_0x08)) {
         invalid_parameter();
     }
 

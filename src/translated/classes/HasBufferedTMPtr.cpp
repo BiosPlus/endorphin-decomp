@@ -15,7 +15,7 @@ extern uint32_t mem_00AEE8A8;
 extern void* mem_009253C8; // ".sb"
 
 void HasBufferedTMPtr_vfunc_11(void* self) {
-    uint32_t index = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x4);
+    uint32_t index = lift_field<uint32_t>(self, lifted_layout::HasBufferedTMPtr_Fields::kOffset_index);
     uint32_t obj = mem_00AEE8A8;
     uint32_t result = ext_00661B50(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), index);
     using GlMultMatrixfFn = void (*)(const float*);

@@ -16,9 +16,8 @@
 void __thiscall fn_005C2FB0(void* self, const float* vec3) {
     uint8_t* adj_this = reinterpret_cast<uint8_t*>(self) - 0x14C;
     float vec4[4] = { vec3[0], vec3[1], vec3[2], 1.0f };
-    void** vtable = *reinterpret_cast<void***>(adj_this);
-    using VFunc5 = void(__thiscall*)(void*, float*);
-    reinterpret_cast<VFunc5>(vtable[5])(adj_this, vec4);
+    // RenderObjectOwner vtable slot 5 (+0x14)
+    lift_vcall<void>(adj_this, 5, static_cast<float*>(vec4));
 }
 
 // [0x005C3840]
@@ -86,28 +85,26 @@ void* fn_005C3E20(void* self, void* arg1, uint32_t arg2) {
 // @field NMData::CollisionModelData +0x10 void* field_0x10
 // @field NMData::CollisionModelData +0x15c void* field_0x15c
 extern "C" void __thiscall fn_005C3AB0(void* self, const float* scale) {
-    if (lift_field<void*>(self, 0x15c) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x15c) == nullptr) {
         return;
     }
 
     void* sub = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_base3);
-    void** subVt = *reinterpret_cast<void***>(sub);
 
     float t[3] = {0.0f, 0.0f, 0.0f};
-    reinterpret_cast<void (*)(void*, float*)>(subVt[6])(sub, t);
+    lift_vcall<void>(sub, 6, static_cast<float*>(t)); // RenderObjectOwner vtable slot 6 (+0x18: ZeroFloat4Out)
 
     const float s = scale[0];
     t[0] = s * t[0];
     t[1] = s * t[1];
     t[2] = s * t[2];
 
-    reinterpret_cast<void (*)(void*, float*)>(subVt[5])(sub, t);
+    lift_vcall<void>(sub, 5, static_cast<float*>(t)); // RenderObjectOwner vtable slot 5 (+0x14)
 
-    void* target = lift_field<void*>(self, 0x10);
+    void* target = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x10);
     if (target != nullptr) {
-        void* render = const_cast<float*>(reinterpret_cast<const float*>(ext_005B11F0(lift_field<void*>(self, 0x15c))));
-        void** targetVt = *reinterpret_cast<void***>(target);
-        reinterpret_cast<void (*)(void*, void*)>(targetVt[13])(target, render);
+        void* render = const_cast<float*>(reinterpret_cast<const float*>(ext_005B11F0(lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x15c))));
+        lift_vcall<void>(target, 13, render); // RenderObjectOwner vtable slot 13 (+0x34)
     }
 }
 
@@ -132,18 +129,16 @@ struct Vec3 {
 }
 
 void fn_005C3B40(void* self, const float* scale) {
-    void* kind_obj = lift_field<void*>(self, 0x15C);
+    void* kind_obj = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x15c);
     if (kind_obj == nullptr) {
         return;
     }
 
-    // Sub-object at +0x0C: vtable slot 6 fills the vector, slot 5 consumes it.
+    // Sub-object at +0x0C: RenderObjectOwner vtable slot 6 (+0x18) fills the vector, slot 5 (+0x14) consumes it.
     void* sub = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_base3);
-    void* const* sub_vt = *reinterpret_cast<void* const* const*>(sub);
 
     Vec3 v{0.0f, 0.0f, 0.0f};
-    auto get_vec = reinterpret_cast<void (*)(void*, Vec3*)>(sub_vt[6]);
-    get_vec(sub, &v);
+    lift_vcall<void>(sub, 6, &v);
 
     const uint32_t kind = lift_field<uint32_t>(kind_obj, 8);
     if (kind == 5u || kind == 4u) {
@@ -152,15 +147,12 @@ void fn_005C3B40(void* self, const float* scale) {
         v.z = v.z * *scale;
     }
 
-    auto set_vec = reinterpret_cast<void (*)(void*, Vec3*)>(sub_vt[5]);
-    set_vec(sub, &v);
+    lift_vcall<void>(sub, 5, &v);
 
-    void* obj2 = lift_field<void*>(self, 0x10);
+    void* obj2 = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x10);
     if (obj2 != nullptr) {
-        void* const* obj2_vt = *reinterpret_cast<void* const* const*>(obj2);
         const float* r = reinterpret_cast<const float*>(ext_005B11F0(kind_obj));
-        auto fn13 = reinterpret_cast<void (*)(void*, const float*)>(obj2_vt[13]);
-        fn13(obj2, r);
+        lift_vcall<void>(obj2, 13, r); // vtable slot 13 (+0x34)
     }
 }
 
@@ -196,23 +188,22 @@ namespace lift_005C37A0 {
 void fn_005C37A0(void* self, const void* arg) {
     char* base = static_cast<char*>(self);
 
-    void* buffered = *reinterpret_cast<void**>(base + 0x150);
+    void* buffered = lift_field<void*>(base, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_sub1);
     if (buffered == nullptr) {
         return;
     }
 
     ext_005B1AB0(buffered, static_cast<int>(reinterpret_cast<uintptr_t>(arg)), static_cast<const float*>(nullptr));
 
-    void* iface = *reinterpret_cast<void**>(base + 0x4);
+    void* iface = lift_field<void*>(base, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_base1);
     if (iface == nullptr) {
         return;
     }
 
     const float* value = reinterpret_cast<const float*>(ext_005B11F0(buffered));
 
-    void** vtbl = *reinterpret_cast<void***>(iface);
-    auto fn = reinterpret_cast<void (__thiscall*)(void*, const float*)>(vtbl[0x34 / sizeof(void*)]);
-    fn(iface, value);
+    // vtable slot 13 (+0x34)
+    lift_vcall<void>(iface, 13, value);
 }
 } // namespace lift_005C37A0
 
@@ -226,16 +217,14 @@ namespace lift_005C38B0 {
 
 void __thiscall fn_005C38B0(void* self, uint32_t arg1) {
     auto* base = static_cast<uint8_t*>(self);
-    void* target = *reinterpret_cast<void**>(base + 0x18);
+    void* target = lift_field<void*>(base, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x18);
     if (!target) {
         return;
     }
 
     uint8_t* iface = base - 0x150;
-    uintptr_t vtable = *reinterpret_cast<uintptr_t*>(iface);
-    using VFunc = const void* (__thiscall*)(void*, uint32_t);
-    VFunc fn = *reinterpret_cast<VFunc*>(vtable + 0x14);
-    const void* src = fn(iface, arg1);
+    // TransformInterface vtable slot 5 (+0x14)
+    const void* src = lift_vcall<const void*>(iface, 5, arg1);
 
     void* dst = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00648480(target)));
     std::memcpy(dst, src, 64);
@@ -282,9 +271,8 @@ extern void __fastcall fn_005C37E0(void* self, void* edx, const float* src)
     v[3] = 0.0f;
     void* obj = *(void**)(base + 0x4);
     if (obj) {
-        void** vt = *(void***)obj;
-        typedef void (__thiscall *Fn)(void*, float*);
-        ((Fn)vt[0x34 / 4])(obj, v);
+        // vtable slot 13 (+0x34)
+        lift_vcall<void>(obj, 13, static_cast<float*>(v));
     }
 }
 } // namespace lift_005C37E0
@@ -315,13 +303,13 @@ void fn_005C4020(void* self) {
     (void)&mem_00924FF4;
 
     // Original: std::string temp("<literal>"); this->field_0x17c = temp; temp.~string();
-    lift_field<std::string>(self, 0x17C) = std::string(mem_00928B5D);
+    lift_field<std::string>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x17c) = std::string(mem_00928B5D);
 
-    lift_field<uint32_t>(self, 0x198) = 0;
-    lift_field<uint8_t>(self, 0x19C) = 1;
-    lift_field<uint8_t>(self, 0x19D) = 1;
-    lift_field<uint8_t>(self, 0x19E) = 1;
-    lift_field<uint8_t>(self, 0x19F) = 0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x198) = 0;
+    lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19c) = 1;
+    lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19d) = 1;
+    lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19e) = 1;
+    lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19f) = 0;
 
     ext_005C3660(self);
 }
@@ -388,13 +376,12 @@ bool __thiscall fn_005C31D0(void* self, void* arg) {
 
     // self is the RenderObjectOwner/Updateable sub-object at +0xC of the primary object.
     unsigned char* primary = static_cast<unsigned char*>(self) - 0xC;
-    unsigned char* vtbl_bytes = *reinterpret_cast<unsigned char**>(primary);
-    GetStringFn get_string = *reinterpret_cast<GetStringFn*>(vtbl_bytes + 0xF8);
 
     // Local std::string temp (MSVC 2005 layout, 0x1C bytes).
     alignas(8) unsigned char tmp[0x1C] = {};
 
-    const void* src = get_string(primary, tmp);
+    // NMData::CollisionModelData vtable slot 62 (+0xF8: vfunc_62)
+    const void* src = lift_vcall<const void*>(primary, 62, static_cast<void*>(tmp));
 
     // String assign into self+8 (= primary+0x14) via the IAT-bound operator=.
     StringAssignFn string_assign =
@@ -434,9 +421,8 @@ bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
         void* sub = lift_field<void*>(obj, 0x20C);
         void* q = lift_field<void*>(sub, 0x18C);
         if (q != nullptr) {
-            void** vt = *reinterpret_cast<void***>(q);
-            auto query = reinterpret_cast<bool (*)(void*)>(vt[0x48 / 4]);
-            if (!query(q)) {
+            // vtable slot 18 (+0x48)
+            if (!lift_vcall<bool>(q, 18)) {
                 return false;
             }
         }
@@ -452,13 +438,13 @@ bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
 
     // Walk the uint32 range [this+0x74, this+0x78), pushing each element into a temp vector.
     uint32_t vec[3] = {0, 0, 0};
-    uint32_t it = lift_field<uint32_t>(self, 0x74);
-    if (it > lift_field<uint32_t>(self, 0x78)) {
+    uint32_t it = lift_field<uint32_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x74);
+    if (it > lift_field<uint32_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x78)) {
         mem_00925134();
     }
     for (;;) {
-        uint32_t end = lift_field<uint32_t>(self, 0x78);
-        if (lift_field<uint32_t>(self, 0x74) > end) {
+        uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x78);
+        if (lift_field<uint32_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x74) > end) {
             mem_00925134();
         }
         if (it == end) {
@@ -468,7 +454,7 @@ bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
             mem_00925134();
         }
         ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(it)))));
-        if (!(it < lift_field<uint32_t>(self, 0x78))) {
+        if (!(it < lift_field<uint32_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x78))) {
             mem_00925134();
         }
         it += 4;
@@ -478,11 +464,9 @@ bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
     value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self_m12));
     ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)));
 
-    // Notify arg1 via its vtable slot 0x44 (index 17); it writes an error/status code into ret_code.
+    // Notify arg1 via its vtable slot 17 (+0x44); it writes an error/status code into ret_code.
     uint32_t ret_code = 0;
-    void** vt2 = *reinterpret_cast<void***>(arg1);
-    auto notify = reinterpret_cast<void (*)(void*, uint32_t*)>(vt2[0x44 / 4]);
-    notify(arg1, &ret_code);
+    lift_vcall<void>(arg1, 17, &ret_code);
 
     obj = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_sub3);
     ext_005BF460(obj, self_m12);
@@ -541,15 +525,15 @@ void fn_005C87C0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
         newObj = ext_006486B0(created);
     }
 
-    void* old = lift_field<void*>(self, 0x16C);
+    void* old = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x16c);
     if (newObj != old && old != nullptr) {
         ext_00648790(old);
         ext_006A5C5C(old);
     }
 
-    lift_field<void*>(self, 0x16C) = newObj;
+    lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x16c) = newObj;
     ext_00648530(newObj, reinterpret_cast<uint8_t*>(self), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a1)), a2, a3);
-    lift_field<uint8_t>(self, 0x168) = 0;
+    lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x168) = 0;
 }
 } // namespace lift_005C87C0
 
@@ -572,8 +556,6 @@ extern int mem_00924FF4;
 // @field NMData::CollisionModelData +0x15C void* field_0x15c
 // @field NMData::CollisionModelData +0x160 uint8_t field_0x160
 void* fn_005C84C0(void* self, void* arg) {
-    typedef void* (*VSlotFn)(void* thisPtr, void* a);
-
     // Metadata-only references (see declarations above); address-of only, no runtime effect.
     (void)&mem_00924FDC;
     (void)&mem_00924FF4;
@@ -582,13 +564,11 @@ void* fn_005C84C0(void* self, void* arg) {
     void* transformIface = reinterpret_cast<unsigned char*>(self) + 0x04;
     void* linkSlot = reinterpret_cast<unsigned char*>(self) + 0x0C;
 
-    void* x = lift_field<void*>(self, 0x15C);
-    bool haveX = (x != nullptr) && (lift_field<uint8_t>(self, 0x160) != 0);
+    void* x = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x15c);
+    bool haveX = (x != nullptr) && (lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x160) != 0);
 
-    // vslot 11 (offset 0x2C) of the TransformInterface vtable, called with linkSlot as its argument.
-    void** vtbl = *reinterpret_cast<void***>(transformIface);
-    VSlotFn slot11 = reinterpret_cast<VSlotFn>(vtbl[11]);
-    void* v = slot11(transformIface, linkSlot);
+    // TransformInterface vtable slot 11 (+0x2C), called with linkSlot as its argument.
+    void* v = lift_vcall<void*>(transformIface, 11, linkSlot);
 
     void* result;
     if (haveX) {
@@ -665,19 +645,19 @@ void fn_005C4100(void* self, void* obj) {
 
     ext_0058F630(self, obj);
 
-    lookup_and_compare(obj, mem_00A9F568, &lift_field<uint8_t>(self, 0x19C));
-    lookup_and_compare(obj, mem_00A9F56C, &lift_field<uint8_t>(self, 0x19D));
-    lookup_and_compare(obj, mem_00A9F564, &lift_field<uint8_t>(self, 0x19E));
-    lookup_and_compare(obj, mem_00A9F724, &lift_field<uint8_t>(self, 0x160));
+    lookup_and_compare(obj, mem_00A9F568, &lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19c));
+    lookup_and_compare(obj, mem_00A9F56C, &lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19d));
+    lookup_and_compare(obj, mem_00A9F564, &lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19e));
+    lookup_and_compare(obj, mem_00A9F724, &lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x160));
 
     uint32_t r = ext_0063EFE0(obj, as_cstr(mem_00A9FAB4));
     if (!is_sentinel(r)) {
         uint32_t slot = ext_0063EFE0(obj, as_cstr(mem_00A9FAB4));
-        ext_00427640(&lift_field<uint8_t>(self, 0x19F), &slot, static_cast<uint8_t*>(nullptr));
+        ext_00427640(&lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19f), &slot, static_cast<uint8_t*>(nullptr));
     }
 
     uint32_t name_item = ext_0063EFE0(obj, as_cstr(mem_00A9F7B8));
-    ext_004275E0(&lift_field<std::string>(self, 0x17C), as_ptr(name_item));
+    ext_004275E0(&lift_field<std::string>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x17c), as_ptr(name_item));
 
     uint32_t r2 = ext_0063F530(obj, static_cast<uint32_t>(mem_00A9EF58), 0, 1);
     if (is_sentinel(r2)) {
@@ -690,12 +670,11 @@ void fn_005C4100(void* self, void* obj) {
         fresh = ext_005B3500(node);
     }
 
-    void* old = lift_field<void*>(self, 0x15C);
+    void* old = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x15c);
     if (fresh != old && old != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(old);
-        reinterpret_cast<void (*)(void*, int)>(vtbl[0])(old, 1);
+        lift_vcall<void>(old, 0, int{1}); // vtable slot 0 (+0x00: scalar deleting dtor)
     }
-    lift_field<void*>(self, 0x15C) = fresh;
+    lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x15c) = fresh;
 
     void* back = self ? static_cast<void*>(reinterpret_cast<uint8_t*>(self) + 0x158) : nullptr;
     lift_field<void*>(fresh, 0x48) = back;
@@ -752,28 +731,28 @@ extern void* __thiscall fn_005C4390(void* self, void* arg) {
     void* obj = ext_006404E0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9EDCC))));
     ext_0058F650(self, obj);
 
-    std::string& name = lift_field<std::string>(self, 0x17C);
+    std::string& name = lift_field<std::string>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x17c);
     if (!name.empty()) {
         void* child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F7B8))));
         ext_00427550(&child, name.c_str());
     }
 
     void* child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F568))));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x19C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19c)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
     child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F56C))));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x19D)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19d)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
     child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F564))));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x19E)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19e)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
     child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F724))));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x160)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x160)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
     child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9FAB4))));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x19F)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x19f)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
-    void* sub = lift_field<void*>(self, 0x15C);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_field_0x15c);
     if (sub != nullptr) {
         ext_005B44B0(sub, obj);
     }

@@ -75,7 +75,7 @@ namespace lift_0049DF50 {
 // @field NMData::State +0x54 BYTE field_0x54
 // @field NMData::State +0x10C void* field_0x10C
 DWORD fn_0049DF50(void* self, DWORD arg1, DWORD arg2) {
-    if (lift_field<uint8_t>(self, 0x54) == 0 && arg2 == 0x1B3) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_field_0x54) == 0 && arg2 == 0x1B3) {
         // Address of this+0x10C is passed to 0x0049D360.
         DWORD sub = static_cast<DWORD>(reinterpret_cast<uintptr_t>(
             reinterpret_cast<uint8_t*>(self) + 0x10C));
@@ -127,9 +127,7 @@ void __thiscall fn_0049FC80(void* self, void* arg1) {
         }
 
         void* elem = reinterpret_cast<void*>(*edi);
-        void** vtable = *reinterpret_cast<void***>(elem);
-        auto vfunc = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable[0x24 / 4]);
-        uint32_t res = vfunc(elem);
+        uint32_t res = lift_vcall<uint32_t>(elem, 9); // vtable slot 9 (+0x24)
         ext_0040ECB0(arg1, reinterpret_cast<const void*>(static_cast<uintptr_t>(res)));
 
         if (edi >= *reinterpret_cast<uint32_t**>(esi + 0x08)) {
@@ -181,10 +179,9 @@ void __thiscall fn_0049ABE0(void* self, void* arg1, void* arg2) {
 
     void* target = ext_006A6E9E(arg2, 0, &mem_00A303F4, &mem_00A30418, 0);
     if (target != nullptr) {
-        void** vtbl = lift_field<void**>(target, 0);
-        using VFn = void(__thiscall*)(void* obj, void* a, void* b);
         void* base_self = static_cast<uint8_t*>(self) - 0x8;
-        reinterpret_cast<VFn>(vtbl[0x28 / 4])(target, arg1, base_self);
+        // StateMachineEditorClient vtable slot 10 (+0x28)
+        lift_vcall<void>(target, 10, arg1, base_self);
     }
 }
 } // namespace lift_0049ABE0
@@ -204,17 +201,15 @@ void* __thiscall fn_0049E860(void* self, void* out, void* unused) {
     char* base = (char*)self;
     void* override_obj = *(void**)(base + 0x11C);
     if (override_obj) {
-        typedef void* (__thiscall *Fn)(void*, void*, void*);
-        void** vtbl = *(void***)override_obj;
-        ((Fn)vtbl[2])(override_obj, out, out);
+        // vtable slot 2 (+0x08)
+        lift_vcall<void*>(override_obj, 2, out, out);
         return out;
     }
     uint32_t found = ext_0049E2F0(base + 0x10C, (uint32_t)(uintptr_t)out);
     if (found) {
         void* sub = (void*)((uintptr_t)found + 4);
-        typedef uint32_t (__thiscall *GetFn)(void*);
-        void** vtbl = *(void***)sub;
-        uint32_t value = ((GetFn)vtbl[0])(sub);
+        // vtable slot 0 (+0x00)
+        uint32_t value = lift_vcall<uint32_t>(sub, 0);
         ext_0041CF00(out, (void*)(uintptr_t)value);
         return out;
     }
@@ -242,9 +237,8 @@ void fn_0049FCF0(void* self, void* out) {
     while (cur != head) {
         if (*(cur + 0x6D) == 0) {
             void* obj = cur + 0x10;
-            void** vtbl = *reinterpret_cast<void***>(obj);
-            using Getter = const void* (*)(void*);
-            const void* value = reinterpret_cast<Getter>(vtbl[1])(obj);
+            // vtable slot 1 (+0x04)
+            const void* value = lift_vcall<const void*>(obj, 1);
             ext_0040ECB0(out, value);
         }
         cur = *reinterpret_cast<unsigned char**>(cur);
@@ -327,7 +321,7 @@ void* __thiscall fn_0049F140(void* self, uint32_t arg) {
 
     // First list: sentinel at +0xC8, keyed by the dword stored at *(+0xCC).
     void* const sentinel = static_cast<uint8_t*>(self) + 0xC8;
-    void* const head = lift_field<void*>(self, 0xCC);
+    void* const head = lift_field<void*>(self, lifted_layout::NMData_State_Fields::kOffset_field_0xCC);
     void* const key = lift_field<void*>(head, 0);
 
     void* pair[2] = {nullptr, nullptr};
@@ -341,7 +335,7 @@ void* __thiscall fn_0049F140(void* self, uint32_t arg) {
     }
 
     // Fallback: walk the second sentinel-terminated list headed by +0xD8.
-    void* const listHead = lift_field<void*>(self, 0xD8);
+    void* const listHead = lift_field<void*>(self, lifted_layout::NMData_State_Fields::kOffset_field_0xD8);
     void* cur = lift_field<void*>(listHead, 0);
     while (cur != listHead) {
         if (void* r = ext_0049F0C0(static_cast<uint8_t*>(cur) + 8, arg)) {
@@ -604,10 +598,8 @@ void __thiscall fn_004A09E0(void* self, void* ctx) {
     ext_0066A330(color, 0.0f, 0.0f, 0.0f, 1.0f);
 
     int32_t borderWidth = 1;
-    using VFunc10 = uint8_t(__thiscall*)(void*);
-    VFunc10 vfunc10 = reinterpret_cast<VFunc10>(
-        *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(edi) + 0x10));
-    if (vfunc10(edi) != 0) {
+    // GuiBaseElement (+0x08) vtable slot 4 (+0x10: GuiBaseElement::vfunc_4)
+    if (lift_vcall<uint8_t>(edi, 4) != 0) {
         float tmp[4];
         float* p = (ext_0066A330(tmp, mem_00940634, 0.0f, 0.0f, 1.0f), static_cast<float*>(nullptr));
         color[0] = p[0];
@@ -656,10 +648,8 @@ void __thiscall fn_004A09E0(void* self, void* ctx) {
         rect[3] = 1.0f;
     }
 
-    using CtxDrawBox = void(__thiscall*)(void*, float*, float*, int32_t, int32_t);
-    CtxDrawBox drawBox = reinterpret_cast<CtxDrawBox>(
-        *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(esi) + 0x04));
-    drawBox(esi, rect, color, borderWidth, flag);
+    // Render context vtable slot 1 (+0x04)
+    lift_vcall<void>(esi, 1, static_cast<float*>(rect), static_cast<float*>(color), borderWidth, flag);
 
     uint8_t* globalObj = reinterpret_cast<uint8_t*>(mem_00ADD190);
     int32_t val = (globalObj != nullptr) ? (*reinterpret_cast<int32_t*>(globalObj + 0x24) * 10) : 100;
@@ -674,10 +664,8 @@ void __thiscall fn_004A09E0(void* self, void* ctx) {
     float bounds[4] = {};
     {
         std::string emptyStr("");
-        using CtxMeasure = void(__thiscall*)(void*, float*, const std::string*, int32_t, int32_t);
-        CtxMeasure measure = reinterpret_cast<CtxMeasure>(
-            *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(esi) + 0x24));
-        measure(esi, bounds, &emptyStr, 1, fontSize);
+        // Render context vtable slot 9 (+0x24)
+        lift_vcall<void>(esi, 9, static_cast<float*>(bounds), static_cast<const std::string*>(&emptyStr), int32_t{1}, fontSize);
     }
 
     float dx = bounds[2] - bounds[0];
@@ -690,16 +678,16 @@ void __thiscall fn_004A09E0(void* self, void* ctx) {
     rect2[3] = rect[3] - dy;
 
     using SelfGetColor = void*(__thiscall*)(void*, float*, float*);
-    SelfGetColor selfGetColor = reinterpret_cast<SelfGetColor>(
-        *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(edi) + 0x04));
+    // GuiBaseElement (+0x08) vtable slot 1 (+0x04)
+    auto selfGetColor = lift_vtable_slot<SelfGetColor>(edi, 1);
 
     using CtxSetColor = void(__thiscall*)(void*, void*);
-    CtxSetColor ctxSetColor = reinterpret_cast<CtxSetColor>(
-        *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(esi) + 0x10));
+    // Render context vtable slot 4 (+0x10)
+    auto ctxSetColor = lift_vtable_slot<CtxSetColor>(esi, 4);
 
     using CtxDrawText = void(__thiscall*)(void*, const std::string*, float*, float*, int32_t, int32_t);
-    CtxDrawText ctxDrawText = reinterpret_cast<CtxDrawText>(
-        *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(esi) + 0x10));
+    // Render context vtable slot 4 (+0x10)
+    auto ctxDrawText = lift_vtable_slot<CtxDrawText>(esi, 4);
 
     if (*reinterpret_cast<uint8_t*>(edi + 0x5C) != 0) {
         float tmpColor[4];
@@ -776,10 +764,8 @@ void __thiscall fn_004A09E0(void* self, void* ctx) {
         uint8_t* node2 = *reinterpret_cast<uint8_t**>(list2Head);
         while (node2 != list2Sentinel) {
             ext_0049E070(node2 + 8, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)));
-            using NodeVFunc50 = void(__thiscall*)(void*, void*);
-            NodeVFunc50 vfunc50 = reinterpret_cast<NodeVFunc50>(
-                *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(node2 + 0x10) + 0x50));
-            vfunc50(node2 + 0x10, esi);
+            // GuiBaseElement vtable slot 20 (+0x50: AVIIO::vfunc_1 / draw)
+            lift_vcall<void>(node2 + 0x10, 20, static_cast<void*>(esi));
             node2 = *reinterpret_cast<uint8_t**>(node2);
         }
     }
@@ -846,11 +832,11 @@ extern void* mem_00925134; // "P{b"
 
 
 void* __thiscall fn_0049DBF0(void* self, void* node) {
-    if (lift_field<uint8_t>(self, 0x65) != 0 && mem_00B5A0B8 != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_field_0x65) != 0 && mem_00B5A0B8 != 0) {
         return node;
     }
 
-    if (lift_field<uint8_t>(self, 0x64) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_field_0x64) != 0) {
         ext_00682460(node, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x1C), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23DC)));
         void* tmp = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23BC)));
         using c_str_fn = const char* (__thiscall*)(void*);
@@ -866,7 +852,7 @@ void* __thiscall fn_0049DBF0(void* self, void* node) {
     }
 
     ext_00682460(node, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x1C), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23DC)));
-    const char* str_ptr = (lift_field<uint32_t>(self, 0x68) != 0)
+    const char* str_ptr = (lift_field<uint32_t>(self, lifted_layout::NMData_State_Fields::kOffset_field_0x68) != 0)
         ? "0"
         : "1";
     void* tmp = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23A8)));
@@ -874,23 +860,23 @@ void* __thiscall fn_0049DBF0(void* self, void* node) {
 
     if (mem_00B5A0B8 == 0) {
         void* a = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23C0)));
-        (static_cast<void>(lift_field<uint8_t>(self, 0x6C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(a))));
+        (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_field_0x6C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(a))));
         void* b = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23CC)));
-        (static_cast<void>(lift_field<uint8_t>(self, 0x65)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(b))));
+        (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_field_0x65)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(b))));
     }
 
-    if (lift_field<uint32_t>(self, 0xFC) == 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_State_Fields::kOffset_field_0xFC) == 0) {
         void* c = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2408)));
-        ext_00640A50(c, lift_field<int>(self, 0x130));
-        ext_0049D270(&lift_field<uint8_t>(self, 0x38), node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F1F4)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F104)), reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
+        ext_00640A50(c, lift_field<int>(self, lifted_layout::NMData_State_Fields::kOffset_field_0x130));
+        ext_0049D270(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_field_0x38), node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F1F4)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F104)), reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
     }
 
-    uint8_t* ptr_12c = lift_field<uint8_t*>(self, 0x12C);
+    uint8_t* ptr_12c = lift_field<uint8_t*>(self, lifted_layout::NMData_State_Fields::kOffset_field_0x12c);
     void* third_arg = nullptr;
     if (ptr_12c != nullptr && mem_00B5A0B8 != 0) {
         ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23B0)), ptr_12c + 0xC);
-        ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23AC)), lift_field<uint8_t*>(self, 0x12C) + 0x68);
-        third_arg = lift_field<uint8_t*>(self, 0x12C) + 0xC4;
+        ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23AC)), lift_field<uint8_t*>(self, lifted_layout::NMData_State_Fields::kOffset_field_0x12c) + 0x68);
+        third_arg = lift_field<uint8_t*>(self, lifted_layout::NMData_State_Fields::kOffset_field_0x12c) + 0xC4;
     } else {
         ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23B0)), &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x70));
         ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23AC)), &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x8C));
@@ -912,10 +898,8 @@ void* __thiscall fn_0049DBF0(void* self, void* node) {
             uint32_t tag = (lift_field<uint8_t>(it, 0x6C) != 0) ? mem_00AA2368 : mem_00AA237C;
             void* v = ext_006404E0(list_node_root, reinterpret_cast<const char*>(static_cast<uintptr_t>(tag)));
             void* obj = &lift_field<uint8_t>(it, 0x8);
-            uint8_t* vtbl_base = lift_field<uint8_t*>(it, 0x8);
-            using vfn_t = void(__thiscall*)(void*, void*);
-            vfn_t vfn = *reinterpret_cast<vfn_t*>(vtbl_base + 0xC);
-            vfn(obj, v);
+            // NMData::State vtable slot 3 (+0x0C: NMData::State::vfunc_3)
+            lift_vcall<void>(obj, 3, v);
             it = lift_field<void*>(it, 0);
         }
     }
@@ -924,7 +908,7 @@ void* __thiscall fn_0049DBF0(void* self, void* node) {
         void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2374)), 0)));
         ext_00497450(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x2), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub)));
         void* c2 = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009404B0u)));
-        ext_00640A50(c2, lift_field<int>(self, 0xF8));
+        ext_00640A50(c2, lift_field<int>(self, lifted_layout::NMData_State_Fields::kOffset_field_0xF8));
     }
 
     ext_005006E0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_overrideObj), node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2390)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA238C)), reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
@@ -1186,9 +1170,8 @@ void __thiscall fn_004A1A40(void* self, void* node) {
         uint8_t tmp_str2[32];
         void* ret_str = ext_0049AA80(s, tmp_str2);
         const char* cstr = mem_00924FF0(ret_str);
-        using VFunc8 = void (__thiscall *)(void*, const char*, uint32_t);
-        VFunc8 fn8 = *reinterpret_cast<VFunc8*>(local_obj.vtable + 0x20);
-        fn8(&local_obj, cstr, 0);
+        // vtable slot 8 (+0x20)
+        lift_vcall<void>(&local_obj, 8, cstr, uint32_t{0});
         mem_00924FF4(tmp_str2);
 
         ext_006824E0(n, s + 0x1C, static_cast<uint8_t>(1), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23DC)));
@@ -1225,13 +1208,12 @@ bool __thiscall fn_004A0350(void* self, void* arg1, void* arg2) {
     }
     ext_00596660(arg2, outPair, arg2, begin, arg2, end);
 
-    void* sentinelD8 = lift_field<void*>(self, 0xD8);
+    void* sentinelD8 = lift_field<void*>(self, lifted_layout::NMData_State_Fields::kOffset_field_0xD8);
     void* node = lift_field<void*>(sentinelD8, 0x0);
     while (node != sentinelD8) {
         void* childObj = static_cast<uint8_t*>(node) + 0x10;
-        void** vtbl = lift_field<void**>(childObj, 0x0);
-        auto pred = reinterpret_cast<bool(__thiscall*)(void*, void*)>(vtbl[0x54 / 4]);
-        if (pred(childObj, arg1)) {
+        // GuiBaseElement vtable slot 21 (+0x54: GuiBaseElement::vfunc_21)
+        if (lift_vcall<bool>(childObj, 21, arg1)) {
             uint32_t val = (node != nullptr)
                 ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(childObj))
                 : 0u;
@@ -1241,13 +1223,12 @@ bool __thiscall fn_004A0350(void* self, void* arg1, void* arg2) {
         node = lift_field<void*>(node, 0x0);
     }
 
-    void* sentinelCC = lift_field<void*>(self, 0xCC);
+    void* sentinelCC = lift_field<void*>(self, lifted_layout::NMData_State_Fields::kOffset_field_0xCC);
     node = lift_field<void*>(sentinelCC, 0x0);
     while (node != sentinelCC) {
         void* elemObj = static_cast<uint8_t*>(node) + 0x8;
-        void** vtbl = lift_field<void**>(elemObj, 0x0);
-        auto pred = reinterpret_cast<bool(__thiscall*)(void*, void*)>(vtbl[0x54 / 4]);
-        if (pred(elemObj, arg1)) {
+        // GuiBaseElement vtable slot 21 (+0x54: GuiBaseElement::vfunc_21)
+        if (lift_vcall<bool>(elemObj, 21, arg1)) {
             uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elemObj));
             uint8_t* vecBegin = lift_field<uint8_t*>(arg2, 0x4);
             int32_t size = 0;

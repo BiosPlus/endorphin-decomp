@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Commands/BufferPoseCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Commands_BufferPoseCommand.h"
 #include <new>
 #include <string>
 

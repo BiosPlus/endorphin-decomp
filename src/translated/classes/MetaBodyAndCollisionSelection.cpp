@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/MetaBodyAndCollisionSelection.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MetaBodyAndCollisionSelection.h"
 
 // [0x004EC7A0]
 namespace lift_004EC7A0 {

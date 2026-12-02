@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/RigEditorFrame.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "RigEditorFrame.h"
 #include <cstdint>
 
 // [0x00453F40]
@@ -11,7 +12,7 @@ namespace lift_00453F40 {
 // @summary Forwards the virtual call at offset +0x144 to sub_00453E00 on delegate_0xC.
 // @field RigEditorFrame +0xC void* delegate_0xC
 void fn_00453F40(void* self, uint32_t /*unused*/) {
-    void* delegate = *reinterpret_cast<void**>(static_cast<char*>(self) + 0xC);
+    void* delegate = lift_field<void*>(self, lifted_layout::RigEditorFrame_Fields::kOffset_delegate_0xC);
     ext_00453E00(delegate);
 }
 } // namespace lift_00453F40
@@ -27,7 +28,7 @@ namespace lift_0044CD30 {
 // @field RigEditorFrame +0x150 uint32_t field_0x150
 void fn_0044CD30(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
     ext_004564A0(self, arg0, arg1, arg2);
-    void* mfcThis = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x150)));
+    void* mfcThis = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::RigEditorFrame_Fields::kOffset_field_0x150)));
     ext_006A5E4E(mfcThis, 0, 0, 0, arg2, arg1, 4);
 }
 } // namespace lift_0044CD30
@@ -54,14 +55,14 @@ int32_t fn_0044D0E0(void* self, int32_t arg) {
     }
 
     // Sub-object at self+0x150; its +0x20 holds an HWND.
-    void* sub = lift_field<void*>(self, 0x150);
+    void* sub = lift_field<void*>(self, lifted_layout::RigEditorFrame_Fields::kOffset_field_0x150);
     void** vtbl = lift_field<void**>(sub, 0);
     using VFn = void (*)(void* thisPtr, void* arg1, int32_t arg2);
     VFn vf = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x13c));
     vf(sub, self, 0x33e);
 
     // SetParent(child = sub->+0x20, newParent = self->+0x20) via IAT slot.
-    void* hwndSelf = lift_field<void*>(self, 0x20);
+    void* hwndSelf = lift_field<void*>(self, lifted_layout::RigEditorFrame_Fields::kOffset_field_0x20);
     void* hwndSub = lift_field<void*>(sub, 0x20);
     using SetParentFn = void* (*)(void*, void*);
     SetParentFn setParent = reinterpret_cast<SetParentFn>(

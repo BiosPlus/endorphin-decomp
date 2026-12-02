@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CharacterSelection.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CharacterSelection.h"
 
 // [0x004EC9B0] CharacterSelection::vfunc_0_off_18 (124 bytes)
 namespace lift_004EC9B0 {
@@ -27,7 +28,7 @@ void fn_004EC9B0(void* self, uint32_t* a1, uint32_t* a2, uint32_t* a3, uint32_t*
     ext_004940E0(a1, 0x1000, 0);
     ext_004940E0(a1, 0x2000, 1);
 
-    a1[1] = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x20);
+    a1[1] = lift_field<uint32_t>(self, lifted_layout::CharacterSelection_Fields::kOffset_field_0x20);
 
     a2[0] = a1[0];
     a2[1] = a1[1];
@@ -67,29 +68,29 @@ DWORD fn_004ED400(void* self, DWORD arg1, DWORD arg2) {
     }
 
     // Count 1: (end - begin) / 28 (signed), or 0 when begin is null.
-    DWORD begin = lift_field<DWORD>(self, 0x40);
+    DWORD begin = lift_field<DWORD>(self, lifted_layout::CharacterSelection_Fields::kOffset_field_0x40);
     DWORD count1 = 0;
     if (begin != 0) {
-        int32_t diff = static_cast<int32_t>(lift_field<DWORD>(self, 0x44) - begin);
+        int32_t diff = static_cast<int32_t>(lift_field<DWORD>(self, lifted_layout::CharacterSelection_Fields::kOffset_field_0x44) - begin);
         count1 = static_cast<DWORD>(diff / 28);
     }
 
     // Count 2: (end - begin) / 8 (arithmetic shift), or 0 when begin is null.
-    DWORD begin2 = lift_field<DWORD>(self, 0x0c);
+    DWORD begin2 = lift_field<DWORD>(self, lifted_layout::CharacterSelection_Fields::kOffset_field_0x0c);
     DWORD count2 = 0;
     if (begin2 != 0) {
-        int32_t diff2 = static_cast<int32_t>(lift_field<DWORD>(self, 0x10) - begin2);
+        int32_t diff2 = static_cast<int32_t>(lift_field<DWORD>(self, lifted_layout::CharacterSelection_Fields::kOffset_field_0x10) - begin2);
         count2 = static_cast<DWORD>(diff2 >> 3);
     }
 
     if (count1 != count2) {
-        void* obj = lift_field<void*>(self, 0x18);
+        void* obj = lift_field<void*>(self, lifted_layout::CharacterSelection_Fields::kOffset_field_0x18);
         void** objVtbl = *reinterpret_cast<void***>(obj);
         auto notify = reinterpret_cast<VirtVoidFn>(objVtbl[8 / sizeof(void*)]);
-        notify(&lift_field<void*>(self, 0x18));
+        notify(&lift_field<void*>(self, lifted_layout::CharacterSelection_Fields::kOffset_field_0x18));
     }
 
-    DWORD subAddr = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&lift_field<DWORD>(self, 0x3c)));
+    DWORD subAddr = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&lift_field<DWORD>(self, lifted_layout::CharacterSelection_Fields::kOffset_field_0x3c)));
     DWORD r = static_cast<DWORD>(ext_004C1BF0(static_cast<uint32_t>(subAddr)));
     ext_0055DA20(reinterpret_cast<DWORD*>(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2))), r, subAddr);
     return arg2;
@@ -112,7 +113,7 @@ void __thiscall fn_004EC6B0(void* self, void* arg) {
     void* nameArg = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F848));
 
     void* child = ext_00640110(arg, reinterpret_cast<const char*>(nameArg));
-    int32_t value = *reinterpret_cast<int32_t*>(base + 0x34);
+    int32_t value = lift_field<int32_t>(base, lifted_layout::CharacterSelection_Fields::kOffset_field_0x34);
     ext_00640A50(child, static_cast<int>(value));
 
     ext_00692A80(self, arg);
@@ -160,7 +161,7 @@ void __thiscall fn_004EE050(void* self, void* arg0) {
 
     ext_004EDC90(base - 0x18);
 
-    void* obj = *reinterpret_cast<void**>(base + 0x34);
+    void* obj = lift_field<void*>(base, lifted_layout::CharacterSelection_Fields::kOffset_field_0x34);
     if (obj != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj);
         auto slot0 = reinterpret_cast<VFn>(vtbl[0]);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/BackGroundData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_BackGroundData.h"
 #include <cstdint>
 #include <new>
 #include <string>
@@ -13,7 +14,7 @@
 // @summary Scales the float at +0x4dc by the float pointed to by the argument and forwards the product to virtual slot 0x64 of the sub-object at this-0x0C (stdcall, ret 4; ECX = this).
 // @field NMData::BackGroundData +0x4dc float field_0x4dc
 void fn_0059DD70(void* self, const float* scale) {
-    const float product = lift_field<float>(self, 0x4dc) * *scale;
+    const float product = lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4dc) * *scale;
     uint8_t* base = static_cast<uint8_t*>(self) - 0x0C;
     void** vtbl = *reinterpret_cast<void***>(base);
     void* slotAddr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0x64);
@@ -40,7 +41,7 @@ extern void (*mem_00925134)(); // MSVCR80!_invalid_parameter_noinfo (IAT slot)
 // @field NMData::BackGroundData +0x540 void* field_0x540
 // @field NMData::BackGroundData +0x544 void* field_0x544
 void fn_005A5400(void* self, void* arg) {
-    void* ebp = lift_field<void*>(self, 0x544);
+    void* ebp = lift_field<void*>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x544);
     void* esi = reinterpret_cast<uint8_t*>(self) + 0x540;
     uint32_t ebx = lift_field<uint32_t>(arg, 0x8);
 
@@ -130,10 +131,10 @@ using VSlot10Fn = void(__thiscall*)(void* self, void* arg, int flag);
 // @field NMData::BackGroundData +0x78 void** field_0x78
 void fn_0059FF60(void* self, void* arg) {
     // Iterator over the element-pointer range; the end bound is re-read each pass.
-    void** it = lift_field<void**>(self, 0x74);
-    while (it != lift_field<void**>(self, 0x78)) {
+    void** it = lift_field<void**>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x74);
+    while (it != lift_field<void**>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x78)) {
         // Range guard: the iterator must be strictly before end (MSVC debug check).
-        if (!(it < lift_field<void**>(self, 0x78)))
+        if (!(it < lift_field<void**>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x78)))
             reinterpret_cast<void (*)()>(mem_00925134)();
 
         void* elem = *it;
@@ -201,7 +202,7 @@ void fn_005A6010(void* self, void* arg) {
     // node is the first element pointed to by *(this+0x598).
     uint32_t cursor[2];
     cursor[0] = addr_of(static_cast<uint8_t*>(self) + 0x594);
-    cursor[1] = lift_field<uint32_t>(ptr_of(lift_field<uint32_t>(self, 0x598)), 0);
+    cursor[1] = lift_field<uint32_t>(ptr_of(lift_field<uint32_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x598)), 0);
 
     for (;;) {
         // Terminator is the sentinel's +4 slot; stop when the node reaches it.
@@ -313,7 +314,7 @@ void fn_0059E080(void* self, float p) {
     void* const edi = s - 4;
 
     // Early out: self->field_0x5f4->field_0x26c must be non-null and its field 0 must be non-zero.
-    void* const obj = lift_field<void*>(self, 0x5F4);
+    void* const obj = lift_field<void*>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x5f4);
     if (obj == nullptr) return;
     void* const sub = lift_field<void*>(obj, 0x26C);
     void* const t0 = reinterpret_cast<void* (*)(void*)>(&ext_006AD940)(sub);
@@ -321,7 +322,7 @@ void fn_0059E080(void* self, float p) {
 
     // Early out: p <= 0 or field_0x4e8 <= 0 (ordered compares; NaN continues).
     if (0.0f >= p) return;
-    if (0.0f >= lift_field<float>(self, 0x4E8)) return;
+    if (0.0f >= lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e8)) return;
 
     if (reinterpret_cast<uint8_t (*)(void*)>(&ext_00410420)(edi)) {
         // ext_0059DE20 is called as float*(float*, float*) per the disassembly; its CALLEES
@@ -330,25 +331,25 @@ void fn_0059E080(void* self, float p) {
         p = *reinterpret_cast<float* (*)(float*, float*)>(&ext_0059DE40)(&p, &a);
     }
 
-    const float x = p / lift_field<float>(self, 0x4E8);
+    const float x = p / lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e8);
     float vec[4] = {x, x, x, 1.0f};
 
     // Virtual call: vtable of the TransitionFactorSource subobject at +0x15C, slot +0x94, this = self+0x15C.
-    void* const vt = lift_field<void*>(self, 0x15C);
+    void* const vt = lift_field<void*>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x15c);
     void* const slot94 = *reinterpret_cast<void* const*>(static_cast<uint8_t*>(vt) + 0x94);
     reinterpret_cast<void (*)(void*, float*)>(slot94)(s + 0x15C, vec);
 
-    lift_field<float>(self, 0x4E8) = p;
+    lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e8) = p;
 
     if (reinterpret_cast<uint8_t (*)(void*)>(&ext_00410390)(edi)) {
-        void* const o = lift_field<void*>(self, 0x5F4);
+        void* const o = lift_field<void*>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x5f4);
         if (o != nullptr) {
             void* const s2 = lift_field<void*>(o, 0x26C);
             void* const t1 = reinterpret_cast<void* (*)(void*)>(&ext_006AD940)(s2);
             const int32_t r = reinterpret_cast<int32_t (*)(void*, int32_t)>(&ext_00492520)(t1, 0);
             if (r != 0) {
                 void* const dst = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(r)));
-                lift_field<float>(dst, 0x4F0) = lift_field<float>(self, 0x4E8);
+                lift_field<float>(dst, 0x4F0) = lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e8);
             }
         }
     }
@@ -413,7 +414,7 @@ void __thiscall fn_005A1AA0(void* self) {
     }
 
     char* edi = static_cast<char*>(self) + 0x5A0;
-    void* head = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x5A4);
+    void* head = lift_field<void*>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x5a4);
     IterPair iter;
     iter.container = edi;
     iter.node = *reinterpret_cast<void**>(head);
@@ -452,7 +453,7 @@ namespace lift_0059D6A0 {
 extern uint32_t mem_00924FF4;
 
 float __thiscall fn_0059D6A0(void* self) {
-    int32_t f5f4 = lift_field<int32_t>(self, 0x5f4);
+    int32_t f5f4 = lift_field<int32_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x5f4);
     if (f5f4 == 0) {
         return 0.0f;
     }
@@ -716,13 +717,13 @@ static void ClearTree(uint8_t* tree, void (*erase_range)(void*, void*, void*, vo
 // @field NMData::BackGroundData +0x614 float field_0x614
 // @field NMData::BackGroundData +0x61C void* field_0x61c
 extern void __thiscall fn_005A4810(uint8_t* self) {
-    lift_field<float>(self, 0x4F0) = 0.0f;
-    lift_field<float>(self, 0x4E8) = 1.0f;
-    lift_field<float>(self, 0x4EC) = 1.0f;
-    lift_field<uint8_t>(self, 0x4DC) = 0;
-    lift_field<uint8_t>(self, 0x4E0) = 0;
-    lift_field<uint8_t>(self, 0x4E2) = 1;
-    lift_field<uint32_t>(self, 0x4E4) = 3;
+    lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4f0) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e8) = 1.0f;
+    lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4ec) = 1.0f;
+    lift_field<uint8_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4dc) = 0;
+    lift_field<uint8_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e0) = 0;
+    lift_field<uint8_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e2) = 1;
+    lift_field<uint32_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e4) = 3;
 
     ClearTree(self + 0x594, ext_005A0910);
     ClearTree(self + 0x588, ext_005A0910);
@@ -737,21 +738,21 @@ extern void __thiscall fn_005A4810(uint8_t* self) {
     void** vt_15c = lift_field<void**>(sub_15c, 0x0);
     reinterpret_cast<void(__thiscall*)(void*)>(vt_15c[0x84 / 4])(sub_15c);
 
-    lift_field<void*>(self, 0x2E8) = self - 0x4;
+    lift_field<void*>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x2e8) = self - 0x4;
     ClearTree(self + 0x5DC, ext_005A0910);
 
     ext_00495A20(self + 0x61C);
     ext_0058A1A0(self);
     ext_00587920(self, sub_15c, 0);
 
-    lift_field<uint32_t>(self, 0x5EC) = 6;
-    lift_field<uint32_t>(self, 0x5F0) = 0;
-    lift_field<uint8_t>(self, 0x4E0) = 0;
-    lift_field<uint32_t>(self, 0x5FC) = mem_009849A4;
-    lift_field<float>(self, 0x600) = 1.0f;
-    lift_field<float>(self, 0x614) = 0.0f;
+    lift_field<uint32_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x5ec) = 6;
+    lift_field<uint32_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x5f0) = 0;
+    lift_field<uint8_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e0) = 0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x5fc) = mem_009849A4;
+    lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x600) = 1.0f;
+    lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x614) = 0.0f;
 
-    if (lift_field<uint32_t>(self, 0x5F4) != 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x5f4) != 0) {
         ext_00599E40(self + 0x14, static_cast<const void*>(nullptr));
     }
 }
@@ -997,22 +998,22 @@ void* __thiscall fn_005A2FB0(void* self, void* node) {
     void* attr = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F558)));
     ext_00640AA0(attr, mem_009849A4);
 
-    if (lift_field<uint8_t>(self, 0x4E0) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e0) == 0) {
         tmp = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F590)));
         ext_00427550(&tmp, reinterpret_cast<const char*>(0x0093A808u));
     }
 
     attr = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F72C)));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x4E6)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(attr))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e6)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(attr))));
 
     attr = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095E754u)));
-    ext_00640A50(attr, static_cast<int>(lift_field<uint32_t>(self, 0x4E8)));
+    ext_00640A50(attr, static_cast<int>(lift_field<uint32_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4e8)));
 
     attr = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095E748u)));
-    ext_00640BC0(attr, lift_field<float>(self, 0x4EC));
+    ext_00640BC0(attr, lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4ec));
 
     attr = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095E738u)));
-    ext_00640BC0(attr, lift_field<float>(self, 0x4F0));
+    ext_00640BC0(attr, lift_field<float>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x4f0));
 
     ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F838)), base + 0x18);
 
@@ -1030,7 +1031,7 @@ void* __thiscall fn_005A2FB0(void* self, void* node) {
     };
     using invalid_param_fn = void (__cdecl*)();
     auto invalid_param = reinterpret_cast<invalid_param_fn>(mem_00925134);
-    void* sentinel = lift_field<void*>(self, 0x590);
+    void* sentinel = lift_field<void*>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x590);
     ListIter iter{ base + 0x58C, *static_cast<void**>(sentinel) };
     if (iter.container != base + 0x58C) {
         invalid_param();
@@ -1054,18 +1055,18 @@ void* __thiscall fn_005A2FB0(void* self, void* node) {
 
     ext_005A09D0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x598)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), mem_00A9F0C0, 0, 0);
 
-    uint32_t vec_begin = lift_field<uint32_t>(self, 0x334);
-    uint32_t vec_end = lift_field<uint32_t>(self, 0x338);
+    uint32_t vec_begin = lift_field<uint32_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x334);
+    uint32_t vec_end = lift_field<uint32_t>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x338);
     if (!is_empty(base + 0x2F8) || !is_empty(base + 0x314) ||
         (vec_begin != 0 && (static_cast<int32_t>(vec_end - vec_begin) >> 2) != 0)) {
         void* sub_node = ext_006404E0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F288)));
         void* obj160 = base + 0x160;
-        void** vt160 = *reinterpret_cast<void***>(lift_field<void*>(self, 0x160));
+        void** vt160 = *reinterpret_cast<void***>(lift_field<void*>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x160));
         reinterpret_cast<vfunc_save_fn>(vt160[0x58 / 4])(obj160, sub_node);
     }
 
     void* child_node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EEC8)), 0)));
-    ext_00675020(lift_field<void*>(self, 0x5FC), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(child_node)));
+    ext_00675020(lift_field<void*>(self, lifted_layout::NMData_BackGroundData_Fields::kOffset_field_0x5fc), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(child_node)));
 
     void* extra_node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095E720u)), 0)));
     ext_005A0490(self, extra_node);

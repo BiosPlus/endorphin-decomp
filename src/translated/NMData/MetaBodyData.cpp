@@ -21,7 +21,7 @@ void* __thiscall fn_005B64A0(void* self, void* a, void* b) {
 // @summary If field_0x14C is non-null, copy the xyz of the vec3 returned by ext_005B11F0(field+0x24) into the out vec4 and zero its w component.
 // @field NMData::MetaBodyData +0x14C void* field_0x14C
 void fn_005B6880(void* self, float* out) {
-    void* p = lift_field<void*>(self, 0x14C);
+    void* p = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_field_0x14C);
     if (p == nullptr) {
         return;
     }
@@ -44,34 +44,31 @@ void fn_005B6880(void* self, float* out) {
 // @field NMData::MetaBodyData +0x158 void* field_0x158
 void __thiscall fn_005B6E70(void* this_ptr, const float* scale) {
     auto* base = static_cast<uint8_t*>(this_ptr);
-    void* field_0x158 = *reinterpret_cast<void**>(base + 0x158);
+    void* field_0x158 = lift_field<void*>(base, lifted_layout::NMData_MetaBodyData_Fields::kOffset_self_motion_ctx);
     if (!field_0x158) {
         return;
     }
 
     float vec[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     void* owner = base + 0xC;
-    void** owner_vtbl = *reinterpret_cast<void***>(owner);
 
-    using GetVecFn = void(__thiscall*)(void*, float*);
-    reinterpret_cast<GetVecFn>(owner_vtbl[6])(owner, vec);
+    // RenderObjectOwner slot 6 (+0x18): get bounding/scale vector
+    lift_vcall<void>(owner, 6, static_cast<float*>(vec));
 
     const float s = *scale;
     vec[0] *= s;
     vec[1] *= s;
     vec[2] *= s;
 
-    owner_vtbl = *reinterpret_cast<void***>(owner);
-    using SetVecFn = void(__thiscall*)(void*, float*);
-    reinterpret_cast<SetVecFn>(owner_vtbl[5])(owner, vec);
+    // RenderObjectOwner slot 5 (+0x14): set bounding/scale vector
+    lift_vcall<void>(owner, 5, static_cast<float*>(vec));
 
-    void* render_obj = *reinterpret_cast<void**>(base + 0x10);
+    void* render_obj = lift_field<void*>(base, lifted_layout::NMData_MetaBodyData_Fields::kOffset_renderObject);
     if (render_obj) {
-        void** render_vtbl = *reinterpret_cast<void***>(render_obj);
         auto* renderer_sub = static_cast<uint8_t*>(field_0x158) + 0x24;
         const float* arg = reinterpret_cast<const float*>(ext_005B11F0(renderer_sub));
-        using RenderUpdateFn = void(__thiscall*)(void*, const float*);
-        reinterpret_cast<RenderUpdateFn>(render_vtbl[13])(render_obj, arg);
+        // RenderObject slot 13 (+0x34): update scale/extents
+        lift_vcall<void>(render_obj, 13, arg);
     }
 }
 
@@ -94,9 +91,8 @@ void __thiscall fn_005B6F00(void* self, const float* scale) {
 
     float vec[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     void* sub_0c = obj + 0x0C;
-    void** vtbl_0c = *reinterpret_cast<void***>(sub_0c);
-    using GetVecFn = void(__thiscall*)(void*, float*);
-    reinterpret_cast<GetVecFn>(vtbl_0c[0x18 / 4])(sub_0c, vec);
+    // RenderObjectOwner slot 6 (+0x18): get bounding/scale vector
+    lift_vcall<void>(sub_0c, 6, static_cast<float*>(vec));
 
     uint32_t mode = *reinterpret_cast<uint32_t*>(field_158 + 0x2C);
     void* sub_24 = field_158 + 0x24;
@@ -106,16 +102,14 @@ void __thiscall fn_005B6F00(void* self, const float* scale) {
         vec[2] *= *scale;
     }
 
-    vtbl_0c = *reinterpret_cast<void***>(sub_0c);
-    using SetVecFn = void(__thiscall*)(void*, float*);
-    reinterpret_cast<SetVecFn>(vtbl_0c[0x14 / 4])(sub_0c, vec);
+    // RenderObjectOwner slot 5 (+0x14): set bounding/scale vector
+    lift_vcall<void>(sub_0c, 5, static_cast<float*>(vec));
 
     void* field_10 = *reinterpret_cast<void**>(obj + 0x10);
     if (field_10) {
-        void** vtbl_10 = *reinterpret_cast<void***>(field_10);
         const float* res = reinterpret_cast<const float*>(ext_005B11F0(sub_24));
-        using UpdateFn = void(__thiscall*)(void*, const float*);
-        reinterpret_cast<UpdateFn>(vtbl_10[0x34 / 4])(field_10, res);
+        // RenderObject slot 13 (+0x34): update scale/extents
+        lift_vcall<void>(field_10, 13, res);
     }
 }
 
@@ -152,9 +146,8 @@ void __thiscall fn_005C0E00(void* self, void* arg1) {
         }
 
         void* elem = reinterpret_cast<void*>(*edi);
-        void** vtable = *reinterpret_cast<void***>(elem);
-        auto vfunc = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable[0x24 / 4]);
-        uint32_t res = vfunc(elem);
+        // ObjectNode/AnimatableTransform slot 9 (+0x24): vfunc_9
+        uint32_t res = lift_vcall<uint32_t>(elem, 9);
         ext_0040ECB0(arg1, reinterpret_cast<const void*>(static_cast<uintptr_t>(res)));
 
         if (edi >= *reinterpret_cast<uint32_t**>(esi + 0x08)) {
@@ -265,24 +258,18 @@ void* __thiscall fn_005C1410(void* self) {
         result = ext_005C1060(result, obj);
     }
 
-    // Source buffer: TransformInterface (obj+0x04) vtable slot 5, arg = mem_00B40640.
-    void** iface_vtbl = *reinterpret_cast<void***>(esi - 0x08);
-    using SrcFn = void*(__thiscall*)(void*, int);
-    void* src = reinterpret_cast<SrcFn>(iface_vtbl[5])(esi - 0x08, mem_00B40640);
+    // Source buffer: TransformInterface (obj+0x04) vtable slot 5 (+0x14), arg = mem_00B40640.
+    void* src = lift_vcall<void*>(static_cast<void*>(esi - 0x08), 5, mem_00B40640);
 
-    // Destination buffer: result+0x04 subobject, vtable slot 11.
+    // Destination buffer: result+0x04 subobject, vtable slot 11 (+0x2C).
     auto* sub = static_cast<uint8_t*>(result) + 0x04;
-    void** sub_vtbl = *reinterpret_cast<void***>(sub);
-    using DstFn = void*(__thiscall*)(void*);
-    void* dst = reinterpret_cast<DstFn>(sub_vtbl[11])(sub);
+    void* dst = lift_vcall<void*>(static_cast<void*>(sub), 11);
 
     // rep movsd, ecx = 0x10 dwords.
     std::memcpy(dst, src, 0x10 * sizeof(uint32_t));
 
-    // Destructor-style call on the subobject: vtable slot 1 with flag 0.
-    sub_vtbl = *reinterpret_cast<void***>(sub);
-    using FlagFn = void(__thiscall*)(void*, int);
-    reinterpret_cast<FlagFn>(sub_vtbl[1])(sub, 0);
+    // Destructor-style call on the subobject: vtable slot 1 (+0x04) with flag 0.
+    lift_vcall<void>(static_cast<void*>(sub), 1, int{0});
 
     return result;
 }
@@ -300,7 +287,7 @@ namespace lift_005BFBD0 {
 // @field NMData::MetaBodyData +0x04 void* field_0x04
 // @field NMData::MetaBodyData +0x14C void* field_0x14C
 void fn_005BFBD0(void* self, const float* src) {
-    void* sub_ptr = lift_field<void*>(self, 0x14C);
+    void* sub_ptr = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_field_0x14C);
     if (sub_ptr == nullptr) {
         return;
     }
@@ -333,9 +320,8 @@ void fn_005BFBD0(void* self, const float* src) {
     void* obj = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_called);
     if (obj != nullptr) {
         float* p3 = reinterpret_cast<float*>(ext_005B11F0(sub));
-        void* vt = lift_field<void*>(obj, 0);
-        auto hook = lift_field<void (*)(void*, float*)>(vt, 0x34);
-        hook(obj, p3);
+        // RenderObject slot 13 (+0x34): update scale/extents
+        lift_vcall<void>(obj, 13, p3);
     }
 
     ext_005BFA80(static_cast<uint8_t*>(self) - 0xC, sub, r);
@@ -372,22 +358,19 @@ void* fn_005B8D90(void* self, void* out) {
     using str_t   = void*(__thiscall*)(void*, void*);
     using strdt_t = void(__thiscall*)(void*);
     using ins_t   = void*(*)(void*, uint32_t);
-    using vfn3_t  = uint32_t(__thiscall*)(void*, void*);
-    using vfn9_t  = uint32_t(__thiscall*)(void*);
 
     // oss(2)
     reinterpret_cast<ctor_t>(imp(mem_00924E4C))(oss, 2);
 
     // sub = self->[0x20c]->[0x18c]; inner = sub+4; r = inner->vtbl[3](&tmp)
-    uint8_t* obj   = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0x20c);
+    uint8_t* obj   = lift_field<uint8_t*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_subObject);
     uint8_t* sub   = *reinterpret_cast<uint8_t**>(obj + 0x18c);
     uint8_t* inner = sub + 0x4;
-    void** vt      = *reinterpret_cast<void***>(inner);
-    uint32_t edi   = reinterpret_cast<vfn3_t>(vt[3])(inner, tmp);
+    // AnimatableTransform/ObjectNode slot 3 (+0x0C): BuildAncestorPath
+    uint32_t edi   = lift_vcall<uint32_t>(static_cast<void*>(inner), 3, static_cast<void*>(tmp));
 
-    // A = self->vtbl[9]()
-    void** selfVt = *reinterpret_cast<void***>(self);
-    uint32_t a    = reinterpret_cast<vfn9_t>(selfVt[9])(self);
+    // A = self->vtbl[9]() -> AnimatableTransform slot 9 (+0x24): vfunc_9
+    uint32_t a    = lift_vcall<uint32_t>(self, 9);
 
     // stream chain: os = operator<<(oss, edi); then ext_00435D00 applied three times
     uint32_t os = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
@@ -430,9 +413,7 @@ void fn_005C16C0(void* self) {
 
     // TransformInterface subobject at MetaBodyData+0x04; virtual slot 5 (+0x14).
     uint8_t* tif = reinterpret_cast<uint8_t*>(obj) + 0x04;
-    void** vtbl = *reinterpret_cast<void***>(tif);
-    using VFn = void* (__thiscall*)(void* self, uint32_t arg0);
-    void* xf = reinterpret_cast<VFn>(vtbl[5])(tif, mem_00B40640);
+    void* xf = lift_vcall<void*>(static_cast<void*>(tif), 5, mem_00B40640);
 
     float buf[9] = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
     ext_0067DAD0(xf, buf);
@@ -471,7 +452,7 @@ namespace lift_005C01A0 {
 // @field NMData::MetaBodyData +0x04 void* field_0x04
 // @field NMData::MetaBodyData +0x14C void* field_0x14C
 void fn_005C01A0(void* self, uint32_t arg) {
-    void* sub = lift_field<void*>(self, 0x14C);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_field_0x14C);
     if (sub == nullptr) {
         return;
     }
@@ -481,11 +462,9 @@ void fn_005C01A0(void* self, uint32_t arg) {
 
     void* obj = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_called);
     if (obj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(obj);
         void* r = ext_005B11F0(subEdi);
-        void* slotAddr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0x34);
-        auto slot = reinterpret_cast<void (*)(void*, void*)>(slotAddr);
-        slot(obj, r);
+        // RenderObject slot 13 (+0x34): update scale/extents
+        lift_vcall<void>(obj, 13, r);
     }
 
     void* base = static_cast<uint8_t*>(self) - 0x0C;
@@ -505,19 +484,17 @@ namespace lift_005B8D00 {
 // @field NMData::MetaBodyData +0x158 void* field_0x158
 void* fn_005B8D00(void* self, void* arg0) {
     uint8_t* base = static_cast<uint8_t*>(self);
-    void* field_158 = *reinterpret_cast<void**>(base + 0x158);
+    void* field_158 = lift_field<void*>(base, lifted_layout::NMData_MetaBodyData_Fields::kOffset_self_motion_ctx);
     void* transform_iface = base + 0x04;
     void* render_owner = base + 0x0C;
 
-    void** vtable = *reinterpret_cast<void***>(transform_iface);
-    using VFunc11 = uintptr_t (*)(void* self, void* owner, uint32_t zero);
-    VFunc11 fn = reinterpret_cast<VFunc11>(vtable[0x2C / 4]);
-    uintptr_t vcall_res = fn(transform_iface, render_owner, 0);
+    // TransformInterface slot 11 (+0x2C): create/bind render object
+    uintptr_t vcall_res = lift_vcall<uintptr_t>(transform_iface, 11, render_owner, uint32_t{0});
 
     uintptr_t result;
     if (field_158 != nullptr) {
         result = ext_00493E40(arg0);
-        uint8_t* sub = static_cast<uint8_t*>(*reinterpret_cast<void**>(base + 0x158));
+        uint8_t* sub = static_cast<uint8_t*>(lift_field<void*>(base, lifted_layout::NMData_MetaBodyData_Fields::kOffset_self_motion_ctx));
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x20) = sub + 0x24;
     } else {
         uintptr_t tmp = static_cast<uintptr_t>(reinterpret_cast<uintptr_t>((static_cast<void>(vcall_res), ext_005B5AF0())));
@@ -550,8 +527,8 @@ void fn_005C00E0(void* self) {
     // if (self->field_0x158) self->field_0x158->vtable[0](1);  (virtual deleting dtor)
     void* owned = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_self_motion_ctx);
     if (owned != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(owned);
-        reinterpret_cast<void (*)(void*, int)>(vtable[0])(owned, 1);
+        // Slot 0 (+0x00): scalar deleting destructor
+        lift_vcall<void>(owned, 0, int{1});
     }
     lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_self_motion_ctx) = nullptr;
 
@@ -560,7 +537,7 @@ void fn_005C00E0(void* self) {
 
     // First list at self+0x15C: head pointer at +4, size at +8.
     void* list1 = reinterpret_cast<uint8_t*>(self) + 0x15C;
-    void* p1 = lift_field<void*>(self, 0x160);
+    void* p1 = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_field_0x160);
     void* q1 = *static_cast<void**>(p1);
     (static_cast<void>(p1), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(q1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list1))));
     ext_005AE480(list1, lift_field<void*>(lift_field<void*>(list1, 4), 4));
@@ -576,7 +553,7 @@ void fn_005C00E0(void* self) {
 
     // Second list at self+0x168: head pointer at +4, size at +8.
     void* list2 = reinterpret_cast<uint8_t*>(self) + 0x168;
-    void* p2 = lift_field<void*>(self, 0x16C);
+    void* p2 = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_field_0x16C);
     void* q2 = *static_cast<void**>(p2);
     (static_cast<void>(p2), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list2)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list2)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(q2)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list2))));
     ext_005AE480(list2, lift_field<void*>(lift_field<void*>(list2, 4), 4));
@@ -612,14 +589,6 @@ extern void (*mem_00924FF4)(void* self);                   // basic_string::~bas
 extern void (*mem_00924FE0)(void* self, const void* src);  // basic_string(const basic_string&)
 extern const char mem_00928B5D[];                          // .rdata string literal used by this function
 
-// Virtual call through the vtable of `obj`; `slotOffset` is the byte offset into the vtable.
-inline bool vcall_bool(void* obj, ptrdiff_t slotOffset) {
-    using VFn = bool (*)(void* self);
-    void* vtbl = lift_field<void*>(obj, 0);
-    void* fn = lift_field<void*>(vtbl, slotOffset);
-    return reinterpret_cast<VFn>(fn)(obj);
-}
-
 // @name MetaBodyData::vfunc_12_off_C
 // @class NMData::MetaBodyData
 // @summary Conditionally tears down a subobject through its vtable, then clears related state and copies a name string.
@@ -627,15 +596,18 @@ inline bool vcall_bool(void* obj, ptrdiff_t slotOffset) {
 // @field NMData::MetaBodyData +0x200 void* field_0x200
 // (offsets are relative to `self`, the sub-object at MetaBodyData+0xC, as accessed in the original asm)
 bool fn_005C05C0(void* self, void* arg1, void* arg2) {
-    void* a = lift_field<void*>(self, 0x200);
+    void* a = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_field_0x200);
     void* b = lift_field<void*>(a, 0x18C);
     if (b != nullptr) {
-        if (!vcall_bool(b, 0x40)) {
+        // Slot 16 (+0x40): check if removable/can detach
+        if (!lift_vcall<bool>(b, 16)) {
             return false;
         }
-        if (vcall_bool(b, 0x28)) {
-            void* a2 = lift_field<void*>(self, 0x200);
-            if (a2 != nullptr && vcall_bool(a2, 0x70)) {
+        // Slot 10 (+0x28): check if secondary object check needed
+        if (lift_vcall<bool>(b, 10)) {
+            void* a2 = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_field_0x200);
+            // Slot 28 (+0x70): check if locked/in-use
+            if (a2 != nullptr && lift_vcall<bool>(a2, 28)) {
                 return false;
             }
         }
@@ -646,7 +618,7 @@ bool fn_005C05C0(void* self, void* arg1, void* arg2) {
     ext_00481BD0(arg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(outer)));
     ext_00587520(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2)));
 
-    void* a3 = lift_field<void*>(self, 0x200);
+    void* a3 = lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_field_0x200);
     lift_field<uint32_t>(a3, 0x22C) = 0;
 
     MsvcString tmp;
@@ -685,7 +657,7 @@ void* __thiscall fn_005BE840(void* self, void* arg1) {
     ext_005A09D0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x15C)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), 0, 0, 0);
     ext_005A09D0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x168)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), 0, 0, 0);
 
-    void* sub = *reinterpret_cast<void**>(base + 0x158);
+    void* sub = lift_field<void*>(base, lifted_layout::NMData_MetaBodyData_Fields::kOffset_self_motion_ctx);
     if (sub != nullptr) {
         ext_005CE560(sub, node);
     }
@@ -748,9 +720,8 @@ extern uint8_t __thiscall fn_005BF770(void* self_off_C, void* arg0) {
     void* concat_res = reinterpret_cast<StringConcatFn>(static_cast<uintptr_t>(mem_00924ECC))(
         temp_str, str_ptr, mem_00A9F004);
 
-    void** vtable = *reinterpret_cast<void***>(edi);
-    using Vfunc5CFn = void (__thiscall*)(void*, void*);
-    reinterpret_cast<Vfunc5CFn>(vtable[0x5c / 4])(edi, concat_res);
+    // ObjectNode/AnimatableTransform slot 23 (+0x5C): setName
+    lift_vcall<void>(static_cast<void*>(edi), 23, concat_res);
 
     using StringDtorFn = void (__thiscall*)(void*);
     reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(temp_str);
@@ -915,23 +886,20 @@ void __thiscall fn_005C0A50(void* self, void* arg0) {
         } else if (mem_00924FC0(item_name, mem_00A9EDCC)) {
             void* raw = ext_006A5C62(0x1A0);
             void* obj = raw ? (ext_005CC2F0(raw), static_cast<void*>(nullptr)) : nullptr;
-            using Vfunc54 = void (__thiscall*)(void*, void*);
-            void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<Vfunc54>(vtable[0x54 / 4])(obj, item);
+            // CollisionModel slot 21 (+0x54): load from XML
+            lift_vcall<void>(obj, 21, item);
             ext_005BF400(self, reinterpret_cast<void**>(obj));
         } else if (mem_00924FC0(item_name, mem_00A9EF18)) {
             void* raw = ext_006A5C62(0x19C);
             void* obj = raw ? (ext_005CC520(raw), static_cast<void*>(nullptr)) : nullptr;
-            using Vfunc54 = void (__thiscall*)(void*, void*);
-            void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<Vfunc54>(vtable[0x54 / 4])(obj, item);
+            // CollisionModel slot 21 (+0x54): load from XML
+            lift_vcall<void>(obj, 21, item);
             ext_005BF510(self, reinterpret_cast<void**>(obj));
         } else if (mem_00924FC0(item_name, mem_00A9EF74)) {
             void* raw = ext_006A5C62(0x1A0);
             void* obj = raw ? ext_006201B0(raw) : nullptr;
-            using Vfunc54 = void (__thiscall*)(void*, void*);
-            void** vtable = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<Vfunc54>(vtable[0x54 / 4])(obj, item);
+            // Slot 21 (+0x54): load from XML
+            lift_vcall<void>(obj, 21, item);
             ext_005C0200(self, obj);
         }
 
@@ -944,22 +912,20 @@ void __thiscall fn_005C0A50(void* self, void* arg0) {
 
     void* found = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(arg0, mem_00A9F838)));
     MsvcStringStorage temp_str{};
-    using Vfunc08 = void* (__thiscall*)(void*, void*);
-    void** found_vtable = *reinterpret_cast<void***>(found);
-    void* str_val = reinterpret_cast<Vfunc08>(found_vtable[0x8 / 4])(found, &temp_str);
+    // XML property slot 2 (+0x08): get string value
+    void* str_val = lift_vcall<void*>(found, 2, static_cast<void*>(&temp_str));
     mem_00924FDC(static_cast<uint8_t*>(self) + 0x14, str_val);
     mem_00924FF4(&temp_str);
 
-    if (lift_field<uint8_t>(self, 0x210) != 0 &&
-        lift_field<uint32_t>(self, 0x164) == 0 &&
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_field_0x210) != 0 &&
+        lift_field<uint32_t>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_field_0x164) == 0 &&
         lift_field<void*>(self, lifted_layout::NMData_MetaBodyData_Fields::kOffset_self_motion_ctx) != nullptr) {
         void* raw = ext_006A5C62(0x1A0);
         void* obj = raw ? (ext_005CC2F0(raw), static_cast<void*>(nullptr)) : nullptr;
         MsvcStringStorage default_str{};
         mem_00924FE4(&default_str, "col");
-        using Vfunc5C = void (__thiscall*)(void*, void*);
-        void** vtable = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<Vfunc5C>(vtable[0x5C / 4])(obj, &default_str);
+        // ObjectNode/AnimatableTransform slot 23 (+0x5C): setName
+        lift_vcall<void>(obj, 23, static_cast<void*>(&default_str));
         mem_00924FF4(&default_str);
         ext_005BF400(self, reinterpret_cast<void**>(obj));
     }
@@ -1004,18 +970,16 @@ void* __thiscall fn_005C14B0(void* self, void* arg0) {
     ext_005ECBA0(lift_field<void*>(obj200, 0x190), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj200)));
 
     obj200 = lift_field<void*>(esi, 0x200);
-    auto vfunc_24 = reinterpret_cast<const MsvcString* (__thiscall*)(void*)>(
-        (*reinterpret_cast<void***>(obj200))[0x24 / 4]);
     MsvcString tmp1{};
-    mem_00924FE0(&tmp1, vfunc_24(obj200));
+    // ObjectNode/AnimatableTransform slot 9 (+0x24): getName
+    mem_00924FE0(&tmp1, lift_vcall<const MsvcString*>(obj200, 9));
     uint8_t* ebp = ebx + 0x58C;
     int found = static_cast<int>((static_cast<void>(tmp1), ext_005DF5C0(ebp)));
 
     obj200 = lift_field<void*>(esi, 0x200);
-    vfunc_24 = reinterpret_cast<const MsvcString* (__thiscall*)(void*)>(
-        (*reinterpret_cast<void***>(obj200))[0x24 / 4]);
     MsvcString tmp2{};
-    mem_00924FE0(&tmp2, vfunc_24(obj200));
+    // ObjectNode/AnimatableTransform slot 9 (+0x24): getName
+    mem_00924FE0(&tmp2, lift_vcall<const MsvcString*>(obj200, 9));
     ext_005BFDE0(found != 0 ? ebp : (ebx + 0x5A4), tmp2.data);
 
     void* ebp_arg = arg0;
@@ -1034,26 +998,22 @@ void* __thiscall fn_005C14B0(void* self, void* arg0) {
         esi_new = ext_005EF6D0(raw_proxy);
     }
 
-    auto edi_vfunc_24 = reinterpret_cast<const MsvcString* (__thiscall*)(void*)>(
-        (*reinterpret_cast<void***>(edi))[0x24 / 4]);
     MsvcString joined{};
-    mem_00924ECC(&joined, edi_vfunc_24(edi), mem_00A9F004);
-    auto esi_vfunc_5c = reinterpret_cast<void (__thiscall*)(void*, MsvcString*)>(
-        (*reinterpret_cast<void***>(esi_new))[0x5C / 4]);
-    esi_vfunc_5c(esi_new, &joined);
+    // ObjectNode/AnimatableTransform slot 9 (+0x24): getName
+    mem_00924ECC(&joined, lift_vcall<const MsvcString*>(edi, 9), mem_00A9F004);
+    // ObjectNode/AnimatableTransform slot 23 (+0x5C): setName
+    lift_vcall<void>(esi_new, 23, &joined);
     mem_00924FF4(&joined);
 
     ext_005EE9A0(lift_field<void*>(ebp_arg, 0x20C), esi_new);
 
     lift_field<void*>(esi_new, 0x228) = ebp_arg;
-    auto ebp_vfunc_24 = reinterpret_cast<const MsvcString* (__thiscall*)(void*)>(
-        (*reinterpret_cast<void***>(ebp_arg))[0x24 / 4]);
-    mem_00924FDC(reinterpret_cast<MsvcString*>(static_cast<uint8_t*>(esi_new) + 0x198), ebp_vfunc_24(ebp_arg));
+    // ObjectNode/AnimatableTransform slot 9 (+0x24): getName
+    mem_00924FDC(reinterpret_cast<MsvcString*>(static_cast<uint8_t*>(esi_new) + 0x198), lift_vcall<const MsvcString*>(ebp_arg, 9));
 
     lift_field<void*>(esi_new, 0x22C) = edi;
-    edi_vfunc_24 = reinterpret_cast<const MsvcString* (__thiscall*)(void*)>(
-        (*reinterpret_cast<void***>(edi))[0x24 / 4]);
-    mem_00924FDC(reinterpret_cast<MsvcString*>(static_cast<uint8_t*>(esi_new) + 0x1B4), edi_vfunc_24(edi));
+    // ObjectNode/AnimatableTransform slot 9 (+0x24): getName
+    mem_00924FDC(reinterpret_cast<MsvcString*>(static_cast<uint8_t*>(esi_new) + 0x1B4), lift_vcall<const MsvcString*>(edi, 9));
 
     ext_00587920(esi_new, edi, static_cast<uint8_t>(0));
     lift_field<void*>(edi, 0x20C) = esi_new;

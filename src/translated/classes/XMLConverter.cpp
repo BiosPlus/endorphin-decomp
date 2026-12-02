@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/XMLConverter.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "XMLConverter.h"
 
 // [0x00678500]
 namespace lift_00678500 {

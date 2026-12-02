@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/EvolveEngineData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_EvolveEngineData.h"
 #include <cstdint>
 #include <iostream>
 #include <new>
@@ -86,7 +87,7 @@ void* __thiscall fn_005004C0(void* self, void* ret_buf, const void* name) {
         return ret_buf;
     }
     if (mem_00924FC0(name, mem_0094EE24)) {
-        uint32_t val = lift_field<uint32_t>(self, 0x134);
+        uint32_t val = lift_field<uint32_t>(self, lifted_layout::NMData_EvolveEngineData_Fields::kOffset_field_0x134);
         ext_00661650(ret_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
         return ret_buf;
     }
@@ -317,7 +318,7 @@ void __thiscall fn_00502E00(uint8_t* self, void* xmlNode) {
     ext_0050E550(reinterpret_cast<uint8_t*>(self + 0x2C), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(n1)));
 
     uint32_t n2 = normalize_xml_sentinel(ext_0063F530(xmlNode, mem_00A9F304, 0, 1));
-    void** vtblA8 = *reinterpret_cast<void***>(self + 0xA8);
+    void** vtblA8 = lift_field<void**>(self, lifted_layout::NMData_EvolveEngineData_Fields::kOffset_field_0xA8);
     reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtblA8[1])(self + 0xA8, n2);
 
     void* field110 = self + 0x110;
@@ -340,7 +341,7 @@ void __thiscall fn_00502E00(uint8_t* self, void* xmlNode) {
 
     if (!path.empty() && static_cast<uint8_t>(ext_006629B0(&path))) {
         try {
-            void** vtblE0 = *reinterpret_cast<void***>(self + 0xE0);
+            void** vtblE0 = lift_field<void**>(self, lifted_layout::NMData_EvolveEngineData_Fields::kOffset_field_0xE0);
             reinterpret_cast<void(__thiscall*)(void*, std::string*)>(vtblE0[8])(self + 0xE0, &path);
             *reinterpret_cast<std::ostream*>(ext_00435D00(reinterpret_cast<void*>(const_cast<void*>(static_cast<const void*>(&(std::cout)))), mem_0094EEDC)) << path << std::endl;
         } catch (const std::exception& e) {

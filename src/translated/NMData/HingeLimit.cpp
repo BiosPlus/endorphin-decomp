@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/HingeLimit.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_HingeLimit.h"
 
 // [0x006120D0]
 namespace lift_006120D0 {

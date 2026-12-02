@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCDynCategoryItem.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCDynCategoryItem.h"
 
 // [0x006B02F0]
 namespace lift_006B02F0 {
@@ -44,17 +45,17 @@ int32_t __thiscall fn_006B02F0(void* self, const Point32* pt) {
     Rect32 rect2{};
     ext_006B0770(self, &rect1, &rect2);
 
-    lift_field<void*>(self, 0xb0) = nullptr;
-    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006A7C00(lift_field<void*>(self, 0x14))));
+    lift_field<void*>(self, lifted_layout::GWCDynCategoryItem_Fields::kOffset_field_0xb0) = nullptr;
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006A7C00(lift_field<void*>(self, lifted_layout::GWCDynCategoryItem_Fields::kOffset_field_0x14))));
     if ((obj != nullptr && ext_006ACFD0(obj) == self) || obj == self) {
-        lift_field<void*>(self, 0xb0) = obj;
+        lift_field<void*>(self, lifted_layout::GWCDynCategoryItem_Fields::kOffset_field_0xb0) = obj;
     }
 
     auto ptInRect = reinterpret_cast<PtInRectFn>(static_cast<uintptr_t>(mem_00925628));
     bool hit = false;
-    if (lift_field<uint8_t>(self, 0x88) != 0 && ptInRect(&rect1, pt->x, pt->y) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::GWCDynCategoryItem_Fields::kOffset_field_0x88) != 0 && ptInRect(&rect1, pt->x, pt->y) != 0) {
         hit = true;
-    } else if (ptInRect(&rect2, pt->x, pt->y) != 0 && lift_field<void*>(self, 0xb0) != nullptr) {
+    } else if (ptInRect(&rect2, pt->x, pt->y) != 0 && lift_field<void*>(self, lifted_layout::GWCDynCategoryItem_Fields::kOffset_field_0xb0) != nullptr) {
         hit = true;
     }
 
@@ -119,12 +120,12 @@ void __thiscall fn_006B03D0(void* self, const Point32* pt) {
     uint32_t msg = 0;
     uint32_t lParam = 0;
 
-    if (lift_field<uint8_t>(self, 0x88) != 0 && ptInRect(&rect1, pt->x, pt->y) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::GWCDynCategoryItem_Fields::kOffset_field_0x88) != 0 && ptInRect(&rect1, pt->x, pt->y) != 0) {
         ext_006AEC70(self, 1);
-        lParam = lift_field<uint32_t>(self, 0xb0);
+        lParam = lift_field<uint32_t>(self, lifted_layout::GWCDynCategoryItem_Fields::kOffset_field_0xb0);
         msg = mem_00B5D218;
     } else if (ptInRect(&rect2, pt->x, pt->y) != 0) {
-        lParam = lift_field<uint32_t>(self, 0xb0);
+        lParam = lift_field<uint32_t>(self, lifted_layout::GWCDynCategoryItem_Fields::kOffset_field_0xb0);
         if (lParam == 0) {
             return;
         }
@@ -133,7 +134,7 @@ void __thiscall fn_006B03D0(void* self, const Point32* pt) {
         return;
     }
 
-    void* obj14 = lift_field<void*>(self, 0x14);
+    void* obj14 = lift_field<void*>(self, lifted_layout::GWCDynCategoryItem_Fields::kOffset_field_0x14);
     uint32_t hwnd = lift_field<uint32_t>(obj14, 0x20);
     auto sendMessageA = reinterpret_cast<SendMessageAFn>(static_cast<uintptr_t>(mem_00925694));
     sendMessageA(hwnd, msg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), lParam);

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCPropInPlaceDateTime.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCPropInPlaceDateTime.h"
 
 // [0x006B4F20]
 namespace lift_006B4F20 {
@@ -20,7 +21,7 @@ extern int32_t __thiscall fn_006B4F20(void* self, void* pMsg) {
             using PeekMessageAFn = int32_t(__stdcall*)(void*, void*, uint32_t, uint32_t, uint32_t);
             reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, nullptr, 0, 0, 1);
 
-            void* hWnd = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x20);
+            void* hWnd = lift_field<void*>(self, lifted_layout::GWCPropInPlaceDateTime_Fields::kOffset_m_hWnd);
             using GetParentFn = void*(__stdcall*)(void*);
             void* hParent = reinterpret_cast<GetParentFn>(mem_00925650)(hWnd);
 

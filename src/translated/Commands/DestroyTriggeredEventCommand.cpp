@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Commands/DestroyTriggeredEventCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Commands_DestroyTriggeredEventCommand.h"
 #include <sstream>
 #include <string>
 
@@ -16,20 +17,20 @@ namespace lift_0048E370 {
 // @field Commands::DestroyTriggeredEventCommand +0x18 void* field_0x18
 void fn_0048E370(void* self) {
     // Nothing to do without an owner.
-    if (lift_field<void*>(self, 0x18) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::Commands_DestroyTriggeredEventCommand_Fields::kOffset_field_0x18) == nullptr) {
         return;
     }
 
     // Call vtable slot at byte offset 0x15c on the +0x10 object (no args).
-    void* obj = lift_field<void*>(self, 0x10);
+    void* obj = lift_field<void*>(self, lifted_layout::Commands_DestroyTriggeredEventCommand_Fields::kOffset_field_0x10);
     void** vt = *reinterpret_cast<void***>(obj);
     auto slot = *reinterpret_cast<void (**)(void*)>(reinterpret_cast<uint8_t*>(vt) + 0x15c);
     slot(obj);
 
     // If the +0x10 object differs from the cached +0x14 object, release the old one
     // through its deleting destructor (vtable slot 0, flag 1).
-    void* cur = lift_field<void*>(self, 0x10);
-    void* old = lift_field<void*>(self, 0x14);
+    void* cur = lift_field<void*>(self, lifted_layout::Commands_DestroyTriggeredEventCommand_Fields::kOffset_field_0x10);
+    void* old = lift_field<void*>(self, lifted_layout::Commands_DestroyTriggeredEventCommand_Fields::kOffset_field_0x14);
     if (cur != old && old != nullptr) {
         void** oldVt = *reinterpret_cast<void***>(old);
         auto dtor = reinterpret_cast<void (*)(void*, int)>(oldVt[0]);
@@ -37,9 +38,9 @@ void fn_0048E370(void* self) {
     }
 
     // Cache the +0x10 object, then remove it from the owner at +0x18.
-    lift_field<void*>(self, 0x14) = cur;
-    void* child = lift_field<void*>(self, 0x10);
-    void* owner = lift_field<void*>(self, 0x18);
+    lift_field<void*>(self, lifted_layout::Commands_DestroyTriggeredEventCommand_Fields::kOffset_field_0x14) = cur;
+    void* child = lift_field<void*>(self, lifted_layout::Commands_DestroyTriggeredEventCommand_Fields::kOffset_field_0x10);
+    void* owner = lift_field<void*>(self, lifted_layout::Commands_DestroyTriggeredEventCommand_Fields::kOffset_field_0x18);
     ext_00479550(owner, child);
 }
 } // namespace lift_0048E370
@@ -64,7 +65,7 @@ void* __thiscall fn_0048E7B0(void* self, void* out) {
     (void)&mem_00924E58; // dtor slot
     (void)&mem_00924E5C; // ostream::operator<<(int) slot
 
-    void* obj = lift_field<void*>(self, 0x10);
+    void* obj = lift_field<void*>(self, lifted_layout::Commands_DestroyTriggeredEventCommand_Fields::kOffset_field_0x10);
     int32_t value = lift_field<int32_t>(obj, 0x15c);
 
     // Text literal at VA 0x0093E68C (.rdata); referenced by address as in the original push.
@@ -87,10 +88,10 @@ namespace lift_0048E3B0 {
 // @field Commands::DestroyTriggeredEventCommand +0x14 void* field_0x14
 // @field Commands::DestroyTriggeredEventCommand +0x18 void* field_0x18
 void __thiscall fn_0048E3B0(void* self) {
-    uint32_t target = lift_field<uint32_t>(self, 0x18);
+    uint32_t target = lift_field<uint32_t>(self, lifted_layout::Commands_DestroyTriggeredEventCommand_Fields::kOffset_field_0x18);
     if (target != 0) {
-        uint32_t arg = lift_field<uint32_t>(self, 0x14);
-        lift_field<uint32_t>(self, 0x14) = 0;
+        uint32_t arg = lift_field<uint32_t>(self, lifted_layout::Commands_DestroyTriggeredEventCommand_Fields::kOffset_field_0x14);
+        lift_field<uint32_t>(self, lifted_layout::Commands_DestroyTriggeredEventCommand_Fields::kOffset_field_0x14) = 0;
         ext_0047D7C0(reinterpret_cast<void*>(static_cast<uintptr_t>(target)), reinterpret_cast<void*>(static_cast<uintptr_t>(arg)));
     }
 }

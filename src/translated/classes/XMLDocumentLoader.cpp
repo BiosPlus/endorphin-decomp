@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/XMLDocumentLoader.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "XMLDocumentLoader.h"
 
 // [0x00682100]
 namespace lift_00682100 {
@@ -21,7 +22,7 @@ void fn_00682100(void* self, uint32_t arg0, uint32_t /*arg1*/) {
     uint8_t record[20];
     ext_006408C0(record, arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(indent)), 0);
 
-    void* target = lift_field<void*>(self, 0x08);
+    void* target = lift_field<void*>(self, lifted_layout::XMLDocumentLoader_Fields::kOffset_field_0x08);
     auto** target_vtbl = *reinterpret_cast<void***>(target);
     auto target_vfunc_5 = reinterpret_cast<void(__thiscall*)(void*, void*)>(target_vtbl[5]);
     target_vfunc_5(target, record);

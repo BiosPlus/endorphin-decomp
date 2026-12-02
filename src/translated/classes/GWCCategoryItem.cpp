@@ -17,7 +17,7 @@ using ChildVFnFlag = void(__thiscall*)(void*, uint8_t);
 // @field GWCCategoryItem +0x54 void** field_0x54
 // @field GWCCategoryItem +0x58 int32_t field_0x58
 void fn_006AF890(void* self, uint8_t flag) {
-    lift_field<uint8_t>(lift_field<void*>(self, 0x04), 0x04) = flag;
+    lift_field<uint8_t>(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x04), 0x04) = flag;
 
     if (lift_field<int32_t>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_childCount) <= 0) {
         return;
@@ -51,7 +51,7 @@ namespace lift_006AECA0 {
 // @summary Calls sub_006A7B90 on the object stored at field_0x14, then forwards the two argument words to GWCHotLinkItem::vfunc_5 on this.
 // @field GWCCategoryItem +0x14 void* field_0x14
 void fn_006AECA0(void* self, uint32_t arg1, uint32_t arg2) {
-    ext_006A7B90(lift_field<void*>(self, 0x14));
+    ext_006A7B90(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
     ext_006ACDF0(self, arg1, static_cast<uint8_t>(arg2));
 }
 } // namespace lift_006AECA0
@@ -79,12 +79,12 @@ void fn_006AF1F0(void* self, void* dc, void* rect_ptr) {
     local_rect[2] = lift_field<int32_t>(rect_ptr, 0x08) - 4;
     local_rect[3] = lift_field<int32_t>(rect_ptr, 0x0C);
 
-    void* ctrl = lift_field<void*>(self, 0x14);
+    void* ctrl = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14);
     uint32_t color;
     if (ext_006A7C00(ctrl) == reinterpret_cast<uintptr_t>(self)) {
         void* focus_hwnd = mem_00925654();
         void* focus_wnd = ext_006A5E00(focus_hwnd);
-        void* cur_ctrl = lift_field<void*>(self, 0x14);
+        void* cur_ctrl = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14);
         bool is_focused = (focus_wnd == cur_ctrl);
         if (!is_focused) {
             void* child_hwnd = focus_wnd ? lift_field<void*>(focus_wnd, 0x20) : nullptr;
@@ -92,12 +92,12 @@ void fn_006AF1F0(void* self, void* dc, void* rect_ptr) {
             is_focused = (mem_009256BC(parent_hwnd, child_hwnd) != 0);
         }
         if (is_focused) {
-            color = ext_006A7D70(lift_field<void*>(self, 0x14));
+            color = ext_006A7D70(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
         } else {
-            color = ext_006A7D50(lift_field<void*>(self, 0x14));
+            color = ext_006A7D50(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
         }
     } else {
-        color = ext_006A7D50(lift_field<void*>(self, 0x14));
+        color = ext_006A7D50(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
     }
 
     using SetTextColorFn = uint32_t (*)(void* dc, uint32_t color);
@@ -147,21 +147,21 @@ void fn_006AF0B0(void* self, void* dc, void* rect_ptr) {
     local_rect[2] = lift_field<int32_t>(rect_ptr, 0x08) - 4;
     local_rect[3] = lift_field<int32_t>(rect_ptr, 0x0C);
 
-    int32_t icon_idx = lift_field<int32_t>(self, 0x68);
+    int32_t icon_idx = lift_field<int32_t>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x68);
     if (icon_idx != -1) {
         int32_t y = ((local_rect[3] - local_rect[1]) / 2) + local_rect[1] - 8;
-        void* ctrl = lift_field<void*>(self, 0x14);
+        void* ctrl = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14);
         if (ext_006A9540(ctrl, static_cast<uint32_t>(icon_idx), dc, static_cast<uint32_t>(local_rect[0]), static_cast<uint32_t>(y))) {
             local_rect[0] += 0x14;
         }
     }
 
-    void* ctrl = lift_field<void*>(self, 0x14);
+    void* ctrl = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14);
     uint32_t color;
     if (ext_006A7C00(ctrl) == reinterpret_cast<uintptr_t>(self)) {
         void* focus_hwnd = mem_00925654();
         void* focus_wnd = ext_006A5E00(focus_hwnd);
-        void* cur_ctrl = lift_field<void*>(self, 0x14);
+        void* cur_ctrl = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14);
         bool is_focused = (focus_wnd == cur_ctrl);
         if (!is_focused) {
             void* child_hwnd = focus_wnd ? lift_field<void*>(focus_wnd, 0x20) : nullptr;
@@ -169,12 +169,12 @@ void fn_006AF0B0(void* self, void* dc, void* rect_ptr) {
             is_focused = (mem_009256BC(parent_hwnd, child_hwnd) != 0);
         }
         if (is_focused) {
-            color = ext_006A7D70(lift_field<void*>(self, 0x14));
+            color = ext_006A7D70(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
         } else {
-            color = ext_006A7D50(lift_field<void*>(self, 0x14));
+            color = ext_006A7D50(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
         }
     } else {
-        color = ext_006A7D50(lift_field<void*>(self, 0x14));
+        color = ext_006A7D50(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
     }
 
     using SetTextColorFn = uint32_t (*)(void* dc, uint32_t color);
@@ -225,7 +225,7 @@ void fn_006AFAD0(void* self, void* dc, const int32_t* rect_ptr) {
     box[2] = rect_ptr[2];
     box[3] = rect_ptr[3];
 
-    int32_t pad = ext_00626440(lift_field<void*>(self, 0x14));
+    int32_t pad = ext_00626440(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
     box[2] = pad + box[1] - 3;
     box[0] = box[2] - 9;
 
@@ -233,19 +233,19 @@ void fn_006AFAD0(void* self, void* dc, const int32_t* rect_ptr) {
     box[1] = cy;
     box[3] = cy + 9;
 
-    void* ctrl = lift_field<void*>(self, 0x14);
+    void* ctrl = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14);
     uint32_t color;
     if (ext_006A7C00(ctrl) == reinterpret_cast<uintptr_t>(self)) {
         void* focus_hwnd = mem_00925654();
         void* focus_wnd = ext_006A5E00(focus_hwnd);
-        void* cur_ctrl = lift_field<void*>(self, 0x14);
+        void* cur_ctrl = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14);
         if (focus_wnd == cur_ctrl || ext_004545A0(cur_ctrl, focus_wnd) != 0) {
-            color = ext_006A7D70(lift_field<void*>(self, 0x14));
+            color = ext_006A7D70(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
         } else {
-            color = ext_006A7D50(lift_field<void*>(self, 0x14));
+            color = ext_006A7D50(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
         }
     } else {
-        color = ext_006A7D50(lift_field<void*>(self, 0x14));
+        color = ext_006A7D50(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
     }
 
     using SetTextColorFn = uint32_t (*)(void* dc, uint32_t color);
@@ -297,7 +297,7 @@ void __thiscall fn_006AF910(void* self, uint32_t arg1) {
     uint8_t isExpanded = ext_006AEC90(self);
     ext_006AF7E0(self, isExpanded == 0 ? 1 : 0);
 
-    if (lift_field<uint32_t>(self, 0x10) == 0 && ext_006AEC90(self) == 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x10) == 0 && ext_006AEC90(self) == 0) {
         ext_006AEC70(self, 1);
     }
 }
@@ -319,10 +319,10 @@ extern void* (*mem_009240D4)(const void* lplf);
 // @field GWCCategoryItem +0x6C std::string field_0x6c
 void fn_006AED70(void* self, void* dc, int32_t rect_left, int32_t rect_top, int32_t rect_right, int32_t rect_bottom, uint32_t /*unused*/) {
     int32_t rect[4] = {rect_left, rect_top, rect_right, rect_bottom};
-    void* ctrl = lift_field<void*>(self, 0x14);
+    void* ctrl = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14);
 
     if (ext_006A7C50(ctrl) != 0) {
-        uint32_t bg_color = ext_006A7BA0(lift_field<void*>(self, 0x14));
+        uint32_t bg_color = ext_006A7BA0(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
         ext_006A6172(dc, reinterpret_cast<const RECT*>(rect), bg_color);
     }
 
@@ -331,40 +331,40 @@ void fn_006AED70(void* self, void* dc, int32_t rect_left, int32_t rect_top, int3
     vfunc_14(self, dc, rect);
 
     int32_t local_rect[4] = {rect[0], rect[1], rect[2], rect[3]};
-    int32_t pad = ext_00626440(lift_field<void*>(self, 0x14));
+    int32_t pad = ext_00626440(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
     local_rect[0] += pad + 1;
 
-    if (ext_006A7C00(lift_field<void*>(self, 0x14)) == reinterpret_cast<uintptr_t>(self)) {
+    if (ext_006A7C00(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14)) == reinterpret_cast<uintptr_t>(self)) {
         void* focus_hwnd = mem_00925654();
         void* focus_wnd = ext_006A5E00(focus_hwnd);
-        void* cur_ctrl = lift_field<void*>(self, 0x14);
+        void* cur_ctrl = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14);
         uint32_t sel_color;
         if (focus_wnd == cur_ctrl ||
             mem_009256BC(lift_field<void*>(cur_ctrl, 0x20),
                          focus_wnd ? lift_field<void*>(focus_wnd, 0x20) : nullptr) != 0) {
-            sel_color = ext_006A7D10(lift_field<void*>(self, 0x14));
+            sel_color = ext_006A7D10(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
         } else {
-            sel_color = ext_006A7BA0(lift_field<void*>(self, 0x14));
+            sel_color = ext_006A7BA0(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
         }
 
         int32_t sel_rect[4] = {local_rect[0], local_rect[1], local_rect[2], local_rect[3]};
-        if (ext_006A7C50(lift_field<void*>(self, 0x14)) == 0) {
-            sel_rect[2] = sel_rect[0] + ext_006A7C40(lift_field<void*>(self, 0x14));
+        if (ext_006A7C50(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14)) == 0) {
+            sel_rect[2] = sel_rect[0] + ext_006A7C40(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
         }
         ext_006A6172(dc, reinterpret_cast<const RECT*>(sel_rect), sel_color);
     }
 
     void* str_ptr = reinterpret_cast<uint8_t*>(self) + 0x6C;
     if (mem_00924FC8(str_ptr, "") != 0 ||
-        (ext_006A7BE0(lift_field<void*>(self, 0x14)) != 0 &&
-         ext_006A7C50(lift_field<void*>(self, 0x14)) == 0)) {
-        local_rect[2] = local_rect[0] + ext_006A7C40(lift_field<void*>(self, 0x14));
+        (ext_006A7BE0(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14)) != 0 &&
+         ext_006A7C50(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14)) == 0)) {
+        local_rect[2] = local_rect[0] + ext_006A7C40(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
     }
 
-    if (ext_006A7BE0(lift_field<void*>(self, 0x14)) != 0 &&
-        ext_006A7C50(lift_field<void*>(self, 0x14)) == 0) {
+    if (ext_006A7BE0(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14)) != 0 &&
+        ext_006A7C50(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14)) == 0) {
         uint8_t pen[8] = {};
-        ext_006A6148(pen, static_cast<int>(0), static_cast<int>(1), ext_006A7BA0(lift_field<void*>(self, 0x14)));
+        ext_006A6148(pen, static_cast<int>(0), static_cast<int>(1), ext_006A7BA0(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14)));
         void* old_pen = ext_006A610C(dc, pen);
         uint8_t tmp_pt[8] = {};
         ext_006A6106(dc, tmp_pt, local_rect[2], local_rect[1]);
@@ -373,7 +373,7 @@ void fn_006AED70(void* self, void* dc, int32_t rect_left, int32_t rect_top, int3
         ext_006A5FF2(pen);
     }
 
-    void* font_obj = ext_006A7BF0(lift_field<void*>(self, 0x14));
+    void* font_obj = ext_006A7BF0(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
     void* hfont = lift_field<void*>(font_obj, 4);
     uint8_t logfont[0x3C] = {};
     mem_00924094(hfont, 0x3C, logfont);
@@ -391,10 +391,10 @@ void fn_006AED70(void* self, void* dc, int32_t rect_left, int32_t rect_top, int3
     vfunc_13(self, dc, local_rect);
 
     if (mem_00924FC8(str_ptr, "") != 0 &&
-        ext_006A7BE0(lift_field<void*>(self, 0x14)) != 0) {
+        ext_006A7BE0(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14)) != 0) {
         int32_t val_rect[4] = {rect[0], rect[1], rect[2], rect[3]};
-        int32_t pad2 = ext_00626440(lift_field<void*>(self, 0x14));
-        int32_t w = ext_006A7C40(lift_field<void*>(self, 0x14));
+        int32_t pad2 = ext_00626440(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
+        int32_t w = ext_006A7C40(lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14));
         val_rect[0] += pad2 + w + 1;
         auto vfunc_15 = reinterpret_cast<void (*)(void*, void*, int32_t*)>(vtable[0x3C / 4]);
         vfunc_15(self, dc, val_rect);
@@ -426,11 +426,11 @@ int32_t __thiscall fn_006ACF60(void* self, uint32_t arg1) {
     }
 
     if (shouldUpdate) {
-        void* obj04 = lift_field<void*>(self, 0x04);
+        void* obj04 = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x04);
         lift_field<uint8_t>(obj04, 0x04) = flag;
     }
 
-    void* obj14 = lift_field<void*>(self, 0x14);
+    void* obj14 = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14);
     void** vtable = lift_field<void**>(obj14, 0x00);
     using VFunc13C = int32_t(__thiscall*)(void*, void*, uint32_t);
     auto fn = reinterpret_cast<VFunc13C>(vtable[0x13C / sizeof(void*)]);

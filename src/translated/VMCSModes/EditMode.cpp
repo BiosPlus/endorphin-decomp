@@ -30,7 +30,7 @@ void fn_004F2F90(void* self) {
     if (!reinterpret_cast<VSlotRet>(vslot(self, 0x1A4))(self))
         return;
 
-    void* a = lift_field<void*>(self, 0x08);   // self+0x08
+    void* a = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);   // self+0x08
     void* b = lift_field<void*>(a, 0x14);      // a+0x14
     void* c = lift_field<void*>(b, 0x30);      // b+0x30
 
@@ -71,7 +71,7 @@ extern uint8_t mem_00940694[];
 extern uint8_t mem_0094CBE0[];
 
 void fn_004F38D0(void* self, uint32_t arg0) {
-    void* field_08 = lift_field<void*>(self, 0x08);
+    void* field_08 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* guard_obj = lift_field<void*>(field_08, 0x14);
 
     if (guard_obj != nullptr) {
@@ -129,7 +129,7 @@ extern const float mem_0094CBE0; // 0.25f
 
 
 void fn_004F39F0(void* self, uint32_t arg1) {
-    void* field08 = lift_field<void*>(self, 0x08);
+    void* field08 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* controller = lift_field<void*>(field08, 0x14);
 
     if (controller != nullptr) {
@@ -173,7 +173,7 @@ extern int32_t mem_00AD89B4;
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F48D0(void* self) {
     // target = self->owner->+0x14, the object whose +0x153 "active" byte is toggled.
-    void* target = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* target = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14);
 
     if (target) {
         if (mem_00AD89B4 == 0) {
@@ -183,8 +183,8 @@ void fn_004F48D0(void* self) {
         mem_00AD89B4 += 1;
     }
 
-    ext_00666120(lift_field<void*>(lift_field<void*>(self, 0x08), 0x38));
-    ext_004732F0(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14));
+    ext_00666120(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x38));
+    ext_004732F0(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14));
 
     if (target) {
         mem_00AD89B4 -= 1;
@@ -208,7 +208,7 @@ extern int32_t mem_00AD89B4;
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F4970(void* self) {
     // target = self->owner->+0x14, the object whose +0x153 "active" byte is toggled.
-    void* target = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* target = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14);
 
     if (target) {
         if (mem_00AD89B4 == 0) {
@@ -218,8 +218,8 @@ void fn_004F4970(void* self) {
         mem_00AD89B4 += 1;
     }
 
-    ext_00666120(lift_field<void*>(lift_field<void*>(self, 0x08), 0x38));
-    ext_00473430(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14));
+    ext_00666120(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x38));
+    ext_00473430(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14));
 
     if (target) {
         mem_00AD89B4 -= 1;
@@ -243,7 +243,7 @@ extern int32_t mem_00AD89B4;
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F4A10(void* self) {
     // target = self->owner->+0x14, the object whose +0x153 "active" byte is toggled.
-    void* target = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* target = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14);
 
     if (target) {
         if (mem_00AD89B4 == 0) {
@@ -253,8 +253,8 @@ void fn_004F4A10(void* self) {
         mem_00AD89B4 += 1;
     }
 
-    ext_00666120(lift_field<void*>(lift_field<void*>(self, 0x08), 0x38));
-    ext_00473390(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14));
+    ext_00666120(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x38));
+    ext_00473390(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14));
 
     if (target) {
         mem_00AD89B4 -= 1;
@@ -278,7 +278,7 @@ extern int32_t mem_00AD89B4;
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F4AB0(void* self) {
     // target = self->owner->+0x14, the object whose +0x153 "active" byte is toggled.
-    void* target = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* target = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14);
 
     if (target) {
         if (mem_00AD89B4 == 0) {
@@ -288,8 +288,8 @@ void fn_004F4AB0(void* self) {
         mem_00AD89B4 += 1;
     }
 
-    ext_00666120(lift_field<void*>(lift_field<void*>(self, 0x08), 0x38));
-    ext_004734D0(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14));
+    ext_00666120(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x38));
+    ext_004734D0(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14));
 
     if (target) {
         mem_00AD89B4 -= 1;
@@ -320,7 +320,7 @@ void fn_004F3B10(void* self) {
     alignas(8) uint8_t frame[0x90] = {};
 
     // owner = self->field_0x08->field_0x14 (may be null)
-    void* owner = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* owner = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14);
 
     if (owner) {
         // Counted enter: first nested entry marks the owner and runs its setup.
@@ -388,7 +388,7 @@ void fn_004F3C30(void* self) {
     alignas(8) uint8_t frame[0x90] = {};
 
     // owner = self->field_0x08->field_0x14 (may be null)
-    void* owner = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* owner = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14);
 
     if (owner) {
         // Counted enter: first nested entry marks the owner and runs its setup.
@@ -456,7 +456,7 @@ void fn_004F3D50(void* self) {
     alignas(8) uint8_t frame[0x90] = {};
 
     // owner = self->field_0x08->field_0x14 (may be null)
-    void* owner = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* owner = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14);
 
     if (owner) {
         // Counted enter: first nested entry marks the owner and runs its setup.
@@ -524,7 +524,7 @@ void fn_004F3E70(void* self) {
     alignas(8) uint8_t frame[0x90] = {};
 
     // owner = self->field_0x08->field_0x14 (may be null)
-    void* owner = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* owner = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14);
 
     if (owner) {
         // Counted enter: first nested entry marks the owner and runs its setup.
@@ -591,7 +591,7 @@ static inline void* vslot(void* obj, ptrdiff_t off) {
 }
 
 void fn_004F3220(void* self) {
-    void* a   = lift_field<void*>(self, 0x08);   // self->field_0x08
+    void* a   = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);   // self->field_0x08
     void* ctx = lift_field<void*>(a, 0x14);      // a->+0x14
 
     if (ctx) {
@@ -659,7 +659,7 @@ static inline void* vslot(void* obj, ptrdiff_t off) {
 }
 
 void fn_004F3330(void* self) {
-    void* a   = lift_field<void*>(self, 0x08);   // self->field_0x08
+    void* a   = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);   // self->field_0x08
     void* ctx = lift_field<void*>(a, 0x14);      // a->+0x14
 
     if (ctx) {
@@ -741,7 +741,7 @@ extern uint32_t mem_009542B8;
 
 
 void fn_004F3020(void* self) {
-    void* field08 = lift_field<void*>(self, 0x08);
+    void* field08 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* guard_obj = lift_field<void*>(field08, 0x14);
 
     if (guard_obj != nullptr) {
@@ -752,7 +752,7 @@ void fn_004F3020(void* self) {
         mem_00AD89B4 += 1;
     }
 
-    void* f08 = lift_field<void*>(self, 0x08);
+    void* f08 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* ctx = lift_field<void*>(f08, 0x14);
     void* obj30 = lift_field<void*>(ctx, 0x30);
 
@@ -764,11 +764,11 @@ void fn_004F3020(void* self) {
 
     (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_vtable) + 0xD4))(self);
 
-    void* f08_2 = lift_field<void*>(self, 0x08);
+    void* f08_2 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* obj38 = lift_field<void*>(f08_2, 0x38);
     ext_00666120(obj38);
 
-    void* f08_3 = lift_field<void*>(self, 0x08);
+    void* f08_3 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* ctx_3 = lift_field<void*>(f08_3, 0x14);
     void* obj34 = lift_field<void*>(ctx_3, 0x34);
 
@@ -804,7 +804,7 @@ extern uint32_t mem_009542B8;
 
 
 void fn_004F3120(void* self) {
-    void* field08 = lift_field<void*>(self, 0x08);
+    void* field08 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* guard_obj = lift_field<void*>(field08, 0x14);
 
     if (guard_obj != nullptr) {
@@ -815,7 +815,7 @@ void fn_004F3120(void* self) {
         mem_00AD89B4 += 1;
     }
 
-    void* f08 = lift_field<void*>(self, 0x08);
+    void* f08 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* ctx = lift_field<void*>(f08, 0x14);
     void* obj30 = lift_field<void*>(ctx, 0x30);
 
@@ -827,11 +827,11 @@ void fn_004F3120(void* self) {
 
     (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_vtable) + 0xD4))(self);
 
-    void* f08_2 = lift_field<void*>(self, 0x08);
+    void* f08_2 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* obj38 = lift_field<void*>(f08_2, 0x38);
     ext_00666120(obj38);
 
-    void* f08_3 = lift_field<void*>(self, 0x08);
+    void* f08_3 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* ctx_3 = lift_field<void*>(f08_3, 0x14);
     void* obj34 = lift_field<void*>(ctx_3, 0x34);
 
@@ -865,10 +865,10 @@ namespace lift_004F2E20 {
 void __thiscall fn_004F2E20(void* self) {
     // Sub-object at this->+0x08; its fields +0x14 and +0x38 are accessed below
     // (its class is not known, so they are read as raw pointers).
-    void* first  = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* first  = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14);
     ext_00472350(first);
 
-    void* second = lift_field<void*>(lift_field<void*>(self, 0x08), 0x38);
+    void* second = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x38);
     ext_00666120(second);
 }
 } // namespace lift_004F2E20
@@ -886,7 +886,7 @@ extern int mem_00AD89B4;
 // @field VMCSModes::EditMode +0x04 void* field_0x04
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F4C70(void* self) {
-    void* owner = lift_field<void*>(self, 0x08);
+    void* owner = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* target = lift_field<void*>(owner, 0x14);
     uint32_t selected = 0;
 
@@ -937,7 +937,7 @@ static inline void* vslot(void* obj, ptrdiff_t off) {
 // @field VMCSModes::EditMode +0x00 void* vtable
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F4400(void* self) {
-    void* obj8 = lift_field<void*>(self, 0x08);      // self->+0x08
+    void* obj8 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);      // self->+0x08
     void* edi  = lift_field<void*>(obj8, 0x14);      // obj8->+0x14 (may be null)
 
     if (edi) {
@@ -990,7 +990,7 @@ static inline void* vslot(void* obj, std::ptrdiff_t off) {
 
 // Sub-object pointer stored at self+0x08, then its +0x14 pointer.
 static inline void* sub_object(void* self) {
-    void* a = lift_field<void*>(self, 0x08);
+    void* a = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     return lift_field<void*>(a, 0x14);
 }
 
@@ -1047,7 +1047,7 @@ void fn_004F4750(void* self) {
         return;
     }
 
-    void* p = lift_field<void*>(self, 0x08);
+    void* p = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* q = lift_field<void*>(p, 0x14);
     if (q != nullptr) {
         if (mem_00AD89B4 == 0) {
@@ -1084,7 +1084,7 @@ extern int32_t mem_00AD89B4;
 // @field VMCSModes::EditMode +0x00 void* vtable
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void __thiscall fn_004F44D0(void* self, void* arg0) {
-    void* field08 = lift_field<void*>(self, 0x08);
+    void* field08 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* guard = lift_field<void*>(field08, 0x14);
 
     if (guard != nullptr) {
@@ -1099,14 +1099,14 @@ void __thiscall fn_004F44D0(void* self, void* arg0) {
     auto vfunc_d4 = lift_field<void(__thiscall*)(void*)>(vtable, 0xD4);
     vfunc_d4(self);
 
-    void* obj38 = lift_field<void*>(lift_field<void*>(self, 0x08), 0x38);
+    void* obj38 = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x38);
     ext_00666120(obj38);
 
     void* globalObj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* sub26c = lift_field<void*>(globalObj, 0x26C);
     lift_field<uint8_t>(sub26c, 0x04) = 1;
 
-    void* target = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14), 0x34);
+    void* target = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14), 0x34);
     void* targetVtable = lift_field<void*>(target, 0x00);
 
     auto target_vfunc_38 = lift_field<void(__thiscall*)(void*, int32_t)>(targetVtable, 0x38);
@@ -1150,7 +1150,7 @@ void fn_004F3440(void* self) {
     if (!reinterpret_cast<uint8_t (*)(void*)>(vslot(self, 0x1A0))(self))
         return;
 
-    void* a   = lift_field<void*>(self, 0x08);
+    void* a   = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* ctx = lift_field<void*>(a, 0x14);
 
     if (ctx) {
@@ -1169,14 +1169,14 @@ void fn_004F3440(void* self) {
 
     reinterpret_cast<void (*)(void*)>(vslot(self, 0xD4))(self);
 
-    ext_00666120(lift_field<void*>(lift_field<void*>(self, 0x08), 0x38));
+    ext_00666120(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x38));
 
     int32_t g = ext_00594000();
     void* base = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(g)));
     void* obj = lift_field<void*>(base, 0x26C);
     lift_field<uint8_t>(obj, 0x04) = 1;
 
-    void* s = ext_006AD190(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14));
+    void* s = ext_006AD190(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14));
     reinterpret_cast<void (*)(void*, int)>(vslot(s, 0x38))(s, 1);
     reinterpret_cast<void (*)(void*)>(vslot(s, 0xD8))(s);
     reinterpret_cast<void (*)(void*)>(vslot(s, 0x3C))(s);
@@ -1206,7 +1206,7 @@ extern uint32_t mem_00AD89B4;
 
 
 void fn_004F3560(void* self) {
-    void* field08 = lift_field<void*>(self, 0x08);
+    void* field08 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* guard_obj = lift_field<void*>(field08, 0x14);
 
     if (guard_obj != nullptr) {
@@ -1219,11 +1219,11 @@ void fn_004F3560(void* self) {
 
     (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_vtable) + 0xD4))(self);
 
-    void* f08_2 = lift_field<void*>(self, 0x08);
+    void* f08_2 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* obj38 = lift_field<void*>(f08_2, 0x38);
     ext_00666120(obj38);
 
-    void* f08_3 = lift_field<void*>(self, 0x08);
+    void* f08_3 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* ctx_3 = lift_field<void*>(f08_3, 0x14);
     void* obj30 = lift_field<void*>(ctx_3, 0x30);
     void* lock = (*reinterpret_cast<void* (**)(void*)>(lift_field<uint8_t*>(obj30, 0x00) + 0x1D8))(obj30);
@@ -1233,19 +1233,19 @@ void fn_004F3560(void* self) {
     void* sub26c = lift_field<void*>(global_obj, 0x26C);
     lift_field<uint8_t>(sub26c, 0x04) = 1;
 
-    void* f08_4 = lift_field<void*>(self, 0x08);
+    void* f08_4 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* ctx_4 = lift_field<void*>(f08_4, 0x14);
     void* obj_edi = ext_006AD190(ctx_4);
     (*reinterpret_cast<void (**)(void*, uint32_t)>(lift_field<uint8_t*>(obj_edi, 0x00) + 0x38))(obj_edi, 1);
 
-    void* f08_5 = lift_field<void*>(self, 0x08);
+    void* f08_5 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* ctx_5 = lift_field<void*>(f08_5, 0x14);
     void* obj_eax = ext_006AD190(ctx_5);
     (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(obj_eax, 0x00) + 0xF8))(obj_eax);
 
     (*reinterpret_cast<void (**)(void*)>(lift_field<uint8_t*>(obj_edi, 0x00) + 0x3C))(obj_edi);
 
-    void* f08_6 = lift_field<void*>(self, 0x08);
+    void* f08_6 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     ext_00469040(f08_6);
 
     ext_0065C650(lock);
@@ -1281,7 +1281,7 @@ void fn_004F4810(void* self, int32_t arg) {
     if (slot9c(self) == arg)
         return;
 
-    void* esi = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* esi = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14);
 
     if (esi) {
         if (mem_00AD89B4 == 0) {
@@ -1291,8 +1291,8 @@ void fn_004F4810(void* self, int32_t arg) {
         mem_00AD89B4 += 1;
     }
 
-    ext_00666120(lift_field<void*>(lift_field<void*>(self, 0x08), 0x38));
-    ext_00473570(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14), arg);
+    ext_00666120(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x38));
+    ext_00473570(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14), arg);
 
     if (esi) {
         mem_00AD89B4 -= 1;
@@ -1382,7 +1382,7 @@ static inline void* vslot(void* obj, ptrdiff_t off) {
 // @field VMCSModes::EditMode +0x00 void* vtable
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F45B0(void* self) {
-    void* obj8 = lift_field<void*>(self, 0x08);
+    void* obj8 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* edi  = lift_field<void*>(obj8, 0x14);
 
     if (edi) {
@@ -1432,7 +1432,7 @@ extern uint8_t mem_009324A4[];
 extern uint8_t mem_0094CBDC[];
 
 void fn_004F37C0(void* self, uint32_t arg0) {
-    void* field_08 = lift_field<void*>(self, 0x08);
+    void* field_08 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* guard_obj = lift_field<void*>(field_08, 0x14);
 
     if (guard_obj != nullptr) {
@@ -1476,7 +1476,7 @@ extern int mem_00AD89B4;
 // @summary Releases and stops the timer on the target at +0x14 of +0x08, toggles flags 0..14 twice on +0x08 under a critical section lock, and updates state on the symbol container.
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F2E70(void* self) {
-    void* owner = lift_field<void*>(self, 0x08);
+    void* owner = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* target = lift_field<void*>(owner, 0x14);
 
     if (target != nullptr) {
@@ -1487,10 +1487,10 @@ void fn_004F2E70(void* self) {
         mem_00AD89B4 += 1;
     }
 
-    void* edi = lift_field<void*>(lift_field<void*>(self, 0x08), 0x14);
+    void* edi = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14);
     ext_00472350(edi);
 
-    void* esi = ext_006AD190(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14));
+    void* esi = ext_006AD190(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14));
     void* esi_vtable = *reinterpret_cast<void**>(esi);
     uint8_t prev_state = reinterpret_cast<uint8_t (*)(void*)>(
         lift_field<void*>(esi_vtable, 0x2c))(esi);
@@ -1508,8 +1508,8 @@ void fn_004F2E70(void* self) {
         lift_field<void*>(esi_vtable, 0x38))(esi, 1);
 
     for (uint32_t i = 0; i < 0xf; ++i) {
-        ext_00469410(lift_field<void*>(self, 0x08), i);
-        ext_00469410(lift_field<void*>(self, 0x08), i);
+        ext_00469410(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), i);
+        ext_00469410(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), i);
     }
 
     esi_vtable = *reinterpret_cast<void**>(esi);
@@ -1545,7 +1545,7 @@ extern uint8_t mem_00940690[];
 extern uint8_t mem_00940694[];
 
 void fn_004F4B50(void* self, uint32_t arg0) {
-    void* field_08 = lift_field<void*>(self, 0x08);
+    void* field_08 = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* guard_obj = lift_field<void*>(field_08, 0x14);
 
     if (guard_obj != nullptr) {
@@ -1600,7 +1600,7 @@ static inline void* vslot(void* obj, ptrdiff_t off) {
 }
 
 void fn_004F3F90(void* self) {
-    void* a = lift_field<void*>(self, 0x08);
+    void* a = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08);
     void* ctx = lift_field<void*>(a, 0x14);
 
     if (ctx) {
@@ -1620,13 +1620,13 @@ void fn_004F3F90(void* self) {
 
     reinterpret_cast<void (*)(void*)>(vslot(self, 0xD4))(self);
 
-    ext_00666120(lift_field<void*>(lift_field<void*>(self, 0x08), 0x38));
+    ext_00666120(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x38));
 
     int32_t g = ext_00594000();
     void* base = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(g)));
     void* obj = lift_field<void*>(base, 0x26C);
 
-    void* s = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, 0x08), 0x14), 0x34);
+    void* s = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_field_0x08), 0x14), 0x34);
     reinterpret_cast<void (*)(void*, int)>(vslot(s, 0x38))(s, 1);
 
     uint8_t flag = lift_field<uint8_t>(obj, 0x531);

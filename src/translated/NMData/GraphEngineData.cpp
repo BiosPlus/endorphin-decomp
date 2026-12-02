@@ -57,7 +57,7 @@ void fn_004B5940(void* self, void* out, void* /*unused stack argument (ret 8)*/)
     void* out_iter = nullptr;
 
     uint8_t** entries_first = lift_field<uint8_t**>(self, lifted_layout::NMData_GraphEngineData_Fields::kOffset_Vector_destroyAndReset);
-    uint8_t** entries_last  = lift_field<uint8_t**>(self, 0x0C);
+    uint8_t** entries_last  = lift_field<uint8_t**>(self, lifted_layout::NMData_GraphEngineData_Fields::kOffset_field_0x0c);
 
     // Phase 1: insert each entry key (entry+0x20) into tmp at its lower_bound position.
     for (uint8_t** cur = entries_first; cur != entries_last; ++cur) {

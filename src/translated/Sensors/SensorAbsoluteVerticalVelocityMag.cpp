@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/SensorAbsoluteVerticalVelocityMag.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Sensors_SensorAbsoluteVerticalVelocityMag.h"
 
 // sub_00627280: base-class update routine invoked on `this` before the read.
 

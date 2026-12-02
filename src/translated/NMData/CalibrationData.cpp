@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/CalibrationData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_CalibrationData.h"
 
 // Known callee 0x006720E0: sub_006720E0 (43B) - string construct/assign from (src, flag).
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/MoveState.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_MultiTrackViewStates_MoveState.h"
 
 // Win32 imports (USER32). Declared with the original stdcall ABI.
 extern "C" int __stdcall GetCursorPos(void* lpPoint);
@@ -20,7 +21,7 @@ extern "C" {
 
 void MultiTrackView_MoveState_vfunc_2(uint8_t* self)
 {
-    void* inner = *reinterpret_cast<void**>(self + 0x08);
+    void* inner = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_view);
     ext_0043C900(inner, 0);
     mem_009256E0();
     *(self + 0x30) = 0;
@@ -49,7 +50,7 @@ bool MultiTrackView_MultiTrackViewStates_MoveState_vfunc_7(void* self,
     POINT pt{};
     reinterpret_cast<GetCursorPosFn>(mem_00925718)(&pt);
 
-    const int32_t target_x = lift_field<int32_t>(self, 0x1c);
+    const int32_t target_x = lift_field<int32_t>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_end);
     // Argument order preserved from the asm: X = field_0x1c, Y = pt.x.
     const BOOL ok = reinterpret_cast<SetCursorPosFn>(mem_009256DC)(target_x, pt.x);
     return ok != 0;
@@ -69,8 +70,8 @@ uint8_t __thiscall fn_00442C90(void* self, uint32_t arg0, uint32_t arg1, uint32_
     (void)arg0;
     (void)arg1;
     (void)arg2;
-    ext_0043F520(lift_field<void*>(self, 0x8), static_cast<uint8_t*>(self) + 0xc, 0);
-    ext_0041C880(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x4))), 0);
+    ext_0043F520(lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_view), static_cast<uint8_t*>(self) + 0xc, 0);
+    ext_0041C880(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_stateManager))), 0);
     return 1;
 }
 } // namespace lift_00442C90
@@ -131,10 +132,10 @@ void fn_00443EE0(void* self) {
         (*reinterpret_cast<PFN_InvalidParam*>(&mem_00925134))();
     };
 
-    lift_field<uint8_t>(self, 0x30) = 0;
+    lift_field<uint8_t>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_cancelFlag) = 0;
     getCursorPos(reinterpret_cast<POINT*>(base + 0x1c));
 
-    void* sm = lift_field<void*>(self, 0x08);
+    void* sm = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_view);
     ext_0043C900(sm, 1);
 
     HWND hwnd = lift_field<HWND>(sm, 0x20);
@@ -143,11 +144,11 @@ void fn_00443EE0(void* self) {
 
     void* sub = base + 0x0c;
 
-    if (addr(lift_field<void**>(self, 0x10)) > addr(lift_field<void**>(self, 0x14))) {
+    if (addr(lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionBegin)) > addr(lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionEnd))) {
         invalidParam();
     }
     void* out[2] = {nullptr, nullptr};
-    ext_00596660(sub, out, sub, reinterpret_cast<int32_t*>(lift_field<void**>(self, 0x10)), sub, reinterpret_cast<int32_t*>(lift_field<void**>(self, 0x14)));
+    ext_00596660(sub, out, sub, reinterpret_cast<int32_t*>(lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionBegin)), sub, reinterpret_cast<int32_t*>(lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionEnd)));
 
     void* ctrl = lift_field<void*>(sm, 0xa0);
     if (*(static_cast<uint8_t*>(ctrl) + 0x88) == 0) {
@@ -157,35 +158,35 @@ void fn_00443EE0(void* self) {
         ext_004AFF30(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(ext_0043C920(sm))));
     }
 
-    void** first = lift_field<void**>(self, 0x10);
+    void** first = lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionBegin);
     if (first != nullptr) {
-        int32_t diff = static_cast<int32_t>(addr(lift_field<void**>(self, 0x14)) - addr(first));
+        int32_t diff = static_cast<int32_t>(addr(lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionEnd)) - addr(first));
         if ((diff >> 2) != 0) {
             POINT pt{};
             getCursorPos(&pt);
             screenToClient(lift_field<HWND>(sm, 0x20), &pt);
 
-            void** it = lift_field<void**>(self, 0x10);
-            if (addr(it) >= addr(lift_field<void**>(self, 0x14))) {
+            void** it = lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionBegin);
+            if (addr(it) >= addr(lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionEnd))) {
                 invalidParam();
             }
             void* obj = *it;
             double d50 = lift_field<double>(obj, 0x50);
             double t = ext_0043CDD0(sm, pt.x);
-            lift_field<double>(self, 0x28) = d50 - t;
+            lift_field<double>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_field_0x28) = d50 - t;
         }
     }
 
-    void** cur = lift_field<void**>(self, 0x10);
+    void** cur = lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionBegin);
     for (;;) {
-        void** endp = lift_field<void**>(self, 0x14);
-        if (addr(lift_field<void**>(self, 0x10)) > addr(endp)) {
+        void** endp = lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionEnd);
+        if (addr(lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionBegin)) > addr(endp)) {
             invalidParam();
         }
         if (cur == endp) {
             break;
         }
-        if (addr(cur) >= addr(lift_field<void**>(self, 0x14))) {
+        if (addr(cur) >= addr(lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionEnd))) {
             invalidParam();
         }
 
@@ -198,7 +199,7 @@ void fn_00443EE0(void* self) {
         int32_t a4 = static_cast<int32_t>(ext_00441060(obj));
         ext_00440900(obj, static_cast<double>(a4), static_cast<double>(a3));
 
-        if (addr(cur) >= addr(lift_field<void**>(self, 0x14))) {
+        if (addr(cur) >= addr(lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionEnd))) {
             invalidParam();
         }
         cur = reinterpret_cast<void**>(addr(cur) + 4);
@@ -222,14 +223,14 @@ namespace lift_00443C30 {
     extern BOOL (__stdcall *mem_00925688)(HWND, const RECT*, BOOL);
 
 uint8_t __thiscall fn_00443C30(void* self, int32_t /*unused*/, int32_t x, int32_t y) {
-    if (lift_field<uint8_t>(self, 0x30) != 0) {
-        lift_field<uint8_t>(self, 0x30) = 0;
+    if (lift_field<uint8_t>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_cancelFlag) != 0) {
+        lift_field<uint8_t>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_cancelFlag) = 0;
         return 1;
     }
 
     double delta = 0.0;
-    void* view = lift_field<void*>(self, 0x08);
-    void* stateManager = lift_field<void*>(self, 0x04);
+    void* view = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_view);
+    void* stateManager = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_stateManager);
     double rangeEnd = lift_field<double>(view, 0xf0);
     double rangeStart = lift_field<double>(view, 0xe8);
     (void)ext_0043CDD0(view, lift_field<int32_t>(stateManager, 0x0c));
@@ -237,8 +238,8 @@ uint8_t __thiscall fn_00443C30(void* self, int32_t /*unused*/, int32_t x, int32_
     bool changedTime = false;
     double timeDelta = ext_00443A10(self, x, y);
 
-    void** selBegin = lift_field<void**>(self, 0x10);
-    void** selEnd = lift_field<void**>(self, 0x14);
+    void** selBegin = lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionBegin);
+    void** selEnd = lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionEnd);
     if (selBegin > selEnd) {
         mem_00925134();
     }
@@ -271,8 +272,8 @@ uint8_t __thiscall fn_00443C30(void* self, int32_t /*unused*/, int32_t x, int32_
     bool changedTrack = false;
     int32_t trackDelta = ext_00443AE0(self, POINT{x, y});
     if (trackDelta != 0) {
-        selBegin = lift_field<void**>(self, 0x10);
-        selEnd = lift_field<void**>(self, 0x14);
+        selBegin = lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionBegin);
+        selEnd = lift_field<void**>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_selectionEnd);
         for (void** it = selBegin; it != selEnd; ++it) {
             void* item = *it;
             if (lift_field<uint8_t>(item, 0x8f) != 0) {
@@ -304,9 +305,9 @@ uint8_t __thiscall fn_00443C30(void* self, int32_t /*unused*/, int32_t x, int32_
     }
 
     if (changedTime || changedTrack) {
-        void* viewPtr = lift_field<void*>(self, 0x08);
+        void* viewPtr = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_view);
         ext_0043F520(viewPtr, reinterpret_cast<char*>(self) + 0x0c, static_cast<uint32_t>(1));
-        void* view2 = lift_field<void*>(self, 0x08);
+        void* view2 = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_view);
         HWND hwnd = lift_field<HWND>(view2, 0x20);
         mem_00925688(hwnd, nullptr, TRUE);
     }

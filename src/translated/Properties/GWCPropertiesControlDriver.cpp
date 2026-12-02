@@ -163,7 +163,7 @@ namespace lift_0041D3D0 {
 // @field Properties::GWCPropertiesControlDriver +0x18 uint32_t field_0x18
 // @field Properties::GWCPropertiesControlDriver +0x2C uint8_t field_0x2C
 void __thiscall fn_0041D3D0(void* self) {
-    uint32_t targetId = lift_field<uint32_t>(self, 0x18);
+    uint32_t targetId = lift_field<uint32_t>(self, lifted_layout::Properties_GWCPropertiesControlDriver_Fields::kOffset_field_0x18);
     lift_field<uint8_t>(self, lifted_layout::Properties_GWCPropertiesControlDriver_Fields::kOffset_end_cap) = 0;
 
     void* item = ext_006A89B0(lift_field<void*>(self, lifted_layout::Properties_GWCPropertiesControlDriver_Fields::kOffset_owner), targetId);

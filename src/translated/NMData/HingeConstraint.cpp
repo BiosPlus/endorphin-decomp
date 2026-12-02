@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/HingeConstraint.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_HingeConstraint.h"
 #include <new>
 #include <string>
 
@@ -172,7 +173,7 @@ extern uint32_t mem_00B40644;
 
 void __thiscall fn_00611650(void* self, uint32_t arg1, uint32_t arg2) {
     (void)arg1;
-    lift_field<uint8_t>(self, 0x160) = static_cast<uint8_t>(arg2);
+    lift_field<uint8_t>(self, lifted_layout::NMData_HingeConstraint_Fields::kOffset_field_0x160) = static_cast<uint8_t>(arg2);
     ext_00586AD0(self, 0x1000, arg2, mem_00B40644);
     ext_00586A50(self, static_cast<DWORD>(0x1000), static_cast<DWORD>(arg2));
 
@@ -211,7 +212,7 @@ uintptr_t fn_0061D3F0(void* self, int edx_unused, DWORD stack_arg) {
     uintptr_t sub_arg = self ? reinterpret_cast<uintptr_t>(base + 0xC) : 0;
 
     // Vtable of the TransformInterface subobject at this+0x04; slot 3 is at vtable+0x0C.
-    uint8_t* iface_vtable = *reinterpret_cast<uint8_t**>(base + 0x4);
+    uint8_t* iface_vtable = lift_field<uint8_t*>(base, lifted_layout::NMData_HingeConstraint_Fields::kOffset_field_0x4);
     TransformIfaceSlot3Fn slot3 =
         *reinterpret_cast<TransformIfaceSlot3Fn*>(iface_vtable + 0x0C);
     uintptr_t slot_result = slot3(base + 0x4, 0, mem_00B40640, sub_arg, 0);
@@ -352,7 +353,7 @@ void* __thiscall fn_006114F0(void* self, void* arg) {
     ext_006112B0(self, arg);
 
     void* node = ext_00640110(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F604)));
-    uint8_t flag = lift_field<uint8_t>(self, 0x160);
+    uint8_t flag = lift_field<uint8_t>(self, lifted_layout::NMData_HingeConstraint_Fields::kOffset_field_0x160);
     (static_cast<void>(static_cast<uint32_t>(flag)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(node))));
 
     return arg;

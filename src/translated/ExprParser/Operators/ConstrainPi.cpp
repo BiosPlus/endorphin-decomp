@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/ConstrainPi.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_ConstrainPi.h"
 
 // Constant pool (x87 qword loads from .rdata).
 extern const double mem_00990040; // 3.1415937410125734 (upper wrap test)
@@ -14,7 +15,7 @@ extern const double mem_00990038; // -3.1415927410125732 (lower wrap bound)
 // @summary Evaluates the operand (vtable slot 1), wraps the resulting angle into [-pi, pi] by adding or subtracting 2*pi, then passes it to the operand's vtable slot 7.
 // @field ExprParser::Operators::ConstrainPi +0x04 void* operand
 void fn_006A1910(void* self) {
-    void* sub = lift_field<void*>(self, 0x04);
+    void* sub = lift_field<void*>(self, lifted_layout::ExprParser_Operators_ConstrainPi_Fields::kOffset_operand);
     void** vtbl = *reinterpret_cast<void***>(sub);
     float x = reinterpret_cast<float (__thiscall*)(void*, void*)>(vtbl[0x04 / 4])(sub, self);
 

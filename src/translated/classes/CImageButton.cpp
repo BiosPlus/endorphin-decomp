@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CImageButton.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CImageButton.h"
 
 // [0x00422BC0] CImageButton::vfunc_69 (49 bytes)
 namespace lift_00422BC0 {
@@ -23,7 +24,7 @@ LRESULT fn_00422BC0(void* self, UINT msg, WPARAM wParam, LPARAM lParam, LRESULT*
     }
 
     auto* base = static_cast<std::uint8_t*>(self);
-    void* hWnd = *reinterpret_cast<void**>(base + 0x20);
+    void* hWnd = lift_field<void*>(base, lifted_layout::CImageButton_Fields::kOffset_field_0x20);
     *(base + 0x8E) = 0;
     reinterpret_cast<InvalidateRectFn>(mem_00925688)(hWnd, nullptr, FALSE);
     return 1;
@@ -113,38 +114,38 @@ void __thiscall fn_004226E0(uint8_t* self, uint8_t* draw_item) {
     void** dc_vtable = lift_field<void**>(pDC, 0);
     int32_t saved_dc = reinterpret_cast<int32_t(__thiscall*)(void*)>(dc_vtable[0x24 / 4])(pDC);
 
-    uint8_t flag_8d = lift_field<uint8_t>(self, 0x8D);
+    uint8_t flag_8d = lift_field<uint8_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x8d);
     uint8_t is_disabled_draw = 0;
     uint32_t img_id = 0;
 
     if (flag_8d != 0) {
-        img_id = lift_field<uint32_t>(self, 0x60);
+        img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x60);
         if (img_id == 0) {
-            img_id = lift_field<uint32_t>(self, 0x58);
+            img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x58);
             if (img_id == 0) {
-                img_id = lift_field<uint32_t>(self, 0x54);
+                img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x54);
             }
         }
     } else {
         uint32_t item_state = lift_field<uint32_t>(draw_item, 0x10);
         if ((item_state & 1) != 0) {
-            img_id = lift_field<uint32_t>(self, 0x58);
+            img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x58);
             if (img_id == 0) {
-                img_id = lift_field<uint32_t>(self, 0x54);
+                img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x54);
             }
         } else if ((item_state & 6) != 0) {
-            img_id = lift_field<uint32_t>(self, 0x64);
+            img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x64);
             if (img_id == 0) {
                 is_disabled_draw = 1;
-                img_id = lift_field<uint32_t>(self, 0x54);
+                img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x54);
             }
         } else {
-            img_id = lift_field<uint32_t>(self, 0x54);
+            img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x54);
         }
     }
 
-    if (lift_field<uint8_t>(self, 0x8E) != 0 && flag_8d == 0 && (lift_field<uint32_t>(draw_item, 0x10) & 7) == 0) {
-        uint32_t hover_id = lift_field<uint32_t>(self, 0x5C);
+    if (lift_field<uint8_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x8e) != 0 && flag_8d == 0 && (lift_field<uint32_t>(draw_item, 0x10) & 7) == 0) {
+        uint32_t hover_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x5c);
         if (hover_id != 0) {
             img_id = hover_id;
         } else {
@@ -153,29 +154,29 @@ void __thiscall fn_004226E0(uint8_t* self, uint8_t* draw_item) {
         }
     }
 
-    if (lift_field<uint8_t>(self, 0x6C) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x6c) != 0) {
         int32_t width = rect.right - rect.left;
         int32_t height = rect.bottom - rect.top;
         if (width < height) {
-            uint32_t sel_id = lift_field<uint32_t>(self, 0x58);
-            uint32_t dis_id = lift_field<uint32_t>(self, 0x64);
-            uint32_t hov_id = lift_field<uint32_t>(self, 0x5C);
+            uint32_t sel_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x58);
+            uint32_t dis_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x64);
+            uint32_t hov_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x5c);
             if (img_id == sel_id) {
-                img_id = lift_field<uint32_t>(self, 0x74);
+                img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x74);
             } else if (img_id == dis_id) {
-                img_id = lift_field<uint32_t>(self, 0x80);
+                img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x80);
             } else if (img_id == hov_id) {
-                img_id = lift_field<uint32_t>(self, 0x78);
+                img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x78);
             } else {
-                img_id = lift_field<uint32_t>(self, 0x70);
+                img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x70);
                 if (img_id == 0) {
-                    img_id = lift_field<uint32_t>(self, 0x54);
+                    img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x54);
                 }
             }
             if (img_id == 0) {
-                img_id = lift_field<uint32_t>(self, 0x70);
+                img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x70);
                 if (img_id == 0) {
-                    img_id = lift_field<uint32_t>(self, 0x54);
+                    img_id = lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x54);
                 }
             }
         }
@@ -203,7 +204,7 @@ void __thiscall fn_004226E0(uint8_t* self, uint8_t* draw_item) {
     reinterpret_cast<GetObjectAFn>(mem_00924094)(hbm, sizeof(LiftBitmap), &bmp);
 
     if (((lift_field<uint32_t>(draw_item, 0x10) & 1) == 0 || flag_8d != 0) &&
-        (lift_field<uint8_t>(self, 0x8E) == 0 || lift_field<uint32_t>(self, 0x5C) != 0)) {
+        (lift_field<uint8_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x8e) == 0 || lift_field<uint32_t>(self, lifted_layout::CImageButton_Fields::kOffset_field_0x5c) != 0)) {
         offset_x = 0;
         offset_y = 0;
     }

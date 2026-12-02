@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/Sphyl.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_Sphyl.h"
 
 // Known callee 0x0053A610: Primitives::Plane::vfunc_25 (If global mem_00AEE8A8 is set, stores ext_00661A80(global, self+0x14 or null) into +0x30; then sets +0x08 = arg3, +0x20 = 0, and +0x04 = 1.)
 // std::string::operator[](size_t) const (MSVCP80), reached through the IAT slot mem_00924FFC whose .rdata value is 0x0062B156.
@@ -35,17 +36,17 @@ void Primitives_Sphyl_vfunc_25(void* self, uint32_t a1, void* src, uint32_t a3) 
     (void)&mem_00924FFC;
     ext_0053A610(self, a1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src)), a3);
 
-    uint32_t& flags = lift_field<uint32_t>(self, 0x1C);
+    uint32_t& flags = lift_field<uint32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x1C);
     if ((flags & 0x40) == 0) {
         flags ^= 0x40;
     }
 
-    lift_field<uint32_t>(self, 0x3C) = lift_field<uint32_t>(src, 0x88);
-    lift_field<uint32_t>(self, 0x40) = lift_field<uint32_t>(src, 0x8C);
-    lift_field<uint32_t>(self, 0x44) = lift_field<uint32_t>(src, 0x84);
+    lift_field<uint32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x3C) = lift_field<uint32_t>(src, 0x88);
+    lift_field<uint32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x40) = lift_field<uint32_t>(src, 0x8C);
+    lift_field<uint32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x44) = lift_field<uint32_t>(src, 0x84);
 
     const void* str = static_cast<const uint8_t*>(src) + 0x9C;
-    lift_field<uint8_t>(self, 0x48) = static_cast<uint8_t>(ext_std_string_index_const(str, 0));
+    lift_field<uint8_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x48) = static_cast<uint8_t>(ext_std_string_index_const(str, 0));
 }
 } // namespace lift_0053DA40
 
@@ -70,33 +71,33 @@ extern const double mem_00993828; // 0.5
 void __thiscall fn_0053B8A0(void* self, uint32_t /*unused*/) {
     mem_00925414();
 
-    uintptr_t params = lift_field<uint32_t>(self, 0x20);
+    uintptr_t params = lift_field<uint32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x20);
     float half_neg_len = static_cast<float>(-static_cast<double>(*reinterpret_cast<const float*>(ext_005B11D0(params, 1))) * mem_00993828);
     mem_009253D0(0.0f, 0.0f, half_neg_len);
 
     float radius = *reinterpret_cast<const float*>(ext_005B11D0(params, 0));
-    int32_t slices = lift_field<int32_t>(self, 0x3C);
-    int32_t stacks_sphere = lift_field<int32_t>(self, 0x44);
-    uintptr_t quadric = lift_field<uint32_t>(self, 0x4C);
+    int32_t slices = lift_field<int32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x3C);
+    int32_t stacks_sphere = lift_field<int32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x44);
+    uintptr_t quadric = lift_field<uint32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x4C);
     ext_0063E036(reinterpret_cast<void*>(static_cast<uintptr_t>(quadric)), static_cast<double>(radius), slices, stacks_sphere);
 
-    ext_0063E01E(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x4C))), static_cast<GLenum>(0x186B4));
+    ext_0063E01E(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x4C))), static_cast<GLenum>(0x186B4));
 
     const float* height_ptr = reinterpret_cast<const float*>(ext_005B11D0(params, 1));
     const float* top_radius_ptr = reinterpret_cast<const float*>(ext_005B11D0(params, 0));
     const float* base_radius_ptr = reinterpret_cast<const float*>(ext_005B11D0(params, 0));
-    int32_t stacks_cyl = lift_field<int32_t>(self, 0x40);
-    slices = lift_field<int32_t>(self, 0x3C);
-    quadric = lift_field<uint32_t>(self, 0x4C);
+    int32_t stacks_cyl = lift_field<int32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x40);
+    slices = lift_field<int32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x3C);
+    quadric = lift_field<uint32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x4C);
     ext_0063E02A(reinterpret_cast<void*>(static_cast<uintptr_t>(quadric)), static_cast<double>(*base_radius_ptr), static_cast<double>(*top_radius_ptr), static_cast<double>(*height_ptr), slices, stacks_cyl);
 
     float length = *reinterpret_cast<const float*>(ext_005B11D0(params, 1));
     mem_009253D0(0.0f, 0.0f, length);
 
     radius = *reinterpret_cast<const float*>(ext_005B11D0(params, 0));
-    slices = lift_field<int32_t>(self, 0x3C);
-    stacks_sphere = lift_field<int32_t>(self, 0x44);
-    quadric = lift_field<uint32_t>(self, 0x4C);
+    slices = lift_field<int32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x3C);
+    stacks_sphere = lift_field<int32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x44);
+    quadric = lift_field<uint32_t>(self, lifted_layout::Primitives_Sphyl_Fields::kOffset_field_0x4C);
     ext_0063E036(reinterpret_cast<void*>(static_cast<uintptr_t>(quadric)), static_cast<double>(radius), slices, stacks_sphere);
 
     mem_00925404();

@@ -18,7 +18,7 @@
 extern "C" int32_t __thiscall fn_004104E0(void* self) {
     // The original pushes self+0x14 before calling ext_00594000, which takes no args and
     // does not pop; the pushed value is not modelled (same treatment as NMData::AnimationEventData::vfunc_63).
-    (void)lift_field<uint32_t>(self, 0x14);
+    (void)lift_field<uint32_t>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x14);
 
     const int32_t key = ext_00594000();
     void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00597630(reinterpret_cast<void*>(static_cast<intptr_t>(key)), static_cast<uint32_t>(0))));
@@ -53,7 +53,7 @@ extern void* mem_00AED9D0;
 extern int32_t __thiscall fn_004104A0(void* self) {
     // The original reads self+0x14 and pushes it, but ext_00594000 takes no args and the
     // pushed value is not consumed by the lifted data flow (same treatment as fn_004104E0).
-    (void)lift_field<uint32_t>(self, 0x14);
+    (void)lift_field<uint32_t>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x14);
 
     void* global_obj = mem_00AED9D0;
     const int32_t key = ext_00594000();
@@ -107,17 +107,17 @@ extern void __thiscall fn_00413020(void* self, int32_t t, void* range) {
     // Address-only references: keep metadata callees/globals visible; no runtime effect.
     (void)&mem_00925134;
     {
-        RECT& rc = lift_field<RECT>(self, 0x3c);
+        RECT& rc = lift_field<RECT>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x3c);
         rc.left   = a0;
         rc.top    = len;
         rc.right  = a8;
-        rc.bottom = lift_field<int32_t>(self, 0x4c) + len - 1;
+        rc.bottom = lift_field<int32_t>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x4C) + len - 1;
     }
 
     void** const begin = lift_field<void**>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x08_begin);
     void** const end   = lift_field<void**>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x0C_end);
 
-    if (lift_field<uint8_t>(self, 0x37) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x37) == 0) {
         // Flag clear: lay out every child in the vector with a running offset.
         int32_t running = len;
         for (void** it = begin; it != end; ++it) {
@@ -147,7 +147,7 @@ extern void __thiscall fn_00413020(void* self, int32_t t, void* range) {
         void* e = *it;
         void** evt = lift_field<void**>(e, 0x00);
         reinterpret_cast<VSlotFn>(evt[1])(e, t, &rc);
-        if (lift_field<uint8_t>(self, 0x37) == 0) {
+        if (lift_field<uint8_t>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x37) == 0) {
             rc.top += lift_field<int32_t>(e, 0x28);
         }
     }
@@ -162,7 +162,7 @@ extern void __thiscall fn_00413020(void* self, int32_t t, void* range) {
         void* e = *it;
         void** evt = lift_field<void**>(e, 0x00);
         reinterpret_cast<VSlotFn>(evt[2])(e, t, &rc);
-        if (lift_field<uint8_t>(self, 0x37) == 0) {
+        if (lift_field<uint8_t>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x37) == 0) {
             rc.top += lift_field<int32_t>(e, 0x28);
         }
     }
@@ -228,7 +228,7 @@ void* fn_00410B50(void* self, void* vec, uint8_t flag) {
         int32_t trunc = ext_00441040(marker);
         int32_t slot = ext_004407A0(marker);
 
-        void* owner = lift_field<void*>(self, 0x50);
+        void* owner = lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x50);
         void* r = ((static_cast<void>(marker), ext_0045E930(owner)), static_cast<void*>(nullptr));
         if (r != nullptr) {
             void* nobj = ext_006A5C62(static_cast<uint32_t>(0x50));
@@ -300,7 +300,7 @@ namespace lift_00412B20 {
 extern void __thiscall fn_00412B20(void* self, uint32_t a1, uint32_t a2) {
     const uintptr_t ebx = static_cast<uint32_t>(ext_00594000());
     const uintptr_t ebp = reinterpret_cast<uintptr_t>(
-        reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00597630(reinterpret_cast<void*>(ebx), static_cast<uint32_t>(lift_field<uint32_t>(self, 0x14))))));
+        reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00597630(reinterpret_cast<void*>(ebx), static_cast<uint32_t>(lift_field<uint32_t>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x14))))));
     if (ebp == 0) {
         return;
     }
@@ -359,7 +359,7 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
     }
 
     int32_t pt[2] = { pt_x, pt_y };
-    void* obj = ((static_cast<void>(arg0), ext_0045E930(lift_field<void*>(self, 0x50))), static_cast<void*>(nullptr));
+    void* obj = ((static_cast<void>(arg0), ext_0045E930(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x50))), static_cast<void*>(nullptr));
     void* view_obj = lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap);
     void* hwnd = lift_field<void*>(view_obj, 0x20);
     ((ClientToScreenFn)(uintptr_t)mem_00925630)(hwnd, pt);
@@ -556,7 +556,7 @@ namespace lift_00411A80 {
 
 void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
     void* doc = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
-    void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00597630(doc, lift_field<uint32_t>(self, 0x14))));
+    void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00597630(doc, lift_field<uint32_t>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x14))));
     void* elem = ext_00412EC0(self, &pt);
     uint32_t elem_idx = 0;
     if (elem != nullptr) {
@@ -586,7 +586,7 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x70, "Delete Event Track");
         }
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
-        if (lift_field<uint8_t>(self, 0x37) != 0) {
+        if (lift_field<uint8_t>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_field_0x37) != 0) {
             mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x71, "Expand Timeline");
         } else {
             mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x72, "Collapse Timeline");

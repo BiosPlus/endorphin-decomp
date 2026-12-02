@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/SimpleRangeMarker.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_SimpleRangeMarker.h"
 
 // [0x00442860]
 namespace lift_00442860 {

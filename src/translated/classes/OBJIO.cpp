@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/OBJIO.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "OBJIO.h"
 
 // sub_00640390: thiscall(ecx=object, key, flags) -> resolved pointer (eax)
 // NMFileIO::vfunc_3: thiscall(ecx=this, arg) (stdcall-style, callee cleans stack)

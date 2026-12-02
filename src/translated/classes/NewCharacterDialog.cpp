@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/NewCharacterDialog.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NewCharacterDialog.h"
 #include <cstdint>
 #include <string>
 
@@ -111,7 +112,7 @@ void fn_0040D290(void* self) {
     ext_006A5FDA(offset_ptr(self, 0xE8), static_cast<int32_t>(childEnable));
     ext_006A5FDA(offset_ptr(self, 0x13C), static_cast<int32_t>(childEnable));
 
-    void* hwndList = lift_field<void*>(self, 0xA4);
+    void* hwndList = lift_field<void*>(self, lifted_layout::NewCharacterDialog_Fields::kOffset_field_0xA4);
     if (!hasChild) {
         call_send_message_a(hwndList, 0x186, static_cast<uintptr_t>(-1), 0);
     } else {

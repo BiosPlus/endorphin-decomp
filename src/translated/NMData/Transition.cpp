@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/Transition.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_Transition.h"
 #include <cstdlib>
 #include <new>
 #include <string>
@@ -10,7 +11,7 @@
 // @summary Forwards to ext_004871D0 when +0xB0 is null; otherwise calls vtable slot 1 of the object at +0xB0+0x10 and returns its result.
 // @field NMData::Transition +0xB0 void* field_0xB0
 uint32_t fn_00496FE0(void* self) {
-    void* sub = lift_field<void*>(self, 0xB0);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0xB0);
     if (sub == nullptr) {
         return ext_004871D0(self);
     }
@@ -35,7 +36,7 @@ extern "C" int mem_00A30418;
 // @field NMData::Transition +0xB0 void* field_0xB0
 uint32_t fn_00497000(void* self) {
     // The caller's single stack argument is overwritten with 0 in the original before the tail-jump, so it is not modelled.
-    void* sub = lift_field<void*>(self, 0xB0);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0xB0);
     if (sub == nullptr) {
         return 0;
     }
@@ -65,7 +66,7 @@ uint32_t fn_004972E0(void* self, void* arg1, void* arg2) {
 // @summary Calls sub_0049ED40 on the object at +0xB8 (as this) with self as its stack argument, and returns its result.
 // @field NMData::Transition +0xB8 void* field_0xB8
 uint32_t fn_00497090(void* self) {
-    void* obj = lift_field<void*>(self, 0xB8);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0xB8);
     return (ext_0049ED40(obj, self), static_cast<uint32_t>(0));
 }
 
@@ -143,8 +144,8 @@ struct Pair64 {
 
 // Original is __thiscall-style with two stack args: (uint32_t index, Pair64* out); returns out.
 Pair64* fn_00497680(void* self, uint32_t index, Pair64* out) {
-    void* begin = lift_field<void*>(self, 0x88);
-    void* end = lift_field<void*>(self, 0x8C);
+    void* begin = lift_field<void*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x88);
+    void* end = lift_field<void*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x8C);
 
     if (begin == nullptr) {
         invalid_parameter();
@@ -176,8 +177,8 @@ extern int mem_00925134; // "P{b"
 // @field NMData::Transition +0x8C float* field_0x8C
 void fn_00499830(void* self, const float* delta) {
     (void)&mem_00925134;
-    float* cur = lift_field<float*>(self, 0x88);
-    while (cur != lift_field<float*>(self, 0x8C)) {
+    float* cur = lift_field<float*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x88);
+    while (cur != lift_field<float*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x8C)) {
         float x = cur[0] + delta[0];
         float y = cur[1] + delta[1];
 
@@ -216,18 +217,18 @@ namespace lift_004997E0 {
 extern void (__cdecl* mem_00925134)(); // "P{b"
 
 void __thiscall fn_004997E0(void* self, const void* value, uint32_t index) {
-    auto* begin = lift_field<uint8_t*>(self, 0x88);
+    auto* begin = lift_field<uint8_t*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x88);
     if (begin == nullptr) {
         mem_00925134();
     } else {
-        auto* end = lift_field<uint8_t*>(self, 0x8C);
+        auto* end = lift_field<uint8_t*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x8C);
         uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 3);
         if (index >= count) {
             mem_00925134();
         }
     }
 
-    auto* dst = lift_field<uint32_t*>(self, 0x88);
+    auto* dst = lift_field<uint32_t*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x88);
     const auto* src = static_cast<const uint32_t*>(value);
     dst[2 * index] = src[0];
     dst[2 * index + 1] = src[1];
@@ -267,7 +268,7 @@ void* __thiscall fn_00496F90(void* self, void* a1, void* a2) {
     // Address-only references to metadata-only symbols; no call or read is made.
     (void)&mem_00925134;
 
-    void* child = lift_field<void*>(self, 0xB0);
+    void* child = lift_field<void*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0xB0);
     if (child == nullptr) {
         ext_0065F450(self, a1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a2)));
         return a1;
@@ -300,19 +301,19 @@ bool __thiscall fn_00499440(void* self, uint32_t arg) {
 
     // Element count = (end - begin) >> 3 (arithmetic), or 0 when begin is null.
     int32_t count = 0;
-    if (lift_field<uint32_t>(self, 0x88) != 0) {
-        const uint32_t diff = lift_field<uint32_t>(self, 0x8C) - lift_field<uint32_t>(self, 0x88);
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x88) != 0) {
+        const uint32_t diff = lift_field<uint32_t>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x8C) - lift_field<uint32_t>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x88);
         count = static_cast<int32_t>(diff) >> 3;
     }
 
     for (uint32_t i = 0; static_cast<int32_t>(i) < count; ++i) {
         // Bounds check re-reads the fields each iteration, as the original does.
-        const uint32_t begin_raw = lift_field<uint32_t>(self, 0x88);
+        const uint32_t begin_raw = lift_field<uint32_t>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x88);
         if (begin_raw == 0) {
             (void)&mem_00925134;
             std::abort();
         }
-        const int32_t avail = static_cast<int32_t>(lift_field<uint32_t>(self, 0x8C) - begin_raw) >> 3;
+        const int32_t avail = static_cast<int32_t>(lift_field<uint32_t>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x8C) - begin_raw) >> 3;
         if (!(i < static_cast<uint32_t>(avail))) {
             (void)&mem_00925134;
             std::abort();
@@ -389,7 +390,7 @@ uint8_t fn_00499560(void* self, void* arg) {
 
     const float margin = load_margin();
 
-    void* sub = lift_field<void*>(self, 0xBC);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0xBC);
     if (sub != nullptr) {
         uintptr_t last = static_cast<uintptr_t>(ext_0067F910(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x84)));
         void* pair = ext_00498C50(static_cast<uint8_t*>(sub) + 0xE8, reinterpret_cast<float*>(scratch), reinterpret_cast<const float*>(static_cast<uintptr_t>(last)));
@@ -401,12 +402,12 @@ uint8_t fn_00499560(void* self, void* arg) {
     }
 
     // Fallback: uses the +0xB8 sub-object and its checked index at +0x88 (bounded by +0x8C).
-    void* sub2 = lift_field<void*>(self, 0xB8);
+    void* sub2 = lift_field<void*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0xB8);
     if (sub2 == nullptr) {
         return 0;
     }
-    uint32_t index = lift_field<uint32_t>(self, 0x88);
-    uint32_t end = lift_field<uint32_t>(self, 0x8C);
+    uint32_t index = lift_field<uint32_t>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x88);
+    uint32_t end = lift_field<uint32_t>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x8C);
     if (index >= end) {
         // Checked-iterator failure: original calls _invalid_parameter_noinfo through the IAT slot and continues.
         reinterpret_cast<void (*)()>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)))();
@@ -448,7 +449,7 @@ void* __thiscall fn_00498FF0(void* self, void* arg1) {
 
     ext_00682460(arg1, base + 0x20, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23EC)));
 
-    uint8_t* field_b4 = lift_field<uint8_t*>(self, 0xB4);
+    uint8_t* field_b4 = lift_field<uint8_t*>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0xB4);
     if (field_b4 != nullptr && mem_00B5A0B8 != 0) {
         ext_00662810(arg1, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23A4)), field_b4);
         ext_00662810(arg1, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA2394)), field_b4 + 0x5C);
@@ -540,10 +541,10 @@ void __thiscall fn_00499EF0(uint8_t* self, uint8_t* node) {
         }
     }
 
-    lift_field<float>(self, 0x84) = 0.0f;
-    lift_field<float>(self, 0x88) = 0.0f;
-    lift_field<float>(self, 0x8C) = 0.0f;
-    lift_field<float>(self, 0x90) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x84) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x88) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x8C) = 0.0f;
+    lift_field<float>(self, lifted_layout::NMData_Transition_Fields::kOffset_field_0x90) = 0.0f;
 }
 } // namespace lift_00499EF0
 

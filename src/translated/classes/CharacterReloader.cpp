@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CharacterReloader.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CharacterReloader.h"
 #include <cstdint>
 #include <cstring>
 #include <new>

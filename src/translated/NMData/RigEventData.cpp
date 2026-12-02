@@ -13,11 +13,10 @@ extern "C" void* mem_00A9F218;
 // @summary Auto-lifted identical-shape clone of 0x004DDED0 (NMData::AnimationEventData::vfunc_59).
 // @field NMData::RigEventData +0x0 void** vptr
 extern "C" void __thiscall fn_004D3D00(void* self, void* a) {
-    using VFn = void(__thiscall*)(void* self, void* arg);
     void* g = mem_00A9F218;
     void* r = ext_006404E0(a, reinterpret_cast<const char*>(g));
-    void** vt = *reinterpret_cast<void***>(self);
-    reinterpret_cast<VFn>(vt[22])(self, r);
+    // NMData::RigEventData vtable slot 22 (+0x58: vfunc_22)
+    lift_vcall<void>(self, 22, r);
 }
 
 // @class NMData::RigEventData
@@ -141,26 +140,17 @@ extern int mem_00B40640;
 // @field NMData::RigEventData +0x00 void** vptr
 // @field NMData::RigEventData +0x04 void* field_0x04
 void* fn_004DC450(void* self, void* arg0) {
-    // Kept as byte-offset vtable reads: slot index = byte offset / sizeof(void*) is not portable
-    // across the 32-bit original and 64-bit builds.
-    auto vslot = [](void* obj, std::ptrdiff_t byteOff) -> void* {
-        void** vt = *reinterpret_cast<void***>(obj);
-        return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vt) + byteOff);
-    };
-
     ext_004DC370(self);
 
     void* sub = self ? static_cast<uint8_t*>(self) + 0xC : nullptr;
 
-    // Interface subobject at self+0x04; call its vtable slot at +0xC.
+    // Interface subobject at self+0x04 (TransformInterface); call its vtable slot 3 (+0x0C).
     void* iface = static_cast<uint8_t*>(self) + 0x4;
-    auto fnIface = reinterpret_cast<void* (*)(void*, void*, void*, int)>(vslot(iface, 0xC));
     void* globalArg = reinterpret_cast<void*>(static_cast<std::intptr_t>(mem_00B40640));
-    void* r1 = fnIface(iface, globalArg, sub, 0);
+    void* r1 = lift_vcall<void*>(iface, 3, globalArg, sub, int{0});
 
-    // Self vtable slot at +0xD8 with r1 as argument.
-    auto fnSelf = reinterpret_cast<void* (*)(void*, void*)>(vslot(self, 0xD8));
-    void* r2 = fnSelf(self, r1);
+    // NMData::RigEventData vtable slot 54 (+0xD8: vfunc_54) with r1 as argument.
+    void* r2 = lift_vcall<void*>(self, 54, r1);
 
     void* edi = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(r2), ext_00493E40(arg0))));
     if (edi) {
@@ -202,14 +192,14 @@ void fn_004DB020(void* self, int32_t arg) {
     if (lift_field<uint32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_ownedObject) == 0) {
         return;
     }
-    if (lift_field<uint8_t>(self, 0x17C) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x17C) == 0) {
         return;
     }
-    if (arg < lift_field<int32_t>(self, 0x15C) || arg >= lift_field<int32_t>(self, 0x160)) {
+    if (arg < lift_field<int32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x15C) || arg >= lift_field<int32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x160)) {
         ext_004DA060(static_cast<void*>(nullptr));
         return;
     }
-    ext_004DA740(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint8_t>(self, 0x192))), static_cast<uint32_t>(lift_field<uint8_t>(self, 0x193)), static_cast<uint32_t>(arg), static_cast<int>(0));
+    ext_004DA740(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x192))), static_cast<uint32_t>(lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x193)), static_cast<uint32_t>(arg), static_cast<int>(0));
 }
 } // namespace lift_004DB020
 
@@ -284,18 +274,16 @@ void fn_004DAF20(void* self) {
     lift_field<void*>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_ownedObject) = nullptr;
 
     // Step 2: obtain the lock object via a virtual call on the global manager's subobject.
-    // Slot 0x1D8 is vtable index 0x76.
+    // vtable slot 118 (+0x1D8 = 0x76 * 4).
     void* manager = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
     void* owner = lift_field<void*>(manager, 0x258);
-    void** vtbl = *reinterpret_cast<void***>(owner);
-    using GetLockFn = void* (__thiscall*)(void*);
-    void* lock = reinterpret_cast<GetLockFn>(vtbl[0x1D8 / sizeof(void*)])(owner);
+    void* lock = lift_vcall<void*>(owner, 118);
 
     ext_0065C640(lock);
 
     // Step 3: iterate the pointer array [begin, end) and invoke ext_00528B60 on elem + 0xC.
-    void** it = lift_field<void**>(self, 0x334);
-    void** end = lift_field<void**>(self, 0x338);
+    void** it = lift_field<void**>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x334);
+    void** end = lift_field<void**>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x338);
     while (it != end) {
         void* elem = *it;
         ext_00528B60(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(elem) + 0xC));
@@ -328,23 +316,20 @@ extern int mem_00925134; // "P{b"
 void fn_004DC4F0(void* self, void* arg) {
     uint8_t* obj = static_cast<uint8_t*>(self) - 0x154;
 
-    void** vt = *static_cast<void***>(arg);
-    using ListGetter = void* (*)(void* self_);
-    using Filler = void (*)(void* self_, void* out);
     using StrCtor = void (*)(void* self_, const char* s);
     using InvalidParam = void (*)();
 
-    // First list fetch: bail out unless the list has at least one element.
-    void* list = reinterpret_cast<ListGetter>(vt[7])(arg);
+    // First list fetch (arg vtable slot 7, +0x1C): bail out unless the list has at least one element.
+    void* list = lift_vcall<void*>(arg, 7);
     uint32_t begin = lift_field<uint32_t>(list, 4);
     uint32_t end = lift_field<uint32_t>(list, 8);
     if (begin == 0 || (static_cast<int32_t>(end - begin) >> 2) == 0) {
         return;
     }
 
-    // Local std::vector<std::string> (zero-initialised) filled from arg.
+    // Local std::vector<std::string> (zero-initialised) filled from arg (vtable slot 15, +0x3C).
     alignas(4) uint8_t tmp_vec[0x1C] = {};
-    reinterpret_cast<Filler>(vt[15])(arg, tmp_vec);
+    lift_vcall<void>(arg, 15, static_cast<void*>(tmp_vec));
 
     // Temporary std::string built from the literal at VA 0x928B5D.
     alignas(4) uint8_t tmp_str[0x1C] = {};
@@ -357,8 +342,8 @@ void fn_004DC4F0(void* self, void* arg) {
     str_ctor(tmp_str, lit);
     ext_004DA180(static_cast<uint8_t*>(self) + 0x18, static_cast<uint32_t>(2));
 
-    // Second list fetch: front element, with the original's begin < end check.
-    void* list2 = reinterpret_cast<ListGetter>(vt[7])(arg);
+    // Second list fetch (arg vtable slot 7, +0x1C): front element, with the original's begin < end check.
+    void* list2 = lift_vcall<void*>(arg, 7);
     uint32_t begin2 = lift_field<uint32_t>(list2, 4);
     uint32_t end2 = lift_field<uint32_t>(list2, 8);
     if (!(begin2 < end2)) {
@@ -429,9 +414,8 @@ void __thiscall fn_004DCA50(void* this_ptr, void* arg1) {
 
     if (arg1 != nullptr) {
         void* sub_obj = static_cast<char*>(arg1) + 4;
-        void** vtable = *reinterpret_cast<void***>(sub_obj);
-        using vfunc_t = uint32_t(__thiscall*)(void*);
-        uint32_t val = reinterpret_cast<vfunc_t>(vtable[0x24 / sizeof(void*)])(sub_obj);
+        // TransformInterface vtable slot 9 (+0x24: IdentityNode::vfunc_9_off_4 / getString)
+        uint32_t val = lift_vcall<uint32_t>(sub_obj, 9);
         ext_004EE590(static_cast<char*>(this_ptr) + 0x3e8, reinterpret_cast<const void*>(static_cast<uintptr_t>(val)));
     }
 
@@ -503,15 +487,15 @@ void* fn_004D4310(void* self, void* out) {
         ext_00427550(&child, str.c_str());
     }
 
-    (static_cast<void>(lift_field<uint8_t>(self, 0x190)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F720))))));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x191)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(reinterpret_cast<void*>(0x00948514)))))));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x192)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F71C))))));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x193)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F734))))));
-    ext_00640BC0(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F924)), lift_field<float>(self, 0x198));
-    ext_00640A50(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F6DC)), static_cast<int>(lift_field<int32_t>(self, 0x344)));
-    ext_00640A50(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F89C)), static_cast<int>(lift_field<int32_t>(self, 0x340)));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x194)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F6A0))))));
-    (static_cast<void>(lift_field<uint8_t>(self, 0x195)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F690))))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x190)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F720))))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x191)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(reinterpret_cast<void*>(0x00948514)))))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x192)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F71C))))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x193)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F734))))));
+    ext_00640BC0(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F924)), lift_field<float>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x198));
+    ext_00640A50(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F6DC)), static_cast<int>(lift_field<int32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x344)));
+    ext_00640A50(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F89C)), static_cast<int>(lift_field<int32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x340)));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x194)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F6A0))))));
+    (static_cast<void>(lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x195)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(out, reinterpret_cast<const char*>(mem_00A9F690))))));
 
     {
         std::string str;
@@ -602,7 +586,7 @@ void __thiscall fn_004DBE80(uint8_t* self, void* arg) {
 
     (static_cast<void>(std::string(mem_00928B5D)), ext_004DA180(self + 0x16C, 2));
 
-    uint8_t* vec_begin = lift_field<uint8_t*>(self, 0x170);
+    uint8_t* vec_begin = lift_field<uint8_t*>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x170);
     ext_004EE590(self + 0x3E8, vec_begin);
     ext_004EE590(self + 0x398, vec_begin + 0x1C);
 
@@ -612,7 +596,7 @@ void __thiscall fn_004DBE80(uint8_t* self, void* arg) {
     uint8_t* global_obj = static_cast<uint8_t*>(mem_00AE29D0);
     if (lift_field<int32_t>(global_obj, 0x538) < mem_009849B4) {
         str1 = mem_00A3464C;
-        str2 = std::string(mem_00A34648) + lift_field<std::string>(self, 0x14);
+        str2 = std::string(mem_00A34648) + lift_field<std::string>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x14);
     } else {
         uint32_t found1 = ext_0063EFE0(arg, mem_00A9FA74);
         if (!is_sentinel(found1)) {
@@ -625,19 +609,18 @@ void __thiscall fn_004DBE80(uint8_t* self, void* arg) {
     }
 
     ext_004DA510(self);
-    lift_field<int32_t>(self, 0x43C) = static_cast<int32_t>(ext_004D8C30(self, &str1));
+    lift_field<int32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x43C) = static_cast<int32_t>(ext_004D8C30(self, &str1));
 
-    void** vtable_400 = lift_field<void**>(self, 0x400);
-    using GetVecFn = uint8_t*(__thiscall*)(void*);
-    uint8_t* sub_vec = reinterpret_cast<GetVecFn>(vtable_400[2])(self + 0x400);
+    // field_0x400 subobject vtable slot 2 (+0x08)
+    uint8_t* sub_vec = lift_vcall<uint8_t*>(self + 0x400, 2);
     void* elem0 = lift_field<void*>(sub_vec, 0x04);
     void* res = ext_0047A4A0(mem_00AE29D0, elem0);
     ext_004D42A0(self, res);
 
     uint32_t val_440 = static_cast<uint32_t>(ext_004D8D70(self, &str2));
-    lift_field<uint32_t>(self, 0x440) = val_440;
+    lift_field<uint32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x440) = val_440;
     if (val_440 == ext_004D4190(self)) {
-        lift_field<uint32_t>(self, 0x440) = 0;
+        lift_field<uint32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x440) = 0;
     }
 
     std::string tmp;
@@ -671,7 +654,7 @@ void __thiscall fn_004DBE80(uint8_t* self, void* arg) {
     prop_obj = ext_0063EFE0(arg, mem_00A9F690);
     ext_00427640(self + 0x195, &prop_obj, static_cast<uint8_t*>(nullptr));
 
-    lift_field<uint32_t>(self, 0x394) = 1;
+    lift_field<uint32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x394) = 1;
 
     uint32_t found3 = ext_0063EFE0(arg, mem_00A9F914);
     if (!is_sentinel(found3)) {
@@ -683,18 +666,18 @@ void __thiscall fn_004DBE80(uint8_t* self, void* arg) {
 
     ext_00587920(self, self + 0x19C, static_cast<uint8_t>(0));
 
-    void** vtable_04 = lift_field<void**>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_itemsBegin);
+    // TransformInterface (+0x04) vtable slot 3 (+0x0C)
     using GetArgFn = void*(__thiscall*)(void*, void*);
-    void* a1 = reinterpret_cast<GetArgFn>(vtable_04[3])(self + 0x04, mem_00B40640);
-    void* a2 = reinterpret_cast<GetArgFn>(vtable_04[3])(self + 0x04, mem_00B40640);
+    auto get_arg = lift_vtable_slot<GetArgFn>(self + 0x04, 3);
+    void* a1 = get_arg(self + 0x04, mem_00B40640);
+    void* a2 = get_arg(self + 0x04, mem_00B40640);
     ext_00586300(self + 0x19C, 2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a2)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a1)));
 
-    void** vtable_180 = lift_field<void**>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_SelectionVariable_Listener_vptr);
-    using NotifyFn = void(__thiscall*)(void*);
-    reinterpret_cast<NotifyFn>(vtable_180[0])(self + 0x180);
+    // SelectionVariable::Listener (+0x180) vtable slot 0 (+0x00)
+    lift_vcall<void>(self + 0x180, 0);
 
     lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_flag) = 0;
-    lift_field<uint8_t>(self, 0x188) = 1;
+    lift_field<uint8_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x188) = 1;
 }
 } // namespace lift_004DBE80
 
@@ -795,22 +778,22 @@ extern void __thiscall fn_004DA5D0(void* self, void* arg) {
     uint32_t sret_pair[2] = {0u, 0u};
     (void)ext_00406510(arg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret_pair)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)), arg_begin, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)), arg_end);
 
-    const uint32_t vec_begin = lift_field<uint32_t>(self, 0x170);
+    const uint32_t vec_begin = lift_field<uint32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x170);
     if (vec_begin == 0) {
         return;
     }
 
-    const uint32_t vec_end = lift_field<uint32_t>(self, 0x174);
+    const uint32_t vec_end = lift_field<uint32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x174);
     const int32_t count = static_cast<int32_t>(vec_end - vec_begin) / 28;
     if (count == 0) {
         return;
     }
 
-    const uint32_t first_elem = lift_field<uint32_t>(self, 0x170);
-    if (first_elem > lift_field<uint32_t>(self, 0x174)) {
+    const uint32_t first_elem = lift_field<uint32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x170);
+    if (first_elem > lift_field<uint32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x174)) {
         invalid_param();
     }
-    if (first_elem >= lift_field<uint32_t>(self, 0x174)) {
+    if (first_elem >= lift_field<uint32_t>(self, lifted_layout::NMData_RigEventData_Fields::kOffset_field_0x174)) {
         invalid_param();
     }
 
@@ -840,9 +823,8 @@ extern void __thiscall fn_004DA5D0(void* self, void* arg) {
 
         void* const node = ptr_of(cursor[1]);
         void* const item = ptr_of(lift_field<uint32_t>(node, 0x28));
-        void* const vtable = ptr_of(lift_field<uint32_t>(item, 0x00));
-        const auto get_string = reinterpret_cast<PFN_getString>(ptr_of(lift_field<uint32_t>(vtable, 0x24)));
-        const void* const src = get_string(item);
+        // vtable slot 9 (+0x24)
+        const void* const src = lift_vcall<const void*>(item, 9);
 
         alignas(8) uint8_t tmp[28];
         reinterpret_cast<PFN_copyString>(mem_00924FE0)(tmp, src);

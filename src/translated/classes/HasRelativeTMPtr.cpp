@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/HasRelativeTMPtr.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "HasRelativeTMPtr.h"
 
 // [0x00532240] HasRelativeTMPtr::vfunc_13 (73 bytes)
 namespace lift_00532240 {
@@ -21,8 +22,8 @@ static void translate_by_object_vector(uint32_t object_addr) {
 }
 
 void fn_00532240(void* self) {
-    translate_by_object_vector(lift_field<uint32_t>(self, 0x04));
-    translate_by_object_vector(lift_field<uint32_t>(self, 0x08));
+    translate_by_object_vector(lift_field<uint32_t>(self, lifted_layout::HasRelativeTMPtr_Fields::kOffset_field_0x04));
+    translate_by_object_vector(lift_field<uint32_t>(self, lifted_layout::HasRelativeTMPtr_Fields::kOffset_field_0x08));
 }
 } // namespace lift_00532240
 
@@ -36,8 +37,8 @@ namespace lift_0053A770 {
 
 
 void* __thiscall fn_0053A770(void* self, float* out) {
-    uint32_t field_04 = lift_field<uint32_t>(self, 0x04);
-    void* field_08 = lift_field<void*>(self, 0x08);
+    uint32_t field_04 = lift_field<uint32_t>(self, lifted_layout::HasRelativeTMPtr_Fields::kOffset_field_0x04);
+    void* field_08 = lift_field<void*>(self, lifted_layout::HasRelativeTMPtr_Fields::kOffset_field_0x08);
     uint8_t buf[0x40];
     void* res = ext_004875A0(reinterpret_cast<const float*>(field_08), reinterpret_cast<float*>(buf), reinterpret_cast<const float*>(static_cast<uintptr_t>(field_04)));
     ext_004F9950(res, out);
@@ -54,8 +55,8 @@ namespace lift_0053A7C0 {
 // @field HasRelativeTMPtr +0x04 void* field_0x04
 // @field HasRelativeTMPtr +0x08 void* field_0x08
 float* HasRelativeTMPtr_vfunc_3(void* self, float* out) {
-    void* field_04 = lift_field<void*>(self, 0x04);
-    void* field_08 = lift_field<void*>(self, 0x08);
+    void* field_04 = lift_field<void*>(self, lifted_layout::HasRelativeTMPtr_Fields::kOffset_field_0x04);
+    void* field_08 = lift_field<void*>(self, lifted_layout::HasRelativeTMPtr_Fields::kOffset_field_0x08);
     float tmp[16];
     for (int i = 0; i < 9; ++i) {
         out[i] = 0.0f;

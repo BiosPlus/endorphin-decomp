@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/ResizeTool.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ResizeTool.h"
 #include <cmath>
 #include <cstdint>
 
@@ -21,11 +22,11 @@ void fn_00545B50(void* self) {
     VirtFn fn = lift_field<VirtFn>(vtbl, 0x80);
     fn(self);
 
-    lift_field<int32_t>(self, 0xB0) = 3;
+    lift_field<int32_t>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xB0) = 3;
     const float one = 1.0f;
-    lift_field<float>(self, 0xB4) = one;
-    lift_field<float>(self, 0xB8) = one;
-    lift_field<float>(self, 0xBC) = one;
+    lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xB4) = one;
+    lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xB8) = one;
+    lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xBC) = one;
 }
 } // namespace lift_00545B50
 
@@ -77,22 +78,22 @@ void __thiscall fn_00545AC0(void* self, uint32_t arg1, uint32_t arg2) {
     }
 
     mem_00925414();
-    mem_009253C8(&lift_field<float>(self, 0x04));
+    mem_009253C8(&lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x04));
 
     float vec[4] = {
-        lift_field<float>(self, 0x34),
-        lift_field<float>(self, 0x38),
-        lift_field<float>(self, 0x3C),
-        lift_field<float>(self, 0x40),
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x34),
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x38),
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x3C),
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x40),
     };
 
     // container->count at +0xFC; elements are 60 bytes starting at +0x8.
-    void* container = lift_field<void*>(self, 0x84);
+    void* container = lift_field<void*>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x84);
     uint32_t n = lift_field<uint32_t>(container, 0xFC);
     void* elem = lift_field<void*>(container, 0x8 + 60 * static_cast<ptrdiff_t>(n));
-    lift_field<float>(self, 0xA4) = vslot<VSlotFloatOut>(elem, 6)(elem, vec);
+    lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xA4) = vslot<VSlotFloatOut>(elem, 6)(elem, vec);
 
-    void* obj98 = lift_field<void*>(self, 0x9C);
+    void* obj98 = lift_field<void*>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x9C);
     ThisFn2 fn = reinterpret_cast<ThisFn2>(lift_field<void*>(obj98, 0x10));
     void* thisAt98 = static_cast<uint8_t*>(self) + 0x9C;
     fn(thisAt98, arg1, arg2);
@@ -148,18 +149,18 @@ static float compute_fallback_scale(void* view_ctx, const int32_t* local_pos, co
 void __thiscall fn_00545CC0(void* self, const int32_t* pos, int32_t index) {
     ext_00552860(reinterpret_cast<uint8_t*>(self) + 0x9C, index);
 
-    lift_field<float>(self, 0xB4) = 1.0f;
-    lift_field<float>(self, 0xB8) = 1.0f;
-    lift_field<float>(self, 0xBC) = 1.0f;
-    int32_t handle = lift_field<int32_t>(self, 0xAC);
-    lift_field<float>(self, 0xC8) = 1.0f;
-    lift_field<int32_t>(self, 0x98) = 0;
+    lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xB4) = 1.0f;
+    lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xB8) = 1.0f;
+    lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xBC) = 1.0f;
+    int32_t handle = lift_field<int32_t>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xAC);
+    lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xC8) = 1.0f;
+    lift_field<int32_t>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x98) = 0;
 
     if (handle < 0) {
         return;
     }
 
-    void* view_ctx = lift_field<void*>(self, 0x84);
+    void* view_ctx = lift_field<void*>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x84);
     int32_t idx = lift_field<int32_t>(view_ctx, 0xF8);
     uint8_t* entry = reinterpret_cast<uint8_t*>(view_ctx) + idx * 60;
 
@@ -169,15 +170,15 @@ void __thiscall fn_00545CC0(void* self, const int32_t* pos, int32_t index) {
 
     float vec4_out[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
     float plane[4] = {
-        lift_field<float>(self, 0x34),
-        lift_field<float>(self, 0x38),
-        lift_field<float>(self, 0x3C),
-        lift_field<float>(self, 0x40)
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x34),
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x38),
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x3C),
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x40)
     };
 
     if (handle == 6) {
-        lift_field<float>(self, 0xC8) = compute_fallback_scale(view_ctx, local_pos, plane, vec4_out);
-        lift_field<int32_t>(self, 0x98) = 0;
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xC8) = compute_fallback_scale(view_ctx, local_pos, plane, vec4_out);
+        lift_field<int32_t>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x98) = 0;
         return;
     }
 
@@ -188,26 +189,26 @@ void __thiscall fn_00545CC0(void* self, const int32_t* pos, int32_t index) {
         void** vtbl = *reinterpret_cast<void***>(obj);
         using VFunc34 = bool(__thiscall*)(void*, const int32_t*, const float*, const float*, float*, float);
         bool hit = reinterpret_cast<VFunc34>(vtbl[0x34 / 4])(
-            obj, local_pos, plane, axis_vec, vec4_out, lift_field<float>(self, 0xCC));
+            obj, local_pos, plane, axis_vec, vec4_out, lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xCC));
 
         if (hit) {
             ext_00694480(vec4_out, reinterpret_cast<const float*>(reinterpret_cast<uint8_t*>(self) + 0x04));
             float weights[4] = { mem_00956A84, mem_00956A84, mem_00956A84, 0.0f };
             weights[handle - 3] = 0.0f;
-            lift_field<int32_t>(self, 0x98) = 1;
+            lift_field<int32_t>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x98) = 1;
 
             double zero_d = static_cast<double>(*reinterpret_cast<const float*>(&mem_0092A278));
             float dot = weights[1] * vec4_out[1] +
                         weights[0] * vec4_out[0] +
                         weights[2] * vec4_out[2] +
                         static_cast<float>(static_cast<double>(weights[3]) * zero_d);
-            lift_field<float>(self, 0xC8) = std::fabs(dot);
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xC8) = std::fabs(dot);
             return;
         }
 
-        void* view_ctx2 = lift_field<void*>(self, 0x84);
-        lift_field<float>(self, 0xC8) = compute_fallback_scale(view_ctx2, local_pos, plane, vec4_out);
-        lift_field<int32_t>(self, 0x98) = 0;
+        void* view_ctx2 = lift_field<void*>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x84);
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xC8) = compute_fallback_scale(view_ctx2, local_pos, plane, vec4_out);
+        lift_field<int32_t>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x98) = 0;
         return;
     }
 
@@ -217,12 +218,12 @@ void __thiscall fn_00545CC0(void* self, const int32_t* pos, int32_t index) {
     void** vtbl = *reinterpret_cast<void***>(obj);
     using VFunc38 = bool(__thiscall*)(void*, const int32_t*, const float*, const float*, float*, float);
     bool hit = reinterpret_cast<VFunc38>(vtbl[0x38 / 4])(
-        obj, local_pos, axis_vec, plane, vec4_out, lift_field<float>(self, 0xCC));
+        obj, local_pos, axis_vec, plane, vec4_out, lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xCC));
 
     if (hit) {
         ext_00694480(vec4_out, reinterpret_cast<const float*>(reinterpret_cast<uint8_t*>(self) + 0x04));
-        lift_field<int32_t>(self, 0x98) = 2;
-        lift_field<float>(self, 0xC8) = std::fabs(vec4_out[handle]);
+        lift_field<int32_t>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x98) = 2;
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xC8) = std::fabs(vec4_out[handle]);
     }
 }
 } // namespace lift_00545CC0
@@ -262,20 +263,20 @@ int32_t __thiscall fn_00546060(void* self, void* arg1, int32_t* arg2, uint32_t a
         return 0;
     }
 
-    int32_t axis = lift_field<int32_t>(self, 0xAC);
+    int32_t axis = lift_field<int32_t>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xAC);
     if (axis < 0) {
         return 0;
     }
 
     float vec44[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     float vec34[4] = {
-        lift_field<float>(self, 0xB4),
-        lift_field<float>(self, 0xB8),
-        lift_field<float>(self, 0xBC),
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xB4),
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xB8),
+        lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xBC),
         0.0f
     };
 
-    void* view = lift_field<void*>(self, 0x84);
+    void* view = lift_field<void*>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x84);
     int32_t viewIdx = lift_field<int32_t>(view, 0xF8);
     int32_t pt[2];
     pt[0] = arg2[0] - lift_field<int32_t>(view, viewIdx * 60 + 0x0C);
@@ -286,29 +287,29 @@ int32_t __thiscall fn_00546060(void* self, void* arg1, int32_t* arg2, uint32_t a
 
     if (axis == 6) {
         float vec24[4] = {
-            lift_field<float>(self, 0x34),
-            lift_field<float>(self, 0x38),
-            lift_field<float>(self, 0x3C),
-            lift_field<float>(self, 0x40)
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x34),
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x38),
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x3C),
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x40)
         };
         using Fn3C = void(__thiscall*)(void*, int32_t*, float*, float*);
         reinterpret_cast<Fn3C>(objVtable[0x3C / 4])(obj, pt, vec24, vec44);
 
         double sum = static_cast<double>(vec44[1]) * mem_00956A88 +
                      mem_00956A88 * static_cast<double>(vec44[0]);
-        float val = static_cast<float>(sum + mem_0092A270) / lift_field<float>(self, 0xC8);
+        float val = static_cast<float>(sum + mem_0092A270) / lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xC8);
         vec34[0] = val;
         vec34[1] = val;
         vec34[2] = val;
         vec34[3] = 1.0f;
     } else if (axis == 5 || axis == 3 || axis == 4) {
-        int32_t mode = lift_field<int32_t>(self, 0x98);
+        int32_t mode = lift_field<int32_t>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x98);
         if (mode == 0) {
             float vec24[4] = {
-                lift_field<float>(self, 0x34),
-                lift_field<float>(self, 0x38),
-                lift_field<float>(self, 0x3C),
-                lift_field<float>(self, 0x40)
+                lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x34),
+                lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x38),
+                lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x3C),
+                lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x40)
             };
             using Fn3C = void(__thiscall*)(void*, int32_t*, float*, float*);
             reinterpret_cast<Fn3C>(objVtable[0x3C / 4])(obj, pt, vec24, vec44);
@@ -318,7 +319,7 @@ int32_t __thiscall fn_00546060(void* self, void* arg1, int32_t* arg2, uint32_t a
             vec24[2] = 0.0f;
             vec24[3] = 0.0f;
             float d = ext_00486850(vec44, vec24);
-            float val = static_cast<float>(static_cast<double>(d) + mem_0092A270) / lift_field<float>(self, 0xC8);
+            float val = static_cast<float>(static_cast<double>(d) + mem_0092A270) / lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xC8);
             vec34[0] = val;
             vec34[1] = val;
             vec34[2] = val;
@@ -331,14 +332,14 @@ int32_t __thiscall fn_00546060(void* self, void* arg1, int32_t* arg2, uint32_t a
                 lift_field<float>(self, axis * 16 - 0x20)
             };
             float vec14[4] = {
-                lift_field<float>(self, 0x34),
-                lift_field<float>(self, 0x38),
-                lift_field<float>(self, 0x3C),
-                lift_field<float>(self, 0x40)
+                lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x34),
+                lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x38),
+                lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x3C),
+                lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x40)
             };
             using Fn34 = uint8_t(__thiscall*)(void*, int32_t*, float*, float*, float*, float);
             uint8_t hit = reinterpret_cast<Fn34>(objVtable[0x34 / 4])(
-                obj, pt, vec14, vec24, vec44, lift_field<float>(self, 0xCC));
+                obj, pt, vec14, vec24, vec44, lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xCC));
             if (hit != 0) {
                 ext_00694480(vec44, reinterpret_cast<const float*>(reinterpret_cast<const char*>(self) + 0x04));
                 vec44[3] = 0.0f;
@@ -347,7 +348,7 @@ int32_t __thiscall fn_00546060(void* self, void* arg1, int32_t* arg2, uint32_t a
                 vec24[2] = mem_00956A84;
                 vec24[3] = 0.0f;
                 vec24[axis - 2] = 0.0f;
-                float d = ext_00486850(vec44, vec24) / lift_field<float>(self, 0xC8);
+                float d = ext_00486850(vec44, vec24) / lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xC8);
                 ext_00545BE0(self, vec34, axis, d);
             }
         }
@@ -359,22 +360,22 @@ int32_t __thiscall fn_00546060(void* self, void* arg1, int32_t* arg2, uint32_t a
             lift_field<float>(self, axis * 16 + 0x10)
         };
         float vec14[4] = {
-            lift_field<float>(self, 0x34),
-            lift_field<float>(self, 0x38),
-            lift_field<float>(self, 0x3C),
-            lift_field<float>(self, 0x40)
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x34),
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x38),
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x3C),
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x40)
         };
         using Fn38 = uint8_t(__thiscall*)(void*, int32_t*, float*, float*, float*, float);
         uint8_t hit = reinterpret_cast<Fn38>(objVtable[0x38 / 4])(
-            obj, pt, vec14, vec24, vec44, lift_field<float>(self, 0xCC));
+            obj, pt, vec14, vec24, vec44, lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xCC));
         if (hit != 0) {
             ext_00694480(vec44, reinterpret_cast<const float*>(reinterpret_cast<const char*>(self) + 0x04));
-            float d = vec44[axis] / lift_field<float>(self, 0xC8);
+            float d = vec44[axis] / lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xC8);
             ext_00545C40(self, vec34, axis, d);
         }
     }
 
-    void* target = lift_field<void*>(self, 0x88);
+    void* target = lift_field<void*>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0x88);
     if (target != nullptr) {
         float minVal;
         std::memcpy(&minVal, &mem_0094CE80, sizeof(float));
@@ -391,9 +392,9 @@ int32_t __thiscall fn_00546060(void* self, void* arg1, int32_t* arg2, uint32_t a
         ext_00549A10(reinterpret_cast<char*>(self) + 0x9C, vec34);
 
         float outVec[4] = {
-            lift_field<float>(self, 0xB4) / vec34[0],
-            lift_field<float>(self, 0xB8) / vec34[1],
-            lift_field<float>(self, 0xBC) / vec34[2],
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xB4) / vec34[0],
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xB8) / vec34[1],
+            lift_field<float>(self, lifted_layout::ResizeTool_Fields::kOffset_field_0xBC) / vec34[2],
             1.0f
         };
         void** targetVtable = *reinterpret_cast<void***>(target);

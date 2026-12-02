@@ -26,7 +26,7 @@ int fn_0056B8C0(void* self) {
     if (!(threshold <= value)) {
         return 0;
     }
-    const void* name = &lift_field<uint8_t>(self, 0xAC);
+    const void* name = &lift_field<uint8_t>(self, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0xac);
     return mem_00924FC0(name, mem_009590C0) ? 1 : 0;
 }
 } // namespace lift_0056B8C0
@@ -187,32 +187,32 @@ void __thiscall fn_0056D620(void* self, void* arg1) {
     auto str_assign = reinterpret_cast<void(__thiscall*)(void*, const void*)>(mem_00924FDC);
     auto invalid_param = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
 
-    ext_00662120(lift_field<void*>(base, 0x420));
+    ext_00662120(lift_field<void*>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x420));
 
     float* field_46c = reinterpret_cast<float*>(base + 0x46C);
     ext_0056B360(field_46c);
 
-    if (lift_field<uint32_t>(base, 0x4F4) == 1) {
+    if (lift_field<uint32_t>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x4f4) == 1) {
         *field_46c = mem_00955998;
     }
 
-    uint8_t* obj_414 = lift_field<uint8_t*>(base, 0x414);
+    uint8_t* obj_414 = lift_field<uint8_t*>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x414);
     void* name_str = ext_00584A10(obj_414 + 4);
     str_assign(base + 0x4C4, name_str);
 
-    lift_field<float>(base, 0x498) = lift_field<float>(base, 0x190);
-    lift_field<uint32_t>(base, 0x4A0) = lift_field<uint32_t>(base, 0x198);
-    lift_field<uint32_t>(base, 0x4A4) = lift_field<uint32_t>(base, 0x19C);
-    lift_field<float>(base, 0x490) = lift_field<float>(base, 0x188);
-    lift_field<uint32_t>(base, 0x49C) = lift_field<uint32_t>(base, 0x194);
-    lift_field<float>(base, 0x494) = lift_field<float>(base, 0x18C);
+    lift_field<float>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x498) = lift_field<float>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x190);
+    lift_field<uint32_t>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x4a0) = lift_field<uint32_t>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x198);
+    lift_field<uint32_t>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x4a4) = lift_field<uint32_t>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x19c);
+    lift_field<float>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x490) = lift_field<float>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x188);
+    lift_field<uint32_t>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x49c) = lift_field<uint32_t>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x194);
+    lift_field<float>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x494) = lift_field<float>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x18c);
 
     str_assign(base + 0x4A8, base + 0x8);
 
-    ext_0056D3B0(self, lift_field<uint8_t*>(base, 0x414) + 0x160);
+    ext_0056D3B0(self, lift_field<uint8_t*>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x414) + 0x160);
 
     if (*field_46c >= mem_00955998) {
-        uint8_t* list_container = lift_field<uint8_t*>(base, 0x414) + 0x58C;
+        uint8_t* list_container = lift_field<uint8_t*>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x414) + 0x58C;
         struct ListIter {
             uint8_t* container;
             uint8_t* node;
@@ -249,8 +249,8 @@ void __thiscall fn_0056D620(void* self, void* arg1) {
         }
     }
 
-    lift_field<uint8_t>(base, 0x4F0) = 1;
-    (static_cast<void>(lift_field<void*>(base, 0x414)), ext_005A3610());
+    lift_field<uint8_t>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x4f0) = 1;
+    (static_cast<void>(lift_field<void*>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x414)), ext_005A3610());
 
     uint32_t local_writer[4] = {};
     ext_00566FE0(local_writer, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(field_46c)));
@@ -258,7 +258,7 @@ void __thiscall fn_0056D620(void* self, void* arg1) {
     ext_00567910(field_46c);
     ext_00568460(local_writer, reinterpret_cast<const std::string*>(arg1));
 
-    str_assign(lift_field<uint8_t*>(base, 0x414) + 0x4AC, arg1);
+    str_assign(lift_field<uint8_t*>(base, lifted_layout::Acclaim2CharacterIO_Fields::kOffset_field_0x414) + 0x4AC, arg1);
     ext_00493D90(local_writer);
 }
 } // namespace lift_0056D620

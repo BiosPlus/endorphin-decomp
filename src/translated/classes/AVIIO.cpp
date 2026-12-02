@@ -48,8 +48,8 @@ void fn_00402300(void* self, int32_t arg1) {
     (void)&mem_00993828;
 
     const float  a     = lift_field<float>(self, lifted_layout::AVIIO_Fields::kOffset_fps);
-    void* const  p420   = lift_field<void*>(self, 0x420);
-    const int32_t b68   = lift_field<int32_t>(self, 0x68);
+    void* const  p420   = lift_field<void*>(self, lifted_layout::AVIIO_Fields::kOffset_field_0x420);
+    const int32_t b68   = lift_field<int32_t>(self, lifted_layout::AVIIO_Fields::kOffset_field_0x68);
 
     const double ratio  = static_cast<double>(a) / static_cast<double>(ext_00661A30(p420));
     const double scaled = ratio * static_cast<double>(arg1);
@@ -63,7 +63,7 @@ void fn_00402300(void* self, int32_t arg1) {
     void* sub = static_cast<uint8_t*>(self) + 0x5C;
     ext_00553080(sub, c4);
 
-    const int32_t lo = lift_field<int32_t>(self, 0x5C);
+    const int32_t lo = lift_field<int32_t>(self, lifted_layout::AVIIO_Fields::kOffset_field_0x5C);
     const int32_t hi = lift_field<int32_t>(self, lifted_layout::AVIIO_Fields::kOffset_frame_count);
     if (edi < lo) {
         edi = lo;
@@ -232,9 +232,9 @@ extern void __thiscall fn_00402220(void* self, const void* filename) {
         throw;
     }
 
-    lift_field<int32_t>(self, 0x5C) = 1;
+    lift_field<int32_t>(self, lifted_layout::AVIIO_Fields::kOffset_field_0x5C) = 1;
     lift_field<int32_t>(self, lifted_layout::AVIIO_Fields::kOffset_frame_count) = lift_field<int32_t>(avi_player, 0xC4);
-    lift_field<int32_t>(self, 0x68) = 0;
+    lift_field<int32_t>(self, lifted_layout::AVIIO_Fields::kOffset_field_0x68) = 0;
 
     int32_t duration_ms = lift_field<int32_t>(avi_player, 0xC0);
     lift_field<float>(self, lifted_layout::AVIIO_Fields::kOffset_fps) = static_cast<float>(mem_00928E78 / static_cast<double>(duration_ms));

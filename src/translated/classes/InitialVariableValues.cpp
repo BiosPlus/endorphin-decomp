@@ -36,8 +36,8 @@ extern void* mem_00924FE0(void* self, const void* src);
 // @field InitialVariableValues +0x44 void** field_0x44
 void* fn_005272C0(void* self, void* out, void* a2, uint32_t index) {
     (void)a2; // third stack argument is passed through unused by this function
-    void** begin = lift_field<void**>(self, 0x40);
-    void** end = lift_field<void**>(self, 0x44);
+    void** begin = lift_field<void**>(self, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x40);
+    void** end = lift_field<void**>(self, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x44);
     uintptr_t count = (reinterpret_cast<uintptr_t>(end) - reinterpret_cast<uintptr_t>(begin)) >> 2;
 
     if (begin == nullptr || static_cast<uintptr_t>(index) >= count) {
@@ -265,11 +265,11 @@ void __thiscall fn_00527810(void* self) {
     uint32_t idx = 0;
 
     while (true) {
-        uint8_t* vec_begin = lift_field<uint8_t*>(self, 0x40);
+        uint8_t* vec_begin = lift_field<uint8_t*>(self, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x40);
         if (!vec_begin) {
             break;
         }
-        uint8_t* vec_end = lift_field<uint8_t*>(self, 0x44);
+        uint8_t* vec_end = lift_field<uint8_t*>(self, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x44);
         int32_t count = static_cast<int32_t>(vec_end - vec_begin) >> 2;
         if (idx >= static_cast<uint32_t>(count)) {
             break;
@@ -279,7 +279,7 @@ void __thiscall fn_00527810(void* self) {
             mem_00925134();
         }
 
-        void** entries = lift_field<void**>(self, 0x40);
+        void** entries = lift_field<void**>(self, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x40);
         void* entry = entries[idx];
 
         void* resolver = ext_00660A50();
@@ -329,14 +329,14 @@ void __thiscall fn_00527810(void* self) {
                 reinterpret_cast<ReleaseFn>(val_vt[0x78 / 4])(val_obj.ptr, &val_obj);
             }
         } else {
-            uint8_t* err_begin = lift_field<uint8_t*>(self, 0x40);
-            uint8_t* err_end = lift_field<uint8_t*>(self, 0x44);
+            uint8_t* err_begin = lift_field<uint8_t*>(self, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x40);
+            uint8_t* err_end = lift_field<uint8_t*>(self, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x44);
             int32_t err_count = static_cast<int32_t>(err_end - err_begin) >> 2;
             if (!err_begin || idx >= static_cast<uint32_t>(err_count)) {
                 mem_00925134();
             }
 
-            void** err_entries = lift_field<void**>(self, 0x40);
+            void** err_entries = lift_field<void**>(self, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x40);
             void* err_entry = err_entries[idx];
             void** err_vt = *reinterpret_cast<void***>(err_entry);
             using GetNameFn0 = void* (__thiscall*)(void*);
@@ -377,11 +377,11 @@ void __thiscall fn_005283C0(void* self, uint32_t mode) {
     uint8_t* base = static_cast<uint8_t*>(self);
 
     for (uint32_t i = 0; ; ++i) {
-        uint32_t* vec_begin = lift_field<uint32_t*>(base, 0x40);
+        uint32_t* vec_begin = lift_field<uint32_t*>(base, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x40);
         if (!vec_begin) {
             break;
         }
-        uint32_t* vec_end = lift_field<uint32_t*>(base, 0x44);
+        uint32_t* vec_end = lift_field<uint32_t*>(base, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x44);
         uint32_t count = static_cast<uint32_t>(
             static_cast<int32_t>(reinterpret_cast<uintptr_t>(vec_end) - reinterpret_cast<uintptr_t>(vec_begin)) >> 2
         );
@@ -400,10 +400,10 @@ void __thiscall fn_005283C0(void* self, uint32_t mode) {
     uint8_t* vec_holder = base + 0x20;
     ext_005241E0(vec_holder, 1);
 
-    uint32_t* vec_begin = lift_field<uint32_t*>(base, 0x40);
+    uint32_t* vec_begin = lift_field<uint32_t*>(base, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x40);
     uint32_t var_count = 0;
     if (vec_begin) {
-        uint32_t* vec_end = lift_field<uint32_t*>(base, 0x44);
+        uint32_t* vec_end = lift_field<uint32_t*>(base, lifted_layout::InitialVariableValues_Fields::kOffset_field_0x44);
         var_count = static_cast<uint32_t>(
             static_cast<int32_t>(reinterpret_cast<uintptr_t>(vec_end) - reinterpret_cast<uintptr_t>(vec_begin)) >> 2
         );

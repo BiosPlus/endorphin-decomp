@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/Camera.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Camera.h"
 #include <cmath>
 #include <cstdint>
 
@@ -184,7 +185,7 @@ void __thiscall fn_005490E0(void* self) {
     fieldf(0xF0) = diff[2];
     fieldf(0xF4) = diff[3];
 
-    *reinterpret_cast<uint8_t*>(base + 0x2C) = 1;
+    lift_field<uint8_t>(base, lifted_layout::Camera_Fields::kOffset_field_0x2C) = 1;
 }
 } // namespace lift_005490E0
 
@@ -204,7 +205,7 @@ extern float mem_0093F7B8; // -1f
 
 bool __thiscall fn_00549600(void* self, uint32_t arg1, uint32_t arg2, const float* arg3, float* arg4, float arg5) {
     auto* base = static_cast<uint8_t*>(self);
-    void* field_a0 = *reinterpret_cast<void**>(base + 0xA0);
+    void* field_a0 = lift_field<void*>(base, lifted_layout::Camera_Fields::kOffset_field_0xA0);
 
     float local_vec1[4];
     float local_vec2[4];
@@ -446,9 +447,9 @@ void __thiscall fn_00547EB0(void* self, const float* target) {
         return;
     }
 
-    float eyeX = lift_field<float>(base, 0xE8);
-    float eyeY = lift_field<float>(base, 0xEC);
-    float eyeZ = lift_field<float>(base, 0xF0);
+    float eyeX = lift_field<float>(base, lifted_layout::Camera_Fields::kOffset_eyeX);
+    float eyeY = lift_field<float>(base, lifted_layout::Camera_Fields::kOffset_eyeY);
+    float eyeZ = lift_field<float>(base, lifted_layout::Camera_Fields::kOffset_eyeZ);
 
     float dOldX = center[0] - eyeX;
     float dOldY = center[1] - eyeY;
@@ -463,23 +464,23 @@ void __thiscall fn_00547EB0(void* self, const float* target) {
     float lenOld = std::sqrt(dOldX * dOldX + dOldY * dOldY + dOldZ * dOldZ);
     if (lenOld != 0.0f) {
         float lenNew = std::sqrt(dNew[0] * dNew[0] + dNew[1] * dNew[1] + dNew[2] * dNew[2]);
-        lift_field<float>(base, 0x70) *= (lenNew / lenOld);
+        lift_field<float>(base, lifted_layout::Camera_Fields::kOffset_field_0x70) *= (lenNew / lenOld);
     }
 
     float angleOld = ext_0067C550(base + 0x74);
     float angleNew = ext_0067C550(dNew);
-    lift_field<float>(base, 0x6C) = static_cast<float>(static_cast<double>(angleOld) - static_cast<double>(angleNew));
+    lift_field<float>(base, lifted_layout::Camera_Fields::kOffset_field_0x6C) = static_cast<float>(static_cast<double>(angleOld) - static_cast<double>(angleNew));
 
     float xzNew = std::sqrt(dNew[0] * dNew[0] + dNew[2] * dNew[2]);
     float pitchNew = std::atan2(dNew[1], xzNew);
 
-    float f74 = lift_field<float>(base, 0x74);
-    float f78 = lift_field<float>(base, 0x78);
-    float f7C = lift_field<float>(base, 0x7C);
+    float f74 = lift_field<float>(base, lifted_layout::Camera_Fields::kOffset_field_0x74);
+    float f78 = lift_field<float>(base, lifted_layout::Camera_Fields::kOffset_field_0x78);
+    float f7C = lift_field<float>(base, lifted_layout::Camera_Fields::kOffset_field_0x7C);
     float xzOld = std::sqrt(f74 * f74 + f7C * f7C);
     float pitchOld = std::atan2(f78, xzOld);
 
-    lift_field<float>(base, 0x68) = pitchNew - pitchOld;
+    lift_field<float>(base, lifted_layout::Camera_Fields::kOffset_field_0x68) = pitchNew - pitchOld;
 
     center[0] = target[0];
     center[1] = target[1];
@@ -487,7 +488,7 @@ void __thiscall fn_00547EB0(void* self, const float* target) {
     center[3] = target[3];
 
     using VFunc17 = void (__thiscall*)(void*);
-    void** vtable = lift_field<void**>(base, 0x00);
+    void** vtable = lift_field<void**>(base, lifted_layout::Camera_Fields::kOffset_vtable);
     reinterpret_cast<VFunc17>(vtable[0x44 / 4])(self);
 }
 } // namespace lift_00547EB0

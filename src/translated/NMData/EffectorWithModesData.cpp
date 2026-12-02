@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/EffectorWithModesData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_EffectorWithModesData.h"
 #include <new>
 #include <string>
 
@@ -24,10 +25,10 @@ extern const float mem_009518E0; // 10f
 void fn_0060C490(void* self) {
     ext_0060BDF0(self);
     (void)mem_00924FD4;
-    lift_field<std::string>(self, 0x60) = mem_009719C4;
-    lift_field<float>(self, 0x7C) = 0.0f;
-    lift_field<int32_t>(self, 0x5C) = 0x14;
-    lift_field<float>(self, 0x80) = mem_009518E0;
+    lift_field<std::string>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x60) = mem_009719C4;
+    lift_field<float>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x7C) = 0.0f;
+    lift_field<int32_t>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x5C) = 0x14;
+    lift_field<float>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x80) = mem_009518E0;
 }
 } // namespace lift_0060C490
 
@@ -88,12 +89,12 @@ void* fn_0060DC00(void* self, void* arg1, uint32_t arg2, uint32_t /*arg3: stack 
     }
 
     // Setup calls on the new object, driven by this's fields.
-    ext_0063D5D0(esi, static_cast<uint32_t>(lift_field<int32_t>(self, 0x5C)));
+    ext_0063D5D0(esi, static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x5C)));
     ext_0063D460(esi, static_cast<uint8_t*>(self) + 0x60);
-    ext_0063D480(esi, lift_field<float>(self, 0x80));
+    ext_0063D480(esi, lift_field<float>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x80));
 
     // Copy this+0x7C into the new object's +0xAC, then forward to vfunc_15.
-    lift_field<float>(esi, 0xAC) = lift_field<float>(self, 0x7C);
+    lift_field<float>(esi, 0xAC) = lift_field<float>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x7C);
     return ext_0060CDE0(self, arg1, arg2, esi);
 }
 } // namespace lift_0060DC00
@@ -177,20 +178,20 @@ void fn_0060CF00(void* self, void* arg1, void* arg2, void* arg3) {
 
     void* other = ext_006A6E9E(arg1, static_cast<int32_t>(0), &mem_00A93790, &mem_00A94EF0, static_cast<int32_t>(1));
 
-    int selfField5C = lift_field<int>(self, 0x5C);
+    int selfField5C = lift_field<int>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x5C);
     int otherField5C = lift_field<int>(other, 0x5C);
     (static_cast<void>(reinterpret_cast<const char*>(&mem_00972380)), ext_0060C070(reinterpret_cast<const int32_t*>(tmp), reinterpret_cast<const int32_t*>(&selfField5C), reinterpret_cast<const char*>(&otherField5C)));
 
     (static_cast<void>(reinterpret_cast<const char*>(&mem_009723BC)), ext_00486CB0(tmp, static_cast<uint8_t*>(self) + 0x60, reinterpret_cast<const char*>(static_cast<uint8_t*>(other) + 0x60)));
 
-    float selfField7C = lift_field<float>(self, 0x7C);
+    float selfField7C = lift_field<float>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x7C);
     float otherField7C = lift_field<float>(other, 0x7C);
     ext_00487A30(tmp,
                  selfField7C,
                  otherField7C,
                  reinterpret_cast<const char*>(&mem_009723A0));
 
-    float selfField80 = lift_field<float>(self, 0x80);
+    float selfField80 = lift_field<float>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x80);
     float otherField80 = lift_field<float>(other, 0x80);
     ext_00487A30(tmp,
                  selfField80,
@@ -230,7 +231,7 @@ void* __thiscall fn_0060BF80(void* self, void* arg1) {
     ext_00427550(&tmp, "WithModes");
 
     void* node_5c = ext_00640390(edi, mem_00A9F0BC, 0);
-    ext_00640AA0(node_5c, lift_field<uint32_t>(self, 0x5C));
+    ext_00640AA0(node_5c, lift_field<uint32_t>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x5C));
 
     tmp = ext_00640390(edi, mem_00A9F408, 0);
     using c_str_fn = const char* (__thiscall*)(const void*);
@@ -238,10 +239,10 @@ void* __thiscall fn_0060BF80(void* self, void* arg1) {
     ext_00427550(&tmp, str_60);
 
     void* node_80 = ext_00640390(edi, mem_00A9F40C, 0);
-    ext_00640BC0(node_80, lift_field<float>(self, 0x80));
+    ext_00640BC0(node_80, lift_field<float>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x80));
 
     void* node_7c = ext_00640390(edi, mem_00A9F094, 0);
-    ext_00640BC0(node_7c, lift_field<float>(self, 0x7C));
+    ext_00640BC0(node_7c, lift_field<float>(self, lifted_layout::NMData_EffectorWithModesData_Fields::kOffset_field_0x7C));
 
     return arg1;
 }

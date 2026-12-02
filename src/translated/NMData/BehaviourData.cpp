@@ -14,11 +14,10 @@ extern "C" void* mem_00AE29D0;
 // @summary Auto-lifted identical-shape clone of 0x004DDED0 (NMData::AnimationEventData::vfunc_59).
 // @field NMData::BehaviourData +0x0 void** vptr
 extern "C" void __thiscall fn_004A9B70(void* self, void* a) {
-    using VFn = void(__thiscall*)(void* self, void* arg);
     void* g = mem_00A9F240;
     void* r = ext_006404E0(a, reinterpret_cast<const char*>(g));
-    void** vt = *reinterpret_cast<void***>(self);
-    reinterpret_cast<VFn>(vt[22])(self, r);
+    // NMData::BehaviourData slot 22 (+0x58): saveToXML
+    lift_vcall<void>(self, 22, r);
 }
 
 // @name NMData::BehaviourData::vfunc_17_off_C
@@ -38,8 +37,8 @@ void* fn_004AC9F0(void* self) {
 // @field NMData::BehaviourData +0x168 uint32_t field_0x168
 // @field NMData::BehaviourData +0x17C uint8_t field_0x17c
 extern "C" void __thiscall fn_00486C20(void* self, uint8_t v) {
-    lift_field<uint8_t>(self, 0x17C) = v;
-    uint32_t f = lift_field<uint32_t>(self, 0x168);
+    lift_field<uint8_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x17c) = v;
+    uint32_t f = lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x168);
     ext_0047D300(mem_00AE29D0, f);
 }
 // Known callee 0x004C1B20: NMData::ForceEventData::vfunc_73 (thiscall: self in ecx, range pointer on stack).
@@ -55,7 +54,7 @@ extern "C" void* mem_00AE29D0;
 
 void __thiscall fn_004A9C60(void* self, uint32_t arg) {
     ext_004C1AF0(self, arg);
-    uint32_t field_0x168 = lift_field<uint32_t>(self, 0x168);
+    uint32_t field_0x168 = lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x168);
     ext_0047D300(mem_00AE29D0, field_0x168);
 }
 
@@ -66,7 +65,7 @@ void __thiscall fn_004A9C60(void* self, uint32_t arg) {
 // @field NMData::BehaviourData +0x168 uint32_t field_0x168
 void __thiscall fn_004A9C90(void* self, const int32_t* range) {
     ext_004C1B20(self, range);
-    uint32_t field_0x168 = lift_field<uint32_t>(self, 0x168);
+    uint32_t field_0x168 = lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x168);
     ext_0047D300(mem_00AE29D0, field_0x168);
 }
 
@@ -97,9 +96,8 @@ extern void __fastcall fn_004A9A70(void* self, void* /*edx*/, void* arg0) {
     using assign_fn_t = void* (__fastcall*)(void*, void*, void*);
     ((assign_fn_t)(uintptr_t)mem_00924FDC)(str_field, nullptr, arg0);
 
-    void** vtable = *(void***)self;
-    using vfunc_82_t = void (__fastcall*)(void*, void*, void*);
-    ((vfunc_82_t)vtable[0x148 / 4])(self, nullptr, obj);
+    // NMData::BehaviourData slot 82 (+0x148): vfunc_82
+    lift_vcall<void>(self, 82, obj);
 
     void* subobj = *(void**)((uint8_t*)self + 0x180);
     (static_cast<void>(str_field), ext_004EC300(subobj, 0));
@@ -121,10 +119,8 @@ void* __thiscall fn_004A9BA0(void* self, void* arg1, uint32_t arg2) {
         // child = this->field_0x180; sub = child + 0x10; call sub->vtbl[14](arg1, 0x1B3)
         uint8_t* child = lift_field<uint8_t*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr);
         uint8_t* sub = child + 0x10;
-        void** vtbl = *reinterpret_cast<void***>(sub);
-        using VFn = void* (__thiscall*)(void* self_, void* a1, uint32_t a2);
-        VFn fn = reinterpret_cast<VFn>(vtbl[14]);
-        fn(sub, arg1, 0x1B3);
+        // Subobject slot 14 (+0x38): vfunc_14
+        lift_vcall<void*>(static_cast<void*>(sub), 14, arg1, uint32_t{0x1B3});
         return arg1;
     }
     if (arg2 == 0x117) {
@@ -153,9 +149,8 @@ void __thiscall fn_004C8440(void* self, void* arg0) {
     local_buf.f8 = 0;
     local_buf.fC = 0;
 
-    using VFunc34 = void(__thiscall*)(void*, void*);
-    void** vtbl = *reinterpret_cast<void***>(arg0);
-    reinterpret_cast<VFunc34>(vtbl[0x34 / 4])(arg0, &local_buf);
+    // DependentSelection slot 13 (+0x34): fill selection vector
+    lift_vcall<void>(arg0, 13, static_cast<void*>(&local_buf));
 
     void* behaviour_data = reinterpret_cast<uint8_t*>(self) - 0x154;
     ext_004C28C0(behaviour_data, &local_buf);
@@ -207,21 +202,20 @@ extern void (*mem_00925134)(); // "P{b"
 // @field NMData::BehaviourData +0x3dc int32_t* field_0x3dc
 // @field NMData::BehaviourData +0x3e0 int32_t* field_0x3e0
 void fn_004ABF60(void* self) {
-    if (lift_field<uint32_t>(self, 0x184) == 0) {
+    if (lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x184) == 0) {
         return;
     }
 
-    void* obj = lift_field<void*>(self, 0x10);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x10);
     if (obj != nullptr) {
         void* inner = lift_field<void*>(obj, 0x10);
-        void** vtable = lift_field<void**>(inner, 0x0);
-        using Fn = void(__thiscall*)(void*);
-        reinterpret_cast<Fn>(vtable[5])(inner);
+        // Slot 5 (+0x14)
+        lift_vcall<void>(inner, 5);
     }
 
     uint8_t* vec = reinterpret_cast<uint8_t*>(self) + 0x3D8;
-    int32_t* last = lift_field<int32_t*>(self, 0x3E0);
-    if (lift_field<int32_t*>(self, 0x3DC) > last) {
+    int32_t* last = lift_field<int32_t*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3e0);
+    if (lift_field<int32_t*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3dc) > last) {
         mem_00925134();
     }
 
@@ -233,15 +227,14 @@ void fn_004ABF60(void* self) {
     void* out[2];
     ext_00596660(vec, out, vec, first, vec, last);
 
-    void* sub = lift_field<void*>(self, 0x2F0);
+    void* sub = lift_field<void*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2f0);
     if (sub != nullptr) {
-        void** vtable = lift_field<void**>(sub, 0x0);
-        using DtorFn = void(__thiscall*)(void*, int);
-        reinterpret_cast<DtorFn>(vtable[0])(sub, 1);
+        // Slot 0 (+0x00): scalar deleting destructor
+        lift_vcall<void>(sub, 0, int{1});
     }
 
-    lift_field<uint32_t>(self, 0x2F0) = 0;
-    lift_field<uint32_t>(self, 0x184) = 0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2f0) = 0;
+    lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x184) = 0;
 }
 } // namespace lift_004ABF60
 
@@ -259,26 +252,21 @@ extern int mem_00925134; // "P{b"
 // @field NMData::BehaviourData +0x3d4 void** field_0x3d4
 // @field NMData::BehaviourData +0x5c uint8_t field_0x5c
 
-// Virtual method at vtable slot 8 of a subobject: void __thiscall(this, uint8_t).
-typedef void (__thiscall *SubobjectSlot8Fn)(void* self, uint8_t flag);
-
 void __thiscall fn_004ABE70(void* self, uint8_t al) {
     (void)&mem_00925134;
-    lift_field<uint8_t>(self, 0x5c) = al;
+    lift_field<uint8_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x5c) = al;
 
-    void** first = lift_field<void**>(self, 0x3d0);
-    void** last = lift_field<void**>(self, 0x3d4);
+    void** first = lift_field<void**>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3d0);
+    void** last = lift_field<void**>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3d4);
     if (first == nullptr || first == last) {
         return;
     }
 
-    for (void** it = first; it != lift_field<void**>(self, 0x3d4); ++it) {
+    for (void** it = first; it != lift_field<void**>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3d4); ++it) {
         void* obj = *it;
-        // Subobject at +0xc: its vptr is read from obj+0xc, slot 8 is at vtable+0x20.
-        void** vtbl = lift_field<void**>(obj, 0x0c);
-        void* slot = lift_field<void*>(vtbl, 0x20);
-        auto fn = reinterpret_cast<SubobjectSlot8Fn>(slot);
-        fn(static_cast<uint8_t*>(obj) + 0x0c, lift_field<uint8_t>(self, 0x5c));
+        // RenderObjectOwner subobject at +0x0C: slot 8 (+0x20)
+        lift_vcall<void>(static_cast<void*>(static_cast<uint8_t*>(obj) + 0x0c), 8,
+                         lift_field<uint8_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x5c));
     }
 
     int32_t global = ext_00594000();
@@ -295,9 +283,6 @@ namespace lift_004AA020 {
 // Callee 0x005B5AF0 (sub_005B5AF0, 92B): one stack argument, returns a value
 extern int mem_00B40640;
 
-// Virtual slot 3 of the embedded interface subobject at this+0x04.
-using InterfaceSlot3Fn = uintptr_t (*)(void* self, uintptr_t a, uintptr_t b, uintptr_t c);
-
 // @name NMData::BehaviourData::vfunc_34
 // @class NMData::BehaviourData
 // @summary Calls interface slot 3 on this+0x04, resolves the result through helpers; if the resolved object is non-null, forwards its peer link to this+0x0C and returns it.
@@ -309,11 +294,9 @@ uintptr_t fn_004AA020(void* self, void* obj) {
     // Argument pointer: this+0x0C when self is non-null, otherwise null.
     void* ptrA = self ? static_cast<void*>(base + 0x0C) : nullptr;
 
-    // Interface subobject at this+0x04: load its vptr and call slot 3 with this = &this->field_0x04.
-    void** vptr = lift_field<void**>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_vtable_0x04);
-    auto slot3 = reinterpret_cast<InterfaceSlot3Fn>(vptr[3]);
+    // Interface subobject at this+0x04: call TransformInterface slot 3 (+0x0C) with this = &this->field_0x04.
     uintptr_t g = static_cast<uint32_t>(mem_00B40640);
-    uintptr_t r1 = slot3(base + 0x04, g, reinterpret_cast<uintptr_t>(ptrA), 0);
+    uintptr_t r1 = lift_vcall<uintptr_t>(static_cast<void*>(base + 0x04), 3, g, reinterpret_cast<uintptr_t>(ptrA), uintptr_t{0});
 
     uintptr_t t = static_cast<uintptr_t>(reinterpret_cast<uintptr_t>((static_cast<void>(r1), ext_005B5AF0())));
 
@@ -405,10 +388,10 @@ void fn_004ACCD0(void* self, uint32_t arg) {
     uint32_t buf18[2] = {0u, 0u};
     uint32_t buf20[2] = {0u, 0u};
 
-    lift_field<uint32_t>(self, 0x168) = arg;
-    ext_004EE620(&lift_field<uint8_t>(self, 0x364));
-    uint32_t a168 = lift_field<uint32_t>(self, 0x168);
-    lift_field<uint32_t>(self, 0x2F4) = 0u;
+    lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x168) = arg;
+    ext_004EE620(&lift_field<uint8_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x364));
+    uint32_t a168 = lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x168);
+    lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2F4) = 0u;
     if (a168 == 0u) {
         return;
     }
@@ -418,21 +401,21 @@ void fn_004ACCD0(void* self, uint32_t arg) {
     }
 
     std::string& name = *reinterpret_cast<std::string*>(static_cast<uint8_t*>(as_ptr(a168)) + 0x458);
-    lift_field<uint32_t>(self, 0x2F4) = ext_004AD950(as_ptr(g), &name);
-    lift_field<uint32_t>(self, 0x2F8) = ((static_cast<void>(&name), ext_004AD960(as_ptr(g))), static_cast<uint32_t>(0));
+    lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2F4) = ext_004AD950(as_ptr(g), &name);
+    lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2F8) = ((static_cast<void>(&name), ext_004AD960(as_ptr(g))), static_cast<uint32_t>(0));
 
     std::string t1 = name + reinterpret_cast<const char*>(&mem_00941EC0);
-    lift_field<uint32_t>(self, 0x2FC) = ext_004AD950(as_ptr(g), &t1);
-    lift_field<uint32_t>(self, 0x300) = ((static_cast<void>(&t1), ext_004AD960(as_ptr(g))), static_cast<uint32_t>(0));
+    lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2FC) = ext_004AD950(as_ptr(g), &t1);
+    lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x300) = ((static_cast<void>(&t1), ext_004AD960(as_ptr(g))), static_cast<uint32_t>(0));
 
-    std::string& s30c = lift_field<std::string>(self, 0x30C);
+    std::string& s30c = lift_field<std::string>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x30c);
 
     if (!s30c.empty()) {
         // Branch B: the +0x30C string is non-empty.
-        if (lift_field<int32_t>(self, 0x304) < 0) {
-            uint32_t a2 = lift_field<uint32_t>(self, 0x2FC);
+        if (lift_field<int32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x304) < 0) {
+            uint32_t a2 = lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2FC);
             if (a2 != 0u) {
-                uint32_t idx = lift_field<uint32_t>(self, 0x308);
+                uint32_t idx = lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x308);
                 uint32_t n = ext_00401AC0(as_ptr(a2));
                 if (idx < n) {
                     ext_004AC8B0(self, ext_0041CCC0(as_ptr(a2), idx));
@@ -440,13 +423,13 @@ void fn_004ACCD0(void* self, uint32_t arg) {
                 }
             }
         }
-        uint32_t a3 = lift_field<uint32_t>(self, 0x2F4);
+        uint32_t a3 = lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2F4);
         if (a3 == 0u) {
-            lift_field<int32_t>(self, 0x304) = 0;
+            lift_field<int32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x304) = 0;
             return;
         }
         uint32_t n3 = ext_00401AC0(as_ptr(a3));
-        uint32_t idx3 = static_cast<uint32_t>(lift_field<int32_t>(self, 0x304));
+        uint32_t idx3 = static_cast<uint32_t>(lift_field<int32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x304));
         bool reset = idx3 >= n3;
         if (!reset) {
             void* e = ext_0041CCC0(as_ptr(a3), idx3);
@@ -455,7 +438,7 @@ void fn_004ACCD0(void* self, uint32_t arg) {
         if (reset) {
             idx3 = 0u;
         }
-        lift_field<int32_t>(self, 0x304) = static_cast<int32_t>(idx3);
+        lift_field<int32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x304) = static_cast<int32_t>(idx3);
         ext_004AC8B0(self, ext_0041CCC0(as_ptr(a3), idx3));
         return;
     }
@@ -466,8 +449,8 @@ void fn_004ACCD0(void* self, uint32_t arg) {
         && ext_00594000() != 0) {
         uint32_t rec = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00593F20(as_ptr(static_cast<uint32_t>(ext_00594000())))));
         int32_t cnt = static_cast<int32_t>(ext_0041CD60(as_ptr(rec)));
-        lift_field<uint32_t>(self, 0x308) = 0xFFFFFFFFu;
-        int32_t p304 = lift_field<int32_t>(self, 0x304);
+        lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x308) = 0xFFFFFFFFu;
+        int32_t p304 = lift_field<int32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x304);
         if (p304 < cnt) {
             uint32_t base = static_cast<uint32_t>(ext_00594000());
             uint32_t* el = ext_0050E360(static_cast<uint8_t*>(as_ptr(base)) + 0x298,
@@ -476,15 +459,15 @@ void fn_004ACCD0(void* self, uint32_t arg) {
             uint32_t r = static_cast<uint32_t>(ext_004A9CE0(self));
             std::string tmp;
             void* ps = ext_004A9E00(self, &tmp, static_cast<int32_t>(r));
-            lift_field<std::string>(self, 0x30) = *static_cast<std::string*>(ps);
+            lift_field<std::string>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x30) = *static_cast<std::string*>(ps);
             return;
         }
-        lift_field<int32_t>(self, 0x304) = 0;
+        lift_field<int32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x304) = 0;
         lift_field<void*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr) = static_cast<uint8_t*>(self) + 0x188;
     }
 
     // Branch C: range record at +0x2F4.
-    uint32_t a = lift_field<uint32_t>(self, 0x2F4);
+    uint32_t a = lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2F4);
     if (a != 0u) {
         uint32_t* rng = ext_00410D10(as_ptr(a), buf18);
         uint32_t* cur = ext_00489320(reinterpret_cast<uint32_t*>(as_ptr(a)), buf20);
@@ -494,14 +477,14 @@ void fn_004ACCD0(void* self, uint32_t arg) {
         if (ext_0049AD40(&find[1], rng2) != 0u) {
             uint32_t* c2 = ext_00489320(reinterpret_cast<uint32_t*>(as_ptr(a)), buf20);
             uint32_t idx = ext_0040D9F0(&find[1], c2);
-            lift_field<int32_t>(self, 0x304) = static_cast<int32_t>(idx);
+            lift_field<int32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x304) = static_cast<int32_t>(idx);
             ext_004AC8B0(self, ext_0041CCC0(as_ptr(a), idx));
             return;
         }
     }
 
     // Branch D: range record at +0x2FC.
-    a = lift_field<uint32_t>(self, 0x2FC);
+    a = lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2FC);
     if (a != 0u) {
         uint32_t* rng = ext_00410D10(as_ptr(a), buf20);
         uint32_t* cur = ext_00489320(reinterpret_cast<uint32_t*>(as_ptr(a)), buf18);
@@ -509,18 +492,18 @@ void fn_004ACCD0(void* self, uint32_t arg) {
         ext_004ABA70(find, cur[0], cur[1], rng[0], rng[1], &s30c);
         uint32_t* rng2 = ext_00410D10(as_ptr(a), buf20);
         if (ext_0049AD40(&find[1], rng2) != 0u) {
-            lift_field<int32_t>(self, 0x304) = -1;
+            lift_field<int32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x304) = -1;
             uint32_t* c2 = ext_00489320(reinterpret_cast<uint32_t*>(as_ptr(a)), buf20);
             uint32_t idx = ext_0040D9F0(&find[1], c2);
-            lift_field<uint32_t>(self, 0x308) = idx;
+            lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x308) = idx;
             ext_004AC8B0(self, ext_0041CCC0(as_ptr(a), idx));
             return;
         }
     }
 
     // Branch E: fall back to index 0 of the +0x2F4 record.
-    lift_field<int32_t>(self, 0x304) = 0;
-    a = lift_field<uint32_t>(self, 0x2F4);
+    lift_field<int32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x304) = 0;
+    a = lift_field<uint32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2F4);
     if (a != 0u) {
         ext_004AC8B0(self, ext_0041CCC0(as_ptr(a), 0u));
     }
@@ -563,9 +546,8 @@ void __thiscall fn_004AB9D0(void* self, void* xmlNode) {
 
     void* targetSel = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xmlNode, mem_00941C04, 0)));
     void* subobj = obj + 0x368;
-    void** vtbl = lift_field<void**>(obj, 0x368);
-    using vfunc3_fn = void (__thiscall*)(void*, void*);
-    reinterpret_cast<vfunc3_fn>(vtbl[3])(subobj, targetSel);
+    // TargetSelection slot 3 (+0x0C): serialize to XML
+    lift_vcall<void>(subobj, 3, targetSel);
 
     ext_004C1DE0(self, xmlNode);
 }
@@ -677,8 +659,8 @@ void __thiscall fn_004ABAE0(void* self, int32_t arg0) {
                     invalid_param();
                 }
                 void* item = (void*)(uintptr_t)*it;
-                void** vtbl = *(void***)item;
-                ((void(__thiscall*)(void*, void*))vtbl[0x3c / 4])(item, str_buf);
+                // Slot 15 (+0x3C)
+                lift_vcall<void>(item, 15, static_cast<void*>(str_buf));
                 str_dtor(str_buf);
             } else {
                 void* unk_pair[2] = {};
@@ -692,25 +674,24 @@ void __thiscall fn_004ABAE0(void* self, int32_t arg0) {
                     invalid_param();
                 }
                 void* item = (void*)(uintptr_t)*it;
-                void** disp_vtbl = *(void***)disp;
                 void* res_pair[2] = {};
-                void* res = ((void*(__thiscall*)(void*, void*, void*, void*, void*, uint32_t))disp_vtbl[0x14 / 4])(
-                    disp, res_pair, unk_pair, str_buf2, item, 0);
+                // Dispatcher slot 5 (+0x14)
+                void* res = lift_vcall<void*>(disp, 5, static_cast<void*>(res_pair), static_cast<void*>(unk_pair), static_cast<void*>(str_buf2), item, uint32_t{0});
                 void* res_obj = ((void**)res)[1];
-                void** res_vtbl = *(void***)res_obj;
                 void* out_tmp[2] = {};
-                ((void(__thiscall*)(void*, void*, void*))res_vtbl[0xa4 / 4])(res_obj, res, out_tmp);
+                // Result object slot 41 (+0xA4)
+                lift_vcall<void>(res_obj, 41, res, static_cast<void*>(out_tmp));
 
                 if (res_pair[1]) {
-                    void** v = *(void***)res_pair[1];
                     void* dummy[2] = {};
-                    ((void(__thiscall*)(void*, void*))v[0x78 / 4])(res_pair[1], dummy);
+                    // Slot 30 (+0x78)
+                    lift_vcall<void>(res_pair[1], 30, static_cast<void*>(dummy));
                 }
                 str_dtor(str_buf2);
                 if (unk_pair[0]) {
-                    void** v = *(void***)unk_pair[0];
                     void* dummy[2] = {};
-                    ((void(__thiscall*)(void*, void*))v[0x78 / 4])(unk_pair[0], dummy);
+                    // Slot 30 (+0x78)
+                    lift_vcall<void>(unk_pair[0], 30, static_cast<void*>(dummy));
                 }
             }
 
@@ -774,9 +755,8 @@ void __thiscall fn_004AD080(void* self, void* node) {
     ext_004C24C0(self, node);
 
     uint32_t target_sel = normalize_sentinel(ext_0063F530(node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00941C04)), 0, 1));
-    void** obj368 = lift_field<void**>(self, 0x368);
-    using vfunc1_t = void(__thiscall*)(void*, uint32_t);
-    reinterpret_cast<vfunc1_t>(obj368[1])(reinterpret_cast<uint8_t*>(self) + 0x368, target_sel);
+    // TargetSelection slot 1 (+0x04): load from XML
+    lift_vcall<void>(static_cast<void*>(reinterpret_cast<uint8_t*>(self) + 0x368), 1, target_sel);
 
     uint32_t name_key = mem_00A9F480;
     if (mem_00AE29D0 != nullptr && *reinterpret_cast<int32_t*>(mem_00AE29D0 + 0x538) < 5) {
@@ -786,13 +766,12 @@ void __thiscall fn_004AD080(void* self, void* node) {
     ext_004275E0(reinterpret_cast<uint8_t*>(self) + 0x30C, reinterpret_cast<void*>(static_cast<uintptr_t>(str_prop)));
 
     uint32_t int_prop = ext_0063EFE0(node, reinterpret_cast<const char*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F6D4))));
-    (static_cast<void>(&int_prop), ext_0053F5F0(reinterpret_cast<int*>(&lift_field<int32_t>(self, 0x304))));
+    (static_cast<void>(&int_prop), ext_0053F5F0(reinterpret_cast<int*>(&lift_field<int32_t>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x304))));
 
-    uint8_t* obj168 = lift_field<uint8_t*>(self, 0x168);
+    uint8_t* obj168 = lift_field<uint8_t*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x168);
     if (obj168 != nullptr) {
-        void** vtbl168 = *reinterpret_cast<void***>(obj168 + 0x4);
-        using get_str_t = const std::string*(__thiscall*)(void*);
-        const std::string* s = reinterpret_cast<get_str_t>(vtbl168[0x24 / 4])(obj168 + 0x4);
+        // ObjectNode/AnimatableTransform slot 9 (+0x24): getName
+        const std::string* s = lift_vcall<const std::string*>(static_cast<void*>(obj168 + 0x4), 9);
         using str_assign_t = void*(__thiscall*)(void*, const void*);
         reinterpret_cast<str_assign_t>(mem_00924FDC)(reinterpret_cast<uint8_t*>(self) + 0x328, s);
     }
@@ -817,11 +796,10 @@ void __thiscall fn_004AD080(void* self, void* node) {
         uint32_t prop = ext_0063EFE0(node, reinterpret_cast<const char*>(prop_name));
         if (!is_sentinel(prop)) {
             void* prop_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(prop));
-            void** prop_vtbl = *reinterpret_cast<void***>(prop_obj);
-            using get_tmp_str_t = std::string*(__thiscall*)(void*, std::string*);
             using str_dtor_t = void(__thiscall*)(void*);
             uint8_t tmp[28];
-            reinterpret_cast<get_tmp_str_t>(prop_vtbl[2])(prop_obj, reinterpret_cast<std::string*>(tmp));
+            // XML property slot 2 (+0x08): get string value
+            lift_vcall<std::string*>(prop_obj, 2, reinterpret_cast<std::string*>(tmp));
             ext_00685AE0(item, static_cast<const void*>(reinterpret_cast<const std::string*>(tmp)));
             reinterpret_cast<str_dtor_t>(mem_00924FF4)(tmp);
         }
@@ -833,11 +811,10 @@ void __thiscall fn_004AD080(void* self, void* node) {
         reinterpret_cast<str_dtor_t>(mem_00924FF4)(name_str);
     }
 
-    void** vtbl = lift_field<void**>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_vptr);
-    using vfunc148_t = void(__thiscall*)(void*, void*);
-    reinterpret_cast<vfunc148_t>(vtbl[0x148 / 4])(self, lift_field<void*>(self, 0x168));
+    // NMData::BehaviourData slot 82 (+0x148): vfunc_82
+    lift_vcall<void>(self, 82, lift_field<void*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x168));
 
-    ext_004EC300(lift_field<void*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<std::string>(self, 0x328))));
+    ext_004EC300(lift_field<void*>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<std::string>(self, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x328))));
 }
 } // namespace lift_004AD080
 
@@ -880,53 +857,52 @@ void __thiscall fn_004AD340(void* self) {
     uint8_t guard[4];
     ext_00660D10(guard, list_obj);
 
-    void* field180 = lift_field<void*>(base, 0x180);
+    void* field180 = lift_field<void*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr);
     if (field180 != nullptr) {
         lift_field<uint8_t>(field180, 0x138) = 1;
     }
 
-    ext_004EC300(lift_field<void*>(base, 0x180), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x328)));
+    ext_004EC300(lift_field<void*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x328)));
 
     void* mem = ext_006A5C62(0x168);
-    void* new_obj = (mem != nullptr) ? ext_0051F9E0(mem, lift_field<void*>(base, 0x180)) : nullptr;
+    void* new_obj = (mem != nullptr) ? ext_0051F9E0(mem, lift_field<void*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_rbtree_head_ptr)) : nullptr;
 
-    void* old_obj = lift_field<void*>(base, 0x2F0);
+    void* old_obj = lift_field<void*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2f0);
     if (new_obj != old_obj && old_obj != nullptr) {
-        using dtor_fn = void(__thiscall*)(void*, int32_t);
-        auto vtbl = *static_cast<void***>(old_obj);
-        reinterpret_cast<dtor_fn>(vtbl[0])(old_obj, 1);
+        // Slot 0 (+0x00): scalar deleting destructor
+        lift_vcall<void>(old_obj, 0, int32_t{1});
     }
 
-    lift_field<void*>(base, 0x2F0) = new_obj;
-    lift_field<void*>(base, 0x184) = new_obj;
+    lift_field<void*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x2f0) = new_obj;
+    lift_field<void*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x184) = new_obj;
     ext_00520BD0(new_obj);
 
     void* vec_3c8 = base + 0x3C8;
-    int32_t* first_3c8 = lift_field<int32_t*>(base, 0x3CC);
-    int32_t* last_3c8 = lift_field<int32_t*>(base, 0x3D0);
+    int32_t* first_3c8 = lift_field<int32_t*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3cc);
+    int32_t* last_3c8 = lift_field<int32_t*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3d0);
     void* erase_out[2];
     ext_00596660(vec_3c8, erase_out, vec_3c8, first_3c8, vec_3c8, last_3c8);
 
     int32_t* list_first = lift_field<int32_t*>(list_obj, 0x4);
     int32_t* list_last = lift_field<int32_t*>(list_obj, 0x8);
     if (list_first != nullptr && (list_last - list_first) != 0) {
-        void* field168 = lift_field<void*>(base, 0x168);
+        void* field168 = lift_field<void*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x168);
         void* container = lift_field<void*>(field168, 0x5EC);
         void** it = lift_field<void**>(container, 0x1C);
         void** end = lift_field<void**>(container, 0x20);
 
         while (it != end) {
             void* item = *it;
-            using get_next_fn = void*(__thiscall*)(void*, int32_t);
-            using pred_fn = uint8_t(__thiscall*)(void*);
 
-            void* cur = reinterpret_cast<get_next_fn>((*static_cast<void***>(item))[4])(item, 0);
+            // Slot 4 (+0x10): get first/next sub-item
+            void* cur = lift_vcall<void*>(item, 4, int32_t{0});
             while (cur != nullptr) {
-                auto cur_vtbl = *static_cast<void***>(cur);
-                if (reinterpret_cast<pred_fn>(cur_vtbl[5])(cur) != 0) {
+                // Slot 5 (+0x14): predicate check
+                if (lift_vcall<uint8_t>(cur, 5) != 0) {
                     break;
                 }
-                cur = reinterpret_cast<get_next_fn>(cur_vtbl[4])(cur, 0);
+                // Slot 4 (+0x10): advance
+                cur = lift_vcall<void*>(cur, 4, int32_t{0});
             }
 
             if (cur != nullptr) {
@@ -938,32 +914,32 @@ void __thiscall fn_004AD340(void* self) {
             ++it;
         }
 
-        int32_t* cur_first = lift_field<int32_t*>(base, 0x3CC);
-        int32_t* cur_last = lift_field<int32_t*>(base, 0x3D0);
+        int32_t* cur_first = lift_field<int32_t*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3cc);
+        int32_t* cur_last = lift_field<int32_t*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3d0);
         ext_004AC4B0(reinterpret_cast<uint32_t*>(cur_first), reinterpret_cast<uint32_t*>(cur_last), static_cast<int32_t>(cur_last - cur_first), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(container)));
     }
 
-    int32_t* first_3dc = lift_field<int32_t*>(base, 0x3DC);
-    int32_t* last_3e0 = lift_field<int32_t*>(base, 0x3E0);
+    int32_t* first_3dc = lift_field<int32_t*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3dc);
+    int32_t* last_3e0 = lift_field<int32_t*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3e0);
     if (first_3dc != last_3e0) {
-        int32_t* tail_end = lift_field<int32_t*>(base, 0x3E0);
+        int32_t* tail_end = lift_field<int32_t*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3e0);
         int32_t count = static_cast<int32_t>(tail_end - last_3e0);
         if (count > 0) {
             size_t bytes = static_cast<size_t>(count) * sizeof(int32_t);
             mem_009251EC(first_3dc, bytes, last_3e0, bytes);
         }
-        lift_field<int32_t*>(base, 0x3E0) = first_3dc + count;
+        lift_field<int32_t*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x3e0) = first_3dc + count;
     }
 
-    if (lift_field<void*>(base, 0x10) != nullptr) {
-        uint8_t* vec_158 = static_cast<uint8_t*>(lift_field<void*>(base, 0x184)) + 0x158;
+    if (lift_field<void*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x10) != nullptr) {
+        uint8_t* vec_158 = static_cast<uint8_t*>(lift_field<void*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x184)) + 0x158;
         uint8_t* it = lift_field<uint8_t*>(vec_158, 0x4);
         uint8_t* end = lift_field<uint8_t*>(vec_158, 0x8);
 
         while (it != end) {
             void* sub = lift_field<void*>(it, 0x20);
-            using get_type_fn = int32_t(__thiscall*)(void*);
-            int32_t type_id = reinterpret_cast<get_type_fn>((*static_cast<void***>(sub))[12])(sub);
+            // Slot 12 (+0x30): get property type ID
+            int32_t type_id = lift_vcall<int32_t>(sub, 12);
 
             uint8_t* elem = it + 0x1C;
             bool is_helper = false;
@@ -976,26 +952,24 @@ void __thiscall fn_004AD340(void* self) {
 
             if (is_helper) {
                 void* obj_owner = lift_field<void*>(elem, 0x4);
-                using get_obj_fn = void*(__thiscall*)(void*, void*);
-                void* obj = reinterpret_cast<get_obj_fn>((*static_cast<void***>(obj_owner))[24])(obj_owner, elem);
+                // Slot 24 (+0x60): resolve object
+                void* obj = lift_vcall<void*>(obj_owner, 24, static_cast<void*>(elem));
                 void* dyn = ext_006A6E9E(obj, 0, &mem_00A2E2F8, &mem_00A36F20, 0);
                 ext_0041A920(base + 0x3D8, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dyn)));
 
-                void* f10 = lift_field<void*>(base, 0x10);
+                void* f10 = lift_field<void*>(base, lifted_layout::NMData_BehaviourData_Fields::kOffset_field_0x10);
                 void* target = lift_field<void*>(f10, 0x10);
-                auto target_vtbl = *static_cast<void***>(target);
-                using reg_fn = void(__thiscall*)(void*, void*);
                 void* res = ext_005F9B90(dyn, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0xC)));
-                reinterpret_cast<reg_fn>(target_vtbl[3])(target, res);
+                // Slot 3 (+0x0C): register helper graphic
+                lift_vcall<void>(target, 3, res);
             }
 
             it += 0x24;
         }
 
         uint8_t flag = ext_00584C00(self);
-        void* vtbl_0c = lift_field<void*>(base, 0xC);
-        using notify_fn = void(__thiscall*)(void*, uint32_t);
-        reinterpret_cast<notify_fn>(static_cast<void**>(vtbl_0c)[8])(base + 0xC, flag);
+        // RenderObjectOwner subobject at +0x0C: slot 8 (+0x20)
+        lift_vcall<void>(static_cast<void*>(base + 0xC), 8, static_cast<uint32_t>(flag));
     }
 
     ext_00660D40(guard);

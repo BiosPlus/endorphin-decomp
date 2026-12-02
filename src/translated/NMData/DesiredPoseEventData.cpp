@@ -69,7 +69,7 @@ extern int mem_00B40640;
 // @field NMData::DesiredPoseEventData +0x168 void* field_0x168
 // @field NMData::DesiredPoseEventData +0x19c uint8_t field_0x19c (address only, not read or written)
 void fn_00486A70(void* self) {
-    void* target = lift_field<void*>(self, 0x168);
+    void* target = lift_field<void*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_field_0x168);
     uint8_t* subobject = static_cast<uint8_t*>(self) + 0x19c;
 
     ext_005A3DF0(target, subobject, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640)));
@@ -143,7 +143,7 @@ extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00924FF4;
 
 void fn_0048B580(void* self) {
-    uint8_t* f168 = lift_field<uint8_t*>(self, 0x168);
+    uint8_t* f168 = lift_field<uint8_t*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_field_0x168);
     if (!f168) {
         return;
     }
@@ -250,7 +250,7 @@ void __thiscall fn_00487B00(void* self, void* arg0) {
         ext_004E9BD0(reinterpret_cast<uint8_t*>(base + 0x224), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(val2)));
     }
 
-    *reinterpret_cast<float*>(base + 0x220) = (static_cast<void>(0x0093C688u), ext_0067EE80(arg0, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093C674u))));
+    lift_field<float>(base, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_field_0x220) = (static_cast<void>(0x0093C688u), ext_0067EE80(arg0, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093C674u))));
 }
 } // namespace lift_00487B00
 
@@ -306,7 +306,7 @@ void* __thiscall fn_004869D0(void* self, void* xmlNode) {
     const char* nameStr = mem_00924FF0(static_cast<uint8_t*>(self) + 0x180);
     ext_00427550(&childNode, nameStr);
 
-    float val = lift_field<float>(self, 0x220);
+    float val = lift_field<float>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_field_0x220);
     ext_0067EF60(xmlNode, val, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(0x0093C674))), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(0x0093C688))));
 
     void* node1 = ext_006404E0(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F1A4)));
@@ -347,14 +347,14 @@ void __thiscall fn_0048AA10(void* self, int32_t frame) {
     if (!field_234) {
         return;
     }
-    if (lift_field<uint8_t>(self, 0x17c) == 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_field_0x17c) == 0) {
         return;
     }
 
-    int32_t start_frame = lift_field<int32_t>(self, 0x15c);
-    int32_t end_frame = lift_field<int32_t>(self, 0x160);
+    int32_t start_frame = lift_field<int32_t>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_field_0x15c);
+    int32_t end_frame = lift_field<int32_t>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_field_0x160);
 
-    if (lift_field<float>(self, 0x220) != 0.0f) {
+    if (lift_field<float>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_field_0x220) != 0.0f) {
         if (frame == start_frame) {
             ext_0048A1D0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640)), static_cast<uint32_t>(0));
             void* target = lift_field<void*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_containerPtr);
@@ -371,13 +371,13 @@ void __thiscall fn_0048AA10(void* self, int32_t frame) {
         return;
     }
 
-    if (lift_field<uint8_t>(self, 0x230) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_field_0x230) != 0) {
         void* target = lift_field<void*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_containerPtr);
         ext_0048A810(target);
         return;
     }
 
-    void* field_168 = lift_field<void*>(self, 0x168);
+    void* field_168 = lift_field<void*>(self, lifted_layout::NMData_DesiredPoseEventData_Fields::kOffset_field_0x168);
     void* sub = lift_field<void*>(field_168, 0x5ec);
     uint32_t* vec = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(sub) + 0x18);
 

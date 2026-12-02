@@ -30,7 +30,7 @@ static int forward_to_base(void* msg) {
 
 // 0x006B5E15 / 0x006B5E1D: PeekMessageA(msg, hwnd, 0, 0, PM_REMOVE) on self's hwnd.
 static void peek_own_window(void* self, void* msg) {
-    void* hwnd = lift_field<void*>(self, 0x20);
+    void* hwnd = lift_field<void*>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x20);
     reinterpret_cast<PeekMessageAFn>(mem_009255A0)(msg, hwnd, 0, 0, 1);
 }
 
@@ -39,13 +39,13 @@ static void peek_own_window(void* self, void* msg) {
 static int navigate_parent_chain(void* self, void* msg) {
     auto getParent = reinterpret_cast<GetParentFn>(mem_00925650);
 
-    void* parent1 = getParent(lift_field<void*>(self, 0x20));
+    void* parent1 = getParent(lift_field<void*>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x20));
     void* wnd1 = ext_006A5E00(parent1);
     if (wnd1 == nullptr) {
         return 0;
     }
 
-    void* parent2 = getParent(lift_field<void*>(self, 0x20));
+    void* parent2 = getParent(lift_field<void*>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x20));
     void* wnd2 = ext_006A5E00(parent2);
     uint32_t value = 0;
     if (wnd2 != nullptr) {
@@ -69,7 +69,7 @@ static int key_down_with_dd(void* self, void* msg) {
     auto vslot = lift_field<void (*)(void*)>(vtable, 0x13c);
     vslot(self);
 
-    void* child = lift_field<void*>(self, 0xd4);
+    void* child = lift_field<void*>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd4);
     if (child == nullptr) {
         return 0;
     }
@@ -91,7 +91,7 @@ static int store_field88_and_forward(void* self, void* msg) {
     void* probe = static_cast<char*>(self) + 0x68;
     uint32_t value = 0;
     if (probe != nullptr) {
-        value = lift_field<uint32_t>(self, 0x88);
+        value = lift_field<uint32_t>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x88);
     }
     lift_field<uint32_t>(msg, 0) = value;
     return forward_to_base(msg);
@@ -99,8 +99,8 @@ static int store_field88_and_forward(void* self, void* msg) {
 
 int fn_006B5D60(void* self, void* msg) {
     const uint32_t message = lift_field<uint32_t>(msg, 4);
-    const uint8_t dd = lift_field<uint8_t>(self, 0xdd);
-    const uint8_t dc = lift_field<uint8_t>(self, 0xdc);
+    const uint8_t dd = lift_field<uint8_t>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xdd);
+    const uint8_t dc = lift_field<uint8_t>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xdc);
 
     if (message == 0x100) { // WM_KEYDOWN
         if (dd != 0) {
@@ -156,7 +156,7 @@ using VfuncScalarDtorFn = void(__thiscall*)(void* self, int flags);
 // @field GWCPropInPlaceButton +0x88 void* field_0x88
 // @field GWCPropInPlaceButton +0xD4 void* field_0xd4
 void __thiscall fn_006B5EA0(void* self, void* arg1) {
-    if (arg1 != lift_field<void*>(self, 0x80) || mem_00B5D250 != 0) {
+    if (arg1 != lift_field<void*>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x80) || mem_00B5D250 != 0) {
         return;
     }
 
@@ -164,7 +164,7 @@ void __thiscall fn_006B5EA0(void* self, void* arg1) {
     ext_006AD0C0(lift_field<void*>(self, 0x4), 1);
 
     alignas(8) uint8_t strBuf[0x10]{};
-    ext_006B4FA0(lift_field<void*>(self, 0x80), strBuf);
+    ext_006B4FA0(lift_field<void*>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x80), strBuf);
 
     auto invalidateRect = reinterpret_cast<InvalidateRectFn>(static_cast<uintptr_t>(mem_00925688));
     invalidateRect(lift_field<void*>(self, 0x34), nullptr, 1);
@@ -189,17 +189,17 @@ void __thiscall fn_006B5EA0(void* self, void* arg1) {
     auto sendMessage = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
     sendMessage(lift_field<void*>(parentWnd2, 0x20), mem_00B5D200, res, 0);
 
-    void* dlg = lift_field<void*>(self, 0x80);
+    void* dlg = lift_field<void*>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x80);
     void** dlgVtbl = *reinterpret_cast<void***>(dlg);
     reinterpret_cast<Vfunc0VoidFn>(dlgVtbl[26])(dlg);
 
-    void* dlg2 = lift_field<void*>(self, 0x80);
+    void* dlg2 = lift_field<void*>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x80);
     if (dlg2 != nullptr) {
         void** dlg2Vtbl = *reinterpret_cast<void***>(dlg2);
         reinterpret_cast<VfuncScalarDtorFn>(dlg2Vtbl[1])(dlg2, 1);
     }
 
-    lift_field<void*>(self, 0x80) = nullptr;
+    lift_field<void*>(self, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x80) = nullptr;
     mem_00B5D250 = 0;
 
     if (lift_field<uint32_t>(selBuf, 0x19c) == savedVal) {
@@ -249,67 +249,67 @@ extern uint32_t mem_00B5D200;
 // @field GWCPropInPlaceButton +0xDD uint8_t field_0xdd
 void __thiscall fn_006B5830(void* self) {
     uint8_t* base = static_cast<uint8_t*>(self);
-    void* field_0x58 = lift_field<void*>(base, 0x58);
+    void* field_0x58 = lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x58);
     ext_006AD0C0(field_0x58, static_cast<int>(1));
-    void* sel_buf = ext_006AD1C0(lift_field<void*>(base, 0x58));
+    void* sel_buf = ext_006AD1C0(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x58));
     uint32_t old_0x19c = lift_field<uint32_t>(sel_buf, 0x19c);
 
-    if (lift_field<uint8_t>(base, 0xDD) != 0) {
-        if (lift_field<void*>(base, 0xD4) != nullptr) {
+    if (lift_field<uint8_t>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xdd) != 0) {
+        if (lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd4) != nullptr) {
             return;
         }
         void* raw = ext_006A5C62(0x1AC);
         void* dlg = (raw != nullptr) ? ext_006B7BA0(raw, nullptr) : nullptr;
-        void* old_dlg = lift_field<void*>(base, 0xD4);
+        void* old_dlg = lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd4);
         if (dlg != old_dlg && old_dlg != nullptr) {
             typedef void (__thiscall* dtor_t)(void*, int32_t);
             dtor_t dtor = reinterpret_cast<dtor_t>((*reinterpret_cast<void***>(old_dlg))[1]);
             dtor(old_dlg, 1);
         }
-        lift_field<void*>(base, 0xD4) = dlg;
+        lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd4) = dlg;
         lift_field<void*>(dlg, 0x1A4) = base + 0x54;
 
-        void* obj = ext_006B4440(lift_field<void*>(base, 0x58));
+        void* obj = ext_006B4440(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x58));
         uint32_t cstr_tmp = 0;
         typedef void* (__thiscall* get_str_t)(void*, uint32_t*);
         get_str_t get_str = reinterpret_cast<get_str_t>((*reinterpret_cast<void***>(obj))[2]);
         void* str_ptr = get_str(obj, &cstr_tmp);
 
-        void* cur_dlg = lift_field<void*>(base, 0xD4);
+        void* cur_dlg = lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd4);
         void* assigned = mem_009244D4(static_cast<uint8_t*>(cur_dlg) + 0x74, str_ptr);
         mem_009244D4(static_cast<uint8_t*>(cur_dlg) + 0x78, assigned);
         mem_009242F4(&cstr_tmp);
 
-        uint32_t sel = mem_00925694(lift_field<void*>(base, 0x88), 0xB0, 0, 0);
-        ext_006B7DC0(lift_field<void*>(base, 0xD4), sel);
-        (static_cast<void>(lift_field<uint32_t>(base, 0xD8)), static_cast<void>(lift_field<void*>(base, 0x58)), ext_006B7DE0(lift_field<void*>(base, 0xD4)));
+        uint32_t sel = mem_00925694(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x88), 0xB0, 0, 0);
+        ext_006B7DC0(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd4), sel);
+        (static_cast<void>(lift_field<uint32_t>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd8)), static_cast<void>(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x58)), ext_006B7DE0(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd4)));
 
-        cur_dlg = lift_field<void*>(base, 0xD4);
+        cur_dlg = lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd4);
         typedef void (__thiscall* vfunc79_t)(void*, uint32_t, void*);
         vfunc79_t vfunc79 = reinterpret_cast<vfunc79_t>((*reinterpret_cast<void***>(cur_dlg))[0x13C / 4]);
         vfunc79(cur_dlg, 0x2AF9, self);
 
         int32_t rect[4] = {};
-        mem_00925690(lift_field<void*>(base, 0x20), rect);
-        ext_006B7E30(lift_field<void*>(base, 0xD4), rect);
-        ext_006A5E72(lift_field<void*>(base, 0xD4), 5);
-        ext_006A60D0(lift_field<void*>(base, 0xD4));
-        ext_006AD0C0(lift_field<void*>(base, 0x58), static_cast<int>(0));
+        mem_00925690(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x20), rect);
+        ext_006B7E30(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd4), rect);
+        ext_006A5E72(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd4), 5);
+        ext_006A60D0(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xd4));
+        ext_006AD0C0(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x58), static_cast<int>(0));
         return;
     }
 
-    void* parent_hwnd = mem_00925650(lift_field<void*>(base, 0x20));
+    void* parent_hwnd = mem_00925650(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x20));
     void* parent_wnd = ext_006A5E00(parent_hwnd);
-    void* obj = ext_006B4440(lift_field<void*>(base, 0x58));
+    void* obj = ext_006B4440(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x58));
     uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD940(obj)));
     uint32_t res = mem_00925694(lift_field<void*>(parent_wnd, 0x20), mem_00B5D204, val, 0);
     if (res != 0) {
-        void* p_hwnd2 = mem_00925650(lift_field<void*>(base, 0x20));
+        void* p_hwnd2 = mem_00925650(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x20));
         void* p_wnd2 = ext_006A5E00(p_hwnd2);
         mem_00925688(lift_field<void*>(p_wnd2, 0x20), nullptr, 1);
 
-        if (lift_field<uint8_t>(base, 0xDC) != 0) {
-            void* obj2 = ext_006B4440(lift_field<void*>(base, 0x58));
+        if (lift_field<uint8_t>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0xdc) != 0) {
+            void* obj2 = ext_006B4440(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x58));
             uint32_t cstr_tmp2 = 0;
             typedef void* (__thiscall* get_str_t)(void*, uint32_t*);
             get_str_t get_str = reinterpret_cast<get_str_t>((*reinterpret_cast<void***>(obj2))[2]);
@@ -319,16 +319,16 @@ void __thiscall fn_006B5830(void* self) {
             mem_009242F4(&cstr_tmp2);
         }
 
-        void* p_hwnd3 = mem_00925650(lift_field<void*>(base, 0x20));
+        void* p_hwnd3 = mem_00925650(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x20));
         void* p_wnd3 = ext_006A5E00(p_hwnd3);
-        void* obj3 = ext_006B4440(lift_field<void*>(base, 0x58));
+        void* obj3 = ext_006B4440(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x58));
         uint32_t val3 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD940(obj3)));
         mem_00925694(lift_field<void*>(p_wnd3, 0x20), mem_00B5D200, val3, 0);
     }
 
     if (lift_field<uint32_t>(sel_buf, 0x19C) == old_0x19c) {
-        ext_006AD0C0(lift_field<void*>(base, 0x58), static_cast<int>(0));
-        void* p_hwnd4 = mem_00925650(lift_field<void*>(base, 0x20));
+        ext_006AD0C0(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x58), static_cast<int>(0));
+        void* p_hwnd4 = mem_00925650(lift_field<void*>(base, lifted_layout::GWCPropInPlaceButton_Fields::kOffset_field_0x20));
         void* p_wnd4 = ext_006A5E00(p_hwnd4);
         ext_006A60D0(p_wnd4);
     }

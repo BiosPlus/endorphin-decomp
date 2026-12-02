@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CDLCharacterIO.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CDLCharacterIO.h"
 #include <cstdint>
 #include <fstream>
 #include <iostream>
@@ -50,7 +51,7 @@ void fn_00571B90(void* self, const std::string* filename) {
     (void)mem_009250C8;
     (void)mem_009250CC;
     (void)mem_009250DC;
-    void* obj414 = lift_field<void*>(self, 0x414);
+    void* obj414 = lift_field<void*>(self, lifted_layout::CDLCharacterIO_Fields::kOffset_field_0x414);
     void* sub = static_cast<char*>(obj414) + 4;
     auto** sub_vtbl = *reinterpret_cast<void***>(sub);
     reinterpret_cast<void(__thiscall*)(void*)>(sub_vtbl[0x84 / 4])(sub);
@@ -66,7 +67,7 @@ void fn_00571B90(void* self, const std::string* filename) {
         return;
     }
 
-    void* obj424 = lift_field<void*>(self, 0x424);
+    void* obj424 = lift_field<void*>(self, lifted_layout::CDLCharacterIO_Fields::kOffset_field_0x424);
     if (obj424 != nullptr) {
         uint32_t val = (static_cast<void>(filename), ext_005705E0(*reinterpret_cast<const std::string*>(self)));
         auto** vtbl424 = *reinterpret_cast<void***>(obj424);

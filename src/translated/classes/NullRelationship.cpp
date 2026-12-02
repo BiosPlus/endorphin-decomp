@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/NullRelationship.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NullRelationship.h"
 
 // [0x00645570] NullRelationship::vfunc_43 (49 bytes)
 namespace lift_00645570 {
@@ -15,7 +16,7 @@ void fn_00645570(void* self, const uint32_t* src) {
     uint8_t* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x6c, src, 16 * sizeof(uint32_t));
 
-    uint32_t ctx = lift_field<uint32_t>(self, 0x68);
+    uint32_t ctx = lift_field<uint32_t>(self, lifted_layout::NullRelationship_Fields::kOffset_field_0x68);
     if (ctx != 0) {
         uint32_t result = ext_00647F00(reinterpret_cast<void*>(static_cast<uintptr_t>(ctx)));
         ext_0067E990(base + 0x6c, result);
@@ -38,7 +39,7 @@ uint32_t fn_00645A80(void* self, void* obj, uint32_t arg2) {
     typedef uint32_t(__thiscall* VFn)(void* self, uint32_t a);
 
     // this->field_0x68 = 0;
-    lift_field<uint32_t>(self, 0x68) = 0u;
+    lift_field<uint32_t>(self, lifted_layout::NullRelationship_Fields::kOffset_field_0x68) = 0u;
 
     // if (obj->+0x22C && ->+0x158) this->field_0x68 = ->+0xAC;
     // Offsets +0x22C, +0x158 and +0xAC belong to objects that are not
@@ -47,7 +48,7 @@ uint32_t fn_00645A80(void* self, void* obj, uint32_t arg2) {
     if (p != nullptr) {
         void* q = lift_field<void*>(p, 0x158);
         if (q != nullptr) {
-            lift_field<uint32_t>(self, 0x68) = lift_field<uint32_t>(q, 0xAC);
+            lift_field<uint32_t>(self, lifted_layout::NullRelationship_Fields::kOffset_field_0x68) = lift_field<uint32_t>(q, 0xAC);
         }
     }
 
@@ -80,8 +81,8 @@ void fn_00645880(void* self, const float* v) {
     // mem_00925134 holds the IAT slot of _invalid_parameter_noinfo (noreturn error handler).
     auto invalid_parameter = reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134));
 
-    const uint32_t begin = lift_field<uint32_t>(self, 0x10);
-    const uint32_t end = lift_field<uint32_t>(self, 0x14);
+    const uint32_t begin = lift_field<uint32_t>(self, lifted_layout::NullRelationship_Fields::kOffset_field_0x10);
+    const uint32_t end = lift_field<uint32_t>(self, lifted_layout::NullRelationship_Fields::kOffset_field_0x14);
 
     // Element count = (end - begin) / 12 (signed division), compared unsigned as in the original.
     auto element_count = [](uint32_t b, uint32_t e) -> uint32_t {
@@ -150,7 +151,7 @@ namespace lift_00645AD0 {
 
 void __thiscall fn_00645AD0(void* self, float* out_matrix) {
     uint8_t* base = static_cast<uint8_t*>(self);
-    void* target = *reinterpret_cast<void**>(base + 0x68);
+    void* target = lift_field<void*>(base, lifted_layout::NullRelationship_Fields::kOffset_field_0x68);
     if (target != nullptr) {
         const float* src = reinterpret_cast<const float*>(ext_00647F00(target));
         for (int i = 0; i < 16; ++i) {

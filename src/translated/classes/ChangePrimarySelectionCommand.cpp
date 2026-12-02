@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/ChangePrimarySelectionCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ChangePrimarySelectionCommand.h"
 #include <new>
 #include <string>
 
@@ -25,21 +26,21 @@ namespace lift_004B0130 {
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x44 uint32_t field_0x44
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x48 uint32_t field_0x48
 void* fn_004B0130(void* self, uint8_t flags) {
-    void*& p40 = lift_field<void*>(self, 0x38);
+    void*& p40 = lift_field<void*>(self, lifted_layout::ChangePrimarySelectionCommand_Fields::kOffset_field_0x38);
     if (p40 != nullptr) {
         ext_006A5C5C(p40);
     }
     p40 = nullptr;
-    lift_field<uint32_t>(self, 0x3C) = 0;
-    lift_field<uint32_t>(self, 0x40) = 0;
+    lift_field<uint32_t>(self, lifted_layout::ChangePrimarySelectionCommand_Fields::kOffset_field_0x3C) = 0;
+    lift_field<uint32_t>(self, lifted_layout::ChangePrimarySelectionCommand_Fields::kOffset_field_0x40) = 0;
 
-    void*& p30 = lift_field<void*>(self, 0x18);
+    void*& p30 = lift_field<void*>(self, lifted_layout::ChangePrimarySelectionCommand_Fields::kOffset_field_0x18);
     if (p30 != nullptr) {
         ext_006A5C5C(p30);
     }
     p30 = nullptr;
-    lift_field<uint32_t>(self, 0x1C) = 0;
-    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uint32_t>(self, lifted_layout::ChangePrimarySelectionCommand_Fields::kOffset_field_0x1C) = 0;
+    lift_field<uint32_t>(self, lifted_layout::ChangePrimarySelectionCommand_Fields::kOffset_field_0x20) = 0;
 
     ext_00665810(self);
 

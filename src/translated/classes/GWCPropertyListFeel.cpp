@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyListFeel.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCPropertyListFeel.h"
 
 // [0x006B2960] GWCPropertyListFeel::vfunc_5 (324 bytes)
 namespace lift_006B2960 {
@@ -32,13 +33,13 @@ using VirtualMethod7 = void (*)(void*, DWORD, DWORD, DWORD, DWORD*, DWORD, DWORD
 // @field GWCPropertyListFeel +0x11 BYTE field_0x11
 void fn_006B2960(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     // The MSVC SEH frame (fs:[0] push/restore) is dropped; it has no portable equivalent.
-    if (lift_field<void*>(self, 0x04) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::GWCPropertyListFeel_Fields::kOffset_field_0x04) == nullptr) {
         void* raw = ext_006A5C62(static_cast<uint32_t>(0xDC));
         void* inst = nullptr;
         if (raw != nullptr) {
-            inst = ext_006B69B0(raw, static_cast<uint8_t>(lift_field<BYTE>(self, 0x10)), static_cast<uint8_t>(lift_field<BYTE>(self, 0x11)));
+            inst = ext_006B69B0(raw, static_cast<uint8_t>(lift_field<BYTE>(self, lifted_layout::GWCPropertyListFeel_Fields::kOffset_field_0x10)), static_cast<uint8_t>(lift_field<BYTE>(self, lifted_layout::GWCPropertyListFeel_Fields::kOffset_field_0x11)));
         }
-        void* sub = ext_006A7BF0(lift_field<void*>(self, 0x0C));
+        void* sub = ext_006A7BF0(lift_field<void*>(self, lifted_layout::GWCPropertyListFeel_Fields::kOffset_field_0x0C));
         DWORD arg = (sub != nullptr) ? lift_field<DWORD>(sub, 0x04) : 0;
         (static_cast<void>(arg), ext_006B6980(inst));
 
@@ -46,13 +47,13 @@ void fn_006B2960(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
         void** vtbl = *reinterpret_cast<void***>(inst);
         auto method = reinterpret_cast<VirtualMethod7>(vtbl[23]);
         method(inst, 0, 0x00928B5D, 0x40000000, out,
-               lift_field<DWORD>(self, 0x0C), lift_field<DWORD>(self, 0x08), 0);
+               lift_field<DWORD>(self, lifted_layout::GWCPropertyListFeel_Fields::kOffset_field_0x0C), lift_field<DWORD>(self, lifted_layout::GWCPropertyListFeel_Fields::kOffset_field_0x08), 0);
 
-        lift_field<void*>(self, 0x04) = inst;
+        lift_field<void*>(self, lifted_layout::GWCPropertyListFeel_Fields::kOffset_field_0x04) = inst;
     }
 
-    void* sel = lift_field<void*>(self, 0x04);
-    HWND hwnd = lift_field<HWND>(lift_field<void*>(self, 0x0C), 0x20);
+    void* sel = lift_field<void*>(self, lifted_layout::GWCPropertyListFeel_Fields::kOffset_field_0x04);
+    HWND hwnd = lift_field<HWND>(lift_field<void*>(self, lifted_layout::GWCPropertyListFeel_Fields::kOffset_field_0x0C), 0x20);
     auto sendMessageA = reinterpret_cast<SendMessageAFn>(mem_00925694);
     sendMessageA(hwnd, mem_00B5D20C, reinterpret_cast<WPARAM>(sel), 0);
 

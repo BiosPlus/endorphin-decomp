@@ -182,7 +182,7 @@ void fn_005032D0(void* self) {
             }
 
             if (!toTail) {
-                edi = lift_field<int32_t>(self, 0x58);
+                edi = lift_field<int32_t>(self, lifted_layout::EvolveEngine_Fields::kOffset_field_0x58);
                 const double v = ext_0050E9F0(sub44);
                 ext_0066A8B0(&tmp54, mem_0094EFF4, static_cast<DWORD>(edi), v);
 
@@ -193,7 +193,7 @@ void fn_005032D0(void* self) {
                     op_manip(os, endl_fn);
 
                     ext_0066AA10(buf4c, str_cstr(&lift_field<uint8_t>(self, lifted_layout::EvolveEngine_Fields::kOffset_str_0x8C)));
-                    ext_0066A820(buf4c, mem_0094EFEC, static_cast<DWORD>(lift_field<int32_t>(self, 0x58)));
+                    ext_0066A820(buf4c, mem_0094EFEC, static_cast<DWORD>(lift_field<int32_t>(self, lifted_layout::EvolveEngine_Fields::kOffset_field_0x58)));
 
                     str_ctor(s8c, tmp54);
                     op_plus(c0, s8c, mem_0094EF64);
@@ -218,7 +218,7 @@ void fn_005032D0(void* self) {
                     str_assign(&lift_field<uint8_t>(lift_field<void*>(self, lifted_layout::EvolveEngine_Fields::kOffset_values_begin), 0x110), s60);
 
                     oss_ctor(oss, 2);
-                    ext_00504230(lift_field<void*>(self, 0x48), ptr, 0.0, oss);
+                    ext_00504230(lift_field<void*>(self, lifted_layout::EvolveEngine_Fields::kOffset_field_0x48), ptr, 0.0, oss);
                     op_plus(e4, s8c, mem_0094EFE4);
                     ofs_ctor(ofs, str_cstr(e4), 0x12, 0x40);
                     str_dtor(e4);
@@ -255,7 +255,7 @@ void fn_005032D0(void* self) {
             }
             cfg = lift_field<void*>(self, lifted_layout::EvolveEngine_Fields::kOffset_values_begin);
             const int32_t cap = lift_field<int32_t>(cfg, 0x20);
-            if (cap > 0 && lift_field<int32_t>(self, 0x58) >= cap) {
+            if (cap > 0 && lift_field<int32_t>(self, lifted_layout::EvolveEngine_Fields::kOffset_field_0x58) >= cap) {
                 ext_00679C60(static_cast<DWORD>(reinterpret_cast<uintptr_t>(mem_0094EFA0)));
                 break;
             }

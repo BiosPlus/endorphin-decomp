@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CSizingControlBar.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CSizingControlBar.h"
 
 // [0x00456370] CSizingControlBar::vfunc_102 (275 bytes)
 namespace lift_00456370 {
@@ -21,8 +22,8 @@ struct LiftRect {
 
 void fn_00456370(void* self, LiftRect* rect, uint32_t code) {
     auto* base = static_cast<uint8_t*>(self);
-    auto& flags = *reinterpret_cast<uint32_t*>(base + 0x94);
-    auto& inset = *reinterpret_cast<uint32_t*>(base + 0xF8);
+    auto& flags = lift_field<uint32_t>(base, lifted_layout::CSizingControlBar_Fields::kOffset_field_0x94);
+    auto& inset = lift_field<uint32_t>(base, lifted_layout::CSizingControlBar_Fields::kOffset_field_0xf8);
 
     // CopyRect(&local, rect) via the IAT slot at mem_00925670.
     using CopyRectFn = int32_t(__stdcall*)(LiftRect*, const LiftRect*);

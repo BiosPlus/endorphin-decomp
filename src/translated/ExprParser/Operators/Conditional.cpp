@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Conditional.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_Conditional.h"
 
 // [0x006A1500] ExprParser::Operators::Conditional::vfunc_3 (52 bytes)
 namespace lift_006A1500 {
@@ -18,7 +19,7 @@ typedef uint32_t (*CondHelperFn)(void* self, void* arg);
 
 uint32_t fn_006A1500(void* self, void* arg2, void* arg3) {
     // cond = [self + 0x04]; flag = cond->slot3(self)
-    void* cond = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+    void* cond = lift_field<void*>(self, lifted_layout::ExprParser_Operators_Conditional_Fields::kOffset_field_0x04);
     void** condVtbl = *reinterpret_cast<void***>(cond);
     uint8_t flag = reinterpret_cast<CondSlot3Fn>(condVtbl[3])(cond, self);
 
@@ -78,7 +79,7 @@ void fn_006A2310(void* self, uint32_t /*stack arg1: never read by the original*/
     const uint32_t p_last  = begin0 + 8u * (uc - 1u); // entry n-1
 
     // Virtual slot 3 of self (vtable at self+0, slot at +0x0C).
-    const uint32_t vtbl = lift_field<uint32_t>(self, 0x00);
+    const uint32_t vtbl = lift_field<uint32_t>(self, lifted_layout::ExprParser_Operators_Conditional_Fields::kOffset_vtable);
     const uint32_t slot3 = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl)), 0x0C);
     reinterpret_cast<VSlot3Fn>(static_cast<uintptr_t>(slot3))(
         self, to_ptr(p_first), to_ptr(p_mid), to_ptr(p_last));

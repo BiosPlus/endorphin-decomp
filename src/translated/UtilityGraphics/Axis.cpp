@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/Axis.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "UtilityGraphics_Axis.h"
 
 // [0x00538570]
 namespace lift_00538570 {
@@ -23,8 +24,8 @@ extern const char* mem_00A9F430;
 // @field UtilityGraphics::Axis +0x18 uint8_t field_0x18
 // @field UtilityGraphics::Axis +0x19 uint8_t field_0x19
 void __thiscall fn_00538570(void* self, uint32_t /*param_1*/) {
-    float length = lift_field<float>(self, 0x14);
-    bool colored = lift_field<uint8_t>(self, 0x18) != 0;
+    float length = lift_field<float>(self, lifted_layout::UtilityGraphics_Axis_Fields::kOffset_field_0x14);
+    bool colored = lift_field<uint8_t>(self, lifted_layout::UtilityGraphics_Axis_Fields::kOffset_field_0x18) != 0;
 
     mem_00925490(1);
 
@@ -48,7 +49,7 @@ void __thiscall fn_00538570(void* self, uint32_t /*param_1*/) {
 
     mem_00925488();
 
-    if (lift_field<uint8_t>(self, 0x19) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::UtilityGraphics_Axis_Fields::kOffset_field_0x19) != 0) {
         mem_00925414();
         if (colored) {
             mem_009254A4(1.0f, 0.0f, 0.0f);

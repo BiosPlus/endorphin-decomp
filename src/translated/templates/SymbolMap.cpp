@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/SymbolMap.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SymbolMap.h"
 
 // [0x005A62B0] SymbolMap<PointainerMap<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, NMData::EffectorBaseData>>::vfunc_6 (71 bytes)
 namespace lift_005A62B0 {
@@ -14,7 +15,7 @@ namespace lift_005A62B0 {
 extern void (*mem_00925134)(); // "P{b"
 
 void fn_005A62B0(void* self, void* arg) {
-    void* esi = lift_field<void*>(self, 0x04);         // this->+0x04
+    void* esi = lift_field<void*>(self, lifted_layout::SymbolMap_Fields::kOffset_m_map);         // this->+0x04
     void* ebp = lift_field<void*>(esi, 0x04);          // esi->+0x04
     uint32_t a = lift_field<uint32_t>(arg, 0x04);      // arg->+0x04
     uint32_t b = lift_field<uint32_t>(arg, 0x08);      // arg->+0x08
@@ -42,7 +43,7 @@ extern const char mem_00925134[]; // "P{b"
 void* fn_005A2720(void* self, const void* key) {
     (void)mem_00924FE0;
     (void)mem_00925134;
-    void* map = lift_field<void*>(self, 0x04);
+    void* map = lift_field<void*>(self, lifted_layout::SymbolMap_Fields::kOffset_m_map);
     return reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(key), ext_005DF5C0(map))));
 }
 } // namespace lift_005A2720

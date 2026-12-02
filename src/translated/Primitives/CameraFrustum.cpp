@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/CameraFrustum.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_CameraFrustum.h"
 
 // Known callee 0x0053A610: Primitives::Plane::vfunc_25
 // (If global mem_00AEE8A8 is set, stores ext_00661A80(global, self+0x14 or null) into +0x30;

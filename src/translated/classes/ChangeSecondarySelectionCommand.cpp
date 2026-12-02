@@ -41,7 +41,7 @@ void __thiscall fn_004AFE10(void* self) {
     void* child = lift_field<void*>(self, lifted_layout::ChangeSecondarySelectionCommand_Fields::kOffset_child);
     void* a14 = reinterpret_cast<uint8_t*>(self) + 0x14;
     void* a54 = reinterpret_cast<uint8_t*>(self) + 0x54;
-    uint32_t v74 = lift_field<uint32_t>(self, 0x74);
+    uint32_t v74 = lift_field<uint32_t>(self, lifted_layout::ChangeSecondarySelectionCommand_Fields::kOffset_field_0x74);
     ext_004AF870(child, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a14)), v74, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a54)));
 }
 } // namespace lift_004AFE10

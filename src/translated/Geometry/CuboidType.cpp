@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Geometry/CuboidType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Geometry_CuboidType.h"
 #include <cmath>
 
 // @name Geometry::CuboidType::vfunc_16

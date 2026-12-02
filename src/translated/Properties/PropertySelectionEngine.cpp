@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Properties/PropertySelectionEngine.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Properties_PropertySelectionEngine.h"
 
 // [0x004AEE40] Properties::PropertySelectionEngine::vfunc_2 (28 bytes)
 namespace lift_004AEE40 {
@@ -14,8 +15,8 @@ namespace lift_004AEE40 {
 // @field Properties::PropertySelectionEngine +0x08 void* field_0x08
 // @field Properties::PropertySelectionEngine +0x0C void* field_0x0C
 void fn_004AEE40(void* self, DWORD value) {
-    ext_00678100(lift_field<void*>(self, 0x08), value);
-    lift_field<DWORD>(lift_field<void*>(self, 0x0C), 0x4C) = value;
+    ext_00678100(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x08), value);
+    lift_field<DWORD>(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x0C), 0x4C) = value;
 }
 } // namespace lift_004AEE40
 
@@ -29,7 +30,7 @@ namespace lift_004AECA0 {
 
 
 int __thiscall fn_004AECA0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
-    void* target = lift_field<void*>(self, 0x08);
+    void* target = lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x08);
     return (ext_00677FB0(target, reinterpret_cast<const void*>(static_cast<uintptr_t>(a1)), a2, static_cast<uint8_t>(a3 != 0 ? 1u : 0u)), static_cast<int>(0));
 }
 } // namespace lift_004AECA0
@@ -71,22 +72,22 @@ void __thiscall fn_004AF670(void* self, void* arg) {
     const uint8_t gate = reinterpret_cast<uint8_t (__thiscall*)(void*)>(vslot(ebx, 0x50))(ebx);
 
     if (gate != 0) {
-        ext_004AEE60(static_cast<uint8_t*>(lift_field<void*>(self, 0x0C)) + 0x50);
-        ext_004EFDB0(lift_field<void*>(self, 0x0C));
-        ext_00677D10(lift_field<void*>(self, 0x08));
+        ext_004AEE60(static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x0C)) + 0x50);
+        ext_004EFDB0(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x0C));
+        ext_00677D10(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x08));
 
         // Pushed as stack argument (not consumed by the callee chain below).
         const uint32_t a = reinterpret_cast<uint32_t (__thiscall*)(void*, uint32_t)>(vslot(ebx, 0x08))(ebx, 1);
         (void)a;
         const uint32_t b = reinterpret_cast<uint32_t (__thiscall*)(void*)>(vslot(ebx, 0x54))(ebx);
-        ext_00677E40(lift_field<void*>(self, 0x08), reinterpret_cast<void*>(static_cast<uintptr_t>(b)), static_cast<const void*>(nullptr), static_cast<uint8_t>(0));
+        ext_00677E40(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x08), reinterpret_cast<void*>(static_cast<uintptr_t>(b)), static_cast<const void*>(nullptr), static_cast<uint8_t>(0));
         return;
     }
 
     // gate == 0 path
-    uint8_t* c = static_cast<uint8_t*>(lift_field<void*>(self, 0x0C));
+    uint8_t* c = static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x0C));
     *reinterpret_cast<uint32_t*>(c + 0x34) =
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(lift_field<void*>(self, 0x08)) + 0x70);
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x08)) + 0x70);
 
     uint8_t* edi = static_cast<uint8_t*>(
         reinterpret_cast<void* (__thiscall*)(void*)>(vslot(ebx, 0x08))(ebx));
@@ -99,17 +100,17 @@ void __thiscall fn_004AF670(void* self, void* arg) {
     }
 
     if (!rebuild) {
-        ext_004AEE60(static_cast<uint8_t*>(lift_field<void*>(self, 0x0C)) + 0x50);
-        ext_004EFDB0(lift_field<void*>(self, 0x0C));
-        ext_00677D10(lift_field<void*>(self, 0x08));
+        ext_004AEE60(static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x0C)) + 0x50);
+        ext_004EFDB0(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x0C));
+        ext_00677D10(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x08));
         const uint32_t b = reinterpret_cast<uint32_t (__thiscall*)(void*, void*, uint32_t)>(vslot(ebx, 0x54))(ebx, edi, 1);
-        ext_00677E40(lift_field<void*>(self, 0x08), reinterpret_cast<void*>(static_cast<uintptr_t>(b)), static_cast<const void*>(nullptr), static_cast<uint8_t>(0));
+        ext_00677E40(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x08), reinterpret_cast<void*>(static_cast<uintptr_t>(b)), static_cast<const void*>(nullptr), static_cast<uint8_t>(0));
         return;
     }
 
     // Rebuild path: tear down listener child, copy the u32 vector at edi into a local vector.
-    ext_00676850(lift_field<void*>(self, 0x08));
-    ext_00676830(lift_field<void*>(self, 0x08));
+    ext_00676850(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x08));
+    ext_00676830(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x08));
 
     alignas(8) uint8_t L[0x48] = {};
     *reinterpret_cast<uint32_t*>(L + 0x24) = 0;
@@ -143,13 +144,13 @@ void __thiscall fn_004AF670(void* self, void* arg) {
         cur += 4;
     }
 
-    ext_004F1400(lift_field<void*>(self, 0x0C));
+    ext_004F1400(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x0C));
     const uint32_t tail = reinterpret_cast<uint32_t (__thiscall*)(void*)>(vslot(ebx, 0x54))(ebx);
     ext_004F2750(reinterpret_cast<void*>(static_cast<uintptr_t>(cur)), L + 0x24, reinterpret_cast<void*>(static_cast<uintptr_t>(tail)));
 
-    ext_00677D40(lift_field<void*>(self, 0x08), edi);
+    ext_00677D40(lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x08), edi);
 
-    void* esi8 = lift_field<void*>(self, 0x08);
+    void* esi8 = lift_field<void*>(self, lifted_layout::Properties_PropertySelectionEngine_Fields::kOffset_field_0x08);
     ext_00466BA0(static_cast<uint8_t*>(esi8) + 0x44, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi)), 0);
 
     *reinterpret_cast<uint32_t*>(L + 0x3C) = 0xFFFFFFFFu;

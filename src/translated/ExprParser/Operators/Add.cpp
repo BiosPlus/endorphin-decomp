@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Add.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ExprParser_Operators_Add.h"
 
 // [0x006A2250] ExprParser::Operators::Add::vfunc_2 (188 bytes)
 namespace lift_006A2250 {

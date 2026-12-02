@@ -43,18 +43,9 @@ extern "C" const char mem_0093BF14[]; // "<Scene/>"
 // @summary Forwards the call to the virtual method at vtable byte offset 0x158 on the same object.
 // @field NMData::IncarnationEventData +0x00 void* vtable
 
-// Forwarding target signature: the original thunk does not know or touch the
-// callee's arguments; it only swaps in the vtable slot and jumps. The C++
-// stand-in takes only `self`, so the callee's extra arguments are not forwarded.
-typedef void (*VirtualForwardFn)(void* self);
-
 void fn_004CE8C0(void* self) {
-    // vtable pointer is the first dword of the object.
-    char* vtable = *reinterpret_cast<char**>(self);
-    // Slot at byte offset 0x158 inside the vtable.
-    VirtualForwardFn target =
-        *reinterpret_cast<VirtualForwardFn*>(vtable + 0x158);
-    target(self);
+    // NMData::IncarnationEventData slot 86 (+0x158)
+    lift_vcall<void>(self, 86);
 }
 // Global lookup table in .data; indexed by the 32-bit id stored at +0x08 of the object pointed to by +0x150.
 // Lookup table at 0x0095F750 (array of 32-bit entries indexed by a small id).
@@ -1593,10 +1584,8 @@ uint8_t fn_00611C90(void* self, uint32_t index) {
 // @summary Virtual dispatcher: loads this->vtable[7] (offset 0x1C) and calls it with this, then pops the one stack argument.
 // @field NMData::IncarnationEventData +0x00 void* vtable
 extern "C" void fn_004CF310(void* self) {
-    void* const* vt = *reinterpret_cast<void* const* const*>(self);
-    using VFn = void (*)(void*);
-    VFn target = reinterpret_cast<VFn>(vt[7]);
-    target(self);
+    // NMData::IncarnationEventData slot 7 (+0x1C)
+    lift_vcall<void>(self, 7);
 }
 
 // [0x004CA3D0]
@@ -1623,9 +1612,8 @@ void fn_004D3D30(void* self) {
     // start; slot 0 is the target. Call it with the subobject as `this`
     // (the original was a tail jmp, so no stack arguments are touched).
     auto* listener = static_cast<unsigned char*>(self) + 0x180;
-    void** vtbl = *reinterpret_cast<void***>(listener);
-    auto target = reinterpret_cast<void (*)(void*)>(vtbl[0]);
-    target(listener);
+    // SelectionVariable::Listener slot 0 (+0x00)
+    lift_vcall<void>(static_cast<void*>(listener), 0);
 }
 
 // [0x004A9B50] NMData::BehaviourData::vfunc_2_off_154 (17 bytes)
@@ -1634,12 +1622,9 @@ void fn_004D3D30(void* self) {
 // @summary Forwards virtual slot 2 of the embedded subobject at +0x228 (tail-call thunk).
 // @field NMData::BehaviourData +0x228 void* field_0x228
 void fn_004A9B50(void* self) {
-    // Embedded subobject at +0x228; its first dword is its vtable pointer.
+    // Embedded subobject at +0x228; slot 2 (+0x08) is invoked with this = sub.
     void* sub = static_cast<uint8_t*>(self) + 0x228;
-    void** vtbl = *reinterpret_cast<void***>(sub);
-    // Slot 2 (byte offset 8) is invoked with this = sub.
-    auto fn = reinterpret_cast<void (*)(void*)>(vtbl[2]);
-    fn(sub);
+    lift_vcall<void>(sub, 2);
 }
 
 // [0x004769D0] NMData::SceneData::vfunc_7 (19 bytes)
@@ -1652,13 +1637,10 @@ void fn_004A9B50(void* self) {
 // the callee's return value through in eax. The thiscall signature below
 // reproduces that shape; the callee's stack cleanup is handled by its own
 // convention, matching the original.
-typedef int (__thiscall* XmlLoadFn)(void* self, const char* xml, int arg1, int arg2);
-
 extern "C" int __thiscall fn_004769D0(void* self, const void* unused) {
     (void)unused;
-    void** vtbl = *reinterpret_cast<void***>(self);
-    XmlLoadFn target = reinterpret_cast<XmlLoadFn>(reinterpret_cast<intptr_t>(vtbl[2]));
-    return target(self, mem_0093BF14, 0, 0);
+    // NMData::SceneData / LoadableFromXMLBase slot 2 (+0x08): XML loader
+    return lift_vcall<int>(self, 2, static_cast<const char*>(mem_0093BF14), int{0}, int{0});
 }
 
 // [0x0051BED0]
@@ -1728,10 +1710,8 @@ uint32_t fn_00682DC0(void* self) {
     }
     void* target = lift_field<void*>(self, 0x24);
     void* adjusted = static_cast<uint8_t*>(self) - 4;
-    void** vtable = *reinterpret_cast<void***>(target);
-    // vtable byte offset 0x48 -> slot 18 (32-bit layout)
-    auto fn = reinterpret_cast<uint32_t (*)(void*, void*)>(vtable[18]);
-    return fn(target, adjusted);
+    // Slot 18 (+0x48)
+    return lift_vcall<uint32_t>(target, 18, adjusted);
 }
 
 // [0x00496F50] NMData::Transition::vfunc_6_off_8 (28 bytes)
@@ -1745,10 +1725,8 @@ void fn_00496F50(void* self, uint32_t arg) {
         return;
     }
     void* sub = static_cast<uint8_t*>(inner) + 0x10;
-    void** vtable = *reinterpret_cast<void***>(sub);
-    // vtable byte offset 0x18 -> slot 6 (32-bit layout)
-    auto fn = reinterpret_cast<void (*)(void*, uint32_t)>(vtable[6]);
-    fn(sub, arg);
+    // Slot 6 (+0x18)
+    lift_vcall<void>(sub, 6, arg);
 }
 
 // [0x00496F70] NMData::Transition::vfunc_7_off_8 (28 bytes)
@@ -1762,10 +1740,8 @@ void fn_00496F70(void* self, uint32_t arg) {
         return;
     }
     void* sub = static_cast<uint8_t*>(inner) + 0x10;
-    void** vtable = *reinterpret_cast<void***>(sub);
-    // vtable byte offset 0x1C -> slot 7 (32-bit layout)
-    auto fn = reinterpret_cast<void (*)(void*, uint32_t)>(vtable[7]);
-    fn(sub, arg);
+    // Slot 7 (+0x1C)
+    lift_vcall<void>(sub, 7, arg);
 }
 
 // [0x0049ABA0] NMData::State::vfunc_17_off_10 (28 bytes)
@@ -1793,10 +1769,8 @@ uint32_t fn_0060BB80(void* self) {
     if (target == nullptr) {
         return 0;
     }
-    void** vtable = *reinterpret_cast<void***>(target);
-    // vtable byte offset 0x10 -> slot 4 (32-bit layout)
-    auto fn = reinterpret_cast<uint32_t (*)(void*, uint32_t)>(vtable[4]);
-    return fn(target, 0);
+    // Slot 4 (+0x10)
+    return lift_vcall<uint32_t>(target, 4, uint32_t{0});
 }
 
 // [0x0051C7A0] NMData::QuatChannel::vfunc_9 (31 bytes)
@@ -1848,9 +1822,8 @@ uint32_t fn_005E02D0(void* self) {
         return 3;
     }
     void* obj = static_cast<uint8_t*>(sub) + 0xC;
-    void** vtbl = lift_field<void**>(obj, 0);
-    using VFn = uint32_t (*)(void* obj);
-    return reinterpret_cast<VFn>(vtbl[11])(obj);
+    // RenderObjectOwner slot 11 (+0x2C)
+    return lift_vcall<uint32_t>(obj, 11);
 }
 
 // === Linkable C++20 entrypoints (Milestone 2) ===

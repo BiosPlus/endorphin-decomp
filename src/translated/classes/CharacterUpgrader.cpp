@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CharacterUpgrader.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CharacterUpgrader.h"
 
 // [0x005AA450]
 namespace lift_005AA450 {

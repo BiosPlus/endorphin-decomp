@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/RootRelationshipData.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMData_RootRelationshipData.h"
 #include <sstream>
 #include <string>
 
@@ -98,7 +99,7 @@ void* fn_005E4AC0(void* self, void* out) {
     auto* base = static_cast<uint8_t*>(self);
 
     // Child relationship interface: obj = *(this+0x18C), slot at obj+4.
-    auto* child_slot = *reinterpret_cast<uint8_t**>(base + 0x18C) + 4;
+    auto* child_slot = lift_field<uint8_t*>(base, lifted_layout::NMData_RootRelationshipData_Fields::kOffset_field_0x18C) + 4;
     void** child_vtbl = *reinterpret_cast<void***>(child_slot);
     using DescribeFn = int (*)(void*, void*);
     int child_result = reinterpret_cast<DescribeFn>(child_vtbl[3])(child_slot, nullptr);
@@ -131,7 +132,7 @@ namespace lift_005EE250 {
 
 
 uint8_t __thiscall fn_005EE250(void* self, uint32_t arg1, uint32_t arg2) {
-    void* obj = lift_field<void*>(self, 0x180);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_RootRelationshipData_Fields::kOffset_field_0x180);
     if (obj != nullptr) {
         using VFunc = uint8_t(__thiscall*)(void*);
         void** vtable = *reinterpret_cast<void***>(obj);
@@ -164,7 +165,7 @@ extern uint8_t  mem_00B45C30[];
 // @field NMData::RootRelationshipData +0x178 uint8_t field_0x178
 // @field NMData::RootRelationshipData +0x18C void* field_0x18C
 void* fn_005E18B0(void* self) {
-    void* obj = lift_field<void*>(self, 0x18C);
+    void* obj = lift_field<void*>(self, lifted_layout::NMData_RootRelationshipData_Fields::kOffset_field_0x18C);
     if (ext_006A6E9E(obj, static_cast<int32_t>(0), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A2FB54u)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A88224u)), static_cast<int32_t>(0)) != nullptr) {
         return ext_005B5AF0();
     }
@@ -176,7 +177,7 @@ void* fn_005E18B0(void* self) {
     }
 
     ext_005E0380(self, mem_00B45C30);
-    mem_00B45C74 = lift_field<uint8_t>(self, 0x178);
+    mem_00B45C74 = lift_field<uint8_t>(self, lifted_layout::NMData_RootRelationshipData_Fields::kOffset_field_0x178);
     return mem_00B45C30;
 }
 } // namespace lift_005E18B0

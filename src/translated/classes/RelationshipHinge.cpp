@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/RelationshipHinge.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "RelationshipHinge.h"
 
 // [0x006588F0] RelationshipHinge::vfunc_9 (31 bytes)
 namespace lift_006588F0 {
@@ -14,7 +15,7 @@ namespace lift_006588F0 {
 void fn_006588F0(void* self, FLOAT* out) {
     // Original code passes this->field_0x64 through sub_007D8700 (identity on its first argument),
     // then calls copyVec3FromIndexedElement(base, 0, out).
-    const uint32_t base = ext_007D8700(lift_field<uint32_t>(self, 0x64));
+    const uint32_t base = ext_007D8700(lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64));
     ext_007C9340(reinterpret_cast<const void*>(static_cast<uintptr_t>(base)), 0, out);
 }
 } // namespace lift_006588F0
@@ -49,7 +50,7 @@ namespace lift_00658B60 {
 // @field RelationshipHinge +0x64 uint32_t field_0x64
 void fn_00658B60(void* self) {
     const uint32_t field64 =
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x64);
+        lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64);
     const uint32_t target = ext_007C9C50(field64);
     ext_007C9E80(reinterpret_cast<void*>(static_cast<uintptr_t>(target)), 0.0f, 0.0f);
 }
@@ -68,7 +69,7 @@ namespace lift_00658910 {
 void fn_00658910(void* self, FLOAT* out) {
     // Original code passes this->field_0x64 through sub_007D8700 (identity on its first argument),
     // then calls copyVec3FromIndexedElement(base, 0, out).
-    const uint32_t base = ext_007D8700(lift_field<uint32_t>(self, 0x64));
+    const uint32_t base = ext_007D8700(lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64));
     ext_007C9310(reinterpret_cast<const void*>(static_cast<uintptr_t>(base)), 0, out);
 }
 } // namespace lift_00658910
@@ -86,7 +87,7 @@ extern const char mem_00925134[]; // "P{b"
 
 void __thiscall fn_00658B30(void* self) {
     (void)mem_00925134;
-    uint32_t field = lift_field<uint32_t>(self, 0x64);
+    uint32_t field = lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64);
     uint32_t target = ext_007C9C50(field);
     ext_007C9E80(reinterpret_cast<void*>(static_cast<uintptr_t>(target)), 0.0f, mem_00984790);
 }
@@ -105,8 +106,8 @@ extern int mem_00925134; // "P{b"
 // @field RelationshipHinge +0x14 uint8_t* field_0x14
 // @field RelationshipHinge +0x64 uint32_t field_0x64
 void fn_006593E0(void* self) {
-    uint8_t* begin = lift_field<uint8_t*>(self, 0x10);
-    uint8_t* end = lift_field<uint8_t*>(self, 0x14);
+    uint8_t* begin = lift_field<uint8_t*>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x10);
+    uint8_t* end = lift_field<uint8_t*>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x14);
 
     // Original calls the CRT invalid-parameter handler (via mem_00925134) when
     // begin is null or the element count (bytes / 24) is zero, then continues.
@@ -117,7 +118,7 @@ void fn_006593E0(void* self) {
 
     const double d0 = lift_field<double>(begin, 0x00);
     const double d1 = lift_field<double>(begin, 0x10);
-    const uint32_t flag = lift_field<uint32_t>(self, 0x64);
+    const uint32_t flag = lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64);
 
     const float val1 = -static_cast<float>(d1);
     const float val2 = static_cast<float>(d0);
@@ -141,9 +142,9 @@ namespace lift_00658B00 {
 void fn_00658B00(void* self) {
     // Address-only reference to satisfy metadata; emits no call.
 
-    const uint32_t first = ext_007D8700(lift_field<uint32_t>(self, 0x64));
+    const uint32_t first = ext_007D8700(lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64));
     if (ext_007C9260(reinterpret_cast<void*>(static_cast<uintptr_t>(first))) != 0) {
-        const uint32_t second = ext_007D8700(lift_field<uint32_t>(self, 0x64));
+        const uint32_t second = ext_007D8700(lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64));
         ext_007C9860(reinterpret_cast<void*>(static_cast<uintptr_t>(second)));
     }
 }
@@ -163,10 +164,10 @@ extern void __thiscall fn_00659090(void* self, void* arg0) {
     using VfuncF4 = float(__thiscall*)(void*, int32_t);
     float val = reinterpret_cast<VfuncF4>(vtbl0[0xf4 / 4])(arg0, 0);
 
-    uint32_t f64 = lift_field<uint32_t>(self, 0x64);
+    uint32_t f64 = lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64);
     ext_007C9E10(ext_007C9C50(f64), val);
 
-    f64 = lift_field<uint32_t>(self, 0x64);
+    f64 = lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64);
     ext_007C9E20(ext_007C9C50(f64), 0);
 
     void* sub = lift_field<void*>(arg0, 0x17c);
@@ -182,7 +183,7 @@ extern void __thiscall fn_00659090(void* self, void* arg0) {
         ext_0065F440(buf);
         if (flag0 != 0) {
             ext_00658A60(self, sub, 0);
-            f64 = lift_field<uint32_t>(self, 0x64);
+            f64 = lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64);
             ext_007C9E20(ext_007C9C50(f64), 1);
         }
 
@@ -192,12 +193,12 @@ extern void __thiscall fn_00659090(void* self, void* arg0) {
         ext_0065F440(buf);
         if (flag1 != 0) {
             ext_00658A60(self, sub, 1);
-            f64 = lift_field<uint32_t>(self, 0x64);
+            f64 = lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64);
             ext_007C9E20(ext_007C9C50(f64), 1);
         }
     }
 
-    f64 = lift_field<uint32_t>(self, 0x64);
+    f64 = lift_field<uint32_t>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64);
     ext_007C9E50(ext_007C9C50(f64), 1);
 }
 } // namespace lift_00659090
@@ -403,7 +404,7 @@ void __thiscall fn_00658C10(void* self, void* arg0) {
     auto* b = static_cast<float*>(arg0);
     auto* e = reinterpret_cast<float*>(static_cast<uint8_t*>(arg0) + 0x10);
 
-    void* obj = lift_field<void*>(self, 0x64);
+    void* obj = lift_field<void*>(self, lifted_layout::RelationshipHinge_Fields::kOffset_field_0x64);
     void* id = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)))));
     ext_007C93E0(id, 0, b, e);
     ext_007C93A0(id, 0, static_cast<uint8_t*>(arg0) + 0x30);

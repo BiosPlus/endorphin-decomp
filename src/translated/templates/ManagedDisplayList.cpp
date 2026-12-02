@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/ManagedDisplayList.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "ManagedDisplayList.h"
 
 // [0x00533E90] sub_00533E90 (54 bytes)
 namespace lift_00533E90 {
@@ -180,8 +181,8 @@ extern void (*mem_00925134)(); // "P{b"
 
 void ManagedDisplayList_RenderableList_vfunc_2(void* self) {
     unsigned char* base = static_cast<unsigned char*>(self);
-    void** begin = *reinterpret_cast<void***>(base + 0x18);
-    void** end   = *reinterpret_cast<void***>(base + 0x1C);
+    void** begin = lift_field<void**>(base, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x18);
+    void** end   = lift_field<void**>(base, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x1C);
 
     if (begin > end) mem_00925134();
 
@@ -207,8 +208,8 @@ extern void (__cdecl* mem_00925134)(); // "P{b"
 // @field ManagedDisplayList<RenderableList> +0x18 void** field_0x18
 // @field ManagedDisplayList<RenderableList> +0x1C void** field_0x1C
 void fn_0054C490(void* self) {
-    void** begin = lift_field<void**>(self, 0x18);
-    void** end = lift_field<void**>(self, 0x1C);
+    void** begin = lift_field<void**>(self, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x18);
+    void** end = lift_field<void**>(self, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x1C);
 
     for (void** it = begin; it != end; ++it) {
         if (it > end) {
@@ -237,10 +238,10 @@ void fn_0054C1F0(void* self, void* arg) {
     (void)&mem_00925134;
     using VSlot1Fn = void(__thiscall*)(void* /*this*/, void* /*arg*/);
 
-    void** cur = lift_field<void**>(self, 0x18);
+    void** cur = lift_field<void**>(self, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x18);
     for (;;) {
         // The end pointer is re-read every iteration, as the original does.
-        void** end = lift_field<void**>(self, 0x1C);
+        void** end = lift_field<void**>(self, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x1C);
         if (cur == end) {
             break;
         }
@@ -270,10 +271,10 @@ typedef void (__thiscall *ElementVfn12)(void* self, void* a1, void* a2, void* a3
 void __thiscall fn_0054C3A0(void* self, void* a1, void* a2, void* a3) {
     (void)&mem_00925134;
     unsigned char* base = static_cast<unsigned char*>(self);
-    void** it = *reinterpret_cast<void***>(base + 0x18);
+    void** it = lift_field<void**>(base, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x18);
     for (;;) {
         // The end pointer is re-read on every iteration, as the original does.
-        void** end = *reinterpret_cast<void***>(base + 0x1C);
+        void** end = lift_field<void**>(base, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x1C);
         if (it == end) {
             break;
         }
@@ -341,8 +342,8 @@ void __thiscall fn_0054C2B0(void* self, void* arg) {
     using VMethod = void(__thiscall*)(void* self, void* arg);
 
     auto* base = static_cast<unsigned char*>(self);
-    void** cur = *reinterpret_cast<void***>(base + 0x18);
-    void** const end = *reinterpret_cast<void***>(base + 0x1C);
+    void** cur = lift_field<void**>(base, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x18);
+    void** const end = lift_field<void**>(base, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x1C);
 
     for (; cur != end; ++cur) {
         void* obj = *cur;
@@ -409,8 +410,8 @@ namespace lift_0054C330 {
 extern void (*mem_00925134)(); // "P{b"
 
 void __thiscall fn_0054C330(void* self, uint32_t arg0, uint32_t arg1) {
-    void** begin = lift_field<void**>(self, 0x18);
-    void** end = lift_field<void**>(self, 0x1C);
+    void** begin = lift_field<void**>(self, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x18);
+    void** end = lift_field<void**>(self, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x1C);
     if (begin > end) {
         mem_00925134();
     }
@@ -441,17 +442,17 @@ uint8_t fn_0054C4E0(void* self, uint32_t unused_arg0, uint32_t arg) {
     (void)unused_arg0;
     (void)&mem_00925134;
 
-    void** it = lift_field<void**>(self, 0x18);
-    while (it != lift_field<void**>(self, 0x1C)) {
+    void** it = lift_field<void**>(self, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x18);
+    while (it != lift_field<void**>(self, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x1C)) {
         void* elem = *it;
         void** vtbl = *reinterpret_cast<void***>(elem);
         auto fn = reinterpret_cast<ElementVFunc23>(vtbl[23]);
         if (fn(elem, &mem_0093A444, arg)) {
-            lift_field<uint8_t>(self, 0x04) = 1;
+            lift_field<uint8_t>(self, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x04) = 1;
         }
         ++it;
     }
-    return lift_field<uint8_t>(self, 0x04);
+    return lift_field<uint8_t>(self, lifted_layout::ManagedDisplayList_Fields::kOffset_field_0x04);
 }
 } // namespace lift_0054C4E0
 

@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/RotateTool.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "RotateTool.h"
 
 // [0x00546760] RotateTool::vfunc_29 (31 bytes)
 namespace lift_00546760 {
@@ -73,10 +74,10 @@ inline void lift_vcall_void(void* obj) {
 // @field RotateTool +0xE5 uint8_t field_0xE5
 // @field RotateTool +0xE6 uint8_t field_0xE6
 int fn_005467E0(void* self, uint32_t /*arg1*/, uint32_t arg2) {
-    uint8_t& flagE4 = lift_field<uint8_t>(self, 0xE4);
-    uint8_t& flagE5 = lift_field<uint8_t>(self, 0xE5);
-    uint8_t& flagE6 = lift_field<uint8_t>(self, 0xE6);
-    float& valA4 = lift_field<float>(self, 0xA4);
+    uint8_t& flagE4 = lift_field<uint8_t>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xE4);
+    uint8_t& flagE5 = lift_field<uint8_t>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xE5);
+    uint8_t& flagE6 = lift_field<uint8_t>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xE6);
+    float& valA4 = lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xA4);
 
     const uint8_t oldE4 = flagE4;
     flagE6 = 1;
@@ -99,7 +100,7 @@ int fn_005467E0(void* self, uint32_t /*arg1*/, uint32_t arg2) {
             lift_vcall_void<0x80>(self);
         }
 
-        void* sub = lift_field<void*>(self, 0x88);
+        void* sub = lift_field<void*>(self, lifted_layout::RotateTool_Fields::kOffset_field_0x88);
         lift_vcall_void<0x5C>(sub);
     }
 
@@ -288,19 +289,19 @@ void fn_00546610(void* self, uint32_t a1, uint32_t a2) {
     // Translation column (+0x34..+0x40) as a vec4, passed to a virtual method on the
     // object referenced by +0x84 (element index taken from its +0xFC field, stride 60).
     float vec[4] = {
-        lift_field<float>(self, 0x34),
-        lift_field<float>(self, 0x38),
-        lift_field<float>(self, 0x3C),
-        lift_field<float>(self, 0x40),
+        lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0x34),
+        lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0x38),
+        lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0x3C),
+        lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0x40),
     };
-    const uint32_t owner = lift_field<uint32_t>(self, 0x84);
+    const uint32_t owner = lift_field<uint32_t>(self, lifted_layout::RotateTool_Fields::kOffset_field_0x84);
     const uint32_t count = lift_field<uint32_t>(addr_of(owner), 0xFC);
     const uint32_t elem = lift_field<uint32_t>(addr_of(owner), static_cast<ptrdiff_t>(8 + 60u * count));
     const float t = call_vslot_vec(addr_of(elem), 0x18, vec);
 
-    lift_field<float>(self, 0xA0) = t;
-    if (lift_field<uint8_t>(self, 0xE4) != 0) {
-        lift_field<float>(self, 0xC0) = t;
+    lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xA0) = t;
+    if (lift_field<uint8_t>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xE4) != 0) {
+        lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xC0) = t;
         call_vslot(static_cast<uint8_t*>(self) + 0xB8, 0x10, a1, a2);
         if (a1 == kGlSelect) {
             gl_push_name(5);
@@ -354,10 +355,10 @@ uint8_t __thiscall fn_00546990(void* self, const int32_t* prevPos, const int32_t
         return 0;
     }
 
-    char* viewMgr = lift_field<char*>(self, 0x84);
+    char* viewMgr = lift_field<char*>(self, lifted_layout::RotateTool_Fields::kOffset_field_0x84);
     float* mat = reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x4);
 
-    if (lift_field<uint8_t>(self, 0xE4) != 0) {
+    if (lift_field<uint8_t>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xE4) != 0) {
         float delta[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         int32_t idx = lift_field<int32_t>(viewMgr, 0xF8);
         void* camera = *reinterpret_cast<void**>(viewMgr + idx * 60 + 0x8);
@@ -370,7 +371,7 @@ uint8_t __thiscall fn_00546990(void* self, const int32_t* prevPos, const int32_t
             mat,
             delta);
 
-        int32_t axis = lift_field<int32_t>(self, 0xC8);
+        int32_t axis = lift_field<int32_t>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xC8);
         if ((flags & 8) != 0) {
             if (axis == 0) delta[0] = 0.0f;
             if (axis == 1) delta[1] = 0.0f;
@@ -397,15 +398,15 @@ uint8_t __thiscall fn_00546990(void* self, const int32_t* prevPos, const int32_t
         mat[13] += transformed[1];
         mat[14] += transformed[2];
 
-        lift_field<float>(self, 0xD4) = mat[12];
-        lift_field<float>(self, 0xD8) = mat[13];
-        lift_field<float>(self, 0xDC) = mat[14];
-        lift_field<float>(self, 0xE0) = 1.0f;
+        lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xD4) = mat[12];
+        lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xD8) = mat[13];
+        lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xDC) = mat[14];
+        lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xE0) = 1.0f;
         return 1;
     }
 
-    float scale = lift_field<float>(self, 0xAC);
-    int32_t mode = lift_field<int32_t>(self, 0xA8);
+    float scale = lift_field<float>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xAC);
+    int32_t mode = lift_field<int32_t>(self, lifted_layout::RotateTool_Fields::kOffset_field_0xA8);
     float vecA[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     float vecB[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     float axisVec[4] = {0.0f, 0.0f, 0.0f, 0.0f};
@@ -484,7 +485,7 @@ uint8_t __thiscall fn_00546990(void* self, const int32_t* prevPos, const int32_t
     ext_006936C0(dirACopy, axisVec, &angle, dirBCopy);
     ext_0067E020(mat, axisVec, pivot, angle);
 
-    void* listener = lift_field<void*>(self, 0x88);
+    void* listener = lift_field<void*>(self, lifted_layout::RotateTool_Fields::kOffset_field_0x88);
     if (listener != nullptr && angle != 0.0f) {
         using ListenerFunc58 = void(__thiscall*)(void*, float*, float*, float);
         reinterpret_cast<ListenerFunc58>((*reinterpret_cast<void***>(listener))[0x58 / 4])(

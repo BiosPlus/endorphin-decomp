@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GettingStartedDialog.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GettingStartedDialog.h"
 
 // [0x0041B3C0] GettingStartedDialog::vfunc_71 (16 bytes)
 namespace lift_0041B3C0 {

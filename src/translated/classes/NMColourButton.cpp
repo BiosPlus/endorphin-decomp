@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/NMColourButton.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NMColourButton.h"
 
 // [0x0044A470]
 namespace lift_0044A470 {
@@ -39,11 +40,11 @@ void fn_0044A470(void* self, void* lpDrawItemStruct) {
     reinterpret_cast<DrawFrameControlFn>(static_cast<uintptr_t>(mem_009256C8))(
         hdc, rcItem, 4, stateFlags);
 
-    HWND hwnd = *reinterpret_cast<HWND*>(base + 0x20);
+    HWND hwnd = lift_field<HWND>(base, lifted_layout::NMColourButton_Fields::kOffset_hwnd);
     HDC wndDc = reinterpret_cast<GetDCFn>(static_cast<uintptr_t>(mem_00925658))(hwnd);
     void* pDC = ext_006A6004(wndDc);
 
-    COLORREF bgColour = *reinterpret_cast<COLORREF*>(base + 0x54);
+    COLORREF bgColour = lift_field<COLORREF>(base, lifted_layout::NMColourButton_Fields::kOffset_field_0x54);
     ext_006A6172(pDC, rcItem, static_cast<uint32_t>(bgColour));
 
     alignas(8) uint8_t strText[16] = {};
@@ -54,7 +55,7 @@ void fn_0044A470(void* self, void* lpDrawItemStruct) {
 
     auto** vtable = *reinterpret_cast<void***>(pDC);
     auto setTextColor = reinterpret_cast<SetTextColorFn>(vtable[0x38 / sizeof(void*)]);
-    COLORREF textColour = *reinterpret_cast<COLORREF*>(base + 0x58);
+    COLORREF textColour = lift_field<COLORREF>(base, lifted_layout::NMColourButton_Fields::kOffset_field_0x58);
     COLORREF oldTextColor = setTextColor(pDC, textColour);
 
     int len = reinterpret_cast<GetLengthFn>(static_cast<uintptr_t>(mem_0092431C))(strText);

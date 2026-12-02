@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/InvalidRefException.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "AdvXMLParser_InvalidRefException.h"
 
 // [0x0063EAD0]
 namespace lift_0063EAD0 {

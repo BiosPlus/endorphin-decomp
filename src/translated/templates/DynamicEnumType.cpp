@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/DynamicEnumType.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "DynamicEnumType.h"
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -33,37 +34,37 @@ struct DynEnumVfunc9Arg {
 };
 
 void fn_00495020(void* self) {
-    void* inner = lift_field<void*>(self, 0x00);
+    void* inner = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     ext_00494830(inner);
 }
 
 // @summary Auto-lifted identical-shape clone of 0x00495020 (ExprParser::DynamicEnumType<RigManager>::vfunc_26).
 void fn_004AB2B0(void* self) {
-    void* inner = lift_field<void*>(self, 0x00);
+    void* inner = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     ext_004A9D80(inner);
 }
 
 // @summary Auto-lifted identical-shape clone of 0x00495020 (ExprParser::DynamicEnumType<RigManager>::vfunc_26).
 void fn_004D8B10(void* self) {
-    void* inner = lift_field<void*>(self, 0x00);
+    void* inner = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     ext_004D4160(inner);
 }
 
 // @summary Auto-lifted identical-shape clone of 0x00495020 (ExprParser::DynamicEnumType<RigManager>::vfunc_26).
 void fn_004D8BA0(void* self) {
-    void* inner = lift_field<void*>(self, 0x00);
+    void* inner = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     ext_004D4190(inner);
 }
 
 // @summary Auto-lifted identical-shape clone of 0x00495020 (ExprParser::DynamicEnumType<RigManager>::vfunc_26).
 void fn_00515D10(void* self) {
-    void* inner = lift_field<void*>(self, 0x00);
+    void* inner = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     ext_00515830(inner);
 }
 
 // @summary Auto-lifted identical-shape clone of 0x00495020 (ExprParser::DynamicEnumType<RigManager>::vfunc_26).
 void fn_00515DA0(void* self) {
-    void* inner = lift_field<void*>(self, 0x00);
+    void* inner = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     ext_00515840(inner);
 }
 
@@ -71,7 +72,7 @@ void fn_00515DA0(void* self) {
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x00495020 (ExprParser::DynamicEnumType<RigManager>::vfunc_26).
 void fn_005C85C0(void* self) {
-    void* inner = lift_field<void*>(self, 0x00);
+    void* inner = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     ext_005C3F10(inner);
 }
 
@@ -1338,7 +1339,7 @@ namespace lift_004B9BC0 {
 // @summary Throws an exception if the first dword of the object is non-zero; otherwise throws a fixed-message DerivedException.
 // @field ExprParser::DynamicEnumType +0x00 uint32_t field_0x00
 void fn_004B9BC0(void* self) {
-    const uint32_t value = lift_field<uint32_t>(self, 0x00);
+    const uint32_t value = lift_field<uint32_t>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     if (value != 0) {
         // Original: result of sub_004B72D0 is pushed as the argument to sub_0046C4E0,
         // which throws an ExceptionWithMessage.
@@ -1966,7 +1967,7 @@ namespace lift_00515E80 {
 // @field ExprParser::ValuePtrType +0x00 void* value_ptr
 // @field <pointee of value_ptr> +0x0C int32_t field_0x0c
 __stdcall double fn_00515E80(void* self) {
-    void* inner = lift_field<void*>(self, 0x00);
+    void* inner = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     if (inner != nullptr) {
         return static_cast<double>(lift_field<int32_t>(inner, 0x0C));
     }
@@ -2193,7 +2194,7 @@ namespace lift_00494BD0 {
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
 int fn_00494BD0(void* self) {
-    if (lift_field<void*>(self, 0x00) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr) == nullptr) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
@@ -2206,7 +2207,7 @@ int fn_00494BD0(void* self) {
     alignas(8) uint8_t a[8] = {};
     alignas(8) uint8_t b[8] = {};
 
-    void* r = ext_006AD970(lift_field<void*>(self, 0x00));
+    void* r = ext_006AD970(lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr));
     ext_006720C0(a, r);
 
     ext_0041CF50(self, b);
@@ -2331,7 +2332,7 @@ namespace lift_004AB520 {
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
 int fn_004AB520(void* self) {
-    if (lift_field<void*>(self, 0x00) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr) == nullptr) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
@@ -2344,7 +2345,7 @@ int fn_004AB520(void* self) {
     alignas(8) uint8_t a[8] = {};
     alignas(8) uint8_t b[8] = {};
 
-    void* r = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004A9CE0(lift_field<void*>(self, 0x00))));
+    void* r = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004A9CE0(lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr))));
     ext_006720C0(a, r);
 
     ext_0041CF50(self, b);
@@ -2377,7 +2378,7 @@ namespace lift_004B9C90 {
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
 int fn_004B9C90(void* self) {
-    if (lift_field<void*>(self, 0x00) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr) == nullptr) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
@@ -2390,7 +2391,7 @@ int fn_004B9C90(void* self) {
     alignas(8) uint8_t a[8] = {};
     alignas(8) uint8_t b[8] = {};
 
-    void* r = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004B72D0(lift_field<void*>(self, 0x00))));
+    void* r = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004B72D0(lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr))));
     ext_006720C0(a, r);
 
     ext_0041CF50(self, b);
@@ -2469,7 +2470,7 @@ namespace lift_004D4FC0 {
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
 int fn_004D4FC0(void* self) {
-    if (lift_field<void*>(self, 0x00) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr) == nullptr) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
@@ -2482,7 +2483,7 @@ int fn_004D4FC0(void* self) {
     alignas(8) uint8_t a[8] = {};
     alignas(8) uint8_t b[8] = {};
 
-    void* r = ext_004D3CE0(lift_field<void*>(self, 0x00));
+    void* r = ext_004D3CE0(lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr));
     ext_006720C0(a, r);
 
     ext_0041CF50(self, b);
@@ -2515,7 +2516,7 @@ namespace lift_004D5280 {
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
 int fn_004D5280(void* self) {
-    if (lift_field<void*>(self, 0x00) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr) == nullptr) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
@@ -2528,7 +2529,7 @@ int fn_004D5280(void* self) {
     alignas(8) uint8_t a[8] = {};
     alignas(8) uint8_t b[8] = {};
 
-    void* r = ext_004D3CF0(lift_field<void*>(self, 0x00));
+    void* r = ext_004D3CF0(lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr));
     ext_006720C0(a, r);
 
     ext_0041CF50(self, b);
@@ -2607,7 +2608,7 @@ namespace lift_005C8E70 {
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
 int fn_005C8E70(void* self) {
-    if (lift_field<void*>(self, 0x00) == nullptr) {
+    if (lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr) == nullptr) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
@@ -2620,7 +2621,7 @@ int fn_005C8E70(void* self) {
     alignas(8) uint8_t a[8] = {};
     alignas(8) uint8_t b[8] = {};
 
-    void* r = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005C3FB0(lift_field<void*>(self, 0x00))));
+    void* r = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005C3FB0(lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr))));
     ext_006720C0(a, r);
 
     ext_0041CF50(self, b);
@@ -2752,7 +2753,7 @@ extern char mem_009DEC1C[];
 // @field ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const> +0x00 void* srcRecord
 // @field ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const> +0x04 void* target
 void fn_00515EE0(void* self, int value) {
-    void* src = lift_field<void*>(self, 0x00);
+    void* src = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     if (src == nullptr) {
         // Build a DerivedException in local storage and throw it.
         alignas(8) unsigned char exc[16] = {};
@@ -2908,7 +2909,7 @@ using VFnChild = int (*)(void* thisp, void* self, void* out);
 // @field NMData::GraphEntryData +0x20 uint32_t field_0x20
 // @field ExprParser::ReadMethodType<NMData::GraphEntryData, int, &public: int __thiscall NMData::GraphEntryData::getColor(void) const, 0> +0x00 void* field_0x00
 int fn_005162D0(void* self, void* out) {
-    void* src = lift_field<void*>(self, 0x00);
+    void* src = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     if (src == nullptr) {
         alignas(8) uint8_t exc[0x28];
         ext_0046C3C0(exc);
@@ -2959,7 +2960,7 @@ using VFnChild = int (*)(void* thisp, void* self, void* out);
 // @field NMData::GraphEntryData +0x20 uint32_t field_0x20
 // @field ExprParser::ReadMethodType<NMData::GraphEntryData, int, &public: int __thiscall NMData::GraphEntryData::getColor(void) const, 0> +0x00 void* field_0x00
 int fn_00516370(void* self, void* out) {
-    void* src = lift_field<void*>(self, 0x00);
+    void* src = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     if (src == nullptr) {
         alignas(8) uint8_t exc[0x28];
         ext_0046C3C0(exc);
@@ -3010,7 +3011,7 @@ using VFnChild = int (*)(void* thisp, void* self, void* out);
 // @field NMData::GraphEntryData +0x20 uint32_t field_0x20
 // @field ExprParser::ReadMethodType<NMData::GraphEntryData, int, &public: int __thiscall NMData::GraphEntryData::getColor(void) const, 0> +0x00 void* field_0x00
 int fn_00516410(void* self, void* out) {
-    void* src = lift_field<void*>(self, 0x00);
+    void* src = lift_field<void*>(self, lifted_layout::DynamicEnumType_Fields::kOffset_firstPtr);
     if (src == nullptr) {
         alignas(8) uint8_t exc[0x28];
         ext_0046C3C0(exc);

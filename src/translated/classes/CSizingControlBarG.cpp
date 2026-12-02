@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CSizingControlBarG.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CSizingControlBarG.h"
 
 // [0x00454DB0] CSizingControlBarG::vfunc_81 (187 bytes)
 namespace lift_00454DB0 {

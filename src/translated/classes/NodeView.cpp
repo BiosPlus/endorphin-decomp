@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/NodeView.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "NodeView.h"
 #include <cstdint>
 #include <string>
 
@@ -19,7 +20,7 @@ uint8_t fn_00444520(void* self, int32_t arg) {
     }
 
     // Forward arg to vtable slot 8 of the object held at +0x0C; `this` for that call is &self->field_0x0C.
-    void** member = &lift_field<void*>(self, 0x0C);
+    void** member = &lift_field<void*>(self, lifted_layout::NodeView_Fields::kOffset_field_0x0C);
     void** vtbl = *reinterpret_cast<void***>(*member);
     auto slot8 = reinterpret_cast<void (*)(void*, int32_t)>(vtbl[8]);
     slot8(member, arg);
@@ -221,7 +222,7 @@ int32_t __thiscall fn_00446990(void* self, void* node, POINT_LIFT* pt) {
         str_assign(name_buf, get_alt_name(node));
     }
 
-    client_to_screen(lift_field<void*>(self, 0x2C), pt);
+    client_to_screen(lift_field<void*>(self, lifted_layout::NodeView_Fields::kOffset_field_0x2C), pt);
 
     CMenu_LIFT menu{reinterpret_cast<void*>(0x0092BD7C), nullptr};
     ext_006A616C(&menu, create_popup_menu());

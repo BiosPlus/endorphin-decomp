@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/GWCFontPropertyValue.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "GWCFontPropertyValue.h"
 
 // [0x006B4480] GWCFontPropertyValue::vfunc_5 (126 bytes)
 namespace lift_006B4480 {
@@ -16,10 +17,10 @@ extern int mem_0092A5D4;
 void fn_006B4480(void* self, void* value, uint8_t flag) {
     using VFn = void(__thiscall*)(void*, int);
 
-    if (lift_field<uint8_t>(self, 0x34) == 1) {
-        uint32_t type = lift_field<uint32_t>(self, 0x04);
+    if (lift_field<uint8_t>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x34) == 1) {
+        uint32_t type = lift_field<uint32_t>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x04);
         if (type == 0x6E || type == 0x78) {
-            void* obj = lift_field<void*>(self, 0x40);
+            void* obj = lift_field<void*>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x40);
             if (obj) {
                 void** vtbl = lift_field<void**>(obj, 0);
                 reinterpret_cast<VFn>(vtbl[1])(obj, 1);
@@ -27,8 +28,8 @@ void fn_006B4480(void* self, void* value, uint8_t flag) {
         }
     }
 
-    lift_field<uint8_t>(self, 0x34) = flag;
-    uint32_t type = lift_field<uint32_t>(self, 0x04);
+    lift_field<uint8_t>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x34) = flag;
+    uint32_t type = lift_field<uint32_t>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x04);
     bool typeMatches = (type == 0x6E || type == 0x78);
 
     if (flag != 0) {
@@ -38,12 +39,12 @@ void fn_006B4480(void* self, void* value, uint8_t flag) {
             lift_field<uint32_t>(node, 4) = 0;
             lift_field<uint32_t>(node, 0) =
                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0092A5D4));
-            lift_field<void*>(self, 0x40) = node;
+            lift_field<void*>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x40) = node;
         } else {
-            lift_field<void*>(self, 0x40) = nullptr;
+            lift_field<void*>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x40) = nullptr;
         }
     } else {
-        if (typeMatches) lift_field<void*>(self, 0x40) = value;
+        if (typeMatches) lift_field<void*>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x40) = value;
     }
 }
 } // namespace lift_006B4480
@@ -64,7 +65,7 @@ extern void* mem_009242F4; // MFC80!ord_578  (no-arg thiscall, temporary cleanup
 // @summary Forwards to the sub-object at +0x30 if set; otherwise measures arg2's text with GDI and writes {left, top, right, bottom} into arg1 from arg4, returning arg1.
 // @field GWCFontPropertyValue +0x30 void* field_0x30
 void* fn_006B4760(void* self, void* arg1, void* arg2, void* arg3, void* arg4) {
-    void* sub = lift_field<void*>(self, 0x30);
+    void* sub = lift_field<void*>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x30);
     if (sub != nullptr) {
         void** subVt = *reinterpret_cast<void***>(sub);
         reinterpret_cast<ThiscallPtr5>(subVt[2])(sub, arg1, arg2, arg3, arg4);
@@ -150,12 +151,12 @@ void fn_006B4630(void* self, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t 
     // Stack slots arg2..arg7 are reused as scratch (arg2 is biased by +2 first).
     uint32_t scratch[6] = {arg2 + 2, arg3, arg4, arg5, arg6, arg7};
 
-    const uint32_t type = lift_field<uint32_t>(self, 0x04);
+    const uint32_t type = lift_field<uint32_t>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x04);
     if (type != 0x6E && type != 0x78) {
         return;
     }
 
-    void* fontObj = lift_field<void*>(self, 0x40);
+    void* fontObj = lift_field<void*>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x40);
     const uint32_t hfont = lift_field<uint32_t>(fontObj, 0x04);
     if (hfont == 0) {
         return;
@@ -186,8 +187,8 @@ void fn_006B4630(void* self, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t 
     const char* faceName = reinterpret_cast<const char*>(logfont + 0x1C);
     cstrFormat(cstr, mem_00991A50, faceName, pts);
 
-    const uint8_t flag = lift_field<uint8_t>(self, 0x48);
-    const int32_t fieldValue = lift_field<int32_t>(self, 0x44);
+    const uint8_t flag = lift_field<uint8_t>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x48);
+    const int32_t fieldValue = lift_field<int32_t>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x44);
 
     // ebp in the original: vfunc[14] result when flagged, otherwise the DPI.
     int32_t ebp = ppi;
@@ -253,7 +254,7 @@ void* fn_006B4500(void* self, void* arg) {
     auto cstrCtor = *reinterpret_cast<CStringCtorFn*>(&mem_009242FC);
     cstrCtor(arg);
 
-    void* fontObj = lift_field<void*>(self, 0x40);
+    void* fontObj = lift_field<void*>(self, lifted_layout::GWCFontPropertyValue_Fields::kOffset_field_0x40);
     const uint32_t fontHandle = lift_field<uint32_t>(fontObj, 0x04);
     if (fontHandle == 0) {
         return arg;

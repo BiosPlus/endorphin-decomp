@@ -11,11 +11,10 @@ extern "C" void* mem_00A9F314;
 // @summary Auto-lifted identical-shape clone of 0x004DDED0 (NMData::AnimationEventData::vfunc_59).
 // @field NMData::MetaBodyConstraintData +0x0 void** vptr
 extern "C" void __thiscall fn_004CA380(void* self, void* a) {
-    using VFn = void(__thiscall*)(void* self, void* arg);
     void* g = mem_00A9F314;
     void* r = ext_006404E0(a, reinterpret_cast<const char*>(g));
-    void** vt = *reinterpret_cast<void***>(self);
-    reinterpret_cast<VFn>(vt[22])(self, r);
+    // NMData::MetaBodyConstraintData vtable slot 22 (+0x58: vfunc_22)
+    lift_vcall<void>(self, 22, r);
 }
 
 // [0x004CCFB0]
@@ -32,10 +31,8 @@ extern "C" uint32_t mem_00A32978;
 extern "C" void __thiscall fn_004CCFB0(void* self, void* src) {
     void* casted = ext_006A6E9E(src, 0, &mem_00A2E2F8, &mem_00A32978, 0);
     if (casted != nullptr) {
-        using DestructorFn = void(__thiscall*)(void*, uint32_t);
-        auto** vtable = *reinterpret_cast<void***>(self);
-        auto dtor = reinterpret_cast<DestructorFn>(vtable[0]);
-        dtor(self, 0);
+        // NMData::MetaBodyConstraintData vtable slot 0 (+0x00: vfunc_0 / deleting dtor)
+        lift_vcall<void>(self, 0, static_cast<uint32_t>(0));
         ext_004CCE20(self, casted);
     }
 }
@@ -122,25 +119,20 @@ struct MsvcVecPtrs {
 };
 
 extern void __thiscall fn_004CD190(void* self, void* src) {
-    using VF5 = void*(__thiscall*)(void* self);
-    using VF9 = void(__thiscall*)(void* self, int32_t a);
-    using VF10 = void(__thiscall*)(void* self, int32_t a, int32_t b);
-    using VF13 = void(__thiscall*)(void* self, void* out);
-
     (void)&mem_00925134;  // metadata reference only; not a real access
 
     void* strList[3] = {nullptr, nullptr, nullptr};  // std::vector<std::string> out-param
     MsvcVecPtrs objs{nullptr, nullptr, nullptr};     // std::vector<void*> filled by ext_004A6970
 
-    void** vt = *reinterpret_cast<void***>(src);
-    reinterpret_cast<VF13>(vt[13])(src, strList);
+    // src vtable slot 13 (+0x34) and slot 5 (+0x14)
+    lift_vcall<void>(src, 13, static_cast<void*>(strList));
 
     ext_004C28C0(static_cast<char*>(self) - 0x154, strList);
 
-    void* value = reinterpret_cast<VF5>(vt[5])(src);
+    void* value = lift_vcall<void*>(src, 5);
     ext_004A6970(&objs, value);
 
-    int32_t mode = lift_field<int32_t>(self, 0x30);
+    int32_t mode = lift_field<int32_t>(self, lifted_layout::NMData_MetaBodyConstraintData_Fields::kOffset_field_0x30);
 
     if (mode == 4 || mode == 3) {
         if (objs.first != nullptr && objs.first != objs.last) {
@@ -148,13 +140,11 @@ extern void __thiscall fn_004CD190(void* self, void* src) {
 
             void* obj = *slot;
             void* sub = static_cast<char*>(obj) + 0xc;
-            void** subVt = *reinterpret_cast<void***>(sub);
-            reinterpret_cast<VF9>(subVt[9])(sub, 7);
+            lift_vcall<void>(sub, 9, static_cast<int32_t>(7)); // RenderObjectOwner vtable slot 9 (+0x24)
 
             obj = *slot;  // re-read the slot, as the original does
             void* sub2 = static_cast<char*>(obj) + 0xc;
-            void** subVt2 = *reinterpret_cast<void***>(sub2);
-            reinterpret_cast<VF10>(subVt2[10])(sub2, 7, 1);
+            lift_vcall<void>(sub2, 10, static_cast<int32_t>(7), static_cast<int32_t>(1)); // RenderObjectOwner vtable slot 10 (+0x28)
         }
     }
 
@@ -210,14 +200,12 @@ static inline void* P(uint32_t v) {
 // @field NMData::MetaBodyConstraintData +0x00 void** vptr
 // @field NMData::MetaBodyConstraintData +0x168 void* field_0x168
 extern void __thiscall fn_004CD0D0(void* self) {
-    using VFnOut = void(__thiscall*)(void* self, void* out);   // vtbl slot 79 (0x13C / 4)
-    using VFnRet = uint32_t(__thiscall*)(void* self, void* out); // vtbl slot 3 (0x0C / 4)
     using DtorFn = void(__thiscall*)(void* self);
 
     // vector<string> temporary (12 bytes used, 16 zeroed like the original frame).
     uint32_t vec[4] = {0, 0, 0, 0};
-    void** vt = *reinterpret_cast<void***>(self);
-    reinterpret_cast<VFnOut>(vt[79])(self, vec);
+    // NMData::MetaBodyConstraintData vtable slot 79 (+0x13C: NMData::AnimationEventData::vfunc_79)
+    lift_vcall<void>(self, 79, static_cast<void*>(vec));
     ext_004026E0(vec);
 
     if (ext_00594000() == 0) {
@@ -225,7 +213,7 @@ extern void __thiscall fn_004CD0D0(void* self) {
     }
 
     uint32_t cur;
-    uint32_t obj = lift_field<uint32_t>(self, 0x168);
+    uint32_t obj = lift_field<uint32_t>(self, lifted_layout::NMData_MetaBodyConstraintData_Fields::kOffset_field_0x168);
     if (obj != 0) {
         cur = lift_field<uint32_t>(P(obj), 0x38C);
     } else {
@@ -236,11 +224,10 @@ extern void __thiscall fn_004CD0D0(void* self) {
         return;
     }
 
-    // std::string temporary (24 bytes) returned via vtbl slot 3.
+    // std::string temporary (24 bytes) returned via vtbl slot 3 (+0x0C).
     uint32_t str[6] = {0, 0, 0, 0, 0, 0};
     void* item = P(cur);
-    void** itemVt = *reinterpret_cast<void***>(item);
-    uint32_t r = reinterpret_cast<VFnRet>(itemVt[3])(item, str);
+    uint32_t r = lift_vcall<uint32_t>(item, 3, static_cast<void*>(str));
     ext_004C2760(self, reinterpret_cast<void*>(static_cast<uintptr_t>(r)));
 
     // Destroy the string via the IAT slot.
@@ -271,7 +258,7 @@ void* __thiscall fn_004CA6A0(void* self, void* arg1) {
     uint8_t* base = static_cast<uint8_t*>(self);
 
     void* node1 = ext_00640110(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F74C)));
-    (static_cast<void>(static_cast<uint32_t>(lift_field<uint8_t>(base, 0x1A0))), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(node1))));
+    (static_cast<void>(static_cast<uint32_t>(lift_field<uint8_t>(base, lifted_layout::NMData_MetaBodyConstraintData_Fields::kOffset_field_0x1A0))), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(node1))));
 
     ext_004C1DE0(self, arg1);
 

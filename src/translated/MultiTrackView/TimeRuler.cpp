@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/MultiTrackView/TimeRuler.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "MultiTrackView_TimeRuler.h"
 
 // [0x004593B0]
 namespace lift_004593B0 {
@@ -86,7 +87,7 @@ void __thiscall fn_004591B0(void* self, int32_t a0, int32_t index, int32_t a2) {
     (void)a0;
     (void)a2;
 
-    void* owner = lift_field<void*>(self, 0x30);
+    void* owner = lift_field<void*>(self, lifted_layout::MultiTrackView_TimeRuler_Fields::kOffset_field_0x30);
     if (index < lift_field<int32_t>(owner, 0xfc)) {
         ext_0043DC90(owner, -1);
         return;
@@ -121,7 +122,7 @@ void __thiscall fn_00459560(void* self, uint32_t arg0, uint32_t arg1, uint32_t a
     (void)arg2;
     uint32_t pt[2] = {arg0, arg1};
 
-    void* parent = lift_field<void*>(self, 0x30);
+    void* parent = lift_field<void*>(self, lifted_layout::MultiTrackView_TimeRuler_Fields::kOffset_field_0x30);
     void* hwnd = lift_field<void*>(parent, 0x20);
     ((int32_t(__stdcall*)(void*, void*))(uintptr_t)mem_00925630)(hwnd, pt);
 
@@ -141,9 +142,9 @@ void __thiscall fn_00459560(void* self, uint32_t arg0, uint32_t arg1, uint32_t a
         appendMenu(menu[1], 0, 0x67, &mem_00937960);
     }
 
-    uint32_t cmd = ((static_cast<void>(pt), ext_0043C930(lift_field<void*>(self, 0x30), reinterpret_cast<const DWORD*>(menu))), static_cast<uint32_t>(0));
+    uint32_t cmd = ((static_cast<void>(pt), ext_0043C930(lift_field<void*>(self, lifted_layout::MultiTrackView_TimeRuler_Fields::kOffset_field_0x30), reinterpret_cast<const DWORD*>(menu))), static_cast<uint32_t>(0));
     if (cmd == 0x65) {
-        void* obj = lift_field<void*>(self, 0x30);
+        void* obj = lift_field<void*>(self, lifted_layout::MultiTrackView_TimeRuler_Fields::kOffset_field_0x30);
         void** vtbl = *(void***)obj;
         ((void(__thiscall*)(void*))vtbl[0x144 / 4])(obj);
     } else if (cmd == 0x66 || cmd == 0x67) {
@@ -167,7 +168,7 @@ void __thiscall fn_00459560(void* self, uint32_t arg0, uint32_t arg1, uint32_t a
         void** vtbl2 = *(void***)obj2;
         ((void(__thiscall*)(void*, uint32_t))vtbl2[0x98 / 4])(obj2, 5);
 
-        void* p = lift_field<void*>(self, 0x30);
+        void* p = lift_field<void*>(self, lifted_layout::MultiTrackView_TimeRuler_Fields::kOffset_field_0x30);
         void* h = lift_field<void*>(p, 0x20);
         ((int32_t(__stdcall*)(void*, void*, int32_t))(uintptr_t)mem_00925688)(h, nullptr, 1);
     }
@@ -204,7 +205,7 @@ void __thiscall fn_00459700(void* self, void* arg0, int32_t x, int32_t y) {
     }
 
     int32_t pt[2] = { x, y };
-    void* view = lift_field<void*>(self, 0x30);
+    void* view = lift_field<void*>(self, lifted_layout::MultiTrackView_TimeRuler_Fields::kOffset_field_0x30);
     void* hwnd = lift_field<void*>(view, 0x20);
 
     using ClientToScreenFn = int32_t(__stdcall*)(void*, int32_t*);
@@ -234,7 +235,7 @@ void __thiscall fn_00459700(void* self, void* arg0, int32_t x, int32_t y) {
         }
     }
 
-    int32_t cmd = ((static_cast<void>(pt), ext_0043C930(lift_field<void*>(self, 0x30), reinterpret_cast<const DWORD*>(menu))), static_cast<int32_t>(0));
+    int32_t cmd = ((static_cast<void>(pt), ext_0043C930(lift_field<void*>(self, lifted_layout::MultiTrackView_TimeRuler_Fields::kOffset_field_0x30), reinterpret_cast<const DWORD*>(menu))), static_cast<int32_t>(0));
     switch (cmd) {
         case 0x65: {
             void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
@@ -258,7 +259,7 @@ void __thiscall fn_00459700(void* self, void* arg0, int32_t x, int32_t y) {
             ext_00468920(esi, n - 1);
             void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
             vcall<void>(obj2, 0x98, 5);
-            void* cur_view = lift_field<void*>(self, 0x30);
+            void* cur_view = lift_field<void*>(self, lifted_layout::MultiTrackView_TimeRuler_Fields::kOffset_field_0x30);
             void* cur_hwnd = lift_field<void*>(cur_view, 0x20);
             using InvalidateRectFn = int32_t(__stdcall*)(void*, void*, int32_t);
             reinterpret_cast<InvalidateRectFn>(mem_00925688)(cur_hwnd, nullptr, 1);
@@ -272,7 +273,7 @@ void __thiscall fn_00459700(void* self, void* arg0, int32_t x, int32_t y) {
             ext_00468810(esi, n - 1);
             void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
             vcall<void>(obj2, 0x98, 5);
-            void* cur_view = lift_field<void*>(self, 0x30);
+            void* cur_view = lift_field<void*>(self, lifted_layout::MultiTrackView_TimeRuler_Fields::kOffset_field_0x30);
             void* cur_hwnd = lift_field<void*>(cur_view, 0x20);
             using InvalidateRectFn = int32_t(__stdcall*)(void*, void*, int32_t);
             reinterpret_cast<InvalidateRectFn>(mem_00925688)(cur_hwnd, nullptr, 1);
@@ -333,7 +334,7 @@ int32_t __thiscall fn_00459D40(void* self, void* arg1, uint8_t arg2) {
                 uintptr_t vtable = *reinterpret_cast<uintptr_t*>(ebp_obj);
                 using vfunc_t = void(__thiscall*)(void*, int32_t);
                 vfunc_t vfunc = *reinterpret_cast<vfunc_t*>(vtable + 0x70);
-                int32_t val = ext_004410C0(lift_field<void*>(self, 0x70));
+                int32_t val = ext_004410C0(lift_field<void*>(self, lifted_layout::MultiTrackView_TimeRuler_Fields::kOffset_field_0x70));
                 vfunc(ebp_obj, val);
                 flag = 1;
                 break;

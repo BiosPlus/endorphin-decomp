@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/CompoundSensor.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "CompoundSensor.h"
 
 // [0x005FF100]
 namespace lift_005FF100 {
@@ -20,8 +21,8 @@ float __thiscall fn_005FF100(void* self)
     VFunc query = reinterpret_cast<VFunc>(vtable[0x44 / sizeof(void*)]);
 
     double queried = query(self);
-    double f18 = *reinterpret_cast<double*>(base + 0x18);
-    double f20 = *reinterpret_cast<double*>(base + 0x20);
+    double f18 = lift_field<double>(base, lifted_layout::CompoundSensor_Fields::kOffset_field_0x18);
+    double f20 = lift_field<double>(base, lifted_layout::CompoundSensor_Fields::kOffset_field_0x20);
 
     float result = ext_005FF080(f18, f20, mem_00993830, 1.0, queried);
     return result;
@@ -46,8 +47,8 @@ float __thiscall fn_005FF150(void* self, uint32_t arg0)
     VFunc query = reinterpret_cast<VFunc>(vtable[0x40 / sizeof(void*)]);
 
     double queried = query(self, arg0);
-    double f18 = *reinterpret_cast<double*>(base + 0x18);
-    double f20 = *reinterpret_cast<double*>(base + 0x20);
+    double f18 = lift_field<double>(base, lifted_layout::CompoundSensor_Fields::kOffset_field_0x18);
+    double f20 = lift_field<double>(base, lifted_layout::CompoundSensor_Fields::kOffset_field_0x20);
 
     float result = ext_005FF080(f18, f20, mem_00993830, 1.0, queried);
     return result;

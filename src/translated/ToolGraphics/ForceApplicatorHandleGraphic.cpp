@@ -53,14 +53,14 @@ using glPopName_t = void (__stdcall*)(void);
 void __thiscall fn_0054A160(void* self, uint32_t /*arg1*/, uint32_t /*arg2*/) {
     void* globalObj = *reinterpret_cast<void**>(mem_00AF6108);
     float scale = lift_field<float>(globalObj, 0xC8)
-                * lift_field<float>(self, 0x08)
-                * lift_field<float>(self, 0x04);
+                * lift_field<float>(self, lifted_layout::ToolGraphics_ForceApplicatorHandleGraphic_Fields::kOffset_field_0x08)
+                * lift_field<float>(self, lifted_layout::ToolGraphics_ForceApplicatorHandleGraphic_Fields::kOffset_field_0x04);
     float lineWidth = lift_field<float>(globalObj, 0xC4);
 
-    if (!(1.0f > lift_field<float>(self, 0x0C))) {
+    if (!(1.0f > lift_field<float>(self, lifted_layout::ToolGraphics_ForceApplicatorHandleGraphic_Fields::kOffset_field_0x0c))) {
         return;
     }
-    if (lift_field<uint32_t>(self, 0x10) == 0xB) {
+    if (lift_field<uint32_t>(self, lifted_layout::ToolGraphics_ForceApplicatorHandleGraphic_Fields::kOffset_field_0x10) == 0xB) {
         return;
     }
 
@@ -68,14 +68,14 @@ void __thiscall fn_0054A160(void* self, uint32_t /*arg1*/, uint32_t /*arg2*/) {
     (*reinterpret_cast<glLineWidth_t*>(mem_00925520))(lineWidth);
 
     float alpha = *reinterpret_cast<float*>(mem_00940694);
-    if (lift_field<uint32_t>(self, 0x10) == 0xA) {
+    if (lift_field<uint32_t>(self, lifted_layout::ToolGraphics_ForceApplicatorHandleGraphic_Fields::kOffset_field_0x10) == 0xA) {
         (*reinterpret_cast<glColor4f_t*>(mem_009254D0))(1.0f, 1.0f, 0.0f, alpha);
     } else {
         (*reinterpret_cast<glColor4f_t*>(mem_009254D0))(0.0f, 1.0f, 1.0f, alpha);
     }
 
     float offset = static_cast<float>(static_cast<double>(scale) * (*reinterpret_cast<double*>(mem_00956D48)));
-    float negLen = -(lift_field<float>(self, 0x14) + offset);
+    float negLen = -(lift_field<float>(self, lifted_layout::ToolGraphics_ForceApplicatorHandleGraphic_Fields::kOffset_field_0x14) + offset);
 
     (*reinterpret_cast<glBegin_t*>(mem_00925490))(1);
     auto glVertex3f_fn = *reinterpret_cast<glVertex3f_t*>(mem_0092548C);

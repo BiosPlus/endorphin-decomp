@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/SaveCharacterDialog.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SaveCharacterDialog.h"
 
 // [0x0040E100] SaveCharacterDialog::vfunc_84 (56 bytes)
 namespace lift_0040E100 {

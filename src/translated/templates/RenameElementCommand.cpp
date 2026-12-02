@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/RenameElementCommand.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "RenameElementCommand.h"
 #include <cstdint>
 
 // [0x004BC980]
@@ -19,8 +20,8 @@ extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
 
 void __thiscall fn_004BC980(void* self) {
     auto* base = static_cast<uint8_t*>(self);
-    void* container = lift_field<void*>(base, 0x10);
-    void* element = lift_field<void*>(base, 0x14);
+    void* container = lift_field<void*>(base, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x10);
+    void* element = lift_field<void*>(base, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x14);
 
     uintptr_t target_ptr = reinterpret_cast<uintptr_t>(element);
     ext_00527EC0(container, &target_ptr);
@@ -47,8 +48,8 @@ extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
 
 void __thiscall fn_004BC9C0(void* self) {
     auto* base = static_cast<uint8_t*>(self);
-    void* container = lift_field<void*>(base, 0x10);
-    void* element = lift_field<void*>(base, 0x14);
+    void* container = lift_field<void*>(base, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x10);
+    void* element = lift_field<void*>(base, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x14);
 
     uintptr_t target_ptr = reinterpret_cast<uintptr_t>(element);
     ext_00527EC0(container, &target_ptr);
@@ -75,8 +76,8 @@ extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
 
 void __thiscall fn_00502130(void* self) {
     auto* base = static_cast<uint8_t*>(self);
-    void* container = lift_field<void*>(base, 0x10);
-    void* element = lift_field<void*>(base, 0x14);
+    void* container = lift_field<void*>(base, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x10);
+    void* element = lift_field<void*>(base, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x14);
 
     uintptr_t target_ptr = reinterpret_cast<uintptr_t>(element);
     ext_00527EC0(container, &target_ptr);
@@ -103,8 +104,8 @@ extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
 
 void __thiscall fn_00502170(void* self) {
     auto* base = static_cast<uint8_t*>(self);
-    void* container = lift_field<void*>(base, 0x10);
-    void* element = lift_field<void*>(base, 0x14);
+    void* container = lift_field<void*>(base, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x10);
+    void* element = lift_field<void*>(base, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x14);
 
     uintptr_t target_ptr = reinterpret_cast<uintptr_t>(element);
     ext_00527EC0(container, &target_ptr);
@@ -129,8 +130,8 @@ extern void* (__thiscall* mem_00924FDC)(void* self, const void* rhs);
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x14 void* target_string
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x34 void* field_0x34
 void fn_004BC900(void* self) {
-    void* container = lift_field<void*>(self, 0x10);
-    void* target = lift_field<void*>(self, 0x14);
+    void* container = lift_field<void*>(self, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x10);
+    void* target = lift_field<void*>(self, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x14);
 
     // find_and_erase_null(container, &slot) where slot holds the target pointer.
     uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target));
@@ -161,8 +162,8 @@ extern void* (__thiscall* mem_00924FDC)(void* self, const void* rhs);
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x14 void* target_string
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x34 void* field_0x34
 void fn_004BC940(void* self) {
-    void* container = lift_field<void*>(self, 0x10);
-    void* target = lift_field<void*>(self, 0x14);
+    void* container = lift_field<void*>(self, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x10);
+    void* target = lift_field<void*>(self, lifted_layout::RenameElementCommand_Fields::kOffset_field_0x14);
 
     // find_and_erase_null(container, &slot) where slot holds the target pointer.
     uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target));

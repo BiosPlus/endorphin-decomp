@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/classes/FluidObjectSelection.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "FluidObjectSelection.h"
 
 // [0x004EC900] FluidObjectSelection::vfunc_0_off_18 (165 bytes)
 namespace lift_004EC900 {
@@ -21,7 +22,7 @@ void fn_004EC900(void* self, uint32_t* out1, uint32_t* out2, uint32_t* p3, uint3
     out1[2] = src[2];
     ext_004940E0(out1, 0x1000, 1);
     ext_004940E0(out1, 0x2000, 0);
-    out1[1] = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x20);
+    out1[1] = lift_field<uint32_t>(self, lifted_layout::FluidObjectSelection_Fields::kOffset_field_0x20);
 
     // Block 2: same pattern into out2.
     src = static_cast<uint32_t*>(ext_00494000(tmp, 0x4000, 0, 0));
@@ -29,7 +30,7 @@ void fn_004EC900(void* self, uint32_t* out1, uint32_t* out2, uint32_t* p3, uint3
     out2[1] = src[1];
     out2[2] = src[2];
     ext_004940E0(out2, 0x1000, 1);
-    out2[1] = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x20);
+    out2[1] = lift_field<uint32_t>(self, lifted_layout::FluidObjectSelection_Fields::kOffset_field_0x20);
 
     *p3 = 6;
     *p4 = 6;

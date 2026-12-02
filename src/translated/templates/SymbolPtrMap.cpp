@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/templates/SymbolPtrMap.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "SymbolPtrMap.h"
 
 // [0x0047B120] SymbolPtrMap<SearchableMap<NMData::TriggeredEventData *, GetNameFromAttribute<NMData::TriggeredEventData *>>>::vfunc_6 (74 bytes)
 namespace lift_0047B120 {
@@ -14,7 +15,7 @@ namespace lift_0047B120 {
 extern void (*mem_00925134)(); // "P{b"
 
 void fn_0047B120(void* self, void* arg) {
-    void* inner = lift_field<void*>(self, 0x04);            // this->+0x04 (ecx)
+    void* inner = lift_field<void*>(self, lifted_layout::SymbolPtrMap_Fields::kOffset_field_0x04);            // this->+0x04 (ecx)
     void* esi = static_cast<uint8_t*>(inner) + 0x04;        // lea esi, [inner+4]
     void* ebp = lift_field<void*>(inner, 0x08);             // inner->+0x08
     uint32_t a = lift_field<uint32_t>(arg, 0x04);           // arg->+0x04

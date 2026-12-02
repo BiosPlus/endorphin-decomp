@@ -183,7 +183,7 @@ void* __thiscall fn_004E8790(void* self) {
         // push eax; lea eax,[esi+0xd8]; push eax; call sub_004E8380; add esp,8
         (static_cast<void>(value), ext_004E8380(static_cast<char*>(self) + 0xd8));
         // mov byte ptr [esi+0xe8], 0
-        *reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0xe8) = 0;
+        lift_field<uint8_t>(self, lifted_layout::SelectionBuffer_Fields::kOffset_dirtyFlag) = 0;
     }
     // lea eax,[esi+0xd8]
     return static_cast<char*>(self) + 0xd8;

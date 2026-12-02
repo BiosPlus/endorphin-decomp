@@ -39,11 +39,11 @@ extern uint32_t __thiscall fn_00593680(void* self) {
         reinterpret_cast<void* const*>(vtable)[0x1c / sizeof(void*)]);
 
     if (slot(self) != 0) {
-        uint32_t arg = lift_field<uint32_t>(self, 0xE4);
+        uint32_t arg = lift_field<uint32_t>(self, lifted_layout::AnimatableTransform_Fields::kOffset_field_0xE4);
         (static_cast<void>(arg), ext_00661A60(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640))));
         return 0;
     }
-    return lift_field<uint32_t>(self, 0xE0);
+    return lift_field<uint32_t>(self, lifted_layout::AnimatableTransform_Fields::kOffset_field_0xE0);
 }
 } // namespace lift_00593680
 
@@ -244,7 +244,7 @@ extern char mem_00928B5D[];
 extern char mem_0092AB70[]; // "."
 
 void __thiscall AnimatableTransform_vfunc_29(void* self, void* outStr) {
-    void* parent = lift_field<void*>(self, 0x94);
+    void* parent = lift_field<void*>(self, lifted_layout::AnimatableTransform_Fields::kOffset_field_0x94);
     if (parent != nullptr) {
         uint32_t* vtable = *reinterpret_cast<uint32_t**>(parent);
         auto vfunc = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x74 / 4]);
@@ -1084,7 +1084,7 @@ void __thiscall fn_0058EB60(void* self, void* node) {
     uint32_t item = ext_0063EFE0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F448)));
     if (!is_sentinel_0058EB60(item)) {
         uint32_t found = ext_0063EFE0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F448)));
-        ext_00427640(&lift_field<uint8_t>(self, 0x148), &found, static_cast<uint8_t*>(nullptr));
+        ext_00427640(&lift_field<uint8_t>(self, lifted_layout::AnimatableTransform_Fields::kOffset_field_0x148), &found, static_cast<uint8_t*>(nullptr));
     }
 
     uint32_t anim_node = ext_0063F530(node, mem_00A9ED2C, 0, 1);
@@ -1151,7 +1151,7 @@ void __thiscall fn_0058EB60(void* self, void* node) {
             init_fn(obj, elem, fps);
 
             *reinterpret_cast<std::string*>(static_cast<uint8_t*>(obj) + 0x4) = full_name;
-            lift_field<uint8_t>(self, 0x148) = 1;
+            lift_field<uint8_t>(self, lifted_layout::AnimatableTransform_Fields::kOffset_field_0x148) = 1;
         }
 
         it.cur += 4;

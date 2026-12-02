@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/FancyArrow.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "UtilityGraphics_FancyArrow.h"
 
 // [0x00538D40] UtilityGraphics::FancyArrow::vfunc_22 (255 bytes)
 namespace lift_00538D40 {
@@ -22,11 +23,11 @@ extern const double mem_00955100;                       // .rdata double 0.66999
 void fn_00538D40(void* self, uint32_t stack_arg) {
     (void)stack_arg;
 
-    void* const quad = lift_field<void*>(self, 0x14);
-    const float r1 = lift_field<float>(self, 0x18);
-    const float r2 = lift_field<float>(self, 0x1c);
-    const float len = lift_field<float>(self, 0x20);
-    const GLint slices = static_cast<GLint>(lift_field<uint32_t>(self, 0x24));
+    void* const quad = lift_field<void*>(self, lifted_layout::UtilityGraphics_FancyArrow_Fields::kOffset_field_0x14);
+    const float r1 = lift_field<float>(self, lifted_layout::UtilityGraphics_FancyArrow_Fields::kOffset_field_0x18);
+    const float r2 = lift_field<float>(self, lifted_layout::UtilityGraphics_FancyArrow_Fields::kOffset_field_0x1c);
+    const float len = lift_field<float>(self, lifted_layout::UtilityGraphics_FancyArrow_Fields::kOffset_field_0x20);
+    const GLint slices = static_cast<GLint>(lift_field<uint32_t>(self, lifted_layout::UtilityGraphics_FancyArrow_Fields::kOffset_field_0x24));
 
     const double len1 = static_cast<double>(len) * mem_00955108;
     const double len2 = static_cast<double>(len) * mem_00955100;

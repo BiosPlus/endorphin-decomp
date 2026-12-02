@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/Primitives/Plane.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "Primitives_Plane.h"
 
 // Known callee 0x00661A80: sub_00661A80 (Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065E440.)
 // Called thiscall on the global object with one stack argument; returns a pointer.
@@ -20,12 +21,12 @@ void fn_0053A610(void* self, uint32_t /*arg1*/, uint32_t /*arg2*/, uint32_t arg3
     if (global != nullptr) {
         void* subobject = (self != nullptr) ? reinterpret_cast<uint8_t*>(self) + 0x14 : nullptr;
         void* result = ((static_cast<void>(subobject), ext_00661A80(global)), static_cast<void*>(nullptr));
-        lift_field<void*>(self, 0x30) = result;
+        lift_field<void*>(self, lifted_layout::Primitives_Plane_Fields::kOffset_field_0x30) = result;
     }
 
-    lift_field<uint32_t>(self, 0x08) = arg3;
-    lift_field<uint32_t>(self, 0x20) = 0;
-    lift_field<uint8_t>(self, 0x04) = 1;
+    lift_field<uint32_t>(self, lifted_layout::Primitives_Plane_Fields::kOffset_field_0x08) = arg3;
+    lift_field<uint32_t>(self, lifted_layout::Primitives_Plane_Fields::kOffset_field_0x20) = 0;
+    lift_field<uint8_t>(self, lifted_layout::Primitives_Plane_Fields::kOffset_field_0x04) = 1;
 }
 
 // [0x0053B590] Primitives::Plane::vfunc_28 (277 bytes)
@@ -66,8 +67,8 @@ void fn_0053B590(void* self, uint32_t arg1) {
     mem_00925418(kGlRescaleNormal);       // glEnable
 
     // Element 2 then element 0 of the object at +0x20.
-    float* elem2 = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x20))), 2));
-    float* elem0 = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x20))), 0));
+    float* elem2 = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::Primitives_Plane_Fields::kOffset_field_0x20))), 2));
+    float* elem0 = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::Primitives_Plane_Fields::kOffset_field_0x20))), 0));
     mem_009254D8(static_cast<GLdouble>(*elem0),
                  static_cast<GLdouble>(*elem2),
                  0.0);                    // glScaled

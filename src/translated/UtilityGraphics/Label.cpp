@@ -1,6 +1,7 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/Label.cpp
 #include "lift_compat.h"
 #include "symbols_fwd.h"
+#include "UtilityGraphics_Label.h"
 
 // [0x00539340] UtilityGraphics::Label::vfunc_22 (101 bytes)
 namespace lift_00539340 {
@@ -25,14 +26,14 @@ typedef void(__thiscall* VirtualNoArgFn)(void*);
 // @field UtilityGraphics::Label +0x18 DWORD field_0x18
 // @field UtilityGraphics::Label +0x1C DWORD field_0x1C
 void fn_00539340(void* self, DWORD mode) {
-    if (lift_field<BYTE>(self, 0x0C) == 0) {
+    if (lift_field<BYTE>(self, lifted_layout::UtilityGraphics_Label_Fields::kOffset_field_0x0C) == 0) {
         return;
     }
     if (mode == 2) {
         return;
     }
 
-    DWORD colorPtr = lift_field<DWORD>(self, 0x18);
+    DWORD colorPtr = lift_field<DWORD>(self, lifted_layout::UtilityGraphics_Label_Fields::kOffset_field_0x18);
     if (colorPtr != 0) {
         const float* color = reinterpret_cast<const float*>(static_cast<uintptr_t>(colorPtr) + 8);
         (*reinterpret_cast<GlColor4fvFn*>(&mem_009254A8))(color);
@@ -40,7 +41,7 @@ void fn_00539340(void* self, DWORD mode) {
 
     (*reinterpret_cast<GlNoArgFn*>(&mem_00925414))();
 
-    DWORD objPtr = lift_field<DWORD>(self, 0x1C);
+    DWORD objPtr = lift_field<DWORD>(self, lifted_layout::UtilityGraphics_Label_Fields::kOffset_field_0x1C);
     if (objPtr != 0) {
         void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(objPtr));
         void** vtbl = *reinterpret_cast<void***>(obj);
@@ -51,7 +52,7 @@ void fn_00539340(void* self, DWORD mode) {
 
     (*reinterpret_cast<GlRasterPos2fFn*>(&mem_009254A0))(mem_00954350, 0.0f);
 
-    DWORD fmtPtr = lift_field<DWORD>(self, 0x14);
+    DWORD fmtPtr = lift_field<DWORD>(self, lifted_layout::UtilityGraphics_Label_Fields::kOffset_field_0x14);
     ext_0054C800(reinterpret_cast<const char*>(static_cast<uintptr_t>(fmtPtr)));
 
     (*reinterpret_cast<GlNoArgFn*>(&mem_00925404))();

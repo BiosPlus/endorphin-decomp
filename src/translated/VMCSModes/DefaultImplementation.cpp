@@ -163,7 +163,7 @@ namespace lift_004FA230 {
 // @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
 bool fn_004FA230(void* self) {
     uint8_t* const base = reinterpret_cast<uint8_t*>(self);
-    void* const p = *reinterpret_cast<void**>(base + 0x08);
+    void* const p = lift_field<void*>(base, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
     void* const q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x14);
     void* const obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(q) + 0x34);
 
@@ -2064,7 +2064,7 @@ void fn_004FA0A0(void* self_v) {
     // rdata references visible without executing them.
     const bool in_unwind_funclet = false;
     if (in_unwind_funclet) {
-        void* child = *reinterpret_cast<void**>(self + 0x08);
+        void* child = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
         void* child_obj = static_cast<uint8_t*>(child) + 0x14;
         ext_00472F70(child_obj);
         (void)&mem_00924E90;
@@ -2088,11 +2088,11 @@ void fn_004FA0A0(void* self_v) {
     ext_00493F80(sub + 0x258);
 
     // 0x004FA0F4-0x004FA0FA: child = self->delegate_0x8; sub_00474430(child->+0x14).
-    uint8_t* child = *reinterpret_cast<uint8_t**>(self + 0x08);
+    uint8_t* child = lift_field<uint8_t*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
     ext_00474430(child + 0x14);
 
     // 0x004FA152-0x004FA159: dispatch child index 5 with arg 0 (__thiscall on child).
-    uint8_t* child2 = *reinterpret_cast<uint8_t**>(self + 0x08);
+    uint8_t* child2 = lift_field<uint8_t*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
     ext_00469530(child2, static_cast<uint32_t>(5u), static_cast<uint32_t>(0));
 }
 } // namespace lift_004FA0A0
