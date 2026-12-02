@@ -6862,3 +6862,136 @@ uint8_t fn_0074A9E0(void* self, void* owner, uint32_t n, void* recs, const float
     return 1;
 }
 } // namespace lift_0074A9E0
+
+// [0x00749EB0] sub_00749EB0 (1104 bytes)
+namespace lift_00749EB0 {
+extern void* ext_0077FB40(void* self);
+extern int32_t ext_006DC480(void* self);
+extern void* ext_006C9490(void* self);
+extern void* ext_006C94B0(void* self);
+extern void* ext_006C94D0(void* self);
+extern void ext_006CA500(void* self, uint32_t n);
+extern void ext_006DA370(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern void* ext_006CA020(void* self, int n);
+extern void ext_006C9B70(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern uint32_t ext_006CA540(void* self, uint32_t value);
+extern void* ext_007AB2F0(void* self);
+extern void ext_007AB740(void* self, double a1);
+extern void ext_007AB450(void* self, void* arr, uint32_t count);
+extern void ext_007AB370(void* self);
+extern void ext_0077FC70(void* self, double a1, double a2, double a3, double a4);
+extern uint32_t ext_006C31E0(void* self);
+extern void ext_00700A40(void* self, const double* vec);
+extern uint32_t ext_006C3070(void* self);
+extern void ext_00715770(void* self, const void* src);
+extern void ext_006D80A0(void* self);
+
+static inline uint32_t fbits(float f) {
+    return std::bit_cast<uint32_t>(f);
+}
+
+static inline void* ptr_of(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+// @name Unknown::ProcessVec3RecordsAndDispatch
+// @class Unknown
+// @summary Walks a 28-byte record array and 3-float value array to populate three channels, or sets a single default/provided vec3 and dispatches; always returns true.
+// @field Unknown +0xae uint8_t field_0xae
+// @field Unknown +0xb2 uint8_t field_0xb2
+
+uint8_t fn_00749EB0(void* self, void* owner, uint32_t n, const void* recs, const float* vals) {
+    int32_t threshold = INT32_MIN;
+    uint32_t time_lo = 0;
+    uint32_t time_hi = 0;
+    uint64_t time_val = 0;
+    double vec4d[4];
+    ext_0077FB40(vec4d);
+
+    if (n > 1 && lift_field<uint8_t>(self, 0xae) != 0) {
+        void* entry = ptr_of(static_cast<uint32_t>(ext_006DC480(owner)));
+        void* ch0 = ext_006C9490(entry);
+        void* ch1 = ext_006C94B0(entry);
+        void* ch2 = ext_006C94D0(entry);
+
+        ext_006CA500(ch0, n);
+        ext_006CA500(ch1, n);
+        ext_006CA500(ch2, n);
+
+        const uint8_t* rec_bytes = static_cast<const uint8_t*>(recs);
+        const float* val_ptr = vals;
+
+        for (uint32_t i = 0; i < n; ++i) {
+            int32_t key = *reinterpret_cast<const int32_t*>(rec_bytes);
+            if (key > threshold) {
+                double d0 = static_cast<double>(val_ptr[0]);
+                double d1 = static_cast<double>(val_ptr[1]);
+                double d2 = static_cast<double>(val_ptr[2]);
+
+                threshold = key;
+                ext_006DA370(&time_val, 0, 0, static_cast<uint32_t>(key), 0, 6, 0);
+
+                uint16_t flags = *reinterpret_cast<const uint16_t*>(rec_bytes + 0x04);
+                double t0 = (flags & 1) ? static_cast<double>(*reinterpret_cast<const float*>(rec_bytes + 0x08)) : 0.0;
+                double t1 = (flags & 2) ? static_cast<double>(*reinterpret_cast<const float*>(rec_bytes + 0x0c)) : 0.0;
+                double t2 = (flags & 4) ? static_cast<double>(*reinterpret_cast<const float*>(rec_bytes + 0x10)) : 0.0;
+
+                uint32_t ft0 = fbits(static_cast<float>(t0));
+                uint32_t ft1 = fbits(static_cast<float>(t1));
+                uint32_t ft2 = fbits(static_cast<float>(t2));
+
+                uint32_t lo = static_cast<uint32_t>(time_val);
+                uint32_t hi = static_cast<uint32_t>(time_val >> 32);
+
+                ext_006C9B70(ext_006CA020(ch0, static_cast<int>(i)), lo, hi, fbits(static_cast<float>(d0)), ft0, ft1, ft2);
+                ext_006C9B70(ext_006CA020(ch1, static_cast<int>(i)), lo, hi, fbits(static_cast<float>(d1)), ft0, ft1, ft2);
+                ext_006C9B70(ext_006CA020(ch2, static_cast<int>(i)), lo, hi, fbits(static_cast<float>(d2)), ft0, ft1, ft2);
+            }
+            rec_bytes += 0x1c;
+            val_ptr += 3;
+        }
+
+        ext_006CA540(ch0, n);
+        ext_006CA540(ch1, n);
+        ext_006CA540(ch2, n);
+
+        if (lift_field<uint8_t>(self, 0xb2) != 0) {
+            uint8_t obj[0x90];
+            ext_007AB2F0(obj);
+            ext_007AB740(obj, 1.0);
+            void* arr[3] = { ch0, ch1, ch2 };
+            ext_007AB450(obj, arr, 3);
+            ext_007AB370(obj);
+        }
+    } else {
+        void* entry = ptr_of(static_cast<uint32_t>(ext_006DC480(owner)));
+        void* ch0 = ext_006C9490(entry);
+        void* ch1 = ext_006C94B0(entry);
+        void* ch2 = ext_006C94D0(entry);
+
+        if (vals != nullptr) {
+            vec4d[0] = static_cast<double>(vals[0]);
+            vec4d[1] = static_cast<double>(vals[1]);
+            vec4d[2] = static_cast<double>(vals[2]);
+        } else {
+            ext_0077FC70(vec4d, 1.0, 1.0, 1.0, 1.0);
+        }
+
+        if (ext_006C31E0(owner) != 0) {
+            ext_00700A40(ptr_of(ext_006C31E0(owner)), vec4d);
+        } else if (ext_006C3070(owner) != 0) {
+            ext_00715770(ptr_of(ext_006C3070(owner)), vec4d);
+        }
+
+        void* chs[3] = { ch0, ch1, ch2 };
+        for (int k = 0; k < 3; ++k) {
+            ext_006CA500(chs[k], 1);
+            ext_006C9B70(ext_006CA020(chs[k], 0), time_lo, time_hi, fbits(static_cast<float>(vec4d[k])), 0, 0, 0);
+            ext_006CA540(chs[k], 1);
+        }
+    }
+
+    ext_006D80A0(vec4d);
+    return 1;
+}
+} // namespace lift_00749EB0
