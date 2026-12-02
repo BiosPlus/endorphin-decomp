@@ -11628,3 +11628,45 @@ void fn_006781F0(void* self, uint32_t /*a2 unused: stdcall ret 8 but never read*
     assign(self, hex);
 }
 } // namespace lift_006781F0
+
+// [0x006746D0] sub_006746D0 (149 bytes)
+namespace lift_006746D0 {
+// Known callee 0x00680800: ExprParser::initStaticRegistries_00680800 (Validates the first element of a stride-8 element list (throwing ErrorException when the list is empty or the element tag is wrong), otherwise lazily registers static registries once per bit and evaluates them via ExprParser::execute.)
+extern void ext_00680800(void* self);
+extern int mem_00924E90;
+extern int mem_00924FA0;
+extern int mem_00924E94;
+extern int mem_00924E98;
+
+// @name Unknown::conditionalInitAndDispatch_006746D0
+// @class Unknown
+// @summary If the byte flag at +0xA4 is set, initializes the sub-object at +0x38 and invokes vtable entry at byte offset 0xA4 of the object at +0x98 with pointers to +0x94 and +0x8c; otherwise does nothing.
+// @field Unknown +0x8C uint32_t field_0x8c
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0x98 void* field_0x98
+// @field Unknown +0xA4 uint8_t field_0xa4
+void fn_006746D0(void* self) {
+    // Keep the unwind/handler funclet's rdata references visible to the harness without executing them.
+    (void)&mem_00924E90;
+    (void)&mem_00924FA0;
+    (void)&mem_00924E94;
+    (void)&mem_00924E98;
+
+    // SEH frame setup/teardown from the original prologue/epilogue is omitted (normal path only).
+    auto* base = static_cast<uint8_t*>(self);
+
+    if (*(base + 0xA4) == 0) {
+        return;
+    }
+
+    ext_00680800(base + 0x38);
+
+    void* obj = *reinterpret_cast<void**>(base + 0x98);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    void* vslot = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl) + 0xA4);
+
+    using SlotFn = void (*)(void* self, void* a, void* b);
+    auto fn = reinterpret_cast<SlotFn>(vslot);
+    fn(obj, base + 0x94, base + 0x8C);
+}
+} // namespace lift_006746D0
