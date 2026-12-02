@@ -11303,3 +11303,33 @@ void fn_007A2580(uint32_t* p, uint32_t index, void* dst) {
     }
 }
 } // namespace lift_007A2580
+
+// [0x007A4BE0]
+namespace lift_007A4BE0 {
+extern void ext_007AA510(uint32_t idx);
+extern void* ext_007A9880(uint32_t* p, uint32_t index);
+extern void ext_007A3E40(void* chunk, void* dst);
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B61218;
+
+// @name get3dsMaterialByIndex_007A4BE0
+// @summary Looks up a 3DS material chunk by index and parses it into dst.
+void fn_007A4BE0(uint32_t* p, uint32_t index, void* dst) {
+    if (dst == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void* chunk = ext_007A9880(p, index);
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    if (chunk != nullptr) {
+        ext_007A3E40(chunk, dst);
+    }
+}
+} // namespace lift_007A4BE0
