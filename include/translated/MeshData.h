@@ -12,11 +12,14 @@ struct MeshData_Fields {
     // +0xB   uint8_t                  field_0x0B  (evidence: 0x007A1670)
     // +0x22  uint16_t                 field_0x22  (evidence: 0x007A1670)
     // +0x24  uint16_t                 field_0x24  (evidence: 0x007A1670)
-    // +0x28  uint32_t                 count1  (evidence: 0x007A1670)
+    // +0x28  uint32_t                 count1  (evidence: 0x007A1670) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint32_t                 maxTriangles  (evidence: 0x007E3DB0) // CONFLICT: multiple definitions at +0x28
     // +0x2C  uint16_t                 field_0x2C  (evidence: 0x007A1670)
-    // +0x30  void*                    buf1_28b  (evidence: 0x007A1670)
+    // +0x30  void*                    buf1_28b  (evidence: 0x007A1670) // CONFLICT: multiple definitions at +0x30
+    // +0x30  void*                    queryTrianglesFn  (evidence: 0x007E3DB0) // CONFLICT: multiple definitions at +0x30
     // +0x34  void*                    buf1_12b  (evidence: 0x007A1670)
-    // +0x38  uint32_t                 count2  (evidence: 0x007A1670)
+    // +0x38  uint32_t                 count2  (evidence: 0x007A1670) // CONFLICT: multiple definitions at +0x38
+    // +0x38  void*                    triangleBuffer  (evidence: 0x007E3DB0) // CONFLICT: multiple definitions at +0x38
     // +0x3C  uint16_t                 field_0x3C  (evidence: 0x007A1670)
     // +0x40  void*                    buf2_28b  (evidence: 0x007A1670)
     // +0x44  void*                    buf2_12b  (evidence: 0x007A1670)

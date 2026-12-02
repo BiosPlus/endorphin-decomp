@@ -6291,3 +6291,113 @@ uint32_t sub_007E2B30(uint32_t* pair, uint8_t* outBuf) {
     return *reinterpret_cast<uint32_t*>(outBuf + 0x1c);
 }
 } // namespace lift_007E2B30
+
+// [0x007E3DB0]
+namespace lift_007E3DB0 {
+extern uint32_t __cdecl ext_007C6F70(uint32_t arg0);
+extern float __cdecl ext_007C6F30(void* self);
+extern uint32_t __cdecl ext_007C7000(uint32_t self);
+extern void __cdecl ext_007DB640(const float* src, const float* m, float* out);
+extern void __cdecl ext_007E0110(
+    const float* capsuleDir,
+    const float* capsulePos,
+    const void* triPtr,
+    float halfLen,
+    float capsuleRadius,
+    const float* matrix,
+    float threshold,
+    void* buffer);
+
+extern const float mem_0099EC88;
+extern const uint32_t mem_00AA7E40;
+extern void __cdecl ext_006A6EC0(void);
+extern void __cdecl ext_006A745E(void);
+
+// @name collideCapsuleMesh
+// @summary Transforms a capsule into mesh-local space, queries overlapping triangles, and accumulates normalized contact results.
+// @field CollisionPair +0x00 void* objA
+// @field CollisionPair +0x04 void* objB
+// @field MeshData +0x28 uint32_t maxTriangles
+// @field MeshData +0x30 void* queryTrianglesFn
+// @field MeshData +0x38 void* triangleBuffer
+// @field CapsuleData +0x10 float halfLength
+// @field CapsuleData +0x14 float radius
+// @field ContactBuffer +0x0C uint32_t field_0x0C
+// @field ContactBuffer +0x10 float normalX
+// @field ContactBuffer +0x14 float normalY
+// @field ContactBuffer +0x18 float normalZ
+// @field ContactBuffer +0x1C int32_t contactCount
+int __cdecl sub_007E3DB0(void* pair, void* contactOut)
+{
+    (void)mem_00AA7E40;
+    (void)&ext_006A6EC0;
+    (void)&ext_006A745E;
+
+    uint32_t* pairPtr = static_cast<uint32_t*>(pair);
+    const float* matA = reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_007C6F70(pairPtr[0])));
+    const float* matB = reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_007C6F70(pairPtr[1])));
+
+    double marginB = static_cast<double>(ext_007C6F30(reinterpret_cast<void*>(static_cast<uintptr_t>(pairPtr[1]))));
+    double marginA = static_cast<double>(ext_007C6F30(reinterpret_cast<void*>(static_cast<uintptr_t>(pairPtr[0]))));
+    float margin = static_cast<float>(marginA + marginB);
+
+    const float* capsuleData = reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_007C7000(pairPtr[0])));
+    uint8_t* meshData = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007C7000(pairPtr[1])));
+
+    uint8_t* outBytes = static_cast<uint8_t*>(contactOut);
+    lift_field<uint32_t>(outBytes, 0x0C) = 0;
+    lift_field<uint32_t>(outBytes, 0x1C) = 0;
+
+    float localDir[3];
+    localDir[0] = matB[1] * matA[9] + matB[0] * matA[8] + matB[2] * matA[10];
+    localDir[1] = matB[5] * matA[9] + matB[4] * matA[8] + matB[6] * matA[10];
+    localDir[2] = matB[9] * matA[9] + matB[8] * matA[8] + matB[10] * matA[10];
+
+    float localPos[3];
+    ext_007DB640(matA + 12, matB, localPos);
+
+    uint32_t maxTris = lift_field<uint32_t>(meshData, 0x28);
+    std::vector<uint8_t> triBuf(static_cast<size_t>(maxTris) * 0x1C);
+    lift_field<void*>(meshData, 0x38) = triBuf.data();
+
+    float queryRadius = capsuleData[4] + capsuleData[5] + margin;
+    using QueryTrisFn = int(__cdecl*)(void*, void*, float*, float, uint32_t);
+    QueryTrisFn queryFn = lift_field<QueryTrisFn>(meshData, 0x30);
+    int triCount = queryFn(pair, triBuf.data(), localPos, queryRadius, maxTris);
+    if (triCount == 0) {
+        return 0;
+    }
+
+    lift_field<float>(outBytes, 0x10) = 0.0f;
+    lift_field<float>(outBytes, 0x14) = 0.0f;
+    lift_field<float>(outBytes, 0x18) = 0.0f;
+
+    if (triCount > 0) {
+        uint8_t* triBase = lift_field<uint8_t*>(meshData, 0x38);
+        for (int i = 0; i < triCount; ++i) {
+            ext_007E0110(
+                localDir,
+                localPos,
+                triBase + static_cast<size_t>(i) * 0x1C,
+                capsuleData[5],
+                capsuleData[4],
+                matB,
+                margin,
+                contactOut);
+        }
+    }
+
+    float nx = lift_field<float>(outBytes, 0x10);
+    float ny = lift_field<float>(outBytes, 0x14);
+    float nz = lift_field<float>(outBytes, 0x18);
+    float lenSq = ny * ny + nx * nx + nz * nz;
+    if (lenSq > mem_0099EC88) {
+        float invLen = 1.0f / std::sqrt(lenSq);
+        lift_field<float>(outBytes, 0x10) = nx * invLen;
+        lift_field<float>(outBytes, 0x14) = ny * invLen;
+        lift_field<float>(outBytes, 0x18) = nz * invLen;
+    }
+
+    return lift_field<int32_t>(outBytes, 0x1C);
+}
+} // namespace lift_007E3DB0

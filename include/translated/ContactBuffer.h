@@ -10,8 +10,13 @@ namespace lifted_layout {
 struct ContactBuffer_Fields {
     // +0x4   uint8_t*                 data  (evidence: 0x007E0110)
     // +0xC   int32_t                  count  (evidence: 0x007E0110) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x007E3DB0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x007E1D70) // CONFLICT: multiple definitions at +0xC
-    // +0x10  float[3]                 field_0x10  (evidence: 0x007E1D70)
-    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x007E1D70)
+    // +0x10  float[3]                 field_0x10  (evidence: 0x007E1D70) // CONFLICT: multiple definitions at +0x10
+    // +0x10  float                    normalX  (evidence: 0x007E3DB0) // CONFLICT: multiple definitions at +0x10
+    // +0x14  float                    normalY  (evidence: 0x007E3DB0)
+    // +0x18  float                    normalZ  (evidence: 0x007E3DB0)
+    // +0x1C  int32_t                  contactCount  (evidence: 0x007E3DB0) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x007E1D70) // CONFLICT: multiple definitions at +0x1C
 };
 } // namespace lifted_layout
