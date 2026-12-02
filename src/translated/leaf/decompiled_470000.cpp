@@ -10382,3 +10382,185 @@ void __thiscall fn_0047CB30(void* self, uint32_t arg1, uint32_t arg2, void* arg3
     }
 }
 } // namespace lift_0047CB30
+
+// [0x00473940] sub_00473940 (669 bytes)
+namespace lift_00473940 {
+// @name Unknown::runPlaybackLoop_00473940
+// @class Unknown
+// @summary Marks the self+0x152 busy byte, then loops under the +0x154 critical section: it advances playback via ext_00473870, steps the list iterator at +0xF8+0xCC toward the cached key, and when the playback flag at +0x150 stays set it calls ext_00472E30, pumps the object at +0x30 through vtable slot 0x154, and finally runs ext_00472BA0 and signals the event vector at +0x160.
+// @field Unknown +0x30 DWORD field_0x30 (pointer to object with vtable)
+// @field Unknown +0xF8 DWORD field_0xf8 (pointer to playback state; list iterator at +0xCC)
+// @field Unknown +0x12C uint8_t field_0x12c
+// @field Unknown +0x14C int32_t field_0x14c (event index)
+// @field Unknown +0x150 uint8_t field_0x150 (playback active flag)
+// @field Unknown +0x151 uint8_t field_0x151 (restart request flag)
+// @field Unknown +0x152 uint8_t field_0x152 (busy flag)
+// @field Unknown +0x154 CriticalSectionLock field_0x154 (playback lock)
+// @field Unknown +0x158 DWORD field_0x158 (current counter)
+// @field Unknown +0x15C DWORD field_0x15c (counter limit)
+// @field Unknown +0x160 DWORD field_0x160 (event vector object)
+
+extern BOOL ext_0067AEF0(void* self, INT index);
+extern void ext_0065C640(void* self);
+extern void ext_0065C650(void* self);
+extern void ext_00473870(void* self);
+extern void ext_00661F70(void* self, INT targetKey);
+extern bool ext_00472E30(void* self);
+extern void ext_00472BA0(void* self);
+extern BOOL ext_0067AEB0(void* self, INT index);
+extern int mem_00925134;
+extern uint8_t mem_00AEE8AC;
+extern int mem_00924E90;
+extern int mem_00924E94;
+extern int mem_00924E98;
+extern int mem_00924FA0;
+extern uint8_t mem_00B58DFC;
+extern void* ext_00435D00(void* os, ...);
+
+namespace {
+
+// Reads a 32-bit pointer-sized field stored in the object at base+off.
+void* ptrAt(const void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<DWORD>(base, off)));
+}
+
+// MSVCR80!_invalid_parameter_noinfo via its IAT slot (real access in the original).
+void invalidParam() {
+    using Fn = void (*)();
+    (*reinterpret_cast<Fn*>(&mem_00925134))();
+}
+
+// Reads a 32-bit IAT/data slot value as a pointer.
+void* slotValue(const int& slot) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(slot)));
+}
+
+} // namespace
+
+// Catch funclet for the ErrorException handler (0x00473B5B). Reached only by
+// unwinding; prints the exception message via the cout/endl slots.
+void catchFunclet_00473B5B(void* frame) {
+    using StreamFn = void* (*)(void*, void*);
+    using ManipFn = void* (*)(void*, void*);
+
+    void* cout = slotValue(mem_00924FA0);
+    void* endl = slotValue(mem_00924E90);
+    void* exc = ptrAt(frame, -0x24);
+    void* os = nullptr;
+    if (mem_00B58DFC == 0) {
+        void* r = ext_00435D00(cout, "ErrorException: ", ptrAt(exc, 0xc));
+        os = reinterpret_cast<StreamFn>(slotValue(mem_00924E94))(r, ptrAt(exc, 0xc));
+    } else {
+        os = ext_00435D00(cout, "ErrorException", nullptr);
+    }
+    (void)reinterpret_cast<ManipFn>(slotValue(mem_00924E98))(os, endl);
+}
+
+void fn_00473940(void* self) {
+    using GetFn = void* (*)(void*);
+    using VoidFn = void (*)(void*);
+
+    lift_field<uint8_t>(self, 0x152) = 1;
+    (void)ext_0067AEF0(static_cast<uint8_t*>(self) + 0x160, lift_field<INT>(self, 0x14c));
+
+restart:
+    {
+        void* cs154 = static_cast<uint8_t*>(self) + 0x154;
+        ext_0065C640(cs154);
+        if (lift_field<uint8_t>(self, 0x150) == 0) {
+            ext_0065C650(cs154);
+            goto tail;
+        }
+
+        // Pre-step: lock the object at +0x30's critical section and the global lock.
+        {
+            void* obj = ptrAt(self, 0x30);
+            void* vt = ptrAt(obj, 0);
+            void* cs2 = reinterpret_cast<GetFn>(ptrAt(vt, 0x1d8))(obj);
+            ext_0065C640(cs2);
+            void* gLock = &mem_00AEE8AC;
+            ext_0065C640(gLock);
+
+            uint8_t* iter = static_cast<uint8_t*>(ptrAt(self, 0xf8)) + 0xcc;
+            if (lift_field<DWORD>(iter, 8) == 0) {
+                invalidParam();
+            }
+            if (lift_field<DWORD>(iter, 0xc) == lift_field<DWORD>(ptrAt(iter, 8), 4)) {
+                invalidParam();
+            }
+            INT target = lift_field<INT>(ptrAt(iter, 0xc), 8);
+
+            ext_00473870(self);
+
+            iter = static_cast<uint8_t*>(ptrAt(self, 0xf8)) + 0xcc;
+            if (lift_field<DWORD>(iter, 8) == 0) {
+                invalidParam();
+            }
+            if (lift_field<DWORD>(iter, 0xc) == lift_field<DWORD>(ptrAt(iter, 8), 4)) {
+                invalidParam();
+            }
+            INT current = lift_field<INT>(ptrAt(iter, 0xc), 8);
+            if (target > 0 && target != current) {
+                ext_00661F70(iter, target);
+            }
+
+            ext_0065C650(gLock);
+            ext_0065C650(cs2);
+            ext_0065C650(cs154);
+            lift_field<uint8_t>(self, 0x151) = 0;
+        }
+    }
+
+    // Main loop over the playback counter.
+    for (;;) {
+        if (lift_field<uint8_t>(self, 0x150) == 0) {
+            goto checkRestart;
+        }
+        if (lift_field<DWORD>(self, 0x158) >= lift_field<DWORD>(self, 0x15c)) {
+            goto checkRestart;
+        }
+        if (lift_field<uint8_t>(self, 0x151) != 0) {
+            goto restart;
+        }
+
+        {
+            void* cs154 = static_cast<uint8_t*>(self) + 0x154;
+            ext_0065C640(cs154);
+            bool active = lift_field<uint8_t>(self, 0x150) != 0;
+            lift_field<uint8_t>(self, 0x151) = 0;
+            if (!active) {
+                ext_0065C650(cs154);
+                goto checkRestart;
+            }
+
+            ext_00472E30(self);
+
+            {
+                void* obj = ptrAt(self, 0x30);
+                void* vt = ptrAt(obj, 0);
+                reinterpret_cast<VoidFn>(ptrAt(vt, 0x154))(obj);
+            }
+
+            if (lift_field<uint8_t>(self, 0x150) == 0) {
+                ext_0065C650(cs154);
+                goto checkRestart;
+            }
+            if (lift_field<uint8_t>(self, 0x12c) == 0) {
+                ext_0065C650(cs154);
+                return;
+            }
+            ext_0065C650(cs154);
+        }
+    }
+
+checkRestart:
+    if (lift_field<uint8_t>(self, 0x151) != 0) {
+        goto restart;
+    }
+    ext_00472BA0(self);
+
+tail:
+    lift_field<uint8_t>(self, 0x152) = 0;
+    (void)ext_0067AEB0(static_cast<uint8_t*>(self) + 0x160, lift_field<INT>(self, 0x14c));
+}
+} // namespace lift_00473940
