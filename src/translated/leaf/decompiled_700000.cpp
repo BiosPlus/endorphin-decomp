@@ -11359,3 +11359,32 @@ void* __thiscall fn_0070E3D0(void* self, void* arg) {
     return self;
 }
 } // namespace lift_0070E3D0
+
+// [0x007050F0] sub_007050F0 (75 bytes)
+namespace lift_007050F0 {
+extern uint8_t __thiscall ext_00711A50(void* self);
+extern void __thiscall ext_006DD040(void* self, void* item, void* arg);
+
+// @name Unknown::processMatchingItems_007050F0
+// @class Unknown
+// @summary Iterates over items in self->field_0xf0 and calls ext_006DD040 for each item where ext_00711A50 returns nonzero.
+// @field Unknown +0xf0 void* field_0xf0
+// @field Unknown +0xc0 int32_t field_0xc0
+// @field Unknown +0xd0 void** field_0xd0
+void __thiscall fn_007050F0(void* self, void* arg) {
+    void* container = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0xf0);
+    int32_t count = *reinterpret_cast<int32_t*>(static_cast<uint8_t*>(container) + 0xc0);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* current_container = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0xf0);
+        void** items = *reinterpret_cast<void***>(static_cast<uint8_t*>(current_container) + 0xd0);
+        void* item = items[i];
+        if (ext_00711A50(item) != 0) {
+            ext_006DD040(self, item, arg);
+        }
+    }
+}
+} // namespace lift_007050F0
