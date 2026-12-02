@@ -8436,3 +8436,24 @@ void* fn_006453B0(void* self, void* arg0) {
     return self;
 }
 } // namespace lift_006453B0
+
+// [0x00648960] sub_00648960 (28 bytes)
+namespace lift_00648960 {
+extern void ext_0065BF70(void* self);
+extern void ext_0065BB70(void* self);
+// Known callee 0x0065B5E0: Unknown::processCollisionAndRebuild_0065B5E0 (Runs processCollisionBuckets on self->+0x34 using two indirected fields, then tail-calls clearAndRebuildActiveNodes on self.)
+extern void ext_0065B5E0(void* self);
+
+// @name Unknown::dispatchSubobjects_00648960
+// @class Unknown
+// @summary Calls ext_0065BF70 on self->+0x28 and ext_0065BB70 on self->+0x2c, then tail-calls ext_0065B5E0 with self->+0x30 as this.
+// @field Unknown +0x28 void* field_0x28
+// @field Unknown +0x2c void* field_0x2c
+// @field Unknown +0x30 void* field_0x30
+
+void fn_00648960(void* self) {
+    ext_0065BF70(lift_field<void*>(self, 0x28));
+    ext_0065BB70(lift_field<void*>(self, 0x2c));
+    ext_0065B5E0(lift_field<void*>(self, 0x30));
+}
+} // namespace lift_00648960
