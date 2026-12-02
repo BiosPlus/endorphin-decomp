@@ -6285,3 +6285,39 @@ double fn_005193A0(void* self, int32_t index) {
     return dval;
 }
 } // namespace lift_005193A0
+
+// [0x0051E000] sub_0051E000 (49 bytes)
+namespace lift_0051E000 {
+// Known callee 0x00680800: ExprParser::initStaticRegistries_00680800 (Validates the first element of a stride-8 element list (throwing ErrorException when the list is empty or the element tag is wrong), otherwise lazily registers static registries once per bit and evaluates them via ExprParser::execute.)
+extern void ext_00680800();
+
+// @name Unknown::initAndEvalFlag_0051E000
+// @class Unknown
+// @summary If the gate field at +0xb8 is set, runs the static-registry initializer, calls the vtable slot 3 method of the object at +0x58 to produce a byte, and stores it into the byte at +0xc0 of the object at +0xbc; otherwise returns 0.
+// @field Unknown +0x54 uint32_t field_0x54
+// @field Unknown +0x58 void* field_0x58
+// @field Unknown +0xb8 uint32_t field_0xb8
+// @field Unknown +0xbc void* field_0xbc
+uint8_t fn_0051E000(void* self) {
+    auto* base = reinterpret_cast<uint8_t*>(self);
+
+    if (lift_field<uint32_t>(base, 0xb8) == 0) {
+        return 0;
+    }
+
+    ext_00680800();
+
+    // Vtable slot 3 (offset 0x0c) on the object at +0x58; receives &self->field_0x54.
+    void* obj = lift_field<void*>(base, 0x58);
+    void** vtable = *reinterpret_cast<void***>(obj);
+    using SlotFn = uint8_t (*)(void* thisPtr, void* out);
+    auto slot = reinterpret_cast<SlotFn>(vtable[3]);
+    uint8_t result = slot(obj, base + 0x54);
+
+    // Byte store at [ecx+0xc0] where ecx = self->field_0xbc (a different object; its layout is not recovered here).
+    auto* target = reinterpret_cast<uint8_t*>(lift_field<void*>(base, 0xbc));
+    target[0xc0] = result;
+
+    return result;
+}
+} // namespace lift_0051E000
