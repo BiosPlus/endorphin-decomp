@@ -9794,3 +9794,111 @@ extern void* __thiscall fn_0072DDD0(void* self, void* sub, uint8_t flag) {
     return nullptr;
 }
 } // namespace lift_0072DDD0
+
+// [0x0072DC80] sub_0072DC80 (326 bytes)
+namespace lift_0072DC80 {
+// Known callee 0x0072CB90: sub_0072CB90 (no args; returns a freshly built scratch object).
+extern void* ext_0072CB90();
+// Known callee 0x0072EFC0: FbxReader::readSummary (thiscall: self, int32_t* outIndex -> bool).
+extern bool ext_0072EFC0(void* self, int32_t* outIndex);
+// Known callee 0x0072B130: Unknown::InitSubobjects (thiscall: self).
+extern void ext_0072B130(void* self);
+// Known callee 0x006D3D30: Unknown::appendVirtualSlot23Result_006D3D30 (thiscall: self -> int32_t).
+extern int32_t ext_006D3D30(void* self);
+// Known callee 0x0072B0A0: Unknown::copyEmbeddedObjects_0072B0A0 (thiscall: self, other -> void*).
+extern void* ext_0072B0A0(void* self, void* other);
+// Known callee 0x006F9CD0: Unknown::copyFrom_006F9CD0 (thiscall: self, src -> void*).
+extern void* ext_006F9CD0(void* self, void* src);
+// Known callee 0x00724FB0: Unknown::DecrementClampZero (thiscall: self -> uint32_t).
+extern uint32_t ext_00724FB0(void* self);
+// Known callee 0x0072F230: SceneWriter::writeHeaderAndTakes (thiscall: self, int32_t flag).
+extern void ext_0072F230(void* self, int32_t flag);
+
+// Guest (32-bit) pointer helpers: pointer-sized fields are stored as uint32_t.
+static inline void* ptr32(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name Unknown::loadSummaryAndMerge_0072DC80
+// @class Unknown
+// @summary Reads an FBX Summary into a scratch object, merges its child objects, item array and count with other, writes the header/takes, then destroys the scratch object.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0xac uint32_t field_0xac
+// @field Unknown +0xb4 uint32_t tempSummary
+// @field Unknown +0xf0 int32_t itemCount
+// @field Unknown +0x100 uint32_t itemArray
+// @field Unknown +0x154 uint32_t childObj
+// @field Unknown +0x1c8 int32_t field_0x1c8
+bool fn_0072DC80(void* self, void* other) {
+    // Early out unless self->+0xac is set and its +0x1c8 sentinel is -1.
+    const uint32_t aPtr = lift_field<uint32_t>(self, 0xac);
+    if (aPtr == 0) {
+        return false;
+    }
+    if (lift_field<int32_t>(ptr32(aPtr), 0x1c8) != -1) {
+        return false;
+    }
+
+    // Scratch object becomes self->+0xb4 while the summary is read into it.
+    void* temp = ext_0072CB90();
+    lift_field<uint32_t>(self, 0xb4) = addr32(temp);
+
+    int32_t outIndex = 0;
+    const bool ok = ext_0072EFC0(self, &outIndex);
+
+    if (ok) {
+        void* newObj = ptr32(lift_field<uint32_t>(self, 0xb4));
+        const uint32_t newChild = lift_field<uint32_t>(newObj, 0x154);
+        const uint32_t otherChild = lift_field<uint32_t>(other, 0x154);
+
+        if (newChild != 0) {
+            if (otherChild != 0) {
+                ext_0072B0A0(ptr32(newChild), ptr32(otherChild));
+            } else {
+                ext_0072B130(ptr32(newChild));
+            }
+        } else if (otherChild != 0) {
+            const int32_t v = ext_006D3D30(ptr32(lift_field<uint32_t>(self, 0x04)));
+            const uint32_t child = static_cast<uint32_t>(v);
+            lift_field<uint32_t>(newObj, 0x154) = child;
+            ext_0072B0A0(ptr32(child), ptr32(lift_field<uint32_t>(other, 0x154)));
+        }
+
+        // Merge item arrays: count = min(new->+0xf0, other->+0xf0) (signed).
+        void* nObj = ptr32(lift_field<uint32_t>(self, 0xb4));
+        const int32_t nCount = lift_field<int32_t>(nObj, 0xf0);
+        const int32_t oCount = lift_field<int32_t>(other, 0xf0);
+        const int32_t n = (nCount > oCount) ? oCount : nCount;
+
+        for (int32_t i = 0; i < n; ++i) {
+            const uint32_t srcArr = lift_field<uint32_t>(other, 0x100);
+            const uint32_t src = lift_field<uint32_t>(ptr32(srcArr), 4 * static_cast<ptrdiff_t>(i));
+            const uint32_t dstArr = lift_field<uint32_t>(nObj, 0x100);
+            const uint32_t dst = lift_field<uint32_t>(ptr32(dstArr), 4 * static_cast<ptrdiff_t>(i));
+            ext_006F9CD0(ptr32(dst), ptr32(src));
+        }
+
+        // Writer flag: low byte = (outIndex == DecrementClampZero(self->+0xac + 4) - 1);
+        // upper bytes keep the merged count, as the original byte store leaves them.
+        const uint32_t aPtrNow = lift_field<uint32_t>(self, 0xac);
+        const uint32_t dec = ext_00724FB0(ptr32(aPtrNow + 4)) - 1u;
+        const bool flag = (static_cast<uint32_t>(outIndex) == dec);
+        const int32_t arg = static_cast<int32_t>(
+            (static_cast<uint32_t>(n) & 0xFFFFFF00u) | (flag ? 1u : 0u));
+        ext_0072F230(self, arg);
+    }
+
+    // Destroy the scratch object through its vtable slot 1 (flag 0).
+    lift_field<uint32_t>(self, 0xb4) = 0;
+    const uint32_t vtbl = lift_field<uint32_t>(temp, 0);
+    const uint32_t dtorSlot = lift_field<uint32_t>(ptr32(vtbl), 4);
+    using VirtDtorFn = void (*)(void*, int32_t);
+    reinterpret_cast<VirtDtorFn>(static_cast<uintptr_t>(dtorSlot))(temp, 0);
+
+    return false;
+}
+} // namespace lift_0072DC80
