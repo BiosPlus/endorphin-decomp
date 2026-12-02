@@ -10575,3 +10575,429 @@ uint32_t fn_008076C0(void* self, uint32_t flag, uint8_t* buf, uint32_t bufLen) {
     return 0;
 }
 } // namespace lift_008076C0
+
+// [0x00804CA0]
+namespace lift_00804CA0 {
+// @name hasp_logout_00804CA0
+// @summary HASP API dispatch/wrapper block: logout, cleanup, crypt, time, update, info, and TLS string copy.
+
+extern void __cdecl ext_0080A6A0(uint32_t src);
+extern uint32_t __cdecl ext_0080A9D0(uint32_t handle, uint32_t* out_state, uint32_t* out_value);
+extern void __cdecl ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t __cdecl ext_00805F40(uint32_t handle);
+extern void __cdecl ext_0080AC00();
+extern uint32_t __cdecl ext_0080A690(uint32_t value);
+extern uint32_t __cdecl ext_008076C0(uint32_t self, uint32_t flag, uint32_t buf, uint32_t bufLen);
+extern uint16_t __cdecl ext_0080ACF0(uint32_t op, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern uint32_t __cdecl ext_0080B060(uint32_t arg);
+extern void __cdecl ext_0080A750(uint32_t str);
+extern uint32_t __cdecl ext_00805D30(uint32_t unixSecLo, uint32_t unixSecHi, uint32_t* outDay, uint32_t* outMonth, uint32_t* outYear, uint32_t* outHour, uint32_t* outMinute, uint32_t* outSecond);
+extern void* __cdecl ext_0080B560(void* hMem);
+extern uint32_t __cdecl ext_0080B210(const char* xmlStr, uint8_t** outBuf, uint32_t* outLen);
+extern uint32_t __cdecl ext_0080C7E0(uint32_t rec, uint32_t cb);
+extern uint32_t __cdecl ext_0080C4F0(uint32_t hdr, uint8_t** outp);
+extern uint32_t __cdecl ext_0080D6E0(uint32_t a1, uint32_t a2, uint8_t* a3, uint32_t* out);
+extern uint32_t __cdecl ext_0080C690(void* hMem);
+extern uint32_t __cdecl ext_0080C940(uint32_t node);
+extern void __cdecl ext_00809DF0(uint32_t obj);
+extern uint32_t __cdecl ext_0080C350(uint32_t src, uint32_t is_base64, uint8_t* out);
+extern uint32_t __cdecl ext_0080A540(const void* sig_info, const void* expected_digest, const uint8_t* pub_key_buf);
+extern uint32_t __cdecl ext_00809E90(uint32_t obj, const uint8_t* digest, uint32_t arg3);
+extern uint32_t __cdecl ext_0080AA80(uint32_t packed, uint32_t* out);
+extern uint32_t __cdecl ext_0080B5F0(uint32_t a, uint32_t b);
+extern uint32_t __cdecl ext_00808D90(uint32_t ctx, uint32_t outBuf, const void* arg3);
+extern uint32_t __cdecl ext_00808320(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t outp);
+extern uint32_t __cdecl ext_0080A8A0(uint32_t* out_ptr);
+
+static inline void* u32_to_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+uint32_t __stdcall fn_00804CA0(uint32_t handle) {
+    ext_0080A6A0(0x00AB2DC4u);
+
+    uint32_t state = 0;
+    uint32_t err = ext_0080A9D0(handle, &state, nullptr);
+    if (err != 0) {
+        ext_0080A800(0x00AB2DD8u, err);
+        return err;
+    }
+
+    uint32_t masked = state & 0xFFFF0000u;
+    if (masked != 0xFFFF0000u && masked != 0xFFFE0000u) {
+        ext_0080A800(0x00AB2E44u, 0x2BAu);
+        return 0x2BAu;
+    }
+
+    ext_0080A800(0x00AB2DF8u, state);
+    uint32_t res = ext_00805F40(handle);
+    ext_0080A800(0x00AB2E24u, res);
+    return res;
+}
+
+static uint32_t __cdecl fn_00804D40() {
+    ext_0080AC00();
+    return 0;
+}
+
+static uint32_t __stdcall fn_00804D50(uint32_t arg) {
+    if ((arg & 0xFFFFFFFEu) != 0) {
+        return 0x1F5u;
+    }
+    ext_0080A690(arg & 1u);
+    return 0;
+}
+
+static uint32_t __stdcall fn_00804D80(uint32_t handle, uint32_t buf, uint32_t len) {
+    ext_0080A6A0(0x00AB2E64u);
+    if (len < 8u) {
+        ext_0080A800(0x00AB2E78u, 8u);
+        return 8u;
+    }
+
+    uint32_t state = 0;
+    uint32_t val = 0;
+    uint32_t err = ext_0080A9D0(handle, &state, &val);
+    if (err != 0) {
+        ext_0080A800(0x00AB2E98u, err);
+        return err;
+    }
+
+    if (len < 0x10u) {
+        ext_0080A800(0x00AB2EB8u, 8u);
+        return 8u;
+    }
+
+    if ((state & 0xFFFF0000u) != 0xFFFF0000u) {
+        ext_0080A800(0x00AB2F24u, 0x2BAu);
+        return 0x2BAu;
+    }
+
+    ext_0080A800(0x00AB2ED8u, state);
+    uint32_t res = ext_008076C0(val, 0u, buf, len);
+    ext_0080A800(0x00AB2F04u, res);
+    return res;
+}
+
+static uint32_t __stdcall fn_00804E80(uint32_t handle, uint32_t buf, uint32_t len) {
+    ext_0080A6A0(0x00AB2F44u);
+    if (len < 8u) {
+        ext_0080A800(0x00AB2F58u, 8u);
+        return 8u;
+    }
+
+    uint32_t state = 0;
+    uint32_t val = 0;
+    uint32_t err = ext_0080A9D0(handle, &state, &val);
+    if (err != 0) {
+        ext_0080A800(0x00AB2F78u, err);
+        return err;
+    }
+
+    if (len < 0x10u) {
+        ext_0080A800(0x00AB2F98u, 8u);
+        return 8u;
+    }
+
+    if ((state & 0xFFFF0000u) != 0xFFFF0000u) {
+        ext_0080A800(0x00AB3004u, 0x2BAu);
+        return 0x2BAu;
+    }
+
+    ext_0080A800(0x00AB2FB8u, state);
+    uint32_t res = ext_008076C0(val, 1u, buf, len);
+    ext_0080A800(0x00AB2FE4u, res);
+    return res;
+}
+
+static uint32_t __stdcall fn_00804F80(uint32_t handle, uint32_t a2, uint32_t len) {
+    ext_0080A6A0(0x00AB3024u);
+    if (len < 8u) {
+        ext_0080A800(0x00AB3040u, 8u);
+        return 8u;
+    }
+
+    uint32_t val = 0;
+    uint32_t state = 0;
+    uint32_t err = ext_0080A9D0(handle, &val, &state);
+    if (err != 0) {
+        ext_0080A800(0x00AB3068u, err);
+        return err;
+    }
+
+    if ((state & 0xFFFF0000u) != 0xFFFF0000u) {
+        ext_0080A800(0x00AB3090u, 6u);
+        return 6u;
+    }
+
+    lift_field<uint16_t>(u32_to_ptr(val), 0x18) = 0x13Cu;
+    ext_0080ACF0(2u, a2, len, val);
+    uint16_t code = lift_field<uint16_t>(u32_to_ptr(a2), 0x1A);
+    if (code != 0) {
+        ext_0080A800(0x00AB30B8u, code);
+    }
+    uint32_t res = ext_0080B060(code);
+    ext_0080A800(0x00AB30E8u, res);
+    return res;
+}
+
+static uint32_t __stdcall fn_00805080(uint32_t handle, uint32_t a2, uint32_t len) {
+    ext_0080A6A0(0x00AB3110u);
+    if (len < 8u) {
+        ext_0080A800(0x00AB312Cu, 8u);
+        return 8u;
+    }
+
+    uint32_t val = 0;
+    uint32_t state = 0;
+    uint32_t err = ext_0080A9D0(handle, &val, &state);
+    if (err != 0) {
+        ext_0080A800(0x00AB3154u, err);
+        return err;
+    }
+
+    if ((state & 0xFFFF0000u) != 0xFFFF0000u) {
+        ext_0080A800(0x00AB317Cu, 6u);
+        return 6u;
+    }
+
+    lift_field<uint16_t>(u32_to_ptr(val), 0x18) = 0x13Du;
+    ext_0080ACF0(3u, a2, len, val);
+    uint16_t code = lift_field<uint16_t>(u32_to_ptr(a2), 0x1A);
+    if (code != 0) {
+        ext_0080A800(0x00AB31A4u, code);
+    }
+    uint32_t res = ext_0080B060(code);
+    ext_0080A800(0x00AB31D4u, res);
+    return res;
+}
+
+static uint32_t __stdcall fn_00805180(uint32_t handle, uint32_t unixLo, uint32_t unixHi) {
+    ext_0080A6A0(0x00AB31FCu);
+
+    uint32_t val = 0;
+    uint32_t state = 0;
+    uint32_t err = ext_0080A9D0(handle, &val, &state);
+    if (err != 0) {
+        ext_0080A800(0x00AB3218u, err);
+        return err;
+    }
+
+    if ((state & 0xFFFF0000u) != 0xFFFF0000u) {
+        ext_0080A800(0x00AB3240u, 6u);
+        return 6u;
+    }
+
+    if (lift_field<uint16_t>(u32_to_ptr(val), 0x1C) == 2u) {
+        ext_0080A750(0x00AB3268u);
+        return 0xCu;
+    }
+
+    uint32_t day = 0, month = 0, year = 0, hour = 0, minute = 0, second = 0;
+    ext_00805D30(unixLo, unixHi, &day, &month, &year, &hour, &minute, &second);
+    if (year < 0x7C8u || year > 0x82Bu) {
+        ext_0080A800(0x00AB32A4u, 0x18u);
+        return 0x18u;
+    }
+
+    lift_field<uint16_t>(u32_to_ptr(val), 0x10) = static_cast<uint16_t>(hour);
+    lift_field<uint16_t>(u32_to_ptr(val), 0x82) = static_cast<uint16_t>(minute);
+    lift_field<uint16_t>(u32_to_ptr(val), 0x84) = static_cast<uint16_t>(second);
+    lift_field<uint16_t>(u32_to_ptr(val), 0x18) = 0x130u;
+    ext_0080ACF0(1u, val, 0u, 0u);
+
+    uint16_t code = lift_field<uint16_t>(u32_to_ptr(val), 0x1A);
+    if (code != 0) {
+        ext_0080A800(0x00AB32CCu, code);
+        uint32_t res = ext_0080B060(code);
+        ext_0080A800(0x00AB32FCu, res);
+        return res;
+    }
+
+    year -= (year >= 0x7D0u) ? 0x7D0u : 0x76Cu;
+    lift_field<uint16_t>(u32_to_ptr(val), 0x10) = static_cast<uint16_t>(day);
+    lift_field<uint16_t>(u32_to_ptr(val), 0x82) = static_cast<uint16_t>(month);
+    lift_field<uint16_t>(u32_to_ptr(val), 0x84) = static_cast<uint16_t>(year);
+    lift_field<uint16_t>(u32_to_ptr(val), 0x18) = 0x132u;
+    ext_0080ACF0(1u, val, 0u, 0u);
+
+    code = lift_field<uint16_t>(u32_to_ptr(val), 0x1A);
+    if (code != 0) {
+        ext_0080A800(0x00AB3324u, code);
+    }
+    uint32_t res = ext_0080B060(code);
+    ext_0080A800(0x00AB3354u, res);
+    return res;
+}
+
+static uint32_t __stdcall fn_008053A0(uint32_t handle, uint32_t arg2) {
+    ext_0080A6A0(0x00AB337Cu);
+
+    uint32_t val = 0;
+    uint32_t state = 0;
+    uint32_t err = ext_0080A9D0(handle, &val, &state);
+    if (err != 0) {
+        ext_0080A800(0x00AB339Cu, err);
+        return err;
+    }
+
+    if ((state & 0xFFFF0000u) != 0xFFFF0000u) {
+        ext_0080A800(0x00AB33C8u, 6u);
+        return 6u;
+    }
+
+    if (lift_field<uint16_t>(u32_to_ptr(val), 0x1C) == 1u) {
+        ext_0080A800(0x00AB33F4u, 0x10u);
+        return 0x10u;
+    }
+
+    lift_field<uint16_t>(u32_to_ptr(val), 0x18) = 0x17Du;
+    lift_field<uint16_t>(u32_to_ptr(val), 0x10) = static_cast<uint16_t>(arg2);
+    ext_0080ACF0(1u, val, 0u, 0u);
+
+    uint16_t code = lift_field<uint16_t>(u32_to_ptr(val), 0x1A);
+    if (code != 0) {
+        ext_0080A800(0x00AB3420u, code);
+    }
+    uint32_t res = ext_0080B060(code);
+    ext_0080A800(0x00AB345Cu, res);
+    return res;
+}
+
+static void* __stdcall fn_008054A0(void* hMem) {
+    return ext_0080B560(hMem);
+}
+
+static uint32_t __stdcall fn_008054B0(const char* xmlStr, uint32_t arg2) {
+    ext_0080A6A0(0x00AB3488u);
+
+    uint32_t vtcObj = 0;
+    uint8_t* decodedBuf = nullptr;
+    uint32_t decodedLen = 0;
+    uint32_t err = ext_0080B210(xmlStr, &decodedBuf, &decodedLen);
+    if (err != 0) {
+        ext_0080A800(0x00AB349Cu, err);
+        return err;
+    }
+
+    uint32_t regNode = ext_0080C7E0(0x00AB34BCu, 0x0080A600u);
+    if (regNode == 0 || ext_0080C4F0(0x00AB5E50u, &decodedBuf) != 0) {
+        ext_0080B560(decodedBuf);
+        ext_0080A800(0x00AB34CCu, 0x2BBu);
+        return 0x2BBu;
+    }
+
+    if (ext_0080D6E0(0u, decodedLen, decodedBuf, &vtcObj) != 0) {
+        ext_0080C690(decodedBuf);
+        ext_0080B560(decodedBuf);
+        ext_0080A800(0x00AB34ECu, 0x13u);
+        return 0x13u;
+    }
+
+    ext_0080C690(decodedBuf);
+    if (ext_0080C940(regNode) != 0) {
+        ext_0080B560(decodedBuf);
+        ext_0080A800(0x00AB34CCu, 0x2BBu);
+        return 0x2BBu;
+    }
+
+    ext_0080B560(decodedBuf);
+    if (vtcObj == 0) {
+        ext_0080A800(0x00AB350Cu, 0x11u);
+        return 0x11u;
+    }
+
+    if (lift_field<uint32_t>(u32_to_ptr(vtcObj), 0x00) != 0x00767463u) {
+        ext_00809DF0(vtcObj);
+        ext_0080A800(0x00AB350Cu, 0x11u);
+        return 0x11u;
+    }
+
+    if (lift_field<uint32_t>(u32_to_ptr(vtcObj), 0x0C) != 0 && arg2 == 0) {
+        ext_00809DF0(vtcObj);
+        ext_0080A800(0x00AB352Cu, 0x1Au);
+        return 0x1Au;
+    }
+
+    if (lift_field<uint32_t>(u32_to_ptr(vtcObj), 0x04) == 0 || lift_field<uint32_t>(u32_to_ptr(vtcObj), 0x08) == 0) {
+        ext_00809DF0(vtcObj);
+        ext_0080A750(0x00AB354Cu);
+        return 0x13u;
+    }
+
+    uint8_t digest[0x200];
+    if (ext_0080C350(lift_field<uint32_t>(u32_to_ptr(vtcObj), 0x08), 0u, digest) != 0) {
+        ext_00809DF0(vtcObj);
+        ext_0080A750(0x00AB3580u);
+        return 0x13u;
+    }
+
+    uint32_t sigErr = ext_0080A540(&lift_field<uint8_t>(u32_to_ptr(vtcObj), 0x18), &lift_field<uint8_t>(u32_to_ptr(vtcObj), 0x24), digest);
+    if (sigErr != 0) {
+        ext_00809DF0(vtcObj);
+        ext_0080A800(0x00AB35B8u, sigErr);
+        return sigErr;
+    }
+
+    uint32_t res = 0;
+    if (lift_field<uint32_t>(u32_to_ptr(vtcObj), 0x10) != 0 || (lift_field<uint8_t>(u32_to_ptr(vtcObj), 0x0C) & 1u) != 0) {
+        res = ext_00809E90(vtcObj, digest, arg2);
+        if (res != 0) {
+            ext_00809DF0(vtcObj);
+            ext_0080A800(0x00AB35D8u, res);
+            return res;
+        }
+    }
+
+    if (lift_field<uint32_t>(u32_to_ptr(vtcObj), 0x14) != 0 || (lift_field<uint8_t>(u32_to_ptr(vtcObj), 0x0C) & 2u) != 0) {
+        res = 0x2BAu;
+    }
+
+    ext_00809DF0(vtcObj);
+    ext_0080A800(0x00AB35F8u, res);
+    return res;
+}
+
+static uint32_t __stdcall fn_00805790(uint32_t packed, uint32_t keyStr, uint32_t outBuf) {
+    ext_0080A6A0(0x00AB3618u);
+
+    uint32_t slotPtr = 0;
+    uint32_t err = ext_0080AA80(packed, &slotPtr);
+    if (err != 0) {
+        ext_0080A800(0x00AB3634u, err);
+        return err;
+    }
+
+    uint32_t esi = lift_field<uint32_t>(u32_to_ptr(slotPtr), 0x18);
+    uint32_t edi = lift_field<uint32_t>(u32_to_ptr(slotPtr), 0x00);
+    if ((esi & 0xFFFF0000u) != 0xFFFF0000u) {
+        ext_0080A800(0x00AB3764u, 0x2BAu);
+        return 0x2BAu;
+    }
+
+    if (ext_0080B5F0(keyStr, 0x00AB365Cu) == 0) {
+        uint32_t res = ext_00808D90(edi, outBuf, &lift_field<uint8_t>(u32_to_ptr(slotPtr), 0x2C));
+        ext_0080A800(0x00AB3680u, res);
+        return res;
+    }
+
+    if (ext_0080B5F0(keyStr, 0x00AB36A8u) == 0) {
+        uint32_t res = ext_00808320(edi, esi, 0u, outBuf);
+        ext_0080A800(0x00AB36CCu, res);
+        return res;
+    }
+
+    if (ext_0080B5F0(keyStr, 0x00AB36F4u) == 0) {
+        uint32_t res = ext_00808320(edi, esi, 1u, outBuf);
+        ext_0080A800(0x00AB3714u, res);
+        return res;
+    }
+
+    ext_0080A800(0x00AB373Cu, 0xFu);
+    return 0xFu;
+}
+
+static uint32_t __stdcall fn_008058E0(uint32_t* out_ptr) {
+    return ext_0080A8A0(out_ptr);
+}
+} // namespace lift_00804CA0
