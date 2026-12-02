@@ -14893,3 +14893,57 @@ void __thiscall fn_00439250(void* self, const void* arg0, const void* arg1, uint
     reinterpret_cast<CStringDtorFn>(mem_009242F4)(str_5c);
 }
 } // namespace lift_00439250
+
+// [0x0043A580]
+namespace lift_0043A580 {
+extern uintptr_t mem_00924FE8; // MSVCP80!basic_string::basic_string()
+extern uintptr_t mem_00924FF4; // MSVCP80!basic_string::~basic_string()
+
+extern uint8_t __cdecl ext_00434F90(void);
+extern uint8_t __thiscall ext_004319D0(void* self, void* outPath, void* outExt);
+extern void __thiscall ext_00439250(void* self, void* filePath, void* ext, uintptr_t arg1, uintptr_t arg2, int flag);
+
+namespace {
+struct LiftCrtString {
+    alignas(4) char buf[0x1c];
+
+    LiftCrtString() {
+        using CtorFn = void (__thiscall*)(void* obj);
+        auto ctor = reinterpret_cast<CtorFn>(*reinterpret_cast<void* const*>(&mem_00924FE8));
+        ctor(buf);
+    }
+
+    ~LiftCrtString() {
+        using DtorFn = void (__thiscall*)(void* obj);
+        auto dtor = reinterpret_cast<DtorFn>(*reinterpret_cast<void* const*>(&mem_00924FF4));
+        dtor(buf);
+    }
+
+    LiftCrtString(const LiftCrtString&) = delete;
+    LiftCrtString& operator=(const LiftCrtString&) = delete;
+
+    void* ptr() {
+        return buf;
+    }
+};
+} // namespace
+
+// @name CEndorphinApp::promptAndExport_0043A580
+// @class CEndorphinApp
+// @summary Checks the character limit, prompts for an output file, and exports scene or animation data if confirmed.
+void __thiscall fn_0043A580(void* self, uintptr_t arg1, uintptr_t arg2) {
+    (void)&mem_00924FE8;
+    (void)&mem_00924FF4;
+
+    if (ext_00434F90() != 0) {
+        return;
+    }
+
+    LiftCrtString filePath;
+    LiftCrtString ext;
+
+    if (ext_004319D0(self, filePath.ptr(), ext.ptr()) != 0) {
+        ext_00439250(self, filePath.ptr(), ext.ptr(), arg1, arg2, 0);
+    }
+}
+} // namespace lift_0043A580
