@@ -7229,3 +7229,438 @@ void* fn_004BF830(const void* a0, uint32_t kind, uint32_t a2, uint32_t a3, uint3
     }
 }
 } // namespace lift_004BF830
+
+// [0x004BD0A0]
+namespace lift_004BD0A0 {
+// @name Unknown::loadConfig_004BD0A0
+// @class Unknown
+// @summary Loads simulation/constraint configuration properties, named float/int entries, and string/pair lists from a named-entry record.
+// @field Unknown +0x4 float field_0x4
+// @field Unknown +0x8 float field_0x8
+// @field Unknown +0xc float field_0xc
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x1c float field_0x1c
+// @field Unknown +0x20 float field_0x20
+// @field Unknown +0x28 uint8_t field_0x28
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 uint32_t field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x3c uint32_t field_0x3c
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x41 uint8_t field_0x41
+// @field Unknown +0x44 float field_0x44
+// @field Unknown +0x48 float field_0x48
+// @field Unknown +0x4c int32_t field_0x4c
+// @field Unknown +0x50 uint8_t field_0x50
+// @field Unknown +0x60 uint8_t field_0x60
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x80 uint8_t field_0x80
+// @field Unknown +0x81 uint8_t field_0x81
+// @field Unknown +0x82 uint8_t field_0x82
+// @field Unknown +0x83 uint8_t field_0x83
+// @field Unknown +0x84 uint8_t field_0x84
+
+
+extern uint8_t mem_0088A4A4;
+extern const char* mem_00A9F8A8;
+extern const char* mem_00A9F4CC;
+extern double mem_009433D8;
+extern float mem_0094423C;
+extern const char* mem_00A9F980;
+extern const char* mem_00A9F4E4;
+extern float mem_00944238;
+extern const char* mem_00A9EF7C;
+extern uint8_t mem_00B53A34;
+extern uint8_t mem_00B53B30;
+extern uint8_t mem_00B53AB0;
+extern uint8_t mem_00B53A70;
+extern uint8_t mem_00B53AF0;
+extern const char* mem_00A9F3D4;
+extern const char* mem_00A9F194;
+extern const char* mem_00A9F234;
+extern const char* mem_00A9F290;
+extern float mem_00A384A0;
+extern const char* mem_00A9F600;
+extern const char* mem_00A9FA80;
+extern const char* mem_00A9FA84;
+extern const char* mem_00A9F84C;
+extern const char* mem_00A9F078;
+extern const char* mem_00A9F084;
+extern void (*mem_00925134)();
+extern void* mem_00924FC0;
+extern void* mem_00924FC4;
+extern void* mem_00924FD4;
+extern void* mem_00924FDC;
+extern void* mem_00924FE0;
+extern void* mem_00924FE4;
+extern void* mem_00924FE8;
+extern void* mem_00924FF4;
+extern const char* mem_00A9F06C;
+extern const char* mem_00A9F838;
+extern std::string mem_00AE173C;
+extern uint8_t mem_00B44C04;
+extern void* mem_00B44C08;
+extern void* mem_00B44C0C;
+extern const char* mem_00A9F074;
+extern const char* mem_00A9F070;
+extern const char* mem_0093C18C;
+extern uint8_t mem_00AE1D14;
+extern void* mem_00AE1D18;
+extern void* mem_00AE1D1C;
+extern const char* mem_00A9F080;
+extern const char* mem_00A9F07C;
+extern const char* mem_009433A0;
+
+extern uint8_t __thiscall ext_0063EA50(void* self);
+extern float __cdecl ext_0067EE80(void* self, const char* key0, const char* key1);
+extern uint32_t __thiscall ext_0063F530(void* self, const char* name, uint32_t a1, uint32_t a2);
+extern void __cdecl ext_0067EFD0(float* outVec3, uint32_t entry);
+extern void __thiscall ext_004B7060(void* self, uint32_t lookup);
+extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
+extern void __cdecl ext_00427640(void* out, void* obj);
+extern void __cdecl ext_0046C0A0(void* out, void* obj);
+extern void __cdecl ext_0053F5F0(void* out, void* obj);
+extern void __thiscall ext_00427A60(void* iter);
+extern uint8_t __cdecl ext_004BBB70(void* c0, void* begin, void* c1, void* end, const std::string* val, uint32_t unused);
+extern void* __cdecl ext_004BA2D0(void* begin, void* end, const std::string* val, uint32_t unused, uint32_t zero);
+extern void __thiscall ext_0040EBF0(void* self, void* out, void* owner, void* pos, const std::string* val);
+extern uint32_t __thiscall ext_00406510(void* self, void* out, void* owner0, void* begin, void* owner1, void* end);
+extern void __thiscall ext_0040ECB0(void* self, const void* val);
+extern uint32_t* __thiscall ext_004BB160(void* self, void* out, const std::string* val);
+extern void __thiscall ext_004B6D20(void* self, uint32_t lookup);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_004B6CC0(void* self);
+extern void __thiscall ext_004BC4B0(void* self, void* item, uint32_t zero);
+extern void __thiscall ext_004B6CF0(void* self);
+extern void __thiscall ext_004B7210(void* self);
+extern void __thiscall ext_004B6EC0(void* self, uint32_t lookup);
+extern void* __thiscall ext_004BC5B0(void* self, void* item, uint32_t zero);
+extern void __thiscall ext_004773D0(void* self);
+extern void __thiscall ext_004BB230(void* self, void* out, const std::string* val);
+extern void __thiscall ext_004B6FF0(void* self);
+
+static bool is_sentinel_004BD0A0(uint32_t v) {
+    return v == static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53A34)) ||
+           v == static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53B30)) ||
+           v == static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53AB0)) ||
+           v == static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53A70)) ||
+           v == static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53AF0));
+}
+
+static uint32_t clamp_sentinel_004BD0A0(uint32_t v) {
+    return is_sentinel_004BD0A0(v) ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53B30)) : v;
+}
+
+struct CheckedIter004BD0A0 {
+    void* container;
+    void* owner;
+    void* ptr;
+};
+
+struct FindResult004BD0A0 {
+    void* container;
+    void** ptr;
+};
+
+void __thiscall fn_004BD0A0(void* self, void* record) {
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    (void)mem_0088A4A4;
+    (void)mem_00925134;
+    (void)mem_00924FC0;
+    (void)mem_00924FC4;
+    (void)mem_00924FD4;
+    (void)mem_00924FDC;
+    (void)mem_00924FE0;
+    (void)mem_00924FE4;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+
+    ext_0063EA50(record);
+
+    float v0 = ext_0067EE80(record, mem_00A9F4CC, mem_00A9F8A8);
+    lift_field<float>(selfBytes, 0x1c) = v0;
+    if (static_cast<double>(v0) <= mem_009433D8) {
+        lift_field<float>(selfBytes, 0x1c) = mem_0094423C;
+    } else {
+        lift_field<uint8_t>(selfBytes, 0x81) = 1;
+    }
+
+    float v1 = ext_0067EE80(record, mem_00A9F4E4, mem_00A9F980);
+    lift_field<float>(selfBytes, 0x20) = v1;
+    if (static_cast<double>(v1) <= mem_009433D8) {
+        lift_field<float>(selfBytes, 0x20) = mem_00944238;
+    } else {
+        lift_field<uint8_t>(selfBytes, 0x82) = 1;
+    }
+
+    uint32_t e0 = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9EF7C, 0, 1));
+    if (!is_sentinel_004BD0A0(e0)) {
+        uint32_t e0b = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9EF7C, 0, 1));
+        float vec3[3] = {};
+        ext_0067EFD0(vec3, e0b);
+        lift_field<float>(selfBytes, 0x4) = vec3[0];
+        lift_field<float>(selfBytes, 0x8) = vec3[1];
+        lift_field<float>(selfBytes, 0xc) = vec3[2];
+        lift_field<uint8_t>(selfBytes, 0x80) = 1;
+    }
+
+    uint32_t e1 = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9F3D4, 0, 1));
+    ext_004B7060(selfBytes + 0x28, e1);
+
+    lift_field<uint8_t>(selfBytes, 0x40) = 0;
+    uint32_t e2 = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9F194, 0, 1));
+    if (!is_sentinel_004BD0A0(e2)) {
+        uint32_t e2b = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9F194, 0, 1));
+        ext_004B7060(selfBytes + 0x38, e2b);
+        if (lift_field<uint32_t>(selfBytes, 0x38) != lift_field<uint32_t>(selfBytes, 0x3c)) {
+            lift_field<uint8_t>(selfBytes, 0x40) = 1;
+        }
+    }
+
+    lift_field<uint8_t>(selfBytes, 0x41) = 0;
+    uint32_t e3 = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9F234, 0, 1));
+    if (!is_sentinel_004BD0A0(e3)) {
+        uint32_t e3b = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9F234, 0, 1));
+        ext_004B7060(selfBytes + 0x30, e3b);
+        if (lift_field<uint32_t>(selfBytes, 0x30) != lift_field<uint32_t>(selfBytes, 0x34)) {
+            lift_field<uint8_t>(selfBytes, 0x41) = 1;
+        }
+    }
+
+    uint32_t e4 = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9F290, 0, 1));
+    if (!is_sentinel_004BD0A0(e4)) {
+        uint32_t e4b = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9F290, 0, 1));
+        float vec3[3] = {};
+        ext_0067EFD0(vec3, e4b);
+    }
+
+    lift_field<float>(selfBytes, 0x14) = mem_00A384A0;
+
+    uint32_t p0 = ext_0063EFE0(record, mem_00A9F600);
+    ext_00427640(selfBytes + 0x83, &p0);
+
+    uint32_t p1 = ext_0063EFE0(record, mem_00A9FA80);
+    if (!is_sentinel_004BD0A0(p1)) {
+        ext_0046C0A0(selfBytes + 0x44, &p1);
+    }
+
+    uint32_t p2 = ext_0063EFE0(record, mem_00A9FA84);
+    if (p2 != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53A34)) &&
+        p2 != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53B30))) {
+        if (p2 != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53AB0)) &&
+            p2 != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53A70)) &&
+            p2 != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53AF0))) {
+            ext_0046C0A0(selfBytes + 0x48, &p2);
+        }
+        if (p2 != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53B30)) &&
+            p2 != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53AB0)) &&
+            p2 != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53A70)) &&
+            p2 != static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B53AF0))) {
+            lift_field<uint8_t>(selfBytes, 0x84) = 1;
+        }
+    }
+
+    uint32_t p3 = ext_0063EFE0(record, mem_00A9F84C);
+    if (!is_sentinel_004BD0A0(p3)) {
+        uint32_t p3b = ext_0063EFE0(record, mem_00A9F84C);
+        ext_0053F5F0(selfBytes + 0x4c, &p3b);
+    } else {
+        lift_field<int32_t>(selfBytes, 0x4c) = 0x2710;
+    }
+
+    uint32_t c0 = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9F078, 0, 1));
+    uint32_t c1 = clamp_sentinel_004BD0A0(ext_0063F530(reinterpret_cast<void*>(c0), mem_00A9F084, 0, 1));
+    uint8_t* vec0 = reinterpret_cast<uint8_t*>(c1) + 0x24;
+
+    CheckedIter004BD0A0 it0 = { vec0, vec0, lift_field<void*>(vec0, 0x4) };
+    ext_00427A60(&it0);
+
+    uint8_t* strList = selfBytes + 0x50;
+    while (true) {
+        CheckedIter004BD0A0 end0 = { vec0, vec0, lift_field<void*>(vec0, 0x8) };
+        ext_00427A60(&end0);
+        if (it0.ptr >= end0.ptr) {
+            break;
+        }
+        uint8_t* elem = *static_cast<uint8_t**>(it0.ptr);
+        const std::string& elemName = lift_field<std::string>(elem, 0x4);
+        if (elemName == mem_00A9F06C) {
+            std::string val;
+            uint32_t item = ext_0063EFE0(elem, mem_00A9F838);
+            void* vtbl = *reinterpret_cast<void**>(item);
+            using VFn = std::string* (__thiscall*)(void*, std::string*);
+            VFn fn = reinterpret_cast<VFn*>(vtbl)[2];
+            std::string tmp;
+            val = *fn(reinterpret_cast<void*>(item), &tmp);
+
+            void* sBegin = lift_field<void*>(strList, 0x4);
+            void* sEnd = lift_field<void*>(strList, 0x8);
+            if (!ext_004BBB70(strList, sBegin, strList, sEnd, &val, 0)) {
+                void* pos = ext_004BA2D0(sBegin, sEnd, &val, 0, 0);
+                uint8_t outIter[16];
+                ext_0040EBF0(strList, outIter, strList, pos, &val);
+            }
+        }
+        it0.ptr = static_cast<uint8_t*>(it0.ptr) + 4;
+        ext_00427A60(&it0);
+    }
+
+    {
+        void* sBegin = lift_field<void*>(strList, 0x4);
+        void* sEnd = lift_field<void*>(strList, 0x8);
+        if (!ext_004BBB70(strList, sBegin, strList, sEnd, &mem_00AE173C, 0)) {
+            std::string copy = mem_00AE173C;
+            void* pos = ext_004BA2D0(sBegin, sEnd, &copy, 0, 0);
+            uint8_t outIter[16];
+            ext_0040EBF0(strList, outIter, strList, pos, &copy);
+        }
+    }
+
+    {
+        uint8_t outTmp[16];
+        ext_00406510(&mem_00B44C04, outTmp, &mem_00B44C04, mem_00B44C08, &mem_00B44C04, mem_00B44C0C);
+        uint8_t* cur = static_cast<uint8_t*>(lift_field<void*>(strList, 0x4));
+        uint8_t* end = static_cast<uint8_t*>(lift_field<void*>(strList, 0x8));
+        while (cur < end) {
+            ext_0040ECB0(&mem_00B44C04, cur);
+            cur += 0x1c;
+        }
+    }
+
+    uint32_t d0 = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9F074, 0, 1));
+    (void)ext_0063F530(record, mem_00A9F084, 0, 1);
+    uint8_t* vec1 = reinterpret_cast<uint8_t*>(d0) + 0x24;
+
+    CheckedIter004BD0A0 it1 = { vec1, vec1, lift_field<void*>(vec1, 0x4) };
+    ext_00427A60(&it1);
+
+    uint8_t* matList = selfBytes + 0x60;
+    while (true) {
+        CheckedIter004BD0A0 end1 = { vec1, vec1, lift_field<void*>(vec1, 0x8) };
+        ext_00427A60(&end1);
+        if (it1.ptr >= end1.ptr) {
+            break;
+        }
+        uint8_t* elem = *static_cast<uint8_t**>(it1.ptr);
+        const std::string& elemName = lift_field<std::string>(elem, 0x4);
+        if (elemName == mem_00A9F070) {
+            std::string val;
+            uint32_t item = ext_0063EFE0(elem, mem_00A9F838);
+            void* vtbl = *reinterpret_cast<void**>(item);
+            using VFn = std::string* (__thiscall*)(void*, std::string*);
+            VFn fn = reinterpret_cast<VFn*>(vtbl)[2];
+            std::string tmp;
+            val = *fn(reinterpret_cast<void*>(item), &tmp);
+
+            FindResult004BD0A0 res = {};
+            ext_004BB160(matList, &res, &val);
+            void** mEnd = static_cast<void**>(lift_field<void*>(matList, 0x8));
+            void* foundPtr = (res.ptr != mEnd) ? *res.ptr : nullptr;
+            if (foundPtr) {
+                ext_004B6D20(foundPtr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem)));
+            } else {
+                void* newObj = ext_006A5C62(0x34);
+                if (newObj) {
+                    ext_004B6CC0(newObj);
+                }
+                ext_004B6D20(newObj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem)));
+                ext_004BC4B0(matList, newObj, 0);
+            }
+        }
+        it1.ptr = static_cast<uint8_t*>(it1.ptr) + 4;
+        ext_00427A60(&it1);
+    }
+
+    {
+        std::string defKey(mem_0093C18C);
+        FindResult004BD0A0 res = {};
+        ext_004BB160(matList, &res, &defKey);
+        void** mEnd = static_cast<void**>(lift_field<void*>(matList, 0x8));
+        void* foundPtr = (res.ptr != mEnd) ? *res.ptr : nullptr;
+        if (!foundPtr) {
+            void* newObj = ext_006A5C62(0x34);
+            if (newObj) {
+                ext_004B6CC0(newObj);
+            }
+            ext_004B6CF0(newObj);
+            *static_cast<std::string*>(newObj) = mem_0093C18C;
+            ext_004BC4B0(matList, newObj, 0);
+        }
+    }
+
+    {
+        uint8_t outTmp[16];
+        ext_00406510(&mem_00AE1D14, outTmp, &mem_00AE1D14, mem_00AE1D18, &mem_00AE1D14, mem_00AE1D1C);
+        void** cur = static_cast<void**>(lift_field<void*>(matList, 0x4));
+        void** end = static_cast<void**>(lift_field<void*>(matList, 0x8));
+        for (; cur < end; ++cur) {
+            ext_0040ECB0(&mem_00AE1D14, *cur);
+        }
+    }
+
+    uint32_t d1 = clamp_sentinel_004BD0A0(ext_0063F530(record, mem_00A9F080, 0, 1));
+    uint8_t* vec2 = reinterpret_cast<uint8_t*>(d1) + 0x24;
+
+    CheckedIter004BD0A0 it2 = { vec2, vec2, lift_field<void*>(vec2, 0x4) };
+    ext_00427A60(&it2);
+
+    uint8_t* pairList = selfBytes + 0x70;
+    while (true) {
+        CheckedIter004BD0A0 end2 = { vec2, vec2, lift_field<void*>(vec2, 0x8) };
+        ext_00427A60(&end2);
+        if (it2.ptr >= end2.ptr) {
+            break;
+        }
+        uint8_t* elem = *static_cast<uint8_t**>(it2.ptr);
+        const std::string& elemName = lift_field<std::string>(elem, 0x4);
+        if (elemName == mem_00A9F07C) {
+            alignas(8) uint8_t obj[0x74];
+            ext_004B7210(obj);
+            ext_004B6EC0(obj + 0x4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem)));
+
+            bool found = false;
+            void** pCur = static_cast<void**>(lift_field<void*>(pairList, 0x4));
+            void** pEnd = static_cast<void**>(lift_field<void*>(pairList, 0x8));
+            for (; pCur < pEnd; ++pCur) {
+                uint8_t* p = static_cast<uint8_t*>(*pCur);
+                const std::string& pA = lift_field<std::string>(p, 0x20);
+                const std::string& pB = lift_field<std::string>(p, 0x3c);
+                const std::string& oA = lift_field<std::string>(obj, 0x20);
+                const std::string& oB = lift_field<std::string>(obj, 0x3c);
+                if ((pA == oA && pB == oB) || (pA == oB && pB == oA)) {
+                    lift_field<std::string>(p, 0x58) = lift_field<std::string>(obj, 0x58);
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                void* newObj = ext_006A5C62(0x74);
+                if (newObj) {
+                    ext_004B7210(newObj);
+                }
+                ext_004B6EC0(newObj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem)));
+                ext_004BC5B0(pairList, newObj, 0);
+            }
+            ext_004773D0(obj);
+        }
+        it2.ptr = static_cast<uint8_t*>(it2.ptr) + 4;
+        ext_00427A60(&it2);
+    }
+
+    {
+        std::string defKey(mem_009433A0);
+        FindResult004BD0A0 res = {};
+        ext_004BB230(pairList, &res, &defKey);
+        void** pEnd = static_cast<void**>(lift_field<void*>(pairList, 0x8));
+        void* foundPtr = (res.ptr != pEnd) ? *res.ptr : nullptr;
+        if (!foundPtr) {
+            void* newObj = ext_006A5C62(0x74);
+            if (newObj) {
+                ext_004B7210(newObj);
+            }
+            ext_004B6FF0(newObj);
+            ext_004BC5B0(pairList, newObj, 0);
+        }
+    }
+}
+} // namespace lift_004BD0A0
