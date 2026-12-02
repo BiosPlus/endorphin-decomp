@@ -10,8 +10,19 @@
 // Recovered field layout for MainFrame:
 namespace lifted_layout {
 struct MainFrame_Fields {
-    // +0x20  HWND                     hwnd  (evidence: 0x004337A0)
+    // +0x20  uint32_t                 hWnd  (evidence: 0x00434190) // CONFLICT: multiple definitions at +0x20
+    // +0x20  HWND                     hwnd  (evidence: 0x004337A0) // CONFLICT: multiple definitions at +0x20
+    // +0xDC  uint32_t                 controlBar0xdc  (evidence: 0x00434190)
+    // +0xE0  void*                    childControlsHost  (evidence: 0x00434190)
     // +0xF5  uint8_t                  field_0xf5  (evidence: 0x00435FA0)
     // +0xFC  uint32_t field_0xfc (compared against the focused HWND)  (evidence: 0x004330B0)
+    // +0x100 void*                    subPane  (evidence: 0x00434190)
+    // +0x10C uint32_t                 controlBar0x10c  (evidence: 0x00434190)
+    // +0x150 uint32_t                 controlBar0x150  (evidence: 0x00434190)
+    // +0x158 uint32_t                 controlBar0x158  (evidence: 0x00434190)
+    // +0x1A8 uint32_t                 menu0x1a8  (evidence: 0x00434190)
+    // +0x1AC uint32_t                 hMenu0x1ac  (evidence: 0x00434190)
+    // +0x1B0 uint32_t                 menu0x1b0  (evidence: 0x00434190)
+    // +0x1B4 uint32_t                 hMenu0x1b4  (evidence: 0x00434190)
 };
 } // namespace lifted_layout

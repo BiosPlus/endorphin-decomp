@@ -14947,3 +14947,73 @@ void __thiscall fn_0043A580(void* self, uintptr_t arg1, uintptr_t arg2) {
     }
 }
 } // namespace lift_0043A580
+
+// [0x00434190]
+namespace lift_00434190 {
+// @name MainFrame::updateLayoutForMode
+// @class MainFrame
+// @summary Updates menu, control bars, sub-panes, and child controls based on global mode flags.
+// @field MainFrame +0x20 uint32_t hWnd
+// @field MainFrame +0xdc uint32_t controlBar0xdc
+// @field MainFrame +0xe0 void* childControlsHost
+// @field MainFrame +0x100 void* subPane
+// @field MainFrame +0x10c uint32_t controlBar0x10c
+// @field MainFrame +0x150 uint32_t controlBar0x150
+// @field MainFrame +0x158 uint32_t controlBar0x158
+// @field MainFrame +0x1a8 uint32_t menu0x1a8
+// @field MainFrame +0x1ac uint32_t hMenu0x1ac
+// @field MainFrame +0x1b0 uint32_t menu0x1b0
+// @field MainFrame +0x1b4 uint32_t hMenu0x1b4
+
+
+extern uint32_t __cdecl ext_004658C0(void);
+extern void __thiscall ext_006A651A(void* self, uint32_t bar, uint32_t bShow, uint32_t bDelay);
+extern void __thiscall ext_0044CC30(void* self);
+extern void __thiscall ext_0044BC60(void* self);
+extern void __thiscall ext_00409810(void* self);
+
+extern uint32_t mem_009256F4;
+
+void __thiscall fn_00434190(void* self) {
+    using SetMenuFn = int32_t (__stdcall*)(uint32_t, uint32_t);
+    auto setMenu = reinterpret_cast<SetMenuFn>(static_cast<uintptr_t>(mem_009256F4));
+
+    auto getState = []() -> const uint8_t* {
+        return reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(ext_004658C0()));
+    };
+
+    const uint8_t* state = getState();
+    uint32_t hWnd = lift_field<uint32_t>(self, 0x20);
+    if (lift_field<uint32_t>(state, 0x60) == 0) {
+        void* menuPtr = reinterpret_cast<uint8_t*>(self) + 0x1a8;
+        uint32_t hMenu = menuPtr ? lift_field<uint32_t>(menuPtr, 0x4) : 0;
+        setMenu(hWnd, hMenu);
+    } else {
+        void* menuPtr = reinterpret_cast<uint8_t*>(self) + 0x1b0;
+        uint32_t hMenu = menuPtr ? lift_field<uint32_t>(menuPtr, 0x4) : 0;
+        setMenu(hWnd, hMenu);
+    }
+
+    if (lift_field<uint32_t>(getState(), 0x60) == 1 && lift_field<uint32_t>(getState(), 0x64) == 0) {
+        ext_006A651A(self, lift_field<uint32_t>(self, 0x150), 1, 0);
+    } else if (lift_field<uint32_t>(getState(), 0x60) == 0 && lift_field<uint32_t>(getState(), 0x64) == 1) {
+        ext_006A651A(self, lift_field<uint32_t>(self, 0x150), 0, 0);
+    }
+
+    if (lift_field<uint32_t>(getState(), 0x60) == 1) {
+        ext_006A651A(self, lift_field<uint32_t>(self, 0x158), 0, 0);
+    }
+
+    uint32_t show = (lift_field<uint32_t>(getState(), 0x60) == 0) ? 1u : 0u;
+    ext_006A651A(self, lift_field<uint32_t>(self, 0x10c), show, 0);
+    ext_006A651A(self, lift_field<uint32_t>(self, 0xdc), show, 0);
+
+    void* subPane = lift_field<void*>(self, 0x100);
+    if (subPane != nullptr) {
+        ext_0044CC30(subPane);
+        ext_0044BC60(lift_field<void*>(self, 0x100));
+    }
+
+    ext_00409810(lift_field<void*>(self, 0xe0));
+}
+} // namespace lift_00434190
