@@ -6165,3 +6165,16 @@ bool __thiscall fn_00736190(void* self, void* arg1, void* arg2) {
     return true;
 }
 } // namespace lift_00736190
+
+// [0x00738C30]
+namespace lift_00738C30 {
+// @name loopUntilCalleeZero_00738C30
+// @summary Repeatedly calls ext_006E5EE0 with (arg1, arg2, 0, 1, 0) until it returns 0.
+
+extern int32_t __cdecl ext_006E5EE0(uintptr_t arg1, uintptr_t arg2, int32_t arg3, int32_t arg4, int32_t arg5);
+
+extern void __stdcall sub_00738C30(uintptr_t arg1, uintptr_t arg2) {
+    while (ext_006E5EE0(arg1, arg2, 0, 1, 0) != 0) {
+    }
+}
+} // namespace lift_00738C30
