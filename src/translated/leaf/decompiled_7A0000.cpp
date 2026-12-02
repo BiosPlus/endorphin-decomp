@@ -9046,3 +9046,171 @@ void __cdecl fn_007A6850(void* self, uint32_t index, void** pOutLight) {
     }
 }
 } // namespace lift_007A6850
+
+// [0x007A6950]
+namespace lift_007A6950 {
+extern uint8_t mem_00B61219;
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A9360(void* self);
+extern void ext_007B2D80(void* node, uint32_t key, void** out);
+extern void ext_007A6A50(void* srcChunk, void** pOutLight);
+
+// @name Scene3ds::getSpotLightByIndex
+// @class Scene3ds
+// @summary Validates a 3DS scene, loads its objects, and parses the Nth spotlight (0x4600 with 0x4610) light chunk into pOutLight.
+// @field Scene3ds +0x00 void* rootChunk
+// @field Scene3ds +0x08 void* objectArray
+void __cdecl fn_007A6950(void* self, uint32_t index, void** pOutLight) {
+    if (!self || !pOutLight) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void** p_root = reinterpret_cast<void**>(self);
+    if (*p_root == nullptr) {
+        ext_007AA510(5);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t tag = *reinterpret_cast<uint32_t*>(*p_root);
+    if (tag != 0x4D4D && tag != 0xC23D) {
+        ext_007AA510(6);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007A9360(self);
+
+    uint8_t* objArray = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x8);
+    uint32_t count = *reinterpret_cast<uint32_t*>(objArray);
+    if (count == 0) {
+        return;
+    }
+
+    uint32_t matchIndex = 0xFFFFFFFFu;
+    for (uint32_t i = 0; i < count; ++i) {
+        uint8_t* entries = *reinterpret_cast<uint8_t**>(objArray + 0x4);
+        void* objChunk = *reinterpret_cast<void**>(entries + 8 * i + 0x4);
+
+        void* lightNode = nullptr;
+        ext_007B2D80(objChunk, 0x4600, &lightNode);
+        if (lightNode != nullptr) {
+            void* spotNode = nullptr;
+            ext_007B2D80(lightNode, 0x4610, &spotNode);
+            if (spotNode != nullptr) {
+                ++matchIndex;
+                if (matchIndex == index) {
+                    uint8_t* curObjArray = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x8);
+                    uint8_t* curEntries = *reinterpret_cast<uint8_t**>(curObjArray + 0x4);
+                    void* curObjChunk = *reinterpret_cast<void**>(curEntries + 8 * i + 0x4);
+                    ext_007A6A50(curObjChunk, pOutLight);
+                    return;
+                }
+            }
+        }
+
+        objArray = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0x8);
+        count = *reinterpret_cast<uint32_t*>(objArray);
+    }
+}
+} // namespace lift_007A6950
+
+// [0x007AA190]
+namespace lift_007AA190 {
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B2C20(void** slot);
+extern void ext_0079EBB0(void* arg1);
+extern void ext_0079EED0(int32_t offset);
+extern void ext_007B7D10(uint32_t* outWord, int32_t* outDword);
+extern void ext_007A9E90(void* chunk);
+extern void ext_007B8AE0(void* rootPtr);
+
+// @name Scene3ds::loadFromStream
+// @class Scene3ds
+// @summary Initializes a 3DS root chunk from a stream descriptor, reads the root tag/size, parses child chunks, and processes keyframer/object names.
+// @field Scene3dsStream +0x08 uint32_t mode
+// @field Scene3dsStream +0x0c uint8_t flags
+// @field Chunk3ds +0x00 uint32_t tag
+// @field Chunk3ds +0x04 int32_t size
+// @field Chunk3ds +0x18 uint8_t flags
+void __cdecl fn_007AA190(void* arg1, void* arg2) {
+    void* local_chunk = nullptr;
+
+    if (!arg2 || !arg1) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t mode = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arg1) + 8);
+    if (mode != 1 && mode != 3) {
+        return;
+    }
+
+    ext_007B2C20(&local_chunk);
+    if (mem_00B61218 != 0) {
+        ext_007AA510(0x0E);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    *reinterpret_cast<void**>(arg2) = local_chunk;
+    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(local_chunk) + 0x18) =
+        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(arg1) + 0x0C);
+
+    ext_0079EBB0(arg1);
+    if (mem_00B61218 != 0) {
+        ext_007AA510(0x0E);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_0079EED0(0);
+    if (mem_00B61218 != 0) {
+        ext_007AA510(0x0E);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007B7D10(
+        reinterpret_cast<uint32_t*>(local_chunk),
+        reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(local_chunk) + 4));
+    if (mem_00B61218 != 0) {
+        ext_007AA510(0x0E);
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t tag = *reinterpret_cast<uint32_t*>(local_chunk);
+    if (tag != 0x4D4D && tag != 0xC23D && tag != 0x3DAA) {
+        return;
+    }
+
+    ext_007A9E90(*reinterpret_cast<void**>(arg2));
+    if (mem_00B61218 != 0) {
+        ext_007AA510(0x0E);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007B8AE0(arg2);
+    if (mem_00B61218 != 0) {
+        ext_007AA510(0x0E);
+    }
+}
+} // namespace lift_007AA190
