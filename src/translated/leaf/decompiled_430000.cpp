@@ -15365,3 +15365,47 @@ void* __thiscall fn_0043AC70(void* self) {
     return self;
 }
 } // namespace lift_0043AC70
+
+// [0x0043BA20]
+namespace lift_0043BA20 {
+// @name insertionSortByDuration
+// @summary Insertion-sorts a range of object pointers using std::rotate so items with ext_004410C0(item) > 1 precede those with <= 1.
+
+
+extern int32_t __thiscall ext_004410C0(void* self);
+extern void __cdecl ext_00609850(void** first, void** middle, void** last, int32_t a4, int32_t a5);
+
+void __cdecl fn_0043BA20(void** begin, void** end) {
+    if (begin == end) {
+        return;
+    }
+    void** esi = begin + 1;
+    if (esi == end) {
+        return;
+    }
+    void** next = esi + 1;
+    do {
+        if (ext_004410C0(*esi) > 1 && ext_004410C0(*begin) <= 1) {
+            if (begin != esi && esi != next) {
+                ext_00609850(begin, esi, next, 0, 0);
+            }
+        } else {
+            void** pos = esi;
+            void** it = esi;
+            while (true) {
+                void* prev = *(it - 1);
+                --it;
+                if (ext_004410C0(*esi) <= 1 || ext_004410C0(prev) > 1) {
+                    break;
+                }
+                pos = it;
+            }
+            if (pos != esi && esi != next) {
+                ext_00609850(pos, esi, next, 0, 0);
+            }
+        }
+        ++esi;
+        ++next;
+    } while (esi != end);
+}
+} // namespace lift_0043BA20
