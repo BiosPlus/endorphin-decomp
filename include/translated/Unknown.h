@@ -6099,10 +6099,10 @@ struct Unknown_Fields {
     // +0x448 void*                    field_0x448  (evidence: 0x004DA510) // CONFLICT: multiple definitions at +0x448
     // +0x44C void*                    entriesEnd  (evidence: 0x004D8C30, 0x004D8D70) // CONFLICT: multiple definitions at +0x44C
     // +0x44C void*                    field_0x44C  (evidence: 0x004DA510, 0x00558920) // CONFLICT: multiple definitions at +0x44C
-    // +0x44C uint32_t                 field_0x44c  (evidence: 0x004DBD10) // CONFLICT: multiple definitions at +0x44C
+    // +0x44C uint32_t                 field_0x44c  (evidence: 0x004DBD10, 0x00558220) // CONFLICT: multiple definitions at +0x44C
     // +0x44C uint8_t*                 field_0x44c  (evidence: 0x004D41C0, 0x004DBBE0) // CONFLICT: multiple definitions at +0x44C
-    // +0x450 uint32_t                 field_0x450  (evidence: 0x00558C10)
-    // +0x454 uint32_t                 field_0x454  (evidence: 0x00558C10)
+    // +0x450 uint32_t                 field_0x450  (evidence: 0x00558220, 0x00558C10)
+    // +0x454 uint32_t                 field_0x454  (evidence: 0x00558220, 0x00558C10)
     // +0x458 MsvcString               field_0x458  (evidence: 0x005A9110) // CONFLICT: multiple definitions at +0x458
     // +0x458 std::string              field_0x458  (evidence: 0x00441C10, 0x0044CCF0, 0x0059D5B0, 0x005A5760, 0x005A9BC0) // CONFLICT: multiple definitions at +0x458
     // +0x458 uint32_t                 field_0x458  (evidence: 0x00558C10) // CONFLICT: multiple definitions at +0x458

@@ -12093,3 +12093,136 @@ void* fn_005584C0(void* self, void* targetName, void* path) {
     return vec;
 }
 } // namespace lift_005584C0
+
+// [0x00558220] sub_00558220 (503 bytes)
+namespace lift_00558220 {
+// Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
+extern uint32_t ext_00468180(void);
+// Callee 0x005B11F0: OglRenderer::vfunc_118 (thiscall, returns object pointer in eax)
+extern void* ext_005B11F0(void* self);
+// Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
+extern uint32_t ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
+extern void ext_0040ECB0(void* self, const void* value);
+// Known callee 0x006629B0: fileExistsFromString (Returns 1 if _stat64i32(c_str(*self), buf) succeeds (returns 0), else 0.)
+extern int ext_006629B0(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x005A9110: Unknown::ctor_005A9110 (Constructor: installs vtables on self and its +0x4 sub-object, builds the AnimatableTransform/RootRelationship sub-objects, string members, sentinel list containers and named entries, then runs the reset hooks and returns self.)
+extern void* ext_005A9110(void* self);
+// Known callee 0x00495CB0: populateFilteredFileNames (Clears out_vec, enumerates matching files in the directory from index 3, strips their extension, filters by two optional containers, and falls back to a default string if empty.)
+extern void ext_00495CB0(void* out_vec, void* filter1, void* filter2);
+
+// MSVC import IAT slots (each mem_ holds the imported function address).
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00A34654; // .data u32 0x0093EAA8 (const char* default string)
+extern uint32_t mem_00924FE4; // MSVCP80!basic_string::basic_string(const char*)
+extern uint32_t mem_00924FF4; // MSVCP80!basic_string::~basic_string()
+extern uint32_t mem_00924FEC; // MSVCP80!basic_string::empty()
+
+namespace {
+
+inline uint8_t* as_ptr(uint32_t v) {
+    return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
+}
+
+inline void invalid_parameter() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+// Reads the function pointer stored in vtable slot `off` of `obj`.
+inline uint32_t vslot(void* obj, uint32_t off) {
+    return lift_field<uint32_t>(as_ptr(lift_field<uint32_t>(obj, 0)), off);
+}
+
+inline uint32_t vcall0(void* obj, uint32_t off) {
+    return reinterpret_cast<uint32_t (*)(void*)>(static_cast<uintptr_t>(vslot(obj, off)))(obj);
+}
+
+inline uint32_t vcall1(void* obj, uint32_t off, uint32_t arg) {
+    return reinterpret_cast<uint32_t (*)(void*, uint32_t)>(static_cast<uintptr_t>(vslot(obj, off)))(obj, arg);
+}
+
+// Builds a 28-byte MSVC std::string from the default literal, pushes it into
+// the vector at `vec`, then destroys the temporary.
+inline void push_default_string(void* vec) {
+    uint8_t str[28];
+    const char* lit = reinterpret_cast<const char*>(as_ptr(mem_00A34654));
+    reinterpret_cast<void (*)(void*, const char*)>(static_cast<uintptr_t>(mem_00924FE4))(str, lit);
+    ext_0040ECB0(vec, str);
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(str);
+}
+
+// Copies the [begin, end) range of the vector at `vec` through ext_00406510.
+inline void copy_range(void* vec, uint32_t begin, uint32_t end) {
+    uint32_t sret[2] = {0, 0};
+    ext_00406510(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), begin,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), end);
+}
+
+} // namespace
+
+// @name Unknown::refreshFilteredFileList_00558220
+// @class Unknown
+// @summary Refreshes the filtered file-name list at this+0x44C from the renderer-provided vector, either from the default string or by enumerating files via populateFilteredFileNames when the filter string names an existing file.
+// @field Unknown +0x44C uint32_t field_0x44c
+// @field Unknown +0x450 uint32_t field_0x450
+// @field Unknown +0x454 uint32_t field_0x454
+void* fn_00558220(void* self, void* filter) {
+    uint8_t* self_b = static_cast<uint8_t*>(self);
+    void* vec = self_b + 0x44c;
+
+    // Phase 1: query the renderer's vector; if it is empty, seed the list with the default string.
+    uint32_t g = ext_00468180();
+    uint32_t ctx = lift_field<uint32_t>(as_ptr(g), 0x14);
+    uint32_t rend_arg = lift_field<uint32_t>(as_ptr(ctx), 0x34);
+    void* renderer = ext_005B11F0(as_ptr(rend_arg));
+
+    void* p = as_ptr(vcall0(renderer, 0x1c));
+    uint32_t p_begin = lift_field<uint32_t>(p, 4);
+    uint32_t p_end = lift_field<uint32_t>(p, 8);
+    if (p_begin == 0 || (static_cast<int32_t>(p_end - p_begin) >> 2) == 0) {
+        uint32_t b0 = lift_field<uint32_t>(vec, 4);
+        if (b0 > lift_field<uint32_t>(vec, 8)) invalid_parameter();
+        if (b0 > lift_field<uint32_t>(vec, 8)) invalid_parameter();
+        copy_range(vec, lift_field<uint32_t>(vec, 4), lift_field<uint32_t>(vec, 8));
+        push_default_string(vec);
+    }
+
+    // Phase 2: read the first element of the renderer's vector.
+    void* p2 = as_ptr(vcall0(renderer, 0x1c));
+    uint32_t it = lift_field<uint32_t>(p2, 4);
+    if (!(it < lift_field<uint32_t>(p2, 8))) invalid_parameter();
+    uint32_t first = lift_field<uint32_t>(as_ptr(it), 0);
+
+    // Phase 3: if the filter is non-empty and names an existing file, build a helper object.
+    void* obj = nullptr;
+    bool filter_empty = reinterpret_cast<bool (*)(void*)>(static_cast<uintptr_t>(mem_00924FEC))(filter);
+    if (!filter_empty && ext_006629B0(filter) != 0) {
+        void* created = ext_006A5C62(0x65c);
+        obj = created ? ext_005A9110(created) : nullptr;
+        if (obj) {
+            vcall1(obj, 0x1c, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(filter)));
+        }
+    }
+
+    // Phase 4: populate from the filter when everything is present, otherwise seed with the range copy.
+    if (first != 0 && obj != nullptr) {
+        ext_00495CB0(vec, as_ptr(first), obj);
+    } else {
+        uint32_t end = lift_field<uint32_t>(self_b, 0x454);
+        if (lift_field<uint32_t>(self_b, 0x450) > end) invalid_parameter();
+        uint32_t begin = lift_field<uint32_t>(vec, 4);
+        if (begin > lift_field<uint32_t>(vec, 8)) invalid_parameter();
+        copy_range(vec, begin, end);
+        push_default_string(vec);
+    }
+
+    // Release the helper object (scalar deleting destructor, slot 0).
+    if (obj != nullptr) {
+        vcall1(obj, 0, 1);
+    }
+    return vec;
+}
+} // namespace lift_00558220
