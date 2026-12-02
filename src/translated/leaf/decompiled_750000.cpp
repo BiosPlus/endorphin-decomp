@@ -6902,3 +6902,34 @@ uint8_t __thiscall fn_0075D180(void* self, void* target) {
     return 1;
 }
 } // namespace lift_0075D180
+
+// [0x00757EC0] sub_00757EC0 (112 bytes)
+namespace lift_00757EC0 {
+extern int32_t __fastcall ext_00715550(void* self);
+extern void ext_007275F0(void* self, const char* s);
+extern void __thiscall ext_00728410(void* self);
+extern void ext_00757F30(void* self, void* arg, int32_t index);
+extern void ext_007284D0(void* self);
+extern void ext_007283B0(void* self);
+
+extern const char mem_00AAD244[];
+
+// @name Unknown::serializeRigs_00757EC0
+// @class Unknown
+// @summary Iterates over rigs from arg and serializes each one to the stream at this+0xAC+4.
+// @field Unknown +0xAC void* field_0xAC
+void fn_00757EC0(void* self, void* arg) {
+    const int32_t count = ext_00715550(arg);
+    for (int32_t i = 0; i < count; ++i) {
+        auto subp = [self]() -> void* {
+            return static_cast<uint8_t*>(*reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0xAC)) + 4;
+        };
+
+        ext_007275F0(subp(), mem_00AAD244);
+        ext_00728410(subp());
+        ext_00757F30(self, arg, i);
+        ext_007284D0(subp());
+        ext_007283B0(subp());
+    }
+}
+} // namespace lift_00757EC0
