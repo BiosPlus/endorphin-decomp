@@ -3633,7 +3633,7 @@ struct Unknown_Fields {
     // +0xAC  FILE*                    stream  (evidence: 0x007643C0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    stream  (evidence: 0x0074D270) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    streamContainer  (evidence: 0x00757F30) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  void*                    streamWrapper  (evidence: 0x0077D960, 0x0077F020) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    streamWrapper  (evidence: 0x00756420, 0x0077D960, 0x0077F020) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subSource  (evidence: 0x00740470) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobj  (evidence: 0x00737050) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    subobjHolder  (evidence: 0x00755D70, 0x007752E0) // CONFLICT: multiple definitions at +0xAC
@@ -3680,6 +3680,7 @@ struct Unknown_Fields {
     // +0xB0  FILE*                    m_file  (evidence: 0x00764930) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  uint8_t field_0xB0 (subobject; address only)  (evidence: 0x0074F850) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  float                    paramB0  (evidence: 0x00610E00) // CONFLICT: multiple definitions at +0xB0
+    // +0xB0  void*                    progressCallback  (evidence: 0x00756420) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  void*                    progressObj  (evidence: 0x00730CE0) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  uint8_t field_0xb0 (embedded sub-object; its address is passed, not read)  (evidence: 0x006A8800) // CONFLICT: multiple definitions at +0xB0
     // +0xB0  U32Buffer                slots  (evidence: 0x0043EAA0) // CONFLICT: multiple definitions at +0xB0
@@ -3800,6 +3801,7 @@ struct Unknown_Fields {
     // +0xBC  uint32_t                 hMemBC  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  void*                    lookupResult  (evidence: 0x00497030) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  float[16]                matrix_0xbc  (evidence: 0x007C8F80) // CONFLICT: multiple definitions at +0xBC
+    // +0xBC  int32_t                  progressCurrent  (evidence: 0x00756420) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  void*                    ptrBC  (evidence: 0x007AC960) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  uint32_t                 rangeBegin  (evidence: 0x0043DFB0) // CONFLICT: multiple definitions at +0xBC
     // +0xBC  DWORD                    rangeFirst  (evidence: 0x0043DEE0, 0x0045E570) // CONFLICT: multiple definitions at +0xBC
@@ -3831,6 +3833,7 @@ struct Unknown_Fields {
     // +0xC0  void*                    field_0xc0  (evidence: 0x00474C40) // CONFLICT: multiple definitions at +0xC0
     // +0xC0  uint8_t                  flag_0xc0  (evidence: 0x004A6F10) // CONFLICT: multiple definitions at +0xC0
     // +0xC0  uint32_t                 hMemC0  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0xC0
+    // +0xC0  int32_t                  progressTotal  (evidence: 0x00756420) // CONFLICT: multiple definitions at +0xC0
     // +0xC0  DWORD                    rangeCount  (evidence: 0x0043DEE0, 0x0045E570) // CONFLICT: multiple definitions at +0xC0
     // +0xC0  uint32_t                 rangeCount  (evidence: 0x0043DFB0) // CONFLICT: multiple definitions at +0xC0
     // +0xC0  uint32_t                 ringSize  (evidence: 0x0045F150) // CONFLICT: multiple definitions at +0xC0
