@@ -6497,3 +6497,73 @@ void fn_007A9360(void* self) {
     } while (node_4000 != 0);
 }
 } // namespace lift_007A9360
+
+// [0x007AC690]
+namespace lift_007AC690 {
+// @name set3dsChunkB00AB009
+// @summary Ensures 3DS chunks 0xB00A and 0xB009 exist in the 0xB000 node and populates their fields from the input pair.
+
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern void ext_007B2B10(void* self, void* out);
+extern void ext_007B2D80(void* root, uint32_t key, void* out);
+extern void ext_007B2C20(void** slot);
+extern void* ext_007B3380(void* chunk);
+extern char* ext_007B2480(const char* src);
+extern void ext_007B2E50(void* list, void* node);
+extern void* ext_007B3CF0(void* chunk);
+
+void fn_007AC690(uint32_t* arg0) {
+    void* node_b000 = nullptr;
+    void* chunk = nullptr;
+
+    ext_007B2B10(reinterpret_cast<void*>(static_cast<uintptr_t>(arg0[0])), &node_b000);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    ext_007B2D80(node_b000, 0xB00A, &chunk);
+    if (chunk == nullptr) {
+        ext_007B2C20(&chunk);
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+        *reinterpret_cast<uint32_t*>(chunk) = 0xB00A;
+        void* data = ext_007B3380(chunk);
+        *reinterpret_cast<uint16_t*>(data) = 5;
+        lift_field<uint32_t>(data, 0x8) = arg0[0];
+        lift_field<char*>(data, 0x4) = ext_007B2480(reinterpret_cast<const char*>(0x00B5D2C0));
+        ext_007B2E50(node_b000, chunk);
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+    } else {
+        void* data = ext_007B3CF0(chunk);
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+        lift_field<uint32_t>(data, 0x8) = arg0[0];
+    }
+
+    chunk = nullptr;
+    ext_007B2D80(node_b000, 0xB009, &chunk);
+    if (chunk == nullptr) {
+        ext_007B2C20(&chunk);
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+        *reinterpret_cast<uint32_t*>(chunk) = 0xB009;
+        void* data = ext_007B3380(chunk);
+        *reinterpret_cast<uint32_t*>(data) = arg0[1];
+        ext_007B2E50(node_b000, chunk);
+    } else {
+        void* data = ext_007B3CF0(chunk);
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+        *reinterpret_cast<uint32_t*>(data) = arg0[1];
+    }
+}
+} // namespace lift_007AC690
