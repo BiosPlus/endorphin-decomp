@@ -11037,3 +11037,32 @@ void fn_00469500(void* self) {
     ext_004B0DD0(target, range);
 }
 } // namespace lift_00469500
+
+// [0x00469530]
+namespace lift_00469530 {
+// @name sub_00469530
+// @summary Bounds-checks an index into a pointer vector and invokes vtable slot 1 on the element.
+// @field Unknown +0x54 void** field_0x54
+// @field Unknown +0x58 uint8_t* field_0x58
+
+
+extern void (__cdecl* mem_00925134)();
+
+void __thiscall fn_00469530(void* self, uint32_t index, uint32_t arg1) {
+    auto* begin = lift_field<uint8_t*>(self, 0x54);
+    if (begin == nullptr) {
+        mem_00925134();
+    } else {
+        auto* end = lift_field<uint8_t*>(self, 0x58);
+        uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(end - begin) >> 2);
+        if (index >= count) {
+            mem_00925134();
+        }
+    }
+
+    void* obj = lift_field<void**>(self, 0x54)[index];
+    auto* vtable = *reinterpret_cast<void***>(obj);
+    using vfunc_t = void (__thiscall*)(void*, uint32_t);
+    reinterpret_cast<vfunc_t>(vtable[1])(obj, arg1);
+}
+} // namespace lift_00469530
