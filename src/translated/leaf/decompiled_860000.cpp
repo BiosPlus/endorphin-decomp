@@ -10055,3 +10055,190 @@ void fn_00869460(uint8_t* digest, void* ctx) {
     ext_008692F0(c, 0, 0x58);
 }
 } // namespace lift_00869460
+
+// [0x00867870]
+namespace lift_00867870 {
+// @name DiscoverHardlockServers
+// @summary Broadcasts IPX discovery packets for Hardlock servers, collects unique server addresses, and queries each server.
+// @field HardlockCtx +0x18 uint16_t field_0x18
+// @field HardlockCtx +0x1a uint16_t field_0x1a
+// @field HardlockCtx +0x1c uint16_t field_0x1c
+// @field HardlockCtx +0x22 uint16_t field_0x22
+// @field HardlockCtx +0x38 uint16_t field_0x38
+// @field HardlockCtx +0x42 uint16_t field_0x42
+// @field HardlockCtx +0xee uint8_t[10] field_0xee
+// @field HardlockCtx +0xfe uint8_t field_0xfe
+
+
+extern uint32_t ext_00867E30();
+extern void* ext_0085D560(uint32_t size);
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+extern void ext_00868510();
+extern void ext_00866E50();
+extern int32_t ext_0085F7B0(const void* buf1, const void* buf2, uint32_t count);
+extern void ext_008665E0(void* arg0);
+
+extern uint16_t mem_00BC6660;
+extern uint8_t mem_00BC6662[];
+extern uint8_t mem_00BC6666[];
+extern uint16_t mem_00BC666C;
+extern uint32_t mem_00AB9610;
+extern uint32_t mem_00AB9624;
+extern uint32_t mem_00AB9658[];
+extern int32_t mem_00AB9860;
+extern uint8_t mem_00AB95A0[];
+extern uint8_t mem_00BC6578[];
+extern uint8_t mem_00BC657A[];
+extern uint32_t mem_00BC657C;
+extern uint8_t mem_00BC657E[];
+extern uint32_t mem_00BC6580;
+extern uint8_t mem_00BC6584[];
+extern uint32_t mem_00BC70E0;
+extern uint16_t (__stdcall *mem_00BC70F8)(uint16_t);
+extern int32_t (__stdcall *mem_00BC70D8)(uint32_t, const void*, int32_t, int32_t, const void*, int32_t);
+extern int32_t (__stdcall *mem_00BC70BC)(int32_t, void*, void*, void*, void*);
+extern int32_t (__stdcall *mem_00BC70F4)(uint32_t, void*, int32_t, int32_t, void*, int32_t*);
+extern void (__stdcall *mem_00924248)(uint32_t);
+extern void (__stdcall *mem_00924210)(void*);
+
+uint32_t fn_00867870(void* arg0) {
+    if (ext_00867E30() != 0) {
+        return 8;
+    }
+
+    uint8_t* saved_arg0 = (uint8_t*)ext_0085D560(0x100);
+    ext_0085D530(saved_arg0, (const uint8_t*)arg0, 0x100);
+
+    mem_00BC6660 = 6;
+    mem_00BC666C = mem_00BC70F8(0x452);
+    ext_0085D510(mem_00BC6662, 0, 4);
+    ext_0085D510(mem_00BC6666, 0xFF, 6);
+
+    uint8_t* recv_buf = (uint8_t*)ext_0085D560(0x604);
+    if (recv_buf == nullptr) {
+        return 1;
+    }
+
+    mem_00AB9610 = 4;
+    uint16_t* send_pkt = (uint16_t*)ext_0085D560(4);
+    send_pkt[0] = 0x0100;
+    send_pkt[1] = 0x4201;
+
+    int32_t found_count = 0;
+    uint8_t entries[0x71C];
+    ext_0085D510(entries, 0, 0x71C);
+
+    ext_00868510();
+
+    int32_t retries = 4;
+    int32_t from_len = 0x10;
+
+    do {
+        ext_00866E50();
+        mem_00924248(0);
+
+        mem_00BC70D8(mem_00BC70E0, send_pkt, 4, 0, &mem_00BC6660, 0x10);
+
+        struct {
+            uint32_t fd_count;
+            uint32_t fd_array[1];
+        } readfds;
+        readfds.fd_count = 1;
+        readfds.fd_array[0] = mem_00BC70E0;
+
+        struct {
+            int32_t tv_sec;
+            int32_t tv_usec;
+        } timeout;
+        timeout.tv_sec = 0;
+        timeout.tv_usec = (int32_t)(mem_00AB9624 * 1000);
+
+        mem_00BC70BC((int32_t)(mem_00BC70E0 + 1), &readfds, nullptr, nullptr, &timeout);
+
+        while (true) {
+            int32_t recv_len = mem_00BC70F4(mem_00BC70E0, recv_buf, 0x5FA, 0, mem_00BC6578, &from_len);
+            bool ok = ((uint32_t)(recv_len & 0xFFFF0000) == 0);
+            if (ok) {
+                ok = ((uint32_t)ext_0085F7B0(recv_buf + 4, mem_00AB95A0, 8) == 0);
+            }
+            if (!ok) {
+                break;
+            }
+
+            int32_t num_entries = (recv_len - 2) >> 6;
+            while (num_entries > 0) {
+                uint8_t* src_entry = recv_buf + (num_entries << 6) + 0x34 - 0x40;
+                num_entries--;
+                ext_0085D530(mem_00BC657A, src_entry, 0xC);
+                src_entry[-1] = 0;
+
+                bool duplicate = false;
+                if (found_count > 0) {
+                    for (int32_t i = 0; i < found_count; i++) {
+                        uint8_t* e = entries + i * 0xE + 2;
+                        if (ext_0085F7B0(e, mem_00BC657A, 4) == 0 &&
+                            ext_0085F7B0(e + 4, mem_00BC657E, 6) == 0 &&
+                            ext_0085F7B0(e + 10, mem_00BC6584, 2) == 0) {
+                            duplicate = true;
+                            break;
+                        }
+                    }
+                }
+
+                for (int32_t i = 0; i < mem_00AB9860; i++) {
+                    if (ext_0085F7B0(mem_00BC657A, &mem_00AB9658[i], 4) == 0) {
+                        duplicate = true;
+                        break;
+                    }
+                }
+
+                if (!duplicate) {
+                    uint8_t* dst = entries + found_count * 0xE;
+                    *(uint32_t*)(dst + 0x0) = *(uint32_t*)mem_00BC6578;
+                    *(uint32_t*)(dst + 0x4) = mem_00BC657C;
+                    *(uint32_t*)(dst + 0x8) = mem_00BC6580;
+                    *(uint16_t*)(dst + 0xC) = *(uint16_t*)mem_00BC6584;
+                    if (found_count < 31) {
+                        found_count++;
+                    }
+                }
+            }
+        }
+
+        mem_00924248(0xC8);
+    } while (--retries != 0);
+
+    mem_00924210(send_pkt);
+    mem_00924210(recv_buf);
+
+    uint16_t sum_22 = 0;
+    uint16_t sum_38 = 0;
+
+    for (int32_t i = 0; i < found_count; i++) {
+        uint8_t* e = entries + i * 0xE + 2;
+        ext_0085D530((uint8_t*)arg0 + 0xEE, e, 0xA);
+        lift_field<uint16_t>(arg0, 0x18) = 0x3F;
+        lift_field<uint8_t>(arg0, 0xFE) = 0xFF;
+        lift_field<uint16_t>(arg0, 0x42) = 1;
+        lift_field<uint16_t>(arg0, 0x1C) = 2;
+        ext_008665E0(arg0);
+        if (lift_field<uint16_t>(arg0, 0x1A) == 0) {
+            sum_22 += lift_field<uint16_t>(arg0, 0x22);
+            sum_38 += lift_field<uint16_t>(arg0, 0x38);
+        }
+    }
+
+    ext_0085D530((uint8_t*)arg0, saved_arg0, 0x100);
+    mem_00924210(saved_arg0);
+
+    lift_field<uint16_t>(arg0, 0x22) = sum_22;
+    lift_field<uint16_t>(arg0, 0x38) = sum_38;
+    if (sum_38 != 0) {
+        lift_field<uint16_t>(arg0, 0x1A) = 0;
+    }
+
+    ext_00868510();
+    return 0;
+}
+} // namespace lift_00867870
