@@ -32,6 +32,7 @@ struct Stream_Fields {
     // +0x170 uint32_t                 field_0x170  (evidence: 0x0079B750)
     // +0x184 uint32_t                 field_0x184  (evidence: 0x0079B850)
     // +0x19C uint32_t(*)(void*)       preFlushCallback  (evidence: 0x007AF3A0)
+    // +0x1C4 uint32_t                 field_0x1c4  (evidence: 0x006E5A60)
     // +0x1CC void*                    field_0x1CC  (evidence: 0x007BCBC0) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC void*                    field_0x1cc  (evidence: 0x007BD870) // CONFLICT: multiple definitions at +0x1CC
     // +0x1CC void*                    state  (evidence: 0x007BD910) // CONFLICT: multiple definitions at +0x1CC

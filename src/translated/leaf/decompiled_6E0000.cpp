@@ -8068,3 +8068,164 @@ extern void* __cdecl fn_006E5EE0(void* arg1, void* arg2, uint32_t arg3, uint32_t
     return node;
 }
 } // namespace lift_006E5EE0
+
+// [0x006E5A60]
+namespace lift_006E5A60 {
+// @name Unknown::loadFromStream_006E5A60
+// @class Unknown
+// @summary Loads node properties, child nodes, prototype, and mode from a stream/reader object.
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x54 uint32_t mode
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Stream +0x1c4 uint32_t field_0x1c4
+
+
+    bool __thiscall ext_00726860(void* self);
+    uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+    void* __thiscall ext_006B9EC0(void* self, const char* s);
+    int32_t __thiscall ext_006DEEC0(void* self);
+    void __cdecl ext_006D20C0(void* arg1, int32_t val, void* arg2, void* arg4);
+    void* __cdecl ext_006D2110(void* arg3, void* arg2, void* arg4);
+    void __thiscall ext_006DE130(void* self, int32_t unused_stack_arg);
+    uint32_t __thiscall ext_006DEED0(void* self, uint32_t newValue, uint8_t releaseOld);
+    uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+    void __thiscall ext_006DEBA0(void* self, uint32_t mode, uint32_t unused);
+    void* __cdecl ext_006E5EE0(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5);
+    void* __cdecl ext_006E61B0(void* arg1, void* arg2, void* arg3);
+    int32_t __cdecl ext_0071FC30(int32_t target);
+    int32_t __thiscall ext_006BA7C0(void* self, const char* other);
+    void __thiscall ext_006DEB50(void* self, void* newObj);
+    void __thiscall ext_007268D0(void* self);
+    uint32_t __thiscall ext_006DE3E0(void* self);
+    uint32_t __thiscall ext_006DE3B0(void* self);
+    uint32_t __thiscall ext_00725A60(void* self, uint32_t arg1);
+
+    extern uint32_t mem_00AAC108;
+    extern uint32_t mem_00AAC100;
+    extern uint32_t mem_00AAC104;
+    extern uint32_t mem_00925240;
+
+static inline int32_t vcall_14(void* self) {
+    using Fn = int32_t(__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    return reinterpret_cast<Fn>(vtbl[0x14 / 4])(self);
+}
+
+static inline void* vcall_30(void* self) {
+    using Fn = void*(__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(self);
+    return reinterpret_cast<Fn>(vtbl[0x30 / 4])(self);
+}
+
+extern uint32_t __thiscall fn_006E5A60(void* self, void* arg1, void* arg2, void* arg3, void* arg4) {
+    ext_00726860(arg1);
+
+    const char* strVal = reinterpret_cast<const char*>(static_cast<uintptr_t>(
+        ext_00726AA0(arg1, 0x00AA9484u, 0x00B5D2C0u)));
+    if (std::strcmp(strVal, reinterpret_cast<const char*>(0x00B5D2C0u)) != 0) {
+        uint8_t* p14 = lift_field<uint8_t*>(self, 0x14);
+        ext_006B9EC0(p14 + 0x4C, strVal);
+    }
+
+    if (ext_006DEEC0(self) != 0) {
+        ext_006D20C0(arg1, ext_006DEEC0(self), arg2, arg4);
+    } else {
+        void* obj = ext_006D2110(arg3, arg2, arg4);
+        if (obj != nullptr) {
+            if (vcall_14(self) > 0) {
+                ext_006DE130(obj, 0);
+            } else {
+                ext_006DEED0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)), 0);
+            }
+        }
+    }
+
+    lift_field<uint32_t>(self, 0x58) = ext_00726B40(arg1, 0x00AA9468u, 0);
+    uint32_t mode = ext_00726B40(arg1, 0x00AA945Cu, 0);
+    ext_006DEBA0(self, mode, 0);
+
+    while (ext_006E5EE0(arg1, self, arg2, arg3, arg4) != nullptr) {
+    }
+
+    ext_006E61B0(arg1, self, arg2);
+
+    uint32_t key = ext_00726B40(arg1, 0x00AA9478u, 0);
+    if (key != 0) {
+        int32_t val = ext_0071FC30(static_cast<int32_t>(key));
+        if (val != 0) {
+            void* target = self;
+            if (vcall_30(self) != nullptr && lift_field<uint32_t>(self, 0x58) == 0) {
+                void* p14 = lift_field<void*>(self, 0x14);
+                if (ext_006BA7C0(p14, reinterpret_cast<const char*>(0x00AA8CA8u)) != 0 ||
+                    ext_006BA7C0(p14, reinterpret_cast<const char*>(0x00AA8CA4u)) != 0 ||
+                    ext_006BA7C0(p14, reinterpret_cast<const char*>(0x00AA8CA0u)) != 0) {
+                    target = vcall_30(self);
+                }
+            }
+            ext_006DEB50(target, reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
+        }
+    }
+
+    ext_007268D0(arg1);
+
+    if (ext_006DE3E0(self) == mem_00AAC108 ||
+        std::strcmp(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(self))),
+                    reinterpret_cast<const char*>(0x00AA8C9Cu)) == 0) {
+        if (vcall_14(self) == 3) {
+            ext_006DEBA0(self, 2, 0);
+        } else if (lift_field<uint32_t>(self, 0x54) == 2) {
+            lift_field<uint32_t>(self, 0x54) = 0;
+        }
+    }
+
+    using StrstrFn = const char*(__cdecl*)(const char*, const char*);
+    auto strstr_fn = reinterpret_cast<StrstrFn>(static_cast<uintptr_t>(mem_00925240));
+
+    if (ext_006DE3E0(self) == mem_00AAC100 ||
+        std::strcmp(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(self))),
+                    reinterpret_cast<const char*>(0x00AA8CACu)) == 0 ||
+        strstr_fn(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(self))),
+                  reinterpret_cast<const char*>(0x00AA8D90u)) != nullptr) {
+        ext_006DEBA0(self, 1, 0);
+    }
+
+    if (ext_006DE3E0(self) == mem_00AAC104 ||
+        std::strcmp(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(self))),
+                    reinterpret_cast<const char*>(0x00AA8C98u)) == 0 ||
+        strstr_fn(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(self))),
+                  reinterpret_cast<const char*>(0x00AA8DA8u)) != nullptr) {
+        ext_006DEBA0(self, 3, 0);
+    }
+
+    if (ext_00725A60(arg1, lift_field<uint32_t>(arg1, 0x1C4)) == 0xFA0u &&
+        lift_field<uint32_t>(self, 0x54) != 0) {
+        bool resetMode = false;
+        const char* s1 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(self)));
+        if (strstr_fn(s1, reinterpret_cast<const char*>(0x00AA8C9Cu)) != nullptr &&
+            std::strcmp(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(self))),
+                        reinterpret_cast<const char*>(0x00AA8C9Cu)) != 0 &&
+            ext_006DE3E0(self) == mem_00AAC108) {
+            resetMode = true;
+        }
+        const char* s2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(self)));
+        if (strstr_fn(s2, reinterpret_cast<const char*>(0x00AA8CACu)) != nullptr &&
+            std::strcmp(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(self))),
+                        reinterpret_cast<const char*>(0x00AA8CACu)) != 0 &&
+            ext_006DE3E0(self) == mem_00AAC100) {
+            resetMode = true;
+        }
+        const char* s3 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(self)));
+        if (strstr_fn(s3, reinterpret_cast<const char*>(0x00AA8C98u)) != nullptr &&
+            std::strcmp(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006DE3B0(self))),
+                        reinterpret_cast<const char*>(0x00AA8C98u)) != 0 &&
+            ext_006DE3E0(self) == mem_00AAC104) {
+            resetMode = true;
+        }
+        if (resetMode) {
+            ext_006DEBA0(self, 0, 0);
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_006E5A60
